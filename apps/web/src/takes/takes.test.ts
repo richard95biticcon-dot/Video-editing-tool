@@ -80,7 +80,7 @@ describe('what happens with the one that is kept', () => {
     const [favorite] = goalsFor(getSequence(), getProject().assets, [asset('take1')], null);
     run('set_asset', { assetIds: ['take1', 'take3'], favorite: true });
     expect(keptWords(asset('take2'), favorite!, [asset('take1'), asset('take3')])).toEqual({ text: '"take2.mp4" is a favourite now.', detail: '"take1.mp4" and "take3.mp4" no longer are.' });
-    expect(keptWords(asset('take2'), { ...favorite!, clipIds: ['a', 'b'] }, [asset('take1')])).toEqual({ text: '"take2.mp4" is in 2 clips now.', detail: 'The other takes stay in your library.' });
+    expect(keptWords(asset('take2'), { ...favorite!, clipIds: ['a', 'b'] }, [asset('take1')])).toEqual({ text: '"take2.mp4" is in 2 clips now.', detail: 'The other takes stay with them.' });
   });
 });
 

@@ -25,7 +25,7 @@ export function ElementCards({ all, look, over, least }: ElementCardsProps) {
   return (
     <Cards least={least ?? (width > height ? 128 : width === height ? 68 : 82)} ratio={`${width} / ${height}`}>
       {all.map((element) => (
-        <Card key={element.id} name={element.name} about={element.about} onUse={() => void add(element)} drag={() => drag(element)}>
+        <Card key={element.id} name={element.name} about={element.about} on={!!element.made} onUse={() => void add(element)} drag={() => drag(element)}>
           {(active) => <Preview element={element} look={look} over={over} active={active} />}
         </Card>
       ))}

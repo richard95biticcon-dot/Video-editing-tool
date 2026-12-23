@@ -109,6 +109,7 @@ function lay(ctx: CommandContext, track: Track, run: Clip[], asset: Asset, fit: 
   if (tempo === 1) clip.preservePitch = fit.pace === 1;
   if (!asset.beats?.length && Math.abs(fit.from - clip.sourceIn) > 0.1) clip.audio.fadeIn = Math.max(clip.audio.fadeIn, ctx.frames(0.15));
   Object.assign(clip, { sourceIn: Math.max(0, fit.from), speed, duration: end - start });
+  delete clip.loop;
   clip.audio.fadeOut = 0;
   const pieces = [clip];
   /** Seconds of the timeline at which the piece now playing was at the top of the file, if it had begun there. */
@@ -137,7 +138,7 @@ function says(ctx: CommandContext, fit: MusicFit, joins: { at: number; likeness:
     const heard = joins.map((j) => ({ ...j, by: noticed(j.likeness, j.wholeBars) }));
     const loud = heard.filter((j) => j.by === 'maybe');
     const places = joins.length > 4 ? `${joins.length} places` : joins.map((j) => clockTime(j.at)).join(' and ');
-    said.push(`The music is cut at ${places}. ${loud.length ? `Listen to ${loud.slice(0, 3).map((j) => clockTime(j.at)).join(' and ')}: the change may be heard there.` : heard.every((j) => j.by === 'no') ? 'Nobody will hear it.' : 'It is hard to hear.'}`);
+    said.push(`The music is cut at ${places}. ${loud.length ? `Listen to ${loud.slice(0, 3).map((j) => clockTime(j.at)).join(' and ')}: the change may be heard there.` : heard.every((j) => j.by === 'no') ? 'That should not be heard.' : 'It is hard to hear.'}`);
   }
   const over = Math.abs(fit.over);
   if (over > 0.1) said.push(fit.over > 0 ? `Its ending comes ${over.toFixed(1)} seconds before ${clockTime(ctx.seconds(end))}.` : `The last ${over.toFixed(1)} seconds of its ending are faded out.`);

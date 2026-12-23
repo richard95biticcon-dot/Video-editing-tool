@@ -78,7 +78,7 @@ function fileFor(id: string): Asset {
 /** What was named, or the takes that are known of the only one that was. */
 function takesFor(clip: Clip | undefined, assetIds: readonly string[]): Asset[] {
   const named = [...new Set([...(clip?.assetId ? [clip.assetId] : []), ...assetIds])].map(fileFor);
-  const takes = named.length === 1 ? firstOf(getProject().assets, named[0]!) : named;
+  const takes = named.length === 1 ? firstOf(getProject().assets, named[0]!, clip) : named;
   if (takes.length < LEAST) throw new ApiFailure('not_found', named.length ? 'No other take of this shot was found.' : 'There is nothing to compare.', 'Give the ids of two to four files from get_library.', 404);
   if (takes.length > MOST) throw new ApiFailure('invalid', `${MOST} takes at once are the most.`, 'Compare the best of them with the others afterwards.', 422);
   return takes;
@@ -165,7 +165,7 @@ export const comparingTools = [
   tool({
     name: 'compare_takes',
     description:
-      'Puts two to four takes of one shot next to each other, pictures or videos: one picture of each with moments spread over it, what it was made with and what it cost, and which clips show it. Give the files, or one file or a clip to have the other takes of its shot found. Use it when the person asks which one is better, and before you choose between results of a generation. keep_take keeps one: as the favourite, or in the clips that show another one now.',
+      'Puts two to four takes of one shot next to each other, pictures or videos: one picture of each with moments spread over it, what it was made with and what it cost, and which clips show it. Give the files, or one file or a clip to have the other takes of its shot found. Use it when the person asks which one is better, and before you choose between results of a generation. keep_take keeps one: as the favourite, or in the clips that show another one now, where the others stay as takes to switch between.',
     input: z.object({
       assetIds: z.array(id).max(MOST).default([]).describe('Two to four pictures or videos, or one whose other takes are wanted.'),
       clipId: id.optional().describe('A clip on the open sequence. Its take counts as well, and of every take only what this clip would show.'),

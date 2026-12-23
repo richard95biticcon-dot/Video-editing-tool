@@ -5,13 +5,14 @@ import { ASPECTS, aspectOf, makeSequence } from '../defaults';
 import { forgetRemarks, remarksOf } from '../notes';
 import { placementsFor } from '../safe';
 import { exactFps } from '../time';
-import { clipEnd, openGap, sequenceDuration } from '../timeline';
+import { allClips, clipEnd, openGap, sequenceDuration } from '../timeline';
 import type { Sequence } from '../types';
 import { clone } from '../util';
 import { freeName, inShape, sameShape } from '../versions';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { clearCaptions } from './graphics';
+import { refitScene } from './readyScenes';
 import { refit } from './reshape';
 import { at, hex, trackRole } from './schemas';
 import { refitParts } from './seam';
@@ -282,6 +283,7 @@ export const structureCommands = [
       if (input.height) seq.height = input.height;
       // What fills a part of the frame, such as one half of a split screen, fills the same part of the new one.
       if (!sameShape(was, seq)) refitParts(ctx, seq, seq.tracks.flatMap((t) => t.clips), was)();
+      for (const { clip } of allClips(seq)) refitScene(ctx, seq, clip, was);
       if (input.fps) conformFps(seq, input.fps);
       if (input.background) seq.background = input.background;
       if (input.loudness !== undefined) seq.loudness = input.loudness;
@@ -319,13 +321,15 @@ export const structureCommands = [
     input: z.object({ sequenceId: z.string() }),
     run(ctx, input) {
       const seq = ctx.sequence(input.sequenceId);
-      const all = Object.values(ctx.project.sequences);
-      if (all.length === 1) throw new CommandError('This is the only sequence.', 'Create another one first.');
-      const user = all.find((s) => s.id !== seq.id && s.tracks.some((t) => t.clips.some((c) => c.sequenceId === seq.id)));
+      const others = Object.values(ctx.project.sequences).filter((s) => s.id !== seq.id);
+      // A scene is a piece of a timeline, also when its clip is gone. What stays has to be one to work on.
+      const whole = others.filter((s) => !s.scene);
+      if (!whole.length) throw new CommandError('This is the only sequence.', 'Create another one first.');
+      const user = others.find((s) => s.tracks.some((t) => t.clips.some((c) => c.sequenceId === seq.id)));
       if (user) throw new CommandError(`"${seq.name}" is used inside "${user.name}".`, 'Remove it from there first.');
       if (ctx.actor === 'ai' && seq.tracks.some((t) => (t.locked || t.aiLocked) && t.clips.length)) throw new CommandError(`"${seq.name}" has tracks the user protected.`, 'Ask before deleting it.');
       delete ctx.project.sequences[seq.id];
-      if (ctx.project.activeSequenceId === seq.id) ctx.project.activeSequenceId = all.filter((s) => s.id !== seq.id).sort((a, b) => b.createdAt - a.createdAt)[0]!.id;
+      if (ctx.project.activeSequenceId === seq.id) ctx.project.activeSequenceId = whole.sort((a, b) => b.createdAt - a.createdAt)[0]!.id;
       ctx.project.ad.variants = ctx.project.ad.variants.filter((v) => v.sequenceId !== seq.id);
       for (const c of ctx.project.clip.candidates) if (c.sequenceId === seq.id) { c.sequenceId = null; c.status = 'kept'; }
       return { deleted: seq.id };

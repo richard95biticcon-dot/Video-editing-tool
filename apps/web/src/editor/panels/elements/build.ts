@@ -32,8 +32,14 @@ export interface Element {
   whole?: boolean;
   /** Belongs at the end of the video, and goes there when it is clicked. */
   last?: boolean;
+  /** Belongs at this second, and goes there when it is clicked. */
+  at?: number;
+  /** The clip it has been made into already. A click goes to that one. */
+  made?: string;
   /** Moves with the sound of the video. */
   sound?: boolean;
+  /** Goes on or around what is selected on the picture, and goes when that goes. */
+  on?: true;
   /** Pictures or videos to choose first. */
   pictures?: string[];
   /** How far along it looks most like itself, 0 to 1. */
@@ -46,8 +52,8 @@ export interface Element {
   ground?: string;
   /** Returns its clips, the lowest first. `pictures` are the chosen files, or clips of the timeline that show them. */
   build: (act: Act, spot: Spot, project: Project, pictures: string[]) => string[];
-  /** For things that have to look at a picture or make a sound first. Returns how it is built then. */
-  prepare?: () => Promise<Element['build']>;
+  /** For things that have to choose or look at a picture, or make a sound first. Returns how it is built then, or null when the person thought better of it. */
+  prepare?: () => Promise<Element['build'] | null>;
 }
 
 /** What an element is made to fit: the brand, the product, and the shape of the video. */
@@ -136,40 +142,6 @@ export const COMBINATIONS: Element[] = [
   {
     id: 'before-after', name: 'Before and after', about: 'A line moves across and uncovers the second picture. You choose the two first, or select both on the timeline.', seconds: 4, rest: 0.5, pictures: ['The picture before', 'The picture after'],
     build: (act, { at, seconds }, _project, [before, after]) => act('before_after', { before: before!, after: after!, at, duration: seconds }).clipIds,
-  },
-  {
-    id: 'comparison', name: 'Comparison', about: 'You on one side, the usual way on the other, point by point.', seconds: 5,
-    build(act, spot, project) {
-      const { brand, product, accent, dark, tall } = given(project);
-      const [x, width, height] = tall ? [0.225, 0.43, 0.36] : [0.17, 0.32, 0.6];
-      const column = (side: -1 | 1, title: string, lines: string[], mark: string, fill: string) => {
-        const ink = readableOn(fill);
-        return [
-          panel(act, spot, { x: side * x, width, height, fill, radius: 32 }),
-          write(act, brand, spot, 'versus', title, { x: side * x, y: -height / 2 + (tall ? 0.05 : 0.09), width: width - 0.04, style: { size: title.length > 10 ? 38 : 52, fill: ink, accent: ink, ...BOXLESS } }),
-          write(act, brand, spot, 'disclaimer', lines.map((line) => `${mark} ${line}`).join('\n'), { x: side * x, y: 0.03, width: width - 0.06, in: { id: 'fade' }, style: { size: 34, weight: 600, align: 'left', lineHeight: 1.7, fill: ink, ...BOXLESS } }),
-        ];
-      };
-      return [
-        ...column(-1, brand.name || product.callIt || product.name || 'Ours', short(product.benefits, 3, ['First reason', 'Second reason', 'Third reason']), '✓', accent),
-        ...column(1, 'The usual', ['First problem', 'Second problem', 'Third problem'], '✕', dark),
-      ];
-    },
-  },
-  {
-    id: 'lower-third', name: 'Lower third', about: 'Who is talking, and why to listen to them.', seconds: 4,
-    build(act, spot, project) {
-      const { brand, accent, dark, tall } = given(project);
-      const [x, y, width, height] = tall ? [0, 0.22, 0.7, 0.085] : [-0.24, 0.33, 0.42, 0.15];
-      // Centred on the panel, so that a longer name still sits in the middle of it.
-      const line = (text: string, at: number, size: number, weight: number) => write(act, brand, spot, 'disclaimer', text, { x, y: y + at * height, width: width - 0.05, in: { id: 'fade' }, style: { size, weight, fill: readableOn(dark), ...BOXLESS } });
-      return [
-        panel(act, spot, { x, y, width, height, fill: dark, radius: 14 }),
-        panel(act, spot, { x: x - width / 2, y, width: tall ? 0.014 : 0.008, height, fill: accent }),
-        line('First and last name', -0.16, 46, 800),
-        line('What they do', 0.24, 32, 500),
-      ];
-    },
   },
   {
     id: 'countdown-bar', name: 'Running out', about: 'A bar that gets shorter until the offer ends.', seconds: 5, rest: 0.4,

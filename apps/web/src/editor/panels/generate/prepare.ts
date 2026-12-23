@@ -46,11 +46,13 @@ export function settingsFor(model: ModelInfo, values: Params, fitting: Params): 
 
 const cutShort = (text: string, most: number): string => (text.length <= most ? text : `${text.slice(0, most).replace(/\s+\S*$/, '')}…`);
 
+/** A name for what was made from a description: its first sentence. Empty when there is none. */
+export const calledAfter = (prompt: string): string => cutShort(prompt.trim().split(/(?<=[.!?])\s|\n/)[0]!.replace(/[.,;:]+$/, ''), 60);
+
 function nameFor(job: JobKind, prompt: string, source: Asset | undefined): string {
   const file = source?.name.replace(/\.[^.]{2,5}$/, '');
   if (job.suffix && file) return `${file}, ${job.suffix}`;
-  const words = prompt.trim().split(/(?<=[.!?])\s|\n/)[0]!.replace(/[.,;:]+$/, '');
-  return cutShort(words, 60) || file || job.label;
+  return calledAfter(prompt) || file || job.label;
 }
 
 export interface Prepared {

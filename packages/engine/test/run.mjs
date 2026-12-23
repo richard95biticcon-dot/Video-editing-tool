@@ -35,7 +35,8 @@ const server = await createServer({
   logLevel: 'error',
   cacheDir: join(here, '../node_modules/.vite-test-' + (named[0] ?? 'all')),
   server: { port: 0, host: '127.0.0.1', fs: { allow: [resolve(here, '../../..')] }, hmr: false, watch: null },
-  optimizeDeps: { include: ['mediabunny'] },
+  // All of them by name: one that is only found while a suite loads makes Vite start over, and the suite never arrives.
+  optimizeDeps: { include: ['mediabunny', 'immer', 'zod'] },
 });
 await server.listen();
 const base = `http://127.0.0.1:${server.httpServer.address().port}`;

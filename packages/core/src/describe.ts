@@ -1,4 +1,5 @@
 /** Plain-text views of the project for the AI. Short on purpose: these are sent on most turns, and defaults carry no information. */
+import { isMadeByAi, takesOf } from './alternates';
 import { standing } from './behind';
 import { cardTexts } from './cards';
 import { DEFAULT_TEXT_STYLE, aspectOf, makeClip, neutralGrade } from './defaults';
@@ -6,9 +7,10 @@ import { hiddenBetween, isFollowed } from './follow';
 import { ownFonts } from './fonts';
 import { windowsOver } from './inside';
 import { halfShown } from './pieces';
+import { bleepedOnce } from './sameSound';
 import { isEmptyPlace } from './shelf';
 import { exactFps } from './time';
-import { clipEnd, sequenceDuration, sourceSpan } from './timeline';
+import { allClips, clipEnd, sequenceDuration, sourceSpan } from './timeline';
 import { differsIn, followedBy, followersOf, settingNames, titleStyles } from './titleStyles';
 import type { Transcripts } from './commands';
 import { sentences, timelineWords } from './transcripts';
@@ -62,6 +64,13 @@ function animatedPaths(clip: Clip): string[] {
   return [...groups].map(([group, names]) => `${group}${names.length > 1 ? `{${names.join(',')}}` : names[0]}${names.map((name) => follows(group + name)).find(Boolean) ?? ''}`);
 }
 
+/** What stands on a small moving graphic, by the names it is filled in by. */
+function writtenOn(scene: Sequence | undefined): string[] {
+  if (!scene?.scene) return [];
+  const pieces = allClips(scene).flatMap(({ clip: { name, text, assetId } }) => (text ? [`${name}=${quote(text.text)}`] : assetId ? [`${name}=${assetId}`] : []));
+  return [`scene=${scene.scene.id} (${pieces.join(', ')})`];
+}
+
 function clipLine(clip: Clip, seq: Sequence, project: Project, windows: ReadonlyMap<string, string>): string {
   const s = (frame: number) => num(frame / exactFps(seq.fps));
   const parts = [`  ${clip.id} [${s(clip.start)}-${s(clipEnd(clip))}] ${clip.kind}`];
@@ -70,16 +79,20 @@ function clipLine(clip: Clip, seq: Sequence, project: Project, windows: Readonly
   else if (clip.card) parts.push(clip.card.template, quote(cardTexts(clip.card).join('\n').replace(/\n/g, ' / '), 160));
   else if (clip.kind === 'solid') parts.push(clip.fill ?? '');
   else if (clip.assetId) parts.push(`${clip.assetId} ${quote(project.assets[clip.assetId]?.name ?? 'missing', 40)}`);
-  else if (clip.sequenceId) parts.push(`${clip.sequenceId} ${quote(clip.name, 40)}`);
+  else if (clip.sequenceId) parts.push(`${clip.sequenceId} ${quote(clip.name, 40)}`, ...writtenOn(project.sequences[clip.sequenceId]));
   else parts.push(quote(clip.name, 40));
   const half = halfShown(clip, project.assets[clip.assetId ?? '']?.inset);
   if (half) parts.push(`the ${half} part`);
   if (clip.pendingJobId) parts.push('GENERATING');
   else if (isEmptyPlace(clip)) parts.push('EMPTY: fill it with replace_media');
-  if (clip.kind === 'video' || clip.kind === 'audio') parts.push(`src ${num(clip.sourceIn)}-${num(clip.sourceIn + sourceSpan(clip, seq.fps))}`);
+  if (clip.loop !== undefined) parts.push(`goes round${clip.loop ? `, blended over ${num(clip.loop)}s` : ''}`);
+  else if (clip.kind === 'video' || clip.kind === 'audio') parts.push(`src ${num(clip.sourceIn)}-${num(clip.sourceIn + sourceSpan(clip, seq.fps))}`);
   if (clip.ramp) parts.push('speed ramp');
   else if (clip.speed !== 1) parts.push(clip.speed === 0 ? 'frozen' : `x${num(clip.speed)}`);
   if (clip.reversed) parts.push('reversed');
+  const takes = takesOf(clip, project.assets);
+  const others = takes.filter((t) => t.assetId !== clip.assetId).map((t) => t.assetId).join(' ');
+  if (others) parts.push(clip.assetId ? `take ${takes.findIndex((t) => t.assetId === clip.assetId) + 1} of ${takes.length}, the others ${others}` : `takes ${others}`);
   if (!clip.enabled) parts.push('disabled');
   if (clip.beat) parts.push(`beat=${clip.beat}`);
   if (clip.column) parts.push(`column=${quote(clip.column, 60)}`);
@@ -165,7 +178,7 @@ export function describeSequence(project: Project, seq: Sequence, opts: { captio
   const styles = titleStyles(project);
   if (styles.length) lines.push(`title styles of the project: ${styles.map((s) => `${s.id} ${quote(s.name, 80)} (${s.style.font}, followed by ${followersOf(project, s.id).length})`).join('; ')}`);
   const { bleep } = project;
-  if (bleep?.words.length) lines.push(`bleep: ${bleep.on ? `on (${bleep.sound})` : 'off'}, ${bleep.words.length} words`);
+  if (bleep?.words.length) lines.push(`bleep: ${bleep.on ? `on (${bleep.sound})` : 'off'}, ${bleepedOnce(project).length} words`);
   return lines.join('\n');
 }
 
@@ -235,7 +248,7 @@ export function describeClip(clip: Clip, fps: number): Record<string, unknown> {
 
 export function describeAsset(asset: Asset): string {
   const size = asset.width ? `${asset.width}x${asset.height}` : '';
-  const facts = [asset.kind, asset.font ? `family ${quote(asset.font.family, 80)}` : '', asset.role, asset.label ? `${asset.label} label` : '', asset.duration ? `${num(asset.duration)}s` : '', size, asset.kind === 'video' && !asset.hasAudio ? 'no sound' : '', asset.hasAlpha ? 'transparent' : '', asset.loops ? 'goes round, so a clip of it can be any length' : '', asset.mime === 'image/psd' ? 'Photoshop file' : '', asset.layer ? `layer of ${asset.layer.fileId}` : '', asset.still ? 'reference still' : '', asset.hasTranscript ? 'transcript' : '', asset.faces ? 'faces located' : '', asset.inset ? `small camera picture at x ${num(asset.inset.x)}, y ${num(asset.inset.y)}, ${num(asset.inset.width)} wide, ${num(asset.inset.height)} high` : '', asset.bpm ? `${Math.round(asset.bpm)}bpm` : '', asset.repeats ? 'ready for fit_music' : '', asset.ai ? 'AI made' : '', asset.status !== 'ready' ? asset.status.toUpperCase() : ''];
+  const facts = [asset.kind, asset.font ? `family ${quote(asset.font.family, 80)}` : '', asset.role, asset.label ? `${asset.label} label` : '', asset.duration ? `${num(asset.duration)}s` : '', size, asset.kind === 'video' && !asset.hasAudio ? 'no sound' : '', asset.hasAlpha ? 'transparent' : '', asset.loops ? 'goes round, so a clip of it can be any length' : '', asset.mime === 'image/psd' ? 'Photoshop file' : '', asset.layer ? `layer of ${asset.layer.fileId}` : '', asset.still ? 'reference still' : '', asset.hasTranscript ? 'transcript' : '', asset.faces ? 'faces located' : '', asset.inset ? `small camera picture at x ${num(asset.inset.x)}, y ${num(asset.inset.y)}, ${num(asset.inset.width)} wide, ${num(asset.inset.height)} high` : '', asset.bpm ? `${Math.round(asset.bpm)}bpm` : '', asset.repeats ? 'ready for fit_music' : '', isMadeByAi(asset) ? 'AI made' : asset.ai ? 'repaired' : '', asset.status !== 'ready' ? asset.status.toUpperCase() : ''];
   const parts = asset.subclips ?? [];
   const named = parts.slice(0, 12).map((s) => `${s.id} ${quote(s.name, 50)} ${num(s.in)}-${num(s.out)}`);
   return `${asset.id} ${quote(asset.name, 60)} (${facts.filter(Boolean).join(', ')})${asset.tags.length ? ` tags: ${asset.tags.join(', ')}` : ''}${asset.description ? ` - ${asset.description.slice(0, 300)}` : ''}${named.length ? ` subclips: ${named.join('; ')}${parts.length > named.length ? `; and ${parts.length - named.length} more` : ''}` : ''}`;

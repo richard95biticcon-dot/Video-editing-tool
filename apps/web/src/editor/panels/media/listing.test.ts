@@ -86,6 +86,11 @@ describe('where media is used', () => {
     ({ project } = runCommand(project, 'add_card', { template: 'review', at: 0, fields: { picture: 'ast_3' } }));
     expect(summariseUses(usesOf(project, new Set(['ast_3'])))).toEqual([`The picture on 1 graphic in "${project.sequences[project.activeSequenceId]!.name}"`, 'Logo in Brand kit']);
     expect(usedKey(project)).toBe('ast_1 ast_3');
+    // A file that stays with a clip as another take of it is no waste either.
+    const clip = project.sequences[project.activeSequenceId]!.tracks.flatMap((t) => t.clips).find((c) => c.assetId === 'ast_1')!;
+    ({ project } = runCommand(project, 'set_takes', { clipId: clip.id, assetIds: ['ast_1', 'ast_2'] }));
+    expect(summariseUses(usesOf(project, new Set(['ast_2'])))).toEqual([`Another take of "${clip.name}" in "${project.sequences[project.activeSequenceId]!.name}"`]);
+    expect(usedKey(project)).toBe('ast_1 ast_2 ast_3');
   });
 });
 

@@ -98,7 +98,7 @@ export interface Version {
 export function versionsOf(project: Timelines, from: Sequence): Version[] {
   const script = from.variant?.scriptId;
   const first = lineOf(project, from).at(-1);
-  return Object.values(project.sequences).filter((s) => s.id !== from.id).map((seq): Version => {
+  return Object.values(project.sequences).filter((s) => s.id !== from.id && !s.scene).map((seq): Version => {
     const [body, again] = [whyNoBody(from, seq), whyNotAgain(project, from, seq)];
     const same = sameVideo(project, from, seq);
     const filled = seq.row !== undefined && from.row === undefined;

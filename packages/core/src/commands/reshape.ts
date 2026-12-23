@@ -9,6 +9,7 @@ import type { Asset, Clip, Sequence } from '../types';
 import { sameShape } from '../versions';
 import type { CommandContext } from './define';
 import { textHeight } from './graphics';
+import { refitScene } from './readyScenes';
 import { refitParts } from './seam';
 import { placeSound } from './soundPicture';
 
@@ -63,6 +64,7 @@ export function refit(ctx: CommandContext, seq: Sequence, clips: readonly Clip[]
   }
   settle();
   settleFront(ctx);
+  for (const clip of clips) refitScene(ctx, seq, clip, was);
   // A picture shown whole above a sound wave shares the room with it, and that is another room now.
   const wave = clips.find((c) => c.card?.template === 'wave');
   const [back, ...others] = seq.tracks.find((t) => t.role === 'main')?.clips ?? [];

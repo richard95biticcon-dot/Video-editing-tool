@@ -160,15 +160,34 @@ export function sliceRamp(ramp: SpeedPoint[], from: number, to: number): SpeedPo
 
 export const clampSpeed = (speed: number): number => (speed === 0 ? 0 : Math.min(20, Math.max(MIN_SPEED, speed)));
 
+/**
+ * What begins again when its file is over: the seconds from the beginning of one round to that of the next, and how long the end of the one before is
+ * still heard over it. Null for what plays once.
+ */
+export function roundOf({ loops, duration }: Pick<Asset, 'duration' | 'loops'>, clip?: Pick<Clip, 'loop'>): { round: number; blend: number } | null {
+  const blend = loops ? 0 : clip?.loop;
+  if (blend === undefined || !(duration > 0)) return null;
+  const shared = Math.min(duration / 2, Math.max(0, blend));
+  return { round: duration - shared, blend: shared };
+}
+
 /** Seconds a clip can take from a file. One that goes round never runs out. */
-export const secondsIn = (asset: Pick<Asset, 'duration' | 'loops'>): number => (asset.loops ? Infinity : asset.duration);
+export const secondsIn = (asset: Pick<Asset, 'duration' | 'loops'>, clip?: Pick<Clip, 'loop'>): number => (asset.loops || clip?.loop !== undefined ? Infinity : asset.duration);
 
 /** Where in the file itself that is. One that goes round is back at its beginning after each round. */
-export const momentIn = (asset: Pick<Asset, 'duration' | 'loops'>, seconds: number): number => (asset.loops && asset.duration > 0 ? seconds % asset.duration : seconds);
+export const momentIn = (asset: Pick<Asset, 'duration' | 'loops'>, seconds: number, clip?: Pick<Clip, 'loop'>): number => seconds % (roundOf(asset, clip)?.round ?? Infinity);
+
+/** Moments of a file, such as beats, as a clip comes past them: with a sound that goes round once more in every round. In seconds of source, counted on. */
+export function everyRound(clip: Clip, asset: Asset, moments: readonly number[], fps: number): number[] {
+  const loop = roundOf(asset, clip);
+  if (!loop) return [...moments];
+  const once = moments.filter((at) => at < loop.round);
+  return Array.from({ length: Math.ceil((clip.sourceIn + sourceSpan(clip, fps)) / loop.round) }, (_, i) => once.map((at) => at + i * loop.round)).flat();
+}
 
 /** How far a clip can be extended at each end before it runs out of media, in frames. Stills, titles and what goes round are unlimited. */
 export function handles(clip: Clip, asset: Asset | undefined, fps: number): { head: number; tail: number } {
-  if (!asset || asset.kind === 'image' || asset.loops || !asset.duration || (clip.kind !== 'video' && clip.kind !== 'audio')) return { head: Infinity, tail: Infinity };
+  if (!asset || asset.kind === 'image' || !asset.duration || roundOf(asset, clip) || (clip.kind !== 'video' && clip.kind !== 'audio')) return { head: Infinity, tail: Infinity };
   const rate = exactFps(fps);
   const startSpeed = clip.ramp?.length ? speedAt(clip.ramp, 0) : clip.speed;
   const endSpeed = clip.ramp?.length ? speedAt(clip.ramp, 1) : clip.speed;
@@ -342,15 +361,29 @@ export function closeGap(tracks: Track[], from: number, length: number): Track[]
   return blocked;
 }
 
+/** A sound that goes round has no moment that could be missed, so it gets shorter in one piece and nobody hears the cuts. Unless its level is animated. */
+const isOnePiece = (clip: Clip): boolean => clip.loop !== undefined && !Object.values(clip.keyframes).some((keys) => keys.length);
+
 /** Cuts time ranges out of the given tracks and closes up behind them ("extract"). The ranges are in order and apart from each other. */
 export function extractRanges(tracks: Track[], ranges: readonly (readonly [start: number, end: number])[], fps: number, newId: () => string): void {
+  /** Where a frame is once everything before it has closed up. */
+  const closed = (frame: number) => frame - ranges.reduce((sum, [start, end]) => sum + Math.max(0, Math.min(end, frame) - Math.min(start, frame)), 0);
   for (const track of tracks) {
+    const whole = track.clips.filter(isOnePiece);
+    if (whole.length) track.clips = track.clips.filter((c) => !isOnePiece(c));
     for (const [start, end] of ranges) clearRange(track, start, end, fps, newId);
     let passed = 0;
     let removed = 0;
     for (const clip of track.clips) {
       for (; passed < ranges.length && ranges[passed]![1] <= clip.start; passed++) removed += ranges[passed]![1] - ranges[passed]![0];
       if (removed) clip.start -= removed;
+    }
+    for (const clip of whole) {
+      const start = closed(clip.start);
+      Object.assign(clip, { start, duration: closed(clipEnd(clip)) - start });
+      if (!clip.duration) continue;
+      fitExtras(clip);
+      insertClip(track, clip);
     }
   }
 }

@@ -1,5 +1,5 @@
 /** Facts about clips that several sections need. */
-import { STILL, clipAtFrame, croppedBox, layerBox, roughBox, type Asset, type Box, type Clip, type Project, type Sequence } from '@cutroom/core';
+import { STILL, allClips, clipAtFrame, croppedBox, exactFps, layerBox, roughBox, type Asset, type Box, type Clip, type Project, type Sequence } from '@cutroom/core';
 import { useTransport } from '../../state/transport';
 import { localFrame } from '../properties';
 
@@ -12,13 +12,17 @@ export const assetOf = (project: Project, clip: Clip): Asset | undefined => (cli
 /** Shows media that has its own size, as opposed to things that are drawn. */
 export const isMedia = (clip: Clip): boolean => clip.kind === 'video' || clip.kind === 'image' || clip.kind === 'sequence';
 
-export const hasSound = (project: Project, clip: Clip): boolean => clip.kind === 'sequence' || !!assetOf(project, clip)?.hasAudio;
+export const hasSound = (project: Project, clip: Clip): boolean => (clip.kind === 'sequence' ? !project.sequences[clip.sequenceId ?? '']?.scene : !!assetOf(project, clip)?.hasAudio);
 
 /** Can play faster and slower. */
 export const hasSpeed = (clip: Clip): boolean => clip.kind === 'video' || clip.kind === 'audio' || clip.kind === 'sequence';
 
 /** What a clip is laid out in: the frame, or the surface it lies on, as if that were a frame of its own. */
 export const groundFor = (seq: Sequence, { surface }: Clip): Sequence => (surface ? { ...seq, width: Math.round(1080 * surface.aspect), height: 1080 } : seq);
+
+/** Seconds into a scene at which a piece of it has come, or all of them. */
+export const arrival = (scene: Sequence, name?: string): number =>
+  Math.max(0, ...allClips(scene).filter(({ clip }) => !name || clip.name === name).map(({ clip }) => (clip.start + (clip.motionIn?.duration ?? 0)) / exactFps(scene.fps)));
 
 /** Where a clip rests at the playhead, in pixels of what it is laid out in, without the motion it comes and goes with. */
 export function restingBox(project: Project, seq: Sequence, clip: Clip): Box | null {

@@ -3,17 +3,18 @@ import type { DrawnLayer } from '@cutroom/engine';
 import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { cornersAt } from '../../ai/surfaces';
 import { dragPointer } from '../../lib/pointer';
-import { beginGesture, cancelGesture, finishGesture, getSequence, select, updateGestureMany, useProjectStore } from '../../state/project';
+import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, select, updateGestureMany, useProjectStore } from '../../state/project';
 import { currentFrame, useTransport } from '../../state/transport';
 import { useView } from '../../state/view';
 import { writeOnGraphic } from '../inspector/Graphic';
 import { propertyEdits, setProperty, valueNow } from '../properties';
 import { maskNow } from './drawing';
 import { OutlinePoints } from './Outline';
+import { onPiece, sceneIn } from './pieces';
 import { PlaceBox } from './PlaceBox';
 import css from './preview.module.css';
 import { SurfaceCorners, dragCorners } from './Surface';
-import { scaled, turn, type Place } from './trace';
+import { into, scaled, turn, type Place } from './trace';
 
 type Down = ReactPointerEvent<HTMLElement>;
 
@@ -60,7 +61,9 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
   };
   const covers = ({ clipId, box }: DrawnLayer, p: Place): boolean => {
     const corners = cornersOf(clipId);
-    return corners ? insideQuad(quadOf(corners, { width, height }), p.x, p.y) : boxContains(scaled(box, k), p.x, p.y);
+    if (corners) return insideQuad(quadOf(corners, { width, height }), p.x, p.y);
+    const scene = sceneIn(getProject(), getSequence(), clipId);
+    return boxContains(scaled(box, k), p.x, p.y) && (!scene || onPiece(getProject(), getSequence(), clipId, scene, currentFrame(), into(scaled(box, k), p)));
   };
   const under = (p: Place): DrawnLayer[] => [...layers].reverse().filter((l) => means(l) && covers(l, p));
 
@@ -117,9 +120,9 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     }, click);
   };
 
-  const pivotOf = (clip: Clip, box: Box): Place => {
+  const pivotOf = (clip: Clip, box: Box, [x, y] = [clip.transform.anchorX, clip.transform.anchorY]): Place => {
     const full = uncropped(box, clip.crop);
-    const d = turn((clip.transform.anchorX - 0.5) * full.width, (clip.transform.anchorY - 0.5) * full.height, full.rotation);
+    const d = turn((x - 0.5) * full.width, (y - 0.5) * full.height, full.rotation);
     return { x: full.cx + d.x, y: full.cy + d.y };
   };
 
@@ -135,7 +138,8 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
   /** Side handles stretch one way; on titles and graphics they set where lines wrap instead. */
   const side = (e: Down, clip: Clip, box: Box, axis: 'x' | 'y') => {
     e.stopPropagation();
-    const pivot = pivotOf(clip, box);
+    // Words that hang on a point of theirs get wider away from it.
+    const pivot = pivotOf(clip, box, clip.text?.pin);
     const start = at(e);
     const along = (p: Place) => turn(p.x - pivot.x, p.y - pivot.y, -box.rotation)[axis];
     const from = Math.max(4, Math.abs(along(start)));
@@ -233,7 +237,7 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
       }}
       onPointerLeave={() => setHover(null)}
       onDoubleClick={(e) => {
-        const words = under(at(e)).find((l) => l.kind === 'text' || l.kind === 'card');
+        const words = under(at(e)).find((l) => l.kind === 'text' || l.kind === 'card' || sceneIn(getProject(), getSequence(), l.clipId));
         if (words?.kind === 'text') onEditText(words.clipId);
         else if (words) {
           select([words.clipId]);
@@ -276,12 +280,13 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
         }
         const fixed = clip.kind === 'caption' || clip.kind === 'solid';
         const wraps = clip.kind === 'text' || clip.kind === 'card';
+        const hangs = clip.text?.pin?.[0] ?? 0.5;
         return (
           <div key={clip.id} className={css.outline} style={placed(box)}>
             {!fixed && (
               <>
                 {(['nw', 'ne', 'sw', 'se'] as const).map((corner) => <i key={corner} className={css.corner} data-corner={corner} onPointerDown={(e) => scale(e, clip, box)} />)}
-                {(['w', 'e', 'n', 's'] as const).filter((c) => !wraps || c === 'w' || c === 'e').map((c) => <i key={c} className={css.side} data-side={c} onPointerDown={(e) => side(e, clip, box, c === 'w' || c === 'e' ? 'x' : 'y')} />)}
+                {(['w', 'e', 'n', 's'] as const).filter((c) => !wraps || (c === 'w' && hangs > 0) || (c === 'e' && hangs < 1)).map((c) => <i key={c} className={css.side} data-side={c} onPointerDown={(e) => side(e, clip, box, c === 'w' || c === 'e' ? 'x' : 'y')} />)}
                 <i className={css.spin} onPointerDown={(e) => rotate(e, clip, box)} title="Turn. Hold Shift for steps of 15°" />
               </>
             )}

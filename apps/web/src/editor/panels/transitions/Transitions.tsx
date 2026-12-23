@@ -1,13 +1,16 @@
 import { TRANSITIONS, exactFps, transitionDef, type TransitionDef } from '@cutroom/core';
-import { ArrowRight, ChevronLeft, ChevronRight, Play, ScissorsLineDashed, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Clapperboard, Play, ScissorsLineDashed, Sparkles } from 'lucide-react';
 import { useMemo } from 'react';
+import { useModel } from '../../../kit';
 import { clock, plural } from '../../../lib/format';
 import { withKeys } from '../../../lib/shortcuts';
 import { select, setFocus, useSequence } from '../../../state/project';
 import { seek, useTransport } from '../../../state/transport';
 import { askCopilot } from '../../../state/view';
 import { Button, IconButton, Segmented } from '../../../ui';
+import { isMedia } from '../../inspector/clips';
 import { SliderRow, plain, type Value } from '../../inspector/fields';
+import { askNext } from '../../inspector/NextShot';
 import { ParamRow } from '../../inspector/Param';
 import { openTrim } from '../../trim/store';
 import { CutSoundRow } from '../audio/CutSound';
@@ -31,6 +34,7 @@ export function Transitions() {
   const cuts = useAimedCuts(scope, cut);
   const [before, after] = useCutPictures(scope === 'cut' ? cut : null);
   const total = useSequence(() => allTransitions().length);
+  const films = useModel('image-to-video', null);
   return (
     <>
       <div className={css.top}>
@@ -43,6 +47,7 @@ export function Transitions() {
       <PanelBody>
         <div className={css.ai}>
           <Button block variant="aiSoft" icon={<Sparkles size={13} />} onClick={() => askCopilot(AI, true)}>Let the AI choose</Button>
+          {scope === 'cut' && cut && joined(cut) && isMedia(cut.before!) && films && <Button block variant="aiSoft" icon={<Clapperboard size={13} />} title="A new shot goes from the last picture before this cut to the first one after it" onClick={() => askNext(cut.before!, true)}>Film a shot in between</Button>}
         </div>
         {Object.entries(GROUPS).map(([group, title]) => (
           <Section key={group} title={title} fold={`cuts ${group}`}>

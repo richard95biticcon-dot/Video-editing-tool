@@ -97,9 +97,9 @@ export interface Media {
    * A copy made for sending to a vendor, cached and deleted later.
    * image: at most `maxSide` pixels, re-encoded to `type` and squeezed under `maxBytes`; keeps transparency for png.
    * audio: mono 16 kHz mp3 (`type` "mp3") or wav, optionally only from..to seconds.
-   * video: h264 mp4 at most `maxSide`, optionally only from..to seconds.
+   * video: h264 mp4 at most `maxSide`, optionally only from..to seconds. `fine` is for work on the picture itself: hardly any loss, and pictures at even times.
    */
-  prepare(projectId: string, assetId: string, as: 'image' | 'audio' | 'video', options?: { maxSide?: number; maxBytes?: number; type?: 'jpg' | 'png' | 'mp3' | 'wav' | 'mp4'; from?: number; to?: number }): Promise<PreparedFile>;
+  prepare(projectId: string, assetId: string, as: 'image' | 'audio' | 'video', options?: { maxSide?: number; maxBytes?: number; type?: 'jpg' | 'png' | 'mp3' | 'wav' | 'mp4'; from?: number; to?: number; fine?: boolean }): Promise<PreparedFile>;
   transcript(projectId: string, assetId: string): Promise<Transcript | null>;
   setTranscript(projectId: string, assetId: string, transcript: Transcript): Promise<Asset>;
 }

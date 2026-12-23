@@ -1,5 +1,5 @@
 /** Which takes stand next to each other, which part of them, how large, and what happens with the one that is kept. */
-import { alternatesOf, clipsShowing, clockTime, exactFps, findClip, goesOnAt, isPictured, secondsIn, sourceSpan, type Asset, type Clip, type Sequence, type Transcript } from '@cutroom/core';
+import { alternatesOf, clipsShowing, clockTime, exactFps, findClip, goesOnAt, isPictured, secondsIn, sourceSpan, takesOf, type Asset, type Clip, type Sequence, type Transcript } from '@cutroom/core';
 import { clock, money, plural } from '../lib/format';
 
 type Files = Readonly<Record<string, Asset>>;
@@ -12,12 +12,22 @@ export const canStand = (asset: Asset | undefined): asset is Asset => !!asset &&
 
 const byAge = (a: Asset, b: Asset): number => a.createdAt - b.createdAt;
 
-/** What to begin with: this one and its closest takes, in the order in which they were made. */
-export const firstOf = (assets: Files, asset: Asset): Asset[] => [asset, ...alternatesOf(assets, asset).slice(0, MOST - 1)].sort(byAge);
+/** The files that stay with a clip as its takes, from the one it shows on. */
+export function filesOf(assets: Files, clip: Clip): Asset[] {
+  const files = takesOf(clip, assets).map((take) => assets[take.assetId]!);
+  const now = Math.max(0, files.findIndex((a) => a.id === clip.assetId));
+  return [...files.slice(now), ...files.slice(0, now)];
+}
+
+/** This one, those that stay with its clip, and what else the library has of the shot. */
+export const versionsOf = (assets: Files, asset: Asset, clip?: Clip): Asset[] => [...new Set([asset, ...(clip ? filesOf(assets, clip) : []), ...alternatesOf(assets, asset)])];
+
+/** What to begin with, in the order in which they were made. */
+export const firstOf = (assets: Files, asset: Asset, clip?: Clip): Asset[] => versionsOf(assets, asset, clip).slice(0, MOST).sort(byAge);
 
 /** Other takes of what is compared that are not there yet. */
-export function moreOf(assets: Files, takes: readonly Asset[]): Asset[] {
-  const found = new Map(takes.flatMap((take) => alternatesOf(assets, take)).map((a) => [a.id, a]));
+export function moreOf(assets: Files, takes: readonly Asset[], clip?: Clip): Asset[] {
+  const found = new Map([...(clip ? filesOf(assets, clip) : []), ...takes.flatMap((take) => alternatesOf(assets, take))].map((a) => [a.id, a]));
   for (const { id } of takes) found.delete(id);
   return [...found.values()];
 }
@@ -76,7 +86,7 @@ const whole = (asset: Asset): Part => ({ from: 0, length: asset.duration });
 export function partsIn(clip: Clip, takes: readonly Asset[], assets: Files, fps: number, transcripts: Readonly<Record<string, Transcript | undefined>>): Map<string, Part> {
   const span = sourceSpan(clip, fps);
   return new Map(takes.map((take) => {
-    const from = take.id === clip.assetId ? clip.sourceIn : Math.max(0, Math.min(goesOnAt(clip, assets[clip.assetId ?? ''], take, fps, transcripts), secondsIn(take) - span));
+    const from = take.id === clip.assetId ? clip.sourceIn : Math.max(0, Math.min(goesOnAt(clip, take, assets, fps, transcripts), secondsIn(take) - span));
     return [take.id, { from, length: Math.min(span, take.duration - from) }];
   }));
 }
@@ -130,7 +140,8 @@ export const factsOf = (asset: Asset, model: string | undefined): string =>
 /** What the message says after one was kept. */
 export function keptWords(take: Asset, goal: Goal, others: readonly Asset[]): { text: string; detail: string } {
   const { clipIds, place } = goal;
-  if (place || clipIds.length) return { text: `"${take.name}" is ${place ? `on ${place.name}` : clipIds.length > 1 ? `in ${plural(clipIds.length, 'clip')}` : 'in the clip'} now.`, detail: 'The other takes stay in your library.' };
+  if (place) return { text: `"${take.name}" is on ${place.name} now.`, detail: 'The other takes stay in your library.' };
+  if (clipIds.length) return { text: `"${take.name}" is in ${clipIds.length > 1 ? plural(clipIds.length, 'clip') : 'the clip'} now.`, detail: `The other takes stay with ${clipIds.length > 1 ? 'them' : 'it'}.` };
   const former = others.filter((a) => a.favorite);
   return { text: `"${take.name}" is a favourite now.`, detail: former.length ? `${former.map((a) => `"${a.name}"`).join(' and ')} no longer ${former.length > 1 ? 'are' : 'is'}.` : 'The other takes stay in your library.' };
 }

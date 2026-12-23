@@ -1,5 +1,7 @@
 /** Cutting: placing, splitting, trimming, moving, removing and retiming clips. */
 import { z } from 'zod';
+import { canReplace, spareTake } from '../alternates';
+import { backgroundLevel, UNMEASURED } from '../ambience';
 import { isKeptClosed, openedBy, reorder, rippleFor } from '../closed';
 import { makeClip, makeSequence, makeTrack } from '../defaults';
 import { clipAtFrame } from '../evaluate';
@@ -8,9 +10,10 @@ import { motionPreset } from '../motion';
 import { RAMPS } from '../properties';
 import { rampMoment, rampOnto } from '../ramps';
 import { settleTimed } from '../repair';
+import { carryWords, wordsOver } from '../sameSound';
 import {
   clampSpeed, clearRange, clipEnd, closeGap, consumed, extractRanges, freeTrack, handles, insertClip, isFree,
-  openGap, removeClip, secondsIn, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimHead, trimTail, withPartners,
+  momentIn, openGap, removeClip, roundOf, secondsIn, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimHead, trimTail, withPartners,
 } from '../timeline';
 import { soundRole } from '../sounds';
 import { exactFps } from '../time';
@@ -225,7 +228,14 @@ export const editCommands = [
         for (const track of seq.tracks) {
           for (const clip of [...track.clips]) {
             if (clip.pendingJobId !== jobId) continue;
-            const asset = assetId ? ctx.project.assets[assetId] : undefined;
+            const spare = assetId ? undefined : spareTake(clip, ctx.project.assets, jobId);
+            if (spare) clip.name = spare.name;
+            // Several versions were ordered at once, and another one is still being made.
+            if (spare?.status === 'processing') {
+              clip.pendingJobId = spare.ai!.jobId!;
+              continue;
+            }
+            const asset = assetId ? ctx.project.assets[assetId] : spare;
             delete clip.pendingJobId;
             if (!asset) {
               clip.name = `Failed: ${clip.name}`;
@@ -239,7 +249,9 @@ export const editCommands = [
               continue;
             }
             clip.sourceIn = 0;
-            if (asset.kind !== 'image' && asset.duration) {
+            // Nobody could know how loud it would be. Who asked for a certain level gets that.
+            if (clip.loop !== undefined && clip.audio.volume === UNMEASURED) clip.audio.volume = backgroundLevel(ctx.project, seq, asset, clip);
+            if (asset.kind !== 'image' && asset.duration && clip.loop === undefined) {
               const whole = Math.max(1, Math.round(asset.duration * exactFps(seq.fps)));
               const next = track.clips.find((c) => c.start > clip.start);
               // Keep the reserved slot, because the edit around it was timed to it. Only a spoken line may outgrow it: how long it takes to say was a guess, and cutting off its end is worse.
@@ -402,10 +414,13 @@ export const editCommands = [
         const { clip } = ctx.clip(id);
         const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
         if (!asset || asset.kind === 'image') throw new CommandError('Only video and audio clips can be slipped.');
-        const limit = asset.loops ? asset.duration : Math.max(0, asset.duration - sourceSpan(clip, ctx.fps));
-        const wanted = clip.sourceIn + input.by;
+        const limit = roundOf(asset, clip)?.round ?? Math.max(0, asset.duration - sourceSpan(clip, ctx.fps));
+        const wanted = momentIn(asset, clip.sourceIn, clip) + input.by;
         const before = clone(clip);
         clip.sourceIn = Math.min(limit, Math.max(0, wanted));
+        // Only this take is lined up anew. The others that stay with the clip begin where they did.
+        const take = clip.takes?.find((t) => t.assetId === clip.assetId);
+        if (take) take.at += clip.sourceIn - before.sourceIn;
         keepOnFilm(ctx, clip, before);
         if (Math.abs(clip.sourceIn - wanted) > 0.02) ctx.note('Reached the end of the source media.');
       }
@@ -560,8 +575,12 @@ export const editCommands = [
       const asset = ctx.asset(input.assetId);
       for (const id of input.clipIds) {
         const { clip, track } = ctx.clip(id);
-        const kind = asset.kind === 'audio' ? 'audio' : asset.kind === 'image' ? 'image' : 'video';
-        if ((kind === 'audio') !== (track.kind === 'audio')) throw new CommandError(`"${asset.name}" is ${asset.kind} and "${track.name}" is a ${track.kind} track.`);
+        const before = ctx.project.assets[clip.assetId ?? ''];
+        const sound = track.kind === 'audio';
+        if (!canReplace(asset, sound)) throw new CommandError(sound ? `"${asset.name}" has no sound.` : `"${asset.name}" cannot be seen, and "${track.name}" is a track for pictures.`);
+        const kind = sound ? 'audio' : asset.kind === 'image' ? 'image' : 'video';
+        const shown = clip.takes?.some((t) => t.assetId === asset.id) ? undefined : clip.takes?.find((t) => t.assetId === clip.assetId);
+        const late = clip.sourceIn - (shown?.at ?? 0);
         clip.kind = kind;
         clip.assetId = asset.id;
         clip.name = asset.name;
@@ -572,12 +591,16 @@ export const editCommands = [
         if (kind === 'image') Object.assign(clip, { sourceIn: 0, speed: 1, reversed: false, ramp: undefined });
         else {
           const span = sourceSpan(clip, ctx.fps);
-          clip.sourceIn = Math.max(0, Math.min(input.from, secondsIn(asset) - span));
-          if (span > secondsIn(asset)) {
+          clip.sourceIn = Math.max(0, Math.min(input.from, secondsIn(asset, clip) - span));
+          if (span > secondsIn(asset, clip)) {
             clip.duration = Math.max(1, Math.floor(clip.duration * (asset.duration / span)));
             ctx.note(`"${asset.name}" is only ${asset.duration.toFixed(2)}s, so the clip got shorter.`);
           }
         }
+        // Of the versions that stay with the clip, it takes the place of the one that was there.
+        if (shown) Object.assign(shown, { assetId: asset.id, at: clip.sourceIn - late });
+        const inOther = before && carryWords(ctx.project, ctx.transcripts, before, asset);
+        if (inOther) for (const word of wordsOver(ctx.seq, clip, ctx.fps)) if (word.ref) word.ref = inOther(word.ref) ?? word.ref;
       }
       return { replaced: input.clipIds };
     },
@@ -622,7 +645,7 @@ export const editCommands = [
       const lengthOf = (c: Clip): number => {
         const perFrame = consumed(c, c.duration, ctx.fps) / c.duration;
         const wanted = input.keep === 'content' ? Math.max(1, Math.round(oldSpan / perFrame)) : c.duration;
-        return asset?.duration ? Math.min(wanted, Math.max(1, Math.floor((secondsIn(asset) - c.sourceIn) / perFrame + 1e-3))) : wanted;
+        return asset?.duration ? Math.min(wanted, Math.max(1, Math.floor((secondsIn(asset, c) - c.sourceIn) / perFrame + 1e-3))) : wanted;
       };
       const missed = input.moment === undefined ? 0 : layMoment(ctx, clip, before, input.moment, (c) => Math.min(room, lengthOf(c)));
       if (missed > 0.1) ctx.note(`The moment of the ramp lies ${missed.toFixed(1)} s of footage away from that picture. ${input.keep === 'duration' ? 'Keep the footage instead of the length to get there.' : 'Nearer is not possible here.'}`);

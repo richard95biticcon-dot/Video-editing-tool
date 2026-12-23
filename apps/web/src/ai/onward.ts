@@ -89,10 +89,13 @@ export function nextSettings(model: ModelInfo, next: Next, seq: Shape): Params {
 /** What a request needs besides its model, words and settings. */
 export function nextRequest({ clip, to, wish, shape }: Next, assets: Project['assets']): Pick<MakeRequest, 'capability' | 'name' | 'role' | 'binId' | 'later'> {
   const from = assets[clip.assetId ?? ''];
+  const until = to ? assets[to.assetId ?? ''] : from;
   const name = bareName(clip.name);
+  // On the way from one kind of footage to another it is neither, and a picture that moves is no longer a product picture.
+  const role = from?.kind === 'video' && until?.role === from.role ? from.role : undefined;
   return {
     capability: 'image-to-video', name: to ? `${name} to ${bareName(to.name)}` : wish.way === 'blend' ? `${name}, end` : `${name}, longer`,
-    role: from?.role ?? 'broll', binId: from?.binId ?? null, later: { inputs: to ? ['image', 'endImage'] : ['image'], ...shape },
+    role: role ?? 'broll', binId: from?.binId ?? null, later: { inputs: to ? ['image', 'endImage'] : ['image'], ...shape },
   };
 }
 

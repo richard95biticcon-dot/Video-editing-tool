@@ -28,6 +28,7 @@ const ORDER: Record<Capability, ProviderId[]> = {
   'edit-video': VIDEO,
   'upscale-video': VIDEO,
   'remove-video-background': ['fal', 'hedra', 'heygen'],
+  'repair-video': ['local'],
   lipsync: ['heygen', 'fal', 'elevenlabs'],
   avatar: ['heygen', 'fal', 'hedra'],
   voiceover: ['elevenlabs', 'fal', 'google', 'heygen'],

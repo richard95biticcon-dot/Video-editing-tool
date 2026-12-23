@@ -1,6 +1,6 @@
 import { makeAsset, makeClip, type Job, type ModelInfo } from '@cutroom/core';
 import { expect, test } from 'vitest';
-import { aimAt, bareName, requestAgain, shapeLike } from './requests';
+import { aimAt, bareName, nameAfter, requestAgain, shapeLike } from './requests';
 
 const model = (id: string, shapes: string[] = []): ModelInfo => ({
   id, provider: 'fal', capability: 'edit-image', name: id, about: '', tier: 'best', needsPrompt: true, inputs: { required: [], optional: [] }, price: null, available: true,
@@ -38,4 +38,12 @@ test('makes the same request again, with another seed and without files that are
 test('takes endings off names, and nothing else', () => {
   expect(bareName('phone b-roll.mov')).toBe('phone b-roll');
   expect(bareName('Scene 1. The start')).toBe('Scene 1. The start');
+});
+
+test('says what was done to something, and counts instead of saying it again', () => {
+  expect(nameAfter('bottle.png', 'changed')).toBe('bottle, changed');
+  expect(nameAfter('bottle, changed', 'changed')).toBe('bottle, changed 2');
+  expect(nameAfter('bottle, changed 2', 'changed')).toBe('bottle, changed 3');
+  expect(nameAfter('bottle, changed 2', 'cut out')).toBe('bottle, changed 2, cut out');
+  expect(nameAfter('Kitchen, 1', 'changed')).toBe('Kitchen, 1, changed');
 });

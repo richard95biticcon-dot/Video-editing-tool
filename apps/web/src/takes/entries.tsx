@@ -1,17 +1,17 @@
 /** The way to other takes, in menus. */
-import { alternatesOf, isPictured, type Asset, type Clip } from '@cutroom/core';
+import { isPictured, type Asset, type Clip } from '@cutroom/core';
 import { Columns2 } from 'lucide-react';
 import { getProject } from '../state/project';
 import type { MenuEntry } from '../ui';
 import { openTakes, openTakesOf } from './store';
-import { canStand, LEAST, MOST } from './which';
+import { canStand, LEAST, MOST, versionsOf } from './which';
 
-/** How many takes of a shot there are, with this one. */
-export const takesKnown = (asset: Asset): number => (canStand(asset) ? 1 + alternatesOf(getProject().assets, asset).length : 0);
+/** How many takes of a shot there are, with this one, and with those that stay with its clip. */
+export const takesKnown = (asset: Asset, clip?: Clip): number => (canStand(asset) ? versionsOf(getProject().assets, asset, clip).length : 0);
 
 export function clipTakes(clip: Clip, asset: Asset | undefined): MenuEntry {
   if (!asset || !isPictured(asset) || clip.kind === 'audio') return null;
-  const known = takesKnown(asset);
+  const known = takesKnown(asset, clip);
   return { label: known >= LEAST ? `Compare takes (${known})` : 'Compare with another take…', disabled: !canStand(asset), why: 'Its file is not ready.', run: () => openTakesOf(asset, clip.id) };
 }
 

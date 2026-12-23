@@ -12,6 +12,7 @@ import { add, addAdjustment, addColor } from '../editor/panels/elements/apply';
 import { COMBINATIONS, LOGO, SHAPES, type Element } from '../editor/panels/elements/build';
 import { GRAPHICS } from '../editor/panels/elements/graphics';
 import { MARKS } from '../editor/panels/elements/marks';
+import { SCENES } from '../editor/panels/elements/readyScenes';
 import { signOffs } from '../editor/panels/elements/signoffs';
 import { stickerGroups } from '../editor/panels/elements/stickers';
 import { useElements } from '../editor/panels/elements/store';
@@ -101,7 +102,7 @@ export function ingredients(): Entry[] {
       ...music.choices.map(({ value, label, about }): Row => ({ id: `music.${value}`, label: `Music: ${label}`, detail: about ?? 'Built in and free. As long as the video.', words: 'music song beat background built in', icon: Music, run: () => void addMusic(music.model!, value, label) })),
     ]),
     ...under('Elements', Shapes, [
-      ...GRAPHICS.map(element('graphic card overlay')), ...MARKS.map(element('mark drawn by hand draw annotate')), ...COMBINATIONS.map(element('layout combination')), ...also(SHAPES.map(element('shape'))),
+      ...GRAPHICS.map(element('graphic card overlay')), ...MARKS.map(element('mark drawn by hand draw annotate')), ...SCENES.map(element('overlay')), ...COMBINATIONS.map(element('layout combination')), ...also(SHAPES.map(element('shape'))),
       ...stickerGroups(useElements.getState()).flatMap((g) => g.all).map((sticker): Row => ({ ...element('emoji')(sticker), label: `Sticker: ${sticker.name}`, run: () => void add(sticker) })),
       ...signOffs(useElements.getState()).map((way): Row => ({ ...element('ending closing brand')(way), label: `Sign-off: ${way.name}`, run: () => void add(way) })),
       { ...element('brand watermark')(LOGO), blocked: !getProject().brand.logoAssetId && 'Put your logo in the brand kit first.' },
@@ -111,4 +112,4 @@ export function ingredients(): Entry[] {
   ];
 }
 
-const ALL = new Map([...GRAPHICS, ...MARKS, ...COMBINATIONS, ...SHAPES, LOGO].map((e) => [e.id, e]));
+const ALL = new Map([...GRAPHICS, ...MARKS, ...SCENES, ...COMBINATIONS, ...SHAPES, LOGO].map((e) => [e.id, e]));

@@ -3,7 +3,7 @@
  * say something else without the rest of its sentence is left out: a missing offer costs nothing, a wrong one in an ad does.
  */
 import { isFiller } from './captions';
-import { cardSeconds, cardTroubles, readChart, readFigure, type Figure } from './cards';
+import { CHART_BEGINS, cardSeconds, cardTroubles, readChart, readFigure, type Figure } from './cards';
 import { sentences } from './transcripts';
 import type { TranscriptWord } from './types';
 
@@ -187,14 +187,16 @@ const weight = ({ figure: { share, unit, value }, bare }: Found): number => (sha
 // Graphics
 
 /** Longer than the first and a text ends with its thought. The second is what a graphic has room for. */
-const LENGTH = { label: [40, 56], text: [40, 96], row: [40, 60], title: [78, 78] } as const;
+const LENGTH = { label: [40, 56], text: [40, 96] } as const;
+const [LONGEST_NAME, LONGEST_TITLE] = [60, 78];
 
 const upper = (text: string): string => text.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
 
 function inSentence(words: readonly TranscriptWord[]): SpokenNumber[] {
+  const joined = (from: number, to: number): string => words.slice(from, to).map((w) => w.text.trim()).join(' ').replace(/\s+/g, ' ');
   /** Words as they stand on a graphic, without what is left over at the end. */
-  const line = (from: number, to: number): string => words.slice(from, to).map((w) => w.text.trim()).join(' ').replace(/\s+/g, ' ').replace(/[\s,;:.!?…–—-]+$/, '').trim();
-  const opening = (from: number, to: number): string => upper(line(from, to).replace(OPENERS, ''));
+  const line = (from: number, to: number): string => joined(from, to).replace(/[\s,;:.!?…–—-]+$/, '').trim();
+  const opening = (from: number, to: number): string => upper(joined(from, to).replace(OPENERS, '').replace(/[\s,;:.!?…–—-]+$/, '').trim());
   const said = line(0, words.length);
   const tokens = tokensOf(words);
   const all: Found[] = [];
@@ -212,15 +214,24 @@ function inSentence(words: readonly TranscriptWord[]): SpokenNumber[] {
   const places = (from: number, to: number): number[] => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i).filter((i) => i === from || i === to || ends(i));
   /** The most of a stretch that has room, by where it begins or ends. Null when what is cut off would change what is said. */
   const fitting = (options: number[], text: (at: number) => string, lost: (at: number) => string, [usual, most]: readonly [number, number]): string | null => {
-    const kept = options.find((at) => text(at).length <= usual) ?? options.find((at) => text(at).length <= most);
+    const whole = text(options[0]!);
+    const kept = [usual, most].map((room) => options.find((at) => text(at) && text(at).length <= room)).find((at) => at !== undefined);
     if (kept !== undefined && !CHANGES.test(lost(kept))) return text(kept);
-    return text(options[0]!).length <= most ? text(options[0]!) : null;
+    return whole.length <= most ? whole : null;
   };
-  const ahead = (from: number, to: number, room: readonly [number, number] = LENGTH.label): string | null => {
-    const text = (at: number) => (at === to && to > from ? upper(ABOUT.exec(line(from, to))?.[0].trim() ?? '') : opening(at, to));
-    return fitting(places(from, to), text, (at) => line(from, at), room);
+  /** What comes before a number, at least the words that make it more or less than it is. */
+  const ahead = (from: number, to: number): string | null => {
+    const about = upper(ABOUT.exec(line(from, to))?.[0].trim() ?? '');
+    return fitting(places(from, to), (at) => (at === to ? about : opening(at, to)), (at) => line(from, at), LENGTH.label) ?? (CHANGES.test(line(from, to)) ? null : about);
   };
-  const behind = (from: number, to: number, room: readonly [number, number] = LENGTH.text): string | null => fitting(places(from, to).reverse(), (at) => line(from, at), (at) => line(at, to), room);
+  const behind = (from: number, to: number): string | null => fitting(places(from, to).reverse(), (at) => line(from, at), (at) => line(at, to), LENGTH.text);
+  /** The name of a bar: one thought, before its number or after it. */
+  const naming = (from: number, to: number, inFront: boolean): string | null => {
+    const all = places(from, to);
+    const at = inFront ? all.findLast((i) => i < to && opening(i, to)) ?? from : (all[1] ?? to);
+    const [name, lost] = inFront ? [opening(at, to), line(from, at)] : [line(from, at), line(at, to)];
+    return CHANGES.test(lost) || name.length > LONGEST_NAME ? null : upper(name.replace(/^(?:of|der|des)\s+/i, '').replace(/\s+(?:and|but|while|und|aber|only|just)$/i, ''));
+  };
 
   const make = (from: Found, to: Found, number: string, template: SpokenNumber['template'], fields: Record<string, string>): SpokenNumber =>
     ({ start: words[first(from)]!.start, end: words[after(to) - 1]!.end, until: words.at(-1)!.end, said, number, template, fields });
@@ -240,7 +251,7 @@ function inSentence(words: readonly TranscriptWord[]): SpokenNumber[] {
     const unit = /^([$€£¥₹]?)[\d.,]+(.*)$/.exec(b.text);
     const was = a.bare && !b.bare && unit ? `${unit[1]}${a.text}${unit[2]}` : a.text;
     const title = opening(0, words.length);
-    const fields = title.length <= LENGTH.title[1] && chart('bars', title, [{ name: 'From', number: was }, { name: 'To', number: b.text, picked: true }]);
+    const fields = title.length <= LONGEST_TITLE && chart('bars', title, [{ name: 'From', number: was }, { name: 'To', number: b.text, picked: true }]);
     return fields ? [make(a, b, `${was} to ${b.text}`, 'bars', fields)] : [];
   }
 
@@ -248,10 +259,10 @@ function inSentence(words: readonly TranscriptWord[]): SpokenNumber[] {
   // "62% said it does not leak and 48% said it stays hot": a bar for each, named by the words after it, or before it.
   if (good.length > 1 && good.length <= 5 && good.every((n) => n.text.endsWith('%'))) {
     const inFront = good.slice(0, -1).every((n) => ends(after(n))) && after(good.at(-1)!) === words.length;
-    const names = good.map((n, i) => (inFront ? ahead(i ? after(good[i - 1]!) : 0, first(n), LENGTH.row) : ends(after(n)) ? null : behind(after(n), good[i + 1] ? first(good[i + 1]!) : words.length, LENGTH.row)))
-      .map((name) => name && upper(name.replace(/[\s,]+(?:and|but|while|und|aber|only|just)$/i, '')));
+    const names = good.map((n, i) => (inFront ? naming(i ? after(good[i - 1]!) : 0, first(n), true) : tokens[n.to]!.stop ? null : naming(after(n), good[i + 1] ? first(good[i + 1]!) : words.length, false)));
     const title = inFront ? '' : ahead(0, first(good[0]!));
-    const fields = title !== null && names.every(Boolean) && chart('bars', title, names.map((name, i) => ({ name: name!, number: good[i]!.text })));
+    // One word on its own, such as "with", is no title.
+    const fields = title !== null && names.every(Boolean) && chart('bars', title.includes(' ') || CHANGES.test(title) ? title : '', names.map((name, i) => ({ name: name!, number: good[i]!.text })));
     return fields ? [make(good[0]!, good.at(-1)!, good.map((n) => n.text).join(', '), 'bars', fields)] : [];
   }
 
@@ -269,9 +280,10 @@ function inSentence(words: readonly TranscriptWord[]): SpokenNumber[] {
     const to = next ? places(after(group.at(-1)!), first(next)).find(ends)! : words.length;
     const n = group.reduce((a, b) => (weight(b) > weight(a) ? b : a));
     const [label, text] = [ahead(from, first(n)), behind(after(n), to)];
-    if (label === null || text === null || !/\p{L}/u.test(label + text) || (previous && !label.includes(' '))) return [];
+    // "Over 90 days" says nothing without the rest of its sentence.
+    if (label === null || text === null || !/\p{L}/u.test(label + text) || (groups.length > 1 && !`${label} ${text}`.trim().includes(' '))) return [];
     const share = / (?:out of|in|von) /.test(n.text) || (n.text.endsWith('%') && /^(?:of|der|des|von|de|des)\b/i.test(text));
-    const ring = share && text ? chart('ring', label, [{ name: text, number: n.text, picked: true }]) : null;
+    const ring = share && text ? chart('ring', label, [{ name: text, number: n.text }]) : null;
     return [make(n, n, n.text, ring ? 'ring' : 'number', ring ?? { label, value: n.text, text })];
   });
 }
@@ -280,9 +292,25 @@ function inSentence(words: readonly TranscriptWord[]): SpokenNumber[] {
 export const spokenNumbers = (words: readonly TranscriptWord[]): SpokenNumber[] =>
   sentences(words.filter((word) => !isFiller(word.text)), { maxWords: 200 }).flatMap((sentence) => inSentence(sentence.words));
 
-/** Where the graphic for one goes: it counts while the number is said, and stays until the sentence is over and it could be read. */
-export function spokenCard({ start, end, until, template, fields }: SpokenNumber): { template: string; at: number; duration: number; fields: Record<string, string | number> } {
-  const at = Math.max(0, start - 0.35);
-  const all = { ...fields, build: Math.round(Math.min(1.5, Math.max(0.5, end - start)) * 10) / 10 };
-  return { template, at, duration: Math.min(10, Math.max(cardSeconds({ template, width: 1, fields: all }), until - at + 0.4)), fields: all };
+export interface SpokenCard {
+  template: SpokenNumber['template'];
+  /** Seconds. */
+  at: number;
+  duration: number;
+  fields: Record<string, string | number>;
 }
+
+/** How long a number stands at least, when another one follows it closely. */
+const LEAST = 1.2;
+const thousandth = (seconds: number): number => Math.round(seconds * 1000) / 1000;
+
+/**
+ * Where their graphics go, ready for `add_card`: each counts while its number is said, and stays until the sentence is over and it could be read,
+ * or the next one comes. `length` is that of the video in seconds, which none of them makes longer.
+ */
+export const spokenCards = (numbers: readonly SpokenNumber[], length = Infinity): SpokenCard[] => numbers.map(({ start, end, until, template, fields }, i) => {
+  const at = thousandth(Math.max(0, start - CHART_BEGINS));
+  const all = { ...fields, build: Math.round(Math.min(1.5, Math.max(0.5, end - start)) * 10) / 10 };
+  const next = numbers[i + 1] ? Math.max(LEAST, numbers[i + 1]!.start - CHART_BEGINS - at) : Infinity;
+  return { template, at, duration: thousandth(Math.min(10, next, length - at, Math.max(cardSeconds({ template, width: 1, fields: all }), until - at + 0.4))), fields: all };
+});

@@ -126,6 +126,8 @@ export function pieceOf(project: Project, seq: Sequence, clipIds: Iterable<strin
   const kept = new Set(all.flatMap(allClips).flatMap(({ clip }) => clip.assetId ?? []));
   for (const { clip } of all.flatMap(allClips)) {
     delete clip.pendingJobId;
+    // The one that was chosen comes along, without the files of the others.
+    delete clip.takes;
     // The style belongs to this project. Its look is on the title already.
     delete clip.text?.follows;
     // The words were heard in a file that does not come along.
@@ -178,6 +180,7 @@ export function templateOf(project: Project, keeps: (asset: Asset) => boolean): 
     for (const track of seq.tracks) track.clips = track.clips.filter(stays);
     for (const { clip } of allClips(seq)) {
       delete clip.pendingJobId;
+      delete clip.takes;
       if (clip.card) clearCard(clip.card, has);
       const { assetId } = clip;
       if (!assetId || has(assetId)) continue;

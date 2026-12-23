@@ -1,5 +1,5 @@
 /** Tools that mend what is there instead of making it again: other words for the spoken ones, a mouth that says them, and a new shot for the seconds that went wrong. */
-import { exactFps, findClip, flawIn, mendFor, positionOf, timelineWords, type Asset, type ModelInfo, type TimelineWord } from '@cutroom/core';
+import { exactFps, findClip, flawIn, mendFor, positionOf, timelineWords, type ModelInfo, type TimelineWord } from '@cutroom/core';
 import { z } from 'zod';
 import { api, ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
@@ -38,12 +38,12 @@ async function choose(speaker: string | undefined, modelId: string | undefined, 
   return { modelId: model.id, params: fittingSettings(model) };
 }
 
-/** The model that was asked for, else the favourite among those that film from one picture to another. */
-function filmer(footage: Asset, modelId: string | undefined): ModelInfo {
-  const able = modelsFor('image-to-video').filter((m) => canMend(m, footage));
+/** The model that was asked for, else the favourite among those that can film this. */
+export function filmer(fits: (model: ModelInfo) => boolean, modelId: string | undefined, instead: string): ModelInfo {
+  const able = modelsFor('image-to-video').filter(fits);
   const model = modelId ? able.find((m) => m.id === modelId) : able[0];
   if (model) return pickModel('image-to-video', model.id);
-  throw new ApiFailure('unsupported', `${modelId ?? 'Nothing here'} cannot film from one picture to another in the shape of this footage.`, able.length ? `Use one of: ${able.map((m) => m.id).join(', ')}.` : 'Lay b-roll over the stretch, or cut it out.', 404);
+  throw new ApiFailure('unsupported', `${modelId ?? 'Nothing here'} cannot film this. It takes no picture to end with, or not the shape of this footage.`, able.length ? `Use one of: ${able.map((m) => m.id).join(', ')}.` : instead, 404);
 }
 
 export const repairTools = [
@@ -108,7 +108,7 @@ export const repairTools = [
       const [start, end] = [from, to].map((seconds) => Math.round(seconds * exactFps(seq.fps))) as [number, number];
       const mend = mendFor(seq, clipId, start, end);
       if (!mend) throw new ApiFailure('invalid', 'No good picture is left to go on from.', `The clip runs from ${time(clip.start / exactFps(seq.fps))} to ${time((clip.start + clip.duration) / exactFps(seq.fps))} s and must not stand still. Leave a part of it at one end at least, or use remake_clip for all of it.`, 422);
-      const model = filmer(footage, modelId);
+      const model = filmer((m) => canMend(m, footage), modelId, 'Lay b-roll over the stretch, or cut it out.');
       const request: MakeRequest = { modelId: model.id, prompt: prompt ?? wordsOf(footage, assets), params: mendSettings(model, footage, mend, sharpnessOf(footage, seq)), ...mendRequest(footage, mend) };
       const made = await make(request, { signal, approve, prepare: withPictures(footage, mend) });
       if (!made) return REFUSED;

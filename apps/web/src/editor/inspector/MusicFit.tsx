@@ -13,7 +13,7 @@ import { Group, Part } from './section';
 
 const ABOUT = 'Leaves out, or plays again, what lies between two places that sound alike, so that the music\u2019s own ending comes last.';
 const VIDEO = 'video';
-const HEARD: Record<Heard, string> = { no: 'Nobody hears it', hardly: 'Hard to hear', maybe: 'Listen: the change may be heard' };
+const HEARD: Record<Heard, string> = { no: 'Should not be heard', hardly: 'Hard to hear', maybe: 'Listen: the change may be heard' };
 
 type Begin = NonNullable<CommandInput<'fit_music'>['begin']>;
 const BEGINS = [{ value: 'keep' as const, label: 'As now', title: 'Goes on beginning as it does now' }, { value: 'top' as const, label: 'Song start', title: 'From the first note of the song' }, { value: 'free' as const, label: 'Free', title: 'Wherever in the song it fits best, at the start of a bar. That often works without any cut' }];

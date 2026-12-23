@@ -102,11 +102,11 @@ interface SlotProps {
   role?: AssetRole;
   fits?: (asset: Asset) => boolean;
   /** Shown while empty. */
-  hint?: string;
+  hint?: string | undefined;
 }
 
-/** One piece of media in a form: shows it, and takes a click or a drop to change it. */
-export function AssetSlot({ value, onChange, label, kinds, role, fits, hint }: SlotProps & { value: string | null; onChange: (assetId: string | null) => void }) {
+/** One piece of media in a form: shows it, and takes a click or a drop to change it. One that is `needed` can only be exchanged. */
+export function AssetSlot({ value, onChange, label, kinds, role, fits, hint, needed }: SlotProps & { value: string | null; needed?: boolean; onChange: (assetId: string | null) => void }) {
   const asset = useProject((p) => (value ? p.assets[value] : undefined));
   const { over, target } = useDrop({ kinds, onAssets: (ids) => ids[0] && onChange(ids[0]), ...(role ? { role } : {}) });
   const choose = () => void pickAsset({ title: label, kinds, ...(role ? { role } : {}), ...(fits ? { fits } : {}) }).then((id) => id && onChange(id));
@@ -119,7 +119,7 @@ export function AssetSlot({ value, onChange, label, kinds, role, fits, hint }: S
           <small>{asset ? [label, asset.duration > 0 && clock(asset.duration)].filter(Boolean).join(' · ') : (hint ?? 'Click to choose, or drop a file')}</small>
         </span>
       </button>
-      {asset && <IconButton label={`Remove ${label.toLowerCase()}`} size="sm" icon={<X size={13} />} onClick={() => onChange(null)} />}
+      {asset && !needed && <IconButton label={`Remove ${label.toLowerCase()}`} size="sm" icon={<X size={13} />} onClick={() => onChange(null)} />}
     </div>
   );
 }

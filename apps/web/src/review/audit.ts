@@ -1,5 +1,5 @@
 /** A record to keep with a finished video: what was made with AI, and where everything else came from. */
-import { clipEnd, type Asset, type Project } from '@cutroom/core';
+import { clipEnd, isMadeByAi, type Asset, type Project } from '@cutroom/core';
 import { APP_NAME } from '../brand';
 import { clock, plural } from '../lib/format';
 import { readContext, type Context, type Use } from './context';
@@ -18,9 +18,9 @@ export function auditRecord(project: Project, sequenceId: string, nameOf: (model
   if (!seq) return '';
   const c = readContext(project, seq, {}, now.getTime());
   const media = usedMedia(c);
-  const made = media.filter(({ asset }) => asset.ai);
-  const licensed = media.filter(({ asset }) => !asset.ai && asset.rights?.source);
-  const own = media.filter(({ asset }) => !asset.ai && !asset.rights?.source);
+  const made = media.filter(({ asset }) => isMadeByAi(asset));
+  const licensed = media.filter(({ asset }) => !isMadeByAi(asset) && asset.rights?.source);
+  const own = media.filter(({ asset }) => !isMadeByAi(asset) && !asset.rights?.source);
   const clips = seq.tracks.flatMap((t) => t.clips.filter((clip) => clip.enabled));
   const byAi = clips.filter((clip) => clip.origin === 'ai').length;
   const sentence = disclosure(c);

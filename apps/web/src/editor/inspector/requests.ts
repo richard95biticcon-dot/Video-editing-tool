@@ -7,6 +7,13 @@ type Params = NonNullable<GenerateRequest['params']>;
 
 export const bareName = (name: string): string => name.replace(/\.[^.\s]{2,5}$/, '');
 
+/** "Bottle.png" that was changed is "Bottle, changed", and one that is changed once more "Bottle, changed 2". */
+export function nameAfter(name: string, done: string): string {
+  const bare = bareName(name);
+  const again = bare.match(/^(.+), ([^,]+?)(?: (\d+))?$/);
+  return again?.[2] === done ? `${again[1]}, ${done} ${Number(again[3] ?? 1) + 1}` : `${bare}, ${done}`;
+}
+
 /** Adds the media of a clip to a request. Only the part the clip plays is sent, and paid for, when the model allows that. */
 export function aimAt(clip: Clip, asset: Asset, fps: number, request: MakeRequest): MakeRequest {
   const slot = asset.kind === 'image' ? 'image' : asset.kind === 'audio' || request.capability === 'clean-voice' ? 'audio' : 'video';

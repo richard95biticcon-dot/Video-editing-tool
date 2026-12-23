@@ -18,13 +18,16 @@ import { GraphicSection } from './Graphic';
 import { ClipHead } from './Head';
 import css from './inspector.module.css';
 import { MotionSection } from './Motion';
+import { SceneSection } from './Scene';
 import { Searching } from './section';
+import { RepairSection } from './PictureRepair';
 import { SeeingSection } from './Seeing';
 import { SequenceHead, SequencePanel } from './SequencePanel';
 import { CardSection, ShapeSection } from './Shape';
 import { SoundSection } from './Sound';
 import { SourceSection } from './Source';
 import { SpeedSection } from './Speed';
+import { TakesSection } from './Takes';
 import { TextSection } from './Text';
 import { AiSection } from './WithAi';
 
@@ -61,17 +64,21 @@ function ClipSections({ clips }: { clips: Clip[] }) {
   const all = (...kinds: Clip['kind'][]) => clips.every((c) => kinds.includes(c.kind));
   const visible = clips.every((c) => c.kind !== 'audio');
   const footage = clips.every(isMedia);
-  const drawn = all('text') || all('shape') || all('card') || all('solid') || all('caption');
+  const nested = useProject((p) => (clips.length === 1 ? p.sequences[clips[0]!.sequenceId ?? ''] : undefined));
+  const scene = nested?.scene && nested;
+  const drawn = !!scene || all('text') || all('shape') || all('card') || all('solid') || all('caption');
   // In the first two something can be followed, the others can be stuck to it.
   const seen = all('video', 'image') || all('text', 'shape', 'card', 'image', 'sequence');
   return (
     <>
       <AiSection clips={clips} />
+      {clips.length === 1 && clips[0]!.kind !== 'sequence' && <TakesSection clip={clips[0]!} />}
       {all('video') && <CamerasSection clips={clips} />}
       {all('text') && <TextSection clips={clips} />}
       {all('caption') && <><CaptionSection clips={clips} /><CaptionStyleSection clips={clips} /></>}
       {all('shape') && <ShapeSection clips={clips} />}
       {all('card') && <GraphicSection clips={clips} />}
+      {scene && <SceneSection key={clips[0]!.id} clip={clips[0]!} scene={scene} />}
       {all('solid') && <CardSection clips={clips} />}
       {all('adjustment') && <ColorSection clips={clips} open />}
       {visible && <FrameSection clips={clips} open={!drawn && !all('adjustment')} />}
@@ -79,6 +86,7 @@ function ClipSections({ clips }: { clips: Clip[] }) {
       {all('video') && <CameraScreenSection key={clips[0]!.assetId} clips={clips} />}
       {clips.every(hasSpeed) && <SpeedSection clips={clips} />}
       {(footage || (visible && !all('adjustment') && clips.some(isGraded))) && <ColorSection clips={clips} />}
+      {all('video') && <RepairSection clips={clips} />}
       {loud && visible && <SoundSection clips={clips} />}
       {visible && <MotionSection clips={clips} />}
       {seen && <SeeingSection clips={clips} />}

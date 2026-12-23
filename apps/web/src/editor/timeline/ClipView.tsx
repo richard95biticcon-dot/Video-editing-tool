@@ -1,8 +1,12 @@
-import { SILENCE_DB, sampleKeyframes, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
-import { CornerRightUp, Diamond, Gauge, Link2, PersonStanding, Snowflake, Sparkles, VolumeX, Wand2 } from 'lucide-react';
+import { SILENCE_DB, sampleKeyframes, takesOf, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
+import { CornerRightUp, Diamond, Gauge, Layers2, Link2, PersonStanding, Snowflake, Sparkles, VolumeX, Wand2 } from 'lucide-react';
 import { memo, type CSSProperties } from 'react';
+import { withKeys } from '../../lib/shortcuts';
 import { useApp } from '../../state/app';
+import { select, useProject } from '../../state/project';
+import { setView } from '../../state/view';
 import { nameOfClip } from '../clipRows';
+import { openSection } from '../inspector/section';
 import { openTrim } from '../trim/store';
 import { ClipPicture, levelToY } from './ClipPicture';
 import { clipLook } from './geometry';
@@ -69,6 +73,7 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
           {clip.speed === 0 && <Snowflake size={11} aria-label="Frozen" />}
           {(clip.behind ?? clip.front) && <PersonStanding size={11} aria-label={clip.behind ? 'Behind the person' : 'In front of a title'} />}
           {clip.inside && <CornerRightUp size={11} aria-label="Only seen through the layer above" />}
+          {clip.takes && <TakeCount clip={clip} />}
           {speed && (
             <b>
               {clip.ramp ? <Gauge size={9} /> : null}
@@ -117,6 +122,26 @@ function Level({ clip, width, height, ppf }: { clip: Clip; width: number; height
       <div className={css.fade} style={{ left: Math.max(7, inX) }} title="Fade in" onPointerDown={(e) => dragFade(e, clip, 'in')} />
       <div className={css.fade} style={{ left: Math.min(width - 7, outX) }} title="Fade out" onPointerDown={(e) => dragFade(e, clip, 'out')} />
     </>
+  );
+}
+
+/** Which of its takes a clip shows, and how many it has. A press shows all of them. */
+function TakeCount({ clip }: { clip: Clip }) {
+  const count = useProject((p) => {
+    const takes = takesOf(clip, p.assets);
+    return takes.length > 1 ? `${takes.findIndex((t) => t.assetId === clip.assetId) + 1}/${takes.length}` : null;
+  });
+  const show = () => {
+    select([clip.id]);
+    setView({ rightTab: 'inspector' });
+    openSection('takes', true);
+  };
+  if (!count) return null;
+  return (
+    <button type="button" tabIndex={-1} title={`Take ${count.replace('/', ' of ')}${withKeys('edit.take-back', 'edit.take-on').replace(' with', '. You go through them with')}`} onPointerDown={(e) => e.stopPropagation()} onClick={show}>
+      <Layers2 size={10} />
+      {count}
+    </button>
   );
 }
 

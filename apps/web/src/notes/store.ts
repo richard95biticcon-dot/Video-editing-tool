@@ -7,6 +7,7 @@ import { toast } from '../state/app';
 import { getProject, getSequence, run, setFocus } from '../state/project';
 import { currentFrame, pause, seek } from '../state/transport';
 import { askCopilot, closeExport, setView } from '../state/view';
+import { perProject } from '../state/perProject';
 import { asText, report } from './words';
 
 export interface Draft {
@@ -32,6 +33,7 @@ interface Notes {
 
 export const useNotes = create<Notes>(() => ({ incoming: null, draft: null, all: false }));
 const { setState: set, getState: get } = useNotes;
+perProject(useNotes, 'incoming', 'draft');
 
 export const showNotes = (): void => void setView({ notes: true });
 export const toggleNotes = (): void => void setView((s) => ({ notes: !s.notes }));

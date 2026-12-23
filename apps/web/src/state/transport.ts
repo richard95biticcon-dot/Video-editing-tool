@@ -53,7 +53,7 @@ export function attachPlayer(next: Player): () => void {
     sequenceId = project.activeSequenceId;
     const { clipId } = useWhole.getState();
     next.load(clipId ? withWhole(project, clipId) : project, sequenceId);
-    if (changed) next.seek(Math.min(places.get(sequenceId) ?? 0, Math.max(0, sequenceDuration(getSequence()) - 1)));
+    if (changed) seek(Math.min(places.get(sequenceId) ?? 0, Math.max(0, sequenceDuration(getSequence()) - 1)));
   };
   let last = useProjectStore.getState().project;
   sync();

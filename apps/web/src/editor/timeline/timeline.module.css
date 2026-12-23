@@ -306,12 +306,25 @@ button.receive:hover {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.title b {
+.title b,
+.title button {
   font-weight: 650;
   background: rgb(0 0 0 / 0.42);
   border-radius: 3px;
   padding: 0 3px;
   font-size: 9.5px;
+}
+.title button {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  color: inherit;
+  pointer-events: auto;
+  font-variant-numeric: tabular-nums;
+}
+.title button:hover {
+  background: rgb(0 0 0 / 0.72);
 }
 .title svg {
   flex: none;

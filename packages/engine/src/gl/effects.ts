@@ -119,6 +119,65 @@ void main() {
   outColor = dithered(vec4(clamp(sharp, 0.0, c.a), c.a));
 }`);
 
+/** Pixels around one, spread evenly over a disc of the size 1. */
+const DISC_GLSL = `
+vec2 around(int i, float count) { float a = float(i) * 2.39996; return vec2(cos(a), sin(a)) * sqrt((float(i) + 0.5) / count); }
+`;
+
+const DENOISE = shader('less noise', `
+uniform sampler2D uGuide;
+uniform float uAmount;
+${DISC_GLSL}
+vec4 guide(vec2 p) { return textureLod(uGuide, p / uSize, 0.0); }
+void main() {
+  vec4 c = at(vPos), g = guide(vPos);
+  // Neighbours count by how alike they are in a copy that is a little blurred. In the picture itself noise would decide.
+  float loose = uAmount * 0.16, sharp = 0.5 / (loose * loose);
+  float y = luma(c.rgb), guideY = luma(g.rgb);
+  vec2 light = vec2(y, 1.0);
+  vec4 tint = vec4(c.rgb - y, 1.0);
+  for (int i = 0; i < 24; i++) {
+    vec2 d = around(i, 24.0) * uPx;
+    vec4 other = guide(vPos + d * 5.0) - g;
+    light += vec2(luma(at(vPos + d * 5.0).rgb), 1.0) * exp(-dot(other, other) * sharp);
+    // The eye finds noise in colours as ugly, but hardly any detail in them. So they come from further away.
+    vec3 far = guide(vPos + d * 9.0).rgb, n = at(vPos + d * 9.0).rgb;
+    float farY = luma(far);
+    vec3 shift = far - farY - (g.rgb - guideY);
+    tint += vec4(n - luma(n), 1.0) * exp(-((farY - guideY) * (farY - guideY) + dot(shift, shift) / 2.56) * sharp / 2.25);
+  }
+  outColor = dithered(vec4(clamp(light.x / light.y + tint.rgb / tint.a, 0.0, c.a), c.a));
+}`);
+
+const SKIN = shader('smoother skin', `
+uniform sampler2D uSoft, uWide;
+uniform float uAmount, uReach;
+${DISC_GLSL}
+// Light or dark, skin has nearly the same mixture of colours. Red spots are left out here, so this looks at what is around them.
+float skin(vec4 c) {
+  vec3 rgb = bare(c);
+  vec2 share = rgb.rg / max(rgb.r + rgb.g + rgb.b, 0.03);
+  float off = abs(share.y - (0.329 - (share.x - 0.365) * 0.2));
+  return smoothstep(0.338, 0.358, share.x) * (1.0 - smoothstep(0.53, 0.57, share.x)) * (1.0 - smoothstep(0.014, 0.032, off)) * smoothstep(0.05, 0.16, rgb.r) * c.a;
+}
+void main() {
+  vec4 c = at(vPos);
+  float here = skin(textureLod(uWide, vPos / uSize, 0.0));
+  if (here > 0.0) {
+    vec4 soft = textureLod(uSoft, vPos / uSize, 0.0), sum = vec4(soft.rgb, 1.0);
+    float loose = mix(0.05, 0.12, uAmount), sharp = 0.5 / (loose * loose);
+    for (int i = 0; i < 40; i++) {
+      vec4 n = textureLod(uSoft, (vPos + around(i, 40.0) * uReach) / uSize, 0.0), other = n - soft;
+      sum += vec4(n.rgb, 1.0) * exp(-dot(other, other) * sharp);
+    }
+    // Pores and little hairs are what makes it look like skin and not like plastic. More than that is the edge of something.
+    vec3 fine = c.rgb - soft.rgb, even = sum.rgb / sum.a + fine * 0.8;
+    here *= (1.0 - smoothstep(0.05, 0.13, length(fine))) * (1.0 - (1.0 - uAmount) * (1.0 - uAmount));
+    c.rgb = mix(c.rgb, clamp(even, 0.0, c.a), here);
+  }
+  outColor = dithered(c);
+}`);
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Light
 
@@ -386,17 +445,30 @@ void main() {
   outColor = dithered(at(vPos + move * uHeight * 0.75));
 }`);
 
-const BULGE = shader('bulge', `
+const BEND = shader('bend', `
 uniform vec2 uCentre;
-uniform float uBend;
+uniform float uBend, uStays;
 void main() {
-  vec2 centre = fromFrame(uCentre), d = vPos - centre;
-  vec2 far = max(centre - uFrame.xy, uFrame.xy + uFrame.zw - centre);
-  float r = length(d) / length(far);
-  // Both keep the furthest corner where it is, so nothing from outside the picture is needed.
+  vec2 d = vPos - uCentre;
+  float r = length(d) / uStays;
   float to = uBend > 0.0 ? tan(r * uBend) / tan(uBend) : atan(r * tan(-uBend)) / -uBend;
-  outColor = dithered(at(centre + d * (r > 1e-4 ? to / r : 1.0)));
+  outColor = dithered(at(uCentre + d * (r > 1e-4 ? to / r : 1.0)));
 }`);
+
+/**
+ * Bends the picture around a point, by so many radians a pixel. Upwards of zero the middle comes out, below it the edges do. One distance from
+ * the point stays where it is: that of the furthest corner or that of the nearest edge, so that nothing from outside the picture is needed.
+ */
+function bend(fx: Fx, source: Texture, [x, y]: readonly [number, number], perPixel: number): Layer2D {
+  const { frame } = fx;
+  const sides = [x - frame.x, frame.x + frame.width - x, y - frame.y, frame.y + frame.height - y] as const;
+  const far = Math.hypot(Math.max(sides[0], sides[1]), Math.max(sides[2], sides[3]));
+  const uStays = perPixel > 0 ? far : Math.max(far * 0.2, Math.min(...sides));
+  return pass(fx, BEND, source, { uCentre: [x, y], uStays, uBend: perPixel * uStays });
+}
+
+/** How far the rays of the widest lenses turn on the way from the middle of the picture to its corner. An action camera sees about 145 degrees. */
+const WIDEST = 1.25;
 
 const MIRROR = shader('mirror', `
 uniform bool uAcross;
@@ -655,6 +727,23 @@ const EFFECT_PROGRAMS: Record<string, Program> = {
     },
   },
   sharpen: simple(SHARPEN),
+  denoise: {
+    run: (fx, source, p) => {
+      const guide = blur(fx.gpu, source, Math.max(0.3, 0.8 * fx.px));
+      const out = pass(fx, DENOISE, source, { uGuide: guide.texture, uAmount: p('amount') });
+      fx.gpu.release(guide);
+      return out;
+    },
+  },
+  skin: {
+    run: (fx, source, p) => {
+      const reach = p('size') * fx.px;
+      const [soft, wide] = [0.11, 0.5].map((share) => blur(fx.gpu, source, Math.max(0.3, reach * share)));
+      const out = pass(fx, SKIN, source, { uSoft: soft!.texture, uWide: wide!.texture, uReach: reach, uAmount: p('amount') });
+      for (const used of [soft!, wide!]) fx.gpu.release(used);
+      return out;
+    },
+  },
   spot: {
     run: (fx, source, p) => {
       const { gpu } = fx;
@@ -739,7 +828,14 @@ const EFFECT_PROGRAMS: Record<string, Program> = {
   'rgb-split': simple(SPLIT, (p, fx) => ({ uShift: scaled(turn(p('angle')), p('amount') * fx.px) }), { reach: (p) => p('amount') }),
   glitch: simple(GLITCH, (p, fx) => ({ uClock: Math.max(0, fx.time) * p('speed') }), { reach: (p, frame) => p('amount') * frame.width * 0.25 }),
   wave: simple(WAVE, (p, fx) => ({ uHeight: p('amount') * fx.px, uLength: p('length') * fx.px, uSpeed: p('speed') }), { reach: (p) => p('amount') }),
-  bulge: simple(BULGE, (p) => ({ uCentre: [p('x'), p('y')], uBend: p('amount') * 1.25 }), { whole: true }),
+  bulge: {
+    whole: true,
+    run: (fx, source, p) => {
+      const { x, y, width, height } = fx.frame;
+      const far = Math.hypot(Math.max(p('x'), 1 - p('x')) * width, Math.max(p('y'), 1 - p('y')) * height);
+      return bend(fx, source, [x + p('x') * width, y + p('y') * height], (p('amount') * WIDEST) / far);
+    },
+  },
   mirror: simple(MIRROR, (p) => ({ uAcross: p.text('axis') !== 'y' }), { whole: true }),
   kaleidoscope: simple(KALEIDOSCOPE, (p) => ({ uSegments: Math.round(p('segments')), uTurn: (p('angle') * Math.PI) / 180 }), { whole: true }),
 
@@ -756,6 +852,13 @@ const EFFECT_PROGRAMS: Record<string, Program> = {
         const t = time * p('speed');
         return [move(t, 1) * size, move(t, 2) * size, move(t * 0.8, 3) * p('amount') * 0.00055];
       });
+    },
+  },
+  lens: {
+    whole: true,
+    run: (fx, source, p) => {
+      const { x: [a, b], y: [d, e] } = fx.picture;
+      return bend(fx, source, applyMap(fx.picture, 0.5, 0.5), (-p('amount') * WIDEST) / (Math.hypot(a, b, d, e) / 2));
     },
   },
   handheld: {
@@ -777,9 +880,17 @@ export interface Step {
   values: Values;
 }
 
+/** What belongs to a place in the picture as it was filmed comes before the lens is straightened, and is bent along with it. */
+function inOrder(effects: readonly Effect[]): readonly Effect[] {
+  const lens = effects.findIndex((e) => e.type === 'lens');
+  if (lens < 0) return effects;
+  const [first, after] = [effects.slice(0, lens), effects.slice(lens)];
+  return [...first, ...after.filter((e) => PLACED.has(e.type)), ...after.filter((e) => !PLACED.has(e.type))];
+}
+
 /** Leaves out effects at zero, and those this version does not know, so a project from a newer version still plays. */
 export function stepsOf(effects: readonly Effect[]): Step[] {
-  return effects.flatMap(({ type, enabled, params }) => {
+  return inOrder(effects).flatMap(({ type, enabled, params }) => {
     const program = EFFECT_PROGRAMS[type];
     const all = { ...defaultParams(type), ...sanitizeParams(type, params) };
     const nowhere = PLACED.has(type) && !all.outside && !(Number(all.width) > 0 && Number(all.height) > 0);

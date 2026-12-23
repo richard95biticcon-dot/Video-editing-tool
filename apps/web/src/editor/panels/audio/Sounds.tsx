@@ -1,10 +1,12 @@
 import { AudioLines, Play, Scissors, Sparkles, Upload } from 'lucide-react';
+import { PLACES } from '../../../ai/ambience';
 import { useMaking } from '../../../ai/sound';
 import { endDrag, startDrag } from '../../../lib/drag';
 import { useProject } from '../../../state/project';
 import { pickAndImport, reportImport } from '../../../state/uploads';
 import { openGenerate } from '../../../state/view';
 import { Button, IconButton, Spinner } from '../../../ui';
+import { askBackground, placeNames, putPlace, withShots } from '../../inspector/Background';
 import { PanelBody, Section } from '../parts';
 import css from './audio.module.css';
 import { SoundRow } from './SoundRow';
@@ -20,7 +22,7 @@ export function Sounds() {
       {model && (
         <Section title="Built in" about="Free. Click one to put it at the playhead, or drag it to where it belongs.">
           <ul className={css.builtIn}>
-            {choices.map(({ value, label }) => {
+            {choices.filter(({ value }) => !(value in PLACES)).map(({ value, label }) => {
               const sound = { value, label };
               return (
                 <li key={value}>
@@ -40,6 +42,19 @@ export function Sounds() {
       </Section>
       <Section title="Any other sound" about="Describe it, for example a can that opens or rain on a window. The price is shown first.">
         <Button variant="aiSoft" icon={<Sparkles size={13} />} onClick={() => openGenerate({ capability: 'sound-effect' })}>Make a sound with AI</Button>
+      </Section>
+      <Section title="Background of a shot" about="Free. Goes round quietly under the selected shots, for as long as they are.">
+        <ul className={css.builtIn}>
+          {placeNames.map(([place, label]) => (
+            <li key={place}>
+              <button type="button" disabled={making[place]} title={`Put ${label.toLowerCase()} under the selected shots`} onClick={() => withShots((shots) => putPlace(shots, place))}>
+                {making[place] ? <Spinner size={13} /> : <AudioLines size={13} />}<span>{label}</span>
+              </button>
+              <IconButton size="sm" label={`Listen to ${label.toLowerCase()}`} icon={<Play size={12} fill="currentColor" />} disabled={!!making[place]} onClick={() => hear({ value: place, label })} />
+            </li>
+          ))}
+        </ul>
+        <Button variant="aiSoft" icon={<Sparkles size={13} />} onClick={() => askBackground()}>Another one for this shot</Button>
       </Section>
     </PanelBody>
   );

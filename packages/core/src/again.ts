@@ -46,8 +46,8 @@ const AFTER = mark('after');
  */
 type Needs = 'clips' | 'either' | 'timeline' | 'moment';
 export const REPEATS: ReadonlyMap<string, Needs> = new Map(([
-  ['clips', 'set_clip set_color set_audio set_motion set_speed set_effect add_effect remove_effects set_keyframes remove_keyframes shift_path put_on_surface draw_mask fill_letters paste_attributes show_inside'],
-  ['clips', 'trim_clip stretch_clip slip_clip slide_clip roll_edit freeze_frame delete_clips duplicate_clips move_clips detach_audio replace_media nest_clips link_clips show_camera'],
+  ['clips', 'set_clip set_color set_audio loop_sound set_motion set_speed set_effect add_effect remove_effects set_keyframes remove_keyframes shift_path put_on_surface draw_mask fill_letters paste_attributes show_inside'],
+  ['clips', 'trim_clip stretch_clip slip_clip slide_clip roll_edit freeze_frame delete_clips duplicate_clips move_clips detach_audio replace_media next_take nest_clips link_clips show_camera'],
   ['clips', 'set_text set_shape set_card set_sticker follow_text_style merge_captions'],
   ['either', 'set_transition auto_reframe punch_ins tighten_speech set_caption_style add_caption_emoji'],
   ['timeline', 'close_gaps cut_repeats snap_cuts_to_beat add_captions add_name_labels color_captions_by_speaker replace_words set_bleep keep_closed_up'],

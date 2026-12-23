@@ -5,7 +5,8 @@ import { CAPTION_PRESETS } from '../captions';
 import { emptyBrand } from '../defaults';
 import { fontsOf, ownFonts } from '../fonts';
 import { markInset } from '../pieces';
-import { removeClip } from '../timeline';
+import { carryWords } from '../sameSound';
+import { allClips, removeClip } from '../timeline';
 import { LABEL_COLORS, type Asset, type Bin, type MediaRights } from '../types';
 import { command, CommandError } from './define';
 import { inset } from './pieces';
@@ -38,7 +39,22 @@ export const libraryCommands = [
     run(ctx, input) {
       const asset = ctx.project.assets[input.assetId];
       if (asset) Object.assign(asset, input.fields);
+      const before = ctx.project.assets[asset?.ai?.sourceAssetIds?.[0] ?? ''];
+      if (asset && before && input.fields.status === 'ready') carryWords(ctx.project, ctx.transcripts, before, asset);
       return { found: Boolean(asset) };
+    },
+  }),
+
+  command({
+    name: 'drop_unmade_asset', title: 'Cancelled', group: 'library', ai: false, undoable: false,
+    description: 'Takes out a file whose making was called off before there was anything of it. One that a clip uses stays.',
+    input: z.object({ assetId: z.string() }),
+    run(ctx, { assetId }) {
+      const asset = ctx.project.assets[assetId];
+      const used = Object.values(ctx.project.sequences).some((seq) => allClips(seq).some(({ clip }) => clip.assetId === assetId));
+      const dropped = asset?.status === 'error' && !asset.duration && !asset.width && !used;
+      if (dropped) delete ctx.project.assets[assetId];
+      return { dropped };
     },
   }),
 

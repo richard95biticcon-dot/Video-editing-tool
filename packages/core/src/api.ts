@@ -398,6 +398,7 @@ export type Capability =
   | 'edit-video'
   | 'upscale-video'
   | 'remove-video-background'
+  | 'repair-video'
   | 'lipsync'
   | 'avatar'
   | 'voiceover'

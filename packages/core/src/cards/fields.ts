@@ -53,7 +53,7 @@ const brightness = (color: string): number => {
 export const apart = (a: string, b: string): number => Math.abs(brightness(a) - brightness(b));
 
 /** The brand's own text colour on a panel, or plain black or white when the brand has none that can be read there. */
-export function readable(panel: string, { light, dark }: Given): string {
+export function readable(panel: string, { light, dark }: Pick<Given, 'light' | 'dark'>): string {
   const ink = apart(light, panel) > apart(dark, panel) ? light : dark;
   return apart(ink, panel) > 0.4 ? ink : inkOn(panel);
 }

@@ -34,10 +34,11 @@ async function choosePictures(wanted: string[]): Promise<string[] | null> {
 
 function whereFor(element: Element, place: Place | undefined): Spot {
   if (element.last && !place) return { at: 0, seconds: element.seconds, last: true };
+  if (element.at !== undefined && !place) return { at: element.at, seconds: element.seconds };
   if (element.whole) return { at: 0, seconds: lengthOf(getSequence()) || element.seconds, ...(place?.trackId ? { trackId: place.trackId } : {}) };
   if (place) return { at: place.at, seconds: element.seconds, ...(place.trackId ? { trackId: place.trackId } : {}) };
   const { at, duration } = spot(element.seconds);
-  const picked = selected(MARKS.includes(element));
+  const picked = element.on ? selected(MARKS.includes(element)) : null;
   if (!picked) return { at, seconds: duration };
   // It goes when the thing it is about goes.
   const left = picked.end / exactFps(getSequence().fps) - at;
@@ -85,6 +86,10 @@ function showEnd(ids: string[]): void {
 }
 
 export async function add(element: Element, place?: Place): Promise<void> {
+  if (element.made && !place) {
+    select([element.made]);
+    return showEnd([element.made]);
+  }
   // Choosing takes a while, and the playhead can move meanwhile.
   const where = whereFor(element, place);
   const projectId = getProject().id;
@@ -100,7 +105,7 @@ export async function add(element: Element, place?: Place): Promise<void> {
   });
   if (!done) return;
   select(ids);
-  if (where.last) return showEnd(ids);
+  if (where.last || (element.at !== undefined && !place)) return showEnd(ids);
   // Most of what there is to fill in now cannot be seen on the first frame of an entrance.
   if (!place) showGraphic(ids[0]!);
 }

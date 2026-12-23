@@ -9,6 +9,7 @@ import { findFaces } from '../local';
 import { jobDone, setJobs, toast, useApp } from '../state/app';
 import { fetchTranscript, getProject, getSequence, mergeAsset, run, useProjectStore, type RunOptions } from '../state/project';
 import { runTask } from '../state/tasks';
+import { giveVersion } from '../takes/clip';
 import { make, makeAndWait, makeMany, type MakeOptions, type MakeRequest } from './generate';
 
 const assetOf = (id: string): Asset => {
@@ -134,7 +135,7 @@ export function sourceRange(clip: Clip, fps: number): { from: number; to: number
 
 /**
  * Changes the media inside a clip with AI and puts the result in its place, keeping position, timing and effects. Only
- * the part the clip uses is sent, and paid for, when the model allows that. The original stays in the library.
+ * the part the clip uses is sent, and paid for, when the model allows that. The original stays with the clip as another take.
  */
 export async function remakeClip(clipId: string, request: Omit<MakeRequest, 'inputs'> & { inputs?: MakeRequest['inputs'] }, { run: how, ...options }: Extra = {}): Promise<Asset | null> {
   const seq = getSequence();
@@ -146,13 +147,7 @@ export async function remakeClip(clipId: string, request: Omit<MakeRequest, 'inp
   const made = await make({ ...request, inputs: { [slot]: asset.id, ...request.inputs }, params: { ...(asset.kind === 'image' ? {} : { from, to }), ...request.params } }, { ...options, quiet: true });
   if (!made) return null;
   const result = await made.done;
-  const now = findClip(getSequence(), clipId)?.clip;
   // While this was being made, the clip may have been removed or given other media, or another sequence opened.
-  if (now?.assetId !== asset.id) {
-    toast(`"${result.name}" is in your library.`, { tone: 'ai', detail: 'The clip it was made for has changed, so it was not swapped in.' });
-    return result;
-  }
-  const wholeFile = asset.duration > 0 && Math.abs(result.duration - asset.duration) < 0.12;
-  run('replace_media', { clipIds: [clipId], assetId: result.id, from: wholeFile ? now.sourceIn : 0 }, how);
+  if (giveVersion(clipId, asset.id, result.id, how) !== 'shown') toast(`"${result.name}" is in your library.`, { tone: 'ai', detail: 'The clip it was made for has changed, so it was not swapped in.' });
   return result;
 }

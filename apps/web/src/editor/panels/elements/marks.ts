@@ -9,6 +9,6 @@ function placeFor({ id, use }: DrawnMark, { clipId, words, box }: Spot['thing'] 
 }
 
 export const MARKS: Element[] = DRAWN.map((mark) => ({
-  id: mark.id, name: mark.name, about: mark.about, words: mark.words, seconds: 2.5, zoom: Math.min(2.2, 880 / Math.max(mark.width, mark.height)), ...(mark.id === 'highlighter' ? { page: true } : {}),
+  id: mark.id, name: mark.name, about: mark.about, words: mark.words, seconds: 2.5, on: true, zoom: Math.min(2.2, 880 / Math.max(mark.width, mark.height)), ...(mark.id === 'highlighter' ? { page: true } : {}),
   build: (act, { at, seconds, trackId, thing }) => [act('add_mark', { mark: mark.id, at, duration: seconds, ...(trackId ? { trackId } : {}), ...(thing ? placeFor(mark, thing) : {}) }).clipId],
 }));

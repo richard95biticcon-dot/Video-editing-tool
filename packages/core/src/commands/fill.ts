@@ -7,6 +7,7 @@ import type { Clip, Sequence } from '../types';
 import { freeName } from '../versions';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { editCommands } from './edit';
+import { rewriteScene } from './readyScenes';
 import { clipIds } from './schemas';
 import { addCopy, copySequence } from './structure';
 
@@ -35,6 +36,19 @@ function writeClip(clip: Clip, row: ReadonlyMap<string, string>): string[] {
   return missing;
 }
 
+/** Writes a row onto a scene. A text that needs what the row does not have goes, and the rest stays. Returns what is missing when nothing would be left. */
+function writeScene(ctx: CommandContext, clip: Clip, row: ReadonlyMap<string, string>, lacks: (missing: string[], what: string) => void): string[] {
+  const gone: { was: string; missing: string[] }[] = [];
+  const left = rewriteScene(ctx, clip, (was) => {
+    const { text, missing } = writeRow(was, row);
+    if (missing.length) gone.push({ was, missing });
+    return missing.length ? '' : text;
+  });
+  if (!left) return gone.flatMap((g) => g.missing);
+  for (const { was, missing } of gone) lacks(missing, `"${was}" is left out of "${clip.name}"`);
+  return [];
+}
+
 /** Puts a row into a copy that is part of the project. Returns what could not be filled in, in words. */
 export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonly<Record<string, string>>): string[] {
   const row = readRow(values);
@@ -48,7 +62,7 @@ export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonl
     Object.assign(track, { locked: false, aiLocked: false });
     track.clips = track.clips.filter((clip) => {
       const was = clip.name;
-      const missing = writeClip(clip, row);
+      const missing = clip.sequenceId ? writeScene(ctx, clip, row, lacks) : writeClip(clip, row);
       // Half a sentence is worse than none.
       if (missing.length) lacks(missing, `"${was}" is left out`);
       return !missing.length;
@@ -59,7 +73,11 @@ export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonl
     const asset = pictureNamed(ctx.project.assets, value);
     if (!value) lacks([clip.column!], 'the picture of the original stays');
     else if (!asset) throw new CommandError(`There is no picture "${value}" in the library.`, 'Add it first, or leave the cell empty to keep the picture of the original. The file behind a web address has to be in the library too, see import_from_web.');
-    else invoke(ctx, replaceMedia, { clipIds: [clip.id], assetId: asset.id });
+    else {
+      // The other versions are of the picture of the original.
+      delete clip.takes;
+      invoke(ctx, replaceMedia, { clipIds: [clip.id], assetId: asset.id });
+    }
   }
   for (const post of Object.values(seq.posts ?? {})) {
     for (const key of ['title', 'text'] as const) {
@@ -101,7 +119,7 @@ export const fillCommands = [
     }),
     run(ctx, input) {
       const source = ctx.sequence(input.sequenceId);
-      const fields = fieldsOf(source);
+      const fields = fieldsOf(source, ctx.project);
       if (!fields.length) throw new CommandError(`Nothing in "${source.name}" can be filled in.`, 'Write a field into one of its texts, such as "Only {price}", or mark a picture with set_column.');
       if (input.rows.length > MOST) throw new CommandError(`That would make ${input.rows.length} timelines at once.`, `Take ${MOST} rows or fewer, and the rest in a second go.`);
       const headers = [...new Set(input.rows.flatMap((row) => Object.keys(row)))];

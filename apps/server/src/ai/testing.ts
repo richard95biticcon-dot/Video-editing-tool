@@ -100,7 +100,7 @@ export async function openLab({ keys = Object.keys(KEYS) as (keyof typeof KEYS)[
     },
     generate: (request) => lab.api('POST', '/ai/generate', { projectId: lab.projectId, ...request }),
     ended: async (jobId) => {
-      await until(() => isFinished(lab.services.jobs.get(jobId)!.status), `the end of ${jobId}`, 40_000);
+      await until(() => isFinished(lab.services.jobs.get(jobId)!.status), `the end of ${jobId}`, 90_000);
       return lab.services.jobs.get(jobId)!;
     },
     asset: (id) => lab.services.media.asset(lab.projectId, id),

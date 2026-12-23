@@ -1,5 +1,5 @@
 /** Where the music has its beats on the timeline. */
-import { clipEnd, secondsToFrames, type Asset, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
+import { clipEnd, everyRound, secondsToFrames, type Asset, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
 
 export interface Music {
   clip: Clip;
@@ -15,7 +15,7 @@ export const musicOn = (project: Pick<Project, 'assets'>, seq: Sequence): Music[
 
 /** Frames with a beat, sorted. The same reckoning as the command that moves the cuts. */
 export function beatFrames(project: Pick<Project, 'assets'>, seq: Sequence, every = 1): number[] {
-  const frames = musicOn(project, seq).flatMap(({ clip, asset }) => (clip.speed <= 0 ? [] : (asset.beats ?? []).flatMap((beat, i) => {
+  const frames = musicOn(project, seq).flatMap(({ clip, asset }) => (clip.speed <= 0 ? [] : everyRound(clip, asset, asset.beats ?? [], seq.fps).flatMap((beat, i) => {
     const at = clip.start + secondsToFrames((beat - clip.sourceIn) / clip.speed, seq.fps);
     return i % every === 0 && at >= clip.start && at < clipEnd(clip) ? [at] : [];
   })));

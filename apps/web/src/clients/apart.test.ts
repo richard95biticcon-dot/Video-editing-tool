@@ -84,6 +84,11 @@ const { useReading } = await import('../studios/ads/reading');
 const { useProposals } = await import('../studios/ads/flow');
 const { askForAngles } = await import('../studios/ads/writer/angles');
 const { useDraft } = await import('../state/view');
+const { setElements, useElements } = await import('../editor/panels/elements/store');
+const { useNotes } = await import('../notes/store');
+const { setMedia, useMedia } = await import('../editor/panels/media/store');
+const { closeRecorder, record } = await import('../record/open');
+const { choose, useChoices } = await import('../record/store');
 
 const finished = () => vi.waitFor(() => expect(useChat.getState().busy).toBe(false), { timeout: 4000, interval: 3 });
 /** Everything the copilot can find out about what is saved, and about voices. */
@@ -112,12 +117,26 @@ async function workForOsmo(id = 'prj_osmo'): Promise<void> {
   useReading.setState({ page: { title: SECRET } as never });
   useProposals.setState({ hok_1: { title: SECRET, drafts: [] } });
   useDraft.setState({ draft: { text: SECRET, send: false } });
+  setElements({ line: `${SECRET} since 1904`, query: SECRET });
+  setMedia({ query: SECRET, layout: 'list', dialog: { type: 'link', feeds: [{ title: SECRET } as never] } });
+  useNotes.setState({ incoming: `${SECRET} wants it shorter` });
+  record();
+  choose({ text: `Hello from ${SECRET}` });
+  closeRecorder();
 }
 
 it('knows nothing of the one client while it works for the other', async () => {
   await workForOsmo();
+  // The text of the prompter is kept for the next visit.
+  record();
+  expect(useChoices.getState().text).toBe(`Hello from ${SECRET}`);
+  closeRecorder();
   await openProject('prj_halden');
-  expect(JSON.stringify([useText.getState(), useStock.getState(), useReading.getState(), useProposals.getState(), useDraft.getState(), useChat.getState(), useShelfStore.getState()])).not.toContain(SECRET);
+  record();
+  expect(JSON.stringify([useText, useStock, useReading, useProposals, useDraft, useChat, useShelfStore, useElements, useNotes, useMedia, useChoices].map((store) => store.getState()))).not.toContain(SECRET);
+  closeRecorder();
+  // How somebody likes to look at files is not about a client.
+  expect(useMedia.getState().layout).toBe('list');
   asked.length = 0;
   script = [[...LOOKS_AROUND], ['Done.'], ['{"searches":["steel bottle"]}'], ['{"angles":[]}']];
   send('What do we have for them?');

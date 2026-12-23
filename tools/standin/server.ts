@@ -99,7 +99,7 @@ const MODELS: core.ModelInfo[] = [
   m('elevenlabs/scribe_v3', 'transcribe', 'Scribe v3', 'Accurate words, timings and speakers', { unit: 'hour', usd: 0.4 }, { isDefault: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] } }),
   m('local/whisper', 'transcribe', 'Whisper in your browser', 'Free and private, slower', null, { ...inBrowser, isDefault: false, inputs: { required: ['audio'], optional: [] } }),
   m('elevenlabs/sfx', 'sound-effect', 'ElevenLabs sound effects', 'Any sound you can describe', { unit: 'item', usd: 0.08 }, { isDefault: true, params: [seconds(2, 22)] }),
-  m('local/sound', 'sound-effect', 'Built-in sounds', 'Whooshes, pops, clicks and hits', null, { free: true, needsPrompt: false, params: [{ key: 'sound', label: 'Sound', type: 'select', default: 'whoosh', options: ['whoosh', 'pop', 'click', 'ding', 'riser', 'impact'].map((v) => ({ value: v, label: v })) }] }),
+  m('local/sound', 'sound-effect', 'Built-in sounds', 'Whooshes, pops, clicks and hits', null, { free: true, needsPrompt: false, params: [{ key: 'sound', label: 'Sound', type: 'select', default: 'whoosh', options: ['whoosh', 'pop', 'click', 'ding', 'riser', 'impact', 'room', 'rain', 'wind', 'sea'].map((v) => ({ value: v, label: v })) }] }),
   m('elevenlabs/music', 'music', 'Eleven Music', 'Full tracks from a description', { unit: 'minute', usd: 0.5 }, { isDefault: true, params: [seconds(30, 300)] }),
   m('local/music', 'music', 'Built-in beds', 'Simple, free background beds', null, { free: true, needsPrompt: false, params: [{ key: 'mood', label: 'Mood', type: 'select', default: 'upbeat', options: ['upbeat', 'chill', 'driving', 'warm', 'tense'].map((v) => ({ value: v, label: v })) }, seconds(30, 300)] }),
   m('heygen/avatar-v', 'avatar', 'Avatar V', 'A presenter who speaks your script', { unit: 'minute', usd: 1 }, { isDefault: true, available: false, params: [aspect] }),
@@ -107,6 +107,7 @@ const MODELS: core.ModelInfo[] = [
   m('fal/birefnet', 'remove-background', 'BiRefNet', 'Clean edges on hair and glass', { unit: 'image', usd: 0.01 }, { needsPrompt: false, inputs: { required: ['image'], optional: [] } }),
   m('local/flat-background', 'remove-background', 'Plain backdrop', 'For packshots on one colour', null, { ...inBrowser, inputs: { required: ['image'], optional: [] } }),
   m('local/magic-cut', 'remove-background', 'Click to select', 'Click the product, get it cut out', null, { ...inBrowser, isDefault: false, inputs: { required: ['image'], optional: [] } }),
+  ...([['less-noise', 'Less noise'], ['steady-light', 'No flicker'], ['smooth-motion', 'Smooth slow motion']] as const).map(([id, name]) => m(`local/${id}`, 'repair-video', name, 'Free, on this computer', null, { free: true, needsPrompt: false, inputs: { required: ['video'], optional: [] } })),
   m('local/person-matte', 'remove-video-background', 'People, in your browser', 'Cuts people out of a video', null, { ...inBrowser, inputs: { required: ['video'], optional: [] } }),
 ];
 const priceOf = (r: core.GenerateRequest) => {
@@ -139,7 +140,11 @@ async function generate(entry: Entry, r: core.GenerateRequest) {
     await wait(1200); move({ progress: 0.6, message: 'Rendering at the vendor' }); await wait(1200);
     if (/\bfail\b/i.test(r.prompt ?? '')) { change(entry, asset.id, { status: 'error', error: 'The vendor refused this.' }); move({ status: 'failed', error: { code: 'vendor', message: 'The vendor refused this.', hint: 'Change the wording and try again.' } }); return; }
     if (transcribing) { spoken.add(asset.id); change(entry, asset.id, { hasTranscript: true }); publish({ type: 'transcript', projectId: entry.project.id, assetId: asset.id }); }
-    else change(entry, asset.id, { ...stand(kind), status: 'ready', ...(r.capability === 'voiceover' ? { hasTranscript: true } : {}), ...(/^remove-(video-)?background$/.test(r.capability) ? { hasAlpha: true, role: 'cutout' } : {}) });
+    else if (r.capability === 'repair-video') {
+      // The same film from its beginning, so what clips show stays in its place.
+      const { files, thumbs, duration, width, height, fps, hasAudio } = assetOf(entry, r.inputs!.video!);
+      change(entry, asset.id, { files, ...(thumbs ? { thumbs } : {}), duration, width, height, fps: fps * Number(r.params?.factor ?? 1), hasAudio, status: 'ready', ai: { ...asset.ai!, params: { ...r.params, from: 0, to: 0 }, sourceAssetIds: [r.inputs!.video!] } });
+    } else change(entry, asset.id, { ...stand(kind), status: 'ready', ...(r.capability === 'voiceover' ? { hasTranscript: true } : {}), ...(/^remove-(video-)?background$/.test(r.capability) ? { hasAlpha: true, role: 'cutout' } : {}) });
     if (r.capability === 'voiceover') { spoken.set(asset.id, r.prompt ?? ''); publish({ type: 'transcript', projectId: entry.project.id, assetId: asset.id }); }
     move({ status: 'done', progress: 1, costUsd: quote.usd });
   })();

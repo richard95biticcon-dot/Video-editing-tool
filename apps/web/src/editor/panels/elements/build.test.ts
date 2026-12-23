@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import { COMBINATIONS, LOGO, SHAPES, type Act } from './build';
 import { GRAPHICS } from './graphics';
 import { MARKS } from './marks';
+import { SCENES } from './readyScenes';
 import { signOffs } from './signoffs';
 import { stickerGroups } from './stickers';
 
@@ -11,12 +12,12 @@ const project = (width: number, height: number): Project => {
     assets: { one: makeAsset({ id: 'one', kind: 'image', name: 'one', width: 1920, height: 1080 }), two: makeAsset({ id: 'two', kind: 'image', name: 'two', width: 800, height: 1400 }) },
     sequences: { seq: makeSequence({ id: 'seq', width, height, fps: 30 }) }, activeSequenceId: 'seq',
   });
-  return { ...plain, brand: { ...plain.brand, logoAssetId: 'two' } };
+  return { ...plain, brand: { ...plain.brand, logoAssetId: 'two' }, ad: { ...plain.ad, product: { ...plain.ad.product, imageAssetIds: ['two'] } } };
 };
 
 for (const [width, height] of [[1080, 1920], [1920, 1080], [1080, 1080]] as const) {
   it(`puts every element together at ${width} by ${height}, in order from the lowest`, () => {
-    for (const element of [...SHAPES, ...GRAPHICS, ...MARKS, ...stickerGroups({ style: 'inked', colors: 'brand' }).flatMap((group) => group.all), ...COMBINATIONS, ...signOffs({ line: 'Made to last', sound: false }), LOGO]) {
+    for (const element of [...SHAPES, ...GRAPHICS, ...MARKS, ...stickerGroups({ style: 'inked', colors: 'brand' }).flatMap((group) => group.all), ...COMBINATIONS, ...SCENES, ...signOffs({ line: 'Made to last', sound: false }), LOGO]) {
       let now = project(width, height);
       const act: Act = <N extends CommandName>(name: N, input: CommandInput<N>) => {
         const result = runCommand(now, name, input);

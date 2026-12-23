@@ -5,8 +5,10 @@ import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
 import { getProject } from '../../state/project';
 import { material } from '../claude';
+import { ambienceTools } from './ambience';
 import { aroundTools } from './around';
 import { checkingTools } from './checking';
+import { cleaningTools } from './cleaning';
 import { comparingTools } from './comparing';
 import { dubTools } from './dub';
 import { fileTools } from './files';
@@ -17,6 +19,7 @@ import { learningTools } from './learning';
 import { lookingTools } from './looking';
 import { macroTools } from './macros';
 import { makingTools } from './making';
+import { onwardTools } from './onward';
 import { readingTools } from './reading';
 import { recordingTools } from './recording';
 import { repairTools } from './repair';
@@ -29,7 +32,7 @@ import { stillTools } from './stills';
 import { tidyingTools } from './tidying';
 import { planFirst, short, type Answer, type CopilotTool, type Hands } from './tool';
 
-const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools].map((t) => [t.name, t]));
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...cleaningTools, ...onwardTools, ...ambienceTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
 
 /**

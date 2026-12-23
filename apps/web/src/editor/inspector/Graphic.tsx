@@ -1,16 +1,18 @@
 /** What a ready-made graphic says and how it looks. The rows come from the table that the AI reads as well: packages/core/src/cards. */
 import { cardFields, cardSeconds, cardTemplate, clipEnd, drawnMark, exactFps, fieldsInUse, findClip, givenBy, positionOfSourceTime, sourceSpan, startOf, type CardField, type CardValue, type Clip } from '@cutroom/core';
-import { useMemo, type ComponentProps } from 'react';
+import { useMemo } from 'react';
 import { AssetSlot } from '../../kit';
-import { getSequence, runEdits, useProject, useSequence } from '../../state/project';
+import { getProject, getSequence, runEdits, useProject, useSequence } from '../../state/project';
 import { currentFrame, seek } from '../../state/transport';
 import { setView } from '../../state/view';
-import { Button, Input, TextArea } from '../../ui';
+import { Button } from '../../ui';
 import { useProperty } from '../properties';
-import { ChoiceRow, ColorRow, FontRow, Line, SelectRow, SliderRow, ToggleRow } from './fields';
+import { arrival } from './clips';
+import { ChoiceRow, ColorRow, FontRow, SelectRow, SliderRow, ToggleRow } from './fields';
 import css from './inspector.module.css';
 import { Part, Section, openSection } from './section';
 import { StickerRows, areStickers } from './Sticker';
+import { LONG, Write } from './Write';
 
 export function GraphicSection({ clips }: { clips: Clip[] }) {
   const brand = useProject((p) => p.brand);
@@ -25,7 +27,7 @@ export function GraphicSection({ clips }: { clips: Clip[] }) {
   const size = stickers ? { label: 'Size', words: 'width scale larger smaller', title: 'How wide it is. Everything on it grows along', min: 0.05 } : { label: 'Width', words: 'wrap line break', title: 'How wide it is. The letters keep their size, and the height follows', min: 0.1 };
   return (
     <Section id="graphic" title={kinds.size > 1 ? (stickers ? 'Stickers' : 'Graphics') : (template?.name ?? 'Graphic')} words="graphic card words content" {...(kinds.size === 1 && template ? { about: template.use } : {})} open>
-      <TooShort clips={clips} />
+      <TooShort clips={clips} needs={(clip) => cardSeconds(clip.card!)} />
       {stickers && <StickerRows clips={clips} />}
       {fields.map((field) => <FieldRow key={field.key} clips={clips} field={field} neutral={startOf(field, given)} />)}
       {!template && <Part className={css.note}>This graphic was made with a newer version of the app. Update to change it.</Part>}
@@ -34,11 +36,11 @@ export function GraphicSection({ clips }: { clips: Clip[] }) {
   );
 }
 
-/** More was written than the clip has time for. */
-function TooShort({ clips }: { clips: Clip[] }) {
+/** More was written than the clip has time for. `needs` is in seconds. */
+export function TooShort({ clips, needs }: { clips: Clip[]; needs: (clip: Clip) => number }) {
   const fps = useSequence((s) => s.fps);
   const short = clips.flatMap((clip) => {
-    const lacks = cardSeconds(clip.card!) - clip.sourceIn - sourceSpan(clip, fps);
+    const lacks = needs(clip) - clip.sourceIn - sourceSpan(clip, fps);
     return lacks > 0.25 && clip.speed > 0 ? [{ clip, lacks: lacks / clip.speed }] : [];
   });
   if (!short.length) return null;
@@ -77,40 +79,18 @@ function FieldRow({ clips, field, neutral }: { clips: Clip[]; field: CardField; 
   }
 }
 
-/** Texts longer than this get a box of their own instead of a line. */
-const LONG = 60;
-/** "[Their name]" is a blank to be filled in: the first key that is pressed replaces it. */
-const BLANK = /^\s*(> *)?\[[\s\S]*\]\s*$/;
-
 function WordsRow({ clips, field }: { clips: Clip[]; field: Extract<CardField, { type: 'text' }> }) {
   const { value, set, done } = useProperty<string>(clips, `card.fields.${field.key}`);
-  const long = field.lines || field.max > LONG;
-  const show = () => showGraphic(clips[0]!.id, field);
-  const box = {
-    'aria-label': field.name, 'data-write': '', title: field.hint, maxLength: field.max, value: value ?? '', placeholder: value === null && clips.length > 1 ? 'Different on each' : field.hidden ? 'A link or an order number' : 'Left out',
-    onChange: (e: { target: { value: string } }) => {
-      set(e.target.value);
-      show();
-    },
-    onBlur: done,
-    onFocus: (e) => {
-      if (BLANK.test(e.target.value)) e.target.select();
-      show();
-    },
-    onKeyDown: (e) => {
-      if (e.key === 'Escape' || (e.key === 'Enter' && !long)) e.currentTarget.blur();
-      e.stopPropagation();
-    },
-  } satisfies ComponentProps<'input'> & ComponentProps<'textarea'> & Record<'data-write', string>;
-  if (!long || field.hidden) return <Line label={field.name} title={field.hint}><Input className={css.wideInput} {...box} /></Line>;
+  const rows = field.hidden ? undefined : field.lines ? 4 : field.max > LONG ? 2 : undefined;
   const trouble = clips.length === 1 && field.trouble?.(cardFields(clips[0]!.card!));
   return (
-    <Part words={`${field.name} ${field.hint ?? ''}`} className={css.write}>
-      <span>{field.name}</span>
-      <TextArea rows={field.lines ? 4 : 2} {...box} />
+    <Write
+      label={field.name} hint={field.hint} value={value ?? ''} max={field.max} rows={rows} onChange={set} onDone={done} onShow={() => showGraphic(clips[0]!.id, field)}
+      placeholder={value === null && clips.length > 1 ? 'Different on each' : field.hidden ? 'A link or an order number' : undefined}
+    >
       {trouble && <small data-trouble role="status">{trouble}</small>}
       {field.lines && field.hint && <small>{field.hint}</small>}
-    </Part>
+    </Write>
   );
 }
 
@@ -123,13 +103,15 @@ function PictureRow({ clips, field }: { clips: Clip[]; field: CardField }) {
   return <Part words={`${field.name} picture photo image`} className={css.write}><AssetSlot label={field.name} hint={field.hint ?? 'Without one, their initials are drawn'} kinds={['image']} value={value} onChange={change} /></Part>;
 }
 
-/** Moves the playhead to where a graphic, or one thing written on it, can be seen, if it cannot be seen where the playhead is. */
-export function showGraphic(clipId: string, field?: CardField): void {
+/** Moves the playhead to where a graphic or a scene, or one thing written on it, can be seen, if it cannot be seen where the playhead is. */
+export function showGraphic(clipId: string, what?: CardField | string): void {
   const { clip } = findClip(getSequence(), clipId) ?? {};
+  const scene = getProject().sequences[clip?.sequenceId ?? ''];
   // On its first frame a mark drawn by hand is no more than a dot.
-  if (!clip || !(clip.card ?? drawnMark(clip.shape?.shape))) return;
+  if (!clip || !(clip.card ?? drawnMark(clip.shape?.shape) ?? scene?.scene)) return;
   const last = clipEnd(clip) - 1 - (clip.motionOut?.duration ?? 0);
-  const appears = positionOfSourceTime(clip, (clip.card && field?.appears?.(cardFields(clip.card))) ?? 0, getSequence().fps);
+  const since = scene ? arrival(scene, typeof what === 'string' ? what : undefined) : clip.card && typeof what === 'object' ? what.appears?.(cardFields(clip.card)) : 0;
+  const appears = positionOfSourceTime(clip, since ?? 0, getSequence().fps);
   const from = Math.min(last, Math.max(Math.ceil(appears), clip.start + (clip.motionIn?.duration ?? 0)));
   const now = currentFrame();
   if (now < from || now > last) seek(from);

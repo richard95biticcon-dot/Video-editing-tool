@@ -10,15 +10,16 @@
   height: 100%;
   object-fit: cover;
 }
-.still p {
-  height: 100%;
+.lost {
+  position: absolute;
+  inset: 8px 8px auto;
   margin: 0;
-  padding: 20px;
-  display: grid;
-  place-content: center;
+  padding: 6px 10px;
+  border-radius: var(--radius-s);
+  background: rgb(0 0 0 / 0.78);
+  color: #fff;
   text-align: center;
-  background: var(--bg-2);
-  color: var(--text-2);
+  pointer-events: none;
 }
 
 /* Wider than what is seen of it, so that it can be taken hold of. */

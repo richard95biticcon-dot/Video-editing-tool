@@ -26,6 +26,8 @@ export interface Choices {
   corner: NonNullable<CommandInput<'add_recording'>['corner']>;
   prompter: boolean;
   text: string;
+  /** The project the text was written in. It is still there on the next visit, but not in another project. */
+  textFor: string;
   /** Pixels. */
   textSize: number;
   /** Words per minute. */
@@ -39,7 +41,7 @@ export const useChoices = create<Choices>()(
   persist(
     (): Choices => ({
       source: 'camera', camera: '', microphone: '', size: 1080, mirror: true, frame: true, countdown: 3, place: true, corner: 'bottom-right',
-      prompter: false, text: '', textSize: 34, pace: 150, by: 'speed', flipped: false,
+      prompter: false, text: '', textFor: '', textSize: 34, pace: 150, by: 'speed', flipped: false,
     }),
     { name: 'cutroom.record', version: 1 },
   ),

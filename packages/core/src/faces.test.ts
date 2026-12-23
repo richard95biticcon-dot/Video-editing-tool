@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addFaces, facesKnown, momentRanges, unseen } from './faces';
+import { addFaces, facesIn, facesKnown, momentRanges, unseen } from './faces';
 import type { Asset, FaceBox, FaceTrack } from './types';
 
 const face: FaceBox = { x: 0.5, y: 0.5, w: 0.1, h: 0.1 };
@@ -27,6 +27,21 @@ describe('addFaces', () => {
   });
   it('needs no ranges any more once everything was searched', () => {
     expect(addFaces(track({ start: 0, end: 50 }), track({ start: 50, end: 100 }), 100).ranges).toBeUndefined();
+  });
+});
+
+describe('facesIn', () => {
+  const known = track({ start: 10, end: 20 }, { start: 40, end: 60 });
+  it('moves what is known to where a part of the file begins', () => {
+    const part = facesIn(known, { start: 15, end: 45 });
+    expect(part.ranges).toEqual([{ start: 0, end: 5 }, { start: 25, end: 30 }]);
+    expect([0, 5, 6, 24, 25, 30].map((i) => part.samples[i]!.length)).toEqual([1, 1, 0, 0, 1, 1]);
+    expect(part.samples).toHaveLength(31);
+  });
+  it('still knows that nobody looked there', () => {
+    const part = facesIn(known, { start: 70, end: 80 });
+    expect(facesKnown({ ...film(part), duration: 10 }, [{ start: 0, end: 10 }])).toBe(false);
+    expect(facesIn({ interval: 1, samples: known.samples }, { start: 10, end: 20 }).ranges).toBeUndefined();
   });
 });
 

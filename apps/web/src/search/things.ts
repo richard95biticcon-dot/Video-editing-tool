@@ -30,7 +30,7 @@ export function things(mode: Mode): Entry[] {
     open();
   });
   return [
-    ...under('Timelines', ListVideo, Object.values(sequences).sort((a, b) => a.createdAt - b.createdAt).map((s) => ({
+    ...under('Timelines', ListVideo, Object.values(sequences).filter((s) => !s.scene).sort((a, b) => a.createdAt - b.createdAt).map((s) => ({
       id: `sequence.${s.id}`, label: s.name, detail: `${clock(sequenceDuration(s) / exactFps(s.fps))}${s.id === activeSequenceId && mode === 'edit' ? ', open now' : ''}`, words: 'timeline sequence open switch',
       run: () => on('edit', () => void (s.id !== getProject().activeSequenceId && run('activate_sequence', { sequenceId: s.id }))),
     }))),

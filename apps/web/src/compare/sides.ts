@@ -22,7 +22,7 @@ export function timelineIn(then: Pick<Project, 'sequences' | 'activeSequenceId'>
 export function othersOf({ sequences }: Pick<Project, 'sequences'>, seq: Sequence): Sequence[] {
   const from = originOf(seq);
   const distance = (s: Sequence) => (s.id === from ? 0 : originOf(s) === seq.id ? 1 : from && originOf(s) === from ? 2 : 3);
-  return Object.values(sequences).filter((s) => s.id !== seq.id).sort((a, b) => distance(a) - distance(b));
+  return Object.values(sequences).filter((s) => s.id !== seq.id && !s.scene).sort((a, b) => distance(a) - distance(b));
 }
 
 export interface Pair {

@@ -1,5 +1,6 @@
 /** Titles, shapes, colour cards, adjustment layers and captions. */
 import { z } from 'zod';
+import { sizeInRoom } from '../boxes';
 import { CAPTION_PRESETS, captionFixes, captionPreset, inkOn, pageWords, retimeWords, wordsText } from '../captions';
 import { changeCard, rewriteCard } from '../cards';
 import { makeClip } from '../defaults';
@@ -61,6 +62,9 @@ export function motions(ctx: CommandContext, clip: Clip, input: { in?: z.output<
     clip[key] = { id: value.id, duration: Math.max(1, Math.min(def.kind === 'loop' ? Infinity : clip.duration, ctx.frames(value.seconds ?? def.seconds) || clip.duration)), strength: value.strength ?? 1 };
   }
 }
+
+/** Changes what is written on a scene. Scenes are built with the edits of this file, so readyScenes.ts says from there how it is done. */
+export const onScenes: { rewrite?: (ctx: CommandContext, clip: Clip, write: (text: string) => string) => boolean } = {};
 
 export function captionTrack(ctx: CommandContext): Track {
   const existing = ctx.seq.tracks.find((t) => t.role === 'captions' && ctx.canEdit(t));
@@ -200,10 +204,14 @@ export const graphicsCommands = [
         if (input.preset) clip.text.style = mergeStyle(DEFAULT_TEXT_STYLE, titlePreset(input.preset).style);
         if (input.text !== undefined) {
           clip.text.text = input.text;
-          clip.name = input.text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60);
+          // The words on a small moving graphic are filled in by the name of their piece, so that name stays.
+          if (!ctx.seq.scene) clip.name = input.text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60);
         }
         if (input.width !== undefined) clip.text.width = input.width;
         if (input.style) clip.text.style = mergeStyle(clip.text.style, input.style);
+        // A size that was asked for holds. Otherwise the words stay in the room they were given.
+        if (input.style?.size !== undefined) delete clip.text.room;
+        clip.text.style.size = sizeInRoom(clip.text, ctx.seq);
         for (const key of ['size', 'tracking'] as const) if (input.style?.[key] !== undefined) delete clip.keyframes[`text.style.${key}`];
       }
       return { changed: input.clipIds };
@@ -457,6 +465,8 @@ export const graphicsCommands = [
       const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${input.find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}])`, 'giu');
       let count = 0;
       const swap = (text: string) => text.replace(pattern, () => { count++; return input.replace; });
+      // Both halves of a scene that was cut show the same one.
+      const scenes = new Set<string>();
       for (const track of ctx.editableTracks()) {
         for (const clip of track.clips) {
           if (input.titles && clip.text) {
@@ -464,6 +474,10 @@ export const graphicsCommands = [
             if (next !== clip.text.text) clip.text.text = next;
           }
           if (input.titles && clip.card) changeCard(clip, (card) => rewriteCard(card, swap));
+          if (input.titles && clip.sequenceId && !scenes.has(clip.sequenceId)) {
+            onScenes.rewrite?.(ctx, clip, swap);
+            scenes.add(clip.sequenceId);
+          }
           if (input.captions && clip.caption) {
             const old = wordsText(clip.caption.words);
             const next = swap(old);

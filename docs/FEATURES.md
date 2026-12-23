@@ -14,16 +14,16 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Media and ingest](#media-and-ingest) | 24 | 1 | 2 | 3 |
 | [Timeline editing](#timeline-editing) | 37 | 1 | 0 | 0 |
 | [Trimming](#trimming) | 16 | 1 | 0 | 0 |
-| [Speed and time](#speed-and-time) | 8 | 1 | 1 | 0 |
-| [Transform and layout](#transform-and-layout) | 16 | 1 | 1 | 0 |
-| [Compositing, masks and keying](#compositing-masks-and-keying) | 11 | 4 | 0 | 3 |
-| [Color](#color) | 14 | 1 | 1 | 2 |
-| [Effects](#effects) | 10 | 2 | 3 | 1 |
+| [Speed and time](#speed-and-time) | 10 | 0 | 0 | 0 |
+| [Transform and layout](#transform-and-layout) | 17 | 1 | 0 | 0 |
+| [Compositing, masks and keying](#compositing-masks-and-keying) | 12 | 3 | 0 | 3 |
+| [Color](#color) | 15 | 1 | 0 | 2 |
+| [Effects](#effects) | 11 | 3 | 1 | 1 |
 | [Transitions](#transitions) | 6 | 2 | 0 | 0 |
-| [Titles and graphics](#titles-and-graphics) | 19 | 2 | 2 | 0 |
+| [Titles and graphics](#titles-and-graphics) | 20 | 2 | 1 | 0 |
 | [Captions](#captions) | 17 | 0 | 0 | 0 |
-| [Audio](#audio) | 19 | 5 | 4 | 3 |
-| [AI assist](#ai-assist) | 27 | 3 | 1 | 0 |
+| [Audio](#audio) | 21 | 3 | 4 | 3 |
+| [AI assist](#ai-assist) | 28 | 2 | 1 | 0 |
 | [Generative](#generative) | 16 | 2 | 2 | 0 |
 | [Export and delivery](#export-and-delivery) | 15 | 2 | 3 | 1 |
 | [Project and workflow](#project-and-workflow) | 14 | 1 | 5 | 0 |
@@ -138,9 +138,9 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Reverse | Plays backwards | Inspector, Speed | `set_speed` | should | Built |
 | Freeze frame | Holds one frame | Freeze frame | `freeze_frame` | should | Built |
 | Speed ramps | Speed changes inside a clip | Points on a speed line | `set_speed` with a ramp | should | Built |
-| Ramp presets | Named curves such as montage or hero | Two ready-made ramps | `set_speed` | should | Partly |
+| Ramp presets | Named curves such as montage or hero | 14 curves as pictures, and a button that lays their moment on the picture under the playhead | `set_speed` | should | Built |
 | Rate stretch | Drag the edge to change speed | R, then drag an edge | `stretch_clip` | should | Built |
-| Smooth slow motion | Invents in-between frames |  |  | could | Not yet |
+| Smooth slow motion | Invents in-between frames | Inspector, Speed, Smooth: follows what moves, or fades. Free, on this computer; the clip shows it when it is there | `repair_picture` | could | Built |
 | Keep pitch | Voices stay natural when retimed | On by default |  | must | Built |
 | Fit to duration | Retimes a clip to fill a slot | Type the length you want | `stretch_clip` | should | Built |
 | Gentle speech speed-up | About 1.03x to 1.12x on talking heads | Type 105 % | Suggested by the copilot | should | Built |
@@ -163,7 +163,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Automatic punch-ins | Small zoom on emphasis | Punch in | `punch_ins` | must | Built |
 | Slow zoom on stills | Keeps product photos moving | Motion presets for stills | `set_motion` | should | Built |
 | Stabilize | Removes shake | Inspector, Steady the shot, with strength. It says how much closer the picture comes | `steady_shot` | should | Built |
-| Lens correction | Straightens wide-angle bend |  |  | could | Not yet |
+| Lens correction | Straightens wide-angle bend | Effects, Repair, Straighten lens. One slider, no list of cameras | `add_effect` | could | Built |
 | Linked multi-format versions | One edit in four shapes; changes carry over | "Update the others" makes the other shapes again from the changed one, when asked | `update_versions` | should | Built |
 | Flip, mirror | Reverses the picture | Flip buttons | `set_clip` | should | Built |
 | Corner pin | Maps a picture onto a surface | Inspector, "Put something on a screen in it": four corners on the picture, pulled onto the edges next to them | `lay_on_thing` | could | Built |
@@ -183,7 +183,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Track matte, luma matte | One layer masks another | Inspector, "Inside the layer above": a clip is only seen inside a title, a shape, a cut-out, or where something is bright or dark. Video inside of letters | `show_inside`, `fill_letters` | could | Built |
 | Motion tracking | Pins a label or sticker to a moving thing | Draw a box, and a title, sticker or picture stays with it, grows and turns with it. It finds the thing again after it was covered, and leaves a note where it is not sure | `follow_thing` | should | Built |
 | Object removal | Erases a thing from a shot | Pictures only, by describing the change | Image edit models | could | Partly |
-| Text behind the subject | Headline between person and background | Cut-out copy of the clip above the title | Asked for in words | should | Partly |
+| Text behind the subject | Headline between person and background | Menu of a title, Put behind the person. Stickers under the title are covered by the person too | `put_text_behind` | should | Built |
 | Extend the frame | Paints beyond the edges to fit a new shape | Pictures only | Image edit models | should | Partly |
 | Depth blur, rack focus | Fakes lens focus | Cinema finishing with little effect on clips or ads |  | - | Left out |
 | Relighting | Adds light after the shoot | Narrow use and heavy compute |  | - | Left out |
@@ -210,7 +210,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Node grading | Color as a graph | Specialist tool; an effect stack covers the need |  | - | Left out |
 | Reference stills | Save and compare frames | Shift+H keeps the picture, H lays it beside the one of now, "Match the clip to it" | `keep_still`, `match_color` | could | Built |
 | Grade a whole sequence or group | One change across many shots | Adjustment clip over the whole video | `add_adjustment` | should | Built |
-| Video noise reduction | Cleans dark, grainy footage |  |  | could | Not yet |
+| Video noise reduction | Cleans dark, grainy footage | Inspector, Repair the picture, Less noise: three strengths, worked out over several frames. Or the effect of the same name, which shows at once | `repair_picture`, `add_effect` | could | Built |
 | Film look, grain | Adds texture | Film grain, old film | `add_effect` | could | Built |
 | Product-color guard | Keeps packaging color true after looks | Look strength per clip | The copilot leaves the product alone when told | should | Partly |
 
@@ -218,7 +218,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
-| Effect library | Blur, glow, distort, stylize | 30 effects | `add_effect` | must | Built |
+| Effect library | Blur, glow, distort, stylize | 33 effects | `add_effect` | must | Built |
 | Effect stack | Reorder, bypass, remove | Order, switch off, remove | `set_effect` | must | Built |
 | Keyframe any setting, with easing | Animate effects over time | Every number | `set_keyframes` | must | Built |
 | Graph editor | Shape motion by curve | Curve editor for every step | `set_keyframes` with easing | should | Built |
@@ -226,11 +226,11 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | In, out and loop animations | One-click entrances and exits | 26 motions | `set_motion` | must | Built |
 | Blur a face or number plate | Privacy | Follow something: blur, pixelate or cover it wherever it goes. Hide faces: everybody, or only those you choose. The face finder has not run on real footage here | `follow_thing`, `hide_faces`, `follow_rest` | should | Built |
 | Social effects | Glitch, shake, VHS, light leak | Glitch, shake, VHS, light leak | `add_effect` | should | Built |
-| Beauty and retouch | Skin and face changes |  |  | could | Not yet |
+| Beauty and retouch | Skin and face changes | Effects, Repair, Smoother skin: blotches go; pores, eyes and hair stay. A brighter face with Correct one place, which follows it. No reshaping, no make-up | `add_effect`, `follow_thing` | could | Partly |
 | Stickers, GIFs, emoji | Social graphics | Shapes and pictures with transparency. No sticker library | Makes a sticker as a picture | should | Partly |
 | Third-party plug-ins | Effects from other vendors | Large platform cost with no launch benefit |  | - | Left out |
 | Upscale | Raises resolution | Sharpen a picture or video | Paid models | should | Built |
-| Flicker removal | Fixes lamps and screens that pulse on camera |  |  | could | Not yet |
+| Flicker removal | Fixes lamps and screens that pulse on camera | Inspector, Repair the picture, No flicker: takes out the pulse and the bands of lamps. Bands that crawl slower than once a second stay | `repair_picture` | could | Built |
 | Deblur, sharpen | Rescues soft footage | Sharpen effect | Paid models | could | Partly |
 | Preview cache | Heavy sections still play smoothly | Smooth copies are made on arrival instead |  | should | Not yet |
 | Visual effect previews | See an effect before applying it | Previews run on your own clip |  | should | Built |
@@ -259,7 +259,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Lower thirds | Name and role | Name and role, and one click for a label on everybody who speaks | `add_text`, `add_name_labels` | should | Built |
 | Animated text | Words that move | In, out and loop | `set_motion` | must | Built |
 | Brand kit | Fonts, colors and logo applied everywhere | Logo, colours, fonts, tone, words to avoid, spellings. Several kits can be kept, one of them for new projects | Used in everything it writes and makes; `use_from_shelf` | must | Built |
-| Linked styles | Change once, update every title |  |  | should | Not yet |
+| Linked styles | Change once, update every title | Text panel, Styles, or Inspector, Text: change one title, "Update all 12" | `set_text_style`, `follow_text_style` | should | Built |
 | Hook headline | Big line for the first 3 seconds | Hook styles and 79 hook patterns | Writes them for this video | must | Built |
 | End card and call to action | Button, offer, logo, web address | Button, end card, website | Part of every ad it builds | must | Built |
 | Price and offer badges | "$29 today only" | Price and offer badges, and a price that drops | `add_text`, `add_card` | should | Built |
@@ -309,13 +309,13 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Compressor, limiter, gate | Evens out level | "Even out" on a clip, limiter on the whole video | `set_audio` | must | Built |
 | Noise removal, voice isolation | Cleans up speech | Clean up the voice: a simple filter, or a paid service | clean-voice | must | Built |
 | De-reverb, de-ess | Reduces room echo and harsh S sounds | Inspector, Sound, Repair, in this browser. Harsh S sounds go; of the echo mostly what rings on after words. The paid voice service removes more | `set_audio` | should | Partly |
-| One-click studio voice | All the speech fixes at once | One switch for cleaning, one for evening out | Asked for in words | should | Partly |
+| One-click studio voice | All the speech fixes at once | Inspector, Sound, Studio voice. Takes out steady noise only | `studio_voice` | should | Built |
 | Auto ducking | Music drops under speech | Music drops under speech, amount per track | `set_track` | must | Built |
 | Loudness normalization | Consistent playback level | -14 LUFS and -1 dBTP on export | Always | must | Built |
 | Match levels between speakers | Two voices, one level | Level the volume of several clips | Asked for in words | should | Built |
 | Fix sound in one ear | Plays a one-sided voice in both ears, or splits two mics apart | Left, right or both | `set_audio` | must | Built |
 | Music library | Licensed tracks | Free built-in beds, or your own files; no licensed catalogue | Makes music | should | Partly |
-| Retime music to fit | The track ends when the video ends | Music ends with the video, faded out. It is not re-cut | Always | should | Partly |
+| Retime music to fit | The track ends when the video ends | Menu of the music, Cut it to fit: whole bars, to the last frame or to a marker | `fit_music` | should | Built |
 | Sound-effect library | Whoosh, click, pop | Built-in whooshes, clicks and pops, free | `add_clip` | should | Built |
 | AI sound effects | Made from a description | Generate, Sound | sound-effect | should | Built |
 | AI music | Made from a description | Generate, Music | music | should | Built |
@@ -358,7 +358,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Borrow a reference ad's structure | Its timing and beats, not its content | 18 ready structures | Attach the ad or its text and ask for its structure | should | Partly |
 | Pattern interrupts | Something changes every few seconds | Rhythm check marks stretches where nothing changes | Same | should | Built |
 | Titles, descriptions, hashtags | Post copy | Post texts per clip and per ad, for every platform it runs on | Same | should | Built |
-| Cover frame | Picks and titles a thumbnail | Save any frame as a picture | The copilot picks and titles one | should | Partly |
+| Cover frame | Picks and titles a thumbnail | Inspector of a timeline, Cover: six moments to choose from, words on it, a picture beside the export | `find_covers`, `set_cover`, `look_at_cover` | should | Built |
 | Eye-contact correction | Turns eyes to the camera |  |  | could | Not yet |
 | Quality check before export | A second look for mistakes | Before export | `check_video`: Claude looks at the finished frames | must | Built |
 | Claims and ad-policy check | Flags risky wording | Before export and while writing | Same | should | Built |

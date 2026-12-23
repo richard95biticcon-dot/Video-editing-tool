@@ -134,7 +134,7 @@ describe('fit_music', () => {
     expect(two!.transitionIn).toMatchObject({ type: 'dissolve', align: 'end', duration: 3, same: 1 });
     expect(two!.audio.fadeOut).toBe(0);
     expect(checkSequence(e.seq, e.project)).toEqual([]);
-    expect(e.lastNotes[0]).toBe('The music is cut at 0:10.0. Nobody will hear it. Its ending falls on 0:27.0.');
+    expect(e.lastNotes[0]).toBe('The music is cut at 0:10.0. That should not be heard. Its ending falls on 0:27.0.');
   });
 
   it('is one step, and does it anew when the video has another length', () => {

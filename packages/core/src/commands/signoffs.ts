@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { lineWidth } from '../boxes';
 import { apart, givenBy, readable, type Given } from '../cards';
 import { fitSize, refScale, type Size } from '../layout';
-import { keepSafe, safeArea, targetPlatforms } from '../safe';
+import { clearOf } from '../readyScenes';
 import { exactFps } from '../time';
 import { clipEnd, handles } from '../timeline';
 import type { Asset, BrandKit, Project, Track } from '../types';
@@ -79,6 +79,8 @@ const oneLine = (text: string, size: number, width: number): number => Math.roun
 /** A little above the middle, where the eye takes something for the middle. */
 const HIGH = -0.015;
 const GAPS = { logo: 84, lines: 38 };
+/** The last line of a stamp stands on a label, which needs more room: so much lower, and so much around it. */
+const LABEL = { down: 30, padX: 38, padY: 20 };
 /** How large things are. The logo as the side of a square of its area, words as the size of their letters. */
 const SIZES = {
   tall: { logo: 540, name: 150, line: 62, site: 54, most: { width: 0.74, height: 0.28 } },
@@ -87,8 +89,14 @@ const SIZES = {
   card: { logo: 200, name: 80, line: 46, site: 46, most: { width: 0.34, height: 0.17 } },
 };
 
-function layout(ctx: CommandContext, given: Given, logo: Asset | undefined, texts: { line: string; site: string }, card: boolean): Layout {
+/** Where words are neither under the buttons of the apps nor on the captions. */
+type Free = ReturnType<typeof clearOf>;
+/** As close to y as something this tall can stand there. The address at the bottom is what people should read. */
+const keepIn = (y: number, height: number, { top, bottom }: Free): number => (bottom - top < height ? (top + bottom) / 2 : Math.min(bottom - height / 2, Math.max(top + height / 2, y)));
+
+function layout(ctx: CommandContext, given: Given, logo: Asset | undefined, texts: { line: string; site: string }, way: SignOff['id'], clear: Free): Layout {
   const { seq } = ctx;
+  const card = way === 'strip';
   const ref = refScale(seq);
   const frame = { width: seq.width / ref, height: seq.height / ref };
   const tall = frame.height > frame.width;
@@ -105,12 +113,14 @@ function layout(ctx: CommandContext, given: Given, logo: Asset | undefined, text
   const beside = card && next.every((w) => w.size >= CARD.small);
   const words = beside ? next : fitted(card ? inside : frame.width * 0.84);
   const height = words.reduce((sum, w, i) => sum + (i ? GAPS.lines : GAPS.logo) + w.size, picture.height);
-  let bottom = frame.height * HIGH - height / 2 + picture.height;
+  const under = way === 'stamp' ? LABEL.down + LABEL.padY + 10 : 10;
+  const middle = keepIn(frame.height * HIGH + under / 2, height + under, clear) - under / 2;
+  let bottom = middle - height / 2 + picture.height;
   const lines = words.map((w, i) => {
     bottom += (i ? GAPS.lines : GAPS.logo) + w.size;
     return { ...w, y: bottom - w.size / 2 };
   });
-  return { beside, frame, name: { text, size }, logo: { ...picture, y: frame.height * HIGH - height / 2 + picture.height / 2 }, lines };
+  return { beside, frame, name: { text, size }, logo: { ...picture, y: middle - height / 2 + picture.height / 2 }, lines };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -134,7 +144,7 @@ class Stage {
   readonly made: string[] = [];
   private readonly lane: ReturnType<typeof pile>;
 
-  constructor(readonly ctx: CommandContext, readonly at: { start: number; seconds: number }, readonly given: Given, readonly colours: Colours, readonly plan: Layout, private readonly picture: Asset | undefined) {
+  constructor(readonly ctx: CommandContext, readonly at: { start: number; seconds: number }, readonly given: Given, readonly colours: Colours, readonly plan: Layout, readonly clear: Free, private readonly picture: Asset | undefined) {
     this.lane = pile(ctx, at.start, at.start + at.seconds);
   }
 
@@ -214,9 +224,9 @@ const WAYS: Record<SignOff['id'], (stage: Stage) => void> = {
     stage.ground();
     stage.logo(0.1, { id: 'slam', seconds: 0.26 });
     stage.rays(0.24);
-    // They come when the rays are gone, which would run through them. The last one stands on a label, which needs more room.
-    lines.forEach((line, i) => stage.text(line, 0.79 + i * 0.12, line.y + (i ? 30 : 0), {
-      in: { id: 'pop', seconds: 0.3 }, ...(i === lines.length - 1 ? { style: { fill: ground, box: { mode: 'block', color: ink, padX: 38, padY: 20, radius: 999 } } } : {}),
+    // They come when the rays are gone, which would run through them.
+    lines.forEach((line, i) => stage.text(line, 0.79 + i * 0.12, line.y + (i ? LABEL.down : 0), {
+      in: { id: 'pop', seconds: 0.3 }, ...(i === lines.length - 1 ? { style: { fill: ground, box: { mode: 'block', color: ink, padX: LABEL.padX, padY: LABEL.padY, radius: 999 } } } : {}),
     }));
   },
 
@@ -253,14 +263,14 @@ const WAYS: Record<SignOff['id'], (stage: Stage) => void> = {
   },
 
   strip(stage) {
-    const { ctx, plan: { frame, logo, lines, beside } } = stage;
+    const { ctx, clear, plan: { frame, logo, lines, beside } } = stage;
     const [first, second] = lines;
     const size = Math.min(...lines.map((l) => l.size));
     const words = first ? { width: Math.max(...lines.map((l) => lineWidth(l.text, size))), height: lines.length * 1.3 * size } : { width: 0, height: 0 };
     const gap = first ? CARD.gap : 0;
     const width = (beside ? logo.width + gap + words.width : Math.max(logo.width, words.width)) + CARD.pad * 2;
     const height = (beside ? Math.max(logo.height, words.height) : logo.height + gap * 0.7 + words.height) + CARD.pad * 1.5;
-    const y = keepSafe(0.36, height / frame.height, safeArea(ctx.seq, targetPlatforms(ctx.project))) * frame.height;
+    const y = keepIn(frame.height * 0.36, height, clear);
     // All of it moves by the same, so that it comes in as one thing.
     const enter = { id: 'slide-up' as const, seconds: 0.5, strength: 1.8 };
     const card = stage.shape('Card', 0, Infinity, { width, height, y, radius: 36, fill: stage.colours.ground, in: enter });
@@ -318,9 +328,11 @@ export const signOffCommands = [
       const colours = { ground, ink, spice: apart(given.accent, ground) > 0.18 ? given.accent : ink, other: apart(given.light, ground) > apart(given.dark, ground) ? given.light : given.dark };
       const logo = project.assets[project.brand.logoAssetId ?? ''];
       const picture = logo && logo.status !== 'error' && logo.status !== 'offline' ? logo : undefined;
+      // The last caption of the film may still be there while the colour comes in. The words only come later.
+      const clear = clearOf(project, seq, { start: ctx.frames(start + (way.covers === null ? 0 : 1)), duration: ctx.frames(seconds) });
       // Asterisks mark words in titles, and nobody means that here.
-      const plan = layout(ctx, given, picture, { line: input.line.replaceAll('*', '').trim(), site: input.website?.trim() ?? siteOf(project.brand) }, way.id === 'strip');
-      const stage = new Stage(ctx, { start, seconds }, given, colours, plan, picture);
+      const plan = layout(ctx, given, picture, { line: input.line.replaceAll('*', '').trim(), site: input.website?.trim() ?? siteOf(project.brand) }, way.id, clear);
+      const stage = new Stage(ctx, { start, seconds }, given, colours, plan, clear, picture);
       WAYS[way.id](stage);
       const made = [...stage.made];
       if (input.sound) {

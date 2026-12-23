@@ -1,5 +1,5 @@
 /** Every clip of a timeline in words, for finding one: the list beside the timeline and the command search. */
-import { cardTexts, effectDef, look, transitionDef, wordsText, type Clip, type Project, type Sequence } from '@cutroom/core';
+import { allClips, cardTexts, effectDef, look, transitionDef, wordsText, type Clip, type Project, type Sequence } from '@cutroom/core';
 import { KIND_NAMES } from './inspector/clips';
 import { matches } from './panels/match';
 import { clipLook, displayTracks, type ClipLook } from './timeline/geometry';
@@ -29,9 +29,9 @@ export function nameOfClip(clip: Clip, nested?: Sequence): string {
   return nested?.name ?? clip.name;
 }
 
-function wordsFor(clip: Clip, track: string, file: string | undefined): string {
+function wordsFor(clip: Clip, track: string, file: string | undefined, nested: Sequence | undefined): string {
   return [
-    KIND_NAMES[clip.kind], track, file, clip.note, ...(clip.card ? cardTexts(clip.card) : []),
+    KIND_NAMES[clip.kind], track, file, clip.note, ...(clip.card ? cardTexts(clip.card) : []), ...(nested?.scene ? ['scene', ...allClips(nested).map(({ clip: piece }) => piece.text?.text)] : []),
     look(clip.color.lut)?.name, ...clip.effects.map((e) => effectDef(e.type)?.name), clip.transitionIn && `${transitionDef(clip.transitionIn.type)?.name} transition`,
     clip.origin === 'ai' && 'made by AI', !clip.enabled && 'off disabled', clip.assetId && clip.audio.muted && 'muted', clip.reversed && 'reversed', clip.speed === 0 && 'frozen freeze',
     clip.ramp ? 'speed ramp' : clip.speed !== 0 && clip.speed !== 1 && `speed ${Math.round(clip.speed * 100)}%`,
@@ -43,9 +43,10 @@ export function clipRows(project: Project, seq: Sequence): ClipRow[] {
   return displayTracks(seq)
     .flatMap((track) => track.clips.map((clip): ClipRow => {
       const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
+      const nested = clip.sequenceId ? project.sequences[clip.sequenceId] : undefined;
       return {
-        id: clip.id, name: nameOfClip(clip, clip.sequenceId ? project.sequences[clip.sequenceId] : undefined), kind: clip.kind, look: clipLook(clip, track), trackId: track.id, track: track.name, start: clip.start, duration: clip.duration,
-        off: !clip.enabled || (track.kind === 'audio' ? track.muted || clip.audio.muted : track.hidden), ...(asset ? { assetId: asset.id } : {}), words: wordsFor(clip, track.name, asset?.name),
+        id: clip.id, name: nameOfClip(clip, nested), kind: clip.kind, look: clipLook(clip, track), trackId: track.id, track: track.name, start: clip.start, duration: clip.duration,
+        off: !clip.enabled || (track.kind === 'audio' ? track.muted || clip.audio.muted : track.hidden), ...(asset ? { assetId: asset.id } : {}), words: wordsFor(clip, track.name, asset?.name, nested),
       };
     }))
     .sort((a, b) => a.start - b.start);

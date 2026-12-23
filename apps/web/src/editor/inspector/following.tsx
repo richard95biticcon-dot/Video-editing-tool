@@ -14,16 +14,25 @@ import own from './seeing.module.css';
 
 const looksAt = (job: Job, assetIds: readonly (string | null | undefined)[]): boolean => job.provider === 'local' && job.kind === 'analyze' && active(job) && !!job.assetId && assetIds.includes(job.assetId);
 
+/** Work that is going on, how far it is, and the way out. `share` is 0 until it has begun. */
+export function Going({ message, share, ai, onCancel }: { message: string; share: number | null; ai?: boolean | undefined; onCancel?: (() => void) | undefined }) {
+  return (
+    <Part className={own.looking}>
+      <p><span>{message}</span>{!!share && <b>{Math.round(share * 100)}%</b>}</p>
+      <Progress value={share} {...(ai ? { tone: 'ai' as const } : {})} />
+      {onCancel && <div><Button size="sm" onClick={onCancel}>Cancel</Button></div>}
+    </Part>
+  );
+}
+
 /** How far the look at a film is. This browser does one at a time. */
 export function Looking({ assetIds, ai }: { assetIds: readonly (string | null | undefined)[]; ai?: boolean }) {
   const job = useApp((s) => Object.values(s.jobs).find((j) => looksAt(j, assetIds)));
-  const progress = job?.status === 'running' ? job.progress : 0;
   return (
-    <Part className={own.looking}>
-      <p><span>{job?.status === 'queued' ? 'Waiting for its turn' : (job?.message ?? 'Looking at the film')}</span>{!!progress && <b>{Math.round(progress * 100)}%</b>}</p>
-      <Progress value={progress} {...(ai ? { tone: 'ai' as const } : {})} />
-      {job && <div><Button size="sm" onClick={() => void cancelJob(job.id).catch(showError)}>Cancel</Button></div>}
-    </Part>
+    <Going
+      message={job?.status === 'queued' ? 'Waiting for its turn' : (job?.message ?? 'Looking at the film')} share={job?.status === 'running' ? job.progress : 0} ai={ai}
+      onCancel={job && (() => void cancelJob(job.id).catch(showError))}
+    />
   );
 }
 

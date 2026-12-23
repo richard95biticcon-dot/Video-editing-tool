@@ -1,5 +1,5 @@
 /** What the library shows: which files, in which order, in which folder, and where each one is used. */
-import { LABEL_COLORS, cardPictures, type Asset, type AssetKind, type AssetRole, type Bin, type Clip, type LabelColor, type MediaFilter, type Project, type SavedSearch } from '@cutroom/core';
+import { LABEL_COLORS, cardPictures, isMadeByAi, type Asset, type AssetKind, type AssetRole, type Bin, type Clip, type LabelColor, type MediaFilter, type Project, type SavedSearch } from '@cutroom/core';
 import { matches } from '../match';
 
 export const KINDS: Record<AssetKind, string> = { video: 'Video', image: 'Picture', audio: 'Sound', lut: 'Colour table', font: 'Font' };
@@ -102,7 +102,7 @@ export function listLibrary({ assets, bins }: Pick<Project, 'assets' | 'bins'>, 
     if (filters.role && a.role !== filters.role) return false;
     if (filters.label && a.label !== filters.label) return false;
     if (filters.use && used.has(a.id) !== (filters.use === 'used')) return false;
-    if ((filters.ai && !a.ai) || (filters.favorite && !a.favorite) || (filters.trouble && !inTrouble(a))) return false;
+    if ((filters.ai && !isMadeByAi(a)) || (filters.favorite && !a.favorite) || (filters.trouble && !inTrouble(a))) return false;
     return matches(query.trim(), a.name, a.tags.join(' '), a.description, a.role && ROLES[a.role], a.ai?.prompt, a.subclips?.map((part) => part.name).join(' '));
   });
   const folders = !deep ? childBins(bins, binId) : filtered(filters) ? [] : Object.values(bins).filter((b) => b.id !== binId && (!inside || inside.has(b.id)) && matches(query.trim(), b.name)).sort(byName);
@@ -157,6 +157,7 @@ export function usesOf(project: Project, ids: ReadonlySet<string>): Use[] {
     for (const track of seq.tracks) for (const clip of track.clips) {
       const stays = onGraphic(clip).some(has);
       if (stays || has(clip.assetId)) uses.push({ where: seq.name, what: clip.name, place: { sequenceId: seq.id, clipId: clip.id, frame: clip.start }, ...(stays ? { stays } : {}) });
+      else if (clip.takes?.some((take) => has(take.assetId))) uses.push({ where: `"${seq.name}"`, what: `Another take of "${clip.name}"` });
     }
   }
   const { brand, ad, clip } = project;
@@ -173,7 +174,7 @@ export function usesOf(project: Project, ids: ReadonlySet<string>): Use[] {
 /** Ids of media on any timeline, as one text that only changes when the set does. */
 export function usedKey(project: Project): string {
   const used = new Set<string>();
-  for (const seq of Object.values(project.sequences)) for (const track of seq.tracks) for (const clip of track.clips) for (const id of [clip.assetId, ...onGraphic(clip)]) if (id) used.add(id);
+  for (const seq of Object.values(project.sequences)) for (const track of seq.tracks) for (const clip of track.clips) for (const id of [clip.assetId, ...onGraphic(clip), ...(clip.takes ?? []).map((take) => take.assetId)]) if (id) used.add(id);
   return [...used].sort().join(' ');
 }
 

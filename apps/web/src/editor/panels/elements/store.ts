@@ -1,5 +1,6 @@
 /** What the elements panel shows. It stays as it was left while other panels are open. */
 import { create } from 'zustand';
+import { perProject } from '../../../state/perProject';
 
 /** How a new sticker comes: flat or like a print, in its own colours or in those of the brand. */
 export interface Dress {
@@ -21,3 +22,4 @@ interface ElementsState extends Dress, Closing {
 
 export const useElements = create<ElementsState>(() => ({ tab: 'graphics', query: '', style: 'clean', colors: 'own', line: '', sound: true }));
 export const setElements = useElements.setState;
+perProject(useElements, 'query', 'line');

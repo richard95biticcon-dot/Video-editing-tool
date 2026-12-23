@@ -1,5 +1,5 @@
 /** The top of the panel: what is selected, its name, and what can be done with it as a whole. */
-import { clipEnd, exactFps, findClip, type Clip } from '@cutroom/core';
+import { clipEnd, exactFps, findClip, isMadeByAi, type Clip } from '@cutroom/core';
 import type { BeatRole } from '@cutroom/core/marketing';
 import { AudioLines, Blend, Captions, Clapperboard, Eye, EyeOff, Image, MessageSquareText, MoreHorizontal, Palette, Search, Shapes, SquareStack, Type, Video, X, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -131,12 +131,16 @@ function Title({ clip }: { clip: Clip }) {
 function Facts({ clip, beats }: { clip: Clip; beats: boolean }) {
   const fps = useSequence((s) => exactFps(s.fps));
   const track = useSequence((s) => findClip(s, clip.id)?.track.name);
-  const made = useProject((p) => !!assetOf(p, clip)?.ai);
+  const made = useProject((p) => {
+    const asset = assetOf(p, clip);
+    return !!asset && isMadeByAi(asset);
+  });
+  const scene = useProject((p) => !!p.sequences[clip.sequenceId ?? '']?.scene);
   const seconds = (clipEnd(clip) - clip.start) / fps;
   return (
     <>
       {(made || clip.origin === 'ai') && (made ? <button type="button" className={css.made} title="The AI made this. Click to see how." onClick={() => openSection('ai', true)}><Tag tone="ai">AI</Tag></button> : <Tag tone="ai" title="The AI put this here">AI</Tag>)}
-      <span>{clip.shape ? SHAPE_NAMES[clip.shape.shape] : KIND_NAMES[clip.kind]}, {seconds.toFixed(seconds < 10 ? 1 : 0)} s on {track}</span>
+      <span>{clip.shape ? SHAPE_NAMES[clip.shape.shape] : scene ? 'Scene' : KIND_NAMES[clip.kind]}, {seconds.toFixed(seconds < 10 ? 1 : 0)} s on {track}</span>
       {beats && <Menu entries={() => beatEntries([clip])} trigger={<button type="button" className={css.beat} title="What this clip does in the story">{clip.beat ? BEATS[clip.beat] : 'Part of the story'}</button>} />}
     </>
   );

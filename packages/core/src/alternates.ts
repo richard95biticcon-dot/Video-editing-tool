@@ -1,36 +1,63 @@
-/** Other takes of a shot: which files they are, which clips show one of them, and where a clip goes on when another one takes its place. */
+/** Other takes of a shot: which files they are, which clips show one of them, where a clip goes on when another one takes its place, and which ones stay with it. */
 import type { Capability } from './api';
 import { UNSPACED } from './captions';
 import type { Transcripts } from './commands/define';
 import { takesOfLines } from './recorded';
 import { allClips, sourceSpan } from './timeline';
-import type { Asset, Clip, Sequence } from './types';
+import type { Asset, Clip, ClipTake, Sequence } from './types';
 
 type Files = Readonly<Record<string, Asset>>;
 
 /** Only what can be seen is put next to each other. */
 export const isPictured = ({ kind }: Pick<Asset, 'kind'>): boolean => kind === 'image' || kind === 'video';
 
+/** Whether a file can take the place of a sound, or else of a picture. What is heard in a video is a sound as well. */
+export const canReplace = (file: Pick<Asset, 'kind' | 'hasAudio'>, sound: boolean): boolean => (sound ? file.kind === 'audio' || file.hasAudio : isPictured(file));
+
+/** Repairs of this computer clean up what was filmed. Nothing in them was thought up. */
+export const isMadeByAi = ({ ai }: { ai?: { capability: string } | undefined }): boolean => !!ai && ai.capability !== ('repair-video' satisfies Capability);
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Which files are takes of the same shot
 
 /** These show the same as before, only sharper, cut out or with other lips. */
-const SAME_PICTURE = new Set<string>(['remove-background', 'upscale-image', 'upscale-video', 'remove-video-background', 'edit-video', 'lipsync'] satisfies Capability[]);
+const SAME_PICTURE = new Set<string>(['remove-background', 'upscale-image', 'upscale-video', 'remove-video-background', 'repair-video', 'edit-video', 'lipsync'] satisfies Capability[]);
 /** These begin with something that is there and change it. */
 const CHANGES = new Set<string>([...SAME_PICTURE, 'edit-image' satisfies Capability]);
+/** These also keep what happens at every moment of the part they were made from. */
+const SAME_TIME = new Set<string>([...SAME_PICTURE, 'clean-voice' satisfies Capability]);
+/** And these change the picture alone. What is said stays known, and so does everything about it. */
+export const KEEPS_SOUND: ReadonlySet<string> = new Set<string>(['upscale-video', 'remove-video-background', 'repair-video'] satisfies Capability[]);
 /** Two wishes that share this much of their words are for the same shot. */
 const ALIKE = 0.6;
 
 const sourceOf = (assets: Files, { ai }: Asset): Asset | undefined => ai?.sourceAssetIds?.flatMap((id) => assets[id] ?? []).find(isPictured);
 
-/** The shot as it was made or filmed, before it was sharpened, cut out and so on. */
-function shotOf(assets: Files, asset: Asset): Asset {
-  let shot = asset;
-  for (const seen = new Set<string>(); SAME_PICTURE.has(shot.ai?.capability ?? '') && !seen.has(shot.id); ) {
-    seen.add(shot.id);
-    shot = sourceOf(assets, shot) ?? shot;
+/** What a version was made from, and the second of it at which it begins. The browser cuts out a part and keeps the rest of the file. */
+export function stepBack({ ai }: Asset): { id: string; from: number } | null {
+  const id = SAME_TIME.has(ai?.capability ?? '') && ai!.sourceAssetIds?.[0];
+  const whole = ai?.provider === 'local' && ai.capability === 'remove-video-background';
+  return id ? { id, from: whole ? 0 : Number(ai!.params?.from) || 0 } : null;
+}
+
+export interface Origin {
+  /** The shot as it was made or filmed, before it was sharpened, cut out and so on. It can be gone from the library by now. */
+  id: string;
+  /** The oldest version of it that is still there. */
+  shot: Asset;
+  /** The second of the shot at which the file begins. */
+  at: number;
+}
+
+export function originOf(assets: Files, asset: Asset): Origin {
+  let origin: Origin = { id: asset.id, shot: asset, at: 0 };
+  const seen = new Set<string>();
+  for (let file: Asset | undefined = asset; file && !seen.has(file.id); file = assets[origin.id]) {
+    seen.add(file.id);
+    const step = stepBack(file);
+    if (step) origin = { id: step.id, shot: assets[step.id] ?? file, at: origin.at + step.from };
   }
-  return shot;
+  return origin;
 }
 
 const wordsIn = (text: string): Set<string> => new Set((text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).flatMap((word) => (UNSPACED.test(word) ? [...word] : word)));
@@ -55,8 +82,9 @@ function sameWish(a: Asset, b: Asset): boolean {
 
 /** 3: another take. 2: the same one, sharper or cut out. 1: what it was before it was changed, or what was made of it. 0: another shot. */
 function closeness(assets: Files, a: Asset, b: Asset): number {
-  const [x, y] = [shotOf(assets, a), shotOf(assets, b)];
-  if (x.id === y.id) return 2;
+  const [first, second] = [originOf(assets, a), originOf(assets, b)];
+  if (first.id === second.id) return 2;
+  const [x, y] = [first.shot, second.shot];
   if ((x.filmedFor && x.filmedFor === y.filmedFor) || sameWish(x, y)) return 3;
   const madeFrom = (made: Asset, before: Asset): boolean => CHANGES.has(made.ai?.capability ?? '') && sourceOf(assets, made)?.id === before.id;
   return madeFrom(x, y) || madeFrom(y, x) ? 1 : 0;
@@ -99,11 +127,51 @@ function wordsAgain(clip: Clip, take: Asset, fps: number, transcripts: Transcrip
 }
 
 /**
- * The second of another take at which a clip begins that shows `before` now. Two that are equally long show the same at the same moment, as two
- * versions of one shot do. If not, the same words count, and without any the beginning of the file.
+ * The second of another take that shows what a clip begins with now. What a clip keeps with it is known, and so is where versions of one file
+ * begin, even if they were made from different parts of it. Then this can lie before the beginning. Two others that are equally long show the
+ * same at the same moment. If they are not, the same words count, and without any the beginning of the file.
  */
-export function goesOnAt(clip: Clip, before: Asset | undefined, take: Asset, fps: number, transcripts: Transcripts = {}): number {
+function lineUp(clip: Clip, take: Asset, assets: Files, fps: number, transcripts: Transcripts = {}): number {
+  const before = assets[clip.assetId ?? ''];
   if (!before || !take.duration) return 0;
+  const [now, next] = [before, take].map(({ id }) => clip.takes?.find((t) => t.assetId === id));
+  if (now && next) return next.at + clip.sourceIn - now.at;
+  const [was, is] = [originOf(assets, before), originOf(assets, take)];
+  if (was.id === is.id) return clip.sourceIn + was.at - is.at;
   if (before.duration > 0 && Math.abs(take.duration - before.duration) < SAME_LENGTH) return clip.sourceIn;
   return clip.reversed ? 0 : (wordsAgain(clip, take, fps, transcripts) ?? 0);
+}
+
+/** The second of another take at which a clip begins that shows it instead of what it shows now. */
+export const goesOnAt = (clip: Clip, take: Asset, assets: Files, fps: number, transcripts?: Transcripts): number => Math.max(0, lineUp(clip, take, assets, fps, transcripts));
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Takes that stay with a clip
+
+const shownBy = ({ assetId }: Pick<Clip, 'assetId'>) => (take: ClipTake): boolean => take.assetId === assetId;
+
+/** With the one that is shown. It is missing where a clip got its media back from an older version of the video. */
+const all = (clip: Pick<Clip, 'assetId' | 'takes' | 'sourceIn'>): ClipTake[] => {
+  const { assetId, takes = [], sourceIn } = clip;
+  return !assetId || takes.some(shownBy(clip)) ? takes : [...takes, { assetId, at: sourceIn }];
+};
+
+/** What a clip can be switched between, the one it shows among them. Empty when there is nothing to choose from. */
+export function takesOf(clip: Pick<Clip, 'assetId' | 'takes' | 'sourceIn'>, assets: Files): ClipTake[] {
+  const there = all(clip).filter((take) => take.assetId === clip.assetId || assets[take.assetId]?.status === 'ready');
+  return there.length > (clip.assetId ? 1 : 0) ? there : [];
+}
+
+/** Gives a clip files to keep as its takes, each from where it shows what the clip shows now. */
+export function joinTakes(clip: Clip, files: readonly Asset[], assets: Files, fps: number, transcripts?: Transcripts): void {
+  const takes = [...all(clip)];
+  const late = clip.sourceIn - (takes.find(shownBy(clip))?.at ?? 0);
+  for (const file of files) if (!takes.some((take) => take.assetId === file.id)) takes.push({ assetId: file.id, at: lineUp(clip, file, assets, fps, transcripts) - late });
+  if (takes.length > (clip.assetId ? 1 : 0)) clip.takes = takes;
+}
+
+/** For a place whose version could not be made: another one that was ordered with it, or else one that is still on its way. */
+export function spareTake(clip: Clip, assets: Files, failedJob: string): Asset | undefined {
+  const others = (clip.takes ?? []).flatMap(({ assetId }) => assets[assetId] ?? []).filter(({ ai }) => ai?.jobId !== failedJob);
+  return others.find((a) => a.status === 'ready') ?? others.find((a) => a.status === 'processing' && a.ai?.jobId);
 }

@@ -613,6 +613,10 @@ export interface TextContent {
   style: TextStyle;
   /** Id of the style of the project (Project.textStyles) this title goes along with. */
   follows?: string;
+  /** The point of its box that stays at x and y however long the words are, as fractions from the top left corner. Left out, the middle. */
+  pin?: [x: number, y: number];
+  /** The room it was given: how large its letters get at most, and the part of the frame's height it may take. Longer words are set smaller. */
+  room?: { size: number; height: number };
 }
 
 /**
@@ -766,6 +770,15 @@ export interface SpeedPoint {
   speed: number;
 }
 
+/** One of the versions a clip can be switched between. */
+export interface ClipTake {
+  assetId: string;
+  /** The second of its file in which all takes of the clip show the same moment. Can lie before the beginning. */
+  at: number;
+  /** Only while a clip shows it that it is too short for: how long the clip was before, and how long with it, in frames. */
+  short?: { was: number; is: number };
+}
+
 export interface Clip {
   id: string;
   kind: ClipKind;
@@ -787,6 +800,8 @@ export interface Clip {
   /** When present, replaces `speed` with a curve. */
   ramp?: SpeedPoint[];
   preservePitch: boolean;
+  /** Only on a sound: it begins again when its file is over, and for so many seconds the end of one round lies over the beginning of the next. */
+  loop?: number;
 
   fit: Fit;
   transform: Transform;
@@ -834,6 +849,8 @@ export interface Clip {
    * play in the time of this clip, however long it turns out.
    */
   timed?: { seconds?: number };
+  /** Other versions of its shot or its line that stay with a clip, the one it shows among them. An export only knows that one. See alternates.ts. */
+  takes?: ClipTake[];
   /** Only on a voice that speaks for somebody else, as in a translated video. */
   line?: SpokenLine;
   /** Story beat, used by variants and Creative QA. */
@@ -962,6 +979,16 @@ export interface PostText {
   text: string;
 }
 
+/** What a small moving graphic was laid out from, so that it can be laid out again with other words. */
+export interface SceneOrigin {
+  /** The ready one (readyScenes.ts), or "own" for one that was described. */
+  id: string;
+  /** Its colours and fonts. */
+  look?: { light: string; dark: string; accent: string; heading: string; body: string };
+  /** Where words could stand, clear of the captions and of the buttons of the apps: pixels from the middle of a frame whose short side is 1080. */
+  clear?: { left: number; right: number; top: number; bottom: number };
+}
+
 export interface Sequence {
   id: string;
   name: string;
@@ -988,6 +1015,8 @@ export interface Sequence {
   posts?: Record<string, PostText>;
   /** The sequence this one was copied from. */
   madeFrom?: string;
+  /** Only on a small moving graphic. Its last picture stays while its clip goes on. */
+  scene?: SceneOrigin;
   /** What it was translated into, as a code such as "de". Left out, it is in the language it was made in. */
   language?: string;
   /** What a row of a table put into this copy, by the name of the field in the original. */

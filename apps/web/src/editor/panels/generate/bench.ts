@@ -6,6 +6,7 @@ import { showError } from '../../../state/app';
 import { getProject, select } from '../../../state/project';
 import { currentSeconds } from '../../../state/transport';
 import { useMakeDraft, type MakeDraft } from '../../../state/view';
+import { joinVersions } from '../../../takes/clip';
 import { jobFor } from './jobs';
 import { EMPTY, type Form } from './prepare';
 
@@ -48,7 +49,7 @@ export function takeDraft(): void {
 
 // ---------------------------------------------------------------------------------------------------------------------
 
-/** Starts it, once or in several versions, and keeps a place on the timeline for the first. `usd` is the price on the button. */
+/** Starts it, once or in several versions, and keeps a place on the timeline for the first, with the others as its takes. `usd` is the price on the button. */
 export async function begin(request: MakeRequest, versions: number, usd: number | null | undefined, places: boolean): Promise<void> {
   const requests = Array.from({ length: versions }, (_, i): MakeRequest => {
     const seed = Number(request.params?.seed);
@@ -63,7 +64,10 @@ export async function begin(request: MakeRequest, versions: number, usd: number 
   if (failed) showError(failed.reason);
   const first = started.findIndex((s) => s.status === 'fulfilled');
   if (!places || first < 0) return;
-  const clipId = reserve((started[first] as PromiseFulfilledResult<{ jobId: string }>).value, requests[first]!, at);
-  if (clipId) select([clipId]);
+  const made = started.flatMap((s) => (s.status === 'fulfilled' ? [s.value] : []));
+  const clipId = reserve(made[0]!, requests[first]!, at);
+  if (!clipId) return;
+  joinVersions(clipId, made);
+  select([clipId]);
 }
 

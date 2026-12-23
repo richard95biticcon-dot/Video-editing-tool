@@ -12,6 +12,7 @@ import type { Asset, Clip, SpokenLine, Track, TranscriptWord } from '../types';
 import { freeName } from '../versions';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { captionTrack, layCaptions, styleCaptions } from './graphics';
+import { rewriteScene } from './readyScenes';
 import { recaption, recordedWith } from './repair';
 import { addCopy, copySequence } from './structure';
 import { wordCommands } from './words';
@@ -140,7 +141,8 @@ export const dubCommands = [
 
       for (const { text, places } of input.written) for (const { clipId, field } of places) {
         const clip = twin(clipId);
-        if (clip.card && field) clip.card.fields[field] = text;
+        if (clip.sequenceId) rewriteScene(ctx, clip, (old, key) => (key === field ? text : old));
+        else if (clip.card && field) clip.card.fields[field] = text;
         else if (clip.text) Object.assign(clip, { name: text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60) }).text!.text = text;
       }
 

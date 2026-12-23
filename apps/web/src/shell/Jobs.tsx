@@ -1,4 +1,4 @@
-import type { Job } from '@cutroom/core';
+import { isMadeByAi, type Job } from '@cutroom/core';
 import { Activity, CircleAlert, Download, RotateCw, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { ago, bytes, money } from '../lib/format';
@@ -60,16 +60,17 @@ export function JobsButton() {
 function JobLine({ job }: { job: Job }) {
   const bad = job.status === 'failed' || job.status === 'unknown';
   const cost = job.costUsd ?? job.estimateUsd;
+  const byAi = job.kind === 'generate' && isMadeByAi({ ai: job.request });
   return (
     <article>
       <div>
         <strong title={job.title}>{job.title}</strong>
-        {job.kind === 'generate' && <Tag tone="ai">AI</Tag>}
+        {byAi && <Tag tone="ai">AI</Tag>}
         {active(job) && <IconButton size="sm" label="Cancel" icon={<X size={13} />} onClick={() => act(cancelJob(job.id))} />}
         {(bad || job.status === 'cancelled') && <IconButton size="sm" label={job.status === 'unknown' ? 'Send it again. This may be charged twice' : 'Try again'} icon={<RotateCw size={12} />} onClick={() => act(retryJob(job.id))} />}
         {!active(job) && <IconButton size="sm" label="Remove from this list" icon={<X size={13} />} onClick={() => act(dismissJob(job.id))} />}
       </div>
-      {active(job) && <Progress value={job.status === 'queued' ? 0 : job.progress} {...(job.kind === 'generate' ? { tone: 'ai' as const } : {})} />}
+      {active(job) && <Progress value={job.status === 'queued' ? 0 : job.progress} {...(byAi ? { tone: 'ai' as const } : {})} />}
       {bad && <p data-bad><CircleAlert size={12} /> {job.error?.message} {job.error?.hint}</p>}
       {job.status === 'done' && job.downloadUrl ? (
         <a href={job.downloadUrl} download={job.fileName}><Download size={13} /> {job.fileName}{job.sizeBytes ? ` (${bytes(job.sizeBytes)})` : ''}</a>

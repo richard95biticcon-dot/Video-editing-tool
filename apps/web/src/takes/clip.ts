@@ -1,0 +1,66 @@
+/** The takes that stay with a clip: going through them, giving it others, and what was made for it. */
+import { canReplace, clipEnd, findClip, type Clip } from '@cutroom/core';
+import type { Made } from '../ai/generate';
+import { targets } from '../editor/actions';
+import { pickAssets } from '../kit';
+import { toast } from '../state/app';
+import { getProject, getSequence, run, type RunOptions } from '../state/project';
+import { currentFrame, seek } from '../state/transport';
+
+const clipOf = (clipId: string): Clip | undefined => findClip(getSequence(), clipId)?.clip;
+
+/** Where the picture is elsewhere, it goes to the clip. Nobody can choose between takes that are not seen. */
+function watch(clipId: string): void {
+  const clip = clipOf(clipId);
+  const at = currentFrame();
+  if (clip && (at < clip.start || at >= clipEnd(clip))) seek(clip.start);
+}
+
+/** The next take, or the one before, of what is selected or lies at the playhead. */
+export function switchTake(back = false): void {
+  const clipIds = targets();
+  const had = clipIds.some((id) => clipOf(id)?.takes);
+  if (!clipIds.length) toast('Select a clip first.', { detail: 'Then this goes through its takes.' });
+  const [first] = (clipIds.length && run('next_take', { clipIds, back })?.output.switched) || [];
+  if (!first) return;
+  watch(first.clipId);
+  if (!had) toast(`This is take ${first.take} of ${first.of}.`, { detail: 'Your library has other versions of this shot. They stay with the clip now.' });
+}
+
+export function chooseTake(clipId: string, assetId: string): void {
+  if (run('keep_take', { assetId, clipIds: [clipId] })) watch(clipId);
+}
+
+/** Lets the person pick files to keep with a clip as its takes. */
+export async function addTakes(clipId: string): Promise<void> {
+  const clip = clipOf(clipId);
+  if (!clip) return;
+  const own = clip.takes?.map((t) => t.assetId) ?? [clip.assetId!];
+  const { id: projectId } = getProject();
+  const picked = await pickAssets({
+    title: `Other takes of "${clip.name}"`, about: 'They stay with the clip, and one key goes from one to the next. What it shows now does not change.',
+    kinds: clip.kind === 'audio' ? ['audio', 'video'] : ['video', 'image'], multiple: true, fits: (a) => !own.includes(a.id) && canReplace(a, clip.kind === 'audio'),
+  });
+  if (picked.length && getProject().id === projectId) run('set_takes', { clipId, assetIds: [...own, ...picked] });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What was made for a clip
+
+/**
+ * Gives a clip a new version of something it shows, and shows it, unless somebody chose another take in the meantime. The version stays with the
+ * clip when that is undone. Null when the clip is gone or was given other media.
+ */
+export function giveVersion(clipId: string, before: string, made: string, how?: RunOptions): 'shown' | 'kept' | null {
+  const clip = clipOf(clipId);
+  if (!clip || (clip.assetId !== before && !clip.takes?.some((t) => t.assetId === before)) || !run('join_takes', { clipId, assetIds: [made] }, how)) return null;
+  return clip.assetId === before && run('keep_take', { assetId: made, clipIds: [clipId] }, how) ? 'shown' : 'kept';
+}
+
+/** Several versions that were ordered for one place stay with the clip there, already while they are being made. */
+export function joinVersions(clipId: string, versions: readonly Made[]): void {
+  if (versions.length < 2) return;
+  const join = (assetIds: string[]) => assetIds.length && clipOf(clipId) && run('join_takes', { clipId, assetIds });
+  join(versions.flatMap(({ asset }) => asset?.id ?? []));
+  for (const { asset, done } of versions) if (!asset) done.then(({ id }) => join([id]), () => {});
+}

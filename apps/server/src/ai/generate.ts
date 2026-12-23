@@ -1,5 +1,5 @@
 /** Answers "what would this cost" and "make it": picks a model, checks the request, the price and the limits, reserves a place in the library and starts the job. */
-import type { Asset, AssetKind, AssetRole, Capability, Estimate, EstimateRequest, GenerateRequest, GenerateResponse, ModelInfo } from '@cutroom/core';
+import { facesIn, type Asset, type AssetKind, type AssetRole, type Capability, type Estimate, type EstimateRequest, type GenerateRequest, type GenerateResponse, type ModelInfo } from '@cutroom/core';
 import { z } from 'zod';
 import { ServerError, type Services } from '../contracts';
 import { toApiError } from '../errors';
@@ -47,6 +47,8 @@ interface Result {
   label: string;
   /** The description says more about the result than the name of what went in. */
   fromWords?: boolean;
+  /** The same footage, only in a better state: what is known about it stays true. */
+  same?: boolean;
 }
 
 const RESULTS: Partial<Record<Capability, Result>> = {
@@ -59,6 +61,7 @@ const RESULTS: Partial<Record<Capability, Result>> = {
   'edit-video': { kind: 'video', label: 'edited' },
   'upscale-video': { kind: 'video', label: 'enlarged' },
   'remove-video-background': { kind: 'video', label: 'cut-out' },
+  'repair-video': { kind: 'video', label: 'repaired', same: true },
   lipsync: { kind: 'video', role: 'talking-head', label: 'new voice' },
   avatar: { kind: 'video', role: 'talking-head', label: 'talking' },
   voiceover: { kind: 'audio', role: 'voiceover', label: 'voice', fromWords: true },
@@ -81,6 +84,14 @@ function nameFor({ prompt, params, model }: Ask, { label, fromWords }: Result, [
   return about ? `${what}: ${about}` : what;
 }
 
+/** What is known about some footage and stays true when a part of it is brought into a better state. */
+function knownOf({ description, filmedFor, inset, label, faces, duration }: Asset, { from = 0, to = 0 }: Ask['params']): Partial<Asset> {
+  return {
+    ...(description && { description }), ...(filmedFor && { filmedFor }), ...(inset && { inset }), ...(label && { label }),
+    ...(faces && { faces: facesIn(faces, { start: Number(from), end: Number(to) || duration }) }),
+  };
+}
+
 function entryFor(request: GenerateRequest, { ask, sources }: Reading, result: Result): Partial<Asset> & Pick<Asset, 'kind' | 'name'> {
   const { model, prompt, params } = ask;
   const { provider, capability } = model;
@@ -92,6 +103,7 @@ function entryFor(request: GenerateRequest, { ask, sources }: Reading, result: R
     tags: request.tags ?? [],
     binId: request.binId === undefined ? (sources[0]?.binId ?? null) : request.binId,
     ...(role && { role }),
+    ...(result.same && sources[0] && knownOf(sources[0], params)),
     ...(prompt && !TELLS_NOTHING.has(capability) && { description: shorten(prompt, MAX_DESCRIPTION) }),
     ...(rights && { rights }),
     ...(hasSyntheticPerson(ask, sources) && { syntheticPerson: true }),

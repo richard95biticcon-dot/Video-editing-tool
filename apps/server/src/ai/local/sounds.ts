@@ -1,4 +1,4 @@
-/** Sound effects made in code: no key, no internet, no licence. Each one is built from filtered noise and falling tones. */
+/** Sound effects and backgrounds made in code: no key, no internet, no licence. Each one is built from filtered noise and falling tones. */
 import { Filter, Room, Saw, TAU, add, between, db, fall, mono, random, rise, samples, stereo, type Random, type Track } from './synth';
 
 interface Recipe {
@@ -174,6 +174,97 @@ function success({ length, seconds, tone }: Sound): Track {
   return out;
 }
 
+/** Seconds of its end that lie over its beginning when a background goes round. What swells has to stand where it stood then. */
+const OVERLAP = 1;
+const roundOf = (seconds: number): number => Math.max(seconds / 2, seconds - OVERLAP);
+
+/** Noise as two ears hear it: partly the same on both sides. */
+function ears({ length, rng }: Sound): Track {
+  const out = stereo(length);
+  for (let i = 0; i < length; i++) {
+    const both = noise(rng) * 0.6;
+    out.left[i] = both + noise(rng) * 0.8;
+    out.right[i] = both + noise(rng) * 0.8;
+  }
+  return out;
+}
+
+/** Air that stands still, and a trace of the hiss that every quiet recording has. */
+function room(sound: Sound): Track {
+  const out = ears(sound);
+  for (const line of [out.left, out.right]) {
+    const [low, mid, air] = [new Filter(140 * sound.tone), new Filter(800 * sound.tone), new Filter(5200 * sound.tone)];
+    // Above its limit a filter turns the wave around, so what is added there has to be turned around as well.
+    for (const [i, x] of line.entries()) line[i] = low.run(x).low * 3 + mid.run(x).low * 0.3 - air.run(x).band * 0.02;
+  }
+  return out;
+}
+
+/** Far drops that nobody can tell apart, near ones in front of them, and now and then a heavy one. */
+function rain(sound: Sound): Track {
+  const { length, seconds, tone, rng } = sound;
+  const out = ears(sound);
+  for (const line of [out.left, out.right]) {
+    const [from, to, roof] = [new Filter(1100 * tone, 0.6), new Filter(7200 * tone), new Filter(380 * tone)];
+    for (const [i, x] of line.entries()) line[i] = to.run(from.run(x).high).low * 0.16 + roof.run(x).low * 0.12;
+  }
+  const drops = (each: number, make: () => Track, gain: () => number) => {
+    for (let n = Math.round(seconds * each); n > 0; n--) add(out, make(), Math.floor(rng() * length), gain(), between(rng, -0.8, 0.8));
+  };
+  drops(70, () => knock(rng, between(rng, 1800, 6500) * tone, between(rng, 0.0015, 0.005), { q: 2, seconds: 0.03 }), () => 0.03 + 0.3 * rng() ** 3);
+  drops(4, () => knock(rng, between(rng, 700, 1500) * tone, 0.006, { thump: 0.4, thumpHz: between(rng, 350, 800), seconds: 0.07 }), () => between(rng, 0.08, 0.22));
+  return out;
+}
+
+/** Gusts that come and go, with leaves in the strong ones. */
+function wind(sound: Sound): Track {
+  const { seconds, tone, rng } = sound;
+  const out = ears(sound);
+  const swings = [1, 2, 3, 5, 8].map((times) => ({ step: (TAU * times) / roundOf(seconds), from: rng() * TAU, share: 1 / Math.sqrt(times) }));
+  const gust = (t: number) => 0.5 + 0.5 * Math.tanh(swings.reduce((sum, { step, from, share }) => sum + share * Math.sin(step * t + from), 0));
+  // It reaches the right a little later, so that it passes by.
+  for (const [line, late] of [[out.left, 0], [out.right, 0.18]] as const) {
+    const [body, howl, leaves] = [new Filter(300), new Filter(600, 5), new Filter(4300 * tone, 0.8)];
+    let force = 0;
+    for (const [i, x] of line.entries()) {
+      if (i % 64 === 0) {
+        force = gust(i / 48_000 - late);
+        body.tune(tone * (200 + 420 * force));
+        howl.tune(tone * (380 + 420 * force));
+      }
+      line[i] = (0.45 + 0.55 * force) * (body.run(x).low + howl.run(x).band * 0.3) - force ** 2 * leaves.run(x).band * 0.07;
+    }
+  }
+  return out;
+}
+
+/** One wave rolls in, breaks and runs back over the sand while the next is on its way. */
+function sea(sound: Sound): Track {
+  const { seconds, tone, rng } = sound;
+  const out = ears(sound);
+  const sizes = Array.from({ length: Math.max(1, Math.round(roundOf(seconds) / 7.5)) }, () => between(rng, 0.7, 1));
+  const period = roundOf(seconds) / sizes.length;
+  const breaks = 0.36;
+  const after = (p: number) => Math.exp(-p / 0.2);
+  for (const [line, late] of [[out.left, 0], [out.right, 0.12]] as const) {
+    const [deep, water, sand] = [new Filter(110 * tone), new Filter(400), new Filter(2600 * tone)];
+    let [swell, back] = [0, 0];
+    for (const [i, x] of line.entries()) {
+      if (i % 64 === 0) {
+        // It begins where it is calm, just before a wave.
+        const at = Math.max(0, i / 48_000 - late) / period + 0.95;
+        const p = at % 1;
+        const size = sizes[Math.floor(at) % sizes.length]!;
+        swell = size * (p < breaks ? Math.max((p / breaks) ** 2.4, after(p + 1 - breaks)) : after(p - breaks));
+        back = size * Math.exp(-(((p - 0.62) / 0.14) ** 2));
+        water.tune(tone * (320 + 3400 * swell ** 1.5));
+      }
+      line[i] = deep.run(x).low + water.run(x).low * (0.2 + 0.8 * swell) - sand.run(x).high * back * 0.05;
+    }
+  }
+  return out;
+}
+
 export const SOUNDS = {
   whoosh: { label: 'Whoosh', seconds: 0.6, words: /\b(whoo?sh(es)?|swoosh|swish|swipe|transition|fly ?by|air)\b/i, make: whoosh },
   pop: { label: 'Pop', seconds: 0.18, words: /\b(pops?|bubble|plop|blop|appear)\b/i, make: pop },
@@ -186,6 +277,10 @@ export const SOUNDS = {
   typing: { label: 'Typing', seconds: 2, words: /\b(typing|types?|keyboard|keys)\b/i, make: typing },
   error: { label: 'Error', seconds: 0.55, words: /\b(errors?|wrong|fail(ure)?|buzzer|denied|no)\b/i, make: wrong },
   success: { label: 'Success', seconds: 0.9, words: /\b(success|correct|right|win|yes|complete|achievement|level up)\b/i, make: success },
+  room: { label: 'Quiet room', seconds: 10, words: /\b(room|indoors|office|ambien(ce|t)|atmosphere)\b/i, make: room },
+  rain: { label: 'Rain', seconds: 12, words: /\b(rain(y|ing)?|drizzle)\b/i, make: rain },
+  wind: { label: 'Wind', seconds: 16, words: /\b(wind(y)?|breeze|gusts?|storm)\b/i, make: wind },
+  sea: { label: 'Sea', seconds: 16, words: /\b(sea|ocean|waves?|surf|beach|shore)\b/i, make: sea },
 } satisfies Record<string, Recipe>;
 
 export type SoundName = keyof typeof SOUNDS;

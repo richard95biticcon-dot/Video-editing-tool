@@ -5,7 +5,8 @@
 import type { Job, JobKind } from '@cutroom/core';
 import { api, ApiFailure } from '../lib/api';
 import { useApp } from './app';
-import { getProject, settleJob } from './project';
+import { dropUnmade, getProject, settleJob } from './project';
+import { whenUsable } from './uploads';
 
 export interface Work {
   signal: AbortSignal;
@@ -94,6 +95,16 @@ export async function cancelJob(id: string): Promise<void> {
   const local = here.get(id);
   if (local) local.stop.abort(new DOMException('Cancelled', 'AbortError'));
   else await api.cancelJob(id);
+}
+
+/** Cancels work whose result nobody would look for as a file, such as a repair, and leaves nothing of it in the library or among the tasks. */
+export async function callOff(id: string): Promise<void> {
+  const { assetId } = useApp.getState().jobs[id] ?? {};
+  await cancelJob(id);
+  // The server says what has become of the file a moment after the work has ended. If it was faster than this, it stays.
+  if (!assetId || await whenUsable(assetId, AbortSignal.timeout(10_000)).then(() => true, () => false)) return;
+  dropUnmade(assetId);
+  await dismissJob(id);
 }
 
 export async function retryJob(id: string): Promise<void> {

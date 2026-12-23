@@ -6,7 +6,7 @@ import { lookCommands } from './look';
 import type { CommandContext } from './define';
 
 /** One edit out of a list of them, with its own input and result. */
-const named = <T extends { name: string }, N extends T['name']>(from: readonly T[], name: N) => from.find((c) => c.name === name) as Extract<T, { name: N }>;
+export const named = <T extends { name: string }, N extends T['name']>(from: readonly T[], name: N) => from.find((c) => c.name === name) as Extract<T, { name: N }>;
 
 export const addClip = named(editCommands, 'add_clip');
 export const linkClips = named(editCommands, 'link_clips');

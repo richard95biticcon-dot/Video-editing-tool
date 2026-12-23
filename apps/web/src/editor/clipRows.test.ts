@@ -39,6 +39,13 @@ describe('clips in words', () => {
     expect(ids('scroll', 'footage')).toEqual([]);
   });
 
+  it('are found by what stands on a scene', () => {
+    const scene = makeSequence({ id: 'n', name: 'Name and role', scene: { id: 'name' }, tracks: [makeTrack('video', { id: 'nv', clips: [clip('text', 'Name', 0, { text: { text: 'Mira *Halden*', style: DEFAULT_TEXT_STYLE, width: 0.8 } })] })] });
+    const film = makeSequence({ id: 'f', tracks: [makeTrack('video', { id: 'fv', name: 'Main', clips: [clip('sequence', 'tag', 0, { sequenceId: 'n' })] })] });
+    const found = clipRows(makeProject('Test', 'edit', { sequences: { f: film, n: scene }, activeSequenceId: 'f' }), film);
+    expect(findRows(found, 'mira', 'all').map((r) => r.name)).toEqual(['Name and role']);
+  });
+
   it('are followed by the playhead', () => {
     expect([-1, 0, 29, 30, 59, 60, 900].map((frame) => rowAt(rows, frame))).toEqual([-1, 1, 1, 2, 2, 3, 3]);
     expect(rowAt([], 10)).toBe(-1);

@@ -104,8 +104,8 @@ export class Preparer {
     throw tooLarge(maxBytes);
   }
 
-  private async video(source: Original, out: string, { maxSide = 1920, maxBytes = Infinity, from = 0, to }: Options): Promise<void> {
-    const { facts, files } = source.record;
+  private async video(source: Original, out: string, { maxSide = 1920, maxBytes = Infinity, from = 0, to, fine }: Options): Promise<void> {
+    const { facts, files, asset } = source.record;
     const v = facts!.video!;
     const scaled = longSide(v, maxSide);
     const size = { width: even(scaled.width), height: even(scaled.height) };
@@ -116,10 +116,10 @@ export class Preparer {
       ...seek, ...(source.better ? fromUs(source.better) : fromUser(source.original)), ...(sound ? [...seek, ...fromUs(sound)] : []),
       '-map', source.better ? '0:v:0' : `0:${v.index}`, ...(sound ? ['-map', '1:a:0'] : facts!.audio[0] && !source.better ? ['-map', `0:${facts!.audio[0].index}`] : []),
       '-t', seconds.toFixed(3), '-map_metadata', '-1', '-map_chapters', '-1',
-      '-vf', `scale=${size.width}:${size.height}:flags=bicubic${colours(source)}:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1`, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-      '-c:v', 'libx264', '-preset', 'veryfast', ...quality, '-c:a', 'aac', '-b:a', '128k', '-ac', '2', '-movflags', '+faststart', '-f', 'mp4', out,
+      '-vf', `scale=${size.width}:${size.height}:flags=bicubic${colours(source)}:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1${fine && asset.fps ? `,fps=fps=${asset.fps}:start_time=0` : ''}`, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+      '-c:v', 'libx264', '-preset', 'veryfast', ...quality, '-c:a', 'aac', '-b:a', fine ? '256k' : '128k', '-ac', '2', '-movflags', '+faststart', '-f', 'mp4', out,
     ]);
-    await encode(['-crf', '18']);
+    await encode(['-crf', fine ? '12' : '18']);
     for (const share of [0.9, 0.7]) {
       if ((await stat(out)).size <= maxBytes) return;
       const rate = Math.floor((maxBytes * 8 * share) / seconds - 130_000);

@@ -18,7 +18,7 @@ export interface ParamDef {
 export interface EffectDef {
   id: string;
   name: string;
-  group: 'Blur' | 'Light' | 'Stylise' | 'Distort' | 'Retro' | 'Camera' | 'Frame';
+  group: 'Blur' | 'Repair' | 'Light' | 'Stylise' | 'Distort' | 'Retro' | 'Camera' | 'Frame';
   about: string;
   params: ParamDef[];
 }
@@ -41,7 +41,6 @@ export const EFFECTS: EffectDef[] = [
   { id: 'motion-blur', name: 'Directional blur', group: 'Blur', about: 'Streaks along one angle, as if the camera moved.', params: [num('amount', 'Length', 40, 0, 300, 1, 'px'), num('angle', 'Angle', 0, -180, 180, 1, '°')] },
   { id: 'zoom-blur', name: 'Zoom blur', group: 'Blur', about: 'Streaks outward from a point; energy and speed.', params: [num('amount', 'Amount', 0.25, 0, 1), num('x', 'Centre X', 0.5, 0, 1), num('y', 'Centre Y', 0.5, 0, 1)] },
   { id: 'tilt-shift', name: 'Tilt shift', group: 'Blur', about: 'Keeps a band sharp and blurs above and below, for product focus.', params: [num('amount', 'Radius', 30, 0, 120, 1, 'px'), num('y', 'Focus Y', 0.5, 0, 1), num('size', 'Band height', 0.3, 0.02, 1)] },
-  { id: 'sharpen', name: 'Sharpen', group: 'Blur', about: 'Restores bite to soft phone or upscaled footage.', params: [num('amount', 'Amount', 0.5, 0, 3)] },
   {
     id: 'spot', name: 'Hide a spot', group: 'Blur', about: 'Blurs, pixelates or covers one place of the picture, such as a face or a number plate. It can follow it.',
     params: [
@@ -49,6 +48,11 @@ export const EFFECTS: EffectDef[] = [
       num('strength', 'Strength', 0.6, 0, 1), ...place(0.2), color('color', 'Colour', '#101010'),
     ],
   },
+
+  { id: 'sharpen', name: 'Sharpen', group: 'Repair', about: 'Restores bite to soft phone or upscaled footage.', params: [num('amount', 'Amount', 0.5, 0, 3)] },
+  { id: 'denoise', name: 'Less noise', group: 'Repair', about: 'Takes grain out at once and keeps edges. For dark footage, "Repair the picture" in the Inspector is better, but takes longer.', params: [num('amount', 'Amount', 0.4, 0, 1)] },
+  { id: 'skin', name: 'Smoother skin', group: 'Repair', about: 'Evens out spots and blotches on skin. Pores, eyes and hair stay as they are. Little looks best.', params: [num('amount', 'Amount', 0.4, 0, 1), num('size', 'Size', 14, 4, 40, 1, 'px')] },
+  { id: 'lens', name: 'Straighten lens', group: 'Repair', about: 'Straightens lines that a very wide lens bent, as action cameras do. Negative for lines that bend inward. Cuts a little off at the corners.', params: [num('amount', 'Amount', 0.5, -1, 1)] },
 
   {
     id: 'local-color', name: 'Correct one place', group: 'Light', about: 'Light and colour in one place of the picture, or everywhere but there: a face brighter, a sky deeper. It can follow what is there. Also called a power window.',

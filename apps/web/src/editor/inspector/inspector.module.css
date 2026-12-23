@@ -516,6 +516,95 @@
   margin-top: 8px;
 }
 
+/* Takes */
+.takes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+  padding-block: 2px 6px;
+}
+.takes[data-wide] {
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+}
+.takes > div {
+  position: relative;
+}
+.takes button[aria-pressed] {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-s);
+}
+.takes button[aria-pressed] > span {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+}
+.takes[data-wide] button[aria-pressed] > span {
+  aspect-ratio: 16 / 9;
+}
+.takes[data-sound] button[aria-pressed] > span {
+  aspect-ratio: 5 / 2;
+}
+.takes button[aria-pressed]:hover {
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.takes button[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.takes button[aria-pressed] > b {
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  min-width: 15px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.72);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 15px;
+  text-align: center;
+}
+.takes > div > button:last-child:not([aria-pressed]) {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  background: rgb(0 0 0 / 0.72);
+  opacity: 0;
+}
+.takes > div:hover > button:last-child,
+.takes > div > button:last-child:focus-visible {
+  opacity: 1;
+}
+.takeName {
+  display: grid;
+  gap: 1px;
+  padding-bottom: 8px;
+}
+.takeName > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.takeName > b {
+  font-weight: 500;
+  color: var(--text);
+}
+.takeName > small {
+  color: var(--text-3);
+}
+.takesMore {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding-top: 8px;
+}
+.takesMore > p {
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+
 /* Effects */
 .card[data-off] > * > .body,
 .card[data-off] > * > .bar > button > span {

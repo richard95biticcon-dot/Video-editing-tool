@@ -160,7 +160,7 @@ export function openWork(ask: Ask, ctx: JobContext<WorkState>, http: VendorHttp,
     onStop: (stop) => void stops.push(stop),
     progress: (value, message) => ctx.progress(value, message),
     picture: (asset, { maxSide = 2048, maxBytes = 20e6, type = asset.hasAlpha ? 'png' : 'jpg' } = {}) => media.prepare(projectId, asset.id, 'image', { maxSide, maxBytes, type }),
-    clip: ({ maxSide = 1920 } = {}) => media.prepare(projectId, need(ask.inputs.video, 'a video').id, 'video', { maxSide, ...range() }),
+    clip: ({ maxSide = 1920, fine } = {}) => media.prepare(projectId, need(ask.inputs.video, 'a video').id, 'video', { maxSide, ...(fine && { fine }), ...range() }),
     async sound() {
       const { id } = need(ask.inputs.audio, 'a sound file');
       // In lip-sync the start and end belong to the footage.

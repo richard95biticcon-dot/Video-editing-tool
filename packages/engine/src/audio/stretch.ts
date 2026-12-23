@@ -21,7 +21,7 @@ const kernel = Float32Array.from({ length: LOBES * STEPS + 2 }, (_, i) => {
 /** Travel is followed in straight pieces of this many samples. */
 const PIECE = 64;
 
-class Scratch {
+export class Scratch {
   private buffer = stereo(0);
 
   take(length: number): Stereo {

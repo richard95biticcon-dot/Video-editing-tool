@@ -3,7 +3,7 @@
  * source ranges, speed, position, opacity, dissolves and levels, so a rough cut made here can be finished there.
  */
 import { exactFps, fpsRational } from './time';
-import { clipEnd, sequenceDuration, sourceSpan } from './timeline';
+import { clipEnd, momentIn, positionOfSourceTime, roundOf, sequenceDuration, sourceSpan, sourceTimeAt } from './timeline';
 import type { Asset, Clip, Project, Sequence, Track } from './types';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -13,6 +13,22 @@ export interface XmlExport {
   xml: string;
   /** What this format cannot express, so nobody is surprised in the other editor. */
   lost: string[];
+}
+
+/** A sound that goes round as one clip for each round, because other editors know no such thing. */
+function unrolled(clip: Clip, asset: Asset | undefined, fps: number): Clip[] {
+  const loop = clip.loop !== undefined && asset && roundOf(asset, clip);
+  if (!loop) return [clip];
+  const { loop: _loop, ...plain } = clip;
+  const [first, last] = [clip.sourceIn, clip.sourceIn + sourceSpan(clip, fps)].map((at) => at / loop.round) as [number, number];
+  const seams = Array.from({ length: Math.max(0, Math.ceil(last) - Math.floor(first) - 1) }, (_, i) => Math.round(positionOfSourceTime(clip, (Math.floor(first) + 1 + i) * loop.round, fps)));
+  const cuts = [...new Set([clip.start, ...seams, clipEnd(clip)])].sort((a, b) => a - b);
+  return cuts.slice(1).map((end, i) => {
+    const start = cuts[i]!;
+    const middle = momentIn(asset, sourceTimeAt(clip, (start + end) / 2 - clip.start - 0.5, fps), clip);
+    const piece = { ...plain, id: `${clip.id}-${i + 1}`, start, duration: end - start };
+    return { ...piece, sourceIn: Math.max(0, middle - sourceSpan(piece, fps) / 2) };
+  });
 }
 
 export function toXmeml(project: Project, seq: Sequence, pathOf: (asset: Asset) => string): XmlExport {
@@ -69,7 +85,9 @@ export function toXmeml(project: Project, seq: Sequence, pathOf: (asset: Asset) 
       if (kind === 'audio' && (clip.audio.muted || !project.assets[clip.assetId ?? '']?.hasAudio)) return '';
       const dissolve = kind === 'video' && clip.transitionIn ? `<transitionitem>${rate}<start>${clip.start - Math.floor(clip.transitionIn.duration / 2)}</start><end>${clip.start + Math.ceil(clip.transitionIn.duration / 2)}</end><alignment>center</alignment><effect><name>Cross Dissolve</name><effectid>Cross Dissolve</effectid><effectcategory>Dissolve</effectcategory><effecttype>transition</effecttype><mediatype>video</mediatype></effect></transitionitem>` : '';
       if (clip.transitionIn && clip.transitionIn.type !== 'dissolve') lost.add('transition styles (exported as dissolves)');
-      return dissolve + clipXml(clip, kind);
+      const pieces = unrolled(clip, project.assets[clip.assetId ?? ''], seq.fps);
+      if (pieces.length > 1) lost.add('sounds that go round (each round is a clip there, without the blend between them)');
+      return dissolve + pieces.map((piece) => clipXml(piece, kind)).join('');
     });
     return items.some(Boolean) ? `<track>${items.join('')}<enabled>${track.hidden || track.muted ? 'FALSE' : 'TRUE'}</enabled><locked>FALSE</locked></track>` : '';
   };

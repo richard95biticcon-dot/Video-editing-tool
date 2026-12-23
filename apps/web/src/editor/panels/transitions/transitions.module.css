@@ -42,6 +42,8 @@
   text-wrap: pretty;
 }
 .ai {
+  display: grid;
+  gap: 6px;
   padding-top: 12px;
 }
 .plain {

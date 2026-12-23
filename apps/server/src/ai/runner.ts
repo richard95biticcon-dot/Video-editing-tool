@@ -5,7 +5,7 @@
  */
 import { readdir, rm, stat } from 'node:fs/promises';
 import { join as joinPath } from 'node:path';
-import type { Asset, Job, ProviderId, Transcript, TranscriptWord } from '@cutroom/core';
+import { KEEPS_SOUND, wordsOfPart, type Asset, type Job, type Transcript, type TranscriptWord } from '@cutroom/core';
 import { ServerError, type JobContext, type Services } from '../contracts';
 import { toServerError } from '../errors';
 import { fromUs, type Ffmpeg } from '../ffmpeg';
@@ -78,7 +78,7 @@ class Slots {
 }
 
 export class Runner {
-  private readonly slots = new Map<ProviderId, Slots>();
+  private readonly slots = new Map<string, Slots>();
 
   constructor(private readonly options: RunnerOptions) {
     const { jobs } = options.services;
@@ -102,8 +102,9 @@ export class Runner {
     const model = findModel(state.ask.modelId);
     if (!model) throw new ServerError('unsupported', 'The model that was picked for this is not part of Cutroom any more.', 'Start it again with another model.', 422);
     const vendor = vendorOf(model.provider)!;
-    const slots = this.slots.get(vendor.id) ?? new Slots(vendor.slots);
-    this.slots.set(vendor.id, slots);
+    const line = model.heavy ? `${vendor.id}, long` : vendor.id;
+    const slots = this.slots.get(line) ?? new Slots(model.heavy ? 1 : vendor.slots);
+    this.slots.set(line, slots);
     const leave = await slots.enter(signal, () => ctx.progress(null, vendor.id === 'local' ? 'Waiting for the one before it' : `Waiting for its turn at ${vendor.name}`));
     try {
       ctx.progress(null, state.notes || undefined);
@@ -186,10 +187,16 @@ export class Runner {
       const words = made.words ?? (await this.timeWords(prompt, await media.file(job.projectId, asset.id, 'original')));
       return store({ language: made.language ?? 'und', provider: vendor.id, words });
     }
+    const from = Number(params.from ?? 0);
+    if (inputs.video && KEEPS_SOUND.has(model.capability) && asset.hasAudio) {
+      const known = await media.transcript(job.projectId, inputs.video.id);
+      if (known) await store({ language: known.language, provider: known.provider, words: wordsOfPart(known.words, from, asset.duration) });
+      return;
+    }
     if (!inputs.audio || !['avatar', 'lipsync', 'clean-voice'].includes(model.capability)) return;
     const known = await media.transcript(job.projectId, inputs.audio.id);
     // In lip-sync the start and end are about the footage, and the voice is used from its beginning.
-    if (known) await store({ language: known.language, provider: known.provider, words: shift(known.words, inputs.video ? 0 : Number(params.from ?? 0), asset.duration) });
+    if (known) await store({ language: known.language, provider: known.provider, words: wordsOfPart(known.words, inputs.video ? 0 : from, asset.duration) });
   }
 
   private async timeWords(script: string, path: string): Promise<TranscriptWord[]> {
@@ -254,6 +261,3 @@ export class Runner {
     for (const name of await readdir(tempDir)) if (name.startsWith(`${jobId}-`)) await rm(joinPath(tempDir, name), { force: true });
   }
 }
-
-const shift = (words: TranscriptWord[], from: number, duration: number): TranscriptWord[] =>
-  words.flatMap((w) => (w.end > from && w.start < from + duration ? [{ ...w, start: Math.max(0, w.start - from), end: Math.min(duration, w.end - from) }] : []));

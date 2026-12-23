@@ -10,6 +10,7 @@ import { hasSpeed } from './clips';
 import { Actions, Amount, Line, SelectRow, plain } from './fields';
 import css from './graphs.module.css';
 import { clamp, curvePath, rampAt, speedToY, yToSpeed, type Point } from './maths';
+import { SmoothRow } from './PictureRepair';
 import { Plot } from './Plot';
 import { Part, Section } from './section';
 
@@ -48,6 +49,7 @@ export function SpeedSection({ clips, open }: { clips: Clip[]; open?: boolean })
         <Segmented className={css.wide} label="Speed" value={speed === null ? null : String(speed)} options={PRESETS.map((s) => ({ value: String(s), label: `${s}×`.replace('0.', '.') }))} onChange={(value) => now('Change speed', { speed: Number(value) })} />
       </Part>
       {clips.length === 1 && <Length clip={clip} ripple={ripple} />}
+      <SmoothRow clips={clips} />
       <Line label="Play" words="reverse backwards direction">
         <Segmented className={css.wide} label="Direction" value={same((c) => String(c.reversed))} options={[{ value: 'false', label: 'Forwards' }, { value: 'true', label: 'Backwards' }]} onChange={(v) => now(v === 'true' ? 'Reverse' : 'Play forwards', { reversed: v === 'true' })} />
       </Line>

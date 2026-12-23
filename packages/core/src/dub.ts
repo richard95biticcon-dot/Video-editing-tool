@@ -5,6 +5,7 @@
 import { cardTemplate } from './cards';
 import type { Transcripts } from './commands/define';
 import { visibleTracks } from './evaluate';
+import { textsOn } from './readyScenes';
 import { exactFps } from './time';
 import { clipEnd, sequenceDuration } from './timeline';
 import { sentences, timelineWords, type Sentence, type TimelineWord } from './transcripts';
@@ -113,13 +114,13 @@ export const languageName = (code: string): string => {
 // ---------------------------------------------------------------------------------------------------------------------
 // What is written
 
-/** Something that is written on the screen, with every place it stands in: a title, or a field of a card. */
+/** Something that is written on the screen, with every place it stands in: a title, a field of a card, or a text on a scene by its key. */
 export interface Written {
   text: string;
   places: { clipId: string; field?: string }[];
 }
 
-export function writtenOn(seq: Sequence): Written[] {
+export function writtenOn(seq: Sequence, project?: Project): Written[] {
   const found = new Map<string, Written>();
   const add = (text: unknown, place: Written['places'][number]) => {
     if (typeof text !== 'string' || !/\p{L}/u.test(text)) return;
@@ -128,9 +129,11 @@ export function writtenOn(seq: Sequence): Written[] {
     found.set(text, known);
   };
   const clips = visibleTracks(seq).flatMap((track) => track.clips.filter((clip) => clip.enabled)).sort((a, b) => a.start - b.start || clipEnd(a) - clipEnd(b));
-  for (const { id: clipId, text, card } of clips) {
+  for (const clip of clips) {
+    const { id: clipId, text, card } = clip;
     if (text) add(text.text, { clipId });
     for (const field of (card && cardTemplate(card.template)?.fields) ?? []) if (field.type === 'text') add(card!.fields[field.key], { clipId, field: field.key });
+    for (const { key, text: words } of project ? textsOn(project, seq, clip) : []) add(words, { clipId, field: key });
   }
   return [...found.values()];
 }

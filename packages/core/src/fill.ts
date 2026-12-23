@@ -1,6 +1,7 @@
 /** Filling a timeline from a table: the {fields} in its texts, the pictures that change, and what a row puts in their place. */
 import { wordsText } from './captions';
 import { cardTexts } from './cards';
+import { textsOn } from './readyScenes';
 import type { Asset, Clip, Project, Sequence } from './types';
 
 const FIELD = /\{([^{}\n]{1,60})\}/g;
@@ -20,8 +21,8 @@ export interface Field {
 
 const textsOf = (clip: Clip): string[] => [...(clip.text ? [clip.text.text] : []), ...(clip.caption ? [wordsText(clip.caption.words)] : []), ...(clip.card ? cardTexts(clip.card) : [])];
 
-/** Everything in a timeline that a table can fill, in the order it is seen. */
-export function fieldsOf(seq: Sequence): Field[] {
+/** Everything in a timeline that a table can fill, in the order it is seen. With the project, also what is written on its scenes. */
+export function fieldsOf(seq: Sequence, project?: Project): Field[] {
   const fields = new Map<string, Field>();
   const add = (name: string, kind: Field['kind'], clipId?: string) => {
     const key = `${kind} ${fieldKey(name)}`;
@@ -31,7 +32,8 @@ export function fieldsOf(seq: Sequence): Field[] {
   };
   const clips = seq.tracks.flatMap((t) => t.clips).sort((a, b) => a.start - b.start);
   for (const clip of clips) {
-    for (const text of textsOf(clip)) for (const name of namesIn(text)) add(name, 'text', clip.id);
+    const onScene = project ? textsOn(project, seq, clip).map((t) => t.text) : [];
+    for (const text of [...textsOf(clip), ...onScene]) for (const name of namesIn(text)) add(name, 'text', clip.id);
     if (clip.column) add(clip.column, 'picture', clip.id);
   }
   for (const text of [seq.name, ...Object.values(seq.posts ?? {}).flatMap((p) => [p.title, p.text])]) for (const name of namesIn(text)) add(name, 'text');

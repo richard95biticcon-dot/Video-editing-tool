@@ -1,5 +1,6 @@
 /** Recordings of the same event, made side by side: several cameras, and microphones that ran on their own. */
 import type { Match } from './align';
+import { originOf } from './alternates';
 import { exactFps } from './time';
 import { clipEnd, positionOfSourceTime, sourceSpan, trimHead, trimTail } from './timeline';
 import { clone } from './util';
@@ -7,10 +8,16 @@ import type { Clip, Project, Ran, Together } from './types';
 
 type Known = Pick<Project, 'together' | 'assets'>;
 
-/** The recordings of the event this one belongs to, itself included. Those that left the library are not among them. */
+/** The recordings of the event this one belongs to, itself included. Those that left the library are not among them. A repaired version of one stands in its place. */
 export function ranWith({ together, assets }: Known, assetId: string): Ran[] {
-  const event = together?.find((t) => t.recordings.some((r) => r.assetId === assetId));
-  return event?.recordings.filter((r) => assets[r.assetId]) ?? [];
+  const eventOf = (id: string): Together | undefined => together?.find((t) => t.recordings.some((r) => r.assetId === id));
+  const file = assets[assetId];
+  const [known, origin] = [eventOf(assetId), file && originOf(assets, file)];
+  const event = known ?? (origin && eventOf(origin.id));
+  return (event?.recordings ?? []).flatMap((r) => {
+    if (!known && r.assetId === origin!.id) return [{ assetId, at: r.at + origin!.at * r.pace, pace: r.pace }];
+    return assets[r.assetId] ? [r] : [];
+  });
 }
 
 /** The second of the file at which another recording was at this second of its own. */

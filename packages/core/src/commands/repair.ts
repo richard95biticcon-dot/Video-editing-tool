@@ -216,7 +216,7 @@ export const FOOTAGE = {
 type Footage = z.output<z.ZodObject<typeof FOOTAGE>>;
 
 /** What a clip does not share with new footage that looks like it. */
-const OWN = ['assetId', 'sequenceId', 'ramp', 'steady', 'fill', 'note', 'beat', 'column', 'front', 'linkId', 'groupId', 'motionIn', 'motionOut', 'transitionIn', 'transitionOut'] as const;
+const OWN = ['assetId', 'takes', 'sequenceId', 'ramp', 'steady', 'fill', 'note', 'beat', 'column', 'front', 'linkId', 'groupId', 'motionIn', 'motionOut', 'transitionIn', 'transitionOut'] as const;
 
 /** A silent clip that looks like another one and plays new footage, or waits for it. It is as long as the footage allows. */
 export function filmLike(ctx: CommandContext, like: Clip, { assetId = '', making, from, speed }: Footage, start: number, duration: number): Clip {

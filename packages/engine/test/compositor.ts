@@ -432,7 +432,9 @@ test('every effect, look, mask and transition does something', async () => {
   // A flash between two beats is meant to be nearly over, and a drift starts gently.
   // Correcting one place begins without a change, like every other slider for colour.
   const set: Record<string, Effect['params']> = { 'local-color': { exposure: 1 } };
-  for (const { id } of EFFECTS) await changes(`effect ${id}`, only(shown('photo', { effects: [{ id: 'e', type: id, enabled: true, params: { ...defaultParams(id), ...set[id] } }] })), plain, 9, id === 'sharpen' ? 0.05 : 0.2);
+  // What takes faults out finds little to do in a drawing. How well it does that is measured in compositor-repairs.
+  const subtle: Record<string, number> = { sharpen: 0.05, denoise: 0.05, skin: 0.005 };
+  for (const { id } of EFFECTS) await changes(`effect ${id}`, only(shown('photo', { effects: [{ id: 'e', type: id, enabled: true, params: { ...defaultParams(id), ...set[id] } }] })), plain, 9, subtle[id] ?? 0.2);
   for (const { id } of LOOKS) await changes(`look ${id}`, only(shown('photo', { color: { ...neutralGrade(), lut: id } })), plain);
   const mask: Mask = { shape: 'rect', x: 0.5, y: 0.5, width: 0.5, height: 0.5, rotation: 10, feather: 0.1, radius: 0.2, invert: false };
   for (const shape of ['rect', 'ellipse', 'linear'] as const) {

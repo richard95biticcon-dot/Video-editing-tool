@@ -7,6 +7,7 @@ import { endDrag, startDrag } from '../../lib/drag';
 import { clock } from '../../lib/format';
 import { useFindsYours, YourPieces } from '../../shelf';
 import { useProject } from '../../state/project';
+import { openLeft } from '../../state/view';
 import { Button, ColorField, IconButton, Input, Row, Segmented, Toggle } from '../../ui';
 import { add, addAdjustment, addColor, addSequence, drag } from './elements/apply';
 import { COMBINATIONS, LOGO, SHAPES, type Element } from './elements/build';
@@ -15,6 +16,8 @@ import css from './elements/elements.module.css';
 import { GRAPHICS } from './elements/graphics';
 import { MARKS } from './elements/marks';
 import { nestable } from './elements/nested';
+import { SCENES } from './elements/readyScenes';
+import { useSaid } from './elements/said';
 import { lengthOf, type Look } from './elements/scene';
 import { signOffs } from './elements/signoffs';
 import { stickerGroups } from './elements/stickers';
@@ -29,6 +32,8 @@ interface ShownProps {
   look: Look;
   square: Look;
   query: string;
+  /** Numbers somebody says, and whether there is speech that nobody has written down. */
+  said: ReturnType<typeof useSaid>;
 }
 
 export function ElementsPanel() {
@@ -37,7 +42,8 @@ export function ElementsPanel() {
   const query = useDeferredValue(typed.trim());
   const look = useLook();
   const square = useMemo(() => ({ ...look, width: 1080, height: 1080 }), [look]);
-  const shown = { look, square, query };
+  const said = useSaid();
+  const shown = { look, square, query, said };
   return (
     <Panel>
       <PanelTabs label="Elements" value={tab} options={TABS} onChange={(value) => setElements({ tab: value, query: '' })} />
@@ -53,28 +59,53 @@ export function ElementsPanel() {
 const find = (query: string, all: Element[]): Element[] => all.filter((e) => matches(query, e.name, e.about, e.words));
 
 function Found(shown: ShownProps) {
-  const { query } = shown;
+  const { query, said } = shown;
   const yours = useFindsYours(query, 'piece');
   const dress = useElements();
-  const found = [...GRAPHICS, ...COMBINATIONS, ...MARKS, ...SHAPES, ...signOffs(dress), ...stickerGroups(dress).flatMap((g) => g.all)];
+  const found = [...said.all, ...GRAPHICS, ...SCENES, ...COMBINATIONS, ...MARKS, ...SHAPES, ...signOffs(dress), ...stickerGroups(dress).flatMap((g) => g.all)];
   if (!yours && !find(query, found).length) return <p className={css.nothing}>Nothing here is called "{query}".</p>;
   return <><Graphics {...shown} /><Stickers {...shown} /><Drawn {...shown} /><Shapes {...shown} /></>;
 }
 
-function Graphics({ look, square, query }: ShownProps) {
-  const [graphics, ready] = [find(query, GRAPHICS), find(query, COMBINATIONS)];
+function Graphics({ look, square, query, said }: ShownProps) {
+  const [graphics, scenes, ready] = [find(query, GRAPHICS), find(query, SCENES), find(query, COMBINATIONS)];
+  const numbers = <Said all={find(query, said.all)} missing={said.missing} look={square} query={query} />;
   return (
     <>
       <YourPieces query={query} />
+      {said.all.length > 0 && numbers}
       {graphics.length > 0 && <Section title="Graphics" fold="elements graphics" about="Fill in the words on the right."><ElementCards all={graphics} look={square} over="picture" least={128} /></Section>}
+      {scenes.length > 0 && <Section title="Scenes" fold="elements scenes" about="Several things that move together, laid out for this video. Fill in the words on the right."><ElementCards all={scenes} look={look} over="picture" /></Section>}
       {ready.length > 0 && <Section title="Combinations" fold="elements ready"><ElementCards all={ready} look={look} over="picture" /></Section>}
       <Closings look={look} query={query} />
+      {!said.all.length && numbers}
     </>
   );
 }
 
+const FEW = 4;
+/** What is said with a number in it, as graphics for their moments. */
+function Said({ all, missing, look, query }: { all: Element[]; missing: boolean; look: Look; query: string }) {
+  const [more, setMore] = useState(false);
+  const shown = more || query ? all : all.slice(0, FEW);
+  const unheard = missing && !query && (
+    <div className={css.unheard}>
+      <p>{all.length ? 'Not everything that is heard here has been written down yet.' : 'Once what is said here is written down, its numbers are offered as graphics for their moments.'}</p>
+      <Button size="sm" onClick={() => openLeft('transcript')}>Get the words</Button>
+    </div>
+  );
+  if (!all.length) return unheard && <Section title="Numbers somebody says">{unheard}</Section>;
+  return (
+    <Section title="Numbers somebody says" count={all.length} fold="elements said" about="A click puts one at the moment it is said. Check that it is true.">
+      <ElementCards all={shown} look={look} over="picture" least={128} />
+      {shown.length < all.length && <Button size="sm" variant="ghost" onClick={() => setMore(true)}>Show all {all.length}</Button>}
+      {unheard}
+    </Section>
+  );
+}
+
 /** Ways for the logo to arrive at the end. */
-function Closings({ look, query }: Omit<ShownProps, 'square'>) {
+function Closings({ look, query }: Pick<ShownProps, 'look' | 'query'>) {
   const line = useElements((s) => s.line);
   const sound = useElements((s) => s.sound);
   const shown = useDeferredValue(line);

@@ -1,6 +1,6 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
-import { clipEnd, findClip, mainTrack, openRemarks, sequenceDuration } from '@cutroom/core';
-import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, Columns2, Command, Copy, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, Keyboard, KeyRound, Layers, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, Scissors, Settings2, Sparkles, Tags, Users, Video, type LucideIcon } from 'lucide-react';
+import { audibleClips, clipEnd, findClip, mainTrack, openRemarks, sequenceDuration } from '@cutroom/core';
+import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, ChartColumn, Columns2, Command, Copy, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, Keyboard, KeyRound, Layers, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, Scissors, Settings2, Sparkles, Tags, Users, Video, type LucideIcon } from 'lucide-react';
 import { openBrandKit } from '../brandkit';
 import { belongsEntry, openClientWindow } from '../clients';
 import { selectedIds, targets } from '../editor/actions';
@@ -11,6 +11,7 @@ import { chooseLayout, goBack, OWN_KEYS, useLayouts } from '../editor/layouts/st
 import { openDub } from '../editor/dub/work';
 import { cutToFit, lastMusic } from '../editor/musicFit';
 import { balanceNow } from '../editor/panels/audio/Mixer';
+import { showSaid } from '../editor/panels/elements/said';
 import { GROUPS } from '../editor/panels/generate/jobs';
 import { controls } from '../editor/panels/media/SourceViewer';
 import { tidyUp } from '../editor/panels/media/actions';
@@ -153,6 +154,7 @@ function timelineMenu(): Entry[] {
     { id: 'track.audio', label: 'Add an audio track', words: 'layer new sound', icon: Layers, run: () => void run('add_track', { kind: 'audio' }) },
     { id: 'timeline.balance', label: 'Balance everything', detail: 'Voices equally loud, music under speech, effects below the voice.', words: 'sound audio mix mixer loudness volume levels normalise normalize lufs ducking', icon: Gauge, run: balanceNow },
     { id: 'timeline.music', label: 'End the music with the video', detail: 'Cuts it where two places sound alike, so that its own ending comes last.', words: 'song length shorter longer fit loop repeat remix ending outro', icon: Music, blocked: !lastMusic(getProject().assets, getSequence()) && 'Put music on the timeline first.', run: () => void cutToFit() },
+    { id: 'timeline.numbers', label: 'Numbers somebody says, as graphics', detail: 'Found in what is said here. Each goes to its moment.', words: 'chart graph statistics stats data figures count up percent spoken speech transcript infographic', icon: ChartColumn, blocked: !audibleClips(getProject(), getSequence()).length && 'Nobody speaks on this timeline.', run: showSaid },
     { id: 'timeline.cover', label: 'Choose a cover', detail: 'Moments that would work, with words on top. The export writes it beside the video.', words: 'thumbnail poster preview picture still title frame youtube reels shorts tiktok profile grid', icon: ImageUp, blocked: !sequenceDuration(getSequence()) && 'The timeline is still empty.', run: openCover },
   ]);
 }

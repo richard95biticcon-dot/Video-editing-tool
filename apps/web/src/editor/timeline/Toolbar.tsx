@@ -1,6 +1,6 @@
-import { sequenceDuration } from '@cutroom/core';
+import { allClips, sequenceDuration } from '@cutroom/core';
 import {
-  AlignHorizontalJustifyStart, ArrowRightFromLine, ChevronDown, Diamond, Flag, ListVideo, Magnet, Maximize2, MousePointer2, MoveHorizontal, Plus, Rows3, Scissors, SplitSquareHorizontal,
+  AlignHorizontalJustifyStart, ArrowRightFromLine, ChevronDown, CornerLeftUp, Diamond, Flag, ListVideo, Magnet, Maximize2, MousePointer2, MoveHorizontal, Plus, Rows3, Scissors, SplitSquareHorizontal,
   StretchHorizontal, Trash2, UnfoldHorizontal, ZoomIn, ZoomOut,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -8,7 +8,7 @@ import { openCompare } from '../../compare/store';
 import { actionOf } from '../../keys/catalog';
 import { clock } from '../../lib/format';
 import { inOrder, shortNames } from '../../lib/names';
-import { getProject, getSequence, run, useProject, useProjectStore, useSequence } from '../../state/project';
+import { getProject, getSequence, run, select, useProject, useProjectStore, useSequence } from '../../state/project';
 import { currentFrame } from '../../state/transport';
 import { setView, useView, type Tool } from '../../state/view';
 import { Button, IconButton, Menu, Slider, type MenuEntry } from '../../ui';
@@ -46,6 +46,7 @@ export function Toolbar() {
     <div className={css.toolbar} role="toolbar" aria-label="Timeline tools">
       <IconButton label={list ? 'Close the list of clips' : 'List every clip, to find one and jump to it'} shortcut="edit.clips" icon={<ListVideo size={15} />} on={list} onClick={() => (list ? setView({ clipList: false }) : findOnTimeline())} />
       <SequencePicker />
+      <BackOut />
       <i />
       {TOOLS.map((t) => <IconButton key={t.id} label={actionOf(`edit.tool-${t.id}`)!.label} shortcut={`edit.tool-${t.id}`} icon={t.icon} on={tool === t.id} onClick={() => setView({ tool: t.id })} />)}
       <i />
@@ -71,7 +72,8 @@ export function Toolbar() {
 /** The timelines, and what can be done with the open one. The command search offers the same. */
 export function sequenceEntries(): MenuEntry[] {
   const { sequences, activeSequenceId: activeId, ad: { variants } } = getProject();
-  const all = Object.values(sequences).sort((a, b) => a.createdAt - b.createdAt);
+  // Small moving graphics are opened from their clip. Dozens of them would hide the timelines.
+  const all = Object.values(sequences).filter((s) => !s.scene || s.id === activeId).sort((a, b) => a.createdAt - b.createdAt);
   const seq = getSequence();
   const made = new Set(variants.map((v) => v.sequenceId));
   const line = (s: (typeof all)[number], name = s.name): MenuEntry => ({ label: `${name}  ·  ${clock(sequenceDuration(s) / s.fps)}`, checked: s.id === activeId, run: () => void run('activate_sequence', { sequenceId: s.id }) });
@@ -93,6 +95,18 @@ export function sequenceEntries(): MenuEntry[] {
     { label: 'What changed', run: () => openCompare() },
     { label: `Delete "${seq.name}"`, tone: 'danger', disabled: all.length === 1, why: 'A project needs one timeline at least.', run: () => void run('delete_sequence', { sequenceId: seq.id }) },
   ];
+}
+
+/** The way back out of a timeline that lies in another one. */
+function BackOut() {
+  const outer = useProject(({ sequences, activeSequenceId: id }) => Object.values(sequences).find((s) => s.tracks.some((t) => t.clips.some((c) => c.sequenceId === id))));
+  if (!outer) return null;
+  const back = () => {
+    const { id } = getSequence();
+    run('activate_sequence', { sequenceId: outer.id });
+    select(allClips(getSequence()).flatMap(({ clip }) => (clip.sequenceId === id ? [clip.id] : [])).slice(0, 1));
+  };
+  return <IconButton label={`Back to "${outer.name}", which this is part of`} icon={<CornerLeftUp size={15} />} onClick={back} />;
 }
 
 function SequencePicker() {

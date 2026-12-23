@@ -17,7 +17,7 @@ export type MakeRequest = Omit<EstimateRequest, 'projectId' | 'approvedUsd'>;
 /** What each capability is called where people read it. */
 export const CAPABILITY_NAMES: Record<Capability, string> = {
   'text-to-image': 'Image', 'edit-image': 'Edit an image', 'remove-background': 'Remove a background', 'upscale-image': 'Sharpen an image',
-  'text-to-video': 'Video', 'image-to-video': 'Animate an image', 'edit-video': 'Restyle a video', 'upscale-video': 'Sharpen a video', 'remove-video-background': 'Remove a video background',
+  'text-to-video': 'Video', 'image-to-video': 'Animate an image', 'edit-video': 'Restyle a video', 'upscale-video': 'Sharpen a video', 'remove-video-background': 'Remove a video background', 'repair-video': 'Repair a video',
   lipsync: 'Lip sync', avatar: 'Presenter', voiceover: 'Voiceover', transcribe: 'Transcript', 'sound-effect': 'Sound effect', music: 'Music', 'clean-voice': 'Clean up a voice', 'clone-voice': 'Copy a voice',
 };
 

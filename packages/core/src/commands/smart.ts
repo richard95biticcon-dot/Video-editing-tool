@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { clipSource, facesKnown } from '../faces';
 import { reframe } from '../reframe';
-import { clipEnd, handles, splitClip, trimHead, trimTail } from '../timeline';
+import { clipEnd, everyRound, handles, splitClip, trimHead, trimTail } from '../timeline';
 import { audibleClips, fillerRanges, mergeRanges, pauseRanges, sentences, timelineWords } from '../transcripts';
 import type { Clip, Track } from '../types';
 import { command, CommandError } from './define';
@@ -139,7 +139,7 @@ export const smartCommands = [
         for (const clip of track.clips) {
           const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
           if (track.kind !== 'audio' || !asset?.beats?.length || clip.speed <= 0) continue;
-          asset.beats.forEach((b, i) => {
+          everyRound(clip, asset, asset.beats, ctx.fps).forEach((b, i) => {
             const frame = clip.start + ctx.frames((b - clip.sourceIn) / clip.speed);
             if (i % input.every === 0 && frame >= clip.start && frame < clipEnd(clip)) beats.push(frame);
           });

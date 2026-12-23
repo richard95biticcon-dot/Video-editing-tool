@@ -1,4 +1,4 @@
-import { SILENCE_DB, exactFps, momentIn, sourceTimeAt, type Asset, type Clip } from '@cutroom/core';
+import { SILENCE_DB, exactFps, momentIn, roundOf, sourceTimeAt, type Asset, type Clip } from '@cutroom/core';
 import { memo, useEffect, useRef } from 'react';
 import { usePeaks, useSheet } from '../../lib/media';
 
@@ -58,13 +58,18 @@ export const ClipPicture = memo(function ClipPicture({ clip, asset, fps, ppf, he
       c.fillStyle = overPicture ? 'rgb(140 225 190 / 0.95)' : 'rgb(255 255 255 / 0.62)';
       const middle = overPicture ? top + h : top + h / 2;
       const reach = overPicture ? h - 1 : h / 2 - 1;
+      const round = roundOf(asset, clip)?.round ?? Infinity;
       let last = sourceTimeAt(clip, from / ppf, fps);
       for (let x = 0; x < width; x++) {
         const frame = (from + x + 1) / ppf;
         const now = sourceTimeAt(clip, frame, fps);
-        const a = Math.floor(Math.min(last, now) * perSecond);
-        const b = Math.max(a + 1, Math.ceil(Math.max(last, now) * perSecond));
+        const [early, late] = [Math.min(last, now), Math.max(last, now)];
+        const at = momentIn(asset, early, clip);
+        const a = Math.floor(at * perSecond);
+        const b = Math.max(a + 1, Math.ceil((at + late - early) * perSecond));
         last = now;
+        // A line where a sound begins again, as long as there is room between two of them.
+        if (Math.floor(early / round) !== Math.floor(late / round) && round > 8 * (late - early)) c.fillRect(x, top, 1, h);
         let peak = 0;
         for (let i = Math.max(0, a); i < b && i < peaks.data.length; i++) if (peaks.data[i]! > peak) peak = peaks.data[i]!;
         const fade = Math.min(1, clip.audio.fadeIn ? frame / clip.audio.fadeIn : 1, clip.audio.fadeOut ? (clip.duration - frame) / clip.audio.fadeOut : 1);

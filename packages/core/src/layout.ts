@@ -47,6 +47,8 @@ export function clipSize(clip: Clip, natural: Size | null, canvas: Size, pixelSc
   }
 }
 
+const MIDDLE = [0.5, 0.5] as const;
+
 /** The box after position, scale, rotation and motion. Scaling and rotating pivot on the clip's anchor. */
 export function layerBox(layer: Pick<Layer, 'clip' | 'motion'>, size: Size, canvas: Size): Box {
   const { transform: t } = layer.clip;
@@ -54,8 +56,9 @@ export function layerBox(layer: Pick<Layer, 'clip' | 'motion'>, size: Size, canv
   const sx = t.scale * t.scaleX * m.scale;
   const sy = t.scale * t.scaleY * m.scale;
   const rotation = t.rotation + m.rotation;
-  const cx = canvas.width * (0.5 + t.x + m.x);
-  const cy = canvas.height * (0.5 + t.y + m.y);
+  const [pinX, pinY] = layer.clip.text?.pin ?? MIDDLE;
+  const cx = canvas.width * (0.5 + t.x + m.x) + (0.5 - pinX) * size.width;
+  const cy = canvas.height * (0.5 + t.y + m.y) + (0.5 - pinY) * size.height;
   // Offset from the pivot to the centre, carried through scale and rotation.
   const ox = (0.5 - t.anchorX) * size.width;
   const oy = (0.5 - t.anchorY) * size.height;

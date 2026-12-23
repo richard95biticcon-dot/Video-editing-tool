@@ -1,5 +1,5 @@
 /** Makes one timeline for every row of a table, and shows the first ones filled in before anything is made. */
-import { fieldKey, fieldsOf, type Clip, type Sequence } from '@cutroom/core';
+import { fieldKey, fieldsOf, textsOn, type Clip, type Project, type Sequence } from '@cutroom/core';
 import { Check, ChevronLeft, ChevronRight, FileSpreadsheet, ImagePlus, TriangleAlert } from 'lucide-react';
 import { useDeferredValue, useMemo, useRef, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
@@ -7,7 +7,7 @@ import { TakeTable, Thumb, useTableDrop } from '../../kit';
 import { plural } from '../../lib/format';
 import { readTable, type Table } from '../../lib/table';
 import { showError, toast } from '../../state/app';
-import { endLive, getProject, liveEdit, run, runTogether, useProject } from '../../state/project';
+import { endLive, getProject, liveEdit, run, runTogether, useProject, type Edit } from '../../state/project';
 import { importFromWeb, pickAndImport, reportImport } from '../../state/uploads';
 import { openExport } from '../../state/view';
 import { Button, Dialog, Field, IconButton, Input, Select, Spinner, TextArea } from '../../ui';
@@ -27,10 +27,11 @@ const useTable = create<Open>(() => ({ sequenceId: null, projectId: '', table: n
 
 /** Asks for a table and fills this timeline from it. A table that was read stays until the project is closed. */
 export function openTable(sequenceId: string): void {
-  const { id, sequences } = getProject();
+  const project = getProject();
+  const { id, sequences } = project;
   const seq = sequences[sequenceId]!;
   // A copy that was filled in has no fields left. Its original has.
-  const original = !fieldsOf(seq).length && seq.row && seq.madeFrom && sequences[seq.madeFrom] ? seq.madeFrom : sequenceId;
+  const original = !fieldsOf(seq, project).length && seq.row && seq.madeFrom && sequences[seq.madeFrom] ? seq.madeFrom : sequenceId;
   run('activate_sequence', { sequenceId: original });
   useTable.setState((s) => ({ sequenceId: original, projectId: id, ...(s.projectId === id ? {} : { table: null, file: '' }) }));
 }
@@ -94,7 +95,7 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
   const [loading, setLoading] = useState<number | null>(null);
 
   const original = project.sequences[seq.id] ?? seq;
-  const fields = useMemo(() => fieldsOf(original), [original]);
+  const fields = useMemo(() => fieldsOf(original, project), [original, project]);
   const matches = useMemo(() => matchFields(fields, table.columns, byHand), [fields, table, byHand]);
   const open = matches.filter((m) => m.column === null);
   const ready = fields.length > 0 && !open.length;
@@ -212,27 +213,42 @@ function Row({ row, name, on, values, onToggle }: { row: Filled; name: string; o
 
 const clipsOf = (seq: Sequence): Clip[] => seq.tracks.flatMap((t) => t.clips).sort((a, b) => a.start - b.start);
 
+/** A text a column can be written into: a title, or one on a scene. */
+interface Line {
+  id: string;
+  label: string;
+  text: string;
+  edit: (text: string) => Edit;
+}
+
+const linesOf = (project: Project, seq: Sequence): Line[] => clipsOf(seq).flatMap((clip): Line[] => {
+  if (clip.text) return [{ id: clip.id, label: 'Text', text: clip.text.text, edit: (text) => ({ name: 'set_text', input: { clipIds: [clip.id], text } }) }];
+  const written = textsOn(project, seq, clip).filter((t) => !t.field && /[\p{L}\p{N}]/u.test(t.text));
+  return written.map(({ key, text }) => ({ id: `${clip.id} ${key}`, label: `${clip.name}: ${key}`, text, edit: (words) => ({ name: 'fill_scene', input: { clipId: clip.id, words: { [key]: words } } }) }));
+});
+
 function Texts({ seq, columns, onLook }: { seq: Sequence; columns: string[]; onLook: (field: string | null) => void }) {
-  const texts = clipsOf(seq).filter((c) => c.text);
-  if (!texts.length) return null;
+  const project = useProject((p) => p);
+  const lines = linesOf(project, seq);
+  if (!lines.length) return null;
   const spoken = seq.tracks.some((t) => (t.role === 'voice' || t.role === 'captions') && t.clips.length);
   return (
     <section className={css.part}>
       <h3>Texts</h3>
-      {texts.map((clip) => <TextLine key={clip.id} clip={clip} columns={columns.filter((c) => /^[^{}\n]{1,60}$/.test(c))} onLook={onLook} />)}
+      {lines.map((line) => <TextLine key={line.id} line={line} columns={columns.filter((c) => /^[^{}\n]{1,60}$/.test(c))} onLook={onLook} />)}
       {spoken && <p>The voice says the same in all of them, so no price or name should be in what it says.</p>}
     </section>
   );
 }
 
-function TextLine({ clip, columns, onLook }: { clip: Clip; columns: string[]; onLook: (field: string | null) => void }) {
+function TextLine({ line, columns, onLook }: { line: Line; columns: string[]; onLook: (field: string | null) => void }) {
   const field = useRef<HTMLTextAreaElement>(null);
   const [draft, setDraft] = useState<string | null>(null);
   const [on, setOn] = useState(false);
   const write = (text: string) => {
-    // An empty text cannot be shown, so it waits for its first letter.
-    setDraft(text.trim() ? null : text);
-    if (text.trim()) liveEdit(`table ${clip.id}`, [{ name: 'set_text', input: { clipIds: [clip.id], text } }]);
+    // As it was typed. An empty text cannot be shown, so it waits for its first letter.
+    setDraft(text);
+    if (text.trim()) liveEdit(`table ${line.id}`, [line.edit(text)]);
   };
   const put = (column: string) => {
     const { selectionStart, selectionEnd, value } = field.current!;
@@ -243,7 +259,7 @@ function TextLine({ clip, columns, onLook }: { clip: Clip; columns: string[]; on
   };
   return (
     <div className={css.text} data-on={on || undefined}>
-      <TextArea ref={field} rows={1} aria-label="Text" value={draft ?? clip.text!.text} onFocus={() => setOn(true)} onBlur={() => {
+      <TextArea ref={field} rows={1} aria-label={line.label} title={line.label === 'Text' ? undefined : line.label} value={draft ?? line.text} onFocus={() => setOn(true)} onBlur={() => {
         endLive();
         setDraft(null);
         setOn(false);

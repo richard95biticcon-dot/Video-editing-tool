@@ -13,7 +13,7 @@ export const stillTools = [
     changes: true,
     description: 'Keeps frames of the open sequence as reference stills: pictures in the library that later frames are compared with and clips are matched to. Keep one before you change a look the person liked, or of the shot that others should look like. After that match_color with likeAssetId gives clips its colours, show with stillId lays it over the preview for the person, and look with assetId shows it to you.',
     input: z.object({ at: z.array(z.number().min(0)).min(1).max(12).optional().describe('Seconds on the timeline. Left out: the frame at the playhead.') }),
-    title: ({ at }) => (at && at.length > 1 ? `Keeping ${at.length} stills` : 'Keeping a still'),
+    title: ({ at }) => (at && at.length > 1 ? 'Keeping stills' : 'Keeping a still'),
     async run({ at }, { signal }) {
       const seq = getSequence();
       const last = sequenceDuration(seq) - 1;

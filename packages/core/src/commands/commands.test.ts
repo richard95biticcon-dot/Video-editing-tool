@@ -663,6 +663,20 @@ describe('media that arrives later', () => {
   });
 });
 
+describe('a file whose making was called off', () => {
+  it('goes, unless something came of it or a clip waits for it', () => {
+    const e = new Editor();
+    const add = (id: string, fields: object) => e.run('add_assets', { assets: [makeAsset({ id, kind: 'video', name: id, status: 'error', ...fields })] });
+    add('ast_nothing', {});
+    add('ast_arrived', { duration: 4, width: 640, height: 360 });
+    add('ast_wanted', { status: 'ready', duration: 4 });
+    e.run('add_clip', { assetId: 'ast_wanted' });
+    e.run('patch_asset', { assetId: 'ast_wanted', fields: { status: 'error', duration: 0 } });
+    expect(['ast_nothing', 'ast_arrived', 'ast_wanted', 'ast_unknown'].map((assetId) => e.run<{ dropped: boolean }>('drop_unmade_asset', { assetId }).dropped)).toEqual([true, false, false, false]);
+    expect(['ast_nothing', 'ast_arrived', 'ast_wanted'].filter((id) => e.project.assets[id])).toEqual(['ast_arrived', 'ast_wanted']);
+  });
+});
+
 describe('media made for a hook or a beat', () => {
   it('goes where it was asked for, and a failure stays visible on its card', () => {
     const e = new Editor();

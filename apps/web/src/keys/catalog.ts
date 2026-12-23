@@ -92,6 +92,8 @@ export const ACTIONS: readonly KeyAction[] = [
     ['nudge-on-ten', 'alt+shift+right', 'Move ten frames later', 'nudge right'],
     ['slip-back', ',', 'Slip one frame earlier in the source', 'slip left'],
     ['slip-on', '.', 'Slip one frame later in the source', 'slip right'],
+    ['take-on', 'alt+down', 'Next take of the clip', 'version versions alternative audition take selector variant other generation switch swap'],
+    ['take-back', 'alt+up', 'Previous take of the clip', 'version versions alternative audition take selector variant other generation switch swap before'],
     ['enable', 'shift+e', 'Turn clips on or off', 'enable disable hide show visibility'],
     ['mute', 'shift+m', 'Mute or unmute', 'silence sound off volume'],
     ['detach', '', 'Put the sound on its own track', 'detach extract unlink audio separate'],

@@ -1,4 +1,5 @@
 /** Opens and closes the recording window. */
+import { placeNow } from '../state/perProject';
 import { closeFeeds } from './feeds';
 import { allArrived, plainOrder, startCounting } from './keep';
 import { choose, getRecord, idle, setRecord, useChoices, type Kept, type Order } from './store';
@@ -13,6 +14,8 @@ export const isRecorderOpen = (): boolean => getRecord().order !== null;
 export function openRecorder(order: Order): Promise<Kept[]> {
   if (isRecorderOpen()) return Promise.resolve([]);
   const lines = order.lines ?? [];
+  const { textFor } = useChoices.getState();
+  choose({ textFor: placeNow(), ...(textFor && textFor !== placeNow() ? { text: '' } : {}) });
   if (order.text !== undefined || lines.length) choose({ prompter: true });
   if (order.text !== undefined) choose({ text: order.text });
   // The place the window was opened from may have no use for two files.

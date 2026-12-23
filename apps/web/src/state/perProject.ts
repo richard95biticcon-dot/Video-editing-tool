@@ -22,10 +22,11 @@ useProjectStore.subscribe(() => {
 export const onOtherPlace = (reset: () => void): void => void resets.add(reset);
 
 /** Without names the whole store starts again, else only these parts of it. */
-export function perProject<T>(store: Pick<StoreApi<T>, 'getInitialState' | 'setState'>, ...fields: (keyof T)[]): void {
+export function perProject<T>(store: Pick<StoreApi<T>, 'getInitialState' | 'getState' | 'setState'>, ...fields: (keyof T)[]): void {
   onOtherPlace(() => {
-    const first = store.getInitialState();
-    if (fields.length) store.setState(Object.fromEntries(fields.map((field) => [field, first[field]])) as Partial<T>);
-    else store.setState(first, true);
+    const [first, now] = [store.getInitialState(), store.getState()];
+    if (!fields.length) store.setState(first, true);
+    // Some are kept in the browser too, and need not be written for nothing.
+    else if (fields.some((field) => now[field] !== first[field])) store.setState(Object.fromEntries(fields.map((field) => [field, first[field]])) as Partial<T>);
   });
 }

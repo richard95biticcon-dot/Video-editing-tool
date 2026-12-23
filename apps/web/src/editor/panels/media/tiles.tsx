@@ -1,5 +1,5 @@
 /** One file and one folder of the library, as a picture or as a line. */
-import type { Asset, Bin, SavedSearch } from '@cutroom/core';
+import { isMadeByAi, type Asset, type Bin, type SavedSearch } from '@cutroom/core';
 import { Clock3, Folder, FolderSearch, Play, Plus, Sparkles, Star } from 'lucide-react';
 import { memo, type DragEvent, type MouseEvent, type PointerEvent } from 'react';
 import { Thumb } from '../../../kit';
@@ -104,7 +104,7 @@ export const FileTile = memo(function FileTile({ asset, used, list, folder, domI
       <Thumb asset={asset} className={css.thumb} badge={!list} fit={asset.height > asset.width || asset.hasAlpha ? 'contain' : 'cover'}>
         {!list && (
           <span className={css.marks}>
-            {asset.ai && <Sparkles data-ai aria-label="Made with AI" />}
+            {isMadeByAi(asset) && <Sparkles data-ai aria-label="Made with AI" />}
             {asset.favorite && <Star data-star aria-label="Favourite" />}
             {rights && <Clock3 data-warn={rights} aria-label={rights === 'over' ? 'May no longer be used' : 'May not be used much longer'} />}
           </span>
@@ -121,7 +121,7 @@ export const FileTile = memo(function FileTile({ asset, used, list, folder, domI
       {list && (
         <>
           <span className={css.marks}>
-            {asset.ai && <Sparkles data-ai aria-label="Made with AI" />}
+            {isMadeByAi(asset) && <Sparkles data-ai aria-label="Made with AI" />}
             {asset.favorite && <Star data-star aria-label="Favourite" />}
           </span>
           <span className={css.cell} data-wide>{ago(asset.createdAt)}</span>

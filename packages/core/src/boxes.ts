@@ -1,8 +1,10 @@
 /** About where things stand in the frame, worked out without drawing them. Good enough to keep them apart and to tell what is off the edge. */
-import { cardSize } from './cards';
+import { cardGround, cardSize } from './cards';
+import { drawnMark } from './drawn';
 import { clipSize, croppedBox, layerBox, refScale, type Box, type Size } from './layout';
 import { STILL } from './motion';
-import type { Clip, Project, Sequence } from './types';
+import { clipEnd } from './timeline';
+import type { Clip, Project, Sequence, TextContent, TextStyle, Track } from './types';
 
 /** How wide letters are in a bold and rather wide font, as fractions of their size. */
 const LETTERS: [which: RegExp, width: number][] = [[/[\sijl.,:;'’|!I]/, 0.3], [/[frt()1-]/, 0.42], [/[mwMW@%]/, 1], [/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]|\p{Extended_Pictographic}/u, 1.05], [/\p{Lu}/u, 0.75]];
@@ -10,14 +12,61 @@ const LETTERS: [which: RegExp, width: number][] = [[/[\sijl.,:;'’|!I]/, 0.3], 
 /** About how wide a line of text is. */
 export const lineWidth = (line: string, size: number): number => [...line].reduce((sum, letter) => sum + (LETTERS.find(([which]) => which.test(letter))?.[1] ?? 0.63), 0) * size;
 
+/** How wide the letters of the built-in fonts are compared with those, as measured in a browser. */
+const FONTS: Record<string, number> = {
+  Inter: 0.94, Montserrat: 1.01, Poppins: 0.98, Roboto: 0.86, 'Space Grotesk': 0.91, Anton: 0.76, 'Bebas Neue': 0.63, 'Archivo Black': 1.04, Oswald: 0.77, Bangers: 0.68, 'Luckiest Guy': 0.94, 'Permanent Marker': 0.94,
+  Caveat: 0.66, 'Playfair Display': 0.88, 'DM Serif Display': 0.84, 'JetBrains Mono': 1.06,
+};
+
+/** Widths are a guess here. Lines are counted as if letters were a little wider, because a line too few is worse than a little air. */
+const WIDER = 1.03;
+
+/** About how wide the lines of a title come out once its words are broken, and its widest word. In reference pixels, at this size of its letters. */
+function broken({ text, style, width }: TextContent, canvas: Size, size: number): { lines: number[]; word: number; wrap: number } {
+  const wrap = (width * canvas.width) / refScale(canvas);
+  const wide = (part: string) => lineWidth(part, size) * (FONTS[style.font] ?? 1) + ([...part].length * style.tracking * size) / 1000;
+  const lines: number[] = [];
+  let word = 0;
+  for (const line of (style.uppercase ? text.toUpperCase() : text).replace(/\*/g, '').split('\n')) {
+    lines.push(0);
+    for (const part of line.split(/\s+/).filter(Boolean)) {
+      const own = wide(part);
+      word = Math.max(word, own);
+      const before = lines.at(-1)!;
+      if (!before) lines[lines.length - 1] = own;
+      else if (before + wide(' ') + own <= wrap) lines[lines.length - 1] = before + wide(' ') + own;
+      else lines.push(own);
+      // One that is wider than a whole line is cut into pieces.
+      for (let rest = lines.at(-1)! - wrap; rest > 0; rest -= wrap) lines.splice(-1, 1, wrap, rest);
+    }
+  }
+  return { lines, word, wrap };
+}
+
+/** The room between the letters and the edge of the label they stand on. */
+const padding = ({ box }: TextStyle): [x: number, y: number] => (box.mode === 'none' ? [0, 0] : [box.padX, box.padY]);
+
 /** About how much room a title takes. Only drawing it with its font tells exactly. */
-export function titleSize(clip: Clip, canvas: Size): Size {
-  const { text, style, width } = clip.text!;
-  const wrap = width * canvas.width;
-  const lines = text.replace(/\*/g, '').split('\n').map((line) => lineWidth(style.uppercase ? line.toUpperCase() : line, style.size) * refScale(canvas));
-  const count = lines.reduce((n, length) => n + Math.max(1, Math.ceil(length / wrap)), 0);
-  const [padX, padY] = style.box.mode === 'none' ? [0, 0] : [style.box.padX, style.box.padY];
-  return { width: Math.min(wrap, Math.max(...lines)) + padX * 2 * refScale(canvas), height: (count * style.size * style.lineHeight + padY * 2) * refScale(canvas) };
+export function titleSize(clip: Pick<Clip, 'text'>, canvas: Size): Size {
+  const { style } = clip.text!;
+  const { lines } = broken(clip.text!, canvas, style.size * WIDER);
+  const [padX, padY] = padding(style);
+  return { width: (Math.max(...lines) / WIDER + padX * 2) * refScale(canvas), height: (lines.length * style.size * style.lineHeight + padY * 2) * refScale(canvas) };
+}
+
+/** How large the letters of a title can be in the room it was given. Its own size when it was given none. */
+export function sizeInRoom(text: TextContent, canvas: Size): number {
+  const { room, style } = text;
+  if (!room) return style.size;
+  const tall = (room.height * canvas.height) / refScale(canvas) - padding(style)[1] * 2;
+  const fits = (size: number) => {
+    const { lines, word, wrap } = broken(text, canvas, size * WIDER);
+    // A word cut in two would be worse still.
+    return word * 1.08 <= wrap && lines.length * size * style.lineHeight <= tall + 0.5;
+  };
+  let size = room.size;
+  while (size > 12 && !fits(size)) size -= Math.max(1, Math.round(size * 0.03));
+  return Math.max(12, size);
 }
 
 /** About where a clip rests, in pixels of the frame, without the motion it comes and goes with. Null for one that has no size. */
@@ -25,6 +74,36 @@ export function roughBox(project: Pick<Project, 'assets' | 'sequences'>, seq: Se
   const source = clip.kind === 'sequence' ? project.sequences[clip.sequenceId ?? ''] : project.assets[clip.assetId ?? ''];
   const size = clip.text ? titleSize(clip, seq) : clip.card ? cardSize(clip.card, seq) : clipSize(clip, source ? { width: source.width, height: source.height } : null, seq);
   return size.width && size.height ? croppedBox(layerBox({ clip, motion: STILL }, size, seq), clip.crop) : null;
+}
+
+/** Fills what is behind it: colour, or a picture. Lines, marks and words do not, and one can look past a cut-out. */
+const isGround = ({ kind, shape, assetId }: Clip, assets: Project['assets']): boolean =>
+  kind === 'solid' || kind === 'video' || kind === 'sequence' || (kind === 'image' && !assets[assetId ?? '']?.hasAlpha) || (!!shape && !drawnMark(shape.shape) && !['line', 'arrow', 'progress'].includes(shape.shape));
+
+/** Eight digits carry how much one sees through a colour. */
+const covers = (color: string): boolean => color.length < 9 || parseInt(color.slice(7), 16) >= 150;
+
+/** Whether nothing that lies below it can be seen where it stands. */
+export function hides(clip: Clip, assets: Project['assets']): boolean {
+  if (clip.opacity < 0.9) return false;
+  if (clip.text) return clip.text.style.box.mode !== 'none' && covers(clip.text.style.box.color);
+  if (clip.card) return covers(cardGround(clip.card) || '#00000000');
+  return isGround(clip, assets) && covers(clip.shape?.fill ?? (clip.kind === 'solid' ? clip.fill : undefined) ?? '#000000');
+}
+
+/** The plain colour that words lie on, when the highest thing below that holds them is a shape or a colour card. */
+export function groundUnder(project: Pick<Project, 'assets' | 'sequences'>, seq: Sequence, clip: Clip, track: Pick<Track, 'id'>): string | undefined {
+  const mine = roughBox(project, seq, clip);
+  if (!mine) return undefined;
+  const holds = (c: Clip) => {
+    const box = roughBox(project, seq, c);
+    return !!box && box.width * box.height >= mine.width * mine.height && overlap(box, mine) > 0.9;
+  };
+  const below = seq.tracks.slice(0, seq.tracks.findIndex((t) => t.id === track.id)).filter((t) => t.kind === 'video' && !t.hidden);
+  const mostly = (c: Clip) => Math.min(clipEnd(c), clipEnd(clip)) - Math.max(c.start, clip.start) >= clip.duration / 2;
+  const top = below.flatMap((t) => t.clips).findLast((c) => mostly(c) && isGround(c, project.assets) && holds(c));
+  const color = top?.shape?.fill ?? (top?.kind === 'solid' ? top.fill : undefined);
+  return color && covers(color) ? color : undefined;
 }
 
 /** The upright rectangle around a turned one. */

@@ -28,6 +28,8 @@ interface Demo {
   rest?: number;
   /** Closer to the picture and only on its right half, for effects that live in the detail. */
   zoom?: number;
+  /** What is wrong with the picture, for effects that take it out. */
+  fault?: { type: string; params: Record<string, number | string | boolean> };
 }
 
 export const DEMOS: Record<string, Demo> = {
@@ -36,6 +38,9 @@ export const DEMOS: Record<string, Demo> = {
   'zoom-blur': { sweep: ['amount', 0, 0.5] },
   'tilt-shift': { params: { size: 0.2, y: 0.46 }, sweep: ['amount', 0, 90] },
   sharpen: { sweep: ['amount', 0, 3], zoom: 3 },
+  denoise: { params: { amount: 0.9 }, zoom: 3, sweep: ['amount', 0, 0.9], fault: { type: 'grain', params: { amount: 0.5, size: 1.5 } } },
+  skin: { params: { size: 24 }, sweep: ['amount', 0, 1], zoom: 3 },
+  lens: { sweep: ['amount', 0, 0.9] },
   spot: { params: { style: 'pixels', width: 0.5, height: 0.6 }, sweep: ['strength', 0, 0.9] },
   'local-color': { params: { outside: true, saturation: -0.6, x: 0.5, y: 0.45, width: 0.4, height: 0.5 }, sweep: ['exposure', 0, -1.8] },
   glow: { params: { radius: 110, threshold: 0.55 }, sweep: ['amount', 0, 1.5] },
@@ -68,16 +73,17 @@ const UP = 0.7;
 const STAY = 1.1;
 
 export function effectScene({ id }: EffectDef, still: Still): Shown {
-  const { params, sweep, seconds, rest = 0, zoom } = DEMOS[id] ?? {};
+  const { params, sweep, seconds, rest = 0, zoom, fault } = DEMOS[id] ?? {};
   const length = sweep ? UP + STAY : (seconds ?? 0);
   const frames = Math.max(1, Math.round(length * RATE));
+  const wrong = fault ? [{ id: 'fault', enabled: true, ...fault }] : [];
   const clip = picture(frames, {
-    effects: [{ id: 'fx', type: id, enabled: true, params: { ...defaultParams(id), ...params } }],
+    effects: [...wrong, { id: 'fx', type: id, enabled: true, params: { ...defaultParams(id), ...params } }],
     ...(sweep ? { keyframes: { [`effects.fx.${sweep[0]}`]: [{ t: 0, v: sweep[1], ease: 'inOut' }, { t: Math.round(UP * RATE), v: sweep[2], ease: 'linear' }] } } : {}),
   });
   const shown = { rest: sweep ? UP : rest, length };
   if (!zoom) return { scene: one(clip, still), ...shown };
-  const plain = picture(frames, { id: 'plain' });
+  const plain = picture(frames, { id: 'plain', effects: wrong });
   plain.transform.scale = zoom;
   clip.transform.scale = zoom;
   clip.crop.left = 0.5;

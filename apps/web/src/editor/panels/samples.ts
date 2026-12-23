@@ -1,6 +1,6 @@
 /**
- * What stands in for footage: a drawn person with skin, hair and foliage, a drawn view with sky and water, and the waveform
- * of somebody talking.
+ * What stands in for footage: a drawn person with skin, hair and foliage, a drawn view with sky and water, a bottle with
+ * nothing around it, and the waveform of somebody talking.
  */
 import { peakToByte, type Peaks } from '@cutroom/core';
 import type { Still } from './stage';
@@ -8,11 +8,11 @@ import type { Still } from './stage';
 const W = 640;
 const H = 480;
 
-function drawn(draw: (g: OffscreenCanvasRenderingContext2D) => void): () => Still {
+function drawn(draw: (g: OffscreenCanvasRenderingContext2D) => void, width = W, height = H): () => Still {
   let picture: Still | null = null;
   return () => {
     if (!picture) {
-      const canvas = new OffscreenCanvas(W, H);
+      const canvas = new OffscreenCanvas(width, height);
       draw(canvas.getContext('2d')!);
       picture = canvas;
     }
@@ -78,6 +78,17 @@ export const place = drawn((g) => {
   outline(g, '#c9453c', 'M286 392 h108 l-20 30 h-68 z');
   outline(g, '#fbf7ec', 'M338 300 v86 h-46 z M346 316 v70 h38 z');
 });
+
+/** Something to sell, cut out. */
+export const bottle = drawn((g) => {
+  const across = (...stops: string[]) => fade(g, [10, 0, 190, 0], ...stops);
+  outline(g, across('#2b2e33', '#565b63', '#33363c', '#17191c'), 'M66 12 q0 -10 10 -10 h48 q10 0 10 10 v64 h-68 z');
+  outline(g, across('#1d6e66', '#3aa597', '#1f7f74', '#114b45'), 'M72 76 h56 v18 C130 116 190 118 190 166 V432 q0 26 -26 26 H36 q-26 0 -26 -26 V166 C10 118 70 116 72 94 z');
+  outline(g, across('#e6dfcf', '#fbf7ec', '#efe8d9', '#cfc6b2'), 'M10 218 H190 V376 H10 z');
+  outline(g, '#1d5f58', 'M58 262 h84 v14 h-84 z M72 290 h56 v7 h-56 z M80 308 h40 v7 h-40 z');
+  blob(g, '#e08a4f', 100, 344, 12, 12);
+  outline(g, 'rgb(255 255 255 / 0.28)', 'M28 176 q0 -28 20 -36 q-8 14 -8 40 v262 q-12 -4 -12 -20 z');
+}, 200, 460);
 
 let talk: Peaks | null = null;
 /** Ten seconds: syllables that rise and fall, and a breath after every sentence. */

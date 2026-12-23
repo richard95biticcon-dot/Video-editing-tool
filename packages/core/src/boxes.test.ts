@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
-import { lineWidth, overlap, roughBox, upright } from './boxes';
+import { groundUnder, hides, lineWidth, overlap, roughBox, sizeInRoom, titleSize, upright } from './boxes';
 import { Editor } from './commands/testing';
+import { DEFAULT_TEXT_STYLE } from './textStyles';
 
 const box = (cx: number, cy: number, width: number, height: number, rotation = 0) => ({ cx, cy, width, height, rotation });
 
@@ -32,4 +33,46 @@ it('knows about where a title, a graphic, a shape and a picture stand', () => {
   expect(shape).toMatchObject({ width: e.seq.width / 2, height: e.seq.height / 10, cx: expect.closeTo(e.seq.width * 0.6) });
   const sticker = at(e.run('add_sticker', { sticker: 'heart', at: 0, width: 0.2 }).clipId);
   expect(sticker.width).toBeCloseTo(e.seq.width * 0.2);
+});
+
+it('sets words smaller until they fit the room they were given', () => {
+  const canvas = { width: 1080, height: 1920 };
+  const letters = { ...DEFAULT_TEXT_STYLE, font: 'Inter', size: 90, tracking: 0, lineHeight: 1.1 };
+  const sized = (words: string, height: number) => {
+    const text = { text: words, width: 0.5, style: letters, room: { size: 90, height } };
+    const size = sizeInRoom(text, canvas);
+    return { size, height: titleSize({ text: { ...text, style: { ...letters, size } } }, canvas).height / 1920 };
+  };
+  expect(sized('Short', 0.2).size).toBe(90);
+  const long = sized('A good deal more than fits into so small a room at that size', 0.1);
+  expect(long.size).toBeLessThan(60);
+  expect(long.height).toBeLessThanOrEqual(0.1);
+  // A word is never cut in two to stay large.
+  expect(sized('Unternehmensberatung', 0.5).size).toBeLessThan(60);
+  expect(sizeInRoom({ text: 'No room given', width: 0.1, style: letters }, canvas)).toBe(90);
+});
+
+it('knows the plain colour that words lie on', () => {
+  const e = new Editor();
+  const words = (y: number) => e.run('add_text', { text: 'Two words', at: 0, y, style: { size: 40 } }).clipId;
+  const under = (id: string) => groundUnder(e.project, e.seq, e.clip(id), e.seq.tracks.find((t) => t.clips.some((c) => c.id === id))!);
+  e.run('add_shape', { shape: 'rect', at: 0, y: 0.2, width: 0.9, height: 0.2, fill: '#223344' });
+  e.run('add_shape', { shape: 'line', at: 0, y: 0.2, width: 0.9, fill: '#ff0000' });
+  expect(under(words(0.2))).toBe('#223344');
+  // Half on it, or on the film.
+  expect(under(words(0.1))).toBeUndefined();
+  expect(under(words(-0.3))).toBeUndefined();
+});
+
+it('tells what hides the things below it from what one can look past', () => {
+  const e = new Editor();
+  const hidden = (id: string) => hides(e.clip(id), e.project.assets);
+  const shape = (fields: object) => e.run('add_shape', { shape: 'rect', at: 0, width: 0.5, height: 0.2, fill: '#223344', ...fields }).clipId;
+  expect(hidden(shape({}))).toBe(true);
+  expect(hidden(shape({ fill: '#22334455' }))).toBe(false);
+  expect(hidden(shape({ shape: 'line' }))).toBe(false);
+  expect(hidden(e.run('add_text', { text: 'Bare', at: 0, style: { box: { mode: 'none' } } }).clipId)).toBe(false);
+  expect(hidden(e.run('add_text', { text: 'On a label', at: 0, style: { box: { mode: 'block', color: '#111111' } } }).clipId)).toBe(true);
+  expect(hidden(e.run('add_card', { template: 'number', at: 0, fields: { background: '#00000000' } }).clipId)).toBe(false);
+  expect(hidden(e.run('add_card', { template: 'comment', at: 0, fields: { text: 'Hello' } }).clipId)).toBe(true);
 });

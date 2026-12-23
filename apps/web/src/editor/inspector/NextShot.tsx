@@ -11,10 +11,10 @@ import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
 import { run, select, useProject, useSequence } from '../../state/project';
 import { setView } from '../../state/view';
-import { Button } from '../../ui';
+import { Button, Row, Segmented, SliderNumber } from '../../ui';
 import pictures from './badSeconds.module.css';
 import { Picture } from './BadSeconds';
-import { ChoiceRow, SliderRow, plain } from './fields';
+import { isMedia } from './clips';
 import { MakeForm, type Words } from './MakeForm';
 import css from './making.module.css';
 import { whenMade } from './remake';
@@ -39,9 +39,6 @@ export function askNext(clip: Clip, arrives: boolean): void {
   openSection('ai');
   openSection(ID, true);
 }
-
-/** Whether something can go on from this clip. Titles and graphics stand still and are only ever arrived at. */
-export const hasNext = ({ kind }: Pick<Clip, 'kind'>): boolean => kind === 'video' || kind === 'image' || kind === 'sequence';
 
 const ABOUT = 'Goes on from the last picture of this clip, up to the first one of the next clip or for as long as you like.';
 
@@ -76,6 +73,8 @@ const GOING_ON: Words = {
   ideas: [['Hold', 'Everything goes on calmly as it was. The camera stands still.'], ['Move in', 'Everything goes on as it was while the camera moves in slowly.'], ['Pull back', 'Everything goes on as it was while the camera pulls back slowly.']],
 };
 
+const lengthOf = ({ plan }: Next): string => plural(Number(plan.duration.toFixed(1)), 'second');
+
 function Asking({ clip }: { clip: Clip }) {
   const seq = useSequence((s) => s);
   const asset = useProject((p) => p.assets[clip.assetId ?? '']);
@@ -94,11 +93,11 @@ function Asking({ clip }: { clip: Clip }) {
   return (
     <Filming
       clip={clip} wish={wish} words={arrives ? ARRIVING : GOING_ON} target={arrives ? 'next' : 'open'}
-      action={(next) => { const length = plural(Number(next.plan.duration.toFixed(1)), 'second'); return arrives ? `Make ${length} in between` : `Make it ${length} longer`; }}
+      action={(next) => (arrives ? `Make ${lengthOf(next)} in between` : `Make it ${lengthOf(next)} longer`)}
     >
-      {after && <ChoiceRow label="It ends" words="arrives next clip open" options={ENDS} property={plain<'next' | 'open'>(arrives ? 'next' : 'open', (value) => change({ arrives: value === 'next' }))} />}
-      <SliderRow label="Length" words="duration seconds" min={0.5} max={10} limits={[0.2, 60]} step={0.1} digits={1} unit="s" neutral={2} property={plain<number>(seconds, (value) => change({ seconds: value }))} />
-      {main && later && <ChoiceRow label="Its place" words="make room cover ripple overwrite" options={PLACES} property={plain<'room' | 'cover'>(way, (value) => change({ way: value }))} />}
+      {after && <Row label="It ends"><Segmented label="It ends" value={arrives ? 'next' : 'open'} options={ENDS} onChange={(value) => change({ arrives: value === 'next' })} /></Row>}
+      <Row label="Length"><SliderNumber label="Length" min={0.5} max={10} step={0.1} digits={1} unit="s" value={seconds} onChange={(value) => change({ seconds: value })} /></Row>
+      {main && later && <Row label="Its place"><Segmented label="Its place" value={way} options={PLACES} onChange={(value) => change({ way: value })} /></Row>}
       {!arrives && <Unused clip={clip} asset={asset} seconds={seconds} main={main} />}
     </Filming>
   );
@@ -142,14 +141,14 @@ function Filming({ clip, wish, words, target, action, children }: FilmingProps) 
     const missed = () => toast(`"${request.name}" will be in your library.`, { tone: 'ai', detail: 'The clip it was made for is not there any more, or its cut has changed.' });
     if (!next) return;
     if (wish.way !== 'blend') return void (layNext(next, made, request) ?? missed());
-    whenMade(made, (asset) => (layNext(next, { jobId: made.jobId, asset }, request) ? toast('The transition has moving pictures now.', { tone: 'ai' }) : missed()));
+    whenMade(made, (asset) => void (layNext(next, { jobId: made.jobId, asset }, request) ?? missed()));
   };
   return (
     <>
       {next && <Ends next={next} />}
       <MakeForm
         id={`${target} ${clip.assetId ?? clip.id}`} target={`${clip.id} ${target}`} capability="image-to-video" fits={fits} omit={['seconds', 'aspect', ...(wish.way === 'room' ? [] : ['audio'])]} words={words} fitting={fitting}
-        {...(footage && !arrives ? { start: { prompt: wordsOf(footage, project.assets) } } : {})}
+        start={{ prompt: (!arrives && footage && wordsOf(footage, project.assets)) || words.ideas![0]![1] }}
         missing={next ? undefined : 'There is no picture left to go on from'} complete={(request) => (next ? { ...request, ...nextRequest(next, project.assets) } : request)} note={(request) => next && pace(request, next.plan)}
         {...(next ? { prepare: withEnds(next) } : {})} action={next ? action(next) : 'Make it'} onMade={onMade}
       >
@@ -177,7 +176,9 @@ function Ends({ next }: { next: Next }) {
     <div className={pictures.pictures}>
       <Picture label="Goes on from"><Still image={first} /></Picture>
       <ArrowRight size={14} />
-      {next.to ? <Picture label="Arrives at"><Still image={last} /></Picture> : <Picture label="Ends as it likes"><p style={{ aspectRatio: `${next.shape.width} / ${next.shape.height}` }}>{next.wish.way === 'blend' ? 'It blends into the next clip.' : 'Nothing has to follow.'}</p></Picture>}
+      {next.to ? <Picture label="Arrives at"><Still image={last} /></Picture> : (
+        <Picture label={next.wish.way === 'blend' ? 'Blends into the next clip' : 'Ends as it likes'}><p style={{ aspectRatio: `${next.shape.width} / ${next.shape.height}` }}>{lengthOf(next)} more</p></Picture>
+      )}
     </div>
   );
 }
@@ -216,7 +217,7 @@ function Held({ clip, frames, main, end = false }: { clip: Clip; frames: number;
           Cut {plural(frames, 'frame')} off its {end ? 'end' : 'start'}
         </Button>
       </Part>
-      {end && hasNext(clip) && (
+      {end && isMedia(clip) && (
         <Group id="cut.film" ai title="Film the missing pictures" words="generate extend handles go on" about="The last picture goes on moving, so that the transition has something to blend from. No time changes.">
           <Part className={css.form}><Filming clip={clip} wish={BLEND} words={GOING_ON} target="blend" action={() => 'Film them'} /></Part>
         </Group>

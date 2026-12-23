@@ -14,7 +14,7 @@ beforeAll(async () => {
   const image = await lab.add(samples.picture(folder), { kind: 'image' });
   given = {
     image, endImage: image, video: await lab.add(samples.clip(folder), { kind: 'video' }), audio: await lab.add(samples.sound(folder), { kind: 'audio' }), mask: await lab.add(samples.mask(folder), { kind: 'image' }),
-    // Cutting out every frame of a large picture takes long here, and no vendor asks for a large one.
+    // Work on every frame of a large picture takes long here, and no vendor asks for a large one.
     small: await lab.add(make(`${folder}/small.mp4`, '-f', 'lavfi', '-i', 'testsrc2=s=320x180:r=10:d=3', '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p'), { kind: 'video' }),
   };
 });
@@ -24,7 +24,7 @@ const RUNS = MODELS.filter((m) => m.run ?? m.listen);
 
 it.concurrent.each(RUNS.map((m) => [m.id, m] as const))('%s', async (id, { capability, needsPrompt, script, params, inputs, provider }) => {
   const wants = (input: string) => [...inputs.required, ...inputs.optional].some((i) => i === input);
-  const clip = capability === 'remove-video-background' ? given.small : given.video;
+  const clip = capability === 'remove-video-background' || capability === 'repair-video' ? given.small : given.video;
   const request: Omit<GenerateRequest, 'projectId'> = {
     capability, modelId: id, approvedUsd: 100,
     prompt: needsPrompt || script || id === 'local/sound-effects' ? (PROMPTS[capability] ?? 'A steel pan on a gas flame') : '',

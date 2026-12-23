@@ -479,6 +479,9 @@ export const importAssets = (assets: Asset[], bins: Bin[]): void => {
   if (assets.length || bins.length) system('add_assets', { assets: assets.map(asHeard), bins });
 };
 
+/** For a file that was called off before there was anything of it. */
+export const dropUnmade = (assetId: string): void => system('drop_unmade_asset', { assetId });
+
 const MINE = new Set<string>(EDITABLE_ASSET_FIELDS);
 
 /** What the server knows about a file wins. Names, tags and folders belong to this window. */
@@ -501,7 +504,11 @@ export function settleJob(job: Job): void {
   const assetId = job.status === 'done' ? (job.assetId ?? null) : null;
   const clips = Object.values(project.sequences).some((seq) => seq.tracks.some((t) => t.clips.some((c) => c.pendingJobId === job.id)));
   const ideas = assetId !== null && [...project.ad.hooks, ...project.ad.scripts.flatMap((s) => s.beats)].some((idea) => idea.jobId === job.id);
-  if (clips || ideas) system('resolve_job', { jobId: job.id, assetId });
+  if (!clips && !ideas) return;
+  if (gesture) return void waiting.push(() => settleJob(job));
+  system('resolve_job', { jobId: job.id, assetId });
+  // When one of several versions could not be made, its place waits for another one now, and that can be there already.
+  if (assetId === null) for (const other of Object.values(useApp.getState().jobs)) if (other.id !== job.id) settleJob(other);
 }
 
 export async function fetchTranscript(assetId: string): Promise<Transcript> {

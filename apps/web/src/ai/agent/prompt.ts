@@ -148,7 +148,7 @@ export function editorBlock({ timeline, stopped, planFirst }: { timeline: string
   const route = currentRoute();
   const assets = Object.values(project.assets);
   const kinds = (['video', 'image', 'audio'] as const).map((kind) => [assets.filter((a) => a.kind === kind).length, kind] as const).filter(([n]) => n);
-  const others = Object.values(project.sequences).filter((s) => s.id !== seq.id);
+  const others = Object.values(project.sequences).filter((s) => s.id !== seq.id && !s.scene);
   const mode = route.page === 'project' ? route.mode : 'edit';
   return [
     '<editor>',

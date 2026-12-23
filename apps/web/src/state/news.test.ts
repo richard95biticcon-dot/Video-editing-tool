@@ -9,7 +9,8 @@ vi.mock('../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connect()
 
 const { jobDone, setJobs, useApp } = await import('./app');
 const { getProject, importAssets, mergeAsset, useProjectStore } = await import('./project');
-const { expectNumber, numbered, quietJobs } = await import('./tasks');
+const { api } = await import('../lib/api');
+const { callOff, expectNumber, numbered, quietJobs } = await import('./tasks');
 const { whenUsable } = await import('./uploads');
 
 const job = (status: Job['status'], updatedAt: number): Job => ({ id: 'j1', projectId: 'p1', kind: 'generate', title: 'Voice', status, progress: null, createdAt: 1, updatedAt });
@@ -32,6 +33,26 @@ it('nor a finished file into one that is still being read', async () => {
   importAssets([{ ...early, rights: { source: 'example.com' } }], []);
   expect(getProject().assets.ast_1).toMatchObject({ status: 'ready', duration: 4, rights: { source: 'example.com' } });
   await expect(whenUsable('ast_1')).resolves.toMatchObject({ duration: 4 });
+});
+
+it('leaves nothing behind of work that was called off, unless it had come to something', async () => {
+  const early = makeAsset({ id: 'ast_1', kind: 'video', name: 'Less noise', status: 'processing', duration: 0 });
+  const begin = () => {
+    useProjectStore.setState({ status: 'ready', project: makeProject('Test', 'edit', { assets: { ast_1: early } }), history: emptyHistory() });
+    useApp.setState({ jobs: { j1: { ...job('running', 10), assetId: 'ast_1' } } });
+  };
+  const dismissed = vi.spyOn(api, 'dismissJob').mockResolvedValue(undefined);
+  vi.spyOn(api, 'cancelJob').mockResolvedValue({ job: job('cancelled', 20) });
+  begin();
+  const gone = callOff('j1');
+  mergeAsset({ ...early, status: 'error', error: 'This was cancelled.' });
+  await gone;
+  expect([getProject().assets, dismissed.mock.calls, useProjectStore.getState().history.past]).toEqual([{}, [['j1']], []]);
+  begin();
+  const kept = callOff('j1');
+  mergeAsset({ ...early, status: 'ready', duration: 4 });
+  await kept;
+  expect([Object.keys(getProject().assets), dismissed.mock.calls.length]).toEqual([['ast_1'], 1]);
 });
 
 it('waits with the news about a job until it is known whether somebody wants to hear it', async () => {

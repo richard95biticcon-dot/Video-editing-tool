@@ -8,10 +8,10 @@ import { id, tool } from './tool';
 
 const SEVERITY: Record<Finding['severity'], string> = { blocker: 'MUST FIX', problem: 'Problem', tip: 'Tip' };
 
-const line = ({ id: name, severity, title, detail, at, clipIds, fix }: Finding): string =>
+export const line = ({ id: name, severity, title, detail, at, clipIds, fix }: Finding): string =>
   `[${name}] ${SEVERITY[severity]}${at === undefined ? '' : ` at ${at.toFixed(1)} s`}: ${title}. ${detail}${clipIds?.length ? ` (${clipIds.slice(0, 6).join(', ')})` : ''}${fix ? ` Repair ready: ${fix.label}.` : ''}`.replaceAll('?.', '?').replaceAll('..', '.');
 
-const check = (sequenceId: string): Finding[] => reviewSequence(getProject(), sequenceId, useProjectStore.getState().transcripts);
+export const check = (sequenceId: string): Finding[] => reviewSequence(getProject(), sequenceId, useProjectStore.getState().transcripts);
 
 export const checkingTools = [
   tool({

@@ -49,6 +49,7 @@ export function SoundSection({ clips, open }: { clips: Clip[]; open?: boolean })
       <SliderRow clips={clips} path="audio.volume" label="Volume" words="level gain loud db" min={-40} max={12} limits={[-60, 12]} step={0.1} digits={1} unit="dB" />
       <SliderRow clips={clips} path="audio.pan" label="Pan" words="left right balance" title="Left is negative, right is positive" min={-1} max={1} scale={100} />
       <Fades clips={clips} />
+      {clips.every((c) => c.kind === 'audio') && <Loop clips={clips} />}
       <ChoiceRow clips={clips} path="audio.channels" label="Channels" words="stereo mono left right" options={CHANNELS} />
       <SliderRow clips={clips} path="audio.compress" label="Even out" words="compressor compress voice dynamics" title="Compressor: brings quiet and loud words closer together. 40 to 60% suits a phone recording." min={0} max={1} scale={100} unit="%" />
       <Leveller clips={clips} />
@@ -71,6 +72,21 @@ function Fades({ clips }: { clips: Clip[] }) {
     return { prefix, label, min: 0, max: 30, step: 0.05, digits: 2, unit: 's', property: plain<number>(same ? frames[0]! / fps : null, (seconds) => liveEdit(`${key} ${ids.join()}`, [{ name: 'set_audio', input: { clipIds: ids, [key]: seconds } }])) };
   };
   return <PairRow label="Fade" words="fade in out" items={[fade('fadeIn', 'In', 'Fade in'), fade('fadeOut', 'Out', 'Fade out')]} />;
+}
+
+/** Goes round instead of ending with its file. */
+function Loop({ clips }: { clips: Clip[] }) {
+  const ids = clips.map((c) => c.id);
+  const [{ loop }] = clips as [Clip];
+  const same = clips.every((c) => c.loop === loop);
+  const on = plain<boolean>(clips.every((c) => c.loop !== undefined), (value) => run('loop_sound', { clipIds: ids, on: value }));
+  const blend = plain<number>(same ? loop! : null, (seconds) => liveEdit(`blend ${ids.join()}`, [{ name: 'loop_sound', input: { clipIds: ids, blend: seconds } }]));
+  return (
+    <>
+      <ToggleRow property={on} label="Loop" words="repeat endless again round" title="Begins again when its file is over, so that you can draw the clip out as far as you like" />
+      {on.value && <SliderRow property={blend} label="Blend" words="loop crossfade seam overlap" title="How long the end of one round lies over the beginning of the next, so that nobody hears where it begins again. 0 for music that has to stay in time." min={0} max={5} limits={[0, 10]} step={0.05} digits={2} unit="s" />}
+    </>
+  );
 }
 
 function Leveller({ clips }: { clips: Clip[] }) {

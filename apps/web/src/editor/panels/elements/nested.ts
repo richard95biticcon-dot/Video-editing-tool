@@ -8,8 +8,8 @@ export function holds(sequences: Project['sequences'], id: string, wanted: strin
   return (sequences[id]?.tracks ?? []).some((t) => t.clips.some((c) => c.sequenceId && holds(sequences, c.sequenceId, wanted, new Set([...seen, id]))));
 }
 
-/** The sequences that can go into the open one. */
-export const nestable = ({ sequences, activeSequenceId }: Pick<Project, 'sequences' | 'activeSequenceId'>): Sequence[] => Object.values(sequences).filter((s) => sequenceDuration(s) > 0 && !holds(sequences, s.id, activeSequenceId));
+/** The sequences that can go into the open one. Small moving graphics lie in one already, and their clip can be copied. */
+export const nestable = ({ sequences, activeSequenceId }: Pick<Project, 'sequences' | 'activeSequenceId'>): Sequence[] => Object.values(sequences).filter((s) => !s.scene && sequenceDuration(s) > 0 && !holds(sequences, s.id, activeSequenceId));
 
 /** What has to be pasted so that a sequence lies in the open one as a single clip. The track keeps the id of the one it should land on. */
 export function asClip(inner: Sequence, open: Sequence, trackId = 'nested'): Sequence {

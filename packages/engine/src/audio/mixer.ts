@@ -2,6 +2,7 @@
 import { clipEnd, heardTracks, soundGroup, talks, transitionWindows, type Clip, type Project, type Sequence, type SoundGroup, type Track } from '@cutroom/core';
 import { Bleeps } from './bleep';
 import { Ducker, type Talker } from './duck';
+import { Rounds } from './round';
 import { stereo, type Sound, type SoundLibrary, type Stereo } from './sound';
 import { amplitude, frameToSample, Gains, POINTS, QUANTUM, Voice, type Edge } from './voice';
 
@@ -69,6 +70,7 @@ export class Mixer implements Sound {
   private readonly trackBus = stereo(QUANTUM);
   private readonly gains = new Gains();
   private readonly bleeps = new Bleeps();
+  private readonly rounds = new Rounds();
 
   constructor(
     private readonly library: SoundLibrary,
@@ -198,7 +200,7 @@ export class Mixer implements Sound {
     if (clip.kind === 'video' || clip.kind === 'audio') {
       const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
       const sound = asset ? this.library.get(asset) : null;
-      return sound && this.bleeps.cover(project, asset!, sound);
+      return sound && this.rounds.of(clip, asset!, this.bleeps.cover(project, asset!, sound));
     }
     const parents = [...this.parents, sequenceId];
     if (clip.kind !== 'sequence' || !clip.sequenceId || parents.includes(clip.sequenceId) || parents.length > MAX_DEPTH) return null;

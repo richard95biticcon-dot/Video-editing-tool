@@ -33,3 +33,10 @@ export function addFaces(known: FaceTrack | undefined, found: FaceTrack, duratio
   const everything = all.length === 1 && all[0]!.start <= interval && all[0]!.end >= duration - interval;
   return { interval, samples, ...(everything ? {} : { ranges: all }) };
 }
+
+/** What is known about a part of a file, for one that holds only this part. */
+export function facesIn({ interval, samples, ranges }: FaceTrack, { start, end }: Range): FaceTrack {
+  const first = Math.round(start / interval);
+  const seen = ranges?.flatMap((r) => (r.end > start && r.start < end ? [{ start: Math.max(start, r.start) - start, end: Math.min(end, r.end) - start }] : []));
+  return { interval, samples: samples.slice(first, first + Math.ceil((end - start) / interval) + 1), ...(seen && { ranges: seen }) };
+}

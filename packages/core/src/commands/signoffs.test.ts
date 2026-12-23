@@ -3,7 +3,7 @@ import { overlap, roughBox, upright } from '../boxes';
 import { apart } from '../cards';
 import { makeAsset } from '../defaults';
 import { undo } from '../history';
-import { safeArea, targetPlatforms } from '../safe';
+import { captionHeight, safeArea, targetPlatforms } from '../safe';
 import { clipEnd } from '../timeline';
 import type { Clip } from '../types';
 import { SIGN_OFFS } from './signoffs';
@@ -136,12 +136,20 @@ describe('what is on it', () => {
     }
   });
 
-  it('stays clear of the buttons of the apps when the film goes on behind it', () => {
-    const e = film();
-    const card = named(e, e.run<Made>('add_sign_off', { way: 'strip' }), 'Card');
-    const { cy, height } = box(e, card);
-    const area = safeArea(e.seq, targetPlatforms(e.project))!;
-    expect((cy + height / 2) / 1920).toBeLessThanOrEqual(1 - area.bottom + 0.001);
+  it('stays clear of the buttons of the apps, and of captions that go on', () => {
+    for (const size of [[1080, 1920], [1920, 1080]] as const) {
+      for (const { id } of SIGN_OFFS) {
+        const e = film([...size]);
+        const made = e.run<Made>('add_sign_off', { way: id, line: 'Made to last' });
+        const lowest = Math.max(...made.clipIds.map((clipId) => e.clip(clipId)).filter((c) => c.text || c.name === 'Card').map((c) => box(e, c)).map((b) => b.cy + b.height / 2));
+        expect(lowest / size[1], `${id} ${size.join('x')}`).toBeLessThanOrEqual(1 - safeArea(e.seq, targetPlatforms(e.project))!.bottom + 0.006);
+      }
+    }
+    const e = film([1920, 1080]);
+    e.run('write_captions', { lines: [{ text: 'And that was that', start: 0, end: 60 }] });
+    const card = box(e, named(e, e.run<Made>('add_sign_off', { way: 'strip', at: 10 }), 'Card'));
+    const style = e.track('captions').captionStyle!;
+    expect(card.cy + card.height / 2).toBeLessThan((0.5 + style.y - captionHeight(style, e.seq) / 2) * 1080);
   });
 
   it('puts the words below a wide logo where they could not be read beside it', () => {

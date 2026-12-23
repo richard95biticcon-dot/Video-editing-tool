@@ -90,7 +90,7 @@ function WithModel({ job, form, assets, capability }: { job: JobKind; form: Form
 function PlaceToggle({ job, on, versions }: { job: JobKind; on: boolean; versions: number }) {
   const fps = useSequence((s) => s.fps);
   const at = useTransport((s) => Math.floor(s.frame / exactFps(fps)));
-  return <Toggle label={`Put ${versions > 1 ? 'the first' : 'it'} on the timeline${on ? ` at ${clock(at)}` : ''}`} checked={on} onChange={(next) => useBench.setState((s) => ({ places: { ...s.places, [job.id]: next } }))} />;
+  return <Toggle label={`Put ${versions > 1 ? 'them' : 'it'} on the timeline${on ? ` at ${clock(at)}` : ''}${versions > 1 ? ', in one clip' : ''}`} checked={on} onChange={(next) => useBench.setState((s) => ({ places: { ...s.places, [job.id]: next } }))} />;
 }
 
 /** The files it works from. Only those the model takes. */

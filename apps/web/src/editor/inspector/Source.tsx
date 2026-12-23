@@ -1,11 +1,12 @@
 /** The file behind a clip: what it is, which part is used, and what it may be used for. */
-import { exactFps, sourceSpan, type Asset, type Clip, type MediaRights } from '@cutroom/core';
-import { Columns2, ExternalLink, FolderSearch, Replace } from 'lucide-react';
+import { exactFps, momentIn, roundOf, sourceSpan, type Asset, type Clip, type MediaRights } from '@cutroom/core';
+import { Columns2, ExternalLink, FolderSearch, Plus, Replace } from 'lucide-react';
 import { useState } from 'react';
 import { pickAsset } from '../../kit';
 import { bytes, clock } from '../../lib/format';
 import { endLive, liveEdit, run, useProject, useSequence } from '../../state/project';
 import { showInLibrary } from '../../state/view';
+import { addTakes } from '../../takes/clip';
 import { takesKnown } from '../../takes/entries';
 import { openTakesOf } from '../../takes/store';
 import { canStand } from '../../takes/which';
@@ -37,7 +38,7 @@ export function SourceSection({ clip }: { clip: Clip }) {
 }
 
 function File({ clip, asset, facts }: { clip: Clip; asset: Asset; facts: string }) {
-  const takes = clip.kind === 'audio' ? 0 : takesKnown(asset);
+  const takes = clip.kind === 'audio' ? 0 : takesKnown(asset, clip);
   const replace = async () => {
     const sound = clip.kind === 'audio';
     const assetId = await pickAsset({ title: `Replace "${clip.name}"`, about: 'Timing, position, effects and animation stay as they are.', kinds: sound ? ['audio'] : ['video', 'image'], fits: (a) => a.id !== asset.id });
@@ -54,6 +55,7 @@ function File({ clip, asset, facts }: { clip: Clip; asset: Asset; facts: string 
         <Actions>
           <Button size="sm" icon={<Replace size={13} />} title="Puts other media in this place and keeps everything else" onClick={() => void replace()}>Replace…</Button>
           {clip.kind !== 'audio' && canStand(asset) && <Button size="sm" icon={<Columns2 size={13} />} title="Side by side, playing together. The one you keep goes into this clip." onClick={() => openTakesOf(asset, clip.id)}>{takes > 1 ? `Compare ${takes} takes` : 'Compare with…'}</Button>}
+          {!clip.takes && <Button size="sm" icon={<Plus size={13} />} title="Other versions of this shot that stay with the clip. One key goes from one to the next." onClick={() => void addTakes(clip.id)}>Add a take…</Button>}
         </Actions>
       </Part>
     </>
@@ -63,8 +65,9 @@ function File({ clip, asset, facts }: { clip: Clip; asset: Asset; facts: string 
 /** Which part of the file plays. The clip keeps its place and its length. */
 function Range({ clip, asset }: { clip: Clip; asset: Asset }) {
   const fps = useSequence((s) => exactFps(s.fps));
-  const latest = Math.max(0, asset.duration - sourceSpan(clip, fps));
-  const { sourceIn } = clip;
+  const round = roundOf(asset, clip)?.round;
+  const latest = Math.max(0, round ? round - 1 / fps : asset.duration - sourceSpan(clip, fps));
+  const sourceIn = momentIn(asset, clip.sourceIn, clip);
   // Each step of a drag is worked out from where the clip stood when it began.
   const [from, setFrom] = useState<number | null>(null);
   const start = from ?? sourceIn;

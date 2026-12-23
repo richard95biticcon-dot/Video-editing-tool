@@ -135,7 +135,7 @@ export const makingTools = [
     name: 'generate',
     changes: true,
     description:
-      'Makes new media with AI: pictures, video, presenters, voiceover, music, sound effects, and changed versions of existing media. Put everything you need into one call, because the person is asked about the price once for all of it. With `place` it goes on the timeline: at once as a placeholder that fills itself when ready, or, with wait, once it exists. Use wait when the next step depends on the result, such as the length of a voice line; otherwise go on working.',
+      'Makes new media with AI: pictures, video, presenters, voiceover, music, sound effects, and changed versions of existing media. Put everything you need into one call, because the person is asked about the price once for all of it. With `place` it goes on the timeline: at once as a placeholder that fills itself when ready, or, with wait, once it exists. For several versions of one shot, place the first and give its clip all of them with set_takes. Use wait when the next step depends on the result, such as the length of a voice line; otherwise go on working.',
     input: z.object({
       items: z.array(item).min(1).max(12),
       title: z.string().min(1).max(80).describe('What this is for, shown with the price: "Four b-roll shots".'),
@@ -254,7 +254,7 @@ export const makingTools = [
       if (!target) throw new ApiFailure('invalid', 'Name a clip or a media file with a picture.', undefined, 422);
       const made = await removeBackground(target, extra, { signal, approve });
       if (!made) return REFUSED;
-      if (clip) edit('replace_media', { clipIds: [clip.id], assetId: made.id, from: clip.sourceIn });
+      if (clip) edit('keep_take', { assetId: made.id, clipIds: [clip.id] });
       return { text: `Done: ${made.id} "${made.name}"${clip ? `, now shown by ${clip.id}` : ''}.`, ...(clip ? { clipIds: [clip.id] } : {}) };
     },
   }),
@@ -262,7 +262,7 @@ export const makingTools = [
   tool({
     name: 'remake_clip',
     changes: true,
-    description: 'Changes the picture or sound inside a clip with AI and puts the result in its place, keeping its position, timing and effects: restyle, edit, sharpen, clean up speech, or make lips match a new voice line (lipsync, with audio).',
+    description: 'Changes the picture or sound inside a clip with AI and puts the result in its place, keeping its position, timing and effects: restyle, edit, sharpen, clean up speech, or make lips match a new voice line (lipsync, with audio). For grain, flicker or slow motion that stutters use repair_picture: it is free.',
     input: z.object({
       clipId: id,
       capability: z.enum(['edit-image', 'upscale-image', 'edit-video', 'upscale-video', 'clean-voice', 'lipsync', 'image-to-video']),
@@ -276,7 +276,7 @@ export const makingTools = [
     async run({ clipId, audio, references, prompt, modelId, params, capability }, { signal, approve, how }) {
       const inputs = { ...(audio ? { audio } : {}), ...(references ? { references } : {}) };
       const made = await remakeClip(clipId, { capability, ...(Object.keys(inputs).length ? { inputs } : {}), ...(prompt ? { prompt } : {}), ...(modelId ? { modelId } : {}), ...(params ? { params } : {}) }, { signal, approve, run: how });
-      return made ? { text: `Done: ${clipId} now shows ${made.id}, ${lengthOf(made)}. The original is still in the library.`, clipIds: [clipId] } : REFUSED;
+      return made ? { text: `Done: ${clipId} now shows ${made.id}, ${lengthOf(made)}. The original stays with it as another take, see next_take.`, clipIds: [clipId] } : REFUSED;
     },
   }),
 

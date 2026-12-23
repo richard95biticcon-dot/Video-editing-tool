@@ -15,9 +15,15 @@
   margin-bottom: 10px;
 }
 .none,
-.nothing {
+.nothing,
+.unheard p {
   color: var(--text-3);
   text-wrap: pretty;
+}
+.unheard {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
 }
 .nothing {
   padding: 24px 0;

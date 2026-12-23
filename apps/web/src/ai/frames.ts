@@ -3,7 +3,7 @@
  * ones for the library.
  */
 import { exactFps, makeClip, makeProject, makeSequence, makeTrack, type Asset, type Clip, type Track } from '@cutroom/core';
-import { renderPixels, renderStills } from '@cutroom/engine';
+import { contactSheet, renderPixels, renderStills } from '@cutroom/engine';
 import { bareName } from '../editor/inspector/requests';
 import { ApiFailure, mediaUrl } from '../lib/api';
 import { getProject, getSequence } from '../state/project';
@@ -37,6 +37,9 @@ function alone(track: Track, frames: readonly number[], { width, signal }: Omit<
 }
 
 export const pixelsAlone = (track: Track, frames: readonly number[], options: Omit<Options, 'shown'>): Promise<ImageData[]> => renderPixels(alone(track, frames, options));
+
+/** The same side by side on one picture, each as wide as asked for, for Claude to look at. */
+export const sheetAlone = (track: Track, frames: readonly number[], options: Omit<Options, 'shown'>): Promise<Blob> => contactSheet({ ...alone(track, frames, options), columns: frames.length, cellWidth: options.width });
 
 /** By what is in them, so that a second try does not fill the library with the same pictures. */
 const kept = new Map<string, string>();

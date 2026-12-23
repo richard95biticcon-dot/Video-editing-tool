@@ -124,8 +124,8 @@ const PICTURE: Partial<Record<keyof Clip, (was: Clip, is: Clip) => string>> = {
 
 /** Which clip it is, when it is shown, and what it says or belongs to: all of that is compared elsewhere, or nobody sees it. */
 const ELSEWHERE: ReadonlySet<string> = new Set<keyof Clip>([
-  'id', 'kind', 'name', 'start', 'duration', 'assetId', 'sequenceId', 'sourceIn', 'speed', 'reversed', 'ramp', 'preservePitch', 'linkId', 'groupId', 'pendingJobId', 'timed', 'beat', 'column', 'origin', 'note', 'front',
-  'text', 'caption', 'card', 'audio', 'effects', 'keyframes',
+  'id', 'kind', 'name', 'start', 'duration', 'assetId', 'sequenceId', 'sourceIn', 'speed', 'reversed', 'ramp', 'preservePitch', 'linkId', 'groupId', 'pendingJobId', 'timed', 'takes', 'beat', 'column', 'origin', 'note', 'front',
+  'text', 'caption', 'card', 'audio', 'loop', 'effects', 'keyframes',
 ]);
 
 export interface Seen {
@@ -169,6 +169,7 @@ export function unlikeClips(was: Clip, is: Clip, { head, first, last, reshaped }
   if (moving.length) add(look, 'keyframes', `animated differently (${[...new Set(moving.map(called))].join(', ')})`);
   const audio = { ...was.audio, fadeIn: first ? Math.min(was.audio.fadeIn, is.duration) : is.audio.fadeIn, fadeOut: last ? Math.min(was.audio.fadeOut, is.duration) : is.audio.fadeOut };
   if (!same(audio, is.audio)) add(heard, 'audio', sound(audio, is.audio));
+  if (!same(was.loop, is.loop)) add(heard, 'loop', is.loop === undefined ? 'does not go round any more' : was.loop === undefined ? 'begins again when it is over' : 'goes from one round to the next differently');
   if (paths.some(isSoundPath)) add(heard, 'keyframes', 'the volume changes differently');
   return { look, sound: heard };
 }

@@ -13,11 +13,11 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 
 | Part | Where | Not tried, or known to be missing |
 | - | - | - |
-| Project document, 165 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
+| Project document, 175 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
 | Marketing library: 79 hooks, 24 angles, 18 structures, 49 shots, 25 calls to action, 17 placements, 65 rules | `packages/core/src/marketing` | Rules and placements are of December 2026 and age |
 | Picture engine, decoding, sound, playback, export | `packages/engine` | Only tried with software graphics, where an export runs at 3 to 11 frames a second. A real graphics card should be far quicker, but nobody has measured it |
 | Media server: files, folders, smooth copies, projects, tasks, exports | `apps/server/src` | macOS and Windows |
-| Keys, prices, limits, 72 models of 9 services, the Claude proxy, built-in sounds, music and scratch voice | `apps/server/src/ai` | Every real service. Requests follow the documentation and pass against strict stand-ins |
+| Keys, prices, limits, 80 models (70 of six services, 10 free ones on this computer), the Claude proxy, built-in sounds, music and scratch voice | `apps/server/src/ai` | Every real service. Requests follow the documentation and pass against strict stand-ins |
 | Free models in the browser: words, people, faces, plain backgrounds, cut out by click | `apps/web/src/local` | Words (Whisper) ran here with the smallest model on 47 seconds of real speech; the app downloads the next size up. People cut-outs have soft edges and fail on a white backdrop |
 | Timeline, preview, shortcuts, menus | `apps/web/src/editor` | |
 | Inspector | `apps/web/src/editor/inspector` | Lip sync, clean voice, restyle and sharpen with a real result |
@@ -54,20 +54,21 @@ Four parts, described in `docs/briefs/third-round.md`. "Finished" as above.
 | Part | Where | State |
 | - | - | - |
 | K. Photoshop files as layers, products kept for every project, links to shared folders and podcasts | `server/src/layers.ts`, `sharing.ts`, `feed.ts`, `web/src/shelf`, `web/src/editor/panels/media/layers` | Finished. No file saved by a real design program and no real sharing link was tried |
-| L. Titles that change together, words behind the person, music that fits, cover pictures, studio voice | `web/src/editor/panels/text`, `web/src/editor/cover`, `core/src/commands/{styles,behind,music,cover,studioVoice}.ts` | Being finished. Its code is here |
+| L. Titles that change together, words behind the person, music that fits, cover pictures, studio voice | `web/src/editor/panels/text`, `web/src/editor/cover`, `core/src/commands/{styles,behind,music,cover,studioVoice}.ts` | Finished, with made-up people, voices and songs. Nobody has judged it by ear |
 | M. A page for the client, notes that come back, what changed, comparing takes, who did what | `server/src/page`, `web/src/{notes,compare,takes}`, `core/src/commands/{notes,compare,alternates}.ts` | Finished. The page was opened as a file at desktop and phone size, not on a real phone |
 | N. Say it differently, make only the bad seconds again, another language, takes for a script | `web/src/ai/{repair,dub}.ts`, `web/src/editor/dub`, `core/src/{repair,dub,recorded}.ts` | Finished, with pretend services |
 
 ## Under way: the fourth round
 
-Described in `docs/briefs/fourth-round.md`. Its code is in the repository as far as it is written.
+Described in `docs/briefs/fourth-round.md`. Its code is in the repository, also what is still being written.
 
 | Part | Where | State |
 | - | - | - |
-| O. Stickers, drawn marks, sign-offs, charts, a graphic from a description | `web/src/editor/panels/elements`, `core/src/cards`, `engine/src/raster/stickers` | Being written |
+| O. Stickers, drawn marks, sign-offs, charts, a scene from a description | `web/src/editor/panels/elements`, `core/src/{cards,readyScenes.ts}`, `engine/src/raster/stickers` | Finished, except for the words of a scene in a table, in another language and in find and replace |
 | P. Clients kept apart, layouts, learned rules, macros, trimming with both pictures, reference stills | `web/src/{clients,macros}`, `web/src/editor/{layouts,trim,stills}` | Finished. Whether the real Claude proposes rules at the right moment is not known |
 | Q. A shot between two shots, longer shots, takes in one place, a sound for a picture | `web/src/ai/onward.ts`, `core/src/commands/onward.ts` | Being written |
-| R. Drawn masks, a clip inside another, something laid on a screen, correcting one place | `core/src/{inside,surface,follow}.ts`, `web/src/local/{plane,planeFilm,snap}.ts`, `web/src/editor/preview/{drawing,mark,place}.ts`, `web/src/editor/inspector/{Mask,Surface}.tsx` | Finished so far. Next: less noise, smooth slow motion, flicker, bent lines, skin |
+| R. Drawn masks, a clip inside another, something laid on a screen, correcting one place | `core/src/{inside,surface,follow}.ts`, `web/src/local/{plane,planeFilm,snap}.ts`, `web/src/editor/preview/{drawing,mark,place}.ts`, `web/src/editor/inspector/{Mask,Surface}.tsx` | Finished |
+| R. Less noise, no flicker, smooth slow motion; as effects: less noise, smoother skin, a straighter lens | `server/src/ai/local/{noise,steady,repair}.ts`, `web/src/repairs`, `engine/src/gl/effects.ts` | Finished. Tried on films spoiled on purpose, not on real dark or flickering footage |
 
 ## Next, in this order
 
@@ -81,7 +82,7 @@ Described in `docs/briefs/fourth-round.md`. Its code is in the repository as far
 ## Last full check, 23 December 2026
 
 On Linux, without a graphics card and without real keys:
-- All 3341 tests, the types, and every test in the browser pass. The rest of this list is of 22 December.
+- All 3601 tests, the types, and every test in the browser pass. The rest of this list is of 22 December.
 - Clips: a talk of 4:51 became three clips, exported as 1080x1920 H.264 at -14 LUFS.
 - Ads: six files became five ads of 33 seconds with the person kept in the picture. One was exported and checked.
 - With pretend services: keys, reading a product page, five voices, five pictures with the price asked first, three ads, a copilot message.
@@ -112,6 +113,12 @@ On Linux, without a graphics card and without real keys:
 - A correction and a blur end where the thing is lost, with a marker. Masks and pinned clips do not say so when their clip is made longer later.
 
 **Repairs, languages, notes**
+- Less noise, no flicker and smooth slow motion are worked out on this computer, one after the other, at a few pictures a second. Bands of a lamp that
+  crawl more slowly than about once a second stay.
+- Smoother skin is found by its colour, so a warm wall or brown hair can be smoothed a little. It reshapes nothing.
+- Straighten lens moves the picture after everything was placed: a title pinned to something in it is placed as if the lines were still bent.
+- A person in front of a title also covers stickers that lie under the title. Studio voice takes out steady noise only and treats two speakers alike.
+- Caption clips on the timeline still show a bleeped word; in the picture and in every file it is covered.
 - A voice can be copied with ElevenLabs only. New shots last two or three seconds at least, so a shorter bad stretch plays them faster.
 - Taking the old voices away for another language also takes music away that was recorded with them. Timelines inside of others stay as they are.
 - Takes are found by their words, one line at a time, and need a transcript.

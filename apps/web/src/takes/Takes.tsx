@@ -41,7 +41,7 @@ function Takes({ ids: first, clipId, place }: Opened) {
   const films = useRef(new Map<string, HTMLVideoElement>());
 
   const takes = useMemo(() => ids.map((id) => assets[id]).filter(canStand), [ids, assets]);
-  const more = useMemo(() => moreOf(assets, takes), [assets, takes]);
+  const more = useMemo(() => moreOf(assets, takes, clipId ? findClip(seq, clipId)?.clip : undefined), [assets, takes, seq, clipId]);
   const goals = useMemo(() => goalsFor(seq, assets, takes, clipId, place), [seq, assets, takes, clipId, place]);
   const goal = goals.find((g) => g.id === goalId) ?? goals[0]!;
   const clip = goal.clipIds[0] ? findClip(seq, goal.clipIds[0])?.clip : undefined;
@@ -120,7 +120,7 @@ function Takes({ ids: first, clipId, place }: Opened) {
   const isOver = ({ id }: Asset): boolean => (parts.get(id)?.length ?? Infinity) < Math.min(time, length - 0.25);
   return (
     <Dialog
-      open onClose={closeTakes} width={1240} title="Compare takes" about="Choose the one to keep. All of them stay in your library."
+      open onClose={closeTakes} width={1240} title="Compare takes" about="Choose the one to keep. The others stay in your library, and with the clip when it is for one."
       footer={
         <div className={css.foot}>
           <span>The one you keep</span>

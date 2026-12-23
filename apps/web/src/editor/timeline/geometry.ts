@@ -1,4 +1,4 @@
-import { allClips, clipEnd, exactFps, frameOfSourceTime, sequenceDuration, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
+import { allClips, clipEnd, everyRound, exactFps, frameOfSourceTime, sequenceDuration, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
 
 export const HEADER = 188;
 export const RULER = 26;
@@ -23,8 +23,8 @@ export function snapPoints(project: Project, seq: Sequence, moving: ReadonlySet<
   for (const { clip } of allClips(seq)) {
     if (moving.has(clip.id)) continue;
     points.add(clip.start).add(clipEnd(clip));
-    const beats = clip.assetId ? project.assets[clip.assetId]?.beats : undefined;
-    for (const beat of beats ?? []) {
+    const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
+    for (const beat of asset?.beats ? everyRound(clip, asset, asset.beats, seq.fps) : []) {
       const frame = frameOfSourceTime(clip, beat, seq.fps);
       if (frame !== null) points.add(frame);
     }

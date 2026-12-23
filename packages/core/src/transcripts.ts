@@ -19,6 +19,10 @@ export interface Range {
   end: number;
 }
 
+/** The words that are said in a part of a recording, in the seconds of that part. */
+export const wordsOfPart = <W extends TranscriptWord>(words: readonly W[], from: number, duration: number): W[] =>
+  words.flatMap((w) => (w.end > from && w.start < from + duration ? [{ ...w, start: Math.max(0, w.start - from), end: Math.min(duration, w.end - from) }] : []));
+
 const EDGE = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 const bare = (text: string): string => text.normalize('NFKC').toLowerCase().replace(EDGE, '');
 

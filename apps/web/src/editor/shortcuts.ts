@@ -8,6 +8,7 @@ import { openSettings, showError, useApp } from '../state/app';
 import { getSequence, redo, saveNow, select, undo } from '../state/project';
 import { currentFrame, jumpToEdit, pause, seek, setLoop, shuttle, step, togglePlay, useTransport } from '../state/transport';
 import { openExport, setView, useView } from '../state/view';
+import { switchTake } from '../takes/clip';
 import {
   addMarker, addTransition, copy, cut, detachAudio, duplicate, extendToPlayhead, freeze, goToMark, markRange, nudge, paste, pasteAttributes, remove, selectAll, selectFromPlayhead,
   slip, split, toggleClosedUp, toggleEnabled, toggleMuted, trimToPlayhead, zoomToFit,
@@ -80,6 +81,8 @@ export const EDITOR_SHORTCUTS: Shortcut[] = [
   { id: 'edit.nudge-on-ten', run: () => nudge(10) },
   { id: 'edit.slip-back', run: () => slip(-1) },
   { id: 'edit.slip-on', run: () => slip(1) },
+  { id: 'edit.take-on', run: () => switchTake() },
+  { id: 'edit.take-back', run: () => switchTake(true) },
   { id: 'edit.enable', run: toggleEnabled },
   { id: 'edit.mute', run: toggleMuted },
   { id: 'edit.detach', run: detachAudio },

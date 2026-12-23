@@ -1,4 +1,4 @@
-import { NO_BLEEP, swearingHeard } from '@cutroom/core';
+import { bleepedOnce, NO_BLEEP, swearingHeard } from '@cutroom/core';
 import { VolumeX, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { plural } from '../../../lib/format';
@@ -11,19 +11,21 @@ import type { SpokenWord } from './text';
 /** Words nobody should hear or read: finds them, says how they are covered, and switches all of it off again. */
 export function Bleep({ words, onShow }: { words: SpokenWord[]; onShow: (text: string) => void }) {
   const bleep = useProject((p) => p.bleep) ?? NO_BLEEP;
+  const assets = useProject((p) => p.assets);
+  const bleeped = useMemo(() => bleepedOnce({ assets, bleep }), [assets, bleep]);
   const transcripts = useProjectStore((s) => s.transcripts);
   const [also, setAlso] = useState('');
   const swearing = useMemo(() => swearingHeard(words, transcripts, bleep), [words, transcripts, bleep]);
   const covered = useMemo(() => {
     const groups = new Map<string, { text: string; times: number }>();
-    for (const { text } of bleep.words) {
+    for (const { text } of bleeped) {
       const bare = text.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
       const group = groups.get(bare.toLowerCase());
       if (group) group.times++;
       else groups.set(bare.toLowerCase(), { text: bare, times: 1 });
     }
     return [...groups.values()];
-  }, [bleep.words]);
+  }, [bleeped]);
   const others = also.split(/[,;\n]/).map((w) => w.trim()).filter(Boolean);
   const cover = (input: { swearing?: boolean; also?: string[] }) => {
     const done = run('bleep_words', input);
@@ -35,7 +37,7 @@ export function Bleep({ words, onShow }: { words: SpokenWord[]; onShow: (text: s
     <Popover width={290} align="center" trigger={<Button size="sm" variant="ghost" icon={<VolumeX size={13} />}>Bleep{swearing.length > 0 && <small className={css.count}>{swearing.length}</small>}</Button>}>
       <div className={css.form}>
         <section>
-          <div><b>Bleeped words</b><small>{bleep.words.length ? `${plural(bleep.words.length, 'word')}, ${bleep.on ? 'covered' : 'heard, because this is off'}` : 'None yet'}</small></div>
+          <div><b>Bleeped words</b><small>{bleeped.length ? `${plural(bleeped.length, 'word')}, ${bleep.on ? 'covered' : 'heard, because this is off'}` : 'None yet'}</small></div>
           <Switch label="Cover bleeped words" checked={bleep.on} disabled={!bleep.words.length && !bleep.on} onChange={(on) => void run('set_bleep', { on })} />
         </section>
         <section>

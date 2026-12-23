@@ -71,7 +71,7 @@ export function Field({ label, hint, error, children }: { label: string; hint?: 
 export interface SegmentedOption<T extends string> {
   value: T;
   label: ReactNode;
-  /** Needed when the label is only an icon. */
+  /** Says more than the label. Needed when that is only an icon, and is its name then. */
   title?: string;
   disabled?: boolean;
 }
@@ -80,7 +80,7 @@ export function Segmented<T extends string>({ value, options, onChange, label, c
   return (
     <ToggleGroup.Root type="single" className={cx(css.segmented, className)} value={value ?? ''} onValueChange={(v) => v && onChange(v as T)} aria-label={label}>
       {options.map((o) => (
-        <ToggleGroup.Item key={o.value} value={o.value} disabled={o.disabled} title={o.title} aria-label={o.title}>
+        <ToggleGroup.Item key={o.value} value={o.value} disabled={o.disabled} title={o.title} aria-label={typeof o.label === 'string' ? undefined : o.title}>
           {o.label}
         </ToggleGroup.Item>
       ))}

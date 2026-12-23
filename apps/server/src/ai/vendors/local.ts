@@ -2,6 +2,7 @@
 import type { Capability, ModelInput } from '@cutroom/core';
 import { ServerError } from '../../contracts';
 import { makeMusic, moodFor, moods, type MoodName } from '../local/music';
+import { lessNoise, smoothMotion, steadyFootage } from '../local/repair';
 import { SOUNDS, makeSound, soundFor, type SoundName } from '../local/sounds';
 import { speakLocally } from '../local/speech';
 import { WavWriter } from '../local/wav';
@@ -21,10 +22,17 @@ const inBrowser = (id: string, capability: Capability, name: string, about: stri
   ...base, id, capability, name, about, params, needsPrompt: false, inputs: { required: [input], optional: [] }, inBrowser: true, ...(isDefault && { isDefault }),
 });
 
+/** To a tenth of a millisecond, so that a stretch can begin with a certain picture. */
+const STRETCH = [amount('from', 'Start (seconds)', 0, 0, 86400, 0.0001, 'Where in the recording to start.'), amount('to', 'End (seconds)', 0, 0, 86400, 0.0001, 'Where to stop. 0 means the end.')];
+const SIZE = oneOf('size', 'Size', 'full', [['full', 'As it was filmed'], ['1080p', 'At most 1920 pixels long, faster']]);
+const repair = (id: string, name: string, about: string, params: Model['params'], most: number, run: Model['run'] & object, isDefault = false): Model => ({
+  ...base, id, capability: 'repair-video', name, about, params: [...STRETCH, ...params, SIZE], needsPrompt: false, inputs: { required: ['video'], optional: [] }, limits: { length: [0.1, most] }, heavy: true, ...(isDefault && { isDefault }), run,
+});
+
 export const local: Vendor = {
   id: 'local',
   name: 'This computer',
-  unlocks: 'Free sounds, music, a placeholder voice, captions and cut-outs',
+  unlocks: 'Free sounds, music, a placeholder voice, captions, cut-outs and repairs',
   keyUrl: '',
   keyHint: '',
   dashboard: '',
@@ -35,7 +43,7 @@ export const local: Vendor = {
   models: [
     {
       ...base, id: 'local/sound-effects', capability: 'sound-effect', name: 'Built-in sounds', isDefault: true, needsPrompt: false, inputs: NOTHING,
-      about: 'Eleven classics for ads and tutorials, ready in a moment: whoosh, pop, click, ding, cash register, riser, impact, camera shutter, typing, error and success.',
+      about: 'Eleven classics for ads and tutorials, ready in a moment: whoosh, pop, click, ding, cash register, riser, impact, camera shutter, typing, error and success. And four quiet backgrounds that can go round: a room, rain, wind and the sea.',
       params: [
         oneOf('sound', 'Sound', 'auto', [WHATEVER_FITS, ...SOUND_NAMES]),
         amount('seconds', 'Length (seconds)', 0, 0, 10, 0.05, '0 is the natural length of the sound.'),
@@ -81,6 +89,14 @@ export const local: Vendor = {
         return { media: { path }, words };
       },
     },
+    repair('local/less-noise', 'Less noise', 'Free: takes the grain out of footage from dark rooms and keeps edges. A minute of footage takes a few minutes.', [
+      oneOf('strength', 'Strength', 'normal', [['light', 'Light'], ['normal', 'Normal'], ['strong', 'Strong']]),
+    ], 1800, lessNoise, true),
+    repair('local/smooth-motion', 'Smooth slow motion', 'Free: works out the pictures between the ones that were filmed, so that slowed-down footage does not stutter. It takes a while.', [
+      amount('factor', 'Pictures for each one', 4, 2, 8, 1),
+      oneOf('way', 'How', 'follow', [['follow', 'Follow what moves'], ['blend', 'Fade from one to the next, for water, smoke and crowds']]),
+    ], 300, smoothMotion),
+    repair('local/steady-light', 'No flicker', 'Free: evens out the pulse and the bands that lamps leave in a picture.', [], 1800, steadyFootage),
     inBrowser('local/whisper', 'transcribe', 'Whisper in your browser', 'Free and private: nothing leaves your computer. Slower than a service, and it does not tell speakers apart. The first run downloads the model.', 'audio', [
       LANGUAGE,
       oneOf('size', 'Model', 'base', [['tiny', 'Tiny, fastest'], ['base', 'Base'], ['small', 'Small, most accurate']]),

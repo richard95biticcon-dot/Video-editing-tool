@@ -1,5 +1,5 @@
 /** Everything the AI can do with what is selected, and how it was made if the AI made it. */
-import { exactFps, type Asset, type AssetKind, type AssetRole, type Capability, type Clip } from '@cutroom/core';
+import { canReplace, exactFps, isMadeByAi, type Asset, type AssetKind, type AssetRole, type Capability, type Clip } from '@cutroom/core';
 import { ArrowUp, Undo2 } from 'lucide-react';
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import { followPeople } from '../../ai/actions';
@@ -8,18 +8,20 @@ import { AssetSlot, MakeButton, NeedsKey, priceTag, useModel } from '../../kit';
 import { ago, money } from '../../lib/format';
 import { openCutOut } from '../../local/cutout';
 import { useApp } from '../../state/app';
-import { run, useProject, useSequence } from '../../state/project';
+import { useProject, useSequence } from '../../state/project';
 import { askCopilot, openGenerate } from '../../state/view';
+import { chooseTake } from '../../takes/clip';
 import { Button, Dialog, IconButton, Input } from '../../ui';
+import { BackgroundSound } from './Background';
 import { BadSeconds } from './BadSeconds';
-import { KIND_NAMES, assetOf } from './clips';
+import { KIND_NAMES, assetOf, isMedia } from './clips';
 import { ChoiceRow, SliderRow, plain } from './fields';
 import { MakeForm, Making, type Words } from './MakeForm';
 import css from './making.module.css';
-import { hasNext, NextShot } from './NextShot';
+import { NextShot } from './NextShot';
 import { QuickJob } from './QuickJob';
 import { follow, swapIn, swapSound, useStartedJob, whenMade } from './remake';
-import { aimAt, bareName, requestAgain, shapeLike } from './requests';
+import { aimAt, nameAfter, requestAgain, shapeLike } from './requests';
 import { Group, Part, Section } from './section';
 
 export interface Task {
@@ -113,15 +115,17 @@ export function AiSection({ clips }: { clips: Clip[] }) {
     const known = capability ? (models ?? []).filter((m) => m.capability === capability) : [];
     return known.length ? [{ task, capability: capability!, ready: known.some((m) => m.available) }] : [];
   }) : [];
+  const made = asset && isMadeByAi(asset) && asset;
   const locked = fitting.filter((f) => !f.ready);
   const filmed = clips.every((c) => c.kind === 'video' && c.assetId);
   const films = models?.some((m) => m.capability === 'image-to-video' && m.available);
   return (
-    <Section id="ai" title="Do it with AI" words="generate copilot" ai summary={asset?.ai ? 'Made with AI' : undefined}>
+    <Section id="ai" title="Do it with AI" words="generate copilot" ai summary={made ? 'Made with AI' : undefined}>
       <Ask clips={clips} />
-      {clip && asset?.ai && <Origin key={clip.id} clip={clip} asset={asset} />}
+      {clip && made && <Origin key={clip.id} clip={clip} asset={made} />}
       {clip && asset && fitting.map(({ task, capability, ready }) => ready && (task.id === 'stretch' ? <BadSeconds key={`${clip.id} ${task.id}`} task={task} clip={clip} asset={asset} /> : <TaskGroup key={`${clip.id} ${task.id}`} task={task} capability={capability} clip={clip} asset={asset} />))}
-      {clip && hasNext(clip) && films && <NextShot key={`${clip.id} next`} clip={clip} />}
+      {clip && isMedia(clip) && films && <NextShot key={`${clip.id} next`} clip={clip} />}
+      {clips.every(isMedia) && <BackgroundSound clips={clips} />}
       {filmed && <Follow clips={clips} />}
       {locked.length > 0 && (
         <Part words={`key ${locked.map(({ task }) => `${task.title} ${task.words}`).join(' ')}`}>
@@ -177,7 +181,7 @@ function TaskGroup({ task, capability, clip, asset }: { task: Task; capability: 
   const job = useStartedJob(`${clip.id} ${task.id}`);
   const lips = capability === 'lipsync';
   const complete = (request: MakeRequest) => aimAt(clip, asset, fps, {
-    ...request, name: `${bareName(clip.name)}, ${task.suffix}`, ...(task.role ?? asset.role ? { role: task.role ?? asset.role! } : {}), ...(lips && voiceId ? { inputs: { audio: voiceId } } : {}),
+    ...request, name: nameAfter(clip.name, task.suffix), ...(task.role ?? asset.role ? { role: task.role ?? asset.role! } : {}), ...(lips && voiceId ? { inputs: { audio: voiceId } } : {}),
   });
   const onMade = (made: Made) => whenMade(made, (result) => (capability === 'clean-voice' ? swapSound : swapIn)(clip.id, asset, result));
   return (
@@ -246,10 +250,6 @@ function Origin({ clip, asset }: { clip: Clip; asset: Asset }) {
     follow(key, started.jobId);
     whenMade(started, (result) => swapIn(clip.id, asset, result));
   };
-  const back = () => {
-    const whole = Math.abs(before!.duration - asset.duration) < 0.12;
-    run('replace_media', { clipIds: [clip.id], assetId: before!.id, from: clip.sourceIn + (whole ? 0 : Number(request?.params?.from) || 0) });
-  };
   return (
     <Part words="made with model prompt price another like this change the prompt original" className={css.origin}>
       <p>{CAPABILITY_NAMES[ai.capability as Capability] ?? KIND_NAMES[clip.kind]} · {facts}</p>
@@ -258,11 +258,11 @@ function Origin({ clip, asset }: { clip: Clip; asset: Asset }) {
         <div className={css.choices}>
           {request?.prompt && <MakeButton size="sm" variant="aiSoft" request={request} onMade={take}>Make another like this</MakeButton>}
           {request?.prompt && <Button size="sm" onClick={() => setChanging(true)}>{ai.capability === 'voiceover' ? 'Change the words' : 'Change the prompt'}</Button>}
-          {before && (before.kind === 'audio') === (clip.kind === 'audio') && <Button size="sm" icon={<Undo2 size={13} />} title={`Puts "${before.name}" back into the clip`} onClick={back}>Back to the original</Button>}
+          {before && canReplace(before, clip.kind === 'audio') && <Button size="sm" icon={<Undo2 size={13} />} title={`Puts "${before.name}" back into the clip`} onClick={() => chooseTake(clip.id, before.id)}>Back to the original</Button>}
         </div>
       )}
       {changing && request && (
-        <Dialog open onClose={() => setChanging(false)} title={ai.capability === 'voiceover' ? 'Change the words' : 'Change the prompt'} about="The new version takes the place of this one. This one stays in your library." width={460}>
+        <Dialog open onClose={() => setChanging(false)} title={ai.capability === 'voiceover' ? 'Change the words' : 'Change the prompt'} about="The new version takes the place of this one. This one stays with the clip as another take." width={460}>
           <MakeForm
             id={`again ${asset.id}`} target={clip.id} capability={request.capability} words={{ label: 'What to make', example: '' }} start={{ modelId: request.modelId ?? null, prompt: request.prompt ?? '', values: request.params ?? {} }}
             complete={(next) => ({ ...request, ...next, params: { ...request.params, ...next.params } })} action="Make it" onMade={(started) => {

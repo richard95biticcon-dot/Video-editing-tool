@@ -49,7 +49,7 @@ export function SequencePanel() {
 
 export function SequenceHead(finding: Finding) {
   const seq = useSequence((s) => s);
-  const only = useProject((p) => Object.keys(p.sequences).length === 1);
+  const only = useProject((p) => !Object.values(p.sequences).some((s) => s.id !== seq.id && !s.scene));
   const more = (): MenuEntry[] => [
     { label: 'Duplicate', icon: <Copy size={14} />, run: () => void run('duplicate_sequence', {}) },
     'line',

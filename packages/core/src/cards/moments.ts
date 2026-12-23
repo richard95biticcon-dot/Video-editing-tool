@@ -83,20 +83,20 @@ export const stepsAt = (_card: CardFields, t: number): { filled: number } => ({ 
 // Charts
 
 /** They begin to build themselves up when they have arrived on the picture. */
-const ARRIVED = 0.35;
+export const CHART_BEGINS = 0.35;
 /** Fine enough for a line that takes ten seconds. Something that takes no time is there from the start. */
 const along = (t: number, from: number, seconds: number): number => (seconds > 0 ? Math.round(Math.min(1, Math.max(0, (t - from) / seconds)) * 1000) / 1000 : 1);
 
 /** Until every number is there. */
-export const chartBuilt = (card: CardFields): number => (card.number('build') > 0 ? ARRIVED + card.number('build') : 0);
+export const chartBuilt = (card: CardFields): number => (card.number('build') > 0 ? CHART_BEGINS + card.number('build') : 0);
 
 /** Bars grow one after the other, and the last one is done when the time is up. */
 export function barsAt(card: CardFields, t: number): { grown: number[] } {
   const [count, seconds] = [partsOf(card).length, card.number('build')];
   const each = count > 1 ? seconds * 0.6 : seconds;
-  return { grown: Array.from({ length: count }, (_, i) => along(t, ARRIVED + (count > 1 ? ((seconds - each) * i) / (count - 1) : 0), each)) };
+  return { grown: Array.from({ length: count }, (_, i) => along(t, CHART_BEGINS + (count > 1 ? ((seconds - each) * i) / (count - 1) : 0), each)) };
 }
 
 /** `built` is how far a line, a ring or a number is, and `landed` how far the end of it has settled. */
 export const chartAt = (card: CardFields, t: number): { built: number; landed: number } =>
-  ({ built: along(t, ARRIVED, card.number('build')), landed: card.number('build') > 0 ? done(t, chartBuilt(card) - 0.05, 0.3) : 1 });
+  ({ built: along(t, CHART_BEGINS, card.number('build')), landed: card.number('build') > 0 ? done(t, chartBuilt(card) - 0.05, 0.3) : 1 });

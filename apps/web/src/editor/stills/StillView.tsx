@@ -5,6 +5,7 @@ import { mediaUrl } from '../../lib/api';
 import { dragPointer } from '../../lib/pointer';
 import { useProject } from '../../state/project';
 import { useView } from '../../state/view';
+import { useTrim } from '../trim/store';
 import css from './stills.module.css';
 import { setLine, stillIn, useStills } from './store';
 
@@ -18,19 +19,20 @@ export function StillView() {
   const assetId = useStills((s) => s.assetId);
   const still = useProject((p) => (shown ? stillIn(p, assetId) : undefined));
   const alone = useView((s) => ALONE.includes(s.overlay));
-  return still && !alone ? <Over key={still.id} still={still} /> : null;
+  // The pictures of the cut take the same place.
+  const cutting = useTrim((s) => (s.passing ?? s.open) !== null);
+  return still && !alone && !cutting ? <Over key={still.id} still={still} /> : null;
 }
 
 function Over({ still }: { still: Asset }) {
   const { line, across } = useStills();
   const [lost, setLost] = useState(false);
+  if (lost) return <p className={css.lost}>This still cannot be shown. Choose another one below.</p>;
   const rest = `${(1 - line) * 100}%`;
   return (
     <>
       <div className={css.still} style={{ clipPath: across ? `inset(0 0 ${rest} 0)` : `inset(0 ${rest} 0 0)` }}>
-        {lost
-          ? <p>The file of this still cannot be shown. Choose another one below, or keep this frame again.</p>
-          : <img src={mediaUrl(still, 'mezzanine') ?? mediaUrl(still, 'original') ?? ''} alt={`Still: ${still.name}`} draggable={false} onError={() => setLost(true)} />}
+        <img src={mediaUrl(still, 'mezzanine') ?? mediaUrl(still, 'original') ?? ''} alt={`Still: ${still.name}`} draggable={false} onError={() => setLost(true)} />
       </div>
       <Line at={line} across={across} />
     </>

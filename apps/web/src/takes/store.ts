@@ -43,7 +43,7 @@ export async function chooseTakes(first: Asset | null, clipId: string | null = n
 
 /** Everything that is known about the shot of a file, or else what the person puts next to it. */
 export function openTakesOf(asset: Asset, clipId: string | null = null, place?: Place): void {
-  const first = firstOf(getProject().assets, asset);
+  const first = firstOf(getProject().assets, asset, clipId ? findClip(getSequence(), clipId)?.clip : undefined);
   if (first.length < LEAST) void chooseTakes(asset, clipId, place);
   else openTakes(first.map((a) => a.id), clipId, place);
 }

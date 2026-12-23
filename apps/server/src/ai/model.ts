@@ -60,6 +60,8 @@ export interface Model extends Omit<ModelInfo, 'available'> {
   listen?(task: Task, sound: PreparedFile): Promise<Heard>;
   /** Longest piece `listen` takes, in seconds. */
   pieceSeconds?: number;
+  /** Keeps this computer busy for minutes. Such work waits for its like, and the quick things do not wait for it. */
+  heavy?: boolean;
 }
 
 export interface Heard {
@@ -103,8 +105,8 @@ export interface Task extends Ask {
   progress(value: number | null, message?: string): void;
   /** A picture made small enough to send. Keeps transparency. */
   picture(asset: Asset, options?: { maxSide?: number; maxBytes?: number; type?: 'jpg' | 'png' }): Promise<PreparedFile>;
-  /** The video going in, cut to "from" and "to". */
-  clip(options?: { maxSide?: number }): Promise<PreparedFile>;
+  /** The video going in, cut to "from" and "to". `fine`: see Media.prepare. */
+  clip(options?: { maxSide?: number; fine?: boolean }): Promise<PreparedFile>;
   /** The sound going in as a full quality mp3, for vendors that put it into their result. */
   sound(): Promise<PreparedFile>;
   /**

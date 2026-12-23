@@ -2,6 +2,7 @@
 import type { Feed, SavedSearch } from '@cutroom/core';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { perProject } from '../../../state/perProject';
 import { getProject } from '../../../state/project';
 import { filtered, NO_FILTERS, questionOf, type Filters, type SortKey } from './listing';
 import type { Marks } from './source';
@@ -48,6 +49,7 @@ export const useMedia = create<MediaState>()(
   ),
 );
 export const setMedia = useMedia.setState;
+perProject(useMedia, 'binId', 'query', 'filters', 'search', 'picked', 'lead', 'anchor', 'renaming', 'source', 'moment', 'large', 'dialog');
 // Whoever empties the field has left the saved search. What is typed next is another one, and no change to it.
 useMedia.subscribe(({ search, query, filters }) => {
   if (search && !query.trim() && !filtered(filters)) setMedia({ search: null });
