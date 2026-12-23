@@ -475,6 +475,34 @@ describe('comments', () => {
     expect((await ada.get<Page<Comment>>(`/api/posts/${made.id}/comments`)).data.items).toEqual([]);
   });
 
+  it('serves one comment by id to members who can open its post', async () => {
+    const ada = await t.signUp();
+    const grace = await t.signUp();
+    const pro = await t.signUp({ tier: 'pro' });
+    const moderator = await t.signUp({ role: 'moderator' });
+    const made = await post(ada);
+    const top = await comment(grace, made.id, 'Read me on my own');
+    await comment(ada, made.id, 'A reply', top.id);
+
+    const one = await moderator.get<Comment>(`/api/comments/${top.id}`);
+    expect(one.data).toMatchObject({ id: top.id, postId: made.id, body: 'Read me on my own', deleted: false, author: { handle: grace.handle }, replies: [] });
+    expect(one.data.viewer).toEqual({ canEdit: false, canDelete: true });
+    expect((await t.anon.get(`/api/comments/${top.id}`)).status).toBe(401);
+    expect((await ada.get('/api/comments/nope')).status).toBe(404);
+
+    // A comment in a space above the viewer's plan is as locked as its post.
+    const lounge = (await pro.post<Post>('/api/posts', { spaceSlug: 'pro-lounge', title: 'Pro only', body: 'Members of the lounge' })).data;
+    const hidden = await comment(pro, lounge.id, 'Lounge talk');
+    expect((await ada.get(`/api/comments/${hidden.id}`)).status).toBe(402);
+
+    // A suspended author's comment is gone for members and still readable for staff; a deleted one is gone for all.
+    grace.update({ status: 'suspended' });
+    expect((await ada.get(`/api/comments/${top.id}`)).status).toBe(404);
+    expect((await moderator.get<Comment>(`/api/comments/${top.id}`)).data.body).toBe('Read me on my own');
+    await moderator.delete(`/api/comments/${top.id}`);
+    expect((await moderator.get(`/api/comments/${top.id}`)).status).toBe(404);
+  });
+
   it('keeps a deleted comment as a placeholder while it has replies', async () => {
     const ada = await t.signUp();
     const grace = await t.signUp();

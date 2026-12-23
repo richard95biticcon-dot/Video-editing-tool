@@ -640,6 +640,15 @@ export function createCommunity(ctx: Ctx) {
     return { comment, post: loadPost(viewer, comment.post_id) };
   }
 
+  /** One comment by id, without its replies: what a moderator reads before deciding on a report about it. */
+  function getComment(viewer: User, id: string): Comment {
+    const { comment, post } = loadComment(viewer, id);
+    const built = toComment(comment, post, viewer);
+    // Hidden from this viewer (its author is suspended): the same answer as a comment that is gone.
+    if (built.deleted) throw AppError.notFound('Comment not found');
+    return built;
+  }
+
   function createComment(viewer: User, postId: string, input: { body: string; parentId?: string }): Comment {
     const post = loadPost(viewer, postId);
     if (post.locked === 1 && !isStaff(viewer)) throw AppError.forbidden('This post is locked, so new comments are closed');
@@ -1092,6 +1101,7 @@ export function createCommunity(ctx: Ctx) {
     deletePost,
     moderatePost,
     listComments,
+    getComment,
     createComment,
     updateComment,
     deleteComment,

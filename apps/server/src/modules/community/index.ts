@@ -118,6 +118,8 @@ export default defineModule({
       return ok(c, community.createComment(authUser(c), id, await parseBody(c, CreateCommentSchema)), 201);
     });
 
+    app.get('/api/comments/:id', requireAuth, (c) => ok(c, community.getComment(authUser(c), parseParams(c, IdParamSchema).id)));
+
     app.patch('/api/comments/:id', requireAuth, editLimit, async (c) => {
       const { id } = parseParams(c, IdParamSchema);
       return ok(c, community.updateComment(authUser(c), id, await parseBody(c, UpdateCommentSchema)));

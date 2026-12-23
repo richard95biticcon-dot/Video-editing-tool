@@ -172,6 +172,7 @@ describe('the app, end to end with a mocked API', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'UI gallery' }, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getAllByTestId('specimen-light').length).toBeGreaterThan(20);
     expect(screen.getAllByTestId('specimen-dark')).toHaveLength(screen.getAllByTestId('specimen-light').length);
-    expect((await screen.findAllByRole('heading', { name: 'The value equation' })).length).toBe(2);
+    // The Markdown renderer is a lazy chunk: wait for both specimens (light and dark), not just the first.
+    await waitFor(() => expect(screen.getAllByRole('heading', { name: 'The value equation' })).toHaveLength(2), { timeout: 5000 });
   });
 });

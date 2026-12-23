@@ -16,7 +16,9 @@ export function excerptOf(markdown: string, max = EXCERPT_LENGTH): string {
     .replace(/^(\s{0,3}>)+\s?/gm, '')
     .replace(/^\s{0,3}(#{1,6}|[-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?/gm, '')
     .replace(/^\s*([-*_])(\s*\1){2,}\s*$/gm, ' ')
-    .replace(/[*_~`]+/g, '')
+    .replace(/[*~`]+/g, '')
+    // An underscore is emphasis only at the edge of a word: "_this_" loses them, "@leo_brandt" and "snake_case" keep theirs.
+    .replace(/(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, '')
     .replace(/\s+/g, ' ')
     .trim();
   if (text.length <= max) return text;

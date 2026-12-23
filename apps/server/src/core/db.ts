@@ -192,12 +192,15 @@ export function openDatabase(path: string): Db {
 
 const MIGRATION_ID_RE = /^[a-z][a-z0-9]*-\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+/**
+ * A fingerprint of a migration, used only to warn when an applied one is edited. SQL is hashed as written. A
+ * migration written as code is not: the text of a function differs between the source run by `tsx` and the
+ * bundled server (and between two builds), so hashing it would report an edit that never happened every time
+ * a database changes hands between them. Code migrations are therefore only checked for still being code.
+ */
+const CODE_MIGRATION_CHECKSUM = 'code';
 const checksum = (migration: Migration): string =>
-  createHash('sha256')
-    .update(migration.sql ?? '')
-    .update(migration.up ? migration.up.toString() : '')
-    .digest('hex')
-    .slice(0, 16);
+  migration.sql ? createHash('sha256').update(migration.sql).digest('hex').slice(0, 16) : CODE_MIGRATION_CHECKSUM;
 
 export interface MigrationReport {
   applied: string[];
@@ -242,7 +245,9 @@ export function runMigrations(db: Db, sets: MigrationSet[], log?: Logger): Migra
       const sum = checksum(migration);
       const previous = done.get(migration.id);
       if (previous !== undefined) {
-        if (previous !== sum) {
+        // Databases created before code migrations stopped being hashed hold a 16-character hash for them.
+        const legacyCodeSum = sum === CODE_MIGRATION_CHECKSUM && /^[0-9a-f]{16}$/.test(previous);
+        if (previous !== sum && !legacyCodeSum) {
           report.edited.push(migration.id);
           log?.warn(
             `Migration "${migration.id}" was edited after it was applied. The change has NOT been applied: ` +

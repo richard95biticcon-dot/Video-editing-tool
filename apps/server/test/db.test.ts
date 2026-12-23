@@ -164,6 +164,21 @@ describe('migration runner', () => {
     expect(db.get('SELECT body FROM notes')).toBeUndefined();
   });
 
+  it('does not mistake a rebuilt code migration for an edited one', () => {
+    // The same migration, as its function reads in the source and as a bundler might rewrite it.
+    const db = tempDb();
+    const source: MigrationSet = { owner: 'tags', migrations: [{ id: 'tags-001-init', up: (d) => d.exec('CREATE TABLE tags (id INTEGER PRIMARY KEY)') }] };
+    const bundled: MigrationSet = { owner: 'tags', migrations: [{ id: 'tags-001-init', up: (db2) => void db2.exec('CREATE TABLE tags (id INTEGER PRIMARY KEY)') }] };
+    expect(runMigrations(db, [source])).toEqual({ applied: ['tags-001-init'], edited: [] });
+    const warnings: string[] = [];
+    expect(runMigrations(db, [bundled], createLogger('warn', (_level, line) => warnings.push(line)))).toEqual({ applied: [], edited: [] });
+    expect(warnings).toEqual([]);
+
+    // Replacing the code with SQL is still an edit.
+    const rewritten: MigrationSet = { owner: 'tags', migrations: [{ id: 'tags-001-init', sql: 'CREATE TABLE tags (id INTEGER PRIMARY KEY)' }] };
+    expect(runMigrations(db, [rewritten]).edited).toEqual(['tags-001-init']);
+  });
+
   it('runs core migrations first, then each module in registry order, when the app starts', async () => {
     const calls: string[] = [];
     const moduleA: ServerModule = {

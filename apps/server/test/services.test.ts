@@ -63,7 +63,8 @@ describe('PATCH /api/me and profiles', () => {
   });
 
   it('serves public profiles to members only, without private fields', async () => {
-    t = createTestApp();
+    // Core only: with the gamification module loaded, an onboarded member starts with the onboarding XP award.
+    t = createTestApp({ modules: [] });
     const ada = await t.signUp({ handle: 'ada_l', name: 'Ada', email: 'ada@example.com' });
     const grace = await t.signUp();
 
@@ -194,7 +195,8 @@ describe('settings, secrets, stats and ids', () => {
   });
 
   it('collects named counters and survives a provider that throws', async () => {
-    t = createTestApp();
+    // Core only: the real modules register their own stats groups (including "community").
+    t = createTestApp({ modules: [] });
     await t.signUp({ tier: 'pro' });
     await t.signUp({ onboarded: false });
     t.ctx.stats.register('community', () => ({ posts: 3, comments: 12 }));

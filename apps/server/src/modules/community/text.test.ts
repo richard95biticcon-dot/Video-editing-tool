@@ -30,6 +30,10 @@ describe('excerptOf', () => {
     expect(excerptOf('```\nonly code\n```')).toBe('');
   });
 
+  it('keeps underscores inside words, such as a mentioned handle', () => {
+    expect(excerptOf('cc @leo_brandt about _this_ and __that__, see utm_source')).toBe('cc @leo_brandt about this and that, see utm_source');
+  });
+
   it('reads tables, task lists and quotes as plain sentences', () => {
     const table = ['Two ways:', '', '| | Fixed scope | Fixed outcome |', '| --- | :---: | ---: |', '| Price | Lower | Higher |'].join('\n');
     expect(excerptOf(table)).toBe('Two ways: Fixed scope Fixed outcome Price Lower Higher');
