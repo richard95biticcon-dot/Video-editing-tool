@@ -91,19 +91,19 @@ Metric that should move, and by when: ______________
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kindred Paws runs a six-week puppy programme for $320, with a guarantee: if your puppy is not walking on a loose lead by week six, you get two further weeks free.
+*Hypothetical business; numbers are illustrative.* Threadwell runs a six-week beginners' sewing course for $320, with a guarantee: if you have not finished a wearable garment by week six, you get two further weeks free.
 
 The owner pulls two months together to pass the twenty-buyer floor:
 
 - 60 qualified enquirers saw the full offer; 27 enrolled. Take rate 45%, in line with the average.
 - 1 refund. Refund rate about 4%.
 - 0 guarantee claims.
-- 11 of 27 attended all six sessions. Completion 41%.
-- Days to first result (the puppy holds a sit at the front door): 16.
+- 11 of 27 finished their garment by week six, the completion milestone. Completion 41%.
+- Days to first result (the student finishes a first small project, a tote bag): 16.
 
 Her first instinct was that zero claims meant happy customers. The pairing says otherwise. A healthy take rate with low completion points to effort, and the attendance sheet shows most drop-offs in weeks two and three, before day 16. Two rows match, so she takes the earlier one in the journey: time delay.
 
-One change: the door-sit drill moves from session three to session one, with a five-minute daily routine card to take home. Target: days to first result under 5, and completion above 55% across the next two intakes. The guarantee, price and bonuses stay untouched so she can see what the change did.
+One change: the tote bag moves from session three to session one, with pre-cut fabric so every student leaves the first evening with something finished. Target: days to first result under 5, and completion above 55% across the next two intakes. The guarantee, price and bonuses stay untouched so she can see what the change did.
 
 ## Common Mistakes
 
@@ -121,8 +121,8 @@ Write your two definitions: the completion milestone and the first result, each 
 
 ### Q1. An online programme converts well above its average this quarter, but refunds have doubled. What is the most likely reading?
 - [ ] The guarantee is too generous and should be removed
-- [ ] The audience is wrong and the ads need replacing
-- [x] The promise has outrun the delivery, so narrow the promise or fix the step where refunders stall
+- [ ] The audience is wrong, so the ads and targeting need replacing
+- [x] The promise has outrun the delivery
 - [ ] The price is too low
 
 **Why:** Many people saying yes and then asking for money back means the offer sells something delivery is not reliably producing.

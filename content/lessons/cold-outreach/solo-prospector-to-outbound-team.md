@@ -94,13 +94,13 @@ Count the answers; the column with the most wins. Whichever you choose, keep own
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Quillon IT provides managed IT support to law firms of 10 to 60 staff. The founder, Bex, does all prospecting and all sales calls, and the prospecting stops every time an onboarding lands.
+*Hypothetical business; numbers are illustrative.* Wrenfield Print leases and services office printers for law firms of 10 to 60 staff. The founder, Bex, does all prospecting and all sales calls, and the prospecting stops every time an installation lands.
 
-Her last ten weeks: one segment (firms that recently opened a second office), one email-and-call sequence, 13 held meetings, 4 of them in the latest four weeks. She passes lines 1 and 3. Writing the playbook exposes two blanks: "qualified means" and "replies". She writes four criteria (10 or more staff, a contract renewal within nine months, a partner on the call, no in-house IT hire planned) and her reply scripts.
+Her last ten weeks: one segment (firms that recently opened a second office), one email-and-call sequence, 13 held meetings, 4 of them in the latest four weeks. She passes lines 1 and 3. Writing the playbook exposes two blanks: "qualified means" and "replies". She writes four criteria (10 or more staff, a lease renewal within nine months, a partner on the call, no group-wide supplier contract in place) and her reply scripts.
 
-On the matrix: conversations need little technical depth at the first stage, she has about two hours a week for coaching, and she is unsure about long-term volume. Agency wins three to two. She chooses introductory meetings, because confirming renewal dates is easier on her own call.
+On the matrix: conversations need little technical depth at the first stage, she has about two hours a week for coaching, and she is unsure about long-term volume, though she would like to own the skill in the business one day. Counting the readiness row for both columns, agency wins four to two. She chooses introductory meetings, because confirming renewal dates is easier on her own call.
 
-Her terms: a modest retainer, a fee per held meeting and a larger fee when she marks it qualified. Quillon owns the domains and the list, and she approves all copy. After 30 days the agency's held rate is 70 percent against her own 85 percent. She traces the gap to missing confirmation messages and adds the step to the handover section.
+Her terms: a modest retainer, a fee per held meeting and a larger fee when she marks it qualified. Wrenfield owns the domains and the list, and she approves all copy. After 30 days the agency's held rate is 70 percent against her own 85 percent. She traces the gap to missing confirmation messages and adds the step to the handover section.
 
 ## Common Mistakes
 
@@ -118,8 +118,8 @@ Copy the ten playbook sections onto one page and fill each from memory in a line
 
 ### Q1. In the last 12 weeks you held 11 meetings from one segment and sequence, but only 1 came in the latest four weeks. Are you ready to hand off?
 - [ ] Yes, 11 meetings clears the threshold
-- [ ] Yes, as long as the playbook is written
-- [x] No, the recent results suggest the process has faded and needs fixing first
+- [ ] Yes, as long as the playbook is written and every section is complete
+- [x] No, one meeting in the latest four weeks fails the rule
 - [ ] No, you need at least 50 meetings
 
 **Why:** The REPEATED line requires at least 3 of the meetings in the most recent four weeks. One suggests an earlier burst, so diagnose the decline before paying someone to run it.
@@ -135,7 +135,7 @@ Copy the ten playbook sections onto one page and fill each from memory in a line
 ### Q3. Your first conversations require detailed knowledge of industrial safety standards, you can coach several hours a week, and the need is long term. Which option fits best?
 - [ ] An agency on a short contract
 - [ ] Staying solo indefinitely
-- [ ] A freelancer paid per email sent
+- [ ] A freelancer paid per email sent, to keep fixed costs low
 - [x] An in-house hire you train on the playbook
 
 **Why:** Deep knowledge, available coaching time and a steady long-term need all point to the in-house column of the matrix.

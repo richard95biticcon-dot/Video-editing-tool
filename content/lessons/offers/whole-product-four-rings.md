@@ -77,7 +77,7 @@ Finally, ask of the whole map: **at what point does a customer who bought stop m
 
 *Hypothetical business; numbers are illustrative.* Spokewise sells inventory software to independent bike shops for $89 a month. Trials are plentiful, but many shops cancel in the second month. The founders consider adding more reports.
 
-They list the components and compare each with the alternative most shops use: a spreadsheet plus the point-of-sale system's basic stock list.
+They list the components and compare each with the alternative most shops use: a spreadsheet plus the basic stock list in the shop's till software.
 
 | Component | Their first guess | Alternative has it? | Corrected ring |
 | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ Take 15 minutes to list every component of your main offer down the left of a pa
 
 **Why:** A component the buyer's alternative also provides is expected. Information the buyer can get elsewhere free no longer differentiates.
 
-### Q2. A payroll service asks new clients why they signed up. Nobody mentions its dedicated account manager any more, though clients complain loudly if one is unavailable. Two competitors now include one. What should the service do?
+### Q2. A commercial laundry service asks new clients why they signed up. Nobody mentions its dedicated account manager any more, though clients complain loudly if one is unavailable. Two competitors now include one. What should the service do?
 - [ ] Remove the account manager to cut costs, since nobody values it
 - [ ] Make the account manager the headline of the next campaign
 - [ ] Charge extra for the account manager as a premium add-on
@@ -124,7 +124,7 @@ Take 15 minutes to list every component of your main offer down the left of a pa
 
 **Why:** The expiry check shows it has become expected: missed if absent, unpraised if present. It still has to be delivered, but it no longer differentiates.
 
-### Q3. A meal-kit company finds that customers cancel after three weeks because they run out of time to cook on weeknights. Its potential ring holds: more recipes, a recipe blog, and a pre-chopped 15-minute option. Which should it move into the augmented ring first?
+### Q3. A recipe-box company finds that customers cancel after three weeks because they run out of time to cook on weeknights. Its potential ring holds: more recipes, a recipe blog, and a pre-chopped 15-minute option. Which should it move into the augmented ring first?
 - [ ] More recipes, because variety raises perceived value
 - [ ] The recipe blog, because content builds loyalty
 - [x] The pre-chopped 15-minute option, because it sits at the point where customers stop succeeding

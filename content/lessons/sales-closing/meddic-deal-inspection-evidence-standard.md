@@ -45,7 +45,7 @@ MEDDIC usually decays into six ticked boxes. The seller writes "Champion: yes" b
 | Amber | Secondhand, older than 30 days, or said by someone who does not own the element | Your contact says his boss "is on board" |
 | Red | Your impression, or nothing | "They seemed keen, so budget should be fine" |
 
-Two tests settle arguments. **The quote test:** can you write what they said or did in one line, with a date? **The owner test:** did it come from the person it concerns? A champion is green only when they have done something that cost them effort, as described in the lesson Equip Your Champion.
+Two tests settle arguments. **The quote test:** can you write what they said or did in one line, with a date? **The owner test:** did it come from the person it concerns? A champion is green only when they have done something that cost them effort, as described in the lesson "Equip Your Champion: Help the Person Who Sells for You When You Are Not in the Room".
 
 ### The trimmed version for smaller deals
 
@@ -68,24 +68,24 @@ A deal is **likely** only when no element is red. One red makes it **possible**,
 3. **Write the evidence, then the colour.** For each element, write the buyer statement or action and its date first. If the line is blank, the score is red. Never colour first and justify afterwards.
 4. **Apply the forecasting rule** and move each deal to likely, possible or early.
 5. **Write one gap-closing question per red or amber**, addressed to a named person. For a red decision process: "What happens between you liking this and an order being placed, and who is involved at each step?"
-6. **Re-score after every buyer contact.** Evidence ages; a green from two months ago drops to amber.
+6. **Re-score after every buyer contact.** Evidence ages; a green older than 30 days drops to amber.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Halden Scheduling sells rota software to regional dental groups at about $18,000 a year. Priyanka, the founder, has a deal with a nine-clinic group she calls "90 percent done" after three friendly calls with the operations manager.
+*Hypothetical business; numbers are illustrative.* Halden Stock sells inventory software to regional garden-centre groups at about $18,000 a year. Leila, the founder, has a deal with a nine-store group she calls "90 percent done" after three friendly calls with the operations manager.
 
 She scores it with the evidence written first:
 
 | Element | Evidence | Score |
 | --- | --- | --- |
-| Metrics | Ops manager said on 12 May that agency cover costs them roughly $6,000 a month | Green |
+| Metrics | Ops manager said on 12 May that over-ordering and write-offs cost them roughly $6,000 a month | Green |
 | Economic buyer | Ops manager says the managing partner "will go with my recommendation" | Amber |
-| Decision criteria | None stated; Priyanka assumed ease of use | Red |
+| Decision criteria | None stated; Leila assumed ease of use | Red |
 | Decision process | "We'll sort it after the summer" | Red |
-| Identify pain | Two clinics closed early last month for lack of cover, stated on 12 May | Green |
+| Identify pain | Two stores ran out of their best-selling lines over a holiday weekend last month, stated on 12 May | Green |
 | Champion | Friendly and responsive; has not yet done anything internally | Amber |
 
-Two reds: the deal moves from likely to early. Priyanka writes three questions. To the ops manager: what will the partners compare options on, and what are the steps and dates to a decision? Then a request that tests the champion and reaches the economic buyer at once: would he set up 20 minutes with the managing partner to check the $6,000 figure?
+Two reds: the deal moves from likely to early. Leila writes three questions. To the ops manager: what will the partners compare options on, and what are the steps and dates to a decision? Then a request that tests the champion and reaches the economic buyer at once: would he set up 20 minutes with the managing partner to check the $6,000 figure?
 
 He arranges it within the week. The partner confirms the figure and reveals that any new software needs sign-off from their outsourced IT provider, a step nobody had mentioned. The deal is now slower on paper and far more likely to close, because the hidden step surfaced in May instead of in September.
 
@@ -104,8 +104,8 @@ Take the open deal you are most confident about. In 15 minutes, fill in the thre
 ## Quiz
 
 ### Q1. Your contact tells you her director "loves the idea and has budget set aside." How should you score Economic buyer?
-- [ ] Green, because budget has been confirmed
-- [x] Amber, because the statement is secondhand and did not come from the person who owns the decision
+- [ ] Green, because a named person has confirmed that the budget exists and is set aside
+- [x] Amber, because it is secondhand and not from the person who owns the decision
 - [ ] Red, because contacts are never reliable
 - [ ] Leave it blank until the contract arrives
 
@@ -121,7 +121,7 @@ Take the open deal you are most confident about. In 15 minutes, fill in the thre
 
 ### Q3. You sell a $1,500 service to owner-operators, usually closing within two weeks. Which inspection fits?
 - [x] The trimmed sheet: pain, decider and process, each scored on evidence
-- [ ] The full six elements, because more rigour is always better
+- [ ] The full six elements, because more rigour is always better, whatever the size of the deal
 - [ ] No inspection, since small deals cannot be forecast
 - [ ] Champion and metrics only
 

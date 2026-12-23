@@ -25,7 +25,7 @@ Two markets can be equally attractive and still be very different bets for you. 
 
 Chris Dixon, the investor and writer, popularised the phrase **founder/market fit**: the observation that founders tend to succeed in markets they understand deeply, often because they have worked in them or lived with the problem. Deep knowledge shows them what outsiders miss and earns them a hearing.
 
-Jim Collins offers a related picture in *Good to Great*. His **hedgehog concept** places a company at the overlap of three circles: what you are deeply passionate about, what you can be the best in the world at, and what drives your economic engine. Lasting companies, he argues, work inside that overlap and say no to what falls outside it.
+Jim Collins offers a related picture in *Good to Great*. His **hedgehog concept** places a company at the overlap of three circles: what you are deeply passionate about, what you can be the best in the world at, and what drives your economic engine. The companies in his study that made the leap, he argues, work inside that overlap and say no to what falls outside it.
 
 Both ideas push against choosing a market purely from a spreadsheet. Who is doing the choosing matters.
 
@@ -46,7 +46,7 @@ That gives each market a score out of 8. Three rules say how to use it.
 
 **Rule 1: demand first, advantage second.** The inventory only ranks markets that have already passed your demand tests. An 8 out of 8 in a market with no pain is a head start in a race with no prize. If you have not scored demand yet, do that before this.
 
-**Rule 2: interest is a tie-breaker, not a criterion.** If two markets are within one point of each other, pick the one you find more interesting. If they are further apart, the higher score wins even if the other one excites you more. Interest tends to follow competence and early wins more reliably than it precedes them.
+**Rule 2: interest is a tie-breaker, not a criterion.** If two markets are within one point of each other, pick the one you find more interesting. If they are further apart, the higher score wins even if the other one excites you more. Interest often grows out of competence and early wins, so it is a weak thing to choose on alone.
 
 **Rule 3: run the five-year tolerance check.** Advantage can trap you in a market you were glad to leave. Answer three questions with yes or no:
 

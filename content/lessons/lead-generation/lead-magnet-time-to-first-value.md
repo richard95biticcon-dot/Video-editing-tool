@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A lead magnet that is requested but never used has taught the lead one thing: your material is something to save for later. Design the magnet around **time to first value**, the minutes between asking for it and holding a result they can use, and measure whether people get there. Opt-ins tell you the promise worked. Consumption tells you the magnet did.
+A lead magnet (the free item you offer in return for contact details) that is requested but never used has taught the lead one thing: your material is something to save for later. Design the magnet around **time to first value**, the minutes between asking for it and holding a result they can use, and measure whether people get there. Opt-ins, the people who hand over their details to get it, tell you the promise worked. Consumption tells you the magnet did.
 
 ## The Baseline
 
@@ -107,8 +107,8 @@ Write the first-value sentence for your current or planned lead magnet, with a n
 **Why:** A good opt-in rate with poor opens points to delivery, not desire. Closing the gap between the request and the content addresses the actual break.
 
 ### Q2. Which magnet has the shortest time to first value?
-- [x] A calculator that shows a contractor their true hourly rate after six inputs
-- [ ] A five-day email course on pricing
+- [x] A six-input calculator showing a contractor their true hourly rate
+- [ ] A five-day email course on pricing, with one short lesson each morning
 - [ ] A recorded 75-minute pricing workshop
 - [ ] A 60-page pricing handbook
 
@@ -118,6 +118,6 @@ Write the first-value sentence for your current or planned lead magnet, with a n
 - [ ] Offering it in three file formats
 - [x] Adding a front door that delivers one usable result in the first few minutes
 - [ ] Requiring a phone number before viewing
-- [ ] Sending it a day later so people have time set aside
+- [ ] Sending it a day later, with a reminder, so people have set time aside to watch
 
 **Why:** Long formats can work if the first result arrives early. A front door delivers that first win while the rest remains available for those who want depth.

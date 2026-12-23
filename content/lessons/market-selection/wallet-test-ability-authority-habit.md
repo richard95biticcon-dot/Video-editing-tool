@@ -28,7 +28,7 @@ In *$100M Offers*, Alex Hormozi lists purchasing power as one of the four things
 
 Dan Kennedy pushes the same idea from the other end in *No B.S. Marketing to the Affluent*. He argues that you should deliberately aim at people who have money and part with it easily, because selling to them is not harder than selling to people who agonise over every purchase, and it pays far better.
 
-Both are right, and both treat purchasing power as one dial: more money, better market.
+Both are right, and both mostly treat purchasing power as one dial: more money, better market.
 
 ## The Upgrade
 

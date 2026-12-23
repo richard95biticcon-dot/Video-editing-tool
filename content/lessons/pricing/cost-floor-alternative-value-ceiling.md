@@ -127,7 +127,7 @@ Fill in the worksheet for your best-selling offer and one segment. Mark your cur
 ## Quiz
 
 ### Q1. A bookkeeper finds that her target clients' real alternative is doing the books themselves with a $30-a-month app, and her floor is $450 a month. What does the worksheet tell her?
-- [x] The reference is below her floor, so she must change the segment, the offer or how the value is shown before price can work
+- [x] The reference is below her floor, so she must change the segment, the offer or her costs before any price can work
 - [ ] She should price at $30 to match the alternative
 - [ ] She should price at $450, since cost-plus is the safe option
 - [ ] The alternative does not matter, because she prices on value

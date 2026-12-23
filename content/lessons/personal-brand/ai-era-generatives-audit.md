@@ -83,7 +83,7 @@ I tell clients and readers: ______________________________
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kofi runs Granted Desk, helping small arts nonprofits win funding. His income: a $79 "Grant Proposal Template Pack" (about 40 percent of revenue), a weekly "how to write a needs statement"-style blog, and proposal reviews at $450 each.
+*Hypothetical business; numbers are illustrative.* Mateus runs Granted Desk, helping small arts nonprofits win funding. His income: a $79 "Grant Proposal Template Pack" (about 40 percent of revenue), a weekly "how to write a needs statement"-style blog, and proposal reviews at $450 each.
 
 His audit:
 
@@ -120,7 +120,7 @@ List your five highest-revenue items and score each on source, stake and tie. Ci
 ## Quiz
 
 ### Q1. A consultant sells a $120 guide that personalizes a standard marketing plan to the buyer's industry. Under this lesson's update to Kelly, why is it exposed?
-- [ ] Guides can be pirated and shared for free
+- [ ] Guides can be pirated and shared for free, so any priced document is exposed regardless of what is in it
 - [ ] Personalization was never one of the generatives
 - [x] Fitting public knowledge to a buyer's situation is now something a model does on demand
 - [ ] Buyers no longer want marketing plans
@@ -138,7 +138,7 @@ List your five highest-revenue items and score each on source, stake and tie. Ci
 ### Q3. A coach lets an AI assistant answer client messages in her voice, without telling clients, to respond faster. What is the problem?
 - [x] Clients are paying for her accountability and are being misled about who is answering
 - [ ] Using AI tools in a business is always a mistake
-- [ ] Faster replies reduce the perceived value of coaching
+- [ ] Faster replies reduce the perceived value of coaching, because clients equate waiting with careful thought
 - [ ] The assistant's grammar will differ from hers
 
 **Why:** Accountability from a specific person is the durable value in her product, and concealing a substitute removes it while deceiving the buyer. A stated policy on what stays human prevents both.

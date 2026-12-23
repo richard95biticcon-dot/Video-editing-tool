@@ -56,7 +56,7 @@ Line 5 is the one sellers skip. Constraints (a deadline, a person who must appro
 | "That's exactly it", or they add detail and lean in | Confirmed | Proceed to present |
 | A correction: "Mostly, but the real issue is..." | Partly right | Thank them, revise that line, summarize again |
 | "Yeah, sure", "you're right", a flat "sounds about right" | Politeness, not agreement | Ask: "Which part feels least accurate?" |
-| A new problem appears | Diagnosis incomplete | Return to discovery; do not present yet |
+| A new problem appears | Diagnosis incomplete | Return to discovery, the questioning part of the call; do not present yet |
 
 A correction is a good result. Buyers correct people they think are worth correcting.
 
@@ -80,7 +80,7 @@ If time runs out before you get confirmation, do not squeeze in a rushed pitch. 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Signal Thread Audio produces podcasts for B2B software companies. Its founder, Anneliese, is thirty minutes into a call with Rohan, head of marketing at a 40-person logistics software firm.
+*Hypothetical business; details are illustrative.* Signal Thread Audio produces podcasts for software companies that sell to other businesses. Its founder, Anneliese, is thirty minutes into a call with Rohan, head of marketing at a 40-person logistics software firm.
 
 Her first summary:
 

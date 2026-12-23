@@ -109,19 +109,19 @@ Open a blank page and draw two columns. Write six things you could give that cos
 
 ## Quiz
 
-### Q1. A buyer says, with no other detail, that they need ten percent off to proceed. Which reply follows the menu approach?
-- [ ] Agreeing to five percent as a compromise
-- [x] Asking what is behind the figure, then offering a trade or a reduced scope that fits the answer
-- [ ] Explaining that your prices are already as low as they can go
-- [ ] Offering ten percent off if they sign today
+### Q1. A buyer needs a lower total. You have asked what is behind it and offered your trades; they cannot commit for longer, prepay or give anything else you can value. Which reply follows the price rule?
+- [ ] Agree to five percent off as a goodwill compromise
+- [x] Offer a smaller scope at a lower price and say what was removed
+- [ ] Hold the full price and tell them the conversation is over
+- [ ] Offer ten percent off on condition that they sign the agreement before the end of today
 
-**Why:** The request is a position. Finding the interest lets you pick the matching pair from the menu; splitting the difference or attaching a same-day condition is conceding with decoration.
+**Why:** Price moves only when scope moves or the buyer gives something of measurable value. With nothing to trade, the honest route to a lower total is a smaller package; a same-day condition is a concession with decoration.
 
 ### Q2. Your log for the quarter shows an average discount of 9 percent, and the received column is empty for most deals. What does that tell you?
-- [ ] Your list price is too high and should be cut
+- [ ] Your list price is too high for this market and should be cut on every new proposal
 - [ ] The menu is working because deals are closing
 - [ ] Buyers in your market always negotiate hard
-- [x] You are conceding without trading, so the next step is to pair every give with an ask
+- [x] You are conceding without trading; pair every give with an ask
 
 **Why:** A discount with nothing received is a one-sided concession. The data cannot say your price is wrong until you have tried trading.
 

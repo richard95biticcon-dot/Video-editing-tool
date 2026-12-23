@@ -88,21 +88,21 @@ This gives a penetration-style entry for the people you most need, and a skim-le
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rosterly is a new scheduling tool for physiotherapy clinics, built by two founders with eight months of savings. Their value estimate supports $149 a month per clinic; general-purpose booking tools charge around $60.
+*Hypothetical business; numbers are illustrative.* Rosterly is a new shift-planning tool for independent care homes, built by two founders with eight months of savings. Their value estimate supports $149 a month per home; general-purpose rota tools charge around $60.
 
 The founders had planned to launch at $49 to get users. They score first:
 
-- **Price sensitivity: S.** Clinics lose paid appointment slots to no-shows every week and already pay for software.
-- **Speed of copying: S.** The treatment-plan features took 14 months to build.
-- **Cost and volume: S.** Hosting and support cost per clinic is small and fairly flat.
-- **Value from more users: S.** One clinic's schedule is no better because another clinic joined.
+- **Price sensitivity: S.** Homes pay agency rates every week to cover gaps in the rota and already pay for software.
+- **Speed of copying: S.** The compliance-reporting features took 14 months to build.
+- **Cost and volume: S.** Hosting and support cost per home is small and fairly flat.
+- **Value from more users: S.** One home's rota is no better because another home joined.
 - **Cash: S.** Eight months of runway.
 
-Five S: skim, and the cash veto would have ruled out $49 anyway. At $49 they would have needed three times the clinics to reach the same revenue, with support load to match, and a tripling ahead of them later.
+Five S: skim, and the cash veto would have ruled out $49 anyway. At $49 they would have needed three times the homes to reach the same revenue, with support load to match, and a tripling ahead of them later.
 
-They publish $149 with founding terms: the first 25 clinics pay $99 a month, locked for 24 months, in exchange for a quarterly feedback call. The page shows a live count of places left.
+They publish $149 with founding terms: the first 25 homes pay $99 a month, locked for 24 months, in exchange for a quarterly feedback call. The page shows a live count of places left.
 
-The 25 places fill in seven weeks. The founding offer closes as stated. The next 30 demos are quoted $149; the close rate is lower than at $99 but revenue per demo is higher, and no clinic questions the figure, because it has been on the page since day one.
+The 25 places fill in seven weeks. The founding offer closes as stated. The next 30 demos are quoted $149; the close rate is lower than at $99 but revenue per demo is higher, and no home questions the figure, because it has been on the page since day one.
 
 ## Common Mistakes
 

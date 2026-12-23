@@ -83,7 +83,7 @@ Answer-first does not mean answer-only. Readers who need depth still scroll; the
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Rostra sells shift-scheduling software to independent restaurants. Its article "Thoughts on Split Shifts in Hospitality" opens with three paragraphs on how the industry has changed. The headings are "Background", "Key Considerations", "Our Perspective" and "Conclusion".
+*Hypothetical business; details are illustrative.* Brasswick Hospitality advises independent restaurants on staffing and costs. Its article "Thoughts on Split Shifts in Hospitality" opens with three paragraphs on how the industry has changed. The headings are "Background", "Key Considerations", "Our Perspective" and "Conclusion".
 
 Headings-only test: a stranger learns nothing. First-screen test: no answer in sight. Both fail, so the editor restructures.
 
@@ -118,7 +118,7 @@ Choose your most visited question-answering page. Copy its title and headings in
 
 ### Q1. Your draft fails the headings-only test but the sentences are well written. What do you do next?
 - [x] Reorder the piece under question-style headings before touching the prose
-- [ ] Tighten the sentences, since the writing is the strong part
+- [ ] Tighten the sentences first, since the writing is already the strongest part of the draft
 - [ ] Add a summary paragraph at the end
 - [ ] Bold more keywords so scanners catch them
 
@@ -133,9 +133,9 @@ Choose your most visited question-answering page. Copy its title and headings in
 **Why:** It gives the direct answer, the main condition and a practical expectation in three sentences, without making the reader scroll.
 
 ### Q3. A section begins: "This is why it matters more than the previous option." What is the structural problem?
-- [ ] The sentence is too short
+- [ ] The sentence is too short to carry a comparison between two options, so it should be expanded
 - [ ] It should be a bulleted list
-- [x] It only makes sense if you read the section before it, so it fails when read or extracted alone
+- [x] It only makes sense after the section before it, so it fails when read alone
 - [ ] It needs a statistic to support it
 
 **Why:** Self-contained sections name their subject. Pronouns and back-references break for scanners who land mid-page and for extracted summaries.

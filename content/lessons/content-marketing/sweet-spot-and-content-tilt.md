@@ -100,12 +100,12 @@ Their line: *Short-season vegetable growing, proven in our own trial bed, for ga
 
 ## Action Step
 
-Write one candidate tilt and score it on the grid. Then draft ten headlines for it and search the first five. Record claimed or unclaimed beside each. If three of the five are claimed, narrow the audience column and write five new ones.
+Write one candidate tilt and score it on the grid. Then draft ten headlines for it and search the first three. Record claimed or unclaimed beside each. If two of the three are claimed, the tilt is unlikely to reach seven unclaimed, so narrow the audience column and rewrite the list. Otherwise search the other seven this week.
 
 ## Quiz
 
 ### Q1. A tilt scores 3 on narrower audience, 3 on contrarian stance, 2 on underserved format and 0 on firsthand evidence. What does the decision rule say?
-- [ ] Accept it, because 8 out of 12 clears the threshold
+- [ ] Accept it, because 8 out of 12 clears the threshold and three of the four sources are strong
 - [ ] Accept it, but only for short-form content
 - [ ] Reject the whole sweet spot
 - [x] Do not commit yet, because it misses the evidence floor and can be copied quickly
@@ -113,7 +113,7 @@ Write one candidate tilt and score it on the grid. Then draft ten headlines for 
 **Why:** The rule needs at least 7 in total and at least 2 on firsthand evidence. Without evidence of your own, the other three advantages are easy to imitate.
 
 ### Q2. You draft ten headlines and find credible sources already delivering six of them to your exact audience. What next?
-- [ ] Publish anyway and aim to write better versions
+- [ ] Publish anyway and aim to write better versions of the six headlines that are already covered
 - [x] Narrow one grid dimension, rewrite the headlines and run the proof again
 - [ ] Count topics aimed at other audiences as unclaimed and proceed
 - [ ] Abandon content marketing for this business

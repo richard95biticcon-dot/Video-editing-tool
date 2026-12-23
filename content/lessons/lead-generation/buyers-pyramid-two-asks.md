@@ -24,7 +24,7 @@ At any moment, only a few of the people who could buy from you are shopping. If 
 
 In *The Ultimate Sales Machine*, Chet Holmes draws a market as a pyramid. In his illustration, about three percent of potential buyers at the top are buying now. Below them, roughly seven percent are open to the idea. The remaining ninety percent divide into three roughly equal bands: people not thinking about it, people who believe they are not interested, and people who are sure they are not.
 
-His conclusion is that marketing aimed only at "buy now" competes for the smallest slice, the same slice every competitor is chasing. Offering education that matters to the wider market lets you reach people before they are shopping, so that you are the name they already know when they are. A later lesson in this track, The Stadium Pitch, covers how to build that education.
+His conclusion is that marketing aimed only at "buy now" competes for the smallest slice, the same slice every competitor is chasing. Offering education that matters to the wider market lets you reach people before they are shopping, so that you are the name they already know when they are. A later lesson in this track, The Stadium Pitch: Lead With Market Education Instead of a Product Pitch, covers how to build that education.
 
 ## The Upgrade
 
@@ -98,19 +98,19 @@ Pick your busiest lead source. Write down the ask it has now and label it NOW or
 
 ## Quiz
 
-### Q1. A kitchen-fitting company's only call to action everywhere is "Request a quote." Most website visitors leave without doing anything. What is the best first change?
+### Q1. A fencing company's only ask everywhere is "Request a quote." Most website visitors leave without doing anything. What is the best first change?
 - [ ] Make the quote button larger and repeat it more often
-- [x] Add a low-commitment ask, such as a budget planner, for visitors who are not ready for a quote
+- [x] Add a low-commitment ask, such as a cost guide, for visitors who are not ready for a quote
 - [ ] Replace the quote request with a free guide on every page
 - [ ] Add a countdown timer to the quote offer
 
 **Why:** The site already serves buy-now visitors. Adding a learn-more ask captures the larger group who are interested but not shopping, without removing the path for those who are.
 
 ### Q2. A lead downloads your planning checklist and is tagged LEARN. What follow-up fits?
-- [ ] A sales call the same afternoon to book a meeting
+- [ ] A sales call that same afternoon, to book a meeting while their interest is fresh
 - [ ] Nothing until they contact you again
 - [ ] The same sequence you send to quote requests
-- [x] Helpful content related to the checklist, with the buy-now ask offered at intervals
+- [x] Related helpful content, with the buy-now ask at intervals
 
 **Why:** They asked to learn, not to buy. Useful follow-up keeps you in view, and a periodic buy-now ask lets them step forward when they are ready.
 

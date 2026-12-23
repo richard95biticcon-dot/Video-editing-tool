@@ -20,7 +20,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The first problem a buyer mentions is rarely the reason they will act. Underneath "our system is slow" sits what the slowness does to the business, and underneath that sits what it does to the person you are talking to. Decisions get made at the lowest level, but only a buyer who feels heard will take you there.
+Underneath "our system is slow" sits what the slowness does to the business, and underneath that sits what it does to the person you are talking to. Buyers act on the lowest of those levels, not on the complaint they opened with. Only a buyer who feels heard will take you there.
 
 ## The Baseline
 

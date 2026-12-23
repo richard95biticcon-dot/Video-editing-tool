@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Clients rarely leave a freelancer because the work was bad. They leave because they stopped being sure: sure the work was happening, sure you understood their situation, sure your advice was for their benefit and not yours. Trust has parts, each part can be scored, and the weakest one tells you what to do this week.
+Clients often leave a freelancer whose work was fine. They leave because they stopped being sure: sure the work was happening, sure you understood their situation, sure your advice was for their benefit and not yours. Trust has parts, each part can be scored, and the weakest one tells you what to do this week.
 
 ## The Baseline
 
@@ -32,7 +32,7 @@ One lowers it, and it sits alone on the bottom of the fraction:
 
 - **Self-orientation** — how much your attention is on yourself: your fee, your image, being right, winning the next piece of work.
 
-Because self-orientation divides everything else, a highly skilled, punctual advisor who is visibly angling for more scope can still score poorly. The authors' broader argument is that advisors over-invest in credibility, the factor they are already strong in, and neglect the other three.
+Because self-orientation divides everything else, a highly skilled, punctual advisor who is visibly angling for more scope can still score poorly. The authors' broader argument is that advisors lean on expertise, the factor they are most comfortable with, when trust is more often won or lost on the others, especially intimacy and self-orientation.
 
 ## The Upgrade
 
@@ -53,7 +53,7 @@ Work only on the lowest score. Self-orientation is scored in reverse here so tha
 
 ### 2. Make reliability visible in writing
 
-The original book assumed a lot of time in the same room. In remote, asynchronous work the client sees almost none of your effort. They see what you write. Silence reads as nothing happening, even when you are working hard. A weekly written update, sent on the same day at the same time, is the main reliability signal you have.
+The book was first published in 2000, before remote work was the norm. In remote, asynchronous work the client sees almost none of your effort. They see what you write. Silence reads as nothing happening, even when you are working hard. A weekly written update, sent on the same day at the same time, is the main reliability signal you have.
 
 ```text
 Subject: [Client] weekly update - week of [date]

@@ -74,7 +74,7 @@ Either warning means the Hero is being paid for by the other tiers. Cut its scop
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Roasters sells coffee subscriptions online. Two people can give content 60 hours a month between them. Last quarter they spent about 110 of their 180 hours on a short origin film shot at a partner farm. The weekly brew-tips email went out 7 weeks out of 13, and only 6 of their top 20 customer questions ("which grind for a moka pot?", "can I pause my subscription?") had a published answer.
+*Hypothetical business; numbers are illustrative.* Tin Shed Roasters sells coffee subscriptions online. Two people can give content 60 hours a month between them. Last quarter they spent about 110 of their 180 hours on a short origin film shot at a partner farm. The weekly brew-tips email went out 7 weeks out of 13, and only 6 of their top 20 customer questions ("which grind for a moka pot?", "can I pause my subscription?") had a published answer.
 
 Hero share was 110 divided by 180, about 61 percent, and both warnings had fired.
 
@@ -106,7 +106,7 @@ Write down your content hours for last month. Next to each piece you produced, m
 ## Quiz
 
 ### Q1. A two-person team has answered 5 of its top 20 buyer questions and wants to spend most of next quarter on a documentary-style brand film. What does the funding order say?
-- [ ] Make the film, because awareness has to come before answers
+- [ ] Make the film, because people must know the brand exists before its answers can matter
 - [ ] Split the hours evenly across all three tiers
 - [ ] Drop Help entirely, since AI assistants now answer basic questions
 - [x] Fund Help and one Hub rhythm first, and scope any Hero to the hours left over
@@ -115,8 +115,8 @@ Write down your content hours for last month. Next to each piece you produced, m
 
 ### Q2. During a Hero project, a team's fortnightly podcast misses two episodes. The Hero itself is on schedule and within its hours cap. How should they read this?
 - [ ] No problem, since the Hero share is under the cap
-- [x] A warning has fired: the Hero is being paid for by the Hub, so its scope or date should change
-- [ ] The podcast should be cancelled because it is clearly lower priority
+- [x] A warning has fired: change the Hero's scope or date, because the Hub is paying for it
+- [ ] The podcast should be cancelled for now, because the missed episodes show it is clearly the lower priority
 - [ ] The cap should be raised so the project has more room
 
 **Why:** A skipped Hub instalment while a Hero is live is the second warning sign, regardless of the hours share. The sustainable rhythm is protected first.

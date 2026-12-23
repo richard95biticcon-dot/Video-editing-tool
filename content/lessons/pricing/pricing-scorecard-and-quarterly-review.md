@@ -93,7 +93,7 @@ The "expected effect" column is the discipline. A decision with no predicted out
 | Win rate: under $1,500 / $1,500-3,000 / over $3,000 | 62 / 48 / 44% | 64 / 55 / 41% |
 | Leavers citing price | 2 of 9 | 2 of 8 |
 
-Two triggers fire: realized price has slid for several quarters, and the discount rate is far above the 30 percent ceiling in the policy. Mix is stable and price-cited exits are flat, so the list price is not the problem.
+Two triggers fire: realized price has slid for several quarters, and the discount rate is far above the 30 percent ceiling in the policy. Revenue per contract has dipped too, which is what deeper discounting on an unchanged mix produces. Mix is stable and price-cited exits are flat, so the list price is not the problem.
 
 Reading the pair, the middle band's win rate rose from 48 to 55 percent in step with discounting. The team checks the quote file and finds one salesperson attaching a 10 percent "multi-site" discount to single-site contracts.
 

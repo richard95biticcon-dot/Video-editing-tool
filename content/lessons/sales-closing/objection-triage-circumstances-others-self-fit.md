@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The first sentence of an objection rarely tells you what kind of obstacle you are facing. "I can't right now" might be a cash problem, a spouse, a fear, or a plain fact that makes buying a mistake. Ask before you answer, and accept that one of the four possible findings is that the buyer is right.
+"I can't right now" might be a cash problem, a spouse, a fear, or a plain fact that makes buying a mistake. The words alone do not say which. Ask before you answer, and accept that one of the four possible findings is that the buyer is right.
 
 ## The Baseline
 
@@ -65,9 +65,8 @@ You get **one clarifying question and one response**. If the same obstacle comes
 ### The release script
 
 ```text
-"From what you have told me, [their reason in their words] is a real
-reason not to do this now, and I would be doing you a disservice by
-pushing. If [specific condition] changes, I would be glad to pick this
+"[Their reason in their words] is a real reason not to do this now,
+and I would be doing you a disservice by pushing. If [specific condition] changes, I would be glad to pick this
 up. Would it help if I pointed you to [a smaller option or alternative]?"
 ```
 
@@ -84,11 +83,11 @@ A release names a condition, so the door stays open without a chase.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Greywell Kitchens designs and fits kitchens at an average of $32,000. Tomasz, the designer, has two consultations in one afternoon, and both end with the same words: "We need to hold off."
+*Hypothetical business; numbers are illustrative.* Greywell Glazing replaces a whole house's windows and doors at an average of $32,000. Lorcan, the surveyor, has two consultations in one afternoon, and both end with the same words: "We need to hold off."
 
-**The first couple.** Tomasz asks what is behind that. They explain that one of them thinks the layout is fine and only the worktops need replacing. That points at other people, and in truth at a disagreement between the two of them. Rule check: would they be better off buying if they agreed? Possibly. Can it be resolved without harm? Yes, by talking. He offers a second, shorter session focused only on the layout question, with both of them deciding together. That is his one response. They book it.
+**The first couple.** Lorcan asks what is behind that. They explain that one of them thinks only the draughty front windows need replacing. That points at other people, and in truth at a disagreement between the two of them. Rule check: would they be better off buying if they agreed? Possibly. Can it be resolved without harm? Yes, by talking. He offers a second, shorter session focused only on which windows to include, with both of them deciding together. That is his one response. They book it.
 
-**The second couple.** The same question gets a different answer: they have learned the roof needs replacing this winter and the savings are going there. Tomasz could mention finance. He runs the rule instead. Would they be better off with a new kitchen and a leaking roof, or with borrowing on top of a large repair? No. He releases: the roof is the right priority, he will keep their drawings on file, and if they want to refresh the room cheaply he can recommend a worktop-only job at around $4,000. They thank him, and eight months later they come back for the worktops.
+**The second couple.** The same question gets a different answer: they have learned the roof needs replacing this winter and the savings are going there. Lorcan could mention finance. He runs the rule instead. Would they be better off with new windows and a leaking roof, or with borrowing on top of a large repair? No. He releases: the roof is the right priority, he will keep their survey measurements on file, and if they want to cut the draughts cheaply he can recommend a reseal-and-repair job at around $4,000. They thank him, and eight months later they come back for the repair job.
 
 ## Common Mistakes
 

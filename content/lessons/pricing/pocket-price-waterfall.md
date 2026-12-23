@@ -91,7 +91,7 @@ A typical own-site order:
 | Refund allowance | -$5.40 |
 | **Pocket price** | **$81.30** |
 
-That is 68 percent of list. Across 40 orders the pocket price runs from $61 (a sale code, an affiliate link and free express shipping on the same order) to $109.50 (full price, standard fees).
+That is 68 percent of list. Across 40 orders the pocket price runs from $61 (a sale code, an affiliate link and free express shipping on the same order) to $104.10 (full price, with only the payment fee, shipping and refund allowance taken off).
 
 Monthly totals put affiliate commission first, the welcome code second and shipping third. The three questions: free shipping is published and customers mention it, so it stays. The welcome code does win first orders. The affiliate line fails twice: a large share of commissioned orders come from repeat customers clicking a coupon-site link at checkout, and they stack with codes. She changes the affiliate terms to pay on first orders only and to exclude orders that use a code. Nothing the customer sees has changed, and next month's average pocket price is higher.
 

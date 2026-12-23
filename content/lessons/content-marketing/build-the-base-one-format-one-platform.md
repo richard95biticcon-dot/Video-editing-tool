@@ -83,15 +83,15 @@ If only one or two hold, the answer is to fix the base. Boredom is the usual rea
 1. **List three to five options** as format plus platform, such as "weekly interview podcast" or "fortnightly written guide on our site".
 2. **Gather habit evidence.** Ask ten customers where they last learned something useful about your subject and in what form.
 3. **Score the matrix** and apply both gates.
-4. **Set a cadence you could keep in your worst month**, not your best.
+4. **Set a cadence (how often you publish) that you could keep in your worst month**, not your best.
 5. **Fill in the commitment**, including the traction threshold and the list of channels you will not start.
 6. **Book the monthly checkpoint** as a recurring calendar entry.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Slatewise makes scheduling software for dental practices. The team is a founder and one marketer who spent six years as a practice manager. They currently post short videos, run an irregular podcast and write occasional articles.
+*Hypothetical business; numbers are illustrative.* Bisque Supply sells glazes and kiln servicing to pottery studios. The team is a founder and one marketer who spent six years as a studio technician. They currently post short videos, run an irregular podcast and write occasional articles.
 
-They ask ten customers where they learn. Eight say they search when a problem comes up and read through the answer; two mention a practice managers' community group.
+They ask ten customers where they learn. Eight say they search when a problem comes up and read through the answer; two mention a studio owners' community group.
 
 | Option | Habit | Advantage | Shelf life | Ownership | Total |
 | --- | --- | --- | --- | --- | --- |
@@ -99,9 +99,9 @@ They ask ten customers where they learn. Eight say they search when a problem co
 | Interview podcast | 2 | 2 | 3 | 3 | 10 |
 | Written guides on their own site, with email sign-up | 4 | 4 | 5 | 5 | 18 |
 
-The podcast fails the habit gate. Written guides win clearly: the marketer writes from experience competitors would need to hire, and a guide to reducing no-shows stays useful for years.
+The podcast fails the habit gate. Written guides win clearly: the marketer writes from experience competitors would need to hire, and a guide to working out why a glaze has cracked stays useful for years.
 
-Their commitment: two guides a month for nine months, eighteen in total. The audience measure is email subscribers who work in a dental practice, starting at 35. The traction threshold is 400. They write down that they will not start a podcast or a video series during the period.
+Their commitment: two guides a month for nine months, eighteen in total. The audience measure is email subscribers who run or work in a pottery studio, starting at 35. The traction threshold is 400. They write down that they will not start a podcast or a video series during the period.
 
 At month five the checkpoint shows 100% published, 190 subscribers and hours per guide down from 14 to 11. The founder wants to relaunch the podcast. The criteria say no: traction is unmet and only six hours a month have been freed. They use those hours to update the three most-read guides instead.
 
@@ -123,7 +123,7 @@ Draw the matrix with three options and score each from 1 to 5. Apply the habit g
 - [x] The second, because the first fails the habit gate despite its higher total
 - [ ] The first, because 17 beats 13
 - [ ] Both, split evenly
-- [ ] Neither, because no option scored 5 on habit
+- [ ] Neither, because no option reached 5 on habit, and the matrix needs a top score there to pick a base
 
 **Why:** A habit score below 3 disqualifies an option regardless of total. Content the audience does not consume in that form and place will not build a base.
 
@@ -136,7 +136,7 @@ Draw the matrix with three options and score each from 1 to 5. Apply the habit g
 **Why:** All three criteria must hold, and the second channel may not be funded by cutting the base. Freeing hours comes first.
 
 ### Q3. Your best-scoring base is video on a platform where you cannot contact viewers directly. What does the ownership gate require?
-- [ ] Abandon video for a format you own
+- [ ] Abandon video and switch to the best-scoring format where you hold the contact details yourself
 - [x] Keep the base and name an owned place, such as an email list, to move viewers to
 - [ ] Start a second video platform as backup
 - [ ] Nothing, as long as the total score is highest

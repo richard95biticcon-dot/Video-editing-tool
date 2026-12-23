@@ -103,7 +103,7 @@ Take a sheet of paper. Write your income target at the top, run the formula at t
 **Why:** 90,000 divided by 300 is 300 fans. The meaningful comparison is with the 150 engaged people, not the 22,000 followers, and it shows a gap that posting alone is unlikely to close.
 
 ### Q2. A creator switches from a $60-a-year newsletter to a $1,200 program to cut the fans needed from 1,000 to 50, but keeps delivering the same weekly essays. What is the flaw?
-- [ ] Fifty is too few people for any business
+- [ ] Fifty buyers is too small a base for any creator business to survive on, whatever the price or the product
 - [ ] Newsletters cannot be sold above $100
 - [x] The higher spend level requires a result for the buyer, and the product has not changed to provide one
 - [ ] The formula does not work for programs
@@ -111,7 +111,7 @@ Take a sheet of paper. Write your income target at the top, run the formula at t
 **Why:** Moving up the spend ladder is a promise of deeper transformation or access. Charging more for the same thing only changes the arithmetic on paper.
 
 ### Q3. Which person best fits the behavioral definition of a true fan?
-- [ ] Someone who has followed you on three platforms for two years
+- [ ] Someone who has followed you on three platforms for two years and comments most weeks
 - [ ] Someone who liked your last twenty posts
 - [ ] Someone who opened every email this month
 - [x] Someone who bought your workshop and then signed up for the next one

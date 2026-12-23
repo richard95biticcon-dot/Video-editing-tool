@@ -69,7 +69,7 @@ If the target is declined, propose the fallback. If the fallback is declined too
 advance rate = calls ending in an order or an advance / total sales calls
 ```
 
-Close rate tells you the result weeks or months later. Advance rate tells you this week whether deals are moving. A healthy-looking pipeline with a low advance rate is a list of continuations.
+Close rate, the share of your sales conversations that end in a purchase, tells you the result weeks or months later. Advance rate tells you this week whether deals are moving. A healthy-looking pipeline (your list of open deals) with a low advance rate is a list of continuations.
 
 ## How to Apply It
 
@@ -82,7 +82,7 @@ Close rate tells you the result weeks or months later. Advance rate tells you th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rotaline sells staff scheduling and payroll software to dental practices with several locations. Its account executive, Ingrid, has 14 open deals she describes as going well. She classifies her last 12 calls honestly: 1 order, 2 advances, 8 continuations, 1 no-sale. Advance rate: 3 out of 12.
+*Hypothetical business; numbers are illustrative.* Rotaline sells staff scheduling and payroll software to veterinary practices with several locations. Its account executive, Ingrid, has 14 open deals she describes as going well. She classifies her last 12 calls honestly: 1 order, 2 advances, 8 continuations, 1 no-sale. Advance rate: 3 out of 12.
 
 She writes Rotaline's ladder:
 
@@ -95,9 +95,9 @@ She writes Rotaline's ladder:
 | 5 | Two-week pilot at one location | Exposure, staff time |
 | 6 | Signed agreement | The order |
 
-Her next call is a second conversation with Callum, who manages three practices. Target: rung 4, a review with the owner. Fallback: rung 3, the data export.
+Her next call is a second conversation with Gareth, who manages three practices. Target: rung 4, a review with the owner. Fallback: rung 3, the data export.
 
-At the end, Callum says the owner is away for a fortnight and suggests Ingrid email a summary he can pass on. That is a continuation. She asks what the owner will want to see, and Callum says proof that it handles their overtime rules. So she proposes the fallback: Callum exports one month of payroll data by Friday, she runs it through the system, and they book 30 minutes for the Tuesday after the owner returns. He agrees and sends the calendar invitation himself.
+At the end, Gareth says the owner is away for a fortnight and suggests Ingrid email a summary he can pass on. That is a continuation. She asks what the owner will want to see, and Gareth says proof that it handles their overtime rules. So she proposes the fallback: Gareth exports one month of payroll data by Friday, she runs it through the system, and they book 30 minutes for the Tuesday after the owner returns. He agrees and sends the calendar invitation himself.
 
 Over her next 12 calls, with a target and fallback written each time, she logs 1 order, 6 advances, 3 continuations and 2 no-sales. Advance rate: 7 out of 12. Two of her 14 open deals turned out to be dead, which she now knows instead of assumes.
 

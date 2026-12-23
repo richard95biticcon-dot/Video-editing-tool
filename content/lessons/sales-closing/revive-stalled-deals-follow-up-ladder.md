@@ -36,7 +36,7 @@ The fix is to give it a fixed position inside a ladder. It comes fourth, after y
 
 | Rung | Timing (adjust to your sales cycle) | What it carries |
 | --- | --- | --- |
-| 1. Recap | Same day as the call | The summary described in The Same-Day Recap lesson |
+| 1. Recap | Same day as the call | The summary from the lesson "The Same-Day Recap: One Message That Removes Guesswork and Reaches People You Never Met" |
 | 2. Matched proof | About 3 working days later | One piece of evidence aimed at the specific concern *they* raised |
 | 3. Open answer | About a week after that | The answer to a question left unresolved on the call |
 | 4. No-oriented question | About a week after rung 3 | One line asking whether they have given this up for now |
@@ -65,20 +65,20 @@ Rung 5 must be true. Say you are closing the file only if you will actually stop
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbour Lane Cleaning sells contract cleaning to offices and clinics. The owner walks a three-floor dental group site and quotes $3,400 a month. The practice manager, Ines, says the current cleaners keep missing the sterilization room and asks whether Harbour Lane can work around Saturday surgery hours. Then nothing.
+*Hypothetical business; numbers are illustrative.* Pinecrest Linen rents and launders towels and treatment-couch covers for clinics and salons. The owner visits a physiotherapy group with three sites and quotes $3,400 a month. The practice manager, Ines, says the current supplier keeps delivering short on couch covers and asks whether Pinecrest can deliver around Saturday clinic hours. Then nothing.
 
-Harbour Lane's won contracts usually sign within 18 days, so the age limit is 36.
+Pinecrest's won contracts usually sign within 18 days, so the age limit is 36. The owner schedules all five rungs.
 
-- **Day 0, rung 1:** recap with the missed-room problem in Ines's words, the quote, and the open Saturday question.
-- **Day 3, rung 2:** the room-by-room checklist used at another clinical site, with the sign-off column a supervisor initials nightly. It answers her concern about missed rooms directly.
-- **Day 10, rung 3:** the answer on Saturdays. A two-person crew can start at 2:30 pm after the last appointment, at no change to the quote.
+- **Day 0, rung 1:** recap with the short-delivery problem in Ines's words, the quote, and the open Saturday question.
+- **Day 3, rung 2:** the count sheet used at another clinic, with the column the driver and the receptionist both initial at every drop. It answers her concern about short deliveries directly.
+- **Day 10, rung 3:** the answer on Saturdays. A driver can deliver at 2:30 pm after the last appointment, at no change to the quote.
 - **Day 17, rung 4:**
 
 ```text
-Hi Ines, have you decided to leave the cleaning contract as it is for now?
+Hi Ines, have you decided to leave the linen contract as it is for now?
 ```
 
-- **Day 24, rung 5:**
+- **Day 24, rung 5,** drafted in case rung 4 gets no reply:
 
 ```text
 Hi Ines, I have not heard back, so I am assuming the timing is not right
@@ -87,12 +87,12 @@ and the Saturday plan stay on file. If the contract comes up again, reply
 to this message and we can pick up from where we left off.
 ```
 
-Ines answers rung 4 the same afternoon: no, they have not dropped it, but their current contract requires 60 days' notice and the owners want to wait for the renewal date in March. The deal is not dead and it is not live. The owner closes it today, sets a reminder for mid-January, and the pipeline stops showing $3,400 a month that was never going to land this quarter.
+Rung 5 is never sent. Ines answers rung 4 the same afternoon: no, they have not dropped it, but their current contract requires 60 days' notice and the owners want to wait for the renewal date in March. The deal is not dead and it is not live. The owner stops the ladder, marks the deal closed-no-decision that day, sets a reminder for mid-January, and the pipeline stops showing $3,400 a month that was never going to land this quarter.
 
 ## Common Mistakes
 
 - **Opening with the no-oriented question.** Before you have added anything, it sounds like a complaint. Hold it for rung 4.
-- **Sending generic proof.** A testimonial about friendliness does nothing for a buyer worried about missed rooms. Match the proof to the stated concern.
+- **Sending generic proof.** A testimonial about friendliness does nothing for a buyer worried about short deliveries. Match the proof to the stated concern.
 - **Bluffing the close-out.** Saying you are closing the file and then messaging again two weeks later teaches the buyer your words mean nothing. Follow up again only on the trigger you named.
 - **Stacking rungs into one long email.** Each message should make one point. Three points in one email is one ignored email.
 - **Keeping old deals open because closing them feels like losing.** Closing changes your record, not the buyer's decision. An accurate pipeline is worth more than a flattering one.
@@ -107,7 +107,7 @@ List every open deal with no buyer reply in the last two weeks. Next to each, wr
 - [ ] A one-line question asking whether they have given up on the project
 - [ ] A friendly note checking whether they had time to review the proposal
 - [ ] A reminder that your pricing may rise next month
-- [x] One piece of proof that addresses the specific concern they raised on the call
+- [x] One piece of proof aimed at the concern they raised on the call
 
 **Why:** Rung 2 comes next, and it must add value. The no-oriented question is saved for later, and an invented price deadline is fake urgency.
 

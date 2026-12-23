@@ -25,9 +25,9 @@ Your second segment should be the one your first segment makes easy, not the one
 
 Geoffrey Moore's bowling alley, described in *Inside the Tornado*, pictures market segments as pins. You aim everything at one lead pin, a niche small enough to win outright. When it falls, it hits the pins behind it: neighbouring segments become easier because they have heard of you from people they trust and because the product you built needs only modest changes for them.
 
-Two forces carry the momentum. One is **references**: cautious buyers look for someone like themselves who has already bought. The other is the **whole product**, Moore's term for everything a customer needs to get the promised result, including setup, integrations and support. A neighbouring pin is one where both carry over.
+Two forces carry the momentum. One is **references**: cautious buyers look for someone like themselves who has already bought. The other is the **whole product**, a concept Moore adapts from Theodore Levitt: everything a customer needs to get the promised result, including setup, integrations and support. A neighbouring pin is one where both carry over.
 
-The model tells you to pick adjacent segments. It does not tell you how to measure adjacency, or how to know the first pin has really fallen.
+The model tells you to pick adjacent segments and explains why they fall. It leaves you to judge how adjacent a candidate really is, and when the first pin has truly fallen.
 
 ## The Upgrade
 

@@ -84,7 +84,7 @@ GOVERNANCE  Final yes or no on any piece: ______ (one name)
             retired or redirected when ______
 ```
 
-Two lines do most of the work. **One name** holds the final yes or no, because a committee can only delay. And the **retirement rule** exists because outdated content costs trust at the moment a buyer is checking whether you are careful.
+Two lines do most of the work. **One name** holds the final yes or no, because a committee can only delay. And the **retirement rule**, which says when a piece is removed or redirected so that its old address sends visitors to a current page, exists because outdated content costs trust at the moment a buyer is checking whether you are careful.
 
 ## How to Apply It
 
@@ -97,7 +97,7 @@ Two lines do most of the work. **One name** holds the final yes or no, because a
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marlow and Finch is a nine-person residential architecture studio. One partner writes project journals; an office manager posts them. The site holds 46 journal entries in date order.
+*Hypothetical business; numbers are illustrative.* Marlow and Finch is a nine-person accountancy practice whose clients are tradespeople and small building firms. One partner writes advice articles; an office manager posts them. The site holds 46 articles in date order.
 
 Their audit:
 
@@ -108,16 +108,16 @@ Their audit:
 | Workflow | 1 of 3 | Missing |
 | Governance | 0 of 3 | Missing |
 
-They knew their themes: extensions, planning permission and working with period houses. Everything else was unwritten. Drafts sat for weeks because both partners wanted to comment and neither had the last word. Six entries still described a fee structure the studio dropped two years earlier.
+They knew their themes: pricing jobs, cash flow between stage payments and taking on a first employee. Everything else was unwritten. Drafts sat for weeks because both partners wanted to comment and neither had the last word. Six articles still described a fee structure the practice dropped two years earlier.
 
 Governance scored lowest, so they started there.
 
-- **Governance:** the partner who writes has the final yes or no, and the other partner has two working days to raise a factual objection. Any statement about fees, timescales or planning rules is checked against the current client handbook. Every entry is reviewed each January; anything mentioning fees or regulations is corrected or redirected.
-- **Workflow:** partner drafts, office manager edits and publishes, partner approves. Two entries a month at about six hours each. The office manager owns updates.
-- **Structure:** entries are regrouped under the three themes, each with a guide page, and each entry ends by pointing to the matching guide.
+- **Governance:** the partner who writes has the final yes or no, and the other partner has two working days to raise a factual objection. Any statement about fees, deadlines or tax rules is checked against the current client handbook. Every article is reviewed each January; anything mentioning fees or regulations is corrected or redirected.
+- **Workflow:** partner drafts, office manager edits and publishes, partner approves. Two articles a month at about six hours each. The office manager owns updates.
+- **Structure:** articles are regrouped under the three themes, each with a guide page, and each article ends by pointing to the matching guide.
 - **Substance:** they add a will-not-publish line covering awards and staff news.
 
-The first job under the new page is the six outdated entries: four corrected, two redirected to the fees guide.
+The first job under the new page is the six outdated articles: four corrected, two redirected to the fees guide.
 
 ## Common Mistakes
 
@@ -137,13 +137,13 @@ Answer the twelve questions for your own content, strictly, in 15 minutes. Write
 - [ ] Substance, to build on its strength
 - [x] Workflow or governance, since both are missing and the people quadrants come first
 - [ ] Structure, because it is closest to complete
-- [ ] All four at once, to keep the strategy balanced
+- [ ] All four at once, so that no quadrant falls behind while the others are being repaired
 
 **Why:** The lowest quadrants are fixed first, and people quadrants take priority because the content decisions depend on someone to carry out and enforce them.
 
 ### Q2. A founder says the review process is clear because everyone knows she approves things. How should audit question 10 be scored?
 - [ ] Yes, because there is one approver
-- [ ] Yes, if the team confirms it verbally
+- [ ] Yes, provided everyone on the team confirms the arrangement when asked
 - [ ] Skip the question as not applicable to small teams
 - [x] No, until it is written where a new contributor could find it
 

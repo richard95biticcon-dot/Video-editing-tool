@@ -57,7 +57,7 @@ Two notes on counting asks. A humble-brag with no offer is still an ask, for adm
 
 **If self-orientation scores 5 or more, fix it before touching anything else.**
 
-The arithmetic shows why. Score 6, 6 and 6 on top with a 6 underneath and trust is 3.0. Push credibility all the way to 9 and you reach 3.5. Leave the top alone and bring self-orientation down to 3 and you reach 6.0. Subtracting asks is also faster and cheaper than earning new evidence.
+The arithmetic shows why. Score 6, 6 and 6 on top with a 6 underneath and trust is 3.0. Push credibility all the way to 9 and you reach 3.5. Leave the top alone and bring self-orientation down to 2 and you reach 9.0. Subtracting asks is also faster and cheaper than earning new evidence.
 
 If self-orientation is 4 or less, raise the lowest term on top. One behavior per term:
 
@@ -76,13 +76,13 @@ If self-orientation is 4 or less, raise the lowest term on top. One behavior per
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Odile is a physiotherapist who coaches recreational runners returning from injury. She posts five times a week and sells a twelve-week return-to-running plan.
+*Hypothetical business; numbers are illustrative.* Odile is a driving instructor who teaches nervous adult learners. She posts five times a week and sells a twelve-week lesson plan.
 
-Her 20-post sample: 9 posts cite a study or show a client's training log with permission (credibility 7). She kept 19 of 20 slots (reliability 9). Only 3 posts name a runner's actual worry, such as the fear that the pain means they should stop for good (intimacy 2). And 11 posts are asks: plan launches, spot counts, reshared praise (self-orientation 9).
+Her 20-post sample: 9 posts quote the official test standard or show a learner's progress sheet with permission (credibility 7). She kept 19 of 20 slots (reliability 9). Only 3 posts name a learner's actual worry, such as the fear that they have left it too late to learn (intimacy 2). And 11 posts are asks: plan launches, spot counts, reshared praise (self-orientation 9).
 
 Trust score: (7 + 9 + 2) divided by 9 = 2.0.
 
-Her instinct was to add more research summaries. The rule says otherwise. She sets a cap of three asks in every 20 posts and converts the freed slots into posts that start with a runner's fear. Next sample: 3 asks (self-orientation 2) and 8 fear-led posts (intimacy 7). Score: (7 + 9 + 7) divided by 2 = 11.5. She earned no new qualification. She watches whether enquiry messages start mentioning those fear-led posts, which is the signal that the score reflects something real.
+Her instinct was to add more posts explaining the test standard. The rule says otherwise. She sets a cap of three asks in every 20 posts and converts the freed slots into posts that start with a learner's fear. Next sample: 3 asks (self-orientation 2) and 8 fear-led posts (intimacy 7). Score: (7 + 9 + 7) divided by 2 = 11.5. She earned no new qualification. She watches whether enquiry messages start mentioning those fear-led posts, which is the signal that the score reflects something real.
 
 ## Common Mistakes
 
@@ -98,13 +98,13 @@ Take your last 10 posts, half the full sample, and tag each one E, F or A. Doubl
 
 ## Quiz
 
-### Q1. Your scores are credibility 8, reliability 7, intimacy 5 and self-orientation 7. What should you change first?
+### Q1. Your scores are credibility 7, reliability 7, intimacy 5 and self-orientation 6. What should you change first?
 - [ ] Publish a detailed case study to push credibility to 9
 - [ ] Open more posts with the reader's fears to lift intimacy
 - [x] Cut the number of posts whose main job is to get something for you
 - [ ] Double your posting frequency to strengthen reliability
 
-**Why:** Self-orientation is 5 or more, so the denominator-first rule applies. Halving a 7 raises the total far more than any single point gained on top.
+**Why:** Self-orientation is 5 or more, so the denominator-first rule applies. Bringing the 6 down to 4 lifts the total from about 3.2 to 4.75; pushing credibility to 9 would reach only 3.5.
 
 ### Q2. Which of these counts as an ask when you tag your sample?
 - [x] A post announcing an award you won, with no link and no offer

@@ -85,15 +85,15 @@ and thought of you. What are you working on these days?
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Imogen has just opened Tidewater Garden Design, a one-person studio that plans small urban gardens for a flat fee of $900. She has no website traffic and no ad budget.
+*Hypothetical business; numbers are illustrative.* Nadia has just opened Clear Shelf, a one-person home-organizing service that reorganizes one room for a flat fee of $900. She has no website traffic and no ad budget.
 
-She merges her phone, personal email, two social accounts and an old horticulture course group chat: 412 names. Tiering takes 40 minutes and gives her 23 close, 141 familiar and 248 dormant.
+She merges her phone, personal email, two social accounts and a former-colleagues group chat: 412 names. Tiering takes 40 minutes and gives her 23 close, 141 familiar and 248 dormant.
 
-Week one, she messages the close tier. Eleven give feedback; three tell her "small urban gardens" is vague, and one suggests "courtyards and terraces under 40 square metres." She adopts it. Two offer names.
+Week one, she messages the close tier. Eleven give feedback; three tell her "home organizing" is vague, and one suggests "kitchens and pantries for households that have just moved." She adopts it. Two offer names.
 
-Weeks two to four, she sends 10 familiar-tier openers a day. Of 141, 58 reply. In nine conversations the direct-offer rule is met, mostly people who mention a new house or a neglected yard, and she offers her first five plans at $450 in return for photos and honest feedback. The other 49 get the who-do-you-know question, which produces 14 introductions.
+Weeks two to four, she sends 10 familiar-tier openers a day. Of 141, 58 reply. In nine conversations the direct-offer rule is met, mostly people who mention a recent move or a garage they cannot park in, and she offers her first five rooms at $450 in return for before-and-after photos and honest feedback. The other 49 get the who-do-you-know question, which produces 14 introductions.
 
-Each Friday she adds five contacts from site visits and a local gardening society. After a month the list is 20 names longer than when she started, even though she has worked through more than a third of it.
+Each Friday she adds five contacts from client visits and a neighbourhood business group. After a month the list is 20 names longer than when she started, even though she has worked through more than a third of it.
 
 ## Common Mistakes
 
@@ -117,7 +117,7 @@ Open a blank spreadsheet with the seven columns from step 1. From your phone con
 **Why:** That contact is in the dormant tier. A request from someone silent for years feels presumptuous, so the first message only reopens the relationship; the ask comes after a warm reply.
 
 ### Q2. A familiar-tier contact replies warmly about their new job but says nothing related to what you sell. What is the right next move?
-- [x] Ask whether anyone they know fits the kind of client you help
+- [x] Ask the who-do-you-know question
 - [ ] Make a direct offer, since they replied
 - [ ] Send a second compliment and wait
 - [ ] Move them to the dormant tier

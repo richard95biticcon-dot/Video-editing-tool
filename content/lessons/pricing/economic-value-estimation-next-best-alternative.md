@@ -94,7 +94,7 @@ If line D is negative, you are worth less than the alternative for this segment.
 
 **Lines D and E.** Net differentiation is $70 + $30 - $8 - $15 = $77. Total economic value is $90 + $77 = $167 a month.
 
-**Line F.** Two pilot sites give some proof, and avoided spoilage is a probability, not a certainty, so the middle row applies. At 30 percent: $90 + (0.30 x $77) = $113. Harbor Cold sets the price at $109 a month, more than double the first guess, and the estimate shows the buyer still comes out about $58 a month ahead. The false-alarm line prompts a product change: a quiet-hours setting that escalates only after twenty minutes out of range.
+**Line F.** Two pilot sites give some proof, and avoided spoilage is a probability, not a certainty, so the middle row applies. At 30 percent: $90 + (0.30 x $77) = $113. Harbor Cold rounds that to $112 a month, more than double the first guess, and the estimate shows the buyer still comes out about $55 a month ahead. The false-alarm line prompts a product change: a quiet-hours setting that escalates only after twenty minutes out of range.
 
 ## Common Mistakes
 
@@ -130,6 +130,6 @@ Copy the template into a document and complete it for your best-selling offer an
 - [ ] About $400, since that is what the offer is worth
 - [ ] About $200, because splitting the value evenly is fairest
 - [ ] Nothing, because a new offer cannot charge a premium
-- [x] Roughly $40 to $100, because thin proof and buyer effort call for a small share
+- [x] Roughly $40 to $100
 
 **Why:** With little proof and real switching effort the buyer carries most of the risk, so the rule points to 10-25 percent of the net differentiation value.

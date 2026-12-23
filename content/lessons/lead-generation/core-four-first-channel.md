@@ -109,7 +109,7 @@ Draw the four-asset table on a page, fill in your real counts, and score each 0 
 ## Quiz
 
 ### Q1. A new coach has 12,000 engaged followers in her niche, 80 personal contacts, 4 free hours a week and no spare cash. She has never sold her program. Where should she start?
-- [ ] Free content, because audience is her highest score
+- [ ] Free content, because audience is by far her highest-scoring asset
 - [ ] Paid ads, to reach people beyond her followers
 - [x] Warm outreach, because an unproven offer triggers the override
 - [ ] Cold outreach, because it is one to one

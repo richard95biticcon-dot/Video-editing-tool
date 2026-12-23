@@ -78,13 +78,13 @@ A research piece is judged by **unprompted references**: mentions and citations 
 
 ## Worked Example
 
-*Hypothetical business; every figure is illustrative.* Stillwater Staffing places temporary hygienists and dental nurses with dental practices. The claim its market repeats without evidence: last-minute cover is nearly impossible to find.
+*Hypothetical business; every figure is illustrative.* Stillwater Interpreting supplies interpreters to clinics, councils and law firms. The claim its market repeats without evidence: a last-minute interpreter is nearly impossible to find.
 
-Stillwater already holds the data. Over twelve months it received 2,140 shift requests from 212 practices, each with a request time and an outcome. The question: how does notice period relate to whether a shift gets filled?
+Stillwater already holds the data. Over twelve months it received 2,140 booking requests from 212 client organisations, each with a request time and an outcome. The question: how does notice period relate to whether a booking gets filled?
 
 Illustrative findings: requests made seven or more days ahead were filled 93 percent of the time; requests made less than 48 hours ahead, 61 percent. A regional breakdown looked interesting, but two regions held under 30 requests each, so it was dropped.
 
-The method box states that the data covers Stillwater's own clients only, that practices with reliable in-house cover rarely appear, and that the study cannot show short notice *causes* unfilled shifts, since urgent requests may also fall on harder days.
+The method box states that the data covers Stillwater's own clients only, that organisations with in-house interpreters rarely appear, and that the study cannot show short notice *causes* unfilled bookings, since urgent requests may also fall at harder times or involve rarer languages.
 
 The twelve-week plan:
 
@@ -92,10 +92,10 @@ The twelve-week plan:
 | --- | --- |
 | 1 | Full report with method box |
 | 2-3 | One finding per post: notice period, day of week |
-| 4 | A booking-window checklist for practice managers |
+| 4 | A booking-window checklist for the staff who book interpreters |
 | 5-8 | Four short posts, each built on one chart |
 | 9 | A piece on what the data cannot tell you |
-| 10-11 | Two practice-manager interviews reacting to the numbers |
+| 10-11 | Two client interviews reacting to the numbers |
 | 12 | A call for next year's questions |
 
 Stillwater logs each time a trade newsletter, a prospect or its own sales team uses the 48-hour figure.
@@ -131,8 +131,8 @@ Write down five claims people in your industry repeat without citing anything. B
 **Why:** A snapshot shows association. Naming the sample and offering another explanation keeps the claim inside what the data supports.
 
 ### Q3. Before collecting data, you can only think of two pieces of content the study would produce. What does the pipeline say?
-- [x] Change or widen the research question now, because it is too thin to justify the work
-- [ ] Proceed and find more angles after the data arrives
+- [x] Change or widen the research question now
+- [ ] Proceed as planned and look for more angles once the data has arrived
 - [ ] Add twenty more survey questions to generate material
 - [ ] Skip the derivative plan, since the report is what matters
 

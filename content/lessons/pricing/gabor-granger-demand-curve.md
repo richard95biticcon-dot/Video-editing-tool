@@ -78,9 +78,9 @@ The methods form a sequence: range, then curve, then confirmation with real mone
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Northfold sells a merino travel blanket through its own online shop. It has been priced at $79 since launch because that felt safe. Variable cost per order, covering the product, packaging, shipping and payment fees, is $41.
+*Hypothetical business; all figures are illustrative.* Calder Wool sells a merino travel blanket through its own online shop. It has been priced at $79 since launch because that felt safe. Variable cost per order, covering the product, packaging, shipping and payment fees, is $41.
 
-Northfold surveys 200 past buyers and newsletter subscribers who bought any travel accessory in the last year, using a ladder of $79, $99, $119, $139 and $159.
+Calder Wool surveys 200 past buyers and newsletter subscribers who bought any travel accessory in the last year, using a ladder of $79, $99, $119, $139 and $159.
 
 | Price | Definitely would buy | Unit margin | Revenue per 100 | Profit per 100 |
 | --- | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ Read by revenue, the current $79 wins and nothing changes. Read by profit, $79 c
 
 The shape adds detail. Demand falls by eight points from $79 to $99 and six points from $99 to $119, then by eight points to $139, where it nearly halves. Something close to a ceiling sits between $119 and $139.
 
-Northfold's decision: $79 is too low, $139 is too high, and the survey cannot choose between $99 and $119. Because stated intent is an upper bound, the team does not forecast from the 18 percent figure. It runs the two prices in consecutive four-week periods for new visitors and compares profit per visitor, counting returns.
+Calder Wool's decision: $79 is too low, $139 is too high, and the survey cannot choose between $99 and $119. Because stated intent is an upper bound, the team does not forecast from the 18 percent figure. It runs the two prices in consecutive four-week periods for new visitors and compares profit per visitor, counting returns.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ Northfold's decision: $79 is too low, $139 is too high, and the survey cannot ch
 
 ## Action Step
 
-Open a spreadsheet and build the five-row table for one product: your ladder of prices, your variable cost and the margin at each rung. Leave the demand column empty. Then, for each rung, calculate the demand you would need to match the profit at your current price. You now know what a survey has to show before a price change is worth making.
+Open a spreadsheet and build the five-row table for one product: your ladder of prices, your variable cost and the margin at each rung. Leave the demand column empty. Then, for each rung, divide your current unit margin by the margin at that rung. The result is the share of today's buyers you must keep at that price to match today's profit. You now know what a survey has to show before a price change is worth making.
 
 ## Quiz
 
@@ -114,7 +114,7 @@ Open a spreadsheet and build the five-row table for one product: your ladder of 
 - [ ] $40, because more people buy
 - [ ] They earn the same
 - [x] $55, because 22 x $35 is more than 30 x $20
-- [ ] It cannot be worked out without fixed costs
+- [ ] It cannot be worked out without knowing the fixed costs
 
 **Why:** Profit per 100 is unit margin times demand: $770 at $55 against $600 at $40. Fixed costs do not change with the price chosen, so they do not affect the comparison.
 

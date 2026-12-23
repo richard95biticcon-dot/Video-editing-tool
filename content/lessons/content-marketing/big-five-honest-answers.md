@@ -68,7 +68,7 @@ List three to five situations where a buyer should not hire you or buy from you,
 
 ### The priority rule
 
-Generic explanations are now often supplied by AI summaries before a buyer reaches any website. So order your Big 5 backlog by one test: **could only we have written this?** Your prices, your process, your failure cases and your results come first. A general definition anyone could produce comes last, or not at all.
+Generic explanations are now often supplied by AI summaries before a buyer reaches any website. So order your Big 5 backlog, the list of pieces waiting to be written, by one test: **could only we have written this?** Your prices, your process, your failure cases and your results come first. A general definition anyone could produce comes last, or not at all.
 
 ## How to Apply It
 
@@ -81,15 +81,15 @@ Generic explanations are now often supplied by AI summaries before a buyer reach
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Garden Rooms designs and builds insulated garden offices. Its website says "contact us for a quote", and the owner, Priya, notices that many enquiries vanish after the first figure is mentioned.
+*Hypothetical business; numbers are illustrative.* Halyard Studio builds online shops for independent retailers. Its website says "contact us for a quote", and the owner, Priya, notices that many enquiries vanish after the first figure is mentioned.
 
-**Cost page.** Priya publishes a range of 18,000 to 42,000 and names four drivers: floor area, groundworks on sloping sites, glazing and electrical connection distance. Three scenarios follow: a compact office on a level site at about 19,500, a typical build at about 27,000, and a large studio with bifold doors on a slope at about 40,000. She lists what is excluded, such as tree removal.
+**Cost page.** Priya publishes a range of 18,000 to 42,000 and names four drivers: number of products, custom design work, connections to stock or accounting systems, and moving data from an old site. Three scenarios follow: a small catalogue on an adapted design at about 19,500, a typical build at about 27,000, and a large catalogue with custom design and a stock-system connection at about 40,000. She lists what is excluded, such as product photography.
 
-**Comparison.** "Garden room or loft conversion for a home office?" compares two methods, not named firms. The "choose a loft conversion if" section says it plainly: if you need a bedroom later, or have a small garden, the loft is the better choice.
+**Comparison.** "Custom-built shop or a hosted store builder?" compares two methods, not named firms. The "choose a hosted store builder if" section says it plainly: if you sell a small range, or need to be trading within a month, the builder is the better choice.
 
-**Not for.** Three cases: budgets under 15,000 (a quality self-assembly kit will serve better), completion needed within four weeks, and sites with no access wider than a side gate.
+**Not for.** Three cases: budgets under 15,000 (a hosted store builder with a paid design will serve better), launches needed within four weeks, and businesses with nobody available to keep the catalogue up to date.
 
-Over the following quarter, enquiries drop slightly, but more of them mention a scenario from the cost page by name and fewer end at the first price conversation. Priya tracks the share of enquiries that reach a site survey as the measure.
+Over the following quarter, enquiries drop slightly, but more of them mention a scenario from the cost page by name and fewer end at the first price conversation. Priya tracks the share of enquiries that reach a scoping call as the measure.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ Write the first two parts of your cost page: one sentence giving an honest low-t
 ## Quiz
 
 ### Q1. Your service is priced per project and quotes vary widely. What is the most useful cost page?
-- [ ] A page explaining that every project is unique and inviting a call
+- [ ] A page explaining that every project is unique and inviting the reader to book a call
 - [ ] A single average price with no explanation
 - [x] A range, the factors that move a quote, and a few scenarios with figures
 - [ ] A page comparing your price with a named rival's rumoured price
@@ -115,7 +115,7 @@ Write the first two parts of your cost page: one sentence giving an honest low-t
 
 ### Q2. A draft comparison says a named competitor "often misses deadlines". The only evidence is a comment from one of your salespeople. What should you do?
 - [x] Remove the claim, or compare the categories of option without naming the company
-- [ ] Keep it, because the salesperson is close to the market
+- [ ] Keep it, because the salesperson talks to buyers every week and is close enough to the market to know
 - [ ] Soften it to "some people say they miss deadlines"
 - [ ] Move it to the reviews section
 

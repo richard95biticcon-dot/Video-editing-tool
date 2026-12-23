@@ -85,14 +85,14 @@ One boundary. The email must be true: write it yourself, to people who actually 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Hearth and Hinge Kitchens designs and fits kitchens with an average job value of $24,000. The owner, Marek, is about to raise the monthly ad budget from $2,000 to $3,500. His ads currently produce about eight design consultations a month, or $250 per consultation.
+*Hypothetical business; numbers are illustrative.* Copperbeech Windows replaces windows and doors, with an average job value of $24,000. The owner, Marek, is about to raise the monthly ad budget from $2,000 to $3,500. His ads currently produce about eight home consultations a month, or $250 per consultation.
 
 Applying the portfolio rule first, he exports 640 quote requests from the last three years that never became jobs. After removing opt-outs and duplicates he has 588: 71 recent, 203 lapsed, 314 old.
 
 He sends 30 lapsed leads this:
 
 ```text
-Hi Dana, is a new kitchen still on your list this year?
+Hi Dana, are new windows still on your list this year?
 Marek
 ```
 

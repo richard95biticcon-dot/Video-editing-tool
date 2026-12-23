@@ -108,7 +108,7 @@ Proof:    Tried once (5 clients, all long-standing).
 
 Week 7: she has now run the same proposal with 14 newer clients; 11 accepted. She relabels the lesson **repeated** and adds what changed: newer clients wanted a written list of what the fee excludes.
 
-She does not post "How to switch to fixed fees" as a method until two bookkeepers who followed her updates report trying the proposal themselves. That is when the label becomes **proven**, and it is also the first sign of a reputation: people now describe her as the bookkeeper who documented the switch.
+She does not post "How to switch to fixed fees" as a method until two bookkeepers who followed her updates report that the same proposal worked with their own clients. That is when the label becomes **proven**, and it is also the first sign of a reputation: people now describe her as the bookkeeper who documented the switch.
 
 ## Common Mistakes
 
@@ -135,14 +135,14 @@ Write your quest statement using the template and run the three tests. Then writ
 ### Q2. You tried a new subject-line style once and your email open rate went up. How should the update present it?
 - [ ] As a rule your readers should adopt
 - [x] As a single result labelled "tried once", with what you would test next
-- [ ] Not at all, since one result is worthless
+- [ ] Not at all, since one result is worthless until you have repeated it at least three times
 - [ ] As proven, because the number improved
 
 **Why:** One result is worth reporting, but only with its limits stated. The label keeps the update useful and honest without turning a single week into advice.
 
 ### Q3. After two months of weekly updates, three followers you ask cannot say what you are working toward. What is the most likely problem and fix?
 - [x] The through-line is not visible, so restate the quest in your bio and at the top of each update
-- [ ] You are not posting often enough, so switch to daily
+- [ ] You are not posting often enough for the story to stick, so switch from weekly to daily updates until they can
 - [ ] Your followers are not paying attention, so find new ones
 - [ ] Documentation does not work, so switch to expert tutorials
 

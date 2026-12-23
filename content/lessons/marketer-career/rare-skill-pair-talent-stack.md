@@ -11,7 +11,7 @@ objectives:
   - "Check how rare a skill pair is using live job descriptions and freelancer profiles"
   - "Plan a 90-day project that gets you to useful in the second skill and proves both together"
 builds_on:
-  - "Scott Adams — How to Fail at Almost Everything and Still Win Big: the talent stack"
+  - "Scott Adams — How to Fail at Almost Everything and Still Win Big: combining ordinary skills into a rare mix, the idea he calls the talent stack"
 tags: ["talent-stack", "skill-pairing", "career-differentiation", "ninety-day-plan", "proof-of-work"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Becoming the best marketer in your field is a long shot. Becoming a good markete
 
 ## The Baseline
 
-Scott Adams describes the **talent stack** in *How to Fail at Almost Everything and Still Win Big*. His argument is that there are two routes to being unusually valuable. One is to be world-class at a single thing, which very few people manage. The other is to be reasonably good at several things that work well together. He uses himself as the case: by his own account he was not the best artist, the funniest writer or the most experienced businessperson, but few people combined all three, and that combination produced a comic strip about office life.
+Scott Adams sets out the idea in *How to Fail at Almost Everything and Still Win Big* and in his blog writing, where he calls it the **talent stack**. His argument is that there are two routes to being unusually valuable. One is to be world-class at a single thing, which very few people manage. The other is to be reasonably good at several things that work well together. He uses himself as the case: by his own account he was not the best artist, the funniest writer or the most experienced businessperson, but few people combined all three, and that combination produced a comic strip about office life.
 
 You do not need mastery of the second skill. Competent is enough, provided the skills combine.
 

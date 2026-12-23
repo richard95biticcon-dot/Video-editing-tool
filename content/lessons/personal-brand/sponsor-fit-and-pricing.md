@@ -92,7 +92,7 @@ A week later a maker of frame bags gets in touch. She has ridden with their bag 
 
 For pricing, her last unpaid gear recommendation drew 410 clicks from one issue. The bag sells for about $180, and the sponsor says a customer usually buys again. She prices the primary slot at $600, quotes $2,000 for a four-issue series, and adds 25 percent for three months of category exclusivity. The sponsor asks to reuse her review paragraph in their ads; that goes on the card as a separate six-month licence.
 
-Sponsor share for her last six months was 12 percent of income, with paid route guides providing most of the rest. She sets a total cap of 30 percent and 15 percent per sponsor, so the series fits.
+Her income over the last six months was $21,000, of which sponsors supplied 12 percent, with paid route guides providing most of the rest. She sets a total cap of 30 percent and 15 percent per sponsor. The series with exclusivity comes to $2,500. Added to the period's income, that is about 11 percent from one sponsor and about 21 percent from sponsors in total, so it fits both caps.
 
 Her disclosure line sits above the placement: "Sponsored by [brand]. I've used their bag since last spring and paid for my first one."
 
@@ -111,7 +111,7 @@ Open a blank page and build your rate card from the template: one audience line,
 
 ### Q1. A sponsor offers a strong fee. You would recommend the product unpaid and your audience has the problem it solves, but you have never used it. What is the best move?
 - [ ] Accept, since two of three is a clear majority
-- [ ] Accept and read their supplied script so nothing you say is inaccurate
+- [ ] Accept and read their supplied script word for word, so nothing you say about the product is inaccurate
 - [x] Ask for the product, use it for a few weeks, and decide after you can describe a flaw
 - [ ] Decline permanently because the test was failed
 
@@ -120,7 +120,7 @@ Open a blank page and build your rate card from the template: one audience line,
 ### Q2. Two creators each have 5,000 subscribers. One audience buys $20 apps, the other buys $2,000 tools, and both sponsors see similar click rates. What does this lesson say about their sponsor pricing?
 - [x] The second can charge more because one new customer is worth far more to that sponsor
 - [ ] Both should charge the same because reach is identical
-- [ ] The first should charge more because cheap products convert more easily
+- [ ] The first should charge more because cheap products convert more easily and so prove the placement worked
 - [ ] Neither should price above the standard CPM for their platform
 
 **Why:** Buyer value is a pricing input reach ignores. The same attention is worth more to a sponsor whose customers are worth more.

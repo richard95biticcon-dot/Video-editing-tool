@@ -88,12 +88,12 @@ Three clusters appear.
 | Segment | Tag pattern | Record at $650 | Estimated range | Visible signal |
 | --- | --- | --- | --- | --- |
 | Claim deadline | Deadline, expensive alternative (scaffold inspection near $1,800), large, third party pays | 11 of 11 won, no pushback, several asked for faster delivery | $1,100 to $1,500 | Enquiry cites a claim reference or a date |
-| Portfolio upkeep | Whenever, cheap alternative (roofer visit near $350), medium, company budget | 13 of 17 won, most asked for a multi-site rate | $400 to $500 per roof in volume | Several addresses in one enquiry |
+| Portfolio upkeep | Whenever, cheap alternative (roofer visit near $350), medium, company budget | 13 of 17 won, most asked for a multi-site rate | $550 to $650 per roof | Several addresses in one enquiry |
 | Pre-sale homeowner | Soon, no alternative, small, own pocket | 2 of 12 won | $200 to $300 | One home address, personal email |
 
-All three pass the reality test: the signals appear in the first message, are hard to fake, and the price differences are easy to explain because the deliverables differ.
+All three pass the reality test: the signals appear in the first message, are hard to fake, and the price differences are easy to explain because the deliverables differ. The claim range is the least certain: nothing was lost at $650, so its top is untested and is set well under the $1,800 scaffold alternative.
 
-Plumbline replaces the flat price with three offers. Claim work becomes a 48-hour report formatted for insurers at $1,250. Portfolio clients get $450 per roof for five or more sites booked together. Homeowners get a $275 short report with ten photos and no written assessment, which takes a third of the time to produce.
+Plumbline replaces the flat price with three offers. Claim work becomes a 48-hour report formatted for insurers at $1,250. Portfolio clients keep $650 for a single roof and get $550 per roof for five or more sites booked together. Homeowners get a $275 short report with ten photos and no written assessment, which takes a third of the time to produce.
 
 A fourth candidate segment, buyers who care about thermal imaging, fails the first question: nothing in an enquiry reveals it. The owner makes it a $180 add-on offered on every quote and lets buyers choose.
 
@@ -123,7 +123,7 @@ Take your last ten quotes, won or lost, and tag each with the four signals in a 
 - [ ] Quote everyone the higher price to be safe
 - [ ] Guess from the company name and quote accordingly
 - [ ] Ignore the group, because it cannot be used
-- [x] Offer security as a higher tier or add-on and let buyers select it
+- [x] Offer security as an add-on buyers can select
 
 **Why:** A segment that fails the visibility test cannot be quoted directly, but a well-designed option lets its members identify themselves through their choice.
 

@@ -122,17 +122,17 @@ Answer the three questions for your AI-powered offer and read off the model. The
 **Why:** Variable cost rules out unlimited seats, unattributable results rule out outcomes, and high predictability need points to an allowance or credits in a unit the buyer counts.
 
 ### Q2. A plan costs $200 a month. Target gross margin is 60 percent, other variable costs are 15 percent, and a unit costs $0.10 on heavy accounts. What allowance holds the margin?
+- [x] 500 units
 - [ ] 2,000 units
 - [ ] 1,200 units
 - [ ] 800 units
-- [x] 500 units
 
 **Why:** The model-cost budget is 25 percent of $200, or $50, and $50 divided by $0.10 is 500 units.
 
 ### Q3. Customers complain that credits disappear at month end. Which fix addresses the fairness problem without giving up cost control?
-- [x] Roll unused credits over for at least one period and warn before balances expire
 - [ ] Rename credits as tokens so the expiry seems technical
 - [ ] Remove the balance display so customers stop watching it
+- [x] Roll unused credits over for at least one period and warn before balances expire
 - [ ] Keep the expiry and add a larger sign-up bonus
 
 **Why:** Rollover and advance warnings remove the sense of being penalised while the allowance still bounds your cost; hiding or relabelling the balance is deceptive.

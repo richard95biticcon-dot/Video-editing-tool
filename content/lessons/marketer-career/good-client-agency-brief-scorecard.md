@@ -34,7 +34,7 @@ His underlying argument is that clients get the advertising they deserve.
 
 ## The Upgrade
 
-Ogilvy was telling clients how to stop obstructing good work. He had less reason to tell them how to hold an agency to account. A client who follows only his advice is generous and trusting, with no agreed way to tell whether the trust is earned. Four controls supply the missing half. They are fair to the agency too, because everything is stated in advance.
+Ogilvy was mostly telling clients how to stop obstructing good work. His rules also ask for high standards and for testing, but as an agency head he had less reason to spell out how a client should hold an agency to account. A client who stops at his advice is generous and demanding, with no agreed procedure for telling whether the trust is earned. Four controls supply the missing half. They are fair to the agency too, because everything is stated in advance.
 
 ### Control 1: The one-page brief
 

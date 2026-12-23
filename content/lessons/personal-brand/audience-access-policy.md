@@ -96,22 +96,22 @@ If someone will not stop: document, block, report. No replies.
 
 ## Worked Example
 
-*Hypothetical creator; numbers are illustrative.* Tomasz restores mid-century furniture and teaches it through videos filmed in his garage workshop, as Second Grain Workshop. He has 48,000 followers and sells a $140 refinishing course.
+*Hypothetical creator; numbers are illustrative.* Emeka repairs vintage turntables and teaches it through videos filmed in his garage workshop, as Second Spin Workshop. He has 48,000 followers and sells a $140 servicing course.
 
-His week of inbound: 212 messages. About 150 are photos of a viewer's chair with "what finish is this?". He has been answering them at night, roughly 90 minutes a day. One viewer has messaged eleven times in a week, growing irritated at slow replies, and another commented that he recognized the street from the open garage door.
+His week of inbound: 212 messages. About 150 are photos of a viewer's turntable with "what is wrong with this deck?". He has been answering them at night, roughly 90 minutes a day. One viewer has messaged eleven times in a week, growing irritated at slow replies, and another commented that he recognized the street from the open garage door.
 
-Tomasz writes his policy. Public: the work, his training, his opinions on finishes. Selective: his partner, who agrees to appear occasionally by first name. Never: the house exterior, the street, his daughter's face and school.
+Emeka writes his policy. Public: the work, his training, his opinions on parts. Selective: his partner, who agrees to appear occasionally by first name. Never: the house exterior, the street, his daughter's face and school.
 
 Response rules: comments answered for an hour after each upload. No individual diagnosis by message. Instead, a saved reply:
 
 ```text
-Thanks for sending this. I can't diagnose pieces by DM and still
+Thanks for sending this. I can't diagnose decks by DM and still
 make videos, so here are the two ways I do it: post it in Friday's
-public "What finish is this?" thread, where I pick five, or book a
+public "What is wrong with this deck?" thread, where I pick five, or book a
 20-minute video consult ($45) at the link in my profile.
 ```
 
-Safety: the garage door stays shut while filming, a mail service replaces his home address on shipping labels, and market visits are posted the next day. The eleven-message viewer gets the saved reply once, then is muted.
+Safety: the garage door stays shut while filming, a mail service replaces his home address on shipping labels, and flea-market visits are posted the next day. The eleven-message viewer gets the saved reply once, then is muted.
 
 Within a month his evenings are back, the Friday thread has become his most-commented format, and eight to ten consults a week now pay for his time.
 
@@ -149,6 +149,6 @@ Fill in the one-page template for yourself, leaving nothing blank. Then write th
 - [x] Replace it now with a rule you could keep at 30,000, such as replying in a fixed window after posting
 - [ ] Keep going until it becomes impossible, then stop
 - [ ] Turn comments off entirely
-- [ ] Hire someone to reply as you without telling the audience
+- [ ] Hire someone to reply as you without telling the audience, so the habit survives at any size and nobody feels a withdrawal
 
 **Why:** A habit that cannot scale becomes a public withdrawal later. A bounded rule set early keeps the closeness without creating an expectation you must break, and avoids deceiving people about who is replying.

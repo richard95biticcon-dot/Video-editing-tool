@@ -12,7 +12,7 @@ objectives:
   - "Judge which acquisition methods a given customer size can pay for"
 builds_on:
   - "Christoph Janz — Five Ways to Build a $100 Million Business: the trade-off between customer count and revenue per customer"
-  - "Brian Balfour — Why Product-Market Fit Is Not Enough: model-market fit and channel-model fit"
+  - "Brian Balfour — Why Product Market Fit Isn't Enough: model-market fit and channel-model fit"
 tags: ["market-selection", "pricing", "customer-count", "acquisition-channels", "unit-economics"]
 updated: "2026-12"
 ---

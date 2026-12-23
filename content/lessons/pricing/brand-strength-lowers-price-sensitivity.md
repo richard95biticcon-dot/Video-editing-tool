@@ -71,7 +71,7 @@ When the rule triggers, move part of the promotion budget, including the margin 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Roasters sells coffee subscriptions online at $19 a bag. The nearest alternative, a larger subscription brand, typically sells at $16.
+*Hypothetical business; numbers are illustrative.* Saltmarsh Refill sells laundry-detergent refills by subscription online at $19 a pouch. The nearest alternative, a larger subscription brand, typically sells at $16.
 
 The founder pulls four quarters:
 
@@ -86,7 +86,7 @@ Revenue grew across the year, which is why nobody worried. But list price never 
 
 The cause is visible in the calendar: sitewide codes went from one a quarter to one every three weeks, and nearly all ad spend was retargeting existing visitors.
 
-The response: promotions drop to two a year under a written policy. The margin saved, about $2,500 a month, plus a third of the retargeting budget, goes to a recurring sponsorship of two home-brewing creators and a short film series about the farms, all using the same colour, mark and tagline. Two quarters later revenue is roughly flat, full-price share is back to 63 percent, and the realized premium has recovered to 10 percent. The founder holds the plan and reviews again in three months.
+The response: promotions drop to two a year under a written policy. The margin saved, about $2,500 a month, plus a third of the retargeting budget, goes to a recurring sponsorship of two low-waste-living creators and a short film series about the workshop where the refills are made, all using the same colour, mark and tagline. Two quarters later revenue is roughly flat, full-price share is back to 63 percent, and the realized premium has recovered to 10 percent. The founder holds the plan and reviews again in three months.
 
 ## Common Mistakes
 
@@ -118,10 +118,10 @@ Export last quarter's orders and work out two numbers: average price actually pa
 
 **Why:** The masking rule needs all three signals. One moving alone points to a narrower cause such as a rival's offer or weak evidence on the sales page.
 
-### Q3. Why calculate the premium from average price paid rather than list price?
-- [x] Discounts can erode what buyers actually pay while the list price stays the same
-- [ ] List prices are usually confidential
-- [ ] Average price paid is always higher than list price
-- [ ] Competitors do not publish list prices
+### Q3. Your list price has been $50 all year and the nearest alternative's typical paid price is $40, so a colleague reports a steady 25 percent premium. Over the same year your average price paid fell from $48 to $43. What is your realized premium now?
+- [ ] 25 percent, because the list price has not moved
+- [ ] 20 percent, the premium at the start of the year
+- [x] About 7.5 percent
+- [ ] About 14 percent, the fall in average price paid plus the gap
 
-**Why:** A steady list price with rising discounting hides a falling real premium. Only the realized figure shows whether buyers will pay more for you.
+**Why:** Realized premium uses what buyers actually paid: 43 / 40 minus 1 is 7.5 percent. A steady list price with rising discounting hides that fall.

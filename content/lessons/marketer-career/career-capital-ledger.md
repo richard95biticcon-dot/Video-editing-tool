@@ -22,13 +22,13 @@ Good marketing jobs — the ones with autonomy, interesting problems and fair pa
 
 ## The Baseline
 
-In *So Good They Can't Ignore You*, Cal Newport argues against the advice to find your passion first and then match a job to it. His case is that most people have no pre-existing passion that maps neatly to a career, and that the traits that make work satisfying — control, competence, a sense of impact — are rare and valuable themselves. You do not get them for wanting them. You trade for them.
+In *So Good They Can't Ignore You*, Cal Newport argues against the advice to find your passion first and then match a job to it. His case is that most people have no pre-existing passion that maps neatly to a career, and that the traits that make work satisfying — creativity, impact and control over how you work — are rare and valuable themselves. You do not get them for wanting them. You trade for them.
 
 The currency is what he calls **career capital**: skills that are both rare and valuable. You build it with a **craftsman mindset**, which asks what you can offer the world and how to get better at it. He contrasts this with the **passion mindset**, which asks what the world is offering you and leaves you permanently checking whether this job is "the one".
 
 ## The Upgrade
 
-Newport tells you to accumulate capital. He does not give you a way to count it, and uncounted capital gets confused with something else: time served. Three years of "managing the email program" feels like three years of capital. Often it is one year of learning repeated three times.
+Newport tells you to accumulate capital and to build it through deliberate practice. What the book does not supply is a simple scoring sheet for the capital you already hold, and uncounted capital gets confused with something else: time served. Three years of "managing the email program" feels like three years of capital. Often it is one year of learning repeated three times.
 
 The fix is a **career-capital ledger** with a third test added to Newport's two.
 

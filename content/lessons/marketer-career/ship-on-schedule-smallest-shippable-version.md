@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Work that never goes live teaches you nothing and earns nothing. Most marketing work stalls in the last stretch, not because it is bad but because releasing it feels risky. The cure is not courage. It is a date set in advance and a written definition of the smallest version worth releasing.
+Work that never goes live teaches you nothing and earns nothing. A lot of marketing work stalls in the last stretch, not because it is bad but because releasing it feels risky. The cure is not courage. It is a date set in advance and a written definition of the smallest version worth releasing.
 
 ## The Baseline
 

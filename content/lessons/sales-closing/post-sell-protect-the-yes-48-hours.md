@@ -110,8 +110,8 @@ Write three things: your doubt-inviting question, the five headings of your reca
 ## Quiz
 
 ### Q1. Right after agreeing to buy, a customer answers your doubt question by saying they are not sure they will have time to use the service. What should you do?
-- [ ] Reassure them that everyone feels that way and move to payment
-- [x] Ask what their time actually looks like and answer with the facts, including stepping back if it genuinely will not fit
+- [ ] Reassure them that every new customer feels that way at first, then move on to the payment details
+- [x] Ask what their time looks like, answer with facts, and let them step back if it will not fit
 - [ ] Offer a discount to secure the commitment
 - [ ] Remind them of the benefits you presented earlier
 
@@ -126,7 +126,7 @@ Write three things: your doubt-inviting question, the five headings of your reca
 **Why:** A first win is dated and produces something useful on its own. The other options are information or setup, not progress.
 
 ### Q3. Your 14-day cancellations are steady but failed first payments have doubled. What is the most sensible first check?
-- [x] Whether recaps are stating the amount, date and terms clearly, and whether buyers are being asked who else they will discuss the purchase with
+- [x] Whether recaps state the amount, date and terms, and whether buyers are asked who else they will tell
 - [ ] Whether the closing script is persuasive enough
 - [ ] Whether to remove the doubt-inviting question
 - [ ] Whether to make cancellation harder

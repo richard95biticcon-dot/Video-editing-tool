@@ -77,7 +77,7 @@ Billed as [full amount] [period]. [Term and cancellation in one sentence].
 
 The sales lead tries the obvious frame first: $1,450 divided by 30 is about $48 a day. That is no coffee. It sounds like a daily bill and makes the service feel heavier, exactly the reversal Gourville's limit predicts.
 
-Per person does not apply. Per use and per outcome point the same way: hoteliers already think in cost per occupied room. Whitecap's records for similar properties show about 390 occupied room-nights in a typical month.
+Per person does not apply. Per use and per outcome point the same way: hoteliers already think in cost per occupied room. The owner's booking records for last year show about 390 occupied room-nights in a typical month.
 
 $1,450 divided by 390 is about $3.72 per occupied room-night. The owner's average room rate is $160, and they already know roughly what in-house laundry costs them per room in staff time and replacements.
 
@@ -120,7 +120,7 @@ Take your main price and calculate it four ways: per day, per use, per outcome a
 **Why:** A shared cost suits a per-person frame, and the line shows the total, the billing period, the term and the assumption beside the reframed figure.
 
 ### Q3. A gym reframes its annual plan as a cost per visit, assuming members attend five times a week. Its own data shows the typical member attends twice a week. What should it do?
-- [x] Recalculate using typical attendance and state the assumption beside the figure
+- [x] Recalculate on typical attendance and say so
 - [ ] Keep the figure, since some members do attend five times a week
 - [ ] Remove the total so the per-visit figure stands out
 - [ ] Switch to a per-minute figure to make it smaller still

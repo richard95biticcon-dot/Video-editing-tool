@@ -83,11 +83,11 @@ Record every closed deal as **won**, **lost to a competitor or a clear no**, or 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate IT provides managed IT support to small law firms at $2,400 a month on a twelve-month agreement. Ibrahim has spent three meetings with a nine-person firm whose managing partner, Celeste, keeps saying she needs time.
+*Hypothetical business; numbers are illustrative.* Calderbank Linen supplies and launders bed and bath linen for small hotels at $2,400 a month on a twelve-month agreement. Ibrahim has spent three meetings with a 30-room hotel whose general manager, Celeste, keeps saying she needs time.
 
-The cues are plain. She has asked for a third reference, a comparison of all four service tiers, and what happens if the migration disrupts a court deadline. She never disputes that the current arrangement, a part-time contractor who takes days to respond, is failing. Ibrahim asks the test question. She answers at once: "Yes, obviously. But moving everything is a big thing to get wrong."
+The cues are plain. She has asked for a third reference, a comparison of all four service tiers, and what happens if the changeover leaves rooms without linen on a full weekend. She never disputes that the current arrangement, an in-house laundry whose one ageing machine is out of action for days at a time, is failing. Ibrahim asks the test question. She answers at once: "Yes, obviously. But changing the linen for every room is a big thing to get wrong."
 
-He judges it aloud, and she agrees that being blamed for a failed migration is the worry. He recommends the second tier, explaining that her firm's remote hearings make the faster response time worth having and the top tier's extras would go unused. He limits exploration by asking what a third reference would tell her that two have not; she admits nothing. Then the risk: a staged start, moving email and three volunteers' machines first for $1,200, with a review at day 30 and the right to stop there in writing.
+He judges it aloud, and she agrees that being blamed for a failed changeover is the worry. He recommends the second tier, explaining that her hotel's busy weekends make the daily collection worth having and the top tier's extras would go unused. He limits exploration by asking what a third reference would tell her that two have not; she admits nothing. Then the risk: a staged start, moving one floor's linen first for $1,200, with a review at day 30 and the right to stop there in writing.
 
 Celeste signs the staged start that week. Over the quarter, Ibrahim's no-decision share falls from 9 of 20 closed deals to 5 of 21.
 

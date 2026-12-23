@@ -126,7 +126,7 @@ Set a timer for fifteen minutes. Write down ten moments of change from your work
 **Why:** Everything in the telling should serve the moment of change. Material that does neither is what makes the story long.
 
 ### Q3. After three appearances, no host has reacted to or repeated anything from one of your stories. What does that tell you?
-- [x] The story or its line is not landing and should be rewritten or replaced
+- [x] The story is not landing: rewrite or replace it
 - [ ] The hosts were not listening carefully
 - [ ] You should tell it at greater length next time
 - [ ] You need to memorize it word for word so the delivery is consistent

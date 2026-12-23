@@ -48,7 +48,7 @@ Response targets are in working hours and are suggested starting points, not ind
 1. Positive
 "Glad it is relevant. Short answer to your question: [one or two
 lines]. Easiest next step is 20 minutes to look at [their specific
-situation]. Would Tuesday at 10:00 or Wednesday at 14:30 work?"
+situation]. Would [day and time] or [day and time] work?"
 
 2. Not now
 "Understood, and thanks for telling me. I will come back the week
@@ -114,7 +114,7 @@ Tag your last 20 replies with a category from 1 to 5. Count the category 1 repli
 ### Q1. A prospect writes: "We handle this internally, and please take me off your list." How should you classify and respond?
 - [ ] Objection: explain why outsourcing beats doing it internally
 - [ ] Not now: snooze for ninety days and try again
-- [ ] Wrong person: ask who else on the team you should contact
+- [ ] Wrong person: ask who else on the team you should contact about it instead
 - [x] Opt-out: suppress on all channels now and confirm briefly at most
 
 **Why:** Any request to stop sorts the reply down to category 5, whatever else it contains. The objection does not earn another attempt.
@@ -131,6 +131,6 @@ Tag your last 20 replies with a category from 1 to 5. Count the category 1 repli
 - [ ] Offer a discount to buy them out of the contract
 - [ ] Mark them as a permanent no
 - [x] Thank them, set a dated reminder ahead of September, and stop the sequence
-- [ ] Keep the sequence running so you stay top of mind
+- [ ] Keep the sequence running at a slower pace so you stay top of mind until September
 
 **Why:** This is a timing answer with a date attached. A dated snooze respects what they said and puts you back in touch when a decision is actually possible.

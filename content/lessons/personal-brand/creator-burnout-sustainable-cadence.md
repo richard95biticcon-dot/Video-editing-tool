@@ -80,7 +80,7 @@ Together: the floor removes the dread, the buffer absorbs bad weeks, and the off
 
 ## Worked Example
 
-*Hypothetical creator; numbers are illustrative.* Priya runs Pivot Table Club, teaching spreadsheet skills to finance analysts. She publishes five short videos a week, a newsletter and a monthly live workshop: about 26 hours on top of corporate training, which provides most of her income.
+*Hypothetical creator; numbers are illustrative.* Priya runs Plain Slides, teaching presentation writing to finance analysts. She publishes five short videos a week, a newsletter and a monthly live workshop: about 26 hours on top of corporate training, which provides most of her income.
 
 Her check: dread before publishing 3, day off does not restore 2, irritation at "basic" questions 2, content beneath her 1, nothing lands 2, no piece she is proud of 2. Total 12, with one 3.
 
@@ -119,7 +119,7 @@ Score the six statements now and write the total at the top of a page. Underneat
 
 ### Q1. A creator scores low on exhaustion but 3 on feeling irritation toward their audience. They feel fine physically. What should they conclude?
 - [ ] Nothing is wrong, since they are not tired
-- [ ] They should increase output to push through the feeling
+- [ ] They should increase output for a few weeks to push through the feeling, since energy is clearly not the constraint
 - [x] Cynicism is an early burnout signal in its own right and warrants a structural change now
 - [ ] They should hide the feeling and wait for it to pass
 
@@ -127,7 +127,7 @@ Score the six statements now and write the total at the top of a page. Underneat
 
 ### Q2. You can comfortably produce three pieces a week most of the time, and one in a bad week. What should your public cadence be?
 - [x] One piece a week, with extra pieces published as unannounced bonuses
-- [ ] Three pieces a week, since that is what you usually manage
+- [ ] Three pieces a week, since that is what you usually manage and audiences reward volume
 - [ ] Two pieces a week as a compromise
 - [ ] No fixed cadence, so you never break a promise
 

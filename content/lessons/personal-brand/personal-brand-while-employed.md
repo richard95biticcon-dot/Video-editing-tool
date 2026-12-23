@@ -123,7 +123,7 @@ List ten topics from your current work and score each one for audience, employer
 
 ### Q1. You have a great story about how your team recovered a failing product launch, including the real revenue figures. It scores yes for audience and for you, but no for employer. What should you do?
 - [ ] Publish it, since two out of three is a majority
-- [ ] Publish it without the company name but keep the figures
+- [ ] Publish it without the company name but keep the figures, since nobody can trace them
 - [x] Adapt it into a general principle with the non-public details removed
 - [ ] Drop the topic of launches entirely
 
@@ -131,7 +131,7 @@ List ten topics from your current work and score each one for audience, employer
 
 ### Q2. When is the best time to talk to your manager about posting publicly on your field?
 - [x] Before your first post, presented as a plan with boundaries you propose
-- [ ] After a post performs well, so you have evidence
+- [ ] After a post or two has performed well, so you can show evidence that it helps the company
 - [ ] Only if someone at work raises it
 - [ ] Never, because personal accounts are private business
 

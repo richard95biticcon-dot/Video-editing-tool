@@ -88,13 +88,13 @@ Rules on testimonials and endorsements vary by country. This is educational, not
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Callum writes grant applications for small arts charities. His website says he is a "highly experienced, trusted funding expert", lists a fundraising certificate, and shows the logo of a national museum where he was once a junior employee.
+*Hypothetical business; numbers are illustrative.* Bashir writes tender responses for small cleaning firms bidding for public contracts. His website says he is a "highly experienced, trusted bid expert", lists a procurement certificate, and shows the logo of a national facilities company where he was once a junior employee.
 
-His inventory: the headline is rung 1. The certificate is rung 2 and verifiable. The museum logo crosses the borrowed-logo line, so he replaces it with a sentence: three years on the museum's fundraising team. Seven charities have won funding with his applications, but nothing about them is published, so that proof does not yet count. His working rung is 2.
+His inventory: the headline is rung 1. The certificate is rung 2 and verifiable. The company logo crosses the borrowed-logo line, so he replaces it with a sentence: three years on that company's bid team. Seven firms have won contracts with his responses, but nothing about them is published, so that proof does not yet count. His working rung is 2.
 
-First, rung 3: over thirty days he publishes an annotated mock application for an invented youth theatre, showing what he cuts, what he moves to the first paragraph and why.
+First, rung 3: over thirty days he publishes an annotated mock tender response for an invented office-cleaning firm, showing what he cuts, what he moves to the first paragraph and why.
 
-The following month he uses the script with three past clients. Two agree to be named. One gives him figures: a $40,000 award on a first application to that funder, after two rejected attempts written in-house. He publishes it with the charity director's approval and a line stating that this was his largest single award and that some applications he writes are not funded.
+The following month he uses the script with three past clients. Two agree to be named. One gives him figures: a $40,000 contract won on a first bid to that council, after two unsuccessful attempts written in-house. He publishes it with the owner's approval and a line stating that this was his largest single win and that some responses he writes do not win.
 
 ## Common Mistakes
 
@@ -113,7 +113,7 @@ Copy the proof from your main profile or homepage into a list. Write a rung numb
 - [x] Rung 1, because a stranger cannot verify any of it
 - [ ] Rung 4, because it refers to clients
 - [ ] Rung 5, because it implies results
-- [ ] Rung 2, because experience counts as a credential
+- [ ] Rung 2, because years of experience with clients count as a credential
 
 **Why:** Proof is ranked by what a stranger can check without asking you. An uncheckable statement about clients is still a self-claim.
 
@@ -127,7 +127,7 @@ Copy the proof from your main profile or homepage into a list. Write a rung numb
 
 ### Q3. You spoke once on a panel at a well-known industry conference. Which presentation stays inside the honesty lines?
 - [ ] The conference logo under a heading that reads "Trusted by"
-- [ ] A line saying the conference recommends your services
+- [ ] A line saying the conference invited you, which shows it recommends your services
 - [ ] The logo alone in a strip beside client logos
 - [x] A sentence naming the panel, the year and the topic you spoke on
 

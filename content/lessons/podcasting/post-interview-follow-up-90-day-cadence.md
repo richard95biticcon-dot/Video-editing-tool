@@ -41,6 +41,8 @@ General networking advice says "stay in touch". It does not say when, with what,
 | Around day 45 | A five-minute favor | Give something unrelated to the episode |
 | Around day 90 | Check-in on something they mentioned | Prove you remember them as a person |
 
+Day 45 and day 90 are counted from publish day.
+
 Every touch passes one test: **it must be worth receiving even if the guest never replies.** A message that needs an answer to have value is a request, and this cadence contains no requests.
 
 ### The capture habit that makes it possible
@@ -85,17 +87,17 @@ If 90 days pass with no signal, the guest moves to light contact two or three ti
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Harrow Lane is a small recruiting firm that places operations leaders in regional logistics companies. Its founder, Tomas, hosts *Dock to Door*, interviewing people who run warehouses and fleets.
+*Hypothetical business; details are illustrative.* Harrow Lane is a small recruiting firm that places operations leaders in regional logistics companies. Its founder, Anselm, hosts *Dock to Door*, interviewing people who run warehouses and fleets.
 
-He records with Renata, operations director at a cold-storage operator. His capture note reads: working on a second site opening in spring; wants to meet someone who has rolled out voice-picking technology; coming up, a panel talk in March.
+He records with Yvette, operations director at a cold-storage operator. His capture note reads: working on a second site opening in spring; wants to meet someone who has rolled out voice-picking technology; coming up, a panel talk in March.
 
-- **Day 0:** He thanks her and says the story about rewriting the night-shift handover will open the episode.
+- **Within a day of recording:** He thanks her and says the story about rewriting the night-shift handover will open the episode.
 - **Publish day:** He sends the link, two draft posts and a 40-second clip, adding that there is no obligation to share.
 - **Day 18 after publish:** He forwards a listener's message: a warehouse manager who copied her handover checklist the next morning.
 - **Day 45:** He introduces her to a past guest who led a voice-picking rollout, after asking that guest first.
 - **Day 90:** He asks how the March panel went.
 
-Her reply to the last note includes: "The new site needs a shift manager and two supervisors by April. How do you normally work with companies our size?" That is a question about how he works, so Tomas answers in two sentences and proposes a separate call.
+Her reply to the last note includes: "The new site needs a shift manager and two supervisors by April. How do you normally work with companies our size?" That is a question about how he works, so Anselm answers in two sentences and proposes a separate call.
 
 ## Common Mistakes
 
@@ -112,7 +114,7 @@ Pick your most recent guest. Write their three-line capture note from memory or 
 ## Quiz
 
 ### Q1. Straight after you stop recording, your guest says, "This was fun, we should stay in touch." What is the right move?
-- [x] Thank them, send the specific thank-you within a day, and continue the cadence without mentioning your services
+- [x] Thank them, then run the cadence without mentioning your services
 - [ ] Mention that you have a service that might help their team, since they opened the door
 - [ ] Ask whether they know anyone who needs what you sell
 - [ ] Book a follow-up call to explore working together

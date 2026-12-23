@@ -91,7 +91,7 @@ That is a tired wrapper: in a small town, most households have now seen "Spring 
 
 Rung 1: two new flyer designs with photographs of local streets. Inquiries moved from 35 to 38, so the move-up signal was met.
 
-Rung 2: the same service was renamed the "Gutter-to-Glass Visit" and promoted with a true reason, booking by postcode so the van does one neighbourhood per day. Inquiries rose to 54 over the next six weeks and the close rate stayed at 7 in 10.
+Rung 2: the same service was renamed the "Gutter-to-Glass Visit" and promoted with a true reason, booking by postcode so the van does one neighbourhood per day. Inquiries rose to a rate of 54 a month over the next six weeks and the close rate stayed at 7 in 10.
 
 The log entry:
 
@@ -116,25 +116,25 @@ Create the change log now: one sheet with the eight columns above. Fill in the f
 ## Quiz
 
 ### Q1. Inquiries are down by a third. Reach is steady, close rate among qualified buyers is unchanged and the objections are the familiar ones. What should you change first?
-- [x] The creative, then the name and headline if that fails
+- [x] The creative, then the name and headline
 - [ ] The price
-- [ ] The guarantee and the core components
+- [ ] The guarantee and the core components, since something in the deal must be off
 - [ ] The target audience
 
 **Why:** Steady close rate and unchanged objections indicate a tired wrapper, so the cheapest surface changes come first.
 
 ### Q2. Qualified prospects have started saying "an AI tool does most of this for me now", and your close rate with them has halved. Which response fits?
 - [ ] Test two new ad creatives
-- [ ] Rename the offer and relaunch it
+- [ ] Rename the offer and relaunch it with a fresh seasonal theme and a new headline
 - [ ] Extend the promotion by a month
-- [x] Go straight to the substance and change what the offer delivers
+- [x] Go straight to substance: change what the offer delivers
 
 **Why:** A new objection plus a falling close rate among qualified buyers is a weakened offer. The ladder is skipped and the substance is redesigned.
 
 ### Q3. In one month you renamed the offer, swapped the bonus and added a longer guarantee, and sales rose. What is the main problem?
 - [ ] Sales may fall again next month
-- [ ] The guarantee will increase refund claims
-- [x] You cannot tell which change produced the lift, so you do not know what to keep or repeat
+- [ ] The longer guarantee is certain to increase refund claims over the coming months
+- [x] You cannot tell which change produced the lift
 - [ ] Three changes are too few to matter
 
 **Why:** Changing one rung at a time and logging it is what lets you attribute a result to a change. Bundled changes hide the cause.

@@ -72,7 +72,7 @@ A note on sample size: rates built on a handful of calls swing wildly. As a work
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stride Method sells a twelve-week online fitness coaching programme at $3,000. Three sellers each had 60 booked calls last month.
+*Hypothetical business; numbers are illustrative.* Wrenfield Water sells and installs whole-house water filtration systems at $3,000. Three sellers each had 60 booked consultation calls last month.
 
 | | Amara | Bruno | Chidi |
 | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ On the chain alone, Bruno is the star. The counter-metrics say otherwise: his sa
 
 Chidi's close rate is healthy and his sales stick, but he makes an offer on barely half his calls. Listening to recordings shows discovery running long and calls ending with "I'll send you some information". His skill is the time budget and the ask. If he offered on 80 percent of held calls at the same close rate, that would be about 14 sales from the same leads.
 
-Amara offers consistently and keeps her customers; her weak link is close rate. Her review focuses on how she connects the programme to what the buyer said.
+Amara offers consistently and keeps her customers; her weak link is close rate. Her review focuses on how she connects the system to what the buyer said.
 
 Three sellers, three different fixes, none of which is "close harder".
 
@@ -109,7 +109,7 @@ Take your last thirty booked calls and build the sheet: held, offer made, sold, 
 ### Q1. A seller holds 40 calls, makes 18 offers and closes 9. Where is the first place to look?
 - [ ] Close rate, because 9 sales from 40 calls is low
 - [ ] Show rate, because more calls would mean more sales
-- [ ] Pricing, because buyers must be finding it too expensive
+- [ ] Pricing, because closing only 9 of 40 held calls suggests buyers find it too expensive
 - [x] Offer rate, because fewer than half of held calls end with an ask
 
 **Why:** Half of the offers close, which is healthy. The leak is that 22 conversations ended without a price and a request for a decision.
@@ -126,6 +126,6 @@ Take your last thirty booked calls and build the sheet: held, offer made, sold, 
 - [ ] Handling price objections
 - [ ] Following up faster after the call
 - [x] Qualifying, including turning away buyers who are a poor fit
-- [ ] Shortening discovery to leave more time for the pitch
+- [ ] Shortening discovery so that more of each call is left for the pitch and the close
 
 **Why:** A near-total offer rate combined with cancellations suggests poor-fit buyers are being pitched and sold. The fix is upstream, in deciding who should receive an offer at all.

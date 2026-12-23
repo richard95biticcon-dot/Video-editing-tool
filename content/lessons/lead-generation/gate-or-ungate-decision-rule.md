@@ -117,14 +117,14 @@ In fifteen minutes, write down your five most-visited content pieces, run the th
 - [x] The open version: 6 per 1,000 visitors against 1.25 per 1,000
 - [ ] The gated report, because 20 percent is four times 5 percent
 - [ ] They are equal once list size is considered
-- [ ] It cannot be judged without knowing page views per session
+- [ ] It cannot be judged without knowing each version's page views per session
 
 **Why:** The deciding metric is qualified conversations per 1,000 visitors, and the open version produces nearly five times as many.
 
 ### Q3. Which optional gate offer gives readers a real reason to share their details?
 - [ ] Download this article as a PDF
 - [x] Get the editable budget template used in this article
-- [ ] Sign up to keep reading the second half
+- [ ] Sign up to keep reading the second half of this article
 - [ ] Join our list for company news
 
 **Why:** An editable working file saves effort beyond what reading gives, so it attracts people who intend to act without blocking anyone else.

@@ -84,12 +84,12 @@ One finding, not twelve. A long list feels generous and leaves the prospect with
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lanternfish Studio is a two-person firm that speeds up slow online stores. Its lead magnet is a free speed audit, offered to anyone who asks.
+*Hypothetical business; numbers are illustrative.* Lanternfish Studio is a two-person firm that speeds up slow booking websites for independent hotels. Its lead magnet is a free speed audit, offered to anyone who asks.
 
 Demand is healthy: six requests a week. Each audit takes 2.5 hours. The partners value an hour at $80, so:
 
 - Cost per audit: 2.5 x $80 = **$200**
-- Weekly load: 6 x 2.5 = 15 hours, most of a working week between them
+- Weekly load: 6 x 2.5 = 15 hours, close to two full working days
 
 A paid optimization project is $4,000 and leaves $2,400 in gross profit.
 
@@ -98,9 +98,9 @@ A paid optimization project is $4,000 and leaves $2,400 in gross profit.
 
 Their records show 1 project from the last 15 audits, about 6.7 percent. They have been losing money on a magnet that felt busy.
 
-They decide samples get 5 hours a week, so the cap is 5 / 2.5 = **2 audits a week**. The gate asks for the store address, monthly orders (they serve stores above 300), and what prompted the request. Stores that do not pass receive a self-check guide.
+They decide samples get 5 hours a week, so the cap is 5 / 2.5 = **2 audits a week**. The gate asks for the site address, monthly online bookings (they serve hotels above 300), and what prompted the request. Hotels that do not pass receive a self-check guide.
 
-The audit now ends in one page. A typical finding: the product page loads eleven third-party scripts before the buy button appears, shown with a screen recording. The next step is a fixed-scope project to remove or defer them.
+The audit now ends in one page. A typical finding: the room page loads eleven third-party scripts before the booking button appears, shown with a screen recording. The next step is a fixed-scope project to remove or defer them.
 
 Over the following eight weeks they deliver 16 audits and win 4 projects, a 25 percent close rate, using a third of the hours.
 
@@ -136,7 +136,7 @@ Take fifteen minutes with your calendar. Find your last three free audits, consu
 
 ### Q3. Which audit output is most likely to lead to a paid project?
 - [x] One evidenced finding, what it means, and a defined next step
-- [ ] A complete list of every issue you could find
+- [ ] A complete list of every issue you found, in the order you found them
 - [ ] A general overview of best practices in the field
 - [ ] A score out of 100 with no explanation
 

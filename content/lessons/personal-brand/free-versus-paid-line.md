@@ -118,8 +118,8 @@ Take your last ten published pieces and tag each as diagnosis, principle or proo
 
 ### Q1. You have a clear explanation of why most onboarding emails fail, and a set of seven tested email templates. How does the sorting rule place them?
 - [ ] Both paid, because both took work to create
-- [x] The explanation free, the template set paid, with perhaps one template released as a sample
-- [ ] The templates free, the explanation paid, because insight is rarer
+- [x] The explanation free and the template set paid, with one template as a sample
+- [ ] The templates free, the explanation paid, because insight is rarer and harder to copy than a set of files
 - [ ] Both free, because everything should be given away
 
 **Why:** The explanation helps people understand their problem, which is principle. The templates do part of the work for them, which is a tool and belongs in the paid product.
@@ -127,7 +127,7 @@ Take your last ten published pieces and tag each as diagnosis, principle or proo
 ### Q2. Your free posts are widely shared and praised, but almost no one enquires about working with you. Nearly all of them explain principles. What is the most likely fix?
 - [ ] Publish less, so that people value it more
 - [ ] Move your best posts behind a paywall
-- [ ] Cut each post short and point to the course for the ending
+- [ ] Cut each post short and point readers to the course for the ending, so the best part is kept for buyers
 - [x] Publish diagnostic pieces that help readers see the gap in their own situation
 
 **Why:** Principles earn agreement. Diagnosis makes the reader recognize that they have the problem, which is what starts a buying conversation.

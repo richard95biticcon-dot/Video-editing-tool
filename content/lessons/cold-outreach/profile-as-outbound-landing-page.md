@@ -113,7 +113,7 @@ Take a phone screenshot of your profile's top screen and send it to one person o
 ## Quiz
 
 ### Q1. After a profile rewrite, your acceptance rate rises clearly but replies per accepted connection stay flat and low. What should you work on next?
-- [ ] Rewrite the headline again until replies rise
+- [ ] Rewrite the headline again, and keep rewriting it until replies per connection rise
 - [x] The opening messages, because the profile is now doing its job
 - [ ] Add more links to the top of the profile
 - [ ] Send requests to a broader audience
@@ -132,6 +132,6 @@ Take a phone screenshot of your profile's top screen and send it to one person o
 - [x] I help physiotherapy clinics fill cancelled appointment slots without discounting
 - [ ] Growth strategist | Keynote speaker | Lifelong learner
 - [ ] Senior Account Executive at a leading scheduling platform
-- [ ] Passionate about transforming healthcare through innovation
+- [ ] Passionate about transforming healthcare through innovation, one patient journey at a time
 
 **Why:** It names who is helped and with what in the buyer's own terms, which is what a contacted stranger needs to see in the first glance.

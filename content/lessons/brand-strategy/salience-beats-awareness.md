@@ -31,7 +31,7 @@ So they define salience as the brand's propensity to be noticed or thought of in
 
 ## The Upgrade
 
-The paper explains why a single awareness question misleads. It does not hand a small team a replacement they can run on a Tuesday. Here is one: the **five-cue salience check**.
+The paper explains why a single awareness question misleads and argues for measuring across a range of cues. It is an academic argument, not a kit a small team can run on a Tuesday. Here is one, this lesson's own simplification: the **five-cue salience check**.
 
 **Replace the question.** Instead of asking "Which brands of [product] do you know?", describe five real situations and, for each, ask "Which brands or providers come to mind?" No list is shown. Record every name mentioned, in order.
 

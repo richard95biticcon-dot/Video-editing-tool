@@ -22,7 +22,7 @@ A marketer who knows a little about everything cannot be trusted with anything h
 
 ## The Baseline
 
-The T-shaped professional is an idea from design and engineering hiring, popularized by Tim Brown of IDEO. The horizontal bar is the ability to collaborate across disciplines; the vertical bar is real expertise in one. Rand Fishkin and others applied it to marketing: a broad working knowledge of the discipline — search, paid media, email, content, analytics, conversion and so on — with one or two areas where you go far deeper than a generalist.
+The T-shaped professional is a hiring idea that predates him but was popularized by Tim Brown of IDEO. The horizontal bar is the ability to collaborate across disciplines; the vertical bar is real expertise in one. Rand Fishkin and others applied it to marketing: a broad working knowledge of the discipline — search, paid media, email, content, analytics, conversion and so on — with one or two areas where you go far deeper than a generalist.
 
 The model explains why both extremes struggle. The pure generalist briefs well but cannot execute at a level that wins. The pure specialist executes well but optimizes their own channel when the real problem sits in the offer or the audience.
 

@@ -87,17 +87,17 @@ The manager runs the exercise with 12 members: 7 freelancers and 5 leads of smal
 
 | Feature | Freelancers (net) | Teams (net) | Result |
 | --- | --- | --- | --- |
-| 24-hour access | +5 | +1 | Leader for freelancers |
-| Phone booths | +4 | +2 | Leader for freelancers, filler for teams |
+| 24-hour access | +6 | −1 | Leader for freelancers |
+| Phone booths | +5 | +2 | Leader for freelancers, filler for teams |
 | Dedicated desks | −2 | +4 | Leader for teams |
 | Meeting-room hours | −4 | +5 | Leader for teams, killer for freelancers |
-| Business address and mail handling | −5 | 0 | Killer for freelancers |
-| Parking space | −3 | −3 | Killer for both |
-| Community events | +1 | −1 | Filler |
-| Printing credit | 0 | 0 | Filler |
-| Fast, reliable wifi | 0 | 0 | Table stakes |
+| Business address and mail handling | −5 | −2 | Killer for freelancers |
+| Parking space | −4 | −4 | Killer for both |
+| Community events | +2 | −2 | Filler |
+| Printing credit | +1 | −2 | Filler |
+| Fast, reliable wifi | +1 | 0 | Table stakes |
 
-Four freelancers objected to paying for a mail service, and five people across both groups objected to parking, since most cycle or take the train.
+Each column nets to zero, because everyone made three "most" and three "least" picks. Four freelancers objected to paying for a mail service, two for meeting-room hours they would not use, and five people across both groups objected to parking, since most cycle or take the train.
 
 The new packaging:
 
@@ -131,7 +131,7 @@ Write your 8 to 12 features as one-line descriptions and send the three question
 
 ### Q2. You asked 12 buyers to rate each feature from 1 to 5 and every feature averaged above 4. What is the best next move?
 - [ ] Put all features in one package, because all are leaders
-- [x] Re-run the exercise forcing a choice of the three most and three least wanted
+- [x] Re-run it as a forced most-and-least choice
 - [ ] Survey 500 more people with the same question
 - [ ] Classify by how much each feature costs to deliver
 

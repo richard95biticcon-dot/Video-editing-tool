@@ -118,7 +118,7 @@ Add the source question to your contact form or booking page now. Then open your
 ## Quiz
 
 ### Q1. Your short videos reach far more people than your long articles, but every strong client enquiry this year has mentioned an article. Based on the scorecard, what should you do?
-- [ ] Shift all effort to video, since reach is the goal of a brand
+- [ ] Shift all effort to video, since reach is the goal of a brand and the articles reach only a fraction as many people
 - [ ] Stop asking the source question because it contradicts the analytics
 - [ ] Keep the current split, as both numbers look healthy
 - [x] Protect and expand the articles, and test whether a changed video message earns any A-grade mentions
@@ -126,7 +126,7 @@ Add the source question to your contact form or booking page now. Then open your
 **Why:** The actionable signal is which activity good-fit enquiries name. High reach with no qualified pull is a vanity number until it shows up in the answers.
 
 ### Q2. Inbound enquiries doubled this quarter, but most are C grade. What is the most likely diagnosis?
-- [ ] The brand is working and the next step is hiring help to handle volume
+- [ ] The brand is working, and the next step is hiring help so that no enquiry waits more than a day for a reply
 - [x] You are becoming visible for something you do not actually offer, so the message needs correcting
 - [ ] The grading scale is too harsh and should be relaxed
 - [ ] Self-reported attribution has stopped working

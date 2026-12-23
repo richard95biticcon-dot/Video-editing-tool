@@ -75,7 +75,7 @@ words. If it goes well for both of us, we could try a feed drop.
 
 ### 3. A promo that is a recommendation
 
-Listeners tend to skip ads and lean in for recommendations. The difference is a reason. Structure the spot the host will read:
+A spot that sounds like an ad invites the skip button. A recommendation earns a hearing, and the difference is a reason. Structure the spot the host will read:
 
 ```
 If you [specific situation the listener is in], you should hear
@@ -94,7 +94,7 @@ Before the swap, work out your **normal weekly follower change**: the average ov
 Swap lift = followers gained in the 2 weeks after - (2 x normal weekly gain)
 ```
 
-**Decision rule:** repeat a partnership only if the lift is clearly positive and larger than your ordinary week-to-week wobble. Run one swap at a time, and avoid launching anything else in that window, or you will not know what caused the change.
+**Decision rule:** repeat a partnership only if the lift is clearly positive and larger than your ordinary week-to-week wobble. A workable test: the two-week total should beat twice your best single week from the baseline period. Run one swap at a time, and avoid launching anything else in that window, or you will not know what caused the change.
 
 ## How to Apply It
 
@@ -136,21 +136,21 @@ Calculate your average weekly follower change for the last eight weeks and note 
 
 ## Quiz
 
-### Q1. Your show for freelance illustrators averages 600 plays per episode. Which partner is the best first swap?
+### Q1. Your show for freelance translators averages 600 plays per episode. Which partner is the best first swap?
 - [ ] A top-ranked general business show with an audience many times larger
-- [ ] Another show for freelance illustrators with the same format and promise
-- [ ] A dormant show about illustration that last published eight months ago
-- [x] An active show on pricing and contracts for creative freelancers, averaging about 800 plays
+- [ ] Another show for freelance translators with the same format and promise
+- [ ] A dormant show about translation that last published eight months ago
+- [x] An active show on pricing and contracts for language freelancers, averaging about 800 plays
 
 **Why:** It shares the listener, covers different ground, and is similar in size and activity. The others fail on size, on being a substitute, or on being inactive.
 
 ### Q2. You normally gain 20 followers a week, ranging from 12 to 28. In the two weeks after a promo swap you gain 46. What does the decision rule say?
 - [ ] Repeat it, because 46 is more than 20
-- [x] Do not treat it as a win; the lift of 6 is within your normal variation
+- [x] Do not repeat it yet; a lift of 6 is within normal variation
 - [ ] Repeat it, because any swap costs nothing
 - [ ] Cancel all future swaps, because cross-promotion does not work
 
-**Why:** Expected gain over two weeks is 40, so the lift is 6, well inside ordinary week-to-week variation. One weak result says little about other partners.
+**Why:** Expected gain over two weeks is 40, so the lift is 6, and 46 is well short of two best weeks (56). One weak result says little about other partners.
 
 ### Q3. Which promo spot follows the recommendation structure?
 - [x] "If your first trade show is coming up, listen to Booth Notes. Start with the episode on packing lists; it will save you a van trip."

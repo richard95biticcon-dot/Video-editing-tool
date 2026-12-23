@@ -112,7 +112,7 @@ Open your current sequence and highlight every follow-up that would make no sens
 - [ ] It is too short to be effective
 - [x] It adds nothing new and depends on her finding the earlier message
 - [ ] It uses her first name without permission
-- [ ] It should have been sent on a different day of the week
+- [ ] It should have been sent on a different day of the week, when she is less busy
 
 **Why:** The message fails the stand-alone test and carries no menu item, so it adds pressure without adding a reason to respond.
 
@@ -127,7 +127,7 @@ Open your current sequence and highlight every follow-up that would make no sens
 ### Q3. You have already sent a customer result in touch 2. Which touch 3 best follows the menu rules?
 - [x] A short planning template the prospect can use whether or not they reply
 - [ ] A second customer result from a different client
-- [ ] A reminder that you sent a customer result last week
+- [ ] A reminder that you sent a customer result last week, asking whether they read it
 - [ ] The original first email, resent unchanged
 
 **Why:** No menu item is used twice in a row, and a useful resource brings a different kind of value that still stands on its own.

@@ -109,7 +109,7 @@ Draw a four-column grid: touch, day, channel, purpose. Fill it in for your tier 
 
 ### Q1. Your sequence sends an email on days 1, 3, 5, 7, 9 and 11, with a single call on day 12. What is the most useful change?
 - [ ] Add a seventh email so the call is not the last touch
-- [ ] Move all six emails into the first week to build momentum
+- [ ] Move all six emails into the first week to build momentum before the call
 - [x] Move the call next to an early email and widen the later gaps
 - [ ] Replace every email with a LinkedIn message
 
@@ -126,7 +126,7 @@ Draw a four-column grid: touch, day, channel, purpose. Fill it in for your tier 
 ### Q3. A prospect's auto-reply says they are on leave until the 14th. What does the blueprint say to do?
 - [ ] Ignore it, since an auto-reply is not a real reply
 - [ ] Mark them do-not-contact
-- [ ] Send the next touch on schedule so the thread stays active
+- [ ] Send the next touch on schedule so the thread stays active while they are away
 - [x] Pause the sequence and have a person decide when to resume
 
 **Why:** Any reply, including a dated auto-reply, exits the automated run so a human can restart after the return date instead of stacking messages in an unread inbox.

@@ -33,7 +33,7 @@ Mohammed does give guidance on choosing features and fences for each version. In
 
 ### 1. One tier, one segment
 
-Start from segments grouped by what they value and what they will pay (the lesson *Segment by Willingness to Pay* covers how to find them). Each tier gets one owner. Write a sentence for each tier that names who it is for and who it is not for. If you cannot say who a tier is not for, it has no segment.
+Start from segments grouped by what they value and what they will pay (the lesson *Segment by Willingness to Pay: Stop Setting One Price for the Average Customer* covers how to find them). Each tier gets one owner. Write a sentence for each tier that names who it is for and who it is not for. If you cannot say who a tier is not for, it has no segment.
 
 ### 2. One headline reason to move up
 
@@ -76,7 +76,7 @@ There is no universal correct mix. The benchmark is your own segment shares: if 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Lawn Care sells one plan: weekly mowing at $180 a month. Some prospects say it is more than they need, and its best customers keep booking extra jobs by text message.
+*Hypothetical business; numbers are illustrative.* Meadowbank Lawn Care sells one plan: weekly mowing at $180 a month. Some prospects say it is more than they need, and its best customers keep booking extra jobs by text message.
 
 The owner sorts 60 past customers into three groups: about 30 percent want the grass kept short for as little as possible, about 50 percent want a lawn that looks healthy without thinking about it, and about 20 percent want the whole garden handled.
 
@@ -121,7 +121,7 @@ Take your current offer and write three lines, one per segment: who the tier is 
 **Why:** A reason to move up should be a different kind of value that the higher segment cares about. More of the same rarely justifies a step for buyers who already have enough.
 
 ### Q3. You apply the fence test and find that a Best buyer would be content with Better by using a simple workaround. What does that tell you?
-- [x] The fence leaks, so close the workaround or move the must-have fully into Best
+- [x] The fence leaks; close the workaround
 - [ ] Best should be removed from the lineup
 - [ ] Better is overpriced
 - [ ] The Best segment does not exist

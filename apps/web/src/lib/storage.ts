@@ -2,13 +2,14 @@ import { useCallback, useSyncExternalStore } from 'react';
 
 /**
  * Namespaced, JSON-encoded, failure-tolerant access to localStorage.
- * Storage can be unavailable (private mode, blocked by policy, quota): every call degrades to an
- * in-memory map instead of throwing, so callers never need a try/catch.
+ * Storage can be unavailable (private mode, blocked by policy, quota): a value that cannot be
+ * written is kept in memory for this page load instead of throwing, so callers never need a try/catch.
  *
  * Keys are prefixed with "guild." — features should namespace their own: `storage.get('learning.lastTrack', null)`.
  */
 
 const PREFIX = 'guild.';
+/** Values that could not be written to localStorage (unavailable, blocked, over quota). They last for this page load. */
 const memory = new Map<string, string>();
 const listeners = new Map<string, Set<() => void>>();
 
@@ -22,13 +23,13 @@ function backend(): Storage | null {
 
 function readRaw(key: string): string | null {
   const full = PREFIX + key;
+  const kept = memory.get(full);
+  if (kept !== undefined) return kept;
   try {
-    const value = backend()?.getItem(full);
-    if (value !== null && value !== undefined) return value;
+    return backend()?.getItem(full) ?? null;
   } catch {
-    /* fall through to memory */
+    return null;
   }
-  return memory.get(full) ?? null;
 }
 
 function notify(key: string): void {
@@ -49,11 +50,13 @@ export const storage = {
   set<T>(key: string, value: T): void {
     const full = PREFIX + key;
     const raw = JSON.stringify(value);
-    memory.set(full, raw);
     try {
-      backend()?.setItem(full, raw);
+      const store = backend();
+      if (!store) throw new Error('localStorage is unavailable');
+      store.setItem(full, raw);
+      memory.delete(full);
     } catch {
-      /* kept in memory for this session */
+      memory.set(full, raw);
     }
     notify(key);
   },

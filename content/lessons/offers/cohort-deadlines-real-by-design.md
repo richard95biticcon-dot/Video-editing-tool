@@ -24,7 +24,7 @@ A start date is a deadline nobody has to invent. If a group begins on the 6th, e
 
 In *$100M Offers*, Alex Hormozi describes urgency that comes from how the business runs. With what he calls cohort-based rolling urgency, customers start together on fixed dates, so each start creates a natural cutoff. Because the business starts new customers on a regular rhythm, such as weekly or twice a month, it always has a recurring and truthful "next start" to point at, and a buyer who misses one simply waits for the next.
 
-The strength of the idea is that the deadline is a by-product of delivery. The gaps are practical: the book leaves the choice of cadence to you, gives little detail on how to word the message to a buyer who misses a start, and predates the automated per-person timers now common in evergreen funnels.
+The strength of the idea is that the deadline is a by-product of delivery. The gaps are practical: the book leaves the choice of cadence to you, gives little detail on how to word the message to a buyer who misses a start, and does not cover how to check the automated per-person timers now common in evergreen funnels.
 
 ## The Upgrade
 
@@ -78,10 +78,10 @@ A buyer could still use a different email address; you cannot prevent every work
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fluent Table teaches a 10-week Spanish conversation programme for nurses and care staff, at $540. It has two teachers; each can lead two groups at a time. Buyers enrol at any moment and are placed "when a group forms", which sometimes takes six weeks. Several ask for refunds while waiting.
+*Hypothetical business; numbers are illustrative.* Pivot Row teaches a 10-week live spreadsheet-skills programme for office administrators, at $540. It has two instructors; each can lead two groups at a time. Buyers enrol at any moment and are placed "when a group forms", which sometimes takes six weeks. Several ask for refunds while waiting.
 
 - Enrolment rate: about 3 a week.
-- Minimum viable cohort: 8, so everyone has a speaking partner at a similar level.
+- Minimum viable cohort: 8, so everyone has a practice partner at a similar level.
 - Concurrent capacity: 4 groups.
 
 ```text
@@ -90,9 +90,9 @@ Capacity interval = 10 / 4 = 2.5 weeks
 Cadence           = 3 weeks
 ```
 
-Fluent Table publishes starts every third Monday. Enrolment closes the Thursday before, because level-placement calls happen on Friday. Past buyers said they would wait about two weeks; three weeks is slightly longer, so an on-ramp is added: a self-paced pronunciation unit that unlocks on purchase.
+Pivot Row publishes starts every third Monday. Enrolment closes the Thursday before, because level-placement calls happen on Friday. Past buyers said they would wait about two weeks; three weeks is slightly longer, so an on-ramp is added: a self-paced formulas refresher that unlocks on purchase.
 
-The close email reads: "Enrolment for the 6 April group closes Thursday 2 April at 8 pm Central, because placement calls are on Friday. If April does not suit your shifts, the next group starts 27 April at the same price." People who do not enrol are tagged for the 27 April reminder.
+The close email reads: "Enrolment for the 6 April group closes Thursday 2 April at 8 pm Central, because placement calls are on Friday. If April clashes with your month-end, the next group starts 27 April at the same price." People who do not enrol are tagged for the 27 April reminder.
 
 The school had also been running a "48-hour discount" timer on its site. Testing it with a second browser showed the timer restarting. It failed the first checklist line and was removed.
 
@@ -127,9 +127,9 @@ Pull your enrolments for the last eight weeks and compute the average per week. 
 **Why:** Starting more often than the formula allows produces groups too small to work. An on-ramp gives the buyer immediate progress while the group fills.
 
 ### Q3. Which evergreen deadline passes the enforcement checklist?
-- [x] A new-subscriber price stored against the person's account that shows the standard price everywhere after day five
+- [x] A new-subscriber price stored on the person's account that reverts everywhere after day five
 - [ ] A page timer that restarts when cookies are cleared
 - [ ] A deadline support staff waive for anyone who asks politely
-- [ ] A banner saying the course is closing forever, shown to every new visitor
+- [ ] A banner saying the course is closing forever, shown again to every new visitor who lands on the sales page
 
 **Why:** Only the first is tied to the person's record, expires across devices and describes itself accurately. The others either do not expire or misstate what is ending.

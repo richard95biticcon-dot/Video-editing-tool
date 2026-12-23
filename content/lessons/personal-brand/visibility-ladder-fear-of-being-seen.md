@@ -109,7 +109,7 @@ Write your named fear and your current rung at the top of a note. Then take one 
 - [ ] Post it anyway and push through the feeling
 - [x] Rewrite it as what she observed in her three projects and what she concluded from them
 - [ ] Wait until she has ten years of experience
-- [ ] Attribute the claim to a well-known designer instead
+- [ ] Keep the claim as written but attribute it to a well-known designer, so the authority behind it is no longer hers
 
 **Why:** The discomfort comes from a claim larger than her evidence. Scoping it to her three projects makes it true, defensible and more believable.
 
@@ -125,6 +125,6 @@ Write your named fear and your current rung at the top of a note. Then take one 
 - [x] By the number of items you published, regardless of reaction
 - [ ] By reaching a target number of likes
 - [ ] By gaining at least ten followers
-- [ ] By whether a senior person in your field comments
+- [ ] By whether at least one senior person in your field comments or shares it
 
 **Why:** Counting output puts success in your control. Tying it to reactions makes the feared outcome the measure, which strengthens the fear.

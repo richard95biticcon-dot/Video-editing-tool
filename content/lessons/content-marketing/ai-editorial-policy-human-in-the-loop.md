@@ -88,7 +88,7 @@ Any unsupported claim is corrected at once and traced to the stage where it slip
 
 ## Worked Example
 
-*Hypothetical business; figures are illustrative.* Quillon Lane is a five-person financial planning firm publishing eight articles a month for people approaching retirement, with two freelancers who use AI tools heavily.
+*Hypothetical business; figures are illustrative.* Alder Lane is a five-person financial planning firm publishing eight articles a month for people approaching retirement, with two freelancers who use AI tools heavily.
 
 The firm adopts the stage map. A planner now chooses each article's point and supplies the evidence: anonymised patterns from client reviews, with permission. Client details never go into an outside tool. Each brief states its human contribution, such as the three questions clients most often get wrong before a pension decision. The firm's compliance adviser reviews anything touching regulated advice.
 

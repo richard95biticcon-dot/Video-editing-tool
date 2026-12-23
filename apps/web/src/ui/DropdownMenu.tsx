@@ -96,11 +96,14 @@ export function DropdownMenu({ trigger, label, side = 'bottom', align = 'start',
 
   const items = () => [...(menuRef.current?.querySelectorAll<HTMLElement>(ITEM_SELECTOR) ?? [])];
 
+  // The menu is rendered hidden until it has been positioned, and a hidden element cannot take focus:
+  // move focus in only once it is on screen.
+  const positioned = open && style.visibility === 'visible';
   useEffect(() => {
-    if (!open) return;
+    if (!positioned) return;
     const list = items();
     (focusOnOpen.current === 'last' ? list.at(-1) : list[0])?.focus({ preventScroll: true });
-  }, [open]);
+  }, [positioned]);
 
   const context = useMemo(() => ({ close }), [close]);
 

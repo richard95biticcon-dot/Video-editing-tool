@@ -112,7 +112,7 @@ Search your topic in a podcast app on your phone and take a screenshot of the re
 
 ## Quiz
 
-### Q1. A fractional finance director with no existing audience wants to call her show "Dry Powder". In a stranger test, one of five people guesses it is about finance. What does the rule say?
+### Q1. A freelance finance director with no existing audience wants to call her show "Dry Powder". In a stranger test, one of five people guesses it is about finance. What does the rule say?
 - [ ] Keep it, because the audience she wants will understand the term
 - [ ] Keep it and repeat finance keywords several times in the title
 - [x] Trade it for a clear name, and reuse the phrase somewhere inside the show if she likes it

@@ -125,13 +125,13 @@ Take the next five topics on your list. Give each three ratings from 0 to 3, mul
 ### Q1. A topic has very high search volume, your product can only be mentioned in passing, and you have nothing original to add. Where does it land?
 - [ ] Near the top, since volume outweighs the other factors
 - [ ] In the middle, as a brand awareness piece
-- [ ] At the top, provided the piece is longer than competing ones
+- [ ] At the top, provided the piece is longer and more complete than competing ones
 - [x] Removed, because right to win is zero and the factors multiply
 
 **Why:** Any factor at zero makes the product zero, which is the mechanism that stops a team chasing volume it cannot convert or differentiate.
 
 ### Q2. Two topics both score 12. Which is a sound way to choose between them?
-- [ ] Pick whichever the most senior person prefers
+- [ ] Pick whichever one the most senior person in the planning meeting prefers
 - [x] Use search volume or ease of production as a tiebreaker
 - [ ] Rescore both until one comes out higher
 - [ ] Publish neither until a topic scoring 27 appears

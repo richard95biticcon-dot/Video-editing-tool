@@ -107,8 +107,8 @@ Copy the five boldest sentences from your current offer into a three-column tabl
 ## Quiz
 
 ### Q1. Your sales page says "clients typically double their leads", supported only by three anonymous quotes. What does the ledger rule tell you to do?
-- [x] Narrow the claim to something you can prove with checkable evidence, or gather named, verifiable results first
-- [ ] Add more anonymous quotes until the claim looks well supported
+- [x] Narrow the claim to what you can prove, or gather verifiable results first
+- [ ] Add more anonymous quotes until the claim looks well supported by sheer volume
 - [ ] Keep the claim but put it in smaller type
 - [ ] Raise the claim to tripling so it stands out
 
@@ -116,15 +116,15 @@ Copy the five boldest sentences from your current offer into a three-column tabl
 
 ### Q2. A founder wants to add a weakness to look honest and suggests "our only flaw is that we are perfectionists". Why does this fail?
 - [ ] Weaknesses should never appear in an offer
-- [ ] It should be placed at the end rather than the start
-- [x] It is not a real limitation that matters to a buyer, so it reads as manipulation and lowers trust
+- [ ] It should be placed at the end of the page rather than near the start
+- [x] It is not a real limitation, so it reads as manipulation
 - [ ] It needs a statistic attached to be credible
 
 **Why:** The trust effect depends on volunteering a genuine drawback; a flattering pseudo-flaw signals the opposite of candour.
 
 ### Q3. After cutting unproven claims, expectation-related refunds fall but take rate drops sharply too. What is the right next move?
-- [ ] Restore the cut claims, since they were clearly driving sales
-- [x] Improve what the offer actually delivers so there are stronger true claims to make
+- [ ] Restore the cut claims, since they were clearly what had been driving sales
+- [x] Improve what the offer delivers so stronger true claims exist
 - [ ] Remove the not-for statement
 - [ ] Replace named customers with more star ratings
 

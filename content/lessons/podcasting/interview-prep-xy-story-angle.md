@@ -113,8 +113,8 @@ Take your next booked guest. Skim the titles and descriptions of their five most
 ## Quiz
 
 ### Q1. Your prep sheet says: "X is a founder who built a fitness app. Y is her journey and the lessons she learned." What is wrong?
-- [ ] Nothing; it names both X and Y
-- [x] The Y restates the subject and contains no surprise or tension, so it is still a topic
+- [ ] Nothing; it names both an X and a Y, which is all the test asks for
+- [x] The Y contains no surprise, so it is still a topic
 - [ ] The X is too specific
 - [ ] It should list at least five Ys before recording
 
@@ -129,8 +129,8 @@ Take your next booked guest. Skim the titles and descriptions of their five most
 **Why:** Summaries can merge or misstate details. A fact stated on air needs a primary source, and the assistant's own confidence is not one.
 
 ### Q3. On the pre-call, one angle makes the guest describe a specific morning and they begin telling the whole story with energy. What is the best response?
-- [x] Stop them warmly, say you want to save it for the recording, and choose that angle
-- [ ] Let them finish so you know every detail in advance
+- [x] Stop them warmly and choose that angle for the recording
+- [ ] Let them finish, so you know every detail in advance and can plan each question around it
 - [ ] Record the call secretly in case it is better than the interview
 - [ ] Move to a different angle because this one is now used up
 

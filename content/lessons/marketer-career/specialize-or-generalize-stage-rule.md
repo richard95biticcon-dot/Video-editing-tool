@@ -23,9 +23,9 @@ updated: "2026-12"
 
 ## The Baseline
 
-In *Range*, David Epstein argues that early specialization is overrated outside narrow, rule-bound activities. In fields where the rules shift and feedback is delayed or misleading, people who sample widely first tend to find a better fit between themselves and their work (he calls this match quality) and build the habit of borrowing ideas from one domain to solve problems in another. Marketing, with its changing channels and noisy results, is that kind of field.
+In *Range*, David Epstein argues that early specialization is overrated outside narrow, rule-bound activities. In fields where the rules shift and feedback is delayed or misleading, people who sample widely first tend to find a better fit between themselves and their work (match quality, a term he borrows from economists) and build the habit of borrowing ideas from one domain to solve problems in another. Marketing, with its changing channels and noisy results, is that kind of field.
 
-In *So Good They Can't Ignore You*, Cal Newport makes what looks like the opposite case. Leverage in a career comes from skills that are rare and valuable, and those come from years of deliberately stretching yourself in one area. Dabblers never accumulate enough to trade for good work.
+In *So Good They Can't Ignore You*, Cal Newport makes what looks like the opposite case. Leverage in a career comes from skills that are rare and valuable, and those come from years of deliberately stretching yourself in one area. On this view, dabbling never accumulates enough to trade for good work.
 
 Both are describing something true. They are describing different moments.
 

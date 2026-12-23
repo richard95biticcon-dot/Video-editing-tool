@@ -23,7 +23,7 @@ A market is defined by how its members behave toward each other, not by a label 
 
 ## The Baseline
 
-Geoffrey Moore gives the working definition in *Crossing the Chasm*. A market, for him, is a set of actual or potential customers for a given set of products who share a common set of needs and who look to one another when they decide what to buy. The last clause does the heavy lifting. Two people can have the identical need, and if neither would ever hear of the other's purchase, Moore counts them as separate markets.
+Geoffrey Moore gives the working definition in *Crossing the Chasm*. A market, for him, is the group of real or would-be customers for a particular kind of product who have needs in common and who look to one another when they decide what to buy. The last clause does the heavy lifting. Two people can have the identical need, and if neither would ever hear of the other's purchase, Moore counts them as separate markets.
 
 Bill Aulet makes the definition testable in *Disciplined Entrepreneurship*. He sets three conditions: the customers all buy similar products, they have a similar sales cycle and expect value in similar ways, and there is word of mouth between them.
 

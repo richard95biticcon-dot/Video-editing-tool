@@ -79,7 +79,7 @@ A no-refund policy is honest when the buyer reads it before deciding. It becomes
 
 **Ratings.** Buyer effort: low, since the customer only has to own the table. Claim cost: high, because a table cut to one family's dimensions and stain has almost no resale value and around $2,300 of timber and labour is already spent. Category trust: low; several enquiries mention a previous maker who delivered months late.
 
-**Matrix.** Low effort and high claim cost point to a performance-based guarantee rather than a refund. Low trust calls for one extra step of protection.
+**Matrix.** Low effort and high claim cost point to a performance-based guarantee rather than a refund. Low trust calls for one extra step of protection. A refund is also ruled out by the no-refund test: each table is made for one buyer, a claim would cost most of the sale, and the buyer can judge the stain and dimensions before paying.
 
 **The result is a stack of three plain statements:**
 

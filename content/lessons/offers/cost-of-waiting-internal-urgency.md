@@ -78,7 +78,7 @@ In a sales conversation, complete it live. For self-serve offers, turn it into a
 
 ## Worked Example
 
-*Hypothetical business; figures are illustrative.* Fernhill Fleet Care sells scheduled maintenance for delivery van fleets. The prospect is a flower wholesaler with 14 vans; the contract would be £1,150 a month. The operations manager says, "It is on the list for next year."
+*Hypothetical business; figures are illustrative.* Kestrel Fleet Care sells scheduled maintenance for delivery van fleets. The prospect is a flower wholesaler with 14 vans; the contract would be £1,150 a month. The operations manager says, "It is on the list for next year."
 
 The salesperson asks to go through the worksheet using the wholesaler's breakdown log.
 
@@ -90,12 +90,12 @@ The salesperson asks to go through the worksheet using the wholesaler's breakdow
 
 - **A.** £1,276 to £3,564 a month.
 - **B.** The log shows about two thirds of breakdowns were battery, belt or brake faults, which scheduled inspections look for. Share: 67 percent.
-- **C.** About £850 to £2,380 a month avoidable.
-- **D.** About £197 to £549 a week.
+- **C.** About £855 to £2,390 a month avoidable.
+- **D.** About £197 to £551 a week.
 - **E.** £1,150 a month is about £266 a week.
-- **F.** Waiting one more month: from roughly £300 in the buyer's favour to roughly £1,230 against them.
+- **F.** Waiting one more month: from roughly £300 in the buyer's favour to roughly £1,240 against them.
 
-The salesperson reads out both ends: "In a quiet month the contract costs you about £70 a week more than it saves. In a bad month, waiting costs you around £280 a week. Which kind of month have you had more of this year?" The manager checks the log; four of the last six months were near the high end.
+The salesperson reads out both ends: "In a quiet month the contract costs you about £70 a week more than it saves. In a bad month, waiting costs you around £285 a week. Which kind of month have you had more of this year?" The manager checks the log; four of the last six months were near the high end.
 
 No deadline was mentioned. The decision now rests on the wholesaler's own records, and the manager takes the sheet to the finance director.
 
@@ -114,16 +114,16 @@ Build the blank worksheet in a document or spreadsheet. Pre-fill only the "What 
 ## Quiz
 
 ### Q1. A prospect's worksheet shows an avoidable cost of $150 to $400 a month against your price of $900 a month. What should you do?
-- [ ] Add a larger worst-case scenario to the totals
+- [ ] Add a larger worst-case scenario to the totals so the high end of the range clears your price
 - [ ] Switch to a countdown discount
 - [ ] Quote only the $400 figure and add an estimate of your own
-- [x] Tell them the numbers do not support buying now and note it as feedback on your targeting
+- [x] Say the numbers do not support buying now, and log it as targeting feedback
 
 **Why:** The worksheet is only credible if you accept its answer when it is unfavourable. A buyer with a mild problem pressured into buying is a likely refund and a lost referral.
 
 ### Q2. Which figure is acceptable in the worksheet totals?
-- [ ] An industry average you remember but cannot source
-- [x] The number of late-delivery credits shown on the buyer's own credit notes
+- [ ] An industry average you remember reading somewhere but can no longer source
+- [x] The late-delivery credits on the buyer's own credit notes
 - [ ] The cost of a lawsuit that has never happened to them
 - [ ] Your best guess, presented as fact
 
@@ -131,8 +131,8 @@ Build the blank worksheet in a document or spreadsheet. Pre-fill only the "What 
 
 ### Q3. Why does urgency from a cost-of-delay worksheet outlast urgency from a promotion?
 - [ ] Buyers forget promotions quickly
-- [ ] Worksheets look more professional than emails
-- [x] The cost keeps accruing in the buyer's business whether or not you are running an offer
+- [ ] Worksheets look more professional and considered than promotional emails ever do
+- [x] The cost keeps accruing whether or not you are running an offer
 - [ ] Promotions are always dishonest
 
 **Why:** The reason to act sits in the buyer's situation, so it remains true next month. A promotion's urgency ends on its closing date.

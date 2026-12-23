@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A podcast listener cannot click. They are driving, cooking or out for a run, and whatever you ask of them has to survive in memory until they next pick up their phone with intent. That constraint means an episode can carry exactly one ask, and for most business shows the ask that matters is the one that moves a listener onto your email list.
+Every ask on your show has to cross a gap. It is heard once, by someone whose hands and eyes are busy, and acted on only when they next pick up their phone with intent. Very little survives that gap, so an episode can carry exactly one ask, and for most business shows the ask that matters is the one that moves a listener onto your email list.
 
 ## The Baseline
 
@@ -95,7 +95,7 @@ In 30 days the episode gets 2,380 plays and 57 sign-ups through the address: abo
 
 ## Action Step
 
-Write three candidate addresses for your show. Say each aloud once to someone who has not seen it written and ask them to type it. Keep the one they get right first time, then fill in both parts of the script for your next episode.
+Open the outline for your next episode. Name its first payoff, write one sentence describing the resource that completes it, and fill in both parts of the script. Mark the minute where the mid-episode ask goes, then read both asks aloud once and cut any word you stumble on.
 
 ## Quiz
 
@@ -108,10 +108,10 @@ Write three candidate addresses for your show. Say each aloud once to someone wh
 **Why:** The listener acts later and from memory. One destination can survive that delay; five compete with each other and are forgotten together.
 
 ### Q2. Which spoken address best fits the rules?
-- [ ] the-ledger-show.com/ep-47-resources
-- [x] ledgershow.com/start
+- [ ] the-anvil-show.com/ep-47-resources
+- [x] anvilshow.com/start
 - [ ] A different short link for every episode, read out twice
-- [ ] ledgershow.com/4founders
+- [ ] anvilshow.com/4founders
 
 **Why:** A domain plus one ordinary word, with no hyphens or numerals, can be typed correctly after one hearing and stays the same for every episode.
 

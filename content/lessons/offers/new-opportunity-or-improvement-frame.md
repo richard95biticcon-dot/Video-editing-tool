@@ -76,23 +76,23 @@ We move you over in [time], and [who] does the [hard part] for you.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chairline sells appointment-scheduling software to independent dental practices. The founder has been advised to pitch it as "a completely new way to run your front desk."
+*Hypothetical business; numbers are illustrative.* Chairline runs payroll as a service for independent dental practices. The founder has been advised to pitch it as "a completely new way to pay your team."
 
-Review of ten recent buyers: all ten already used scheduling software, and nine said it worked, with complaints about double entry and no-shows. So Question 1 is no. Three customers describe the difference as "same idea, fewer clicks, reminders actually go out." Question 2 is no. The frame is improvement.
+Review of ten recent buyers: all ten already used a payroll provider, and nine said it worked, with complaints about re-keying timesheets and slow corrections. So Question 1 is no. Three customers describe the difference as "same idea, fewer steps, corrections actually get made." Question 2 is no. The frame is improvement.
 
 The playbook, applied:
 
-- **Quantified difference:** booking a returning patient takes 4 steps instead of 11, counted on screen recordings of both systems.
-- **Low-effort switch:** Chairline's team imports the patient list and future appointments over a weekend, runs both systems in parallel for five working days, and trains the front desk in one 40-minute session.
-- **Proof from switchers:** three practices that moved from the two most common incumbent tools, each with a short account of the switch weekend.
+- **Quantified difference:** a monthly pay run takes the practice manager 4 steps instead of 11, counted on written walkthroughs of both processes.
+- **Low-effort switch:** Chairline's team imports staff records and year-to-date figures over a weekend, runs the first pay run in parallel with the old provider, and trains the practice manager in one 40-minute session.
+- **Proof from switchers:** three practices that moved from the two most common incumbent providers, each with a short account of the switch weekend.
 
 The frame statement:
 
 ```text
-Your current scheduler was the right call when you had one chair and one receptionist.
-Now that you run three chairs, booking a returning patient takes 11 steps; with us it takes 4.
+Your current payroll provider was the right call when you had one chair and three staff.
+Now that you run three chairs, each pay run takes your manager 11 steps; with us it takes 4.
 We move you over in one weekend, and our team does the data import for you.
-27 practices have switched from the tools you are using; here is what changed.
+27 practices have switched from the providers you are using; here is what changed.
 ```
 
 ## Common Mistakes
@@ -108,25 +108,25 @@ Take your last ten customers and write beside each what they used before and whe
 ## Quiz
 
 ### Q1. Eight of ten buyers have tried online courses in your topic and not finished them. You sell an online course with better videos. Which frame fits?
-- [ ] New opportunity, because the buyers have failed before
+- [ ] New opportunity, because most of the buyers have tried the category and failed before
 - [ ] Opportunity stack, because they already accept the category
 - [ ] Improvement, led by the phrase "the best course on the market"
-- [x] Improvement backed by proof and risk reversal, or a change to the delivery so it differs in kind
+- [x] Improvement led by proof and risk reversal, or change the delivery
 
 **Why:** Buyers tried and failed, but the approach is not different in kind, so a new-opportunity frame would be false. Either the delivery changes or the improvement has to be carried by proof and reduced risk.
 
 ### Q2. Which statement is the strongest quantified difference for an improvement offer?
-- [ ] "Dramatically faster than what you use today"
-- [x] "Month-end close takes two days instead of six, measured on your own last three closes"
+- [ ] "Dramatically faster and more dependable than whatever you happen to be using today"
+- [x] "Month-end close takes two days instead of six, measured on your last three closes"
 - [ ] "Rated ten out of ten by our team"
 - [ ] "The most advanced platform available"
 
 **Why:** It is one number measured the same way on both sides and checkable against the buyer's own situation.
 
 ### Q3. An offer framed as a new opportunity sells well, then refunds and early cancellations climb. What is the most likely diagnosis?
-- [x] The frame promised a change in kind that delivery does not provide
+- [x] The frame promised a change in kind that delivery lacks
 - [ ] The price is too low
-- [ ] The improvement frame would have sold even more
+- [ ] The improvement frame would have sold even more to the same group of buyers
 - [ ] Buyers dislike new opportunities
 
 **Why:** Strong sales followed by reversals point to a gap between the promise and the experience, which is what happens when an improvement is sold as something different in kind.

@@ -118,16 +118,16 @@ Write your pricing rules as a list, one per line: discounts, waitlists, price ch
 
 ### Q2. A premium studio wants to borrow limited availability from luxury. Which version is acceptable?
 - [ ] Announcing only five places when twenty are available
+- [x] Publishing the true number of projects it can take per month and the next open date
 - [ ] Adding a waitlist form although there is no wait
 - [ ] Closing enquiries at random to seem in demand
-- [x] Publishing the true number of projects it can take per month and the next open date
 
 **Why:** Scarcity transfers only when it reflects a real capacity limit stated plainly. The other options are fabricated and deceptive.
 
 ### Q3. A furniture maker classified as premium holds a seasonal clearance sale every year. What is the problem?
-- [x] The sale is a fashion rule; it trains premium buyers to wait and weakens the full price
 - [ ] Premium businesses must never reward loyal customers
 - [ ] The discount is too small to move stock
 - [ ] Luxury rules require the sale to be invitation-only
+- [x] The sale is a fashion rule; it trains premium buyers to wait and weakens the full price
 
 **Why:** Planned markdowns suit goods whose value expires. For a premium product they lower the reference price; a private, service-based loyalty benefit fits better.

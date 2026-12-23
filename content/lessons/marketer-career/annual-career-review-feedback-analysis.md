@@ -28,7 +28,7 @@ Practised consistently, he says, the comparison shows you where your strengths l
 
 ## The Upgrade
 
-Drucker gives the method but not the document, the cadence or the ending. Without those, feedback analysis produces interesting observations and no change. This version is a yearly review with five sections and a forced decision.
+Drucker gives the method and the interval, but not the document or the ending. Without those, feedback analysis produces interesting observations and no change. This version is a yearly review with five sections and a forced decision.
 
 ### Collect during the year
 

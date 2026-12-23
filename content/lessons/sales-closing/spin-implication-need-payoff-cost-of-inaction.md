@@ -86,13 +86,13 @@ The confirmed total becomes the reference point when price comes up: you can com
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Recallwise sells an appointment-reminder and rebooking service to dental practices for 450 a month. Its founder, Okonkwo, is speaking to the manager of a four-chair practice who has said that missed appointments are "a bit of a headache".
+*Hypothetical business; all figures are illustrative.* Recallwise sells an appointment-reminder and rebooking service to hair salons for 450 a month. Its founder, Bashir, is speaking to the manager of a four-chair salon who has said that missed appointments are "a bit of a headache".
 
-He asks how often it happens. She estimates five or six a week. He asks what an empty slot costs; she says a typical hygiene visit is around 90 and it is rarely refilled at short notice. He multiplies aloud: about 500 a week. She corrects him: some are longer treatment slots, so closer to 700. He writes 700 and marks it "estimated by buyer".
+He asks how often it happens. She estimates five or six a week. He asks what an empty slot costs; she says a typical cut and colour is around 90 and it is rarely refilled at short notice. He multiplies aloud: about 500 a week. She corrects him: some are longer colour-correction slots, so closer to 700. He writes 700 and marks it "estimated by buyer".
 
-One more implication question: who else does it affect? The front-desk lead spends most of Monday phoning people to rebook, and the hygienist has complained about idle afternoons. That is the buyer stating a cost and saying it matters, so the stop rule applies. He does not go on to ask whether patients who miss visits end up leaving the practice. She has not raised it.
+One more implication question: who else does it affect? The receptionist spends most of Monday phoning people to rebook, and one stylist has complained about idle afternoons. That is the buyer stating a cost and saying it matters, so the stop rule applies. He does not go on to ask whether clients who miss visits end up leaving the salon. She has not raised it.
 
-Need-payoff: what would it free up if most of those slots were filled? Her answer, written verbatim: Monday mornings back for the front desk, and "I would stop dreading the weekly numbers."
+Need-payoff: what would it free up if most of those slots were filled? Her answer, written verbatim: Monday mornings back for reception, and "I would stop dreading the weekly numbers."
 
 When price comes up twenty minutes later, he sets 450 a month beside her own 700 a week and asks whether recovering even a third of that would make the service worthwhile. She does the sum herself.
 

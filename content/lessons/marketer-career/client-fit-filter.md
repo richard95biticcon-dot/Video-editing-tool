@@ -49,7 +49,7 @@ A zero is not always the end. It can become a different engagement: if the offer
 
 ### The concentration cap
 
-Fit is also about your portfolio. Set a ceiling on the share of your income any single client may represent, and choose it yourself based on your savings and risk tolerance. Many independents land somewhere between a third and a half. When a client would exceed your cap, you either decline the extra scope or accept it with a dated plan to add other work. The cap protects your independence: it is hard to give candid advice to someone who is most of your rent.
+Fit is also about your portfolio. Set a ceiling on the share of your income any single client may represent, and choose it yourself based on your savings and risk tolerance. As an illustration, a cap might sit somewhere between a third and a half. When a client would exceed your cap, you either decline the extra scope or accept it with a dated plan to add other work. The cap protects your independence: it is hard to give candid advice to someone who is most of your rent.
 
 ### The decline script
 

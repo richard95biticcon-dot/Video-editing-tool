@@ -57,7 +57,7 @@ Leads per thousand views (LPM) = leads from the piece ÷ views × 1,000
 
 A lead here means a reply, keyword comment, opt-in or booking you can follow up, not a like. Tracking is imperfect now that platforms share less data, so count what you can see directly: replies, keyword comments, opt-ins through a link or code unique to the piece, and the answer to "what made you get in touch?" on your booking form.
 
-Compare LPM **within** a piece type, never across. A buying piece will always have a higher LPM and far fewer views than a perspective piece. The useful question is which topics, among your how-to pieces, pull the people who go on to opt in.
+Compare LPM **within** a piece type, never across. A buying piece will usually have a higher LPM and far fewer views than a perspective piece. The useful question is which topics, among your how-to pieces, pull the people who go on to opt in.
 
 ## How to Apply It
 
@@ -121,8 +121,8 @@ Take your five most recent pieces. For each, write its type, the call to action 
 **Why:** LPM measures how well a topic attracts people who act. B draws buyers; A draws spectators. Views alone would have pointed you at the wrong topic.
 
 ### Q3. A creator ends every post with "Comment GUIDE" but only sends the guide to some commenters when there is time. What is the problem?
-- [x] The keyword is a promise; failing to deliver makes the ask deceptive and damages trust
-- [ ] Nothing, since comments still boost reach
+- [x] The keyword is a promise, and it is being broken
+- [ ] Nothing, since every comment still boosts the post's reach
 - [ ] The keyword should be longer
 - [ ] Keyword asks belong only on proof pieces
 

@@ -22,7 +22,7 @@ Early in a marketing career, the most important thing a role pays you is not the
 
 ## The Baseline
 
-In *The Alliance*, Reid Hoffman, Ben Casnocha and Chris Yeh propose replacing the fiction of lifetime employment — and the opposite fiction that a job is a purely temporary transaction — with the **tour of duty**. A tour is a specific mission lasting a few years, agreed openly between employer and employee. The company gets a meaningful result. The employee gets a real step forward in skills and marketability. Near the end, the two discuss another tour or a good parting.
+In *The Alliance*, Reid Hoffman, Ben Casnocha and Chris Yeh propose replacing the fiction of lifetime employment — and the opposite fiction that a job is a purely temporary transaction — with the **tour of duty**. A tour is a specific mission, usually lasting a few years, agreed openly between employer and employee. The company gets a meaningful result. The employee gets a real step forward in skills and marketability. Near the end, the two discuss another tour or a good parting.
 
 The authors write mostly for managers. The value of the idea for an employee is its honesty: you probably will not stay forever, so agree on what the stay is for.
 

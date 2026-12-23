@@ -114,8 +114,8 @@ Take 15 minutes. Write five skills, list the ten pairs, and score each pair for 
 ## Quiz
 
 ### Q1. Your highest-rarity pair scores 5 for rarity and 1 for want. A different pair scores 3 and 4. Which do you build on?
-- [ ] The first, because nobody can compete with you
-- [x] The second, because it clears 12 and a buyer already wants it
+- [ ] The first, because with a rarity of 5 nobody is in a position to compete with you
+- [x] The second, because it reaches 12 and a buyer already wants it
 - [ ] Neither, because no pair reached 25
 - [ ] Both at once, to spread the risk
 
@@ -132,7 +132,7 @@ Take 15 minutes. Write five skills, list the ten pairs, and score each pair for 
 ### Q3. A member names their stack "Narrative-led growth architecture for regulated verticals". What is the main problem?
 - [x] It uses words the buyer would not say, so nobody can repeat it or search for it
 - [ ] It is too short to be taken seriously
-- [ ] It names an audience, which narrows the market
+- [ ] It names an audience, regulated industries, which narrows the market more than a new brand can afford
 - [ ] It should list every skill in the stack
 
 **Why:** The name must be under ten plain words the buyer would use. Coined jargon forces an explanation and stops the description from spreading.

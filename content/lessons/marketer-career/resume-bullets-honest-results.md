@@ -11,7 +11,7 @@ objectives:
   - "Use a four-rung fallback ladder to write a credible bullet when no number is available"
   - "Remove or soften any claim that would not survive five minutes of follow-up questions"
 builds_on:
-  - "Laszlo Bock — Work Rules! and his widely shared resume advice: accomplished X, as measured by Y, by doing Z"
+  - "Laszlo Bock — his widely shared resume advice, published as articles: accomplished X, as measured by Y, by doing Z"
 tags: ["resume", "job-search", "proof-of-work", "metrics", "attribution"]
 updated: "2026-12"
 ---
@@ -22,9 +22,9 @@ updated: "2026-12"
 
 ## The Baseline
 
-Laszlo Bock, who ran people operations at Google and wrote *Work Rules!*, popularized a simple pattern for resume lines: you accomplished X, as measured by Y, by doing Z. X is the result, Y is the evidence, Z is the action. The pattern forces every line to contain an outcome and a method, and it pushes out the weakest resume words, such as "responsible for" and "helped with".
+Laszlo Bock, who ran people operations at Google and wrote *Work Rules!*, popularized, in widely shared articles, a simple pattern for resume lines: you accomplished X, as measured by Y, by doing Z. X is the result, Y is the evidence, Z is the action. The pattern forces every line to contain an outcome and a method, and it pushes out the weakest resume words, such as "responsible for" and "helped with".
 
-It works. A reader comparing two candidates will nearly always favor the one whose lines contain evidence.
+It is sound advice. A reader comparing two candidates has good reason to favor the one whose lines contain evidence.
 
 ## The Upgrade
 

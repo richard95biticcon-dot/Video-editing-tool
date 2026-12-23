@@ -25,7 +25,7 @@ You cannot think your way to a career direction; you find it by trying small thi
 
 Cal Newport argues in *So Good They Can't Ignore You* that a mission, a unifying direction for your working life, is not something beginners can choose. Good missions sit at the leading edge of a field, and you can only see that edge once you have built enough skill to stand near it. That is why this lesson sits in the final module.
 
-Even then, he warns, seeing a possible mission is not the same as making it work. Borrowing from Peter Sims's book *Little Bets*, Newport recommends exploring a tentative direction through small projects that take a short time, produce concrete feedback, and can fail without damage. He adds a filter for which projects deserve more: a project should be remarkable in the literal sense, meaning it gives people a reason to remark on it, and it should be launched somewhere that makes remarking easy.
+Even then, he warns, seeing a possible mission is not the same as making it work. Borrowing from Peter Sims's book *Little Bets*, Newport recommends exploring a tentative direction through small projects that take a short time, produce concrete feedback, and can fail without damage. He adds a filter for which projects deserve more, drawing on Seth Godin's *Purple Cow*: a project should be remarkable in the literal sense, meaning it gives people a reason to remark on it, and it should be launched somewhere that makes remarking easy.
 
 ## The Upgrade
 

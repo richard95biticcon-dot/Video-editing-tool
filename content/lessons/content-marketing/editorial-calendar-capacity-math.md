@@ -82,9 +82,9 @@ Count reactive pieces separately so they do not flatter the number. A ratio that
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Switchback Tours runs guided cycling holidays. One marketer has 12 hours a week for content, and a guide contributes 3. The first-quarter calendar listed 40 ideas; 14 were published, and the page for the spring departures went live after early-bird pricing had closed.
+*Hypothetical business; numbers are illustrative.* Switchback Tours runs guided walking holidays. One marketer has 12 hours a week for content, and a guide contributes 3. Last quarter's calendar listed 40 ideas; 14 were published, and the page for the autumn departures went live after early-bird pricing had closed.
 
-**Anchors for next quarter:** summer departures open for booking on 3 March; early-bird pricing ends 31 March; a trade show on 17 April.
+**Anchors for the next 13 weeks, February to April:** summer departures open for booking on 3 March; early-bird pricing ends 31 March; a trade show on 17 April.
 
 **Capacity:** 15 hours a week across 13 weeks is 195. One week is lost to the trade show, leaving 180. A 15 percent reserve is 27 hours, so plannable hours are 153.
 
@@ -100,7 +100,7 @@ Count reactive pieces separately so they do not flatter the number. A ratio that
 | Backlog pieces from the ranked list | 6 route or question guides at 9, 3 stories at 6 | 72 |
 | **Total planned** | | **153** |
 
-That is 23 pieces, not 40. The route guides are dated two weeks before bookings open because riders compare routes before they are ready to book. Two backlog ideas had no owner for the photography, so they stayed in the backlog and the next two on the list took their place.
+That is 23 pieces, not 40. The route guides are dated two weeks before bookings open because walkers compare routes before they are ready to book. Two backlog ideas had no owner for the photography, so they stayed in the backlog and the next two on the list took their place.
 
 During the quarter a storm closed one route. The rerouting explainer took 7 hours and came out of the reserve, so nothing else moved. Month one closed with 7 of 8 scheduled pieces published on time.
 
@@ -119,7 +119,7 @@ Calculate your plannable hours for next quarter using the formula above, then wr
 ## Quiz
 
 ### Q1. A team's anchors and series add up to 170 hours. Plannable hours are 150 after a 25-hour reserve. What should they do?
-- [ ] Use the reserve, since anchors matter more than reactive work
+- [ ] Use the reserve for the extra 20 hours, since anchors matter more than reactive work
 - [x] Cut scope or pieces from anchors and series until they fit within 150
 - [ ] Keep the plan and ask the team for extra hours
 - [ ] Drop the series for the quarter so all anchors stay
@@ -135,9 +135,9 @@ Calculate your plannable hours for next quarter using the formula above, then wr
 **Why:** The definition of scheduled requires an owner, a brief and a distribution plan. Anything missing one of them is still an idea, not a commitment.
 
 ### Q3. For two months running, a team publishes about half of what it scheduled on time. What is the most useful response?
-- [x] Re-measure hours per format and available hours, then rebuild the calendar with corrected numbers
+- [x] Re-measure hours per format and available hours, then rebuild the calendar
 - [ ] Add a second reviewer to chase late pieces
 - [ ] Stop tracking the ratio because it is demoralising
-- [ ] Schedule more pieces so that half of a bigger number gets published
+- [ ] Schedule twice as many pieces, so that half of a bigger number still gets published on time
 
 **Why:** A persistently low ratio signals that the capacity inputs are wrong. Correcting the format costs and hours produces a calendar the team can keep.

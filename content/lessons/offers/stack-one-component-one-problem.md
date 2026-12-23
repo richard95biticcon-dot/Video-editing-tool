@@ -73,19 +73,19 @@ A component that cannot fill in all of "Solves", "You get" and "Proof" does not 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ferncliff Lawn Care sells a season-long lawn programme for $780. Its old page listed eleven items ending in "Total value: $4,300", including "Lawn expertise ($1,500 value)" and "Peace of mind ($900 value)". Enquiries often replied with some version of "so what do I actually get?"
+*Hypothetical business; numbers are illustrative.* Ferncliff Pool Care sells a season-long programme for home swimming pools for $780. Its old page listed eleven items ending in "Total value: $4,300", including "Pool expertise ($1,500 value)" and "Peace of mind ($900 value)". Enquiries often replied with some version of "so what do I actually get?"
 
 The owner rebuilds the stack.
 
 | Component | Solves | You get | Proof | Worth |
 | --- | --- | --- | --- | --- |
-| Soil test and plan | "I keep treating it and nothing changes" | Lab test and a one-page plan within 10 days | Sample report from a nearby street | $95, sold separately |
-| Six scheduled treatments | "I never get the timing right" | Six visits on dates set in advance | Dated before-and-after photos of three local lawns | $660 at the single-visit price of $110 |
-| Weed callback | "Weeds are back two weeks later" | A return visit within 5 working days of your message | Last season's callback log, with response times | None |
-| Watering reminders | "I don't know when or how much to water" | A text each week during dry spells | Screenshot of last summer's messages | None |
-| Autumn aeration and overseed | "It looks thin every spring" | One visit in September or October | Photos, same lawns as above | $180, sold separately |
+| Water test and plan | "I keep adding chemicals and it still goes cloudy" | Full water test and a one-page plan within 10 days | Sample report from a nearby pool | $95, sold separately |
+| Six scheduled service visits | "I never get the timing right" | Six visits on dates set in advance | Dated before-and-after photos of three local pools | $660 at the single-visit price of $110 |
+| Green-water callback | "It's green again two weeks later" | A return visit within 5 working days of your message | Last season's callback log, with response times | None |
+| Dosing reminders | "I don't know when or how much to add" | A text each week during hot spells | Screenshot of last summer's messages | None |
+| Autumn close-down | "Opening it every spring is a mess" | One visit in September or October to clean and cover the pool | Photos, same pools as above | $180, sold separately |
 
-"Lawn expertise" was merged into the soil plan, since the plan is where expertise shows. "Peace of mind" was cut as a line; the callback promise delivers it. Four other items became details inside these five.
+"Pool expertise" was merged into the water plan, since the plan is where expertise shows. "Peace of mind" was cut as a line; the callback promise delivers it. Four other items became details inside these five.
 
 The new total reads: "Bought separately, the priced items come to $935. The programme is $780 and adds the callback and reminders." The gap fell from thousands of dollars to $155, and every number on the page can be confirmed from Ferncliff's own price list.
 

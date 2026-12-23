@@ -127,7 +127,7 @@ Write down the three objections you heard most in your last ten sales conversati
 ### Q3. After six months, prospects who listened to an assigned excerpt close at twice the rate of those who did not. What is the most accurate conclusion?
 - [ ] The excerpts double your close rate, so every prospect must listen before a call is allowed
 - [ ] The data is meaningless and should be ignored
-- [x] Listening is a strong signal of fit and motivation, and the excerpts probably help, but the gap is not proof of cause
+- [x] Listening signals fit; the gap is not proof the excerpt caused the sale
 - [ ] Prospects who did not listen should be dropped from the pipeline
 
 **Why:** People who complete the assignment were more motivated already, so the difference mixes selection with any effect of the content. It is still a useful early indicator of where to spend time.

@@ -22,7 +22,7 @@ A market is a group of people who already spend money on a problem. Before you d
 
 ## The Baseline
 
-In *The Boron Letters*, written to his son, the copywriter Gary Halbert argues that the way to learn what people want is to watch what they buy, because people describe themselves more flatteringly than they behave. His practical method came from direct mail. Before writing a word, he would study which mailing lists were available for rent, and he favoured lists of people who had recently paid for something similar, ideally more than once. A proven buyer of a related product was, to him, worth far more than a person who merely fit a description.
+In *The Boron Letters*, written to his son, the copywriter Gary Halbert argues that the way to learn what people want is to watch what they buy, because people describe themselves more flatteringly than they behave. His practical method came from direct mail. Before writing a word, he advised studying which mailing lists were available for rent, and he favoured lists of people who had recently paid for something similar, ideally more than once. A proven buyer of a related product was, to him, worth far more than a person who merely fit a description.
 
 The principle has not aged. The research method has: the rented mailing list is no longer the main window into what a market buys.
 

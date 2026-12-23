@@ -84,15 +84,15 @@ This matters because the pressure to upgrade early is constant. A trigger writte
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tomas Reyes left a career in building surveying and now writes about retrofitting older homes to cut heating bills. He wants to sell a paid retrofit planning service and has been writing in a leader's voice: "the right order to upgrade any house."
+*Hypothetical business; numbers are illustrative.* Rafael Reyes managed a print shop for years and now runs a one-person online poster shop. He writes about cutting packaging and postage costs for small online sellers, wants to sell a paid shipping review, and has been writing in a leader's voice: "the right way to ship any product."
 
-His inventory: he has retrofitted his own 1930s house and has twelve months of energy bills before and after. He has advised two neighbours informally; one finished the work, one has not started. No one else.
+His inventory: he has reworked shipping for his own shop and has twelve months of carrier invoices before and after. He has advised two fellow sellers informally; one finished the changes, one has not started. No one else.
 
 Q1 is yes. Q2 is no: one completed job for someone else is not "more than once". He is a **reluctant hero**.
 
-His content changes accordingly. The post about upgrade order becomes an account of the order he used, what it cost him, the step he would now do differently, and a plain note that houses built differently may need a different sequence. He also adds reporter-style pieces, interviewing three installers about mistakes they see, to cover ground his own house cannot.
+His content changes accordingly. The post about the right way to ship becomes an account of the changes he made, what they cost him, the step he would now do differently, and a plain note that heavy or fragile products may need a different approach. He also adds reporter-style pieces, interviewing three packaging suppliers about mistakes they see, to cover ground his own shop cannot.
 
-His trigger: "I am a reluctant hero. I will move to leader when five households have completed a plan I wrote and at least three will share their before-and-after bills. Until then I will not say a plan will produce a specific saving."
+His trigger: "I am a reluctant hero. I will move to leader when five sellers have completed a plan I wrote and at least three will share their before-and-after shipping costs. Until then I will not say a plan will produce a specific saving."
 
 The paid service still launches, described honestly as a pilot with five places at a reduced fee, which is also how he earns the evidence the trigger asks for.
 
@@ -111,7 +111,7 @@ Take 15 minutes. Write your result sentence, fill the two-column evidence invent
 ## Quiz
 
 ### Q1. A fitness creator lost significant weight herself and has documented it, but has never coached anyone. Which identity fits her evidence?
-- [ ] Leader, because her own result is impressive
+- [ ] Leader, because her own documented result is impressive enough to teach from
 - [ ] Reporter, because she has no clients
 - [x] Reluctant hero, because she has her own result but none for others
 - [ ] Adventurer, because she is still exercising

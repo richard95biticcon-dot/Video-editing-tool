@@ -28,7 +28,7 @@ Two practical points follow. The name is the anchor, so the asset appears with i
 
 ## The Upgrade
 
-The baseline describes the mechanism. It leaves two decisions to you: which asset deserves the years of repetition, and when the training is done. Both can be made into rules.
+The baseline describes the mechanism, and Romaniuk's book goes on to detailed guidance on choosing and measuring assets. A small team needs that compressed into two decisions: which asset deserves the years of repetition, and when the training is done. The rules below are this lesson's own working version.
 
 ### Before training: the four-gate screen
 

@@ -114,17 +114,17 @@ Search your topic in a podcast app and write down the ten nearest shows with a f
 **Why:** "Practical" and "jargon-free" cannot be checked and are claimed by nearly everyone. The tilt has to be an activity a listener could observe in every episode.
 
 ### Q2. Your directory check finds that one of the ten nearest shows already uses the tilt you favour, and it appears to have an audience. What does the rule say?
-- [ ] Discard the tilt, because it is taken
+- [ ] Discard the tilt, because another show got there first and listeners already link the angle to it
 - [ ] Keep it only if you can book better guests than that show
 - [ ] Switch to a different topic altogether
-- [x] Keep it under consideration; one show suggests demand, and the discard threshold is three
+- [x] Keep it under consideration; the discard threshold is three
 
 **Why:** A single show using the angle is evidence that listeners want it without making it the category default. The tilt is discarded when three of the ten already use it.
 
 ### Q3. Which tilt best survives the copy test?
 - [ ] A weekly round-up of the most important news in the industry
 - [ ] Explaining the classic books in the field, one per episode
-- [x] Publishing the results of the host's own monthly experiments, including the ones that fail
+- [x] Reporting the host's own monthly experiments, failures included
 - [ ] Summarising the best advice from other podcasts on the topic
 
 **Why:** The experiments are work done in public and produce data only the host holds. The other three are commentary on material that is already available, which a summary tool or a competitor can reproduce.

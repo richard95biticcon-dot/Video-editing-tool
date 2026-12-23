@@ -36,14 +36,14 @@ Podcasters have a name for losing to the Dip: **podfade**, a show that quietly s
 Honest cadence (episodes per month) = protected hours per month / hours per episode
 ```
 
-Protected hours are the ones blocked in your calendar that survive a deadline or a sick child. Hours per episode covers every stage from planning to promotion, taken from a timed pilot. Round the answer **down**, then pick the cadence it supports:
+Protected hours are the ones blocked in your calendar that survive a deadline or a sick child. Hours per episode covers every stage from planning to promotion, taken from a timed pilot. Round the answer **down** to a whole number, then pick the cadence it supports:
 
 | Result | Cadence that fits |
 | --- | --- |
 | 4 or more | Weekly |
-| 2 to 3.9 | Every two weeks |
-| 1 to 1.9 | Seasons: record in a batch, release weekly for a set run, then pause |
-| Below 1 | A limited series: one finished set of episodes, published once |
+| 2 or 3 | Every two weeks |
+| 1 | Seasons: record in a batch, release weekly for a set run, then pause |
+| 0 | A limited series: one finished set of episodes, published once |
 
 Seasons and limited series are not lesser options. A season that ends on schedule keeps a promise. A weekly show that goes silent breaks one.
 
@@ -72,7 +72,7 @@ Pick thresholds from your own goals, not from another show's numbers. The point 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Saltmarsh Cycles is a bike shop that also sells bike-fitting sessions and coaching plans. Owner Dana wants a weekly show for local endurance riders. She can protect 10 hours a month, mostly Monday mornings when the shop is closed. Her timed pilot, a conversation with a local physiotherapist, took 5.5 hours.
+*Hypothetical business; numbers are illustrative.* Saltmarsh Cycles is a bike shop that also sells bike-fitting sessions and coaching plans. Owner Marit wants a weekly show for local endurance riders. She can protect 10 hours a month, mostly Monday mornings when the shop is closed. Her timed pilot, a conversation with a local physiotherapist, took 5.5 hours.
 
 Capacity: 10 divided by 5.5 is 1.8, rounded down to 1. Weekly is out. The table points to seasons.
 

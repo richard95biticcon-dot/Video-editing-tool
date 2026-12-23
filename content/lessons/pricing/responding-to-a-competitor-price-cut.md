@@ -109,16 +109,16 @@ Calculate your contribution margin for your main product or service. Then fill i
 **Why:** Break-even loss is 10 / 50 = 20 percent. Losing 8 percent of sales costs less than giving up a fifth of contribution on everything.
 
 ### Q2. The rival has clearly lower costs and can keep cutting. Your expected loss exceeds the break-even level. Which exit fits?
+- [x] Launch a separate leaner offer at a lower price and hold the main price
 - [ ] Match and keep matching each further cut
 - [ ] Ignore it and wait for them to run out of money
 - [ ] Agree informally with the rival where prices should settle
-- [x] Launch a separate leaner offer at a lower price and hold the main price
 
 **Why:** Against a rival who can sustain deeper cuts, matching starts a fight you lose. A flanking offer serves price-driven buyers without repricing everyone. Coordinating with a competitor is illegal in many countries.
 
 ### Q3. Eleven of your 200 customers are at risk, all in one segment. What is the strongest first response?
-- [x] A targeted offer to those eleven, traded for a longer commitment
 - [ ] A 15 percent cut for all 200 customers
+- [x] A targeted offer to those eleven, traded for a longer commitment
 - [ ] A public statement criticizing the competitor
 - [ ] Removing features from the main product to lower its cost
 

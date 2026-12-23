@@ -86,7 +86,7 @@ Announce it on the show and in email. Be honest about its limit: the people who 
 
 *Hypothetical business; numbers are illustrative.* Keyring makes maintenance-request software for residential property managers and publishes a weekly show, Units and Occupancy. Downloads have grown from 2,400 to 3,100 a month over two quarters, and the team is pleased.
 
-The marketing lead, Ines, builds the scorecard from the show's largest listening app:
+The marketing lead, Marit, builds the scorecard from the show's largest listening app:
 
 | Number | Three months ago | Now |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ The marketing lead, Ines, builds the scorecard from the show's largest listening
 
 Followers are up, which explains the downloads: more phones are fetching each episode. But consumption has dropped for three months running, and opt-ins have fallen with it. The call to action sits at the end of the episode, and fewer people now reach the end.
 
-The drop-off charts show listeners leaving around minute six. Three months ago the show added a long sponsor read and host small talk before the first real content. Ines picks one action: open with the episode's main point, move the chat out, and shorten the early read. She also repeats the sign-up link at the midpoint.
+The drop-off charts show listeners leaving around minute six. Three months ago the show added a long sponsor read and host small talk before the first real content. Marit picks one action, tightening the opening: lead with the episode's main point, move the chat out and shorten the early read. She leaves the call to action alone, because the fall in opt-ins has the same cause.
 
 Two months later consumption is back to 66% and opt-ins to 8 per 1,000 plays. Downloads barely moved in either direction, which is the point: they never showed the problem.
 
@@ -135,6 +135,6 @@ Open the creator dashboard of the app where most of your audience listens. Write
 - [ ] As proof that 80% of everyone who tries the show becomes a long-term listener
 - [ ] Ignore the survey as worthless
 - [ ] Report it to sponsors as your retention rate
-- [x] As a description of your most committed listeners, since they are the ones most likely to answer
+- [x] As a picture of your keenest listeners, not of everyone
 
 **Why:** Survey respondents select themselves and lean heavily toward keen listeners. The answers describe your core accurately but cannot be stretched to the whole audience.

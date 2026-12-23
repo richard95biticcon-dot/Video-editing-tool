@@ -46,6 +46,7 @@ Trim and stack depends on knowing cost and value, and the book leaves you to est
 
 - **Must-be:** include it, do not headline it, and deliver it in the cheapest form that is still reliable.
 - **Performance with high points:** this leads the promise. If it is costly, limit the quantity clearly rather than cutting it.
+- **Performance with few points:** keep it in the stack if it is cheap, without leading on it; cut it if it is costly.
 - **Attractive and cheap:** hold it as a bonus.
 - **Attractive and costly:** leave it out of this offer.
 - **Indifferent:** cut, whatever it cost you to build.
@@ -58,32 +59,33 @@ Trim and stack depends on knowing cost and value, and the book leaves you to est
 2. **Cost each one** per customer: cash plus minutes multiplied by hourly cost.
 3. **Run the ranking** with eight to ten buyers: the 100 points, then the two feeling questions per component.
 4. **Fill in the Kano category** from the table and average the points.
-5. **Apply the placement rule** and write lead, quiet, bonus or cut beside each row.
+5. **Apply the placement rule** and write lead, keep, quiet, bonus or cut beside each row.
 6. **Add the scalability mark** and redesign anything that breaks.
 7. **Total the cost of what remains** and confirm the offer still leaves the margin you need.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Puente Spanish runs a 12-week course for adults relocating to Spain, sold at $1,200 to 30 students at a time. The founder costs seven components and has ten past students rank them.
+*Hypothetical business; numbers are illustrative.* Portside UX runs a 12-week course for career changers moving into user-experience design, sold at $1,200 to 30 students at a time. The founder costs seven components and has ten past students rank them.
 
 | Component | Cost per student | Points | Category | 3x check |
 | --- | --- | --- | --- | --- |
-| Weekly one-to-one tutor session | $420 | 34 | Performance | Hire |
-| Voice-note corrections from the founder | $240 | 27 | Performance | Breaks |
-| Paperwork phrase pack (bank, rental, town hall) | $1 | 15 | Attractive | Flat |
-| Group conversation hour | $8 | 12 | Performance | Flat |
+| Weekly one-to-one mentor session | $420 | 34 | Performance | Hire |
+| Recorded portfolio critiques from the founder | $240 | 27 | Performance | Breaks |
+| Interview question pack with answer outlines | $1 | 15 | Attractive | Flat |
+| Group critique hour | $8 | 12 | Performance | Flat |
 | Video lesson library | $2 | 7 | Must-be | Flat |
-| Monthly culture webinar | $5 | 3 | Indifferent | Flat |
+| Monthly industry webinar | $5 | 3 | Indifferent | Flat |
 | Printed workbook, mailed | $28 | 2 | Indifferent | Flat |
 
 The founder had been leading with the library and the workbook, the two things that took longest to create. The sheet says otherwise.
 
-- **Lead:** one-to-one sessions and voice-note corrections, together 61 of 100 points.
+- **Lead:** one-to-one sessions and portfolio critiques, together 61 of 100 points.
+- **Keep, unheadlined:** the group critique hour, a performance item with modest points that costs $8.
 - **Quiet:** the library. Students would be annoyed without it, but nobody buys because of it.
-- **Bonus:** the phrase pack, loved and almost free.
+- **Bonus:** the interview question pack, loved and almost free.
 - **Cut:** the webinar and the workbook, saving $33 per student.
 
-The voice notes fail the scalability check: at 90 students the founder would spend about 30 hours a week on them. The redesign moves corrections to the tutors, capped at two voice notes a week with a reply within one working day, at a cost of $90 per student. The promise becomes more specific and no longer depends on one person.
+The critiques fail the scalability check: at 90 students the founder would spend about 30 hours a week on them. The redesign moves critiques to the mentors, capped at one recorded critique a week returned within two working days, at a cost of $90 per student. The promise becomes more specific and no longer depends on one person.
 
 ## Common Mistakes
 

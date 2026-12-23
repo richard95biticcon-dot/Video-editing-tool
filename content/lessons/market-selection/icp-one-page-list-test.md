@@ -22,7 +22,7 @@ An ideal customer profile (ICP) is a description of the customer you most want m
 
 ## The Baseline
 
-Lincoln Murphy, who writes about customer success and growth for subscription businesses, describes an ideal customer through a set of qualities rather than a demographic sketch. The customer is **ready** (they have the problem and feel it now), **willing** (they intend to do something about it) and **able** (they have the money and the authority to buy). Beyond the sale, he adds what happens afterwards: the customer has the potential to **succeed** with what you sell, to **expand** what they buy over time, and to **advocate** for you to others.
+Lincoln Murphy, who writes about customer success and growth for subscription businesses, describes an ideal customer through a set of qualities rather than a demographic sketch. The customer is **ready** (they have the problem and feel it now), **willing** (they intend to do something about it) and **able** (they have the money and the authority to buy). Beyond the sale, he adds what happens afterwards: the customer has the potential to **succeed** with what you sell, to **expand** what they buy over time, and to **advocate** for you to others. He also weighs how efficiently such a customer can be acquired, which this lesson leaves to the segment scorecard later in the module.
 
 The strength of this framework is that it looks past the first payment and asks you to choose customers the whole relationship works for.
 
@@ -32,7 +32,7 @@ None of those qualities appears in a directory. "Ready and willing" cannot be ty
 
 The fix is a rule and a test.
 
-**The rule: verifiable fields only.** Each line on the page must be something a stranger could answer yes or no, in about two minutes, from a source you name. Each of Murphy's qualities gets at least one observable stand-in.
+**The rule: verifiable fields only.** Each line on the page must be something a stranger could answer yes or no, in about two minutes, from a source you name. Each of the six qualities above gets at least one observable stand-in. The stand-ins are this lesson's examples, not Murphy's.
 
 | Quality | Unverifiable version | Verifiable stand-in | Where to look |
 | --- | --- | --- | --- |

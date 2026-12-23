@@ -40,7 +40,7 @@ The textbook design fails for a reason that is not statistical. Buyers treat a p
 | Different packages | Two genuinely different packages at different prices, visible to all | You learn about the package and the price together | You can vary size, term or inclusions |
 | Separate markets | One region, channel or location gets a different price | Markets differ in more than price | You sell in places that rarely overlap |
 
-### The screenshot test
+### The side-by-side test
 
 Before launch, write the reply you would post if a customer put both prices side by side in public. If your reply is a plain sentence (the price changed on the first of the month; that is the larger box; that is the price at our other location), the design passes. If it needs the word "algorithm", redesign.
 
@@ -66,7 +66,7 @@ Contribution margin is revenue minus the costs that rise with each sale. For one
 ## How to Apply It
 
 1. **State the decision.** Write the two prices and what you will do if each one wins.
-2. **Pick the design** from the table and run the screenshot test on it.
+2. **Pick the design** from the table and run the side-by-side test on it.
 3. **Fix the sample in advance.** Set the duration and the number of visitors per arm before you start, in whole weeks so weekdays balance out. Do not stop early because one arm looks ahead.
 4. **Hold everything else still.** Same ad budget, channels, page and offer. Log anything that changes anyway.
 5. **Write the three commitments** and brief whoever answers customer messages.
@@ -78,7 +78,7 @@ Contribution margin is revenue minus the costs that rise with each sale. For one
 
 *Hypothetical business; numbers are illustrative.* Kettle & Leaf sells a monthly loose-leaf tea box for $24. Each box costs $11 to source, pack and ship. The founder wants to know whether $29 is better.
 
-She chooses sequential periods: four weeks at $24, then four weeks at $29, with identical ad spend, avoiding the pre-holiday rush. Her screenshot reply would be "the price went up on the 3rd," which passes. Each period brings about 6,000 visitors, the sample she fixed beforehand.
+She chooses sequential periods: four weeks at $24, then four weeks at $29, with identical ad spend, avoiding the pre-holiday rush. Her side-by-side reply would be "the price went up on the 3rd," which passes. Each period brings about 6,000 visitors, the sample she fixed beforehand.
 
 | | $24 period | $29 period |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ Because the periods were not simultaneous, she treats the result as a strong hin
 
 ## Action Step
 
-Write a one-page test brief for one price you are unsure about: the two prices, the design you chose and your screenshot reply, the duration and visitors per arm, the three commitments in your own words, and the profit-per-visitor formula filled in with your current margin, refund rate and measurement window.
+Write a one-page test brief for one price you are unsure about: the two prices, the design you chose and your side-by-side reply, the duration and visitors per arm, the three commitments in your own words, and the profit-per-visitor formula filled in with your current margin, refund rate and measurement window.
 
 ## Quiz
 
@@ -115,18 +115,18 @@ Write a one-page test brief for one price you are unsure about: the two prices, 
 
 **Why:** A tenth fewer buyers at a 30 percent higher margin produces more profit per visitor; conversion alone hides that, and the window confirms it holds.
 
-### Q2. You sell one software plan and want the cleanest data. Which design passes the screenshot test?
+### Q2. You sell one software plan and want the cleanest data. Which design passes the side-by-side test?
 - [ ] Randomly showing half of today's visitors a price 20 percent higher
+- [x] Moving all new sign-ups to the new price from a stated date and comparing cohorts
 - [ ] Showing a higher price to visitors on newer phones
 - [ ] Showing returning visitors a higher price than first-time visitors
-- [x] Moving all new sign-ups to the new price from a stated date and comparing cohorts
 
 **Why:** A dated change for new customers has a reason you can state publicly; the other three charge different people different amounts for the same thing with no explainable basis.
 
 ### Q3. Your higher test price loses and you revert. What does the lesson require next?
-- [x] Credit the difference to buyers who paid the higher price during the test
 - [ ] Keep the extra revenue, since those buyers agreed to the price
 - [ ] Offer those buyers a discount code for a future purchase only if they complain
 - [ ] Leave the higher price in place for them and lower it for new buyers only
+- [x] Credit the difference to buyers who paid the higher price during the test
 
 **Why:** Refunding the gap on a rollback is one of the three commitments made before the test, and it is what keeps the experiment fair in hindsight.

@@ -32,7 +32,7 @@ Search data has two blind spots that have grown wider.
 
 **It cannot count problems people have no words for.** People search for things they can name. A problem that is real but unlabelled shows up as scattered, oddly worded queries that no keyword tool adds together. Low search volume can mean "nobody cares" or "nobody knows what to call it", and the data alone cannot tell you which.
 
-**A growing share of discovery never reaches a search engine.** People ask a community, watch short videos, or put the question to an AI assistant. None of that appears in keyword volume. A market can be busy and almost invisible in search.
+**Much discovery never reaches a search engine.** People ask a community, watch short videos, or put the question to an AI assistant. None of that appears in keyword volume. A market can be busy and almost invisible in search.
 
 The fix is the **three-signal rule**: a market passes only when three independent signals agree.
 

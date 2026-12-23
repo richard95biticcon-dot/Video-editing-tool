@@ -85,16 +85,16 @@ FILTER: every line above marked T / R / Rp. Any line missing a mark is cut.
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Dara Okafor helps independent restaurant owners reprice their menus. Her first-draft story said she had saved a failing restaurant from closure.
+*Hypothetical business; details are illustrative.* Lucia Ferrer helps independent hair salon owners reprice their service lists. Her first-draft story said she had saved a failing salon from closure.
 
-The filter changes it. The restaurant was her aunt's, it was losing money on two popular dishes rather than failing, and the fix took four months. The true version is less dramatic and more useful, because most of her buyers are also busy and quietly unprofitable, not on the edge of collapse.
+The filter changes it. The salon was her aunt's, it was losing money on two popular services rather than failing, and the fix took four months. The true version is less dramatic and more useful, because most of her buyers are also busy and quietly unprofitable, not on the edge of collapse.
 
-Her sheet ends up like this:
+Four of the lines on her finished sheet:
 
-- **Backstory:** Ran the floor at her aunt's 40-seat restaurant; found that the two best-selling dishes cost more to plate than the menu assumed; repriced the menu over four months and has done the same for 11 owners since.
-- **Parable:** The owner who refused to raise a signature dish by a small amount, then watched regulars not notice when he finally did. Lesson: owners fear price changes far more than guests do.
+- **Backstory:** Ran the front desk at her aunt's six-chair salon; found that the two most-booked colour services took more chair time and product than the price list assumed; repriced the list over four months and has done the same for 11 owners since.
+- **Parable:** The owner who refused to raise her signature cut by a small amount, then watched regulars not notice when she finally did. Lesson: owners fear price changes far more than clients do.
 - **Flaw:** She is impatient with slow decisions, so she now gives clients a written two-week decision window instead of pushing on calls.
-- **Polarity:** She believes a menu should be priced from plate cost upward instead of copied from the place down the street.
+- **Polarity:** She believes a price list should be built from chair time and product cost upward instead of copied from the salon down the street.
 
 Cut for failing the relevance test: a good story about a year she spent travelling. Cut for failing the truth test: the word "saved".
 
@@ -115,7 +115,7 @@ Set a timer for 15 minutes. Write your buyer and problem, list twelve raw items 
 - [ ] The dramatic version, since the audience cannot check it
 - [x] The slow-quarter version, told accurately, with the lesson it taught you
 - [ ] Nothing at all, because only dramatic backstories work
-- [ ] The dramatic version with a vague disclaimer at the end
+- [ ] The dramatic version, with a line at the end saying some details were simplified
 
 **Why:** The truth test removes embellishment, not the story. An accurate, modest start is still relatable and survives scrutiny.
 
@@ -129,7 +129,7 @@ Set a timer for 15 minutes. Write your buyer and problem, list twelve raw items 
 
 ### Q3. You have a true, funny story about learning to sail that your friends love. Your buyers are HR managers choosing payroll software. Where does it belong?
 - [x] Off the sheet, unless you can tie it to a lesson that helps them with their problem
-- [ ] In the backstory slot, because it is true
+- [ ] In the backstory slot, because it is true, repeatable and shows a side of you buyers rarely see
 - [ ] In the polarity slot, because it shows personality
 - [ ] At the top of every email, because humor always converts
 

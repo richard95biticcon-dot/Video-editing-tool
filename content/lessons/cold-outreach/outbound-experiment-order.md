@@ -96,7 +96,7 @@ The priority order sends them to the top of the list instead. Test 1 is the segm
 
 After four weeks: technology firms, 235 delivered and 6 positive replies; architecture studios, 228 delivered and 17 positive replies. Each variant passed 100 delivered, the leader has more than 15, and 17 is more than double 6. A provisional winner. They rerun architecture studios on a fresh batch of 150, get 10 positive replies, a similar rate, and make it the control.
 
-Test 2 is the offer, inside the winning segment: a free on-site noise reading against a short guide to meeting-room acoustics. At the 300-per-variant limit the counts are 19 and 15. The leader is not double the other, so the verdict is inconclusive. They keep the noise reading, which also books more meetings, log it, and move to the opening line. Five weeks earlier they would have called that a win for the reading and built a story around it.
+Test 2 is the offer, inside the winning segment: a free on-site noise reading against a short guide to meeting-room acoustics. At the 300-per-variant limit the counts are 19 and 15. The leader is not double the other, so the verdict is inconclusive. They keep the noise reading, which also books more meetings, log it, and move to the opening line. Before they had the rule, they would have called that a win for the reading and built a story around it.
 
 ## Common Mistakes
 
@@ -113,7 +113,7 @@ Write down every outbound change you have been meaning to try. Label each one wi
 ## Quiz
 
 ### Q1. Variant A has 5 positive replies from 110 delivered; variant B has 11 from 105. What is the correct verdict?
-- [ ] B wins, because it has more than double the replies
+- [ ] B wins, because it has more than double the replies from a similar number delivered
 - [ ] A wins, because it was the original
 - [ ] Both should be dropped
 - [x] No verdict yet: the leader has not reached 15 positive replies
@@ -131,7 +131,7 @@ Write down every outbound change you have been meaning to try. Label each one wi
 ### Q3. A test hits its batch limit with 16 and 13 positive replies. What should you do?
 - [x] Log it as inconclusive, keep the control and move to the next variable
 - [ ] Declare the 16 the winner and rewrite everything around it
-- [ ] Double the batch limit and keep going until one pulls ahead
+- [ ] Double the batch limit and keep going until one variant pulls clearly ahead
 - [ ] Run the same test again with different subject lines added
 
 **Why:** The difference is within what chance produces, and an inconclusive result is useful: it says this variable matters little at your volume.

@@ -130,7 +130,7 @@ Write down ten things you did last week that relate to revenue. Beside each, ans
 
 ### Q1. A creator wants to hire a writer for her weekly essay, which is the main reason people subscribe. Under the audit, how should this be handled?
 - [ ] Hand it over fully, because writing is a task anyone skilled can do
-- [ ] Systemise it with an AI tool trained on her past essays
+- [ ] Systemise it with an AI tool trained on her past essays, then spot-check one issue in five for accuracy and tone
 - [x] Keep the position and argument herself; a writer may shape her raw material, with her final approval
 - [ ] Refuse any help, because all content must stay with the founder
 

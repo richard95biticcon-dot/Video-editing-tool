@@ -71,8 +71,8 @@ One addition for a market where general explanations are free from any AI assist
 Her inventory says otherwise.
 
 - **List A:** eleven messages in two years from former colleagues asking her to check their menu prices. Four requests to help with a supplier negotiation. Two requests for rota advice.
-- **List B:** a recipe-costing spreadsheet she built for herself and rebuilt three times. A one-page yield chart for trimming fish and meat.
-- **List C:** from 2021 to 2023 she weighed kitchen waste at the end of every shift, though no owner asked for it and it added twenty minutes to her night.
+- **List B:** a recipe-costing spreadsheet she built for herself and rebuilt three times. A one-page yield chart for trimming fish and meat. A folder of sourdough formulas she adjusts on her days off.
+- **List C:** from 2021 to 2023 she weighed kitchen waste at the end of every shift, though no owner asked for it and it added twenty minutes to her night. Since 2019 she has also kept a sourdough starter going through two house moves.
 
 "Leadership" appears on no list. **Food cost control** appears on all three. Sourdough baking appears on B and C, so it is a candidate too.
 
@@ -96,13 +96,13 @@ Set a timer for 15 minutes and do list A only. Search your email and messages fo
 - [ ] Build the brand on it anyway, because three lists means it is authentic
 - [ ] Drop the inventory method, because it has failed
 - [x] Treat it as a hobby for now and run the demand check on your next strongest theme
-- [ ] Invent a new category and educate the market until demand appears
+- [ ] Name a new category around it and keep publishing until the market learns to want it
 
 **Why:** The overlap shows the knowledge is yours; the demand check shows whether it is wanted. A theme needs both before you build a business on it.
 
 ### Q2. You remember being "the person everyone asked about pricing" at an old job, but you cannot find a single message or name to support it. How do you handle the entry?
 - [x] Leave it off list A until you can attach a person and a date to it
-- [ ] Add it, because memory is usually accurate enough
+- [ ] Add it, because a memory that strong is usually accurate enough to count as evidence
 - [ ] Add it twice, since it also shows curiosity
 - [ ] Move it to list C instead
 

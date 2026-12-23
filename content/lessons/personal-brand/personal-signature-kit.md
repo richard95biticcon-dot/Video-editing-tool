@@ -45,7 +45,7 @@ Romaniuk writes for companies with budgets and research panels. A solo person ne
 
 ### A pocket-sized score
 
-You cannot survey a market, but you can ask. Remove your name from three assets and show them to ten people in your audience. Ask, "Whose is this?"
+You cannot survey a market, but you can ask. Remove your name from three or four assets and show them to ten people in your audience. Ask, "Whose is this?"
 
 - **Fame (0-10):** how many name you.
 - **Uniqueness (0-10):** ten minus the number who name someone else.
@@ -84,7 +84,7 @@ Pick three to five assets, at least one of them non-visual, and do not change th
 
 1. **List candidates** under each of the five types from what you already do. Aim for eight to ten.
 2. **Check for clashes.** Search your niche for anyone using something similar. Remove those candidates now.
-3. **Run the ten-person test** on your three strongest, with your name removed.
+3. **Run the ten-person test** on your three or four strongest, with your name removed.
 4. **Sort** using the decision table. Keep three to five in total.
 5. **Write the voice sheet** from five unassisted pieces.
 6. **Record the kit on one page**: each asset, where it appears, and its rule (for example, "sign-off on every email, unchanged").
@@ -92,7 +92,7 @@ Pick three to five assets, at least one of them non-visual, and do not change th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Noor Haddad designs small urban gardens and writes a newsletter for people with shaded courtyards. Her candidates: a dark green and cream color pair, a top-down sketch plan she draws for every project, the sign-off "Plant for the light you have", a monthly format called "One Bed, Three Seasons", and a named idea, the "borrowed view".
+*Hypothetical business; numbers are illustrative.* Beatriz Lobo designs small urban gardens and writes a newsletter for people with shaded courtyards. Her candidates: a dark green and cream color pair, a top-down sketch plan she draws for every project, the sign-off "Plant for the light you have", a monthly format called "One Bed, Three Seasons", and a named idea, the "borrowed view".
 
 She removes her name and asks ten subscribers.
 
@@ -127,14 +127,14 @@ Write one candidate under each of the five asset types, then send your strongest
 - [ ] Use it everywhere, because fame is high
 - [ ] Post more often so fame reaches ten
 - [x] Change or drop it, because low uniqueness means it also promotes someone else
-- [ ] Add your logo and keep it unchanged
+- [ ] Add your logo to every slide and keep the style unchanged, so the link to you gets stronger
 
 **Why:** Repetition raises fame but cannot fix an asset the audience already attaches to another person.
 
 ### Q2. Eight months in, you are tired of your sign-off, and a ten-person check shows only three people linking it to you, none linking it to anyone else. What is the right call?
 - [x] Keep it and repeat it, since it is unique and fame is still building
 - [ ] Replace it with something fresher
-- [ ] Rotate between three sign-offs for variety
+- [ ] Rotate between three sign-offs so that you stay interested and readers get variety
 - [ ] Stop using sign-offs altogether
 
 **Why:** High uniqueness with low fame is a build asset, and changing it now discards the repetition already invested.

@@ -75,9 +75,9 @@ Two rules keep the diagnosis honest. First, read stages in order: a problem upst
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Training sells on-site safety courses. Its marketer runs the same sequence to two segments over six weeks.
+*Hypothetical business; numbers are illustrative.* Calder Grounds Care sells grounds-maintenance contracts. Its marketer runs the same sequence to two segments over six weeks.
 
-| Stage | Warehouse operators | Construction contractors |
+| Stage | Private schools | Business parks |
 | --- | --- | --- |
 | Contacted | 310 | 290 |
 | Delivered | 301 (97%) | 281 (97%) |
@@ -86,11 +86,11 @@ Two rules keep the diagnosis honest. First, read stages in order: a problem upst
 | Held | 8 (89%) | 4 (100%) |
 | Qualified | 6 (75%) | 3 (75%) |
 
-Her dashboard had shown opens above 60 percent for both, so she had assumed the emails were fine and was about to add more contractors to raise meeting numbers.
+Her dashboard had shown opens above 60 percent for both, so she had assumed the emails were fine and was about to add more business parks to raise meeting numbers.
 
-The scorecard says otherwise. Delivery is healthy in both rows and warehouse replies are strong, so deliverability is not the issue. Contractor positive replies are the weak stage in one segment only, which points to message or fit. Rereading ten contractor prospects, she sees the email talks about forklift incidents, a warehouse problem. She rewrites the problem line around working at height.
+The scorecard says otherwise. Delivery is healthy in both rows and school replies are strong, so deliverability is not the issue. Business park positive replies are the weak stage in one segment only, which points to message or fit. Rereading ten business park prospects, she sees the email talks about pitches being ready for match days, a school problem. She rewrites the problem line around entrances and car parks that look neglected to visiting clients.
 
-The warehouse row has its own leak: only 43 percent of positive replies become bookings. She checks timestamps and finds an average of two days before anyone answers an interested prospect. That is a booking fix, not a copy fix, and it applies to her best segment, so she handles it first.
+The school row has its own leak: only 43 percent of positive replies become bookings. She checks timestamps and finds an average of two days before anyone answers an interested prospect. That is a booking fix, not a copy fix, and it applies to her best segment, so she handles it first.
 
 ## Common Mistakes
 
@@ -110,7 +110,7 @@ Create the sheet with the five stages as columns and one row for your largest se
 - [ ] The offer is too expensive
 - [x] Mail may be landing in spam, so test inbox placement
 - [ ] The booking process has too many steps
-- [ ] The qualification criteria are too strict
+- [ ] The qualification criteria are too strict for these segments
 
 **Why:** A drop shared by all segments is unlikely to be a message-fit issue in each; the common factor is deliverability.
 
@@ -125,7 +125,7 @@ Create the sheet with the five stages as columns and one row for your largest se
 ### Q3. A new segment has 40 delivered prospects and no positive replies yet. What is the right call?
 - [x] Mark it too early and keep sending until there is enough volume to judge
 - [ ] Rewrite the whole sequence immediately
-- [ ] Conclude the segment does not respond to outbound
+- [ ] Conclude the segment does not respond to outbound and stop contacting it
 - [ ] Switch the segment to a different sending domain
 
 **Why:** With so few prospects a zero is well within normal variation; diagnosing it would mean acting on noise.

@@ -86,13 +86,13 @@ When they do return, they get a **new message with a new reason**, not the old s
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Larkfield Studio designs packaging for small food brands. Its founder runs a six-touch sequence to 50 brands that have just gained their first regional retail listing. After five touches, 38 have never replied.
+*Hypothetical business; numbers are illustrative.* Larkfield Kitchens rents certified production kitchen space by the shift to small food brands. Its founder runs a six-touch sequence to 50 brands that have just gained their first regional retail listing. After five touches, 38 have never replied.
 
 Her old final email said she was "closing your file", though no file existed and she emailed them again a month later. She replaces it:
 
-"I have written a few times about getting your packaging ready for retail shelves and have not heard back, so I am assuming it is not a priority for Oatbarn right now. This is my last note on it. Have I got that wrong? If the timing is just off, tell me when and I will come back then."
+"I have written a few times about production space for your retail orders and have not heard back, so I am assuming it is not a priority for Oatbarn right now. This is my last note on it. Have I got that wrong? If the timing is just off, tell me when and I will come back then."
 
-She confirms no other touches are queued, then sends it to the 38. Six reply. Three say she has it wrong and ask for examples. Two say the timing is off and name a month. One says they have a designer; she thanks them and marks the record closed.
+She confirms no other touches are queued, then sends it to the 38. Six reply. Three say she has it wrong and ask for examples. Two say the timing is off and name a month. One says they have taken on a kitchen of their own; she thanks them and marks the record closed.
 
 The remaining 32 go to the rest list with an eligible date 120 days out and one trigger to watch: a second retail listing. Seven weeks later one of them announces a supermarket trial. The trigger overrides the interval, and she writes a fresh note about that trial, with no mention of the old thread.
 
@@ -114,7 +114,7 @@ Rewrite the final message of your current sequence using the template, then chec
 - [ ] Nothing, because LinkedIn is a different channel
 - [ ] Add a second breakup message after the LinkedIn note
 - [x] Remove the later touch or move the closing message to the true end
-- [ ] Make the closing message more dramatic so it gets noticed
+- [ ] Make the closing message more dramatic so it gets noticed before the note
 
 **Why:** The send-only-if rule requires that nothing is queued on any channel. A farewell followed by another touch is a false statement.
 
@@ -130,6 +130,6 @@ Rewrite the final message of your current sequence using the template, then chec
 - [x] Contact them now with a new message built around the announcement
 - [ ] Wait the remaining days because the interval is fixed
 - [ ] Restart the original sequence from touch one
-- [ ] Reply on the old thread asking if they saw your earlier emails
+- [ ] Reply on the old thread asking whether they saw your earlier emails
 
 **Why:** A real trigger can shorten the rest period, and a recycled prospect gets a new reason, not a replay of the old sequence.

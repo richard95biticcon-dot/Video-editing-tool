@@ -28,13 +28,13 @@ Three things happen that a single page cannot do. Each piece delivers value befo
 
 ## The Upgrade
 
-The original model quietly assumes a linear audience: people watch piece one, then two, then three. Attention no longer works that way. Someone sees piece two in a forwarded email, another person joins the list the day before open cart, a third watches four minutes of piece one on a phone and nothing else. A chain that depends on every link fails for all of them.
+The sequence is designed to be followed in order: piece one, then two, then three. Walker himself warns against assuming people saw the earlier pieces, and has the later ones open with a short recap. Fragmented attention now calls for taking that further. Someone sees piece two in a forwarded email, another person joins the list the day before open cart, a third watches four minutes of piece one on a phone and nothing else. A chain that depends on every link fails for all of them.
 
 Rebuild the sequence on four rules.
 
 **Rule 1: one piece, one objection.** List the reasons people do not buy, rank them by how often you hear them, and give each piece a single one to resolve. A piece without an assigned objection is entertainment.
 
-**Rule 2: every piece passes the stand-alone test.** Hand it to someone who has seen nothing else. Within the first minute, can they tell who it is for, what problem it addresses, and what they will take away? Does it avoid leaning on phrases like "as we covered last time"? Open each piece with a two-sentence recap that covers the argument so far.
+**Rule 2: every piece passes the stand-alone test.** Hand it to someone who has seen nothing else. Within the first minute, can they tell who it is for, what problem it addresses, and what they will take away? Does it avoid leaning on phrases like "as we covered last time"? Keep Walker's recap and make it strict: open each piece with two sentences that cover the argument so far.
 
 **Rule 3: choose the format by the job, not by habit.**
 

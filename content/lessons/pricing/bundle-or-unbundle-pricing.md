@@ -135,7 +135,7 @@ Count the item combinations in your last 100 orders and write down two numbers: 
 ### Q3. Before launch, 12 percent of orders contained all the bundled items. After launch, bundles are 13 percent of orders. How should you read that?
 - [ ] The bundle is a success, since it sells steadily
 - [ ] The bundle needs a deeper discount to attract more buyers
-- [x] The bundle is mostly discounting purchases that were already happening
+- [x] It is mostly discounting existing purchases
 - [ ] The separate prices are too low
 
 **Why:** A bundle share close to the anyway rate means almost no one upgraded. Those buyers would have bought everything at full price, so the discount was given away.

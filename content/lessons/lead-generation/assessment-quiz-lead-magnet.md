@@ -120,7 +120,7 @@ Spend fifteen minutes on the skeleton. Write your three bucket names, one senten
 **Why:** Every result must name a real gap and a seven-day action. Praise alone leaves the lead with no reason to take a next step.
 
 ### Q3. Which diagnostic question is most likely to produce an honest, useful answer?
-- [x] How many days pass between a new enquiry and your first reply?
+- [x] How many days until a new enquiry gets a reply?
 - [ ] How would you rate your follow-up process from 1 to 10?
 - [ ] Do you believe follow-up is important?
 - [ ] Are you happy with your current results?

@@ -86,17 +86,17 @@ Five to seven rows. If it needs a second page, it has become a report again.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Pawprint Systems sells appointment and records software to independent veterinary clinics. A three-person marketing team has been sending leadership a twelve-chart dashboard that nobody acts on. They replace it with this.
+*Hypothetical business; numbers are illustrative.* Whitecap Linen hires out and launders bed linen for independent hotels. A three-person marketing team has been sending leadership a twelve-chart dashboard that nobody acts on. They replace it with this.
 
 | Row | Job | Primary metric | This month | Median | Decision |
 | --- | --- | --- | --- | --- | --- |
-| Clinic operations guides | Get discovered | New visitors | 4,100 | 3,800 | Fix |
-| Monthly practice-manager email | Returning audience | Net new subscribers | 210 | 120 | Double down |
-| No-show cost calculator | Create demand | Qualified demo requests | 9 | 8 | Fix |
+| Housekeeping operations guides | Get discovered | New visitors | 4,100 | 3,800 | Fix |
+| Monthly housekeeping-manager email | Returning audience | Net new subscribers | 210 | 120 | Double down |
+| Linen-loss cost calculator | Create demand | Qualified quote requests | 9 | 8 | Fix |
 | Opinion posts on industry news | Travel through peers | Shares per 1,000 views | 3 | 11 | Stop |
 | Switching guide used by sales | Help deals close | Deals progressed after use | 7 | 4 | Double down |
 
-The email has beaten 1.5 times its median, 180, for a second month, so it gets a second send each month built from reader replies. The switching guide clears its line for a second month too, and sales asks for a version per competing system. The opinion posts have sat under half their median for three months; their six hours a month move to the switching guides. The two fix rows each get one test: the calculator gains a shorter form, and the guides get answer-first introductions.
+The email has beaten 1.5 times its median, 180, for a second month, so it gets a second send each month built from reader replies. The switching guide clears its line for a second month too, and sales asks for a version for hotels that run their own laundry. The opinion posts have sat under half their median for three months; their six hours a month move to the switching guides. The two fix rows each get one test: the calculator gains a shorter form, and the guides get answer-first introductions.
 
 The meeting takes 25 minutes and produces five decisions, each with a name beside it.
 
@@ -130,10 +130,10 @@ Pick the three things you publish most often. For each, write its one job, its p
 
 **Why:** One month is noise. The stop rule requires a sustained run so that decisions follow a trend, not a blip, and thresholds are never moved after the fact.
 
-### Q3. Why add audience ownership to the original four metric types?
-- [ ] Because subscriber counts are easier to collect than revenue
-- [ ] Because it replaces the need to measure leads and sales
-- [x] Because it captures the audience you can reach again without depending on a platform or a search click
-- [ ] Because consumption metrics are no longer available
+### Q3. Search visits are falling as AI summaries answer questions without a click, and reach on your main social platform swings from week to week. Which scorecard row tells you whether this quarter's results will carry into the next?
+- [ ] New visitors to the guides
+- [ ] Shares per 1,000 views on opinion posts
+- [x] Net new subscribers and returning visitors
+- [ ] Total views across every channel
 
-**Why:** Consumption shows a visit happened; ownership shows whether you kept the relationship, which is what makes future results less dependent on rented reach.
+**Why:** Audience ownership measures the people you can reach again without a platform's feed or a search click. The other three count visits and reach that have to be won again each time.

@@ -58,9 +58,9 @@ Break-even close rate = previous profit per lead / new margin per sale
 
 - **Sample:** a minimum number of decided quotes per step, chosen in advance. Twenty is a workable floor for a
   small business. It is still a small sample, so it can only detect clear differences.
-- **Climb** if the step's close rate is above break-even.
-- **Extend** by half the sample if the result is within one sale of break-even, in either direction. One sale is
-  noise.
+- **Climb** if the step beats break-even by more than one sale.
+- **Extend** once, by half the sample, if the result is within one sale of break-even in either direction. One
+  sale is noise. After the extension, decide on the combined result: above break-even, climb; below it, stop.
 - **Stop** if the step falls short by more than one sale. Step back down to the previous price and stay there.
 
 Two conditions keep the comparison honest. Keep your lead sources steady during the ladder, because a step that
@@ -105,8 +105,8 @@ The owners plan steps at $4,400, $4,850 and $5,300, with 20 decided quotes per s
 | 3 | $5,300 | $3,700 | 32.2% (7 of 20) | 4 of 20 (20%) | $740 | Stop |
 
 Step 1 needed 960 / 2,800 = 34.3 percent and got 40. Step 2 needed 1,120 / 3,250 = 34.5 percent, which is 6.9
-sales out of 20; seven sales is within one sale of that, so the rule says extend by ten quotes. At 11 of 30 it
-clears. Step 3 needed 1,192 / 3,700 = 32.2 percent, about 6.4 sales, and got four: short by more than one sale.
+sales out of 20; seven sales is within one sale of that, so the rule says extend by ten quotes. At 11 of 30,
+against a break-even of 10.3, it clears. Step 3 needed 1,192 / 3,700 = 32.2 percent, about 6.4 sales, and got four: short by more than one sale.
 
 The studio steps back to $4,850 and stays there. Note what the folk method would have done: the close rate
 slipped at step 2, which is where a nervous owner retreats, yet profit per lead was at its highest there. Under
@@ -134,13 +134,13 @@ climb, extend and stop rules, on one dated page.
 
 ## Quiz
 
-### Q1. At $2,000 you close 50 percent of leads with a $1,000 margin. You raise to $2,300 (margin $1,300) and close 42 percent over a full sample. What does the rule say?
+### Q1. At $2,000 you close 50 percent of leads with a $1,000 margin. You raise to $2,300 (margin $1,300) and close 21 of 50 quotes, which is 42 percent. What does the rule say?
 - [ ] Step back, because the close rate fell by eight points
 - [x] Climb, because profit per lead rose from $500 to $546
 - [ ] Extend, because any fall in close rate needs more data
 - [ ] Stop the ladder and split-test the two prices
 
-**Why:** Break-even is 500 / 1,300, about 38.5 percent. A 42 percent close rate clears it by more than one sale in a normal sample, so the higher step earns more per lead.
+**Why:** Break-even is 500 / 1,300, about 38.5 percent. That is 19.2 sales out of 50, and 21 clears it by more than one sale, so the higher step earns more per lead.
 
 ### Q2. A prospect was quoted the old price ten days ago on a quote valid for 21 days. Your ladder moved up yesterday. What should you do?
 - [ ] Withdraw the quote and send the new price

@@ -64,7 +64,7 @@ So turn the rule into a written artifact with a fixed shape.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill People is a two-person HR consultancy. Its founder has a first call with Dara, operations manager at a 40-person architecture practice. The managing partner, who signs anything over $5,000, was not on the call.
+*Hypothetical business; numbers are illustrative.* Thistledown People is a two-person HR consultancy. Its founder has a first call with Dara, operations manager at a 40-person architecture practice. The managing partner, Priya, who signs anything over $5,000, was not on the call.
 
 ```text
 Subject: Summary of today's call: onboarding and contracts at Marsh Architects
@@ -80,7 +80,7 @@ different versions, none reviewed since 2021.
 What it costs: you estimated each slow start at roughly six weeks of lost
 billable time, and you are hiring five people this year.
 
-What we agreed: Fernhill People (we set up HR basics for firms under 100
+What we agreed: Thistledown People (we set up HR basics for firms under 100
 staff) will scope a fixed-fee project covering one contract template and a
 30-day onboarding plan. I gave a range of $7,000 to $9,000.
 
@@ -94,7 +94,7 @@ Open question: does Priya want the partners' contracts included, or staff only?
 If any of this does not match your memory, tell me. I would rather fix it now.
 ```
 
-Dara replies within the hour: the contracts were last reviewed in 2019, not 2021, and she has forwarded the message to Priya. The managing partner now reads the problem, the cost in Dara's figures and the price range before the decision call, instead of hearing "it seemed good."
+Dara replies within the hour: the contracts were last reviewed in 2019, not 2021, and she has forwarded the message to Priya, who now reads the problem, the cost in Dara's figures and the price range before the decision call, instead of hearing "it seemed good."
 
 ## Common Mistakes
 

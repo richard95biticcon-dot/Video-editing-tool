@@ -53,15 +53,15 @@ Give every listener a rung, every rung a number, and yourself one job per rung.
 | 4. Email subscriber | A way to reach them outside the app | Sign-ups on a page mentioned only on the show | Offer one resource that extends the episode, at one short spoken link |
 | 5. Buyer | Money | New customers who name the show when asked how they found you | Describe your offer plainly, say who it suits and who it does not |
 
-**The decision rule:** work on the lowest rung that is leaking. If samplers leave before the midpoint, a better call to action is wasted effort. If you have plenty of regulars and no email subscribers, the episodes are fine and the ask is missing. The mechanics of rungs four and five get their own lessons: *One Call to Action Per Episode: Moving Listeners From Earbuds to Your Email List* and *Prove What the Show Is Worth: Three Attribution Signals and a Show P&L*.
+**The decision rule:** work on the lowest rung that is leaking. If samplers leave before the midpoint, a better call to action (the one thing you ask listeners to do next) is wasted effort. If you have plenty of regulars and no email subscribers, the episodes are fine and the ask is missing. The mechanics of rungs four and five get their own lessons: *One Call to Action Per Episode: Moving Listeners From Earbuds to Your Email List* and *Prove What the Show Is Worth: Three Attribution Signals and a Show P&L*.
 
 ## How to Apply It
 
 1. **Write the show's job in one sentence.** "This show moves [listener] from never having heard of us to [rung 4 or 5 outcome]."
-2. **Fill in the ladder with last month's numbers.** Use your hosting dashboard and the listening apps' own analytics for rungs one to three, your email tool for rung four, and your intake form or sales notes for rung five. Write "unknown" where you cannot measure yet.
+2. **Fill in the ladder with last month's numbers.** Use your hosting dashboard (the service that stores and distributes your episodes) and the listening apps' own analytics for rungs one to three, your email tool for rung four, and your intake form or sales notes for rung five. Write "unknown" where you cannot measure yet.
 3. **Fix the unknowns first.** No show-only sign-up page? Create one. No "how did you hear about us" question? Add it.
-4. **Find the largest drop** between two neighbouring rungs.
-5. **Commit to the single action for that rung** for the next six episodes, then re-read the ladder.
+4. **Find the lowest leaking rung.** Read up from rung one and stop at the first large drop or the first "unknown".
+5. **Commit to the single action for that rung** for the next six episodes, then fill in the ladder again.
 
 ## Worked Example
 
@@ -96,13 +96,13 @@ Three months later the page shows 41 sign-ups and the form shows 3 of 6 new clie
 
 ## Action Step
 
-Draw the five-rung table on one page. Fill in each rung with last month's number or the word "unknown", circle the largest drop or the first unknown, and write beside it the one host action you will repeat for the next six episodes.
+Draw the five-rung table on one page. Fill in each rung with last month's number or the word "unknown", circle the lowest rung with a large drop or an unknown, and write beside it the one host action you will repeat for the next six episodes.
 
 ## Quiz
 
 ### Q1. A show gets steady plays, but analytics show most new listeners leave within the first five minutes. Which change should come first?
 - [ ] Add a stronger pitch for the paid offer near the start
-- [ ] Create a lead magnet with a short link
+- [ ] Create a free resource for email sign-ups and mention its short link in every episode
 - [x] Rework the opening so it states who the episode is for and what they will get
 - [ ] Ask listeners to follow the show in the first thirty seconds
 

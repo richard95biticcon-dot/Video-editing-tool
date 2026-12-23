@@ -98,7 +98,7 @@ The decision rule says: narrow the buyer or make the mechanism measurably easier
 
 - **Classifying your market from memory.** You remember the offers you admire. Collect the ten the buyer sees.
 - **Treating a stage-five market as a signal to get vague.** Identity offers still need entry criteria and proof from named people; a mood is not an offer.
-- **Inventing a mechanism to match the stage.** If the diagnostic says mechanism and you do not have one, change the delivery first. *Build a Real Mechanism Into the Offer* covers how.
+- **Inventing a mechanism to match the stage.** If the diagnostic says mechanism and you do not have one, change the delivery first. The lesson *Build a Real Mechanism Into the Offer: Show Why This Works When Other Things Failed* covers how.
 - **Outshouting the market.** When three rivals have enlarged the claim, a fourth enlargement lowers belief in all of them, yours included.
 
 ## Action Step
@@ -108,15 +108,15 @@ Open a blank sheet with three columns: offer, lead in one line, lead type. Fill 
 ## Quiz
 
 ### Q1. Your tally of ten competing offers shows 2 claims, 5 bigger claims, 3 mechanisms and nothing higher. What should your offer be built around?
-- [ ] An even larger version of the common promise
+- [ ] An even larger version of the promise that most competitors already make
 - [ ] A community identity with entry criteria
-- [x] A mechanism that exists in your delivery, with a demonstration as proof
+- [x] A mechanism that exists in your delivery
 - [ ] A plain statement of the outcome
 
-**Why:** Three offers lead with a mechanism, so the market is at stage three. The offer needs a real mechanism, and a demonstration is the proof that matches it.
+**Why:** Three offers lead with a mechanism, so the market is at stage three. The offer needs a real mechanism, with a demonstration as the matching proof.
 
 ### Q2. A market's offers have all started naming clever methods within a few months, yet delivery among the providers looks unchanged. What is the sound reading?
-- [x] Treat the market as at least one stage later than it looks and compete on proof buyers can check
+- [x] Assume it is one stage later than it looks and compete on checkable proof
 - [ ] The market has moved back to stage one, so lead with a plain claim
 - [ ] Sophistication no longer applies, so ignore competitors' offers
 - [ ] Copy the most common method name so buyers recognise it
@@ -125,8 +125,8 @@ Open a blank sheet with three columns: offer, lead in one line, lead type. Fill 
 
 ### Q3. Which lead should be classed as an improved mechanism?
 - [ ] "Lose the back pain for good"
-- [ ] "For desk workers who are done with quick fixes"
+- [ ] "For desk workers who are done with quick fixes and want a routine that fits a working day"
 - [ ] "Twice the relief in half the time"
-- [x] "The only mobility method that adapts to your scan results instead of a fixed routine"
+- [x] "The only mobility method that adapts to your scan results"
 
 **Why:** It presents a method and positions it as better than other methods. The others are a claim, an identity lead and a bigger claim.

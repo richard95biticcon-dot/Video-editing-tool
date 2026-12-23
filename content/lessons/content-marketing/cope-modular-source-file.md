@@ -42,7 +42,7 @@ The adaptation is a **source file**: one document per big idea, built from seven
 | OBJECTION | A doubt a buyer raises, with your honest answer |
 | NEXT STEP | What the reader can do, and where |
 
-Every block carries four fields:
+Every block has an ID and four fields:
 
 ```
 ID:        N-02
@@ -117,10 +117,10 @@ Take your strongest published piece and create a document with the seven block l
 
 **Why:** A figure with no source block is unverified, however plausible. The rule is blocks in, nothing else in, followed by a check of every figure against the file.
 
-### Q3. How does the marketing source file differ from the original NPR approach?
-- [x] It stores the parts of an argument for re-expression, rather than the parts of a page for display
-- [ ] It abandons modularity in favour of finished documents
-- [ ] It requires an API and a developer to maintain
-- [ ] It is designed for one format only
+### Q3. A two-person team adopts COPE by saving each article as a title, a summary, body text and images. Every sales one-pager and talk is still written from scratch. What should change?
+- [x] Store the parts of the argument (claims, proofs, stories, numbers, objections) so new formats can be assembled from them
+- [ ] Add more page parts, such as subheadings and captions, to the stored structure
+- [ ] Hire a developer to build an API that serves the page parts to each channel
+- [ ] Keep only the finished article and ask an AI tool to reformat it when needed
 
-**Why:** NPR separated a story's components from layout so many screens could display it. A marketing team needs claims, proofs, stories and numbers it can recombine into different formats.
+**Why:** Page parts help one story display on many screens. A marketing team needs one idea re-expressed in different formats, which takes reusable pieces of the argument, each with a source.

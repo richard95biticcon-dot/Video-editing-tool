@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The topic of a lead magnet decides who shows up. A popular topic can fill your list with people who will never buy, and a generous one can solve so much that nobody needs the paid offer. Score topics before you build, and the list you get is a list of future customers.
+The topic of a lead magnet, the free thing you offer in return for contact details, decides who shows up. A popular topic can fill your list with people who will never buy, and a generous one can solve so much that nobody needs the paid offer. Score topics before you build, and the list you get is a list of future customers.
 
 ## The Baseline
 
@@ -30,7 +30,7 @@ That is the right starting point. In practice, "narrow and meaningful" leaves a 
 
 Two failures account for most disappointing lead magnets, and they pull in opposite directions.
 
-- **The crowd-pleaser.** The topic interests far more people than could ever buy from you. Opt-ins look healthy; sales conversations do not happen.
+- **The crowd-pleaser.** The topic interests far more people than could ever buy from you. Sign-ups look healthy; sales conversations do not happen.
 - **The over-solver.** The magnet handles the whole job. People are grateful, finished, and gone.
 
 The scorecard checks for both. Rate each candidate topic from 0 to 2 on five questions.
@@ -88,10 +88,10 @@ Write five candidate topics as problems. Score each on the five questions with o
 
 ## Quiz
 
-### Q1. A tax accountant for freelancers scores a topic "50 money-saving tips for everyone" at 9 overall but 0 on buyer fit. What should she do?
-- [ ] Build it, because 9 clears the minimum score
-- [ ] Build it and add a stronger pitch at the end
-- [x] Reject it, because a zero on buyer fit cannot be offset by other scores
+### Q1. A tax accountant for freelancers scores a topic "50 money-saving tips for everyone" at 8 overall but 0 on buyer fit. What should she do?
+- [ ] Build it, because 8 meets the minimum score
+- [ ] Build it and add a stronger pitch at the end to filter for buyers
+- [x] Reject it, because buyer fit carries a floor
 - [ ] Lower the threshold so more topics qualify
 
 **Why:** Buyer fit carries a floor. A topic that attracts people unlike your customers produces a large list and few sales, whatever its total.
@@ -108,6 +108,6 @@ Write five candidate topics as problems. Score each on the five questions with o
 - [ ] Build the highest scorer anyway, since it is the best available
 - [ ] Add more formats, such as a video version, to raise the scores
 - [ ] Combine all six into one comprehensive guide
-- [x] Narrow your best topic to a more specific person or moment and score it again
+- [x] Narrow your best topic and score it again
 
 **Why:** Low scores usually come from a topic that is too broad. Narrowing raises specificity, quick win and often urgency; combining topics makes every one of them worse.

@@ -32,7 +32,7 @@ He also asks you to state the hypothesis as numbers: at least X percent of Y wil
 
 ## The Upgrade
 
-Savoia gives the principle and a rough ordering. What is missing is a sheet to fill in after a test and a rule that stops you grading your own homework kindly.
+Savoia gives the principle and sketches an illustrative points scale of his own, on which opinions score nothing and money put down scores most. The ladder below is this lesson's adaptation of that idea, with its own rungs and values. What it adds is a sheet to fill in after a test and a rule that stops you grading your own homework kindly.
 
 ### The evidence ladder
 

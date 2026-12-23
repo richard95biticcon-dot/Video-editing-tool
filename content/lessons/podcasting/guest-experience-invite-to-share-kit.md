@@ -49,7 +49,7 @@ Hi [Name] - I host [show], for [listener in a few words]. I would like
 to talk with you about [angle: the one thing, not your whole career],
 because [specific thing they did or said]. 40 minutes, recorded
 remotely, audio only. If that sounds good, here are times: [link].
-If not, no problem at all.
+If the timing is wrong, a one-word reply is fine.
 
 2. CONFIRMATION
 You are booked for [date, time, time zone]. Join link: [link].
@@ -93,11 +93,11 @@ Three rules make the kit work. Write the posts about the **guest's idea**, not a
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Molar Metrics makes scheduling software for dental practices and runs a show where practice managers explain how they fixed one operational problem. Host Tomas has published 20 interviews. Looking back, 6 of 20 bookings were missed or moved, and only 2 guests shared.
+*Hypothetical business; numbers are illustrative.* Molar Metrics makes scheduling software for dental practices and runs a show where practice managers explain how they fixed one operational problem. Host Rafael has published 20 interviews. Looking back, 6 of 20 bookings were missed or moved, and only 2 guests shared.
 
 He installs the journey. The invitation now names the angle, for example how one manager cut last-minute cancellations with a deposit policy. The confirmation states the time in the guest's time zone and asks for a specific story. The reminder carries a reschedule link.
 
-For the kit, Tomas writes the posts about the guest's result, not the podcast. One begins with the manager's own lesson about deposits and mentions the show only in the last line. He adds a captioned clip and a quote image in a neutral design that does not look like an advertisement for his software.
+For the kit, Rafael writes the posts about the guest's result, not the podcast. One begins with the manager's own lesson about deposits and mentions the show only in the last line. He adds a captioned clip and a quote image in a neutral design that does not look like an advertisement for his software.
 
 Across the next 10 guests, 1 booking moves and 6 guests post. Two of them reshare his post instead of using the kit, so he keeps that option in the template. One guest replies that the software logo on the quote image made it awkward to post on her practice's page. He removes it.
 

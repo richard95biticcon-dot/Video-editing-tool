@@ -72,7 +72,7 @@ Adjust the window to your product; a bonus meant for month three needs a later c
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kiln & Co Wholesale is an eight-week programme, priced at $650, that helps studio potters start selling to shops. It came with three bonuses. The founder checks the last 60 buyers.
+*Hypothetical business; numbers are illustrative.* Shelf Ready is an eight-week programme, priced at $650, that helps studio potters start selling to shops. It came with three bonuses. The founder checks the last 60 buyers.
 
 | Bonus | Ten-minute test | Use event | Usage |
 | --- | --- | --- | --- |
@@ -82,9 +82,9 @@ Adjust the window to your product; a bonus meant for month three needs a later c
 
 The calculator stays. The other two are replaced.
 
-- **Wholesale Benchmark Sheet (own data).** Anonymised wholesale prices, minimum order sizes and payment terms from 140 past members' line sheets, by product type. Use event: the member marks where their own prices fall.
+- **Wholesale Benchmark Sheet (own data).** Anonymised wholesale prices, minimum order sizes and payment terms from 140 past members' line sheets (the price lists makers send to shops), by product type. Use event: the member marks where their own prices fall.
 - **Line Sheet Teardown (a person).** A ten-minute recorded review of the member's line sheet by the founder, returned within five working days. Use event: a line sheet submitted. Cost: about 15 minutes per member.
-- **Packaging Partner Rate (perk).** 12% off a first order with a packaging supplier, negotiated with no commission to Kiln & Co and stated as such. Use event: code redeemed.
+- **Packaging Partner Rate (perk).** 12% off a first order with a packaging supplier, negotiated with no commission to Shelf Ready and stated as such. Use event: code redeemed.
 
 After the next group of 40 buyers:
 

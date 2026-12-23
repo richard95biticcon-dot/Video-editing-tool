@@ -83,7 +83,7 @@ includes, then lean harder on parts 2, 4 and 5.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chalkline is a bouldering gym with 620 members paying $68 a
+*Hypothetical business; numbers are illustrative.* Sawtooth is a shared workshop (a makerspace) with 620 members paying $68 a
 month. The owner plans to move everyone to $76. His first draft:
 
 ```text
@@ -94,14 +94,14 @@ It is sent-ready on the 22nd, nine days before the change. The pre-check: reason
 (under one cycle), who is affected passes, what you get fails (nothing stated), alternative fails. One out of five.
 
 His private sentence is: "The lease renewal added $3,100 a month, and since the last price change we have added
-a second route-setter and now reset walls weekly instead of fortnightly." Both facts are true and visible to any
+a second technician and now service the machines weekly instead of fortnightly." Both facts are true and visible to any
 member. The rewrite:
 
 ```text
 From 1 March, monthly membership moves from $68 to $76. This is our first change in three years.
 
 Two reasons. Our lease renewed this winter at a higher rent. And since last spring we have had a
-second route-setter, which is why the walls now change every week instead of every two.
+second technician, which is why the machines are now serviced every week instead of every two.
 
 This applies to every monthly member. Three options:
 - Do nothing, and the new price starts 1 March.
@@ -132,9 +132,9 @@ the announcement pass or fail on the five parts. Rewrite the weakest part in ful
 
 ### Q1. A venue is fully booked every weekend and raises prices, telling customers the cause is "increased operating costs," which have not changed. What is the main problem?
 - [ ] The increase is too large
-- [ ] Customers were given too many options
+- [ ] Raising prices while demand is strong is unfair whatever reason is given
 - [x] The stated reason is untrue, so it is dishonest and likely to be exposed
-- [ ] Cost reasons never work
+- [ ] A cost reason only works when it comes with an exact percentage
 
 **Why:** A cost reason is accepted when it is real. An invented one fails the reason test and puts trust at risk the moment anyone checks.
 

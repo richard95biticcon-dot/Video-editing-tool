@@ -120,7 +120,7 @@ Go through your last ten qualified conversations. Mark each one yes or no: did y
 ## Quiz
 
 ### Q1. A seller's close rate looks poor. Her notes show that in 12 of 20 qualified conversations she ended by promising to send information. What should she fix first?
-- [ ] Her objection handling, since buyers are clearly hesitating
+- [ ] Her objection handling, since buyers who ask for information are clearly hesitating
 - [ ] Her pricing, since buyers are not committing
 - [x] Her offer rate, by making an explicit proposal in every qualified conversation
 - [ ] Her follow-up emails, since most deals are decided afterwards

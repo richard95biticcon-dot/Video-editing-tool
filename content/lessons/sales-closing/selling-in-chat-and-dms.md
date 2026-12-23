@@ -107,8 +107,8 @@ Open your last five message conversations with leads. For each, mark where you a
 
 ## Quiz
 
-### Q1. A lead for your $90 template pack answers your questions quickly and you have confirmed your summary. One decision-maker, standard product. What next?
-- [ ] Send a booking link so you can present properly on a call
+### Q1. A lead for your $90 template pack, priced well under your no-call ceiling, answered four questions and confirmed your summary. One decision-maker, standard product. What next?
+- [ ] Send a booking link so that you can present the pack properly on a short call first
 - [ ] Ask three more questions to be thorough
 - [ ] Send your full brochure and wait
 - [x] Recommend the pack, state the price and send the purchase link in the chat

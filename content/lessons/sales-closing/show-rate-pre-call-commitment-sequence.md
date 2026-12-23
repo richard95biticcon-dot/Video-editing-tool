@@ -63,7 +63,7 @@ Every message carries the same line: "If the time stops working, reply R and we'
 
 ### The booking-window rule
 
-Commitment tends to fade with waiting, and your own numbers will show how fast. Group your last sixty or more booked calls by days between booking and call, and calculate show rate for each group. Then set your calendar to offer slots **no further out than the longest wait whose show rate is within ten percentage points of your same-day and next-day bookings**. If you lack the data, start by offering only the next three working days and measure from there.
+Commitment tends to fade with waiting, and your own numbers will show how fast. Group your last sixty or more booked calls by days between booking and call, and calculate show rate for each group. Then set your calendar to offer slots **no further out than the longest wait whose show rate is within ten percentage points of your shortest-wait group** (the calls booked only a day or two ahead). If you lack the data, start by offering only the next three working days and measure from there.
 
 ### What to track
 
@@ -82,7 +82,7 @@ One line you do not cross: no invented scarcity ("only one slot left" when there
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Oak and Ember designs and fits kitchens, and sells through a 40-minute video design consultation. Of 80 consultations booked last quarter, 49 were held: a 61 percent show rate. The calendar allowed bookings up to three weeks ahead, and prospects received two automated reminders.
+*Hypothetical business; numbers are illustrative.* Oak and Ember supplies and installs wood-burning stoves, and sells through a 40-minute video consultation. Of 80 consultations booked last quarter, 49 were held: a 61 percent show rate. The calendar allowed bookings up to three weeks ahead, and prospects received two automated reminders.
 
 The owner, Marisol, sorts the 80 bookings by lag:
 
@@ -95,7 +95,7 @@ The owner, Marisol, sorts the 80 bookings by lag:
 
 The 3-5 day group is within ten points of the first group; the 6-10 group is not. She caps the calendar at five days ahead.
 
-She adds the booking question, and the answers are specific: "work out whether we can fit an island without moving the plumbing". The confirmation repeats that sentence and asks for a YES. The preparation task is three photos of the room and the length of the longest wall.
+She adds the booking question, and the answers are specific: "find out whether our old chimney can take a stove without being rebuilt". The confirmation repeats that sentence and asks for a YES. The preparation task is three photos of the fireplace and the width of its opening.
 
 By source, enquiries from her showroom page held 34 of 44 calls; a giveaway campaign held 6 of 19. She keeps the giveaway leads but routes them to a short phone check before offering a consultation.
 
@@ -116,9 +116,9 @@ Write your booking question and your confirmation message, using the templates a
 ## Quiz
 
 ### Q1. A prospect books a call for next Tuesday, writes a detailed answer to your booking question, but does not reply YES to the confirmation. What is the best next move?
-- [ ] Assume they will come, since they wrote a detailed answer
+- [ ] Assume they will come, since someone who wrote such a detailed answer has clearly committed already
 - [ ] Cancel the slot and give it to someone else
-- [x] Send one short personal message that repeats their goal and offers to keep or move the time
+- [x] Send one short personal message repeating their goal and offering to keep or move the time
 - [ ] Send three more automated reminders
 
 **Why:** The missing YES is an early signal, not a verdict. A personal check with an easy reschedule recovers the call or frees the slot while there is still time.

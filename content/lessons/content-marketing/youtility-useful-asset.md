@@ -28,7 +28,7 @@ His further point is about relevance. Usefulness depends on understanding what t
 
 ## The Upgrade
 
-"Would they pay for it?" is the right bar and a poor planning tool. Asked in a meeting, everyone says yes about their own idea. The result is the familiar gated PDF that is downloaded once and never opened. Three decisions make the principle buildable.
+"Would they pay for it?" is the right bar and a poor planning tool. Asked in a meeting, everyone says yes about their own idea. The result is the familiar gated PDF (one locked behind a sign-up form) that is downloaded once and never opened. Three decisions make the principle buildable.
 
 ### Decision 1: is it useful enough? The four-job rubric
 
@@ -76,17 +76,17 @@ If repeat use is low, the task is not recurring or the tool is too awkward. If s
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Greenbank Nursery grows hedging and shrubs and sells wholesale to landscape contractors. Its marketer, Joss, has been asked for "a planting guide PDF".
+*Hypothetical business; numbers are illustrative.* Selvedge and Co sells furnishing fabric wholesale to curtain makers and upholsterers. Its marketer, Joss, has been asked for "a fabric care guide PDF".
 
-Joss lists tasks instead. The one contractors complain about most is quoting: working out how many plants a hedge or border needs at a given spacing, then adding an allowance for losses. Underestimate and the contractor makes a second trip at their own cost.
+Joss lists tasks instead. The one makers complain about most is quoting: working out how many metres of fabric a job needs at a given width and pattern repeat, then adding an allowance for matching and mistakes. Underestimate and the maker reorders at their own cost.
 
-Rubric scores for a plant quantity calculator: saves time 2, saves money 2, reduces risk 1, helps decide 1. Total 6. The planting guide scores 1, 0, 1, 0, a total of 2, and fails.
+Rubric scores for a fabric quantity calculator: saves time 2, saves money 2, reduces risk 1, helps decide 1. Total 6. The care guide scores 1, 0, 1, 0, a total of 2, and fails.
 
-The task is to work out a number from inputs, so the format is a calculator. Version one is a shared spreadsheet: enter the length of run, choose the species, and it returns the plant count at recommended spacing with a 5 percent loss allowance and the number of trays to order. It names no Greenbank prices and works for plants bought anywhere.
+The task is to work out a number from inputs, so the format is a calculator. Version one is a shared spreadsheet: enter the window or panel measurements, choose the fabric width and pattern repeat, and it returns the metres needed with a 5 percent allowance, rounded up to the next half metre. It names no Selvedge prices and works for fabric bought anywhere.
 
-Three contractors test it. Two ask for a double-row option, which goes into version two.
+Three makers test it. Two ask for a lined-curtain option, which goes into version two.
 
-After 60 days, 64 contractors have used it and 27 have returned at least once, a repeat rate of 42 percent. Nine new trade accounts mention "the spacing calculator" when they first call, and none of those nine were on the mailing list. The planting guide would have told Joss none of this.
+After 60 days, 64 makers have used it and 27 have returned at least once, a repeat rate of 42 percent. Nine new trade accounts mention "the fabric calculator" when they first call, and none of those nine were on the mailing list. The care guide would have told Joss none of this.
 
 ## Common Mistakes
 
@@ -122,6 +122,6 @@ Write down five tasks your buyers perform around what you sell. Score each on th
 - [x] It attracted curiosity but is not being relied on, so the task or the tool needs rethinking
 - [ ] It is a clear success, because downloads are high
 - [ ] It needs a longer sign-up form to qualify users
-- [ ] It should be promoted more heavily before judging it
+- [ ] It has not reached enough people yet, so it should be promoted more heavily before anyone judges it
 
 **Why:** Repeat use and unprompted sharing are the usefulness signals, and both being absent means high downloads reflect interest in the promise, not value in use.

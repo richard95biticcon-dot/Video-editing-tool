@@ -73,9 +73,9 @@ It gets you the real objection, tells you whether the kit held up and shows you 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rotaline sells shift-scheduling software. Its account executive has had two enthusiastic calls with Tobias, a depot supervisor at a regional parcel carrier with 140 drivers. Tobias calls the product brilliant. Asked to bring the operations director to a call, he says twice that she is very busy.
+*Hypothetical business; numbers are illustrative.* Rotaline sells shift-scheduling software. Its account executive has had two enthusiastic calls with Gareth, a depot supervisor at a regional parcel carrier with 140 drivers. Gareth calls the product brilliant. Asked to bring the operations director to a call, he says twice that she is very busy.
 
-The seller keeps Tobias informed and asks who feels the scheduling problem in the budget. He names Mirela, the regional operations manager. On the first call she is blunt and questions every claim. Asked to export three months of overtime data, she sends it the next morning. That is the test passed.
+The seller keeps Gareth informed and asks who feels the scheduling problem in the budget. He names Mirela, the regional operations manager. On the first call she is blunt and questions every claim. Asked to export three months of overtime data, she sends it the next morning. That is the test passed.
 
 The kit is built from her export:
 
@@ -100,7 +100,7 @@ Choose your most important open deal with more than one decision-maker. Write do
 ## Quiz
 
 ### Q1. Your contact replies to every email within minutes and says the team will love your product. Twice she has not made the introduction to her director that she agreed to. How should you treat her?
-- [ ] As a champion, because her enthusiasm will carry the internal meeting
+- [ ] As a champion, because her enthusiasm and fast replies will carry the internal meeting
 - [ ] As a blocker, and stop communicating with her
 - [x] As a friendly contact, and ask her who would need to care about this for it to move
 - [ ] As a champion who needs a discount to take to her director

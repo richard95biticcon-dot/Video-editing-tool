@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Nobody can judge a lead magnet they have not opened, so they judge the name. The name is therefore the part to test first, and it can be tested before the magnet exists. Write several, put the best in front of real people, and let their responses choose.
+Nobody can judge a lead magnet (the free item you offer in return for contact details) they have not opened, so they judge the name. The name is therefore the part to test first, and it can be tested before the magnet exists. Write several, put the best in front of real people, and let their responses choose.
 
 ## The Baseline
 
@@ -46,7 +46,7 @@ Write at least two per pattern. Patterns can combine. Ten is the minimum because
 
 ### Stage 2: The specificity check
 
-AI writing tools, and tired humans, default to titles such as "The Ultimate Guide to Email Marketing." Titles like that are everywhere, which makes them invisible. Run each candidate through three questions:
+AI writing tools, and tired humans, default to titles such as "The Ultimate Guide to Social Media." Titles like that are everywhere, which makes them invisible. Run each candidate through three questions:
 
 1. **Swap test.** Could a competitor in a different niche put their logo on this title unchanged? If yes, cut it or sharpen it.
 2. **Who test.** Does the name, or its one-line description, make clear who it is for?
@@ -84,13 +84,13 @@ Rules for a fair test:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Imogen is a freelance email marketer for small online stores. Her magnet idea: a way to find the automated emails a store is missing. Her first title, produced by an AI tool, was "The Ultimate Email Marketing Checklist." It fails the swap test immediately.
+*Hypothetical business; numbers are illustrative.* Imogen runs Shelf Sense, a one-person consultancy that helps independent gift shops manage their stock. Her magnet idea: a way to find the product lines that are tying up a shop's cash. Her first title, produced by an AI tool, was "The Ultimate Inventory Management Checklist." It fails the swap test immediately.
 
 She writes ten names. Three survive the check:
 
-- **A (outcome):** "Find the Sales Your Store's Emails Are Missing"
-- **B (time frame + number):** "The 20-Minute Flow Audit: 7 Automated Emails Every Store Should Have Running"
-- **C (named method):** "The Leaky Flow Map"
+- **A (outcome):** "Find the Cash Sitting on Your Gift Shop's Shelves"
+- **B (time frame + number):** "The 20-Minute Slow Stock Audit: 7 Checks That Show Which Lines to Stop Reordering"
+- **C (named method):** "The Slow Shelf Map"
 
 She has 900 subscribers and splits them into three random groups of 300. Each gets the same short email with a different subject line and one instruction: reply "audit" to get it. Her rule, set in advance: the winner needs double the runner-up.
 
@@ -100,7 +100,7 @@ She has 900 subscribers and splits them into three random groups of 300. Each ge
 | B | 300 | 138 | 24 | 8.0% |
 | C | 300 | 96 | 6 | 2.0% |
 
-B clears the rule. Her own favorite was C. She builds the audit so that it genuinely takes about 20 minutes and covers exactly seven emails, then sends it to all 39 people who replied.
+B clears the rule. Her own favorite was C. She builds the audit so that it genuinely takes about 20 minutes and covers exactly seven checks, then sends it to all 39 people who replied.
 
 ## Common Mistakes
 
@@ -126,7 +126,7 @@ Write your magnet's one-sentence description, then draft ten names with at least
 
 ### Q2. Which title passes the specificity check best?
 - [ ] "The Complete Guide to Better Marketing"
-- [ ] "Ultimate Growth Secrets Revealed"
+- [ ] "7 Hiring Mistakes to Avoid"
 - [ ] "Everything You Need to Know About Hiring"
 - [x] "The 15-Minute Hiring Scorecard for Cafe Owners Taking On Their First Manager"
 

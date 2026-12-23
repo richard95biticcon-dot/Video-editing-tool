@@ -86,7 +86,7 @@ The refund was answering a 1. The manager's fear is a room of 40 colleagues roll
 - **Quiet way out:** if the pilot scores below 8 out of 10 in the team's anonymous feedback, the engagement ends by email. Nothing was announced, so nothing has to be explained.
 - **Cover for the champion:** a one-page results summary she can forward to her director.
 
-The refund stays as one plain line lower in the proposal. The pilot leads. In the following quarter, most new conversations start with the pilot, and the objection about being sure almost disappears from her notes.
+The refund stays as one plain line lower in the proposal. The pilot leads. In the following quarter, most new conversations start with the pilot, and the objection about being sure almost disappears from the founder's notes.
 
 ## Common Mistakes
 
@@ -98,7 +98,7 @@ The refund stays as one plain line lower in the proposal. The pilot leads. In th
 
 ## Action Step
 
-Take your five most recent stalled deals. For each, write the hesitation in the buyer's own words and tag it F, P, T, S or Y (psychological). Count the tags, name the dominant risk, and write one sentence describing the matched remedy you could offer on your next sales conversation.
+Take your five most recent stalled deals. For each, write the hesitation in the buyer's own words and tag it F, P, T, S or Y (psychological). Count the tags, name the dominant risk, and write one sentence describing the matched remedy you could offer in your next sales conversation.
 
 ## Quiz
 

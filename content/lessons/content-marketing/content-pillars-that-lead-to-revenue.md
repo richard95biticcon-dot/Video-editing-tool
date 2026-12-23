@@ -42,7 +42,7 @@ Expertise and interest are not enough. A theme can be interesting to your audien
 | **Proof source** | Evidence only you hold: jobs, data, photos, customer stories, process | You would be summarising other people's material |
 | **Bridge to an offer** | The next step from this theme to something you sell, with no awkward jump | A reader would be surprised to learn what you sell |
 
-**The decision rule:** four passes, keep it. Three passes, keep it and write down how you will repair the missing one within the quarter. Fail two or more, cut it, however much you enjoy the topic.
+**The decision rule:** four passes, keep it. Three passes, keep it and write down how you will repair the missing one within the quarter. Fail two or more, cut it as it stands, however much you enjoy the topic. It can return only as a rebuilt theme that passes the test.
 
 The point-of-view row matters more than it used to. Neutral explainers on a subject are now easy to produce, so a pillar with no stance and no owned proof gives nobody a reason to choose your version.
 
@@ -83,7 +83,7 @@ The test:
 | --- | --- | --- | --- | --- | --- |
 | Renovation budgeting | Pass | Pass | Pass | Pass | Keep |
 | Small-space layouts | Pass | Pass | Pass | Pass | Keep |
-| Finished-kitchen photos | Fail | Fail | Pass | Pass | Repair or cut |
+| Finished-kitchen photos | Fail | Fail | Pass | Pass | Cut or rebuild |
 | Interior trends | Fail | Fail | Fail | Pass | Cut |
 | Recipes | Fail | Fail | Fail | Fail | Cut |
 
@@ -116,8 +116,8 @@ Write your current or intended themes down the side of a page and the four requi
 **Why:** Failing two requirements means the theme is not a pillar as it stands. Reach alone does not supply a buyer problem or a stance, and a link cannot create a bridge that is not there.
 
 ### Q2. In a quarterly review, one pillar accounts for 40 percent of your published pieces and 5 percent of booked calls. What is the right next move?
-- [x] Give it one quarter with a changed angle and a clear result target, then cut it if the gap remains
-- [ ] Double its output so it has a fair chance to catch up
+- [x] Give it one quarter with a changed angle, then cut it if the gap remains
+- [ ] Double its output next quarter so the pillar has a fair chance to catch up on results
 - [ ] Remove the result metric because this pillar is for awareness
 - [ ] Leave it alone, since pillars need years to work
 
@@ -126,7 +126,7 @@ Write your current or intended themes down the side of a page and the four requi
 ### Q3. Which of these is the strongest point-of-view line for a pillar one-pager?
 - [ ] "Good planning is important for any renovation"
 - [ ] "We are passionate about quality and service"
-- [ ] "There are many options to consider when choosing a layout"
+- [ ] "There are many options to consider when choosing a layout, and the right one depends on the household"
 - [x] "An island makes most small kitchens worse, and we will talk clients out of one"
 
 **Why:** A usable point of view is a specific claim a competitor could disagree with. The other three are statements nobody would dispute, so they cannot separate your content from anyone else's.

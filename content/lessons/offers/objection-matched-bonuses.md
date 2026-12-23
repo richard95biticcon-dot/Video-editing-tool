@@ -79,22 +79,22 @@ When the objection is affordability, meaning the buyer wants it, believes it and
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Steady Paws runs a six-week group programme for dogs that lunge and bark on the lead. It costs $900 and $380 to deliver, leaving a $520 margin. Sign-ups have slowed and the owner is about to offer $150 off.
+*Hypothetical business; numbers are illustrative.* Clear Floor runs a six-week group programme, taught at its studio, that helps families in small homes declutter and stay that way. It costs $900 and $380 to deliver, leaving a $520 margin. Sign-ups have slowed and the owner is about to offer $150 off.
 
 First she tags 30 lost enquiries:
 
 | Objection | Count |
 | --- | --- |
-| "He'll be fine in class and still lunge on our own street" | 11 |
+| "It will make sense in class and fall apart in our actual flat" | 11 |
 | "I can't make every Tuesday" | 8 |
-| "My partner won't keep up the homework" | 6 |
+| "My partner won't keep it up" | 6 |
 | "We can't afford it at the moment" | 5 |
 
 Three bonuses follow from the first three rows.
 
-- **Home-Street Session.** One 45-minute session on the owner's usual walking route in week four. Cost: $45 of trainer time.
+- **Own-Home Session.** One 45-minute video walk-through of the family's own rooms in week four. Cost: $45 of coach time.
 - **Missed-Class Cover.** A recording of every class plus one make-up slot. Cost: $10.
-- **Two-Handler Kit.** A one-page cue card and a 20-minute call with the second person in the household. Cost: $15.
+- **Second-Adult Kit.** A one-page house-rules card and a 20-minute call with the other adult in the household. Cost: $15.
 
 The comparison:
 

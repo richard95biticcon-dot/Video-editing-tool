@@ -29,7 +29,7 @@ Teresa Amabile and Steven Kramer's research in *The Progress Principle* supports
 
 ## The Upgrade
 
-"Give them a quick win" is easy to agree with and easy to do badly. A welcome call is not a win. A login is not a win. Three additions make the idea precise.
+"Give them a quick win" is easy to agree with and easy to do badly. A welcome call is not a win. A login is not a win. The specification, the promise sentence and the milestone map below pin the idea down.
 
 ### 1. The first-win specification
 
@@ -94,7 +94,7 @@ Break the full outcome into four to six milestones, each with a date range and a
 | Months 3-4 | Visibility for target searches rising | Shared tracking sheet |
 | Months 4-6 | Bookings from search growing | Clinic's own booking source report |
 
-**Measurement.** Northbeam logs days from access to listing fix for each client. Two clinics pass day five without sending photos; the account manager calls them that afternoon.
+**Measurement.** Northbeam logs days from sign-up to listing fix for each client. Two clinics reach day five with no fix because they have not sent photos; the account manager calls them that afternoon.
 
 ## Common Mistakes
 

@@ -64,7 +64,7 @@ Any slot you cannot fill, or can only fill with adjectives, is the part to desig
 
 ### What to park
 
-Two decisions feel urgent and are not part of the core offer: the **price point** and the **upsell sequence**. You cannot price a package you have not defined or sequence a second sale before the first one works. Write both on a parked list and leave them there.
+Two decisions feel urgent and are not part of the core offer: the **price point** and the **upsell sequence** (what you offer a buyer after the first purchase). You cannot price a package you have not defined or sequence a second sale before the first one works. Write both on a parked list and leave them there.
 
 One honesty rule: if you have no real reason to act now, write "none yet" in the slot. An invented deadline is worse than an empty slot, and the empty slot tells you what to build.
 
@@ -90,7 +90,7 @@ The founder fills in the table.
 - **Risk reversal:** blank.
 - **Reason to act now:** blank.
 
-Four of six fail, so she starts with outcome. Her students' real goal is handling the first month: renting a flat, registering with the town hall, opening a bank account. The rewritten line: "Handle your first ten relocation conversations in Spanish before your move date."
+Five of six fail, so she starts with outcome. Her students' real goal is handling the first month: renting a flat, registering with the town hall, opening a bank account. The rewritten line: "Handle your first ten relocation conversations in Spanish before your move date."
 
 That outcome makes the stack obvious: ten role-play scripts, one per conversation, plus a recorded mock appointment in week six. Proof becomes two recordings of past students doing the mock appointment, shared with permission. Risk reversal: extra lessons at no charge until the student passes the mock appointment, provided they attended the scheduled lessons. The reason to act now is real and personal — the programme takes eight weeks, so it must start at least eight weeks before the move.
 

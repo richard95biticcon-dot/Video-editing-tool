@@ -68,7 +68,7 @@ One honest limit: the table moves one lever while the others stand still. A real
 
 ## How to Apply It
 
-1. **Pull the last 12 months.** You need four numbers: revenue, total variable costs, total fixed costs and operating profit. If you pay yourself irregularly, put a fair salary in fixed costs first.
+1. **Pull the last 12 months.** You need four numbers: revenue, total variable costs, total fixed costs and operating profit (what is left after both kinds of cost). If you pay yourself irregularly, put a fair salary in fixed costs first.
 2. **Sort every cost.** Ask of each line: if I sold ten percent more, would this rise? Yes means variable.
 3. **Fill in the table.** Take one percent of revenue, of contribution, of variable costs and of fixed costs. Divide each by profit.
 4. **Calculate E.** One divided by your contribution margin.
@@ -77,11 +77,11 @@ One honest limit: the table moves one lever while the others stand still. A real
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbour Roast sells roasted coffee wholesale to cafes: 25,000 kg a year at $20 a kilo.
+*Hypothetical business; numbers are illustrative.* Millbrook Granola bakes granola and sells it wholesale to independent grocers: 25,000 kg a year at $20 a kilo.
 
 - Revenue: $500,000
-- Variable costs (green beans, bags, freight) at $12 a kilo: $300,000
-- Fixed costs (lease, two salaries, the roaster loan): $150,000
+- Variable costs (oats, nuts, bags, freight) at $12 a kilo: $300,000
+- Fixed costs (lease, two salaries, the oven loan): $150,000
 - Profit: $50,000
 
 | Lever | Added profit | Lift |
@@ -91,9 +91,9 @@ One honest limit: the table moves one lever while the others stand still. A real
 | Volume up 1% | $2,000 | 4% |
 | Fixed cost down 1% | $1,500 | 3% |
 
-Contribution margin is 40 percent, so E is 2.5. The owner had planned a trade-show stand to win new cafe accounts. To match a two percent price improvement, that stand would have to grow volume by five percent, about 1,250 kg, and the new accounts would still need delivery runs and credit terms.
+Contribution margin is 40 percent, so E is 2.5. The owner had planned a trade-show stand to win new grocer accounts. To match a two percent price improvement, that stand would have to grow volume by five percent, about 1,250 kg, and the new accounts would still need delivery runs and credit terms.
 
-The rule says price first, then variable cost. The owner finds that six long-standing accounts still pay a rate set three years ago, raises those to the current list with 60 days' notice, and requests quotes from a second bean importer. The trade show moves to next year.
+The rule says price first, then variable cost. The owner finds that six long-standing accounts still pay a rate set three years ago, raises those to the current list with 60 days' notice, and requests quotes from a second nut supplier. The trade show moves to next year.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Open a blank sheet and enter last year's revenue, variable costs, fixed costs an
 ### Q1. A consultancy has a 35 percent contribution margin and its team is fully booked. Where should it look first for more profit?
 - [ ] More leads, because growth solves most problems
 - [ ] Fixed costs, because they are the easiest to see
-- [x] Price, because each point of price equals nearly three points of volume it cannot deliver anyway
+- [x] Price, because the team cannot deliver more volume anyway
 - [ ] Volume and price equally, because the levers are always close
 
 **Why:** E is 1 divided by 0.35, about 2.9, and a full team has no capacity for extra volume. Price is the only strong lever available.

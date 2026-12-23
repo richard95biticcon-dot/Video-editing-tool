@@ -90,16 +90,16 @@ Views tell you a platform showed the clip. The question is whether the format br
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tin Roof Roasters sells wholesale coffee to independent cafes and runs a fortnightly show, Counter Culture Math, for cafe owners. The founder, Odile, used to spend three hours per episode hunting for clips and usually gave up.
+*Hypothetical business; numbers are illustrative.* Tin Roof Paper Co. sells greeting cards wholesale to independent gift shops and runs a fortnightly show, Counter Math, for shop owners. The founder, Odile, used to spend three hours per episode hunting for clips and usually gave up.
 
 Her listeners are on a photo-and-video app in the afternoons and read email early in the morning. Her three formats: vertical video clips, one email, and one written post on the company blog. Budget: 90 minutes.
 
-For an episode with a cafe owner about pricing, her map reads:
+For an episode with a shop owner about pricing, her map reads:
 
-- **Clip question 1:** "What is the one menu price most cafes set too low? Start with 'The price most cafes set too low is...'" (answered at 31:40)
-- **Clip question 2:** "How do you tell a regular the flat white went up? Start with 'When I raise a price, I tell regulars...'" (answered at 38:15)
+- **Clip question 1:** "What is the one product most gift shops price too low? Start with 'The product most gift shops price too low is...'" (answered at 31:40)
+- **Clip question 2:** "How do you tell a regular that a favourite line went up? Start with 'When I raise a price, I tell regulars...'" (answered at 38:15)
 - **Written piece:** the guest's three-step price review.
-- **Email:** the too-low price, plus a request to reply with their own.
+- **Email:** the underpriced product, plus a request to reply with their own.
 
 Extraction takes 80 minutes. After twelve episodes her log shows the email produced 46 replies and a steady trickle of forwarded sign-ups, the clips coincide with about 15 new show followers per episode, and the blog post shows no measurable effect. She replaces the blog post with a short written version posted natively where her listeners already scroll.
 
@@ -134,7 +134,7 @@ Copy the asset map and fill it in for your next scheduled recording. Write both 
 **Why:** It asks for one contained unit and has the speaker restate the topic, so a stranger needs no earlier context. The others depend on what came before or invite a long, unfocused answer.
 
 ### Q3. After twelve episodes, your video clips average thousands of views each, but you can find no rise in show followers, link clicks or survey mentions tied to them. What should you do?
-- [x] Change or replace the format, because it is not bringing people to the show
+- [x] Replace the format; it is not bringing in followers
 - [ ] Double the number of clips per episode
 - [ ] Keep going indefinitely, since views prove the format works
 - [ ] Raise the time budget so the clips can be more polished

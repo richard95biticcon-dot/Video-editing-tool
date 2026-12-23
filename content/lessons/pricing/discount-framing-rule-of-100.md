@@ -68,7 +68,7 @@ The erosion column is reasoning from how reference prices form, not a measured c
 
 *Hypothetical business; numbers are illustrative.* Cadence Cycles is an independent bike shop planning a two-week spring promotion with two purposes.
 
-**Purpose one: sell more of the $1,200 commuter bike.** The owner's first idea is 10 percent off. By the Rule of 100, "$120 off" would read better. But the table offers something higher: a free add-on. The shop packages a professional fitting, a lock and a first service, which it sells separately for a total of $130 and which cost it about $55 in parts and labour. The offer becomes "Free fit-and-lock package, worth $130, with every commuter bike until 14 April." The bike stays at $1,200 in every advert, the buyer sees a saving larger than the price cut would have been, and the shop gives up $55 of margin where it would have given up $120.
+**Purpose one: sell more of the $1,200 commuter bike.** The owner's first idea is 10 percent off. By the Rule of 100, "$120 off" would read better. But the table offers something higher: a free add-on. The shop packages a professional fitting, a lock and a first service, which it sells separately for a total of $130 and which cost it about $55 in parts and labour. The offer becomes "Free fit-and-lock package, worth $130, with every commuter bike until 14 April." The bike stays at $1,200 in every advert, the buyer sees a saving larger than the price cut would have been, and the shop gives up $55 of margin where it would have given up $120. (The true cost is a little higher if some of those buyers would have paid for the package anyway.)
 
 **Purpose two: clear last season's $40 light sets.** These will not be restocked, so a direct cut is right and erosion does not matter. Under 100, percentage wins: "25 percent off" in place of "$10 off".
 
@@ -92,24 +92,24 @@ Take the next promotion you plan to run, or the last one you ran. Write its purp
 
 ### Q1. You sell a $60 skincare set and want a short promotion to win first-time buyers without making $60 feel like the wrong price later. Which option fits best?
 - [ ] "$15 off this week"
-- [x] "Free travel-size cleanser with your first set"
 - [ ] "25 percent off this week"
+- [x] "Free travel-size cleanser with your first set"
 - [ ] "Was $90, now $60", though it never sold at $90
 
 **Why:** A free add-on serves the purpose while the item price stays visible at $60. The two price cuts erode the reference, and the invented "was" price is deceptive.
 
 ### Q2. You must clear a discontinued $800 sofa and have decided a direct price cut of $160 is necessary. How should you word it?
+- [x] "$160 off", because above 100 the amount is the larger number
 - [ ] "20 percent off", because percentages always look bigger
 - [ ] "Now $640" with no mention of the saving
 - [ ] "Up to 20 percent off selected items"
-- [x] "$160 off", because above 100 the amount is the larger number
 
 **Why:** Once a price cut is justified, the Rule of 100 chooses the wording. Above 100, the absolute saving is the bigger and more concrete figure.
 
 ### Q3. A promotion advertised to end on Friday is selling well, and a colleague suggests extending it another week. What is the right call?
-- [x] End it on Friday as stated, and plan any future promotion separately under your policy
 - [ ] Extend it quietly, since nobody tracks the date
 - [ ] Extend it but only for visitors who ask
 - [ ] End it publicly but leave the code active
+- [x] End it on Friday as stated, and plan any future promotion separately under your policy
 
 **Why:** A real end date is one of the three honesty conditions. Extending, or keeping a hidden code live, makes the stated deadline false and teaches buyers to ignore the next one.

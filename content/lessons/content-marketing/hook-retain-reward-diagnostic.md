@@ -69,7 +69,7 @@ A hook repair must still describe the piece honestly. A title that promises more
 
 ## How to Apply It
 
-1. **Record your medians.** For each format, note the hook, retain and reward signal for your last ten pieces and take the middle value.
+1. **Record your medians.** For each format, note the hook, retain and reward signal for your last ten pieces and take the middle value (with ten, halfway between the fifth and sixth when sorted).
 2. **Pick one underperformer** that is at least a week old, so the numbers have settled.
 3. **Run the four checks in order** and write down the first failure.
 4. **Apply one or two repairs** from the matching row. Leave the rest alone.
@@ -122,6 +122,6 @@ Open the analytics for one format you publish. Write down the hook, retain and r
 - [x] The content did its job; the problem is how many people it was put in front of
 - [ ] The hook failed and the title needs rewriting
 - [ ] The article should be deleted
-- [ ] The reward was too weak to generate sharing
+- [ ] The reward was too weak to generate the sharing that normally brings in most of the traffic
 
 **Why:** Ratios near the median mean those who saw it responded normally. Low volume with healthy ratios is a distribution problem, not a content fault.

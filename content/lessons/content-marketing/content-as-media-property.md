@@ -74,13 +74,13 @@ Agree three tripwires before stage 1 begins. If any one fires, freeze the media 
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Ember & Crank supplies and services espresso machines for independent cafes. Its fortnightly email for cafe owners, The Back Bar, has 4,200 subscribers. The owner wants to launch a paid membership.
+*Hypothetical business; all numbers are illustrative.* Treadle & Crank supplies and services industrial sewing machines for small clothing workshops. Its fortnightly email for workshop owners, The Cutting Table, has 4,200 subscribers. The owner wants to launch a paid membership.
 
-Readiness test: a paid workshop on machine maintenance needs 25 attendees; at an assumed 2 percent response that requires 1,250 active subscribers, and about 2,300 open regularly. Yes. Owners reply with questions most issues and a grinder brand has asked about sponsoring. Yes. Twenty-five of 26 planned issues went out. Yes. Capacity is the weak point: service-contract pages that sales keeps asking for are still unwritten. No.
+Readiness test: a paid workshop on machine maintenance needs 25 attendees; at an assumed 2 percent response that requires 1,250 active subscribers, and about 2,300 open regularly. Yes. Owners reply with questions most issues and a thread supplier has asked about sponsoring. Yes. Twenty-five of 26 planned issues went out. Yes. Capacity is the weak point: service-contract pages that sales keeps asking for are still unwritten. No.
 
-So Ember & Crank stays at stage 0 for six weeks and writes those pages. Then it runs stage 1: one live maintenance workshop at 60 dollars, with a cap of 20 media hours a month out of 80.
+So Treadle & Crank stays at stage 0 for six weeks and writes those pages. Then it runs stage 1: one live maintenance workshop at 60 dollars, with 16 hours budgeted and a cap of 20 media hours a month out of 80.
 
-Thirty-one owners attend. It took 24 hours, over budget. No tripwire fired: service-contract enquiries held steady. The owner holds at stage 1, runs it again with a tighter plan, and shelves the membership until two runs cover their cost within the cap.
+Thirty-one owners attend. It took 24 hours against the 16 budgeted, though spread over two months it stayed under the monthly cap. No tripwire fired: service-contract enquiries held steady. Because the gate asks for the budgeted hours as well as full-price sales, the owner holds at stage 1, runs it again with a tighter plan, and shelves the membership until two runs cover their cost within the cap.
 
 ## Common Mistakes
 

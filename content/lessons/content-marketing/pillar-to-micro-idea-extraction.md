@@ -112,7 +112,7 @@ Open your most recent long piece and set a timer for 15 minutes. Write every can
 
 **Why:** The passage depends on context a stranger does not have, so it is an excerpt. The idea underneath may be strong, but it has to be rebuilt to stand alone.
 
-### Q2. Your five derivatives came back with these results: a video with 4,000 views against a channel median of 5,000, and an email with a 6 percent click rate against a median of 2.5 percent. Which decides the next pillar?
+### Q2. Two of your derivatives came back with these results: a video with 4,000 views against a channel median of 5,000, and an email with a 6 percent click rate against a median of 2.5 percent. Which decides the next pillar?
 - [ ] The video, because 4,000 is the largest number
 - [x] The email, because it beat its own channel's norm by the widest margin
 - [ ] Neither, because results from different channels cannot inform a decision

@@ -45,7 +45,7 @@ Two yeses: say it once, plainly. Anything else stays unsaid. A discount that "en
 
 ### Rule 3: The two-attempt limit
 
-You may explore any single objection twice: once to understand it, once to respond. After the second attempt you accept the answer and offer a next step the buyer controls. This is the same limit taught in Objection Triage, written here as a standing rule.
+You may explore any single objection twice: once to understand it, once to respond. After the second attempt you accept the answer and offer a next step the buyer controls. This is the same limit taught in the lesson "Objection Triage: Circumstances, Other People, Self — or a Genuine Bad Fit", written here as a standing rule.
 
 ### Rule 4: The refund-and-complaint review
 
@@ -113,7 +113,7 @@ Write three disqualifiers and run your current urgency statements through the tw
 
 ### Q1. You tell buyers a bonus is available "this week only", and you have always honoured requests for it weeks later. How does it fare under the urgency test?
 - [ ] It passes, because the bonus itself is real
-- [ ] It passes, because the buyer benefits either way
+- [ ] It passes, because the buyer gets the bonus either way and nobody is worse off
 - [x] It fails, because the deadline would not hold if the buyer checked it
 - [ ] It fails only if a buyer complains
 

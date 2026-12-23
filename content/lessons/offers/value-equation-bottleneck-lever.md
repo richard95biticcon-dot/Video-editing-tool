@@ -76,7 +76,7 @@ Objections about price alone get a fifth tag, **P**, and are set aside. They rar
 
 ### The measurement
 
-Watch two numbers for the next 30 days or the next 20 sales conversations, whichever gives you more data.
+Watch two numbers for the next 30 days or the next 20 sales conversations, whichever gives you more data: **close rate**, the share of sales conversations that end in a purchase, and **refund rate**, the share of buyers who ask for their money back.
 
 | Close rate | Refund rate | Reading |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ Watch two numbers for the next 30 days or the next 20 sales conversations, which
 4. **Count the tags.**
 5. **Apply the decision rule** to name one bottleneck lever.
 6. **Design one visible change** for that lever. Likelihood: matched proof or a guarantee. Time: an early milestone. Effort: do a step for them or remove a requirement.
-7. **Record close rate and refund rate** before the change, then read the table after 30 days.
+7. **Record close rate and refund rate** before the change, then read the table at the end of the measurement period.
 
 ## Worked Example
 

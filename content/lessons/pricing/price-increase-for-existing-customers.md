@@ -26,7 +26,7 @@ you stop.
 ## The Baseline
 
 Two habits dominate. **Grandfathering** keeps existing customers on the price they signed up at while new buyers
-pay more. It is kind and it avoids churn, but over the years it builds a growing base of accounts paying
+pay more. It is kind and it avoids churn (customers cancelling), but over the years it builds a growing base of accounts paying
 yesterday's price for today's product. **Migration** moves everyone to the new price after advance notice. It
 captures the revenue but treats a ten-year customer and a dormant account identically.
 
@@ -133,7 +133,7 @@ part 1 of the notice for one of the groups.
 
 ## Quiz
 
-### Q1. Which customers does the segment rule move to the new price first?
+### Q1. A payroll service is raising its price and has to pick which legacy accounts receive the new price first. Which group does the segment rule choose?
 - [ ] The longest-standing accounts, because they are the most loyal
 - [ ] The largest accounts, because the revenue gain is biggest
 - [ ] A random sample, to keep the test fair

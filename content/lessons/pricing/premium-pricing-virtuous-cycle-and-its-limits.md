@@ -107,17 +107,17 @@ Take your main offer and score the four conditions in the table, writing one pie
 **Why:** A zero overrides the total. A premium price on an offer buyers cannot tell apart invites direct comparison with cheaper options.
 
 ### Q2. Sixty days after an increase, close rate is down slightly, the result rate is up and refunds are flat. How should you read it?
+- [x] The cycle is running forwards; check profit, not sign-ups alone
 - [ ] The cycle is reversing, so roll the price back
 - [ ] The test is inconclusive until close rate recovers
 - [ ] Proof has weakened and needs rebuilding
-- [x] The cycle is running forwards; check profit, not sign-ups alone
 
 **Why:** Better results and stable refunds show the higher price is producing commitment. A modest fall in close rate is expected and may still mean higher profit.
 
 ### Q3. Which situation best matches Drucker's warning rather than Hormozi's loop?
-- [x] A high-margin service whose buyers can now get an adequate version from a new rival at half the price
 - [ ] A coach with documented client results who is fully booked at her current rate
 - [ ] A studio that reinvests a price increase into a longer onboarding
+- [x] A high-margin service whose buyers can now get an adequate version from a new rival at half the price
 - [ ] A freelancer whose clients already spend more on the same problem elsewhere
 
 **Why:** Drucker's concern is a premium that outruns visible value, leaving room for a competitor to enter underneath. The other three describe conditions where the premium is supported.

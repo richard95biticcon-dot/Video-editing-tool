@@ -12,6 +12,7 @@ objectives:
   - "Apply a stopping rule that prevents both a market that is too broad and one that is too narrow"
 builds_on:
   - "Alex Hormozi — $100M Offers: the three core markets of health, wealth and relationships"
+  - "Russell Brunson — Expert Secrets: core market, sub-market, niche"
 tags: ["market-selection", "core-markets", "sub-market", "niching", "stopping-rule"]
 updated: "2026-12"
 ---
@@ -24,13 +25,17 @@ The safest desires to build on are the ones people never finish satisfying: to b
 
 In *$100M Offers*, Alex Hormozi points to three core markets: **health, wealth and relationships**. His reasoning is that pain in these areas never goes away. People always want to look and feel better, have more money and improve their connections with others, so demand in these markets does not disappear the way it can for a gadget or a trend.
 
-He does not suggest selling to "health" as a whole. His advice is to pick a sub-group within one of the three, and he argues elsewhere in the book that an offer built for a specific audience can command far more than a general one.
+He does not suggest selling to "health" as a whole. His advice is to pick a sub-group within one of the three, and he argues in the same book that an offer built for a specific audience can command far more than a general one.
+
+The trio did not start with him. It has circulated in direct-response marketing for a long time, and Russell Brunson's *Expert Secrets* uses the same three and steps down from core market to sub-market to niche.
 
 ## The Upgrade
 
-The baseline tells you to niche down inside a core market, but not how far down or how to tell when you have arrived. Without a rule, people stop either too early ("fitness for women") or too late (a group so specific that nobody has ever sold to it). Two additions fix this.
+The baseline tells you to niche down inside a core market, but gives no test for how far down to go or how to tell when you have arrived. Without a rule, people stop either too early ("fitness for women") or too late (a group so specific that nobody has ever sold to it). Two additions fix this.
 
 ### The sub-market ladder
+
+The first rungs follow the familiar descent from core market to sub-market. The segment and situation rungs, and the tests beside each, are this lesson's additions.
 
 | Rung | What you write | Test |
 | --- | --- | --- |

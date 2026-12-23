@@ -42,7 +42,7 @@ Add the three scores.
 
 - **0-2, open.** Publish a clear, direct answer. No special angle required.
 - **3-4, crowded.** Enter only through an escape route.
-- **5-6, commodity.** Do not publish a standalone piece.
+- **5-6, commodity.** No standalone piece unless an escape route clearly passes its test; otherwise the stop rule applies.
 
 **The three escape routes**, each with a test that it is real:
 
@@ -50,7 +50,7 @@ Add the three scores.
 2. **A format nobody serves.** The answers exist as articles, but the buyer needs a calculator, a side-by-side table, a template or a walkthrough. Test: can you name the task the reader will complete with it?
 3. **Firsthand evidence.** Your own numbers, photos, process, failures or customer cases. Test: could someone with no access to your business have produced this? If yes, it is not firsthand.
 
-**The stop rule.** If AI coverage scores 2 and no escape route passes its test, the topic leaves the backlog. If readers need the concept to follow a stronger piece, give it two sentences inside that piece and move on.
+**The stop rule.** If the total is 5-6, or AI coverage alone scores 2, and no escape route passes its test, the topic leaves the backlog. If readers need the concept to follow a stronger piece, give it two sentences inside that piece and move on.
 
 ## How to Apply It
 

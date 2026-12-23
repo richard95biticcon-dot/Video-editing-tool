@@ -88,7 +88,7 @@ She drafts five beliefs. Three of them:
 
 **A. "Collecting three free quotes is the worst way to choose a builder. Pay one builder for a detailed scoped plan first."** Debatable: yes, most consumer advice says the opposite. Earned: she has compared quotes on 40 projects and watched vague quotes grow once work began. Teaches: yes. Not for sport: yes. Room-proof: yes. Her answer to the objection that paying upfront favors wealthier clients is that the fee is small next to the cost overruns it prevents, and that she does not recommend it for jobs under a certain size. **Score 5.**
 
-**B. "Communication is the key to a good renovation."** No sensible peer would argue the opposite. **Score 2.** She sharpens it: "A weekly fifteen-minute site meeting prevents more disputes than any contract clause." Now it is debatable and it teaches. **Score 5.**
+**B. "Communication is the key to a good renovation."** No sensible peer would argue the opposite, and nobody acts differently after reading it, so it fails debatable and teaches. **Score 3.** She sharpens it: "A weekly fifteen-minute site meeting prevents more disputes than any contract clause." Now it is debatable and it teaches. **Score 5.**
 
 **C. "Most architects do not care about your budget."** Aimed at people, and she could not defend it in a room with architects she respects. She rewrites it around the practice: "Designing before fixing a build budget is backwards. Set the number first and design to it." **Score 4**, pending a second look at whether her cases support it.
 
@@ -105,7 +105,7 @@ Spend 15 minutes on one belief. Write down a piece of standard advice in your fi
 ## Quiz
 
 ### Q1. Your draft belief is "Consistency matters more than talent in content marketing." An AI assistant lists the same idea in its standard advice. What does that tell you?
-- [ ] It is validated, so publish it as your lead stance
+- [ ] It has been validated by an independent source, so publish it as your lead stance
 - [ ] It fails the earned test
 - [x] It is consensus and needs sharpening into something a peer could dispute
 - [ ] It is too controversial to post
@@ -121,7 +121,7 @@ Spend 15 minutes on one belief. Write down a piece of standard advice in your fi
 **Why:** It names the practice, gives a reason and offers an alternative. The others target people, which draws a fight instead of a following and collapses in a room of peers.
 
 ### Q3. A belief scores yes on debatable, teaches, not for sport and room-proof, but you have no cases of your own behind it. What is the right move?
-- [ ] Publish it, since four out of five is a pass
+- [ ] Publish it now, since four out of five is a pass and the experience can be added once readers respond with their own cases
 - [ ] Invent a plausible client story to support it
 - [ ] Make it more extreme to compensate
 - [x] Hold it back, gather your own evidence or credit its source, and publish once the earned test passes

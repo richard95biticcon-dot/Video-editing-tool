@@ -70,7 +70,7 @@ Take the five highest-scoring names to a real audience. Hold everything else con
 2. **Generate at least 15 names** by combining two or three elements. Write quickly; screening comes after.
 3. **List competitors' names** and strike any candidate that shares a structure and container with two of them.
 4. **Score the rest** on the four-part test and keep the top five.
-5. **Run the say-back check** on those five with one person each.
+5. **Run the say-back check** on those five with one person each: say the name once in a sentence, then ask them to repeat it and tell you what they think it is.
 6. **Test the five** with a real audience: five subject lines to equal slices of a list, five short posts on the same channel across comparable days, or five options read to recent customers asking which they would tell a colleague about and what they think it is.
 7. **Pick the winner** and write it down with the date and the result.
 
@@ -108,24 +108,24 @@ Write your avatar, goal and three honest container words. Produce ten names usin
 
 ### Q1. A candidate name is "The 30-Day Client Surge System", but most customers need about ten weeks to see more clients. What should happen to it?
 - [ ] Keep it, since names are understood as aspirational
-- [x] Remove or correct the interval, because the name fails the true-if-audited test
+- [x] Remove or correct the interval; it fails the true-if-audited test
 - [ ] Add a second container word for emphasis
-- [ ] Keep it and explain the real timeline in the small print
+- [ ] Keep it and explain the real ten-week timeline in the small print of the sales page
 
 **Why:** A time interval in a name is a promise. If delivery does not match it, the word has to change; a correction hidden elsewhere is a hidden term.
 
 ### Q2. Four competitors in your market sell an "Accelerator" and two sell a "Blueprint". Which container choice is soundest for your six-session group programme?
-- [ ] Accelerator, because buyers already recognise it
+- [ ] Accelerator, because buyers already recognise the word and know roughly what to expect
 - [ ] Blueprint, because it is less common than Accelerator
 - [ ] No container, plus all four other MAGIC elements
-- [x] A word that describes the real format, such as "workshop series", that no rival uses
+- [x] A word for the real format, such as "workshop series", that no rival uses
 
 **Why:** Container words repeated by competitors fail the distinctness test. An accurate, unused word is both true and different.
 
 ### Q3. You test five names on slices of 40 subscribers each and the click counts are 4, 3, 3, 1 and 0. What is the right reading?
-- [x] Drop the bottom two and decide among the top three using the four-part score and further evidence
+- [x] Drop the bottom two; choose among the top three on the four-part score
 - [ ] The first name is the proven winner
 - [ ] The test shows names make no difference
-- [ ] Pick the name the team liked most, since the data is small
+- [ ] Pick the name the team liked most, since the data is too small to tell you anything at all
 
 **Why:** With counts this small, differences at the top are within noise. The test can rule out clear laggards; the rest need the screen score and more data.

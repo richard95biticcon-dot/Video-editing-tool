@@ -85,7 +85,7 @@ Set one **exit measure** before you start, and make it a count of items, such as
 
 *Hypothetical business; numbers are illustrative.* Tunde spent fourteen years running warehouse operations and now consults for mid-sized food distributors on reducing picking errors. All his work comes from two former colleagues.
 
-His scores: social proof 4, network 3, content 0. He has named clients and measured results, and no public trace of how he thinks. He is an invisible expert. His plan had been a second industry certification, which would have added a fifth point of proof to a pillar already full.
+His scores: social proof 4, network 3, content 0. He has named clients and measured results, and no public trace of how he thinks. He is an invisible expert. His plan had been a second industry certification, which would have added nothing to a pillar already at its maximum of four.
 
 His ninety-day plan:
 
@@ -112,7 +112,7 @@ Score the twelve statements now, writing the specific item next to every point y
 ### Q1. A designer has 30,000 followers and posts daily, but has no named clients, no documented results and has never been featured by anyone else. What should her next ninety days focus on?
 - [ ] Posting twice a day to grow the audience faster
 - [x] Earning checkable proof, such as paid projects with results clients agree to share
-- [ ] Attending as many industry events as possible
+- [ ] Attending as many industry events as she can, so that senior people in the field start to know her
 - [ ] Rewriting her bio to sound more senior
 
 **Why:** She fits the hollow influencer profile: content is strong and social proof is the bottleneck, so more content changes little until buyers can check her results.
@@ -127,7 +127,7 @@ Score the twelve statements now, writing the specific item next to every point y
 
 ### Q3. Halfway through a ninety-day content plan, an old contact invites you to join a time-consuming industry committee. Your network score is already 4. What does the framework suggest?
 - [x] Decline or defer it, because it exceeds your maintenance floor for a pillar that is already strong
-- [ ] Accept, because network opportunities are rare
+- [ ] Accept and keep the content plan going in whatever hours are left, because invitations like this are rare and build proof too
 - [ ] Accept and pause the content plan until the committee ends
 - [ ] Accept and add a third plan for social proof to keep things balanced
 

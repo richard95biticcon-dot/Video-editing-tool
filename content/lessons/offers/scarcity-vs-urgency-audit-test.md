@@ -81,7 +81,7 @@ If an inventory row is empty, the honest move is to leave that lever unused, not
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harrow and Pine builds custom dining tables, priced from $3,800. The website carries a banner reading "Limited availability - order soon" and a "Spring sale ends Friday" notice that has been up since February.
+*Hypothetical business; numbers are illustrative.* Harrow and Pine builds acoustic guitars to order, priced from $3,800. The website carries a banner reading "Limited availability - order soon" and a "Spring sale ends Friday" notice that has been up since February.
 
 The owner runs the audit. The banner fails question two: there is no number and no record behind it. The sale notice fails question three: Friday comes and nothing changes.
 
@@ -89,12 +89,12 @@ Then the inventory:
 
 | Family | What is true | Evidence | Consequence |
 | --- | --- | --- | --- |
-| Capacity | Two makers finish 6 tables a month | Workshop schedule | Order 7 waits until next month |
-| Materials | 9 walnut slabs from one tree, no more from that supplier this year | Delivery note | After 9, walnut orders use a different, lighter batch |
+| Capacity | Two makers finish 6 guitars a month | Workshop schedule | Order 7 waits until next month |
+| Materials | 9 walnut back-and-side sets cut from one tree, no more from that supplier this year | Delivery note | After 9, walnut orders use a different, lighter batch |
 | External date | Orders placed after 20 October cannot be delivered before the December holidays | Build time of 7 weeks plus delivery | Later orders arrive in January |
-| Supplier cost | Hardware supplier raises prices on 1 September | Supplier notice | Table prices rise $120 that day |
+| Supplier cost | Tuner and hardware supplier raises prices on 1 September | Supplier notice | Guitar prices rise $120 that day |
 
-Four honest limits were sitting unused. The banner is replaced with: "We build 6 tables a month. October has 2 build slots left." The walnut page shows the slab count, updated as each is sold. The fake spring sale is removed.
+Four honest limits were sitting unused. The banner is replaced with: "We build 6 guitars a month. October has 2 build slots left." The walnut page shows the number of sets left, updated as each is sold. The fake spring sale is removed.
 
 ## Common Mistakes
 

@@ -77,7 +77,7 @@ The waitlist is the measurement; halving it is a planning haircut, not a statist
 
 He asks ten regulars what they want more of. Seven say some version of "tell me what to practice this week and play along with me". That is a result, not depth.
 
-He opens a waitlist for two options and 46 people join. Planning count: 23.
+He opens one waitlist that describes both options with their prices, and 46 people join. Planning count: 23.
 
 | Option | Forecast | Hours needed | Spare hours |
 | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ Message ten regular listeners with one question: "If the show did one more thing
 ### Q2. Listeners of a show for new managers say they want help preparing for one specific event: their first performance review cycle. Which vehicle fits best?
 - [ ] A monthly bonus feed of extended interviews
 - [ ] Ad-free versions of the regular episodes
-- [x] A paid private series that walks through the review cycle step by step
+- [x] A paid private series on the review cycle
 - [ ] Early access to each weekly episode
 
 **Why:** They are asking for a result with a clear end, which suits a finite series made once rather than an open-ended monthly feed.

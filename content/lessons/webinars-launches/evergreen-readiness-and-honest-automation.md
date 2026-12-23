@@ -11,7 +11,7 @@ objectives:
   - "Set up an on-demand version that is honest about being recorded and still gives viewers a route to a human"
   - "Compare on-demand results with your own live baseline and decide whether to keep, fix or return to live"
 builds_on:
-  - "Russell Brunson — Expert Secrets: present a webinar live many times and refine it before automating it"
+  - "Russell Brunson — Expert Secrets and his webinar teaching: present a webinar live many times and refine it before automating it"
 tags: ["evergreen-webinar", "automation", "conversion-rate", "honest-marketing", "webinars"]
 updated: "2026-12"
 ---
@@ -22,9 +22,9 @@ Automating a webinar multiplies whatever it already does. A presentation that co
 
 ## The Baseline
 
-In *Expert Secrets*, Russell Brunson advises against recording a webinar once and putting it on autopilot. His guidance is to deliver the presentation live again and again, changing it between runs based on how each audience reacts, and to automate only after that repetition has made it work. Every live run is a test: you hear the questions, see where people leave, and find the stories that land.
+Russell Brunson, whose *Expert Secrets* builds its webinar model on a live weekly schedule, advises against recording a webinar once and putting it on autopilot. His guidance is to deliver the presentation live again and again, changing it between runs based on how each audience reacts, and to automate only after that repetition has made it work. Every live run is a test: you hear the questions, see where people leave, and find the stories that land.
 
-That is sound, and it leaves two things open. It does not say what "working" means in numbers, so most people automate when they are bored rather than when the data is ready. And it does not say how the automated version should present itself, which is where the format earned its bad reputation: recordings dressed up as live broadcasts, with scripted chat and invented attendee counts.
+That is sound, and this lesson adds two things to it. The first is a test, in your own numbers, for when the result is stable enough to automate; without one, most people automate when they are bored rather than when the data is ready. The second is a set of rules for how the automated version presents itself, which is where the format earned its bad reputation: recordings dressed up as live broadcasts, with scripted chat and invented attendee counts.
 
 ## The Upgrade
 

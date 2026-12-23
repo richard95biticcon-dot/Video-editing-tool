@@ -121,7 +121,7 @@ Open a blank spreadsheet and add the four fields. Then read your ten most recent
 ### Q3. Your coverage metric reads 6 of 20 and has not moved in two months, although the team published eight pieces. What does that tell you?
 - [x] The pieces being published are not answers to the highest-scoring questions
 - [ ] The question bank holds too many questions
-- [ ] The stage weights should all be set to 1
+- [ ] The stage weights are distorting the order and should all be set to 1 until coverage moves
 - [ ] Sales and support have stopped hearing questions
 
 **Why:** Coverage only rises when a top-20 question gets a sendable answer, so flat coverage alongside steady output means the writing order is ignoring the score.

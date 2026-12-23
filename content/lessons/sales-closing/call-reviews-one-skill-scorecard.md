@@ -80,11 +80,11 @@ Keep the whole review to forty-five minutes. With a team, the seller scores thei
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Yusuf runs Tidewater IT alone, selling managed support to small law offices at $1,800 a month. He closes about one proposal in five and suspects his pricing.
+*Hypothetical business; numbers are illustrative.* Yusuf founded Larkstone Reception, a telephone-answering service for small law offices at $1,800 a month, and takes every sales call himself. He closes about one proposal in five and suspects his pricing.
 
-He reviews a 38-minute call. The AI pass proposes 14 out of 20 and reports that he talked for 64 percent of it. Checking the timestamps, he agrees with most scores and lowers one: at 21:40 the tool credited him with a diagnosis summary, but listening back, he summarized and moved straight on without pausing for the buyer to confirm. Item 6 drops to 1.
+He reviews a 38-minute call. The AI pass proposes 17 out of 20 and reports that he talked for 64 percent of it. Checking the timestamps, he agrees with most scores and lowers one: at 21:40 the tool credited him with a diagnosis summary, but listening back, he summarized and moved straight on without pausing for the buyer to confirm. Item 6 drops to 1 and the total to 16.
 
-His low items: item 4 scored 0 (at 09:15 the office manager said outages were "a nightmare" and he replied with a description of his monitoring service), item 6 scored 1, item 9 scored 1. His previous two calls show item 4 at 0 and 1. It repeats, and it comes earliest.
+His low items: item 4 scored 0 (at 09:15 the office manager said missed calls were "a nightmare" and he replied with a description of how his receptionists are trained), item 6 scored 1, item 9 scored 1. His previous two calls show item 4 at 0 and 1. It repeats, and it comes earliest.
 
 ```text
 Behaviour: When the buyer names a problem, I will ask "What does that cost you
@@ -93,7 +93,7 @@ Drill: Play back five problem statements from old recordings, pause, and say
 the question aloud each time. Before Thursday's call.
 ```
 
-The following week he scores item 4 first. In two of three calls the question is there; at 11:02 in one of them a partner estimates four billable hours lost per outage. The price was never the item at fault.
+The following week he scores item 4 first. In two of three calls the question is there; at 11:02 in one of them a partner estimates that two new-client enquiries a week go to voicemail. The price was never the item at fault.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Copy the ten-item table into a document and rewrite each item in the words of yo
 ### Q1. A review of three calls shows item 3 (problem questions) averaging 0.7 and item 8 (price delivery) averaging 0.3. Using the rule of one, which do you work on?
 - [ ] Both, since each is below 1
 - [x] Item 8, because it is the lowest repeating score
-- [ ] Item 3, because discovery always comes first
+- [ ] Item 3, because discovery comes first and affects everything after it
 - [ ] Neither until ten calls have been scored
 
 **Why:** The rule picks the lowest repeating score and uses "earlier in the call" only to break a tie. Item 8 is clearly lower, so it is the one behaviour for the week.

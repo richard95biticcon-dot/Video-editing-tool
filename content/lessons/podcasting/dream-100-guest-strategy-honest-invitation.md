@@ -136,6 +136,6 @@ Write 15 names: five ideal clients, five partners, five referrers, each a named 
 - [ ] A promise that the episode will reach a specific number of new customers for the guest
 - [ ] A request for a short discovery call first to check alignment
 - [ ] No mention of your company, so the guest is not put off
-- [x] One sentence on what your company sells and a statement that there is no pitch attached
+- [x] One sentence on what your company sells, and that there is no pitch
 
 **Why:** Disclosure lets the guest decide with full information, and the no-pitch statement is a commitment you then keep. Hiding the business or inventing audience promises both mislead the guest.

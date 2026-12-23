@@ -38,7 +38,7 @@ Turn:      [Your name] did [the one unusual thing you do], which meant [what cha
 Result:    [One number, one unit, one timeframe].
 ```
 
-Three sentences is my constraint, chosen because spoken retellings shrink. Anything longer gets compressed by the teller, and you do not control what they cut. The story must be true, and the customer in it must have agreed to it being told.
+Three sentences is my constraint, chosen because spoken retellings shrink and you do not control what the teller cuts. The story must be true, and the customer in it must have agreed to it being told.
 
 ### The retell test
 
@@ -65,23 +65,22 @@ The second condition matters. Scoring 3 and 3 on buyer and benefit with 1 on bra
 
 Fix only what dropped, in this order.
 
-- **Brand dropped (0 or 1 of 3):** the name is a label, not part of the plot. Rewrite the turn so the unusual action has a name that contains yours, or so your name is the thing the customer did ("ran it through the ___ check"). If the name is hard to say, the test has told you something about the name.
+- **Brand dropped (0 or 1 of 3):** the name is a label, not part of the plot. Rewrite the turn so the unusual action has a name that contains yours, or so your name is the thing the customer did ("ran it through the ___ check").
 - **Buyer type dropped:** move it into the first five words and make it concrete. "A two-chair dental practice", not "a healthcare client".
 - **Benefit dropped:** cut it to one number with one unit. Listeners hold one figure, not three.
 
 Retest with three new people, since the first three are contaminated. After two failed rewrites, the story is the problem. Choose a different customer.
 
-The curriculum title mentions a third telling. For a harder version, run a chain: you tell A, A tells B the next day, B tells C, and C tells you. Score that single retelling out of 3.
+For a harder version, run a chain: you tell A, A tells B, B tells C, and C tells you. Score that third telling out of 3.
 
 ## How to Apply It
 
 1. **Pick one true customer story** with a result you can state as a number, and confirm the customer's permission.
 2. **Write it in the template.** Read it aloud. If it takes over 20 seconds, cut.
-3. **Recruit three listeners** outside your business.
-4. **Tell, wait a day, collect retellings** word for word.
-5. **Score out of nine** and check the brand condition.
-6. **Apply the rewrite rule** to what dropped and retest with new listeners.
-7. **Put the passing version to work:** teach it to staff, open your case study with it, use it when a customer asks what to tell a friend.
+3. **Tell three listeners** outside your business, wait a day and collect their retellings word for word.
+4. **Score out of nine** and check the brand condition.
+5. **Apply the rewrite rule** to what dropped and retest with new listeners.
+6. **Put the passing version to work:** teach it to staff, open your case study with it, use it when a customer asks what to tell a friend.
 
 ## Worked Example
 
@@ -103,7 +102,7 @@ Retellings a day later:
 | B | 0 (not mentioned) | 0 ("a charity") | 1 |
 | C | 0 ("some grant writers") | 1 | 1 |
 
-Total 5 out of 9, brand 0 of 3. Fail. The story works perfectly well with no name in it, which is exactly the problem Berger describes.
+Total 5 out of 9, brand 0 of 3. Fail. The story works perfectly well with no name in it.
 
 **Rewrite.** The brand dropped, so the turn changes. Plainsong does have an unusual step: before submitting, a stranger reads the bid and has to say in one sentence what the money is for. If they cannot, it gets rewritten. That step gets a name.
 
@@ -124,14 +123,13 @@ Three new listeners:
 | E | 1 ("the Plainsong test") | 1 | 1 |
 | F | 0 ("a plain-something test") | 1 | 1 |
 
-Total 8 out of 9, brand 2 of 3. Pass. Listener F's version would probably not find the studio in a search, so it scores 0, and the studio notes that the name needs saying twice.
+Total 8 out of 9, brand 2 of 3. Pass. Listener F's version would probably not find the studio in a search, so it scores 0.
 
 ## Common Mistakes
 
 - **Testing on colleagues.** They already know the name and will supply it. Use outsiders.
 - **Prompting during the retelling.** "And who did that?" ruins the score. Stay silent and write.
 - **Inventing a named method to pass the test.** Name something you really do. A label with nothing behind it is a false claim.
-- **Rewriting everything after a fail.** Change only the element that dropped, or you will not know what fixed it.
 - **Embellishing the result.** The number must be the customer's real number, shared with permission.
 
 ## Action Step

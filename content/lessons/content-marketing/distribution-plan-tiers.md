@@ -63,12 +63,12 @@ TIER A  (adds)
 [ ] Sales and support given a two-line summary and when to use it
 [ ] Five named people who would care, each sent a personal note
 [ ] One partner or publication offered a tailored version
-[ ] Redistribution dates entered: day 30, day 90, day 180
+[ ] Redistribution dates pencilled in: day 30, day 90, day 180
 ```
 
 ### Step three: a redistribution calendar
 
-An A or B piece earns a place on the calendar when it is evergreen and it beat your median result in its first 30 days. Each return visit uses a fresh angle: a different idea from the piece, a new example, an updated figure. Sending the identical post again trains people to ignore you.
+An A piece keeps its pencilled dates, and a B piece earns dates, only when it is evergreen and it beat your median result in its first 30 days. Each return visit uses a fresh angle: a different idea from the piece, a new example, an updated figure. Sending the identical post again trains people to ignore you.
 
 ### Step four: the after-week-one share
 
@@ -91,11 +91,11 @@ Use whichever result the piece exists to produce: downloads, sign-ups, enquiries
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Loadline Talent is a recruitment agency placing warehouse and transport staff. Two people handle marketing alongside other duties, with about 30 hours a month for content.
+*Hypothetical business; numbers are illustrative.* Loadline Talent is a recruitment agency placing warehouse and transport staff. Two people handle marketing alongside other duties, with about 60 hours a month for content between them.
 
 This quarter's plan holds three kinds of piece. The annual **Warehouse Pay Guide**, built from the agency's own placement records, supports its main service and stays useful all year: tier A. A monthly article for hiring managers on topics such as reducing first-month dropouts is evergreen but tied to no launch: tier B. A weekly note on local job market news is neither: tier C.
 
-The pay guide took 20 hours to produce, so it receives 20 hours of distribution. The team sends personal notes to 25 operations managers, briefs the recruiters on which pages to bring up in client calls, offers a regional trade newsletter a short version, and enters three redistribution dates. Each return uses a different finding: night-shift premiums at day 30, forklift licence pay at day 90, seasonal rates at day 180.
+The pay guide took 20 hours to produce, so it receives 20 hours of distribution. The team sends personal notes to 25 operations managers, briefs the recruiters on which pages to bring up in client calls, offers a regional trade newsletter a short version, and pencils in three redistribution dates, which the guide keeps after beating the median at day 30. Each return uses a different finding: night-shift premiums at day 30, forklift licence pay at day 90, seasonal rates at day 180.
 
 At day 90 the guide has 1,200 downloads, of which 310 came in the first week. The after-week-one share is 890 divided by 1,200, or 74 percent. Last year's guide, launched with one email and two posts, had 520 downloads and a share of 22 percent. The content was much the same both years. What changed was the pushing.
 

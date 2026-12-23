@@ -22,7 +22,7 @@ Marketing judgment is the ability to say, before the money is spent, roughly wha
 
 ## The Baseline
 
-In *Thinking in Bets*, former professional poker player Annie Duke names a habit she calls resulting: judging a decision by how it turned out. A good decision can lose and a poor one can win, because luck and missing information sit between the choice and the outcome. If you grade yourself on results alone, you will learn the wrong lessons, repeating lucky mistakes and abandoning sound approaches that hit a bad week.
+In *Thinking in Bets*, former professional poker player Annie Duke describes a habit poker players call resulting: judging a decision by how it turned out. A good decision can lose and a poor one can win, because luck and missing information sit between the choice and the outcome. If you grade yourself on results alone, you will learn the wrong lessons, repeating lucky mistakes and abandoning sound approaches that hit a bad week.
 
 Her alternative is to treat every decision as a bet. A bet has odds, so you think in probabilities and not in certainties, and you say how confident you are. Then, when the outcome arrives, you can ask a better question than "did it work?": given what I knew, was it a good bet?
 

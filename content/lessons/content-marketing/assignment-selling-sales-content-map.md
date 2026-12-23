@@ -61,7 +61,7 @@ Where the line is: homework is an offer of help, not a test the prospect must pa
 
 ### 3. A comparison you read with caution
 
-In your CRM, add one field per opportunity: content assigned (yes or no) and content consumed (yes, no or unknown). Each quarter compare **close rate** and **days from first call to decision** for the consumed and not-consumed groups.
+In your CRM (the system where you record prospects and deals), add two fields per opportunity: content assigned (yes or no) and content consumed (yes, no or unknown). Each quarter compare **close rate** and **days from first call to decision** for the consumed and not-consumed groups.
 
 Then discount what you see. People who do the homework were probably keener to begin with, so part of any gap is self-selection, not the content's effect. Use the comparison to answer a narrower question: is there any sign the homework hurts or is ignored? If you have enough volume, a fairer test is to have every rep assign to every prospect for a quarter and compare cycle length with the previous quarter.
 
@@ -76,7 +76,7 @@ Once a month, sales lists the questions it answered more than twice with no asse
 3. **Match one existing asset to each row.** If two pieces compete, pick the shorter. If none exists, mark the gap.
 4. **Put the map where reps work**, such as a pinned document or CRM snippet, with the link and consumption time beside each row.
 5. **Rehearse the script** in a sales meeting until it sounds like the rep, not like a template.
-6. **Add the two CRM fields** and review the comparison and the gap list on a fixed day each month.
+6. **Add the two CRM fields.** Review the gap list on a fixed day each month and the comparison each quarter.
 
 ## Worked Example
 
@@ -110,12 +110,12 @@ Write down the five questions you answered most often in your last ten sales con
 **Why:** Assignment works when it is specific, small and agreed to out loud. A long list with no reason and no commitment reads as optional.
 
 ### Q2. Your quarterly comparison shows that prospects who consumed assigned content closed at twice the rate of those who did not. How should you report it?
-- [ ] Content doubles the close rate, so the content budget should double
+- [ ] As proof that content doubles the close rate, so the content budget should double too
 - [ ] The result is meaningless and the tracking should be dropped
 - [ ] The not-consumed group should be disqualified from now on
-- [x] The association is encouraging, part of it is likely keener buyers self-selecting, and a team-wide before-and-after on cycle length would be a fairer test
+- [x] As an encouraging association, partly explained by keener buyers self-selecting
 
-**Why:** Prospects who do homework differ from those who do not before they read a word, so the gap overstates the content's effect without being worthless.
+**Why:** Prospects who do homework differ from those who do not before they read a word, so the gap overstates the content's effect without being worthless. A team-wide before-and-after on cycle length is the fairer test.
 
 ### Q3. Sales reports answering the same question about contract length on most calls, and no asset covers it. What should happen?
 - [x] It is logged as a gap on the sales content map and moved to the top of the editorial backlog

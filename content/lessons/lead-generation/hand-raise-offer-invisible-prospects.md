@@ -52,8 +52,9 @@ There is no universal figure. Anchor it on your own history: take the best respo
 | Result | Decision |
 | --- | --- |
 | At or above the pass mark | Build it, and deliver to the hand-raisers first |
-| Roughly half the pass mark | Keep the topic, rewrite the sentence once, test again |
-| Well below, twice | Drop the topic and test a different problem |
+| Roughly half the pass mark or better | Keep the topic, rewrite the sentence once, test again |
+| Well below half | The problem is too broad or not felt. Narrow it or pick another, and test again |
+| Short of the pass mark twice on the same problem | Drop it and test a different problem |
 
 **The honesty line.** The wording says "putting together" because that is true. Do not claim the thing exists. When people respond, tell them when it will arrive, and deliver by that date. If the test fails and you will not build it, tell the few who asked and send them something useful you already have. Taking a hand-raise and going silent is a broken promise, even at this size.
 
@@ -70,7 +71,7 @@ A side benefit: asking each hand-raiser one question — what made you want this
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Inbox Atelier is one freelance copywriter who writes email sequences for small online shops. She has 260 people on her newsletter and wants a lead magnet. Her first idea is a 40-page guide to email marketing.
+*Hypothetical business; numbers are illustrative.* Inbox Atelier is one freelance copywriter who writes email sequences for small online shops. She has 260 people on her newsletter and wants a lead magnet, a free item offered in return for contact details. Her first idea is a 40-page guide to email marketing.
 
 Instead of writing it, she tests. Her best previous reply rate to a newsletter question was 3 percent, about 8 replies. She sets the pass mark at 10 replies within 72 hours.
 
@@ -81,7 +82,7 @@ I'm putting together a complete guide to email marketing for
 online shops. Want a copy? Reply GUIDE.
 ```
 
-Three replies. Half the pass mark is five, so this is a clear miss; the topic is broad and the reader cannot tell what they would get.
+Three replies. Half the pass mark is five, so this is well below half: the problem is too broad, and the reader cannot tell what they would get.
 
 She narrows the problem and tests again the following week:
 
@@ -124,7 +125,7 @@ Write your one-sentence hand-raise offer using the pattern, choose the single me
 **Why:** It names a specific person and situation, asks for a low-risk response through one mechanism, and would only interest the accountant's likely buyers.
 
 ### Q3. Your test fails twice and you decide not to build the lead magnet. Four people asked for it. What should you do?
-- [x] Tell them it is not going ahead and send something useful you already have
+- [x] Tell them, and send something useful you already have
 - [ ] Say nothing, since four people is too few to matter
 - [ ] Add them to your sales sequence without comment
 - [ ] Send them a rough, unfinished draft without explanation

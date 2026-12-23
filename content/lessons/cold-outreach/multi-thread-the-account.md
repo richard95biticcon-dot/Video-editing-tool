@@ -87,15 +87,15 @@ Pause the other threads that day. Answer the reply, then ask: "Who else should b
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Tidewater Rota sells staff-scheduling software to veterinary groups. Its founder, Callum, targets a group with 14 clinics.
+*Hypothetical business; details are illustrative.* Larchway Rota sells staff-scheduling software to veterinary groups. Its founder, Callum, targets a group with 14 clinics.
 
 His map: the chief operating officer (economic), the regional practice manager (user), the IT manager (technical), and a head nurse who posted publicly about last-minute shift swaps (possible coach). The problem is operational, so the practice manager goes first.
 
 - **Monday, practice manager:** "Covering a Saturday no-show across 14 clinics usually means a chain of phone calls. Is that still how gaps get filled at your sites?"
 - **Wednesday, head nurse:** "Your post about swap requests arriving by group chat matched what we hear from other nursing leads. I've also written to your regional practice manager about it. Would you sanity-check whether we've understood the problem?"
-- **Friday, COO:** "Agency cover for unfilled shifts is often the least visible line in clinic costs. I've contacted two of your operations colleagues about how gaps are filled today. Worth a short look at what it adds up to?"
+- **Friday, COO (planned):** "Agency cover for unfilled shifts is often the least visible line in clinic costs. I've contacted two of your operations colleagues about how gaps are filled today. Worth a short look at what it adds up to?"
 
-The head nurse replies on Thursday. Callum sends the COO email as written, since it only states what he has done, then holds the IT thread and asks her who else should be involved. She suggests the practice manager and offers to forward his note. Ten days later the practice manager joins a call. Contacts engaged: two, across two roles. The IT manager is brought in by the practice manager, not cold.
+The head nurse replies on Thursday. Callum pauses the COO email due on Friday and holds the IT thread, answers her, and asks who else should be involved. She suggests the practice manager and offers to forward his note. Ten days later the practice manager joins a call. Contacts engaged: two, across two roles. The IT manager is brought in by the practice manager, not cold, and the COO email goes out only after both have agreed the cost question should be raised.
 
 ## Common Mistakes
 
@@ -115,7 +115,7 @@ Choose your most valuable open account. Write the names and roles of three peopl
 - [ ] The technical buyer, to clear screening early
 - [ ] Whoever has the most junior title
 - [x] The economic buyer, because the trigger is strategic
-- [ ] Everyone on the same day with the same message
+- [ ] Everyone on the same day with the same message, so no one feels bypassed
 
 **Why:** A strategic trigger such as new leadership makes the economic buyer the natural first contact. Identical same-day messages get compared, and technical screening can wait for interest.
 
@@ -130,7 +130,7 @@ Choose your most valuable open account. Write the names and roles of three peopl
 ### Q3. Three days into a thread plan, the user buyer replies with interest. Two other opening messages are scheduled for this week. What do you do?
 - [ ] Let them send as planned to build momentum
 - [ ] Cancel them and deal with one person only from now on
-- [ ] Rewrite them to say the user buyer has approved the purchase
+- [ ] Rewrite them to say the user buyer has already approved the purchase in principle
 - [x] Pause them, answer the reply, and ask who else should be involved and how
 
 **Why:** A reply changes the situation. Pausing lets your contact guide the introductions, which is stronger than a cold message and avoids overstating what they said.

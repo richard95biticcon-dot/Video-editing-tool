@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Most failed marketing engagements fail in the first conversation, not the last. The client assumed one thing, you assumed another, and nobody said either aloud. A contracting conversation is where you make those assumptions explicit: what result is wanted, what each side will provide, who decides, and how you will both know it worked. Skip it and you become a task queue with an invoice.
+Many failed marketing engagements fail in the first conversation, not the last. The client assumed one thing, you assumed another, and nobody said either aloud. A contracting conversation is where you make those assumptions explicit: what result is wanted, what each side will provide, who decides, and how you will both know it worked. Skip it and you become a task queue with an invoice.
 
 ## The Baseline
 

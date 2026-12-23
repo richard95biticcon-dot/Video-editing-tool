@@ -23,7 +23,7 @@ Growth figures tell you a market is moving. They do not tell you what is pushing
 
 ## The Baseline
 
-Growth is the fourth of Alex Hormozi's market indicators in *$100M Offers*. His reasoning is that a rising market forgives mistakes and a declining one punishes good work, so you should pick a market with the wind behind it.
+Growth is the fourth of Alex Hormozi's market indicators in *$100M Offers*. His reasoning is that a growing market speeds up everything you do and a declining one makes every effort harder, so you should pick a market with the wind behind it.
 
 Investors ask a sharper version. Sequoia Capital's long-standing guidance on what a business plan should contain includes a why-now section: explain what has changed recently that makes this the right moment, and why the opportunity was not available, or not taken, earlier.
 

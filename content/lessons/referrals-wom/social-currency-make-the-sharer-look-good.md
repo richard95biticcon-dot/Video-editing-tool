@@ -43,7 +43,7 @@ Take anything you want customers to share and do two things:
 
 Pass answers: curious, capable, generous, first to find things, good at what they do. Fail answers: selling, sponsored, after a discount, showing off a purchase.
 
-If you cannot write a caption a real customer would use, there is nothing to share yet. That is a finding too.
+If you cannot write a caption a real customer would use, there is nothing to share yet.
 
 ### Three status-safe formats
 
@@ -101,7 +101,6 @@ Next season: 940 orders, 160 counts logged, 62 cards shared publicly. That is ab
 - **Writing the caption for them.** Supplied text is spotted instantly. Give the material and let them choose the words.
 - **Treating a purchase as an achievement.** "I bought this" is weak currency. Share what they did with it.
 - **Inventing scarcity to create insiders.** Access only carries status when the limit is real. A fake waitlist is deception, and people find out.
-- **Making the brand the star of the artifact.** Your logo at poster size turns their result into your advert. Keep your name small and findable.
 - **Paying for shares and calling it word of mouth.** Rewards can have a place, but they need disclosure and they change what the share says about the sharer.
 
 ## Action Step

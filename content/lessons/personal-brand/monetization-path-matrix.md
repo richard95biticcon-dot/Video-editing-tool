@@ -81,20 +81,20 @@ Pick one primary path and hold it for twelve months. Other income may arrive, an
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kofi is a data analyst who teaches reporting skills to fundraising teams at small charities. He has 1,400 newsletter subscribers and wants $60,000 a year from the brand. He has been planning a sponsorship deck because that is what the creators he follows do.
+*Hypothetical business; numbers are illustrative.* Kofi is a data analyst who teaches reporting skills to practice managers at independent veterinary clinics. He has 1,400 newsletter subscribers and wants $60,000 a year from the brand. He has been planning a sponsorship deck because that is what the creators he follows do.
 
 His ratings:
 
 - **Size:** small.
-- **Trust:** deep. Around 45 replies a month, many attaching their own donor reports and asking what he would change.
-- **Problem value:** high. Poor reporting costs teams grant renewals, and training comes from an organizational budget.
+- **Trust:** deep. Around 45 replies a month, many attaching their own monthly practice reports and asking what he would change.
+- **Problem value:** high. Poor reporting hides money lost on stock and missed follow-up appointments, and training comes from a business budget.
 
 Matrix row: small, deep, high. Primary path: services or coaching.
 
 Required revenue per fan: $60,000 / 1,400 = about $43 per subscriber per year.
 
 - **Sponsorship check:** even at one paid placement in every weekly issue at an optimistic $150 each, that is $7,800 a year, or under $6 per subscriber. It cannot reach $43 at this size.
-- **Services check:** a two-day reporting overhaul for a charity team at $2,500. He needs 24 a year, two a month, which is 1.7 percent of the list buying once. With 45 engaged replies monthly, that is a plausible number of conversations.
+- **Services check:** a two-day reporting overhaul for a clinic team at $2,500. He needs 24 a year, two a month, which is 1.7 percent of the list buying once. With 45 engaged replies monthly, that is a plausible number of conversations.
 
 His commitment: "For the next twelve months my primary path is team reporting overhauls. I will not build a sponsorship deck, a membership or a course." He notes one trigger to revisit: if the list passes 15,000 with trust holding, a cohort course moves onto the table.
 
@@ -113,7 +113,7 @@ Write your three ratings with one piece of evidence each, find your row, and run
 ## Quiz
 
 ### Q1. A creator has 90,000 followers on a short-video platform for budget home-cooking tips. Comments are mostly emojis, and almost nobody replies to her emails. Which primary path fits?
-- [ ] One-to-one coaching at a premium price
+- [ ] One-to-one cooking coaching at a premium price for her most engaged followers
 - [ ] A high-priced cohort program
 - [x] Sponsorship and affiliate recommendations for products she uses
 - [ ] A paid private community
@@ -123,7 +123,7 @@ Write your three ratings with one piece of evidence each, find your row, and run
 ### Q2. You have 800 subscribers and need $40,000 a year. What does the required revenue per fan tell you?
 - [x] You need about $50 per subscriber per year, so only a high-priced path can work at this size
 - [ ] You must grow to 40,000 subscribers before monetizing
-- [ ] A $5 monthly membership will cover it if everyone joins
+- [ ] A $5 monthly membership would cover it comfortably once one subscriber in ten has joined, so start there
 - [ ] Revenue per fan does not apply below 1,000 subscribers
 
 **Why:** $40,000 divided by 800 is $50 each. Since only a small share of any audience buys, the price per buyer must be high, which points to services or coaching if trust and problem value support it.

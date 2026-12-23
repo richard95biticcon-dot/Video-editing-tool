@@ -57,7 +57,7 @@ Date | Buyer's exact words | When it was raised | Gap (C / D / N / P / E) | What
 
 ### The number
 
-Divide preventable objections by calls held. Record it before the fix and again over the next twenty calls. If the number does not fall, your fix sits too late in the call or you mapped the objection to the wrong gap. Prevention never means hiding something to keep a buyer quiet. Three of the five fixes involve telling the buyer more, earlier.
+Divide preventable objections by calls held. Record it before the fix and again over the next twenty calls. If the number does not fall, your fix sits too late in the call or you mapped the objection to the wrong gap. Prevention never means hiding something to keep a buyer quiet. Two of the five fixes involve telling the buyer more, earlier, and the other three involve asking them more.
 
 ## How to Apply It
 
@@ -76,7 +76,7 @@ The count: D appears 13 times, C nine, E five, P three, N none. She had assumed 
 
 Her fix is one question added to the booking form and repeated at the start of the call: "When your company last bought something like this, who was involved and what did each of them need to see?" When a second person is named, she asks to include them or to hold a short second call before any proposal is written.
 
-Over the next twenty calls, D drops to four and the overall figure falls to 0.9 per call. Cost objections barely move, which tells her the second fix is still waiting: getting the buyer to estimate what repeat training sessions and failed audits already cost them.
+Over the next twenty calls, D drops to four while the other letters stay where they were: 21 preventable objections, or about 1.05 per call. Cost objections have not moved, which tells her the second fix is still waiting: getting the buyer to estimate what repeat training sessions and failed audits already cost them.
 
 ## Common Mistakes
 

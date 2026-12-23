@@ -60,6 +60,7 @@ Estimate your own hours before committing; the table shows the shape of the cost
 0 or 1 conditions true  -> Level 1 only (or nothing)
 Conditions 1 and 3 true, 2 false -> Level 1, and redesign segments before filming
 Conditions 1 and 2 true, 3 false -> Level 1 now; build buffer, then Level 2
+Conditions 2 and 3 true, 1 false -> Level 1; gather discovery evidence, then re-run the rule
 All 3 true              -> Level 2 for a fixed trial of 8 episodes
 Level 2 trial succeeds and budget exists -> consider Level 3
 ```

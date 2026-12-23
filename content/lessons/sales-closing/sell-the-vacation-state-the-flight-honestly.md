@@ -55,14 +55,14 @@ Say it after the three points and before the price, so the price is weighed agai
 
 ### The measurement
 
-Close rate rewards the seller who paints the easiest journey. Balance it with a second number per presenter: **the share of their sales that refund or cancel within your early window** (pick one that suits your offer, such as the first 30 or 60 days). Review it monthly beside close rate. A presenter with the top close rate and the top early-cancellation rate is not your best seller; they are borrowing from the delivery team. The wider set of counter-metrics is covered in Show Rate, Offer Rate, Close Rate.
+Close rate rewards the seller who paints the easiest journey. Balance it with a second number per presenter: **the share of their sales that refund or cancel within your early window** (pick one that suits your offer, such as the first 30 or 60 days). Review it monthly beside close rate. A presenter with the top close rate and the top early-cancellation rate is not your best seller; they are borrowing from the delivery team. The wider set of counter-metrics is covered in "Show Rate, Offer Rate, Close Rate: Read the Chain to Find the One Skill to Fix".
 
 When the number is high for one presenter, listen to three of their recordings and check whether the "what this takes" statement was said, and whether it contained a number.
 
 ## How to Apply It
 
 1. List the reasons customers gave in your last ten refunds, cancellations or complaints. Circle those that begin "I did not realize."
-2. Turn the circled items into your "what this takes from you" statement using the template. Keep it under 40 words.
+2. Turn the circled items into your "what this takes from you" statement using the template. Keep it under 60 words.
 3. Write your offer's outcomes as a menu of six to eight short points. On each call, pick the three that match problems the buyer actually raised.
 4. Deliver each point as: the problem they named, then where they end up. No process detail unless they ask how.
 5. Say the statement, ask the fit question, and wait.
@@ -71,7 +71,7 @@ When the number is high for one presenter, listen to three of their recordings a
 
 ## Worked Example
 
-Harbour Spanish is a hypothetical 12-week conversational coaching program for adults relocating abroad, priced at 1,400. The numbers are illustrative.
+Camino Spanish is a hypothetical 12-week conversational coaching program for adults relocating abroad, priced at 1,400. The numbers are illustrative.
 
 Two coaches take the sales calls. Over one quarter, Marco closed 15 of 30 calls and Elena closed 11 of 30. Marco looked stronger until the team added early cancellations: 6 of Marco's 15 buyers left within 30 days, against 1 of Elena's 11. After refunds, Marco kept 9 sales and Elena kept 10.
 
@@ -79,7 +79,7 @@ Listening back, Marco's presentations were all destination. Elena's included a v
 
 On the next call, a nurse named Ifeoma, moving to Valencia in five months, had named three problems: freezing when spoken to quickly, a past app habit that taught her words but no conversation, and worry about handling her daughter's school meetings. The presentation:
 
-- "You said you freeze when people speak fast. By week twelve you will have had more than thirty live conversations at natural speed."
+- "You said you freeze when people speak fast. By week twelve you will have had 24 live sessions at natural speed."
 - "You said the app gave you vocabulary and nothing else. Here every session is speaking, with a coach correcting you as you go."
 - "You mentioned school meetings. We build your final month around the situations you choose, and that will be one of them."
 

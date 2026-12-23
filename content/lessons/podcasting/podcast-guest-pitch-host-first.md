@@ -76,6 +76,7 @@ Log every pitch: show, tier, date sent, follow-up date, outcome (yes, no, not no
 - **Fewer than 2 yeses in 20, and few replies of any kind:** the list is wrong, or the email is not being read. Recheck fit and the contact route before changing the wording.
 - **Replies, but "not a fit" or "we covered that":** the list is fine and the topics are stale. Rewrite the gap and the three titles.
 - **Interest that stalls after they open your clip:** the proof is weak. Record a better two minutes.
+- **2 or 3 yeses in 20:** the pitch works but is not yet strong. Keep the list and let the wording of the declines tell you which of the two fixes above to make.
 - **4 or more yeses in 20:** keep the pitch and move up a tier.
 
 ## How to Apply It
@@ -86,15 +87,15 @@ Log every pitch: show, tier, date sent, follow-up date, outcome (yes, no, not no
 4. **Record or cut a clip** of two to three minutes where you explain one idea clearly. A phone recording in a quiet room is enough.
 5. **Fill in the template.**
 6. **Send, log, and schedule the follow-up** in your calendar on the day you send.
-7. **Review at 20 pitches** against the four thresholds.
+7. **Review at 20 pitches** against the thresholds.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Dara is a pelvic-health physiotherapist who sells an online return-to-running program for new mothers under the name Stride Again. Her first twelve pitches opened with her qualifications and listed "postpartum fitness" as a topic. One host replied, to say no.
+*Hypothetical business; numbers are illustrative.* Dara is a pelvic-health physiotherapist who sells an online return-to-lifting program for new mothers under the name Strong Return. Her first twelve pitches opened with her qualifications and listed "postpartum fitness" as a topic. One host replied, to say no.
 
-She rewrites for a small running podcast aimed at recreational women runners. The opening refers to a moment where a guest described stopping mid-race and not knowing why. The gap: forty episodes on training plans and nutrition, none on returning to running after birth. Her titles are "The Six-Week Clearance Myth: When a New Mum Is Actually Ready to Run", "Leaking on a Run Is Common, Not Normal: What to Do About It" and "A Twelve-Week Return Plan You Can Do With a Pram". She links a two-minute clip explaining one self-check.
+She rewrites for a small strength-training podcast aimed at women who lift recreationally. The opening refers to a moment where a guest described failing a lift she had made for years and not knowing why. The gap: forty episodes on programming and nutrition, none on returning to lifting after birth. Her titles are "The Six-Week Clearance Myth: When a New Mum Is Actually Ready to Lift", "Leaking Under the Bar Is Common, Not Normal: What to Do About It" and "A Twelve-Week Return Plan for a Garage Gym". She links a two-minute clip explaining one self-check.
 
-Over the next 20 host-first pitches to her Tier 1 list she logs five yeses, four polite declines and eleven silences. Three of the five hosts chose the "clearance myth" title, so it becomes her lead idea, reworded for each show.
+Over the next 20 host-first pitches to her Tier 1 list she logs five yeses, four polite declines and eleven silences. Five yeses is past the keep-the-pitch threshold, so the structure stays. Three of the five hosts chose the "clearance myth" title, so it becomes her lead idea, reworded for each show.
 
 ## Common Mistakes
 
@@ -126,9 +127,9 @@ Pick the top show on your Tier 1 list. Listen to fifteen minutes of its latest e
 **Why:** It names a specific moment and what the sender did because of it, which cannot be written from an episode title or a template.
 
 ### Q3. A host has not replied to your pitch or to your one follow-up. What is the right next move?
-- [x] Mark the pitch closed, and consider a fresh idea for that show in about six months
+- [x] Mark the pitch closed and pitch the next show on your list
 - [ ] Send a short "bumping this to the top of your inbox" message every week
 - [ ] Message the host on every social platform they use
 - [ ] Email the show's sponsors and ask them to recommend you
 
-**Why:** The one-follow-up rule protects your reputation with the host. Silence is an answer for now, and a new idea later is welcome in a way repeated nudges are not.
+**Why:** The one-follow-up rule protects your reputation with the host. Silence is an answer for now; a fresh idea in about six months is welcome in a way repeated nudges are not.

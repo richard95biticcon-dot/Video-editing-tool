@@ -92,9 +92,9 @@ She surveys members, people who toured and did not join, and her newsletter list
 | 10 meeting-room hours | 35% | 30% | 5 points |
 | Business address | 38% | 27% | 11 points |
 
-Offers at $250 were picked 39 percent of the time and offers at $300 were picked 32 percent: a drop of 7 points for a $50 step.
+Offers at $250 were picked 39 percent of the time and offers at $350 were picked 25 percent: a drop of 14 points for a $100 step, itself clear of the margin.
 
-Rough values: 24/7 access is worth about (17 / 7) x $50, close to $120 a month. The address comes to about $80, though its lift only just clears the margin. Meeting-room hours, at 5 points, sit inside the noise.
+Rough values: 24/7 access is worth about (17 / 14) x $100, close to $120 a month. The address comes to about $80, though its lift only just clears the margin. Meeting-room hours, at 5 points, sit inside the noise.
 
 Her decision: 24/7 access becomes the gate between the standard and top tiers, with a price gap well under $120. The address becomes a paid add-on to test live. Extra meeting hours stop being advertised as a reason to upgrade.
 
@@ -123,8 +123,8 @@ Draft your design table: up to four attributes including price, two or three lev
 ### Q2. A feature lifts pick rate by 12 points. Moving price from $40 to $60 lowers pick rate by 8 points. What is the feature's rough value?
 - [ ] About $13
 - [ ] About $20
-- [ ] About $60
 - [x] About $30
+- [ ] About $60
 
 **Why:** Lift divided by price drop is 1.5, multiplied by the $20 step gives roughly $30, to be reported as an approximation.
 

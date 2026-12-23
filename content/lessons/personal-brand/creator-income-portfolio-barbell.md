@@ -78,20 +78,20 @@ Add streams in this order: get the floor to its number, then reduce the largest 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tomas is a wine educator with a following among restaurant staff. Last year he earned $96,000 from six sources.
+*Hypothetical business; numbers are illustrative.* Henrik is a security-awareness trainer with a following among IT managers at small firms. Last year he earned $96,000 from six sources.
 
 | Source | Share | Class |
 | --- | --- | --- |
-| Staff training retainer, one hotel group | 52% | Floor, but over the limit |
-| Paid tasting events | 18% | Floor |
+| Staff training retainer, one insurance broker | 52% | Floor, but over the limit |
+| Paid live workshops | 18% | Floor |
 | Exam-prep course | 14% | Bet |
 | Paid newsletter | 6% | Drift |
 | Affiliate links | 4% | Drift |
 | One-off consulting | 6% | Drift |
 
-His floor number is $5,500 a month. The retainer and events reach it, but the retainer alone is 52 percent of his income. He sets his limit at 35 percent, because losing more than that would leave him below the floor for longer than his savings allow.
+His floor number is $5,500 a month. The retainer and workshops reach it, but the retainer alone is 52 percent of his income. He sets his limit at 35 percent, because losing more than that would leave him below the floor for longer than his savings allow.
 
-His instinct had been to start a podcast. The sequence rule says no: the floor depends on one client, so reducing that concentration comes first. He packages the hotel training as a fixed programme with a written syllabus and pitches it to four independent restaurant groups, aiming for two more retainers at a smaller size.
+His instinct had been to start a podcast. The sequence rule says no: the floor depends on one client, so reducing that concentration comes first. He packages the broker training as a fixed programme with a written syllabus and pitches it to four mid-sized accounting firms, aiming for two more retainers at a smaller size.
 
 The drift gets decisions. The paid newsletter is folded into the course as a bonus for members. Affiliate links stay because they need no upkeep. One-off consulting is closed unless it leads into the training programme.
 
@@ -114,14 +114,14 @@ Draw a three-column table headed Floor, Bet and Drift. Place every income source
 ### Q1. A creator has a membership covering her costs, a course that sells steadily through a documented launch, and a half-finished template shop with occasional sales. She wants to start a paid community. What does the sequence rule say?
 - [ ] Start it, because more streams always reduce risk
 - [x] First finish, merge or close the template shop, since her newest stream does not run on a repeatable system
-- [ ] Start it only if the community could become her largest stream
+- [ ] Start it only if the community could plausibly become her largest stream within a year, since small streams are not worth the attention
 - [ ] Close the course to free up time for the community
 
 **Why:** A new stream starts only when the last one passes the repeatable-system check. The template shop is drift and needs a decision first.
 
 ### Q2. Which of these is a bet in the barbell sense?
 - [ ] A retainer with a client who pays the same amount every month
-- [ ] A monthly workshop that earns a small, unpredictable amount and has no plan
+- [ ] A monthly workshop that earns a small, unpredictable amount, with no plan, budget or end date
 - [ ] Taking a second large client on the same terms as the first
 - [x] A book project with a fixed weekly time budget, a spending limit and a review date
 

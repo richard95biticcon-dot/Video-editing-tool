@@ -12,14 +12,14 @@ objectives:
   - "Track conversations per week and introductions per conversation, and adjust when either stalls"
 builds_on:
   - "Mark Granovetter — The Strength of Weak Ties: acquaintances carry information your close circle does not have"
-  - "Adam Grant — Give and Take: giving without keeping score, including the five-minute favor"
+  - "Adam Grant — Give and Take: giving without keeping score, including the five-minute favor he credits to Adam Rifkin"
 tags: ["job-search", "networking", "weak-ties", "outreach", "career"]
 updated: "2026-12"
 ---
 
 ## The Core Idea
 
-Your close friends mostly know the same people and the same openings you do. News of a role you have not heard about is far more likely to come from someone you know slightly: a former colleague, a client contact, a person from a course. The problem is that reaching out to near-strangers feels like begging, so most people never do it. Make the message useful to the receiver and it stops being begging.
+Your close friends mostly know the same people and the same openings you do. News of a role you have not heard about is often more likely to come from someone you know slightly: a former colleague, a client contact, a person from a course. The problem is that reaching out to near-strangers feels like begging, so most people never do it. Make the message useful to the receiver and it stops being begging.
 
 ## The Baseline
 
@@ -31,7 +31,7 @@ The practical reading is simple. When you are looking for a role, the people you
 
 Granovetter described a pattern. He did not write a method, and the usual attempt at one, a message asking to "pick your brain" or "let me know if you hear of anything", fails for a clear reason: it hands a near-stranger a job to do and gives them nothing.
 
-Adam Grant's *Give and Take* covers that gap. Grant describes givers as people who help without tracking what they are owed, and he highlights the five-minute favor: a small act that costs you little and is worth a lot to the other person. Put the two ideas together and you get a system with four parts.
+Adam Grant's *Give and Take* covers that gap. Grant describes givers as people who help without tracking what they are owed, and he highlights the five-minute favor, a practice he credits to entrepreneur Adam Rifkin: a small act that costs you little and is worth a lot to the other person. Put the two ideas together and you get a system with four parts.
 
 ### 1. A ranked list of thirty
 

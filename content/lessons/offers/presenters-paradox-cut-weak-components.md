@@ -28,7 +28,7 @@ The paradox is that the same person behaves both ways. As a presenter you pile t
 
 ## The Upgrade
 
-Knowing the finding does not tell you which of your components is the problem, and "cut the weak stuff" is easy to agree with and hard to do when you made all of it. This is a test you can run on a real offer, with a second filter and a place for whatever you remove.
+Knowing the finding does not tell you which of your components is the problem, and deciding what counts as weak is hard when you made all of it. This is a test you can run on a real offer, with a second filter and a place for whatever you remove.
 
 ### Step one: the averaging test
 
@@ -69,23 +69,23 @@ Do not flag essentials. If buyers would be upset by an item's absence, it stays 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Saltmarsh Photo sells a wedding package at $3,400. Over three years the owner has added extras to "make it feel generous". Ten recently married couples rate each part on its own.
+*Hypothetical business; numbers are illustrative.* Saltmarsh Trails sells a guided four-day coastal walking holiday at $1,400 a person. Over three years the owner has added extras to "make it feel generous". Ten recent guests rate each part on its own.
 
 | Component | Rating | Flag |
 | --- | --- | --- |
-| Eight hours of coverage | 9 | |
-| Second photographer | 8 | |
-| Edited online gallery within three weeks | 8 | |
-| Engagement shoot | 7 | |
-| Twenty small prints | 3 | Flagged |
-| USB stick in a wooden box | 3 | Flagged |
+| Four days of walking with a local guide | 9 | |
+| Luggage moved between inns each day | 8 | |
+| Three nights in family-run inns with breakfast | 8 | |
+| Packed lunch each day | 7 | |
+| Printed group photo, posted afterwards | 3 | Flagged |
+| Printed route booklet | 3 | Flagged |
 | Branded tote bag | 2 | Flagged |
 
 The stack average is 40 divided by 7, about 5.7, so the flag line sits at 3.7. Three items fall under it.
 
-Usage settles each one. Only 2 of the last 20 couples ever plugged in the USB stick, because the gallery does the same job: **cut**. Nobody mentions the tote: **cut**. The prints are different. Couples rate them poorly in advance, yet almost all of them say they put the prints on a fridge or sent them to grandparents. Flagged with high usage, and well suited to a surprise: the prints now arrive unannounced with a handwritten card a month after the wedding.
+Usage settles each one. Only 2 of the last 20 guests ever opened the route booklet, because the guide does the same job: **cut**. Nobody mentions the tote: **cut**. The photo is different. Guests rate it poorly in advance, yet almost all of them say they put it on a fridge or a desk. Flagged with high usage, and well suited to a surprise: the photo now arrives unannounced with a handwritten card a month after the trip.
 
-The advertised package drops to four lines with an average of 8. Nothing a couple valued was taken away, delivery cost falls by the price of the USB boxes and totes, and the page now shows only the parts couples rate highly.
+The advertised package drops to four lines with an average of 8. Nothing a guest valued was taken away, delivery cost falls by the price of the booklets and totes, and the page now shows only the parts guests rate highly.
 
 ## Common Mistakes
 

@@ -117,8 +117,8 @@ Write down one group of buyers who regularly say no at your current price and on
 ### Q2. A fenced plan has 200 buyers: 50 switched down from full price and 150 are new. Margin at the fenced price is $20, and the gap between full and fenced price is $30. What should you conclude?
 - [ ] It loses money, because any switching means failure
 - [ ] It cannot be judged without a formal survey
-- [ ] It breaks even exactly
 - [x] It pays: the gain of $3,000 exceeds the loss of $1,500, with leakage at 25 percent
+- [ ] It breaks even exactly
 
 **Why:** Gain is 150 x $20 = $3,000 and loss is 50 x $30 = $1,500. Some leakage is acceptable when new-buyer margin clearly outweighs it.
 

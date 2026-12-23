@@ -114,7 +114,7 @@ Take your next unpublished episode, or your most recent one. Write the payoff se
 **Why:** The result comes first where it survives truncation, and the unfamiliar name follows. The other options lead with a number, a name the listener does not know, or a phrase that only makes sense after listening.
 
 ### Q2. Your comparison shows that seven of your bottom ten episodes have name-first titles. What is the most reasonable next move?
-- [x] Adopt result-first titles for the next batch of episodes and repeat the comparison
+- [x] Use result-first titles for the next batch, then compare again
 - [ ] Conclude that name-first titles caused the low plays and stop booking guests
 - [ ] Ignore it, because the sample is too small to mean anything
 - [ ] Retitle every episode in the archive today

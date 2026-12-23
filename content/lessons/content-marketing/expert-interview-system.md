@@ -92,7 +92,7 @@ She sends the one-pager to a senior inspector, who agrees because the ask is thi
 
 On the call she asks about his most recent failed inspection. He describes a storage business that had stacked pallets close to the ceiling, blocking sprinkler coverage, and adds that storage creeping upward is the fault he writes up most. Asked for a number, he estimates that around a third of the sites he visits have at least one issue the owner could have fixed in under an hour. Asked what advice is wrong, he says checklists that begin with paperwork send people to the filing cabinet when they should walk the building first.
 
-Tags: one S, one N, two M, one O. The opinion becomes the spine. The piece is retitled "Walk the Building First: What an Inspector Checks Before He Looks at Your Paperwork". The one-third figure is presented as his estimate from his own visits, not as an industry statistic. He corrects one technical term in review and returns it in two days.
+Tags: one S, one N, one M, one O. The opinion becomes the spine. The piece is retitled "Walk the Building First: What an Inspector Checks Before He Looks at Your Paperwork". The one-third figure is presented as his estimate from his own visits, not as an industry statistic. He corrects one technical term in review and returns it in two days.
 
 ## Common Mistakes
 
@@ -108,7 +108,7 @@ Fill in the one-pager for the next topic on your calendar and send it, with two 
 ## Quiz
 
 ### Q1. Ten minutes into an interview, the expert is giving a tidy general explanation you could find anywhere. What is the best move?
-- [ ] Let them finish, since interrupting is rude
+- [ ] Let them finish, since interrupting is rude and the basics may still be useful background
 - [ ] Ask them to email their notes afterwards
 - [ ] Switch to yes-or-no questions to save time
 - [x] Ask about the most recent specific case and what happened first
@@ -127,6 +127,6 @@ Fill in the one-pager for the next topic on your calendar and send it, with two 
 - [x] Book interviews for upcoming topics before assigning the writing
 - [ ] Publish fewer pieces until the share rises by itself
 - [ ] Add more external statistics to each piece
-- [ ] Ask the experts to write the articles themselves
+- [ ] Ask the experts to write the articles themselves, so every piece is firsthand
 
 **Why:** A low share means writing is starting without primary material. Scheduling interviews first fixes the input, and it respects the experts' limited time.

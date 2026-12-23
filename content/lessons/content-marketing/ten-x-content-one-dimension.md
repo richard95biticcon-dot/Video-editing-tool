@@ -72,7 +72,7 @@ A gap of two points on one dimension is what a reader notices and remembers. Sma
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Solar installs rooftop solar on commercial buildings. The team wants a piece answering: "What is the payback period for solar on a warehouse?"
+*Hypothetical business; numbers are illustrative.* Corran Solar installs rooftop solar on commercial buildings. The team wants a piece answering: "What is the payback period for solar on a warehouse?"
 
 They score the three strongest existing pieces.
 
@@ -85,7 +85,7 @@ They score the three strongest existing pieces.
 | Design | 4 | 3 | 4 | 4 |
 | Freshness | 3 | 4 | 3 | 4 |
 
-Depth is already at 5; trying to win there means writing the longest guide yet. Firsthand evidence tops out at 2, and Northgate has billing data from 40 completed installations whose owners have agreed to anonymised use. Usability tops out at 3, and one of their engineers maintains a payback spreadsheet for sales calls.
+Depth is already at 5; trying to win there means writing the longest guide yet. Firsthand evidence tops out at 2, and Corran has billing data from 40 completed installations whose owners have agreed to anonymised use. Usability tops out at 3, and one of their engineers maintains a payback spreadsheet for sales calls.
 
 Win statement: "This piece wins on firsthand evidence and usability because we have real installation data and a working calculator. It matches on the rest."
 
@@ -101,12 +101,12 @@ The published piece opens with a two-sentence answer giving the payback range se
 
 ## Action Step
 
-Pick the next piece on your calendar. Find the three best existing answers to its question, score them on the six dimensions, and write the one-sentence win statement, including the asset. If you cannot complete the sentence, replace the topic.
+Pick the next piece on your calendar. Find the three best existing answers to its question, score them on the six dimensions, and write the one-sentence win statement, including the asset. If you cannot complete the sentence, replace the topic. A quick first pass on the scores is enough here; refine them when you write the brief.
 
 ## Quiz
 
 ### Q1. The best existing pieces on your topic score 5 for depth and 2 for usability. You have a template your clients already use. What should the brief say?
-- [ ] Beat them on depth by covering more subtopics
+- [ ] Beat them on depth by covering more subtopics than the longest of the three
 - [x] Win on usability with the template and match depth at about 4
 - [ ] Win on all six dimensions to be safe
 - [ ] Publish a shorter summary of the best existing piece
@@ -122,9 +122,9 @@ Pick the next piece on your calendar. Find the three best existing answers to it
 **Why:** With no winnable dimension, a new piece can only be marginally better, and marginal improvements do not earn attention.
 
 ### Q3. Why does the rule cap effort on non-win dimensions at "best score minus one"?
-- [x] Because effort spread evenly produces small gains nobody notices, while a concentrated gap is memorable
+- [x] Because small gains spread evenly go unnoticed, while one concentrated gap is memorable
 - [ ] Because readers prefer lower-quality design
-- [ ] Because search engines penalise pieces that are too polished
+- [ ] Because search engines penalise pieces that look too polished on every one of the six dimensions
 - [ ] Because matching competitors exactly is plagiarism
 
 **Why:** The budget is finite. Holding the match dimensions at adequate frees the hours needed to open a clear gap where you can win.

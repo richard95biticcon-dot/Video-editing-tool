@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The offer letter decides what you are paid. A handful of unwritten things decide whether you can do the job: the money you can spend, the people you can call on, who you answer to, what you may decide alone, and the number you will be judged on. You have the most leverage over those in the days between the offer and your signature, and almost nobody uses it.
+The offer letter decides what you are paid. A handful of unwritten things decide whether you can do the job: the money you can spend, the people you can call on, who you answer to, what you may decide alone, and the number you will be judged on. You have the most leverage over those in the days between the offer and your signature, and few people use it.
 
 ## The Baseline
 

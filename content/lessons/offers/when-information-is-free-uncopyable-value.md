@@ -125,17 +125,17 @@ List the components you advertise today and mark each R or U using the one-hour 
 **Why:** Personal feedback from a qualified person is the only component that fails the one-hour test for replaceability, so it is the one that can carry the promise.
 
 ### Q2. Your audit shows the lead component is U, but only two of six advertised components pass. What does the rule require?
-- [x] Rebuild, demote or cut R components until at least two-thirds of what you advertise is U
+- [x] Rebuild, demote or cut R components until two-thirds are U
 - [ ] Nothing, because the lead component passes
-- [ ] Add six more content components to balance the stack
+- [ ] Add six more content components to balance out the replaceable ones
 - [ ] Lower the price to match free alternatives
 
 **Why:** The rule has two conditions; a strong lead surrounded by mostly replaceable advertised components still invites comparison with free alternatives.
 
 ### Q3. A founder wants to add "personalized learning plan" as an uncopyable component. The plan is produced by filling a questionnaire into a standard template. How should it be marked?
-- [ ] U, because personalization is one of Kelly's generatives
+- [ ] U, because personalization is one of the generatives on Kelly's original list
 - [ ] U, because the buyer answers the questions themselves
 - [ ] R, but it should still lead the offer
-- [x] R, because adapting general advice to stated answers is something an AI assistant does within an hour
+- [x] R, because an AI assistant can adapt general advice to stated answers
 
 **Why:** Basic personalization is one of the qualities AI has weakened; it only becomes uncopyable when a qualified person applies judgment to the buyer's actual work.

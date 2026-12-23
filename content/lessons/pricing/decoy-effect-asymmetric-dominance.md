@@ -46,7 +46,7 @@ If you score "little" on two or more rows, skip the decoy and fix the offer or t
 
 1. **It is real.** A buyer can purchase it and you will deliver it without embarrassment.
 2. **It is right for someone.** There is an identifiable buyer for whom it is a sensible choice, even if a rare one.
-3. **It is clearly worse than the target on one dimension** the buyer can see in seconds, and no better on the others.
+3. **It is clearly worse than the target on one dimension** the buyer can see in seconds, and at most slightly better on the others, such as a few dollars cheaper.
 4. **It is not dominated by the other option.** If it is worse than both, it is simply ignored.
 5. **Nothing about it is hidden.** No concealed limits that make it look closer to the target than it is, and none that make it artificially bad.
 
@@ -113,9 +113,9 @@ Write your current options in a three-column table: name, price and the single a
 
 ### Q2. After adding a decoy, a software company sees the share choosing its target plan rise from 30 to 41 percent, while downgrades in the first month double. What is the right reading?
 - [ ] A clear success, since plan mix is the proof metric
-- [ ] The decoy needs to be made less attractive
+- [ ] The decoy needs to be made less attractive so fewer buyers pick it
 - [ ] The result is noise and should be ignored
-- [x] Buyers are being steered onto a plan that does not fit; revisit or remove the decoy
+- [x] Buyers are landing on a plan that does not fit them
 
 **Why:** The test requires revenue per buyer to rise while early regret holds steady. Doubled downgrades mean the shift is being paid back in churn and lost trust.
 

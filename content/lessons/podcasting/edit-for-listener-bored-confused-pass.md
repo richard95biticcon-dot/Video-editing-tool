@@ -75,7 +75,7 @@ Most podcast platforms show how far listeners get through each episode. Three or
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Larch & Lime is a residential architecture studio whose show helps homeowners plan renovations. Founder Odile records a 58-minute interview with a structural engineer about removing load-bearing walls.
+*Hypothetical business; numbers are illustrative.* Larch & Lime is a residential architecture studio whose show helps homeowners plan renovations. Founder Beatriz records a 58-minute interview with a structural engineer about removing load-bearing walls.
 
 Her fresh-ear pass on a walk produces 11 marks. A 4-minute B covers the engineer's career history at the start. A C lands at minute 19, where "lintel" is used repeatedly and never defined. A G sits at minute 34, a 25-second explanation of the one question to ask a builder before any wall comes down.
 

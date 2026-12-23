@@ -32,7 +32,7 @@ The same solution can be sold at all three levels, and they sit at very differen
 
 ## The Upgrade
 
-The cube shows the options. Hormozi's later trimming step weighs each option's cost against its value, but it does not tie the choice to what a particular buyer is short of, and the book predates a market in which a capable AI assistant will explain almost any method for free. Three additions make the choice a decision instead of a habit.
+The cube shows the options. Hormozi's later trimming step weighs each option's cost against its value, but it does not tie the choice to what a particular buyer is short of, and the book predates a market in which a capable AI assistant will explain almost any method for free. A resource table, a capacity check and a hybrid option replace habit with a decision.
 
 ### 1. Choose from the buyer's scarcest resource
 

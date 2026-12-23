@@ -88,7 +88,7 @@ Past self two wins. His spine: **from experienced teacher to hired instructional
 
 Flavor gets jobs. Bouldering supplies a metaphor for breaking a course into moves. Woodworking gives him a recurring line about measuring before cutting when he reviews portfolios. Science fiction stays in his bio. He stops posting standalone climbing videos on the brand account and puts them on a personal one.
 
-His audit shows three spine posts out of ten. The next ten are nine and one.
+His audit shows three spine posts out of ten. The next ten are all spine, with bouldering and woodworking appearing only inside them; standalone flavor pieces wait until the first three months are up.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ In 15 minutes, write three past selves, score each on stage, spend and proof, an
 ### Q1. You overcame severe exam anxiety as a university student and want to build a business helping students do the same. Which test is most likely to fail?
 - [ ] Stage, because students are hard to describe
 - [x] Spend, because people at that stage have little money for the problem
-- [ ] Proof, because overcoming anxiety cannot be shown
+- [ ] Proof, because overcoming anxiety is a private change that a stranger cannot check
 - [ ] None; any past self you care about is a sound choice
 
 **Why:** The stage is specific and you may well have proof, but the buyer has little budget. Look at who pays on their behalf, or at a later stage with income.
@@ -123,6 +123,6 @@ In 15 minutes, write three past selves, score each on stage, spend and proof, an
 - [x] Split it and choose one transformation, because "and" signals two spines
 - [ ] Keep it, since a bigger promise attracts more people
 - [ ] Add a third outcome so it feels complete
-- [ ] Remove the starting point and keep both end points
+- [ ] Remove the starting point and keep both end points, so the promise reads as shorter
 
 **Why:** A spine is a single from-to. Two destinations mean two audiences and two bodies of proof, which is the brand-about-everything problem in miniature.

@@ -39,7 +39,7 @@ Say it twice: once after you have taught the thing the resource supports, and on
 ```text
 "I've put the checklist we just went through at
 plainsite dot com slash [showname]. That's plainsite dot com
-slash [showname], and it's only there for listeners of this show."
+slash [showname], a page I set up for listeners of this show."
 ```
 
 Send the host the link beforehand and ask for it to go in the show notes, for the minority who do tap.
@@ -57,7 +57,7 @@ Build one template and duplicate it for each show. Changing four fields should t
 | A quieter second step | One text link for people ready to talk now |
 | Which-show field | "Which show sent you?" prefilled with the show name |
 
-The prefilled field matters when a listener arrives another way, for example by searching your name and reaching a general page that carries the same question as an open field.
+On the show page the field is prefilled, so it costs the listener nothing. Put the same question, left blank, on your general sign-up form, so a listener who searches your name instead of typing the link can still tell you the source.
 
 ### 3. Three emails that reference the conversation
 
@@ -116,7 +116,7 @@ Write your spoken call to action as a two-sentence script using the pattern abov
 
 ### Q2. Two appearances produce these 30-day records. Show A: 300 visits, 30 opt-ins, 1 conversation. Show B: 120 visits, 40 opt-ins, 4 conversations. What is the soundest conclusion?
 - [ ] Show A was more valuable because it sent more traffic
-- [x] Show B's audience is the better match, so shows like it deserve more of your pitching
+- [x] Show B's audience is the better match, so pitch more shows like it
 - [ ] Neither number means anything because podcast listening cannot be tracked
 - [ ] The Show B page must have a better design
 

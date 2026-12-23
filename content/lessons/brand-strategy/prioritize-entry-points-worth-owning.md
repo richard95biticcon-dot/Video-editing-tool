@@ -28,7 +28,7 @@ This runs against the marketing instinct to hunt for the unusual angle. The comm
 
 ## The Upgrade
 
-Commonness alone gives every brand in a category the same priority list, so it has to be weighed against fit and competition, which Romaniuk's wider guidance on choosing entry points also recognizes. What a small team lacks is a way to combine them. The rubric below is this lesson's own scoring tool, not hers.
+Commonness alone gives every brand in a category the same priority list, so in practice it is weighed alongside fit and competition. What a small team lacks is a way to combine them. The rubric below is this lesson's own scoring tool, not Romaniuk's.
 
 ### Three factors, each scored 1 to 5
 

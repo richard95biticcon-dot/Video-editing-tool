@@ -86,11 +86,11 @@ Price inside the range. Lean to the upper half when top-answer purchase intent h
 The survey goes to the studio's mailing list and two local craft groups; 140 people answer. The screener asks whether they paid for a pottery class or studio time in the past year. Sixty-two say yes and give prices in a valid order.
 
 - **All 140:** range roughly $60 to $120.
-- **Screened 62:** range roughly $95 to $160. The unscreened answers had pulled the whole picture down by about a third.
+- **Screened 62:** range roughly $95 to $160. The unscreened answers had pulled both ends of the range down by $35 to $40.
 - **Alternative:** most screened respondents name the community arts centre's open sessions at $110 a month, with shared shelves and no firings included.
 - **Follow-up, top answer only:** 34 percent definitely would buy at their own bargain price, which clustered near $100, and 21 percent at their own getting-expensive price, near $140.
 
-With a variable cost of about $35 per member for clay, glaze and firing, margin is $65 at $100 and $105 at $140. Per 100 prospects, that is 34 x $65 = $2,210 against 21 x $105 = $2,205. Stated intent is level, so the tie-breakers decide: the studio has only 40 shelves, and it is visibly different from the $110 alternative because firings are included. The owner launches at $135, well above the $90 guess, and plans to check the first 20 sign-ups against the survey.
+With a variable cost of about $35 per member for clay, glaze and firing, margin is $65 at $100 and $105 at $140. Per 100 prospects, that is 34 x $65 = $2,210 against 21 x $105 = $2,205. Profit per 100 prospects is level, so the tie-breakers decide: the studio has only 40 shelves, and it is visibly different from the $110 alternative because firings are included. The owner launches at $135, well above the $90 guess, and plans to check the first 20 sign-ups against the survey.
 
 One segment note: the 19 screened respondents who already fire weekly gave a higher range than the rest, but 19 is too few to price a separate tier on. It becomes a question for the next round.
 
@@ -117,8 +117,8 @@ Draft the survey for one offer: the description, a behavioural screener, the alt
 **Why:** People who will never buy say nothing useful about willingness to pay. A smaller sample of real prospects beats a larger sample of non-buyers, provided you read it with appropriate caution.
 
 ### Q2. The "too cheap" and "too expensive" curves cross at $62. What does that number tell you?
-- [ ] The price that will maximize profit
-- [x] The price the fewest respondents reject as either too cheap or too expensive
+- [ ] The price that will maximize profit per buyer
+- [x] The price the fewest respondents reject
 - [ ] The price competitors are charging
 - [ ] The highest price anyone will pay
 

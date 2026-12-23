@@ -31,7 +31,7 @@ Two weaknesses are common. Most reviews stop at wins and losses to a competitor.
 
 ### Add the third pile
 
-In *The JOLT Effect*, Matthew Dixon and Ted McKenna argue that a deal ending in no decision is a different failure from a competitive loss, and that it splits again into two kinds: the buyer who was never convinced the problem was worth solving, and the buyer who wanted the outcome but was afraid of choosing wrongly. These need opposite fixes. The first is a discovery problem. The second is a closing problem, covered in the lesson Let Me Think About It.
+In *The JOLT Effect*, Matthew Dixon and Ted McKenna argue that a deal ending in no decision is a different failure from a competitive loss, and that it splits again into two kinds: the buyer who was never convinced the problem was worth solving, and the buyer who wanted the outcome but was afraid of choosing wrongly. These need opposite fixes. The first is a discovery problem. The second is a closing problem, covered in the lesson "Let Me Think About It: Tell Indecision From Disinterest and Respond to the Right One".
 
 So sort into three piles: **won**, **lost to an alternative** (a competitor, in-house, a cheaper substitute) and **no decision**. Tag every no-decision deal **U** for unconvinced or **A** for afraid once you have evidence.
 
@@ -65,17 +65,17 @@ A cause counts as a pattern when it appears in **three or more deals**. Each pat
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Solar installs rooftop systems for small factories, typically $90,000 to $150,000. Last quarter 24 deals reached a proposal: 7 won, 6 lost to other installers, 11 gone quiet. The two salespeople logged "price" on most losses and "timing" on most silent deals.
+*Hypothetical business; numbers are illustrative.* Brindle Racking designs and installs warehouse racking and mezzanine floors for small manufacturers, typically $90,000 to $150,000. Last quarter 24 deals reached a proposal: 7 won, 6 lost to other installers, 11 gone quiet. The two salespeople logged "price" on most losses and "timing" on most silent deals.
 
-The office manager, who sat in on none of the calls, completes 10 interviews: 3 won, 3 lost, 4 no decision. The seller's reason matches the buyer's in only 3 of the 10.
+The office manager, who sat in on none of the calls, completes 11 interviews: 3 won, 4 lost, 4 no decision. The seller's reason matches the buyer's in only 3 of the 11.
 
 | Pattern (buyer's words) | Deals | Stage | Change | Metric |
 | --- | --- | --- | --- | --- |
-| "I couldn't explain the payback to my co-owner" (3 no decision, tagged A, plus 1 loss) | 4 | Follow-up | One-page payback summary using the buyer's own energy bills, written to be forwarded | No-decision share of proposals |
-| "The other firm walked the roof before quoting" (lost) | 3 | Discovery | Site visit before any proposal over $100,000 | Proposal-to-win rate |
+| "I couldn't explain the payback to my co-owner" (3 no decision, tagged A, plus 1 loss) | 4 | Follow-up | One-page payback summary using the buyer's own overflow-storage costs, written to be forwarded | No-decision share of proposals |
+| "The other firm measured the warehouse before quoting" (lost) | 3 | Discovery | Site survey before any proposal over $100,000 | Proposal-to-win rate |
 | "They told us what could go wrong, so we trusted the numbers" (won) | 3 | Presentation | Make the risks section standard in every proposal | Keep; check in win interviews |
 
-Price came up once. The largest pile, no decision, turned out to be mostly buyers who wanted solar and could not defend the choice to a partner. That is a different job from the discount the sellers had been preparing to offer.
+Price came up once. The largest pile, no decision, turned out to be mostly buyers who wanted the extra capacity and could not defend the choice to a partner. That is a different job from the discount the sellers had been preparing to offer.
 
 ## Common Mistakes
 
@@ -92,9 +92,9 @@ List your last ten deals that reached a price. Mark each W, L or N, and write yo
 ## Quiz
 
 ### Q1. Four of your stalled deals say in interviews that they wanted the result but worried about picking the wrong provider. What does this point to?
-- [ ] A discovery problem: the cost of the issue was never established
+- [ ] A discovery problem: the cost of the issue was never established, so they stayed unconvinced
 - [ ] A pricing problem: lower the price next quarter
-- [x] An indecision problem at the close: recommend, narrow options and reduce the risk of choosing
+- [x] An indecision problem at the close: recommend and reduce the risk of choosing
 - [ ] A lead quality problem: stop taking these calls
 
 **Why:** These buyers are convinced but afraid, which is the "A" kind of no decision. The fix sits at the close, with risk reduction and a clear recommendation.

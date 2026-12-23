@@ -79,11 +79,11 @@ Some teams agree that silence after the deadline counts as approval. Use that on
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Loadline sells scheduling software to regional freight carriers. Its content team is a content lead, one writer and a part-time designer. The head of product approves everything.
+*Hypothetical business; numbers are illustrative.* Ashdown Pumps manufactures water pumps for farms and smallholdings. Its content team is a content lead, one writer and a part-time designer. The technical director approves everything.
 
 When the lead puts all current work on a board, there are 14 pieces in progress: six in Draft, five in Approve, three elsewhere. The team published two pieces last month, and the median cycle time for the last ten was 41 days. The oldest card, a customer story, has been awaiting approval for nine weeks.
 
-The lead applies the limits. Draft drops to one for the writer, so five drafts go back to Idea. With Approve at more than double its limit of two, nobody starts anything. Instead the lead meets the head of product, who agrees to a two-working-day deadline in exchange for a brief agreed up front and a promise that only two pieces will ever be waiting.
+The lead applies the limits. Draft drops to one for the writer, so five drafts go back to Idea. With Approve at more than double its limit of two, nobody starts anything. Instead the lead meets the technical director, who agrees to a two-working-day deadline in exchange for a brief agreed up front and a promise that only two pieces will ever be waiting.
 
 Eight weeks later the board holds six cards. Median cycle time is 16 days and the team has published five pieces in each of the last two months, with no extra hours.
 

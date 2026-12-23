@@ -75,19 +75,19 @@ The metric and target are written before the first piece is made, so the result 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northing Trails sells guided multi-day hiking trips. Two people share about 120 content hours a quarter.
+*Hypothetical business; numbers are illustrative.* Tessera Language School runs evening language courses for adults. Two people share about 120 content hours a quarter.
 
-Last quarter's hours went: route guides and kit lists 62, a monthly email of trip stories 20, a podcast 30, short walking videos 8. The podcast started eighteen months ago as an experiment and never had a target.
+Last quarter's hours went: grammar guides and vocabulary lists 62, a monthly email of student stories 20, a podcast 30, short pronunciation videos 8. The podcast started eighteen months ago as an experiment and never had a target.
 
 At the first review:
 
-- **Route guides** are proven and stable. They stay in the 70 with 84 hours, which finally funds six guides sales has requested.
-- **Trip-story emails** hit a booking-enquiry target two quarters running and the steps are documented. They graduate into the 70.
+- **Grammar guides** are proven and stable. They stay in the 70.
+- **Student-story emails** hit a course-enquiry target two quarters running and the steps are documented. They graduate into the 70, which now holds 84 hours: 64 for the guides and 20 for the emails.
 - **The podcast** gets a card retroactively. The owner sets a target of 40 enquiry-form mentions per quarter; it has produced 6. No specific change is proposed, so there is no extension. It ends, with a final episode pointing listeners to the email.
-- **Short walking videos** get the 20 bucket, 24 hours, as an extension of the route guides.
-- **The 10**, 12 hours, funds one card: an interactive trip-difficulty quiz, target 150 completions and 15 enquiries within ten weeks.
+- **Short pronunciation videos** get the 20 bucket, 24 hours, as an extension of the grammar guides.
+- **The 10**, 12 hours, funds one card: an interactive level-placement quiz, target 15 course enquiries from people who complete it within ten weeks.
 
-Ten weeks later the quiz records 210 completions and 22 enquiries. It graduates to the 20.
+Ten weeks later the quiz has produced 22 enquiries from 210 completions. It graduates to the 20.
 
 ## Common Mistakes
 

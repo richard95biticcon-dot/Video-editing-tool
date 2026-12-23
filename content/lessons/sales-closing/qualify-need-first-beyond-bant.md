@@ -92,19 +92,19 @@ A clean release protects your calendar and leaves the door open.
 
 ## Worked Example
 
-*Hypothetical business; figures are illustrative.* Marlow & Finch designs and fits kitchens, with typical projects between 28,000 and 45,000. Its designer, Tavita, takes two enquiry calls in one afternoon.
+*Hypothetical business; figures are illustrative.* Marlow & Finch designs and builds loft conversions, with typical projects between 28,000 and 45,000. Its designer, Tavita, takes two enquiry calls in one afternoon.
 
-**Call one.** A couple say their 1990s kitchen has one working burner and no space for their three children to eat. Need: yes. Timeline: family are visiting in August, five months away. Authority: both are on the call, and his mother, who is contributing, will want to see the plans. Funding history: their loft conversion four years ago was paid for by extending the mortgage, which took about six weeks. Tavita gives the range; they expected about 30,000. Four yeses. **Advance:** a home measure visit next Tuesday, with the mother invited.
+**Call one.** A couple say their three children share one bedroom and he works from the kitchen table. Need: yes. Timeline: his mother is moving in with them in August, five months away. Authority: both are on the call, and his mother, who is contributing, will want to see the plans. Funding history: their kitchen refit four years ago was paid for by extending the mortgage, which took about six weeks. Tavita gives the range; they expected about 30,000. Four yeses. **Advance:** a home survey visit next Tuesday, with the mother invited.
 
 An opening "what's your budget?" would probably have drawn "we're not sure yet".
 
-**Call two.** A homeowner likes the look of new kitchens but says the current one works fine. Need: not really. Timeline: none. On hearing the range she says she was thinking of 6,000. Money is a firm no against the range. **Release:** Tavita says a full refit is not the right fit, suggests that replacement doors and worktops from a refacing specialist would match what she described, and wishes her well.
+**Call two.** A homeowner likes the idea of using her loft but says the house has enough rooms; she mainly wants somewhere to store boxes. Need: not for a conversion. Timeline: none. On hearing the range she says she was thinking of 6,000. Money is a firm no against the range. **Release:** Tavita says a full conversion is not the right fit, suggests that boarding and a loft ladder from a storage specialist would match what she described, and wishes her well.
 
 ## Common Mistakes
 
 - **Leading with budget.** It makes the buyer guarded before they see value. Run need first, money last.
 - **Asking "are you the decision-maker?"** It is easy to say yes to save face. Ask how the decision gets made.
-- **Leaving every prospect in "maybe".** A pipeline full of maybes hides the truth. Force one of three outcomes on each call.
+- **Leaving every prospect in "maybe".** A list of open deals full of maybes hides the truth. Force one of three outcomes on each call.
 - **Releasing with a vague brush-off.** "We'll be in touch" is neither honest nor kind. Use the script and name an alternative.
 - **Withholding your range.** Asking about their money while hiding your price feels like a trap. Share the range once you understand the need.
 

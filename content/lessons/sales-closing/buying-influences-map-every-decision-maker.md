@@ -85,19 +85,19 @@ This is an invitation, not a condition. Refusing to meet someone unless their sp
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Kitchens designs and fits kitchens. Leon books a design consultation for a remodel that will come to about $38,000. Northgate's booking form asks who else will have a say. Leon writes: my wife Amara, and her dad will want to look at the plans, he was a builder.
+*Hypothetical business; numbers are illustrative.* Northgate Kitchens designs and fits kitchens. Leon books a design consultation for a remodel that will come to about $38,000. Northgate's booking form asks who else will have a say. Leon writes: my wife Noor, and her dad will want to look at the plans, he was a builder.
 
-Amara cannot attend; she works shifts. The designer runs the fallback and fills the map from Leon's answers.
+Noor cannot attend; she works shifts. The designer runs the fallback and fills the map from Leon's answers.
 
 | Person | Role | Win | Worry | Needs before a yes |
 | --- | --- | --- | --- | --- |
 | Leon | User, guide | An island and proper storage; he does most of the cooking | Weeks without a working kitchen | A day-by-day schedule |
-| Amara | Approver | Done once, done properly, within the savings set aside | Cost creeping past the quote | A fixed-price quote and a written list of what could change it |
-| Amara's father | Vetter | Sound work he would have signed off himself | Removing the wall between kitchen and dining room | The structural engineer's letter and the fitter's qualifications |
+| Noor | Approver | Done once, done properly, within the savings set aside | Cost creeping past the quote | A fixed-price quote and a written list of what could change it |
+| Noor's father | Vetter | Sound work he would have signed off himself | Removing the wall between kitchen and dining room | The structural engineer's letter and the fitter's qualifications |
 
-The designer does not ask Leon for a deposit. Instead she books a 25-minute video call for Thursday evening when Amara is home, sends Leon the engineer's letter to pass on to his father-in-law, and writes a summary with a section headed "what can and cannot change the price."
+The designer does not ask Leon for a deposit. Instead she books a 25-minute video call for Thursday evening when Noor is home, sends Leon the engineer's letter to pass on to his father-in-law, and writes a summary with a section headed "what can and cannot change the price."
 
-On Thursday, Amara's first question is exactly the one Leon predicted: what happens if they open the wall and find a problem? The answer is already in writing. The decision takes one more conversation instead of three weeks of Leon relaying half-remembered details.
+On Thursday, Noor's first question is exactly the one Leon predicted: what happens if they open the wall and find a problem? The answer is already in writing. The decision takes one more conversation instead of three weeks of Leon relaying half-remembered details.
 
 ## Common Mistakes
 
@@ -116,7 +116,7 @@ Pick one open deal. Draw the four roles on a sheet, put a name against each or w
 ### Q1. A café owner loves your online-ordering system and wants to sign. She mentions her nephew "does the website" and will need to connect it. What do you do before asking for the decision?
 - [ ] Ask her to sign now and deal with the nephew during setup
 - [x] Treat the nephew as a vetter, find out what he needs to check, and get it to him through her
-- [ ] Email the nephew directly with your technical documents
+- [ ] Email the nephew directly with your technical documents, so he can raise any problems before she signs
 - [ ] Offer a discount to secure the deal before he raises issues
 
 **Why:** He can block the purchase on technical grounds. Meeting his needs early, with the owner's involvement, removes a late veto without going around her.

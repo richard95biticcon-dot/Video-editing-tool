@@ -94,7 +94,7 @@ The design:
 
 Six subjects came easily and the team had a dozen more, so the premise passed. A consultant who had not written it drafted episode two from the structure alone.
 
-At the review, 212 of 640 subscribers had opened five or more of the eight, and openers of the last two episodes were slightly above the first two. Hours averaged 4.5 against a budget of 3, mostly on the legal section. Returning audience holding and hours over budget means **rework**: the legal part became a standing two-line note with one variable sentence. Season two was approved at 3 hours.
+At the review, 212 of 640 subscribers had opened three or more of the eight, and openers of the last two episodes were slightly above the first two. Hours averaged 4.5 against a budget of 3, mostly on the legal section. Returning audience holding and hours over budget means **rework**: the legal part became a standing two-line note with one variable sentence. Season two was approved at 3 hours.
 
 ## Common Mistakes
 
@@ -111,7 +111,7 @@ Fill in the series design template for one idea, in full, including all six epis
 ## Quiz
 
 ### Q1. Episode three of an eight-part series gets ten times the usual reach. Episodes four and five return to normal. What should the team conclude at this point?
-- [ ] Renew the series immediately, since it has proved it can spread
+- [ ] Renew the series for a second season immediately, since episode three has proved the format can spread
 - [ ] Rework the premise so every episode resembles episode three
 - [ ] Cancel, because reach fell after the peak
 - [x] Nothing about the series yet; note the subject as a strong one and wait for the season review
@@ -120,7 +120,7 @@ Fill in the series design template for one idea, in full, including all six epis
 
 ### Q2. A founder has a strong name for a weekly video series and a great first episode, but can list only three subjects. What is the right move?
 - [x] Revise the premise until six subjects come without stretching, before launching
-- [ ] Launch now and find subjects from audience comments
+- [ ] Launch now while the first episode is fresh, and find later subjects from audience comments
 - [ ] Switch to monthly so three subjects last longer
 - [ ] Keep the premise and make the first three episodes longer
 

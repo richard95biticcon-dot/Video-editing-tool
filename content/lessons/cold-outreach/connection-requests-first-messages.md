@@ -142,7 +142,7 @@ Open your last ten sent first messages. Mark each sentence as "about them" or "a
 ### Q1. A prospect accepts your blank request and reacts with a thumbs-up to your context message. What comes next?
 - [ ] Your one-sentence pitch, because they have engaged twice
 - [x] Message 2, a question about their world, after a few working days
-- [ ] A calendar link so they can book at their convenience
+- [ ] A calendar link with a short note, so they can book a call at their convenience
 - [ ] Nothing further; remove them from the list
 
 **Why:** Neither acceptance nor a reaction is a reply signal. The path continues with the question, and the offer waits.
@@ -159,6 +159,6 @@ Open your last ten sent first messages. Mark each sentence as "about them" or "a
 - [x] The request works and the messages after it need rewriting
 - [ ] The profile should be rewritten first
 - [ ] The segment is wrong and should be dropped
-- [ ] The opener is successful and should be scaled
+- [ ] The opener is successful and should be scaled to the whole segment
 
 **Why:** Acceptance rate measures the request and profile; reply rate measures the messages. The weak number shows where the fix belongs.

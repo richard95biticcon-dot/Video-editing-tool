@@ -126,8 +126,8 @@ Choose one question a customer asked you this month. Write the two-sentence answ
 
 ### Q1. Your draft outline for a solo episode is titled "Everything about email deliverability" and has nine points. What is the best revision?
 - [ ] Keep all nine points and speak faster
-- [ ] Turn it into a 60-minute episode so nothing is left out
-- [x] Pick one listener question from within it, answer it up front, and keep the two to four points that support that answer
+- [ ] Turn it into a 60-minute episode with a signpost before each of the nine points
+- [x] Pick one listener question from within it and keep only the points that answer it
 - [ ] Remove the examples to save time
 
 **Why:** One question gives the episode an end point and forces the choice of a core idea. The remaining points can become their own episodes.

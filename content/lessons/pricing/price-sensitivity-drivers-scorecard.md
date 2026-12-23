@@ -113,7 +113,7 @@ Draw the seven-row scorecard for your main offer. Score each driver with one lin
 ### Q1. A freelance designer scores 5 on end benefit and 1 on comparison. What is the most useful next move?
 - [ ] Raise prices at once, since the end benefit is strong
 - [ ] Lower prices to match the cheapest alternative
-- [x] Show a measured result from a past client that a list of services cannot convey
+- [x] Show a measured result from a past client
 - [ ] Remove prices from the website so buyers cannot compare
 
 **Why:** The lowest score is the limit. Proof that is hard to copy raises the comparison score; hiding prices just loses the buyer.
@@ -132,4 +132,4 @@ Draw the seven-row scorecard for your main offer. Score each driver with one lin
 - [ ] Switching cost has no effect on price sensitivity
 - [ ] It works only if the price is cut at the same time
 
-**Why:** Switching costs protect a price when they come from value the customer has built up. Obstacles to leaving are a dark pattern and invite complaints and churn.
+**Why:** Switching costs protect a price when they come from value the customer has built up. Obstacles to leaving are a dark pattern and invite complaints and cancellations.

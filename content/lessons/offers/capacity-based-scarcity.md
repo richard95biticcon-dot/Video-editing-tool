@@ -91,7 +91,7 @@ Cap = (60 x 0.85) / 4.5 = 51 / 4.5 = 11.3 -> 11 shows
 
 The studio currently has 12 shows, one over the cap, which explains the late deliveries. It stops taking new clients until one contract ends, then publishes: "We produce 11 shows at a time so every episode is back within 48 hours. Currently full. Join the waitlist and we will contact you in order when a place opens; you will have five working days to confirm."
 
-After three months the waitlist holds 7 firms. Of 3 offered a place, 2 accept. On-time delivery has met the standard in both recent months. The studio is training a part-time editor with 15 delivery hours a week:
+After three months the waitlist holds 7 firms. Of 3 offered a place, 2 accept. On-time delivery has met the standard in both recent months. The studio has hired and trained a part-time editor, who now adds 15 delivery hours a week:
 
 ```text
 New cap = (75 x 0.85) / 4.5 = 14.2 -> 14 shows
@@ -122,17 +122,17 @@ Take last week's calendar and add up the hours you spent delivering for customer
 **Why:** 80 x 0.8 = 64 hours, and 64 / 7 = 9.1. Rounding down gives 9; rounding up would break the quality standard the buffer exists to protect.
 
 ### Q2. Your waitlist has 60 names, but only 1 in 10 people offered a place takes it. What does this suggest you do first?
-- [ ] Raise the cap, since 60 people are waiting
+- [ ] Raise the cap straight away, since 60 people are waiting for a place
 - [ ] Lower the published number of places to add pressure
 - [ ] Close the waitlist
-- [x] Add a small commitment to joining, such as a short application, so the list measures real demand
+- [x] Ask for a small commitment to join, such as a short application
 
 **Why:** Weak conversion shows the list reflects curiosity more than intent. Raising the cap on that evidence adds capacity nobody fills, and understating places is deceptive.
 
 ### Q3. You hired a second coach last week and the waitlist is long. On-time feedback slipped below your standard last month. Should you raise the cap now?
-- [ ] Yes, the new hours justify it immediately
+- [ ] Yes, the new hours and the long waitlist justify it immediately
 - [ ] Yes, but only tell the waitlist
-- [x] No, wait until the quality standard has held for two cycles, then raise in a small step
+- [x] No, not until the quality standard has held for two cycles
 - [ ] No, the cap should never change once published
 
 **Why:** The raise rule needs all three conditions. Added hours and demand are present, but quality has not held, so new customers would arrive into a delivery problem.

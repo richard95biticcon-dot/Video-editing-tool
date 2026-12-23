@@ -114,13 +114,13 @@ Write the transformation statement for a product you are planning or already sel
 - [ ] In eight weeks, freelancers gain a deeper understanding of pricing
 - [ ] In eight weeks, freelancers feel confident raising their rates
 - [x] In eight weeks, freelancers go from hourly billing to three sent proposals at a fixed project fee
-- [ ] In eight weeks, freelancers complete all twelve modules on pricing
+- [ ] In eight weeks, freelancers complete all twelve modules on pricing and pass the end-of-course quiz with full marks
 
 **Why:** Three sent proposals is something the buyer can show and you can count. Understanding, confidence and modules watched are not evidence of the result.
 
 ### Q2. A lesson on the history of your field is one you love teaching, and buyers can produce the final result without it. What does the cut test say?
 - [ ] Keep it in the core path, because it adds depth
-- [ ] Put it first, to set context before the practical work
+- [ ] Put it first, so buyers have the full context before the practical work begins
 - [ ] Keep it and shorten the practical lessons to make room
 - [x] Remove it from the product and consider publishing it free
 

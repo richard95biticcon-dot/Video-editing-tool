@@ -101,7 +101,7 @@ Her worksheet:
 
 The gap is large, so solo as currently run does not work. Her week log shows why: 14 of her 50 weekly hours go to audio editing, show notes, invoicing and class scheduling. None of it needs her voice or judgment.
 
-Shape: **solo with contractors.** An editor and a part-time assistant, paid by the task, cost about €11,000 a year. She adds that to C, which lifts the enough number to roughly €94,300. She also raises group-class prices and drops her lowest-yield offer, a €9 monthly phrase club that consumed six hours a week.
+Shape: **solo with contractors.** An editor and a part-time assistant, paid by the task, cost about €11,000 a year. She adds that to C, which lifts the enough number to roughly €94,300 and the required yield to about €67 an hour. She also raises group-class prices and drops her lowest-yield offer, a €9 monthly phrase club that consumed six hours a week.
 
 Her decline rules: no hires on payroll; no new recurring show or series unless an existing one ends; no partnership whose main benefit is exposure.
 
@@ -121,8 +121,8 @@ Complete steps 1 to 3 of the worksheet with last year's actual figures: enough n
 ## Quiz
 
 ### Q1. Your required yield is $70 an hour and your current yield is $74. A sponsor offers a deal that needs you to hire a video editor on staff and double your output. What does the worksheet suggest?
-- [ ] Accept, because more revenue always improves the margin of safety
-- [x] Decline or renegotiate, because your solo shape already reaches enough and the deal forces a more complex shape
+- [ ] Accept, because more revenue always improves the margin of safety, and the editor can be let go later if needed
+- [x] Decline or renegotiate: solo already reaches enough, and this deal forces a more complex shape
 - [ ] Accept, then recalculate the enough number afterwards
 - [ ] Decline all sponsorships permanently
 
@@ -132,7 +132,7 @@ Complete steps 1 to 3 of the worksheet with last year's actual figures: enough n
 - [ ] Hire contractors to take over the calls and writing
 - [ ] Become a small media company with several writers
 - [ ] Lower her enough number until the yield matches
-- [x] Raise prices and cut her lowest-yield offer before changing shape
+- [x] Raise prices and cut her lowest-yield offer first
 
 **Why:** Contractors help when the shortfall is hours of work that does not need her judgment or voice. Here the hours are the core work, so the lever is what each of those hours earns.
 

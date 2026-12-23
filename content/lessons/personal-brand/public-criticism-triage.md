@@ -117,7 +117,7 @@ Open a blank note titled "If I get criticized". Paste in the two questions, the 
 
 ### Q1. A stranger with a history of baiting creators posts an insulting thread about your tutorial. Buried in it is a correct point: one of your steps no longer works. What do you do?
 - [ ] Stay silent, because the critic is acting in bad faith
-- [ ] Reply to the thread, thank them warmly and ask what else they would improve
+- [ ] Reply to the thread, thank them warmly and ask what else they would like to see improved
 - [x] Fix the tutorial with a visible correction note and do not engage in the thread
 - [ ] Post a detailed rebuttal of the insults, then fix the step quietly
 
@@ -125,7 +125,7 @@ Open a blank note titled "If I get criticized". Paste in the two questions, the 
 
 ### Q2. A thoughtful follower misreads your post and publicly says you recommended something you did not. You reply once with the exact passage. They respond that they still dislike your framing. What next?
 - [x] Stop; you have clarified once and further replies restart the story
-- [ ] Reply again with a longer explanation and two more sources
+- [ ] Reply again with a longer explanation and two more sources, in case the first was unclear
 - [ ] Delete your original post so the disagreement disappears
 - [ ] Ask your audience to weigh in on who is right
 

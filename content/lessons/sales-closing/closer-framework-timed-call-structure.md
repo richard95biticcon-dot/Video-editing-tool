@@ -51,13 +51,13 @@ For a 45-minute call (scale the minutes in proportion for other lengths):
 | Explain away concerns | 10 | Every concern raised is resolved or written down as an open item |
 | Reinforce | 5 | A next step with a date exists, whether they bought or not |
 
-That leaves two minutes for the opening agreement on how the call will run, covered in The Up-Front Contract. The budget is a ceiling for the stage, not a script speed. If a checkpoint is met early, move on.
+That leaves two minutes for the opening agreement on how the call will run, covered in "The Up-Front Contract: Open Every Call So Nobody Is Guessing How It Ends". The budget is a ceiling for the stage, not a script speed. If a checkpoint is met early, move on.
 
 ### 2. The split version
 
 Split the framework when any of these is true: someone who shapes the decision is absent, the buyer told you they do not decide on a first call, or the price is large enough that they will need to check it against something.
 
-- **Call one: C, L, O.** End with a spoken summary of situation, problem, cost and goal, and wait for them to confirm it, as taught in Earn the Buyer's Confirmation. Then book call two while you are still talking, with the missing person invited.
+- **Call one: C, L, O.** End with a spoken summary of situation, problem, cost and goal, and wait for them to confirm it, as taught in "Earn the Buyer's Confirmation: Summarize Your Diagnosis Before You Present Anything". Then book call two while you are still talking, with the missing person invited.
 - **Call two: S, E, R.** Open by reading the confirmed summary back in two minutes, so the newcomer hears the problem before the offer.
 
 Do not present on call one "just to give them an idea." A half-presentation to half the decision-makers gets retold badly at home or in the office.
@@ -77,13 +77,13 @@ After each call, compare two numbers: minutes spent on Explain, and minutes spen
 
 ## Worked Example
 
-Ledgerline is a hypothetical bookkeeping service for trades businesses, charging 480 a month. All figures are illustrative. Its founder, Priya, runs 45-minute calls and felt she was "bad at objections."
+Ironbridge Service is a hypothetical equipment-maintenance plan for independent gyms, charging 480 a month. All figures are illustrative. Its founder, Nadia, runs 45-minute calls and felt she was "bad at objections."
 
 She timed five recordings. Averages: Clarify 3 minutes, Label 2, Overview 4, Sell 14, Explain 19. Explain at 19 minutes was more than double the 9 minutes of the first three stages combined. The upstream rule pointed away from objections.
 
-On her next call, with an electrician named Tom, she held the budget. In Clarify she learned that a tax penalty of 1,150 had prompted the booking. In Overview, Tom said he had tried doing the books himself on Sunday nights and had then hired a cousin who stopped after three months. He also mentioned that his wife, Dana, handles the invoicing.
+On her next call, with a gym owner named Tom, she held the budget. In Clarify she learned that a treadmill repair bill of 1,150 had prompted the booking. In Overview, Tom said he had tried servicing the machines himself on Sunday nights and had then hired a cousin who stopped after three months. He also mentioned that his wife, Dana, co-owns the gym and pays the bills.
 
-That was a split condition. Priya stopped after Overview, summarized, got Tom's confirmation and booked 30 minutes two days later with Dana. On call two she read the summary, presented in 8 minutes, and spent 6 minutes on concerns, most of them Dana's question about switching software. They agreed a start date.
+That was a split condition. Nadia stopped after Overview, summarized, got Tom's confirmation and booked 30 minutes two days later with Dana. On call two she read the summary, presented in 8 minutes, and spent 6 minutes on concerns, most of them Dana's question about the machines still under warranty. They agreed a start date.
 
 ## Common Mistakes
 

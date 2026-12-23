@@ -42,7 +42,7 @@ Walk through your delivery from first contact to finished result and record each
 | Feedback | Do you check and adjust more often, or on a different signal? |
 | Omission | Is there something standard that you deliberately do not do? |
 
-Most businesses find three to six differences. Each is a mechanism candidate.
+Aim for three to six differences. Each is a mechanism candidate.
 
 ### The three-part test
 
@@ -120,25 +120,25 @@ Write down the single alternative your customers most often tried before you. Un
 ## Quiz
 
 ### Q1. A tax preparer considers leading with "20 years of experience" as the mechanism. Which judgment is correct?
-- [ ] It is a strong mechanism because it is true
-- [x] It is proof rather than a mechanism, because it does not describe a different process or explain why earlier attempts failed
+- [ ] It is a strong mechanism because it is true and competitors cannot quickly match it
+- [x] It is proof, not a mechanism: it describes no different process
 - [ ] It becomes a mechanism once it has a catchy name
 - [ ] It fails only because buyers cannot verify it
 
 **Why:** Experience passes the truth test alone. A mechanism must also differ from what the buyer tried and explain why that fell short.
 
 ### Q2. Your inventory produces no candidate that passes all three tests. What should you do?
-- [ ] Pick the closest candidate and strengthen it in the copy
+- [ ] Pick the closest candidate and strengthen it in the copy until it reads as if it passes
 - [ ] Invent a method name so the offer matches competitors
 - [ ] Use a competitor's mechanism, since buyers already understand it
-- [x] Change the delivery so a real difference exists, or lead the offer with something else
+- [x] Change the delivery, or lead the offer with something else
 
 **Why:** The mechanism has to exist in delivery. If it does not, the honest options are to build it or to lead with a different strength such as risk reversal or a narrower audience.
 
 ### Q3. Which explanation best meets the "explains the failure" test for a language course?
-- [x] "Apps train you to recognise words on a screen, so you freeze in speech; we start with spoken exchanges from day one"
+- [x] "Apps train you to recognise words on a screen, so you freeze in speech; we start with speaking"
 - [ ] "Other courses are run by people who do not care about students"
 - [ ] "Most learners simply do not practise enough"
-- [ ] "Our proprietary neural acceleration system rewires how you learn"
+- [ ] "Our proprietary neural acceleration system rewires how your brain takes in and stores a new language"
 
 **Why:** It names what the earlier approach focused on and what that left out, without blaming the buyer, attacking rivals or leaning on unsupported science.

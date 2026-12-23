@@ -12,7 +12,7 @@ objectives:
   - "Compare price tiers in a fan-math table and adjust for audience held on platforms you do not control"
 builds_on:
   - "Kevin Kelly — 1,000 True Fans: a creator can earn a living from a modest number of fans who buy everything"
-  - "Li Jin — 100 True Fans: fewer fans, each paying far more"
+  - "Li Jin — 1,000 True Fans? Try 100: fewer fans, each paying far more"
 tags: ["true-fans", "niche-size", "creator-economy", "audience-building", "owned-audience"]
 updated: "2026-12"
 ---
@@ -25,9 +25,9 @@ A fan target is the last link in a chain, and the chain runs backward through nu
 
 Kevin Kelly's essay *1,000 True Fans* makes a liberating argument for creators. You do not need a hit. You need a modest number of true fans, people who will buy whatever you make, and a direct relationship with them so that you keep most of what they pay. In his illustration, a thousand such fans each providing about a hundred dollars of profit a year adds up to a living. He treats both figures as adjustable: the right count depends on your costs, your team size and what you sell.
 
-Li Jin's follow-up, *100 True Fans*, moves the dial. With the tools now available to creators, she argues, some can earn a living from around a hundred fans who each pay about a thousand dollars a year. That only works when the product changes from something enjoyable to something that delivers a meaningful result: access, coaching, accountability, a transformation worth the higher price.
+Li Jin's follow-up, *1,000 True Fans? Try 100*, moves the dial. With the tools now available to creators, she argues, some can earn a living from around a hundred fans who each pay about a thousand dollars a year. That only works when the product changes from something enjoyable to something that delivers a meaningful result: access, coaching, accountability, a transformation worth the higher price.
 
-Both essays are right about the arithmetic at the fan level, and both leave the upstream arithmetic to you.
+Both essays are right about the arithmetic at the fan level, and both largely leave the upstream arithmetic to you.
 
 ## The Upgrade
 

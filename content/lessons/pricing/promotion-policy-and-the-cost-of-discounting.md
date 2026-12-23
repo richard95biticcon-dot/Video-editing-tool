@@ -109,8 +109,8 @@ Open your order records and write down the dates and depth of every promotion in
 ### Q2. Full-price share has fallen from 70 to 50 percent over a year while total revenue stayed flat. Which policy line should you tighten first?
 - [ ] Maximum depth, by allowing deeper clearance offers
 - [ ] Permitted reasons, by adding "match a competitor"
-- [ ] Exceptions, by letting more staff approve them
 - [x] Maximum frequency, so buyers stop expecting the next deal
+- [ ] Exceptions, by letting more staff approve them
 
 **Why:** A falling share with flat revenue shows buyers shifting the same purchases onto deal days. Fewer, more widely spaced promotions break the habit of waiting.
 

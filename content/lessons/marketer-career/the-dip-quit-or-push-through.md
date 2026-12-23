@@ -50,7 +50,7 @@ Read them together:
 
 ### Kill criteria, written early
 
-In *Quit*, Annie Duke points out that people are worst at deciding to stop at the moment stopping is called for, because effort already spent pulls them forward. Her remedy is kill criteria: a state and a date fixed beforehand. If I am not in this state by this date, I stop.
+Godin himself advises settling your quitting conditions before the discomfort starts. Annie Duke's *Quit* gives that advice a usable form. She points out that people are worst at deciding to stop at the moment stopping is called for, because effort already spent pulls them forward. Her remedy is kill criteria: a state and a date fixed beforehand. If I am not in this state by this date, I stop.
 
 ```text
 By [date], if I do not have [observable state],

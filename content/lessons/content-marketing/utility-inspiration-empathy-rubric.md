@@ -48,9 +48,9 @@ The formula is a way of thinking. On a deadline it collapses into "feels like a 
 
 ```text
 Any factor = 0        -> back to the author, or drop if the fix needs material you do not have
-Product 1 to 7        -> revise the lowest factor, then rescore
-Product 8 or more     -> ship (this needs at least 2, 2, 2)
-Two revisions, still under 8 -> drop it and record why
+Any factor = 1        -> revise the lowest factor, then rescore (3 x 3 x 1 = 9 is not a pass)
+Every factor 2 or 3   -> ship (the product is 8 or more)
+Two revisions, still a 1 somewhere -> drop it and record why
 ```
 
 A sum would let a 3, 3, 0 draft pass with six points. The product makes it fail, which is the entire point of Handley's formula.
@@ -70,17 +70,17 @@ One reason this matters more now: fluent, tidy, correct text is cheap to generat
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Physio is a three-clinic physiotherapy practice. The marketing coordinator drafts an article titled "Understanding Runner's Knee". A front-desk colleague scores it.
+*Hypothetical business; numbers are illustrative.* Tandem Dog Training runs classes at three sites. The marketing coordinator drafts an article titled "Understanding Lead Pulling". A front-desk colleague scores it.
 
-- **Utility: 1.** She writes: "After reading, the reader can... explain what the condition is." Nothing tells them what to do this week.
-- **Inspiration: 1.** The content matches what any health site says. No Fernhill observation appears.
-- **Empathy: 2.** One paragraph describes pain walking downstairs after a long run, which patients mention constantly.
+- **Utility: 1.** She writes: "After reading, the reader can... explain why dogs pull." Nothing tells them what to do this week.
+- **Inspiration: 1.** The content matches what any pet site says. No Tandem observation appears.
+- **Empathy: 2.** One paragraph describes dreading the school run with a dog that lunges at every scooter, which owners mention constantly.
 
-Product: 2. Decision: revise utility first.
+Product: 2. Decision: revise. Utility and inspiration tie for lowest, and one conversation with a trainer can supply both.
 
-The coordinator spends twenty minutes with a physio and adds a four-step "can I keep running?" self-check with a clear point at which to stop and book an assessment. The physio also mentions that most of the runners he sees for this increased their weekly distance sharply in the month before; that becomes the opening, clearly described as his clinic experience rather than as research. The front desk adds the question patients ask most on the phone: whether they need a scan first.
+The coordinator spends twenty minutes with a trainer and adds a four-step "group class or one-to-one?" self-check with a clear point at which to stop and book an assessment. The trainer also mentions that most of the owners he sees for this had changed equipment several times in the month before; that becomes the opening, clearly described as his own experience with clients rather than as research. The self-check also covers the question owners ask most on the phone, whether an older dog can still learn, which lifts empathy without a separate rewrite.
 
-Rescore: utility 3, inspiration 2, empathy 3. Product 18. It ships, retitled "Runner's Knee: A Four-Step Check for Whether to Keep Training". The log records both scores so the team can later see whether the revision paid off in assessment bookings from the page.
+Rescore: utility 3, inspiration 2, empathy 3. Product 18. It ships, retitled "Lead Pulling: A Four-Step Check for Whether a Group Class Will Fix It". The log records both scores so the team can later see whether the revision paid off in assessment bookings from the page.
 
 ## Common Mistakes
 
@@ -100,13 +100,13 @@ Take the last piece you published and the next one in your queue. Ask one collea
 - [ ] Ship it, because six out of nine is a pass
 - [ ] Ship it, because utility matters most
 - [x] Send it back, because a zero on any factor makes the product zero
-- [ ] Average the scores and decide in the review meeting
+- [ ] Average the three scores and let the review meeting decide whether 2 is enough
 
 **Why:** The factors multiply, so one zero cancels the strengths. The draft needs an original element before it is worth publishing.
 
 ### Q2. After twenty pieces, your highest-scoring drafts perform no better than your lowest. What is the most sensible response?
-- [x] Tighten the scoring definitions and check that the prompts are measuring what readers respond to
-- [ ] Abandon the three factors and go back to gut feel
+- [x] Tighten the scoring definitions and check what the prompts are measuring
+- [ ] Abandon the three factors and go back to gut feel, which was at least quicker to apply
 - [ ] Raise the pass mark to 27
 - [ ] Stop logging results, since they are clearly noise
 

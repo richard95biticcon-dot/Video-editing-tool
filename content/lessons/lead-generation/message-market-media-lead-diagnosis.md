@@ -34,7 +34,7 @@ This lesson adds two things: one signal per corner, and a fixed order for checki
 
 | Signal | How to calculate it | Corner it tests |
 | --- | --- | --- |
-| **Lead fit** | Qualified leads ÷ engaged leads | Market |
+| **Lead fit** | Responders who are buyers you would want ÷ all responders | Market |
 | **Response rate** | People who responded ÷ people who saw the ask | Message |
 | **Reach** | Number of people in your market who saw the ask | Media |
 
@@ -57,8 +57,8 @@ One caution on measurement. Platform reach figures count accounts, not buyers, a
 
 ## How to Apply It
 
-1. **Pick one ask from the last 30 days** — a post with a call to action, an email, an ad, a batch of direct messages.
-2. **Write down three numbers:** how many people saw it, how many responded, how many responders were qualified.
+1. **Pick one ask from the last 30 days** — a post with a call to action (a line asking the reader to do something), an email, an ad, a batch of direct messages.
+2. **Write down three numbers:** how many people saw it, how many responded, how many responders were buyers you would want.
 3. **Judge lead fit** using your last 20 responders. Below half fitting: the fault is market.
 4. **If fit passes, judge response** against your own best previous ask. Well below it: the fault is message.
 5. **If both pass, judge reach.** Work out how many more people must see the ask to hit your lead target.
@@ -92,7 +92,7 @@ Open your most recent ask and list the last 20 people who responded to it (or al
 
 ### Q1. Your weekly email goes to 3,000 subscribers who match your ideal customer closely. The last four emails each asked readers to reply for a free review, and you received two replies in total. What is the most likely fault?
 - [ ] Media, so you should move from email to short-form video
-- [x] Message, so you should rework the offer and how it is asked
+- [x] Message, so you should rework the offer and the ask
 - [ ] Market, so you should rebuild the list from scratch
 - [ ] Nothing, because email reply rates are always low
 

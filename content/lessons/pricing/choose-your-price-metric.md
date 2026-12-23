@@ -88,9 +88,9 @@ The new structure:
 - **Crew, $89 a month:** up to 400 requests
 - **Fleet, $179 a month:** up to 1,200 requests
 
-The over-allowance rule on the pricing page reads: "We alert you at 80 percent of your allowance. Extra requests are 30 cents each, and we never charge more than the price of the next plan. If you are over for two months in a row, we will suggest moving up and you decide."
+The over-allowance rule on the pricing page reads: "We alert you at 80 percent of your allowance. Extra requests are 30 cents each, and we never charge more than the price of the next plan (on Fleet, never more than $60 extra). If you are over for two months in a row, we will suggest moving up and you decide."
 
-On paper, the locksmith moves from $25 to $39 and the twelve-van firm from $25 to $179. That second jump is large, so existing customers get notice and a transition period before the change, which the lesson *Raising Prices on Existing Customers* covers.
+On paper, the locksmith moves from $25 to $39 and the twelve-van firm from $25 to $179. That second jump is large, so existing customers get notice and a transition period before the change, which the lesson *Raising Prices on Existing Customers: Who to Grandfather, Who to Move, What to Say* covers.
 
 ## Common Mistakes
 

@@ -81,11 +81,11 @@ Score one point per pass, 15 in total. At 14 or 15, carry on. Below 14, review e
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill People is a two-person HR consultancy selling retained support to firms of 20 to 100 staff for $1,800 a month. Ingrid runs the sales calls.
+*Hypothetical business; numbers are illustrative.* Cobalt Safety is a two-person health-and-safety consultancy selling retained support to firms of 20 to 100 staff for $1,800 a month. Maren runs the sales calls.
 
-Her AI brief for a call with a packaging company lists 85 employees, a recent acquisition and a named HR manager. She checks each. The headcount comes from the company's own careers page: tick. The acquisition belongs to a similarly named firm in another country: struck out. The HR manager left four months ago according to her public profile: struck out. Had Ingrid opened with congratulations on the acquisition, the call would have started with a correction.
+Her AI brief for a call with a packaging company lists 85 employees, a recent acquisition and a named operations manager. She checks each. The headcount comes from the company's own careers page: tick. The acquisition belongs to a similarly named firm in another country: struck out. The operations manager left four months ago according to his public profile: struck out. Had Maren opened with congratulations on the acquisition, the call would have started with a correction.
 
-She reads the consent script. The managing director agrees to recording but asks that it not be shared outside Fernhill; Ingrid confirms. With no panels open, she notices him hesitate when grievances come up, asks about it, and learns of a tribunal claim that is the real reason for the call.
+She reads the consent script. The managing director agrees to recording but asks that it not be shared outside Cobalt; Maren confirms. With no panels open, she notices him hesitate when accident reporting comes up, asks about it, and learns of an injury claim from a former employee that is the real reason for the call.
 
 Afterwards she writes her five-line diagnosis, then opens the AI recap. It records the next step as "send proposal". What was agreed was a second call with the finance director on the 14th. She corrects it and sends it.
 
@@ -121,10 +121,10 @@ Fill in the consent script with your own storage, purpose and deletion details. 
 
 **Why:** Consent means a refusal changes what you do. Recording covertly breaks trust and may break the law, depending on where you both are.
 
-### Q3. This week's check scores 15 of 15 on totals for two summaries, but the third includes a budget figure the buyer never stated. What follows?
-- [ ] Nothing; the overall score is still above the threshold
+### Q3. This week's check scores 14 of 15. The one failed point is a budget figure in a summary that the buyer never stated. What follows?
+- [ ] Nothing more than a note in the log, because 14 meets the threshold for carrying on
 - [ ] Stop using AI tools altogether
-- [x] Fix it the same day and review summaries by hand until you know why it happened
+- [x] Correct that summary the same day, whatever the total
 - [ ] Ask the buyer to confirm the invented figure
 
-**Why:** Invented content is the one failure that overrides the total. It gets corrected immediately because a fabricated number in a recap misleads everyone who reads it.
+**Why:** Something that was never said is the one failure that overrides the total. It gets corrected immediately because a fabricated number in a recap misleads everyone who reads it.

@@ -99,9 +99,9 @@ Report a miss in public: what you tested, the number, and what you learned. An a
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Kaito Brandt is a wedding photographer with a newsletter read by 1,400 other photographers. Readers often reply asking how he lights dark reception venues. He considers a recorded workshop on off-camera flash, about 50 hours to produce.
+*Hypothetical business; all numbers are illustrative.* Kaito Brandt is a wedding photographer with a newsletter read by 1,900 other photographers. Readers often reply asking how he lights dark reception venues. He considers a recorded workshop on off-camera flash, about 50 hours to produce.
 
-His statement: build if 25 people pay $120 by the 14th. Between 15 and 24, offer those buyers a single live session instead of the full workshop. Below 15, refund everyone.
+He wants the first buyers to cover that time at $60 an hour, which is $3,000, or 25 buyers at $120. His statement: build if 25 people pay $120 by the 14th. Between 15 and 24, offer those buyers a single live session instead of the full workshop. Below 15, refund everyone.
 
 The announcement opens by saying the workshop is not recorded yet and explains the 25-person rule. By the deadline, 17 have paid. Kaito does not extend. He runs the pre-decided action: he emails all 17, offers the live session or a refund, and 14 choose the session.
 
@@ -121,7 +121,7 @@ Write your threshold statement for one product idea: the number, the price, the 
 ## Quiz
 
 ### Q1. Your threshold was 30 buyers. At the deadline you have 27 and several people have said they meant to buy. What do you do?
-- [ ] Extend the deadline by three days to get over the line
+- [ ] Extend the deadline by three days, since the people who meant to buy would get you over the line
 - [ ] Quietly lower the threshold to 25 and announce success
 - [ ] Build the full product anyway, since 27 is close
 - [x] Close on time and carry out the near-miss action you wrote down in advance
@@ -129,7 +129,7 @@ Write your threshold statement for one product idea: the number, the price, the 
 **Why:** The value of the test comes from deciding the rules before the result. Extending or redefining them turns evidence into wishful thinking and makes the deadline dishonest.
 
 ### Q2. A post describing your idea gets 200 likes and 40 comments saying "I need this". How should you treat that?
-- [ ] As validation, because engagement that high is rare
+- [ ] As validation, because engagement that high is rare and these people already know you
 - [x] As a reason to run a presale, because praise is not a commitment
 - [ ] As proof the price can be raised
 - [ ] As a sign the idea is too popular to be profitable

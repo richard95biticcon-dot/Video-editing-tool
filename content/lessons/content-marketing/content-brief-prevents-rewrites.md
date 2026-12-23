@@ -91,18 +91,18 @@ The field that shows up most often across a quarter is the one to tighten in you
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Solar installs rooftop solar for homeowners. Its marketing manager commissions two articles a month from a freelance writer, and the operations director approves them. The last six pieces averaged 3.5 revision rounds, mostly over comments like "this is generic".
+*Hypothetical business; numbers are illustrative.* Petrel Relocations moves small offices from one building to another. Its marketing manager commissions two articles a month from a freelance writer, and the operations director approves them. The last six pieces averaged 3.5 revision rounds, mostly over comments like "this is generic".
 
-For the next piece, on how long an installation takes, the manager fills in the brief:
+For the next piece, on how long an office move takes, the manager fills in the brief:
 
-- **Reader and trigger:** a homeowner who has just received a quote and wants to know when the panels will be working.
-- **Single point:** from signed quote to switch-on usually takes us about seven weeks, and the wait is mostly paperwork, not roof work.
+- **Reader and trigger:** an office manager who has just received a quote and wants to know when the team will be working at the new address.
+- **Single point:** from signed quote to first day in the new office usually takes us about seven weeks, and the wait is mostly lead times, not the move itself.
 - **Angle:** competing articles give a vague range; ours shows a week-by-week timeline built from our own jobs and says which step causes delays.
-- **Evidence:** stage durations from the last 40 installations (operations director, by Friday); one customer's dated timeline with their permission (installation coordinator).
-- **Next step:** book a roof survey.
+- **Evidence:** stage durations from the last 40 moves (operations director, by Friday); one client's dated timeline with their permission (move coordinator).
+- **Next step:** book a site survey.
 - **Distribution:** the sales team sends it after every quote; a shortened timeline goes in the monthly email.
 
-The operations director reads the brief and corrects one thing: the grid connection application, not the survey, is the slow step. That fix takes two minutes. The draft arrives with the real timeline in it and goes through one round of small edits. Over the following quarter the average falls to 1.4 rounds.
+The operations director reads the brief and corrects one thing: ordering the internet line, not the survey, is the slow step. That fix takes two minutes. The draft arrives with the real timeline in it and goes through one round of small edits. Over the following quarter the average falls to 1.4 rounds.
 
 ## Common Mistakes
 

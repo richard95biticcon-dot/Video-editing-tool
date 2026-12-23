@@ -49,8 +49,8 @@ Get a transcript of one recent interview; most recording and editing tools can p
 
 | Tag | Definition |
 | --- | --- |
-| **O** — open | One question beginning with what, how or why, or an invitation such as "tell me about" |
-| **C** — closed | Answerable with yes, no or a single word |
+| **O** — open | One question beginning with what, how or why that needs more than a word or a figure in reply, or an invitation such as "tell me about" |
+| **C** — closed | Answerable with yes, no, a single word or a figure |
 | **S** — stacked | Two or more questions in one turn, or a question followed by suggested answers |
 | **N** — statement, not a question | A comment, opinion or summary that leaves the guest to guess what you want |
 
@@ -90,7 +90,7 @@ Used this way, a closed question follows the open one and confirms something. It
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tomasz consults for physiotherapy clinic owners and hosts a weekly interview show for them. He audits a 41-minute episode with a clinic owner who had doubled her number of treatment rooms.
+*Hypothetical business; numbers are illustrative.* Kwame consults for physiotherapy clinic owners and hosts a weekly interview show for them. He audits a 41-minute episode with a clinic owner who had doubled her number of treatment rooms.
 
 **Tags:** 48 host turns. 14 open, 19 closed, 9 stacked, 6 statements.
 
@@ -141,9 +141,9 @@ Open the transcript of your most recent interview and tag the first 15 host turn
 **Why:** Open questions draw out the story, but specific facts usually need a closed question. That is the one place closed questions belong.
 
 ### Q3. A host of a two-person peer conversation show finds their talk share is 48 percent. How should they read it?
-- [ ] As a failure, because the target is under 30 percent
+- [ ] As a failure, because the working target is under 30 percent whatever the format
 - [ ] As proof that the audit does not work
-- [x] As normal for the format; the 30 percent target is for guest-led interviews, and the trend in their open share is more useful
+- [x] As normal for the format; the 30 percent target is for guest-led interviews
 - [ ] As a reason to stop tagging questions
 
 **Why:** The targets are working figures for a guest-led interview, not a universal benchmark. Format changes what a healthy talk share looks like.

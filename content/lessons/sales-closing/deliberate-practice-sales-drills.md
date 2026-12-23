@@ -77,7 +77,7 @@ A drill has worked only when the behaviour shows up with a real buyer. In your n
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ingrid sells grounds-maintenance contracts for Fernbank Landscapes to property managers, typically at $4,200 a month. Her call review flagged the price moment: she states the figure and, within two seconds, adds that there is "some flexibility".
+*Hypothetical business; numbers are illustrative.* Ingrid sells grounds-maintenance contracts for Mossgate Landscapes to property managers, typically at $4,200 a month. Her call review flagged the price moment: she states the figure and, within two seconds, adds that there is "some flexibility".
 
 Her standard: say the monthly price and the term in one sentence, then stay silent until the buyer speaks.
 
@@ -104,9 +104,9 @@ Pick the single moment you will drill this week and write its one-sentence stand
 ## Quiz
 
 ### Q1. A seller with eight years of experience and steady call volume has had the same close rate for three years. Which explanation fits Ericsson's findings best?
-- [ ] They have reached the natural limit of their talent
+- [ ] They have reached the natural limit of their talent, which no further practice of any kind will move
 - [ ] They need more calls to break through
-- [x] Their skills have become automatic, and experience alone now maintains rather than improves them
+- [x] Their skills are automatic, so more experience maintains them without improving them
 - [ ] Their product has stopped improving
 
 **Why:** Ericsson's point is that repetition of an automatic skill does not raise it. Improvement needs targeted practice on a specific weakness with feedback.

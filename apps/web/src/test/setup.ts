@@ -1,10 +1,16 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import { afterEach, vi } from 'vitest';
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  vi.useRealTimers();
+  delete window.guildDesktop;
+  delete window.Capacitor;
+  delete window.__GUILD_API_URL__;
 });
 
 // jsdom does not implement these browser APIs; components only need them to exist.
@@ -23,4 +29,8 @@ if (typeof window.matchMedia !== 'function') {
 
 if (typeof Element.prototype.scrollIntoView !== 'function') {
   Element.prototype.scrollIntoView = () => undefined;
+}
+
+if (typeof window.scrollTo !== 'function' || /not implemented/i.test(String(window.scrollTo))) {
+  window.scrollTo = () => undefined;
 }

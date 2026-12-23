@@ -74,28 +74,28 @@ A useful self-check is the **qualification rate**, the share of buyers who meet 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Spanish runs a 12-week online conversation programme for adult beginners at $900. The goal: hold a 15-minute unscripted conversation with a tutor by week 12, assessed on a recorded call.
+*Hypothetical business; numbers are illustrative.* Fernhill Keys runs a 12-week online piano programme for adult beginners at $900. The goal: play one chosen two-page piece hands together, start to finish, by week 12, assessed by a tutor on a recorded call.
 
-The owner reviews 30 past students: 18 passed the conversation check, 12 did not.
+The owner reviews 30 past students: 18 passed the week-12 assessment, 12 did not.
 
 | Action | Of 18 who passed | Of 12 who did not |
 | --- | --- | --- |
 | Attended 20 or more of 24 live sessions | 16 | 3 |
-| Sent a 2-minute voice recording most weeks | 15 | 2 |
+| Sent a 2-minute practice recording most weeks | 15 | 2 |
 | Booked the week-6 check-in | 17 | 5 |
-| Bought the optional grammar workbook | 9 | 6 |
-| Studied an hour daily (self-reported) | 6 | 1 |
+| Bought the optional theory workbook | 9 | 6 |
+| Practised an hour daily (self-reported) | 6 | 1 |
 
-Attendance, recordings and the check-in show wide gaps and pass all four tests. The workbook shows almost no gap, so it fails **linked**. Daily study fails **verifiable** and **realistic**: it is self-reported and only a third of successful students did it.
+Attendance, recordings and the check-in show wide gaps and pass all four tests. The workbook shows no gap (half of each group bought it), so it fails **linked**. Daily practice fails **verifiable** and **realistic**: it is self-reported and only a third of successful students did it.
 
 The guarantee becomes:
 
 ```text
-Hold a 15-minute conversation by week 12, or we coach you one-to-one
+Play your chosen piece hands together by week 12, or we coach you one-to-one
 for a further 6 weeks at no charge, or refund your fee - your choice.
 You qualify by: attending 20 of 24 live sessions (missed sessions
-can be made up with the recording plus a short voice summary),
-sending 10 of 12 weekly voice recordings, and attending your
+can be made up with the recording plus a short practice clip),
+sending 10 of 12 weekly practice recordings, and attending your
 week-6 check-in. Your progress page shows all three at any time.
 ```
 
@@ -111,23 +111,23 @@ Students see three progress bars from day one, and anyone who misses two session
 
 ## Action Step
 
-List your last ten customers and mark who got the result. Beside each, tick three actions you can verify from your records. Circle the one action with the biggest gap between the two groups and write it as a condition with a number in it.
+List your last ten customers and mark who got the result. Choose three actions you can verify from your records and tick, beside each customer, the ones they did. Circle the one action with the biggest gap between the two groups and write it as a condition with a number in it.
 
 ## Quiz
 
 ### Q1. Your records show that nearly every customer, successful or not, completed the onboarding form. Should it be a guarantee condition?
-- [ ] Yes, because successful customers did it
-- [x] No, because it does not separate those who succeeded from those who did not
+- [ ] Yes, because nearly all of the successful customers completed it
+- [x] No, because both groups did it equally
 - [ ] Yes, because it is easy to verify
 - [ ] No, because forms are annoying
 
 **Why:** A condition should be an action that distinguishes success from failure. One that everybody completes adds a requirement without adding to the recipe.
 
 ### Q2. A seller's conditional guarantee has nine conditions, and last year 4% of buyers met all of them. What does this indicate?
-- [ ] The guarantee is well protected and should be kept
+- [ ] The guarantee is well protected against claims and should be kept exactly as it is
 - [ ] Buyers are lazy and need stricter onboarding
 - [ ] The remedy should be made larger to compensate
-- [x] The conditions act as a barrier and should be cut back or the guarantee withdrawn
+- [x] The conditions act as a barrier; cut them back or withdraw the guarantee
 
 **Why:** When almost nobody qualifies, the guarantee promises protection that buyers cannot realistically obtain. That crosses the ethical line regardless of disclosure.
 

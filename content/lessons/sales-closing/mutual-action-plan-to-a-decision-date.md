@@ -98,9 +98,9 @@ The Standwell seller shares a screen and builds the plan backwards with her.
 | 2 | Purchase order approved by finance director | Petra | 20 March |
 | 1 | Design concept reviewed and one direction chosen | Both | 6 March |
 
-The dates come from Standwell's real lead times: five weeks of fabrication after artwork, plus shipping. Petra can see for herself that "plenty of time" means a purchase order within four weeks. She also volunteers something new: the finance director only approves spend above $25,000 at a meeting held on the second and fourth Tuesdays. She moves her own date to 17 March to catch one.
+The dates come from Standwell's real lead times: five weeks of fabrication after artwork, plus shipping. Petra can see for herself that "plenty of time" means a purchase order within four weeks. She also volunteers something new: the finance director only approves spend above $25,000 at a meeting held twice a month, and the last one before her deadline is on 17 March. She moves her own date to 17 March to catch it.
 
-Step 1 happens on time. Step 2 slips: 17 March passes with no purchase order. One slip, so the seller re-plans instead of chasing. On a ten-minute call Petra explains that finance asked for a second quote. The seller states the consequence without drama: fabrication needs artwork by 3 April, so a purchase order after 31 March means either a simpler modular booth or a rush charge, and he would rather she knew now. Petra takes that fact to finance. The order arrives on 28 March.
+Step 1 happens on time. Step 2 slips: 17 March passes with no purchase order. One slip, so the seller re-plans instead of chasing. On a ten-minute call Petra explains that finance asked for a second quote. The seller states the consequence without drama: fabrication needs artwork by 3 April, so a purchase order after 31 March means either a simpler modular booth or a rush charge, and he would rather she knew now. Petra takes that fact to finance, and the order is approved at the next meeting, on 31 March.
 
 ## Common Mistakes
 
@@ -118,8 +118,8 @@ Take one open deal and write its result line: what the buyer wants to be true, a
 
 ### Q1. A buyer says there is no particular deadline for the project. What is the right move?
 - [ ] Tell them a price increase is coming at the end of the month
-- [ ] Build the plan around your own quarter end and present it as the timeline
-- [x] Ask what would change if it happened in three months instead of one, and record the honest answer
+- [ ] Build the plan around your own quarter end and present those dates to them as the project timeline
+- [x] Ask what would change if it took three months instead of one, and record the answer
 - [ ] Skip the plan and wait for them to get back to you
 
 **Why:** Urgency must come from the buyer's situation. The question either uncovers a real date or tells you truthfully that the deal is not urgent.

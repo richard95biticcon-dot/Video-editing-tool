@@ -93,9 +93,9 @@ Seek advice before you contact consumers at volume, send marketing texts or auto
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Northmere Studio designs packaging for independent food brands. The founder has 240 marketing managers to email: 150 in the United States, 60 in Germany and 30 in Canada, plus a plan to text those who do not reply.
+*Hypothetical business; details are illustrative.* Northmere Translations translates product manuals for machinery makers. The founder has 240 export managers to email: 150 in the United States, 60 in Germany and 30 in Canada, plus a plan to text those who do not reply.
 
-Sorting splits the plan into three email campaigns and one text campaign. The US emails pass once she adds the studio's postal address and a plain opt-out line. For Canada she cannot show express consent, so she keeps only contacts where she can document an implied-consent condition, which leaves 11. For Germany she finds that the national rules on marketing email are strict and decides not to guess: those 60 go on hold until she has taken advice, and she contacts a few by post and by engaging with their public content instead. The text campaign is dropped entirely, because she has no consent to text anyone.
+Sorting splits the plan into three email campaigns and one text campaign. The US emails pass once she adds the company's postal address and a plain opt-out line. For Canada she cannot show express consent, so she keeps only contacts where she can document an implied-consent condition, which leaves 11. For Germany she finds that the national rules on marketing email are strict and decides not to guess: those 60 go on hold until she has taken advice, and she contacts a few by post and by engaging with their public content instead. The text campaign is dropped entirely, because she has no consent to text anyone.
 
 She sends to 161 people, not 240, with every message identifying her and offering a way out. Two recipients ask not to be contacted; both are on the suppression list within the hour, and the list is checked before her LinkedIn messages go out the following week.
 
@@ -114,7 +114,7 @@ Open your current prospect list and add the three sort columns. Fill them in for
 ## Quiz
 
 ### Q1. Your company is in Texas and your list contains marketing directors in Ohio, Ontario and Bavaria. How should you treat it?
-- [ ] As one campaign under United States rules, since that is where you are based
+- [ ] As one campaign under United States rules, since that is where your company is based and sends from
 - [ ] As one campaign under the strictest rule you have heard of
 - [x] As three campaigns, each checked against the rules for where those recipients are
 - [ ] As exempt, because every recipient is a business contact

@@ -22,7 +22,7 @@ Sales trusts marketers who know what buyers say on calls and who change their wo
 
 ## The Baseline
 
-In *Ending the War Between Sales and Marketing*, Philip Kotler, Neil Rackham and Suj Krishnaswamy describe two sources of friction. One is **economic**: the functions compete for budget, and sales questions what marketing spends on price, promotion and advertising. The other is **cultural**: marketers tend to be analytical and focused on longer-term projects, while salespeople live in conversations with buyers and are measured on closed deals this quarter.
+In *Ending the War Between Sales and Marketing*, Philip Kotler, Neil Rackham and Suj Krishnaswamy describe two sources of friction. One is **economic**: the functions compete for budget, and sales questions marketing's choices on pricing, promotion and product. The other is **cultural**: marketers tend to be analytical and focused on longer-term projects, while salespeople live in conversations with buyers and are measured on closed deals this quarter.
 
 The authors lay out four stages of the relationship. In an **undefined** one, each side works alone and meets mainly to resolve conflicts. In a **defined** one, rules and boundaries exist. **Aligned** teams plan and train together. **Integrated** teams share systems, metrics and rewards. The article advises leaders on how to move up a stage, using tools such as regular joint meetings, shared assignments and, at the far end, common revenue targets.
 

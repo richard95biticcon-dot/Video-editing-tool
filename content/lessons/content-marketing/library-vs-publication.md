@@ -28,7 +28,7 @@ A library is organised by topic. Pieces are written to stay useful, grouped so a
 
 ## The Upgrade
 
-Daly's original argument is right about where most business content should live, and taken as the whole plan it leaves a gap, one Daly himself has since written about in a later update arguing that a blog is not only a library and that building an audience matters. **A pure library gives nobody a reason to subscribe.** People do not follow a reference shelf. They follow a voice with something to say about what is happening now. A business with only library content has visitors and no audience, and depends on other people's platforms to send every reader.
+Daly's original argument is right about where most business content should live, and taken as the whole plan it leaves a gap. **A pure library gives nobody a reason to subscribe.** People do not follow a reference shelf. They follow a voice with something to say about what is happening now. A business with only library content has visitors and no audience, and depends on other people's platforms to send every reader.
 
 The opposite failure is as common: a team publishes opinion and news on a treadmill, and three months later none of it is findable or useful.
 
@@ -75,7 +75,7 @@ These are starting points, not benchmarks. Adjust after a quarter of your own re
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallybird sells inventory software to independent breweries. Its two-person marketing team publishes eight pieces a month, all in one dated feed, and judges all of them by first-week traffic. By that measure the weekly "brewing industry roundup" always wins, and guides such as "how to count keg stock without closing the taproom" look like failures.
+*Hypothetical business; numbers are illustrative.* Tallybird sells inventory software to independent breweries. Its two-person marketing team publishes eight pieces a month, all in one dated feed, and judges all of them by first-week traffic. By that measure the monthly "brewing industry roundup" always wins, and guides such as "how to count keg stock without closing the taproom" look like failures.
 
 They classify next month's eight:
 
@@ -83,7 +83,7 @@ They classify next month's eight:
 - The roundup is publication, and so is a founder opinion on a proposed change to duty rules.
 - One piece, "what the new duty rules mean for your stock records", gets three yeses. They split it: a library guide to stock records for duty purposes, with a review date, and a short founder email on the proposed change that links to the guide.
 
-Then they change the yardsticks. Looking at the keg-count guide at 90 days instead of 7, it has brought 31 trial sign-ups against the roundup's 2. The roundup, measured as a publication piece, turns out to do its real job: subscribers who open it most weeks are the ones who reply to the sales team.
+Then they change the yardsticks. Looking at the keg-count guide at 90 days instead of 7, it has brought 31 trial sign-ups against the roundup's 2. The roundup, measured as a publication piece, turns out to do its real job: subscribers who open it most months are the ones who reply to the sales team.
 
 Tallybird has 60 library pieces and a list that has been flat for six months, so the plan moves from seven library and one publication to five and three, and one library slot each month becomes an update of an existing guide.
 
@@ -103,8 +103,8 @@ Open your content plan or your last ten published pieces. Run the three question
 
 ### Q1. A payroll firm plans a piece on a tax threshold that changes next April, including its view on what employers should do now. How should it be planned?
 - [ ] As one library piece, because tax guidance is evergreen
-- [x] As two pieces: a maintained library guide to the threshold and a timely publication piece with the firm's view
-- [ ] As one publication piece, because the date makes everything in it temporary
+- [x] As two pieces: a maintained library guide and a timely publication piece with the firm's view
+- [ ] As one publication piece, because the April date makes everything in it temporary, including the explanation
 - [ ] It should be dropped, because hybrid topics cannot be measured
 
 **Why:** The durable explanation and the timely opinion have different lifespans and different jobs. Splitting lets each be briefed, measured and maintained correctly, with each linking to the other.
@@ -119,7 +119,7 @@ Open your content plan or your last ten published pieces. Run the three question
 
 ### Q3. A founder's commentary on an industry announcement got many replies and forwards in its first week and almost no visits after that. How should it be judged?
 - [x] As a success, because first-week response is the right metric for a publication piece
-- [ ] As a failure, because it did not earn lasting traffic
+- [ ] As a failure, because a piece that earns no lasting traffic has not paid back the hours it took
 - [ ] As incomplete until it has been rewritten into a guide
 - [ ] It cannot be judged without a full year of data
 

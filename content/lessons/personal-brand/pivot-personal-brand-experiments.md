@@ -90,17 +90,17 @@ Some people will leave. That is the pivot working: they followed the topic. Deci
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Imogen runs Small Yard Studio, teaching homeowners to design small gardens. She has 21,000 followers and a $190 planting-plan course. After a run of projects for cafes and shops, she wants to move toward helping small hospitality owners design outdoor seating areas.
+*Hypothetical business; numbers are illustrative.* Imogen runs Small Room Studio, teaching renters to lay out small flats. She has 21,000 followers and a $190 room-layout course. After a run of projects for cafes and shops, she wants to move toward helping small hospitality owners plan their seating.
 
-Her through-line: "What has not changed is making cramped outdoor space earn its keep." The lens stays; the audience shifts.
+Her through-line: "What has not changed is making cramped space earn its keep." The lens stays; the audience shifts.
 
-Experiment: one post in five for eight weeks, so 8 of 40 pieces, each a cafe terrace or shopfront case. Thresholds written on day one: median saves at least equal to her garden posts (currently 310), five enquiries from business owners, energy average of 4.
+Experiment: one post in five for eight weeks, so 8 of 40 pieces, each a cafe floor or shopfront case. Thresholds written on day one: median saves at least equal to her home posts (currently 310), five enquiries from business owners, energy average of 4.
 
 Results at week eight: median saves 240, which is below threshold. Seven enquiries from cafe owners, and a $350 pilot site review sold four times. Energy 4.6.
 
 Two of three. She extends four weeks and changes the angle from finished photos to before-and-after costings per seat. Median saves rise to 345, with most coming from accounts that are clearly businesses. Three of three.
 
-She publishes the bridge narrative, points gardeners to the course and archive, and rewrites her bio. Over six weeks she loses about 2,300 followers, inside the 15 percent loss she had budgeted, while site-review bookings run at three to four a week.
+She publishes the bridge narrative, points renters to the course and archive, and rewrites her bio. Over six weeks she loses about 2,300 followers, inside the 15 percent loss she had budgeted, while site-review bookings run at three to four a week.
 
 ## Common Mistakes
 
@@ -120,14 +120,14 @@ Write your through-line sentence and the three thresholds for an eight-week, one
 - [ ] Commit, because two of three signals are strong
 - [x] Treat it as content rather than a business direction, or extend with a change aimed at buyers
 - [ ] End all new-direction content immediately
-- [ ] Announce the pivot and expect buyers to follow later
+- [ ] Announce the pivot now and expect buyers to follow later, once the new positioning has had time to settle in
 
 **Why:** Audience response without buyer demand shows interest, not a paid problem. Two of three earns an extension with one change, and if buyers still do not appear the topic stays as flavor.
 
 ### Q2. A creator wants to move from teaching guitar to writing about personal finance and cannot complete the through-line sentence. What is the honest conclusion?
 - [ ] Run the one-in-five experiment anyway on the same account
 - [ ] Invent a through-line that sounds plausible
-- [ ] Announce the pivot with a bridge narrative about personal growth
+- [ ] Announce the pivot with a bridge narrative about personal growth and changing interests
 - [x] This is a second brand, not a pivot, and should be planned as a new start
 
 **Why:** Without a constant person, problem or lens, the existing audience has no reason to follow. Forcing it through the old account spends trust and produces misleading data.

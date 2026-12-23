@@ -53,12 +53,12 @@ Estimate what each solution costs you per customer in money and minutes. Then ap
 ```text
 KILL if   fewer than 1 in 10 buyers raised the obstacle
      AND  it does not stop the purchase or the result.
-PARK if   it passes the rule but costs more per customer than
-          any other solution on the list. Revisit after the rest.
+PARK if   it survives the kill test but would cost more than a
+          tenth of your price per customer. Revisit after the rest.
 KEEP      everything else, up to twelve.
 ```
 
-The output is eight to twelve candidates, each with a lever, a form and a cost.
+The output is a list of up to twelve candidates, usually eight or more from a full obstacle list, each with a lever, a form and a cost.
 
 ## How to Apply It
 
@@ -72,22 +72,22 @@ The output is eight to twelve candidates, each with a lever, a form and a cost.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Second Wind is a 12-week online coaching programme at $240 that takes adults over 40 from no running to a 10K. The coach has a ranked list drawn from 40 enquiries and past clients.
+*Hypothetical business; numbers are illustrative.* Middle C Club is a 12-week online programme at $240 that takes adult beginners from never having played the piano to performing one complete piece with both hands. The teacher has a ranked list drawn from 40 enquiries and past students. Six of its rows:
 
 | Obstacle (count of 40) | Solution statement | Lever | Cheapest form | Cost per customer | Decision |
 | --- | --- | --- | --- | --- | --- |
-| "My knees won't take it" (19) | How to build up without knee pain | L | Proof: three finisher stories from people with prior knee trouble, plus the walk-run progression shown week by week | $0 | Keep |
-| "I've started and quit three times" (16) | How to still be running in week six | E | Process change: Sunday check-in message replaces the monthly call | 4 min a week | Keep |
-| "I can't tell if I'm going too fast" (12) | How to know your pace is right | E | Deliverable: talk-test audio cue for each run | $2, made once | Keep |
-| "Twelve weeks feels like forever" (11) | How to feel progress in the first fortnight | T | Process change: timed one-mile benchmark in week one and week three | 0 min | Keep |
-| "I don't have the right shoes" (9) | How to choose shoes without overspending | E | Deliverable: one-page fitting guide | $0, made once | Keep |
-| "I'd like a custom nutrition plan" (3) | How to eat for training | O | Deliverable: individual plan from a dietitian | $60 | Kill |
+| "I'm too old to start, my fingers won't do it" (19) | How to learn with adult hands | L | Proof: three finisher videos from students who started after 50, plus the progression of pieces shown week by week | $0 | Keep |
+| "I've started and quit three times" (16) | How to still be playing in week six | E | Process change: Sunday check-in message replaces the monthly call | 4 min a week | Keep |
+| "I can't tell if I'm playing it right" (12) | How to know your playing is right | E | Deliverable: slow play-along recording for each exercise | $0, recorded once | Keep |
+| "Twelve weeks feels like forever" (11) | How to feel progress in the first fortnight | T | Process change: students record the same eight bars in week one and week three | 0 min | Keep |
+| "I don't have a proper piano" (9) | How to choose a keyboard without overspending | E | Deliverable: one-page buying guide | $0, made once | Keep |
+| "I'd like my favourite song arranged for me" (3) | How to play the song you love | O | Deliverable: individual arrangement by an arranger | $60 | Kill |
 
-The coach's first instinct for the knee obstacle was a physiotherapy video library. The ladder stops that at rung 1: the programme already uses a gentle progression, and what buyers lack is evidence of it. The quitting obstacle looked like it needed an accountability app; moving an existing touchpoint from monthly to weekly resolves it for four minutes a week.
+The teacher's first instinct for the age obstacle was a library of finger-exercise videos. The ladder stops that at rung 1: the programme already starts with short, slow pieces, and what buyers lack is evidence that people like them finish. The quitting obstacle looked like it needed a practice-tracking app; moving an existing touchpoint from monthly to weekly resolves it for four minutes a week.
 
-One solution dies. Nutrition is raised by 3 of 40, under one in ten, and does not stop anyone finishing. It would also have cost a quarter of the price. Five keepers cost about $2 and a few minutes per customer between them.
+One solution dies. The custom arrangement is raised by 3 of 40, under one in ten, and its absence does not stop anyone finishing. It would also have cost a quarter of the price. The five keepers cost nothing in cash and about four minutes a week per student between them.
 
-The lever spread is L, E, E, T, E: nothing on outcome, which is fine because nobody doubted the 10K was worth wanting. These candidates now go forward to the delivery and stacking decisions covered later in this track.
+The lever spread is L, E, E, T, E: nothing on outcome, which is fine because nobody doubted that playing a whole piece was worth wanting. These candidates now go forward to the delivery and stacking decisions covered later in this track.
 
 ## Common Mistakes
 

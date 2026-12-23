@@ -81,7 +81,7 @@ losses means the market is already pushing back.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Joinery builds custom kitchen cabinetry. The owner
+*Hypothetical business; numbers are illustrative.* Tidewater Solar designs and installs rooftop solar and battery systems for homes. The owner
 suspects she is cheap but has put off an increase for three years.
 
 Her records for the last 12 months:
@@ -91,11 +91,11 @@ Her records for the last 12 months:
 | 1 | 60 qualified quotes, 38 won (63 percent) | 2 |
 | 2 | 22 lost; 5 gave price as the reason (23 percent) | 2 |
 | 3 | 25 of 38 wins accepted within a week, unchanged | 2 |
-| 4 | Workshop booked 14 weeks ahead | 2 |
+| 4 | Install crews booked 14 weeks ahead | 2 |
 | 5 | 9 of 38 jobs carried a discount (24 percent) | 1 |
 | 6 | Last increase three years ago | 2 |
 | 7 | No before-and-after record of that increase | 1 |
-| 8 | Average job $24,000; nearest comparable workshop about $27,000 | 2 |
+| 8 | Average job $24,000; nearest comparable installer about $27,000 | 2 |
 
 Total: 14. No override. Verdict: raise now.
 
@@ -126,8 +126,8 @@ you will fix or monitor first.
 
 ### Q1. A consultancy scores 13 out of 16, but one in three projects is sold with a discount. What is the best next move?
 - [ ] Hold the price until discounting stops on its own
-- [x] Raise the price and introduce a written discount rule at the same time
 - [ ] Raise the price by more to cover the discounts
+- [x] Raise the price and introduce a written discount rule at the same time
 - [ ] Ignore the discounts because the total is in the raise-now band
 
 **Why:** The total supports an increase, but an uncontrolled discount habit would return the gain. Pairing the raise with a discount rule protects it.
@@ -141,8 +141,8 @@ you will fix or monitor first.
 **Why:** Idle capacity combined with price-led losses means the market is already resisting the current price, so the override beats the total.
 
 ### Q3. You have never raised your price, so you have no data on what happens afterwards. How should you score signal 7?
-- [x] 1 point, because an absence of evidence is neither proof of strength nor of weakness
 - [ ] 2 points, because nobody has ever left over price
+- [x] 1 point, because no record means unknown
 - [ ] 0 points, because untested prices should be assumed fragile
 - [ ] Skip it and score the total out of 14
 

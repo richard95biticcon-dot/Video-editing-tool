@@ -84,7 +84,7 @@ Between reviews, change nothing. The quota exists to stop daily tinkering.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Brightside Commercial Cleaning has four staff and cleans small offices on contracts averaging $1,100 a month. The owner, Emeka, read about the Rule of 100, sent 100 cold emails on Monday, 60 on Tuesday, and none after that because evening shifts needed covering.
+*Hypothetical business; numbers are illustrative.* Keyholder Commercial Cleaning has four staff and cleans small offices on contracts averaging $1,100 a month. The owner, Emeka, read about the Rule of 100, sent 100 cold emails on Monday, 60 on Tuesday, and none after that because evening shifts needed covering.
 
 He right-sizes. He has 6 hours a week, five working days. Timing ten emails properly, with a look at each building and a logged row, gives 7 minutes each.
 
@@ -94,7 +94,7 @@ He right-sizes. He has 6 hours a week, five working days. Timing ten emails prop
 
 Eight a day, 8:00 to 9:00 each morning. His floor: a 4 percent response rate, since below that an hour a day costs more than it returns.
 
-Day 30: he hit the quota on 20 of 22 working days (91 percent) and sent 168 emails. Five people responded (3 percent), one asked for a quote. Completion is fine and response is below floor, so the rule says change one element of the message. His opening line talked about Brightside's equipment. He rewrites it around the thing prospects had mentioned in replies: cleaners who do not turn up.
+Day 30: he hit the quota on 20 of 22 working days (91 percent) and sent 168 emails. Five people responded (3 percent), one asked for a quote. Completion is fine and response is below floor, so the rule says change one element of the message. His opening line talked about Keyholder's equipment. He rewrites it around the thing prospects had mentioned in replies: cleaners who do not turn up.
 
 Day 60: 172 more emails, 13 responses (7.6 percent), six quote requests, two contracts signed. Response is above floor with engaged leads arriving. He continues unchanged to day 100 and makes no further edits.
 

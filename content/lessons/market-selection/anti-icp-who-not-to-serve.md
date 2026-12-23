@@ -89,7 +89,7 @@ first. If your setup changes to [condition], I would be glad to talk again.
 | Groups with six or more sites | 11 | $4,300 | 95 | $540 | $0.90 |
 | Seasonal pop-ups and event caterers | 14 | $1,400 | 20 | $290 | $0.71 |
 
-The multi-site sum: 95 hours at $35 is $3,325, plus $540 in refunds, divided by $4,300. Those groups cost more than eleven times the baseline. Their tickets are almost all requests to connect the app to payroll software and to move staff between sites, which the product does not do.
+The multi-site sum: 95 hours at $35 is $3,325, plus $540 in refunds, divided by $4,300. Those groups cost about eleven times the baseline. Their tickets are almost all requests to connect the app to payroll software and to move staff between sites, which the product does not do.
 
 Pop-ups are cheap to support but cancel after about two months and often ask for money back, so little revenue arrives to cover them.
 

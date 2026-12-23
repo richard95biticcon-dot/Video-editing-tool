@@ -23,7 +23,7 @@ Somebody has already solved a version of the problem on your desk. A teardown is
 
 ## The Baseline
 
-In *The Boron Letters*, a series of letters to his son, the copywriter Gary Halbert recommends an unglamorous exercise: find advertisements that have clearly worked and copy them out by hand, word for word. The point is not to reuse them. Writing slowly forces you to notice choices you would skim past as a reader: how the opening earns the next line, where the proof arrives, how the offer is built up before the price appears.
+In *The Boron Letters*, a series of letters to his son, the copywriter Gary Halbert recommends an unglamorous exercise: find advertisements that have clearly worked and copy them out by hand, word for word. The point is not to reuse them but to absorb how good copy is put together. Writing slowly forces you to notice choices you would skim past as a reader: how the opening earns the next line, where the proof arrives, how the offer is built up before the price appears.
 
 ## The Upgrade
 
@@ -56,7 +56,7 @@ CAMPAIGN / SOURCE / DATE SEEN / EVIDENCE IT IS PROVEN:
 7. ONE THING I WOULD TEST: a specific change, and why
 ```
 
-The awareness scale comes from Eugene Schwartz's *Breakthrough Advertising*. It explains more of a campaign's choices than anything else on the sheet: a message for people who do not yet know they have a problem looks nothing like one for people comparing brands.
+The awareness scale comes from Eugene Schwartz's *Breakthrough Advertising*; the short labels above are the common shorthand for his five stages. It explains more of a campaign's choices than anything else on the sheet: a message for people who do not yet know they have a problem looks nothing like one for people comparing brands.
 
 ### Addition 3: Reconstruct, then file by problem
 

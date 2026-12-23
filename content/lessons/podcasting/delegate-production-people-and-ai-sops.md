@@ -87,15 +87,15 @@ Read them together. If hours fall and cost rises to a level the show's contribut
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Steady Miles is an online running coach for people over fifty. Founder Priya hosts a weekly show and logs one episode: 9.5 hours of her own time, with editing at 4 hours and show notes plus clips at 2.5. She coaches 40 clients and the show is the first thing she drops in a busy week.
+*Hypothetical business; numbers are illustrative.* Steady Keys teaches piano online to adult beginners. Founder Ngozi hosts a weekly show and logs one episode: 9.5 hours of her own time, with editing at 4 hours and show notes plus clips at 2.5. She teaches 40 students and the show is the first thing she drops in a busy week.
 
 The listener test keeps topic choice, guest choice, recording and the final listen with her. Editing, notes, scheduling and clips go.
 
-She writes the editing SOP with her marked timestamps as the input, a "done means" line covering level consistency and the current intro, and an ask-first rule for cutting more than a minute from any answer. A freelance editor takes it at $90 per episode. An AI tool drafts show notes and proposes five clips; her assistant, named as approver, checks every pace, distance and name against the audio and picks two clips.
+She writes the editing SOP with her marked timestamps as the input, a "done means" line covering level consistency and the current intro, and an ask-first rule for cutting more than a minute from any answer. A freelance editor takes it at $90 per episode. An AI tool drafts show notes and proposes five clips; her assistant, named as approver, checks every piece title, tempo and name against the audio and picks two clips.
 
-On the trial episode the AI notes described a guest as a physiotherapist when she is a podiatrist, and the approver catches it. Priya adds "confirm guest job title from the booking sheet" to the SOP.
+On the trial episode the AI notes described a guest as a piano tuner when she is a piano teacher, and the approver catches it. Ngozi adds "confirm guest job title from the booking sheet" to the SOP.
 
-After a month her time is 3.5 hours per episode and cost is about $125, including a share of software. She sets a ceiling of 4 hours and reviews both numbers each quarter.
+After a month her time is 3.5 hours per episode and cost is about $125, including a share of software. She sets a ceiling of 4 hours and logs both numbers on her status board every week.
 
 ## Common Mistakes
 

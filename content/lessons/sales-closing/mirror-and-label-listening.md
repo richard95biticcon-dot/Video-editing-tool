@@ -46,7 +46,7 @@ The third row matters most. Most answers need nothing from you except a pause. T
 
 ### The cap
 
-Split your call into segments: opening, discovery, presentation, close. Allow yourself **at most two mirrors and two labels per segment**, and never the same move twice in a row. A budget forces you to save the moves for the moments that matter: the vague word that hides the real problem, and the hesitation that hides the real objection.
+Split your call into segments: opening, discovery (the part where you ask about the buyer's situation and problem), presentation, close. Allow yourself **at most two mirrors and two labels per segment**, and never the same move twice in a row. A budget forces you to save the moves for the moments that matter: the vague word that hides the real problem, and the hesitation that hides the real objection.
 
 ### The honesty line
 

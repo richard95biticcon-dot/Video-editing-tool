@@ -99,7 +99,7 @@ Direct-reach ratio: 900 / 90,000 = **1 percent.**
 
 He had set limits of 40 and 65 percent for revenue share and 3 and 10 percent for the ratio. Both numbers are red.
 
-His quarter changes accordingly. Instead of chasing 100,000 followers, his main project is direct reach: a firing-schedule email that kit buyers can opt in to at checkout, and one invitation to the list in each video. Three months later the revenue share is 66 percent and the ratio 2.6 percent. Still red on one, amber within sight on the other, and for the first time he can see the direction.
+His quarter changes accordingly. Instead of chasing 100,000 followers, his main project is direct reach: a firing-schedule email that kit buyers can opt in to at checkout, and one invitation to the list in each video. Three months later the revenue share is 66 percent and the ratio 2.6 percent. Both are still red, but each is now within sight of amber, and for the first time he can see the direction.
 
 ## Common Mistakes
 
@@ -132,7 +132,7 @@ Calculate your two numbers from last year's revenue and today's counts, using "u
 
 ### Q3. Your largest platform revenue share is in the green band but your direct-reach ratio is in the red band. What does the audit tell you to do?
 - [x] Act on the red: make building direct reach this quarter's main project
-- [ ] Nothing, since revenue is what matters and it is green
+- [ ] Nothing new, since revenue is what pays the bills and the revenue share is comfortably green
 - [ ] Average the two and treat the result as amber
 - [ ] Leave the platforms where your followers are
 

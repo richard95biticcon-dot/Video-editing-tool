@@ -117,7 +117,7 @@ Take your last AI-drafted batch, or generate 20 lines now. Pick 10 at random and
 - [ ] Fix the 4 lines and send the batch
 - [ ] Delete the 4 prospects and send the rest
 - [x] Hold the batch, find the cause, rerun and sample again
-- [ ] Sample 30 more and average the two results
+- [ ] Sample another 30 lines and average the two error rates
 
 **Why:** Four in 30 is about 13 percent, well above the 5 percent rule. The sample shows what the unchecked 270 probably contain, so fixing only the errors you saw leaves the rest in place.
 

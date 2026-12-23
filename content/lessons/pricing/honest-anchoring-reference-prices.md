@@ -71,19 +71,19 @@ Many countries regulate reference prices, and the rules differ, so treat this as
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Copperline Service maintains refrigeration and cooking equipment for independent restaurants. Its preventive plan costs $380 a month. The sales page opens with the price, and owners compare it with what they pay now for maintenance: nothing.
+*Hypothetical business; numbers are illustrative.* Copperline Service maintains compressors, suction units and sterilisers for independent dental practices. Its preventive plan costs $380 a month. The sales page opens with the price, and owners compare it with what they pay now for maintenance: nothing.
 
 Candidate anchors:
 
-- **Cost of the problem:** Copperline's own job records show that a typical customer without a plan had two emergency breakdowns last year. Call-out, parts and spoiled stock averaged about $3,400 per breakdown, so roughly $6,800 a year.
+- **Cost of the problem:** Copperline's own job records show that a typical customer without a plan had two emergency breakdowns last year. Call-out, parts and cancelled appointments averaged about $3,400 per breakdown, so roughly $6,800 a year.
 - **Real alternative:** Copperline's own emergency call-out rate, $290 before parts.
 - **Higher tier:** a $620 plan with a guaranteed four-hour response.
 
-The owner picks the cost of the problem, because restaurant owners remember every breakdown. Converted to the same basis it is about $567 a month ($6,800 divided by 12). The page now reads:
+The owner picks the cost of the problem, because practice owners remember every day of cancelled appointments. Converted to the same basis it is about $567 a month ($6,800 divided by 12). The page now reads:
 
 ```text
-Restaurants we see without a plan average two emergency breakdowns a year.
-Across call-out, parts and lost stock that runs about $567 a month
+Practices we see without a plan average two emergency breakdowns a year.
+Across call-out, parts and cancelled appointments that runs about $567 a month
 (from our own job records, 2025-26; yours may differ).
 
 Preventive plan: $380 a month. Four visits a year, priority call-out.

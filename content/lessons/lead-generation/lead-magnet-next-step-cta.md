@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A lead magnet without a next step is a gift to a stranger who then leaves. The next step works when it sits exactly where the magnet has just delivered, offers help with the problem the lead is now looking at, and comes with a smaller option for people who are not ready. Then you count conversations, because that is what the magnet is for.
+A lead magnet (the free item you trade for contact details) without a next step is a gift to a stranger who then leaves. The next step works when it sits exactly where the magnet has just delivered, offers help with the problem the lead is now looking at, and comes with a smaller option for people who are not ready. Then you count conversations, because that is what the magnet is for.
 
 ## The Baseline
 
@@ -35,7 +35,7 @@ Build a **next-step ladder** with two rungs, one placement rule and one metric.
 
 ### Placement: ask at the result
 
-The strongest moment in any lead magnet is the instant it delivers: the score appears, the estimate totals, the template is filled in. The lead has just seen that your thinking works and is now staring at a new question. Put the primary call to action there, on the same screen or page, not in the footer and not only in an email three days later.
+The strongest moment in any lead magnet is the instant it delivers: the score appears, the estimate totals, the template is filled in. The lead has just seen that your thinking works and is now staring at a new question. Put the primary call to action, the line that asks them to do something, there, on the same screen or page, not in the footer and not only in an email three days later.
 
 ### Rung 1: the primary ask, framed as the next problem
 
@@ -126,7 +126,7 @@ Open your lead magnet, mark the result moment, and write rung 1 and rung 2 using
 **Why:** It sits at the result, names the next problem and offers something the lead wants for its own sake. The others are misplaced, off-path, sales-first or dishonest.
 
 ### Q2. In a month, 400 people receive your magnet, 12 take the primary ask and 4 take the fallback. What should you check first?
-- [x] Whether the asks appear at the moment the magnet delivers its result
+- [x] Whether the asks sit at the result moment
 - [ ] Whether to add three more call-to-action options
 - [ ] Whether to add a countdown timer
 - [ ] Whether to stop offering the magnet
@@ -137,6 +137,6 @@ Open your lead magnet, mark the result moment, and write rung 1 and rung 2 using
 - [ ] A timer on the page that restarts whenever someone new visits
 - [ ] "Last chance" on an offer you will repeat next week unchanged
 - [ ] "Only five left" for a digital download
-- [x] "I review ten of these a week and seven slots are taken" when that is your real capacity
+- [x] "I can review ten a week" when that is your real capacity
 
 **Why:** Urgency is honest only when the limit exists. A true capacity limit informs the lead; the other three invent scarcity.

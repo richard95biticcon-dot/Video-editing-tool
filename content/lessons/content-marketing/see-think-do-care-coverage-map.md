@@ -132,7 +132,7 @@ Take your 15 most recent pieces of content. Next to each, write S, T, D or C acc
 **Why:** Each stage has its own metric, and holding awareness content to a sales number is exactly the error the per-stage metric prevents.
 
 ### Q3. A guide titled "How to get more from your new espresso machine in the first month" is found mostly by recent purchasers. Which cell does it belong in?
-- [ ] See, because the title is broad and friendly
+- [ ] See, because the title is broad, friendly and mentions no price
 - [ ] Think, because it is educational
 - [x] Care, because the reader already owns the product
 - [ ] Do, because it mentions a product

@@ -104,7 +104,7 @@ Experience and care are claimed by everyone. Candidate (c) is a real constraint 
 
 ## Action Step
 
-In 15 minutes, write your category, list five candidate differences, and cross out every one that survives with a competitor's name in front of it. For the best one left, add a proof clause and send the full sentence by voice note to one person outside your field. Ask them tomorrow what you do, and write down their exact words.
+In 15 minutes, write your category, list five candidate differences, and cross out every one that would still be true with a competitor's name in front of it. For the best one left, add a proof clause and send the full sentence by voice note to one person outside your field. Ask them tomorrow what you do, and write down their exact words.
 
 ## Quiz
 
@@ -112,7 +112,7 @@ In 15 minutes, write your category, list five candidate differences, and cross o
 - [x] Any competitor could say the same, so it fails the swap test and has nothing to verify
 - [ ] It is too short to work in a bio
 - [ ] It names an audience
-- [ ] It uses the word only, which should always be avoided
+- [ ] It uses the word only, which a person should always avoid because it cannot be proven for an individual
 
 **Why:** "Genuinely partners" is a value every rival would claim, and there is no proof clause. The line describes the category.
 
@@ -125,7 +125,7 @@ In 15 minutes, write your category, list five candidate differences, and cross o
 **Why:** "Only" is a factual claim. Narrowing the scope or changing the difference keeps it true; the other options keep or worsen an unsupported claim.
 
 ### Q3. In the repeat test, two of three listeners recall your category and difference but none recalls the proof clause. What should you conclude?
-- [ ] The statement failed and needs to be rewritten from scratch
+- [ ] It failed; a line whose proof clause nobody can recall is not checkable, so rewrite it from scratch
 - [x] It passed; the proof is there for people who check, and the part that must travel did travel
 - [ ] The proof clause should be removed from every version
 - [ ] You should test only on people in your field next time

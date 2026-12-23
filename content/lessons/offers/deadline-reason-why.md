@@ -88,8 +88,8 @@ The date moves to match the constraint, and the email becomes:
 
 ```text
 Because our current green-coffee contract ends with the March shipment and the new one
-costs us more, the $34 subscription price is available until Sunday 9 March at midnight
-Pacific. After that, new subscriptions are $38. Anyone subscribed before then keeps $34
+costs us more, the $34 subscription price is available until 11:59 pm Pacific on
+9 March. After that, new subscriptions are $38. Anyone subscribed before then keeps $34
 for as long as they stay subscribed. The coffee and the roast schedule do not change.
 ```
 
@@ -113,24 +113,24 @@ Take the next deadline you plan to state. Write the honest answer to "why this d
 
 ### Q1. Why is "because this is a limited-time offer" a poor reason for a $2,000 purchase?
 - [ ] Buyers never read reasons
-- [x] For a large request people evaluate the reason, and this one adds no information
-- [ ] Reasons only work in print advertising
+- [x] People weigh the reason for a large request, and this one says nothing
+- [ ] Reasons only work in print advertising, not in email or on a sales page
 - [ ] Deadlines should never be explained
 
 **Why:** In Langer's study an empty reason helped only with a small request. A considered purchase is a large request, so the reason must be genuine and informative.
 
 ### Q2. A landscaping firm wants a deadline for its spring lawn-renovation package. Which reason sits highest on the ladder and is likely to be true?
-- [ ] "Offer ends 31 March because it is our March special"
+- [ ] "Offer ends 31 March because it is our March special, and April will bring a different special of its own"
 - [ ] "Book now because demand is high"
 - [ ] "Offer ends soon because prices can change at any time"
-- [x] "Seeding has to be done before the summer heat, so bookings for spring close when our April crew schedule is full"
+- [x] "Seeding must be done before summer heat, so spring bookings close when our April crew schedule is full"
 
 **Why:** It combines a seasonal fact with a capacity limit, both of which follow from how the work is done and can be checked. The others are arbitrary or vague.
 
 ### Q3. You have no real constraint and decide to run a one-week promotion anyway. What is the honest way to state it?
 - [ ] Say stock is running low
-- [ ] Say your supplier is raising prices
-- [x] Say it is a one-week promotion you chose to run, give the end date and the price afterwards, and end it on time
+- [ ] Say your supplier is raising prices, since that is bound to be true sooner or later in any business
+- [x] Call it a promotion you chose to run, give the end date and later price, and end it on time
 - [ ] Avoid giving any end date
 
 **Why:** Rung 3 is allowed when it is labelled as what it is and the stated change happens. Borrowing a stronger reason that is not true is deception.

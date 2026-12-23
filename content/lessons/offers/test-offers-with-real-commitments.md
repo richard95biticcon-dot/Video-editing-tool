@@ -124,8 +124,8 @@ Fill in the offer test card for your current offer. Name one variable, write ver
 
 ### Q1. You sell a $6,000 consulting package and hold eight sales calls a month. Which test design gives you the most trustworthy read?
 - [ ] Email your list a survey asking which of two offers they prefer
-- [x] Alternate two offer versions in fixed blocks of four calls, assigned by booking order, and count signed agreements
-- [ ] Offer the new version to prospects who seem hesitant and the old one to the rest
+- [x] Alternate two versions in fixed blocks of four calls by booking order; count signed agreements
+- [ ] Offer the new version to prospects who seem hesitant and the old one to everyone else, then compare closes
 - [ ] Run two ads and compare click-through rates
 
 **Why:** Fixed blocks assigned by order remove your own selection bias, and signed agreements are commitments; surveys and clicks cost the prospect nothing.
@@ -133,15 +133,15 @@ Fill in the offer test card for your current offer. Name one variable, write ver
 ### Q2. Version B adds a setup-call bonus and also cuts the price by ten percent. B gets more deposits. What can you conclude?
 - [ ] The bonus works and should be kept
 - [ ] The lower price is the cause
-- [ ] Both changes contributed equally
-- [x] Nothing specific, because two variables changed at once
+- [ ] Both changes contributed about equally to the extra deposits
+- [x] Nothing specific: two variables changed
 
 **Why:** With two changes you cannot attribute the lift to either one; the test has to be rerun with a single variable.
 
 ### Q3. After two block pairs, version B won once and lost once, and the targeted objection appeared about as often under both versions. What should you do?
-- [x] Keep the current offer and test a bolder change to that variable
+- [x] Keep the current offer and test a bolder change
 - [ ] Adopt B, since it won the most recent block
 - [ ] Combine A and B into one larger offer
-- [ ] Keep running the same test until B pulls ahead
+- [ ] Keep running the same test for as long as it takes until B pulls ahead
 
 **Why:** The decision rule needs two wins and a drop in the objection; a split result with no change in objections means the difference between versions was too small to matter.

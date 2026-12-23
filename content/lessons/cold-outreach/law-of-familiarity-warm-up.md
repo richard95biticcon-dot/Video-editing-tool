@@ -84,19 +84,19 @@ Small batches are noisy, so pool several weeks before you conclude anything. The
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernwood Packaging sells compostable mailers and refill pouches to independent skincare brands. Idris, who handles sales, targets founders and operations leads, many of whom post about sourcing.
+*Hypothetical business; numbers are illustrative.* Fernwood Kilns sells and services electric kilns for independent pottery studios. Idris, who handles sales, targets studio owners and managers, many of whom post about running their studios.
 
-One founder writes about switching to glass jars and watching breakage costs rise. Idris drafts "Love this honest take!" and deletes it under the swap test. His posted comment:
+One owner writes about moving to a larger kiln and watching her electricity bill rise. Idris drafts "Love this honest take!" and deletes it under the swap test. His posted comment:
 
 ```text
-The breakage point matches what we see: it usually comes from the gap
-between jar and box, not from the glass. Did you test a moulded pulp
-insert before going back to plastic, or was the unit cost the blocker?
+The bill point matches what we see: it usually comes from firing
+half-empty loads, not from the size of the kiln. Did you try one full
+firing a week before deciding, or was student turnaround the blocker?
 ```
 
-She answers that cost was the blocker. That reply triggers the early-message rule, so he writes on day 3 instead of day 7, asking whether she would like the cost comparison he had put together for a similar jar size.
+She answers that turnaround was the blocker. That reply triggers the early-message rule, so he writes on day 3 instead of day 7, asking whether she would like the firing-schedule comparison he had put together for a studio of similar size.
 
-Over six weeks he runs 60 warmed and 60 unwarmed prospects. Warmed: 14 replies for roughly 600 minutes of total work. Unwarmed: 5 replies for roughly 120 minutes. That is about 43 minutes per reply against 24. His average first order is small, so he does not warm everyone. He keeps the routine for brands with more than twenty products, where an account is worth several times the average, and messages the rest directly.
+Over six weeks he runs 60 warmed and 60 unwarmed prospects. Warmed: 14 replies for roughly 600 minutes of total work. Unwarmed: 5 replies for roughly 120 minutes. That is about 43 minutes per reply against 24. His average first order is small, so he does not warm everyone. He keeps the routine for teaching studios that run several kilns, where an account is worth several times the average, and messages the rest directly.
 
 ## Common Mistakes
 
@@ -114,8 +114,8 @@ Choose five prospects who posted this week. Read one post from each and write a 
 
 ### Q1. On day 2 a prospect replies warmly to your comment and views your profile. What does the routine tell you to do?
 - [ ] Keep to the schedule and wait until day 7
-- [ ] Add three more comments to build more familiarity
-- [x] Send the first message now, since the signal you were working toward has arrived
+- [ ] Add three more comments over the next week to build more familiarity
+- [x] Send the first message now; the signal has arrived
 - [ ] Reply publicly with a description of your product
 
 **Why:** The routine exists to create recognition. Once the prospect shows it, further waiting adds nothing, and a public pitch breaks the comment rule.
@@ -132,6 +132,6 @@ Choose five prospects who posted this week. Read one post from each and write a 
 - [x] Reserve the routine for the highest-value accounts and message the rest directly
 - [ ] Warm every prospect, because the reply rate is higher
 - [ ] Drop warming completely, because it is slower
-- [ ] Use an AI tool to post the comments so the minutes fall
+- [ ] Hand the comments to an AI tool so the minutes per reply fall and every prospect can be warmed
 
 **Why:** The routine has to pay for its time. It earns its place where account value is high; automated filler comments would fail the quality rule and remove the effect.

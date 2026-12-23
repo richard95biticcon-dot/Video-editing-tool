@@ -80,7 +80,7 @@ Owner: ________   Agreed by: ________
 2. **Write the audience line** as a role plus a situation.
 3. **Log a real cost.** Estimate hours per piece by stage, multiply by pieces per month, and add distribution time.
 4. **Record both baselines today.** A metric with no starting value cannot show progress.
-5. **Set the review date** at least two full sales cycles out, and never less than three months.
+5. **Set the review date** at least two full sales cycles out, and never less than three months. A sales cycle is the usual time from a first enquiry to a decision.
 6. **Write the three criteria** and get the person who controls the budget to agree to them now.
 
 ## Worked Example
@@ -103,7 +103,7 @@ The first guides answer the stalling questions directly: how to schedule trainin
 - **Picking all three jobs.** Then no metric is in charge. Fund one; note the others as side effects.
 - **Counting only writing time.** Editing, approvals and distribution often match it. Log every stage.
 - **Choosing a leading metric that flatters.** Impressions rise whether or not the right people are reading. Pick a number tied to the named audience.
-- **Reviewing before one sales cycle has finished.** You will be measuring noise. Wait for the date.
+- **Reviewing before two sales cycles have finished.** You will be measuring noise. Wait for the date.
 - **Leaving the stop criteria blank.** A case with no exit is a hope. Write the result that would end it.
 
 ## Action Step
@@ -121,7 +121,7 @@ Copy the template and fill in every line for your own content in 15 minutes, usi
 **Why:** The business case funds the job that addresses the constraint. Here, deals stall after interest already exists, so more demand would only feed the same leak.
 
 ### Q2. Four weeks into a six-month business case, one article gets almost no views and a manager wants to cancel the programme. What does the case say to do?
-- [ ] Cancel, because early results predict the final outcome
+- [ ] Cancel now, because a piece that gets no views in its first month shows how the rest will perform
 - [ ] Switch the primary job to whichever metric looks best
 - [ ] Double the publishing frequency to compensate
 - [x] Check the trend in the leading metric and hold the decision until the review date
@@ -132,6 +132,6 @@ Copy the template and fill in every line for your own content in 15 minutes, usi
 - [x] The share of customers who open or use the help content each month
 - [ ] Total impressions across social platforms
 - [ ] Number of new email subscribers from any source
-- [ ] Search rankings for broad industry terms
+- [ ] Search rankings for the broad industry terms that prospects look up first
 
 **Why:** A leading metric must move early and be tied to the named audience and job. Customer use of help content comes before renewal and repeat purchase.

@@ -59,7 +59,7 @@ Put the two books together and you get an interview with three properties: it an
     pre-order] holds a place. Do you want one?"
 ```
 
-Questions 1 to 3 give you the reference numbers before any price is mentioned, so the buyer's answer to question 4 has something real to lean on. Question 5 is the test. Everything before it is opinion.
+Questions 1 to 3 give you the reference numbers before any price is mentioned, so the buyer's answer to question 4 has something real to lean on. Question 5 is the test. Everything before it is opinion. A letter of intent is a short signed note saying the buyer plans to purchase on stated terms; it is usually not binding, but signing one costs more than a compliment.
 
 ### Reading the answers
 
@@ -98,11 +98,11 @@ Say plainly that the product does not exist yet and when you expect it to. Make 
 
 She talks to ten fleet managers: six with more than thirty bikes, four with fewer than fifteen.
 
-**Large fleets.** All six describe the last breakdown in detail. They spend around $30 per bike per month on ad hoc shop repairs, and each names the bigger cost unprompted: a rider with no bike is a paid shift delivering nothing. At $45, two say easy yes and stay there at $56. Four say they would have to think; three of those sign a letter of intent for a three-month pilot at $48, as does one of the easy-yes managers.
+**Large fleets.** All six describe the last breakdown in detail. They spend around $30 per bike per month on ad hoc shop repairs, and each names the bigger cost unprompted: a rider with no bike is a paid shift delivering nothing. At $45, two say easy yes and stay there at $56. Four say they would have to think; three of those sign a letter of intent for a three-month pilot at $45, as does one of the easy-yes managers.
 
 **Small fleets.** All four call it a great idea. They spend roughly $12 per bike, mostly on parts, because riders do the repairs. Nobody signs. Two say they will come back after the busy season.
 
-Four commitments out of ten clears the rule, and the pattern splits by fleet size. Imani's three sentences: the price is $48 to $56 per bike; the buyer is a fleet of thirty or more; the feature that matters is turnaround time, since idle riders were the cost every large fleet named. She adds a next-working-day repair promise, drops a planned rider-training module nobody mentioned, and books four more conversations with large fleets opening at $56.
+Four commitments would clear the rule, but all four came from large fleets and the answers split cleanly by fleet size. That is two segments, so the rule says to finish ten in the more promising one before acting: Imani books four more conversations with large fleets, opening at $56. Her three working sentences: the price is $45 to $56 per bike; the buyer is a fleet of thirty or more; the feature that matters is turnaround time, since idle riders were the cost every large fleet named. She adds a next-working-day repair promise and drops a planned rider-training module nobody mentioned.
 
 ## Common Mistakes
 
@@ -120,7 +120,7 @@ Write your version of the five questions with your problem, starting price and c
 
 ### Q1. Eight of ten prospects say your planned bookkeeping app for market traders sounds brilliant and that $20 a month seems fair. None pays the $10 refundable deposit. What should you conclude?
 - [ ] The price is validated because most called it fair
-- [x] Demand is not shown; the problem, the buyer or the price is wrong
+- [x] Demand is not shown; something basic is wrong
 - [ ] The deposit was too small to be taken seriously
 - [ ] You need to describe the features in more detail next time
 

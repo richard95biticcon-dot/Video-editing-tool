@@ -101,7 +101,7 @@ Write your three intended words in a note, then send the neutral prompt to ten p
 ## Quiz
 
 ### Q1. You want to be known for pricing strategy. Seven of ten people describe you as "the web design person", and your profile still lists design services. What is the diagnosis and first move?
-- [ ] Missing: publish a pricing case study immediately
+- [ ] Missing: nobody mentions pricing, so publish a pricing case study this week and let the proof speak for itself
 - [ ] Blurry: find a catchier name for your pricing method
 - [x] Wrong: correct the public record and tell those people what you do now before adding new proof
 - [ ] No gap: design and pricing are close enough
@@ -118,7 +118,7 @@ Write your three intended words in a note, then send the neutral prompt to ten p
 
 ### Q3. Your audit shows one wrong gap and one missing gap. Why does the priority rule put the wrong gap first?
 - [ ] Missing gaps close by themselves over time
-- [ ] Wrong gaps are always quicker to fix
+- [ ] Wrong gaps are always the quickest and cheapest to fix, so clearing them first builds momentum for the harder ones
 - [ ] Proof never matters for a personal brand
 - [x] A wrong reputation keeps sending you the wrong opportunities and makes new signals easy to dismiss
 

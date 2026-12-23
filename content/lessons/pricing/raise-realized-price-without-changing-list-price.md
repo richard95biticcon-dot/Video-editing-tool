@@ -101,15 +101,15 @@ Realized price: (1,320,000 - 53,150) / 60,000 = $21.11 a kilo, 89 cents under li
 
 Applying the ranking rule:
 
-- **Lever 1, first:** same-day delivery becomes a $25 fee, printed on the order form. Gain up to $3,750, whether
+- **First group, larger gain first. Lever 2:** orders under 10 kg carry a $12 delivery fee. Estimated gain $4,800.
+- **Lever 1:** same-day delivery becomes a $25 fee, printed on the order form. Gain up to $3,750, whether
   cafes pay it or plan ahead.
-- **Lever 2:** orders under 10 kg carry a $12 delivery fee. Estimated gain $4,800.
+- **Second group. Lever 4:** the opening discount steps from 10 to 5 percent with 60 days' notice and a letter
+  explaining that it was an introductory rate. Gain $16,500 over a full year.
 - **Lever 3:** two service visits a year stay included; further visits are $90. About 50 visits fall outside the
   allowance: $4,500.
-- **Lever 4:** the opening discount steps from 10 to 5 percent with 60 days' notice and a letter explaining that
-  it was an introductory rate. Gain $16,500 in the first year.
 
-Total: $29,550, or about 49 cents a kilo. Realized price moves to roughly $21.60 with the list price unchanged.
+Total: $29,550 a year, or about 49 cents a kilo. Realized price moves to roughly $21.60 with the list price unchanged.
 Levers 5 and 6 are left alone. The owner tells each of the 18 discount accounts personally before the letter
 arrives, since that change is the one most likely to feel personal.
 

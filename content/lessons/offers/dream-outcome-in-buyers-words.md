@@ -65,7 +65,7 @@ When the third question fails, do not delete the ambition. Split it. Promise the
 2. **Sort into before and after.** Mark each line as a complaint about now or a wish for later. Circle phrases that appear three times or more.
 3. **Fill the four slots** using the circled phrases. Write the marker last; it is the hardest slot.
 4. **Run the three questions.** Be strict on the second: if two people could disagree about whether it happened, it is not a marker.
-5. **Check delivery records.** Count how many of your last 20 completing customers reached the marker in the time frame. If it is fewer than most, apply the resize rule.
+5. **Check delivery records.** Count how many of your last 20 completing customers reached the marker in the time frame. If it is fewer than half, apply the resize rule.
 6. **Read it to one customer** and ask a single question: "Is this what you wanted when you came to us?" Change any word they change.
 
 ## Worked Example

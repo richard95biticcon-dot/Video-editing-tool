@@ -80,13 +80,13 @@ Rule: if bank < minimum, the next free work block goes to recording.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Roasters sells coffee wholesale to independent cafes and runs a weekly show interviewing cafe owners about running a profitable shop. Marketing lead Iris produces it alone. In one quarter she published late three times, and once shipped an episode with the previous sponsor's ad still in it.
+*Hypothetical business; numbers are illustrative.* Tidewater Stems sells cut flowers wholesale to independent florists and runs a weekly show interviewing shop owners about running a profitable florist. Marketing lead Iris produces it alone. In one quarter she published late three times, and once shipped an episode with the previous sponsor's ad still in it.
 
 She maps the pipeline and finds the failures cluster at two handoffs. The stale ad is an Edit problem, so "intro, ad and outro are current" goes on that list. The late episodes trace to a bank of zero: every episode was recorded the week it aired, so one cancelled guest meant a miss.
 
-Iris takes two weeks off each August and cafe owners often cancel during busy seasons, so she sets her longest plausible gap at three weeks. One episode a week times three weeks gives a minimum buffer of 3. Her bank is 0.
+Iris takes two weeks off each August and florists often cancel in their peak weeks, so she sets her longest plausible gap at three weeks. One episode a week times three weeks gives a minimum buffer of 3. Her bank is 0.
 
-She books two batch days of three interviews each. Six weeks later the bank sits at 4, lead time has moved from 3 days to about 26, and she drops a planned episode on a seasonal price spike because it would air a month too late. That topic goes into the newsletter instead.
+She books two batch days of three interviews each on top of her weekly recording, which two cancelled guests interrupt. Six weeks later the bank sits at 4, lead time has moved from 3 days to about 26, and she drops a planned episode on a seasonal price spike because it would air a month too late. That topic goes into the newsletter instead.
 
 ## Common Mistakes
 

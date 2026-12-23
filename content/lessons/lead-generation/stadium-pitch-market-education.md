@@ -99,9 +99,9 @@ Take fifteen minutes with your own records. Pick one thing you can count across 
 **Why:** It addresses a problem every clinic owner cares about whether or not they are shopping, and it does not mention the product.
 
 ### Q2. A draft report includes a striking percentage you remember reading somewhere but cannot locate. What should you do?
-- [x] Remove it unless you can find and check the original source
+- [x] Remove it unless you can trace and check the source
 - [ ] Keep it and add the phrase "studies show"
-- [ ] Round it to a less precise number so it is safer
+- [ ] Round it to a vaguer figure such as "around half" so it is safer
 - [ ] Attribute it to an industry expert
 
 **Why:** The rule is no figure without a source line. An untraceable number, softened or not, puts the credibility of everything else at risk.

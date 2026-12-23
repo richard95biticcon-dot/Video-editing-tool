@@ -54,6 +54,8 @@ Sort the survivors by how likely a yes is today:
 - **Tier 2 — Earn it.** Established shows in your niche, score 8 or more, guests who are known names inside the field.
 - **Tier 3 — Aim for it.** The flagship shows of your category, score 8 or more, where the host has more pitches than slots.
 
+A show that passes the gate but misses its tier's score stays on the sheet untiered. Re-score it in six months.
+
 **The laddering rule:** pitch only Tier 1 until three appearances have aired. Then pitch Tier 2, linking your best Tier 1 episode as proof you are good on a microphone. Move to Tier 3 after two Tier 2 appearances. Each tier is the audition tape for the next, and the early ones give you room to improve where the stakes are low.
 
 ## How to Apply It
@@ -67,13 +69,13 @@ Sort the survivors by how likely a yes is today:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Food Safety is a one-person consultancy that helps craft breweries pass inspections and write hazard plans. The owner, Ines, has been pitching large general business shows and hearing nothing back.
+*Hypothetical business; numbers are illustrative.* Kestrel Early Years is a one-person consultancy that helps independent day nurseries prepare for inspections and write their safeguarding policies. The owner, Ines, has been pitching large general business shows and hearing nothing back.
 
-She asks ten brewery clients what they listen to. Six name the same two brewing-operations shows; three mention a taproom-management podcast with a modest following. Expanding sideways through guest lists takes her to 28 candidates.
+She asks ten nursery clients what they listen to. Six name the same two early-years leadership shows; three mention a podcast about nursery staffing and rotas with a modest following. Expanding sideways through guest lists takes her to 28 candidates.
 
-Scoring changes the order. A well-known entrepreneurship show gets 1 on audience fit and falls at the gate. The taproom podcast scores 3, 3, 3, 2 for a total of 11: weekly for three years, recent reviews written by brewery managers, a host who lets guests walk through a process, and a link in the notes. It goes in Tier 1. A national brewing-industry show scores 10 but books founders of large breweries, so it sits in Tier 3.
+Scoring changes the order. A well-known entrepreneurship show gets 1 on audience fit and falls at the gate. The staffing podcast scores 3, 3, 3, 2 for a total of 11: weekly for three years, recent reviews written by nursery managers, a host who lets guests walk through a process, and a link in the notes. It goes in Tier 1. A national childcare-sector show scores 10 but books the heads of large nursery groups, so it sits in Tier 3.
 
-Her final sheet has nine Tier 1 shows, eight in Tier 2 and four in Tier 3. Seven candidates were cut. She starts with the five Tier 1 shows where she spotted a gap, such as no episode on preparing staff for an unannounced inspection.
+Her final sheet has nine Tier 1 shows, eight in Tier 2 and four in Tier 3. Seven candidates were cut or left untiered. She starts with the five Tier 1 shows where she spotted a gap, such as no episode on preparing staff for an unannounced inspection.
 
 ## Common Mistakes
 
@@ -84,14 +86,14 @@ Her final sheet has nine Tier 1 shows, eight in Tier 2 and four in Tier 3. Seven
 
 ## Action Step
 
-Send this message to five customers today: "Quick question for something I'm working on: which two or three podcasts do you listen to for work?" While you wait, open a sheet with the columns from step 4 and enter the first ten shows you already know your buyers follow. Score two of them after listening to one episode each.
+Send this message to five customers today: "Quick question for something I'm working on: which two or three podcasts do you listen to for work?" While you wait, open a sheet with the columns from step 4 and enter the first ten shows you already know your buyers follow. Then listen to ten minutes of one of them and score it.
 
 ## Quiz
 
 ### Q1. A show with a famous host scores 3 on engagement, 3 on host style, 3 on call to action and 1 on audience fit. What do you do with it?
 - [ ] Put it in Tier 3 because the total is 10
 - [ ] Put it in Tier 1 because the host is well known
-- [x] Remove it, because it fails the fit gate regardless of its total
+- [x] Remove it: it fails the fit gate
 - [ ] Pitch it first to build credibility for the rest of the list
 
 **Why:** Audience fit below 2 removes a show whatever its total. Strong scores elsewhere cannot make up for listeners who are not your buyers.

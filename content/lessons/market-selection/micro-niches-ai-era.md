@@ -25,11 +25,11 @@ AI has made it cheap to build a version of your product for a tiny market. It ha
 
 Chris Anderson's *The Long Tail* observed what happens when the cost of storing and distributing products collapses, as it did with online retail and digital media. A seller without shelf limits can offer the huge range of items that each sell a little, and the combined demand for those small sellers becomes a real market. Niches that could never justify shelf space became viable.
 
-The argument was about **distribution**. Making each niche product still cost what it always had: someone had to write the specialist book or build the specialist tool. That cost kept most small niches thinly served.
+Anderson named three forces behind this: cheaper tools for making things, cheaper **distribution**, and filters such as search and recommendations that connect buyers with obscure items. Cheaper tools helped, but a niche product still needed a person's skilled time: someone had to write the specialist book or build the specialist tool. That cost kept most small niches thinly served.
 
 ## The Upgrade
 
-Generative AI lowers the cost of **production**. A tailored landing page, guide, template set or first-draft service for a narrow group can be produced in an afternoon. Two consequences follow, and they pull in opposite directions.
+Generative AI cuts into the part of **production** that still needed those skilled hours. A tailored landing page, guide, template set or first-draft service for a narrow group can be produced in an afternoon. Two consequences follow, and they pull in opposite directions.
 
 - **More niches are affordable to serve.** A market of 2,000 buyers that could not repay a custom product may repay a tailored variant.
 - **Every visible niche fills fast with near-identical entrants.** If your version is a general model's output with a niche label on it, so is the next seller's. Buyers see ten offers that sound alike and choose on price or do not choose.

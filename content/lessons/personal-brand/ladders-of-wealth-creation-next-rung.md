@@ -75,17 +75,17 @@ You choose X and N. Someone with dependants and thin savings might set 75 percen
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Thandiwe is a garden designer with a following among owners of small city gardens. Last year she earned $58,000 from bespoke design projects (service business) and $3,000 from hourly consultations (time for money). She wants to sell a $149 planting-plan course and stop taking clients.
+*Hypothetical business; numbers are illustrative.* Thandiwe is a packaging designer with a following among independent skincare makers. Last year she earned $58,000 from bespoke branding projects (service business) and $3,000 from hourly consultations (time for money). She wants to sell a $149 label-design course and stop taking clients.
 
 She scores the products row: reaching strangers 1 (her posts travel, but she has never sold from them), sales page 0, supporting many customers 0, proven result without her hands 1. Total 2 of 8, with two zeros. She is not ready.
 
 The productized row: saying no to scope creep 1, written process 1, same result five times 2, outcome pricing 2. Total 6 of 8, no zeros. That is her next ladder.
 
-She launches "Small Garden Plan in 10 Days" at a fixed $950: one questionnaire, one site-photo checklist, one plan format. She writes a sales page for it, which starts building a product skill while client work pays the bills.
+She launches "Label Refresh in 10 Days" at a fixed $950: one questionnaire, one product-photo checklist, one label format. She writes a sales page for it, which starts building a product skill while client work pays the bills.
 
 Her expenses are $4,200 a month. Her overlap rule: bespoke projects stay at full strength until the fixed package covers 60 percent ($2,520) for four consecutive months; then she cuts bespoke work from four projects a quarter to two.
 
-Seven months in, the threshold is met. The questionnaire, checklist and plan format she refined across 23 packages are now the obvious raw material for a product.
+Seven months in, the threshold is met. The questionnaire, checklist and label format she refined across 23 packages are now the obvious raw material for a product.
 
 ## Common Mistakes
 
@@ -101,7 +101,7 @@ Draw four columns labelled with the four ladders and place last year's income so
 ## Quiz
 
 ### Q1. A freelance copywriter with steady clients scores the productized-services row: scope 2, written process 0, same result five times 2, outcome pricing 2. What should she do next?
-- [ ] Launch the productized service now, since six out of eight meets the rule
+- [ ] Launch the productized service now, since a total of six out of eight is enough to meet the readiness rule
 - [ ] Skip to a course, because three of her skills are already strong
 - [x] Spend the next ninety days documenting her process on current client work, then rescore
 - [ ] Drop her clients to make time for building the package
@@ -109,7 +109,7 @@ Draw four columns labelled with the four ladders and place last year's income so
 **Why:** The rule needs six of eight with no zeros. The zero on a written process is the next project, and it can be built inside the client work she already has.
 
 ### Q2. Your overlap rule says product income must cover 50 percent of expenses for four consecutive months. A launch covers 140 percent in one month, then 20 percent in each of the next two. What does the rule say?
-- [ ] The average is above 50 percent, so reduce client work
+- [ ] The three-month average is above 50 percent, so start reducing client work
 - [ ] The rule was too cautious and should be rewritten
 - [ ] Stop the product, because it failed
 - [x] Keep client work at full strength; the threshold has not been met

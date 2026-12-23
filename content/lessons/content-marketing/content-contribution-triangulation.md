@@ -89,7 +89,7 @@ Last year's new contract revenue was $1.4 million.
 
 - **Self-report:** 22 of 100 new customers named a guide, the compliance checklist or the newsletter. Low estimate: about $308,000.
 - **Touched pipeline:** 61 of 100 had a contact who viewed content before signing. High estimate: about $854,000.
-- **Holdout:** for two quarters, the monthly maintenance briefing went to building managers in the northern territory and not the comparable eastern one. Enquiries per 100 target accounts were 9 in the north and 7 in the east, a lift of roughly 29 percent on a small sample. Applied to the pre-programme baseline, that suggests about $315,000.
+- **Holdout:** for two quarters, the monthly maintenance briefing went to building managers in the northern territory and not the comparable eastern one. Enquiries per 100 target accounts were 9 in the north and 7 in the east, a lift of roughly 29 percent on a small sample. Applied to a pre-programme baseline of about $1.1 million, that suggests about $315,000.
 
 The memo reports a range of roughly $310,000 to $850,000, with the comparison pointing toward the lower end, against $96,000 of cost. It states the weaknesses: self-report forgets, touch flatters, and the two territories are not identical.
 

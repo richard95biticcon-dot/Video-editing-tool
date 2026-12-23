@@ -75,7 +75,7 @@ A score of 4 or more means the model needs a strong reason and tight limits.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ironwood Safety runs workplace safety audits for small manufacturers. Its show reaches 900 listeners per episode, four episodes a month. The founder has been drafting a media kit to attract advertisers.
+*Hypothetical business; numbers are illustrative.* Ironwood Energy runs energy audits for independent hotels. Its show reaches 900 listeners per episode, four episodes a month. The founder has been drafting a media kit to attract advertisers.
 
 | Model | Monthly estimate | Per 1,000 listeners | Extra host hours | Per host hour | Trust cost |
 | --- | --- | --- | --- | --- | --- |
@@ -84,9 +84,9 @@ A score of 4 or more means the model needs a strong reason and tight limits.
 | Paid support | 900 x 1% (guess) x $6 x 90% = $49 | $54 | 8 | $6 | 2 |
 | Affiliate | 900 x 0.3% (guess) x $40 = $108 | $120 | 1 | $108 | 2 |
 
-The own-offer row is the only one built on records: three audit clients in six months named the show. Even if every guess in the other rows were doubled, the order would not change.
+The own-offer row is the only one built on records: three audit clients in six months named the show. Even if every guess in the other rows were doubled, the own offer would still earn more per month than the other three combined.
 
-The decision: stop the media kit. For two quarters the show's single call to action points to a free audit-readiness checklist that leads to a scoping call. Affiliate links for the two inspection apps the team already uses go in the show notes, because that costs an hour. Sponsorship is parked until the per-1,000 figure for the firm's own offer has been measured for two quarters.
+The decision: stop the media kit. For two quarters the show's single call to action points to a free audit-readiness checklist that leads to a scoping call. Affiliate links for the two monitoring tools the team already uses are the next-best row per host hour, so they are noted as the second model to add once those two quarters are up. Sponsorship is parked.
 
 ## Common Mistakes
 
@@ -114,7 +114,7 @@ Draw the four-row table above on one page. Fill in every cell from your own numb
 - [ ] Choose paid support because the monthly total is higher
 - [ ] Choose neither until the audience is ten times larger
 - [ ] Run both, since the totals are close
-- [x] Compare revenue per host hour, which favors affiliate income
+- [x] Compare revenue per host hour; affiliate wins
 
 **Why:** The monthly total hides the cost in hours. Per host hour, the low-effort model is the better first move.
 

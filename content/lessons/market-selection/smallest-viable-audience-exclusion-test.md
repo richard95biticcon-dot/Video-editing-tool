@@ -44,7 +44,7 @@ Could a single offer, with one promise, one format and one price, delight every 
 
 ### Filter 3: The would-they-miss-you check
 
-If you stopped next month, what would the people in this group do? If the honest answer is "pick the next provider on the list and lose nothing," you are interchangeable to them. You are looking for a group with a reason to say "there is nobody else who does this for people like me."
+Godin often asks whether people would miss you if you were gone; here that becomes a check. If you stopped next month, what would the people in this group do? If the honest answer is "pick the next provider on the list and lose nothing," you are interchangeable to them. You are looking for a group with a reason to say "there is nobody else who does this for people like me."
 
 **Pass:** you can state what they would lose, in a sentence they would agree with.
 

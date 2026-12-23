@@ -72,7 +72,7 @@ Finish with a responsibility chart: one row per type of piece, one column per ha
 
 *Hypothetical business; numbers are illustrative.* Orchard Physio runs three physiotherapy clinics with six physiotherapists, a practice manager and a marketing coordinator, Dana, who works 20 hours a week. Dana writes two articles a month, alone, from what she can find online. The physiotherapists rarely read them, and the clinical lead has twice asked for one to be taken down.
 
-Dana maps the hats. She is owner, producer, editor and distributor in about six hours a week. Nobody is the expert, and approval is whoever happens to notice.
+Dana maps the hats. She is owner, producer, editor and distributor in about six hours a week, nearly all of it spent drafting. Nobody is the expert, and approval is whoever happens to notice.
 
 She applies the rule. Expert knowledge, such as what patients ask in a first appointment and what recovery really looks like, needs years in the treatment room, so it stays in-house. Writing does not, once the knowledge is captured.
 
@@ -86,7 +86,7 @@ The new split:
 | Editor | Dana for structure and voice; the clinical lead for clinical accuracy | 1 and 0.5 |
 | Distributor | Dana schedules; reception staff answer replies about bookings | 2 |
 
-The chart names the clinical lead as sole approver for anything describing a condition or treatment, and the practice manager for everything else. The clinic keeps publishing two pieces a month, each one now built on a physiotherapist's own cases with identifying details removed, and Dana has six hours back for distribution.
+The chart names the clinical lead as sole approver for anything describing a condition or treatment, and the practice manager for everything else. The clinic keeps publishing two pieces a month, each one now built on a physiotherapist's own cases with identifying details removed. Dana's content time goes from six hours a week to seven, but none of it is drafting from search results, and two hours now go to distribution, which used to get whatever was left.
 
 ## Common Mistakes
 
@@ -118,10 +118,10 @@ Draw a table with the five hats down the side. Next to each, write the name of t
 
 **Why:** Video editing is a craft skill that an outsider can do well from clear input. The other three depend on knowledge of your customers and priorities.
 
-### Q3. A company's product article is reviewed by the founder, the head of sales and two engineers, and any of them can block it. Pieces take six weeks to publish. What should the responsibility chart change?
-- [x] Name one approver for that type of piece and treat the others as consulted
-- [ ] Add the content owner as a fifth approver to break ties
-- [ ] Remove the engineers from the process entirely
-- [ ] Publish first and collect objections afterwards
+### Q3. A marketing manager is named as content owner but has about one hour a week for it. The team plans four pieces a month and briefs keep arriving late or not at all. What does the lesson say to do?
+- [ ] Hire a second freelance writer so more drafts are in progress
+- [ ] Ask the experts to write their own briefs
+- [x] Publish fewer pieces, or remove other duties, until the owner hat has real hours
+- [ ] Keep the plan and give the owner title to someone more senior
 
-**Why:** Each extra veto adds a queue. Keeping the experts' input while giving the decision to one named person preserves accuracy and removes the delay.
+**Why:** A hat is only assigned if hours stand behind it. When the owner has too little time, the publishing rate is cut before the owner is, because without briefs and priorities the other hats have nothing to work from.

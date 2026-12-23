@@ -111,7 +111,7 @@ Write down ten accounts you would most like to win. Score each on value, fit, re
 ## Quiz
 
 ### Q1. An account scores 5 for value, 5 for fit, 5 for ripple and 2 for reach. What should you do?
-- [ ] Add it; the total of 17 clears the threshold
+- [ ] Add it; the total of 17 clears the threshold of 16, and value is at its maximum
 - [x] Hold it off the list until you can identify people to contact
 - [ ] Add it and send everything to the general inbox
 - [ ] Remove it permanently
@@ -130,6 +130,6 @@ Write down ten accounts you would most like to win. Score each on value, fit, re
 - [ ] Retire all 10 and replace them now
 - [ ] Double the number of touches to those 10
 - [x] Keep them for a second quarter with new content and a different second contact
-- [ ] Switch them to your standard automated sequence
+- [ ] Switch them to your standard automated sequence, which costs less time for each account
 
 **Why:** The retire rule applies after two full quarters with at least two contacts tried. One silent quarter is normal for this kind of account.

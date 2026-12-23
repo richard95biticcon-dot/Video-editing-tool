@@ -83,7 +83,7 @@ The value calculation looks different. The host's listener survey shows about 70
 
 The first call reveals the goal is conversions, with a secondary need for content. The proposal: a host-read ad in all six episodes with a free data-migration offer, one dedicated email, a show-specific link, and one episode on switching systems that the sponsor may clip, for a flat $6,000 with category exclusivity.
 
-The report after the quarter lists 6 reads delivered, plays per episode, 61 visits on the link, 5 demo requests the sponsor matched to the code, three listener emails quoted with permission, and a note that the link undercounts people who searched for the brand. It closes with two renewal options and a start date.
+The report after the quarter lists 6 reads delivered, plays per episode, 61 visits on the link, 5 demo requests the sponsor traced to the link, three listener emails quoted with permission, and a note that the link undercounts people who searched for the brand. It closes with two renewal options and a start date.
 
 ## Common Mistakes
 
@@ -119,6 +119,6 @@ Pick one company your listeners already buy from. Run the five-line pricing bloc
 - [ ] You should raise the response rate until the price looks better
 - [ ] The sponsor is getting a bargain and will renew
 - [ ] Your show is overpriced on CPM
-- [x] Too few of your listeners match this sponsor's buyer, so it is a weak fit
+- [x] Too few listeners match this sponsor's buyer: a weak fit
 
 **Why:** The value price falls below the floor only when fit listeners or customer value are low, which means the sponsor is unlikely to get a result.

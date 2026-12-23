@@ -82,13 +82,13 @@ A no counts as a success in this metric. Compare ten calls before you start usin
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tessera Learning sells leadership workshops to mid-sized companies. Its founder, Okonkwo, reviews his last ten first calls: one yes, one no, two scheduled next steps and six vague endings. Clear-outcome rate: 4 out of 10.
+*Hypothetical business; numbers are illustrative.* Tessera Language Services supplies on-site interpreters and translated training materials to mid-sized employers. Its founder, Okonkwo, reviews his last ten first calls: one yes, one no, two scheduled next steps and six vague endings. Clear-outcome rate: 4 out of 10.
 
-His next call is with Priya, head of people at a logistics firm, who wrote on the enquiry form that new team leads are struggling with difficult conversations. He opens:
+His next call is with Priya, head of people at a logistics firm, who wrote on the enquiry form that new warehouse hires are struggling to follow the safety briefings. He opens:
 
 ```text
-"Priya, the reason we're talking is that your new team leads are
-struggling with difficult conversations. We've got 30 minutes; does
+"Priya, the reason we're talking is that your new warehouse hires are
+struggling to follow the safety briefings. We've got 30 minutes; does
 that still work? I'd like to ask what's happening now and what you've
 tried. What do you want to make sure we cover? ... By the end, one of
 three things will be true: it's not a fit, and either of us can say
@@ -96,7 +96,7 @@ so; it looks like a fit and we agree a next step; or we need one
 specific thing first and we put a date on it. Fair?"
 ```
 
-Priya adds an agenda item: she needs to know whether sessions can run across two shift patterns. He writes it down and covers it at minute 18.
+Priya adds an agenda item: she needs to know whether interpreters can cover two shift patterns. He writes it down and covers it at minute 18.
 
 At minute 25 he asks where they are. Priya says she likes it but has to see what her operations director thinks. Okonkwo asks what the director will want to know and suggests a 20-minute call with all three of them. They book it for Thursday before hanging up. Logged as: scheduled next step.
 

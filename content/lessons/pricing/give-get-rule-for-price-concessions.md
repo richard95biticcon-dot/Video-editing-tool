@@ -64,7 +64,7 @@ Record every concession: date, buyer, what you gave, its money value, what you g
 
 1. **Write your menu.** List four to six gives that have real value to you and put a figure beside each.
 2. **Set the ceiling** for combined concessions on one deal.
-3. **Prepare one sentence** to use when asked for a discount:
+3. **Prepare a short script** to use when asked for a discount:
 
 ```text
 "I can move on price if we change the deal. Here are the ways:
@@ -95,7 +95,7 @@ So the lead holds the price and offers trades: "With the care plan and payment u
 
 ## Action Step
 
-Draw the three-column menu on one page. Write in four gives that would be worth something to your business and a concession figure for each, plus your ceiling. Then write your own version of the one-sentence response and save both where you will see them before your next quote goes out.
+Draw the three-column menu on one page. Write in four gives that would be worth something to your business and a concession figure for each, plus your ceiling. Then write your own version of the discount script and save both where you will see them before your next quote goes out.
 
 ## Quiz
 

@@ -84,7 +84,7 @@ The cap must be true. If you would happily take a hundredth buyer, do not say th
 
 Her block reads: 20 places, cold in-niche floor of 7 (a third of 20, rounded up), deadline in ten days. Her terms promise a start date five weeks out and a full refund on request before the first session.
 
-She messages photographers she knows on the Friday. By Sunday, six have paid. Under the classic reading she is validated three times over. Under her own block she has six warm buyers and zero toward the floor.
+She messages photographers she knows on the Friday. By Sunday, six have paid. Under the classic reading she is comfortably validated. Under her own block she has six warm buyers and zero toward the floor.
 
 For the next week she posts the offer in two photography communities, with moderator approval, and sends 60 direct messages to photographers whose sites show they started recently. Results at the deadline:
 

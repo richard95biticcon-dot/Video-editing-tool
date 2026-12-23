@@ -74,11 +74,11 @@ Two honesty rules. Your floor needs a reason you could say out loud, such as you
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Studio is a two-person brand design studio working with small food producers. A cider maker likes their $9,000 identity proposal and has asked for a call "to talk about the number".
+*Hypothetical business; numbers are illustrative.* Pippin Label Studio is a two-person packaging design studio working with small food producers. A cider maker likes their $9,000 proposal for a new bottle-label and gift-box range and has asked for a call "to talk about the number".
 
 Before the call the founder fills in the sheet. **Her BATNA:** one qualified conversation booked in the next 14 days, plus a week of overdue portfolio work. **Their BATNA:** probably a marketplace freelancer at around $2,500, which risks packaging that looks generic on a crowded shelf just before a retailer pitch they mentioned. **Interests:** hers include a visible retail case study; theirs, from discovery, are a hard deadline for that pitch and tight cash until the autumn harvest sells. **Floor:** $7,800 for this scope, because below that the six weeks earn less than her existing retainer work would.
 
-With one conversation booked, her rule is: trade terms live, take price away. The buyer asks for $7,000. She offers what meets their interests instead: the fee split into three payments with the last after harvest, and delivery timed to the retailer pitch. She says she will come back on price in writing. That afternoon she books four outreach slots, then replies: $9,000 on the new schedule, or $7,800 with the secondary packaging range removed. The cider maker takes the full scope on the payment plan.
+With one conversation booked, her rule is: trade terms live, take price away. The buyer asks for $7,000. She offers what meets their interests instead: the fee split into three payments with the last after harvest, and delivery timed to the retailer pitch. She says she will come back on price in writing. That afternoon she books four outreach slots, then replies: $9,000 on the new schedule, or $7,800 with the gift-box range removed. The cider maker takes the full scope on the payment plan.
 
 Her decline sentence was ready and not needed:
 
@@ -104,8 +104,8 @@ Pick the next deal where price is likely to come up. Copy the sheet, fill in all
 
 ### Q1. A freelancer has no other prospects booked and a buyer asks on a call for 25 percent off. According to the pipeline rule, what should she do?
 - [ ] Accept, because some revenue is better than none
-- [ ] Mention another client who is ready to sign so the buyer backs off
-- [x] Decline to settle price on the call, reply in writing later, and book prospecting time first
+- [ ] Mention another client who is ready to sign, so the buyer feels pressure to back off
+- [x] Take the price request away, answer in writing, and book prospecting time first
 - [ ] Refuse flatly and end the call
 
 **Why:** With an empty pipeline her alternative is weak, so deciding on the spot invites a concession she will regret. Inventing another client is a bluff and breaks the honesty rule.
@@ -121,7 +121,7 @@ Pick the next deal where price is likely to come up. Copy the sheet, fill in all
 ### Q3. Which of these is a usable floor for the prep sheet?
 - [ ] The lowest price you have ever charged anyone
 - [ ] Whatever the buyer says their budget is
-- [ ] A number ten percent under your proposal, chosen so there is room to move
-- [x] A specific price for this scope, with a reason tied to your costs or your next-best use of the time
+- [ ] A number ten percent under your proposal, chosen in advance so there is visible room to move on the call
+- [x] A price for this scope, with a reason tied to your costs or your next-best use of the time
 
 **Why:** A floor holds only when it is specific to the scope and backed by a reason you could state. The other options are either arbitrary or set by the buyer.

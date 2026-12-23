@@ -105,7 +105,6 @@ The following month: 141 leads, 88 on her list, survivable share 62 percent, own
 - **A bridge with no reason to cross.** "Join our newsletter" gives nothing. Offer something specific, as covered in The Opt-In Promise: Earn Permission People Remember Giving.
 - **Building bridges only from paid sources.** Organic and informal sources often carry the most leads and the least capture. Audit all of them.
 - **Never testing the path.** Forms break and automations stop silently. Walk each bridge yourself every quarter.
-- **Collecting contacts and never writing to them.** An unused list decays as people forget who you are. Send something useful on a regular schedule.
 - **Scraping or importing contacts without consent.** That is not ownership, and rules on consent differ by country. Add only people who agreed.
 
 ## Action Step

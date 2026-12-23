@@ -78,19 +78,19 @@ This is also the honesty line. Raising a price to imply quality you do not deliv
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ashgrove Home Inspections checks houses for buyers before purchase. It charges $250. Five local competitors charge between $400 and $550.
+*Hypothetical business; numbers are illustrative.* Ashgrove Piano Movers moves upright and grand pianos for households. It charges $250 for a local move. Five local competitors charge between $400 and $550.
 
-**Signal test.** A buyer cannot judge an inspection until long after it is done: yes. A missed roof or damp problem can cost thousands: yes. Reports follow no common format and reviews rarely go into detail: yes. Three out of three.
+**Signal test.** A customer cannot judge a mover until the piano is already on the truck: yes. A dropped or strained instrument can cost thousands to repair: yes. Quotes follow no common format and reviews rarely go into detail: yes. Three out of three.
 
-**Signs.** Callers regularly ask how long the inspector spends on site. Two estate agents have said they suggest "a more thorough firm" for older houses. Ashgrove actually spends three hours per house, longer than most.
+**Signs.** Callers regularly ask how many people will turn up. Two piano teachers have said they suggest "a specialist firm" for grand pianos. Ashgrove actually sends a trained crew of three with purpose-built equipment, more than most.
 
 The price is telling buyers this is the quick option. The audit shows why nothing contradicts it: the website has a phone number and a price, and no evidence.
 
-**Step one, proof.** Ashgrove publishes a full sample report with personal details removed, states the three hours on site, lists the inspector's licence and the equipment used, and adds a 20-minute follow-up call to walk through findings.
+**Step one, proof.** Ashgrove publishes a photo sequence of a complete move, used with the customer's permission, states the crew of three, lists its insurance cover and the equipment used, and adds a check of the instrument with the owner before and after every move.
 
-**Step one, price.** With competence proof visible, the price moves to $395, just under the market midpoint.
+**Step one, price.** With competence proof visible, the price moves to $395, just under the cheapest competitor and still below the market midpoint.
 
-**Step two.** Over the next months Ashgrove asks each client for a review that names what the inspection found. Once 25 specific reviews are posted, the price moves to $475.
+**Step two.** Over the next months Ashgrove asks each client for a review that names what the move involved: stairs, a grand, a tight hallway. Once 25 specific reviews are posted, the price moves to $475.
 
 At each step the owner watches two things: bookings per enquiry, and whether the "why so cheap" question disappears.
 
@@ -109,7 +109,7 @@ Run the three-question signal test for your main offer. Then list five alternati
 
 ### Q1. An online shop sells standard phone chargers that buyers compare by specification and star rating. It doubles its price to appear higher quality. What is the likely result?
 - [ ] Sales rise, because expensive equals good
-- [x] Sales fall, because buyers can judge and compare quality directly, so the price carries no signal
+- [x] Sales fall, because buyers can judge quality directly
 - [ ] Nothing changes, because price never affects perception
 - [ ] Buyers experience the charger as working better
 

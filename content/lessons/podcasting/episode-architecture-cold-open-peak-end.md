@@ -76,17 +76,17 @@ Podcast apps that offer creator dashboards generally show, per episode, a chart 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Oak & Ember Kitchens designs and installs kitchens. Its show, for homeowners planning a renovation, opens each episode with ninety seconds of music, a welcome and the designer's background. On the dashboard, about 40 percent of listeners are gone by minute three, and roughly a quarter reach the end.
+*Hypothetical business; numbers are illustrative.* Oak & Ember Weddings plans weddings. Its show, for couples planning their own, opens each episode with ninety seconds of music, a welcome and the planner's background. On the dashboard, about 40 percent of listeners are gone by minute three, and roughly a quarter reach the end.
 
 The next episode is on budgets. Rebuilt on the template:
 
-- **Cold open:** the designer telling the story of a client who spent a large share of the budget on a statement range cooker, then could not afford the extraction to run it. Thirty-five seconds, no music first.
-- **Promise:** "By the end you will be able to split your kitchen budget into five lines before you speak to any supplier."
+- **Cold open:** the planner telling the story of a couple who spent a large share of the budget on a marquee, then could not afford the flooring and heating to use it. Thirty-five seconds, no music first.
+- **Promise:** "By the end you will be able to split your wedding budget into five lines before you speak to any supplier."
 - **Segments:** "First, the three costs that nobody quotes you." "Next, the five-line split." "Last, where to spend and where to save."
 - **Peak:** in segment two, she works a real-feeling example live: a $40,000 budget split line by line, with the reasoning.
 - **Close:** "If you remember one thing: set the five lines before you fall in love with anything. Your next step is to download the budget sheet at the address in the show notes." Then it ends.
 
-Two weeks later the early drop has shrunk to around 25 percent and more listeners reach the close. The chart now shows a small cliff at minute fourteen, which turns out to be a three-minute tangent about tile suppliers. That becomes the single fix for the following episode.
+Two weeks later the early drop has shrunk to around 25 percent and more listeners reach the close. The chart now shows a small cliff at minute fourteen, which turns out to be a three-minute tangent about cake suppliers. That becomes the single fix for the following episode.
 
 ## Common Mistakes
 

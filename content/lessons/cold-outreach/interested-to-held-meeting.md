@@ -115,7 +115,7 @@ Book a meeting with yourself using your own process, from a test address. Write 
 - [x] A two-line answer, then two specific times in her time zone
 - [ ] A scheduling link with no other text
 - [ ] A detailed proposal attached as a document
-- [ ] A request to complete a short qualifying form first
+- [ ] A request to complete a short qualifying form before you suggest times
 
 **Why:** Her motivation is moderate and she is senior, so the easiest possible action is replying to pick a time. A bare link, a document or a form each add effort.
 
@@ -130,7 +130,7 @@ Book a meeting with yourself using your own process, from a test address. Write 
 ### Q3. According to the Fogg Behavior Model, why does removing a pre-booking form usually help more than a more persuasive message?
 - [ ] Persuasive messages are against the rules of cold outreach
 - [ ] Forms always reduce motivation to zero
-- [ ] Prospects never read messages longer than two lines
+- [ ] Prospects never read messages longer than two lines, however well they are written
 - [x] Raising ability is cheaper and more dependable than raising motivation
 
 **Why:** Fogg's model says behavior needs motivation, ability and a prompt together, and making the action easier is often the fastest lever when motivation is only moderate.

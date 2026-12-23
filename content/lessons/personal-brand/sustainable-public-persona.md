@@ -68,7 +68,7 @@ Write one sentence you are allowed to use on bad days that stays in character at
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Callum Whyte is a consultant who helps B2B software companies fix customer onboarding. For a year he has posted as a high-energy motivator because that style seemed to travel well. He dreads filming, and a prospect recently remarked that he was much quieter on the call than online.
+*Hypothetical business; details are illustrative.* Callum Whyte is a consultant who helps independent gyms cut membership cancellations. For a year he has posted as a high-energy motivator because that style seemed to travel well. He dreads filming, and a prospect recently remarked that he was much quieter on the call than online.
 
 His five traits, confirmed by a former colleague and his partner: dry humor, patience with detail, skepticism of quick fixes, love of long-distance cycling, and being a devoted father of twins.
 
@@ -76,13 +76,13 @@ He scores them. Dry humor, detail and skepticism are effortless. Cycling is effo
 
 His dial:
 
-- **Amplify:** patience with detail (he publishes annotated teardowns of real onboarding flows, with permission), skepticism of quick fixes (every post names what a popular tactic does not solve), dry humor (one wry line per piece, never more).
+- **Amplify:** patience with detail (he publishes annotated teardowns of real sign-up and cancellation forms, with permission), skepticism of quick fixes (every post names what a popular tactic does not solve), dry humor (one wry line per piece, never more).
 - **Neutral:** cycling, mentioned when a metaphor earns its place.
 - **Backstage:** his children. No names, photos or anecdotes.
 
 Friend test: his former colleague reads three new drafts and says they sound like him in a meeting when he is on form. Pass. Bad-day test: he can write a dry, careful teardown when exhausted; he could not film an excitable video. Pass, and the motivator style is retired.
 
-His low-gear sentence: "Short one today: a single screen, a single fix." The prospect who noticed the mismatch would now meet the same person in both places.
+His low-gear sentence: "Short one today: a single form, a single fix." The prospect who noticed the mismatch would now meet the same person in both places.
 
 ## Common Mistakes
 
@@ -107,7 +107,7 @@ In 15 minutes, write your five traits, score each E or W, and set the dial. Then
 **Why:** Failing the friend test means the persona is not an amplified version of her, and the mismatch surfaces in every sales conversation.
 
 ### Q2. Which trait is the best candidate to amplify?
-- [ ] One that gets strong engagement but drains you each time you produce it
+- [ ] One that reliably gets your strongest engagement, even though it drains you each time you produce it
 - [ ] One you admire in a creator you follow
 - [x] One friends confirm is yours, that costs you little effort and helps buyers recognize you
 - [ ] One you would have to fake when tired
@@ -115,7 +115,7 @@ In 15 minutes, write your five traits, score each E or W, and set the dial. Then
 **Why:** Amplified traits must be true, effortless and useful to the buyer, or they will not last five years.
 
 ### Q3. Why does the dial require at least one item kept backstage?
-- [ ] Mystery increases follower growth
+- [ ] A little mystery keeps the audience curious, which is what drives follower growth over time
 - [ ] Private details are always irrelevant to buyers
 - [ ] Platforms penalize personal content
 - [x] A performer needs a place where the performance stops, or it becomes unsustainable

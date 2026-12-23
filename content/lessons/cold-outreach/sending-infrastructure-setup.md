@@ -73,14 +73,14 @@ A record that exists is not the same as a record that works. The checklist in th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Telematics sells vehicle tracking to regional haulage firms. Two salespeople plan 40 new prospects a day between them, each getting a first email and three follow-ups. At steady state that is about 160 cold emails a day.
+*Hypothetical business; numbers are illustrative.* Castlebrook Workwear supplies staff uniforms to bakeries and food plants. Two salespeople plan 40 new prospects a day between them, each getting a first email and three follow-ups. At steady state that is about 160 cold emails a day.
 
 - Mailboxes: 160 / 30 = 5.3, rounded up to 6, plus 1 spare = **7**
 - Domains: 7 / 3 = 2.3, rounded up to **3**
 
 They register three variations of the company name, redirect each to the main site, and create seven mailboxes across them.
 
-The test step catches two problems. On the first domain the header shows `spf=pass` but `dkim=fail`: the key had been pasted with a line break in the middle. On the second, a DNS checker finds two SPF records, one added by the website host and one by the mail provider, which makes SPF fail outright. They merge the two into a single record and retest. Only when all seven mailboxes show three passes and land in the inbox on the placement test does the first sequence go live. The main domain, which carries customer alerts and invoices, has sent no cold email at all.
+The test step catches two problems. On the first domain the header shows `spf=pass` but `dkim=fail`: the key had been pasted with a line break in the middle. On the second, a DNS checker finds two SPF records, one added by the website host and one by the mail provider, which makes SPF fail outright. They merge the two into a single record and retest. Only when all seven mailboxes show three passes and land in the inbox on the placement test does the first sequence go live. The main domain, which carries order confirmations and invoices, has sent no cold email at all.
 
 ## Common Mistakes
 
@@ -115,7 +115,7 @@ Send one email from the mailbox you use for outreach today to a personal account
 ### Q3. Your mailbox provider announces new sender requirements next year. What is the soundest response?
 - [x] Work out which of the three authentication questions the change serves, then rerun the header test
 - [ ] Register a fresh set of domains and start again
-- [ ] Move cold sending back to the main domain because it has an older reputation
+- [ ] Move cold sending back to the main domain because it has an older, more established reputation with providers
 - [ ] Wait until reply rates fall before checking anything
 
 **Why:** Requirements change but the questions they serve do not; a real test message shows immediately whether you still pass.

@@ -43,7 +43,7 @@ Beat 4 - Question: "How does that sit with you?"
 
 Notes on each beat:
 
-- **Beat 1** uses only a figure or consequence the buyer gave you earlier, as in SPIN, Part Two. If they never stated one, do not invent it; recap the outcome they said they want.
+- **Beat 1** uses only a figure or consequence the buyer gave you earlier, as in "SPIN, Part Two: Help the Buyer Put Their Own Number on the Problem". If they never stated one, do not invent it; recap the outcome they said they want.
 - **Beat 2** is one sentence with one number. No "around," no "normally," no range. Include the terms that affect what they pay and when, so nothing surfaces later.
 - **Beat 3** ends when the buyer speaks. If your slow count reaches eight and they are still silent, go to Beat 4. Do not stretch the silence into a stand-off.
 - **Beat 4** is a single open question. Then listen to the whole answer.
@@ -56,7 +56,7 @@ Notes on each beat:
 | Discounting unprompted | "...though I could probably do something on that" | The first number was not real |
 | Piling on extras | "...and I will also include, and on top of that..." | The offer was not worth the price by itself |
 
-All three are negotiating against yourself: making a concession before anyone has asked for one. If the buyer does ask for a lower price, that is a different conversation with its own preparation, covered in Trade, Don't Cave.
+All three are negotiating against yourself: making a concession before anyone has asked for one. If the buyer does ask for a lower price, that is a different conversation with its own preparation, covered in "Trade, Don't Cave: Build a Concession Menu Before the Buyer Asks for a Discount".
 
 ### The measure: the ten-second tally
 
@@ -71,7 +71,7 @@ Review the log weekly. The tally is useful because it is not a matter of opinion
 
 1. Write Beat 2 for your main offer as one sentence. Read it aloud. If you need a breath in the middle, shorten it.
 2. Decide before any call what your price and terms are. Uncertainty you carry into the call leaks out after the number.
-3. Record yourself saying the four beats ten times, with the full count of eight. This is the drill format from Deliberate Practice for Sellers.
+3. Record yourself saying the four beats ten times, with the full count of eight. This is the drill format from "Deliberate Practice for Sellers: Short Drills That Beat Another Hundred Live Calls".
 4. On live calls, note the buyer's cost figure during discovery so Beat 1 is ready.
 5. After the buyer's first reaction, respond to what they said, not to what you feared they would say. A question about payment timing is not a request for a discount.
 6. Tally your ten seconds after every call for two weeks.
@@ -80,7 +80,7 @@ Review the log weekly. The tally is useful because it is not a matter of opinion
 
 Oakmere Gardens is a hypothetical landscape design-and-build firm. The figures are illustrative.
 
-Its owner, Callum, reviewed three recordings. In each he had followed the price with something like: "So it comes to around 18,400, which I know sounds like a lot, but we could look at cheaper paving, and I can throw in the lighting." Tally: 29 words, all three behaviours. Twice the client took the free lighting and still asked for a lower price.
+Its owner, Callum, reviewed three recordings. In each he had followed the price with something like: "So it comes to around 18,400, which I know sounds like a lot, but we could look at cheaper paving, and I can throw in the lighting." Tally for those words after the number: 21, with all three behaviours. Twice the client took the free lighting and still asked for a lower price.
 
 He rewrote the moment for a meeting with Anneke, who had said earlier that a retaining wall was failing and that a neighbour's quote for an emergency repair alone had been 6,000, with the garden still unusable for her children afterwards.
 

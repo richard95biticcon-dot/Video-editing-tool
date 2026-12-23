@@ -56,8 +56,8 @@ Here is where the line sits. Give because it makes the episode better and the re
 Make it once, about a week after the episode is live, and only if the recording went well.
 
 ```text
-Hi [Name], the response to the episode has been lovely, thank you
-again for having me.
+Hi [Name], thank you again for having me on. [One true line about
+the response so far, or what you took from the conversation.]
 
 I'm hoping to do a few more conversations like ours this year. Are
 there two shows you know whose listeners would get something from
@@ -130,7 +130,7 @@ Choose your next booked appearance, or your most recent one. Write the thank-you
 **Why:** A small, specific request with a genuine way out is easy to grant and keeps the relationship intact. Tying it to your favors turns the gift into a debt.
 
 ### Q3. After six scored appearances, niche shows average 7 out of 10 and large general shows average 3. One of the general shows felt like your best conversation. What do you do?
-- [x] Direct most of your next pitches at niche shows and pause the general tier
+- [x] Pitch mostly niche shows and pause the general tier
 - [ ] Keep pitching both equally, since the sample is small
 - [ ] Pitch only large general shows because they have more listeners
 - [ ] Discard the scorecard, because it disagrees with your experience

@@ -46,7 +46,7 @@ Her underlying view is that a good name makes people smile instead of scratch th
 
 ## The Upgrade
 
-The test judges a name as a word. Four field checks judge it in the places it will now live. Run them only on names that survive SMILE and SCRATCH.
+The test judges a name as a word, and Watkins's book covers more than the test, including domain names. The four field checks below are this lesson's own, for the places a name now lives. Run them only on names that survive SMILE and SCRATCH.
 
 ### Check 1: Say it aloud
 

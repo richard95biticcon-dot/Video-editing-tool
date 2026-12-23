@@ -24,12 +24,12 @@ A market is worth entering only when four things are true at once: the people in
 
 In *$100M Offers*, Alex Hormozi lists four indicators to look for when choosing a market:
 
-- **Massive pain.** The prospects must need the solution, not merely find it pleasant. The stronger the pain, the less persuading you have to do.
+- **Massive pain.** The prospects must need the solution, not merely find it pleasant. The stronger the pain, the more a solution is worth to them.
 - **Purchasing power.** They must have the money, or access to it, to pay what the solution costs.
 - **Easy to target.** You must be able to find them. A perfect buyer you cannot locate is no use to you.
 - **Growing.** A growing market gives you a tailwind; a shrinking one makes everything harder.
 
-He is clear that a market should have all four, and that choosing a good market does more for you than refining the offer or the pitch.
+He presents them as things to look for together, and is clear that choosing a good market does more for you than refining the offer or the pitch.
 
 ## The Upgrade
 

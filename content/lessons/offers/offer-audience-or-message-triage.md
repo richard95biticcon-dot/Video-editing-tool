@@ -55,7 +55,7 @@ Start at the top and stop at the first branch that matches.
 | --- | --- | --- | --- |
 | A. Audience or message | Low clicks, opens, replies or watch time | Response rate from a small hand-picked group of ideal buyers | If the hand-picked group responds, change the audience source. If they also ignore it, change the opening line or headline. |
 | B. Offer | Attention without inquiries | Share of engaged visitors who take the next step | The offer itself: outcome, what is included or the first step asked of the buyer |
-| C. Belief or risk | Good conversations that stall or go quiet | Close rate on qualified conversations, plus objections logged | Proof matched to the buyer's situation, or risk reversal |
+| C. Belief or risk | Good conversations that stall or go quiet | Close rate (the share that end in a purchase) on qualified conversations, meaning those with people who fit and could buy, plus objections logged | Proof matched to the buyer's situation, or risk reversal |
 | D. Promise versus delivery | Sales followed by refunds, cancellations or complaints | Refund or early-cancellation rate, with reasons | Align the promise with what delivery produces, or fix delivery |
 
 ### Two rules that keep the tree honest
@@ -77,20 +77,20 @@ Set your own threshold for "low" from your history, not from published averages,
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Hearthwise Insulation installs attic insulation for homeowners in a cold-climate region. The owner, Dara, has spent six weeks running local ads and wants to replace them with a video she is sure will work better.
+*Hypothetical business; numbers are illustrative.* Wrenfield Removals moves households within one region. The owner, Dara, has spent six weeks running local ads and wants to replace them with a video she is sure will work better.
 
-Her numbers for the last 30 days: the ads reached about 9,000 local homeowners. 310 clicked through, and site recordings show most scrolled the whole page. Four requested a quote. Two bought.
+Her numbers for the last 30 days: the ads reached about 9,000 local people. 310 clicked through, and site recordings show most scrolled the whole page. Four requested a quote. Two bought.
 
 Down the tree:
 
-- **Question 1 — noticed?** Yes. Clicks are in line with her past campaigns, and the visitors are local homeowners, so the attention is from plausible buyers.
+- **Question 1 — noticed?** Yes. Clicks are in line with her past campaigns, and the campaign targets local people who have searched for help with a move, so the attention is from plausible buyers.
 - **Question 2 — next step?** No. Four quote requests from 310 engaged visitors is far below the one in fifteen her referral traffic manages.
 
 She stops at Branch B. The ads are doing their job; a new video would bring more people to the same dead end.
 
-So what does the page ask? "Request a free quote" leads to a form with eleven fields and the promise of a call from a salesperson. The outcome on the page is "improve your home's energy efficiency."
+So what does the page ask? "Request a free quote" leads to a form with eleven fields and the promise of a call from a salesperson. The outcome on the page is "stress-free moving."
 
-She makes one change, to the offer's first step and stated outcome: a 20-minute attic check with a written report showing current insulation depth, the recommended depth and a fixed price, with no obligation, booked from a calendar with three fields. Ads, audience and page design stay untouched.
+She makes one change, to the offer's first step and stated outcome: a 15-minute video survey of the home, followed the same day by a written inventory, a confirmed move date and a fixed price, with no obligation, booked from a calendar with three fields. Ads, audience and page design stay untouched.
 
 Over the next four weeks she tracks the share of engaged visitors who book. If it climbs toward the referral figure, the tree moves her on to question 3.
 

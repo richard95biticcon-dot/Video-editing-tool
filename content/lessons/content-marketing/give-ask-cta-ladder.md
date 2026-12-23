@@ -43,7 +43,7 @@ A ratio has two blind spots. It treats every ask as the same size, when "subscri
 
 **Rule one: one primary ask per piece, set by the piece's intent, not by what you need this month.** An explainer for newcomers gets rung 1. A how-to gets rung 2. A pricing, comparison or case-study piece gets rung 3.
 
-**Rule two: never skip more than one rung.** A top-of-funnel piece asking for a sales call is skipping two. It will be ignored, and it teaches the audience that your asks are not for them.
+**Rule two: never ask more than one rung above the piece's intent.** A learning-stage piece asking for a sales call is two rungs too high. It will be ignored, and it teaches the audience that your asks are not for them.
 
 **Rule three: a matched ask is not a withdrawal.** Offering a quote form on a pricing page is a service. This is why the ratio breaks down: high-intent pieces can carry an ask every time.
 
@@ -69,20 +69,20 @@ Change one thing at a time and give it four weeks.
 
 1. **List your last 20 pieces** with the call to action each one carried.
 2. **Label each piece's intent**: learning, solving or comparing.
-3. **Mark mismatches**, where the ask skipped a rung or the piece had no ask at all.
+3. **Mark mismatches**, where the ask sat two rungs above the piece's intent or the piece had no ask at all.
 4. **Write one default ask per rung**, with the exact wording and destination, so nobody improvises.
 5. **Record your baselines**: average action rate per rung and normal unsubscribe or unfollow rate over the last eight weeks.
 6. **Apply the frequency rule monthly** and log the move you made.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerwise provides part-time finance director services to creative agencies. Its founder publishes two posts a week and a fortnightly email to 2,400 subscribers, and ends almost everything with the same line inviting readers to book a discovery call.
+*Hypothetical business; numbers are illustrative.* Greenroom Events plans conferences for trade associations. Its founder publishes two posts a week and a fortnightly email to 2,400 subscribers, and ends almost everything with the same line inviting readers to book a discovery call.
 
-The review of 20 pieces finds 13 are learning-stage posts, such as why agency profit swings from month to month, all carrying the rung 3 ask. Calls booked from those 13: one. Meanwhile two comparison pieces, including one on hiring a full-time finance lead versus a part-time one, produced six bookings between them.
+The review of 20 pieces finds 13 are learning-stage posts, such as why conference costs swing so much from venue to venue, all carrying the rung 3 ask. Calls booked from those 13: one. Meanwhile two comparison pieces, including one on hiring an in-house events manager versus using an agency, produced six bookings between them.
 
-The new ladder: learning posts ask readers to join the email list. How-to pieces offer a utilisation-rate spreadsheet in exchange for an email address. Comparison and pricing pieces keep the call booking.
+The new ladder: learning posts ask readers to join the email list. How-to pieces offer a delegate-budget spreadsheet in exchange for an email address. Comparison and pricing pieces keep the call booking.
 
-Eight weeks later the baseline unsubscribe rate of about 0.3 percent per send is unchanged, the spreadsheet has been taken by 9 percent of those who saw the offer, and replies skew positive. Action rate up, cost signals flat: the rule says there is room. The founder adds one standalone email per month inviting subscribers who downloaded the spreadsheet, and only them, to a call.
+Eight weeks later the baseline unsubscribe rate of about 0.3 percent per send is unchanged, the spreadsheet has been taken by 9 percent of those who saw the offer, far above anything the old booking line managed on the same kind of piece, and replies skew positive. Action rate up, cost signals flat: the rule says there is room. The founder adds one standalone email per month inviting subscribers who downloaded the spreadsheet, and only them, to a call.
 
 ## Common Mistakes
 
@@ -94,17 +94,17 @@ Eight weeks later the baseline unsubscribe rate of about 0.3 percent per send is
 
 ## Action Step
 
-Take your five most recent pieces. For each, write its intent label, the ask it carried and the rung of that ask. Circle every piece where the ask skipped a rung, and rewrite the closing line of one of them with the correct rung's ask.
+Take your five most recent pieces. For each, write its intent label, the ask it carried and the rung of that ask. Circle every piece where the ask sat two rungs above its intent, and rewrite the closing line of one of them with the correct rung's ask.
 
 ## Quiz
 
 ### Q1. A beginner-level explainer that attracts first-time visitors ends with a request to book a 45-minute consultation. What does the ladder say?
 - [ ] Keep it, because every piece should ask for the sale
 - [ ] Remove all asks from beginner content so it stays generous
-- [x] Replace it with a subscribe ask, because the piece's readers are learning and the current ask skips two rungs
+- [x] Replace it with a subscribe ask, because the piece's readers are learning and the current ask is two rungs too high
 - [ ] Add a discount to make the consultation more attractive
 
-**Why:** The ask should match the intent of the reader the piece attracts. Learning-stage readers fit rung 1; a sales call skips two rungs and gets ignored.
+**Why:** The ask should match the intent of the reader the piece attracts. Learning-stage readers fit rung 1; a sales call is two rungs above that and gets ignored.
 
 ### Q2. After adding a monthly promotional email, your action rate is below your average and unsubscribes are clearly above normal. What is the right move?
 - [ ] Send the promotion twice a month to make up the shortfall

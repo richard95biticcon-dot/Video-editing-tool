@@ -26,9 +26,9 @@ In *The Embedded Entrepreneur*, Arvid Kahl reverses the usual order of starting 
 
 ## The Upgrade
 
-The approach has three practical gaps and one ethical one.
+Kahl covers more of this ground than a short summary suggests: he asks whether an audience is willing to pay for solutions, and he insists on contributing for real. The trouble comes in practice, where four things slip when the method has no procedure attached.
 
-**It has no clock.** Observation is pleasant and there is always more to learn.
+**There is no clock.** Observation is pleasant and there is always more to learn.
 
 **Vivid is not the same as frequent.** One furious, well-written post sticks in your memory longer than a dull problem mentioned thirty times. Without counting, you will build for the vivid one.
 

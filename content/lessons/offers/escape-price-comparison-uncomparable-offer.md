@@ -124,7 +124,7 @@ In 15 minutes, open your last five enquiry emails or call notes and write down t
 
 **Why:** That moves the price onto a finished result and deadline nobody else quotes, backed by something she already does reliably. Hiding prices or renaming tiers leaves the unit unchanged.
 
-### Q2. A consultant finds that most prospects are not comparing him with anyone; they are unsure the problem is worth solving at all. What does the decision rule say?
+### Q2. A consultant finds that most prospects have no budget set aside and are not comparing him with anyone; they are unsure the problem is worth solving at all. What does the decision rule say?
 - [x] It is a market problem, so changing the comparison unit will not help
 - [ ] It is an offer problem, so he should add a guarantee
 - [ ] It is a positioning problem, so he should raise his price

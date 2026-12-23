@@ -30,7 +30,7 @@ In *The First 90 Days*, Michael Watkins argues that a transition is a period of 
 
 ## The Upgrade
 
-Watkins wrote for leaders in any function. In marketing, the advice on early wins has a specific blind spot: the fastest visible results are often borrowed from the future. A sitewide discount lifts this month and trains customers to wait. A rebrand looks like progress and removes recognition that took years to build. Three additions fix this.
+Watkins wrote for leaders in any function, and he does caution that early wins should lay the ground for longer-term goals. Marketing needs a sharper test than that caution, because its fastest visible results are often borrowed from the future. A sitewide discount lifts this month and trains customers to wait. A rebrand looks like progress and removes recognition that took years to build. Three additions fix this.
 
 ### 1. A listening tour with fixed questions
 

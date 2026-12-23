@@ -40,7 +40,7 @@ Any piece of writing sits somewhere on each.
 
 ## The Upgrade
 
-The baseline tells you what to describe. It does not make the description executable. A freelancer reading "casual, 4 out of 5" still has to guess, and a language model will translate it into its own defaults. The fix is to replace description with instruction, and then to test the output instead of trusting it.
+These two ideas tell you what to describe. By themselves they do not make the description executable, which is why the Mailchimp guide pairs its distinction with detailed writing rules. A freelancer reading "casual, 4 out of 5" still has to guess, and a language model will translate it into its own defaults. The fix is to replace description with instruction, and then to test the output instead of trusting it.
 
 A working spec has four parts and fits on two pages.
 

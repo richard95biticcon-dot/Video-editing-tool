@@ -125,7 +125,7 @@ Pick one current or prospective client. Write the result as a single number in a
 **Why:** Closed sales depend on the client's follow-up, which the freelancer does not control; it must become a written client obligation, or the result should be redefined as qualified leads.
 
 ### Q2. An offer passes three tests but the provider could not cover costs for the four months before results appear. What structure fits?
-- [ ] Pure performance with a higher share to compensate
+- [ ] Pure performance with a higher share to compensate for the four months of unpaid work
 - [x] A base fee covering delivery cost plus a share of results above baseline
 - [ ] Pure performance with a shorter contract
 - [ ] Decline the client entirely
@@ -134,8 +134,8 @@ Pick one current or prospective client. Write the result as a single number in a
 
 ### Q3. Why should the performance component be calculated above a baseline taken from the client's own records?
 - [ ] It guarantees the provider a higher fee
-- [ ] It removes the need for an attribution rule
-- [x] It means the client pays a share only for improvement, not for results they already had
+- [ ] It removes the need for a separate attribution rule
+- [x] The client pays a share only for improvement
 - [ ] It makes the arrangement legally binding
 
 **Why:** A baseline separates what the provider added from what existed before, which is what makes the deal fair and acceptable to a careful buyer.

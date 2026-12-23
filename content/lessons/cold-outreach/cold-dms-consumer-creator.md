@@ -101,7 +101,7 @@ of runs.
 
 Another runner answers stage 2 with "I have a coach already". Oluwaseun replies "Perfect, you are in good hands. Enjoy race day" and ends the thread.
 
-He starts at 12 openers a day. After three weeks his sheet shows 250 sent, 85 replies, 40 qualified, 22 offers accepted and 15 plan checks booked. Most losses sit between opener and reply, so he rewrites only the opener. In week four an action-blocked notice appears after he reaches 30 a day; he drops to 15 for a week and returns to slower increases.
+He sends on five days a week: 12 openers a day in week one, 17 in week two and 21 in week three. After those three weeks his sheet shows 250 sent, 85 replies, 40 qualified, 22 offers accepted and 15 plan checks booked. The largest drop is between opener and reply, so he rewrites only the opener. In week four he gets impatient and jumps to 30 a day, and an action-blocked notice appears; he drops to 15 for a week and returns to small weekly increases.
 
 ## Common Mistakes
 
@@ -113,12 +113,12 @@ He starts at 12 openers a day. After three weeks his sheet shows 250 sent, 85 re
 
 ## Action Step
 
-On one page, write your four-stage map: the exact words for each stage, and under each a line for "engaged", "not a fit", "later" and "no". Then send five openers to people who match your public signal and start the tally sheet.
+On one page, write your four-stage map: the exact words for each stage, and under each a line for "engaged", "not a fit", "later" and "no". Then send two openers to people who match your public signal and start the tally sheet.
 
 ## Quiz
 
 ### Q1. At stage 2 a prospect says she does not have the problem you solve. What does the map tell you to do?
-- [ ] Present the offer anyway in case she changes her mind
+- [ ] Present the offer anyway in case she changes her mind later
 - [ ] Ask a second and third qualifying question
 - [ ] Ask her to refer three friends
 - [x] Thank her, offer nothing and end the conversation warmly
@@ -134,7 +134,7 @@ On one page, write your four-stage map: the exact words for each stage, and unde
 **Why:** It is specific, says what you do and asks a real question. The others dress a sale up as a collaboration, a sponsorship or fandom.
 
 ### Q3. After raising your daily volume you receive a temporary action block. What is the right response?
-- [ ] Move the same messages to a second account at the same volume
+- [ ] Move the same messages to a second account and keep the same volume
 - [ ] Switch to an automation tool that spaces the messages out
 - [x] Halve the volume for a week and make each message more personal
 - [ ] Keep the volume and shorten the messages

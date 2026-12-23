@@ -75,11 +75,11 @@ Any tripwire fires: go back one step and hold for a week.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Quillstone Staffing places temporary nurses with care homes. Its outreach lead runs two campaigns from one domain and averages a 6 percent reply rate.
+*Hypothetical business; numbers are illustrative.* Marrowby Staffing places temporary nurses with care homes. Its outreach lead runs two campaigns from one domain and averages a 6 percent reply rate.
 
 In week three she adds a purchased list of 400 care home managers, verified two months earlier. The weekly sheet shows 19 hard bounces from the first 300 sends, which is 6.3 percent, and total replies down to 2.5 percent. Two tripwires have fired.
 
-She pauses that campaign the same day. Re-verification flags 71 of the remaining contacts as invalid; she removes them and the "risky" group as well. A placement test shows one of three seed accounts receiving her mail in spam, so she cuts volume on that domain back one ramp step for a week and sends only to the older, well-performing segment. Two weeks later bounces are under 1 percent, replies are back near 6 percent and the placement test is clean. The stale list cost her about ten days. Without the tripwire she would have finished all 400 sends before noticing.
+She pauses that campaign the same day. Re-verification flags 9 of the remaining 100 contacts as invalid; she removes them and the "risky" group as well. A placement test shows one of three seed accounts receiving her mail in spam, so she cuts volume on that domain back one ramp step for a week and sends only to the older, well-performing segment. Two weeks later bounces are under 1 percent, replies are back near 6 percent and the placement test is clean. The stale list cost her about ten days. Without the tripwire she would have finished all 400 sends before noticing.
 
 ## Common Mistakes
 
@@ -99,14 +99,14 @@ Open a blank sheet and create the dashboard columns: week, domain, sent, hard bo
 - [ ] Rewrite the subject line
 - [ ] Double the daily volume to hold meeting numbers
 - [x] Run an inbox placement test before sending more
-- [ ] Buy a second domain and move the campaign to it
+- [ ] Buy a second domain and move the whole campaign to it
 
 **Why:** A sharp fall in replies with nothing else changed suggests mail is reaching spam; confirm placement before doing anything that sends more.
 
 ### Q2. The first 200 sends of a new campaign produce 9 hard bounces. Which response fits the tripwire?
 - [x] Pause the campaign and re-verify the rest of the list
 - [ ] Carry on, since most messages were delivered
-- [ ] Remove the 9 addresses and continue at the same pace
+- [ ] Remove the 9 bounced addresses and continue at the same pace
 - [ ] Switch every mailbox to a new sending tool
 
 **Why:** That is 4.5 percent, well above the 2 percent line, and it signals the whole list is stale, not just nine records.

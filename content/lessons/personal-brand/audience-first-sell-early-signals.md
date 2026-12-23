@@ -72,9 +72,9 @@ Read the result simply. If at least three people pay and most reach the outcome,
 
 *Hypothetical business; numbers are illustrative.* Imre managed restaurants for eleven years and now writes a weekly newsletter on staffing for independent café owners. He has 430 subscribers and has assumed selling starts at 5,000.
 
-He backfills his log and finds 19 entries. Grouped by problem:
+He backfills his log and finds 17 entries. Grouped by problem:
 
-- **Rota building:** six different owners asked some version of "how do you schedule so you are not overstaffed on quiet mornings?" (signal 2). Four of them added a cost, such as paying two baristas to stand around until eleven (signal 3). Two asked whether he would look at their rota (signal 1).
+- **Rota building:** six different owners asked some version of "how do you schedule so you are not overstaffed on quiet mornings?" (signal 2). Four of them added a cost, such as paying two baristas to stand around until eleven, each logged as its own entry (signal 3). Two other owners asked whether he would look at their rota (signal 1).
 - **Hiring ads:** three questions from one owner. No cost mentioned.
 - **Tipping policy:** two questions, no cost.
 
@@ -106,7 +106,7 @@ Create the four-column signal log and backfill it from the last ninety days of r
 **Why:** Two signals (same question from different people, and a stated cost) point at one problem, which meets the two-signal rule. A paid pilot tests willingness to pay; a free workshop or a bigger list does not.
 
 ### Q2. Which entry belongs in the signal log?
-- [ ] A post about pricing that got three times your usual likes
+- [ ] A post about pricing that drew three times your usual likes and a dozen shares
 - [ ] A reader replying that your last issue was your best yet
 - [ ] A week in which you gained 200 followers
 - [x] A reader saying they paid for a tool to fix this and it did not help
@@ -115,7 +115,7 @@ Create the four-column signal log and backfill it from the last ninety days of r
 
 ### Q3. Six people asked you for help with a problem, you invited all six to a fairly priced pilot, and none paid. What is the most useful reading?
 - [x] The problem is not costly enough to them or the outcome is unclear, so return to the log
-- [ ] Your audience is too small and you should resume growing it before selling again
+- [ ] Your audience is still too small, so you should resume growing it before trying to sell anything again
 - [ ] The price was too high, so rerun it free to prove the concept
 - [ ] Pilots do not work for your niche
 

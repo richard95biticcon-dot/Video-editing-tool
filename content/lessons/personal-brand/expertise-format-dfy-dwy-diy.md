@@ -93,9 +93,9 @@ Start one step higher-touch than you eventually want, then lower the touch on ev
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Imani Abara publishes about budgeting for small nonprofits and is known for one thing: turning a messy program plan into a grant budget a funder accepts. She wants to sell a course.
+*Hypothetical business; all numbers are illustrative.* Imani Abara publishes about event planning for small professional associations and is known for one thing: turning a loose conference idea into a budget a board approves. She wants to sell a course.
 
-**Buyer need.** Customization is low to medium: funder templates differ, but the logic of cost categories is the same. Accountability is high: program managers start budgets and abandon them until the week of the deadline. Speed is high: every application has a fixed submission date. Low customization with high accountability points to done-with-you, and high speed says to add a done-for-you element.
+**Buyer need.** Customization is low to medium: venues differ, but the logic of cost categories is the same. Accountability is high: volunteer organizers start budgets and abandon them until the week of the board meeting. Speed is high: every budget is due at a fixed board date. Low customization with high accountability points to done-with-you, and high speed says to add a done-for-you element.
 
 **Worksheet.**
 
@@ -107,7 +107,9 @@ Start one step higher-touch than you eventually want, then lower the touch on ev
 | Price | $1,800 | $600 | $90 |
 | Fits buyer need? | Yes | Yes | No, they stall |
 
-**Decision.** She launches the sprint at $600 with a done-for-you element: she personally reviews and corrects each budget before submission. After the third sprint the same four errors appear every time, so she records fixes for those four and cuts her hours per buyer to two. The self-paced template comes later, sold to past sprint members' colleagues who have already seen a finished budget.
+**Hours cap.** She needs about $4,000 a month from this offer. Done-for-you tops out at 2 x $1,800 = $3,600; the sprint reaches 8 x $600 = $4,800.
+
+**Decision.** She launches the sprint at $600 with a done-for-you element: she personally reviews and corrects each budget before it goes to the board. After the third sprint the same four errors appear every time, so she records fixes for those four and cuts her hours per buyer to two. The self-paced template comes later, sold to fellow organizers of past sprint members, who have already seen a finished budget.
 
 ## Common Mistakes
 
@@ -124,7 +126,7 @@ Copy the worksheet and fill it in for the problem you are asked about most. Rate
 ## Quiz
 
 ### Q1. Your buyers face the same problem with nearly the same fix, but in the past most of them stopped halfway when working alone. There is no deadline. Which format does the rule point to?
-- [ ] Done-for-you, because they cannot be trusted to finish
+- [ ] Done-for-you, because buyers who stopped halfway before cannot be trusted to finish anything alone
 - [ ] Do-it-yourself, because customization is low
 - [x] Done-with-you, because customization is low and accountability need is high
 - [ ] None, because buyers who stall are not real buyers
@@ -142,7 +144,7 @@ Copy the worksheet and fill it in for the problem you are asked about most. Rate
 ### Q3. You have delivered a service by hand to five clients. When is it ready to become a lower-touch product?
 - [ ] As soon as you are tired of delivering it
 - [ ] After a fixed six months, whatever happened
-- [ ] When a competitor launches a course on the same topic
+- [ ] When a competitor launches a course on the same topic and you risk being left as the higher-priced option
 - [x] When the last three deliveries followed the same steps and raised the same questions
 
 **Why:** Repetition across deliveries is the evidence that the process is stable enough to teach without you adapting it each time.

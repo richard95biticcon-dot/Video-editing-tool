@@ -114,17 +114,17 @@ Paste your current guarantee into a document and score it on the five tests. The
 
 ## Quiz
 
-### Q1. A guarantee reads: "Love it or your money back within 30 days. Refund requests require a completed returns form, original packaging and a phone call with our team." Which test does it fail most clearly?
+### Q1. A guarantee reads: "Love it or your money back within 30 days. Refund requests require a completed returns form, original packaging and a phone call with our team. Approved refunds are paid within 5 days." Which test does it fail most clearly?
 - [ ] Meaningful
 - [ ] Specific
 - [ ] Fast to collect
 - [x] Easy to claim
 
-**Why:** The trigger, remedy and window are clear, but three hurdles stand between the customer and the remedy. A believable guarantee is claimed in one step.
+**Why:** The trigger, remedy, window and payout time are clear, but three hurdles stand between the customer and the remedy. A believable guarantee is claimed in one step.
 
 ### Q2. Your refund applies only to customers who have used the product fewer than three times, a rule that appears in clause 14 of the terms. What should you do?
 - [x] Either drop the rule or state it in one plain sentence beside the guarantee
-- [ ] Leave it, since it is legally disclosed
+- [ ] Leave it where it is, since clause 14 means every buyer has legally been told
 - [ ] Move it to an FAQ page linked from the footer
 - [ ] Mention it only when a customer asks for a refund
 

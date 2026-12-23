@@ -48,7 +48,8 @@ The specific positivity-ratio figures deserve caution. The mathematical model us
           a question you are ready to ask)
 3. Write: one thing that could go wrong, and what you will do if it does
 4. State: the one thing you control on this call
-          (for example: I will ask all my discovery questions before presenting)
+          (for example: I will finish my questions about their problem
+          before I present anything)
 ```
 
 Writing matters. An answer on paper is specific; an answer in your head drifts back into a slogan.
@@ -65,7 +66,7 @@ Do this within ten minutes of any no, in writing, using evidence and not mood:
 
 A fourth line turns the review into a next action: **one thing I will do differently on the next call.**
 
-This is not a licence to excuse yourself. An accurate explanation sometimes says "I skipped discovery and pitched too early". That is specific and fixable, which is the opposite of "I'm bad at this". The aim is accuracy, not comfort.
+This is not a licence to excuse yourself. An accurate explanation sometimes says "I skipped my questions about their problem and pitched too early". That is specific and fixable, which is the opposite of "I'm bad at this". The aim is accuracy, not comfort.
 
 ### Count the input
 
@@ -119,7 +120,7 @@ Think of your most recent rejection. Write the three questions on a page and ans
 ### Q1. After losing a deal you think, "I'm just not a salesperson." Which review answer best corrects this?
 - [ ] "The buyer was unreasonable and nothing could have been done"
 - [ ] "I will be more positive next time"
-- [x] "I presented before I understood their timeline; next call I finish discovery first"
+- [x] "I presented before I understood their timeline; next call I finish my questions first"
 - [ ] "Sales is a numbers game, so it does not matter"
 
 **Why:** It replaces a permanent, personal verdict with a specific, fixable cause and still takes responsibility for the part that was in your control.
@@ -132,7 +133,7 @@ Think of your most recent rejection. Write the three questions on a page and ans
 
 **Why:** Question-based self-talk produces specific reasons and strategies you can use, which a declaration does not.
 
-### Q3. You held nine conversations against a target of eight and closed none this week. How should you read the week?
+### Q3. You held nine conversations against a target of eight this week, and all nine ended in a no. How should you read the week?
 - [ ] As a failure, because the only number that matters is closes
 - [ ] As proof that the offer is broken
 - [ ] As a reason to lower next week's conversation target

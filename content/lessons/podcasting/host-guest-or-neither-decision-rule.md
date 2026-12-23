@@ -50,7 +50,7 @@ Apply the two overrides first, then the bands.
 
 ```text
 OVERRIDE A: Q1 = 0  -> NOT NOW. No score rescues a show your buyer will not hear.
-OVERRIDE B: Q2 = 0  -> never HOST. Choose between guest only and limited series.
+OVERRIDE B: Q2 = 0  -> never HOST. A total of 8 is routed by the 5-7 row instead.
 
 8-10 points          -> HOST an ongoing show.
 5-7 points           -> Q5 = 2 and Q2 below 2 -> LIMITED SERIES (6-8 episodes, made once)
@@ -64,7 +64,7 @@ Why these routes: a **guest tour** borrows an audience someone else has already 
 
 1. **Ask ten recent customers** two questions: "Do you listen to podcasts?" and "Which ones, about what?" Score question 1 from their answers.
 2. **Time a realistic episode.** Estimate preparation, recording, editing and publishing for one episode, multiply by 50, and compare it with hours you can really give. Score question 2.
-3. **Score questions 3 to 5** from facts: your typical price and sales cycle, a list of ten guests you would want, and your current list size and open activity.
+3. **Score questions 3 to 5** from facts: your typical price and how long a sale takes, a list of ten guests you would want, and your current list size and open activity.
 4. **Apply the overrides, then the bands.** Write down the route.
 5. **Record your revisit condition:** the one score that, if it rose, would change the route, and the date you will check it.
 
@@ -72,19 +72,19 @@ Why these routes: a **guest tour** borrows an audience someone else has already 
 
 Hypothetical business; the figures are illustrative.
 
-**Kessler Oyelaran** is a two-partner employment law firm serving restaurant groups. Both partners like the idea of a show called *Front of House Law*.
+**Kessler Oyelaran** is a two-partner employment law firm serving independent care homes. Both partners like the idea of a show called *The Staffing File*.
 
-- **Q1, buyer listens:** they ask eleven clients. Seven follow at least one hospitality-industry show. **Score 2.**
+- **Q1, buyer listens:** they ask eleven clients. Seven follow at least one care-sector show. **Score 2.**
 - **Q2, sustain 50:** an episode would take about five hours all in. That is 250 hours a year from two people who already bill around 45 hours a week, with no assistant. **Score 0.**
-- **Q3, trust over time:** retainers are large, and an operator is handing over a problem that could close a location. **Score 2.**
+- **Q3, trust over time:** retainers are large, and an operator is handing over a problem that could close a home. **Score 2.**
 - **Q4, guest access:** some guests would be operators, but most obvious guests are other advisers. **Score 1.**
 - **Q5, owned channel:** a quarterly email to about 600 contacts. **Score 1.**
 
 Total: **6**. Override B applies because question 2 is zero, so hosting is out. The band is 5-7, and question 5 is not a 2, so the route is **guest only**.
 
-Their plan: the seven shows clients named become the target list. One partner prepares three talks operators would want (tip pooling, scheduling rules, what to do in the first 48 hours after a complaint) and aims for one appearance a month. Because the firm gives legal information, not advice, on air, each appearance says so and notes that rules differ by location.
+Their plan: the seven shows clients named become the target list. One partner prepares three talks operators would want (rota disputes, agency staff contracts, what to do in the first 48 hours after a complaint) and aims for one appearance a month. Because the firm gives legal information, not advice, on air, each appearance says so and notes that rules differ by location.
 
-Revisit condition: "If we hire a marketing coordinator who can take production off our hands (Q2 rises to 1 or 2) and the email list becomes monthly (Q5 rises to 2), re-score in June."
+Revisit condition: "Question 2. If we hire a marketing coordinator who takes production off our hands, it rises to 2, the total reaches 8 and the route becomes host. Re-score in June."
 
 ## Common Mistakes
 
@@ -95,7 +95,7 @@ Revisit condition: "If we hire a marketing coordinator who can take production o
 
 ## Action Step
 
-Copy the five questions onto a page and score the three you can answer from facts today (3, 4 and 5). Then write the exact message you will send to ten customers to answer question 1, for example: "Quick question for something we are planning: do you listen to any podcasts about running a restaurant? If so, which?" Send it to the first three before you close the page.
+Copy the five questions onto a page and score the three you can answer from facts today (3, 4 and 5). Then write the exact message you will send to ten customers to answer question 1, for example: "Quick question for something we are planning: do you listen to any podcasts about running a care home? If so, which?" Send it to the first three before you close the page.
 
 ## Quiz
 

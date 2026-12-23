@@ -79,21 +79,21 @@ Track both **by lead source**, and compare each source with your own running ave
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow is an online nursery selling houseplants. Its lead magnet is a "Low-Light Plant Picker" chart. The form has one field and a button reading "Send me the chart". New contacts then receive the chart plus a promotional email every day.
+*Hypothetical business; numbers are illustrative.* Kettle and Skein is an online shop selling hand-dyed yarn. Its lead magnet is a "Yarn Substitution Chart". The form has one field and a button reading "Send me the chart". New contacts then receive the chart plus a promotional email every day.
 
-Juno, who runs marketing, pulls the numbers for the last month's 1,200 new leads. 264 clicked something in the first message, which is 22 percent. 96 unsubscribed or complained within a day: 8 percent. Split by source, leads from a giveaway partner show 15 percent first-day exits, and leads from Fernhollow's own care articles show 3 percent.
+Mari, who runs marketing, pulls the numbers for the last month's 1,200 new leads. 264 clicked something in the first message, which is 22 percent. 96 unsubscribed or complained within a day: 8 percent. Split by source, leads from a giveaway partner show 15 percent first-day exits, and leads from the shop's own pattern articles show 3 percent.
 
 She writes the statement:
 
 ```
-You will get: the Low-Light Plant Picker, sent to this address right away.
-After that:   one plant-care email every Thursday, with an occasional offer.
+You will get: the Yarn Substitution Chart, sent to this address right away.
+After that:   one knitting email every Thursday; some include an offer.
 To stop:      unsubscribe in one click from any email.
 ```
 
-Sending drops from daily to weekly to make the statement true. The first email delivers the chart, repeats the Thursday promise and asks: "Which room are you trying to fill?" The giveaway partnership is paused.
+Sending drops from daily to weekly to make the statement true. The first email delivers the chart, repeats the Thursday promise and asks: "What are you making next?" The giveaway partnership is paused.
 
-The following month brings 950 new leads, fewer than before. 342 engage with the first message (36 percent) and 19 leave in the first day (2 percent). Replies to the room question also tell Juno which plants to feature.
+The following month brings 950 new leads, fewer than before. 342 engage with the first message (36 percent) and 19 leave in the first day (2 percent). Replies to that question also tell Mari which yarns to feature.
 
 ## Common Mistakes
 
@@ -111,7 +111,7 @@ Open your main capture form and take fifteen minutes to write the three-line per
 
 ### Q1. A form reads "Download the checklist" and the business then sends three promotional emails a week. First-day unsubscribes are high. What is the most accurate diagnosis?
 - [ ] The checklist is too short
-- [x] The messages do not match what people believed they agreed to
+- [x] The mail does not match what people agreed to
 - [ ] The subject lines need more urgency
 - [ ] The leads are low quality and should be deleted
 
@@ -120,8 +120,8 @@ Open your main capture form and take fifteen minutes to write the three-line per
 ### Q2. You add a clear permission statement and opt-ins fall by a fifth, while first-message engagement rises and first-day complaints drop sharply. How should you read this?
 - [ ] The statement failed and should be removed
 - [ ] The result is neutral, because the changes cancel out
-- [ ] The form needs a pre-ticked consent box to recover volume
-- [x] The form is now filtering out people who did not want the messages
+- [ ] The form needs a pre-ticked consent box to recover the lost volume
+- [x] The form now filters out people who did not want the mail
 
 **Why:** The leads lost were the ones most likely to ignore or report you, and the remaining list is made of people who knowingly said yes.
 

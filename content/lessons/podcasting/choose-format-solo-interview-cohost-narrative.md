@@ -76,18 +76,18 @@ Finally, turn hours into a **known cost per episode**: hours times what an hour 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Calder & Finch is a two-partner consultancy that advises independent restaurant owners on staffing rules and contracts. Most clients arrive through referrals from accountants and restaurant suppliers. The partners want a weekly show and can protect five hours a week between them.
+*Hypothetical business; numbers are illustrative.* Calder & Finch is a two-partner consultancy that advises small manufacturers on export paperwork and customs rules. Most clients arrive through referrals from freight forwarders and accountants. The partners want a weekly show and can protect five hours a week between them.
 
 The show's job is introductions to referrers, so they double relationship value, and because five hours is tight they double production hours. Weighted totals: interview 24, solo 22, co-host 20, narrative 17.
 
-They pilot both leaders. The interview pilot takes 7.5 hours: 1 planning, 1.5 booking and guest emails, 1.5 recording, 2.5 editing, 1 publishing and promotion. The solo pilot takes 3.5.
+They pilot both leaders and add a quarter to each timing. The interview episode comes to 7.5 hours: 1 planning, 1.5 booking and guest emails, 1.5 recording, 2.5 editing, 1 publishing and promotion. The solo episode comes to 3.5.
 
 Weekly interviews fail the rule: 7.5 hours against 5. Rather than launch and fall behind, they adjust before episode one. The show alternates: an interview one week, a ten-minute solo answer to a client question the next. Average load is 5.5 hours, so they also pay a freelance editor for the interview weeks, removing 2.5 hours and bringing the average to about 4.25. At an internal rate of $150 an hour plus $90 for the edit, an interview episode costs about $840 and a solo episode about $525. They know both numbers before the microphone is switched on.
 
 ## Common Mistakes
 
 - **Copying the format of a show you admire.** That show may have a producer and an editor. Price the format with your own hours.
-- **Counting only recording time.** Booking, file handling and promotion often outweigh the conversation. Time every stage in the pilot.
+- **Timing the pilot from "record" to "stop".** Start the clock at the first planning note and stop it at the last promotional post, or the budget is fiction.
 - **Choosing interviews because they seem easy.** They move the work from talking to scheduling and research, and they are the easiest format to copy. Pick them for the relationships, not the convenience.
 - **Starting a co-hosted show on enthusiasm alone.** Agree in writing who does what and what happens if one host leaves.
 - **Fixing an overloaded format by working weekends.** That is borrowing from the hours that keep you publishing. Change the format or the frequency instead.

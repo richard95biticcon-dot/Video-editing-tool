@@ -119,7 +119,7 @@ Write your offer skeleton using the template above, then write the headline and 
 ## Quiz
 
 ### Q1. Market A produced 300 visitors and 6 deposits for $250. Market B produced 120 visitors and 12 deposits for $250. Which conclusion fits the method?
-- [x] B leads on cost per committed signal and has enough signals, and its cost is under half of A's, so B is a clear winner
+- [x] B leads on cost per committed signal and has enough signals, and its cost is half of A's, so B is a clear winner
 - [ ] A wins, because it attracted more than twice as many visitors for the same money
 - [ ] It is too close to call, because both markets spent the same budget
 - [ ] Neither result counts, because the visitor numbers were not equal

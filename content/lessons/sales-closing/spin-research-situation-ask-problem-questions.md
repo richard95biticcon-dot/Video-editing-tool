@@ -34,7 +34,8 @@ Rackham was writing when the buyer was often the only source of situation facts.
 
 ### 1. The four-source brief
 
-Fill this in before every first call. 
+Fill this in before every first call. A CRM (customer relationship management system) is the tool where you keep contact records and notes on past conversations; a spreadsheet or your inbox can do the same job.
+
 | Source | What it answers |
 | --- | --- |
 | Intake form (3-5 questions at booking) | Why they booked, what they use now, rough size |

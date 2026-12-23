@@ -40,11 +40,11 @@ Berger's examples lean toward things with a physical or on-screen presence. The 
 | Branded output | The deliverable itself with a discreet maker's mark | Design, software exports, documents, reports |
 | Milestone card | A marker of a first, a streak or a number reached | Learning, memberships, apps, savings |
 
-Pick the type closest to a moment your customer is already proud of. You are packaging a feeling that exists, not creating one.
+Pick the type closest to a moment your customer is already proud of.
 
 ### The three-part check
 
-An artifact has to pass all three. Two out of three produces a specific, predictable failure.
+An artifact has to pass all three.
 
 | Check | Question | If it fails |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ For the first check, do not guess. Hand a draft to five customers and watch what
 5. Permission can be withdrawn, and you remove it promptly when asked.
 ```
 
-This is my rule, and it is stricter than many products practice. The reason is practical as well as ethical: an artifact that surprises its owner by appearing in public destroys the trust that word of mouth runs on. Privacy laws also apply to personal data, more so in sensitive fields such as health and money, and they differ by country, so check what applies to you.
+This is my rule, and it is stricter than many products practice. An artifact that surprises its owner by appearing in public destroys the trust that word of mouth runs on. Privacy laws also apply to personal data, more so in sensitive fields such as health and money, and they differ by country, so check what applies to you.
 
 ### What to measure
 
@@ -93,13 +93,12 @@ Count artifacts issued, shares you can observe, visits to the way-back address a
 
 **Consent.** The instructor hands over a printed card and sends the image privately. The school posts nothing. A separate written request asks whether the school may display the card at the pool, and where.
 
-**One year on.** 60 cards issued. The school can see 22 shared publicly, about 37 percent. The adult beginners page gets 140 visits through the card's address, leading to 9 enquiries and 5 enrolments. Five new learners from 60 cards is small in absolute terms, but each one came from a service that previously left no trace.
+**One year on.** 60 cards issued. The school can see 22 shared publicly, about 37 percent. The adult beginners page gets 140 visits through the card's address, leading to 9 enquiries and 5 enrolments.
 
 ## Common Mistakes
 
 - **Making an advert and calling it a certificate.** If your logo is the biggest element, customers will not show it. Lead with their result.
 - **Celebrating the purchase.** "Thanks for joining" is not a milestone. Mark something the customer did.
-- **Linking to the home page.** A viewer with a specific interest should land on the specific service.
 - **Posting on the customer's behalf.** Even with good intentions, it is their news to tell. Ask, separately and in writing.
 - **Forcing exposure in sensitive categories.** Where the service is private by nature, offer an anonymous version or accept that this principle is not your lever.
 

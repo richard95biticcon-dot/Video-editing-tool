@@ -80,11 +80,11 @@ Rules on disclosure, endorsements and regulated claims differ by country and ind
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Planning is a six-person financial planning firm that publishes a fortnightly article and a monthly email. In one quarter it issued four corrections: a tax threshold from the previous year, a client story published before the client had agreed, a broken booking link in an email to 3,000 subscribers, and an article that mentioned a product provider without the wording its compliance consultant requires.
+*Hypothetical business; numbers are illustrative.* Harbourgate Lettings is a six-person letting agency that publishes a fortnightly article for landlords and a monthly email. In one quarter it issued four corrections: a licence fee from the previous year, a landlord story published before the landlord had agreed, a broken booking link in an email to 3,000 subscribers, and an article that mentioned an insurance provider without the wording its compliance consultant requires.
 
-The marketing lead maps each error to a pause point. The client story and the missing wording could have been flagged before drafting. The old threshold should have been caught before editing. The link was a publishing error.
+The marketing lead maps each error to a pause point. The landlord story and the missing wording could have been flagged before drafting. The old fee should have been caught before editing. The link was a publishing error.
 
-She writes three lists of five, six and seven items. Pause 1 gains a firm-specific line: any figure set by the government is dated and sourced in the brief. Pause 3 is run by the office administrator, who clicks every link and reads figures aloud against the source.
+She writes three lists of five, six and seven items. Pause 1 gains a firm-specific line: any figure set by the government or a council is dated and sourced in the brief. Pause 3 is run by the office administrator, who clicks every link and reads figures aloud against the source.
 
 After one quarter the log shows 11 catches and no corrections. Six catches came from clicking every link, three from the figure check, two from the permission item. "Check heading capitalisation" caught nothing and is removed. The regulated-topic flag caught nothing either, and stays.
 

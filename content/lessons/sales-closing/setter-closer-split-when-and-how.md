@@ -78,7 +78,7 @@ Then close the loop. Once a week, for twenty minutes, the closer walks the sette
 
 Her first attempt at a qualifying page has seven vague lines. She and her installer score ten old leads and disagree on four. She rewrites it as four yes-or-no criteria: owns the home, roof replaced within fifteen years or confirmed sound, electricity bill above a set threshold, all owners available for the call. On a second round they disagree on one. The written-rule test passes.
 
-She hires a setter, Tobias, on a base plus a fee per qualified call that showed. In the first month he books 64 calls; 47 show and Priyanka marks 38 as qualified. In the weekly meeting they find that six of the nine unqualified calls were renters who answered "yes" to "is this your home?". The criterion becomes "your name is on the title". The next month, 41 of 44 shown calls are qualified, and Priyanka's opening line is now a recap of the note instead of a question the homeowner already answered.
+She hires a setter, Emeka, on a base plus a fee per qualified call that showed. In the first month he books 64 calls; 47 show and Priyanka marks 38 as qualified. In the weekly meeting they find that six of the nine unqualified calls were renters who answered "yes" to "is this your home?". The criterion becomes "your name is on the title". The next month, 41 of 44 shown calls are qualified, and Priyanka's opening line is now a recap of the note instead of a question the homeowner already answered.
 
 ## Common Mistakes
 
@@ -95,7 +95,7 @@ Draft your one-page qualifying rule now: three to five yes-or-no criteria. Pull 
 ## Quiz
 
 ### Q1. Your only seller has open slots most days, but sales are below target. A friend suggests hiring a setter. What does the two-part test say?
-- [ ] Hire the setter, because specialization always raises output
+- [ ] Hire the setter, because specialization always raises output and the model is proven
 - [x] Do not split yet, because the seller's calendar is not the constraint
 - [ ] Hire a second closer instead of a setter
 - [ ] Split the roles but pay the setter on commission only

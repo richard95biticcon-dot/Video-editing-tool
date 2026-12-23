@@ -34,7 +34,7 @@ When the forces are strong, companies in that industry tend to earn little even 
 
 ## The Upgrade
 
-Porter's unit of analysis is the industry, and his conclusions describe the average firm in it. A small business does not operate in an industry. It operates in a segment of perhaps a few hundred buyers, where the forces can look nothing like the average. "Marketing services" is a brutal industry; a particular corner of it may be calm. So score the niche, not the industry.
+Porter's unit of analysis is the industry, and the five forces explain what the average firm in it can earn. He does note that groups of firms inside one industry can face different conditions, and a small business has to take that much further. It does not operate in an industry. It operates in a segment of perhaps a few hundred buyers, where the forces can look nothing like the average. "Marketing services" is a brutal industry; a particular corner of it may be calm. So score the niche, not the industry.
 
 ### Five questions, scored 1 to 5
 

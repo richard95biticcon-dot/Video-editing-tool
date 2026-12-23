@@ -36,7 +36,7 @@ The research tells you sound matters. It does not tell you what to fix first, an
 | --- | --- | --- | --- |
 | 1 | **Room** | Echo and background noise are baked in and hardest to remove later | Free: choose the smallest furnished room, close doors, add rugs, curtains, a duvet behind you |
 | 2 | **Distance and angle** | Close to the mic, your voice drowns out the room | Free: about a hand's width away, mic slightly off to one side so breath does not hit it |
-| 3 | **Microphone** | Matters only after 1 and 2 | A modest dynamic USB mic and wired headphones |
+| 3 | **Microphone** | Matters only after 1 and 2 | A modest USB microphone and wired headphones |
 | 4 | **Software** | Clean-up tools polish a good recording; they rescue a bad one only partly, and can leave voices sounding processed | Whatever your editor includes |
 
 Rule: do not spend at a rank until the rank above it is done.
@@ -75,20 +75,20 @@ We will do a 30-second sound check before we start.
 
 1. **Walk your home or office and clap once in each room.** Pick the room where the clap dies fastest. That is your studio.
 2. **Soften what is left.** Rug on a hard floor, curtains closed, and something thick and soft behind you and to your sides.
-3. **Set your position.** Mic a hand's width from your mouth, slightly off-axis. Mark the spot with tape so it is the same every time.
+3. **Set your position.** Mic a hand's width from your mouth, angled slightly to one side. Mark the spot with tape so it is the same every time.
 4. **Wear wired headphones while recording** so you hear problems live and your speakers never leak into the mic.
 5. **Run the 60-second test,** adjust, and only then press record on the episode.
 6. **Save the guest guide as a template** and attach it to every booking confirmation.
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Harrow & Finch is a two-person employment law consultancy for small employers. Its podcast answers one staffing question per episode. Partner Dana records at the firm's glass-walled meeting table using a condenser microphone she paid $280 for, sitting back in her chair. A client mentions that the show sounds like it was recorded in a stairwell.
+*Hypothetical business; details are illustrative.* Pell & Arrow is a two-person translation agency for medical device makers. Its podcast answers one question about labels and instructions per episode. Partner Wanjiru records at the agency's glass-walled meeting table using a studio microphone she paid $280 for, sitting back in her chair. A client mentions that the show sounds like it was recorded in a stairwell.
 
-Dana works the order instead of shopping. Rank 1: she moves to the small file room, which has carpet and shelves of paper, and hangs a coat rack of jackets behind her chair. Rank 2: she pulls the mic to a hand's width and angles it. The 60-second test still picks up a server fan in the silence, so she shifts recording to the far corner and the hum drops to nothing she can hear.
+Wanjiru works the order instead of shopping. Rank 1: she moves to the small file room, which has carpet and shelves of paper, and hangs a coat rack of jackets behind her chair. Rank 2: she pulls the mic to a hand's width and angles it. The 60-second test still picks up a server fan in the silence, so she shifts recording to the far corner and the hum drops to nothing she can hear.
 
 She spends nothing at ranks 3 and 4. The next test sounds close and dry.
 
-Two weeks later a guest, a payroll specialist, joins from a car on phone earbuds. Road noise is constant but every word is clear, and the guest cannot reschedule before a filing deadline that makes the topic timely. The rule says release with a note. Dana opens with one line acknowledging the sound, posts the transcript, and re-records her own questions where traffic covered them.
+Two weeks later a guest, a regulatory consultant, joins from a car on phone earbuds. Road noise is constant, a fresh listener can follow every sentence with some effort, and the guest cannot reschedule before a submission deadline that makes the topic timely. The rule says release with a note. Wanjiru opens with one line acknowledging the sound, repeats it in the show notes and posts the transcript.
 
 ## Common Mistakes
 
@@ -105,9 +105,9 @@ Record the 60-second test twice: once where you record now, and once in the soft
 ## Quiz
 
 ### Q1. Your show sounds echoey. You have $150 to spend and record at a bare kitchen table. What should you do first?
-- [ ] Buy a better microphone, since the mic determines the sound
+- [ ] Spend the $150 on a better microphone, since the mic determines the sound
 - [ ] Subscribe to an AI noise-removal tool
-- [x] Move to a small furnished room and sit closer to the mic before spending anything
+- [x] Move to a small furnished room and sit closer to the mic
 - [ ] Record at a higher input level so your voice is louder
 
 **Why:** Echo comes from the room and distance. Those are ranks 1 and 2 and cost nothing; gear and software only help once they are handled.

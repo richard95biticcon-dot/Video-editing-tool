@@ -30,11 +30,11 @@ The twist is what makes it work. Asking "what could go wrong?" invites a loyal t
 
 ## The Upgrade
 
-On its own, a pre-mortem is half a loop. It produces predictions that nobody checks, and it assumes people will speak honestly in a room where they may not feel able to. Two additions close it.
+On its own, a pre-mortem is half a loop. It produces predictions that nobody checks, and its failure framing, though it helps, cannot by itself make a room safe to speak in. Two additions close it.
 
 **Pair it with a blameless retro.** The blameless review is established practice in software operations: after a failure, the team reconstructs what happened and asks what in the system allowed it, rather than who to blame. This is not softness. People who expect punishment tidy the story, and a tidied story teaches nothing.
 
-**Build the condition both meetings need.** Amy Edmondson's research describes psychological safety as a shared belief that it is safe to take interpersonal risks: asking, admitting an error, disagreeing. She is clear that it is not about being nice or lowering standards. In practice the leader sets it in three moves: go first with your own mistake, ask questions you do not know the answer to, and thank the person who brings bad news before discussing the news.
+**Build the condition both meetings need.** Amy Edmondson's research describes psychological safety as a shared belief that it is safe to take interpersonal risks: asking, admitting an error, disagreeing. She is clear that it is not about being nice or lowering standards. In practice, three moves in line with her advice help a leader set it: go first with your own mistake, ask questions you do not know the answer to, and thank the person who brings bad news before discussing the news.
 
 ### The two agendas
 

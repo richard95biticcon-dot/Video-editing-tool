@@ -126,9 +126,9 @@ Choose one top-tier prospect with a page you can open now. Write four bullets us
 ## Quiz
 
 ### Q1. Twenty recordings were sent, seventeen were played and one prospect replied. Where is the problem most likely to be?
-- [ ] The thumbnail and text line
+- [ ] The thumbnail and the text line sent with the clip
 - [ ] The choice of platform
-- [x] The script, most likely the observation or the size of the ask
+- [x] The script: the observation or the ask
 - [ ] The length of the prospect list
 
 **Why:** A high play rate shows the delivery worked. Plays without replies point at what was said in the clip.
@@ -142,8 +142,8 @@ Choose one top-tier prospect with a page you can open now. Write four bullets us
 **Why:** The rule needs all three conditions: value, visible material and channel fit. Missing any one sends the prospect to the written sequence.
 
 ### Q3. A tool offers to generate hundreds of videos with a synthetic voice saying each prospect's name, presented as individually recorded. Why does the lesson reject this?
-- [x] It presents automation as personal effort, which is deceptive and removes the proof of work that makes recordings effective
-- [ ] Synthetic voices are always lower in audio quality
+- [x] It passes automation off as personal effort, which is deceptive
+- [ ] Synthetic voices are always lower in audio quality, so prospects stop listening
 - [ ] Video should never be sent to more than twenty people
 - [ ] Prospects prefer voice notes to video in every case
 

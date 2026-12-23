@@ -75,11 +75,11 @@ One honesty line: a reveal-a-problem magnet must report what is actually there. 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate IT manages computers and networks for dental practices at $1,400 a month. Its owner was about to offer a free month of helpdesk support, which is a sample.
+*Hypothetical business; numbers are illustrative.* Harbourline IT manages computers and networks for dental practices at $1,400 a month. Its owner was about to offer a free month of helpdesk support, which is a sample.
 
 She reviews ten first conversations. Seven practice managers said some version of "our backups run every night, we're covered." Two wanted a price comparison. One had just suffered an outage. The market is mostly unaware.
 
-A sample fails here twice over. An unaware buyer sees no reason to try a helpdesk, and a month of quiet support proves little. So she chooses reveal-a-problem: a **30-minute Restore Test**. Northgate attempts to restore one real file and one full patient-records backup, then hands over a one-page result stating whether each restore worked and how long it took.
+A sample fails here twice over. An unaware buyer sees no reason to try a helpdesk, and a month of quiet support proves little. So she chooses reveal-a-problem: a **30-minute Restore Test**. Harbourline attempts to restore one real file and one full patient-records backup, then hands over a one-page result stating whether each restore worked and how long it took.
 
 The bridge: after the Restore Test, the practice will know whether its records can actually be recovered and how many hours that takes, which means the next thing they need is someone to close the gaps and keep checking, and that is exactly what managed IT does.
 
@@ -108,7 +108,7 @@ Write down what your last five prospects said about their problem in the first m
 **Why:** These buyers do not yet feel the problem, so a sample or first step has no pull. A reveal-a-problem magnet creates the awareness the others depend on.
 
 ### Q2. Your bridge sentence reads: "After reading our guide to choosing a CRM, they will understand the options, and we also offer website design." What is wrong?
-- [ ] The guide is too short to be valuable
+- [ ] The guide covers too wide a subject for anyone to finish in one sitting
 - [ ] The magnet should have been a trial instead
 - [ ] Bridge sentences should not mention the paid offer
 - [x] The paid offer does not solve the next problem the magnet creates
@@ -116,7 +116,7 @@ Write down what your last five prospects said about their problem in the first m
 **Why:** A passing bridge moves from the magnet's result to a next problem and straight into the offer. Needing "also" shows the subject changed.
 
 ### Q3. A landscape designer considers a free sample: one hour of garden maintenance. Results of her design work take a season to show. What should she do?
-- [x] Choose a reveal-a-problem or one-step magnet, because a small sample cannot prove quality quickly
+- [x] Choose a reveal-a-problem or one-step magnet instead
 - [ ] Extend the sample to a full free season so the proof has time to appear
 - [ ] Keep the sample and add a stronger call to action
 - [ ] Skip lead magnets, because slow results rule them all out

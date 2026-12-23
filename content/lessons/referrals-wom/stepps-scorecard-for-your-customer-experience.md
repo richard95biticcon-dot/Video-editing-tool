@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The six principles that explain why an advert or a video gets passed on also explain why a plumber, an app or a shop gets mentioned. Score the experience you deliver, not your content, against each principle, and demand evidence for every score. Then fix only the two weak spots that are cheapest to change. Two finished improvements beat six half-started ones.
+The six principles that explain why an advert or a video gets passed on also explain why a plumber, an app or a shop gets mentioned. Score the experience you deliver, not your content, against each principle, and demand evidence for every score. Then fix only the two weak spots that are cheapest to change.
 
 ## The Baseline
 
@@ -35,7 +35,7 @@ Berger presents these as ingredients, not a checklist: something can spread with
 
 ## The Upgrade
 
-STEPPS is mostly applied to campaigns: is this post shareable? The bigger opportunity is the experience itself, because that is what customers describe to each other. The framework as written has two gaps for that job. It gives no way to tell how you are doing, and it offers six directions at once to a team with time for one or two.
+STEPPS is mostly applied to campaigns: is this post shareable? The bigger opportunity is the experience itself, because that is what customers describe to each other. For that job the framework has two gaps: no way to tell how you are doing, and six directions at once for a team with time for two.
 
 ### The evidence-based scorecard
 
@@ -50,7 +50,7 @@ Rate each principle 0, 1 or 2. You only get the score if you can produce the evi
 | Practical value | Customers have nothing useful to pass on | You publish useful material, but only you send it | Customers have forwarded it or asked for a copy for someone |
 | Stories | Customers describe you with adjectives | A story gets told, but it works without your name | The same story, with you in it, appears in two or more reviews or referral notes |
 
-The evidence column is my addition, not Berger's. Its job is to stop you awarding yourself a 2 for what you intended.
+The evidence column is my addition, not Berger's.
 
 ### The two-cheapest rule
 
@@ -70,7 +70,7 @@ Then choose:
 5. Park everything else. Rescore in 90 days using fresh evidence only.
 ```
 
-Why cheapest and not most important? Because nobody can say in advance which principle will pay off most for your business. Low-cost tests tell you quickly, and the rescore shows whether the evidence moved.
+Why cheapest and not most important? Nobody can say in advance which principle will pay off most for your business. Cheap tests tell you quickly.
 
 ## How to Apply It
 
@@ -103,8 +103,6 @@ At the 90-day rescore, practical value moves to 2 only if a customer has forward
 ## Common Mistakes
 
 - **Scoring on intent.** "We have a great story" is not a 2. Paste the review that tells it, or score 1.
-- **Scoring your marketing.** A clever social post does not raise the score. Rate what customers experience and pass on.
-- **Polishing a 2.** Improving your strongest principle feels good and changes little. Work on the low ones.
 - **Starting with the effort-3 idea.** A signature product feature may be right eventually. Test two cheap changes first.
 - **Rescoring from memory.** If no new evidence exists after 90 days, the score has not moved. Change the fix or try the next cheapest.
 

@@ -22,19 +22,19 @@ There are two ways to be hard to replace. One is to be the person whose thinking
 
 ## The Baseline
 
-In *Linchpin*, Seth Godin argues that work which can be written down as instructions will be given to whoever follows them most cheaply. The people an organization cannot do without are those who handle what has no instructions: they see a problem nobody assigned, decide what to do when there is no map, and bring what he calls emotional labor — the effort of caring, connecting with people and doing the difficult thing rather than the specified thing. He treats this as a choice available to anyone in any role, not a title.
+In *Linchpin*, Seth Godin argues that work which can be written down as instructions will be given to whoever follows them most cheaply. The people an organization cannot do without are those who handle what has no instructions: they see a problem nobody assigned, decide what to do when there is no map, and bring what he calls emotional labor (a term he borrows from sociologist Arlie Hochschild and uses more broadly) — the effort of caring, connecting with people and doing the difficult thing rather than the specified thing. He treats this as a choice available to anyone in any role, not a title.
 
 For marketers this is a strong and accurate push. The person who notices that leads have changed in quality and investigates is worth more than the person who sends the weekly report on time.
 
 ## The Upgrade
 
-The idea has a failure mode. Told to be indispensable, many marketers become so in the wrong way: they hoard knowledge of how things are done. They are the only one who can publish to the site, export the list, or pull the monthly numbers. The costs arrive later:
+The word "indispensable" has a failure mode that Godin does not intend. Told to be indispensable, many marketers become so in the wrong way: they hoard knowledge of how things are done. They are the only one who can publish to the site, export the list, or pull the monthly numbers. The costs arrive later:
 
 - **You cannot be promoted**, because moving you breaks things.
 - **You cannot rest**, because holidays create emergencies.
 - **You stop growing**, because the procedures fill the hours where new problems would go.
 
-The fix is to split what Godin lumps together and treat the two halves in opposite ways.
+The fix is to apply Godin's own distinction, work with a map versus work without one, to your task list and treat the two halves in opposite ways.
 
 ### 1. The judgment and procedure split
 

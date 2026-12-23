@@ -117,7 +117,7 @@ Write down the ten things you most often say when presenting your offer. Label e
 - [ ] "Many clients tell us the same thing before switching."
 - [ ] "We also have automated exports and scheduled emails."
 
-**Why:** She has stated a problem, not a need; asking what she wants turns it into an explicit need you can write in the left column and then meet.
+**Why:** The buyer has stated a problem, not a need; asking what they want turns it into an explicit need you can write in the left column and then meet.
 
 ### Q2. Your sheet has three rows. You also have a new feature you are proud of that the buyer never mentioned. What does the cutting rule say?
 - [ ] Mention it briefly at the end as a bonus

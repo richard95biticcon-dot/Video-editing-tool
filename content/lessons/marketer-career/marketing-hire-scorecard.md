@@ -22,7 +22,7 @@ A job ad describes a person. A scorecard describes a result. If you write the ad
 
 ## The Baseline
 
-In *Who*, Geoff Smart and Randy Street argue that most hiring mistakes are made before the first interview, because nobody agreed what the job was for. Their fix is a scorecard with three parts:
+In *Who*, Geoff Smart and Randy Street argue that hiring often goes wrong before the first interview, because nobody was clear about what the job was for. Their fix is a scorecard with three parts:
 
 - **Mission:** a short plain-language statement of why the role exists.
 - **Outcomes:** the specific, measurable things the person must get done.

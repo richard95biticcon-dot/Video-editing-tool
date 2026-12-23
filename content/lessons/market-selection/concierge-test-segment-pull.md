@@ -28,7 +28,7 @@ The customers know they are getting a personal service. Nothing is faked; it is 
 
 ## The Upgrade
 
-As Ries presents it, the concierge test assumes you already know who the customer is and are finding out what to make. Many founders are a step earlier, torn between two segments that both look reasonable on paper. Interviews will not settle it, because both groups will be polite. Delivery will.
+As Ries presents it, the concierge test is mainly a way to learn what to make for customers you have already chosen. Many founders are a step earlier, torn between two segments that both look reasonable on paper. Interviews will not settle it, because both groups will be polite. Delivery will.
 
 The upgrade is to run the concierge test as a controlled comparison.
 

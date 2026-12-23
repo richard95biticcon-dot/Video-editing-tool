@@ -111,7 +111,7 @@ Take one piece of advice you give repeatedly and write its opposite. If a reason
 ### Q1. A draft framework has the steps "Listen to the client, Plan carefully, Execute well, Measure results." Which test does it most clearly fail?
 - [ ] Plain, because the wording is too simple
 - [x] Directive, because nobody would do the opposite of any step
-- [ ] Bounded, because four steps are too few
+- [ ] Bounded, because four steps are too few to cover the situations a client might be in
 - [ ] Derived, because it has no acronym
 
 **Why:** Each step describes what any competent person already does, so the framework changes nobody's behavior. Simple wording is a strength, not a failure.

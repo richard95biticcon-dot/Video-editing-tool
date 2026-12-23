@@ -83,18 +83,18 @@ If two rows apply, choose the one higher in the table. The other four assets sta
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marguerite designs low-water gardens for homeowners in a dry region. She has a half-written book, an unfinished online course and a social account she updates when she remembers.
+*Hypothetical business; numbers are illustrative.* Marguerite trains reception teams at independent dental practices. She has a half-written book, an unfinished online course and a social account she updates when she remembers.
 
-She pauses all three and starts at Pitch. Her first version, about sustainable outdoor spaces, is repeated back by 2 of 10 homeowners. Her second, a front garden that survives summer on rainfall alone and is planted within six weeks, is repeated by 8 of 10, and 4 ask what it costs. Gate passed.
+She pauses all three and starts at Pitch. Her first version, about patient experience excellence, is repeated back by 2 of 10 practice owners. Her second, a front desk that offers every cancelled slot to the waiting list the same day, trained in six weeks, is repeated by 8 of 10, and 4 ask what it costs. Gate passed.
 
-Publish: she turns one book chapter into a flagship guide on the five plants she uses most and why, and sends it in 6 quote conversations. Three clients bring it up when they call back. Product: a fixed-price front-garden package at $4,800 with a set plant list, which 3 clients buy unchanged. Profile takes two weeks of tidying. Partnership: an irrigation installer sends her 2 leads and she sends 3 back.
+Publish: she turns one book chapter into a flagship guide on the five phone scripts she uses most and why, and sends it in 6 proposal conversations. Three owners bring it up when they call back. Product: a fixed-price front-desk training package at $4,800 with a set curriculum, which 3 practices buy unchanged. Profile takes two weeks of tidying, after which 3 new enquiries mention the guide they found by searching her name. Partnership: a reseller of practice booking software sends her 2 leads and she sends 3 back.
 
-Then the go-deep rule. Her calendar is full and she is turning work away, which is the third row. She spends the year on Product, adding a paid planting plan for people who want to do the labour themselves. The book stays in the drawer.
+Then the go-deep rule. Her calendar is full and she is turning work away, which is the third row. She spends the year on Product, adding a paid training kit for practices that want to run the sessions themselves. The book stays in the drawer.
 
 ## Common Mistakes
 
 - **Starting with the most impressive asset.** A book or a podcast feels like authority. Without a tested pitch underneath, it amplifies confusion. Start at the first failed gate.
-- **Testing on peers.** Other designers will admire your pitch for reasons buyers do not share. Test only on people who could pay.
+- **Testing on peers.** Other people in your trade will admire your pitch for reasons buyers do not share. Test only on people who could pay.
 - **Lowering the gate after missing it.** A miss is information about the asset. Change the asset.
 - **Going deep on what you enjoy.** Use the constraint table, and write down which row you chose and the evidence.
 - **Treating partnership as a favour.** Design a joint activity that helps the partner's customers too, or it will not last.
@@ -116,7 +116,7 @@ Write your two-sentence pitch now: who you help, the problem, the result and why
 ### Q2. Your fixed-scope offer was bought by one client as described; four others asked for heavy customization. What does the gate rule say?
 - [ ] Move on to profile work, since one sale proves demand
 - [x] Revise the offer using what the four asked for, and retest before starting the next asset
-- [ ] Lower the gate to one sale and continue
+- [ ] Lower the gate to one sale, since the thresholds are yours to set, and continue to the next asset
 - [ ] Abandon the product and return to custom work permanently
 
 **Why:** The gate was three purchases without a rewrite. A miss means the asset needs changing, and the customization requests say how.

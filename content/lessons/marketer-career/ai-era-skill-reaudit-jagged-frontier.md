@@ -28,11 +28,11 @@ Two consequences follow in his account. First, nobody can hand you a map; you fi
 
 ## The Upgrade
 
-Mollick's advice is about getting today's work done. The career question is different: as the line moves, where should you invest? Four additions answer it.
+Mollick also treats a job as a bundle of tasks, and suggests sorting them into those you keep for yourself, those you delegate to AI and check, and those you automate fully. What the book does not supply is a number or a schedule for a career: as the line moves, where should you invest? Four additions answer it.
 
 ### 1. The three-column audit
 
-Log every task you do in a normal week, with hours. Test each with the tools you are permitted to use, then sort.
+This adapts Mollick's task sorting, with this lesson's own column names and tests. Log every task you do in a normal week, with hours. Test each with the tools you are permitted to use, then sort.
 
 | Column | Test | Typical marketing examples |
 | --- | --- | --- |

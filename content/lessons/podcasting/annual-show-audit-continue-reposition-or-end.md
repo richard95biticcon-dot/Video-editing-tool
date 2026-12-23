@@ -48,11 +48,14 @@ Do not add the scores up. The pattern matters more than the total.
 | Pattern | Verdict |
 | --- | --- |
 | No 1s | **Continue.** Pick one improvement from the survey and set next year's targets |
+| Health 1 only | **Continue**, and take the matching action for each falling number from *Beyond Downloads: A Four-Number Scorecard for a Show's Real Health* |
 | Listener 1; business or energy 2 or better | **Reposition the premise.** The show has a host and a purpose but is not landing; rewrite who it is for and what it promises |
 | Energy 1; listener and business 2 or better, and the drain is the format (booking, editing, solo pressure) | **Change format or cadence** |
 | Energy 1; listener and business 2 or better, and the drain is the treadmill itself | **Move to seasons** with planned breaks |
 | Business 1; listener 2 or better | **Continue for one fixed run** with a specific change to how the show leads to revenue, then re-score |
 | Two or more 1s including energy, or business 1 two years running | **End** |
+
+If two rows fit, take the one lower in the table.
 
 ### If you relaunch
 
@@ -76,16 +79,16 @@ New trailer, rewritten description, updated cover art if the premise changed, an
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Good Bones is a weekly interview show about retrofitting older houses, made by Halloran Lyle, a six-person architecture practice. It has run for three years. Partner Imogen hosts it and has started recording episodes the night before they publish.
+*Hypothetical business; numbers are illustrative.* Good Ground is a weekly interview show about redesigning established gardens, made by Halloran Lyle, a six-person landscape design practice. It has run for three years. Partner Imogen hosts it and has started recording episodes the night before they publish.
 
 Her audit:
 
-- **Listener: 3.** Of 84 survey responses, most describe the show as "the one that explains what a retrofit really involves before you hire anyone". Several ask for cost breakdowns.
+- **Listener: 3.** Of 84 survey responses, most describe the show as "the one that explains what a garden redesign really involves before you hire anyone". Several ask for cost breakdowns.
 - **Health: 2.** Followers moved from 2,300 to 2,350. Average consumption held at 71%. Opt-ins are flat.
-- **Business: 3.** About 190 hours and $4,800 went in. Two retrofit commissions this year named the show in the enquiry form, and one supplier relationship began with an interview.
+- **Business: 3.** About 190 hours and $4,800 went in, roughly $23,800 at the practice's $100 internal hourly rate. Two design commissions this year, with combined fees of $64,000, named the show in the enquiry form, and one supplier relationship began with an interview.
 - **Host energy: 1.** She likes the interviews. What she dreads is finding and scheduling a guest every week.
 
-The pattern is energy 1 with strong listener and business scores, and the drain is the weekly treadmill rather than the interview format. Verdict: **move to seasons.** Two seasons of ten episodes a year, each built around one house type, recorded in a three-week block. The survey's request for cost breakdowns becomes a recurring segment.
+The pattern is energy 1 with strong listener and business scores, and the drain is the weekly treadmill rather than the interview format. Verdict: **move to seasons.** Two seasons of ten episodes a year, each built around one type of site, recorded in a three-week block. The survey's request for cost breakdowns becomes a recurring segment.
 
 She publishes a short episode explaining the change, rewrites the description to mention seasons, and sets next year's audit for the same month.
 

@@ -86,7 +86,7 @@ Two rules make it trustworthy. **Count hours.** The host's time is usually the l
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Ledgerfield is a six-person firm providing outsourced finance for e-commerce brands, with clients paying about $3,500 a month. It publishes *Margin Call-In* every two weeks. The partners suspect the show is a cost.
+*Hypothetical business; all figures are illustrative.* Quillbrook is a six-person firm providing outsourced finance for e-commerce brands, with clients paying about $3,500 a month. It publishes *Month-End* every two weeks. The partners suspect the show is a cost.
 
 In the third quarter the show takes 96 hours across host and team, valued at $120 an hour ($11,520), plus $3,900 in editing and tools. Total cost: $15,420.
 
@@ -98,7 +98,7 @@ Closed revenue tagged to the show, counting first-year contract value:
 
 Total influenced revenue: $210,000 against $15,420 of cost. Software attribution had credited the show with only the single code deal.
 
-The partners report it as "the show influenced five of the quarter's eleven new clients", list the caveats, and note that with a count this small one unusual quarter could mislead. They commit to the same report for the next three quarters before changing the budget.
+The partners report it as "the show influenced five of the quarter's eleven new clients", list the caveats, including that the figure is first-year contract value and not cash received in the quarter, and note that with a count this small one unusual quarter could mislead. They commit to the same report for the next three quarters before changing the budget.
 
 ## Common Mistakes
 

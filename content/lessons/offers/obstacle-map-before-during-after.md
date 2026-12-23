@@ -70,23 +70,23 @@ Sort by score and draw a line under the tenth row. Those ten drive the offer. Th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rota Robin is staff-scheduling software for independent cafes, sold at £39 a month per site. Trials start steadily, but many never publish a rota and cancellations cluster around month three.
+*Hypothetical business; numbers are illustrative.* Second Desk is a virtual assistant service for solo consultants, sold at £390 a month for ten hours of support. Sign-ups are steady, but many clients never hand over a second task and cancellations cluster around month three.
 
-The founder gathers 12 demo-call notes, 10 support threads and 8 reviews: 30 sources. After merging, 34 distinct obstacles remain. The top of the ranked map:
+The founder gathers 12 discovery-call notes, 10 support threads and 8 reviews: 30 sources. After merging, 34 distinct obstacles remain. The top of the ranked map:
 
 | Obstacle (buyer's words) | Stage | Freq. | Sev. | Score |
 | --- | --- | --- | --- | --- |
-| "I'd have to type in everyone's availability again" | Before | 11 | 3 | 33 |
-| "Half my staff won't download another app" | During | 9 | 3 | 27 |
-| "Now they send swap requests at midnight" | After | 8 | 2 | 16 |
-| "My manager still prints the old spreadsheet" | During | 7 | 2 | 14 |
-| "I can see I'm overstaffed on Tuesdays but don't know what to cut" | After | 6 | 2 | 12 |
-| "Is it worth it for nine people?" | Before | 5 | 2 | 10 |
-| "The hours don't match what payroll expects" | After | 3 | 3 | 9 |
+| "I'd have to write down how I do everything first" | Before | 11 | 3 | 33 |
+| "My clients will keep emailing me directly anyway" | During | 9 | 3 | 27 |
+| "Now my diary is full of calls she booked and I can't get the work done" | After | 8 | 2 | 16 |
+| "I still do the invoices myself out of habit" | During | 7 | 2 | 14 |
+| "I can see where my week goes now but don't know what to drop" | After | 6 | 2 | 12 |
+| "Is it worth it for ten hours a month?" | Before | 5 | 2 | 10 |
+| "I've taken on two more clients and ten hours no longer covers it" | After | 3 | 3 | 9 |
 
-Three things stand out. The highest-scoring obstacle is not about the software's features at all; it is the setup chore before day one. The second is other people's behaviour, which no feature list addresses. And three of the top seven sit in the after stage: the product works, and success has produced midnight swap requests, a labour-cost number the owner cannot act on, and a payroll mismatch. That stage lines up with the month-three cancellations.
+Three things stand out. The highest-scoring obstacle is not about the assistant's skills at all; it is the handover chore before day one. The second is other people's behaviour, which no list of services addresses. And three of the top seven sit in the after stage: the service works, and success has produced an overbooked diary, a time log the consultant cannot act on, and more client work than the hours cover. That stage lines up with the month-three cancellations.
 
-Before the map, the roadmap was more scheduling features. After it, the candidates for the offer are a done-for-you availability import, a staff rollout kit, quiet hours for swap requests and a short labour-cost review call. Deciding which of those to build, and in what form, is the job of the lesson Flip Each Obstacle Into a Solution and Tag the Value Lever It Moves.
+Before the map, the plan was to add more services to the menu. After it, the candidates for the offer are a recorded handover session that Second Desk turns into written procedures, a client redirection script, booking rules that protect work blocks and a short monthly priorities review. Deciding which of those to build, and in what form, is the job of the lesson Flip Each Obstacle Into a Solution and Tag the Value Lever It Moves.
 
 ## Common Mistakes
 
@@ -102,7 +102,7 @@ Take your five most recent support messages and five most recent sales conversat
 
 ## Quiz
 
-### Q1. A meal-kit company's obstacle list has 25 entries, all taken from pre-purchase chat questions. What is the most important weakness in the map?
+### Q1. A contact-lens subscription's obstacle list has 25 entries, all taken from pre-purchase chat questions. What is the most important weakness in the map?
 - [ ] It has too many entries to be useful
 - [ ] The entries should be rewritten in professional language
 - [ ] Chat questions are less reliable than a founder brainstorm

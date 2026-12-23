@@ -85,18 +85,18 @@ The last line matters most. The people in your log already asked. They are your 
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Tomas Reyner is a freelance consultant who helps independent restaurants cost their menus. After 30 days of logging plus an afternoon in his sent mail, he has four candidates:
+*Hypothetical business; all numbers are illustrative.* Anton Reyner is a freelance consultant who helps independent hair salons price their services. After 30 days of logging plus an afternoon in his sent mail, he has four candidates:
 
 | Candidate | Frequency | Value | Teachability | Result |
 | --- | --- | --- | --- | --- |
-| Recipe costing spreadsheet with a walkthrough | 5 | 4 | 5 | Passes gate, total 9 |
-| How to renegotiate with a produce supplier | 2 | 5 | 2 | Fails gate |
-| Redesigning a menu layout for margin | 3 | 5 | 2 | Fails gate |
+| Service costing spreadsheet with a walkthrough | 5 | 4 | 5 | Passes gate, total 9 |
+| How to renegotiate with a product supplier | 2 | 5 | 2 | Fails gate |
+| Redesigning the service menu for margin | 3 | 5 | 2 | Fails gate |
 | Weekly stock-count routine | 4 | 3 | 4 | Passes gate, total 7 |
 
-Tomas wanted to build a full menu-engineering course. The log says otherwise. Supplier negotiation and layout depend on reading each restaurant's situation, so they stay as services. The costing spreadsheet is requested by nearly every new client, and the steps are the same each time.
+Anton wanted to build a full salon-profitability course. The log says otherwise. Supplier negotiation and menu redesign depend on reading each salon's situation, so they stay as services. The costing spreadsheet is requested by nearly every new client, and the steps are the same each time.
 
-His brief: buyer is the owner-chef of a restaurant with one site; the moment is when a supplier price rise arrives; afterward they can see the cost and margin of every dish in an afternoon; format is the spreadsheet plus a 20-minute recorded walkthrough; left out is everything about pricing strategy; price is $49; first five are the owners from his log who asked in the last two months. Three of the five buy, and two reply with the same question about portion sizes, which becomes the first improvement.
+His brief: buyer is the owner of a salon with one site; the moment is when a supplier price rise arrives; afterward they can see the cost and margin of every service in an afternoon; format is the spreadsheet plus a 20-minute recorded walkthrough; left out is everything about pricing strategy; price is $49; first five are the owners from his log who asked in the last two months. Three of the five buy, and two reply with the same question about product quantities per service, which becomes the first improvement.
 
 ## Common Mistakes
 

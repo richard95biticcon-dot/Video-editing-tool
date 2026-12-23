@@ -110,7 +110,7 @@ Write your four-line statement, then run your last ten published pieces through 
 ## Quiz
 
 ### Q1. A piece idea fits your audience, your promised type of help and the outcome, and breaks no exclusion, but a competitor could publish it word for word. What is the verdict?
-- [ ] Accept, because four of five is a clear majority
+- [ ] Accept, because four yeses out of five is a clear majority and the piece fits the audience line exactly
 - [ ] Reject, because sameness cannot be fixed
 - [x] Return it with the logo-swap failure named and a suggestion for what only you could add
 - [ ] Accept it but publish under a personal byline
@@ -119,7 +119,7 @@ Write your four-line statement, then run your last ten published pieces through 
 
 ### Q2. Your log shows zero rejected or returned ideas for two months. What is the most likely reading?
 - [x] The filter is not being applied, or it is too loose to exclude anything
-- [ ] Your team has become excellent at pitching
+- [ ] Your team has become so good at pitching that nothing needs to be sent back any more
 - [ ] The mission statement is too narrow
 - [ ] You should stop logging verdicts
 

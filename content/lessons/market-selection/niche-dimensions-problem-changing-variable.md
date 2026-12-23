@@ -11,7 +11,7 @@ objectives:
   - "Apply the keep-or-drop rule to decide whether a dimension earns its place in a niche definition"
   - "Use the swap test to catch a niche that is narrower on paper but identical in practice"
 builds_on:
-  - "Alex Hormozi — $100M Offers: the niche pricing example, where the same training is worth more as its audience becomes more specific"
+  - "Alex Hormozi — $100M Offers: the niche pricing example (which he credits to Dan Kennedy), where the same training is worth more as its audience becomes more specific"
 tags: ["niche", "niching-dimensions", "segmentation", "pricing-power", "market-selection"]
 updated: "2026-12"
 ---
@@ -22,9 +22,9 @@ Narrowing only pays when the narrower group has a different problem, describes i
 
 ## The Baseline
 
-In *$100M Offers*, Alex Hormozi illustrates the pricing power of specificity with a time-management course. Sold to anyone, it is a low-priced commodity. Rebuilt for salespeople, it is worth more. Rebuilt again for a particular kind of salesperson in a particular industry, the same underlying training can carry a price many times the original, because the buyer sees a product made for exactly their job and is willing to pay for that fit.
+In *$100M Offers*, Alex Hormozi illustrates the pricing power of specificity with a time-management course, an example he credits to Dan Kennedy. Sold to anyone, it is a low-priced commodity. Rebuilt for salespeople, it is worth more. Rebuilt again for a particular kind of salesperson in a particular industry, the same underlying training can carry a price many times the original, because the buyer sees a product made for exactly their job and is willing to pay for that fit.
 
-The lesson he draws is that the niche determines what you can charge, often more than the content does. Each step of the example works because the buyer's world gets more particular: the calls they make, the objections they hear, the value of an hour saved.
+The lesson he draws is that the niche determines what you can charge, often more than the content does. Read closely, each step of the example works because the buyer's world gets more particular: the calls they make, the objections they hear, the value of an hour saved.
 
 ## The Upgrade
 

@@ -28,7 +28,7 @@ In practice the first question pushes toward more attention, more certainty and 
 
 ## The Upgrade
 
-As usually practised, the test is ten minutes of interesting ideas that change nothing. Four additions turn it into a working session.
+As usually practised, the test is ten minutes of interesting ideas that change nothing. A timer, a selection rule, a wider low-cost column and a quality check make it a working session.
 
 ### 1. Time it and use two columns
 

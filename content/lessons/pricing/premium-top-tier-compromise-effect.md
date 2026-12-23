@@ -110,7 +110,7 @@ List every request from the past six months that went beyond your best offer. Gr
 ### Q1. You add a premium tier and, over a comparable period, nobody buys it and the plan mix is unchanged. What is the most reasonable conclusion?
 - [ ] The compromise effect never works for real businesses
 - [ ] The middle tier should be discounted
-- [x] The top tier is not credible or not noticed, so rebuild it and check where it appears
+- [x] The top tier is not credible or not noticed; rebuild it
 - [ ] The top tier price should be doubled to create a stronger contrast
 
 **Why:** An option that neither sells nor shifts the mix is not functioning as a believable part of the set. The fix is a real offer buyers can see, not a bigger number.

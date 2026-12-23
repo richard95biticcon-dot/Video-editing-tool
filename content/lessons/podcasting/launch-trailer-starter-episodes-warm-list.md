@@ -61,7 +61,7 @@ Notice what the message does not ask for: a rating, a review or a share. Ask for
 Keep a ledger of the 100 with four columns: sent, replied, played, played a second episode. Then judge the launch on two numbers at day 30.
 
 1. **Followers at day 30,** read from your hosting or app dashboards.
-2. **Second-episode rate:** of the invitees who played one episode, the share who played another. Your ledger gives you this for the 100. As a cross-check, compare the plays on your least-played starter episode with your most-played one; a large gap means people sampled and left.
+2. **Second-episode rate:** of the invitees who played one episode, the share who played another. Your ledger gives you this for the 100, filled in from what people tell you in their replies. As a cross-check, compare the plays on your least-played starter episode with your most-played one; a large gap means people sampled and left.
 
 Chart rank is not on the scoreboard. If it happens, enjoy it and change nothing.
 
@@ -71,16 +71,16 @@ Chart rank is not on the scoreboard. If it happens, enjoy it and change nothing.
 2. **Finish three starter episodes** covering three different listener needs, plus a fourth held back for the following week.
 3. **Build the list of 100** with the profile filter and match each name to episode A, B or C.
 4. **On launch day and over the next ten days,** send ten personal invitations a day. Spreading them out lets you reply properly.
-5. **Answer every reply,** log it, and when someone says they enjoyed it, ask then whether they would follow the show and pass it to one person it suits.
+5. **Answer every reply,** ask which episode they tried and whether they went on to another, log it, and when someone says they enjoyed it, ask then whether they would follow the show and pass it to one person it suits.
 6. **At day 30,** total the ledger, record followers and the second-episode rate, and note which starter episode retained best. Make more like it.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Pawbook sells appointment-scheduling software to independent veterinary clinics. Its marketer, Imani, is launching a show for practice managers about running the front desk.
+*Hypothetical business; numbers are illustrative.* Chalkline sells membership-billing software to independent climbing gyms. Its marketer, Noor, is launching a show for gym managers about running the front desk.
 
-Her starter set: A, "Cutting no-shows without annoying clients"; B, "What to do when two receptionists quit in one month"; C, "Reading your appointment data in ten minutes a week".
+Her starter set: A, "Cutting failed payments without annoying members"; B, "What to do when two front-desk staff quit in one month"; C, "Reading your membership data in ten minutes a week".
 
-Her 100: 46 customers, 22 trial users who did not buy, 18 practice managers from an online group she is active in, and 14 consultants who advise clinics. A manager who complained about missed appointments on a support call gets episode A. A consultant gets C.
+Her 100: 46 customers, 22 trial users who did not buy, 18 gym managers from an online group she is active in, and 14 consultants who advise gyms. A manager who complained about failed payments on a support call gets episode A. A consultant gets C.
 
 Results at day 30: 100 sent, 61 replied, 54 played an episode, and 31 of those 54 played a second, a second-episode rate of 57 percent. The show has 212 followers, more than the list itself, because consultants forwarded it. Episode B kept the most listeners to the end, so the next month's schedule leans toward staffing topics.
 

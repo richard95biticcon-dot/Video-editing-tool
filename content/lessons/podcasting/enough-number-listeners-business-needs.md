@@ -82,7 +82,7 @@ Each quarter, update the inputs with real conversion and customer value, recalcu
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fieldwatt designs and installs solar systems for farms. An average project brings in $60,000 in revenue. Founder Tomas hosts a fortnightly show for farm owners about energy costs, grants and equipment.
+*Hypothetical business; numbers are illustrative.* Roofwatt designs and installs solar systems for warehouses and workshops. An average project brings in $60,000 in revenue. Founder Henrik hosts a fortnightly show for owners of industrial buildings about energy costs, grants and equipment.
 
 **Cost.** 26 episodes at 6 hours each is 156 hours. At $100 an hour that is $15,600, plus $2,400 for editing and hosting: $18,000 a year.
 
@@ -94,9 +94,9 @@ Each quarter, update the inputs with real conversion and customer value, recalcu
 - Enough, set at $180,000 in revenue: $180,000 / $300 = **600 listeners**
 - Stretch, set at $360,000: **1,200 listeners**
 
-The show averages about 340 plays per episode. Tomas had been discouraged after seeing another show's download claims. On his own numbers he is well past break-even and more than halfway to enough.
+The show averages about 340 plays per episode. Henrik had been discouraged after seeing another show's download claims. On his own numbers he is well past break-even and more than halfway to enough.
 
-At the first quarterly review, two installations trace back to listeners. That is too few sales to prove a rate, so he keeps 0.5 percent, notes the evidence and decides his effort goes into reaching more farm owners in his service region, not a larger general audience.
+At the first quarterly review, two installations trace back to listeners. That is too few sales to prove a rate, so he keeps 0.5 percent, notes the evidence and decides his effort goes into reaching more building owners in his service region, not a larger general audience.
 
 ## Common Mistakes
 
@@ -129,8 +129,8 @@ On one page, write your model, the show's yearly cost, your average first-year v
 **Why:** Listeners needed falls as value per listener rises. A handful of project sales can meet the firm's goal, while sponsorship income at that audience size is small.
 
 ### Q3. After two quarters, your real conversion share turns out to be half of your guess. What should you do?
-- [x] Recalculate the three numbers with the real figure and decide whether to raise conversion, raise customer value or grow the audience
-- [ ] Keep the original numbers, since they were set at launch
+- [x] Recalculate the three numbers with the real figure, then choose which input to improve
+- [ ] Keep the original numbers, since they were set at launch and changing them mid-year moves the goalposts
 - [ ] End the show immediately
 - [ ] Switch to counting total downloads so the target looks closer
 

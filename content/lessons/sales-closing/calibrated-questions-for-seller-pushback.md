@@ -111,23 +111,23 @@ Write down the pushback you hear most often and the concession you usually make 
 ### Q1. A buyer asks, "Can you match the other quote, yes or no?" You are not able to match it. What is the best response?
 - [ ] "What would matching it achieve for you?"
 - [ ] "How am I supposed to do that?"
-- [ ] Silence, to let them reconsider
+- [ ] Silence for a few seconds, so that they have room to reconsider the demand
 - [x] A direct no with a short reason, followed by what you can do instead
 
 **Why:** A direct yes-or-no question about something you have already decided triggers the plain-no rule. Replying with a question here reads as evasion.
 
 ### Q2. You ask a buyer what is happening on the earlier date they want, and they explain a board presentation. What should you do next?
 - [ ] Ask a second calibrated question about why the board matters
-- [x] Respond with an option built around what the presentation actually requires
+- [x] Offer an option built around what the presentation requires
 - [ ] Agree to the earlier date for the whole project
 - [ ] Restate your original timeline without comment
 
 **Why:** The question surfaced a real constraint. The rule is to respond with substance, here an option sized to the real need, not another question or a blanket concession.
 
-### Q3. Why do calibrated questions need adapting for sales conversations?
-- [x] The seller and buyer keep working together afterwards, so anything that feels like evasion damages the relationship the deal depends on
-- [ ] Buyers cannot answer open questions
-- [ ] Open questions only work on the phone
-- [ ] Commercial buyers never make demands they do not mean
+### Q3. A buyer asks for a free trial month. You asked what the trial would need to prove, listened, and offered a paid pilot that covers it. They ask for the free month again. What do you do?
+- [x] Give a plain no with a short, true reason, and restate the pilot as the alternative
+- [ ] Ask another how or what question, this time about what a free month would show their team
+- [ ] Agree to the free month, because a request made twice must matter to them
+- [ ] Say nothing and wait for them to withdraw the request
 
-**Why:** In a continuing commercial relationship the way you negotiate is a preview of how you deliver, which is why the one-question limit and the plain-no rule matter.
+**Why:** You have already asked your one question on this issue, so the plain-no rule applies. A second question on the same point starts to sound like avoidance, and silence or giving in settles nothing.

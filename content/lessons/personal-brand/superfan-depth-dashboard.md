@@ -32,7 +32,7 @@ The pyramid tells you where people should go, and the book concentrates on the e
 
 ### 1. Define each level by a behavior you can observe
 
-A level is a thing someone did within a time window, not a feeling you have about them. Use the deepest behavior a person has shown.
+A level is a thing someone did within a time window, not a feeling you have about them. Tag each person with the deepest behavior they have shown.
 
 | Level | Example definition (adapt to your channels) |
 | --- | --- |
@@ -45,7 +45,7 @@ A note on email: privacy features in mail apps can record opens that never happe
 
 ### 2. Count monthly and manage the rates
 
-On the same day each month, count people at each level and work out three conversion rates:
+On the same day each month, count people at each level and work out three conversion rates. Count cumulatively: each level includes everyone in the levels above it, so a superfan is also counted as connected, active and casual.
 
 ```text
 Casual -> Active      = Active    / Casual
@@ -78,7 +78,7 @@ Finally, set the top count against the target you calculated in the lesson "1,00
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Priya designs small urban gardens and teaches through an email list called Small Plot, a paid planting-plan library and a seasonal workshop. Her list has grown to 4,800 and sales feel flat.
+*Hypothetical business; numbers are illustrative.* Noor teaches watercolour painting through an email list called Wet Edge, a paid lesson library and a seasonal workshop. Her list has grown to 4,800 and sales feel flat.
 
 Her first count:
 
@@ -93,7 +93,7 @@ Her true-fan target is 150 buyers spending about $400 a year. She has 31. The ga
 
 The reading is clear. A third of connected people become superfans, which is strong, but only 95 people are connected. The leak is Active to Connected: 1,300 people read and click, and almost none of them ever speak to her. More subscribers would mostly add to the base.
 
-Her one action: end every weekly email with a single question (send a photo of your worst corner and I will suggest one plant) and answer every reply personally for a month. She also schedules one free 30-minute live plot clinic.
+Her one action: end every weekly email with a single question (send a photo of the painting you gave up on and I will suggest one fix) and answer every reply personally for a month. She also schedules one free 30-minute live painting clinic.
 
 Two counts later, Connected stands at 210 and Active to Connected at 15 percent. Superfans have risen to 52. Connected to Superfan has dipped to 25 percent because the newly connected have not yet had a second thing to buy, which tells her the next action: a follow-on offer for workshop graduates.
 
@@ -114,14 +114,14 @@ Write your four behavioral definitions in a single table with a time window on e
 ### Q1. Your counts are Casual 12,000, Active 900, Connected 300, Superfan 60. Which transition should get this month's action?
 - [x] Casual to Active, because it has the lowest rate and a large level beneath it
 - [ ] Active to Connected, because community is the most important level
-- [ ] Connected to Superfan, because superfans are where revenue comes from
+- [ ] Connected to Superfan, because superfans are where nearly all of the revenue comes from
 - [ ] None; the priority is growing the casual audience past 20,000
 
 **Why:** Casual to Active is 7.5 percent against 33 and 20 percent for the others, and 12,000 people sit below it. Adding strangers to a base that already fails to return would widen the leak.
 
 ### Q2. Which definition of a superfan best fits this lesson?
 - [ ] Anyone who has followed you for more than two years
-- [ ] People who say in a survey that they love your content
+- [ ] People who say in a survey that they love your content and would recommend it to a friend
 - [ ] Your top one percent of followers by likes
 - [x] Someone who bought twice or referred a new member in the last twelve months
 

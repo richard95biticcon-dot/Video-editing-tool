@@ -73,7 +73,7 @@ A layout change succeeds when **plan mix** moves toward the intended option **an
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Parla Studio sells live online Spanish tutoring by monthly plan. Its page lists five plans from cheapest to dearest, highlights the top "Immersion" plan as most popular (it is not), opens each card with the price, shows annual plans as a monthly figure, and adds a pre-ticked $15 workbook at checkout.
+*Hypothetical business; numbers are illustrative.* Parla Tutoring sells live online Spanish tutoring by monthly plan. Its page lists five plans from cheapest to dearest, highlights the top "Immersion" plan as most popular (it is not), opens each card with the price, shows annual plans as a monthly figure, and adds a pre-ticked $15 workbook at checkout.
 
 Audit score: options 0, order 1, default 0, rows 1, price position 1, billing period 0, after the click 0. Total 3 of 14.
 
@@ -81,7 +81,7 @@ Current mix over 200 sign-ups: 110 choose Starter (one lesson a week, $96), 50 c
 
 Changes, with prices untouched:
 
-- Three plans shown; the two rarely chosen ones move behind "Need something different?".
+- Three plans shown: Starter, Steady and Intensive. The two rarely chosen ones, Immersion included, move behind "Need something different?".
 - Order becomes Intensive, Steady, Starter.
 - Steady is marked "Best for most adult beginners: enough practice to hold a simple conversation within a few months, in our tutors' experience".
 - Six comparison rows, led by lessons per week and homework feedback.
@@ -89,7 +89,7 @@ Changes, with prices untouched:
 - Annual plans show "$1,760 billed once a year (works out at $146.67 a month)".
 - The workbook becomes an unticked option.
 
-Over the next 200 sign-ups: 74 Starter, 98 Steady, 28 Intensive. The overall 30-day refund rate falls from 11 to 7 percent. Workbook revenue drops, which the owner accepts.
+Over the next 200 sign-ups: 74 Starter, 98 Steady, 28 Intensive. The overall 30-day refund rate falls from 11 to about 8 percent. Workbook revenue drops, which the owner accepts.
 
 ## Common Mistakes
 
@@ -105,9 +105,9 @@ Screenshot your price list and the screen that follows it. Score the seven point
 
 ### Q1. After a redesign, the share of buyers choosing the highlighted plan rises from 35 to 55 percent and 30-day refunds on that plan rise from 4 to 12 percent. How should you read this?
 - [ ] A success; plan mix moved in the intended direction
-- [ ] Refunds are unrelated to layout, so ignore them
+- [ ] Refunds are unrelated to layout, so judge the redesign on plan mix alone
 - [ ] The plan's price should be raised
-- [x] The layout is steering wrong-fit buyers into the plan and needs to be revised
+- [x] The layout is steering wrong-fit buyers into the plan
 
 **Why:** Success requires plan mix to shift while refunds hold steady. A tripled refund rate shows the layout persuaded people the plan did not suit.
 

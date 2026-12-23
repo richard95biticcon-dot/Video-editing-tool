@@ -24,7 +24,7 @@ Everyone agrees you should hire people who are better than you. Almost nobody ex
 
 In *Ogilvy on Advertising*, David Ogilvy describes giving each newly appointed office head a set of Russian nesting dolls. Inside the smallest was a message carrying his rule: a leader who hires people smaller than themselves shrinks the company layer by layer, and a leader who hires people bigger than themselves builds a company of giants.
 
-The principle is about compounding. Each manager's hiring standard sets the ceiling for the level below, so a small amount of defensiveness at the top becomes a large amount of mediocrity at the bottom. Ogilvy treated the willingness to hire stronger people as a test of a leader's confidence.
+The principle is about compounding. Each manager's hiring standard sets the ceiling for the level below, so a small amount of defensiveness at the top becomes a large amount of mediocrity at the bottom. Read this way, the willingness to hire stronger people is a test of a leader's confidence.
 
 ## The Upgrade
 

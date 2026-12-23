@@ -83,7 +83,7 @@ Give each sponsor a dedicated short link or code so responses can be counted. Ex
 
 *Hypothetical business; numbers are illustrative.* The Long Way Round is a weekly show for amateur long-distance cyclists with about 3,000 listeners per episode. Its new sponsor, Quietlink, makes a hot-melt chain wax. The sponsor's brief lists seven talking points, including "lasts up to three times longer than oil".
 
-The host, Dara, has no way to verify the "three times" claim and has not used the wax. She asks for a sample, waxes two chains, and rides for five weeks. Her concrete detail: she rode 410 kilometers across two wet weekends and wiped the chain with a dry cloth instead of degreasing it.
+The host, Mirela, has no way to verify the "three times" claim and has not used the wax. She asks for a sample, waxes two chains, and rides for five weeks. Her concrete detail: she rode 410 kilometers across two wet weekends and wiped the chain with a dry cloth instead of degreasing it.
 
 Her read, from bullets:
 
@@ -121,7 +121,7 @@ Choose a product you already use that your listeners would benefit from, whether
 
 ### Q2. Your dedicated link shows 40 visits across a six-episode campaign, and the sponsor is unsure whether it worked. What is the most useful next step?
 - [ ] Offer a refund, because 40 visits proves the ads failed
-- [x] Ask the sponsor to check how many new customers named the show when asked how they heard about the brand
+- [x] Ask the sponsor how many new customers named the show
 - [ ] Add three more offers to the next read
 - [ ] Stop mentioning that the segment is sponsored
 

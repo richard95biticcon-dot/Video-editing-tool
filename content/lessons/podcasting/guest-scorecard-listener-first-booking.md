@@ -53,7 +53,7 @@ Score each candidate from 1 to 5 on every factor. Maximum 25.
 - **Minimum to book: 18 out of 25.**
 - **Relevance below 4 is a veto**, whatever the total. An entertaining episode about the wrong problem teaches your listener that the show is not for them.
 - **Evidence, not impression.** Score freshness by skimming the titles of the guest's recent appearances. Score specifics and clarity by listening to ten minutes of them speaking anywhere, or from a short screening call.
-- **The practitioner reserve.** At least one episode in every four goes to someone doing the work who has never been on a podcast. They score low on sharing and high on freshness and specifics, and their episodes are the ones no competitor can publish.
+- **The practitioner reserve.** At least one episode in every four goes to someone doing the work who has never been on a podcast. They usually score low on sharing and high on freshness and specifics, and their episodes are the ones no competitor can publish.
 
 A practical warning about the reserve: first-time guests need more help. Budget a pre-call and expect to edit more.
 
@@ -76,7 +76,7 @@ She scores three candidates:
 | --- | --- | --- | --- | --- | --- | --- |
 | Television chef with a restaurant group | 2 | 1 | 2 | 5 | 1 | 11 |
 | Author of a popular hospitality book | 4 | 2 | 4 | 5 | 2 | 17 |
-| Owner of a 40-seat bistro who rebuilt her rota around a four-day week | 5 | 5 | 5 | 3 | 4 | 22 |
+| Owner of a 40-seat bistro who rebuilt her rota around a four-day week | 5 | 5 | 5 | 3 | 2 | 20 |
 
 The chef fails the veto and the minimum. The author misses by one point; Odile notes that a new angle, such as the chapter the author cut, would lift freshness and reopens the question later. The bistro owner is booked, with a 15-minute pre-call because she has never been recorded.
 
@@ -105,8 +105,8 @@ Write your listener's current problem in one sentence. Then score the last three
 **Why:** Fame has to pass the same test as any guest. Without a fresh, relevant angle the episode duplicates what listeners can already hear elsewhere.
 
 ### Q2. A candidate scores 5 on freshness, specifics, clarity and sharing but 2 on relevance, for a total of 22. What does the scorecard say?
-- [x] Do not book for now, because relevance below 4 is a veto regardless of the total
-- [ ] Book, because 22 is well above the minimum of 18
+- [x] Do not book for now; relevance below 4 is a veto
+- [ ] Book, because 22 is well above the minimum of 18 and four of the five factors are at the maximum
 - [ ] Book, but shorten the episode
 - [ ] Book only if they promise to share the episode
 
@@ -115,7 +115,7 @@ Write your listener's current problem in one sentence. Then score the last three
 ### Q3. Your next eight slots are filled with guests scoring 19 to 23, all of whom have been interviewed before. What should you change?
 - [ ] Nothing; every guest clears the minimum
 - [ ] Raise the minimum score to 21
-- [ ] Replace the lowest scorer with the most famous person available
-- [x] Swap two slots to practitioners who have never been interviewed, and schedule pre-calls with them
+- [ ] Replace the lowest scorer with the most recognizable name who will say yes
+- [x] Swap two slots to never-interviewed practitioners
 
 **Why:** The reserve asks for at least one in four. Those episodes supply stories no other show has, which a slate of experienced guests cannot.
