@@ -1,0 +1,389 @@
+{
+  "track": "seo",
+  "overview": "How to earn organic discovery in classic search results and inside AI-generated answers. For founders, freelancers, in-house marketers and creators who want search to become a compounding source of buyers rather than a guessing game. You start by learning how a page gets found and what search systems reward, then build keyword research, on-page craft, topical authority, technical health and links, and finish with local, product, international and AI-answer visibility. Each lesson takes a proven teaching and adds a diagnostic, decision rule or metric you can use the same day.",
+  "outcomes": [
+    "Diagnose why a page or a whole site is not getting organic traffic and choose the fix that matches the cause",
+    "Build a keyword and topic plan prioritized by buyer intent, business potential and the realistic chance of ranking",
+    "Create and structure pages that add something new, satisfy search intent and earn the click",
+    "Keep a site technically sound and earn links on merit without tactics that break search engine policies",
+    "Measure and grow visibility in local results, product search and AI-generated answers, including when no click happens"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "How Search Works and Where SEO Fits",
+      "description": "The mental model everything else rests on: how a page moves from published to ranked, what searchers want, what quality means to a search engine, whether SEO suits your business, and how to keep score from day one.",
+      "lessons": [
+        {
+          "slug": "crawl-index-rank-triage",
+          "title": "Crawl, Index, Rank: Find the Stage Where Your Page Is Getting Lost",
+          "level": "beginner",
+          "objective": "Diagnose whether a page with no organic traffic is failing at crawling, indexing, ranking or the click, and choose the fix that matches.",
+          "baseline": "Google Search Central — How Search Works: every page passes through crawling, indexing and serving of results, and a failure at an earlier stage makes work on later stages pointless.",
+          "upgrade": "Turns the three stages into a five-minute triage read in a fixed order (a site: search, then Search Console URL Inspection, then the performance report) with one decision table that maps each finding — not discovered, crawled but not indexed, indexed but not ranking, ranking but not clicked — to its specific fix, so beginners stop rewriting content when the page was never indexed."
+        },
+        {
+          "slug": "search-intent-read-the-results-page",
+          "title": "Search Intent: Read the Results Page Before You Write a Word",
+          "level": "beginner",
+          "objective": "Classify the intent behind any query from its results page and decide whether the page you can make is the kind that can rank for it.",
+          "baseline": "Andrei Broder — A Taxonomy of Web Search (2002): queries are navigational, informational or transactional, so similar words can hide very different needs.",
+          "upgrade": "Updates the three classes for current results pages: adds commercial investigation as a fourth class, treats page features (map packs, shopping results, video, forum threads, AI answers) as evidence of what searchers want, and supplies a decision rule for mixed-intent queries — if none of the top results is the type of page you can produce, choose a different keyword instead of hoping to be the exception."
+        },
+        {
+          "slug": "is-seo-the-right-channel-fit-scorecard",
+          "title": "Is SEO Worth It for You? A Fit Scorecard Before You Invest a Year",
+          "level": "beginner",
+          "objective": "Score your business on five factors and decide whether to commit to SEO, run a small test first, or prioritize another channel.",
+          "baseline": "Rand Fishkin — Lost and Founder: SEO behaves like a flywheel that is slow and discouraging to start but compounds once content, links and rankings reinforce one another.",
+          "upgrade": "Fixes the blind spot that not every business has a flywheel to spin. Adds a five-factor scorecard (existing search demand, click potential after ads and AI answers, ability to publish real expertise, customer value high enough to fund a slow start, and runway to wait) with a decision rule: commit fully, run a ten-page bottom-of-funnel test, or choose a faster channel first."
+        },
+        {
+          "slug": "eeat-evidence-on-the-page",
+          "title": "E-E-A-T Without the Myths: Put Proof of Experience and Trust on the Page",
+          "level": "beginner",
+          "objective": "Explain what E-E-A-T is and is not, and add visible evidence of experience, expertise and trust to an existing page.",
+          "baseline": "Google — Search Quality Rater Guidelines: human raters assess pages for experience, expertise, authoritativeness and trust, with trust the most important and the bar highest for Your Money or Your Life topics.",
+          "upgrade": "Fixes the common misreading that E-E-A-T is a score you raise with an author box. Explains it as a description of what Google's systems try to reward, then converts it to a page-level evidence checklist (who wrote it and why they qualify, first-hand proof such as original photos, tests or numbers, cited sources, clear ownership and contact details) with a stricter tier for health, money and safety topics."
+        },
+        {
+          "slug": "seo-scoreboard-brand-vs-non-brand",
+          "title": "Build an SEO Scoreboard: Separate Brand from Non-Brand and Track What Compounds",
+          "level": "beginner",
+          "objective": "Set up a monthly organic search report that shows real SEO progress and points to the next action.",
+          "baseline": "Established practice: reporting organic performance from Google Search Console's performance report — clicks, impressions, click-through rate and average position.",
+          "upgrade": "Adds the split most beginner reports miss: branded versus non-branded queries, so existing awareness is not mistaken for SEO progress. Defines four numbers to track monthly (non-brand clicks, count of pages earning clicks, queries sitting in positions 4 to 15, and conversions from organic landing pages) with a stated response for when each one stalls."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Keyword and Topic Research That Starts with Buyers",
+      "description": "Finding what to target: sourcing topics from real buyer questions, picking battles a site of your size can win, ranking opportunities by business value, and mapping keywords to pages so they never compete.",
+      "lessons": [
+        {
+          "slug": "big-5-questions-to-keyword-list",
+          "title": "Turn the Big 5 Buyer Questions into a Search-Validated Keyword List",
+          "level": "beginner",
+          "objective": "Convert the questions your buyers ask before purchasing into a keyword list sorted by whether each can win search traffic.",
+          "baseline": "Marcus Sheridan — They Ask, You Answer: buyers research five subjects before they purchase (cost, problems, comparisons, reviews and best-in-class), and the company that answers them honestly earns trust.",
+          "upgrade": "Sheridan's method tells you what to answer, not which answers can win search. Adds a validation pass: rephrase each sales-team question the way searchers type it, check the results page for demand and click potential, and sort every question into rank-for-search, publish-for-sales-use-only, or skip, so SEO effort goes to questions with both buyer value and a winnable results page."
+        },
+        {
+          "slug": "long-tail-keywords-a-new-site-can-win",
+          "title": "Win the Long Tail First: Choose Keywords a New Site Can Actually Rank For",
+          "level": "beginner",
+          "objective": "Judge whether a keyword is winnable for your site today by inspecting the results page rather than trusting a difficulty score.",
+          "baseline": "Chris Anderson — The Long Tail, as applied to search by established SEO practice: most searches are specific, low-volume phrases that together outweigh the few high-volume head terms.",
+          "upgrade": "Turns the principle into a winnability test that does not depend on a tool's difficulty number: inspect the top results for weakness signals (forum threads, thin or outdated pages, sites no stronger than yours, mismatched intent), target only keywords showing at least two, and move up to broader terms as each page reaches the first page."
+        },
+        {
+          "slug": "score-keywords-by-business-potential",
+          "title": "Score Keywords by Business Potential, Not Search Volume",
+          "level": "beginner",
+          "objective": "Prioritize a keyword list with a scoring sheet that puts buying intent and product fit ahead of traffic volume.",
+          "baseline": "Tim Soulo and Ahrefs — the business potential score, which rates a topic by how naturally your product can be presented as the solution; Benji Hyam and Devesh Khanal of Grow and Convert — Pain Point SEO, which starts with high-buying-intent keywords instead of high-volume ones.",
+          "upgrade": "Combines the two into one prioritization formula — business potential multiplied by winnability and click potential — with a scoring sheet, and adds the proof metric: leads, sign-ups or sales per article rather than sessions, so a low-traffic comparison page can be shown to outperform a high-traffic definition post."
+        },
+        {
+          "slug": "audience-research-topics-keyword-tools-miss",
+          "title": "Find the Topics Keyword Tools Miss with Audience Research",
+          "level": "beginner",
+          "objective": "Discover and validate search topics that keyword tools report as having no volume, using evidence from where your audience talks.",
+          "baseline": "Rand Fishkin — SparkToro audience research: study what your audience reads, watches, follows and talks about before deciding what to create, instead of starting from a keyword tool.",
+          "upgrade": "Turns audience research into a keyword-discovery routine for zero-volume topics: mine community threads, sales-call language, on-site search logs and Search Console queries, then apply a three-signal rule — publish when the same question appears in three independent places — and confirm afterwards with Search Console impressions."
+        },
+        {
+          "slug": "keyword-map-one-page-one-intent",
+          "title": "One Page, One Intent: Build a Keyword Map That Prevents Cannibalization",
+          "level": "intermediate",
+          "objective": "Group keywords into pages correctly and maintain a keyword map that stops your own pages from competing with each other.",
+          "baseline": "Established practice: keyword mapping — assign each target keyword to exactly one URL so pages do not compete for the same query.",
+          "upgrade": "Replaces guesswork about which keywords belong together with a results-overlap rule: if two keywords return mostly the same top results they are one page, and if the results differ they are two. Adds a map template (URL, primary keyword, secondary keywords, intent, status) and a Search Console check that exposes existing cannibalization — several URLs trading places for one query."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "On-Page SEO and Content Worth Ranking",
+      "description": "Making the page itself: briefing from the results page, adding information nobody else has, structuring answers for scanners, winning the click, and using AI assistance without publishing pages that exist only to rank.",
+      "lessons": [
+        {
+          "slug": "content-brief-from-the-serp-three-cs",
+          "title": "Write a Content Brief from the Results Page with the Three Cs",
+          "level": "intermediate",
+          "objective": "Produce a one-page content brief that matches search intent and states what the new page will add.",
+          "baseline": "Ahrefs — the three Cs of search intent: read the top results for the dominant content type, content format and content angle before creating a page.",
+          "upgrade": "Turns the three Cs into a brief template any writer can follow and adds two lines the original leaves out: the must-answer questions (from People Also Ask and competitor headings) and a contribution line stating what this page offers that no current result does — so matching intent does not collapse into copying the top ten."
+        },
+        {
+          "slug": "information-gain-beyond-10x-content",
+          "title": "10x Content, Updated: Add Information Gain Instead of More Words",
+          "level": "intermediate",
+          "objective": "Score a draft for original contribution and raise it above the level of a summary before it is published.",
+          "baseline": "Rand Fishkin — 10x content: aim to publish something ten times better than the best result currently ranking for the query.",
+          "upgrade": "Fixes how the idea was widely misapplied — as longer, more comprehensive rewrites of the same facts, which AI now produces at no cost. Redefines better as new, with a rubric of five contribution types (original data, first-hand testing, named expert input, a usable tool or template, specific worked examples) and a rule that a page needs at least two before it goes live."
+        },
+        {
+          "slug": "answer-first-page-structure",
+          "title": "Answer First: Structure Pages for Scanners and Featured Snippets",
+          "level": "intermediate",
+          "objective": "Restructure a page so each section answers its question immediately and qualifies for snippet-style placements.",
+          "baseline": "Jakob Nielsen — How Users Read on the Web and the inverted pyramid: people scan web pages rather than read them, so state the conclusion first and support it afterwards.",
+          "upgrade": "Applies the inverted pyramid at section level for search: a block template of question-style heading, a short self-contained answer, then depth in lists or tables. Adds a checklist for featured snippet and People Also Ask eligibility and the metric to watch — Search Console clicks and impressions for question queries before and after restructuring."
+        },
+        {
+          "slug": "title-tags-and-snippets-that-win-the-click",
+          "title": "Title Tags and Snippets: Win More Clicks from Rankings You Already Have",
+          "level": "intermediate",
+          "objective": "Find pages with weak click-through rate for their position and rewrite their titles and descriptions to earn more clicks.",
+          "baseline": "Established practice, as set out in Google's SEO Starter Guide: give each page a unique, accurate title and meta description, because they shape how the result appears to searchers.",
+          "upgrade": "Adds a diagnostic and a test loop: use Search Console to find pages whose click-through rate is low for their average position, rewrite with a four-part title formula (keyword, specific benefit, differentiator, brand), lower the chance of Google rewriting the title by keeping it consistent with the main heading, and compare click-through rate at the same position over matching periods."
+        },
+        {
+          "slug": "ai-assisted-content-people-first-gate",
+          "title": "Publish AI-Assisted Content Without Crossing into Scaled Content Abuse",
+          "level": "intermediate",
+          "objective": "Apply a pre-publish gate that keeps AI-assisted pages on the right side of search quality guidance and spam policy.",
+          "baseline": "Google Search Central — guidance on helpful, reliable, people-first content and its Who, How and Why questions; Google's spam policy on scaled content abuse targets mass-produced pages made mainly to rank, however they are produced.",
+          "upgrade": "Converts the guidance into a pass-or-fail gate for AI-assisted drafts: a named accountable author, a first-hand element AI could not supply, verified facts, a reader need beyond ranking, and a reason this page should exist separately from its neighbours. Adds a volume rule — never publish faster than a qualified person can review — and covers only the search-policy angle, leaving AI workflow design to the AI for Marketers track."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Topical Authority and Site Architecture",
+      "description": "Moving from single pages to a site that is recognized for a subject: topic clusters, a structure that people and crawlers can follow, internal links that send authority where it matters, disciplined content upkeep, and a brand that search systems recognize as an entity.",
+      "lessons": [
+        {
+          "slug": "topic-clusters-that-rank-as-a-unit",
+          "title": "Build a Topic Cluster That Ranks as a Unit",
+          "level": "intermediate",
+          "objective": "Plan a pillar-and-cluster set of pages for one subject and measure its performance as a whole.",
+          "baseline": "HubSpot — the topic cluster model: a broad pillar page linked to and from a set of narrower cluster pages, signalling depth on a subject.",
+          "upgrade": "Fixes the common failure of clusters built from keyword exports with thin, overlapping spokes: build the map from the questions a buyer must resolve, give every spoke a distinct intent, finish one cluster before starting another, and measure at cluster level — total non-brand clicks and number of ranking pages — rather than judging pages one at a time."
+        },
+        {
+          "slug": "site-architecture-silos-with-sensible-cross-links",
+          "title": "Design a Site Structure Search Engines and Buyers Can Both Follow",
+          "level": "intermediate",
+          "objective": "Organize a site into themed sections with a navigation and URL structure that keeps every important page easy to reach.",
+          "baseline": "Bruce Clay — SEO siloing: organize a site into clearly themed sections, through directory structure and linking, so each section demonstrates relevance for its subject.",
+          "upgrade": "Fixes the blind spot of strict silos, which forbid cross-section links that readers genuinely need. Keeps the themed hierarchy for URLs and navigation but replaces the no-cross-linking rule with a usefulness test, and adds a click-depth audit — every page that matters reachable within three clicks of the home page — plus a starter structure for sites under a hundred pages."
+        },
+        {
+          "slug": "internal-links-route-authority-to-money-pages",
+          "title": "Internal Links: Route Authority and Context to the Pages That Matter Most",
+          "level": "intermediate",
+          "objective": "Run a repeatable internal linking routine that strengthens priority pages and removes orphan pages.",
+          "baseline": "Larry Page and Sergey Brin — PageRank: links pass authority from page to page, which applies to the links inside your own site as well as to links from other sites.",
+          "upgrade": "Turns the principle into a monthly routine: list the pages holding the most external links, add contextual links from them to priority pages with descriptive anchor text, find and fix orphan pages, and track internal links pointing at each priority page alongside its ranking movement. Includes the anchor-text line: descriptive and varied, never one exact phrase repeated sitewide."
+        },
+        {
+          "slug": "content-audit-refresh-merge-or-remove",
+          "title": "Refresh, Merge or Remove: A Content Audit That Lifts the Whole Site",
+          "level": "intermediate",
+          "objective": "Audit existing content with a decision table and act on declining, overlapping and dead-weight pages.",
+          "baseline": "Established practice: the content audit — review existing pages and decide whether to keep, improve, consolidate or remove each one.",
+          "upgrade": "Supplies the decision table most audits lack, using twelve months of Search Console and analytics data: declining pages with a good history get a substantive refresh, overlapping pages are merged with redirects, and pages with no traffic, links or business purpose are removed. Defines a real refresh (new information, not a changed date) and a decay alert for pages that have lost a set share of their clicks."
+        },
+        {
+          "slug": "entity-home-make-your-brand-recognizable",
+          "title": "Things, Not Strings: Make Your Brand an Entity Search Engines Recognize",
+          "level": "intermediate",
+          "objective": "Establish consistent, machine-readable facts about your brand so search engines and AI assistants identify it correctly.",
+          "baseline": "Google — the Knowledge Graph and its things, not strings principle: search understands people, organizations and concepts as connected entities rather than as matching text.",
+          "upgrade": "Turns the concept into an entity checklist for a small brand: one authoritative About page as the entity home, Organization structured data with sameAs links, and the same name, description and category on every profile and directory. Adds a test — search your brand name and ask an AI assistant what the company does — and explains why consistent entity facts now also shape how assistants describe you."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Technical SEO and Troubleshooting",
+      "description": "The technical fundamentals a marketer needs to own or brief well: controlling what gets indexed, confirming search engines can render the page, fixing real speed problems, using structured data properly, and diagnosing a traffic drop methodically.",
+      "lessons": [
+        {
+          "slug": "control-indexing-robots-noindex-canonical",
+          "title": "Control What Gets Indexed: Robots.txt, Noindex and Canonicals Without the Mix-Ups",
+          "level": "intermediate",
+          "objective": "Choose the correct control for any crawling, indexing or duplication problem and avoid combinations that cancel each other out.",
+          "baseline": "Google Search Central documentation, building on Martijn Koster's Robots Exclusion Protocol: robots.txt controls crawling, noindex controls indexing, and canonical tags consolidate duplicate URLs.",
+          "upgrade": "Replaces three half-remembered rules with one decision table — what you want to happen, which control to use, and what never to combine it with — covering classic conflicts such as blocking a page in robots.txt so its noindex is never seen. Adds a monthly review of Search Console's page indexing report and a rule for when excluded pages signal a real problem rather than normal housekeeping."
+        },
+        {
+          "slug": "rendering-check-google-sees-what-visitors-see",
+          "title": "Make Sure Google Sees What Your Visitors See: Rendering and Mobile Checks",
+          "level": "intermediate",
+          "objective": "Verify that a page's important content and links are visible to search engine and AI crawlers, not only to human visitors.",
+          "baseline": "Google Search Central — JavaScript SEO basics and mobile-first indexing: Google crawls, renders and then indexes a page, and it evaluates the mobile version.",
+          "upgrade": "Adds a four-check test a marketer can run without a developer: compare the rendered HTML in URL Inspection with the visible page, confirm navigation uses real links, confirm key content does not wait for a click or scroll, and confirm mobile carries the same content as desktop. Updates the stakes: several AI crawlers have been observed not to run JavaScript, so critical content belongs in the initial HTML."
+        },
+        {
+          "slug": "core-web-vitals-fix-what-users-feel",
+          "title": "Core Web Vitals: Fix the Speed Problems Users Actually Feel",
+          "level": "intermediate",
+          "objective": "Read Core Web Vitals field data by page template, brief the highest-impact fixes, and know when to stop.",
+          "baseline": "Google — Core Web Vitals: field-measured signals of page experience covering loading (Largest Contentful Paint), responsiveness (Interaction to Next Paint) and visual stability (Cumulative Layout Shift).",
+          "upgrade": "Fixes the habit of chasing a perfect lab score. Teaches triage by page template using real-user field data, a short list of the usual causes behind each metric, and a stop rule: once revenue-critical templates pass the good thresholds, further speed work must be justified by conversion data rather than ranking hopes, because relevance outweighs page experience in ranking."
+        },
+        {
+          "slug": "structured-data-for-rich-results",
+          "title": "Structured Data That Earns Rich Results, Not Just a Passing Validator",
+          "level": "intermediate",
+          "objective": "Select, implement and evaluate structured data for the page types where it changes how results appear.",
+          "baseline": "Schema.org (founded by Google, Microsoft, Yahoo and Yandex) and Google's structured data guidelines: a shared vocabulary for describing page content to machines, which can qualify pages for rich results.",
+          "upgrade": "Adds a selection rule and a proof step: choose markup by page type and by which rich results are currently supported instead of marking up everything, keep markup identical to what visitors can see, and judge success by rich-result appearances and click-through rate in Search Console. States the limit honestly: markup clarifies and qualifies; it does not raise rankings by itself."
+        },
+        {
+          "slug": "diagnose-an-organic-traffic-drop",
+          "title": "Diagnose an Organic Traffic Drop Before You Change Anything",
+          "level": "advanced",
+          "objective": "Work through an ordered decision tree to isolate the cause of an organic traffic drop and respond proportionately.",
+          "baseline": "Google Search Central — Debugging drops in Google Search traffic: drops have distinct causes (technical faults, manual actions, algorithm updates, seasonality, shifting interest) that appear as different patterns in the data.",
+          "upgrade": "Turns the guidance into a decision tree that rules out cheap explanations first: tracking fault, seasonality, brand versus non-brand, lost clicks at stable rankings (a results-page or AI-answer change), then page-group and query-group segmentation to separate technical causes from a quality reassessment after a core update. Gives the response for each branch and a rule against sitewide changes before the cause is isolated."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Links, Authority and Digital PR",
+      "description": "Earning authority on merit: judging what a link is worth, rebuilding a famous outreach tactic for crowded inboxes, creating assets writers cite, running digital PR for SEO, and recovering links you have already earned.",
+      "lessons": [
+        {
+          "slug": "judge-link-quality-in-60-seconds",
+          "title": "Judge a Link in 60 Seconds: Relevance, Audience and Editorial Merit",
+          "level": "intermediate",
+          "objective": "Score any link opportunity with a five-point rubric and recognize offers that breach search engine link policies.",
+          "baseline": "Eric Ward — Ultimate Guide to Link Building (with Garrett French): pursue links on merit, the kind worth having for the visitors they send regardless of any effect on rankings.",
+          "upgrade": "Turns Ward's principle into a five-point scoring rubric (topical relevance, a real audience, editorial placement, the company the link keeps, and whether you would want it if search engines ignored it) so decisions do not rest on a third-party authority score, and lists the patterns Google's link spam policies target so members know which offers to refuse."
+        },
+        {
+          "slug": "skyscraper-technique-rebuilt",
+          "title": "The Skyscraper Technique, Rebuilt for Inboxes Full of Copycat Pitches",
+          "level": "intermediate",
+          "objective": "Run a link outreach campaign built on why people linked to an existing page, with a clear rule for when to stop.",
+          "baseline": "Brian Dean — the skyscraper technique: find content that has already earned many links, create something better, and ask the people who linked to the original to link to yours.",
+          "upgrade": "Fixes where the original now breaks down: taller versions of the same article give linkers no reason to switch, and templated outreach is ignored. Adds a link-intent step — record why each site linked to the original — then builds an asset that beats that specific reason, contacts only the linkers it applies to, and sets a stop rule based on links earned per hundred emails sent."
+        },
+        {
+          "slug": "linkable-assets-people-need-to-cite",
+          "title": "Create a Linkable Asset Writers Need to Cite",
+          "level": "intermediate",
+          "objective": "Choose and build one linkable asset suited to your resources and format it so it earns citations without constant outreach.",
+          "baseline": "Established practice: linkable assets — original data, statistics pages, free tools and definitive references attract links because writers need sources to cite.",
+          "upgrade": "Adds an asset selector matched to resources (data you already hold, a small survey, a calculator, a carefully sourced statistics page), a citation-ready format (headline finding, method, date, a chart worth embedding), and the passive-link mechanism: target the queries writers search while drafting so the asset is found when a source is needed. Measures referring domains per asset at ninety days."
+        },
+        {
+          "slug": "digital-pr-links-from-sites-buyers-read",
+          "title": "Digital PR for SEO: Earn Links from the Sites Your Buyers Actually Read",
+          "level": "intermediate",
+          "objective": "Plan a digital PR campaign for SEO with a target list drawn from your audience's real sources and a scorecard beyond link count.",
+          "baseline": "Wil Reynolds — Real Company Stuff: stop manufacturing links and do things a real company does that deserve attention, so links follow as a by-product.",
+          "upgrade": "Combines Reynolds's principle with audience-source research in the manner of Rand Fishkin's SparkToro: build the target list from the publications, newsletters and podcasts your buyers already follow rather than from the highest authority scores, and score campaigns on relevant referring domains, referral visits and branded search lift. Covers the SEO payoff only; pitch craft belongs to the PR track."
+        },
+        {
+          "slug": "link-reclamation-recover-links-you-earned",
+          "title": "Reclaim Links You Already Earned: Broken Pages, Lost Links and Unlinked Mentions",
+          "level": "intermediate",
+          "objective": "Recover lost link value through a quarterly reclamation routine ordered by return on effort.",
+          "baseline": "Established practice: link reclamation — recover value from backlinks pointing at broken pages, links that have been removed, and brand mentions that never linked.",
+          "upgrade": "Orders the work by yield per hour: first redirect your own dead URLs that still have backlinks (no outreach required), then pursue recently lost links, then unlinked mentions — with a short request template for each and a quarterly routine, so reclamation becomes a habit instead of a one-off cleanup."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Local, Product, International and Programmatic SEO",
+      "description": "Applying the fundamentals to specific situations: local pack visibility, product and category targeting for stores, filter-heavy catalogues, multi-country sites, and pages generated at scale without drifting into spam.",
+      "lessons": [
+        {
+          "slug": "local-pack-relevance-distance-prominence",
+          "title": "Rank in the Local Pack: Work the Factors You Can Actually Move",
+          "level": "intermediate",
+          "objective": "Sort local ranking factors by how much control you have and measure local visibility across a service area.",
+          "baseline": "Google — local results are ranked mainly by relevance, distance and prominence; Darren Shaw and Whitespark — the Local Search Ranking Factors survey (begun by David Mihm), which gathers practitioner consensus on what drives local visibility.",
+          "upgrade": "Sorts the factors into a control matrix — what you can change this week (primary category, services, profile completeness), over months (reviews, local links, location pages) and not at all (the searcher's distance) — and adds a grid-style rank check from several points in the service area so progress is not judged from one desk. Covers search mechanics only; review generation belongs to the local business track."
+        },
+        {
+          "slug": "ecommerce-category-vs-product-page-targeting",
+          "title": "Product SEO: Decide Which Queries Belong to Category, Product and Guide Pages",
+          "level": "intermediate",
+          "objective": "Assign store keywords to the right page type and handle out-of-stock and discontinued products without losing rankings.",
+          "baseline": "Established practice in ecommerce SEO: category pages target broad product-type searches, while product pages target specific model and attribute searches.",
+          "upgrade": "Adds a results-page test for assigning each query to the right page type, a category page template (a short useful introduction, subcategory links, buyer questions, filters promoted to pages only where they deserve one), and lifecycle rules for out-of-stock, seasonal and discontinued products so rankings and link value are not thrown away with a deleted URL."
+        },
+        {
+          "slug": "faceted-navigation-and-crawl-budget",
+          "title": "Faceted Navigation: Stop Filters from Flooding Google with Duplicate URLs",
+          "level": "advanced",
+          "objective": "Decide which filter combinations deserve indexable pages and verify that crawling is concentrated on pages you want ranked.",
+          "baseline": "Google Search Central — crawl budget (crawl capacity and crawl demand) and its guidance on faceted navigation: filter combinations can generate near-endless URLs that waste crawling and dilute signals.",
+          "upgrade": "Provides a facet decision rule based on demand: a filter combination gets an indexable, internally linked page only when people search for it and the page shows distinct stock; every other combination is kept out by a stated method. Adds verification through server logs or Search Console crawl stats — the share of crawl requests reaching pages you want indexed."
+        },
+        {
+          "slug": "international-seo-hreflang-and-market-choice",
+          "title": "International SEO: Choose Markets and Get Hreflang Right the First Time",
+          "level": "advanced",
+          "objective": "Select markets from existing demand, choose a URL structure, and implement hreflang without the errors that most often break it.",
+          "baseline": "Aleyda Solis — international SEO practice: decide between language and country targeting, choose a URL structure, and use hreflang annotations to connect the versions.",
+          "upgrade": "Adds the step before any tags: a market-selection check using existing impressions and conversions by country, so expansion follows demand rather than a translation budget. Then gives the hreflang rules that fail most often as a checklist (return links, self-reference, correct codes, a default version), a localize-not-translate standard for keywords, and Search Console country filters as the proof it worked."
+        },
+        {
+          "slug": "programmatic-seo-pages-that-deserve-to-exist",
+          "title": "Programmatic SEO: Scale Pages That Each Deserve to Exist",
+          "level": "advanced",
+          "objective": "Evaluate a programmatic page idea, launch it in controlled batches, and keep it clear of doorway and scaled content abuse.",
+          "baseline": "Eli Schwartz — Product-Led SEO: the strongest organic growth comes from building a scalable, product-like asset that meets search demand, rather than writing articles keyword by keyword.",
+          "upgrade": "Adds the guardrail current spam policies demand: a page-level value test (unique data or utility on every page, not a swapped city or product name), a pattern-demand check before building, release in batches with an indexation and engagement threshold that must be met before the next batch ships, and a plain statement of the line between a programmatic asset and doorway or scaled content abuse."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Visibility in AI-Generated Answers",
+      "description": "The current edge: how AI assistants assemble answers, what makes content citable, how to earn a place on the third-party sources assistants draw from, who to let crawl your site, and how to measure visibility when no click happens.",
+      "lessons": [
+        {
+          "slug": "how-ai-answers-are-assembled-query-fan-out",
+          "title": "How AI Answers Are Assembled: Cover the Questions Behind the Question",
+          "level": "advanced",
+          "objective": "Map the sub-questions an AI assistant is likely to research for a topic and write passages that can be retrieved and cited individually.",
+          "baseline": "Patrick Lewis and co-authors — retrieval-augmented generation (2020): a model retrieves passages and writes its answer from them; Google describes its AI search features as using query fan-out, issuing many related searches for a single question.",
+          "upgrade": "Turns the mechanism into a content method: for a priority topic, list the sub-questions an assistant would plausibly research, map each to an existing passage or a gap, and write self-contained passages that still make sense when lifted out of the page. States the limit honestly — the sub-queries are inferred, not published — and adds a monthly manual check of whether your pages appear among the cited sources."
+        },
+        {
+          "slug": "citation-worthy-content-geo-evidence",
+          "title": "Become the Source AI Cites: What the GEO Research Does and Does Not Prove",
+          "level": "advanced",
+          "objective": "Apply a citability rubric to existing pages while understanding the limits of the published research behind it.",
+          "baseline": "Pranjal Aggarwal and co-authors — GEO: Generative Engine Optimization (2024): in their experiments, adding citations, quotations and statistics to content increased its visibility in generative engine answers, while keyword stuffing did not help.",
+          "upgrade": "Fixes two blind spots: the study tested particular engines and query sets, so its results are directional rather than a formula, and inventing statistics to exploit the finding would be dishonest and easily exposed. Converts the findings into a citability rubric — verifiable claims with sources, named expert statements, original numbers with their method, plain definitional sentences — applied first to pages that already rank."
+        },
+        {
+          "slug": "barnacle-seo-for-ai-third-party-presence",
+          "title": "Be Recommended, Not Just Ranked: Earn Your Place on the Sources AI Trusts",
+          "level": "advanced",
+          "objective": "Audit and improve your brand's presence on the third-party sources that shape AI recommendations in your category.",
+          "baseline": "Will Scott — barnacle SEO: attach your brand to strong third-party sites that already rank, rather than relying only on your own domain.",
+          "upgrade": "Updates the tactic for assistants that build recommendations from reviews, comparisons, forums and directories: audit which third-party sources appear for your category's best-of and versus prompts, score your presence on each, and close gaps through honest means only (complete profiles, real customer reviews, expert contributions, requests for inclusion). Draws the line at fake reviews and undisclosed self-promotion."
+        },
+        {
+          "slug": "ai-crawler-access-robots-and-llms-txt",
+          "title": "AI Crawler Access: Decide Who Can Read Your Site, and Verify It",
+          "level": "advanced",
+          "objective": "Set a deliberate access policy for AI crawlers by purpose and confirm in server logs that it is being followed.",
+          "baseline": "Martijn Koster — the Robots Exclusion Protocol, now applied to AI user agents; Jeremy Howard — the llms.txt proposal for a machine-readable guide to a site's key content.",
+          "upgrade": "Adds a decision table separating three kinds of AI agent — training crawlers, search-index crawlers and user-triggered fetchers — with allow or block choices by business model, since blocking everything removes you from answers as well as from training. Shows how to confirm behaviour in server logs, and treats llms.txt honestly as a low-cost proposal whose effect on visibility is unproven."
+        },
+        {
+          "slug": "measure-ai-and-zero-click-visibility",
+          "title": "Measure Visibility When the Click Never Comes: A Scoreboard for AI and Zero-Click Search",
+          "level": "advanced",
+          "objective": "Build a repeatable measurement system for AI-answer and zero-click visibility and use it to decide which queries are still worth targeting.",
+          "baseline": "Rand Fishkin — SparkToro's zero-click search research: a large share of searches end without a visit to any website, so judging search by clicks alone understates and misdirects the work.",
+          "upgrade": "Adds the measurement system: a fixed panel of buyer prompts run repeatedly because AI answers vary between runs, reported as mention rate and citation rate against named competitors; an AI-referral segment in analytics; and branded search and direct traffic trends as the lagging signal. Includes a decision rule for which informational queries remain worth targeting when the answer is given on the results page."
+        }
+      ]
+    }
+  ]
+}

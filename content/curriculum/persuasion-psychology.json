@@ -1,0 +1,389 @@
+{
+  "track": "persuasion-psychology",
+  "overview": "The psychology underneath every marketing tactic, taught as working tools rather than a list of biases. You start with how people actually decide, learn the influence principles, loss and framing, attention and memory, behavior design and choice architecture, then finish with motivation, skeptical buyers, evidence quality and ethics. For founders, freelancers, in-house marketers and creators who want to know why something works before they copy it, and who want persuasion their customers would still approve of if they saw exactly how it was designed.",
+  "outcomes": [
+    "Diagnose why a specific buyer behavior is not happening and name the psychological barrier before choosing a tactic",
+    "Apply the influence principles, framing and behavior design to a real touchpoint, with a metric that shows whether it worked",
+    "Redesign defaults, options and friction in a decision point so the easy choice is also the one an informed customer would make",
+    "Predict when a persuasion tactic will backfire through reactance, norm boomerangs, reward crowding-out or buyer skepticism",
+    "Grade the evidence behind a behavioral claim and run an ethics check before shipping anything built on it"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "How People Really Decide",
+      "description": "The mental machinery behind every purchase: fast and slow thinking, the shortcuts buyers use when they cannot evaluate you directly, good-enough choosing, feeling before reasoning, and why perception is a lever in its own right.",
+      "lessons": [
+        {
+          "slug": "two-systems-match-message-to-thinking-mode",
+          "title": "Two Systems: Match Your Message to How the Buyer Is Thinking Right Now",
+          "level": "beginner",
+          "objective": "Classify any touchpoint as a glance decision or a deliberate decision and build the message layer each one needs.",
+          "baseline": "Daniel Kahneman — Thinking, Fast and Slow: System 1 is fast, automatic and associative; System 2 is slow, effortful and lazy, and usually endorses what System 1 suggests.",
+          "upgrade": "Fixes the common misreading that the two systems are two types of customer. Combines Kahneman with Richard Petty and John Cacioppo's Elaboration Likelihood Model to give a decision rule: use stakes, time available and reversibility to predict which mode a buyer is in at each touchpoint, then build a fast layer (one image, one claim, one action) and a slow layer (the evidence a careful reader will check) for the same offer."
+        },
+        {
+          "slug": "wysiati-proxy-questions-buyers-judge-you-on",
+          "title": "What You See Is All There Is: Control the Few Clues Buyers Judge You On",
+          "level": "beginner",
+          "objective": "Identify the easy proxy questions buyers answer in place of the hard question of whether you are any good, and improve the true ones.",
+          "baseline": "Daniel Kahneman — Thinking, Fast and Slow: WYSIATI (people build a confident story from whatever information is in front of them) and attribute substitution (answering an easier question in place of a hard one).",
+          "upgrade": "Turns the two ideas into a proxy-question worksheet: write the hard question the buyer cannot answer, list the easier questions they answer instead (how fast did they reply, does the page look cared for, is there a real person), score each proxy for visibility and for how honestly it reflects your quality, and fix the top three. Adds the line: strengthen proxies that are true signals of quality, never manufacture ones that are not."
+        },
+        {
+          "slug": "satisficing-remove-fear-of-a-bad-choice",
+          "title": "Good Enough Wins: Sell to Satisficers by Removing the Fear of a Bad Choice",
+          "level": "beginner",
+          "objective": "Decide when to pitch being the safe choice rather than the best choice, and answer the buyer's worst-case fears directly.",
+          "baseline": "Herbert Simon — bounded rationality and satisficing: people pick the first option that clears a good-enough bar. Rory Sutherland — Alchemy: buyers often choose to avoid a bad outcome rather than to find the best one.",
+          "upgrade": "Adds a worst-case inventory: list the three ways this purchase could go wrong from the buyer's side (wasted money, looking foolish to a boss or partner, hassle to undo), and attach one specific reassurance to each. Includes a decision rule for leading with safe versus best based on how expert the buyer is and how visible a failure would be, and tracks the share of deals that stall at 'let me think about it' as the measure."
+        },
+        {
+          "slug": "affect-heuristic-feeling-first-reasons-second",
+          "title": "Feeling First, Reasons Second: Use the Affect Heuristic Without the Hype",
+          "level": "beginner",
+          "objective": "Check what feeling a first impression creates and supply the reasons a buyer needs to justify the decision to themselves and others.",
+          "baseline": "Paul Slovic and colleagues — the affect heuristic: a quick good-or-bad feeling shapes how people judge risks and benefits. Established sales practice: people decide emotionally and justify with logic.",
+          "upgrade": "Fixes the blind spot that 'sell with emotion' gets read as louder claims. Adds a two-column justification kit that pairs each feeling the buyer wants (relief, pride, safety, belonging) with the factual reason they can repeat to a spouse, boss or their own inner skeptic, plus a five-second first-impression test with real people to check which feeling the opening actually produces."
+        },
+        {
+          "slug": "psycho-logic-perception-fix-before-engineering-fix",
+          "title": "Psycho-Logic: Try the Perception Fix Before You Pay for the Engineering Fix",
+          "level": "intermediate",
+          "objective": "Generate non-obvious solutions to a customer complaint by changing what the experience means instead of only its measurable specs.",
+          "baseline": "Rory Sutherland — Alchemy: psycho-logic, the idea that perceived value follows its own rules, that changing perception can be as valuable as changing reality, and that the opposite of a good idea can be another good idea.",
+          "upgrade": "Turns an inspiring worldview into a repeatable drill: for any complaint, write the logical fix and its cost, then three perception fixes (reduce uncertainty, change what it is compared with, change what it signifies). Adds an honesty rule the book leaves implicit — the fix must still work if the customer learns exactly what you did and why — and a cheap test to run before funding the expensive option."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "The Influence Principles in Practice",
+      "description": "Cialdini's principles one at a time, each rebuilt for buyers who have seen every free gift, review widget and expert badge before. You learn the conditions under which each principle works and the honest way to earn it.",
+      "lessons": [
+        {
+          "slug": "reciprocity-give-first-without-bribing",
+          "title": "Reciprocity That Is Not a Bribe: Give First in a Way Buyers Actually Value",
+          "level": "beginner",
+          "objective": "Design a first gift that creates real goodwill and separate it cleanly from the request that follows.",
+          "baseline": "Robert Cialdini — Influence: the reciprocity principle, and his refinement in Pre-Suasion that gifts land best when they are meaningful, unexpected and customized.",
+          "upgrade": "Updates the principle for a market flooded with generic free downloads, where a gift given only in exchange for contact details is a trade, not a gift, and creates no obligation. Adds a gift scoring rubric (fit with the problem they have this week, visible effort, personal relevance, no strings) and the measure: acceptance rate of the next small request among people who received the gift versus those who did not."
+        },
+        {
+          "slug": "commitment-ladders-small-yeses",
+          "title": "Small Yeses: Build Commitment Ladders People Climb Willingly",
+          "level": "beginner",
+          "objective": "Sequence small voluntary steps toward a purchase and find the step where people drop off.",
+          "baseline": "Robert Cialdini — Influence: commitment and consistency, with commitments strongest when active, public, effortful and freely chosen. Jonathan Freedman and Scott Fraser — the foot-in-the-door studies.",
+          "upgrade": "Turns the principle into a three-rung ladder template in which every step is useful to the buyer even if they go no further, and adds step-to-step conversion as the metric that shows which rung is too tall. Draws the line explicitly: a ladder is honest when the person would endorse each step looking back; changing the terms after the first yes (the low-ball technique) is where it becomes manipulation."
+        },
+        {
+          "slug": "social-proof-similarity-beats-big-numbers",
+          "title": "Social Proof That Persuades: Similarity and Specificity Beat Big Numbers",
+          "level": "beginner",
+          "objective": "Match the right kind of proof to each buyer segment's specific doubt, even when you have very little proof to work with.",
+          "baseline": "Robert Cialdini — Influence: social proof is strongest when people are uncertain and when the others are similar to them. Noah Goldstein, Robert Cialdini and Vladas Griskevicius — the hotel towel studies on norms from people in the same situation.",
+          "upgrade": "Updates social proof for buyers who assume counts and reviews can be bought or machine-written. Adds a proof-matching matrix (segment, doubt, proof type) and a rule to prefer proof that is similar, specific and checkable over large aggregate claims. Covers the low-proof case honestly: say who it is built for and how early you are instead of inflating numbers."
+        },
+        {
+          "slug": "authority-trust-signals-buyers-can-check",
+          "title": "Authority Without Arrogance: Earn Trust Signals Buyers Can Check",
+          "level": "beginner",
+          "objective": "Audit your authority signals, replace claimed expertise with demonstrated expertise, and use an admitted limitation to raise credibility.",
+          "baseline": "Robert Cialdini — Influence: the authority principle, built on perceived expertise and trustworthiness, including his advice to mention a genuine weakness before your strengths. Elliot Aronson — the pratfall effect.",
+          "upgrade": "Updates authority for a market where titles and logos are easy to claim. Adds a three-tier audit — borrowed authority (logos, titles), demonstrated authority (showing your reasoning and work), and third-party verifiable authority — with a rule to shift weight toward the tiers that are hardest to fake. Includes a weakness-first sentence template and the line: never imply an endorsement or credential you do not hold."
+        },
+        {
+          "slug": "liking-unity-honest-common-ground",
+          "title": "Liking and Unity: Turn 'People Like Us' Into Honest Common Ground",
+          "level": "intermediate",
+          "objective": "Write and test a shared-identity statement that is true, specific and shown through behavior rather than slogans.",
+          "baseline": "Robert Cialdini — Influence (liking: similarity, genuine praise, cooperation toward shared goals) and Pre-Suasion (unity: shared identity as a distinct principle).",
+          "upgrade": "Combines Cialdini's unity with Seth Godin's 'people like us do things like this' from This Is Marketing to produce a three-part test for any shared-identity claim: it must be true of the people behind the business, specific enough that some people are clearly not included, and demonstrated by what you do. Fixes the failure mode of performed relatability and uses customers adopting your language unprompted as the signal it is working."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Loss, Framing and Reference Points",
+      "description": "Prospect theory for working marketers: when losses outweigh gains and when they do not, how the same fact can be framed truthfully in different ways, how expectations set the scoreboard, and how ownership and scarcity change perceived value.",
+      "lessons": [
+        {
+          "slug": "loss-aversion-when-to-frame-cost-of-inaction",
+          "title": "Loss Aversion: When to Frame the Cost of Inaction and When to Sell the Gain",
+          "level": "intermediate",
+          "objective": "Choose between a loss frame and a gain frame for a given buyer and message using a rule instead of a blanket assumption.",
+          "baseline": "Daniel Kahneman and Amos Tversky — prospect theory: losses weigh more heavily than equivalent gains.",
+          "upgrade": "Fixes the blind spot of treating loss framing as always stronger; David Gal and Derek Rucker, among others, have challenged how general the effect is. Combines prospect theory with E. Tory Higgins's regulatory focus theory into a decision rule: loss frames for buyers protecting something they already have and recognize as at risk, gain frames for buyers pursuing something new. Adds an honesty test — the loss must be real and stated in the buyer's own numbers — and a paired gain-versus-loss test to confirm."
+        },
+        {
+          "slug": "framing-true-and-helpful-frames",
+          "title": "Same Facts, Different Choice: Pick the Frame That Is Both True and Helpful",
+          "level": "intermediate",
+          "objective": "Rewrite one factual claim in several equivalent frames and select one that would survive being shown beside the alternatives.",
+          "baseline": "Amos Tversky and Daniel Kahneman — the framing effect: logically equivalent descriptions produce different choices. Irwin Levin and Gary Gaeth — attribute framing, such as describing the same product by its positive or negative share.",
+          "upgrade": "Turns framing into a frame-finder template that restates a non-price claim (time saved, success rate, risk, effort) in positive and negative attribute form, in absolute and relative terms, and at different units of scale. Adds a side-by-side equivalence check: if a buyer shown both versions would feel misled by the one you chose — the classic case being relative change without the absolute base — the frame fails. Price framing is left to the pricing track."
+        },
+        {
+          "slug": "reference-points-set-expectations-before-results",
+          "title": "Set the Reference Point: Expectations Decide Whether Results Feel Like Wins",
+          "level": "intermediate",
+          "objective": "Set honest expectations for delivery, results and effort so that what customers experience registers as a gain.",
+          "baseline": "Daniel Kahneman and Amos Tversky — reference dependence in prospect theory: outcomes are experienced as gains or losses relative to a reference point, not in absolute terms.",
+          "upgrade": "Applies reference dependence beyond price to timelines, results and service, where most marketing over-promises and turns good outcomes into felt losses. Adds an expectation-setting script (state the realistic range, name the most likely snag, commit to the conservative end) and the measurement: the gap between expected and experienced outcome in a short post-purchase survey, plus the share of refunds and complaints that cite 'not what I expected'."
+        },
+        {
+          "slug": "endowment-ikea-effect-ownership-before-purchase",
+          "title": "Ownership Before Purchase: The Endowment and IKEA Effects in Trials and Demos",
+          "level": "intermediate",
+          "objective": "Design a trial, sample or demo in which the prospect builds something of their own in the first session.",
+          "baseline": "Richard Thaler — the endowment effect, demonstrated with Daniel Kahneman and Jack Knetsch in the coffee mug experiments. Michael Norton, Daniel Mochon and Dan Ariely — the IKEA effect: people value what they helped make.",
+          "upgrade": "Combines the two into an invested-trial design and applies a condition from the IKEA effect research that marketers skip: effort raises value only when the task is completed. Gives a rule — one build step the prospect can finish in a single short sitting — and a comparison of conversion between prospects who completed the build and those who did not, with a caution about reading that as proof of cause. Adds the ethical line: let people take what they made with them; never hold their work hostage."
+        },
+        {
+          "slug": "scarcity-reactance-why-pressure-backfires",
+          "title": "Scarcity and Reactance: Why Pressure Backfires and What Real Limits Do Instead",
+          "level": "intermediate",
+          "objective": "Communicate a genuine limit in a way that informs buyers without triggering the urge to push back.",
+          "baseline": "Robert Cialdini — Influence: the scarcity principle; Stephen Worchel and colleagues — the cookie jar study. Jack Brehm — psychological reactance: people resist when they feel their freedom to choose is being squeezed.",
+          "upgrade": "Fixes the blind spot that scarcity and reactance pull in opposite directions, and that buyers trained by fake countdown timers now read urgency as pressure. Adds a rule: state only real limits, give the reason for the limit, make it checkable, and restore freedom explicitly using the 'but you are free' technique studied by Nicolas Guéguen and Alexandre Pascual. Offer-level scarcity design stays in the offers track; this lesson covers the psychology of how the limit is received."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Attention, Memory and Meaning",
+      "description": "What gets noticed, believed and remembered: ease of processing, vivid cases versus statistics, the moments before a message, signals that are costly to fake, and how the memory of an experience differs from the experience itself.",
+      "lessons": [
+        {
+          "slug": "processing-fluency-easy-to-believe",
+          "title": "Processing Fluency: Make the Right Choice Feel Easy to Believe",
+          "level": "intermediate",
+          "objective": "Audit a message for anything that makes it hard to process and decide where a deliberate pause protects the customer.",
+          "baseline": "Rolf Reber and Norbert Schwarz, and Adam Alter and Daniel Oppenheimer — processing fluency: information that is easy to process is judged as more true, more likeable and less risky. Robert Zajonc — the mere exposure effect.",
+          "upgrade": "Turns fluency into an audit covering names, numbers, sentence length, visual contrast and how steps are described, since a step that reads as complicated is judged as hard to do. Fixes the assumption that maximum ease is always the goal: adds a rule for placing one deliberate confirmation before high-stakes or hard-to-reverse commitments, so ease does not turn into regret and refunds, and names the line — fluency must never be used to make a false claim slide through."
+        },
+        {
+          "slug": "availability-one-face-one-number",
+          "title": "Vivid Beats Valid: Use One Concrete Case to Make True Numbers Land",
+          "level": "intermediate",
+          "objective": "Pair every important statistic with a single representative case so the message is both memorable and accurate.",
+          "baseline": "Amos Tversky and Daniel Kahneman — the availability heuristic: people judge likelihood by how easily examples come to mind. Deborah Small and George Loewenstein — the identifiable victim effect.",
+          "upgrade": "Turns the bias into a 'one face, one number' template: each key claim gets one identifiable person or business and one statistic that puts that case in context. Fixes the way vivid stories mislead by adding a representativeness check — the featured case must be close to the typical customer, with the outlier labelled as an outlier — so the picture that sticks in the buyer's mind matches what they are likely to get."
+        },
+        {
+          "slug": "pre-suasion-opener-audit",
+          "title": "Pre-Suasion: What Buyers Notice Just Before Your Message Changes What It Means",
+          "level": "intermediate",
+          "objective": "Audit and test the thirty seconds before each ask so attention is already on the thing your offer is strongest at.",
+          "baseline": "Robert Cialdini — Pre-Suasion: privileged moments, and the finding that whatever holds attention just before a message is treated as more important.",
+          "upgrade": "Fixes a blind spot the book inherits from its era: several well-known subtle priming studies in social psychology failed to replicate, and Daniel Kahneman publicly said he had trusted them too much. Rebuilds the idea on its sturdier base — openly directing attention through the question you ask, the content shown before the ask and the page people arrive from — with an opener audit checklist and a test that varies the opener while holding the pitch constant."
+        },
+        {
+          "slug": "costly-signals-prove-it-when-words-are-free",
+          "title": "Costly Signals: Prove You Mean It When Words Are Free",
+          "level": "intermediate",
+          "objective": "Rank your proof by how hard it is to fake and invest effort where buyer doubt is highest.",
+          "baseline": "Rory Sutherland — Alchemy: costly signaling, the idea that part of a message's meaning comes from the expense or effort behind it. Michael Spence — signaling theory in economics.",
+          "upgrade": "Updates costly signaling for a market where polished copy, images and even personalized outreach cost almost nothing to produce, which strips them of signal value. Adds a signal ladder that ranks evidence by difficulty to fake (track record over time, visible personal effort, public commitments, your own money at risk, showing up in person) and a rule for matching the rung to the size of the buyer's doubt, measured by reply and acceptance rates on the costly version versus the cheap one."
+        },
+        {
+          "slug": "peak-end-rule-design-remembered-moments",
+          "title": "The Peak-End Rule: Design the Two Moments Customers Will Remember",
+          "level": "intermediate",
+          "objective": "Map one customer journey, find its low point and its real ending, and redesign the peak and the final moment.",
+          "baseline": "Daniel Kahneman, Barbara Fredrickson and colleagues — the peak-end rule and duration neglect: remembered experience is dominated by the most intense moment and the end.",
+          "upgrade": "Combines the peak-end rule with Chip and Dan Heath's The Power of Moments to produce a journey map marking the pit, a planned peak and the true last touch. Fixes a blind spot in digital businesses, where the actual ending is usually an invoice, a renewal notice or a cancellation screen nobody designed. Adds the measurement: ask for a rating days later, from memory, because that is the version of the experience that drives repeat purchase and word of mouth."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Behavior Design: Making the Action Happen",
+      "description": "Moving from changing minds to changing actions: diagnosing a missing behavior with the Fogg model, removing the real barrier, timing prompts, turning intentions into plans, and using visible progress to carry people to the finish.",
+      "lessons": [
+        {
+          "slug": "fogg-behavior-model-diagnose-missing-action",
+          "title": "B=MAP: Diagnose Why People Are Not Taking the Action You Want",
+          "level": "intermediate",
+          "objective": "Use observable evidence to decide whether a missing behavior is a prompt, ability or motivation problem before changing anything.",
+          "baseline": "BJ Fogg — the Fogg Behavior Model and Tiny Habits: a behavior happens when motivation, ability and a prompt come together, and troubleshooting should start with the prompt, then ability, and only then motivation.",
+          "upgrade": "Turns the model into an evidence-based diagnostic for marketing funnels by mapping each missing element to a signal you can actually observe: never saw it (prompt), started but did not finish (ability), saw it and could do it but did not start (motivation). Fixes the habit of jumping to incentives and stronger copy first, and gives one matching intervention type per diagnosis so the fix follows from the data."
+        },
+        {
+          "slug": "ability-chain-find-the-scarcest-resource",
+          "title": "Make It Easier: Find the Scarcest Resource Blocking the Action",
+          "level": "intermediate",
+          "objective": "Score a target action against five kinds of cost and remove the one that is tightest for a specific segment.",
+          "baseline": "BJ Fogg — Tiny Habits: the ability chain (time, money, physical effort, mental effort and fit with routine), where the weakest link determines how hard a behavior feels.",
+          "upgrade": "Fixes the blind spot that teams reduce clicks and call it done while the real cost is mental effort or a clash with routine. Adds a per-segment scoring grid for the five links and a mental-effort sub-audit that counts decisions, unfamiliar terms and things the person must remember or fetch. Applies it to behaviors beyond web pages — replying, booking, sending documents, first use — with completion rate and time to complete as the measures."
+        },
+        {
+          "slug": "prompts-right-moment-not-more-volume",
+          "title": "Right Prompt, Right Moment: Stop Nagging and Start Timing",
+          "level": "intermediate",
+          "objective": "Tie each prompt to a moment in the buyer's own day or workflow and set a rule for what to change when it is ignored.",
+          "baseline": "BJ Fogg — the Fogg Behavior Model: no behavior happens without a prompt, and the prompt type (spark, facilitator or signal) should match the person's motivation and ability at that moment.",
+          "upgrade": "Updates prompt design for notification overload, where more reminders train people to ignore you. Adds a prompt map that anchors each prompt to an event in the buyer's life or workflow rather than to your sending schedule, and a decision rule: when a prompt is ignored twice, change the moment or shrink the ask, never raise the volume. Tracks action rate per prompt alongside opt-out rate so a short-term lift cannot hide long-term damage."
+        },
+        {
+          "slug": "implementation-intentions-if-then-plans",
+          "title": "If-Then Plans: Close the Gap Between 'I Want To' and 'I Did'",
+          "level": "intermediate",
+          "objective": "Add a one-question planning prompt to a sign-up, booking or purchase flow and measure its effect on follow-through.",
+          "baseline": "Peter Gollwitzer — implementation intentions: deciding in advance when, where and how you will act makes follow-through more likely. Paschal Sheeran — research on the intention-behavior gap.",
+          "upgrade": "Turns a finding mostly applied in health and civic settings (for example David Nickerson and Todd Rogers's voting-plan study) into a marketing tool: a wording template for a single 'when and where will you do this?' question at the moment of commitment, paired with a calendar hold. Adds the measurement — show-up or activation rate against a holdout — and the boundary the theory implies: it helps people who already intend to act and does nothing to create motivation."
+        },
+        {
+          "slug": "goal-gradient-endowed-progress-honest-head-start",
+          "title": "Goal Gradient and Endowed Progress: Show People They Have Already Started",
+          "level": "intermediate",
+          "objective": "Design a progress structure with a real head start, a visible finish and a next goal ready before the first one ends.",
+          "baseline": "Clark Hull — the goal-gradient hypothesis: effort increases as a goal gets closer. Ran Kivetz, Oleg Urminsky and Yuhuang Zheng — the coffee card studies. Joseph Nunes and Xavier Drèze — the endowed progress effect.",
+          "upgrade": "Adds an honest-progress rule: the head start must credit steps the person has genuinely completed, not invented stamps, so the effect survives scrutiny. Supplies a progress template (few steps, visible end, first step pre-credited for real work) and fixes the blind spot that effort drops right after a goal is reached by planning the next goal before the finish line. Measures completion rate and time between steps."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Choice Architecture",
+      "description": "How the arrangement of a decision shapes the decision: auditing the environment you already present, setting defaults responsibly, asking instead of presuming, knowing when fewer options help, and removing friction that serves only the seller.",
+      "lessons": [
+        {
+          "slug": "no-neutral-design-choice-architecture-audit",
+          "title": "There Is No Neutral Design: Audit the Choice Architecture You Already Have",
+          "level": "intermediate",
+          "objective": "Score one real decision point on four dimensions and identify who each design element currently favors.",
+          "baseline": "Richard Thaler and Cass Sunstein — Nudge: choice architecture, the idea that every way of presenting options influences what people choose, so there is no neutral arrangement.",
+          "upgrade": "Turns the concept into a tool by pairing it with the Behavioural Insights Team's EAST framework (Easy, Attractive, Social, Timely) as a scoring grid for one decision point such as a plan picker, booking form or checkout. Adds a 'who benefits' column for every element — customer, business or both — so the audit surfaces accidental architecture nobody chose and flags elements that help only the seller."
+        },
+        {
+          "slug": "defaults-informed-chooser-test",
+          "title": "Defaults: Pre-Select the Option an Informed Customer Would Choose",
+          "level": "intermediate",
+          "objective": "Set a default using a clear test, make it easy to change, and monitor the signals that show it is the wrong default.",
+          "baseline": "Eric Johnson and Daniel Goldstein — 'Do Defaults Save Lives?', the organ donation default study. Richard Thaler and Cass Sunstein — Nudge: default rules. William Samuelson and Richard Zeckhauser — status quo bias.",
+          "upgrade": "Adds a decision rule the research leaves to the practitioner: the informed-chooser test (what would most customers pick with full information and time), a one-step reversal requirement, and a monitoring pair — opt-out rate plus regret signals such as refunds, downgrades and complaints. States where the line is: defaults that add cost or share data without clear consent are dark patterns and are restricted by law in many places; rules differ by country."
+        },
+        {
+          "slug": "active-choice-ask-instead-of-presuming",
+          "title": "Active Choice: Ask the Question Instead of Deciding for Them",
+          "level": "intermediate",
+          "objective": "Decide when to use a default, a required choice or plain opt-in, and write a two-option choice that states each consequence fairly.",
+          "baseline": "Punam Anand Keller, Bari Harlam, George Loewenstein and Kevin Volpp — enhanced active choice. Richard Thaler and Cass Sunstein — Nudge: required choice as an alternative to defaults.",
+          "upgrade": "Adds a three-way decision rule based on how much customers' preferences differ, how high the stakes are and whether the customer needs to be engaged with the choice later. Supplies a template for a two-option prompt that spells out what happens under each answer, and marks the line the original research invites people to cross: describing the 'no' option in guilt-inducing terms (confirmshaming) turns a fair question into pressure."
+        },
+        {
+          "slug": "choice-overload-is-conditional",
+          "title": "Choice Overload Is Conditional: Know When Fewer Options Actually Help",
+          "level": "intermediate",
+          "objective": "Check four conditions to predict whether a large assortment is hurting decisions, and apply remedies in the right order.",
+          "baseline": "Sheena Iyengar and Mark Lepper — the jam study. Barry Schwartz — The Paradox of Choice.",
+          "upgrade": "Fixes the over-generalized takeaway that fewer options always sell more: Benjamin Scheibehenne and colleagues' meta-analysis found the average effect close to zero, and Alexander Chernev and colleagues identified when it does appear — complex options, a difficult decision task, uncertain preferences and a goal of deciding quickly. Adds a four-condition checklist and an ordered remedy list (categorize, recommend, filter by need, and only then cut), measured by completion rate and time to decide."
+        },
+        {
+          "slug": "sludge-audit-entry-exit-symmetry",
+          "title": "Sludge Audits: Remove the Friction That Only Serves You",
+          "level": "advanced",
+          "objective": "Compare the effort required to start with the effort required to stop, and build the case for removing exit friction.",
+          "baseline": "Richard Thaler — 'Nudge, not sludge'. Cass Sunstein — Sludge: friction that makes it harder for people to do what they want, and the practice of sludge audits.",
+          "upgrade": "Turns the sludge audit into a marketing tool with a symmetry rule: count the steps, time and channels needed to sign up versus cancel, buy versus refund, subscribe versus unsubscribe, and bring the exit in line with the entry. Adds the measurement that makes the argument inside a business — complaints, chargebacks, review mentions of difficulty leaving, and win-back rate among people who left easily versus with difficulty."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Motivation, Habit and Social Forces",
+      "description": "The deeper drivers that make behavior last or fall apart: intrinsic motivation and reward design, the pull of the present, moments when routines open up, identity, and social norm messages that accidentally promote the wrong behavior.",
+      "lessons": [
+        {
+          "slug": "when-rewards-backfire-intrinsic-motivation",
+          "title": "When Rewards Backfire: Protect Intrinsic Motivation in Incentive Design",
+          "level": "advanced",
+          "objective": "Classify a behavior as socially or financially motivated and choose a reward that will not crowd out the reason people already do it.",
+          "baseline": "Edward Deci and Richard Ryan — self-determination theory (autonomy, competence, relatedness). Mark Lepper, David Greene and Richard Nisbett — the overjustification effect. Uri Gneezy and Aldo Rustichini — 'A Fine Is a Price'.",
+          "upgrade": "Combines the motivation research with Dan Ariely's distinction between social norms and market norms (Predictably Irrational) into a decision rule for incentives: when people act for social reasons, reward with recognition, access or unexpected thanks; when the exchange is already commercial, pay clearly and fairly. Adds the test that exposes crowding-out — what happens to the behavior after the incentive ends — and how to run it before rolling a reward out widely."
+        },
+        {
+          "slug": "present-bias-bring-the-payoff-forward",
+          "title": "Present Bias: Bring the Payoff Forward So Future Benefits Win Today",
+          "level": "advanced",
+          "objective": "Restructure an offer or onboarding so the buyer gets something valuable now for a benefit that mostly arrives later.",
+          "baseline": "David Laibson, and Ted O'Donoghue and Matthew Rabin — present bias and hyperbolic discounting. Richard Thaler and Shlomo Benartzi — Save More Tomorrow, which uses precommitment to a future start.",
+          "upgrade": "Turns the theory into three concrete moves with a template for each: deliver an immediate first win, invite a commitment now for a start date later, and pair the worthwhile action with something enjoyable using Katherine Milkman's temptation bundling. Adds the condition that keeps precommitment ethical — it must be easy to revoke before it takes effect — and tracks follow-through at the start date, not just sign-ups, as the measure."
+        },
+        {
+          "slug": "habit-windows-when-routines-open-up",
+          "title": "Habit Windows: Reach People When Their Routines Are Open to Change",
+          "level": "advanced",
+          "objective": "Map the events that disrupt your buyer's routines, find a visible signal for each, and time your message to that window.",
+          "baseline": "Wendy Wood — Good Habits, Bad Habits: habits are triggered by stable contexts more than by intentions. Bas Verplanken — the habit discontinuity hypothesis. Charles Duhigg — The Power of Habit: cue, routine, reward.",
+          "upgrade": "Fixes the blind spot that a persuaded buyer still does not switch, because the old routine runs on context cues that persuasion does not touch. Adds a habit-window map listing the life and business events that break routines (a move, a new role, a new tool, a new hire, a new financial year), the observable signal for each, and a message that attaches your product to the routine being rebuilt. Covers acquisition timing; forming habits inside a product is left to the retention track."
+        },
+        {
+          "slug": "identity-based-persuasion-act-like-who-they-are",
+          "title": "Identity-Based Persuasion: Help Buyers Act Like Who They Already Are",
+          "level": "advanced",
+          "objective": "Find the identities your buyers claim in their own words and connect the action you want to evidence from their past behavior.",
+          "baseline": "James Clear — Atomic Habits: identity-based habits. Daryl Bem — self-perception theory: people infer who they are from what they see themselves do.",
+          "upgrade": "Adds an identity ladder built from customer language — the identity they claim, the one they aspire to and the one they fear — with a rule: affirm an identity the buyer already holds and point to their own past actions as proof, rather than assigning a flattering label. Fixes the failure mode of identity threat, where a message implying the buyer is the wrong sort of person triggers defensiveness, and gives a wording test to catch it before launch."
+        },
+        {
+          "slug": "norms-that-backfire-negative-social-proof",
+          "title": "Norms That Backfire: Stop Advertising the Behavior You Want Less Of",
+          "level": "advanced",
+          "objective": "Spot messages that accidentally make an unwanted behavior look normal and rewrite them with a norm that points the right way.",
+          "baseline": "Robert Cialdini, Raymond Reno and Carl Kallgren — descriptive versus injunctive norms; Cialdini's Petrified Forest study. Wesley Schultz and colleagues — the boomerang effect in energy-use feedback.",
+          "upgrade": "Turns the research into a norm-message checker: scan copy for lines such as 'most people never…' or 'only a few customers…', which tell readers the unwanted behavior is what people like them do. Gives three rewrites — lead with an approving (injunctive) message, cite the relevant subgroup where the desired behavior is the majority, or use Gregg Sparkman and Gregory Walton's dynamic norms to show a behavior that is growing — and a rule to add approval for people already above average so they do not drift down."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Skeptics, Evidence and Ethics",
+      "description": "Mastery means knowing the limits: persuading buyers who recognize the playbook, personalizing without intruding, telling solid behavioral findings from fragile ones, drawing the line between nudge and manipulation, and putting the whole track into one working brief.",
+      "lessons": [
+        {
+          "slug": "persuasion-knowledge-buyers-who-know-the-playbook",
+          "title": "When Buyers See the Tactic: Persuading People Who Know the Playbook",
+          "level": "advanced",
+          "objective": "Predict which tactics your audience will recognize and redesign them so recognition builds trust instead of resistance.",
+          "baseline": "Marian Friestad and Peter Wright — the Persuasion Knowledge Model: people build knowledge of persuasion tactics over time and change how they respond once they recognize an attempt.",
+          "upgrade": "Updates the model for an audience educated by years of marketing content, where countdown timers, 'only 3 left' and exit pop-ups are recognized instantly. Adds a tactic-visibility audit that rates each element of a page or sequence for how recognizable it is and whether it holds up once recognized, and a rule: a tactic that only works unnoticed gets replaced with one that works when explained, such as stating the real reason for a deadline."
+        },
+        {
+          "slug": "personalized-persuasion-declared-context-not-inferred-traits",
+          "title": "Personalized Persuasion Without the Creep Factor: Tailor to Declared Context, Not Inferred Traits",
+          "level": "advanced",
+          "objective": "Tailor motivational framing to what buyers have told you or done in front of you, and measure whether the tailoring adds anything.",
+          "baseline": "Sandra Matz, Michal Kosinski, Gideon Nave and David Stillwell — psychological targeting: matching persuasive appeals to personality inferred from digital behavior; and the validity critique by Dean Eckles, Brett Gordon and Garrett Johnson.",
+          "upgrade": "Updates the idea for privacy-limited tracking and for generative AI, which makes per-person message variants nearly free. Adds a rule to tailor only on information the buyer volunteers or on what they do in the current session, a cap of a few tested motivational frames instead of unlimited variants, a 'would this surprise them?' test for intrusiveness, and holdout measurement, because platform-delivered comparisons mix up who saw a message with what the message said."
+        },
+        {
+          "slug": "grade-behavioral-evidence-then-replicate",
+          "title": "Which Findings to Trust: Grade the Evidence, Then Replicate It in Your Own Market",
+          "level": "advanced",
+          "objective": "Rate the strength of any behavioral claim and design a small in-market test that treats it as a hypothesis rather than a fact.",
+          "baseline": "The Open Science Collaboration — the large-scale reproducibility project in psychology. Stefano DellaVigna and Elizabeth Linos — evidence from nudge units that real-world effects are much smaller than published academic ones.",
+          "upgrade": "Turns the replication debate into a working tool: an evidence ladder for marketers (repeated field results, then meta-analyses that correct for publication bias, then single lab studies, then anecdotes from popular books) and a replication template that names the behavior, the barrier, the mechanism and the expected direction before the test runs. Adds a guardrail metric — refunds, unsubscribes or complaints — so a lift that is bought with regret is caught, and a rule to expect smaller effects than the source reports."
+        },
+        {
+          "slug": "nudge-or-manipulation-three-question-test",
+          "title": "The Line Between Nudge and Manipulation: A Three-Question Test Before You Ship",
+          "level": "advanced",
+          "objective": "Run a documented ethics check on any persuasion element and decide whether to ship, change or drop it.",
+          "baseline": "Richard Thaler — his principles for nudging for good: be transparent and never misleading, make it easy to opt out, and act in the interest of the person being nudged. Cass Sunstein — The Ethics of Influence.",
+          "upgrade": "Turns the principles into a pre-launch checklist with three tests a team can actually answer: a publicity test (would it still work, and would you stand behind it, if the customer saw exactly how and why it was designed), a regret test tied to measured post-purchase signals, and a check for buyers who are stressed, rushed or inexperienced. Adds a one-line decision record so the reasoning is kept. Educational, not legal advice; the compliance detail lives in the ethics track."
+        },
+        {
+          "slug": "behavioral-brief-diagnose-one-behavior-end-to-end",
+          "title": "The Behavioral Brief: Diagnose One Behavior End to End and Choose the Right Lever",
+          "level": "advanced",
+          "objective": "Produce a one-page brief that defines a target behavior, diagnoses its barriers from evidence and selects a tested, ethical intervention.",
+          "baseline": "Susan Michie, Maartje van Stralen and Robert West — the COM-B model and the Behaviour Change Wheel: behavior requires capability, opportunity and motivation, and interventions should follow from the diagnosis.",
+          "upgrade": "Combines COM-B with the tools from this track into a one-page brief: the behavior defined as who does what and when, a barrier diagnosis backed by observed evidence, a lever-selection table that maps each barrier type to the matching tool (ability fixes, prompts, framing, defaults, proof, norms), the ethics test, and one success metric with one guardrail. Fixes the most common failure in applied behavioral science: choosing a favorite bias first and then hunting for a place to use it."
+        }
+      ]
+    }
+  ]
+}

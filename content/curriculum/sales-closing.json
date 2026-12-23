@@ -1,0 +1,389 @@
+{
+  "track": "sales-closing",
+  "overview": "One-to-one selling taught as helping people decide: diagnosing before prescribing, presenting an offer in the buyer's own words, handling objections and negotiation without pressure, following up, and running setters, closers, call reviews and sales metrics as a system. For founders, freelancers, in-house marketers and creators who generate interest but lose it in conversation. You finish with a repeatable call structure, scripts and scorecards you can measure, and a standard for closing that buyers respect.",
+  "outcomes": [
+    "Run a structured sales conversation from up-front contract to a clear decision, on one call or across a multi-call cycle",
+    "Diagnose a buyer's problem, its cost and their decision process well enough that they confirm your summary before you present",
+    "Respond to price, timing, partner and think-about-it objections by diagnosing the real obstacle instead of reciting rebuttals",
+    "Negotiate and follow up without default discounts, invented urgency or chasing",
+    "Measure and improve a sales process with show rate, offer rate, close rate, quality counter-metrics, call reviews and deliberate practice"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Selling as Helping: Foundations of a Good Sales Conversation",
+      "description": "The mindset and basic moves every later module depends on: what your job is when buyers arrive informed, how to open a call, how to listen, how to define a real next step, and how to stay steady through rejection.",
+      "lessons": [
+        {
+          "slug": "sell-to-informed-buyers-clarify-not-inform",
+          "title": "Selling to Buyers Who Already Did the Research: Stop Informing, Start Clarifying",
+          "level": "beginner",
+          "objective": "Open a sales conversation by finding out what the buyer already knows and believes, then add the clarity their own research could not give them.",
+          "baseline": "Daniel Pink — To Sell Is Human: the shift from caveat emptor to caveat venditor. When buyers have as much information as sellers, the seller's value moves from access to information towards honesty, curation and clarity.",
+          "upgrade": "Updates Pink for buyers who arrive with AI-generated comparisons and creator reviews: a three-question research-audit opener (what have you looked at, what did you conclude, what is still unclear), a rule to correct wrong assumptions before presenting anything, and a one-line test for everything you say — could they have found this in a search? If yes, cut it."
+        },
+        {
+          "slug": "up-front-contract-open-every-call",
+          "title": "The Up-Front Contract: Open Every Call So Nobody Is Guessing How It Ends",
+          "level": "beginner",
+          "objective": "Open any sales call with a 60-second agreement on purpose, time, agenda and possible outcomes, including a comfortable no.",
+          "baseline": "David Sandler — the Sandler Selling System: the up-front contract, an explicit agreement at the start of a meeting about its purpose, the time available, each side's agenda and what will be decided at the end.",
+          "upgrade": "Turns the principle into a fill-in script with four slots and adds the part most sellers skip: saying out loud that 'this is not for you' is an acceptable outcome, plus an end-of-call check that the contract was kept. Adds the metric that shows it works — the share of calls ending in a clear yes, a clear no or a scheduled next step rather than 'I'll get back to you'."
+        },
+        {
+          "slug": "mirror-and-label-listening",
+          "title": "Mirrors and Labels: Two Listening Moves That Get Buyers to Tell You the Real Problem",
+          "level": "beginner",
+          "objective": "Use mirrors and labels to keep a buyer talking and to surface the concern underneath their first answer.",
+          "baseline": "Chris Voss — Never Split the Difference: mirroring (repeating the last few words someone said) and labeling (naming the emotion or concern you hear) as tools of tactical empathy.",
+          "upgrade": "Fixes the blind spot that mirrors and labels turn into a robotic tic when used on every sentence: a decision rule for when to use each (mirror vague words, label emotion or hesitation, otherwise stay quiet), a cap per call segment, and a measurement — your share of talk time and the longest uninterrupted buyer answer in your recordings — so you can see whether your listening actually changed."
+        },
+        {
+          "slug": "plan-the-advance-not-a-continuation",
+          "title": "Advance or Continuation? Decide the Next Step Before the Call Starts",
+          "level": "beginner",
+          "objective": "Set a specific next step that requires buyer action as the goal of each call, and recognize when a friendly call ended with no progress.",
+          "baseline": "Neil Rackham — SPIN Selling: the four outcomes of a sales call (order, advance, continuation, no-sale) and the finding that successful sellers plan for an advance — a concrete action that moves the sale forward — instead of accepting a pleasant continuation.",
+          "upgrade": "Turns the distinction into a tool: an advance ladder listing the possible next steps in your sales cycle from smallest to largest, a test that a real advance costs the buyer something (time, data, an introduction, a date in the calendar), and a fallback advance prepared for every call. Adds advance rate per call as a metric to track alongside close rate."
+        },
+        {
+          "slug": "buoyancy-routine-for-rejection",
+          "title": "Buoyancy: A Before-and-After Routine for Staying Steady Through Rejection",
+          "level": "beginner",
+          "objective": "Prepare for a call and recover from a no using a short routine that keeps one rejection from damaging the next conversation.",
+          "baseline": "Daniel Pink — To Sell Is Human: buoyancy, including interrogative self-talk before a pitch and an optimistic explanatory style afterwards, which draws on Martin Seligman's research into how people explain setbacks.",
+          "upgrade": "Turns buoyancy into a two-minute pre-call and three-question post-call routine (is this permanent, does it affect everything, is it all about me?), sets aside the specific positivity-ratio figures in the original because their mathematical basis was later challenged, and adds a tracking habit: count conversations held per week as the input you control, separately from outcomes you do not."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Discovery and Diagnosis: Understand the Problem Before You Prescribe",
+      "description": "The questioning skills that make everything after them easier: which questions to ask and which to research beforehand, how to make the cost of a problem concrete, how to go deeper without interrogating, how to qualify, and how to confirm your diagnosis before you present.",
+      "lessons": [
+        {
+          "slug": "spin-research-situation-ask-problem-questions",
+          "title": "SPIN, Part One: Research the Situation, Spend the Call on Problems",
+          "level": "beginner",
+          "objective": "Cut situation questions down to the few you could not research and replace them with problem questions that reveal difficulties the buyer cares about.",
+          "baseline": "Neil Rackham — SPIN Selling: situation and problem questions, and the research finding that less successful sellers over-ask situation questions while successful sellers ask more problem questions.",
+          "upgrade": "Updates the method for a world where most situation facts are available before the call: a pre-call checklist (intake form, public profiles, CRM notes, an AI-prepared brief you verify) that answers situation questions in advance, a budget of at most three situation questions asked live, and a bank of problem-question stems matched to the outcomes your offer improves."
+        },
+        {
+          "slug": "spin-implication-need-payoff-cost-of-inaction",
+          "title": "SPIN, Part Two: Help the Buyer Put Their Own Number on the Problem",
+          "level": "intermediate",
+          "objective": "Use implication and need-payoff questions so the buyer states the cost of their problem and the value of solving it in their own words and figures.",
+          "baseline": "Neil Rackham — SPIN Selling: implication questions, which develop the consequences of a problem, and need-payoff questions, which get the buyer to describe the value of a solution — the two question types most strongly linked to success in larger sales.",
+          "upgrade": "Turns the questions into a cost-of-inaction worksheet filled in live with the buyer's figures, not yours, and adds two guardrails the original leaves open: an honesty rule (never supply or inflate a number the buyer did not give) and a stop rule for when implication questions start to work as scare tactics. The buyer-stated cost becomes the reference point when price comes up later."
+        },
+        {
+          "slug": "pain-funnel-three-levels-deep",
+          "title": "The Pain Funnel: Get From the Surface Complaint to the Reason It Matters",
+          "level": "intermediate",
+          "objective": "Follow a buyer's first stated problem down through its business impact to its personal stakes without turning discovery into an interrogation.",
+          "baseline": "David Sandler — the Sandler Selling System: the pain funnel, a sequence of progressively deeper questions, and the three levels of pain running from the surface problem to its business impact to its personal impact.",
+          "upgrade": "Combines the funnel with Chris Voss's labeling so each deeper question follows an acknowledgment, adds a permission check before personal-impact questions, and supplies a depth score (1 surface, 2 business impact, 3 personal stake) to record after every call. Includes the rule for when to stop digging: a buyer with a level-1 problem and no wish to go further is a lead to nurture, not a target to push."
+        },
+        {
+          "slug": "qualify-need-first-beyond-bant",
+          "title": "Qualify Without Interrogating: Rebuild BANT Around Need First",
+          "level": "beginner",
+          "objective": "Decide during a first conversation whether to advance, nurture or release a prospect, using four qualification checks in the right order.",
+          "baseline": "IBM — BANT: qualifying a sales opportunity by budget, authority, need and timeline.",
+          "upgrade": "Fixes BANT's blind spot that budgets are often created after a problem is understood rather than before it: reorders the check to need, timeline, authority, then money, replaces 'do you have a budget?' with a question about how similar purchases were funded in the past, and adds a three-outcome decision rule with a respectful release script for prospects who do not fit."
+        },
+        {
+          "slug": "diagnosis-summary-confirm-before-presenting",
+          "title": "Earn the Buyer's Confirmation: Summarize Your Diagnosis Before You Present Anything",
+          "level": "beginner",
+          "objective": "Summarize a buyer's situation, problem, cost and goal so accurately that they confirm it, and use that confirmation as the gate to presenting your offer.",
+          "baseline": "Chris Voss — Never Split the Difference: the summary (a paraphrase plus a label) that draws a genuine 'that's right' from the other side, as opposed to a dismissive 'you're right'.",
+          "upgrade": "Turns the summary into a five-line diagnosis template (situation, problem, cost, desired outcome, constraints) spoken in the buyer's words, with a gate rule: no confirmation, no pitch — go back to discovery. The confirmed summary is then reused as the opening of the presentation and the body of the follow-up message, so one piece of work serves three steps."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Call Structure and Presenting the Offer",
+      "description": "How to assemble discovery into a complete call and present your offer as the answer to what the buyer just told you: an end-to-end structure, outcome-led presenting, need-linked benefits, teaching with insight, and saying the price cleanly.",
+      "lessons": [
+        {
+          "slug": "closer-framework-timed-call-structure",
+          "title": "The CLOSER Framework: A Timed Structure for a Complete Sales Call",
+          "level": "intermediate",
+          "objective": "Run a full sales call through six stages with a time budget and a checkpoint for each, and adapt the structure when the sale takes more than one call.",
+          "baseline": "Alex Hormozi — the CLOSER framework: Clarify why they are there, Label the problem, Overview their past experiences, Sell the vacation, Explain away concerns, Reinforce the decision.",
+          "upgrade": "Fixes where CLOSER strains: it suits a one-call sale to a single decision-maker. Adds a time budget and an exit checkpoint per stage, a split version for two-call and multi-stakeholder sales (C-L-O on call one, ending in a confirmed summary; S-E-R on call two), and a diagnostic rule — if 'Explain away concerns' takes longer than the first three stages combined, the fix is upstream in discovery."
+        },
+        {
+          "slug": "sell-the-vacation-state-the-flight-honestly",
+          "title": "Sell the Vacation, Then Tell the Truth About the Flight",
+          "level": "intermediate",
+          "objective": "Present an offer as a small number of outcome-led points while stating honestly what the buyer will have to do, so the promise still holds after the sale.",
+          "baseline": "Alex Hormozi — the CLOSER framework: 'sell the vacation, not the plane flight', meaning present the destination and the result in a few main points instead of walking the buyer through every step of the process.",
+          "upgrade": "Fixes the blind spot that outcome-only pitches set expectations delivery cannot meet, which surfaces later as refunds and churn. Adds one required 'what this takes from you' statement per presentation, a three-point structure in which each point answers a problem the buyer named, and the metric that keeps presenters honest: refund and early-cancellation rate tracked by who ran the call."
+        },
+        {
+          "slug": "need-linked-benefits-cut-unrequested-features",
+          "title": "Present Only What They Asked For: Link Every Benefit to a Stated Need",
+          "level": "intermediate",
+          "objective": "Build a presentation from the buyer's explicit needs and hold back the features and advantages that invite objections.",
+          "baseline": "Neil Rackham — SPIN Selling: the distinction between features, advantages and benefits, in which a true benefit shows how the offer meets a need the buyer has explicitly expressed, and the finding that unrequested advantages tend to generate objections.",
+          "upgrade": "Turns the finding into a presentation builder: a two-column sheet filled in during discovery (the need in their words, the part of your offer that meets it) and a 'you said, so, which means' sentence pattern for each row. Adds a cutting rule — anything without a row is held back until asked — and a way to check the effect: count objections per call before and after."
+        },
+        {
+          "slug": "commercial-insight-reframe-the-problem",
+          "title": "Teach Before You Pitch: Build an Insight That Changes How the Buyer Sees the Problem",
+          "level": "intermediate",
+          "objective": "Create and deliver one insight drawn from your own customer evidence that reframes the buyer's problem and leads naturally to what you do well.",
+          "baseline": "Matthew Dixon and Brent Adamson — The Challenger Sale: commercial teaching, the idea that the most effective sellers teach buyers something new about their own business and lead towards the supplier's unique strengths.",
+          "upgrade": "Fixes two failure points: insights generic enough to come from any AI summary, and small sellers with no research department. Supplies a four-part test (new to the buyer, backed by evidence you own, costly to ignore, leads to your strength), a method for mining insights from patterns across your own customers, and the rule that a reframe is offered only after discovery has earned it."
+        },
+        {
+          "slug": "state-the-price-and-stop-talking",
+          "title": "Say the Price Once, Plainly, and Stop Talking",
+          "level": "intermediate",
+          "objective": "Deliver a price in one clear sentence, hold the silence that follows, and respond to the buyer's first reaction without negotiating against yourself.",
+          "baseline": "Established practice: state the price confidently and then stay silent, letting the buyer respond first instead of filling the pause with justifications or discounts.",
+          "upgrade": "Turns the advice into a four-beat script (recap the buyer-stated cost of the problem, give the price and terms in one sentence, pause, ask one open question) and names the specific self-negotiation behaviours to remove: apologising, discounting unprompted, piling on extras. Adds a call-review tally of the words you speak in the ten seconds after the price as the measure of progress."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Handling Objections Without Pressure",
+      "description": "Objections treated as information: how to prevent most of them, diagnose which kind you are hearing, and respond honestly to price, indecision and distrust — including when the right response is to let the buyer go.",
+      "lessons": [
+        {
+          "slug": "prevent-objections-trace-to-missed-step",
+          "title": "Prevent Objections: Trace Each One Back to the Step You Skipped",
+          "level": "intermediate",
+          "objective": "Reduce the number of objections you face by identifying which earlier part of the conversation each recurring objection points to.",
+          "baseline": "Neil Rackham — SPIN Selling: objection prevention, the finding that many objections are created by the seller offering solutions before needs are developed, and that skilled sellers face fewer objections instead of handling more of them well.",
+          "upgrade": "Turns prevention into a diagnostic: an objection log from your last twenty calls, with each entry mapped to the upstream gap that caused it (cost never quantified, decision-maker absent, need never made explicit, proof missing, expectation not set). Each gap has a named fix earlier in the call, and objections per call becomes a number you track."
+        },
+        {
+          "slug": "objection-triage-circumstances-others-self-fit",
+          "title": "Objection Triage: Circumstances, Other People, Self — or a Genuine Bad Fit",
+          "level": "intermediate",
+          "objective": "Identify which kind of obstacle a buyer is raising with one clarifying question before you respond, and recognize when the honest answer is to stop.",
+          "baseline": "Alex Hormozi — closing teachings around the CLOSER framework: most objections place the obstacle on circumstances (time, money), on other people (a partner or boss), or on oneself (putting off the decision), and each kind calls for a different response.",
+          "upgrade": "Adds the category the original underweights — a real constraint or a real mismatch — with a decision rule for telling a solvable obstacle from a legitimate no, and a release script for the second. Supplies a triage tree that starts with a clarifying question instead of a rebuttal, and a two-attempt limit so persistence never turns into pressure."
+        },
+        {
+          "slug": "price-objection-value-comparison-or-cash-flow",
+          "title": "Too Expensive Means Three Different Things: Diagnose the Price Objection Before You Answer",
+          "level": "intermediate",
+          "objective": "Tell a value gap, a comparison gap and a cash-flow gap apart behind a price objection, and respond to each without defaulting to a discount.",
+          "baseline": "Established practice: isolate a price objection before answering it, by asking what the price is being compared with and whether anything else stands in the way.",
+          "upgrade": "Turns isolation into a three-question diagnostic that sorts the objection into value (the cost of the problem was never made concrete), comparison (they are measuring you against a different kind of alternative) or cash flow (the total is fine, the timing is not). Each branch has its own response — return to the buyer-stated cost, reset the comparison, or restructure terms — and price only moves when scope moves."
+        },
+        {
+          "slug": "think-about-it-indecision-jolt",
+          "title": "Let Me Think About It: Tell Indecision From Disinterest and Respond to the Right One",
+          "level": "intermediate",
+          "objective": "Recognize when a buyer who wants the outcome is stalled by fear of choosing wrong, and help them decide by recommending, narrowing options and reducing risk.",
+          "baseline": "Matthew Dixon and Ted McKenna — The JOLT Effect: buyer indecision is distinct from preferring the status quo and is driven by fear of making a mistake; the response is to judge the indecision, offer your recommendation, limit the exploration and take risk off the table.",
+          "upgrade": "Turns JOLT into a decision rule with listening cues that separate 'not convinced' from 'convinced but afraid', and a script for each of the four moves. Adds the ethical boundary: risk is reduced with real mechanisms — a smaller first step, a staged start, clear exit terms — never with invented deadlines. Tracks deals lost to no decision as its own category so you can see whether the approach works."
+        },
+        {
+          "slug": "accusation-audit-name-doubts-first",
+          "title": "The Accusation Audit: Name the Buyer's Doubts Before They Have To",
+          "level": "intermediate",
+          "objective": "Open a presentation or a difficult conversation by voicing the buyer's most likely doubts and pairing each one with evidence.",
+          "baseline": "Chris Voss — Never Split the Difference: the accusation audit, listing the negative things the other side is likely to be thinking about you and saying them first to take the sting out of them.",
+          "upgrade": "Adapts a negotiation tactic for skeptical buyers who have been burned by a similar purchase: build the audit from your real lost-deal reasons instead of guesses, limit it to the three doubts that actually recur, and attach a specific proof point to each so the audit resolves doubt instead of only naming it. Marks the line where it backfires — raising fears the buyer never had."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Negotiating and Asking for the Decision",
+      "description": "The end of the conversation done well: preparing your walk-away, trading instead of conceding, answering pushback with questions, asking for the commitment directly, and making sure a yes survives the next 48 hours.",
+      "lessons": [
+        {
+          "slug": "batna-walk-away-prep-sheet",
+          "title": "Know Your Walk-Away: A One-Page Prep Sheet Before Any Price Conversation",
+          "level": "intermediate",
+          "objective": "Prepare for a negotiation by writing down your alternatives, your estimate of the buyer's alternatives, and the interests behind both sides' positions.",
+          "baseline": "Roger Fisher and William Ury — Getting to Yes: negotiate over interests instead of positions, and know your BATNA (best alternative to a negotiated agreement) before you start.",
+          "upgrade": "Turns the principles into a one-page sheet (your BATNA, theirs, each side's interests, your floor and the reason for it) and fixes a blind spot for freelancers and small firms: when your only alternative is no client, you concede. Adds the practical remedy — pipeline as your BATNA, measured in qualified conversations booked — and a pre-written sentence for declining politely."
+        },
+        {
+          "slug": "trade-concessions-with-a-prepared-menu",
+          "title": "Trade, Don't Cave: Build a Concession Menu Before the Buyer Asks for a Discount",
+          "level": "intermediate",
+          "objective": "Respond to a request for better terms by exchanging something of value for something of value, using a menu prepared in advance.",
+          "baseline": "Established practice in negotiation: never give a concession without getting something in return, and make each successive concession smaller than the last.",
+          "upgrade": "Turns the rule into a prepared two-column menu: what you can give that costs you little (start date, payment schedule, scope adjustments) against what you can ask for (a longer commitment, payment up front, a case study, a faster decision). Adds an 'if you, then I' sentence pattern, a rule that price moves only when scope moves, and average discount given as the metric to watch."
+        },
+        {
+          "slug": "calibrated-questions-for-seller-pushback",
+          "title": "Calibrated Questions: Answer Pushback With How and What Instead of a Concession",
+          "level": "intermediate",
+          "objective": "Respond to discount demands, deadline pressure and scope creep with open questions that hand the problem back to the buyer.",
+          "baseline": "Chris Voss — Never Split the Difference: calibrated questions, open-ended questions beginning with 'how' or 'what' that make the other side work on your problem while giving them a sense of control.",
+          "upgrade": "Fixes the gap between a hostage negotiation and a commercial relationship that has to continue after the deal: a bank of seller-side questions for the five most common pushbacks, a one-question-then-silence rule so it does not sound like evasion, and a decision rule for when a plain, friendly no serves the relationship better than another question."
+        },
+        {
+          "slug": "ask-for-the-decision-four-step-commitment",
+          "title": "Ask for the Decision: A Four-Step Close That Replaces Closing Tricks",
+          "level": "intermediate",
+          "objective": "End a sales conversation by checking concerns, summarizing the agreed benefits and proposing a specific commitment in plain language.",
+          "baseline": "Neil Rackham — SPIN Selling: obtaining commitment through four actions (give attention to investigating and demonstrating capability, check that key concerns are covered, summarize the benefits, propose a commitment), and the finding that pressure closing techniques lose effectiveness as the size of the sale grows.",
+          "upgrade": "Turns the four actions into a script and adds the measurement that exposes the most common failure, which is never asking at all: offer rate, the share of qualified conversations in which you made an explicit proposal. Includes a sizing rule for the commitment you propose (the largest step the buyer can realistically take today) and plain-language replacements for assumptive and either-or closes."
+        },
+        {
+          "slug": "post-sell-protect-the-yes-48-hours",
+          "title": "Protect the Yes: Invite Second Thoughts Now and Plan the First 48 Hours",
+          "level": "intermediate",
+          "objective": "Reduce cancellations and buyer's remorse by surfacing doubts before the call ends and delivering a planned sequence straight after the decision.",
+          "baseline": "David Sandler — the Sandler Selling System: the post-sell step, which gives a new buyer the chance to voice doubts or back out before the meeting ends, so remorse is dealt with in the room instead of afterwards.",
+          "upgrade": "Combines Sandler's post-sell with the 'Reinforce the decision' stage of Alex Hormozi's CLOSER framework and Daniel Kahneman's peak-end rule: a doubt-inviting question at the close, then a 48-hour sequence (a same-day recap in the buyer's words, a named contact, a first small win in the calendar). Measured by cancellations and failed first payments in the first fourteen days."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Follow-Up and Deals With More Than One Decision-Maker",
+      "description": "What to do when the decision does not happen on the call: recaps that travel, reviving stalled deals honestly, mapping everyone who influences the decision, equipping the person who sells for you internally, and a shared plan to a decision date.",
+      "lessons": [
+        {
+          "slug": "same-day-recap-no-mutual-mystification",
+          "title": "The Same-Day Recap: One Message That Removes Guesswork and Reaches People You Never Met",
+          "level": "intermediate",
+          "objective": "Write a post-call recap within hours that confirms the problem, the agreed next step and who owns what, in a form the buyer can forward.",
+          "baseline": "David Sandler — the Sandler Selling System: the rule of no mutual mystification, meaning both sides should leave every interaction with the same understanding of what was said and what happens next.",
+          "upgrade": "Turns the rule into a five-part recap template (their problem in their words, the cost they stated, what was agreed, who does what by when, the one open question) written to be forwarded to a partner or boss. Adds a correction invitation so misunderstandings surface early, and two measures: the reply rate to your recaps and the share of agreed next steps that are kept."
+        },
+        {
+          "slug": "revive-stalled-deals-follow-up-ladder",
+          "title": "Reviving a Deal That Went Quiet: A Follow-Up Ladder That Ends With a Clean Close-Out",
+          "level": "intermediate",
+          "objective": "Follow up with a silent prospect through a short sequence in which every message adds something, and close the file gracefully when it is over.",
+          "baseline": "Chris Voss — Never Split the Difference: no-oriented questions, including the short message asking whether the other side has given up on the project, which makes it easy and safe to reply.",
+          "upgrade": "Places Voss's single message inside a full ladder so it is not used too early or as a gimmick: three touches that each carry new value (the recap, proof matched to their stated concern, an answer to their open question), then the no-oriented question, then a polite close-the-file note that leaves a real door open. Adds an age limit for open deals so your pipeline shows the truth."
+        },
+        {
+          "slug": "buying-influences-map-every-decision-maker",
+          "title": "Map Everyone Who Shapes the Decision, Including the Ones Who Never Join the Call",
+          "level": "intermediate",
+          "objective": "Identify who approves, who uses, who vets and who guides a purchase, and plan what each person needs before a decision is possible.",
+          "baseline": "Robert Miller and Stephen Heiman — Strategic Selling: the four buying influences in a complex sale (economic buyer, user buyer, technical buyer and coach), each with a different stake in the decision.",
+          "upgrade": "Extends the model to small deals where it is rarely applied — the spouse, the business partner, the accountant, the developer — with a one-page map of each person's win and worry. Adds prevention for the 'I need to ask my partner' objection: a booking question that identifies the decision-makers and invites them, and a fallback plan for when they cannot attend."
+        },
+        {
+          "slug": "equip-your-champion-internal-sale",
+          "title": "Equip Your Champion: Help the Person Who Sells for You When You Are Not in the Room",
+          "level": "advanced",
+          "objective": "Tell a genuine champion from a friendly contact and give them the material to make the case to their colleagues without you.",
+          "baseline": "Brent Adamson, Matthew Dixon, Pat Spenner and Nick Toman — The Challenger Customer: the distinction between Mobilizers, who can drive change inside their organization, and Talkers, who are pleasant and accessible but do not move decisions.",
+          "upgrade": "Turns the distinction into a test and a kit. The test: ask for a small action that costs the contact something internally and see whether it happens. The kit: a one-page business case in the buyer's own numbers, answers to the three objections their colleagues will raise, and a short recorded walkthrough. Adds a debrief question to ask after every internal meeting you did not attend."
+        },
+        {
+          "slug": "mutual-action-plan-to-a-decision-date",
+          "title": "The Mutual Action Plan: Work Backwards From the Buyer's Date, Not Your Quota",
+          "level": "intermediate",
+          "objective": "Co-write a short plan with the buyer that lists the steps, owners and dates between today and the result they want.",
+          "baseline": "Established practice in complex sales: the mutual action plan (also called a mutual close plan), a shared document listing the steps both sides must complete to reach a decision and get started.",
+          "upgrade": "Fixes the common misuse of the plan as a seller's pressure tool by anchoring it to a date the buyer cares about and working backwards, which creates honest urgency without invented deadlines. Supplies a lightweight version for small deals (five rows, one screen), a rule that the buyer owns at least half the steps, and slipped-step count as the early warning that a deal is in trouble."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Setters, Closers and the Sales System",
+      "description": "Selling as a measurable system instead of individual talent: when to split setting from closing, getting booked calls to show up, the chain of metrics that locates your bottleneck, call reviews that change behaviour, and practice that makes skills stick.",
+      "lessons": [
+        {
+          "slug": "setter-closer-split-when-and-how",
+          "title": "Setters and Closers: When to Split the Roles and How to Stop the Handoff Leaking",
+          "level": "advanced",
+          "objective": "Decide whether your volume justifies separate setting and closing roles, and design a handoff and incentive that keep lead quality high.",
+          "baseline": "Aaron Ross — Predictable Revenue: specialization of sales roles, separating the people who open and qualify opportunities from the people who close them.",
+          "upgrade": "Adds the decision rule the model takes for granted — split only when one person's calendar is the constraint and the qualifying step can be written down — plus a handoff note template so the buyer never has to repeat themselves. Fixes the classic failure, where setters paid on bookings fill calendars with poor fits: setting is measured on qualified calls that showed, and closer feedback flows back weekly."
+        },
+        {
+          "slug": "show-rate-pre-call-commitment-sequence",
+          "title": "Raise Your Show Rate: A Pre-Call Sequence That Builds Commitment, Not Just Reminders",
+          "level": "intermediate",
+          "objective": "Design the steps between booking and call so that more qualified prospects arrive prepared and on time.",
+          "baseline": "Established practice: confirm booked sales calls and send reminders, combined with Robert Cialdini's commitment and consistency principle from Influence — people tend to follow through on what they have actively and specifically committed to.",
+          "upgrade": "Turns reminders into a commitment sequence: a booking question the prospect answers in their own words, a short confirmation that restates why they booked, one useful piece of preparation, and an easy reschedule path that beats a silent no-show. Adds a decision rule on how far ahead to allow bookings, and tracks show rate by lead source and by days between booking and call."
+        },
+        {
+          "slug": "sales-metrics-chain-find-the-bottleneck",
+          "title": "Show Rate, Offer Rate, Close Rate: Read the Chain to Find the One Skill to Fix",
+          "level": "advanced",
+          "objective": "Calculate the core sales-call metrics, locate the weakest link, and pair each number with a quality measure so it cannot be gamed.",
+          "baseline": "Established practice in sales management, taught for high-ticket sales teams by Alex Hormozi among others: track the chain of show rate, offer rate and close rate to see where booked calls become customers and where they leak away.",
+          "upgrade": "Adds the two things the basic chain lacks. First, a diagnosis table that maps each weak metric to its likely cause and the skill that fixes it. Second, counter-metrics that stop the chain being gamed: revenue collected per booked call, refund and early-cancellation rate by seller, and average discount — so a rising close rate bought with pressure or price cuts is visible."
+        },
+        {
+          "slug": "call-reviews-one-skill-scorecard",
+          "title": "Call Reviews That Change Behaviour: One Skill, One Scorecard, One Week",
+          "level": "advanced",
+          "objective": "Run a weekly call review that scores a recording against a short rubric and produces one specific behaviour to practise.",
+          "baseline": "Mark Roberge — The Sales Acceleration Formula: metrics-driven sales coaching, in which the data identifies the single skill each seller most needs to improve and coaching concentrates on that one skill at a time.",
+          "upgrade": "Turns the approach into a review format that works for any team size, including a solo founder reviewing their own calls: a ten-item scorecard tied to the stages of a call, timestamped evidence for each score, an AI transcript for the first pass with human judgment on tone and context, and a rule that each review ends with one behaviour and one drill, checked against the next week's recordings."
+        },
+        {
+          "slug": "deliberate-practice-sales-drills",
+          "title": "Deliberate Practice for Sellers: Short Drills That Beat Another Hundred Live Calls",
+          "level": "advanced",
+          "objective": "Design and run short, focused drills with immediate feedback for the specific moment in a call where you underperform.",
+          "baseline": "Anders Ericsson — Peak: deliberate practice, meaning focused repetition of a specific sub-skill just beyond current ability with immediate feedback, as opposed to simply accumulating experience.",
+          "upgrade": "Applies deliberate practice to selling, where most people only practise on live prospects: a fifteen-minute drill format (one moment, such as the price delivery or the first response to an objection, repeated with variation and scored against the review scorecard), options for solo practice with recordings or an AI role-play partner, and a transfer check — does the drilled behaviour appear in the next live calls?"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Mastery: Complex Deals, New Channels and the Standard You Hold",
+      "description": "Advanced and current-edge skills: inspecting deals on evidence, learning from wins, losses and non-decisions, selling in chat, using AI without losing the human conversation, and writing the ethical standard and personal playbook you will sell by.",
+      "lessons": [
+        {
+          "slug": "meddic-deal-inspection-evidence-standard",
+          "title": "Inspect Your Deals on Evidence: MEDDIC as a Cure for Happy Ears",
+          "level": "advanced",
+          "objective": "Score an open opportunity on six elements using only what the buyer has said or done, and identify the next conversation needed to close each gap.",
+          "baseline": "MEDDIC, the qualification framework developed at the software company PTC in the 1990s and credited to Dick Dunkel and Jack Napoli: Metrics, Economic buyer, Decision criteria, Decision process, Identify pain, Champion.",
+          "upgrade": "Fixes the way MEDDIC decays into box-ticking by adding an evidence standard: each element is scored only on a buyer statement or action you can point to, never on your impression. Supplies a red-amber-green sheet, a trimmed three-element version for smaller deals, and a forecasting rule — no deal is called likely while any element rests on your own assumption."
+        },
+        {
+          "slug": "win-loss-no-decision-reviews",
+          "title": "Win, Loss, No Decision: Review Closed Deals to Fix Next Quarter's Conversations",
+          "level": "advanced",
+          "objective": "Run a structured review of recent won, lost and stalled deals and turn the patterns into specific changes to your discovery, presentation and follow-up.",
+          "baseline": "Established practice: win/loss analysis, reviewing closed deals and interviewing buyers to learn why they chose you or went elsewhere.",
+          "upgrade": "Adds the category most reviews leave out — deals that ended in no decision, which Matthew Dixon and Ted McKenna's The JOLT Effect treats as a different failure from losing to a competitor — and counters the bias of sellers explaining their own losses with a five-question buyer interview run by someone who was not on the deal. Ends in a pattern table assigning each recurring cause to one stage of the call."
+        },
+        {
+          "slug": "selling-in-chat-and-dms",
+          "title": "Selling in Chat and DMs: Keep the Diagnosis When the Conversation Moves to Text",
+          "level": "advanced",
+          "objective": "Qualify and advance an inbound prospect through a message-based conversation, and decide when to move to a call and when to close in chat.",
+          "baseline": "Established practice: the appointment-setting conversation, in which a setter asks an interested lead a few qualifying questions by message and books a sales call.",
+          "upgrade": "Updates one-to-one selling for buyers who prefer messaging to calls: a text-native structure (one question per message, match their length and pace, summarize before proposing), a decision rule based on price and complexity for when chat can close and when it must hand off to a call, and honesty rules for automation — say when software is replying and never fake a human presence. Tracks conversation-to-call and conversation-to-sale rates."
+        },
+        {
+          "slug": "ai-around-the-call-human-in-it",
+          "title": "AI Around the Call, a Human in It: Briefs, Notes and Reviews Without Losing Trust",
+          "level": "advanced",
+          "objective": "Use AI for pre-call preparation, note-taking and post-call analysis while keeping consent, accuracy and the live conversation in human hands.",
+          "baseline": "Established practice: the work around a sales call — pre-call research, note-taking and recording, and logging outcomes in a CRM — traditionally done by hand by the seller.",
+          "upgrade": "Updates the workflow for AI tools with a clear division of labour: AI drafts the pre-call brief, the recap and the objection log; you verify every fact, write the diagnosis and hold the conversation. Adds a consent script for recording (rules differ by country), a no-live-prompting rule to protect your attention on the buyer, and a weekly quality check that samples AI summaries against the recordings."
+        },
+        {
+          "slug": "closing-standard-and-personal-sales-playbook",
+          "title": "Write Your Closing Standard: The Two-Question Test and a One-Page Sales Playbook",
+          "level": "advanced",
+          "objective": "Write a one-page sales playbook that fixes your call structure, your disqualification rules and the ethical lines you will not cross under pressure.",
+          "baseline": "Daniel Pink — To Sell Is Human: selling as service, tested by asking whether the buyer's life will improve if they agree and whether the world is better off once the interaction is over.",
+          "upgrade": "Turns the test into operating rules written before you are under target pressure: who you will turn away, an urgency test (is the deadline real, and would it survive the buyer checking it?), a two-attempt limit on any objection, and a refund-and-complaint review as the measure of whether you kept the standard. Assembles your call structure, scripts and scorecards into a single one-page playbook."
+        }
+      ]
+    }
+  ]
+}

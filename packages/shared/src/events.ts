@@ -1,0 +1,43 @@
+import type { Tier } from './core.ts';
+
+/**
+ * Domain events published on the server's in-process event bus.
+ *
+ * Modules never import each other. A module announces what happened by emitting one of
+ * these events; any other module may subscribe. For example the learning module emits
+ * `lesson.completed`; gamification awards XP for it and messaging raises a notification.
+ */
+export interface DomainEvents {
+  'user.registered': { userId: string };
+  'user.onboarded': { userId: string };
+
+  'lesson.completed': { userId: string; lessonId: string; trackId: string; firstTime: boolean };
+  'quiz.passed': { userId: string; lessonId: string; trackId: string; score: number; total: number; firstTime: boolean };
+  'track.completed': { userId: string; trackId: string };
+
+  'post.created': { userId: string; postId: string; spaceId: string; lessonId: string | null; mentionedUserIds: string[] };
+  'comment.created': {
+    userId: string;
+    commentId: string;
+    postId: string;
+    postAuthorId: string;
+    parentCommentAuthorId: string | null;
+    mentionedUserIds: string[];
+  };
+  'reaction.added': { userId: string; targetType: 'post' | 'comment'; targetId: string; targetAuthorId: string; postId: string };
+  'user.followed': { followerId: string; followeeId: string };
+
+  'message.sent': { senderId: string; conversationId: string; messageId: string; recipientIds: string[]; preview: string };
+  'event.rsvp': { userId: string; eventId: string };
+  /** an admin broadcast that should reach every member at or above `minTier` */
+  'announcement.created': { title: string; body: string; link: string | null; minTier: Tier };
+
+  'ai.used': { userId: string; feature: string; model: string; inputTokens: number; outputTokens: number; credits: number };
+  'tier.changed': { userId: string; from: Tier; to: Tier; source: string };
+
+  'xp.awarded': { userId: string; amount: number; reason: string; newXp: number; newLevel: number; leveledUp: boolean };
+  'badge.earned': { userId: string; badgeId: string; badgeName: string };
+  'streak.updated': { userId: string; streak: number };
+}
+
+export type DomainEventName = keyof DomainEvents;

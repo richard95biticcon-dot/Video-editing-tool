@@ -1,0 +1,389 @@
+{
+  "track": "marketing-automation",
+  "overview": "The operational backbone behind every other track: a CRM you can trust, clear lifecycle stages, fast lead response, routing, scoring, and triggered automations across email, SMS and chat. For founders, solo operators and marketing or ops leads who are tired of leads slipping through gaps. You finish with a documented system that follows up every time, hands off cleanly and keeps working when nobody is watching it.",
+  "outcomes": [
+    "Audit your current follow-up and rank the leaks worth fixing first",
+    "Design a lean CRM with lifecycle stages, statuses and handoff rules the whole team accepts",
+    "Respond to every inquiry within minutes and route it to the right person at any hour",
+    "Score and qualify leads with a model you have checked against real outcomes",
+    "Build, document, test and monitor triggered automations across email, SMS and chat"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Systems Before Software",
+      "description": "Why follow-up fails without a system, and how to audit, map and simplify your process before you automate any of it.",
+      "lessons": [
+        {
+          "slug": "automate-template-or-keep-human",
+          "title": "Build Follow-Up That Runs on a System, Not on Anyone's Memory",
+          "level": "beginner",
+          "objective": "Sort every recurring follow-up task into automate, template or keep human, and explain the choice for each.",
+          "baseline": "Michael Gerber — The E-Myth Revisited: build a business that depends on documented systems rather than on particular people remembering what to do, as if it were the prototype for a franchise.",
+          "upgrade": "Turns the principle into a three-way decision rule Gerber does not give: score each task on frequency, variation and relationship stakes to decide whether to automate it, template it or keep it human, then track one consistency metric: the share of new leads that received every planned touch."
+        },
+        {
+          "slug": "follow-up-leak-audit",
+          "title": "Find Where Leads Leak With a 60-Minute Follow-Up Audit",
+          "level": "beginner",
+          "objective": "Mystery-shop your own lead entry points and produce a scorecard showing where follow-up is slow, thin or missing.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: pigheaded discipline and determination; a few essentials done relentlessly beat many done now and then, with follow-up treated as a skill to be systematized.",
+          "upgrade": "Fixes the blind spot that discipline is asserted rather than checked: a test-lead audit of every form, phone line, chat and inbox that logs time to first response, number of touches in 14 days and channels used, scored on a one-page sheet that ranks the leaks to fix first."
+        },
+        {
+          "slug": "journey-map-to-ops-table",
+          "title": "Turn Your Customer Journey Map Into Triggers, Owners and Handoffs",
+          "level": "beginner",
+          "objective": "Convert a journey map into an operations table that names the trigger, data field, owner and response for each stage.",
+          "baseline": "Ryan Deiss — the Customer Value Journey: eight stages, from Aware to Promote, that a customer moves through with a business.",
+          "upgrade": "Turns a strategy map into an operating tool: for each stage, write the observable event that starts it, the CRM field that records it, the person who owns it and the automated or manual response. Stages with no event or no owner are the gaps to fix first. Drawing the journey itself belongs to the funnels track; this lesson wires it up."
+        },
+        {
+          "slug": "fix-the-process-before-you-automate",
+          "title": "Fix the Process Before You Automate It",
+          "level": "beginner",
+          "objective": "Run a process by hand, strip the steps that add nothing, and decide whether it is ready to automate.",
+          "baseline": "Michael Hammer — Reengineering Work: Don't Automate, Obliterate (Harvard Business Review, 1990): automating an outdated process only makes a poor process run faster.",
+          "upgrade": "Adds a four-gate filter sized for small teams: eliminate, simplify, standardize, then automate, with a readiness test: the process must be run by hand for ten real leads and written as a numbered step list before any tool is configured."
+        },
+        {
+          "slug": "minimum-viable-automation",
+          "title": "Start With One Small Automation That Works, Then Grow It",
+          "level": "beginner",
+          "objective": "Specify and launch a single-trigger automation close to revenue, and set the rule for when to add complexity.",
+          "baseline": "John Gall — Systemantics: Gall's Law, the observation that complex systems that work evolve from simple systems that worked.",
+          "upgrade": "Turns the law into a build rule for marketers: a one-page minimum viable automation spec (one trigger, one action, one owner, one success metric), a way to pick the first one by closeness to revenue and lead volume, and an exception log in which a new branch is added only after the same exception has appeared three times."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "CRM Foundations: A Database You Can Trust",
+      "description": "Set up the records, fields, pipeline and ownership rules that every later automation depends on, without building more CRM than you will use.",
+      "lessons": [
+        {
+          "slug": "crm-as-single-system-of-record",
+          "title": "Make Your CRM the One Place Where Customer Truth Lives",
+          "level": "beginner",
+          "objective": "Decide which system owns each piece of customer data and move the team from scattered inboxes and spreadsheets to one record.",
+          "baseline": "Geoffrey Moore — Systems of Engagement and the Future of Enterprise IT: the distinction between systems of record, which hold the authoritative data, and systems of engagement, where interaction happens.",
+          "upgrade": "Adds a decision rule for when a spreadsheet stops being enough, a source-of-truth table naming one owning system per data point, and the adoption fix most rollouts miss: capture activity automatically so the CRM is the easiest path, measured by the share of open deals with activity logged in the last seven days."
+        },
+        {
+          "slug": "lean-crm-data-model",
+          "title": "Design a CRM Data Model With Only the Fields You Will Use",
+          "level": "beginner",
+          "objective": "Define the objects and a short list of fields for your CRM, and document each one in a field dictionary.",
+          "baseline": "Established practice: CRM data models built on contacts, companies and deals, extended with custom fields.",
+          "upgrade": "Adds an earn-its-place test: a field stays only if it drives a segment, a route, a score, a personalization or a report someone reads. Includes a field dictionary template (name, type, allowed values, who or what sets it, what uses it) that prevents the field sprawl that makes CRMs unusable."
+        },
+        {
+          "slug": "pipeline-stages-with-buyer-evidence",
+          "title": "Define Pipeline Stages by What the Buyer Did, Not What You Hope",
+          "level": "beginner",
+          "objective": "Rewrite pipeline stages with exit criteria based on buyer actions, required fields and an age limit for each stage.",
+          "baseline": "Established sales-management practice: a deal pipeline divided into stages, each with exit criteria.",
+          "upgrade": "Replaces seller-activity stages such as 'proposal sent' with buyer-verifiable evidence such as 'buyer confirmed the problem and a decision date', adds the few fields required to enter each stage, and sets a stage age limit that creates a task automatically when a deal sits too long."
+        },
+        {
+          "slug": "capture-lead-source-on-every-form",
+          "title": "Capture Source and Context on Every Form So No Lead Arrives Blind",
+          "level": "beginner",
+          "objective": "Set up forms so each new record stores where the lead came from, what they asked for and what they told you.",
+          "baseline": "Established practice: UTM campaign parameters (a convention inherited from Urchin, the product that became Google Analytics) passed into hidden form fields.",
+          "upgrade": "Adds the CRM-side design that tagging guides skip: separate first-source and latest-source fields with the first one locked, a self-reported 'how did you hear about us' field for what tracking cannot see, and a short naming convention. Covers capturing the data only; interpreting it belongs to the analytics track."
+        },
+        {
+          "slug": "owner-and-dated-next-step",
+          "title": "Give Every Open Record an Owner and a Dated Next Step",
+          "level": "beginner",
+          "objective": "Enforce an owner and a future-dated next action on every open lead and deal, and build the daily view that exposes exceptions.",
+          "baseline": "David Allen — Getting Things Done: every open commitment needs a defined next action held in a trusted system.",
+          "upgrade": "Applies the next-action rule to a shared pipeline, where Allen's personal system stops: automatic task creation on each stage change, a daily view of orphaned and overdue records, and a single metric, the share of open records with a future-dated next step."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Lifecycle Stages and Clean Handoffs",
+      "description": "Define the stages a person moves through, the statuses inside them, and the handoffs between marketing, sales and delivery so nobody falls into a gap.",
+      "lessons": [
+        {
+          "slug": "lifecycle-stage-definitions",
+          "title": "Write Lifecycle Stage Definitions That Marketing and Sales Both Accept",
+          "level": "intermediate",
+          "objective": "Produce a one-page lifecycle definition document with entry criteria that can be checked against CRM fields.",
+          "baseline": "SiriusDecisions — the Demand Waterfall: inquiries, marketing qualified leads, sales accepted leads and sales qualified leads as stages shared between marketing and sales.",
+          "upgrade": "Turns stage names into checkable rules: each entry criterion is written as a field condition, a rule states who or what may move a record and in which direction, and a four-stage version is given for teams of one to five people, for whom the full waterfall is overhead."
+        },
+        {
+          "slug": "lead-status-and-reason-codes",
+          "title": "Separate Lead Status From Lifecycle Stage to See Where Leads Stall",
+          "level": "intermediate",
+          "objective": "Set up a lead status field and required reason codes so you can see why leads stop moving.",
+          "baseline": "HubSpot CRM convention: lifecycle stage and lead status kept as two separate properties, one for the relationship as a whole and one for the progress of sales follow-up.",
+          "upgrade": "Adds a compact status set (new, attempting, connected, nurture, disqualified) with a required reason picklist for every disqualified or lost record, written so each reason points to a fix: wrong fit goes back to targeting, bad timing to the recycle path, no response to the follow-up cadence."
+        },
+        {
+          "slug": "marketing-sales-sla-with-timers",
+          "title": "Turn the Marketing-Sales Agreement Into Timers and Alerts",
+          "level": "intermediate",
+          "objective": "Write a service-level agreement for lead handoff and build the timestamps and alerts that enforce it.",
+          "baseline": "HubSpot — the marketing and sales service-level agreement ('smarketing'): marketing commits to lead quantity and quality, sales commits to speed and depth of follow-up.",
+          "upgrade": "Fixes the reason these agreements get ignored: they live in a document. Each promise becomes a timestamp field, an alert at the breach point and an automatic reassignment, plus a required accept-or-reject step with a reason, so marketing gets feedback on lead quality every week. Alignment strategy sits in the B2B track; this is the enforcement plumbing."
+        },
+        {
+          "slug": "recycle-path-for-unconverted-leads",
+          "title": "Build a Recycle Path So 'Not Now' Leads Never Hit a Dead End",
+          "level": "intermediate",
+          "objective": "Create a recycle stage with a revisit date and re-entry triggers that return leads to sales at the right moment.",
+          "baseline": "Dean Jackson — unconverted leads: many people who inquire buy much later than marketers expect, so leads who have not bought yet are an asset to keep cultivating rather than discard.",
+          "upgrade": "Adds the mechanics the idea needs to survive inside a CRM: a recycle stage that requires a reason and a revisit date, three automatic re-entry triggers (the date arrives, the lead returns to a high-intent page, the lead replies), and the recycled-to-opportunity rate as proof it works. Writing the nurture emails belongs to the email track."
+        },
+        {
+          "slug": "closed-won-handoff-to-delivery",
+          "title": "Automate the Sale-to-Delivery Handoff So New Customers Never Repeat Themselves",
+          "level": "intermediate",
+          "objective": "Build a closed-won handoff that passes the buyer's goals and context to delivery and starts onboarding the same day.",
+          "baseline": "Joey Coleman — Never Lose a Customer Again: the Affirm phase just after purchase, when the buyer's doubt peaks and most businesses go quiet.",
+          "upgrade": "Combines Coleman's phase with the bowtie model from Winning by Design (Jacco van der Kooij), which extends the funnel past the sale: a handoff packet of required fields that must be complete before a deal can close, a same-day automated welcome and internal task set, and customer-side lifecycle stages so the record keeps moving after 'Customer'."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Speed to Lead and Routing",
+      "description": "Get every inquiry to the right person fast, at any hour, and make sure the conversations you book actually happen.",
+      "lessons": [
+        {
+          "slug": "measure-real-speed-to-lead",
+          "title": "Measure Your Real Speed to Lead Before You Try to Improve It",
+          "level": "beginner",
+          "objective": "Calculate response time from CRM timestamps and report it by hour, source and owner.",
+          "baseline": "James Oldroyd, Kristina McElheran and David Elkington — The Short Life of Online Sales Leads (Harvard Business Review, 2011): the chance of qualifying an online lead falls quickly as response time grows, and most firms respond far too slowly.",
+          "upgrade": "Adds the measurement method the headline finding leaves out: define the clock as form submission to first human attempt (an autoresponder does not count), report the median and the slowest tenth rather than the average, and split by hour of day, source and owner to find where the delay actually sits."
+        },
+        {
+          "slug": "first-five-minutes-response-playbook",
+          "title": "Design the First Five Minutes After an Inquiry",
+          "level": "intermediate",
+          "objective": "Build a layered instant-response sequence that acknowledges a lead at once and gets a person to attempt contact within minutes.",
+          "baseline": "Established practice in inside sales: respond to an inbound inquiry immediately and on more than one channel.",
+          "upgrade": "Specifies the layers as a template: an instant confirmation on the channel the lead used that says what happens next and when, a task with full context pushed to the owner's phone, a booking link as a fallback, and a second-attempt rule. Includes the honesty line: an automated message never pretends to be a person typing."
+        },
+        {
+          "slug": "lead-routing-rules-that-never-dead-end",
+          "title": "Route Every Lead to the Right Person With Rules That Never Dead-End",
+          "level": "intermediate",
+          "objective": "Write a routing decision tree with a catch-all and a reassignment timer, and test it with sample leads.",
+          "baseline": "Aaron Ross — Predictable Revenue: specialize sales roles so inbound leads are qualified by a dedicated responder rather than landing on whoever happens to be free.",
+          "upgrade": "Adds the rule order that role specialization takes for granted: match an existing owner first, then an existing account, then segment or territory, then capacity-weighted round robin, with a mandatory catch-all, automatic reassignment when a lead sits untouched, and a weekly check that unassigned leads equal zero."
+        },
+        {
+          "slug": "after-hours-and-missed-call-coverage",
+          "title": "Cover Nights, Weekends and Missed Calls Without a Night Shift",
+          "level": "intermediate",
+          "objective": "Map response coverage by hour and channel and fill the gaps with automated replies, self-booking and a morning priority queue.",
+          "baseline": "Established practice in local service businesses: missed-call text-back and after-hours autoresponders.",
+          "upgrade": "Adds a coverage matrix of hours against channels to expose the gaps, replies that promise a specific callback time instead of 'as soon as possible', self-serve booking for people who will not wait, and a next-morning queue sorted by intent. Notes where texting back needs prior consent, which varies by country."
+        },
+        {
+          "slug": "show-rate-confirmation-sequence",
+          "title": "Raise Show Rates With a Confirmation Sequence That Runs Itself",
+          "level": "intermediate",
+          "objective": "Build an automated confirmation, reminder and no-show recovery sequence for booked calls and track show rate by source.",
+          "baseline": "Robert Cialdini — Influence: commitment and consistency; people who make an active, specific commitment are more likely to follow through on it.",
+          "upgrade": "Turns the principle into a sequence spec for one-to-one booked calls: a confirmation that asks one preparation question the lead answers, timed reminders with a one-tap reschedule link, and a no-show branch that rebooks rather than scolds. Adds the metric that exposes the real lever: show rate by the number of days between booking and call."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Lead Scoring and Qualification Sales Will Trust",
+      "description": "Decide which leads deserve a person's time right now, using signals you can defend and a model you check against real outcomes.",
+      "lessons": [
+        {
+          "slug": "score-fit-and-intent-separately",
+          "title": "Score Fit and Intent on Separate Axes So a High Score Means Something",
+          "level": "intermediate",
+          "objective": "Build a two-axis scoring grid from your own won deals and assign one action to each quadrant.",
+          "baseline": "Marketo — The Definitive Guide to Lead Scoring: explicit scoring based on who the lead is and implicit scoring based on what the lead does.",
+          "upgrade": "Fixes the flaw of adding both into one number, where a student who reads everything outranks a perfect-fit buyer who visited once: keep two grades, build the fit list from the traits your last twenty won deals share, and map the four quadrants to four actions: call now, nurture, research, suppress."
+        },
+        {
+          "slug": "self-qualification-questions",
+          "title": "Let Leads Qualify Themselves by Asking Instead of Guessing From Clicks",
+          "level": "intermediate",
+          "objective": "Write three or four qualifying questions, map each answer to a CRM field, and route leads on the answers.",
+          "baseline": "Dean Jackson — the five-star prospect: a lead who is willing to engage in a dialogue, is friendly and cooperative, knows what they want, knows when they want it, and would like your help.",
+          "upgrade": "Turns the criteria into an automated qualifier for businesses with too few leads for behavioral scoring to be reliable: questions asked in the form, chat or first reply, each stored as declared data with a route attached, and form completion rate watched as each question is added so qualification never costs more leads than it saves."
+        },
+        {
+          "slug": "score-decay-and-negative-signals",
+          "title": "Keep Scores Honest With Decay and Negative Signals",
+          "level": "intermediate",
+          "objective": "Add time decay and negative scoring rules so scores reflect current interest and real fit.",
+          "baseline": "Established practice in marketing automation: score degradation over time and negative scoring for disqualifying signals.",
+          "upgrade": "Gives a concrete rule set: intent points expire on a schedule tied to the length of your sales cycle while fit points do not; a named list of negative signals (careers page visits, competitor and student email domains, unsubscribes); and a monthly review of the highest-scored leads that sales rejected."
+        },
+        {
+          "slug": "hand-raiser-fast-lane",
+          "title": "Give Hand-Raisers a Fast Lane and Stop Sending Sales Content Downloads",
+          "level": "intermediate",
+          "objective": "Split leads into declared-intent and inferred-interest lanes with different routing, speed and follow-up rules.",
+          "baseline": "Chris Walker — demand generation versus lead generation: a person who downloads content has not shown buying intent and should not be handed to sales as if they had.",
+          "upgrade": "Makes the argument operational: a declared-intent field set only by actions such as a demo, quote or call request; a fast lane that skips scoring and goes straight to the speed-to-lead playbook; and an inferred-interest lane that stays in automated nurture until a threshold or a hand-raise. Proof is conversion to opportunity compared by lane."
+        },
+        {
+          "slug": "validate-scoring-against-outcomes",
+          "title": "Prove Your Scoring Works by Checking It Against Closed Deals",
+          "level": "advanced",
+          "objective": "Back-test a scoring model against won and lost outcomes and adjust the thresholds and weights.",
+          "baseline": "Established practice: a lead scoring threshold that decides when a lead is passed to sales.",
+          "upgrade": "Adds the validation most scoring models never get: group past leads into score bands and compare the conversion rate of each; a working model shows rates rising with the band. Covers what to do when it does not (remove signals that fail to separate wins from losses) and how to read the result honestly when lead volume is small."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Triggered Automations Across Email, SMS and Chat",
+      "description": "Design automations that fire at the right moment, stop when they should, and work together across channels instead of piling onto the same person.",
+      "lessons": [
+        {
+          "slug": "automation-anatomy-trigger-to-exit",
+          "title": "Specify Any Automation on One Page: Trigger, Conditions, Action, Exit",
+          "level": "intermediate",
+          "objective": "Write a one-page specification for an automation that includes its entry, re-entry, goal and exit rules.",
+          "baseline": "BJ Fogg — the Fogg Behavior Model: a behavior happens when motivation, ability and a prompt come together at the same moment.",
+          "upgrade": "Translates the model into an automation spec: the trigger is the evidence of motivation, the action is a prompt that makes the next step easy, and every automation has a goal that removes people the moment they act. Adds the fields that tools let you skip: re-entry rule, suppression list and named owner."
+        },
+        {
+          "slug": "multi-channel-follow-up-cadence",
+          "title": "Orchestrate Email, SMS, Calls and Tasks in One Follow-Up Cadence",
+          "level": "intermediate",
+          "objective": "Design a multi-step, multi-channel cadence for inbound inquiries with stop-on-reply logic and a length set by your own data.",
+          "baseline": "Dan Kennedy — Magnetic Marketing: the multi-step follow-up sequence, in which each contact refers to the one before instead of relying on a single attempt.",
+          "upgrade": "Updates a mail-era sequence for mixed channels: a rule for which channel carries each step based on intent, urgency and consent, an automatic stop on any reply or booking, and manual call tasks placed where a human matters. Replaces unsourced 'number of touches' statistics with your own reply-by-step report to set the length. Outbound sequences stay in the cold outreach track."
+        },
+        {
+          "slug": "sms-automation-consent-and-replies",
+          "title": "Run SMS Automation People Welcome: Consent, Timing and Real Replies",
+          "level": "intermediate",
+          "objective": "Set up SMS automation with stored consent, quiet hours and a reply path answered by a person.",
+          "baseline": "Seth Godin — Permission Marketing: messages earn attention when they are anticipated, personal and relevant.",
+          "upgrade": "Applies permission to a more intrusive channel with operating rules: consent stored per channel with its date and source, quiet hours in the recipient's time zone, opt-out keywords honored automatically, and every automated text able to receive a reply that reaches a person within a set time. Educational, not legal advice; rules vary by country."
+        },
+        {
+          "slug": "chat-qualify-and-route-in-real-time",
+          "title": "Use Chat to Qualify and Route in Real Time Without Trapping People in a Bot",
+          "level": "intermediate",
+          "objective": "Design a chat flow that answers, qualifies and hands off to a person, and writes what it learns to the CRM.",
+          "baseline": "David Cancel and Dave Gerhardt — Conversational Marketing: replace forms and waiting with real-time conversations that qualify and route buyers while they are on the site.",
+          "upgrade": "Updates the playbook for AI chat agents: a decision rule for which questions go to a scripted flow, an AI agent or a person; a human exit available at every step; plain disclosure that the assistant is automated; answers written back to CRM fields; and two measures, chat-to-booked rate and abandonment at handoff."
+        },
+        {
+          "slug": "automation-collision-control",
+          "title": "Stop Automations Colliding: Priority, Suppression and Frequency Caps",
+          "level": "advanced",
+          "objective": "Set priority, suppression and frequency rules so one person never receives conflicting or excessive automated messages.",
+          "baseline": "Established practice in marketing automation: suppression lists and frequency capping.",
+          "upgrade": "Adds a traffic-control system for accounts with many automations: a priority order in which transactional and sales conversations outrank promotions, a global cap on messages per person per week across channels, automatic suppression while a deal is open or a support issue is unresolved, and a test that walks one contact through every flow at once."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Stack, Data Quality and Integrations",
+      "description": "Choose tools on purpose, connect them without creating conflicts, and keep the data underneath clean enough for automation to be trusted.",
+      "lessons": [
+        {
+          "slug": "choose-stack-by-jobs-not-features",
+          "title": "Pick a Marketing Stack by the Jobs It Must Do, Not the Feature List",
+          "level": "intermediate",
+          "objective": "Score candidate tools against your top workflows and total cost of ownership, and choose between all-in-one and specialist tools.",
+          "baseline": "Scott Brinker — Martec's Law: technology changes faster than organizations can absorb, so teams must choose deliberately which changes to adopt.",
+          "upgrade": "Turns the law into a selection scorecard: list the ten workflows the stack must run, score each tool on those alone, add total cost of ownership including admin hours and the cost of switching later, and apply a decision rule for all-in-one versus best-of-breed based on team size and who will maintain it."
+        },
+        {
+          "slug": "integration-map-and-sync-rules",
+          "title": "Plan Integrations So Two Tools Never Fight Over the Same Field",
+          "level": "advanced",
+          "objective": "Draw an integration map that states the owner, sync direction and conflict rule for every shared field.",
+          "baseline": "Established practice in data integration: name a system of record for each data element and synchronize the others from it.",
+          "upgrade": "Adds a marketer-readable integration map: for each shared field, the owning system, sync direction, trigger and what wins in a conflict; one unique identifier used to match records across tools; and three failure checks before launch (duplicate creation, update loops and silent overwrites), each tested with a single record."
+        },
+        {
+          "slug": "mistake-proof-data-entry",
+          "title": "Mistake-Proof Data at the Point of Entry Instead of Cleaning It Later",
+          "level": "intermediate",
+          "objective": "Redesign forms and CRM fields so common data errors cannot be entered, and track a data quality scorecard.",
+          "baseline": "Shigeo Shingo — poka-yoke: mistake-proofing from the Toyota Production System, which designs a process so an error cannot be made or is caught at once.",
+          "upgrade": "Applies factory mistake-proofing to customer data: picklists in place of free text, validation on email and phone, fields required at the stage where they become known, automatic formatting on save and a duplicate check on create, with a monthly scorecard of completeness, validity, duplicate rate and staleness."
+        },
+        {
+          "slug": "quarterly-crm-cleanup-runbook",
+          "title": "Run a Quarterly CRM Cleanup: Duplicates, Decay and Dead Records",
+          "level": "advanced",
+          "objective": "Run a repeatable cleanup that merges duplicates, archives stale records and repairs broken fields using written rules.",
+          "baseline": "Established practice: CRM data hygiene through deduplication, standardization and archiving.",
+          "upgrade": "Adds the rules that make a cleanup safe to repeat: survivorship rules that say which record and which field value wins in a merge, a staleness definition that sends inactive records to an archive rather than deletion, a backup-first step, and a runbook short enough to finish in half a day. Email engagement hygiene stays in the email track; this covers CRM records."
+        },
+        {
+          "slug": "ask-enrich-or-infer",
+          "title": "Fill In Lead Data Without Longer Forms: Ask, Enrich or Infer",
+          "level": "advanced",
+          "objective": "Decide for each data point whether to ask for it, enrich it or infer it, and collect it in stages.",
+          "baseline": "Established practice: progressive profiling and third-party data enrichment.",
+          "upgrade": "Adds a decision table for each field (ask when only the person knows, enrich when it is public business data, infer when behavior shows it), a data-minimization rule that nothing is collected unless it drives a route, a score or a message, and a confidence flag so enriched values are never treated like declared ones. Privacy rules vary by country."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Running the Machine: Documentation, QA and the Next Edge",
+      "description": "Keep a growing automation system understandable, tested, monitored and improving, and add AI steps without losing control.",
+      "lessons": [
+        {
+          "slug": "automation-register-and-naming",
+          "title": "Document Every Automation in a Register Anyone Can Read",
+          "level": "intermediate",
+          "objective": "Create an automation register with naming conventions and working procedures a new team member can follow.",
+          "baseline": "Sam Carpenter — Work the System: document each recurring process as a written working procedure so the business runs on its systems rather than on memory.",
+          "upgrade": "Adapts written procedures to automations, which change more often than manual steps: a register listing each automation's purpose, trigger, owner, linked assets and last review date; a naming convention that sorts by lifecycle stage and channel; and a handoff test in which someone who did not build an automation explains what it does from the register alone."
+        },
+        {
+          "slug": "pre-launch-qa-checklist",
+          "title": "Test Before You Turn It On: A Pre-Launch QA Checklist for Automations",
+          "level": "advanced",
+          "objective": "Run a short pre-launch checklist and a staged rollout for any new or changed automation.",
+          "baseline": "Atul Gawande — The Checklist Manifesto: short checklists catch the routine errors that experts make when work is complex.",
+          "upgrade": "Supplies the checklist itself: test contacts for each branch, merge-field fallbacks, links, suppression, timing and time zones, exit conditions and the reply path, followed by a staged rollout to a small share of traffic and a change-log entry stating what changed, why, and how to roll it back."
+        },
+        {
+          "slug": "monitoring-alerts-and-postmortems",
+          "title": "Catch Silent Failures With Monitoring, Alerts and Blameless Postmortems",
+          "level": "advanced",
+          "objective": "Set up volume and error alerts for critical automations and run a postmortem when one breaks.",
+          "baseline": "Google's Site Reliability Engineering practice: blameless postmortems, which treat a failure as a system problem to learn from rather than an individual's fault.",
+          "upgrade": "Brings reliability practice to marketing operations: a heartbeat check on each critical automation (expected daily volume, with an alert when it drops to zero or spikes), an error inbox with a named owner, a weekly test lead through every entry point, and a one-page postmortem template that ends in one change to the system."
+        },
+        {
+          "slug": "ai-steps-with-human-in-the-loop",
+          "title": "Add AI Steps to Automations Without Losing Control of the Output",
+          "level": "advanced",
+          "objective": "Place an AI step inside an automation with defined inputs, constrained outputs, a fallback and a human review rule.",
+          "baseline": "Ethan Mollick — Co-Intelligence: be the human in the loop; keep a person responsible for checking and directing what the AI produces.",
+          "upgrade": "Turns the principle into plumbing rules: use AI steps for classifying, summarizing and drafting rather than final sending; constrain outputs to fixed options written to a CRM field; set a fallback path for missing or low-confidence output; and sample results weekly, with review required before anything customer-facing goes out. Prompt craft stays in the AI track."
+        },
+        {
+          "slug": "quarterly-ops-review-and-prune",
+          "title": "Run a Quarterly Ops Review: Five Numbers and a Prune List",
+          "level": "advanced",
+          "objective": "Review the health of your marketing operations with five metrics, choose one improvement and retire what no longer earns its place.",
+          "baseline": "W. Edwards Deming — the Plan-Do-Study-Act cycle: improve a system through repeated small, studied changes rather than one-off fixes.",
+          "upgrade": "Gives the cycle an ops scorecard to study: median speed to lead, share of open records with a next step, data completeness, automation error count and handoff-agreement compliance. Adds a prune rule the cycle does not include: any automation, field or tool with no owner or no use since the last review is switched off."
+        }
+      ]
+    }
+  ]
+}

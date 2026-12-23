@@ -1,0 +1,389 @@
+{
+  "track": "content-marketing",
+  "overview": "Content treated as a business system rather than a stream of posts: a documented strategy, topics chosen from real buyer questions, pillars and formats, an editorial plan you can keep, operations that survive a busy month, deliberate repurposing and distribution, and honest measurement of what content contributes. For founders, freelancers, in-house marketers and creators who publish already but cannot yet say what it is building. You finish with a one-page strategy, a scored backlog, a working workflow and a scorecard that tells you what to make more of, fix or stop.",
+  "outcomes": [
+    "Write a one-page content strategy with a mission, a differentiating tilt, three to five pillars and one primary business job for content",
+    "Build and score a topic backlog from real buyer questions instead of guesses or search volume alone",
+    "Run a content workflow with briefs, roles, work-in-progress limits and checklists that publishes on schedule",
+    "Turn each substantial piece into a planned set of derivatives and distribute it across owned, shared, earned and paid routes",
+    "Measure content's contribution with a scorecard and triangulated evidence, and decide what to keep, refresh, merge or retire"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Content as a Business System",
+      "description": "The foundations: why content is an asset rather than a campaign, who it is for, what makes yours different, where it lives, and how to put the whole strategy on one page.",
+      "lessons": [
+        {
+          "slug": "content-asset-business-case",
+          "title": "Content as an Asset: Write the One-Page Business Case Before You Publish",
+          "level": "beginner",
+          "objective": "Explain how content marketing differs from campaign advertising and write a one-page business case that ties your content to one revenue job, one audience and one leading metric.",
+          "baseline": "Joe Pulizzi and the Content Marketing Institute — the definition of content marketing (Epic Content Marketing): valuable, relevant and consistent content that attracts and retains a clearly defined audience and ultimately drives profitable customer action.",
+          "upgrade": "Turns the definition into a tool: a one-page business case that picks one primary job for content (create demand, help sales close, or keep customers), states the cost in hours per month, names one leading and one lagging metric, and sets a review date with written continue-or-stop criteria, so content is funded as an asset instead of being judged post by post."
+        },
+        {
+          "slug": "content-mission-statement-filter",
+          "title": "The Content Mission Statement: A Short Filter for Every Idea You Are Pitched",
+          "level": "beginner",
+          "objective": "Write a content mission statement and use it to accept or reject content ideas in under a minute.",
+          "baseline": "Joe Pulizzi — Epic Content Marketing: the content marketing mission statement, which names the core audience, what will be delivered to them, and the outcome the audience gets.",
+          "upgrade": "Makes the statement a working filter instead of a slide: adds a fourth line stating what you will not publish, a logo-swap test (if a competitor could run the piece unchanged, it fails), and a five-question yes-or-no check that any teammate can apply to a pitch, with a monthly count of rejected ideas as the sign it is being used."
+        },
+        {
+          "slug": "sweet-spot-and-content-tilt",
+          "title": "Find Your Content Tilt: The Angle Nobody Else in Your Market Owns",
+          "level": "beginner",
+          "objective": "Identify your content sweet spot and choose a tilt that separates your content from every other source your audience already follows.",
+          "baseline": "Joe Pulizzi — Content Inc.: the sweet spot, where your knowledge or skill meets an audience need, and the content tilt, the differentiating angle in an area with little or no competition.",
+          "upgrade": "Adds a tilt-finder grid that scores candidate angles on four sources of difference (a narrower audience, a contrarian stance, an underserved format, firsthand evidence) and a proof step: draft ten headlines for the winning tilt and check whether competitors have already published them. Fewer than seven unclaimed headlines means the tilt is too broad."
+        },
+        {
+          "slug": "build-the-base-one-format-one-platform",
+          "title": "Build the Base: Commit to One Format on One Platform Before You Add More",
+          "level": "beginner",
+          "objective": "Choose a single primary format and platform for your content and set the conditions under which you will expand to a second.",
+          "baseline": "Joe Pulizzi — Content Inc.: building the base, meaning one main content type on one main platform, delivered consistently over a long period before diversifying.",
+          "upgrade": "Adds a decision matrix for choosing the base (audience habit, your production advantage, how long each piece keeps working, and whether you own the audience relationship or rent it from a platform), a written commitment period with monthly checkpoints, and explicit expansion criteria so a second channel is earned by results rather than added out of boredom."
+        },
+        {
+          "slug": "one-page-content-strategy-quad",
+          "title": "The One-Page Content Strategy: Substance, Structure, Workflow, Governance",
+          "level": "beginner",
+          "objective": "Document a complete content strategy on one page that covers what you publish, how it is organised, how it gets made and who decides.",
+          "baseline": "Kristina Halvorson and Melissa Rach — Content Strategy for the Web: the content strategy quad, which splits strategy into content components (substance and structure) and people components (workflow and governance).",
+          "upgrade": "Fixes the blind spot that small teams plan only substance, meaning topics: a 12-question self-audit with three questions per quadrant shows which quadrant is missing, and a one-page template forces a decision in each, including who can say no to a piece and when content gets retired."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Topics Buyers Actually Care About",
+      "description": "Where good topics come from: the questions buyers really ask, the uncomfortable ones competitors avoid, the stage of intent each piece serves, and a scoring method that ranks the backlog by business value.",
+      "lessons": [
+        {
+          "slug": "buyer-question-bank",
+          "title": "Build a Buyer Question Bank from Sales Calls, Support Tickets and Lost Deals",
+          "level": "beginner",
+          "objective": "Set up a shared question bank that captures real buyer questions every week and ranks which ones to answer first.",
+          "baseline": "Marcus Sheridan — They Ask, You Answer: the core philosophy of becoming the most trusted teacher in your market by honestly answering every question buyers ask, starting with a brainstorm among the people who talk to customers.",
+          "upgrade": "Turns the one-off brainstorm into a standing system: a question bank with four fields (exact wording, source, buying stage, how often it is heard), a five-minute weekly intake from sales and support, a frequency-times-stage score that sets the writing order, and a coverage metric: how many of your top 20 questions have a published answer."
+        },
+        {
+          "slug": "big-five-honest-answers",
+          "title": "The Big 5: Answer the Questions Your Competitors Are Afraid to Touch",
+          "level": "beginner",
+          "objective": "Plan and outline honest content on cost, problems, comparisons, reviews and best-of lists for your own product or service.",
+          "baseline": "Marcus Sheridan — They Ask, You Answer: the Big 5 topic categories that drive buying decisions: cost and pricing, problems, versus and comparisons, reviews, and best-in-class lists.",
+          "upgrade": "Supplies templates for the three hardest pieces: a cost page that explains price drivers and ranges when the true answer is 'it depends', a comparison that names when the alternative is the better choice, and a 'who this is not for' piece. Adds the line that keeps them trustworthy (no claim about a competitor you cannot source) and an updated priority rule: lead with answers only you can give, such as your prices, process and results, because generic answers are now supplied by AI summaries."
+        },
+        {
+          "slug": "see-think-do-care-coverage-map",
+          "title": "Map Content to Buyer Intent with See, Think, Do, Care and Find the Gaps",
+          "level": "beginner",
+          "objective": "Audit existing content against four stages of buyer intent and decide which gaps to fill first.",
+          "baseline": "Avinash Kaushik — the See, Think, Do, Care framework: grouping audiences by intent rather than demographics, and matching content and measurement to each stage.",
+          "upgrade": "Adds a coverage grid (pillars down the side, the four stages across the top) that counts assets per cell, a sequencing rule for small teams (fill Do and Think before See, and never leave Care for existing customers empty), and one success metric per stage so awareness pieces are not judged by sales and decision pieces are not judged by reach."
+        },
+        {
+          "slug": "topic-scoring-business-potential",
+          "title": "Score Topics by Business Potential, Not by Search Volume or Gut Feel",
+          "level": "intermediate",
+          "objective": "Rank a content backlog with a three-factor score and defend why the top ten topics come first.",
+          "baseline": "Tim Soulo and Ahrefs — the business potential score: rating each topic by how naturally your product can be presented as the solution to the problem the topic covers.",
+          "upgrade": "Extends the score so it works beyond search-led content: three factors rated 0 to 3 and multiplied: business potential, demand evidence from non-search sources (sales questions, community threads, customer emails), and right to win (firsthand experience, data or access). A zero on any factor removes the topic, which stops teams chasing volume they cannot convert or topics they have nothing original to say about."
+        },
+        {
+          "slug": "youtility-useful-asset",
+          "title": "Youtility: Build One Asset So Useful Buyers Would Pay for It",
+          "level": "beginner",
+          "objective": "Choose, scope and plan one utility asset such as a calculator, template or checklist that solves a real task for your buyers.",
+          "baseline": "Jay Baer — Youtility: marketing so useful that people would pay for it, built on helping rather than hyping.",
+          "upgrade": "Turns 'be useful' into a build decision: a usefulness rubric (does it save time, save money, reduce risk or help someone decide), a format picker for utility assets (calculator, template, checklist, benchmark, directory), and usage metrics (repeat use and unprompted sharing) that separate a tool people rely on from a download nobody opens."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Pillars, Formats and the Editorial Plan",
+      "description": "Turning a backlog into a programme: the few themes you will own, how each piece should live, how to split effort across content types, how to design a recurring series, and a calendar built on real capacity.",
+      "lessons": [
+        {
+          "slug": "content-pillars-that-lead-to-revenue",
+          "title": "Choose 3 to 5 Content Pillars That Each Lead Back to What You Sell",
+          "level": "beginner",
+          "objective": "Select three to five content pillars and write a one-page definition for each that links it to a buyer problem and an offer.",
+          "baseline": "Established practice: content pillars, a small set of recurring themes a brand commits to, building on the cornerstone content concept popularised by Brian Clark at Copyblogger.",
+          "upgrade": "Adds a pillar test with four requirements: a buyer problem behind it, a stated point of view, a proof source you own, and a natural bridge to an offer. A pillar that fails two of the four is cut. Each surviving pillar gets a one-pager and a quarterly review of output versus results, so pillars are managed like product lines rather than hashtags."
+        },
+        {
+          "slug": "library-vs-publication",
+          "title": "Library or Publication? Decide How Each Piece Should Live Before You Make It",
+          "level": "intermediate",
+          "objective": "Classify planned content as library or publication and brief, measure and maintain each type differently.",
+          "baseline": "Jimmy Daly (Animalz) — your blog is a library, not a publication: for most businesses, evergreen content organised by topic serves readers better than a chronological feed of posts.",
+          "upgrade": "Adds a decision rule that classifies every planned piece as library (evergreen, findable, maintained) or publication (timely, opinionated, pushed to subscribers), with a different brief, success metric and maintenance duty for each. Fixes the blind spot that a pure library gives nobody a reason to subscribe, and suggests a mix by business stage."
+        },
+        {
+          "slug": "hero-hub-help-content-mix",
+          "title": "Hero, Hub, Help: Budget Your Content Mix So the Basics Get Funded First",
+          "level": "intermediate",
+          "objective": "Allocate content hours and budget across always-on help content, regular hub content and occasional hero pieces.",
+          "baseline": "Google and YouTube — the Hero, Hub, Help programming framework (originally Hero, Hub, Hygiene) from the YouTube Creator Playbook for Brands.",
+          "upgrade": "Applies the framework beyond video as a resource budget with a funding order: Help until the top buyer questions are answered, then one Hub rhythm you can sustain, then at most one Hero bet per quarter. Each tier gets its own yardstick, plus a warning sign that Hero projects are consuming the hours the other two tiers need."
+        },
+        {
+          "slug": "recurring-series-design",
+          "title": "Design a Recurring Series That Cuts Ideation Time and Brings People Back",
+          "level": "intermediate",
+          "objective": "Design a recurring content series with a fixed premise and structure, and set the rules for renewing or cancelling it.",
+          "baseline": "Established practice from magazines and broadcasting: the recurring column, segment or show built on a fixed premise and a repeatable format.",
+          "upgrade": "Adds a series design template (one-sentence premise, repeatable structure, cadence, and a list of the first six episodes before launch) and a season rule: commit to a fixed run, then renew, rework or cancel based on returning audience and production hours per episode instead of the reach of any single instalment."
+        },
+        {
+          "slug": "editorial-calendar-capacity-math",
+          "title": "An Editorial Calendar You Can Keep: Plan Backward from Business Dates and Real Capacity",
+          "level": "intermediate",
+          "objective": "Build a quarterly editorial calendar that reflects business priorities and matches the hours your team actually has.",
+          "baseline": "Established practice from publishing: the editorial calendar, which schedules topics, owners and dates ahead of time.",
+          "upgrade": "Builds the calendar in three layers (anchors tied to launches, seasonality and sales priorities; series slots; reserved capacity for reactive pieces), adds capacity math (hours available divided by hours per format), and sets a definition of scheduled: nothing goes on the calendar without an owner, a brief and a distribution plan. The health metric is planned versus published."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Content Worth Consuming: Quality Standards",
+      "description": "The standards that separate content people use from content people skip: a scoring rubric, a clear way to beat what already exists, structure for scanners, a diagnostic for underperformers, and a system for getting firsthand insight.",
+      "lessons": [
+        {
+          "slug": "utility-inspiration-empathy-rubric",
+          "title": "Score Every Draft on Utility, Inspiration and Empathy Before It Ships",
+          "level": "intermediate",
+          "objective": "Apply a three-factor scoring rubric to a draft and decide whether it ships, gets revised or gets dropped.",
+          "baseline": "Ann Handley — Everybody Writes: the formula that quality content equals utility multiplied by inspiration multiplied by empathy.",
+          "upgrade": "Turns the formula into a pre-publish rubric: 0 to 3 for each factor with evidence prompts (what can the reader do afterwards, what is the fresh angle or story, where does the piece use the reader's own words), scored by someone other than the author. Because the factors multiply, any zero sends the draft back, and comparing scores with results over time calibrates the bar."
+        },
+        {
+          "slug": "ten-x-content-one-dimension",
+          "title": "10x Content Without 10x Length: Pick the One Dimension Where You Win Clearly",
+          "level": "intermediate",
+          "objective": "Compare a planned piece against the best existing content on the topic and choose the dimension where you will clearly beat it.",
+          "baseline": "Rand Fishkin — 10x content: to earn attention, a piece should be ten times better than the best result that already exists for that topic.",
+          "upgrade": "Fixes the blind spot that 10x became shorthand for longer: a comparison scorecard rates the three best existing pieces on six dimensions (speed to the answer, depth, firsthand evidence, usability, design, freshness); you pick one or two to win by a wide margin and merely match the rest. If no dimension is winnable, the rule is to skip the topic."
+        },
+        {
+          "slug": "answer-first-structure",
+          "title": "Answer First: Structure Content for Readers Who Scan and Machines That Summarise",
+          "level": "intermediate",
+          "objective": "Restructure a piece so the main answer and each key point can be found in seconds by a scanning reader.",
+          "baseline": "Jakob Nielsen (Nielsen Norman Group) — How Users Read on the Web: people scan web pages rather than read them word by word, so writers should use the inverted pyramid, meaningful subheadings and one idea per paragraph.",
+          "upgrade": "Updates scannable writing for mobile skimming and AI-generated summaries: an answer-first template (a direct answer block at the top, question-style subheadings, sections that make sense on their own) and two quick tests: read only the headings, and read only the first screen. If either fails to deliver the point, restructure before editing sentences."
+        },
+        {
+          "slug": "hook-retain-reward-diagnostic",
+          "title": "Hook, Retain, Reward: Diagnose Why a Piece Underperformed in Any Format",
+          "level": "intermediate",
+          "objective": "Identify whether a weak piece failed at the hook, the middle or the payoff, and fix that part instead of starting again.",
+          "baseline": "Alex Hormozi — $100M Leads: every unit of content has three jobs: hook attention, retain it, and reward the audience for giving it.",
+          "upgrade": "Adds a diagnostic table that maps each element to an observable signal in each format (hook: clicks, opens or first-seconds hold; retain: read depth or watch time; reward: saves, shares, replies and return visits) with a fix list per failure, so you repair the weak element rather than remaking the whole piece. Kept format-agnostic; platform tactics live in other tracks."
+        },
+        {
+          "slug": "expert-interview-system",
+          "title": "The 30-Minute Expert Interview: Get Firsthand Insight Out of Busy People",
+          "level": "intermediate",
+          "objective": "Run a short interview with a subject-matter expert that yields stories, numbers and opinions you can build a piece around.",
+          "baseline": "Established practice from journalism: reporting from primary sources through interviews instead of rewriting what has already been published.",
+          "upgrade": "Packages reporting into a repeatable system for marketers: a pre-interview one-pager, a question script that draws out stories, numbers, mistakes and disagreements, a recording-to-outline workflow, and an expert review limited to accuracy with a deadline. The metric is the share of published pieces containing at least one firsthand element."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Content Operations: Workflow, Roles and Governance",
+      "description": "The machinery that makes publishing reliable: a visible workflow with limits, briefs that prevent rewrites, clear roles, a voice any contributor can follow, and checklists that catch errors before readers do.",
+      "lessons": [
+        {
+          "slug": "content-kanban-wip-limits",
+          "title": "Run Content on a Kanban Board: Limit Work in Progress and Publish Faster",
+          "level": "intermediate",
+          "objective": "Set up a content workflow board with defined stages and work-in-progress limits, and measure how long pieces take to ship.",
+          "baseline": "David J. Anderson — Kanban: visualise the work, limit work in progress, and manage flow rather than keeping everyone busy.",
+          "upgrade": "Adapts Kanban to content with a written definition of done for each stage (idea, brief, draft, edit, approve, publish, distribute), a work-in-progress limit per stage, and cycle time as the headline metric. Adds the fix for the most common content bottleneck, approval: one named approver per piece with an agreed response deadline."
+        },
+        {
+          "slug": "content-brief-prevents-rewrites",
+          "title": "The One-Page Content Brief That Prevents Rewrites",
+          "level": "intermediate",
+          "objective": "Write a one-page brief that lets a writer, freelancer or AI-assisted workflow produce a usable first draft.",
+          "baseline": "Established practice: the content or creative brief agreed before a writer or producer starts work.",
+          "upgrade": "Supplies a six-field template (the reader and their trigger, the single point, the angle versus what already exists, required evidence and who supplies it, the reader's next step, the distribution plan) with a sign-off rule before drafting begins, and tracks revision rounds per piece as the measure of whether briefs are doing their job."
+        },
+        {
+          "slug": "content-roles-insource-outsource",
+          "title": "Who Does What: Content Roles and the Insource-or-Outsource Decision",
+          "level": "intermediate",
+          "objective": "Assign the five content roles across the people you have and decide which work stays in-house and which goes to freelancers or an agency.",
+          "baseline": "Marcus Sheridan — They Ask, You Answer: content needs a dedicated owner (the content manager) and should be insourced, with employees who know the customer contributing their expertise.",
+          "upgrade": "Adapts the model for teams that cannot hire a full-time owner: five hats (owner, expert, producer, editor, distributor) with weekly hours against each, a decision rule (keep in-house whatever needs customer or product knowledge; outsource production skill), and a responsibility chart that names exactly one approver per piece."
+        },
+        {
+          "slug": "message-architecture-voice-sheet",
+          "title": "From Message Architecture to a Voice Sheet Any Contributor Can Follow",
+          "level": "intermediate",
+          "objective": "Create a one-page voice sheet that keeps content consistent across employees, freelancers and AI-assisted drafts.",
+          "baseline": "Margot Bloomstein — Content Strategy at Work: message architecture, a prioritised hierarchy of communication goals arrived at through a card-sorting exercise.",
+          "upgrade": "Converts the architecture into an operational one-page voice sheet: do-and-don't sentence pairs for each priority, a short banned-phrase list, and a reusable instruction block for freelancers and AI tools. Consistency is checked with a blind sample test: can colleagues pick your piece out of three unlabelled ones?"
+        },
+        {
+          "slug": "pre-publish-checklists-pause-points",
+          "title": "The Pre-Publish Checklist: Catch Costly Errors at Three Pause Points",
+          "level": "intermediate",
+          "objective": "Build three short checklists for your content workflow and use them to catch errors before publication.",
+          "baseline": "Atul Gawande — The Checklist Manifesto: short checklists used at defined pause points catch the errors that skilled people make under routine pressure, in either do-confirm or read-do form.",
+          "upgrade": "Applies the method to content with three checklists (before drafting, before editing, before publishing), each under ten critical items covering claims and sources, attribution, disclosure flags, links, the reader's next step, accessibility and distribution assets. A log of what each check catches means items must earn their place or be removed."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Repurposing and Distribution",
+      "description": "Getting full value from every substantial piece: extracting standalone ideas, structuring a reusable source, planning distribution before creation, using all four media routes, and designing for private sharing.",
+      "lessons": [
+        {
+          "slug": "pillar-to-micro-idea-extraction",
+          "title": "Pillar to Micro: Extract Ideas, Not Excerpts, from Every Long Piece",
+          "level": "intermediate",
+          "objective": "Turn one long-form piece into a ranked set of standalone derivatives, each rebuilt for the place it will be published.",
+          "baseline": "Gary Vaynerchuk — the GaryVee Content Model: produce long-form pillar content, cut it into micro content, distribute it across platforms, and use audience response to create further pieces.",
+          "upgrade": "Fixes the blind spot that cutting a pillar into clips yields fragments with no context: an idea-extraction pass lists every standalone idea in the pillar, ranks them, and rebuilds each natively with its own opening. Includes a small-team version (one pillar, five derivatives) and a feedback rule: the best-performing derivative decides the next pillar."
+        },
+        {
+          "slug": "cope-modular-source-file",
+          "title": "Create Once, Publish Everywhere: Build a Modular Source File for Each Big Idea",
+          "level": "intermediate",
+          "objective": "Structure a substantial piece as labelled, reusable blocks so new formats can be assembled instead of rewritten.",
+          "baseline": "Daniel Jacobson and NPR — COPE (Create Once, Publish Everywhere): separate content from its presentation so one structured source can feed many outputs.",
+          "upgrade": "Adapts an engineering idea for marketing teams with no developers: a source file of labelled blocks (claim, proof, story, number, quote, objection, next step) that makes repurposing an assembly job, gives one place to correct a fact everywhere, and provides accurate input for AI-assisted reformatting instead of letting a tool invent details."
+        },
+        {
+          "slug": "distribution-plan-tiers",
+          "title": "Distribution Before Creation: A Tiered Plan So No Piece Dies on Publish Day",
+          "level": "intermediate",
+          "objective": "Assign every planned piece a distribution tier and checklist before it is produced, and schedule redistribution of proven pieces.",
+          "baseline": "Ross Simmonds — Create Once, Distribute Forever: most content is under-distributed, so plan distribution deliberately and keep redistributing pieces that have proven their worth.",
+          "upgrade": "Adds a three-tier system (A, B, C) that sets distribution effort by a piece's importance, a checklist per tier, a redistribution calendar for evergreen winners, and a measure of whether it is happening: the share of a piece's total results that arrive after its first week."
+        },
+        {
+          "slug": "peso-plan-per-flagship",
+          "title": "Paid, Earned, Shared, Owned: Plan Four Routes for Every Flagship Piece",
+          "level": "intermediate",
+          "objective": "Write a one-page plan that takes a flagship piece through owned, shared, earned and paid distribution in a deliberate order.",
+          "baseline": "Gini Dietrich — the PESO model (Spin Sucks): integrating paid, earned, shared and owned media rather than treating them as separate efforts.",
+          "upgrade": "Makes the model a per-piece plan with an order of operations (owned first, shared second, earned third, paid last) and a decision rule for paid amplification: spend only on pieces that already beat your organic median and that lead to an owned next step. Ad platform mechanics are left to the paid tracks."
+        },
+        {
+          "slug": "dark-social-forwardable-content",
+          "title": "Design for Dark Social: Make Content Easy to Forward in DMs and Group Chats",
+          "level": "intermediate",
+          "objective": "Edit a piece so it travels well through private channels and set up proxy signals for sharing that analytics cannot see.",
+          "baseline": "Alexis Madrigal — dark social (The Atlantic, 2012): a large amount of sharing happens through private channels such as messaging and email, where analytics tools cannot see the referrer.",
+          "upgrade": "Updates the idea for buying decisions shaped in private communities and group chats: a forwardability checklist (makes sense without context, a one-screen summary, one quotable line, a clean link preview) and three proxy signals to watch: direct visits to deep pages, copy and share actions, and a 'how did you hear about us' field."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "From Content to Pipeline: Conversion and Measurement",
+      "description": "Connecting content to revenue and proving it honestly: content that sales uses, asks that do not burn the audience, a scorecard with decisions attached, contribution evidence under limited tracking, and a disciplined audit.",
+      "lessons": [
+        {
+          "slug": "assignment-selling-sales-content-map",
+          "title": "Assignment Selling: Give Prospects Homework That Shortens the Sales Cycle",
+          "level": "intermediate",
+          "objective": "Map existing content to recurring sales questions and introduce it into the sales process before and between calls.",
+          "baseline": "Marcus Sheridan — They Ask, You Answer: assignment selling, the deliberate use of content by salespeople to educate prospects before and during the sales process.",
+          "upgrade": "Adds a sales content map (one asset per recurring question or objection, by stage), a short script for assigning it before a call, and a comparison of close rate and cycle length for prospects who consumed the content, read with the caveat that keen buyers self-select. A monthly loop sends new sales questions back to the editorial calendar."
+        },
+        {
+          "slug": "give-ask-cta-ladder",
+          "title": "Give, Give, Ask: Build a Call-to-Action Ladder That Does Not Burn Your Audience",
+          "level": "intermediate",
+          "objective": "Match the size of each call to action to the reader's intent and tune how often you ask using guardrail metrics.",
+          "baseline": "Alex Hormozi — $100M Leads: give far more than you ask, keep giving until the audience starts asking, and make asks either inside the content or as occasional separate pieces.",
+          "upgrade": "Replaces a fixed give-to-ask ratio with a call-to-action ladder matched to intent (subscribe, take a resource, talk to sales) and guardrail metrics (action rate on asks alongside unsubscribes, unfollows and reply sentiment) that tell you when you have earned the right to ask more and when to back off."
+        },
+        {
+          "slug": "content-scorecard-metric-types",
+          "title": "The Content Scorecard: One Metric per Job, with a Decision Attached",
+          "level": "advanced",
+          "objective": "Build a monthly one-page content scorecard in which every metric has a threshold and a resulting action.",
+          "baseline": "Jay Baer — the four types of content marketing metrics: consumption, sharing, lead generation and sales.",
+          "upgrade": "Adds a fifth type, audience ownership (subscribers and returning visitors), assigns each piece one primary metric according to its job, and builds a monthly one-page scorecard where every number carries a threshold that triggers double down, fix or stop, so reporting ends in a decision rather than a chart."
+        },
+        {
+          "slug": "content-contribution-triangulation",
+          "title": "Prove Content's Contribution Honestly When Tracking Cannot See the Whole Journey",
+          "level": "advanced",
+          "objective": "Estimate what content contributes to revenue as a defensible range using three independent sources of evidence.",
+          "baseline": "Michael Brenner and Liz Bedor — The Content Formula: building the business case for content marketing and calculating its return on investment.",
+          "upgrade": "Updates content ROI for privacy-limited tracking and long, multi-touch journeys: triangulate three imperfect signals (self-reported source, pipeline that touched content, and a before-and-after or holdout comparison on one segment), report a range rather than one number, and use fully loaded cost per piece and per pillar to decide where to invest. Attribution theory itself is left to the analytics track."
+        },
+        {
+          "slug": "content-audit-keep-refresh-merge-retire",
+          "title": "The Content Audit: Keep, Refresh, Merge or Retire with One Decision Rule",
+          "level": "advanced",
+          "objective": "Audit a content library and assign every asset one of four actions using a consistent two-axis rule.",
+          "baseline": "Kristina Halvorson and Melissa Rach — Content Strategy for the Web: the content audit, combining a quantitative inventory with a qualitative assessment of what exists.",
+          "upgrade": "Adds a two-axis decision rule (business value versus performance trend) that sorts every asset into keep, refresh, merge or retire, a quarterly cadence that reserves a fixed share of capacity for maintenance, and a metric that justifies the time: the share of results coming from updated pieces rather than new ones."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Staying Ahead: Differentiation, AI and Scaling the Engine",
+      "description": "Advanced strategy for a saturated, AI-assisted market: deciding where not to compete, becoming a primary source, knowing when to act like a media company, funding experiments, and setting editorial rules for AI use.",
+      "lessons": [
+        {
+          "slug": "content-shock-saturation-check",
+          "title": "Beat Content Shock: Run a Saturation Check Before You Enter a Crowded Topic",
+          "level": "advanced",
+          "objective": "Assess how saturated a topic is and choose an escape route or decide not to compete on it at all.",
+          "baseline": "Mark Schaefer — content shock: the supply of content grows faster than the attention available to consume it, which raises the cost of getting noticed.",
+          "upgrade": "Updates content shock for AI-driven supply: a saturation check (how many credible answers exist, how good they are, and whether an AI assistant already answers the question in full) followed by three escape routes (a narrower audience, a format nobody serves, firsthand evidence) and a rule to stop publishing on commodity topics entirely."
+        },
+        {
+          "slug": "original-research-pipeline",
+          "title": "Become the Primary Source: A Small-Team Pipeline for Original Research",
+          "level": "advanced",
+          "objective": "Plan a small original research project from data you can realistically obtain and turn it into a quarter of content.",
+          "baseline": "Andy Crestodina — Content Chemistry and Orbit Media's annual blogger survey: original research is one of the most cited and durable forms of content, and the opportunity is to produce the statistic your industry is missing.",
+          "upgrade": "Adds a pipeline a small team can run: three low-cost data sources (anonymised aggregate customer data, a short survey, analysis of public data), an honesty standard (publish sample size, method and limits, and never stretch a small sample into a sweeping claim), and a derivative plan that feeds a quarter of content. Pitching the findings to press belongs to the PR track."
+        },
+        {
+          "slug": "content-as-media-property",
+          "title": "Run Content Like a Media Property and Know When Not To",
+          "level": "advanced",
+          "objective": "Judge whether your content programme is ready to operate as a media property and plan the first stage if it is.",
+          "baseline": "Joe Pulizzi and Robert Rose — Killing Marketing: marketing can be run like a media business that builds an owned audience and can generate revenue directly.",
+          "upgrade": "Adds a readiness test (size and engagement of the owned audience, a consistent publishing record, spare capacity), a staged path from audience to direct revenue, and a fix for the blind spot in the idea: a rule for recognising when media ambitions are pulling attention from the pipeline the core business depends on."
+        },
+        {
+          "slug": "seventy-twenty-ten-content-bets",
+          "title": "70/20/10: Fund Content Experiments Without Starving What Already Works",
+          "level": "advanced",
+          "objective": "Split a content budget across proven, emerging and experimental work and set the criteria for moving a format between them.",
+          "baseline": "Coca-Cola's Content 2020 initiative, led by Jonathan Mildenhall — the 70/20/10 investment principle: most resources on low-risk proven content, a smaller share on extending what works, and a small share on high-risk new ideas.",
+          "upgrade": "Turns the split into a quarterly investment review: every experiment gets a success metric written down before it starts and a fixed time box, and explicit graduation and kill criteria move formats between the 10, 20 and 70 buckets, so experiments either earn a bigger share or end on schedule."
+        },
+        {
+          "slug": "ai-editorial-policy-human-in-the-loop",
+          "title": "Write an AI Editorial Policy: Where Machines Help and Where a Human Must Decide",
+          "level": "advanced",
+          "objective": "Draft a one-page AI editorial policy that specifies permitted uses, human-only decisions and quality checks for your content operation.",
+          "baseline": "Ethan Mollick — Co-Intelligence: invite AI to the table for your work, and stay the human in the loop who checks and takes responsibility for the output.",
+          "upgrade": "Defines the loop for a content operation: a stage-by-stage map of permitted AI use (research synthesis, outline critique, repurposing, checks) and human-only decisions (the point, the evidence, final claims), a 'human contribution' line in every brief, disclosure guidance, and a monthly sampling audit for accuracy and sameness. Prompting technique is left to the AI track."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "track": "sales-pages-vsl",
+  "overview": "How to build the long-form asset that does the selling: the sales letter and the video sales letter, from the first screen to the order form. For founders, freelancers and in-house marketers who have an offer and need a page that can carry the whole argument without a salesperson in the room. You learn the architecture first, then each section's job, then how to script a VSL, and finally how to review, measure and improve a page so it becomes a control you can keep beating.",
+  "outcomes": [
+    "Choose the right format, length and starting point for a sales page or VSL from the buyer's awareness, the price and the traffic source",
+    "Outline and draft a complete sales letter where every section has one job, every claim has proof beside it and every objection is answered where it arises",
+    "Script, structure and publish a video sales letter with a time budget, an honest opening and a page that still sells to people who will not watch",
+    "Present the offer, price, guarantee, close and order form so the buyer never meets a surprise between the promise and the payment",
+    "Diagnose where a long-form page is losing buyers, decide what to test first, and judge winners on revenue and refunds rather than conversion rate alone"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "What a Long-Form Sales Asset Has to Do",
+      "description": "The decisions that come before any writing: what a page is standing in for, how long it should be, whether it should be text or video, what belongs in the brief, and the single belief the whole asset exists to create.",
+      "lessons": [
+        {
+          "slug": "salesmanship-in-print-conversation-to-page-outline",
+          "title": "Salesmanship in Print: Turn Your Best Sales Conversation into a Page Outline",
+          "level": "beginner",
+          "objective": "Convert a real one-to-one sales conversation into a first outline for a sales page, in the order buyers actually raise their questions.",
+          "baseline": "John E. Kennedy's definition of advertising as salesmanship in print, built on by Claude Hopkins in Scientific Advertising: a written pitch should do what a good salesperson does face to face.",
+          "upgrade": "Turns the principle into a tool and fixes its blind spot, which is that a page cannot hear the buyer. You record or reconstruct one real sales conversation, mark each question the buyer asked and the answer that moved them, and sort those moments into a page outline, then list the questions a page must answer unprompted because nobody is there to ask them."
+        },
+        {
+          "slug": "sales-page-length-decision-rule",
+          "title": "How Long Should Your Sales Page Be? A Decision Rule, Not a Debate",
+          "level": "beginner",
+          "objective": "Set a target length for a sales page or VSL from the offer and the buyer instead of from taste or habit.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: long, factual copy tends to outsell short copy when the reader is genuinely interested; Dan Kennedy makes the same case for letters in The Ultimate Sales Letter.",
+          "upgrade": "A length scorecard with five factors (price and commitment, awareness, how new the idea is, perceived risk, number of people involved in the decision) that produces a target range, plus the rule that length is delivered in layers: the short version must be complete for the ready buyer while the long version stays available to the doubtful one."
+        },
+        {
+          "slug": "sales-letter-vsl-or-hybrid-format-choice",
+          "title": "Sales Letter, VSL or Hybrid: Choose the Format Your Buyer Will Actually Finish",
+          "level": "beginner",
+          "objective": "Pick text, video or a combined page for a given offer and traffic source, and explain the trade-off you accepted.",
+          "baseline": "Jon Benson, widely credited with pioneering the text-on-screen video sales letter: reading the letter aloud over simple slides controls the pace and can hold attention on an argument people would otherwise skim.",
+          "upgrade": "A decision matrix scored on six conditions (audience temperature, where and on what device they will see it, whether the product must be seen working, price, how often the offer changes, your production capacity) and a default hybrid layout with video on top and the full letter below, so people who will not watch can still buy. Also states what video costs you in editing and testing speed."
+        },
+        {
+          "slug": "one-page-sales-letter-brief",
+          "title": "The One-Page Sales Letter Brief: Do the Thinking Before You Write a Word",
+          "level": "beginner",
+          "objective": "Complete a one-page brief that contains everything a sales page needs before drafting begins, and know when the brief is not ready.",
+          "baseline": "Dan Kennedy — The Ultimate Sales Letter: the first steps of his system are to get inside the customer's mind and understand the offer thoroughly before drafting; Stefan Georgi's RMBC method likewise puts research, mechanism and brief ahead of copy.",
+          "upgrade": "A fill-in brief with nine fields (reader and situation, awareness stage, the one belief, offer and price, proof inventory, top five objections, the alternative they would choose instead, the single action, claim limits) and a stop rule: if the proof inventory or the objection list is thin, return to research. This matters more now that AI can produce a fluent draft from an empty brief."
+        },
+        {
+          "slug": "define-the-one-belief-your-page-installs",
+          "title": "Define the One Belief Your Page Exists to Install",
+          "level": "intermediate",
+          "objective": "Write the single belief a buyer must hold to purchase, and use it to decide what stays in the page and what gets cut.",
+          "baseline": "Evaldo Albuquerque — The 16-Word Sales Letter: a letter should install one belief, that a new opportunity is the key to what the reader wants and is reachable only through your mechanism, and then answer a fixed set of reader questions.",
+          "upgrade": "Fixes the blind spot that the formula grew out of markets that reward novelty. For established categories and skeptical buyers you write the belief as a plain, checkable statement (the usual approach falls short because X; this works because Y), name the evidence a doubter would accept for it, and apply a cut test to every section: if it does not move that belief or remove a barrier to acting on it, it goes."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Sales Letter Architecture: Skeleton and Reading Path",
+      "description": "The structure underneath every long-form page: the blocks and their order, where to start for a given reader, how to sequence beliefs, which proven script to borrow, and how to make the page work for people who skim.",
+      "lessons": [
+        {
+          "slug": "twelve-block-sales-letter-map",
+          "title": "The 12-Block Sales Letter Map: Give Every Section One Job",
+          "level": "beginner",
+          "objective": "Lay out a complete sales letter as twelve blocks and identify a missing, duplicated or misplaced block in any draft.",
+          "baseline": "Gary Halbert — The Boron Letters: AIDA (attention, interest, desire, action; the formula itself is usually credited to E. St. Elmo Lewis) as the spine of a sales letter.",
+          "upgrade": "Combines AIDA with Siegfried Vögele's dialogue method, which treats a letter as a series of answers to the reader's unspoken questions. The result is a 12-block map, from headline to FAQ, where each block is defined by the one question it answers, so the outline becomes a checklist you can audit a draft against instead of four broad stages."
+        },
+        {
+          "slug": "awareness-decides-your-first-section",
+          "title": "Start Where the Reader Is: Let Awareness Decide Your First Section",
+          "level": "beginner",
+          "objective": "Choose which block a page opens with, and which blocks to shrink or drop, from the awareness stage of the traffic arriving on it.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of awareness, from unaware to most aware, and the principle that your opening must meet the prospect at their current stage.",
+          "upgrade": "Turns the stages into a section-order table for whole pages: for each stage, the block to open with, the blocks to compress or skip, and a typical overall length. Adds a rule for mapping each traffic source to a stage, and the decision to build two entry versions of one page when your sources sit more than one stage apart, rather than one page that fits neither."
+        },
+        {
+          "slug": "belief-chain-order-your-claims",
+          "title": "The Belief Chain: Order Your Claims So Each One Is Easy to Accept",
+          "level": "intermediate",
+          "objective": "Sequence the claims in a sales page so each rests on something the reader already accepts, and locate the jump where readers stop believing.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: gradualization, arranging statements so the reader agrees with each in turn and arrives at a claim they would have rejected if it came first.",
+          "upgrade": "A belief-chain worksheet: list the five to seven things a buyer must believe before paying, order them from already accepted to hardest, attach one piece of proof to each, and flag any place where a claim arrives before the belief it depends on. Adds the diagnostic that a sharp drop in scroll depth or video retention right after a big claim usually marks a missing link."
+        },
+        {
+          "slug": "star-story-solution-or-who-what-why-how",
+          "title": "Star-Story-Solution or Who-What-Why-How: Match the Script to the Offer",
+          "level": "beginner",
+          "objective": "Select the right ready-made script for a page or VSL based on price, audience temperature and how much belief has to change.",
+          "baseline": "Russell Brunson — DotCom Secrets: two sales scripts, the longer story-led Star, Story, Solution script and the short Who, What, Why, How script for simpler offers.",
+          "upgrade": "A decision rule that picks the script from three inputs (price, how well the audience knows you, how far the buyer's beliefs must move), and a fix for the story script's weak spot with skeptical or time-poor buyers: a proof-first variant that opens on a verifiable result and compresses the backstory to the one turning point that explains the method."
+        },
+        {
+          "slug": "double-readership-path-skim-test",
+          "title": "The Double Readership Path: Make the Page Sell to Skimmers and Readers",
+          "level": "beginner",
+          "objective": "Rewrite the headline, subheads, captions and buttons of a page so they carry the full sales argument for someone who reads nothing else.",
+          "baseline": "Dan Kennedy — The Ultimate Sales Letter: the double readership path, writing a letter so it works both for the person who reads every word and for the one who only scans the emphasized parts.",
+          "upgrade": "Adds Nielsen Norman Group's finding that people scan web pages before they commit to reading, and turns both into a skim test: read only the headline, subheads, captions, bold lines and buttons and check that they state the promise, the proof, the offer and the action in order. Includes a rewrite rule for subheads that merely label a section instead of making a point."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Above the Fold, the Opening and Readability",
+      "description": "The first screen and the first few hundred words decide whether the rest is ever seen. This module covers what the top of the page must contain, how it connects to the ad, how the opening hands off to the argument, and formatting for phones.",
+      "lessons": [
+        {
+          "slug": "first-screen-five-second-test",
+          "title": "The First Screen: Pass the Five-Second Test Before Anything Else",
+          "level": "beginner",
+          "objective": "Build and test the first screen of a sales page so a stranger can say who it is for and what it promises after a glance.",
+          "baseline": "Donald Miller — Building a StoryBrand: the grunt test, the idea that a visitor should be able to say what you offer, how it improves their life and what to do next within seconds of landing.",
+          "upgrade": "Adapts the test to a long-form page, where the first screen has to earn the scroll or the play rather than the sale. Gives a five-element first-screen checklist (who it is for, the promise, one proof token, the visual or video, the next step) and a protocol for running a five-second test with five people, including the questions to ask and the pass mark."
+        },
+        {
+          "slug": "message-match-ad-promise-to-page",
+          "title": "Message Match: Carry the Ad's Promise onto the Page Without a Jolt",
+          "level": "intermediate",
+          "objective": "Align the top of a sales page with each traffic source so visitors see the promise that made them click.",
+          "baseline": "Oli Gardner of Unbounce: message match, the principle that the landing page headline should echo the wording and promise of the ad that brought the visitor.",
+          "upgrade": "A match table that checks four elements (promise, wording, visual, offer terms) for every traffic source, a rule for when a new ad angle needs its own page opening rather than a shared one, and bounce rate and first-scroll rate by source as the measure. Both are first-party, on-page numbers, so the check still works when ad-platform tracking is incomplete."
+        },
+        {
+          "slug": "johnson-box-hero-summary",
+          "title": "The Johnson Box, Rebuilt: A Hero Summary for Readers Who Decide Fast",
+          "level": "intermediate",
+          "objective": "Write a compact summary block for the top of a sales page and decide whether a given page should have one.",
+          "baseline": "Direct-mail practice credited to Frank Johnson: the Johnson Box, a boxed summary of the key offer placed at the top of a letter, above the salutation.",
+          "upgrade": "Updates it for the web as a hero summary block (who it is for, the outcome, what is included, one proof, a price cue or next step) with a decision rule: use it when buyers are product-aware, returning or the price is low, and leave it out when the reader is unaware or the price needs the argument first. Shows how to check the choice with the share of visitors who reach the offer section."
+        },
+        {
+          "slug": "lead-type-and-payoff-table",
+          "title": "Choose Your Lead Type, Then Keep Every Promise It Makes",
+          "level": "intermediate",
+          "objective": "Pick an opening approach that fits the reader's awareness and make sure the body of the page delivers everything the opening raised.",
+          "baseline": "Michael Masterson and John Forde — Great Leads: six lead types (offer, promise, problem-solution, big secret, proclamation, story), each suited to a different level of reader awareness.",
+          "upgrade": "Adds what happens after the lead, which the lead types do not cover: a payoff table that assigns every promise, question or secret raised in the opening to the section that delivers it, and a handoff test for the sentence where the lead ends and the argument begins. Scroll depth at that point shows whether the lead over-promised or the body under-delivered."
+        },
+        {
+          "slug": "eye-relief-mobile-formatting-standard",
+          "title": "Eye Relief on a Phone: Format a Long Page So It Gets Read",
+          "level": "beginner",
+          "objective": "Apply a formatting standard that makes a long sales page comfortable to read and act on with one thumb.",
+          "baseline": "Gary Halbert — The Boron Letters: make copy look easy to read before anyone reads it, with short words, short sentences, short paragraphs and generous white space, which he called eye relief.",
+          "upgrade": "Updates eye relief for thumb-scrolling: a mobile formatting standard covering paragraph length as it renders on a phone, subhead frequency, type size and contrast, button size and spacing, image weight and a persistent action button, plus a two-minute thumb-scroll audit you run on a real device before any copy edit, because the desktop preview hides most of these faults."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "The Body: Problem, Mechanism and Proof",
+      "description": "The middle of the page, where the argument is won or lost: how much problem to show, how to explain why your solution works, where each piece of proof belongs, how to use testimonials, and how to demonstrate rather than assert.",
+      "lessons": [
+        {
+          "slug": "size-the-problem-section",
+          "title": "Size the Problem Section: Agitate Enough to Matter, Not Enough to Insult",
+          "level": "intermediate",
+          "objective": "Decide how much of a page to spend on the problem and write a problem section that makes a real cost concrete without manufacturing fear.",
+          "baseline": "Dan Kennedy — The Ultimate Sales Letter: the problem-agitate-solve formula, stating the problem, stirring up its consequences, then presenting the solution.",
+          "upgrade": "Fixes the over-agitation blind spot. A sizing rule ties the length of the problem section to awareness (problem-aware readers need to feel recognized, not lectured), a cost-of-staying block is built from numbers the reader can fill in for themselves, and the ethical line is stated: make an existing cost visible, never invent a threat or exploit a vulnerable reader."
+        },
+        {
+          "slug": "write-the-mechanism-section",
+          "title": "Write the Mechanism Section: Why This Works When Other Things Did Not",
+          "level": "intermediate",
+          "objective": "Draft the section of a page that explains how the solution produces its result and why earlier attempts fell short.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: in a market that has heard the claims before, you win by showing a new mechanism, the way the product produces the result, rather than by making a bigger claim.",
+          "upgrade": "A four-part section template (what they already tried, why it fell short, what is different here, evidence that the difference is real) and a skeptic test: a stranger must be able to explain the mechanism back in one sentence. Updated for a market where invented mechanism names are cheap to generate, so the section shows the mechanism at work instead of relying on a label."
+        },
+        {
+          "slug": "claim-proof-map",
+          "title": "The Claim-Proof Map: Put Evidence Next to Every Claim That Needs It",
+          "level": "intermediate",
+          "objective": "Audit a page claim by claim and place the right kind of proof within reach of each one.",
+          "baseline": "Gary Bencivenga: proof is the element most sales copy is short of, and a believable, well-proven claim outsells a bigger unproven one.",
+          "upgrade": "A claim-proof map: list every claim on the page, rate how much doubt it carries, assign a proof type from a strength ladder (demonstration, verifiable data, third-party validation, specific testimonial, reasoned explanation) and place it within one screen of the claim. High-doubt claims left without proof are cut or scaled back to what you can support."
+        },
+        {
+          "slug": "place-testimonials-where-doubt-appears",
+          "title": "Place Testimonials Where Doubt Appears, Not in a Wall at the Bottom",
+          "level": "intermediate",
+          "objective": "Collect testimonials that answer specific objections and position each one beside the section that raises that objection.",
+          "baseline": "Sean D'Souza — The Brain Audit: the reverse testimonial, which begins with the customer's doubt before the purchase and then describes what actually happened.",
+          "upgrade": "Combines it with Robert Cialdini's point that social proof persuades most when it comes from people like the reader. A matching grid pairs each top objection and buyer segment with one testimonial placed where that doubt arises, a short interview script collects them, and typicality and consent checks keep them honest (testimonial rules vary by country)."
+        },
+        {
+          "slug": "demonstration-block-show-it-working",
+          "title": "Show It Working: Build a Demonstration Block into the Page",
+          "level": "intermediate",
+          "objective": "Add a demonstration to a sales page that proves the central claim for a product the visitor cannot pick up and try.",
+          "baseline": "Claude Hopkins — Scientific Advertising: samples and demonstrations persuade better than argument; Frank Kern later popularized the related idea of giving prospects results in advance.",
+          "upgrade": "A menu of demonstration types for software, services and information products (annotated screen recording, before-and-after artifact, worked sample, live teardown, a usable mini-tool) with a rule for choosing by the specific claim it has to prove, and a check: compare purchase rate for visitors who engaged with the demonstration against those who did not."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "The Offer Section, the Price and the Close",
+      "description": "How the offer reads on the page once it has been designed: laying out what the buyer gets, revealing the price, wording the guarantee, closing with one clear action, and making the final screen work for people who jump straight to it.",
+      "lessons": [
+        {
+          "slug": "present-the-stack-without-inflating-it",
+          "title": "Present the Stack Without Inflating It: An Offer Section Buyers Believe",
+          "level": "intermediate",
+          "objective": "Lay out everything included in an offer so the buyer understands it quickly and trusts the values attached to it.",
+          "baseline": "Russell Brunson — Expert Secrets: the Stack, presenting each element of the offer with its value and showing the running total before the price is revealed.",
+          "upgrade": "Fixes the inflated-value problem that skeptical buyers now discount on sight. A value is stated only where a real reference price exists; everything else gets an outcome line. Each item follows one layout (what it is, what it does for you, the objection it removes), and a full-offer recap box sits directly above the button so nobody has to scroll back to remember the deal."
+        },
+        {
+          "slug": "price-reveal-where-and-how",
+          "title": "The Price Reveal: Where and How the Number Appears",
+          "level": "intermediate",
+          "objective": "Decide where the price belongs on a page and write the passage that leads into and follows it.",
+          "baseline": "Dan Kennedy — The Ultimate Sales Letter: ways to present price so it feels small, such as comparing it with a different kind of expense, showing the worth of the parts, and breaking it into small units.",
+          "upgrade": "A price-reveal sequence (cost of the problem, cost of the realistic alternatives, the price, the terms) with a decision rule for putting the price high on the page (aware buyers, low price, business buyers who need a number to get approval) versus after the proof. States the honesty line: comparisons must be ones the buyer would really consider, and the full cost is visible before the order form."
+        },
+        {
+          "slug": "guarantee-block-template",
+          "title": "Write the Guarantee Block: Name, Terms, Claim Process, Reason",
+          "level": "intermediate",
+          "objective": "Write and place a guarantee section that reduces perceived risk and can be understood in ten seconds.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: the satisfaction conviction, a guarantee strong enough to show you are certain the buyer will be satisfied; Jay Abraham's risk reversal rests on the same move.",
+          "upgrade": "Covers the page wording rather than which guarantee to offer: a five-line block template (its name, the period, what qualifies, exactly how to claim, why you can afford it), placement beside the price and again at the final button, and refund rate tracked against conversion rate so you can tell whether the guarantee brought in good buyers or was written more loosely than you can honor."
+        },
+        {
+          "slug": "close-sequence-recap-reason-action",
+          "title": "The Close Sequence: Recap, Reason to Act, and One Clear Action",
+          "level": "intermediate",
+          "objective": "Write the closing section of a sales page so it restates the deal, gives a true reason to act and offers exactly one next step.",
+          "baseline": "Bob Stone — Successful Direct Marketing Methods: the closing steps of his seven-step letter formula, which restate the main benefits, say what is lost by not acting and ask for action now.",
+          "upgrade": "A four-part close template (recap of promise and offer, an honest reason to act now, the single action, what happens straight after) with two rules: any deadline or limit shown must be real and explained, so no resetting countdown timers, and the close follows Oli Gardner's attention ratio, with one action and no competing links. Click rate on the final button is the measure."
+        },
+        {
+          "slug": "ps-and-last-screen-for-bottom-jumpers",
+          "title": "The P.S. and the Last Screen: Sell the Reader Who Jumped to the Bottom",
+          "level": "intermediate",
+          "objective": "Build the final screen of a page so it works as a complete short version of the offer for readers who skip to the end.",
+          "baseline": "Siegfried Vögele's research on how people read direct mail reported that the P.S. is among the first parts of a letter to be read; Dan Kennedy treats the P.S. as a selling element in The Ultimate Sales Letter.",
+          "upgrade": "Updates the P.S. for scrolling behavior: the last screen becomes a self-contained mini-offer (promise, what is included, price, guarantee, button) that you check by viewing only that screen on a phone. Scroll-depth data and clicks on the bottom button show what share of buyers take the short route, which tells you how much weight that screen deserves in testing."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Objections, FAQs and the Order Form",
+      "description": "Removing the last reasons not to buy: answering doubts where they form, admitting limits to gain belief, building an FAQ from real questions, and keeping the sale intact through the order form or application.",
+      "lessons": [
+        {
+          "slug": "objection-map-answer-doubts-in-place",
+          "title": "The Objection Map: Answer Each Doubt at the Moment It Forms",
+          "level": "intermediate",
+          "objective": "Collect and rank real objections and resolve each one inside the section of the page that triggers it.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: raise the objection the reader is already thinking and resolve it in the copy; Dan Kennedy's system gives answering questions and objections its own step.",
+          "upgrade": "An objection map: gather objections from sales calls, support messages and refund reasons, tag each to the section that provokes it, and resolve it there with a piece of proof, leaving only practical questions for the FAQ. A ranking rule (how often it comes up multiplied by how often it kills the sale) decides which five get real space and which get one line."
+        },
+        {
+          "slug": "damaging-admission-who-it-is-not-for",
+          "title": "The Damaging Admission: Say Who It Is Not For and Gain Belief",
+          "level": "intermediate",
+          "objective": "Write an honest statement of a product's limits that raises trust in everything else on the page.",
+          "baseline": "Dan Kennedy — The Ultimate Sales Letter: make a damaging admission and address the offer's flaws openly rather than hoping the reader will not notice them.",
+          "upgrade": "Combines it with Elliot Aronson's pratfall effect, in which a flaw makes a competent source more appealing but hurts one that has not yet shown competence. That gives a placement rule (admit after you have proven capability), a selection rule (a real limit that matters to the wrong buyer, paired with the strength it buys), a not-for-you block template, and refund rate as evidence it filters."
+        },
+        {
+          "slug": "faq-that-closes-real-questions",
+          "title": "Build an FAQ That Closes: Real Questions, Answers That End in Proof",
+          "level": "intermediate",
+          "objective": "Assemble an FAQ section from genuine buyer questions and use its engagement data to improve the rest of the page.",
+          "baseline": "Established practice: a frequently asked questions section near the end of a sales page to deal with the doubts that remain after the main argument.",
+          "upgrade": "Turns the FAQ into a measured closing tool. Questions come only from real buyer messages, are split into belief questions (answered with proof) and practical questions (answered with specifics), are ordered by how often they are asked, and each answer ends with a next step. Tracking which questions get opened shows which objections the body of the page failed to resolve."
+        },
+        {
+          "slug": "order-form-carries-the-offer-through-checkout",
+          "title": "The Order Form Is Still the Sales Page: Carry the Offer Through Checkout",
+          "level": "intermediate",
+          "objective": "Review an order form so that nothing on it surprises, confuses or re-opens the buying decision.",
+          "baseline": "Baymard Institute's checkout usability research: unexpected extra costs, forced account creation and long or confusing forms are among the leading reasons people abandon a checkout.",
+          "upgrade": "Adds the sales-letter side that usability checklists leave out: restate the offer, the total price and the guarantee beside the form, repeat one proof token, match the wording of the button that led there, show any recurring billing terms plainly, and remove every field you do not use. Order-form completion rate, starts to purchases, is read separately from page conversion."
+        },
+        {
+          "slug": "application-page-for-high-ticket-offers",
+          "title": "When the Next Step Is a Call: Write the Application Page for a High-Ticket Offer",
+          "level": "intermediate",
+          "objective": "Adapt a sales page or VSL so it sells a conversation and screens applicants instead of taking payment.",
+          "baseline": "Russell Brunson — DotCom Secrets: the high-ticket application funnel, where the page leads to an application form that qualifies prospects before a sales call.",
+          "upgrade": "Shifts what the page has to prove, because the offer section now sells the call rather than the program. Gives a call-offer block (what happens on the call, who it is with, what you leave with either way), a rule for setting the number of screening questions from your sales capacity, and three numbers read together (applications, show rate, qualified rate) so you do not optimize for unqualified bookings."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Video Sales Letters: Script, Retention and the Player Page",
+      "description": "Everything specific to selling on video: the script skeleton and how to budget time, the opening seconds, writing for the ear and for muted playback, holding attention honestly, and building the page around the player.",
+      "lessons": [
+        {
+          "slug": "five-part-vsl-skeleton-time-budget",
+          "title": "The Five-Part VSL Skeleton with a Time Budget for Every Section",
+          "level": "intermediate",
+          "objective": "Outline a VSL in five parts and allocate running time to each before writing the script.",
+          "baseline": "Jon Benson's five-step VSL formula: snap suggestion, vital connection, big problem, big solution, grand offer.",
+          "upgrade": "Adds the planning layer the formula leaves open: a table that allocates a share of runtime to each part for short, medium and long videos, a words-to-minutes estimate based on your own reading pace so you can size the script before recording, and the rule that the offer must begin before the point where your retention curve shows most viewers have already gone."
+        },
+        {
+          "slug": "vsl-first-30-seconds-without-bait",
+          "title": "The First 30 Seconds: Earn the Watch Without Baiting the Viewer",
+          "level": "intermediate",
+          "objective": "Write and measure a VSL opening that keeps the right viewers watching and makes only promises the video keeps.",
+          "baseline": "Jon Benson's snap suggestion: open a VSL with a brief, attention-seizing statement that gives the viewer a reason to keep watching.",
+          "upgrade": "A three-line opening template (who this is for, the specific payoff of watching, roughly how long it takes) that must match the ad or email that sent the viewer, a bait test that asks whether the opening promise is actually paid off later in the video, and two numbers to watch: play rate, and the share of viewers still watching at thirty seconds."
+        },
+        {
+          "slug": "write-for-the-ear-and-the-muted-screen",
+          "title": "Write for the Ear and the Muted Screen: VSL Script Mechanics",
+          "level": "advanced",
+          "objective": "Edit a VSL script so it is easy to follow when heard once, still makes sense with the sound off, and uses the right visual style for the offer.",
+          "baseline": "Jon Benson's original text-on-screen VSL style: plain slides that show the words of the letter as a voice reads them.",
+          "upgrade": "A read-aloud edit standard (one idea per sentence, numbers rounded and repeated, spoken signposts doing the job of subheads, no sentence that runs out of breath), captions and on-screen text that carry the argument when muted, and a rule for choosing between slides, talking head and screen demonstration according to the kind of proof the offer depends on."
+        },
+        {
+          "slug": "open-loops-and-the-loop-ledger",
+          "title": "Open Loops and a Loop Ledger: Hold VSL Retention Honestly",
+          "level": "advanced",
+          "objective": "Plan the curiosity structure of a VSL and use the retention graph to find where it breaks.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: the slippery slide and seeds of curiosity, where each line gives the reader a reason to continue to the next.",
+          "upgrade": "A loop ledger for video: every open loop is logged with the time it opens and the time it is paid off, only a few may run at once, and none may stay open past the offer. Read against the retention graph, the ledger shows whether a dip follows a loop closing with nothing new opened or a long stretch with no payoff. Loops that are never paid off count as bait and are removed."
+        },
+        {
+          "slug": "vsl-page-player-button-timing-text-version",
+          "title": "The VSL Page: Player, Button Timing and the Text Version Underneath",
+          "level": "advanced",
+          "objective": "Configure the page around a VSL, including when the order button appears and what is offered to people who will not watch.",
+          "baseline": "Established practice among VSL marketers: a stripped-down page containing little more than the video, with an order button that appears at the moment the offer is made.",
+          "upgrade": "A decision rule for button timing (delay only for cold, unaware traffic; show it immediately to warm and returning visitors), viewer controls and visible runtime as a trust default, a click-to-play poster frame that does not depend on autoplay, and the full text letter beneath the player. Performance is read as a chain: play rate, share reaching the offer, button clicks, purchases."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Review, Test, Diagnose and Scale the Control",
+      "description": "Turning a finished page into a control you can keep improving: a structured review before launch, section-level diagnosis, deciding what to test and how to judge it, and extending a winning page to colder traffic.",
+      "lessons": [
+        {
+          "slug": "pre-launch-review-score-the-draft",
+          "title": "The Pre-Launch Review: Score the Draft Before Traffic Does",
+          "level": "advanced",
+          "objective": "Run a structured review of a finished sales page or VSL that finds its weakest element before any money is spent on traffic.",
+          "baseline": "Dan Kennedy — The Ultimate Sales Letter: the late steps of his system, letting the draft cool off, getting second opinions and pretesting; and Gary Bencivenga's persuasion equation of problem, promise, proof and proposition.",
+          "upgrade": "Combines the two into a review protocol: score the draft from 0 to 5 on each of the four elements and fix the lowest first, give three cold readers specific tasks (say what is being sold, find the price, name their main doubt), and use an AI model as a skeptical-buyer simulator to surface objections, never to predict the winner. Ends with a launch checklist for claims, links and a test order."
+        },
+        {
+          "slug": "find-the-leak-section-by-section",
+          "title": "Find the Leak: Read a Long-Form Page Section by Section",
+          "level": "advanced",
+          "objective": "Use on-page behavior data to identify which section of a sales page or VSL is losing buyers and what to change first.",
+          "baseline": "Claude Hopkins — Scientific Advertising: keyed coupons, so the response to every advertisement could be traced, counted and compared.",
+          "upgrade": "Applies traced response inside a single page: a leak table that links each on-page measure (first-scroll or play rate, depth reached, video retention at the offer, button clicks, order-form completion) to the section most likely at fault and the first fix to try. It relies on first-party on-page events, which keep working when cross-site ad tracking is limited."
+        },
+        {
+          "slug": "test-ladder-what-to-test-first",
+          "title": "What to Test First: The Test Ladder for Sales Pages and VSLs",
+          "level": "advanced",
+          "objective": "Prioritize tests on a long-form asset by likely effect and choose a test size your traffic can actually read.",
+          "baseline": "Ed Mayer's 40/40/20 rule of direct marketing (list, offer, creative) and John Caples — Tested Advertising Methods: test big differences such as headlines and appeals, and let results overrule opinion.",
+          "upgrade": "A test ladder that ranks page changes by expected effect (audience-to-page fit, offer and guarantee, lead and headline, proof, price presentation, format, layout) with a traffic rule: when weekly orders are low you test only whole-page or top-rung changes, because small tweaks cannot be told apart from noise. Every test starts from a written hypothesis tied to a leak you measured."
+        },
+        {
+          "slug": "judge-winners-on-revenue-and-refunds",
+          "title": "Judge the Winner on Revenue and Refunds, Not Conversion Rate Alone",
+          "level": "advanced",
+          "objective": "Decide whether a challenger page should replace the control using measures that reflect profit and customer quality.",
+          "baseline": "Established direct-response practice: the control, the best-performing version, stays in use until a challenger beats it in a fair test.",
+          "upgrade": "Combines control discipline with the guardrail-metric idea from Ron Kohavi's work on online experiments: a challenger must win on revenue per visitor without worsening refund rate, complaints or buyer quality across the refund window. Adds a one-page test record so every win and loss builds a private swipe file, and a re-test rule for a control whose results are fading."
+        },
+        {
+          "slug": "pre-sell-page-for-colder-traffic",
+          "title": "Scaling to Colder Traffic: Add a Pre-Sell Page Instead of Rewriting the Control",
+          "level": "advanced",
+          "objective": "Build an editorial-style page that prepares unaware visitors for an existing sales page, without misleading them about what it is.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: camouflage, borrowing the editorial format the reader already trusts; and Gary Halbert's A-pile and B-pile idea that mail which looks personal gets opened while obvious advertising gets thrown away.",
+          "upgrade": "A pre-sell page template (a news or story angle, the problem reframed, the mechanism introduced, one bridge link to the control) with the ethical line drawn plainly: it is labelled as advertising, names the seller, and uses no fake news branding or invented reviews (disclosure rules vary by country). It is judged on end-to-end revenue per visitor, not on its own click-through rate."
+        }
+      ]
+    }
+  ]
+}

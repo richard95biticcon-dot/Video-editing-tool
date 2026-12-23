@@ -1,0 +1,389 @@
+{
+  "track": "conversion-optimization",
+  "overview": "A research-first method for getting more buyers and leads from the traffic you already have. You learn to find out why visitors leave, evaluate any page with proven heuristics, fix clarity, friction and trust problems on landing pages, forms and checkouts, and run A/B tests you can believe. It is built for founders, freelancers and in-house marketers, including those whose traffic is too low for classic testing. You finish able to replace opinion-driven page tweaks with an evidence-backed optimization routine.",
+  "outcomes": [
+    "Run a time-boxed conversion research sprint and turn the findings into a ranked list of fixes and test hypotheses",
+    "Evaluate any landing page, form or checkout with the MECLABS, LIFT and usability heuristics and name its weakest element",
+    "Rebuild a page around message match, a scored value proposition, low friction and reassurance placed where doubt appears",
+    "Plan, run and read an A/B test with a pre-set sample size, stopping rule, deciding metric and validity checks",
+    "Choose the right method when traffic is too low to test, and keep a test archive that makes each new decision better"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "How Conversion Really Works",
+      "description": "The mental models every later module depends on: what a conversion rate actually measures, the heuristics professionals use to judge a page, and why borrowed tactics fail without context.",
+      "lessons": [
+        {
+          "slug": "define-conversion-macro-micro-denominator",
+          "title": "Define the Conversion Before You Try to Raise It: Macro Goals, Micro Steps and the Right Denominator",
+          "level": "beginner",
+          "objective": "Write a precise definition of the conversion rate for one page, including the counted action, the counted audience and the supporting micro-steps.",
+          "baseline": "Avinash Kaushik — Web Analytics 2.0 and his Occam's Razor writing: macro conversions are the main outcome a site exists for, micro conversions are the smaller steps that show progress toward it.",
+          "upgrade": "Turns the distinction into a one-page conversion definition sheet: one macro action, up to three micro-steps that must be shown to lead to it, a stated denominator (unique visitors versus sessions, all traffic versus qualified traffic), and a value-per-visitor figure so a higher rate that brings lower-value conversions is caught instead of celebrated."
+        },
+        {
+          "slug": "meclabs-conversion-heuristic-order-of-work",
+          "title": "The MECLABS Conversion Heuristic: Work on Motivation, Value, Friction and Anxiety in the Right Order",
+          "level": "beginner",
+          "objective": "Score a page on the five elements of the MECLABS heuristic and decide which element to work on first.",
+          "baseline": "Flint McGlaughlin (MECLABS) — the conversion sequence heuristic C = 4m + 3v + 2(i - f) - 2a: motivation, clarity of the value proposition, incentive, friction and anxiety, weighted by how much each influences the decision.",
+          "upgrade": "Fixes the common misreading of the heuristic as a formula to compute. Adds a scoring sheet and a decision rule: motivation is set by the traffic source, not the page, so when motivation scores low you change who arrives or which promise brought them before touching design; only then work down through value clarity, friction and anxiety."
+        },
+        {
+          "slug": "lift-model-page-review-to-hypotheses",
+          "title": "The LIFT Model: Six Questions That Turn a Page Review Into Test Ideas",
+          "level": "beginner",
+          "objective": "Review a page with the six LIFT factors and produce a written list of specific, observable problems instead of general impressions.",
+          "baseline": "Chris Goward — You Should Test That: the LIFT model, in which the value proposition is lifted by relevance, clarity and urgency and dragged down by anxiety and distraction.",
+          "upgrade": "A heuristic review on its own is structured opinion. This lesson adds an evidence column: every LIFT observation is logged as a hunch and promoted to a hypothesis only when a second source (analytics, a recording, a poll answer or a usability session) points the same way, which keeps the backlog from filling with the reviewer's taste."
+        },
+        {
+          "slug": "self-evident-pages-five-second-check",
+          "title": "Don't Make Me Think: Make Any Page Self-Evident With a Five-Second Check",
+          "level": "beginner",
+          "objective": "Test whether a first-time visitor can tell what a page offers, who it is for and what to do next, and fix the page when they cannot.",
+          "baseline": "Steve Krug — Don't Make Me Think: visitors scan rather than read, pick the first reasonable option rather than the best one, and pages should be self-evident so no effort goes into working out how they work.",
+          "upgrade": "Turns the principle into a repeatable protocol: show the first screen to five people for five seconds, ask three fixed questions (what is offered, who it is for, what you would do next), and score the answers pass or fail. Adds the update Krug's desktop-era examples lack: run it on the phone's first screen, where the headline and action often do not fit together."
+        },
+        {
+          "slug": "best-practices-are-hypotheses-context-check",
+          "title": "Best Practices Are Hypotheses: A Context Check Before You Copy Someone Else's Winning Test",
+          "level": "beginner",
+          "objective": "Decide whether a tactic from a case study or best-practice list should be implemented, tested or ignored on your own site.",
+          "baseline": "Peep Laja (CXL) — the argument that conversion optimization is a research process, and that best-practice lists and other companies' test wins are starting points rather than answers because results depend on the site's audience and context.",
+          "upgrade": "Adds a four-question context check to run before borrowing any tactic: does your traffic arrive with the same intent and awareness, on the same device mix, facing the same price and risk, with the same familiarity with the brand. Matches on all four mean implement or test first; mismatches mean treat it as a low-priority idea. Usability conventions are separated from persuasion tactics because only the first group transfers reliably."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Conversion Research: Find Out Why Before You Change Anything",
+      "description": "The evidence-gathering methods that tell you where visitors drop off and why: a structured research sprint, segmented analytics, technical checks, recordings and well-timed on-page questions.",
+      "lessons": [
+        {
+          "slug": "researchxl-one-week-research-sprint",
+          "title": "The ResearchXL Method: Six Kinds of Evidence to Gather Before You Touch a Page",
+          "level": "beginner",
+          "objective": "Plan and run a compact conversion research sprint that covers all six evidence types and ends with a sorted findings log.",
+          "baseline": "Peep Laja (CXL) — the ResearchXL framework: technical analysis, heuristic analysis, web analytics analysis, mouse-tracking analysis, qualitative surveys and user testing, with each finding sorted into test, instrument, hypothesize, just do it or investigate.",
+          "upgrade": "The full framework assumes an analyst with weeks to spend. This lesson adds a one-week version for a solo marketer with a time box per step, and a triangulation rule for the findings log: an issue becomes a test candidate only when two independent evidence types agree, while single-source issues stay in investigate."
+        },
+        {
+          "slug": "segment-first-analytics-leaking-pages",
+          "title": "Find the Leaking Pages: A Segment-First Read of Your Analytics",
+          "level": "intermediate",
+          "objective": "Use segmented analytics reports to identify the specific pages and visitor groups where the most conversions are being lost.",
+          "baseline": "Avinash Kaushik — Web Analytics 2.0: aggregate numbers hide what is happening, and insight comes from segmenting visitors by source, behavior and outcome.",
+          "upgrade": "Replaces open-ended exploring with five fixed cuts (device, traffic source, new versus returning, landing page, browser) and an opportunity score for each page: its traffic multiplied by the gap between its conversion rate and the rate of comparable pages. Adds the current-day caveat that consent choices and tracking limits remove part of the data, so you compare ratios between segments rather than trusting absolute counts."
+        },
+        {
+          "slug": "fix-broken-first-device-speed-audit",
+          "title": "Fix What Is Broken First: The Device, Browser and Speed Audit That Pays Before Any Test",
+          "level": "beginner",
+          "objective": "Find and fix functional and speed problems that block conversions on particular devices or browsers.",
+          "baseline": "Peep Laja (CXL) — technical analysis as the first step of ResearchXL: cross-browser and cross-device checks plus speed analysis, because nothing persuades on a page that does not work. Google's Core Web Vitals supply the common speed and stability measures.",
+          "upgrade": "Adds a detection rule and a script. The rule: when one browser or device converts far below its sibling segments with similar traffic, treat it as a suspected bug before treating it as an audience difference. The script: a 30-minute walk through the full conversion path on a real phone inside a social app's built-in browser, on a slow connection, with the keyboard open."
+        },
+        {
+          "slug": "session-recordings-heatmaps-tagging-protocol",
+          "title": "Watch Real Sessions Without Fooling Yourself: A Tagging Protocol for Recordings and Heatmaps",
+          "level": "beginner",
+          "objective": "Review session recordings and heatmaps in a way that produces counted, comparable findings rather than memorable anecdotes.",
+          "baseline": "Established practice in conversion research: click maps, scroll maps and session replays used to see how visitors actually move through a page.",
+          "upgrade": "Fixes the main failure of this method, which is remembering the one dramatic session. Adds a sampling rule (watch only sessions from one segment that reached a chosen step and then left), a fixed tag list (hesitation, repeated clicks on non-links, form retries, back-and-forth scrolling, abandoned field), and a count threshold before a pattern is logged as a finding. Recordings show what happened, never why, so each finding is paired with a question to ask visitors."
+        },
+        {
+          "slug": "on-page-polls-post-purchase-surveys-friction",
+          "title": "Ask at the Moment of Doubt: On-Page Polls and Post-Purchase Surveys That Reveal What Stops People",
+          "level": "beginner",
+          "objective": "Set up one on-page poll and one post-purchase question that capture hesitations in visitors' own words, and code the answers.",
+          "baseline": "Peep Laja (CXL) — qualitative surveys in conversion research: short open-ended questions put to visitors on key pages and to recent first-time buyers while the decision is still fresh.",
+          "upgrade": "Supplies trigger-and-question pairs for each page type (pricing, form, cart, confirmation) and a coding step: every answer is tagged as unclear value, friction, anxiety or missing information, then counted. The largest category tells you which kind of fix the page needs, and a minimum response count is set before any conclusion is drawn."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Landing Page Anatomy: Clarity Before Persuasion",
+      "description": "The structural decisions that decide whether a visitor understands the page: continuity from the click, a single goal, a value proposition that survives scrutiny, a deliberate visual order and a call to action that sets the right expectation.",
+      "lessons": [
+        {
+          "slug": "message-match-click-to-page-audit",
+          "title": "Message Match: Keep the Promise of the Click All the Way Down the Page",
+          "level": "beginner",
+          "objective": "Audit the path from an ad, email or search result to its landing page and repair any break in the promise.",
+          "baseline": "Oli Gardner (Unbounce) — message match between the ad and the landing page headline; Bryan and Jeffrey Eisenberg — maintaining the scent from click to page; both rest on Peter Pirolli and Stuart Card's information foraging theory.",
+          "upgrade": "Extends the match beyond the headline with an audit table that scores four points (the source message, the headline, the first image, the call to action) as exact, related or broken. Adds a decision rule for when one page can serve several intents and when an intent cluster needs its own page, and the metric to watch: engagement and conversion per source message rather than for the page as a whole."
+        },
+        {
+          "slug": "attention-ratio-one-page-one-goal",
+          "title": "Attention Ratio: Give the Page One Goal and Decide What Every Other Link Is For",
+          "level": "intermediate",
+          "objective": "Count the competing actions on a page and remove, demote or keep each one according to whether it serves the page's single goal.",
+          "baseline": "Oli Gardner (Unbounce) — attention ratio: the number of things a visitor can do on a page compared with the number you want them to do, with a campaign landing page aiming for one to one.",
+          "upgrade": "Fixes the blind spot that a strict one-to-one page can strand careful buyers who need more information before a high-commitment decision. Adds a link classification: escape links that lead away from the decision are removed, supporting links are kept but answered in place with expandable sections or overlays, and a secondary action is allowed only when it is a smaller step toward the same goal."
+        },
+        {
+          "slug": "value-proposition-scorecard-first-screen",
+          "title": "The Value Proposition Scorecard: Answer 'Why You Instead of the Alternative' on the First Screen",
+          "level": "intermediate",
+          "objective": "Score a page's value proposition on four criteria and rewrite the weakest one.",
+          "baseline": "Flint McGlaughlin (MECLABS) — the value proposition question (if I am your ideal customer, why should I buy from you rather than any competitor) and the four qualities used to judge the answer: appeal, exclusivity, clarity and credibility.",
+          "upgrade": "Turns the four qualities into a one-to-five scorecard judged against the visitor's real alternative, with a rewrite aimed only at the lowest score. Adds a swap test for the age of AI-written sameness: if a competitor could paste your headline onto their page unchanged, exclusivity scores one, and the fix is a specific, checkable detail rather than a stronger adjective."
+        },
+        {
+          "slug": "visual-hierarchy-blur-test-decision-order",
+          "title": "Visual Hierarchy: Make the Eye Land Where the Decision Is",
+          "level": "intermediate",
+          "objective": "Check and correct the order in which a page's elements draw attention so the most important information is seen first.",
+          "baseline": "Steve Krug — Don't Make Me Think: clear visual hierarchies that show what is most important and what belongs together; Nielsen Norman Group — eye-tracking research on how people scan web pages, including the F-shaped pattern.",
+          "upgrade": "Adds a blur test (view the page out of focus and list what still stands out) and a ranking rule: one primary element, one secondary, everything else tertiary, with size, contrast and whitespace assigned to match. For single-column mobile layouts, where hierarchy becomes sequence, adds an ordering rule that follows the questions a visitor asks: what is it, is it for me, can I trust it, what do I do."
+        },
+        {
+          "slug": "call-to-action-button-commitment-match",
+          "title": "Calls to Action That Finish the Visitor's Sentence: Match the Button to the Commitment",
+          "level": "intermediate",
+          "objective": "Write and place a call to action that states what the visitor gets and asks for a commitment that fits their readiness.",
+          "baseline": "Joanna Wiebe (Copyhackers) — conversion copywriting for buttons: phrase the call to action as the value the visitor receives, so that it completes their sentence beginning 'I want to'.",
+          "upgrade": "Adds a commitment-match rule: the size of the ask must fit where the visitor is, so a first-visit page offers a smaller step than a returning-visitor page. Adds one line of supporting text beside the button that answers the most common hesitation, and a two-number measurement: clicks on the button and completion of the step after it, so a button that wins clicks by overpromising is caught."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Friction: Forms, Checkout and Mobile",
+      "description": "Where most completed decisions are lost: the effort of filling in forms, paying and doing both on a phone. Each lesson pairs a usability standard with a way to measure the drop-off it causes.",
+      "lessons": [
+        {
+          "slug": "form-fields-cost-versus-value",
+          "title": "Every Field Has a Price: Decide Which Form Questions Earn Their Place",
+          "level": "intermediate",
+          "objective": "Audit a form field by field and decide what to keep, remove, make optional or ask after the conversion.",
+          "baseline": "Luke Wroblewski — Web Form Design: Filling in the Blanks: question every field, because each one adds effort and a reason to abandon.",
+          "upgrade": "Fixes the blind spot that fewer fields is not always better: for sales-led businesses a shorter form can raise submissions while lowering lead quality. Adds a field ledger that records who uses each answer and what decision it changes, a rule to move anything not needed to deliver the next step to after the conversion, and a measure of qualified completions rather than raw submissions."
+        },
+        {
+          "slug": "form-labels-inline-validation-error-messages",
+          "title": "Forms People Finish: Labels, Inline Validation and Error Messages That Help Instead of Scold",
+          "level": "intermediate",
+          "objective": "Redesign a form's labels, validation and error messages so visitors can recover from mistakes without starting over.",
+          "baseline": "Luke Wroblewski — Web Form Design and his published work on inline validation: labels placed above fields, input checked as the visitor goes, and feedback shown next to the field it concerns.",
+          "upgrade": "Adds an error-message template with three parts (what went wrong, how to fix it, input preserved) and a measurement step: field-level tracking to find the single field with the most abandonment or retries, so effort goes to one field instead of a redesign. Includes the mobile details that postdate the book: correct keyboard types and working autofill."
+        },
+        {
+          "slug": "multi-step-forms-when-to-split",
+          "title": "Multi-Step Forms: When Breaking a Form Up Raises Completions and When It Backfires",
+          "level": "intermediate",
+          "objective": "Decide whether a form should be one step or several, and structure a multi-step version honestly.",
+          "baseline": "Established practice: the multi-step form that opens with easy, low-risk questions before asking for contact or payment details, usually explained by Robert Cialdini's commitment and consistency principle.",
+          "upgrade": "Adds a decision rule based on field count, how sensitive the questions feel and the share of mobile traffic, plus step-level drop-off tracking so you can see which step loses people. Marks where the technique crosses a line: hiding the fact that contact details will be required, or showing a progress bar that misstates how much is left, buys completions with resentment and lower-quality leads."
+        },
+        {
+          "slug": "checkout-walkthrough-scorecard",
+          "title": "Checkout Without Dead Ends: A Walkthrough Scorecard for Guest Checkout, Costs and Payment",
+          "level": "intermediate",
+          "objective": "Walk through a checkout as a first-time buyer and score it against a fixed list of known abandonment causes.",
+          "baseline": "Baymard Institute — large-scale checkout usability research on why shoppers abandon; Jared Spool — The $300 Million Button, his account of forced registration blocking buyers at checkout.",
+          "upgrade": "Condenses the research into a walkthrough scorecard a non-specialist can complete in one sitting: account requirements, when total cost first appears, number of form fields, payment options, error recovery and order review. Adds step-by-step abandonment measurement to choose which failed check to fix first, and the current-day item older guidance lacks: where express payment options sit relative to the form."
+        },
+        {
+          "slug": "mobile-conversion-thumbs-interruptions-audit",
+          "title": "Mobile Conversion Is a Different Page: Design for Thumbs, Interruptions and Slow Connections",
+          "level": "intermediate",
+          "objective": "Audit the mobile version of a conversion path and locate the step where mobile visitors fall behind desktop visitors.",
+          "baseline": "Luke Wroblewski — Mobile First: design for the constraints of the small screen first; Paul Fitts — Fitts's law on target size and distance; Steven Hoober — observational research on how people hold and touch their phones.",
+          "upgrade": "Adds a gap analysis: compare mobile and desktop completion at every step of the path to find where the difference opens, instead of treating a lower mobile rate as one problem. Pairs it with an audit for reach, tap-target size, a persistent call to action, input types and the ability to resume an interrupted task, tested inside the in-app browsers that social traffic actually uses."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Trust, Anxiety and Proof at the Point of Decision",
+      "description": "Why willing visitors still hesitate, and how to answer the specific worry at the specific moment it appears, using reassurance and proof that are true, relevant and visible.",
+      "lessons": [
+        {
+          "slug": "anxiety-versus-friction-objection-map",
+          "title": "Anxiety Is Not Friction: Map the Worries a Page Leaves Unanswered",
+          "level": "intermediate",
+          "objective": "Separate effort problems from worry problems on a page and build a map of unanswered objections for each step.",
+          "baseline": "Flint McGlaughlin (MECLABS) — the distinction between friction, resistance caused by the effort or length of a process, and anxiety, concern triggered by an element of it; Karl Blanks and Ben Jesson — Making Websites Win: catalogue visitors' objections and answer each one.",
+          "upgrade": "Combines the two into an objection map: each step of the path lists the worries visitors actually voiced in polls, chats and sales calls, tagged as friction (fix by removing effort) or anxiety (fix by adding information or reassurance). The tag matters because the fixes are opposite: shortening a page that suffers from anxiety removes the very content that would have answered it."
+        },
+        {
+          "slug": "point-of-action-assurances-placement",
+          "title": "Point-of-Action Assurances: Put the Reassurance Next to the Click It Unlocks",
+          "level": "intermediate",
+          "objective": "Identify the risky actions on a page and place a truthful, specific assurance beside each one.",
+          "baseline": "Bryan and Jeffrey Eisenberg — Call to Action: point-of-action assurances, short reassurances placed at the exact spot where a visitor is asked to do something that feels risky.",
+          "upgrade": "Adds an inventory template that pairs each risky action (giving an email, a phone number, a card, a booking) with the fear it triggers and the assurance that answers it. Fixes a blind spot: a reassurance can plant a worry the visitor did not have, so you only assure fears that show up in your research, you measure the effect, and every assurance must describe what your business really does."
+        },
+        {
+          "slug": "proof-fit-rubric-testimonials-reviews",
+          "title": "Proof That Matches the Visitor: A Rubric for Choosing and Placing Testimonials, Reviews and Numbers",
+          "level": "intermediate",
+          "objective": "Select the proof elements for a page and position each one beside the claim it supports.",
+          "baseline": "Robert Cialdini — Influence: social proof, the tendency to follow what others do, which is strongest when those others are similar to us.",
+          "upgrade": "Turns the principle into a proof-fit rubric that scores each testimonial, review or figure on similarity to the visitor, specificity, verifiability and recency, plus a pairing rule: every major claim on the page has its proof within view. Updates it for buyers who now assume reviews may be fabricated or machine-written: verifiable markers outrank volume, and invented or edited proof is never acceptable."
+        },
+        {
+          "slug": "web-credibility-audit-first-impression",
+          "title": "Trustworthy at a Glance: Audit the Credibility Signals Visitors Judge Before They Read",
+          "level": "intermediate",
+          "objective": "Audit a page for the surface and substance signals that shape a visitor's first judgment of whether the business is credible.",
+          "baseline": "BJ Fogg and the Stanford Persuasive Technology Lab — the Stanford Guidelines for Web Credibility: people judge a site by its design quality, evidence of a real organization, ease of verification, freshness and freedom from errors.",
+          "upgrade": "Converts the guidelines into a scored audit in four groups (surface polish, real-world presence, currency, accuracy) with the lowest group fixed first. Updates it for a web where a polished template and generated imagery cost nothing, so polish alone no longer signals legitimacy: named people, real photographs, dated content and checkable details now carry the weight."
+        },
+        {
+          "slug": "next-step-preview-fear-of-unknown",
+          "title": "Tell Them What Happens Next: Remove the Fear of the Unknown Around Every Commitment",
+          "level": "intermediate",
+          "objective": "Write a next-step preview for a form or booking action so visitors know what will happen after they commit.",
+          "baseline": "Jakob Nielsen — the ten usability heuristics, in particular visibility of system status: people should always know what is happening and what will happen as a result of their action.",
+          "upgrade": "Applies the heuristic to the moment before a commitment with a next-step preview template: what happens, when, who will be in touch, what it costs and how to back out, placed at the call to action and repeated on the confirmation state. Adds a downstream measure most page tests ignore: no-show, cancellation or refund rate, which shows whether the page set an accurate expectation."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "A/B Testing Discipline: Tests You Can Believe",
+      "description": "The planning decisions that make a test result trustworthy before it starts: a hypothesis worth testing, enough sample, a stopping rule, the right deciding metric and a backlog ranked by evidence.",
+      "lessons": [
+        {
+          "slug": "test-hypothesis-template-learn-from-losses",
+          "title": "Write a Test Hypothesis That Teaches You Something Even When It Loses",
+          "level": "intermediate",
+          "objective": "Write a complete test hypothesis that names the evidence, the change, the expected effect and the reason it should work.",
+          "baseline": "Claude Hopkins — Scientific Advertising: settle advertising questions by small, measured tests rather than by argument or opinion.",
+          "upgrade": "Hopkins tested what worked; a modern test should also explain why. Adds a five-part hypothesis template (the evidence observed, the change, the audience, the metric expected to move, the mechanism) and a pre-commitment table that states what you will do if the test wins, loses or shows no difference. A test whose three outcomes all lead to the same action is dropped before it runs."
+        },
+        {
+          "slug": "sample-size-power-minimum-detectable-effect",
+          "title": "Sample Size Before You Start: Power, Minimum Detectable Effect and How Long to Run",
+          "level": "intermediate",
+          "objective": "Calculate the sample a test needs before launch and decide whether the test is worth running at all.",
+          "baseline": "Ron Kohavi, Diane Tang and Ya Xu — Trustworthy Online Controlled Experiments: plan statistical power and sample size in advance from the baseline rate and the smallest effect you need to detect.",
+          "upgrade": "Adds a pre-test worksheet in plain language and a go or no-go rule: if reaching the required sample would take longer than a set number of full weekly cycles, do not run the test as designed. Instead choose a bolder change, move the test to a higher-volume step, or use a non-test method, and always run in whole weeks so weekday and weekend behavior are both represented."
+        },
+        {
+          "slug": "stop-peeking-stopping-rules",
+          "title": "Stop Peeking: Why Early Winners Vanish and How to Set a Stopping Rule",
+          "level": "intermediate",
+          "objective": "Explain why checking a test repeatedly and stopping at significance produces false winners, and commit to a valid stopping rule.",
+          "baseline": "Evan Miller — How Not to Run an A/B Test: repeatedly checking a fixed-sample test and stopping when it looks significant inflates the false positive rate; Abraham Wald — sequential analysis as the statistical basis for tests designed to be monitored.",
+          "upgrade": "Reduces the choice to three acceptable stopping rules written down before launch: a fixed sample reached, a sequential method your tool was built for, or a pre-set harm threshold on a guardrail metric. Adds a short guide to reading a testing tool's dashboard so that a probability or confidence figure shown mid-test is not mistaken for permission to stop."
+        },
+        {
+          "slug": "deciding-metric-and-guardrails",
+          "title": "Pick One Deciding Metric and Its Guardrails Before the Test Runs",
+          "level": "intermediate",
+          "objective": "Choose the single metric that will decide a test and the guardrail metrics that can veto a win.",
+          "baseline": "Ron Kohavi, Diane Tang and Ya Xu — Trustworthy Online Controlled Experiments: the overall evaluation criterion, one agreed measure of success for an experiment, supported by guardrail metrics that must not be harmed.",
+          "upgrade": "The concept was built for very large products. This lesson adds a metric ladder for small and mid-sized businesses (revenue per visitor, completed orders or qualified leads, form starts, clicks) with the rule to decide on the deepest rung you have enough volume to detect, and two standing guardrails: a quality measure such as refunds or lead acceptance, and page speed."
+        },
+        {
+          "slug": "pie-and-pxl-test-prioritization",
+          "title": "PIE and PXL: Rank Your Test Backlog With Evidence Instead of Opinion",
+          "level": "intermediate",
+          "objective": "Score a backlog of test ideas and produce a ranked queue that the team can defend.",
+          "baseline": "Chris Goward (WiderFunnel) — the PIE framework: potential, importance and ease; Peep Laja (CXL) — the PXL framework, which replaces subjective scores with yes-or-no questions about evidence and visibility of the change.",
+          "upgrade": "Adds a rule for choosing between the two (PIE for a solo marketer ranking pages, PXL once several people contribute ideas) and a detectability column neither includes: whether the page has enough traffic for the expected effect to be measurable. Ideas that fail it are rerouted to implement without testing or to a bolder version, so the queue holds only tests that can reach a conclusion."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "When Testing Gets Hard: Validity Threats and Low Traffic",
+      "description": "What to do when a result looks too good, when the data cannot be trusted, and when the site does not have enough traffic to test conventionally: validity checks, usability sessions, bolder variations and careful before-and-after reads.",
+      "lessons": [
+        {
+          "slug": "aa-tests-sample-ratio-mismatch-twymans-law",
+          "title": "Trust the Test Before You Trust the Result: A/A Checks, Sample Ratio Mismatch and Twyman's Law",
+          "level": "advanced",
+          "objective": "Run a set of validity checks on a test before reading its outcome, and recognise results that need replication.",
+          "baseline": "Ron Kohavi, Diane Tang and Ya Xu — Trustworthy Online Controlled Experiments: A/A tests to validate the testing setup, sample ratio mismatch as a sign of a broken experiment, and Twyman's law that a figure which looks unusually interesting is usually wrong.",
+          "upgrade": "Packs the checks into a pre-read checklist completed before anyone looks at the lift: visitor split against the planned ratio, tracking firing equally in both versions, no visible flicker, whole weeks only. Adds the causes specific to today's sites, where consent banners and short-lived cookies can drop or re-assign visitors unevenly, and a rule that a surprising win is re-run before it is shipped or announced."
+        },
+        {
+          "slug": "low-traffic-decision-tree",
+          "title": "Too Little Traffic to Test? A Decision Tree for What to Do Instead",
+          "level": "advanced",
+          "objective": "Choose the right optimization method for a page based on its conversion volume and the size of change you can make.",
+          "baseline": "Established practice in conversion optimization, grounded in the power calculations described by Kohavi, Tang and Xu: when a page cannot supply the sample a test needs, rely on research and other methods rather than running underpowered tests.",
+          "upgrade": "Turns general advice into a decision tree keyed to monthly conversions on the page: fix and ship obvious defects, test only bold changes, move the test upstream to a higher-volume step, or validate with qualitative methods. Each branch states the evidence required to act and the confidence label to attach, so a decision made without a test is recorded as that rather than dressed up as proven."
+        },
+        {
+          "slug": "diy-usability-testing-three-users",
+          "title": "Three Users and a Morning: Run Usability Tests That Catch What Analytics Cannot",
+          "level": "intermediate",
+          "objective": "Plan, run and summarise a small usability test on a conversion path, and turn what you saw into a ranked fix list.",
+          "baseline": "Steve Krug — Rocket Surgery Made Easy: test with a few users in a single morning on a regular schedule and fix the most serious problems first; Jakob Nielsen and Thomas Landauer — research showing that a handful of users uncovers most usability problems.",
+          "upgrade": "Adds a task-scenario template tied to the page's conversion goal, a severity score for each problem (how many participants hit it multiplied by whether it blocked the task), and guidance for remote unmoderated sessions. States the method's limit plainly: it finds where people get stuck, not which message persuades best, so it replaces testing for usability fixes but not for value proposition choices."
+        },
+        {
+          "slug": "bold-variations-themed-redesign",
+          "title": "Bigger Swings: Design High-Contrast Variations When Small Tweaks Cannot Be Measured",
+          "level": "advanced",
+          "objective": "Design a bold test variation that changes many elements at once yet still produces a usable lesson.",
+          "baseline": "Established practice: the choice between iterative testing of single elements and radical redesign, and the local-maximum problem in which small changes stop producing measurable gains.",
+          "upgrade": "Fixes the standard objection to bold tests, that you cannot tell what caused the result. Adds a themed-variation rule: every change in the variation must serve one research-backed hypothesis (for example, answer the top three voiced anxieties), so a win or loss is evidence about the theme. Follow-up tests then isolate elements only if traffic allows, and the first observed lift is treated as an upper estimate."
+        },
+        {
+          "slug": "before-after-comparison-without-split-test",
+          "title": "When You Cannot Split Traffic: Read a Before-and-After Change Without Kidding Yourself",
+          "level": "advanced",
+          "objective": "Evaluate a page change made without a controlled test, and state honestly how much confidence the result deserves.",
+          "baseline": "Ron Kohavi, Diane Tang and Ya Xu — Trustworthy Online Controlled Experiments: the hierarchy of evidence that places controlled experiments above observational comparisons, and methods such as interrupted time series and difference-in-differences for when experiments are not possible.",
+          "upgrade": "Adds a practical protocol for small sites: compare whole matched weeks, hold the traffic mix constant, track an unchanged comparison page or segment alongside the changed one, and set a noise band in advance from the ordinary week-to-week variation in past data. A change inside the band is recorded as no detectable effect, and every result carries a stated confidence label."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "The Optimization Program: Compounding Wins and the Current Edge",
+      "description": "Running optimization as an ongoing practice: interpreting results without fooling yourself, forecasting honestly, keeping what you learn, protecting long-term trust, and using AI to widen ideas without flattening the page.",
+      "lessons": [
+        {
+          "slug": "segmenting-test-results-without-fishing",
+          "title": "Segment Test Results Without Fishing: Simpson's Paradox, Multiple Comparisons and Follow-Up Tests",
+          "level": "advanced",
+          "objective": "Analyse a test by segment in a way that surfaces real differences without manufacturing false ones.",
+          "baseline": "Ron Kohavi, Diane Tang and Ya Xu — Trustworthy Online Controlled Experiments: treatment effects can differ by segment, Simpson's paradox can reverse a result when groups are combined, and looking at many segments multiplies the chance of a false finding.",
+          "upgrade": "Adds a working rule set: name no more than three segments before the test starts and treat only those as analysis; treat anything found afterwards as a hypothesis for a new test, never as a result; and check that each segment's split matches the planned ratio before comparing. Includes a segment table template that shows sample size beside every rate so thin segments are visible."
+        },
+        {
+          "slug": "why-shipped-wins-shrink-discount-lifts",
+          "title": "Why Shipped Wins Shrink: Discount the Lift, Watch for Novelty and Verify With a Holdback",
+          "level": "advanced",
+          "objective": "Forecast the real-world value of a winning test conservatively and verify high-stakes wins after launch.",
+          "baseline": "Andrew Gelman and John Carlin — Type M (magnitude) error: results selected for statistical significance tend to overstate the true effect, most of all in low-powered studies; Kohavi, Tang and Xu — novelty and primacy effects and long-term holdbacks.",
+          "upgrade": "Adds a reporting rule for test wins: state the interval rather than the single figure, forecast revenue from the cautious end of it, and never add the lifts of separate tests together. For changes that matter most, keeps a small holdback group on the old version or re-runs the test later, which also shows whether a novelty effect faded."
+        },
+        {
+          "slug": "test-archive-program-health-metrics",
+          "title": "Build a Test Archive That Compounds: Institutional Memory for a Team of Any Size",
+          "level": "advanced",
+          "objective": "Set up a test record and a small set of program measures so each experiment improves the next decision.",
+          "baseline": "Ron Kohavi, Diane Tang and Ya Xu — institutional memory from documented experiments; Stefan Thomke — Experimentation Works: organizations that learn fastest treat experiments as a system and let results outrank seniority.",
+          "upgrade": "Scales the idea down to a one-page test record (evidence, hypothesis, screenshots, result with interval, decision, what we now believe) and four program measures: tests concluded per quarter, share that reached a valid conclusion, win rate, and share of significant page changes that were tested. Adds a quarterly review that groups tests by theme, so repeated wins or losses on a theme change what goes into the backlog."
+        },
+        {
+          "slug": "wins-that-cost-you-deceptive-pattern-guardrails",
+          "title": "Wins That Cost You: Catch Deceptive Patterns Before a Test Rewards Them",
+          "level": "advanced",
+          "objective": "Review test variations for manipulative design before launch and track the downstream measures that expose a harmful win.",
+          "baseline": "Harry Brignull — deceptive patterns (originally dark patterns): interface designs that trick people into choices they would not otherwise make; Kohavi, Tang and Xu — guardrail metrics that a winning variation must not damage.",
+          "upgrade": "A/B tests reward whatever raises the short-term number, including tricks. Adds a pre-launch review with four questions (is anything hidden, pre-selected, falsely urgent or hard to undo) and a downstream scorecard read weeks after a win: refunds, complaints, cancellations, unsubscribes and repeat purchase. A variation that fails the review does not run, whatever lift it might show. Educational, not legal advice; rules differ by country."
+        },
+        {
+          "slug": "ai-assisted-optimization-without-sameness",
+          "title": "Use AI to Widen Your Test Ideas Without Averaging Your Page",
+          "level": "advanced",
+          "objective": "Use AI tools to speed up research coding and variation drafting while keeping the hypothesis and the final judgment human.",
+          "baseline": "Ron Kohavi, Diane Tang and Ya Xu — the finding from large experimentation programs that most ideas fail to improve the metric they target, which makes the quality and range of ideas the real constraint; Peep Laja (CXL) — research before ideas.",
+          "upgrade": "Updates the research-first method for AI tools with a division of labor: AI codes poll answers and session notes into themes and drafts several divergent variations, each tied to one research finding; a person checks the coding against a sample, chooses the hypothesis, and reviews every variation for true claims, specific detail and brand voice. Adds a sameness check, since unconstrained AI drafts drift toward the same generic page competitors are generating."
+        }
+      ]
+    }
+  ]
+}

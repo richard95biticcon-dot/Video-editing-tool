@@ -1,0 +1,389 @@
+{
+  "track": "email-marketing",
+  "overview": "Email is the one channel where you own the relationship instead of renting it. This track takes founders, freelancers, in-house marketers and creators from a first welcome email to a full email program: sequences that build trust, broadcasts and promotions that sell without burning the list, segmentation, deliverability, re-engagement, and a newsletter run as a media asset. You finish able to plan, write, send and measure email as a profit center, with honest numbers that still hold up when opens cannot be trusted.",
+  "outcomes": [
+    "Map a complete email program and know which sequence or broadcast to build next",
+    "Write welcome, nurture and promotional emails that earn replies, clicks and sales without fake urgency",
+    "Segment a list by behavior and stated interest, and decide who should not receive each email",
+    "Protect inbox placement with authentication, hygiene, sunset and re-engagement rules",
+    "Run a newsletter as a media asset and measure email on clicks, revenue and holdouts rather than opens"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Email as an Owned Asset",
+      "description": "The foundations: what permission really means, how the parts of an email program fit together, what a subscriber is worth, how to sound like a person, and how often to send.",
+      "lessons": [
+        {
+          "slug": "permission-scorecard-anticipated-personal-relevant",
+          "title": "Permission Is the Asset: Score Every Email on Anticipated, Personal and Relevant",
+          "level": "beginner",
+          "objective": "Judge any email stream against the three permission tests and spot which one is failing before subscribers leave.",
+          "baseline": "Seth Godin — Permission Marketing: marketing works better when messages are anticipated, personal and relevant, and permission is earned in stages rather than taken.",
+          "upgrade": "Turns the three words into a 0-2 scorecard applied to each email stream, and updates the idea for filtered inboxes: permission is now also granted or withdrawn by mailbox providers reading engagement, so each test is paired with a signal you can watch (replies, clicks, spam complaints) and a fix when it drops."
+        },
+        {
+          "slug": "one-page-email-program-map",
+          "title": "Map Your Whole Email Program on One Page Before You Write Another Email",
+          "level": "beginner",
+          "objective": "Draw a one-page map of every sequence and broadcast you send, and identify the single biggest gap to build next.",
+          "baseline": "Ryan Deiss — Invisible Selling Machine: an email program runs in five phases — indoctrination, engagement, ascension, segmentation and re-engagement.",
+          "upgrade": "Fixes a blind spot: the five-phase model is built around automation and underweights live broadcasts and customers who buy out of order. The lesson adds a broadcast lane and a buyer lane, turning it into an audit grid with one owner question and one metric per box, plus a rule for which empty box to fill first."
+        },
+        {
+          "slug": "revenue-per-subscriber-list-value",
+          "title": "What a Subscriber Is Worth: Calculate Revenue per Subscriber and Use It to Decide",
+          "level": "beginner",
+          "objective": "Calculate revenue per subscriber for your list and use it to decide how much effort list care and list growth deserve.",
+          "baseline": "Established direct-marketing practice: valuing a list by the revenue each name produces over a period, rather than by its size.",
+          "upgrade": "Adds the measurement most senders skip: revenue per subscriber split by signup month and by source, so you can see whether the list is getting more or less valuable over time. Includes a worksheet and decision rules for when a falling number is a content problem, an offer problem or a list-quality problem."
+        },
+        {
+          "slug": "write-like-one-person-a-pile-inbox",
+          "title": "Land in the Personal Pile: Write Emails That Read Like One Person Wrote to One Person",
+          "level": "beginner",
+          "objective": "Rewrite a broadcast so its sender name, opening and layout feel like personal correspondence without pretending to be something it is not.",
+          "baseline": "Gary Halbert — The Boron Letters: people sort mail into an A-pile of personal letters and a B-pile of obvious advertising, and the A-pile gets opened first.",
+          "upgrade": "Updates the A-pile for the inbox with a checklist covering sender name, reply-to address, first line and formatting, and draws the ethical line the original leaves open: looking personal is fair, but fake reply prefixes, fake forwards and disguised senders are deception and train readers and filters to distrust you."
+        },
+        {
+          "slug": "choose-send-frequency-decision-rule",
+          "title": "How Often Should You Email? A Decision Rule for Daily, Weekly or Somewhere Between",
+          "level": "beginner",
+          "objective": "Choose a sending frequency you can sustain and defend, and set the guardrail numbers that tell you when to change it.",
+          "baseline": "Ben Settle — daily email: mail every day with emails that entertain and inform while selling, on the view that frequency builds the relationship rather than wearing it out.",
+          "upgrade": "Fixes where daily email breaks: for senders with one offer, thin material or a list that signed up for something occasional. Provides a decision rule based on how many useful ideas and offers you really have, a stepped ramp instead of a sudden jump, an opt-down option, and guardrail metrics (unsubscribes and complaints per send, revenue per subscriber per month)."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Welcome and Nurture Sequences",
+      "description": "The automated first impression: the first email, a story-driven welcome sequence, open loops that carry readers from one email to the next, a one-click question that sorts new subscribers, and a separate welcome for new buyers.",
+      "lessons": [
+        {
+          "slug": "first-email-four-jobs-welcome",
+          "title": "The First Email: Four Jobs Your Welcome Message Must Do in Under 200 Words",
+          "level": "beginner",
+          "objective": "Write a welcome email that delivers what was promised, sets expectations, gives a quick win and earns the next open.",
+          "baseline": "Established practice: the welcome email delivers what the subscriber signed up for and introduces the sender while attention is at its peak.",
+          "upgrade": "Turns the practice into a four-job template (deliver, set expectations for topic and frequency, give one result in five minutes, name what arrives next and when) and adds the measurement: click rate on the delivery link and the share of new subscribers who click anything in their first two weeks, with a fix for each weak number."
+        },
+        {
+          "slug": "soap-opera-sequence-with-proof-beats",
+          "title": "The Soap Opera Sequence, Rebuilt for Skeptical Readers Who Have Seen It Before",
+          "level": "beginner",
+          "objective": "Plan a five-email welcome sequence that uses story to build belief, adapted to your business and your level of proof.",
+          "baseline": "Russell Brunson — DotCom Secrets: the Soap Opera Sequence, five story-led emails (set the stage, high drama, epiphany, hidden benefits, urgency and call to action), a format Brunson credits to Andre Chaperon's influence.",
+          "upgrade": "Fixes two blind spots: the sequence assumes a dramatic founder backstory and a reader who has not seen the formula. The lesson adds a proof beat to every email, offers a customer-story version for businesses without a personal origin story, and gives a decision rule for when a plain usefulness-first sequence will outperform drama."
+        },
+        {
+          "slug": "open-loop-ledger-sequence-continuity",
+          "title": "Open Loops Without the Letdown: Keep an Open-Loop Ledger for Every Sequence",
+          "level": "intermediate",
+          "objective": "Use open loops to link the emails in a sequence so each one earns the next open, and close every loop you start.",
+          "baseline": "Andre Chaperon — AutoResponder Madness: story-driven autoresponders that open a question in one email and resolve it in a later one, so the sequence reads like a serial.",
+          "upgrade": "Turns the technique into a tool: a ledger listing each loop, where it opens and where it pays off, with a rule that every email must also be useful on its own because many readers skip days. Adds the metric that shows continuity is working — the share of clickers in one email who click again in the next."
+        },
+        {
+          "slug": "one-click-question-sort-new-subscribers",
+          "title": "Ask One Question on Day One: Sort New Subscribers With a Single Click",
+          "level": "beginner",
+          "objective": "Add a one-click question to your welcome sequence that sorts subscribers into no more than three groups you will actually treat differently.",
+          "baseline": "Established practice: the welcome-email reply prompt that asks new subscribers what they are struggling with right now.",
+          "upgrade": "Combines the reply prompt with the bucket idea from Ryan Levesque's Ask: a short list of clickable answers that tags the subscriber instantly. Adds the rules that make it usable — a maximum of three buckets, a different next email for each, a default path for people who never click, and a check that each bucket is large enough to be worth writing for."
+        },
+        {
+          "slug": "new-buyer-welcome-sequence-affirm",
+          "title": "The New-Buyer Welcome: Three Emails That Replace Buyer's Remorse With a First Win",
+          "level": "intermediate",
+          "objective": "Write a three-email post-purchase sequence that confirms the decision, gets the customer to first use, and pauses promotions at the right moment.",
+          "baseline": "Joey Coleman — Never Lose a Customer Again: the first 100 days decide whether a customer stays, and the Affirm phase right after purchase must counter buyer's remorse.",
+          "upgrade": "Turns the Affirm and Activate phases into a specific email sequence (decision confirmed, first step in ten minutes, check-in with a reply request) and adds the email-specific rule the original does not cover: suspend promotional broadcasts to new buyers until the first win is confirmed. Measured by first-use rate and refund requests."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Subject Lines and Email Copy",
+      "description": "The craft of the individual email: winning the open honestly, using curiosity without clickbait, keeping each email to one idea, turning everyday moments into story emails, and making the click the easiest next step.",
+      "lessons": [
+        {
+          "slug": "subject-line-sender-preview-as-one-unit",
+          "title": "Win the Open Honestly: Write Sender Name, Subject Line and Preview Text as One Unit",
+          "level": "intermediate",
+          "objective": "Write subject lines using self-interest, news and curiosity, and pair each with a sender name and preview text that complete the thought.",
+          "baseline": "John Caples — Tested Advertising Methods: the headlines that work appeal to self-interest, deliver news or arouse curiosity, and self-interest is the strongest of the three.",
+          "upgrade": "Updates headline thinking for the inbox, where three fields are read together and the sender name is read first. Provides a four-check rubric (who it is from, what is in it for me, why now, does the preview add rather than repeat) and an honesty test: the email must deliver what the subject promised within its first screen."
+        },
+        {
+          "slug": "curiosity-gap-payoff-rule",
+          "title": "Curiosity That Pays Off: Open an Information Gap You Close in the First Screen",
+          "level": "intermediate",
+          "objective": "Write curiosity-driven subject lines and openings that raise opens without training readers to distrust you.",
+          "baseline": "George Loewenstein — the information-gap theory of curiosity: curiosity arises when people notice a gap between what they know and what they want to know.",
+          "upgrade": "Fixes the way the idea gets abused. Adds a payoff rule (the gap must be specific, relevant to the reader's goal, and closed early in the email) and the measurement that separates curiosity from clickbait: clicks per open and unsubscribes per open on curiosity subject lines compared with plain ones. If opens rise and both of those worsen, the gap was bait."
+        },
+        {
+          "slug": "rule-of-one-email-single-job",
+          "title": "One Email, One Job: Apply the Rule of One to Every Message You Send",
+          "level": "intermediate",
+          "objective": "Cut an email down to one reader, one idea and one action, and know when a multi-link format is the right exception.",
+          "baseline": "Michael Masterson and John Forde — Great Leads: the Rule of One, meaning one big idea, one core emotion, one story and one desired response per piece of copy.",
+          "upgrade": "Turns the rule into an email editing checklist (one-sentence purpose written before the draft, every link going to the same destination, a 'cut or save for tomorrow' pass) and adds the decision rule the original lacks for email: when a digest or curated newsletter should break the rule on purpose, and how to keep one primary action even then."
+        },
+        {
+          "slug": "story-emails-everyday-moments-bridge-test",
+          "title": "Never Run Out of Emails: Turn Ordinary Moments Into Story Emails That Lead Somewhere",
+          "level": "intermediate",
+          "objective": "Capture small real moments daily and turn them into short story emails that connect naturally to a lesson and an offer.",
+          "baseline": "Russell Brunson — DotCom Secrets: Seinfeld emails, daily messages built on everyday happenings that entertain first and tie back to something you sell.",
+          "upgrade": "Combines the format with Matthew Dicks's Homework for Life from Storyworthy, a daily habit of noting one moment worth telling, so the supply of material never runs dry. Adds a bridge test that fixes the format's usual failure: if the link from story to point takes more than one sentence, the story belongs to a different email."
+        },
+        {
+          "slug": "call-to-action-and-ps-easy-click",
+          "title": "Make the Click the Easy Part: Calls to Action and the P.S. That Earn a Response",
+          "level": "intermediate",
+          "objective": "Write a call to action and a P.S. that tell the reader exactly what happens next and place the ask where motivation is highest.",
+          "baseline": "BJ Fogg — the Fogg Behavior Model: a behavior happens when motivation, ability and a prompt come together at the same moment.",
+          "upgrade": "Turns the model into an email call-to-action checklist: one prompt repeated rather than several competing ones, link text that describes the next step and how long it takes, a reply option for readers not ready to click, and a P.S. that restates the offer and any real deadline. Tested with clicks per delivered email, not opens."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Broadcasts and Promotions",
+      "description": "Selling to the list without wearing it out: how much to give and how often to ask, the anatomy of a single sales email, a multi-email promotion arc, an honest deadline day, and what to send the people who did not buy.",
+      "lessons": [
+        {
+          "slug": "give-ask-mix-integrated-intermittent",
+          "title": "Give or Ask? Set Your Mix of Value Emails and Offers With a Rule, Not a Mood",
+          "level": "intermediate",
+          "objective": "Decide how often your emails ask for a sale and whether offers sit inside value emails or in their own dedicated sends.",
+          "baseline": "Alex Hormozi — $100M Leads: the give-to-ask ratio, and the choice between integrated offers placed inside content and intermittent offers made in separate pieces.",
+          "upgrade": "Fixes the gap between this advice and the sell-in-every-email school by replacing a fixed ratio with a decision rule based on list warmth, how many distinct offers you have and how often buyers can buy. Adds an ask-load log tracking unsubscribes and revenue per send for give emails and ask emails separately, so the mix is set by your own data."
+        },
+        {
+          "slug": "single-sales-email-problem-proof-ask",
+          "title": "The 150-Word Sales Email: Problem, Agitate, Prove, Solve, Ask",
+          "level": "intermediate",
+          "objective": "Write a short sales email that names a real problem, proves the claim and makes one clear ask without exaggeration.",
+          "baseline": "Dan Kennedy — The Ultimate Sales Letter: the problem-agitate-solve formula, which states the problem, sharpens its cost, then presents the solution.",
+          "upgrade": "Combines the formula with Gary Bencivenga's emphasis on proof by inserting a proof step before the solution, since skeptical readers discount any claim that arrives unsupported. Also marks the ethical line on agitation: describe consequences the reader already experiences, never invent fears, and cut the agitation entirely for readers who already know the problem well."
+        },
+        {
+          "slug": "promotion-arc-six-emails-warm-list",
+          "title": "Plan a Promotion as an Arc: Six Emails, Each With One Job",
+          "level": "intermediate",
+          "objective": "Plan a multi-email promotion to an existing list in which every email has a distinct role and nobody is mailed more than they agreed to.",
+          "baseline": "Jeff Walker — Launch: the Product Launch Formula, which sequences pre-launch content, an open-cart period and a closing deadline instead of relying on one announcement.",
+          "upgrade": "Scales the launch model down to an ordinary promotion for a warm list: a six-email arc (reason for the promotion, the offer, proof, the main objection, questions answered, last call) with a different angle per email rather than six reminders. Adds a link that lets readers skip this promotion without unsubscribing, and tracks revenue and unsubscribes by email position."
+        },
+        {
+          "slug": "deadline-day-honest-urgency-plan",
+          "title": "Deadline Day Done Honestly: A Three-Send Closing Plan That Never Fakes Urgency",
+          "level": "intermediate",
+          "objective": "Run the final day of a promotion with a clear send plan, real deadlines and automatic removal of people who have already bought.",
+          "baseline": "Robert Cialdini — Influence: the scarcity principle, under which opportunities seem more valuable as they become less available.",
+          "upgrade": "Turns the principle into a closing-day plan (morning reminder, afternoon objection-handler, final notice) with buyers and promotion skippers suppressed from each send, and an honesty test: the deadline has a real reason and is enforced for everyone. States the line clearly — no resetting timers, no reopened carts, no invented stock limits — and tracks complaints alongside final-day revenue."
+        },
+        {
+          "slug": "non-buyer-survey-after-promotion",
+          "title": "After the Cart Closes: Ask Non-Buyers Why, and Use the Answers in Your Next Promotion",
+          "level": "intermediate",
+          "objective": "Send a short survey to engaged non-buyers after a promotion and turn the answers into the angle for the next one.",
+          "baseline": "Ryan Levesque — Ask: the 'Do You Hate Me?' survey, which asks people who did not buy for the reason, in exchange for nothing but candor.",
+          "upgrade": "Turns the survey into a repeatable post-promotion routine: send only to people who clicked but did not buy, offer one-click reasons plus an open box, tag each answer, and map the top reason to a specific change (proof, payment terms, timing or fit). Adds a rest period of value-only emails before the next ask, so the survey is not read as another pitch."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Segmentation and Personalization",
+      "description": "Sending the right email to the right part of the list: segments built on recency and engagement, the small group that drives most revenue, personalization from clicks and stated goals, preference choices, and deciding who should not get an email.",
+      "lessons": [
+        {
+          "slug": "recency-frequency-engagement-segments",
+          "title": "Five Segments From Data You Already Have: Recency and Frequency for Email",
+          "level": "intermediate",
+          "objective": "Divide a list into five working segments using how recently and how often people click or buy, and set a sending rule for each.",
+          "baseline": "Established direct-marketing practice, popularized by Arthur Hughes in Strategic Database Marketing: RFM segmentation, which ranks customers by recency, frequency and monetary value of purchases.",
+          "upgrade": "Fixes the blind spot that RFM only describes buyers. The lesson extends it to subscribers who have not purchased by scoring recency and frequency of clicks, producing five named segments (new, active, cooling, dormant, buyers) with a send rule for each and a monthly check on how many people move between them."
+        },
+        {
+          "slug": "top-five-percent-vip-stream",
+          "title": "Find Your Top Five Percent: Build a VIP Stream for the Readers Who Drive Most Results",
+          "level": "intermediate",
+          "objective": "Identify the small share of subscribers responsible for most clicks and purchases and give them a distinct, better experience.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: the 80/20 principle applies again inside the top 20 percent, so a tiny group accounts for a disproportionate share of results.",
+          "upgrade": "Turns the principle into a monthly query (top clickers and repeat buyers over a fixed window) and a VIP stream with early access, direct questions and higher-priced offers. Fixes the common misreading: the answer is not to mail the best people more of everything, so the lesson sets a cap on promotional volume for this group and watches their unsubscribe rate separately."
+        },
+        {
+          "slug": "two-field-personalization-role-and-goal",
+          "title": "Personalize With Two Fields: Who They Are and What They Want Right Now",
+          "level": "intermediate",
+          "objective": "Collect two data points per subscriber from clicks and questions, and use them to vary the parts of an email that matter most.",
+          "baseline": "Brennan Dunn — This Is Personal: segment subscribers by who they are and what they need, then tailor messaging to each instead of sending one version to everyone.",
+          "upgrade": "Adds a limit and a test the original leaves to judgment. Personalize only three places (the opening line, the example and the call to action), start with two fields, and prove the lift with a control group that gets the generic version. Includes a stop rule: if the personalized version does not beat the control on clicks or revenue, do not add a third field."
+        },
+        {
+          "slug": "preference-center-opt-down-not-out",
+          "title": "Offer an Opt-Down, Not Just an Opt-Out: Design a Preference Center People Use",
+          "level": "intermediate",
+          "objective": "Design a simple preference page that lets subscribers choose topics, frequency or a pause instead of leaving altogether.",
+          "baseline": "Forrester Research — zero-party data: information a customer intentionally and proactively shares, such as stated preferences.",
+          "upgrade": "Turns the concept into a preference center with at most three choices (topics, a lower-frequency version, a 30-day pause) and a rule that every option must change what is actually sent. Adds the metric that shows whether it works: the share of people reaching the page who stay in some form, while keeping one-click unsubscribe just as easy, as sender rules and good faith require."
+        },
+        {
+          "slug": "suppression-matrix-who-not-to-email",
+          "title": "The Suppression Matrix: Decide Who Should Not Get Each Email",
+          "level": "advanced",
+          "objective": "Build a suppression matrix that lists, for each type of email, the groups that must be excluded before it is sent.",
+          "baseline": "Established practice: suppression lists that remove unsubscribes, bounces and complainers from a mailing before it goes out.",
+          "upgrade": "Extends suppression from a compliance step to a relevance tool: a matrix of email types against exclusion groups (recent buyers of the same product, customers with an open complaint or refund, people in a welcome sequence, promotion skippers, the dormant segment). Adds a pre-send checklist and tracks complaints per send as proof that the exclusions are protecting the list."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Deliverability, List Hygiene and Re-Engagement",
+      "description": "Staying in the inbox: how sender reputation is earned, authentication and sender requirements, sunsetting inactive subscribers when opens cannot be trusted, waking up a quiet list safely, and ramping volume without triggering filters.",
+      "lessons": [
+        {
+          "slug": "sender-reputation-weekly-dashboard",
+          "title": "Why Emails Land in Spam: Read Sender Reputation With a Four-Signal Weekly Dashboard",
+          "level": "intermediate",
+          "objective": "Explain how mailbox providers decide where an email lands and monitor the four signals that warn of trouble early.",
+          "baseline": "Established practice, documented in M3AAWG's Sender Best Common Practices: mailbox providers filter on sender reputation, built from complaints, bounces, spam-trap hits and recipient engagement.",
+          "upgrade": "Turns the principle into a weekly dashboard of four signals (complaint rate, hard-bounce rate, unsubscribe rate, and click rate broken out by mailbox provider) with trigger levels you set from your own baseline, plus a diagnostic tree that tells you whether a drop is a list problem, a content problem or a technical problem."
+        },
+        {
+          "slug": "authentication-spf-dkim-dmarc-rollout",
+          "title": "Prove You Are You: A Staged Rollout for SPF, DKIM and DMARC",
+          "level": "advanced",
+          "objective": "Check that your sending domain is authenticated and plan a staged move to an enforced DMARC policy without breaking legitimate mail.",
+          "baseline": "Google and Yahoo's 2024 bulk sender requirements: authenticate mail with SPF, DKIM and DMARC, offer one-click unsubscribe, and keep spam complaints low.",
+          "upgrade": "Turns a list of requirements into a rollout plan: inventory every service that sends as your domain, separate marketing and transactional mail onto different subdomains, start DMARC in monitoring mode, read the reports, then tighten the policy in steps. Framed around the durable principle, since providers revise their thresholds, and written for a marketer briefing a technical helper."
+        },
+        {
+          "slug": "sunset-policy-click-based-inactivity",
+          "title": "Sunset Without Guessing: Define Inactivity by Clicks and Purchases, Not Opens",
+          "level": "advanced",
+          "objective": "Write a sunset policy that reduces and then stops email to inactive subscribers using signals that still mean something.",
+          "baseline": "Established practice: the sunset policy, which stops mailing subscribers who have not engaged for a set period in order to protect sender reputation.",
+          "upgrade": "Updates the practice for privacy-limited tracking: since Apple Mail Privacy Protection, recorded opens can be machine-generated, so inactivity is defined by clicks, replies, purchases and site visits. Replaces the single cutoff with tiers (reduce frequency, send a re-engagement series, then remove) and checks the result with revenue per delivered email before and after."
+        },
+        {
+          "slug": "nine-word-email-safe-reengagement",
+          "title": "Wake Up a Quiet List Safely: The 9-Word Email, Sent in Batches",
+          "level": "intermediate",
+          "objective": "Send a short, reply-seeking re-engagement email to dormant subscribers in a way that restarts conversations without damaging deliverability.",
+          "baseline": "Dean Jackson — the 9-word email: a one-line message asking whether the person is still looking for the thing they originally enquired about, sent to revive unconverted leads.",
+          "upgrade": "Fixes where the original breaks: mailing a long-dormant segment all at once can spike bounces and complaints. The lesson sends in small batches starting with the most recently active, adapts the question for products and newsletters rather than service enquiries, prepares reply scripts in advance, and ends with a clear last notice and removal for those who stay silent."
+        },
+        {
+          "slug": "volume-ramp-plan-warm-up",
+          "title": "Ramp Volume Without Tripping Filters: A Warm-Up Plan for New Domains and Big Sends",
+          "level": "advanced",
+          "objective": "Plan a gradual increase in sending volume when changing platform or domain, or before a large seasonal campaign.",
+          "baseline": "Established practice: warming up a new sending domain or IP address by increasing volume gradually so mailbox providers can build a reputation for it.",
+          "upgrade": "Turns warm-up into a written ramp plan: begin with the most engaged segment, increase volume in steps, and let complaint and bounce triggers decide whether to advance, hold or step back rather than following a fixed calendar. Extends it to a case usually missed, the occasional sender who mails rarely and then sends a huge promotion."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "The Newsletter as a Media Asset",
+      "description": "Running a newsletter people would miss: a premise that stands out, a repeatable editorial format, a reading habit you can measure, sponsorship priced on more than opens, and the revenue model that fits the size and nature of your list.",
+      "lessons": [
+        {
+          "slug": "newsletter-premise-content-tilt-test",
+          "title": "A Newsletter People Would Miss: Test Your Premise Before You Publish Issue One",
+          "level": "intermediate",
+          "objective": "Write a one-sentence newsletter premise and test it against competing newsletters and against what AI tools can already produce.",
+          "baseline": "Joe Pulizzi — Content Inc.: the content tilt, an area with little competition where you have a real chance of becoming the leading source for a specific audience.",
+          "upgrade": "Turns the tilt into a premise test: one sentence naming the reader, the promise, the rhythm and why you; an audit of five newsletters the reader already gets; and a 'would they miss it' check. Updates it for AI-generated sameness: summary and curation alone are now cheap, so the tilt must rest on original data, access, experience or a clear point of view."
+        },
+        {
+          "slug": "newsletter-format-letter-first-skeleton",
+          "title": "Put the Letter Back in Newsletter: A Repeatable Issue Format With a Human Voice",
+          "level": "advanced",
+          "objective": "Design a fixed issue skeleton and a short voice sheet so each issue is faster to produce and unmistakably yours.",
+          "baseline": "Ann Handley — Everybody Writes and her newsletter practice: the letter matters more than the news, so write an issue as one person writing to one reader.",
+          "upgrade": "Turns the advice into a production tool: a fixed skeleton (personal opening, one main piece, a short recurring section, one ask), a timed workflow from idea bank to send, and a voice sheet of beliefs, phrases and things you never say that keeps AI-assisted drafts from sounding generic. Measured by replies per issue, the signal that a reader heard a person."
+        },
+        {
+          "slug": "newsletter-reading-habit-rate",
+          "title": "Build a Reading Habit: Measure Who Comes Back, Not Just Who Subscribed",
+          "level": "advanced",
+          "objective": "Design recurring elements that make a newsletter a habit and track the share of subscribers who read regularly.",
+          "baseline": "Nir Eyal — Hooked: the Hook Model of trigger, action, variable reward and investment, which explains how products become habits.",
+          "upgrade": "Applies the model to a newsletter (a fixed send slot as the trigger, a recurring section whose content varies as the reward, replies and polls as investment) and adds the missing measurement: a habit rate, the share of subscribers who click in at least two of the last four issues, tracked by signup cohort. Sets the ethical limit: earn the habit with usefulness, not manufactured compulsion."
+        },
+        {
+          "slug": "newsletter-sponsorship-pricing-beyond-opens",
+          "title": "Sell Sponsorships That Renew: Price on Audience Quality and Clicks, Not Inflated Opens",
+          "level": "advanced",
+          "objective": "Build a one-page media kit and a sponsorship price based on numbers that hold up, and decide which sponsors to refuse.",
+          "baseline": "Established media practice: pricing advertising by CPM, the cost per thousand people reached.",
+          "upgrade": "Fixes the weakness of CPM for email now that open counts are unreliable: price and report on unique clicks, who the readers are and sponsor outcomes. Provides a one-page media kit template, a fit rule for accepting sponsors, a cap on ads per issue, and clear labeling of sponsored content, with a note that disclosure rules differ by country."
+        },
+        {
+          "slug": "newsletter-revenue-model-decision",
+          "title": "Sponsors, Paid Subscriptions or Your Own Offers? Pick the Revenue Model That Fits Your List",
+          "level": "advanced",
+          "objective": "Compare three newsletter revenue models with your own numbers and choose the one to pursue first.",
+          "baseline": "Kevin Kelly — 1,000 True Fans: a creator can make a living from a modest number of people who will buy nearly everything they produce.",
+          "upgrade": "Fixes two gaps in the true-fan arithmetic — only a small share of any list becomes true fans, and paying subscribers churn — and turns the idea into a worksheet estimating revenue per subscriber under sponsorship, paid subscription and your own products. Adds a decision rule based on list size, reader buying power and how much you can publish, and names when to combine models."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Measurement, Testing and the Modern Inbox",
+      "description": "Advanced practice: metrics that survive privacy changes, tests that small lists can trust, holdout groups that show what email really adds, writing for inboxes that summarize and sort with AI, and a quarterly audit that tells you what to fix first.",
+      "lessons": [
+        {
+          "slug": "email-metric-stack-after-open-rates",
+          "title": "Stop Steering by Open Rate: Build a Metric Stack That Survives Privacy Changes",
+          "level": "advanced",
+          "objective": "Replace open rate with a short stack of metrics, each tied to a decision you would make if it moved.",
+          "baseline": "Avinash Kaushik — Web Analytics 2.0: the 'So what?' test, which asks of every metric what decision it would change, and discards those with no answer.",
+          "upgrade": "Applies the test to email after Apple Mail Privacy Protection made recorded opens unreliable. Builds a four-level stack (delivered, clicks and replies per delivered, revenue per recipient, list-level revenue per subscriber and net growth), names the decision each one drives, and keeps opens only as a rough per-provider deliverability check."
+        },
+        {
+          "slug": "email-testing-small-lists-test-log",
+          "title": "Tests a Small List Can Trust: Judge on Clicks and Revenue, and Keep a Test Log",
+          "level": "advanced",
+          "objective": "Design email tests whose results you can believe at your list size, and record them so learning accumulates.",
+          "baseline": "Claude Hopkins — Scientific Advertising: test on a small scale with tracked responses and let results, not opinions, settle arguments.",
+          "upgrade": "Fixes how the principle misfires in email tools that declare a subject-line winner on opens within hours. Adds decision rules: judge on clicks or revenue, set a minimum number of conversions per version before deciding, and on small lists test large differences such as offer or angle across repeated sends. Includes a test-log template with hypothesis, result and what changes next."
+        },
+        {
+          "slug": "holdout-groups-email-incremental-revenue",
+          "title": "What Would Have Happened Anyway? Use Holdout Groups to Find Email's Real Contribution",
+          "level": "advanced",
+          "objective": "Set up a holdout group for a sequence or promotion and calculate the revenue email added beyond what would have occurred without it.",
+          "baseline": "Established direct-marketing practice: the control or holdout group, a random share of the audience left unmailed so results can be compared.",
+          "upgrade": "Adds the measurement that click-based attribution cannot give: a small random holdout on one automated sequence or promotion, compared on revenue per person over a fixed window. Provides the calculation, a rule for how long to run it, an alternating-period method for lists too small to split, and guidance on what to do when a sequence turns out to add little."
+        },
+        {
+          "slug": "writing-for-ai-summarized-inbox",
+          "title": "Write for an Inbox That Reads First: Emails That Survive AI Summaries and Sorting",
+          "level": "advanced",
+          "objective": "Structure an email so that its key point, offer and date remain accurate when a mailbox summarizes or sorts it automatically.",
+          "baseline": "David Ogilvy — Confessions of an Advertising Man: far more people read the headline than the body, so the headline must carry the message on its own.",
+          "upgrade": "Updates the idea for mailboxes that generate summaries and sort mail by category or priority: the headline a reader sees may now be written by software. Provides a checklist — state the point, offer and date as plain text in the opening lines, avoid image-only emails, keep sender identity consistent — and a routine for reviewing how your own emails are summarized, taught as a principle that holds as features change."
+        },
+        {
+          "slug": "quarterly-email-audit-list-offer-creative",
+          "title": "The Quarterly Email Audit: Find Whether List, Offer or Creative Is Holding You Back",
+          "level": "advanced",
+          "objective": "Run a quarterly audit of your email program and produce a 90-day plan focused on the weakest factor.",
+          "baseline": "Ed Mayer — the 40/40/20 rule of direct marketing: results depend roughly 40 percent on the list, 40 percent on the offer and 20 percent on the creative.",
+          "upgrade": "Turns the rule into a scored audit that draws on the whole track: list health (deliverability, engagement, segment movement), offer (what you ask for and how often) and creative (subject lines, copy, format), plus a fourth factor the original omits, timing and sequence. The lowest score sets the priority, so effort stops going into rewriting copy when the list or offer is the constraint."
+        }
+      ]
+    }
+  ]
+}

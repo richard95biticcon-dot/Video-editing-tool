@@ -1,0 +1,389 @@
+{
+  "track": "storytelling",
+  "overview": "Story is the tool that makes a marketing message felt, remembered and repeated. This track teaches the craft from the ground up: what a story is, reusable structures, scene-level technique, the customer-as-hero model, founder and epiphany stories, case-study stories, strategic narrative for whole companies, and compression into short formats. It is for founders, freelancers, in-house marketers and creators who have true material but struggle to shape it. You finish with a tested set of stories, a system for finding more, and a way to prove they work.",
+  "outcomes": [
+    "Tell the difference between a story and a timeline, and repair a flat draft using a small set of reusable structures",
+    "Write a customer-centred brand story, a founder story and an epiphany story from real evidence rather than fill-in-the-blank templates",
+    "Turn a customer interview into a case-study story with honest stakes, one clear number and the customer as the hero",
+    "Build a strategic narrative for a company and check that it survives being retold by the team and by customers",
+    "Compress any true story into a short format, keep a tagged story bank, and measure whether a story changes recall and response"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Why Story Works: The Foundations",
+      "description": "What separates a story from information, why stories raise perceived value and lower resistance, and how to choose the kind of story that fits the audience and the action you want from them.",
+      "lessons": [
+        {
+          "slug": "story-or-timeline-three-part-test",
+          "title": "Is It Actually a Story? The Three-Part Test That Separates Stories From Timelines",
+          "level": "beginner",
+          "objective": "Check any marketing asset for the three things a story needs and repair the one that is missing.",
+          "baseline": "Ira Glass — his talks on the building blocks of storytelling: a story is an anecdote (a sequence of actions that raises a question) plus a moment of reflection that says why it matters.",
+          "upgrade": "Adds the requirement Glass leaves implicit and Matthew Dicks makes explicit in Storyworthy: someone must change. Turns the three requirements (sequence, change, point) into a test you can run on an About page, case study or post, with a specific repair for each failed check so a timeline or a flat testimonial becomes a story in one edit."
+        },
+        {
+          "slug": "challenge-connection-creativity-plots",
+          "title": "Challenge, Connection or Creativity: Pick the Story Plot That Triggers the Action You Want",
+          "level": "beginner",
+          "objective": "Choose between the three inspiring story plots based on what you need the audience to do next.",
+          "baseline": "Chip and Dan Heath — Made to Stick: stories work as simulation (how to act) and inspiration (energy to act), and most inspiring stories follow one of three plots: Challenge, Connection or Creativity.",
+          "upgrade": "Turns the three plots into a selection rule tied to the marketing job: Challenge when buyers doubt they can do it, Connection when the goal is trust or belonging, Creativity when you are introducing a new method. Includes a one-page plot picker and the warning sign that you chose the plot that flatters the brand instead of the one that moves the buyer."
+        },
+        {
+          "slug": "true-story-raises-perceived-value",
+          "title": "How a True Story Raises What Something Is Worth: Lessons From Significant Objects",
+          "level": "beginner",
+          "objective": "Find the real story behind a product or service and decide where telling it adds value and where it gets in the way.",
+          "baseline": "Rob Walker and Joshua Glenn — the Significant Objects project: cheap thrift-store items sold for far more than they cost once each was listed with a written story.",
+          "upgrade": "The project used openly fictional stories for trinkets; marketing needs true ones. Adds a four-source provenance checklist (maker, material, moment, reason) for finding the real story, a decision rule for when buyers want meaning and when they only want specifications, and the exact line between adding meaning and fabricating provenance."
+        },
+        {
+          "slug": "match-the-audience-worldview",
+          "title": "Tell a Story Your Audience Already Believes: Match the Worldview Before You Persuade",
+          "level": "beginner",
+          "objective": "Identify the beliefs your audience already holds and frame a true story so it fits them instead of fighting them.",
+          "baseline": "Seth Godin — All Marketers Are Liars: people buy the story that fits the worldview they already hold, so effective marketing frames a true story to match that worldview rather than trying to change it.",
+          "upgrade": "Godin gives the principle but no method for finding the worldview. Adds a belief audit (three 'people like us believe' statements collected in the audience's own words, each used to test a draft) and combines it with Eugene Schwartz's stages of awareness as a rule for how much story a cold audience needs compared with one that is ready to buy."
+        },
+        {
+          "slug": "narrative-transportation-keep-them-inside",
+          "title": "Why Stories Lower Resistance: Keep Readers Inside the Story Until the Point Lands",
+          "level": "beginner",
+          "objective": "Spot and remove the lines that pull a reader out of a story before it has done its persuasive work.",
+          "baseline": "Melanie Green and Timothy Brock — research on narrative transportation: people who are absorbed in a story argue with it less and shift their beliefs toward it.",
+          "upgrade": "Converts the research into a transport-breaker checklist for marketing stories (early pitch, jargon, self-praise, implausible detail, switching protagonist mid-story), a placement rule that the offer comes after the change and never in the middle, and a read-through or watch-through measure that shows the exact line where people leave."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Structure You Can Reuse",
+      "description": "Five portable structures, from an eight-sentence spine to the hero's journey, each cut down to the size marketing actually allows and paired with a check that tells you when the structure is missing.",
+      "lessons": [
+        {
+          "slug": "story-spine-eight-sentences",
+          "title": "The Story Spine: Draft Any Marketing Story in Eight Sentences",
+          "level": "beginner",
+          "objective": "Draft a complete customer or brand story in minutes using a fixed sequence of sentence starters.",
+          "baseline": "Kenn Adams — the Story Spine, an improvisation tool (Once upon a time, Every day, Until one day, Because of that, Until finally, And ever since then) later popularized through Pixar's shared story rules.",
+          "upgrade": "Adapts each line to a customer-centred marketing story, adds a causality check (every middle line must honestly begin with 'because of that', or the event is cut), and a cut-down rule that reduces the eight sentences to a four-sentence version for emails and posts without losing the turning point."
+        },
+        {
+          "slug": "but-and-therefore-connective-audit",
+          "title": "But and Therefore: Fix a Flat Story by Changing the Words Between the Beats",
+          "level": "beginner",
+          "objective": "Find where a draft loses tension and restore it by rewriting how one beat leads to the next.",
+          "baseline": "Trey Parker and Matt Stone — their rule that story beats should connect with 'but' or 'therefore' rather than 'and then'; Randy Olson — Houston, We Have a Narrative: the And-But-Therefore (ABT) template built on it.",
+          "upgrade": "Adds a connective audit: mark every implied 'and then' in a draft, classify the draft with Olson's two failure modes (AAA, all setup and no tension; DHY, too many twists to follow), and write a single ABT sentence that becomes the brief for any longer asset. Includes a one-turn limit for pieces short enough to read in under a minute."
+        },
+        {
+          "slug": "heros-journey-five-beats",
+          "title": "The Hero's Journey in Five Beats: What to Keep When You Only Have 300 Words",
+          "level": "beginner",
+          "objective": "Use a compressed hero's journey for a transformation story and recognise when the journey is the wrong tool.",
+          "baseline": "Joseph Campbell — The Hero with a Thousand Faces: the monomyth of departure, initiation and return; Christopher Vogler — The Writer's Journey: its adaptation into twelve stages for screenwriters.",
+          "upgrade": "Twelve stages are built for feature films, not marketing. Compresses the journey to five beats (ordinary world, call, ordeal, reward, return with something to share), shows the two beats marketers wrongly cut (the reluctance and the ordeal, which carry the credibility), and gives a rule for when to skip the journey entirely: routine, low-stakes purchases."
+        },
+        {
+          "slug": "five-second-moment-build-backward",
+          "title": "Find the Five-Second Moment: Build the Whole Story Backward From One Instant of Change",
+          "level": "beginner",
+          "objective": "Locate the single moment a story exists to deliver and choose a beginning that makes it land.",
+          "baseline": "Matthew Dicks — Storyworthy: every good story is about a five-second moment of realization or transformation, and the beginning should be the opposite of that ending.",
+          "upgrade": "Dicks writes for personal stories told on stage. Adds a procedure for locating the moment in business material (the sentence a customer or founder said when things flipped), an opposite-pair worksheet (belief before, belief after), and a cut rule: any scene that does not set up or pay off the moment is removed, however interesting."
+        },
+        {
+          "slug": "shape-of-your-story-man-in-hole",
+          "title": "Draw the Shape of Your Story: Use the Man-in-Hole Arc to Check for a Real Low Point",
+          "level": "intermediate",
+          "objective": "Plot the emotional line of a story and fix the most common marketing flaw: a line that only goes up.",
+          "baseline": "Kurt Vonnegut — his lecture on the shapes of stories: plot a character's fortune over time to reveal shapes such as Man in Hole, Boy Meets Girl and Cinderella.",
+          "upgrade": "Turns Vonnegut's graph into a diagnostic: draw the fortune line of any brand or customer story, flag the 'everything was great, then greater' line that makes success stories unbelievable, and choose a shape by job (Man in Hole for problem-solution stories, Cinderella for transformation offers). The fix is an honest low point at its true depth, not an exaggerated one."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Scene-Level Craft: Making People Feel It",
+      "description": "The techniques inside the structure: suspense, scenes, curiosity, implication and the handover from story to offer. Each one comes with the point where technique turns into manipulation.",
+      "lessons": [
+        {
+          "slug": "five-suspense-devices-keep-them-listening",
+          "title": "Keep Them Listening: Five Suspense Devices and Where Each Belongs in a Marketing Story",
+          "level": "intermediate",
+          "objective": "Add honest suspense to an email, talk or post so the audience stays until the moment of change.",
+          "baseline": "Matthew Dicks — Storyworthy: five ways to build stakes into a story, which he names the Elephant, the Backpack, Breadcrumbs, the Hourglass and the Crystal Ball.",
+          "upgrade": "Maps each device to a marketing placement (the Elephant in the first two lines, the Backpack before a pitch or launch scene, the Hourglass just before the turn), sets a two-device limit for short pieces, and draws the honesty line: suspense may only delay what really happened, never invent peril or promise a payoff the story does not contain."
+        },
+        {
+          "slug": "write-scenes-not-summaries",
+          "title": "Write Scenes, Not Summaries: Location, Dialogue and One Detail Only You Could Know",
+          "level": "intermediate",
+          "objective": "Rewrite a summarised event as a short scene the audience can picture, using a repeatable scene card.",
+          "baseline": "Matthew Dicks — Storyworthy: create a 'cinema of the mind' by giving every moment of a story a physical location so the audience can see it.",
+          "upgrade": "Adds a scene card (where, who, one line of dialogue, one object) and an update for a feed full of generated content: a 'could a language model have guessed this?' filter that replaces generic details with one specific, checkable detail. That detail works twice, as imagery and as evidence the story really happened."
+        },
+        {
+          "slug": "open-loops-without-clickbait",
+          "title": "Open Loops Without Clickbait: Create Curiosity Your Story Actually Pays Off",
+          "level": "intermediate",
+          "objective": "Open a question early in a story, hold it, and close it in a way that leaves the audience satisfied rather than tricked.",
+          "baseline": "George Loewenstein — the information-gap theory of curiosity, as applied to messages by Chip and Dan Heath in Made to Stick: curiosity comes from a gap between what people know and what they want to know.",
+          "upgrade": "Adds a loop ledger that lists every question a story opens and the line where it closes, with three rules: open the main loop in the first two sentences, close it before the ask, and never open a loop the content cannot close. Measures the result by drop-off between opening and payoff, and treats complaints and unsubscribes as the signal that curiosity became bait."
+        },
+        {
+          "slug": "two-plus-two-let-them-conclude",
+          "title": "Give Them Two Plus Two: Let the Audience Reach the Conclusion, Then State the Next Step",
+          "level": "intermediate",
+          "objective": "Edit a story so the audience draws the meaning themselves while the call to action stays unmistakable.",
+          "baseline": "Andrew Stanton — his TED talk The Clues to a Great Story: the 'unifying theory of two plus two', meaning give the audience the parts and let them do the adding.",
+          "upgrade": "Adds a two-plus-two edit pass (delete stated emotions and morals, replace each with the action that implies it) and fixes the gap between film and marketing: a film can end on implication, a marketing story cannot. Gives a rule separating what to imply (the meaning) from what to state plainly (the next step and what happens after it)."
+        },
+        {
+          "slug": "story-to-offer-bridge-sentence",
+          "title": "From Story to Offer in One Sentence: The Bridge That Avoids the Bait-and-Switch Feeling",
+          "level": "intermediate",
+          "objective": "Move from the end of a story to an offer without the reader feeling the story was a trick.",
+          "baseline": "Dale Carnegie — The Quick and Easy Way to Effective Speaking: the Magic Formula of an incident, the point (the action you want) and the benefit to the listener.",
+          "upgrade": "Carnegie assumes a live audience that stays in the room; readers leave at the pivot. Adds a bridge sentence template that states the lesson in the audience's terms before the product appears, a relevance check that the incident genuinely demonstrates what the offer does rather than borrowing unrelated drama, and click-through after the bridge as the test."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "The Customer as Hero",
+      "description": "The StoryBrand model taken apart piece by piece: the customer's problem, the brand as guide, the stakes and the one-liner, each rebuilt from customer evidence so the result does not sound like every other templated website.",
+      "lessons": [
+        {
+          "slug": "brandscript-from-evidence",
+          "title": "Write a BrandScript From Evidence: The Seven-Part Customer Story Without Template Sameness",
+          "level": "intermediate",
+          "objective": "Complete a seven-part brand story where every element is drawn from what real customers said and did.",
+          "baseline": "Donald Miller — Building a StoryBrand: the SB7 framework, in which a character with a problem meets a guide who gives them a plan and calls them to action, helping them avoid failure and reach success.",
+          "upgrade": "Fill-in-the-blank BrandScripts now produce near-identical websites. Adds an evidence rule (each box may only contain phrases traceable to customer interviews, reviews or sales calls), a 0-2 scoring rubric per element so you fix the weakest first, and a swap test: if a competitor could paste the sentence onto their site unchanged, it is rewritten."
+        },
+        {
+          "slug": "external-internal-philosophical-problem",
+          "title": "External, Internal, Philosophical: Name the Problem Customers Feel, Not Just the One They Describe",
+          "level": "intermediate",
+          "objective": "Separate the three levels of a customer's problem and decide which one to lead with in a given channel.",
+          "baseline": "Donald Miller — Building a StoryBrand: customers buy solutions to internal problems while companies sell solutions to external ones; a story names a villain and the external, internal and philosophical problem it causes.",
+          "upgrade": "Adds a sorting method that files interview and review quotes under the three levels, a channel rule (lead with the external problem where people search and compare, the internal one where they already know you), and one extra condition on Miller's villain criteria: the villain is a situation or an old way of working, never the customer and never a named competitor."
+        },
+        {
+          "slug": "play-the-guide-empathy-authority",
+          "title": "Play the Guide: Balance Empathy and Authority So the Brand Stops Being the Hero",
+          "level": "intermediate",
+          "objective": "Rewrite brand-centred messaging so the brand plays the guide with the right mix of understanding and proof.",
+          "baseline": "Donald Miller — Building a StoryBrand: the brand is the guide, not the hero, and a guide earns trust by showing empathy and demonstrating authority.",
+          "upgrade": "Adds a page-level diagnostic (count sentences about the company against sentences about the customer) and names the two failure modes: the hero-brand that only lists achievements and the all-empathy brand with no proof. Fixes a blind spot for founder-led and creator businesses where the person is the product: tell the founder as a past hero who has since become the guide."
+        },
+        {
+          "slug": "stakes-and-identity-without-shaming",
+          "title": "Success, Failure and Who They Become: Write the Stakes Without Shaming the Buyer",
+          "level": "intermediate",
+          "objective": "Describe what the customer gains, avoids and becomes in a way that motivates without exploiting insecurity.",
+          "baseline": "Donald Miller — Building a StoryBrand: a story needs stakes, so show what failure looks like, what success looks like, and the identity the customer grows into.",
+          "upgrade": "Combines Miller with Jonah Sachs's distinction in Winning the Story Wars between inadequacy marketing and empowerment marketing. Adds a from-to identity table, a rule that failure stakes describe the cost of a situation and never a defect in the person, and a check that every stated consequence is real, likely and in proportion."
+        },
+        {
+          "slug": "one-liner-strangers-can-repeat",
+          "title": "The One-Liner: Explain What You Do as a Three-Part Story Strangers Can Repeat",
+          "level": "intermediate",
+          "objective": "Write a short answer to 'what do you do?' that people understand on first hearing and can pass on accurately.",
+          "baseline": "Donald Miller — Marketing Made Simple (with J.J. Peterson), building on Building a StoryBrand: the one-liner, which states the customer's problem, your solution and the result.",
+          "upgrade": "Adds three context versions (spoken introduction, profile bio, homepage header) because one sentence rarely fits all three, plus a repeat test: say it to five people outside your field and ask them to say it back an hour later. Whichever of the three parts they drop or distort tells you which part to rewrite."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Founder, Origin and Epiphany Stories",
+      "description": "Stories about yourself that still serve the buyer: the epiphany that overturns a belief, the inner journey, the founder story, the right flaws to share, and a purpose that is shown rather than declared.",
+      "lessons": [
+        {
+          "slug": "epiphany-bridge-one-false-belief",
+          "title": "The Epiphany Bridge: Let Buyers Have Your Realization Instead of Hearing Your Argument",
+          "level": "intermediate",
+          "objective": "Tell the story of a realization so the buyer reaches the same conclusion without being argued into it.",
+          "baseline": "Russell Brunson — Expert Secrets: the Epiphany Bridge, a story of how you came to believe something, told so the listener has the same epiphany, used to replace a false belief that logic alone will not shift.",
+          "upgrade": "Brunson teaches a long script built for selling a new opportunity. Adds an objection-first method: find the one false belief behind most lost sales from real lost-deal reasons, tell only the epiphany that overturned that belief, and cut it to a 150-word version. Includes a truth check that the realization happened as told, to the person telling it."
+        },
+        {
+          "slug": "two-journeys-inner-change",
+          "title": "Two Journeys, One Story: Add the Inner Change That Makes a Founder Story Worth Hearing",
+          "level": "intermediate",
+          "objective": "Add the inner transformation to a story that currently only lists what was achieved.",
+          "baseline": "Michael Hauge — the hero's two journeys, an outer journey of achievement and an inner journey of transformation, as taught to marketers by Russell Brunson in Expert Secrets.",
+          "upgrade": "Adds a two-column draft (what happened, what I believed at the time) that exposes resume stories containing only the outer journey. The rule that makes it marketing: the inner shift you describe must be the same shift in belief the buyer needs to make, otherwise the story is autobiography. Includes length guidance for an About page versus a talk."
+        },
+        {
+          "slug": "founder-story-normal-explosion-new-normal",
+          "title": "The Founder Story in Three Moves: Normal, Explosion, New Normal, Then Hand Over the Spotlight",
+          "level": "intermediate",
+          "objective": "Write a founder story in three lengths that ends by pointing at the customer rather than at the founder.",
+          "baseline": "Kindra Hall — Stories That Stick: the founder story as one of four essential business stories, built on a normal, explosion, new normal structure with an identifiable character, authentic emotion, a specific moment and specific details.",
+          "upgrade": "Combines Hall's structure with the guide role from StoryBrand: the final third pivots to what the founder now does for customers. Adds three lengths (30 seconds, two minutes, one page) and a fix for founders with no dramatic origin: use the small, true moment of irritation that started the work rather than manufacturing hardship."
+        },
+        {
+          "slug": "share-the-flaw-keep-the-trust",
+          "title": "Share the Flaw, Keep the Trust: Which Imperfections Belong in Your Story",
+          "level": "intermediate",
+          "objective": "Decide which mistakes and weaknesses to include in a public story and which to leave out.",
+          "baseline": "Russell Brunson — DotCom Secrets: the Attractive Character, whose elements include a backstory, parables, character flaws and polarity.",
+          "upgrade": "Combines Brunson with Elliot Aronson's pratfall effect, the finding that a blunder makes a competent person more likeable but hurts someone whose competence is in doubt. The result is a three-question filter (is competence shown first, is the flaw resolved, does it matter to the buyer) and a clear line between useful candour, oversharing and staged vulnerability."
+        },
+        {
+          "slug": "purpose-shown-in-scene-and-decision",
+          "title": "From 'Our Why' to Proof: Ground a Purpose Statement in One Scene and One Costly Decision",
+          "level": "intermediate",
+          "objective": "Replace an abstract purpose statement with a short story that shows the belief being acted on.",
+          "baseline": "Simon Sinek — Start With Why: the Golden Circle, the idea that people respond to why an organization does something before what it does.",
+          "upgrade": "Purpose statements have become interchangeable between companies. Combines Sinek with the values-in-action story from Annette Simmons's The Story Factor: swap the belief statement for the scene where the belief began plus one decision where holding it cost time or money. Adds a swap test against three competitors' purpose lines."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Case-Study and Customer Stories",
+      "description": "Turning customer results into stories other buyers recognise themselves in: structure, interviewing, numbers, coverage across segments, and the honesty rules that keep a shaped story true.",
+      "lessons": [
+        {
+          "slug": "case-study-as-story-customer-hero",
+          "title": "Rebuild the Case Study as a Story: Struggle, Decision, Setback, Result",
+          "level": "intermediate",
+          "objective": "Restructure a standard case study so one named customer is the hero and the story includes believable doubt.",
+          "baseline": "Established practice: the challenge, solution, results case study format used across B2B and service marketing.",
+          "upgrade": "The standard format makes the vendor the hero and skips every moment of doubt, which is why it reads as advertising. Rebuilds it around one named customer in five beats: the struggling moment, the decision and what they nearly chose instead, an honest setback during delivery, the measured result, and the new normal. The customer's own quoted words carry each emotional beat."
+        },
+        {
+          "slug": "interview-for-scenes-not-compliments",
+          "title": "Interview for Scenes, Not Compliments: Questions That Pull a Real Story Out of a Happy Customer",
+          "level": "intermediate",
+          "objective": "Run a customer interview that produces moments, dialogue and sequence instead of general praise.",
+          "baseline": "Bob Moesta — Demand-Side Sales 101 and the Jobs to Be Done switch interview: reconstruct the timeline of a purchase from first thought through passive looking, active looking and deciding to use.",
+          "upgrade": "Uses the timeline as a story-mining script rather than a research instrument: seven prompts in the form 'take me back to the day' that produce scenes and exact phrases, a way to mark the turning point while the customer is still talking, and a consent and approval workflow so the published story is accurate and agreed before it runs."
+        },
+        {
+          "slug": "one-number-at-human-scale",
+          "title": "Make the Result Land: One Number, Translated to Human Scale, Inside the Story",
+          "level": "intermediate",
+          "objective": "Present a customer result so it is understood, believed and honestly qualified.",
+          "baseline": "Chip Heath and Karla Starr — Making Numbers Count: people do not feel raw numbers, so translate them into concrete, human-scale comparisons.",
+          "upgrade": "Adds a one-number rule for case stories (one headline result, the rest in a table), a before-and-after pair that always states the starting point and the time frame, a human-scale translation step, and a typicality line saying whether the result is usual for customers like this. Notes that rules on results claims differ by country."
+        },
+        {
+          "slug": "story-matrix-segment-by-objection",
+          "title": "Build a Story Matrix: The Right Customer Story for Every Segment and Objection",
+          "level": "intermediate",
+          "objective": "Map existing customer stories against segments and objections, find the gaps, and know which story to use when.",
+          "baseline": "Chip and Dan Heath — Made to Stick: the Sinatra Test, where a single example is strong enough to establish credibility on its own.",
+          "upgrade": "Fixes a blind spot: a Sinatra-test story impresses, but buyers also ask whether it worked for someone like them. Adds a grid of segments against top objections, an audit that exposes empty cells, a rule for which story sales and marketing use at each stage of a decision, and a priority order for collecting the missing stories."
+        },
+        {
+          "slug": "compress-never-invent",
+          "title": "Compress, Never Invent: Where the Line Sits When You Shape a True Story for Marketing",
+          "level": "intermediate",
+          "objective": "Edit a true story for length and clarity while keeping it accurate enough for a buyer to rely on.",
+          "baseline": "Matthew Dicks — Storyworthy: a true story may be shaped by changes such as omission, compression and conflation, but never by adding events that did not happen.",
+          "upgrade": "A stage story entertains; a marketing story is a claim people spend money on, so the bar is higher. Adds a three-tier rule (free: omit and reorder for clarity; disclose: composites, changed names, atypical results; never: invented events, quotes or numbers), a pre-publication checklist, and Nassim Taleb's narrative fallacy as a check on tidy cause and effect. Educational, not legal advice."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Strategic Narrative for Companies",
+      "description": "The story above all the other stories: a company-level narrative built on a real change in the world, open-ended enough to give customers a role, and simple enough to survive being retold by everyone who works there.",
+      "lessons": [
+        {
+          "slug": "strategic-narrative-real-change",
+          "title": "The Strategic Narrative: Open With a Change in the World, Not With Your Product",
+          "level": "advanced",
+          "objective": "Draft a five-part strategic narrative whose opening change holds up when a sceptical buyer checks it.",
+          "baseline": "Andy Raskin — The Greatest Sales Deck I've Ever Seen: name a big, relevant change in the world, show there will be winners and losers, tease the promised land, introduce features as gifts for getting there, and present evidence.",
+          "upgrade": "Most imitations fail at step one by inventing a shift that conveniently needs their product. Adds a three-question validity test for the change (can the buyer see it without you, is it already costing them something, would it still be true if your company disappeared) and a rule to source the change from customer conversations rather than an internal brainstorm."
+        },
+        {
+          "slug": "story-versus-narrative-open-ended",
+          "title": "Story Versus Narrative: Write an Open-Ended Company Narrative With a Role for the Customer",
+          "level": "advanced",
+          "objective": "Write a company narrative whose outcome depends on the customer, and connect individual stories to it as evidence.",
+          "baseline": "John Hagel — his distinction between stories and narratives: a story is finished and is about the teller or someone else, while a narrative is open-ended and its resolution depends on the choices of the audience.",
+          "upgrade": "Adds a three-part template (the opportunity ahead, what stands in the way, what you can do about it), a check that the customer's action rather than the company's resolves it, and a narrative map showing how founder, customer and product stories each serve as evidence for one part, so separate pieces of content stop contradicting each other."
+        },
+        {
+          "slug": "self-us-now-public-narrative",
+          "title": "Self, Us, Now: The Public Narrative Framework for Launches and Community-Led Brands",
+          "level": "advanced",
+          "objective": "Structure a launch or community message that moves people from shared values to a specific commitment.",
+          "baseline": "Marshall Ganz — public narrative, developed for community organizing: a story of self (why I was called), a story of us (shared values) and a story of now (the urgent choice we face).",
+          "upgrade": "Adapts an organizing tool to commercial use: Self as a single origin scene, Us shown through a member's story instead of a values list, Now as one specific choice. Adds an honesty rule that the urgency must exist independently of the promotion, and measures success by commitments made rather than applause or reach."
+        },
+        {
+          "slug": "what-is-what-could-be-contrast",
+          "title": "What Is and What Could Be: Structure a Pitch or Keynote on Contrast, and Know When Not To",
+          "level": "advanced",
+          "objective": "Build a presentation that alternates between the present and a better future, and decide when a narrative-led deck fits.",
+          "baseline": "Nancy Duarte — Resonate: great talks move back and forth between what is and what could be, treat the audience as the hero and the presenter as mentor, and end on a new, better state.",
+          "upgrade": "Adds a contrast count for any deck (how many turns between what is and what could be, and where the longest flat stretch sits) and one planned memorable moment. Combines it with a decision rule drawn from April Dunford's Sales Pitch: when buyers are already comparing options, lead with insight and differentiated value instead of a long narrative arc."
+        },
+        {
+          "slug": "narrative-drift-test",
+          "title": "Make the Narrative Survive Retelling: Find the Core and Run a Drift Test Across the Team",
+          "level": "advanced",
+          "objective": "Reduce a company narrative to a core people can retell and measure how far real retellings drift from it.",
+          "baseline": "Chip and Dan Heath — Made to Stick: 'Simple' means finding the core of an idea, illustrated by the military's Commander's Intent, a plain statement that survives when detailed plans do not.",
+          "upgrade": "Adds the measurement: cut the narrative to three beats, then run a drift test by asking five colleagues and five customers to explain what the company is about. Score each answer against the beats, rewrite the beat that drops out most often, and repeat each quarter. The share of retellings containing all three beats becomes the alignment metric."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Short Formats, Story Systems and Proof It Works",
+      "description": "Compression, serialization and the operating system behind consistent storytelling: fitting a true story into a few sentences or seconds, running a story bank with AI as editor only, and measuring whether a story does its job.",
+      "lessons": [
+        {
+          "slug": "three-sentence-story-compression",
+          "title": "The Three-Sentence Story: Compress a True Story to Fit a Caption, Subject Line or Slide",
+          "level": "intermediate",
+          "objective": "Cut a full story down to a few sentences that still contain a change the reader can infer and feel.",
+          "baseline": "Ernest Hemingway — the iceberg theory, or theory of omission: leave out what the reader can infer and the story gains strength from what is beneath the surface.",
+          "upgrade": "Turns omission into a compression order (cut backstory first, then explanation, never the moment of change), a three-sentence frame (before, moment, after), and an inference test: give the short version to someone with no context and check that they can say what changed and why it matters. If they cannot, one cut detail goes back in."
+        },
+        {
+          "slug": "spoken-story-in-45-seconds",
+          "title": "Tell It in 45 Seconds: Start in the Middle and Land One Change in a Spoken Short Story",
+          "level": "advanced",
+          "objective": "Script a spoken story for short video, a podcast answer or a stage introduction that holds attention to the end.",
+          "baseline": "Established practice: in medias res, opening in the middle of the action rather than at the chronological beginning, a technique described by Horace in the Ars Poetica.",
+          "upgrade": "Adds a four-beat spoken script (the moment, one line of context, the turn, the change and its point) with a share of the running time for each, written for the ear rather than the page. Includes a retention diagnostic: where listeners leave shows whether the opening moment or the context line is failing. Production choices stay with the video tracks."
+        },
+        {
+          "slug": "serialize-building-in-public",
+          "title": "Serialize the Story: Turn Building in Public Into a Season With an Arc",
+          "level": "advanced",
+          "objective": "Plan a multi-week public story with a goal, an obstacle and episodes that bring people back.",
+          "baseline": "Austin Kleon — Show Your Work!: share your process in small pieces as you go; Gary Vaynerchuk — 'document, don't create', the advice to publish what you are already doing.",
+          "upgrade": "Documentation without structure reads like a diary and loses followers. Adds season design: a public goal with a date, a named obstacle, episode endings that open the next question, and a finale that reports the real outcome even when it falls short. Measured by returning readers and replies per episode rather than by reach."
+        },
+        {
+          "slug": "story-bank-ai-as-editor",
+          "title": "Build a Story Bank: Capture, Tag and Retrieve True Stories, With AI as Editor and Never Author",
+          "level": "advanced",
+          "objective": "Set up a shared, searchable bank of true stories and use AI to shape them without fabricating anything.",
+          "baseline": "Matthew Dicks — Storyworthy: Homework for Life, a daily habit of writing down the most story-worthy moment of each day.",
+          "upgrade": "Scales a personal habit into a team system: a weekly capture from sales calls, support and delivery; tags for audience, objection and belief overturned; and a coverage count against the story matrix. Adds a rule for AI use: it may restructure, shorten and interrogate captured material, but may not supply events, quotes or numbers."
+        },
+        {
+          "slug": "story-scorecard-recall-retelling-response",
+          "title": "Prove the Story Works: A Scorecard for Comprehension, Recall, Retelling and Response",
+          "level": "advanced",
+          "objective": "Test whether a story is understood, remembered, repeated and acted on, and know what to rewrite when it is not.",
+          "baseline": "Chip and Dan Heath — Made to Stick: the Curse of Knowledge, illustrated by Elizabeth Newton's tappers and listeners experiment, in which tellers badly overestimate how clearly their message comes across.",
+          "upgrade": "Because tellers cannot judge their own stories, adds a four-layer scorecard: playback (can a stranger state the point), delayed recall after several days, retelling (do prospects repeat it unprompted on calls), and response (a split test of a story-led version against a claim-led one). Each failed layer has its own rewrite rule, from the opening to the bridge."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "track": "pricing",
+  "overview": "Most businesses pick a price by copying a competitor or adding a margin to cost, then leave it alone for years. This track teaches pricing as a skill: estimating what an outcome is worth, researching willingness to pay, presenting prices so they are read the way you intend, building tiers and packages, raising prices fairly, setting a discount policy that protects margin, positioning at a premium, and testing prices without damaging trust. It is for founders, freelancers, in-house marketers and creators who set or influence a price and want to charge with evidence instead of nerves.",
+  "outcomes": [
+    "Set a price from three numbers you can defend: your cost floor, the buyer's next-best alternative and the value of the outcome",
+    "Run willingness-to-pay research on a small budget and turn the results into segments, tiers and a price metric",
+    "Present prices with honest anchors, clear options and framing that helps buyers decide without deceiving them",
+    "Raise prices and control discounts using written rules, fairness checks and break-even math instead of gut feel",
+    "Test, measure and review pricing on a schedule so every price change is a decision with a metric attached"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Pricing Foundations: The Lever Most Businesses Never Pull",
+      "description": "Why price deserves more attention than it gets, the three numbers every price sits between, the break-even sum behind any price change, what makes buyers more or less price sensitive, and what a price tells people before they know anything else about you.",
+      "lessons": [
+        {
+          "slug": "price-is-the-strongest-profit-lever",
+          "title": "Why a Small Price Change Moves Profit More Than Volume or Cost Cuts",
+          "level": "beginner",
+          "objective": "Calculate what a one percent change in price, volume, variable cost and fixed cost each does to your profit, and rank your four levers.",
+          "baseline": "Hermann Simon — Confessions of the Pricing Man: profit has only three drivers (price, volume and cost) and price usually has the strongest leverage. Michael Marn and Robert Rosiello made the same case with company data in Managing Price, Gain Profit (Harvard Business Review, 1992).",
+          "upgrade": "Turns the principle into a four-lever sensitivity table you fill in with your own numbers, and fixes a blind spot: the gap between the price lever and the volume lever shrinks in high-margin digital businesses, so the lesson ends with a decision rule, based on your contribution margin and spare capacity, for which lever to work on first."
+        },
+        {
+          "slug": "cost-floor-alternative-value-ceiling",
+          "title": "Cost Is the Floor, Value Is the Ceiling: Set Your Price Between Three Numbers",
+          "level": "beginner",
+          "objective": "Work out your cost floor, your buyer's reference price and your value ceiling, and choose a starting price inside that range with a stated reason.",
+          "baseline": "Thomas Nagle — The Strategy and Tactics of Pricing: cost-plus pricing, share-driven (competitor-led) pricing and customer-driven pricing each fail when used alone; a price should start from the value delivered to a chosen segment.",
+          "upgrade": "Gives each of the three flawed methods a job instead of discarding them: cost sets the floor, the buyer's next-best alternative sets the reference point, and estimated value sets the ceiling. A one-page worksheet produces the three numbers and a rule for where in the range to land based on proof strength, visible differentiation and how much capacity you have to sell."
+        },
+        {
+          "slug": "break-even-volume-for-any-price-change",
+          "title": "Break-Even Volume: The Sum to Run Before Any Price Cut or Increase",
+          "level": "beginner",
+          "objective": "Calculate how much extra volume a price cut must win, and how much volume a price increase can afford to lose, before profit goes down.",
+          "baseline": "Thomas Nagle — The Strategy and Tactics of Pricing: break-even sales analysis, which shows how much sales volume must change for a price change to leave profit contribution where it was.",
+          "upgrade": "Turns the formula into a lookup table by contribution margin (what a 5, 10 or 20 percent change requires at your margin) and adds the step the formula skips: a plausibility check on whether that volume change can really happen given your capacity, your lead flow and how competitors are likely to react."
+        },
+        {
+          "slug": "price-sensitivity-drivers-scorecard",
+          "title": "What Makes Buyers Price Sensitive: Score Your Offer on Seven Drivers",
+          "level": "beginner",
+          "objective": "Score an offer on seven drivers of price sensitivity and identify the two that most limit what you can charge.",
+          "baseline": "Thomas Nagle — The Strategy and Tactics of Pricing: the drivers of price sensitivity, including the difficult-comparison, switching-cost, price-quality, expenditure, end-benefit, shared-cost and fairness effects.",
+          "upgrade": "Converts the list into a scored checklist that predicts where you can charge more and where you cannot, and updates it for a market in which comparison sites and AI assistants make most offers easy to compare: it shows which drivers still protect a price (switching cost, end benefit, proof that is hard to copy) and which have weakened, with one action per low score."
+        },
+        {
+          "slug": "price-as-a-quality-signal",
+          "title": "Price Is a Message: When a Low Price Makes Buyers Trust You Less",
+          "level": "beginner",
+          "objective": "Judge whether your current price is signalling lower quality than you deliver, and decide what proof must accompany a higher one.",
+          "baseline": "Robert Cialdini — Influence: the expensive-equals-good shortcut buyers use when they cannot judge quality directly. Baba Shiv, Ziv Carmon and Dan Ariely's research, described in Predictably Irrational, found that a discounted price can lower the benefit people actually experience from a product.",
+          "upgrade": "Adds a decision rule for when the signal operates (quality is hard to judge before buying, the stakes are high, objective comparisons are scarce) and when it does not (commodities and easily compared products), plus the condition the original leaves out: a higher price only reads as quality when visible proof backs it, so every price step up is paired with a specific proof step up."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Value and Willingness to Pay: Find the Number Before You Guess",
+      "description": "The research toolkit for value-based pricing: estimating economic value against the buyer's real alternative, interviewing for willingness to pay, two survey methods a small team can run, and grouping customers by what they will pay rather than who they are.",
+      "lessons": [
+        {
+          "slug": "economic-value-estimation-next-best-alternative",
+          "title": "Economic Value Estimation: Price Against the Buyer's Next-Best Alternative",
+          "level": "beginner",
+          "objective": "Build an economic value estimate for one offer by pricing the buyer's next-best alternative and adding and subtracting the worth of each difference.",
+          "baseline": "Thomas Nagle — The Strategy and Tactics of Pricing: economic value estimation, in which a product's value to a buyer is the price of their next-best alternative (reference value) plus or minus the worth of whatever differs (differentiation value).",
+          "upgrade": "Supplies a fill-in template with separate lines for positive and negative differentiation, extends the method to purchases whose value is emotional or hard to state in money by using what buyers already pay for comparable outcomes, and adds a rule for how much of the estimated value to keep as price versus leave with the buyer, depending on how proven and how risky the result is."
+        },
+        {
+          "slug": "willingness-to-pay-conversations-before-you-build",
+          "title": "Have the Willingness-to-Pay Talk Before You Build, Not After You Launch",
+          "level": "beginner",
+          "objective": "Run a short willingness-to-pay interview that produces a usable price range and a real commitment signal before a product or service is finished.",
+          "baseline": "Madhavan Ramanujam and Georg Tacke — Monetizing Innovation: have willingness-to-pay conversations with customers early and design the product around the price, instead of building first and pricing last.",
+          "upgrade": "Combines it with Rob Fitzpatrick's warning in The Mom Test that people give flattering answers to hypothetical questions: a five-question script anchored on what buyers already spend and what they would give up, a commitment ask (deposit, pre-order or letter of intent) as the real test, and a rule for how many consistent conversations are enough to act on."
+        },
+        {
+          "slug": "van-westendorp-acceptable-price-range",
+          "title": "The Van Westendorp Method: Four Questions That Map the Price Range Buyers Accept",
+          "level": "intermediate",
+          "objective": "Run a four-question price sensitivity survey, plot the answers and read off the range of prices your market considers acceptable.",
+          "baseline": "Peter van Westendorp — the Price Sensitivity Meter (1976): four questions about the points at which a price feels too cheap to trust, a bargain, getting expensive and too expensive, which together map an acceptable price range.",
+          "upgrade": "Fixes three blind spots: the method gives a range rather than a profit-maximizing price, it ignores competitors, and it misleads when respondents are not real prospects. Adds a screening question, a purchase-likelihood follow-up at the edges of the range, segment-by-segment reading, and plain guidance on what a small sample can and cannot tell you."
+        },
+        {
+          "slug": "gabor-granger-demand-curve",
+          "title": "Gabor-Granger: Build a Demand Curve From One Short Survey",
+          "level": "intermediate",
+          "objective": "Survey purchase likelihood across a ladder of prices, draw the resulting demand curve and find the price that maximizes profit rather than sign-ups.",
+          "baseline": "André Gabor and Clive Granger — the Gabor-Granger technique (1960s): ask buyers how likely they are to purchase at a series of price points to estimate demand at each price and the point where revenue peaks.",
+          "upgrade": "Corrects for the gap between stated and real intent by counting only the most committed answers and treating the result as an upper bound, layers unit margin over the curve to find the profit-maximizing price instead of the revenue-maximizing one, and adds a rule for choosing between this method, Van Westendorp and a live test."
+        },
+        {
+          "slug": "segment-customers-by-willingness-to-pay",
+          "title": "Segment by Willingness to Pay: Stop Setting One Price for the Average Customer",
+          "level": "intermediate",
+          "objective": "Group existing and lost customers into two to four segments by what they value and will pay, and describe each segment by signals you can see before quoting.",
+          "baseline": "Madhavan Ramanujam and Georg Tacke — Monetizing Innovation: segment customers by their needs, the value they receive and their willingness to pay rather than by demographics, because one price built for the average buyer fits almost no one.",
+          "upgrade": "Turns it into a method that runs on data you already have: tag won and lost deals with observable willingness-to-pay signals (urgency, the alternative they used, size of the problem, who pays), group them, and produce a segment table that feeds tier design. Adds a reality test for each segment: can you identify its members before you name a price."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Price Psychology: Anchors, Decoys and How Prices Are Read",
+      "description": "How buyers actually judge a number: the reference points they compare it with, how a third option changes a choice, what price endings communicate, why the same price hurts more or less depending on its frame, and how the layout of a price list steers the decision.",
+      "lessons": [
+        {
+          "slug": "honest-anchoring-reference-prices",
+          "title": "Anchoring: Choose the Number Buyers Compare Your Price Against",
+          "level": "beginner",
+          "objective": "Select a truthful anchor for your offer and place it so that buyers meet it before they meet your price.",
+          "baseline": "Amos Tversky and Daniel Kahneman — anchoring and adjustment (1974). Dan Ariely — Predictably Irrational: arbitrary coherence, the finding that even an irrelevant first number shapes what people are willing to pay afterwards.",
+          "upgrade": "Replaces the arbitrary anchor with three honest ones a skeptical buyer can verify (the cost of the unsolved problem, the price of the real alternative, your own higher tier), gives a placement rule for where the anchor appears relative to the price, and marks the line that must not be crossed: invented former prices and inflated list prices that nobody ever paid."
+        },
+        {
+          "slug": "decoy-effect-asymmetric-dominance",
+          "title": "The Decoy Effect: Add a Third Option That Makes Your Best Offer Obvious",
+          "level": "intermediate",
+          "objective": "Design a third option that makes your target option easier to choose, and verify the effect in your own plan mix.",
+          "baseline": "Joel Huber, John Payne and Christopher Puto — the asymmetric dominance effect (1982), popularized by Dan Ariely in Predictably Irrational through a magazine subscription example.",
+          "upgrade": "Fixes the blind spot that the effect is less reliable outside tidy experiments: it works best when options are compared on a few clear attributes and weakens when buyers judge rich descriptions or already have a favourite. Adds a design checklist (the decoy is a real, purchasable option that is clearly worse than the target on one dimension) and the proof metric: shift in plan mix and revenue per buyer, not clicks."
+        },
+        {
+          "slug": "charm-prices-versus-round-prices",
+          "title": "Charm Prices or Round Prices: Choose Your Price Endings on Purpose",
+          "level": "intermediate",
+          "objective": "Decide whether a charm ending, a round number or a precise figure fits each price you publish, and explain the choice.",
+          "baseline": "Manoj Thomas and Vicki Morwitz — the left-digit effect (2005): a price ending in 9 feels disproportionately cheaper when it lowers the leftmost digit. Eric Anderson and Duncan Simester ran field tests of 9-endings in retail catalogs (2003).",
+          "upgrade": "Combines it with Monica Wadhwa and Kuangjie Zhang's finding that round prices suit feeling-driven purchases while non-round prices suit calculated ones. The result is a decision table: charm endings where the buyer is hunting for value, round numbers for premium, gift and emotional purchases, precise figures for quotes that should look calculated, plus a simple plan for testing your own ending."
+        },
+        {
+          "slug": "pain-of-paying-and-price-frames",
+          "title": "Reduce the Pain of Paying: Frame the Same Price So It Is Easier to Say Yes",
+          "level": "intermediate",
+          "objective": "Restate one price in the unit of time, use or outcome that best matches how your buyer thinks about the expense, without hiding the total.",
+          "baseline": "Drazen Prelec and George Loewenstein — The Red and the Black (1998): paying carries a psychological pain separate from the money itself. John Gourville — the pennies-a-day effect (1998): restating a total as a small daily amount changes how the cost is judged.",
+          "upgrade": "Fixes where per-day framing backfires: Gourville's research found the effect weakens once the daily figure stops resembling a trivial everyday expense, so larger totals need a different frame (per use, per outcome, per team member). Adds a frame-selection table and an honesty rule: the full price and billing terms always appear beside the reframed figure."
+        },
+        {
+          "slug": "price-list-choice-architecture",
+          "title": "Lay Out Your Price List So the Right Option Is the Easy Choice",
+          "level": "intermediate",
+          "objective": "Audit a pricing page, menu or proposal against seven layout points and change the order, default and comparison rows to reduce wrong-fit choices.",
+          "baseline": "Richard Thaler and Cass Sunstein — Nudge: choice architecture, the idea that the order, defaults and presentation of options shape what people choose even when the options themselves stay the same.",
+          "upgrade": "Applies choice architecture to a price list as a seven-point layout audit (number of options, order, highlighted default, what is compared row by row, where the price sits, how the billing period is shown, what happens after the click) and sets the ethical boundary between a default the buyer would thank you for and pre-ticked extras or buried terms. Success is read from plan mix and refund rate together."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Tiers, Packaging and Price Structure",
+      "description": "Turning one price into a structure: three tiers that sort buyers by what they value, deciding which features belong in which package, choosing the unit you charge for, using a premium top tier, and pricing bundles and add-ons without giving margin away.",
+      "lessons": [
+        {
+          "slug": "good-better-best-tier-design",
+          "title": "Good-Better-Best: Design Three Tiers That Sort Buyers by What They Value",
+          "level": "intermediate",
+          "objective": "Design a three-tier lineup in which each tier fits one customer segment and has one clear reason to move up.",
+          "baseline": "Rafi Mohammed — The Good-Better-Best Approach to Pricing (Harvard Business Review, 2018): offer a stripped-down, a standard and a premium version so that different buyers can choose their own price.",
+          "upgrade": "Adds the piece most tier pages miss: each tier is built for one willingness-to-pay segment and carries exactly one headline reason to move up, chosen from what that segment values rather than from a feature list. Includes a fence test (would a Best buyer be content with Good?) and a plan-mix reading guide: what a crowded bottom tier, an empty middle or an empty top each tell you to change."
+        },
+        {
+          "slug": "leaders-fillers-killers-packaging",
+          "title": "Leaders, Fillers and Killers: Decide Which Features Go in Which Package",
+          "level": "intermediate",
+          "objective": "Classify your features or deliverables as leaders, fillers or killers for each segment and assign each one to a tier or an add-on.",
+          "baseline": "Madhavan Ramanujam and Georg Tacke — Monetizing Innovation: classify features as leaders (they drive the purchase), fillers (nice to have) and killers (buyers reject a bundle if forced to pay for them) before building packages.",
+          "upgrade": "Supplies a way to classify without a research team: a most-wanted and least-wanted ranking exercise run with a small group of real buyers, a tally sheet that sorts features into the three groups by segment, and rules for each group: leaders gate the tiers, fillers pad them, and killers come out of every package and become optional add-ons."
+        },
+        {
+          "slug": "choose-your-price-metric",
+          "title": "Pick Your Price Metric: Charge per Seat, per Use or per Result?",
+          "level": "intermediate",
+          "objective": "Compare candidate price metrics for your business on four tests and choose the unit your price is attached to.",
+          "baseline": "Thomas Nagle — The Strategy and Tactics of Pricing: the price metric, the unit a price is attached to, is a core part of price structure. Patrick Campbell of ProfitWell popularized the same idea for subscription businesses as the value metric.",
+          "upgrade": "Turns the choice into a four-test scorecard (tracks the value received, grows as the customer grows, easy to understand and predict, hard to game) and fixes the blind spot of pure usage metrics: buyers and finance teams want predictable bills, so the lesson shows how to pair a value-tracking metric with tiers, included allowances or caps."
+        },
+        {
+          "slug": "premium-top-tier-compromise-effect",
+          "title": "Add a Top Tier Few Will Buy: How an Extreme Option Lifts the Middle",
+          "level": "intermediate",
+          "objective": "Create a genuine premium option above your current best seller and measure its effect on average revenue per buyer.",
+          "baseline": "Itamar Simonson — the compromise effect (1989), and Simonson and Amos Tversky — extremeness aversion (1992): people tend to avoid the extreme options in a set, so adding a higher option makes the one just below it more attractive.",
+          "upgrade": "Insists the top tier be a real offer that is profitable when someone does buy it, not a prop, and specifies what to build it from (access, speed, customization, done-for-you work). Combines it with Sheena Iyengar and Mark Lepper's choice-overload research to cap how many options are shown, and names the metric: revenue per buyer before and after, with plan mix as the diagnostic."
+        },
+        {
+          "slug": "bundle-or-unbundle-pricing",
+          "title": "Bundle or Unbundle? Price Packages and Add-Ons Without Giving Margin Away",
+          "level": "intermediate",
+          "objective": "Decide whether to sell items together, separately or both, and set a bundle price that raises revenue per buyer instead of only discounting it.",
+          "baseline": "William Adams and Janet Yellen — Commodity Bundling and the Burden of Monopoly (1976): selling items both separately and as a discounted bundle (mixed bundling) can earn more than either approach alone because buyers value the parts differently. Hermann Simon covers the practice in Confessions of the Pricing Man.",
+          "upgrade": "Converts the theory into a decision rule based on how unevenly buyers value the parts: bundle when preferences are spread across items, unbundle when one item carries most of the value or an unwanted item drags the package down. Adds a bundle-discount calculator tied to margin, and the check that shows whether a bundle grew revenue per buyer or merely discounted what people would have bought anyway."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Raising Prices Without Losing the Customers You Want",
+      "description": "A full procedure for price increases: measuring whether you have room to raise, making an increase feel fair, stepping prices up for new buyers, moving existing customers with a clear policy and notice, and improving what you actually earn without changing the headline price.",
+      "lessons": [
+        {
+          "slug": "pricing-power-diagnostic",
+          "title": "Are You Underpriced? Measure Your Pricing Power Before You Touch the Price",
+          "level": "intermediate",
+          "objective": "Score your business on eight signals of pricing power and decide whether to raise now, raise after strengthening proof, or hold.",
+          "baseline": "Warren Buffett — his widely cited view that pricing power, the ability to raise prices without losing business to a competitor, is the most important test of a business.",
+          "upgrade": "Turns the remark into an eight-signal diagnostic you can score from your own records: win rate, how often price is the stated objection, how quickly quotes are accepted, capacity and waitlists, discount frequency, time since the last increase, churn after past increases, and the price gap to the next-best alternative. The score maps to one of three actions: raise now, raise after fixing proof, or hold."
+        },
+        {
+          "slug": "fairness-rules-for-price-increases",
+          "title": "Why Some Price Increases Feel Fair and Others Feel Like Betrayal",
+          "level": "intermediate",
+          "objective": "Run a planned price increase through a fairness pre-check and rewrite the reason, notice and options until it passes.",
+          "baseline": "Daniel Kahneman, Jack Knetsch and Richard Thaler — Fairness as a Constraint on Profit Seeking (1986): people accept price rises that protect a seller from rising costs but resent rises that exploit a surge in demand or a buyer's lack of options.",
+          "upgrade": "Builds a five-part fairness pre-check for any increase (the reason, the notice period, who is affected, what the buyer gets, the alternative offered) and updates the finding for a market where screenshots travel: the reason must be true and specific, value-linked reasons hold up better than vague cost claims, and inventing a cost story is both dishonest and easy to expose."
+        },
+        {
+          "slug": "price-ladder-for-new-customers",
+          "title": "The Price Ladder: Raise Prices for New Customers One Step at a Time",
+          "level": "intermediate",
+          "objective": "Plan a sequence of price steps for new buyers, with the sample size and the stopping rule decided before the first step.",
+          "baseline": "Established practice among consultants and service businesses: raise the price for new buyers first, and keep raising it in increments until demand tells you to stop.",
+          "upgrade": "Adds the stopping rule the folk version lacks: at each step compare profit per lead (close rate multiplied by margin), not close rate alone, using break-even volume as the threshold, and require a minimum number of quotes before judging a step. Also covers how to treat quotes that are already open and how to keep the published price consistent while you climb."
+        },
+        {
+          "slug": "price-increase-for-existing-customers",
+          "title": "Raising Prices on Existing Customers: Who to Grandfather, Who to Move, What to Say",
+          "level": "intermediate",
+          "objective": "Choose a migration policy for each customer segment and write a price-increase notice with prepared replies to the likely responses.",
+          "baseline": "Established practice: grandfathering legacy customers at their old price versus migrating them with advance notice, and the price-increase letter that explains the change.",
+          "upgrade": "Replaces all-or-nothing with a segment rule (migrate unprofitable and low-engagement accounts, put a time limit on legacy pricing for loyal ones, offer a lock-in option), provides a five-part notice template with reply scripts, and defines the scorecard: churn in the months after notice by segment set against the revenue gained, with a threshold for pausing agreed in advance."
+        },
+        {
+          "slug": "raise-realized-price-without-changing-list-price",
+          "title": "Raise What You Actually Earn Without Touching the List Price",
+          "level": "intermediate",
+          "objective": "Identify structural changes to discounts, terms, minimums and extras that raise your realized price, and rank them by gain and by risk to trust.",
+          "baseline": "Hermann Simon — Confessions of the Pricing Man: a price is a structure with many elements, such as discounts, surcharges, terms and package sizes, so what a business actually earns can change without the headline number moving.",
+          "upgrade": "Organizes the options into a ranked menu of six structural levers (retire a standing discount, add a minimum order or engagement, charge for rush work and extras, shorten payment terms, unbundle a costly service, re-tier) with the visibility and fairness risk of each, and draws a hard line against the deceptive versions: shrinking the product without saying so, hidden fees and surprise charges at checkout."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Discounts, Promotions and Price Integrity",
+      "description": "A discount policy you can write down and keep: what promotions really do to sales and price sensitivity, where money leaks between list price and bank account, trading concessions instead of giving them away, framing a promotion honestly, and limiting lower prices to buyers who need them.",
+      "lessons": [
+        {
+          "slug": "promotion-policy-and-the-cost-of-discounting",
+          "title": "The Real Cost of Discounting: Write a Promotion Policy Before the Next Sale",
+          "level": "intermediate",
+          "objective": "Write a one-page discount policy that sets permitted reasons, depth and frequency limits, and the two numbers that show whether promotions are helping.",
+          "baseline": "Andrew Ehrenberg, Kathy Hammond and Gerald Goodhardt — The After-Effects of Price-Related Consumer Promotions (1994), and Byron Sharp — How Brands Grow: price promotions mostly reach existing buyers and produce a temporary spike with little lasting gain.",
+          "upgrade": "Combines it with Carl Mela, Sunil Gupta and Donald Lehmann's finding that frequent promotion makes buyers more price sensitive over time, then turns both into a one-page policy: permitted reasons, maximum depth, maximum frequency, who approves exceptions, and two health metrics: the share of revenue sold at full price and the sales baseline in the weeks after a promotion ends."
+        },
+        {
+          "slug": "pocket-price-waterfall",
+          "title": "The Pocket Price Waterfall: Find the Money Leaking Between List Price and Bank Account",
+          "level": "intermediate",
+          "objective": "Map every deduction between your list price and the money you keep on a typical order, and pick the first leak to close.",
+          "baseline": "Michael Marn and Robert Rosiello — Managing Price, Gain Profit (Harvard Business Review, 1992): the pocket price waterfall, which tracks every discount, allowance and concession between list price and what the company actually keeps.",
+          "upgrade": "Rebuilds the waterfall for small and online businesses, where the leaks are different: coupon codes, payment and marketplace fees, free shipping, affiliate commissions, refunds, unbilled extra work and free months. Provides a per-order template, shows how to plot the spread of pocket prices across customers, and gives a rule for which leak to close first."
+        },
+        {
+          "slug": "give-get-rule-for-price-concessions",
+          "title": "Never Discount for Free: The Give-Get Rule for Every Price Concession",
+          "level": "intermediate",
+          "objective": "Build a trade menu so that every price concession you grant is matched by something of value from the buyer.",
+          "baseline": "Thomas Nagle — The Strategy and Tactics of Pricing: pricing policy should allow a lower price only in exchange for something of value from the buyer. Reed Holden — Negotiating with Backbone: price buyers, value buyers, relationship buyers and poker players each need a different response.",
+          "upgrade": "Supplies a ready trade menu (reduced scope, longer commitment, faster payment, volume, case-study or referral rights, flexible timing) with each concession priced against a matching give, a short diagnostic for spotting the poker player who wants full value at a price buyer's price, and a log of concessions granted without a trade: the number to drive to zero."
+        },
+        {
+          "slug": "discount-framing-rule-of-100",
+          "title": "Percent Off or Money Off? Frame a Promotion So an Honest Discount Lands",
+          "level": "intermediate",
+          "objective": "Choose the framing for a promotion (percentage, amount, bonus or credit) that fits your price level and does the least damage to your reference price.",
+          "baseline": "Jonah Berger — Contagious: the Rule of 100, which says percentage discounts feel larger on prices under 100 and absolute amounts feel larger above it, building on Daniel Kahneman and Amos Tversky's prospect theory of how gains are judged against a reference point.",
+          "upgrade": "Extends the rule into a framing decision table that includes the options it omits (bonus quantity, a free add-on, a future credit, bundle savings) and ranks each by how much it erodes the reference price for next time. Adds the honesty conditions every promotion must meet: a real prior price, a real end date, and the same deal for anyone who meets the stated terms."
+        },
+        {
+          "slug": "fenced-discounts-and-price-differentiation",
+          "title": "Fence Your Discounts: Offer Lower Prices Only to the Buyers Who Need Them",
+          "level": "intermediate",
+          "objective": "Design one fenced price (by timing, commitment, quantity, buyer type or region) and test it for separation, leakage and fairness.",
+          "baseline": "Thomas Nagle — The Strategy and Tactics of Pricing: price fences, criteria such as buyer type, time of purchase, location and quantity that let different segments pay different prices. Hermann Simon makes the same case for price differentiation in Confessions of the Pricing Man.",
+          "upgrade": "Adds a three-part test every fence must pass (it separates buyers by real willingness to pay, full-price buyers cannot easily climb over it, and it sounds fair when explained in public), worked options for small businesses such as off-peak, early-commitment, student, regional and volume pricing, and a leakage estimate: the share of discounted sales going to buyers who would have paid full price."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Premium Positioning and Competitive Pricing",
+      "description": "Where your price sits relative to the market and how to hold it: the conditions under which premium pricing works, what luxury pricing can and cannot teach, how brand strength buys pricing power, how to respond when a rival undercuts you, and how to price a launch.",
+      "lessons": [
+        {
+          "slug": "premium-pricing-virtuous-cycle-and-its-limits",
+          "title": "Premium Pricing Done Right: When Charging More Produces Better Customers and Results",
+          "level": "intermediate",
+          "objective": "Assess whether your offer meets the conditions for a premium price and name the gaps to close before you raise it.",
+          "baseline": "Alex Hormozi — $100M Offers: charge premium prices, because a higher price raises the customer's commitment, the perceived value and the margin available to deliver a better result, a loop he calls the virtuous cycle of price.",
+          "upgrade": "Pairs it with Peter Drucker's warning, in The Five Deadly Business Sins, that worshipping premium prices and high margins opens the door to competitors. The result is a premium-readiness checklist (proof, delivery capacity, differentiation buyers can see, a market that can pay) and a rule for recognizing when the cycle runs in reverse: a premium price on an unproven or easily compared offer."
+        },
+        {
+          "slug": "luxury-anti-laws-what-transfers",
+          "title": "What Luxury Pricing Teaches Everyone Else, and Which Rules to Leave Alone",
+          "level": "advanced",
+          "objective": "Decide whether you are selling luxury, premium or fashion, and select the luxury pricing rules that genuinely transfer to your business.",
+          "baseline": "Jean-Noël Kapferer and Vincent Bastien — The Luxury Strategy: the anti-laws of marketing, including raising prices over time to increase desirability and refusing to chase demand, building on Thorstein Veblen's account of conspicuous consumption.",
+          "upgrade": "Sorts the anti-laws into those a premium but non-luxury business can borrow (no public discounting, steady price rises, honestly limited availability) and those that only work with heritage and status behind them. Adds a three-question test for whether you are selling luxury, premium or fashion, because each needs a different pricing rulebook and mixing them is the usual failure."
+        },
+        {
+          "slug": "brand-strength-lowers-price-sensitivity",
+          "title": "Earn the Right to Charge More: How Brand Building Lowers Price Sensitivity",
+          "level": "advanced",
+          "objective": "Track three indicators of brand-driven pricing power and use them to decide when discounting is covering for weak preference.",
+          "baseline": "Les Binet and Peter Field — The Long and the Short of It: long-term brand building reduces price sensitivity and supports firmer pricing, while short-term activation mostly moves volume.",
+          "upgrade": "Adds measurement a small team can run without a research budget: track your price premium over the nearest alternative, the share of sales made without a discount, and how often price is the stated objection, quarter by quarter. Includes a rule for diagnosing a discount habit that is masking weak preference, and what to shift budget toward when the numbers slip."
+        },
+        {
+          "slug": "responding-to-a-competitor-price-cut",
+          "title": "When a Competitor Undercuts You: Decide Whether to Respond at All",
+          "level": "advanced",
+          "objective": "Work through a five-question decision tree to choose between ignoring, partially answering, flanking or matching a competitor's lower price.",
+          "baseline": "Thomas Nagle — The Strategy and Tactics of Pricing: a structured way to evaluate a competitor's price cut by weighing the cost of responding against the sales actually at risk, treating price wars as negative-sum games to avoid.",
+          "upgrade": "Condenses the analysis into a five-question decision tree with four exits (ignore, respond only for the accounts at risk, launch a lower-priced flanking option, or match), adds a break-even check for each exit, and flags the legal boundary: decide independently and never discuss or coordinate prices with competitors. Educational only; competition rules differ by country."
+        },
+        {
+          "slug": "launch-pricing-skim-penetrate-or-match",
+          "title": "Launch Pricing: Choose to Skim, Penetrate or Match Before You Publish a Number",
+          "level": "advanced",
+          "objective": "Score a new product or service on five conditions and choose a launch price posture with honest early-buyer terms.",
+          "baseline": "Joel Dean — Pricing Policies for New Products (Harvard Business Review, 1950): the choice between skimming (start high and serve the buyers who value the product most) and penetration (start low to win volume quickly).",
+          "upgrade": "Turns the choice into a scored decision on five conditions (how price sensitive early buyers are, how fast rivals can copy, whether costs fall with volume, whether value grows with more users, how much cash you hold) and fixes a blind spot for small businesses: lowering a price later is easy and raising it is hard, so the lesson shows how to launch at the intended price with clearly labelled early-access terms instead of a low list price."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Price Testing, Measurement and the Current Edge",
+      "description": "Running pricing as an ongoing system: live price tests that do not damage trust, conjoint analysis at small scale, a scorecard and review rhythm that tell you when to act, pricing models for AI-powered products and services, and a one-page strategy that ties every decision together.",
+      "lessons": [
+        {
+          "slug": "live-price-tests-without-burning-trust",
+          "title": "Test Prices in the Real Market Without Burning Customer Trust",
+          "level": "advanced",
+          "objective": "Design a live price test that buyers would consider fair if they found out about it, and judge it on profit rather than conversion.",
+          "baseline": "Established practice: the controlled price experiment, in which comparable groups see different prices and the results are compared, following the experimentation discipline set out by Ron Kohavi and co-authors in Trustworthy Online Controlled Experiments.",
+          "upgrade": "Fixes the problem specific to price: buyers who discover they were shown different prices for the same thing feel cheated. Offers four safer designs (sequential periods, new-customer cohorts, different packages at different prices, separate markets), a rule to honour the lowest price shown, and the right success metric: profit per visitor including refunds and early churn, never conversion rate alone."
+        },
+        {
+          "slug": "conjoint-analysis-for-small-teams",
+          "title": "Conjoint Analysis for Small Teams: Measure What Each Feature Is Worth",
+          "level": "advanced",
+          "objective": "Set up a small choice-based conjoint study and read the output as willingness to pay for individual features and tiers.",
+          "baseline": "Paul Green and colleagues — conjoint analysis, introduced to marketing research in the 1970s: infer how much buyers value each attribute, price included, from the trade-offs they make between complete product profiles.",
+          "upgrade": "Shows a lean choice-based version a small team can run with standard survey tools: a short list of attributes, realistic levels, screened respondents and honest error bars for small samples. Explains how to feed the output into tier design, when the method is not worth the effort, and a caution for the AI era: simulated respondents can help pre-test a survey but cannot stand in for real buyers' trade-offs."
+        },
+        {
+          "slug": "pricing-scorecard-and-quarterly-review",
+          "title": "The Pricing Scorecard: Six Numbers That Tell You When to Change a Price",
+          "level": "advanced",
+          "objective": "Assemble a six-metric pricing scorecard with action triggers and run a one-hour quarterly pricing review from it.",
+          "baseline": "Patrick Campbell of ProfitWell — pricing as a continuous process: companies should revisit pricing on a regular schedule instead of setting it once and leaving it untouched for years.",
+          "upgrade": "Specifies what to examine at each review: realized price against list, discount rate, plan or product mix, revenue per customer, win rate by price band, and price cited as a reason for leaving. Each number gets a trigger tied to a named action, wrapped in a one-hour quarterly agenda with an owner and a decision log so changes are deliberate and traceable."
+        },
+        {
+          "slug": "pricing-ai-products-seats-usage-outcomes",
+          "title": "Pricing AI Products and Services: Seats, Usage, Credits or Outcomes?",
+          "level": "advanced",
+          "objective": "Choose between seat, usage, credit, outcome and hybrid pricing for an AI-powered product or service, and set margin guardrails for variable costs.",
+          "baseline": "Established practice in software pricing, discussed publicly by Madhavan Ramanujam and Kyle Poyar among others: as AI does work people used to do, pricing is shifting from per-seat fees toward usage, credits and outcomes.",
+          "upgrade": "Provides a decision matrix built on three questions (does your cost to serve vary with use, can the result be measured and credited to you, how much bill predictability does the buyer need) that points to seat, usage, credit, outcome or hybrid pricing. Adds margin guardrails for variable model costs and the common credit-system failures: units buyers cannot estimate and balances that expire unfairly."
+        },
+        {
+          "slug": "one-page-pricing-strategy",
+          "title": "Write Your Pricing Strategy on One Page So Every Price Decision Has a Rule",
+          "level": "advanced",
+          "objective": "Complete a one-page pricing strategy covering goal, segments, position, structure, discount rules, increase cadence, competitive response and test plan.",
+          "baseline": "Madhavan Ramanujam and Georg Tacke — Monetizing Innovation: a written pricing strategy that sets goals, price positioning, the monetization model and principles for promotions and competitive reactions before any price is set.",
+          "upgrade": "Supplies a one-page template that pulls the whole track together (goal, target segments and their willingness to pay, position against the alternative, metric and tiers, discount policy, increase cadence, competitive response rule, test plan, owner), a version a solo founder can complete in an hour, and a pre-commitment rule: no price or discount changes until the relevant line on the page has been changed first."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "track": "offline-direct-mail",
+  "overview": "Offline response marketing from first postcard to a measured multi-channel system: direct mail lists, formats, lumpy mail and sequences, print and inserts, out-of-home, radio and TV, events and trade shows. For founders, freelancers and in-house marketers who have only ever bought digital attention. You finish able to plan, budget, track and scale campaigns in the physical channels most competitors have left, and to connect every one of them to digital follow-up.",
+  "outcomes": [
+    "Decide whether an offline channel deserves a test, and set the break-even response before spending on print, postage or airtime",
+    "Choose, rent and clean a mailing list, and pick the mail format, envelope and sequence that fit the job",
+    "Plan response-ready print, out-of-home, radio and TV placements that can each be traced to leads and sales",
+    "Run a trade show or hosted event as a campaign with pre-event invitations, graded lead capture and a prepared follow-up",
+    "Measure offline honestly with keyed responses, split tests, matchback and holdouts, then connect every response to digital follow-up"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "The Rules of Offline Response",
+      "description": "The foundations every later module leans on: why physical media still earn attention, what makes an offline piece accountable, where results really come from, and the math and tracking you set up before anything is printed.",
+      "lessons": [
+        {
+          "slug": "costly-signal-why-physical-earns-attention",
+          "title": "The Costly Signal: Why a Physical Piece Earns Attention a Digital Message Cannot Buy",
+          "level": "beginner",
+          "objective": "Explain why effort and expense that the recipient can see change how a message is received, and judge whether your market and margins suit an offline test.",
+          "baseline": "Rory Sutherland — Alchemy: costly signalling, the idea that a message carries more meaning when sending it visibly costs the sender something.",
+          "upgrade": "Turns the principle into a two-part tool: a three-question signal test (is the effort visible, is it personal, is it relevant to this recipient) that separates a costly signal from expensive junk, plus an offline-fit scorecard that rates customer value, addressability, margin and digital crowding to decide whether to test at all."
+        },
+        {
+          "slug": "response-ready-audit-before-you-print",
+          "title": "The Response-Ready Audit: Six Checks Every Offline Piece Must Pass Before It Is Printed",
+          "level": "beginner",
+          "objective": "Audit any letter, ad, sign or script for the elements that make it accountable, and fix the missing ones before paying for production.",
+          "baseline": "Dan Kennedy — No B.S. Direct Marketing: his rules that every piece carries an offer, a reason to respond now, clear instructions, and tracking, followed by follow-up.",
+          "upgrade": "Converts the rules into a pass/fail pre-press checklist and adds a sixth check Kennedy's era did not need: a digital landing spot that matches the piece. Also states the one honest exemption, long-run brand advertising, and the condition for using it (a separate budget with its own measure)."
+        },
+        {
+          "slug": "list-offer-creative-diagnostic-order",
+          "title": "List, Offer, Creative: Put Your Time Where the Response Actually Comes From",
+          "level": "beginner",
+          "objective": "Allocate planning time and budget across audience, offer and creative, and diagnose a weak campaign in the right order.",
+          "baseline": "Ed Mayer — the 40/40/20 rule: roughly 40 percent of a direct mail result comes from the list, 40 percent from the offer and 20 percent from the creative.",
+          "upgrade": "Fixes two blind spots: the rule ignores timing and follow-up, and people treat the percentages as measurements rather than a priority order. The lesson adds a fourth factor (sequence and timing), a planning-hours budget built from the rule, and a fixed diagnostic order for failed campaigns: audience first, offer second, creative last."
+        },
+        {
+          "slug": "break-even-response-before-you-mail",
+          "title": "Know Your Break-Even Response Before You Spend a Cent on Print or Postage",
+          "level": "beginner",
+          "objective": "Calculate the full cost per piece and the response rate a campaign needs to pay for itself, using your own margins.",
+          "baseline": "Established direct mail practice: work out the all-in cost per piece and the break-even response rate before committing to a mailing.",
+          "upgrade": "Adds a worksheet that works backwards from allowable acquisition cost using gross margin, lead-to-sale rate and repeat purchases, so a two-step or repeat-purchase business is not judged on first-order sales alone. Includes a go/no-go rule that compares the required response with your own past results or a small test instead of quoted industry averages."
+        },
+        {
+          "slug": "key-every-piece-tracking-mechanisms",
+          "title": "Key Every Piece: Choose the Tracking Mechanism That Fits the Medium",
+          "level": "beginner",
+          "objective": "Assign a traceable response path to every offline placement and record the results in one simple log.",
+          "baseline": "Claude Hopkins — Scientific Advertising: keyed coupons and traced returns, so that every advertisement is judged by the responses it can be shown to have produced.",
+          "upgrade": "Updates the keyed coupon for a world where people respond by search, phone and walk-in. Provides a selection table (code, dedicated short URL, QR code, tracked phone number, asking at the point of sale) by medium, a two-mechanisms-per-piece rule because any single one undercounts, and a naming convention for keys."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Lists: Who Gets the Mail",
+      "description": "The audience decides most of the result. This module covers where mailing lists come from, how to rank and segment your own customer file, how to rent names without being burned, and how to keep addresses clean and lawful.",
+      "lessons": [
+        {
+          "slug": "list-ladder-mail-best-names-first",
+          "title": "The List Ladder: Mail Your Best Names First and Earn the Right to Go Colder",
+          "level": "beginner",
+          "objective": "Rank every available audience from warmest to coldest and decide how far down the ranking a mailing should go.",
+          "baseline": "Gary Halbert — The Boron Letters: sell to a starving crowd, and judge a list by how recently, how often and how much its names have bought by mail.",
+          "upgrade": "Turns the advice into a five-rung ladder (active customers, lapsed customers, inquirers, rented buyer lists, compiled lists) with a decision rule: move down a rung only after the rung above has paid back, and change the offer and format as the relationship gets colder."
+        },
+        {
+          "slug": "rfm-scoring-for-a-small-customer-file",
+          "title": "RFM on a Spreadsheet: Decide Which Customers Are Worth a Stamp",
+          "level": "intermediate",
+          "objective": "Score a customer file by recency, frequency and monetary value and select the segments to include in a mailing.",
+          "baseline": "Established practice from catalog mail order, documented in Bob Stone's Successful Direct Marketing Methods and Arthur Hughes's Strategic Database Marketing: recency, frequency, monetary segmentation.",
+          "upgrade": "Simplifies RFM into a three-by-three-by-three scoring sheet a small business can build in an hour, adds a mail-depth rule (keep adding cells until the last one falls below break-even), and corrects the classic flaw of over-mailing the top cell by setting a contact cap for best customers."
+        },
+        {
+          "slug": "renting-lists-data-card-questions",
+          "title": "Renting a List Without Getting Burned: Ten Questions for the Broker and the Data Card",
+          "level": "beginner",
+          "objective": "Tell response lists from compiled lists, read a list description critically, and place a small first order on terms that protect you.",
+          "baseline": "Established practice in the list industry: lists are rented for one-time use through brokers, described on data cards, and divided into response lists of buyers and compiled lists built from directories and records.",
+          "upgrade": "Adds a ten-question interrogation script (source of names, date last updated, how recent the newest names are, available selections, minimum order, permitted use, who else mails it repeatedly) and a consent check: how the names were collected and whether your country's privacy rules allow you to mail them."
+        },
+        {
+          "slug": "saturation-or-targeted-mail-decision",
+          "title": "Every Door or Chosen Doors: When Saturation Mail Beats a Targeted List",
+          "level": "beginner",
+          "objective": "Choose between mailing every address on selected routes and mailing a selected list, using cost per plausible buyer.",
+          "baseline": "Established practice: saturation mail, in which a postal service delivers an unaddressed or simplified-address piece to every household on chosen routes at a lower cost per piece.",
+          "upgrade": "Replaces cost-per-piece thinking with a formula: cost per qualified household equals cost per piece divided by the share of households that could plausibly buy. Adds a route-selection method that starts from a map of existing customers and a rule for when a low share of buyers makes the cheaper piece the costlier choice."
+        },
+        {
+          "slug": "list-hygiene-suppression-checklist",
+          "title": "Clean Before You Mail: Hygiene and Suppression That Stop You Paying for Waste",
+          "level": "beginner",
+          "objective": "Prepare a mailing file by removing duplicates, updating movers and suppressing people who should not be mailed.",
+          "baseline": "Established practice: merge-purge, change-of-address updating and suppression files run on a mailing list before it goes to print.",
+          "upgrade": "Provides a pre-mail checklist in the order the steps should run, adds suppression lists many small mailers skip (current customers for acquisition offers, opt-outs, recent complainers, the deceased), and adds a measure: track returned pieces as a share of the mailing and treat a rising share as a list-source problem. Educational, not legal advice; preference-service rules differ by country."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Formats: Building the Mail Piece",
+      "description": "From the outside of the envelope to the reply device. How to get a piece opened, what each component of a package is for, when a postcard is enough, how readers actually move through a letter, and what the piece should ask them to do.",
+      "lessons": [
+        {
+          "slug": "envelope-decision-personal-or-teaser",
+          "title": "Survive the Sort: Choose Between a Personal-Looking Envelope and a Teaser That Sells",
+          "level": "intermediate",
+          "objective": "Pick an outer-envelope approach for a given audience and relationship, and stay on the honest side of the line while doing it.",
+          "baseline": "Gary Halbert — The Boron Letters: people sort their mail into an A-pile of personal-looking pieces that get opened and a B-pile of obvious advertising that does not.",
+          "upgrade": "Fixes the blind spot that the A-pile approach is not always right: a decision rule picks plain, teaser or branded envelopes by relationship (cold consumer, business gatekeeper, existing customer). Draws the line clearly: looking personal is fair, imitating government notices, invoices or urgent official mail is deception."
+        },
+        {
+          "slug": "mail-package-anatomy-one-job-per-component",
+          "title": "The Classic Mail Package: Give Every Component One Job or Cut It",
+          "level": "intermediate",
+          "objective": "Plan a letter package in which each component has a defined job, and decide which components to drop on a tight budget.",
+          "baseline": "Denny Hatch — Million Dollar Mailings: his study of long-running control packages and the components they share, such as the outer envelope, letter, brochure, lift note and reply device.",
+          "upgrade": "Turns the anatomy into a one-job-per-component map (envelope gets it opened, letter sells, brochure shows, lift note answers the main doubt, reply device makes acting easy), gives the order in which to cut components when money is short, and rebuilds the reply device with a web and phone route beside the mail-back form."
+        },
+        {
+          "slug": "postcard-or-envelope-format-by-job",
+          "title": "Postcard, Self-Mailer or Letter: Match the Format to the Job It Has to Do",
+          "level": "beginner",
+          "objective": "Select the mail format for a campaign based on what the piece must accomplish and how much explaining the offer needs.",
+          "baseline": "Dick Benson — Secrets of Successful Direct Mail: his rule of thumb that self-mailers cost less to produce but seldom outperform an envelope package.",
+          "upgrade": "Shows where the rule flips: Benson was judging pieces that had to make the whole sale in the mailbox, while a postcard today often only has to send someone to a page, a phone or a shop. Provides a format table by job (announce, remind, generate a lead, close a sale) and by how well the reader already knows you."
+        },
+        {
+          "slug": "twenty-second-skim-test-for-mail-layout",
+          "title": "The 20-Second Skim Test: Lay Out a Letter for How People Really Read Mail",
+          "level": "intermediate",
+          "objective": "Arrange headline, subheads, emphasis, captions and the P.S. so a skimming reader still gets the offer, the deadline and the way to respond.",
+          "baseline": "Siegfried Vögele — Handbook of Direct Mail: the dialogue method, based on eye-movement research into how readers scan a mailing and the unspoken questions they want answered in the first seconds.",
+          "upgrade": "Turns the research into a practical test: hand the printed piece to someone for twenty seconds, then ask what is offered, by when and how to respond. Adds a checklist of the fixation points to fill deliberately and a rule that emphasis is rationed, because a page with everything highlighted has no skim path."
+        },
+        {
+          "slug": "one-step-or-two-step-mail-offer",
+          "title": "Sell Now or Raise a Hand: Decide What Your Mail Piece Should Ask For",
+          "level": "intermediate",
+          "objective": "Choose between asking for the order and asking for an inquiry, and design the response step to match.",
+          "baseline": "Dan Kennedy — Magnetic Marketing: lead-generation advertising, in which the piece offers free, useful information so that interested prospects identify themselves before any selling starts.",
+          "upgrade": "Adds a decision rule based on price, how aware the reader is of the problem, and the cost of the medium, so two-step is not applied by habit. Updates the free report for skeptical readers who can find information anywhere: offer something they cannot search for, such as an assessment, a sample, a quote or a fitting."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Lumpy Mail, Sequences and Customer Mail",
+      "description": "Mail that gets handled rather than sorted: objects that earn the opening line, high-value packages for a short list of prospects, pre-appointment kits, multi-step sequences, and the mail that keeps existing customers buying.",
+      "lessons": [
+        {
+          "slug": "grabbers-object-that-earns-the-opening-line",
+          "title": "Grabbers Done Right: Attach an Object That Earns Your Opening Line",
+          "level": "intermediate",
+          "objective": "Choose an inexpensive attached object for a letter and write the opening that connects it to the offer.",
+          "baseline": "Gary Halbert — the dollar-bill letter: attach a real object to the top of the letter and use the first lines to explain why it is there.",
+          "upgrade": "Adds a relevance test (the object must lead to the offer in one honest sentence, or it is a gimmick that spends the reader's goodwill) and a cost ceiling formula that sets the maximum spend per grabber from the value of a response, so novelty never outruns the economics."
+        },
+        {
+          "slug": "dimensional-mail-for-high-value-prospects",
+          "title": "Dimensional Mail for a Short List: Spend Real Money Only Where One Meeting Pays It Back",
+          "level": "intermediate",
+          "objective": "Design a parcel campaign to a small list of named decision-makers and coordinate the follow-up that turns delivery into a meeting.",
+          "baseline": "Stu Heinecke — How to Get a Meeting with Anyone: contact marketing, the use of high-impact, individually targeted pieces to reach people who are otherwise unreachable.",
+          "upgrade": "Adds the economics and the handoff the idea needs: a tiering rule that sets spend per recipient from expected deal value and realistic meeting rate, a follow-up schedule triggered by delivery confirmation, and the right metric, meetings and pipeline per package sent rather than a response rate."
+        },
+        {
+          "slug": "shock-and-awe-package-before-the-appointment",
+          "title": "The Shock-and-Awe Package: Win the Sale Before the Appointment Starts",
+          "level": "intermediate",
+          "objective": "Assemble a physical pre-appointment package that answers a prospect's main doubts before the first sales conversation.",
+          "baseline": "Dan Kennedy — Magnetic Marketing: the shock-and-awe package, an impressive bundle of materials sent to a new lead ahead of the sales conversation.",
+          "upgrade": "Replaces 'send everything' with a contents map: each item must answer one of the five objections you hear most, in the buyer's own words. Adds a lean version for small budgets and a simple measure, show-up rate and close rate for leads who received the package against those who did not."
+        },
+        {
+          "slug": "three-step-mail-sequence-with-stop-rules",
+          "title": "The Three-Step Sequence: Mail Again on Purpose, and Know When to Stop",
+          "level": "intermediate",
+          "objective": "Plan a multi-piece sequence to the same list with timing, format changes, digital touches and rules for removing responders.",
+          "baseline": "Dan Kennedy — Magnetic Marketing: the three-step letter sequence, modeled on collection notices, in which each mailing refers to the one before and raises the urgency.",
+          "upgrade": "Adds what the original leaves to judgment: spacing rules tied to the offer deadline, responder suppression between steps, a different format at each step, and email or ad touches timed around the expected in-home date. Measures incremental response per step so the sequence ends where the next piece stops paying, and keeps deadlines real."
+        },
+        {
+          "slug": "customer-mail-calendar-triggered-by-events",
+          "title": "Stay in the Mailbox: A Customer Mail Calendar Built on Their Dates, Not Yours",
+          "level": "intermediate",
+          "objective": "Build a year of mail to existing customers triggered by events in each customer's relationship with you.",
+          "baseline": "Joe Girard — How to Sell Anything to Anybody: mailing a card to every customer every month so that he was the person they remembered when it was time to buy again.",
+          "upgrade": "Fixes the weakness of generic monthly cards, which are easy to ignore and costly at scale, by replacing the calendar month with customer triggers: purchase anniversary, service due, warranty ending, thank-you after a referral. Each piece carries one relevant next step, and a held-back group shows whether repeat purchases actually rise."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Print, Inserts and Out-of-Home",
+      "description": "Paid space on paper and in public: designing print ads that get read and answered, choosing publications, riding along in other people's envelopes and parcels, and making signs and posters do measurable work.",
+      "lessons": [
+        {
+          "slug": "print-ad-layout-that-gets-read-and-answered",
+          "title": "Print Ads That Get Read: An Editorial Layout with a Response Device Built In",
+          "level": "intermediate",
+          "objective": "Lay out a print advertisement that earns reading and gives the reader an obvious way to respond.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: print ads laid out like editorial pages, with a picture, a headline beneath it, captions and readable body copy, are read by more people than ads that look like ads.",
+          "upgrade": "Adds the response layer Ogilvy's layout assumes someone else will handle: a template with a keyed short URL, QR code and phone number placed where the eye finishes, and a glance-skim-read check at three distances. States the line on advertorials: editorial style is fair only when the piece is clearly labelled as advertising."
+        },
+        {
+          "slug": "choosing-publications-repeat-advertiser-test",
+          "title": "Where to Run: Pick Publications with the Repeat-Advertiser Test and Buy Space for Less",
+          "level": "intermediate",
+          "objective": "Shortlist newspapers, magazines and newsletters in print for a response ad and negotiate a low-risk first insertion.",
+          "baseline": "Established mail-order practice: advertise in publications where other direct-response advertisers keep repeating their ads, because repetition suggests the space is paying.",
+          "upgrade": "Builds a publication scorecard that adds what the old rule misses: audience match, cost per thousand readers who could actually buy, and whether repeat advertisers sell at a similar price. Adds a buying script for smaller units, unsold-space rates and a test insertion before any contract."
+        },
+        {
+          "slug": "inserts-and-ride-alongs-in-other-peoples-mail",
+          "title": "Inserts and Ride-Alongs: Reach Buyers Inside Someone Else's Envelope or Parcel",
+          "level": "intermediate",
+          "objective": "Plan an insert programme in publications, shared mailings or another merchant's parcels and compare its cost with solo mail.",
+          "baseline": "Lester Wunderman — Being Direct: the preprinted insert and bound-in reply card as response media that travel inside a publication instead of as a page in it.",
+          "upgrade": "Extends the idea to parcel inserts, statement enclosures and shared envelopes, with a partner-fit rule (same buyer, different product, recent purchase) and a comparison formula for cost per response against a solo mailing. Each insert source gets its own key so weak carriers can be dropped."
+        },
+        {
+          "slug": "out-of-home-creative-three-second-test",
+          "title": "Signs People Can Read at Speed: The Three-Second Test for Out-of-Home Creative",
+          "level": "intermediate",
+          "objective": "Write and lay out a billboard, poster or vehicle sign that communicates one idea in the time a passer-by gives it.",
+          "baseline": "Established practice in outdoor advertising: one idea, a handful of words, large type and strong contrast, because the audience is moving.",
+          "upgrade": "Adds two tests, viewing a thumbnail at arm's length and a three-second reveal to someone who has not seen it, and fixes the response problem on roadside formats: give people something to remember and search for, such as a distinctive name or phrase, rather than a code they cannot safely scan."
+        },
+        {
+          "slug": "out-of-home-placement-proximity-and-dwell-time",
+          "title": "Right Place, Right Pause: Choose Out-of-Home Sites by Proximity and Dwell Time",
+          "level": "intermediate",
+          "objective": "Select outdoor and place-based sites according to how close the viewer is to buying and how long they will look.",
+          "baseline": "Erwin Ephron — recency planning: a message works hardest when it reaches someone who is close to a purchase, so steady presence near the buying moment beats bursts of heavy frequency.",
+          "upgrade": "Applies recency to physical location with a site-selection matrix: directional sites near the point of purchase, awareness sites on commuter routes, and long-dwell sites such as platforms and waiting areas where longer copy and a scannable code make sense. Measures by comparing searches and visits in the site's area with a similar area that has no site."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Events and Trade Shows as Campaigns",
+      "description": "Face-to-face marketing run with the same discipline as a mailing: choosing which events deserve the money, filling the stand before the doors open, capturing leads worth following up, and hosting a small event of your own.",
+      "lessons": [
+        {
+          "slug": "trade-show-selection-cost-per-conversation",
+          "title": "Should You Exhibit at All? Score the Show by Cost per Qualified Conversation",
+          "level": "intermediate",
+          "objective": "Evaluate a trade show or exhibition against a numeric target and choose between exhibiting, attending and skipping.",
+          "baseline": "Established trade-show practice: set specific, measurable objectives for a show before booking space.",
+          "upgrade": "Makes the objective concrete with a worksheet that totals the real cost (space, stand, travel, staff time away from other work) and divides it by the qualified conversations the team can realistically hold. Adds an attend-before-you-exhibit rule and cheaper alternatives such as walking the floor with booked meetings."
+        },
+        {
+          "slug": "pre-show-mail-invitations-booked-meetings",
+          "title": "Fill the Stand Before the Doors Open: Pre-Show Mail That Books Meetings",
+          "level": "intermediate",
+          "objective": "Run a pre-show invitation campaign to named target buyers so that key conversations are scheduled rather than left to foot traffic.",
+          "baseline": "Jay Conrad Levinson, Mark S. A. Smith and Orvel Ray Wilson — Guerrilla Trade Show Selling: promote to the people you want to meet before the show rather than relying on who walks past.",
+          "upgrade": "Specifies the campaign: a named list of target accounts, a mailed invitation with a real reason to stop by and a bookable time slot, then two reminders by email and phone. Success is counted as meetings held at the stand against invitations sent, not badge scans."
+        },
+        {
+          "slug": "stand-conversations-qualify-and-grade-leads",
+          "title": "Thirty Seconds at the Stand: Qualify, Grade and Record a Next Step for Every Lead",
+          "level": "intermediate",
+          "objective": "Train stand staff to open, qualify and close a short conversation and to record leads in a way that makes follow-up possible.",
+          "baseline": "Established trade-show practice: qualify visitors quickly so stand time goes to real prospects, and capture their details for follow-up.",
+          "upgrade": "Adds an opening question that is not 'can I help you', a three-question qualifying script, an A/B/C grade assigned on the spot, and one mandatory note: the next step the visitor agreed to. The quality measure is the share of captured leads that carry a grade and a next step."
+        },
+        {
+          "slug": "post-show-follow-up-kit-built-in-advance",
+          "title": "Build the Follow-Up Before You Travel: A Post-Show Kit That Goes Out While They Still Remember",
+          "level": "intermediate",
+          "objective": "Prepare and schedule post-event follow-up by lead grade before the event takes place, and report the event's return afterwards.",
+          "baseline": "Established practice: follow up event leads promptly, while the conversation is still fresh for both sides.",
+          "upgrade": "Solves the real cause of slow follow-up, which is that nothing is written until the team is back and busy. The kit is drafted in advance per grade: a next-day email that quotes the recorded note, a mailed piece within the week, then a call. Event return is reported as meetings and pipeline by grade at 30 and 90 days."
+        },
+        {
+          "slug": "host-a-small-event-filled-by-invitation",
+          "title": "Host Your Own Room: A Small Event with a Sharp Purpose, Filled by Mailed Invitation",
+          "level": "intermediate",
+          "objective": "Design a dinner, workshop or open house for prospects and customers, fill it with invitations, and end it with a natural next step.",
+          "baseline": "Priya Parker — The Art of Gathering: a gathering needs a specific purpose that decides who is invited and what happens, rather than a category such as 'networking event'.",
+          "upgrade": "Combines Parker's purpose-first design with direct-response math: an invitation funnel worksheet (invited, accepted, attended, took the next step), a guest-mix rule that seats prospects with satisfied customers, and a low-pressure next step offered in the room instead of a pitch from the front."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Radio and Television You Can Measure",
+      "description": "Broadcast for advertisers who need to see a return: scheduling radio for repetition, writing spots the ear can act on, direct-response television, linking broadcast to other media, and proving a TV buy with a test market.",
+      "lessons": [
+        {
+          "slug": "radio-schedule-frequency-before-reach",
+          "title": "Own One Audience First: Build a Radio Schedule Around Repetition, Not Reach",
+          "level": "intermediate",
+          "objective": "Plan a radio schedule on a limited budget that reaches the same listeners often enough to be remembered.",
+          "baseline": "Roy H. Williams — The Wizard of Ads: a small advertiser does better reaching the same listeners repeatedly, week after week, than reaching many listeners once.",
+          "upgrade": "Turns the principle into a buying rule: fill one station and daypart to a target weekly frequency, read from the station's own reach-and-frequency report, before adding a second. Separates two schedules, short and dense for a dated offer, long and steady for purchases people make rarely, with a minimum run before judging either."
+        },
+        {
+          "slug": "radio-script-one-offer-one-response-path",
+          "title": "Write for the Ear: A Radio Script with One Offer and a Response Path Nobody Has to Write Down",
+          "level": "intermediate",
+          "objective": "Write a radio spot or host talking points that a listener who is driving can understand, remember and act on later.",
+          "baseline": "Established radio practice, famously demonstrated by Stan Freberg's work for the Radio Advertising Bureau: radio is theater of the mind, where words and sound build pictures no camera could.",
+          "upgrade": "Adds the response discipline that creative radio often lacks: a script template with one offer and one response path repeated three times, a memorable name or search phrase in place of a phone number, and a read-aloud test. Includes a brief for host-read spots built on talking points, the host's real experience and clear disclosure."
+        },
+        {
+          "slug": "direct-response-tv-spot-for-a-search-first-audience",
+          "title": "Direct-Response TV Now: Build a Spot for Viewers Who Search Instead of Calling",
+          "level": "advanced",
+          "objective": "Structure a direct-response television spot and prepare the search and landing experience that receives its viewers.",
+          "baseline": "Established direct-response television practice, shaped by pioneers such as Alvin Eicoff: longer spots that show the problem, demonstrate the product, make an offer and ask for an immediate response, bought in lower-cost airtime.",
+          "upgrade": "Updates the format for viewers holding a phone: the response path becomes a brand search and a matching page, so the lesson adds a readiness checklist (own your brand search results, mirror the spot's offer and visuals on the page, keep phone as a second route) and a method for reading the rise in visits in the minutes after each airing."
+        },
+        {
+          "slug": "gold-box-linking-broadcast-to-other-media",
+          "title": "The Gold Box Principle: Make Broadcast Accountable by Hiding the Reward in Another Medium",
+          "level": "advanced",
+          "objective": "Design a cross-media device that lets you measure how much a broadcast campaign lifts response in mail, print or online.",
+          "baseline": "Lester Wunderman — Being Direct: the Gold Box for the Columbia Record Club, a box printed in the club's print advertising that only television viewers were told how to use, which made TV's contribution measurable.",
+          "upgrade": "Rebuilds the device for current media: a spoken-only code word or bonus mentioned in the broadcast and redeemed on a mail piece, order page or at the till. Provides a design template, a market-by-market comparison to read the lift, and the honesty rule that the reward must be real and available to anyone who asks."
+        },
+        {
+          "slug": "tv-buy-linear-streaming-test-market",
+          "title": "Linear, Streaming or Addressable TV: Choose the Buy and Prove It in a Test Market",
+          "level": "advanced",
+          "objective": "Choose a television buying route for a first campaign and set up a regional test that shows both immediate and delayed effects.",
+          "baseline": "Les Binet and Peter Field — The Long and the Short of It: brand building and sales activation work on different timescales, and broad-reach television does most of its work over the longer one.",
+          "upgrade": "Adds a decision rule for smaller advertisers (broadcast for broad local reach, streaming and addressable buys when the buyer is a narrow slice of households) and a test design: run in one region, hold a similar region dark, and read direct responses alongside the slower signals of brand search and baseline sales before scaling."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Testing, Attribution and the Offline-Digital System",
+      "description": "Mastery work: tests that produce trustworthy answers, measuring responses that never use your code, turning an offline response into permission to follow up, mail triggered by digital behaviour, and growing a portfolio of offline media.",
+      "lessons": [
+        {
+          "slug": "split-tests-sized-by-responses",
+          "title": "Split Tests That Tell the Truth: Size Cells by Responses, Confirm, Then Roll Out",
+          "level": "advanced",
+          "objective": "Design a mail or print split test with adequate cell sizes, choose what to test first, and decide when a winner is safe to scale.",
+          "baseline": "John Caples — Tested Advertising Methods: split-run testing, in which two versions run under the same conditions with keyed responses so the difference can be credited to the one change.",
+          "upgrade": "Adds the three disciplines small mailers skip: size each cell by the number of responses expected rather than pieces mailed, test in order of leverage (list, offer, format, then copy), and run a confirming test before rollout because a first result usually looks better than what follows. Covers control-and-challenger records so learning is not lost."
+        },
+        {
+          "slug": "matchback-and-holdout-for-uncoded-responses",
+          "title": "Matchback and Holdouts: Measure the Buyers Who Never Used Your Code",
+          "level": "advanced",
+          "objective": "Estimate the true effect of a mailing by matching orders to the mail file and comparing against a held-back group.",
+          "baseline": "Established catalog practice: matchback analysis, in which orders from every channel are matched to the names and addresses that were mailed.",
+          "upgrade": "Corrects matchback's built-in flaw, that it credits the mailing with customers who would have bought anyway, by pairing it with a randomly held-back group that is not mailed. Supplies rules for the matching window, the holdout size and reporting incremental sales per thousand mailed rather than matched sales."
+        },
+        {
+          "slug": "offline-response-to-permission-follow-up",
+          "title": "From Mailbox to Inbox: Turn One Offline Response into Permission to Follow Up",
+          "level": "advanced",
+          "objective": "Build the landing and follow-up path that converts a response to mail, print, signage or broadcast into an ongoing, consented relationship.",
+          "baseline": "Seth Godin — Permission Marketing: use an interruption only to earn permission, then deliver anticipated, personal and relevant messages over time.",
+          "upgrade": "Applies the idea to the most expensive interruptions a small business buys. Specifies a campaign-specific page that continues the piece's promise and wording, a consented capture step, and a follow-up sequence matched to the offline offer, with two measures: capture rate of responders and the share of sales that arrive after the first visit."
+        },
+        {
+          "slug": "triggered-mail-from-digital-signals",
+          "title": "Triggered Mail: Send the Postcard When Digital Behaviour Says the Buyer Is Ready",
+          "level": "advanced",
+          "objective": "Set up mail pieces that are sent automatically in response to customer behaviour, with rules for who qualifies and who is excluded.",
+          "baseline": "Lester Wunderman — Being Direct: his principle that marketers must learn when a customer is ready to buy, not only who and where the customer is.",
+          "upgrade": "Updates the principle with print-on-demand mail triggered by signals such as an abandoned quote, a lapsed subscription or a service date. Adds a trigger-selection rule (value threshold, consent and known address, suppression if the person has since bought, contact cap) and requires a holdout so the trigger is judged on incremental sales."
+        },
+        {
+          "slug": "offline-media-portfolio-expansion-order",
+          "title": "Beyond One Channel: Build an Offline Media Portfolio in the Right Order",
+          "level": "advanced",
+          "objective": "Plan the sequence in which to add offline media to a working campaign and set rules for scaling, pausing and cutting each one.",
+          "baseline": "Dan Kennedy — his warning that one is the most dangerous number in business, including dependence on a single medium, alongside his message, market, media triangle.",
+          "upgrade": "Turns the warning into a plan: a media matrix that rates mail, print, inserts, out-of-home, radio, TV and events on addressability, smallest meaningful test budget, lead time and trackability, an expansion order that carries a proven offer into the next most measurable medium, and scale, hold and stop thresholds set from each medium's break-even."
+        }
+      ]
+    }
+  ]
+}

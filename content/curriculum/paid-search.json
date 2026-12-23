@@ -1,0 +1,389 @@
+{
+  "track": "paid-search",
+  "overview": "Paid search puts you in front of people at the moment they ask for what you sell. This track teaches Google Ads and paid search as a system: choosing searches by intent, structuring an account, writing ads for the results page, aligning landing pages, tracking what matters, working with automated bidding, running Shopping and Performance Max, and diagnosing problems in order. It is for founders, freelancers and in-house marketers who want to stop guessing in the ad account. You finish able to launch, audit and scale search campaigns from your own unit economics instead of platform defaults.",
+  "outcomes": [
+    "Decide whether paid search can work for a business before spending, using a demand ceiling and a break-even cost per click",
+    "Build a keyword, match type and negative keyword system organized by search intent and stage of awareness",
+    "Structure campaigns, write responsive search ads and align landing pages so each search gets one consistent promise",
+    "Set up conversion tracking, value data and bid targets that point automated bidding at profit rather than cheap conversions",
+    "Run Shopping and Performance Max with guardrails, and diagnose any performance drop with a repeatable troubleshooting order"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "How Paid Search Works: Intent, Auctions and Economics",
+      "description": "The foundations every later decision rests on: what search advertising can and cannot do, how the auction prices a click, what Quality Score is really telling you, which campaign type to start with, and the math that says whether a keyword is affordable.",
+      "lessons": [
+        {
+          "slug": "capture-demand-you-did-not-create",
+          "title": "Capture Demand You Did Not Create: What Search Ads Can and Cannot Do",
+          "level": "beginner",
+          "objective": "Estimate how many customers paid search can realistically supply for a business and decide whether it should be the main channel or a supporting one.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: advertising cannot create desire, it can only channel desire that already exists onto a product. Search ads are the purest case, because the query is the desire stated out loud.",
+          "upgrade": "Turns the principle into a demand ceiling worksheet (available searches x reachable impression share x click rate x conversion rate = the most customers search can deliver), and combines it with Les Binet and Peter Field's split between activation and brand building to give a decision rule: when the ceiling is below your target, search is the harvest and you need a second channel that creates the demand it harvests."
+        },
+        {
+          "slug": "ad-rank-win-the-auction-without-the-highest-bid",
+          "title": "Win the Auction Without the Highest Bid: Ad Rank in Plain Language",
+          "level": "beginner",
+          "objective": "Explain how the search ad auction decides position and price, and pick the cheapest lever to pull when clicks cost too much.",
+          "baseline": "Hal Varian, Google's chief economist — his explanation of the Google ads auction: position is set by bid combined with quality, and you pay only what is needed to beat the advertiser below you.",
+          "upgrade": "Converts the auction logic into a cheaper-click checklist ordered by cost to you (relevance and expected click rate first, assets second, landing page third, bid last), and updates the picture for auctions that are now computed per search with many signals, which is why account averages mislead and why impression share metrics replaced average position as the thing to watch."
+        },
+        {
+          "slug": "quality-score-as-a-diagnostic",
+          "title": "Read Quality Score as a Diagnostic, Not a Grade to Chase",
+          "level": "beginner",
+          "objective": "Use the three Quality Score components to find the specific weak link for a keyword and decide whether it is worth fixing.",
+          "baseline": "Google Ads documentation and Brad Geddes — Advanced Google AdWords: Quality Score summarizes expected click-through rate, ad relevance and landing page experience, and is best used as a diagnostic signal.",
+          "upgrade": "Adds a triage table that maps each below-average component to one fix (rewrite the ad, regroup the keyword, change the landing page), a spend-weighted view so you fix the keywords that carry the budget first, and a decision rule for when to ignore a low score entirely: low volume, or a keyword that is already profitable at its current cost."
+        },
+        {
+          "slug": "choose-campaign-type-search-shopping-pmax",
+          "title": "Choose the Right Campaign Type: Search, Shopping or Performance Max",
+          "level": "beginner",
+          "objective": "Select the campaign type to launch first for a given business and name the condition that justifies adding the next one.",
+          "baseline": "Established practice, following Google Ads documentation: each campaign type trades advertiser control for automated reach, from keyword-targeted Search through feed-driven Shopping to goal-driven Performance Max.",
+          "upgrade": "Supplies a decision matrix keyed to three facts you already know (lead generation or e-commerce, monthly conversion volume, and how trustworthy your conversion tracking is), with a recommended starting campaign for each combination and explicit graduation triggers, so automation is added when there is data to steer it rather than on day one."
+        },
+        {
+          "slug": "break-even-cost-per-click-before-you-spend",
+          "title": "Know Your Break-Even Cost Per Click Before You Spend a Dollar",
+          "level": "beginner",
+          "objective": "Calculate the most you can pay for a click on a keyword and use it to make a go or no-go decision before launching.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: the Power Triangle of traffic, conversion and economics, in which the economics decide what traffic you can afford to buy.",
+          "upgrade": "Turns the triangle into a formula (gross profit per sale x landing page conversion rate x sales close rate = break-even cost per click), adds a profit buffer to get a target cost per click, and sets a pre-launch viability test: compare the target with the platform's bid estimates and, when it falls short, decide which of the three numbers to improve instead of launching at a loss."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Keywords and Intent: Choosing the Searches Worth Paying For",
+      "description": "How to read what a search really means and build the targeting around it: intent classes, stages of awareness, a keyword list drawn from customer language, match types as they behave today, and a negative keyword system.",
+      "lessons": [
+        {
+          "slug": "sort-keywords-by-search-intent",
+          "title": "Sort Every Keyword by Intent Before You Bid on It",
+          "level": "beginner",
+          "objective": "Classify any keyword by the searcher's intent and decide whether to bid on it, bid low, or leave it out.",
+          "baseline": "Andrei Broder — A Taxonomy of Web Search (2002): queries are navigational, informational or transactional, according to what the searcher is trying to accomplish.",
+          "upgrade": "Adds the commercial investigation class that sits between research and purchase, a modifier word list for spotting each class, and a bid-or-skip rule per class. It also fixes the blind spot of judging intent from the words alone: you check the live results page, because what the engine shows for a query reveals how most searchers mean it."
+        },
+        {
+          "slug": "map-keywords-to-stages-of-awareness",
+          "title": "Match Keywords to Stages of Awareness So Every Click Gets the Right Promise",
+          "level": "beginner",
+          "objective": "Group keywords by the searcher's stage of awareness and assign each group a fitting ad promise, offer and landing page.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of awareness, from unaware through problem aware, solution aware and product aware to most aware, each needing a different opening message.",
+          "upgrade": "Builds a query-to-awareness table for search (problem queries, solution and category queries, comparison queries, brand and product queries) that specifies the ad promise, the offer type and the landing page for each row, and adds a funding order: start with the most aware groups, and move up a stage only when the stage below is profitable."
+        },
+        {
+          "slug": "build-keyword-list-from-customer-language",
+          "title": "Build a Keyword List From Customer Language, Not Tool Suggestions",
+          "level": "beginner",
+          "objective": "Produce a short, prioritized launch keyword list sourced from how real customers describe their problem.",
+          "baseline": "Established practice: keyword research that starts from seed terms and expands them with a tool such as Google's Keyword Planner, grouped by theme.",
+          "upgrade": "Changes where the seeds come from (sales call notes, support tickets, reviews, on-site search and existing search term reports) and adds a three-factor score for each candidate: intent, volume, and affordability against your break-even cost per click. The output is a tiered launch list with a deliberate cap, so a small budget is concentrated on the few searches most likely to pay."
+        },
+        {
+          "slug": "match-types-as-reach-dials",
+          "title": "Use Match Types as Reach Dials Now That Exact No Longer Means Exact",
+          "level": "intermediate",
+          "objective": "Choose a match type for each keyword based on budget, tracking quality and conversion volume, and monitor whether the matching is still relevant.",
+          "baseline": "Established practice, following Google Ads documentation: broad, phrase and exact match control how closely a search must relate to your keyword, with close variants allowed in every type.",
+          "upgrade": "Updates the old control-versus-discovery model for meaning-based matching: a readiness rule for broad match (trustworthy conversion tracking, conversion-based bidding, a negative list in place and enough conversions to learn from), a default of exact and phrase when any of those is missing, and a relevance check that measures what share of spend goes to search terms you would have chosen yourself."
+        },
+        {
+          "slug": "negative-keyword-system",
+          "title": "Build a Negative Keyword System That Stops Waste Before It Starts",
+          "level": "beginner",
+          "objective": "Set up negative keywords at three levels of the account and add new ones without blocking searches that convert.",
+          "baseline": "Brad Geddes — Advanced Google AdWords: negative keywords shape an account as much as positive ones, because they define the searches you refuse to pay for.",
+          "upgrade": "Organizes negatives into a three-tier architecture (shared lists for universal exclusions such as jobs, free and do-it-yourself searches; campaign-level intent filters; ad-group-level negatives that route a search to the right ad), supplies a starter list by category, and adds a conflict check so that a new negative never silently blocks a keyword or search term that is already converting."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Account Structure and Settings That Keep You in Control",
+      "description": "Turning a keyword list into an account that is easy to read and hard to waste money in: themed ad groups, promoting proven search terms, separating brand from non-brand, safe campaign settings, and reading impression share before touching a budget.",
+      "lessons": [
+        {
+          "slug": "themed-ad-groups-one-promise-test",
+          "title": "Structure Ad Groups by Theme So Each Ad Answers the Search",
+          "level": "intermediate",
+          "objective": "Group keywords into ad groups and campaigns that are tight enough for relevant ads yet large enough for automated bidding to learn.",
+          "baseline": "Brad Geddes — Advanced Google AdWords: an ad group should hold closely related keywords so that one ad can speak accurately to every search it serves.",
+          "upgrade": "Adds the one-promise test (if a single headline cannot honestly answer every keyword in the group, split it) and balances it against the modern constraint the original did not face: automated bidding needs conversion volume. The result is a split-or-merge rule that weighs relevance against data density, replacing both sprawling ad groups and over-fragmented single-keyword structures."
+        },
+        {
+          "slug": "peel-and-stick-best-search-terms",
+          "title": "Peel and Stick: Promote Your Best Search Terms Into Their Own Ad Groups",
+          "level": "intermediate",
+          "objective": "Identify search terms that deserve their own ad group, move them correctly, and verify that the move improved results.",
+          "baseline": "Perry Marshall — Ultimate Guide to Google Ads: peel and stick, which lifts a high-traffic keyword out of a mixed ad group and places it in its own group with an ad written specifically for it.",
+          "upgrade": "Adds a numeric trigger for peeling (the term's share of the ad group's clicks or conversions, and the gap between its click rate and the group's), a rule for when not to peel because responsive ads and close variants already cover the term and splitting would only thin the data, and a before-and-after comparison over equal periods on click rate, conversion rate and cost per conversion."
+        },
+        {
+          "slug": "separate-brand-non-brand-competitor",
+          "title": "Separate Brand, Non-Brand and Competitor Searches So Your Numbers Stop Lying",
+          "level": "intermediate",
+          "objective": "Restructure campaigns and reports so brand, non-brand and competitor searches each have their own budget, target and result.",
+          "baseline": "Established practice: brand and non-brand searches are run in separate campaigns because they differ sharply in intent, cost per click and conversion rate.",
+          "upgrade": "Provides a three-bucket reporting template with a separate target for each bucket, the mechanics that keep the buckets clean (brand terms as negatives in non-brand campaigns, brand exclusions in automated campaign types), and a reporting rule that a blended cost per acquisition is never shown alone. The proving metric is the cost of a new customer from non-brand search."
+        },
+        {
+          "slug": "fix-default-campaign-settings",
+          "title": "Fix the Default Settings That Quietly Spend Your Budget",
+          "level": "beginner",
+          "objective": "Audit a campaign's settings against a checklist and change the defaults that do not suit the business.",
+          "baseline": "Established practice: a pre-launch settings review covering networks, location and language targeting, ad schedule and automatically applied recommendations.",
+          "upgrade": "Turns the review into a checklist that gives, for each setting, the safer choice, the legitimate exception and the segment report that shows whether the default is helping or hurting in your account. It also applies Goodhart's law to the platform's optimization score: a score is a prompt to investigate, not a target to maximize, so each recommendation is judged against your own conversion data."
+        },
+        {
+          "slug": "impression-share-budget-or-rank",
+          "title": "Read Impression Share to Know Whether You Need More Budget or Better Ads",
+          "level": "intermediate",
+          "objective": "Use impression share lost to budget and lost to rank to choose between raising budget, changing bids, improving quality and expanding keywords.",
+          "baseline": "Google Ads documentation: search impression share, and the split between impressions lost because of budget and impressions lost because of Ad Rank.",
+          "upgrade": "Builds a four-quadrant decision rule: lost to budget with cost per acquisition under target means add budget; lost to budget with cost over target means lower bids or cut the weakest segments instead; lost to rank means fix quality or bids; little lost anywhere means expand reach. It adds a minimum daily budget rule tied to target cost per acquisition so thin budgets are not spread across too many campaigns."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Ads and Assets: Writing for the Search Results Page",
+      "description": "Writing ads that fit the constraints of search: headlines that work in any machine-chosen combination, copy that filters out the wrong clicks, assets that answer the next question, disciplined testing, and standing out when every competitor says the same thing.",
+      "lessons": [
+        {
+          "slug": "responsive-search-ad-headline-matrix",
+          "title": "Write Responsive Search Ad Headlines That Work in Any Combination",
+          "level": "intermediate",
+          "objective": "Write a full set of responsive search ad headlines and descriptions that stay coherent however the platform combines them.",
+          "baseline": "John Caples — Tested Advertising Methods: the headlines that pull best appeal to self-interest, deliver news or arouse curiosity, with self-interest the most dependable.",
+          "upgrade": "Adapts single-headline craft to an ad the machine assembles: a headline matrix that gives each slot a job (mirror the search, state the benefit, prove it, make the offer, call to action, qualify the buyer), a combination test in which any two headlines must read sensibly side by side, rules for when pinning is worth the lost reach, and judging the ad on conversions rather than the platform's ad strength label."
+        },
+        {
+          "slug": "qualify-the-click-with-ad-copy",
+          "title": "Qualify the Click: Write Ads That Repel the Wrong Searchers",
+          "level": "intermediate",
+          "objective": "Add qualifying language to search ads so that unsuitable searchers do not click, and measure whether lead quality improved.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: racking the shotgun and the Five Power Disqualifiers, which sort prospects by whether they have the money, an urgent problem, belief in your proposition, the ability to say yes and a fit with their plans.",
+          "upgrade": "Applies the disqualifiers to the ad itself, where every wrong click costs money: a menu of honest qualifiers (price or starting price, minimums, who it is for, service area) and a decision rule for when to accept a lower click rate. It names the trade-off the original does not cover, the effect on expected click rate, and the metric that settles it: cost per qualified lead."
+        },
+        {
+          "slug": "ad-assets-answer-the-next-question",
+          "title": "Use Ad Assets to Take More Space and Answer the Next Question",
+          "level": "intermediate",
+          "objective": "Plan and maintain sitelinks, callouts, structured snippets and other assets so each one answers a question the searcher has before clicking.",
+          "baseline": "Google Ads documentation: ad assets, formerly called extensions, add information to an ad, and their expected impact is one of the factors in Ad Rank.",
+          "upgrade": "Replaces filling in every asset type with an asset plan that maps each type to a buyer question (where are you, what does it cost, can I trust you, what else do you offer), treats sitelinks as second-choice destinations matched to stage of awareness, and adds a review routine with a remove-or-replace rule based on the asset report."
+        },
+        {
+          "slug": "ad-testing-conversion-per-impression",
+          "title": "Test Ads With a Metric That Balances Clicks and Conversions",
+          "level": "intermediate",
+          "objective": "Design an ad test, choose the winning ad with a metric that reflects both click rate and conversion rate, and record the learning.",
+          "baseline": "Brad Geddes — Advanced Google AdWords and his later writing on ad testing: test ads methodically and judge them on a combined measure such as conversion per impression or profit per impression rather than click rate alone.",
+          "upgrade": "Updates the method for responsive ads, where the platform rotates combinations and classic two-ad splits no longer exist: test one angle per ad rather than one word, use the platform's experiment tools for a clean split, pool the same angle across ad groups when volume is low, apply a minimum-data rule before calling a winner, and keep a testing log so findings carry over to landing pages and other channels."
+        },
+        {
+          "slug": "serp-audit-market-sophistication",
+          "title": "Stand Out on a Crowded Results Page With a Market Sophistication Audit",
+          "level": "intermediate",
+          "objective": "Audit the ads competing for a core search and write an ad that says something the rest of the page does not.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: stages of market sophistication, in which a claim that buyers have heard many times stops working and must be enlarged, then explained with a mechanism, then tied to the prospect's identity.",
+          "upgrade": "Makes sophistication measurable on the results page: capture the ads for your main search, tally the claims that every advertiser repeats, classify the stage, and lead with what is absent, such as a mechanism, a specific number or verifiable proof. It adds a sameness check for AI-written ad copy, which tends to reproduce the page's most common claims, and tracks click rate before and after the rewrite."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Landing Pages and Measurement: Making Clicks Count",
+      "description": "What happens after the click and how you know: keeping one promise from search to page, sending each intent to the right destination, tracking the conversions that matter, feeding lead quality back to the platform, and proving a change with an experiment.",
+      "lessons": [
+        {
+          "slug": "message-match-query-ad-landing-page",
+          "title": "Keep the Promise: Message Match From Search to Ad to Landing Page",
+          "level": "intermediate",
+          "objective": "Score the continuity between search, ad and landing page for each ad group and fix the weakest links first.",
+          "baseline": "Oli Gardner of Unbounce — message match, the practice of repeating the ad's promise in the landing page headline; grounded in Peter Pirolli and Stuart Card's information foraging theory, in which people follow information scent and leave when it fades.",
+          "upgrade": "Turns the principle into a scent audit: score three links (search to ad headline, ad headline to page headline, page headline to call to action) from zero to two for each ad group, then fix in order of spend. It adds the proving metric, conversion rate by ad group on the same page, and a caution on automated text insertion, which can match the words while breaking the promise."
+        },
+        {
+          "slug": "choose-landing-page-by-intent",
+          "title": "Send Each Search to the Right Page: Home, Category, Product or Dedicated",
+          "level": "intermediate",
+          "objective": "Choose the destination page type for each group of searches and decide when a dedicated landing page is worth building.",
+          "baseline": "Brad Geddes — Advanced Google AdWords: the destination should be the page that best answers the search, which is rarely the home page.",
+          "upgrade": "Supplies a destination table by search type (brand to a hub page, specific product to its product page, category to a filtered category page, problem searches to a dedicated page that teaches and then offers, comparison searches to a comparison page), a spend threshold that justifies building a dedicated page, and a reuse rule for small budgets. It also covers the newer risk of the platform choosing the destination for you, and when to restrict it."
+        },
+        {
+          "slug": "conversion-tracking-primary-and-secondary",
+          "title": "Track the Conversions That Matter and Tell the Algorithm Which Ones Count",
+          "level": "intermediate",
+          "objective": "Define a conversion action map that separates the actions bidding should optimize for from the actions you only observe, and verify the tracking is accurate.",
+          "baseline": "Avinash Kaushik — Web Analytics 2.0: macro conversions are the main business outcomes and micro conversions are the smaller actions that lead toward them, and both deserve measurement.",
+          "upgrade": "Applies the distinction to automated bidding, where anything marked as a goal becomes something the system buys more of: a map of primary actions to bid on and secondary actions to observe, a rule for valuing a micro conversion only when it demonstrably predicts revenue, and a tracking checklist covering double counting, consent and privacy-resilient setup. The proving metric is how closely platform conversions reconcile with real orders or leads."
+        },
+        {
+          "slug": "feed-lead-quality-back-to-google",
+          "title": "Feed Lead Quality Back to Google So It Stops Finding Junk Leads",
+          "level": "intermediate",
+          "objective": "Send downstream sales outcomes back into the ad platform and choose which pipeline stage to optimize toward.",
+          "baseline": "Established practice, supported by Google Ads offline conversion imports: lead generation advertisers upload what happened to each lead after the form or call, so bidding can learn from sales outcomes rather than form fills.",
+          "upgrade": "Adds a stage value ladder (lead, qualified lead, opportunity, sale, each valued at its probability of closing times deal value) and a decision rule for which stage to optimize toward given its monthly volume and the delay before it is known. It includes spam and duplicate defenses, and the metric that shows it working: lead-to-qualified rate by campaign, alongside cost per qualified lead."
+        },
+        {
+          "slug": "campaign-experiments-prove-a-change",
+          "title": "Prove a Change Worked With Campaign Experiments, Not Before-and-After Guesses",
+          "level": "intermediate",
+          "objective": "Set up a split campaign experiment for a bidding, matching or landing page change and read the result without fooling yourself.",
+          "baseline": "Claude Hopkins — Scientific Advertising: settle advertising questions with test campaigns and measured results rather than opinion.",
+          "upgrade": "Combines Hopkins with the discipline in Ron Kohavi and co-authors' Trustworthy Online Controlled Experiments: a written hypothesis and one primary metric chosen in advance, a split of the campaign's traffic rather than a before-and-after comparison, a run long enough to cover the conversion delay, and a decision rule for inconclusive results. It lists which search changes need an experiment and which are safe to simply make."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Bidding and Budgets: Working With the Algorithm",
+      "description": "Steering automated bidding instead of fighting it: choosing a strategy that fits your data, deriving targets from unit economics, changing things without resetting learning, bidding to customer value, and allocating budget by the return on the next dollar.",
+      "lessons": [
+        {
+          "slug": "bid-strategy-ladder-by-data-volume",
+          "title": "Pick a Bid Strategy for the Data You Actually Have",
+          "level": "intermediate",
+          "objective": "Choose a bid strategy for a campaign from its conversion volume and tracking reliability, and know when to move up or down.",
+          "baseline": "Established practice, following Google Ads Smart Bidding documentation: automated strategies set a bid for each auction toward a goal such as conversions, a target cost per acquisition, conversion value or a target return on ad spend.",
+          "upgrade": "Arranges the strategies as a ladder keyed to monthly conversion volume and confidence in tracking: capped click-based bidding while there is little data, then conversion-maximizing, then a cost target, then value-based bidding. Each rung has a graduation trigger and a fallback rule for when volume drops or tracking breaks, so the strategy matches the evidence available."
+        },
+        {
+          "slug": "set-cpa-and-roas-targets-from-unit-economics",
+          "title": "Set CPA and ROAS Targets From Your Unit Economics, Not Platform Suggestions",
+          "level": "intermediate",
+          "objective": "Derive a target cost per acquisition or return on ad spend from margins and payback period, and adjust it without choking volume.",
+          "baseline": "Alex Hormozi — $100M Leads: judge acquisition by lifetime gross profit against cost to acquire a customer, and aim for client-financed acquisition, where gross profit collected in the first thirty days covers the cost of getting the customer.",
+          "upgrade": "Translates those ideas into bidding inputs: break-even return on ad spend as one divided by gross margin, a target cost per acquisition from first-purchase gross profit and the payback period you can fund, and separate targets for new and returning customers. It adds a step rule for changing targets gradually and the warning sign of a target set too tight: spend and impression share falling while efficiency looks excellent."
+        },
+        {
+          "slug": "change-protocol-for-automated-bidding",
+          "title": "Protect the Learning Period: A Change Protocol for Automated Bidding",
+          "level": "intermediate",
+          "objective": "Make account changes on a schedule that lets automated bidding stabilize, and tell a real problem from normal fluctuation.",
+          "baseline": "Established practice, following Google Ads documentation: an automated bid strategy goes through a learning period after significant changes, and results during that period are less stable.",
+          "upgrade": "Supplies a change protocol: batch edits, one major change per campaign per learning cycle, limits on how far to move a target or budget in one step, a change log, and evaluation windows that wait out your conversion delay. It lists the legitimate reasons to intervene early and the right tool for each, such as excluding data after a tracking outage or flagging a short promotion in advance."
+        },
+        {
+          "slug": "value-based-bidding-customer-worth",
+          "title": "Bid to Value: Teach the Algorithm Which Customers Are Worth More",
+          "level": "advanced",
+          "objective": "Move a campaign from counting conversions to optimizing conversion value, using the best value signal the business can supply.",
+          "baseline": "Peter Fader — Customer Centricity: customers differ widely in lifetime value, so a business should direct its acquisition effort toward the kinds of customers who are worth the most.",
+          "upgrade": "Turns the principle into a four-step value ladder for search bidding: fixed values per conversion type, then actual transaction values, then margin-adjusted values, then predicted lifetime or new-customer value. It gives the data requirement and failure mode for each step, value adjustments by segment where real differences exist, and the proving metrics: profit and value per click rather than conversion count."
+        },
+        {
+          "slug": "allocate-budget-by-marginal-return",
+          "title": "Allocate Budget by Marginal Return, Not Average ROAS",
+          "level": "advanced",
+          "objective": "Estimate the return on the next dollar in each campaign and shift budget until scaling stops being profitable.",
+          "baseline": "Dan Kennedy — the maxim that the business able to spend the most to acquire a customer wins, which pushes advertisers to scale any campaign whose average return clears the target.",
+          "upgrade": "Fixes the blind spot in scaling on averages by adding the economic principle of diminishing returns: the last dollar earns less than the average dollar. You build a marginal cost-per-acquisition table from past spend steps or the platform's simulators, move budget from the worst marginal return to the best, and stop when the marginal figure reaches break-even. It also gives the cue to expand to another search engine or campaign type."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Shopping, Feeds and Performance Max",
+      "description": "Feed-driven and fully automated campaigns for stores and beyond: the product feed as your targeting, segmenting products by profit, setting up Performance Max with guardrails, seeing where its budget goes, and running every campaign type together without overlap.",
+      "lessons": [
+        {
+          "slug": "product-feed-is-your-keyword-list",
+          "title": "Treat Your Product Feed as Your Keyword List",
+          "level": "intermediate",
+          "objective": "Rewrite product titles and attributes so Shopping ads match the searches buyers actually use, and measure the effect.",
+          "baseline": "Established practice, following Google Merchant Center's product data specification: Shopping ads are matched to searches from product data such as title, description, product type and identifiers, not from keywords.",
+          "upgrade": "Adds a title formula ordered by how buyers search in your category (brand, product type and the attributes that appear most often in search terms), a routine for mining the search terms report to rewrite titles, and a feed health scorecard for disapprovals and missing attributes. Changes are tested on a subset of products and judged on impressions and clicks per product before rollout."
+        },
+        {
+          "slug": "segment-products-by-performance-and-margin",
+          "title": "Segment Products by Performance and Margin So Budget Follows Profit",
+          "level": "advanced",
+          "objective": "Tier a product catalog by spend, return and margin, and give each tier its own target and action.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: the 80/20 principle is fractal, so a small share of inputs produces most results, and the same imbalance repeats inside that top share.",
+          "upgrade": "Applies 80/20 at product level with a four-tier grid (proven sellers, promising products with little data, products that spend without selling, and products that get no impressions) carried into campaigns through custom labels. Each tier gets a different return target and action, and margin labels are added so targets reflect profit rather than revenue. Tiers are recalculated on a fixed schedule."
+        },
+        {
+          "slug": "performance-max-setup-with-guardrails",
+          "title": "Set Up Performance Max With Guardrails Instead of Blind Trust",
+          "level": "advanced",
+          "objective": "Launch a Performance Max campaign with the goals, exclusions and structure that keep automated reach pointed at profitable outcomes.",
+          "baseline": "Google Ads documentation: Performance Max is a goal-based campaign that serves across Google's inventory from one campaign, using your conversion goals, assets, feed and audience signals to find customers.",
+          "upgrade": "Adds the pre-launch guardrail checklist the setup flow does not insist on: accurate goals and values, brand exclusions, account-level negatives and placement exclusions, asset groups split by product theme or audience, steering inputs chosen deliberately, limits on automatic destination and asset creation, and new-customer settings. It ends with a regret review: list what the campaign could spend on that you would not have approved."
+        },
+        {
+          "slug": "performance-max-budget-diagnostics",
+          "title": "Open the Performance Max Black Box: Find Where the Budget Really Goes",
+          "level": "advanced",
+          "objective": "Run a recurring diagnostic on a Performance Max campaign and act on what its channel, search term, asset and product reports show.",
+          "baseline": "Established practice: Performance Max is analyzed through the reports it does expose, including channel breakdowns, search term insights, asset group reporting and product-level results.",
+          "upgrade": "Organizes those reports into a monthly scorecard of four questions (which channels take the spend, how much is brand search, which products get no coverage, and where it overlaps your Search campaigns) with a decision rule for each answer, such as adding brand exclusions when brand share is high or moving starved products into their own campaign."
+        },
+        {
+          "slug": "run-search-shopping-pmax-without-overlap",
+          "title": "Run Search, Shopping and Performance Max Together Without Paying Twice",
+          "level": "advanced",
+          "objective": "Assign each campaign type a clear role in the account and test whether an automated campaign adds sales or only reassigns them.",
+          "baseline": "Google Ads guidance, promoted as the Power Pair: run Search campaigns alongside Performance Max so that keyword targeting and automated reach cover different parts of demand.",
+          "upgrade": "Adds what the guidance leaves to the advertiser: a campaign role map stating which campaign owns brand, high-intent non-brand and each product group, the exclusions that enforce it, and an uplift experiment to check for cannibalization. Success is judged on a blended measure, total profit and new customers across the account, because campaign-level return figures can rise while the account stands still."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Diagnostics, Incrementality and the Edge of Search",
+      "description": "Advanced practice for running accounts at scale: a troubleshooting order for any drop, search term analysis with n-grams, testing whether brand ads are incremental, layering your own automation over the platform's, and preparing for AI answers and keywordless matching.",
+      "lessons": [
+        {
+          "slug": "troubleshooting-tree-for-performance-drops",
+          "title": "Diagnose a Performance Drop in Order: A Troubleshooting Tree for Any Account",
+          "level": "advanced",
+          "objective": "Trace a fall in conversions or efficiency to its cause by checking possible causes in a fixed order, and prescribe the matching fix.",
+          "baseline": "Frederick Vallaeys — Digital Marketing in an AI World: of the three roles left to search marketers as automation grows (doctor, pilot and teacher), the doctor diagnoses the account before prescribing a treatment.",
+          "upgrade": "Gives the doctor a protocol: a troubleshooting tree that checks tracking first, then demand, then competition, then your own recent changes, then the website, breaking conversions into impressions, click rate and conversion rate at each step. Every branch names the report to open and the fix it leads to, which prevents the common error of changing bids to cure a tracking or demand problem."
+        },
+        {
+          "slug": "n-gram-search-term-mining",
+          "title": "Mine Search Terms With N-Grams to Find Waste and Winners at Scale",
+          "level": "advanced",
+          "objective": "Aggregate search term data by word and phrase to find negative keyword candidates and expansion opportunities that single terms hide.",
+          "baseline": "Established practice: n-gram analysis, which splits search terms into one-, two- and three-word fragments and totals performance for each fragment across the whole account.",
+          "upgrade": "Adds action thresholds tied to your own targets (a fragment that has spent a multiple of target cost per acquisition with no conversions is a negative candidate; a fragment converting well above average becomes a keyword, ad group or landing page idea), a way to audit accounts where many search terms are no longer reported, a review cadence, and a wasted-spend percentage to track over time."
+        },
+        {
+          "slug": "brand-search-incrementality-test",
+          "title": "Find Out Whether Your Brand Search Ads Are Actually Incremental",
+          "level": "advanced",
+          "objective": "Judge how much of your brand search revenue would arrive anyway and design a holdout test sized for your account.",
+          "baseline": "Thomas Blake, Chris Nosko and Steven Tadelis — Consumer Heterogeneity and Paid Search Effectiveness: a large field experiment at eBay which found that paid ads on the company's own brand terms added little, because most of those visitors arrived through organic results anyway.",
+          "upgrade": "Fixes the blind spot of applying a result from a very well-known brand to everyone: a checklist of conditions that make brand ads incremental (competitors bidding on your name, weak organic coverage, the need to control the message), a geographic or time-based holdout design small accounts can run, measurement on total paid plus organic brand clicks and conversions, and a low-cost defensive setup if the test says keep them."
+        },
+        {
+          "slug": "automation-layering-rules-scripts-alerts",
+          "title": "Layer Your Own Automation on Top of Google's With Rules, Scripts and Alerts",
+          "level": "advanced",
+          "objective": "Build a monitoring and safeguard layer that catches costly failures in automated campaigns before they consume the budget.",
+          "baseline": "Frederick Vallaeys — Unlevel the Playing Field: automation layering, in which advertisers stack their own automations and controls on top of the platform's automation to monitor it and keep it aligned with business goals.",
+          "upgrade": "Makes the concept buildable for a small team: a starter stack of five safeguards (budget pacing, anomaly alerts on spend and conversions, broken destination checks, negative keyword conflict checks and a tracking heartbeat), prioritized by scoring each risk on damage and likelihood. It adds a rule for what to automate and what stays a human decision, including how to use AI assistants to write and review scripts safely."
+        },
+        {
+          "slug": "prepare-for-ai-answers-and-keywordless-matching",
+          "title": "Prepare Your Search Account for AI Answers and Keywordless Matching",
+          "level": "advanced",
+          "objective": "Identify the inputs that steer ads when keywords matter less, and run a controlled test of an AI-driven matching feature.",
+          "baseline": "Alistair Rennie and Jonny Protheroe at Google — Decoding Decisions: the messy middle, which describes buyers looping between exploration and evaluation between the first trigger and the purchase.",
+          "upgrade": "Updates the model for search results that answer in full sentences and for campaigns that match ads without keywords, where one conversational query can compress much of that loop. It gives a readiness checklist of the levers that remain (landing page content, feed and asset quality, conversion value data, exclusions, reporting by search theme) and a test plan: one campaign, a split experiment, judged on incremental conversions at target cost rather than click volume."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "track": "money-models",
+  "overview": "A single good offer wins a customer; a money model decides whether that customer funds your growth or drains your bank account. This track teaches the sequence around the core offer: attraction offers, upsells, order bumps, downsells, payment plans and continuity, and the first-30-day cash math that ties them together. It is for founders, freelancers and marketers who can already sell one thing and want every new customer to pay for the next one. You finish with a mapped, measured sequence of honest offers and a clear rule for which gap to fix first.",
+  "outcomes": [
+    "Map the full sequence of offers a customer meets, name the job of each one, and spot the empty or unmeasured slots",
+    "Calculate first-30-day gross profit per customer against acquisition cost and set an allowable spend from cash rather than hope",
+    "Design attraction, upsell, downsell, payment plan and continuity offers that fit your margins, capacity and sales motion",
+    "Measure offer rate, take rate and cash contribution per offer, and use them to find the one leak worth fixing first",
+    "Keep every offer in the sequence honest: real anchors, disclosed terms, fair trials and renewals nobody feels tricked into"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "The Money Model Map: Why One Offer Is Not a Business",
+      "description": "The foundations. You learn what a money model is, the three levers every sequence pulls, how to build a ladder that follows the buyer's next problem, and how to give each offer one clear job.",
+      "lessons": [
+        {
+          "slug": "map-your-money-model-four-offer-slots",
+          "title": "Map Your Money Model: The Four Offer Slots Every Business Needs to Fill",
+          "level": "beginner",
+          "objective": "Draw the sequence of offers a new customer currently meets and identify which of the four slots is empty, weak or unmeasured.",
+          "baseline": "Alex Hormozi — $100M Money Models: a money model is a deliberate sequence of attraction, upsell, downsell and continuity offers rather than a single product.",
+          "upgrade": "Turns the definition into a one-page Money Model Map: for each slot you record the offer, the moment it is made, the price, the take rate and the cash collected in the first 30 days. Empty and unmeasured slots are flagged, and a decision rule says which gap to fill first: the one closest to an existing point of sale, because it needs no new traffic."
+        },
+        {
+          "slug": "three-ways-to-grow-cheapest-lever",
+          "title": "Three Ways to Grow: Find the Cheapest Lever Before You Buy More Traffic",
+          "level": "beginner",
+          "objective": "Model the effect of improving customer count, transaction value and purchase frequency, and choose the lever that pays back fastest for your business.",
+          "baseline": "Jay Abraham — the three ways to grow a business: more customers, a larger average transaction, and more frequent purchases, which multiply rather than add.",
+          "upgrade": "Adds a sensitivity table and a decision rule. You model a ten percent lift on each lever, tie each lever to the offer type that moves it (attraction, upsell or bump, continuity), then rank them by cost and time to cash instead of by size of lift alone. This corrects the habit of defaulting to more customers, usually the slowest and most expensive of the three."
+        },
+        {
+          "slug": "value-ladder-rungs-follow-next-problem",
+          "title": "The Value Ladder, Rebuilt: Rungs That Follow the Buyer's Next Problem",
+          "level": "beginner",
+          "objective": "Redesign a value ladder so that each step solves a problem the previous step created or revealed, and measure how many buyers move between steps.",
+          "baseline": "Russell Brunson — DotCom Secrets: the value ladder, a series of offers that rise in value and price so a customer can ascend from a first small purchase to the premium offer.",
+          "upgrade": "Fixes two blind spots. Ladders drawn by price alone end up with unrelated products on the rungs, and they assume everyone must start at the bottom. The lesson adds a rung test (each rung must solve a problem the rung below created or exposed), a skip-ahead entry for buyers who are ready for a higher rung now, and the ascension rate between rungs as the metric that shows whether the ladder is real."
+        },
+        {
+          "slug": "problem-chain-find-your-next-offer",
+          "title": "The Problem Chain: Find Your Next Offer in the Problem Your Last One Creates",
+          "level": "beginner",
+          "objective": "Produce a ranked shortlist of upsell and continuity candidates from what customers actually struggle with after buying.",
+          "baseline": "Alex Hormozi — $100M Offers and $100M Money Models: every problem you solve reveals a new one, and the natural upsell is the solution to that next problem.",
+          "upgrade": "Combines the idea with jobs-to-be-done interviewing (Clayton Christensen, Bob Moesta) so the chain comes from behavior instead of brainstorming. You ask recent buyers what they bought, built or got stuck on in the 30 days after purchase, then score each next problem by how often it appears and how urgent it is. The output is a shortlist of next offers with evidence behind each one."
+        },
+        {
+          "slug": "front-end-vs-back-end-one-job-per-offer",
+          "title": "Front End vs Back End: Give Every Offer One Job and One Number",
+          "level": "beginner",
+          "objective": "Assign each offer in your sequence a single role and the one metric it should be judged on.",
+          "baseline": "Dan Kennedy — front-end and back-end income: the first sale buys a customer and the profit is made afterward. Ryan Deiss (DigitalMarketer) — Customer Value Optimization, with a tripwire to acquire buyers and profit maximizers to earn the margin.",
+          "upgrade": "Turns the distinction into a role card for every offer: acquire, recover acquisition cost, make profit, or retain. Each role gets exactly one success metric (cost per new customer, cash recovered per buyer, gross profit per buyer, months retained). This fixes the common error of judging a front-end offer on margin or a back-end offer on return on ad spend, which leads people to kill the wrong offer."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Client-Financed Acquisition: Make the First 30 Days Pay for Growth",
+      "description": "The cash math underneath every money model. You learn to measure what a new customer returns in the first 30 days, set an acquisition budget from that number, and pull cash forward without tricks.",
+      "lessons": [
+        {
+          "slug": "client-financed-acquisition-30-day-cash",
+          "title": "Client-Financed Acquisition: Get Each New Customer to Fund the Next One",
+          "level": "beginner",
+          "objective": "Calculate first-30-day gross profit per new customer against acquisition cost and say which growth zone your business is in.",
+          "baseline": "Alex Hormozi — $100M Leads and $100M Money Models: client-financed acquisition, where the gross profit collected from a customer in the first 30 days exceeds the cost of acquiring them, so growth is no longer limited by cash.",
+          "upgrade": "Adds a calculator with three zones based on the ratio of 30-day gross profit to acquisition cost: below one, growth consumes cash; around one, growth funds itself; comfortably above one, each customer helps buy the next. It uses cash actually collected rather than booked revenue, subtracts refunds and unpaid instalments, and shows which offer slot to work on in each zone."
+        },
+        {
+          "slug": "allowable-acquisition-cost-from-30-day-cash",
+          "title": "Whoever Can Spend the Most Wins: Set Your Allowable Acquisition Cost from Cash",
+          "level": "beginner",
+          "objective": "Set a maximum cost to acquire a customer based on money you actually collect inside your cash window.",
+          "baseline": "Dan Kennedy — the principle that the business able to spend the most to acquire a customer wins, which Russell Brunson repeats in DotCom Secrets as the reason to build a back end.",
+          "upgrade": "Fixes the way the principle gets misused: spending against a lifetime value that has not arrived yet. The lesson gives an allowable-cost worksheet built from gross profit collected within a window you can afford to wait (30, 60 or 90 days depending on your cash reserve), a safety margin for refunds, and a rule for raising the ceiling only after a new offer has proven its take rate."
+        },
+        {
+          "slug": "self-liquidating-offer-break-even-front-end",
+          "title": "The Self-Liquidating Offer: Recover Your Ad Spend Before the Real Sale",
+          "level": "beginner",
+          "objective": "Design a low-priced front-end offer whose job is to recover acquisition cost, and judge it on whether buyers go on to the core offer.",
+          "baseline": "Established direct-response practice: the self-liquidating offer, a front-end sale meant to cover its own advertising. Russell Brunson — DotCom Secrets: break-even funnels that acquire customers at no net cost.",
+          "upgrade": "Fixes the blind spot of judging the offer on front-end numbers only, which rewards bargain products that attract buyers who never purchase again. Adds a two-number scorecard, liquidation rate (front-end gross profit divided by ad spend) and 30-day ascension rate to the core offer, plus a rule: an offer that liquidates but does not ascend is a small product business, not a front end, and should be redesigned around the core offer's first problem."
+        },
+        {
+          "slug": "gross-profit-not-revenue-per-offer",
+          "title": "Gross Profit, Not Revenue: See What Each Offer Really Adds",
+          "level": "beginner",
+          "objective": "Work out the true contribution of each offer in your sequence after delivery costs, fees, refunds and commissions.",
+          "baseline": "Alex Hormozi — $100M Leads: measure customers by lifetime gross profit rather than revenue, because revenue hides what it costs to deliver.",
+          "upgrade": "Applies the idea offer by offer instead of to the customer as a whole. A contribution worksheet subtracts delivery cost, payment fees, refunds, sales commission and the cost of fulfilling bonuses from each offer, then multiplies by take rate to give gross profit per customer who saw it. An offer stays in the sequence only if that figure beats the best alternative use of the same slot."
+        },
+        {
+          "slug": "cash-timing-collect-sooner-with-honest-terms",
+          "title": "Cash Timing: Shorten the Gap Between Paying for a Customer and Getting Paid",
+          "level": "intermediate",
+          "objective": "Find the points in your sequence where cash arrives later than it needs to and move one of them earlier with a fair incentive.",
+          "baseline": "Established finance practice: the cash conversion cycle. Verne Harnish — Scaling Up: cash acceleration strategies that shorten the time between spending a dollar and getting it back.",
+          "upgrade": "Applies a finance tool to offer design. You list every point where money is collected later than it could be (monthly billing, invoices on terms, balances due at the end), then convert one into earlier collection using a real benefit to the buyer such as a prepay bonus, a deposit that reserves a slot, or an annual option. The metric is days to recover acquisition cost, measured before and after."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Attraction Offers: Win Customers Without Giving Away the Business",
+      "description": "The offers that turn strangers into first-time buyers. Each lesson takes one attraction offer, shows the math that makes it safe, and marks the line between a generous promotion and a misleading one.",
+      "lessons": [
+        {
+          "slug": "win-your-money-back-challenge-offer",
+          "title": "Win Your Money Back: Build a Challenge Offer That Rewards Customers for Results",
+          "level": "intermediate",
+          "objective": "Design a win-your-money-back offer with fair, trackable conditions and model its effect on first-30-day cash.",
+          "baseline": "Alex Hormozi — $100M Money Models: the win-your-money-back attraction offer, where customers pay up front and earn the money back, often as credit, by completing the actions that produce the result.",
+          "upgrade": "Adds a design checklist and the accounting most versions skip. Conditions must be objective, within the customer's control and tracked by you; they are disclosed in full before purchase and never changed afterward. The reward is modeled as a liability in your 30-day cash, with credit toward the next offer preferred to a cash refund. Two metrics prove it works: completion rate and the share of completers who continue."
+        },
+        {
+          "slug": "giveaways-that-create-buyers",
+          "title": "Giveaways That Create Buyers Instead of Freebie Hunters",
+          "level": "intermediate",
+          "objective": "Run a giveaway whose entrants are qualified prospects and whose follow-up offer is honest and profitable.",
+          "baseline": "Alex Hormozi — $100M Money Models: the giveaway attraction offer, in which one entrant wins the grand prize and everyone else is offered a partial credit toward the same thing.",
+          "upgrade": "Fixes the lead-quality problem and the honesty problem. The prize must be your own product so that only real prospects enter, the entry form asks one qualifying question, and the follow-up offer is described as what it is, a credit for entrants with a real deadline, never as having won. The lesson notes that promotion and sweepstakes rules differ by country, and adds the metric that matters: cost per paying customer compared with your normal channel."
+        },
+        {
+          "slug": "decoy-offer-without-bait-and-switch",
+          "title": "The Decoy Offer: Advertise the Basic Option and Sell the Better One, Honestly",
+          "level": "intermediate",
+          "objective": "Use a basic advertised offer to start conversations about a premium one while keeping the basic offer genuinely available and useful.",
+          "baseline": "Alex Hormozi — $100M Money Models: the decoy offer, where a free or discounted basic version is advertised and a more complete premium version is presented beside it when the prospect responds.",
+          "upgrade": "Draws two lines the original leaves to the reader. It separates this sales sequence from the decoy effect in pricing research (Huber, Payne and Puto's asymmetric dominance), and it separates both from bait and switch. A three-part honesty test applies: the advertised offer is always available, it delivers a real result on its own, and it is never disparaged or withheld. Premium take rate and satisfaction among basic buyers are tracked together."
+        },
+        {
+          "slug": "buy-x-get-y-free-margin-math",
+          "title": "Buy X Get Y Free: Run the Margin Math Before You Run the Promotion",
+          "level": "beginner",
+          "objective": "Compare a buy-X-get-Y-free offer with an equivalent discount on cash collected, units moved and gross profit, and choose the right structure.",
+          "baseline": "Alex Hormozi — $100M Money Models: the buy X get Y free attraction offer. Established retail practice: the buy-one-get-one promotion, which gives more product rather than less price.",
+          "upgrade": "Turns the tactic into a calculation. A side-by-side table compares the free-item structure with the same value given as a percentage discount, showing cash collected per order, units delivered and gross profit. A decision rule follows: use free items when the marginal cost of the extra unit is low and the buyer will use it, and avoid them when capacity is limited or the free unit replaces a purchase that would have happened anyway."
+        },
+        {
+          "slug": "pay-less-now-or-pay-more-later",
+          "title": "Pay Less Now or Pay More Later: Let Buyers Choose Their Own Risk",
+          "level": "intermediate",
+          "objective": "Offer a choice between a lower price today and a deferred full price, and predict the cash each path produces.",
+          "baseline": "Alex Hormozi — $100M Money Models: the pay less now or pay more later offer, which lets a prospect start without paying and be charged the full price later, or pay today at a discount.",
+          "upgrade": "Adds the conditions and the cash model. The offer fits only when serving a non-payer costs little and the customer sees a result before the deferred charge. Expected cash is calculated as the share choosing each path times the amount actually collected, including failed deferred charges. The deferred charge requires explicit authorization, plain-language terms and a reminder before billing, and the collection rate on the later path is the metric to watch."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Upsells and Order Bumps: Sell the Next Thing at the Right Moment",
+      "description": "How to raise what each customer spends by offering the next useful thing when they are ready for it. Covers timing, order bumps, and the four upsell structures, each with a script or rubric and an honesty check.",
+      "lessons": [
+        {
+          "slug": "classic-upsell-timing-the-next-thing",
+          "title": "The Classic Upsell: Offer the Next Thing the Moment the Need Appears",
+          "level": "beginner",
+          "objective": "Match each upsell to the point in the customer's experience where its problem becomes visible, and offer it there.",
+          "baseline": "Alex Hormozi — $100M Money Models: the classic upsell, offering the thing a customer needs to get full use of what they just bought. Established retail practice: suggestive selling at the counter.",
+          "upgrade": "Adds a timing map the original implies but does not spell out. There are four upsell moments: at purchase, immediately after, at the first win, and when a limit or milestone is reached. Each candidate upsell is assigned to the moment its problem first becomes real to the buyer, not to the moment that is convenient for the seller. Take rate by moment is the metric, and an upsell that fails at checkout is moved later before it is dropped."
+        },
+        {
+          "slug": "order-bumps-one-checkbox",
+          "title": "Order Bumps: Add One Checkbox That Raises the Value of Every Order",
+          "level": "beginner",
+          "objective": "Choose and write an order bump that lifts average order value without lowering checkout conversion.",
+          "baseline": "Established funnel and e-commerce practice: the order-form bump, a small add-on offered by checkbox at checkout, popularized by Russell Brunson and ClickFunnels order forms.",
+          "upgrade": "Adds a bump-fit rubric with four tests: it completes the main purchase, it can be understood in two lines, it is priced low enough that it does not reopen the buying decision, and it needs no extra work to deliver. The checkbox is never pre-ticked. Two numbers are tracked together, bump take rate and main checkout conversion, with the rule that a bump which lowers checkout conversion is removed however many people take it."
+        },
+        {
+          "slug": "menu-upsell-prescribe-and-unsell",
+          "title": "The Menu Upsell: Prescribe What They Need and Unsell What They Don't",
+          "level": "intermediate",
+          "objective": "Run a prescription-style upsell conversation that recommends a specific option, removes what is unnecessary, and ends in an easy either-or choice.",
+          "baseline": "Alex Hormozi — $100M Money Models: the menu upsell, which unsells what the customer does not need, prescribes what they do, offers an either-or choice, and uses the payment method already on file.",
+          "upgrade": "Combines it with Elmer Wheeler's advice to ask which rather than if (Tested Sentences That Sell) and with choice-overload research (Sheena Iyengar and Mark Lepper), giving a script template capped at two options. It adds the trust check the tactic depends on: unselling must be real, so refund rate and repeat purchase among prescribed buyers are tracked, and a prescription that everyone receives is rewritten because it is a pitch, not a diagnosis."
+        },
+        {
+          "slug": "anchor-upsell-premium-first-honestly",
+          "title": "The Anchor Upsell: Present the Premium Option First Without Faking It",
+          "level": "intermediate",
+          "objective": "Sequence a premium and a standard option so the standard feels reasonable, using only offers you genuinely sell and deliver.",
+          "baseline": "Alex Hormozi — $100M Money Models: the anchor upsell, presenting the premium option first so the main offer looks affordable by comparison. Robert Cialdini — Influence: the contrast principle and rejection-then-retreat.",
+          "upgrade": "Marks the line between anchoring and manipulation, then makes it measurable. The premium option must be something you would gladly deliver, priced on its real value, and explained as seriously as the standard one. A floor test applies: if nobody chooses the anchor over a meaningful number of presentations, it is a prop and must be improved or removed. Both the premium take rate and the standard close rate are tracked."
+        },
+        {
+          "slug": "rollover-upsell-credit-toward-upgrade",
+          "title": "The Rollover Upsell: Credit What They Already Paid Toward the Bigger Thing",
+          "level": "intermediate",
+          "objective": "Create an upgrade path that applies a previous purchase as credit, with limits that protect your margin.",
+          "baseline": "Alex Hormozi — $100M Money Models: the rollover upsell, crediting some or all of an earlier purchase toward a larger offer.",
+          "upgrade": "Adds guardrails and new uses. The credit has a window stated at the time of the first purchase, is capped at the amount paid, and is checked against the gross profit of the larger offer before it is promised. Beyond upgrades, the lesson applies it to unhappy customers who might otherwise ask for a refund and to lapsed customers returning. The metrics are upgrade rate inside the window and net cash per upgrader."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Downsells and Payment Plans: Save the Sale Without Cheapening the Offer",
+      "description": "What to do when a buyer says no. You learn to read the kind of no, respond with different terms or scope instead of a discount, and build payment plans that close and actually get paid.",
+      "lessons": [
+        {
+          "slug": "downsell-rule-change-terms-not-price",
+          "title": "The Downsell Rule: Change the Terms or the Scope, Never the Price of the Same Thing",
+          "level": "intermediate",
+          "objective": "Diagnose why a buyer declined and respond with the right kind of downsell, or with none at all.",
+          "baseline": "Alex Hormozi — $100M Money Models: a no usually means not this or not this way, so a downsell changes what is offered or how it is paid for instead of discounting the identical thing.",
+          "upgrade": "Adds a decision tree that starts from the objection. A cash-flow no leads to payment terms, a risk no to a trial, a scope no to a reduced version, and a fit no to a referral elsewhere with no downsell. This replaces reflex discounting, which teaches buyers to refuse first and is unfair to those who paid full price. The recovered-sale rate is tracked by branch so you can see which diagnosis you get wrong."
+        },
+        {
+          "slug": "payment-plan-downsells-terms-in-order",
+          "title": "Payment Plan Downsells: Offer Terms in an Order That Keeps Pay-in-Full Attractive",
+          "level": "intermediate",
+          "objective": "Structure pay-in-full and instalment options so most buyers who can pay up front do, and those who cannot still buy.",
+          "baseline": "Alex Hormozi — $100M Money Models: payment plan downsells, moving from pay-in-full toward progressively easier payment terms instead of lowering the price. John Gourville — research on pennies-a-day framing of periodic payments.",
+          "upgrade": "Adds the plan-design math. The first payment should cover acquisition cost plus the cost of delivering the first period, the plan should not run longer than delivery, and any difference between plan total and pay-in-full price is shown plainly beside the per-payment figure. You compare cash collected at 30 days and total collected between the two paths, and set the number of instalments from those figures."
+        },
+        {
+          "slug": "payment-plans-that-get-paid",
+          "title": "Payment Plans That Actually Get Paid: Design for Collection, Not Just the Close",
+          "level": "intermediate",
+          "objective": "Set up instalment terms and reminders so that contracted revenue turns into collected cash.",
+          "baseline": "Established practice in subscription and instalment billing: card-on-file autopay, retry schedules and payment reminders, often called dunning.",
+          "upgrade": "Turns scattered billing habits into a checklist applied before the sale closes: autopay with a backup payment method, a payment date the customer chooses, a reminder before each charge, and access rules for missed payments written in plain words and agreed up front. The metric is percentage of contracted value collected, tracked by sign-up month, with a rule to tighten the down payment when collection falls below the level your cash math assumed."
+        },
+        {
+          "slug": "trial-with-penalty-fair-design",
+          "title": "Trial With Penalty: Let Them Start Free If They Do the Work",
+          "level": "intermediate",
+          "objective": "Design a conditional free trial whose conditions help the customer succeed and whose charge surprises nobody.",
+          "baseline": "Alex Hormozi — $100M Money Models: the trial with penalty, a free trial that stays free as long as the customer meets agreed conditions and is charged if they do not.",
+          "upgrade": "Adds a fairness and effectiveness standard. Conditions are limited to actions that predict success, such as attending sessions or finishing setup, drawing on Robert Cialdini's commitment and consistency principle. The charge is stated in plain words before card details are taken and again before it is applied. Trial-to-paid conversion and dispute rate are tracked; if penalty charges become a meaningful share of revenue, the trial is making money from failure and must be redesigned."
+        },
+        {
+          "slug": "feature-downsells-remove-something-real",
+          "title": "Feature Downsells: Remove Something Real So the Lower Price Makes Sense",
+          "level": "intermediate",
+          "objective": "Build a reduced version of an offer that still delivers the core result and gives the buyer a way back up.",
+          "baseline": "Alex Hormozi — $100M Money Models: feature downsells, lowering the price by taking something out of the offer, such as the guarantee, a service component or the level of access.",
+          "upgrade": "Adds a removal ladder that ranks what to take out by cost saved against value the buyer loses: guarantee, speed, personal access, then bonuses. The reduced version must still produce the core result and carries a rollover credit toward the full offer. The lesson also adds the measurement most sellers skip, the cannibalization rate, by checking whether full-offer sales fall when the reduced version is introduced."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Continuity: Recurring Revenue Customers Choose to Keep",
+      "description": "Designing the recurring offer and the way people join it: choosing a model that fits a need that really recurs, joining incentives, commitment terms, trials and billing cadence.",
+      "lessons": [
+        {
+          "slug": "pick-your-continuity-model",
+          "title": "Pick Your Continuity Model: Find the Recurring Need Before You Build a Subscription",
+          "level": "intermediate",
+          "objective": "Decide whether your business has a genuine recurring need and select the subscription model that matches it.",
+          "baseline": "John Warrillow — The Automatic Customer: nine subscription models, from consumables and membership sites to front-of-the-line and peace-of-mind subscriptions, that almost any business can adapt.",
+          "upgrade": "Adds the test that comes before choosing a model. A need qualifies for continuity only if it recurs on its own, as replenishment, ongoing access or a result that must be maintained. A selection matrix then matches the nine models to that type of need and to your delivery capacity. The lesson is explicit that a subscription wrapped around a one-time need produces fast cancellations, and offers a prepaid package as the alternative."
+        },
+        {
+          "slug": "continuity-bonus-offers-that-drive-use",
+          "title": "Continuity Bonus Offers: Give a Joining Bonus That Makes Members Use What They Bought",
+          "level": "intermediate",
+          "objective": "Create a sign-up bonus for a recurring offer that raises both the join rate and second-month retention.",
+          "baseline": "Alex Hormozi — $100M Money Models: the continuity bonus offer, where joining the recurring program today comes with a bonus worth more than the first payment.",
+          "upgrade": "Fixes the blind spot that a bonus can buy the sign-up and lose the member. The bonus is chosen by one test: does it make the member use the subscription in the first 30 days? Setup help, a starter plan or a first-result session pass; unrelated gifts fail. Join rate is no longer the only measure: second-month retention of bonus joiners is compared with ordinary joiners, and a bonus that lifts joins but lowers retention is replaced."
+        },
+        {
+          "slug": "commitment-incentives-discounts-and-waived-fees",
+          "title": "Commitment Incentives: Trade a Longer Term for Savings Without Trapping Anyone",
+          "level": "intermediate",
+          "objective": "Offer a discount or waived fee in exchange for a commitment term and know whether it leaves you better off than month-to-month.",
+          "baseline": "Alex Hormozi — $100M Money Models: continuity discount offers, which give free time or a lower rate for a longer commitment, and waived fee offers, where a start-up fee is removed for customers who commit.",
+          "upgrade": "Adds a commitment calculator that uses your own cancellation pattern. Expected cash from a month-to-month member is compared with the committed plan after the discount, so you can see the largest incentive you can afford. Two honesty rules apply: a start-up fee must reflect real onboarding work, and early-exit terms are stated beside the price. The metrics are share of joiners choosing commitment and completion rate of the term."
+        },
+        {
+          "slug": "free-trials-with-a-small-commitment",
+          "title": "Free Trials That Convert: Ask for a Small Commitment Before the First Taste",
+          "level": "intermediate",
+          "objective": "Choose between a free and a paid entry to a recurring offer and set the commitment a prospect makes to get it.",
+          "baseline": "Claude Hopkins — Scientific Advertising: samples should go to interested people who ask for them and be judged by cost per customer, not by how many are handed out. Established software practice: trials with and without a payment method required.",
+          "upgrade": "Updates a century-old rule for trials, audits and first sessions. A commitment ladder ranks what you can ask for before the trial (an application, a booked time, a setup task, a payment method) by how much it filters and how many people it loses. The decision rule uses the cost of serving a trial user: the more a trial costs you, the higher the commitment. Cost per paying customer replaces cost per trial as the number to manage."
+        },
+        {
+          "slug": "billing-cadence-monthly-annual-prepaid",
+          "title": "Billing Cadence: Choose Monthly, Annual or Prepaid for Usage as Well as Cash",
+          "level": "advanced",
+          "objective": "Select and present billing intervals that improve cash collection without reducing how much customers use the product.",
+          "baseline": "John Gourville and Dilip Soman — Pricing and the Psychology of Consumption (Harvard Business Review): how and when customers pay affects how much they use what they bought, and usage drives renewal.",
+          "upgrade": "Combines their finding with the cash logic of client-financed acquisition, which pushes toward annual prepayment. The lesson gives a rule for having both: take the annual payment for cash, then recreate a monthly rhythm with usage prompts, progress summaries and a pre-renewal check-in. Renewal rate by billing interval and usage in the last 60 days of a term show whether prepayment is quietly costing you renewals."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Assemble the Sequence: Build, Order and Measure the Whole Model",
+      "description": "Putting the pieces together. You learn the order to build in, how many offers to make and when, which patterns fit which kind of business, the scorecard that finds the leak, and the failures that undo a money model.",
+      "lessons": [
+        {
+          "slug": "build-in-stages-one-offer-at-a-time",
+          "title": "Build in Stages: Prove One Offer Before You Add the Next",
+          "level": "intermediate",
+          "objective": "Plan the order in which you add offers to your sequence and define the evidence required before moving on.",
+          "baseline": "Alex Hormozi — $100M Money Models: build a money model one offer at a time, getting customers reliably first, then adding upsells, downsells and continuity in turn, instead of launching everything at once.",
+          "upgrade": "Adds stage gates with numbers, so that moving on is a decision and not a mood. Each offer must hold a stable take rate across a set number of buyers and a refund rate inside your limit before the next is built. A written log records what changed and when, so results can be traced to one offer. The lesson also covers the exception: when an existing customer base makes continuity the right first move."
+        },
+        {
+          "slug": "offer-order-and-count-per-session",
+          "title": "Offer Order and Count: How Many Offers to Make Before You Wear Out the Yes",
+          "level": "advanced",
+          "objective": "Decide how many offers a customer sees in one buying session, in what order, and when to stop.",
+          "baseline": "Joseph Sugarman — Triggers: the consistency trigger, the observation that someone who has just committed to a purchase is unusually open to a related add-on. Established funnel practice: the post-purchase one-time-offer sequence.",
+          "upgrade": "Fixes what the principle leaves open: how far to push it. Sequencing rules order offers by relevance to the purchase just made rather than by price, cap the number per session, and stop after a second refusal. Refund rate, support complaints and 90-day repeat purchase are compared by number of offers shown, so you can find the point where another offer earns a little today and costs more later."
+        },
+        {
+          "slug": "money-model-patterns-by-business-type",
+          "title": "Match the Model to the Business: Sequences for Services, Products, Software and Local",
+          "level": "advanced",
+          "objective": "Choose a starting money model pattern that suits your margins, capacity and sales motion, and adapt it.",
+          "baseline": "Alex Hormozi — $100M Money Models: the four offer types combined into a sequence. Russell Brunson — DotCom Secrets: the value ladder as a general template for any business.",
+          "upgrade": "Replaces one generic template with a selection worksheet. Four inputs, gross margin, capacity limits, cost to serve one more customer, and whether a person or a page makes the sale, point to one of four starting patterns for service, physical product, software and local businesses. Each pattern says which attraction, upsell, downsell and continuity structures usually fit and which to avoid, with the reasoning shown so members can adapt rather than copy."
+        },
+        {
+          "slug": "money-model-scorecard-offer-rate-take-rate",
+          "title": "The Money Model Scorecard: Offer Rate, Take Rate and the Leak to Fix First",
+          "level": "advanced",
+          "objective": "Build a per-offer scorecard and use it to pick the single improvement with the largest effect on first-30-day cash.",
+          "baseline": "Eliyahu Goldratt — The Goal: a system improves only when its constraint improves, so effort spent elsewhere is wasted.",
+          "upgrade": "Applies the theory of constraints to an offer sequence with four numbers per slot: offer rate (the share of eligible customers who were actually shown the offer), take rate, gross profit per taker, and contribution to 30-day cash. Offer rate exposes the most common hidden leak, offers that are designed but not consistently made. A fixed order of repair follows: offer rate first, then take rate, then the offer itself, and price last."
+        },
+        {
+          "slug": "money-model-failures-cannibalization-discount-spiral",
+          "title": "When More Offers Make Less Money: Cannibalization, Over-Stacking and the Discount Spiral",
+          "level": "advanced",
+          "objective": "Detect the three most common ways an added offer reduces total profit per customer, and correct each one.",
+          "baseline": "Established practice in pricing and merchandising: incremental analysis, judging a new offer by what it adds after subtracting the sales it displaces.",
+          "upgrade": "Turns the principle into three diagnostics with thresholds you set in advance. A holdout comparison shows total gross profit per customer with and without the new offer, which reveals cannibalization. An over-stacking check watches checkout completion and refunds as offers are added. A discount-spiral check tracks the share of sales closing on a downsell over time. Each has a rule for whether to remove, move or redesign the offer."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Mastery: Premium Back Ends, Expansion, Trust and the Current Edge",
+      "description": "Advanced design for mature money models: a premium tier for the few who want far more, upgrades triggered by demonstrated value, smaller yeses at the point of cancellation, renewals that keep trust, and AI-chosen next offers with guardrails.",
+      "lessons": [
+        {
+          "slug": "power-curve-premium-back-end",
+          "title": "The Power Curve: Build a Premium Back End for the Few Who Want Far More",
+          "level": "advanced",
+          "objective": "Identify the customers likely to buy a much higher-priced offer and validate that offer before building it.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: the power curve, the observation that a small share of any customer base is willing to spend many times more than the average if given something to buy.",
+          "upgrade": "Treats the curve as a hypothesis to test rather than a promise. You rank customers by spend and engagement, present a described premium offer to the top group, and take deposits before building anything. Capacity is designed in from the start, since premium offers usually consume the founder's time. Two metrics show whether the back end is real: premium take rate in the top group and the share of total gross profit it produces."
+        },
+        {
+          "slug": "expansion-offers-triggered-by-value",
+          "title": "Expansion Offers: Trigger the Upgrade When the Customer Has Just Seen the Value",
+          "level": "advanced",
+          "objective": "Define the usage or result signals that should trigger an upgrade offer and build the offer around them.",
+          "baseline": "David Skok — SaaS metrics: expansion revenue and negative churn, where growth in existing accounts outpaces what cancellations remove. Established software practice: land and expand.",
+          "upgrade": "Carries the idea beyond software and makes it operational. A trigger table lists the signals that show a customer has outgrown their current purchase, such as reaching a usage limit, adding team members or hitting a result milestone, and pairs each with a specific upgrade and message. Offers are made at those moments and not on a calendar. Net revenue retention, and upgrade rate per trigger, show which signals are worth acting on."
+        },
+        {
+          "slug": "downgrade-and-pause-paths",
+          "title": "Downgrade and Pause Paths: Offer a Smaller Yes Before a Customer Leaves",
+          "level": "advanced",
+          "objective": "Design reduced and paused versions of a recurring offer that fit the main reasons customers cancel, without obstructing cancellation.",
+          "baseline": "Alex Hormozi — $100M Money Models: the downsell principle that a no often means not this way. Established subscription practice: pause and lower-tier options offered when a customer moves to cancel.",
+          "upgrade": "Applies downsell logic to the cancellation moment with a decision tree by stated reason: cost leads to a lighter tier, lack of time to a pause with a set return date, and a finished goal to a maintenance or alumni option. Cancelling stays one clear step at every point. The measure is not the save rate alone but how many saved customers are still active 90 days later, since a customer who leaves the following month was only delayed."
+        },
+        {
+          "slug": "automatic-renewals-without-the-trap",
+          "title": "Automatic Renewals Without the Trap: Continuity Nobody Feels Tricked Into",
+          "level": "advanced",
+          "objective": "Attach a recurring offer to a purchase with disclosure, reminders and cancellation that protect trust and reduce disputes.",
+          "baseline": "Dan Kennedy and the information-marketing tradition — forced continuity, a recurring membership that begins automatically with a purchase or trial. Richard Thaler and Cass Sunstein — Nudge: the power of defaults.",
+          "upgrade": "Sets a consent standard for a tactic that easily crosses the line. The recurring charge is stated beside the buy button in plain words, a reminder is sent before the first charge and before any annual renewal, and cancelling takes no more effort than joining. Dispute rate, first-cycle refund requests and surprise-charge complaints become the health metrics. Educational, not legal advice: automatic-renewal rules differ by country and change."
+        },
+        {
+          "slug": "ai-next-best-offer-with-guardrails",
+          "title": "Money Models in the AI Era: Personalize the Next Offer Without Losing Trust",
+          "level": "advanced",
+          "objective": "Use purchase and usage data to choose which offer each customer sees next, inside rules that keep the process fair and measurable.",
+          "baseline": "Established e-commerce practice: recommendation-based cross-selling from purchase history. Alex Hormozi — $100M Money Models: the menu upsell's instruction to prescribe what the customer needs.",
+          "upgrade": "Updates prescription for a market where AI can select and word the next offer for every customer. Guardrails come first: a fixed catalogue with the same price for everyone, written rules a person reviews, and no use of sensitive data to guess who is desperate. A holdout group that receives the standard sequence shows whether personalization adds gross profit per customer, and complaint and unsubscribe rates check that relevance has not turned into pressure."
+        }
+      ]
+    }
+  ]
+}

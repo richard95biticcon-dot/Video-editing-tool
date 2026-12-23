@@ -1,0 +1,389 @@
+{
+  "track": "agency-services",
+  "overview": "How to market and package expertise when the product is your thinking. For agency owners, consultants, coaches and freelancers who are tired of competing on hours, free pitches and referrals alone. You will specialize until you are hard to substitute, turn custom work into products with clear scope, build proof and authority that sell before the first call, run a pipeline sized to your real capacity, and set fees on the value of the outcome instead of the time it takes.",
+  "outcomes": [
+    "Choose and declare a specialization narrow enough to make you hard to substitute and large enough to sustain the firm",
+    "Package custom work into productized services, paid diagnostics and retainers with scope boundaries that protect margin",
+    "Build a proof and authority system - case studies, references, a point of view and one deep authority asset - that pre-sells prospects",
+    "Run a client acquisition rhythm sized backwards from capacity, with a qualification policy that keeps poor-fit work out",
+    "Replace free pitching and hourly quotes with value conversations, option-based proposals and capacity-aware pricing"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Sell Expertise, Not Hours",
+      "description": "The foundations of an expertise business: who holds the power in a client relationship, what kind of practice you are really running, why billing by the hour works against you, which delivery model you can sustain, and what makes a stranger trust you enough to hire you.",
+      "lessons": [
+        {
+          "slug": "expert-or-vendor-power-audit",
+          "title": "Expert or Vendor? Audit Who Holds the Power in Your Client Relationships",
+          "level": "beginner",
+          "objective": "Recognize the signals that a prospect is treating you as an interchangeable vendor and change the first behavior that causes it.",
+          "baseline": "Blair Enns - The Win Without Pitching Manifesto: power in the buy-sell relationship comes from how few substitutes the client believes exist, and the expert leads the engagement while the vendor follows the client's process.",
+          "upgrade": "Turns the principle into a ten-signal vendor audit scored across your last five deals (who set the buying process, who wrote the brief, whether unpaid ideas were requested, when price first came up), with one specific behavior change mapped to each signal so you fix the lowest-scoring one first instead of trying to 'act like an expert' in general."
+        },
+        {
+          "slug": "brains-grey-hair-procedure-practice-type",
+          "title": "Brains, Grey Hair or Procedure: Market the Kind of Practice You Actually Run",
+          "level": "beginner",
+          "objective": "Classify your work into one of three practice types and align your marketing message, proof and pricing with what that type of client buys.",
+          "baseline": "David Maister - Managing the Professional Service Firm: client work falls into brains (novel problems), grey hair (experience with familiar problems) and procedure (efficient execution of known tasks), and each needs different staffing and economics.",
+          "upgrade": "Extends Maister's operating model into a marketing map he did not write: for each type, the buying criterion the client uses, the proof that persuades them, the channel that reaches them and the fee logic that fits - plus a mismatch check that flags the common failure of marketing brains-level insight while delivering procedure-level work."
+        },
+        {
+          "slug": "hourly-billing-migration-ladder",
+          "title": "Why Hourly Billing Punishes You for Getting Better - and How to Move Off It",
+          "level": "beginner",
+          "objective": "Explain how billing by the hour misaligns you with clients and choose the right next billing model for each service you sell.",
+          "baseline": "Ronald J. Baker - Implementing Value Pricing, and Jonathan Stark - Hourly Billing Is Nuts: selling time caps income, rewards slowness, and puts the risk of overruns on the client instead of the expert.",
+          "upgrade": "Fixes the blind spot that not every engagement can be value priced on day one: a three-rung migration ladder (hourly, fixed-scope project price, outcome-anchored fee) with a decision rule based on two questions - how certain is the scope, and how measurable is the value - so you know which rung each service belongs on now and what would let it move up."
+        },
+        {
+          "slug": "delivery-model-capacity-ceiling",
+          "title": "Done-For-You, Done-With-You or Do-It-Yourself: Pick a Delivery Model You Can Sustain",
+          "level": "beginner",
+          "objective": "Compare delivery models for the same expertise by the expert time each consumes and choose the one that fits your capacity and your client's ability to implement.",
+          "baseline": "Alex Hormozi - $100M Offers: the same solution can be delivered at different levels of buyer effort (do-it-yourself, done-with-you, done-for-you) and personal attention (one-to-one, small group, one-to-many).",
+          "upgrade": "Adds the capacity column the offer-design view leaves out: for each delivery option calculate expert hours per client and the maximum clients you can serve, then apply a decision rule that weighs that ceiling against whether your typical client has the skill and time to implement - so you do not sell a model that is attractive on paper and breaks delivery at ten clients."
+        },
+        {
+          "slug": "trust-equation-presale-audit",
+          "title": "The Trust Equation: Diagnose Why Qualified Prospects Still Hesitate to Hire You",
+          "level": "beginner",
+          "objective": "Score your pre-sale marketing against the four components of trust and fix the weakest one.",
+          "baseline": "David Maister, Charles Green and Robert Galford - The Trusted Advisor: trust rises with credibility, reliability and intimacy and falls with self-orientation.",
+          "upgrade": "Applies an equation written for advisor conversations to everything a prospect sees before the first call: each component is mapped to concrete marketing evidence (proof assets, response time and process visibility, how specifically you describe their situation, how much of your site talks about you) and scored, with a note on why generic AI-written outreach now reads as high self-orientation."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Specialization That Makes You Hard to Replace",
+      "description": "Choosing and declaring a focus: why narrowing increases opportunity, vertical versus horizontal specialization, sizing the niche, a positioning statement other people can refer from, and a test of whether your expertise in the niche is real yet.",
+      "lessons": [
+        {
+          "slug": "narrow-the-marketing-not-the-door",
+          "title": "Narrow the Marketing, Not the Door: Specialize Without Betting the Firm",
+          "level": "beginner",
+          "objective": "Quantify what specializing would really cost you in revenue and plan a staged move into a focus instead of an all-or-nothing leap.",
+          "baseline": "Blair Enns - The Win Without Pitching Manifesto, 'We will specialize': deep expertise requires focus, and focus is what reduces the client's alternatives and shifts power to the firm.",
+          "upgrade": "Fixes the all-or-nothing framing that keeps most firms generalist: a revenue-at-risk check on your last twenty clients shows how much income the focus would actually exclude, and a staged rule - all outbound marketing goes to the niche while off-niche inbound work is still accepted until niche revenue passes a threshold you set - lets you specialize without a cash gap."
+        },
+        {
+          "slug": "vertical-or-horizontal-specialization-matrix",
+          "title": "Vertical or Horizontal: Choose the Specialization That Fits Your Firm",
+          "level": "beginner",
+          "objective": "Decide between specializing by industry or by problem using a scored comparison instead of instinct.",
+          "baseline": "David C. Baker - The Business of Expertise: a firm can position vertically (an industry) or horizontally (a problem, discipline or audience across industries), and each has different trade-offs in findability and variety.",
+          "upgrade": "Turns the trade-off into a decision matrix that scores each candidate focus on four things you can check this week - whether prospects can be listed and reached, how much proof you already hold, whether you would enjoy a decade of it, and how exposed the work is to automation - with a tie-break rule that favors the option where you can name fifty prospects today."
+        },
+        {
+          "slug": "niche-size-test-counting-method",
+          "title": "The Niche Size Test: Count Prospects and Competitors Before You Commit",
+          "level": "beginner",
+          "objective": "Estimate whether a specialization is too small, too crowded or viable for a firm of your size.",
+          "baseline": "David C. Baker - The Business of Expertise: a viable positioning has enough prospects to sustain the firm and some, but not too many, direct competitors, and he offers rule-of-thumb ranges for both.",
+          "upgrade": "Adds a thirty-minute counting method using association directories and professional network searches, then scales the guideline to your own firm with capacity math - new clients needed per year divided by realistic conversion at each stage gives the minimum prospect pool - so a solo consultant and a twenty-person agency get different answers from the same test."
+        },
+        {
+          "slug": "referable-positioning-statement",
+          "title": "Write a Positioning Statement a Stranger Could Refer You From",
+          "level": "beginner",
+          "objective": "Draft a one-sentence positioning statement naming your discipline, market and expensive problem, and test whether other people can repeat it.",
+          "baseline": "Jonathan Stark - the laser-focused positioning statement (discipline, target market, expensive problem, unique difference), and Philip Morgan - The Positioning Manual for Indie Consultants.",
+          "upgrade": "Adds the missing test of whether the statement works in someone else's mouth: read it to three people outside your field, ask a day later who they would send to you, and revise until the answers match - plus an expensive-problem check that ties the statement to a trigger event a referrer can actually notice."
+        },
+        {
+          "slug": "twenty-insights-test-insight-log",
+          "title": "The Twenty Insights Test: Prove Your Specialization Is More Than a Label",
+          "level": "intermediate",
+          "objective": "Test the depth of your expertise in a niche and start a habit that turns client work into original insight.",
+          "baseline": "David C. Baker - The Business of Expertise: expertise is pattern matching earned by seeing similar situations repeatedly, and a quick test is whether you can write down twenty real insights about your focus.",
+          "upgrade": "Turns a pass-fail test into a system: a five-minute insight log completed after every engagement, and a three-part filter for what counts now that AI produces generic tips for free - the insight must contradict common advice, rest on a pattern you saw across several engagements, and name a specific consequence for the client."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Productized Services and Packaging",
+      "description": "Turning custom work into things clients can buy without a negotiation: productized services, paid diagnostics, a named process, retainers that sell access rather than hours, and scope boundaries written before the sale.",
+      "lessons": [
+        {
+          "slug": "productize-custom-service-spec",
+          "title": "Turn a Custom Service into a Product: Fixed Scope, Fixed Price, Fixed Timeline",
+          "level": "intermediate",
+          "objective": "Select the service most ready to productize and write a one-page product spec for it.",
+          "baseline": "Established practice: the productized service - a standardized scope sold at a set price - popularized among agencies and consultants by practitioners such as Brian Casel.",
+          "upgrade": "Adds a readiness rule and a template: productize only work you have delivered at least five times with most steps repeating, then fill a one-page spec (who it is for, inputs the client must supply, deliverables, explicit exclusions, timeline, price) and track effective hourly rate per unit sold to know whether the product is priced and scoped correctly."
+        },
+        {
+          "slug": "paid-diagnostic-before-prescription",
+          "title": "The Paid Diagnostic: Get Paid to Find the Problem Before You Propose the Fix",
+          "level": "intermediate",
+          "objective": "Design a paid diagnostic engagement that stands on its own and leads naturally to larger work.",
+          "baseline": "Blair Enns - The Win Without Pitching Manifesto ('We will diagnose before we prescribe' and 'We will not solve problems before we are paid'), and Brennan Dunn - the paid roadmapping session.",
+          "upgrade": "Adds a design template and a metric: the diagnostic must produce a deliverable the client could take to any provider, be priced as a meaningful fraction of the typical engagement, and be judged by its conversion to follow-on work - with guidance on what to change when conversion is low, and why a rate near one hundred percent suggests it is a disguised sales call."
+        },
+        {
+          "slug": "named-process-decisions-and-artifacts",
+          "title": "Name and Map Your Process So Clients Buy the Method, Not the Hours",
+          "level": "intermediate",
+          "objective": "Document your way of working as a named, step-by-step process in which every step has a visible output.",
+          "baseline": "Established practice in professional services: presenting your approach as a named proprietary process so buyers can see how the result is produced.",
+          "upgrade": "Fixes the reason most agency processes are interchangeable ('discover, design, deliver'): an honesty test requiring every step to state its input, the decision made and the artifact the client receives, with steps named after decisions specific to your niche and each one mapped to the client anxiety it removes."
+        },
+        {
+          "slug": "retainers-access-not-hours",
+          "title": "Retainers That Sell Access, Not a Bucket of Hours",
+          "level": "intermediate",
+          "objective": "Choose the right recurring arrangement for a client and define its boundaries so it stays profitable.",
+          "baseline": "Alan Weiss - Million Dollar Consulting: a true retainer buys access to the consultant's judgment, not a block of time or a list of deliverables.",
+          "upgrade": "Separates three recurring models that are usually blurred - advisory access (Weiss), a recurring-deliverable subscription (the model Ronald Baker and Paul Dunn describe in Time's Up!) and reserved capacity - with a decision rule for which fits a given client, a boundary template (who may contact you, through which channel, expected response time) and a quarterly value review that protects renewal."
+        },
+        {
+          "slug": "scope-boundaries-exclusions-change-rules",
+          "title": "Scope Boundaries That Protect Margin: Write Exclusions and Change Rules Before You Sell",
+          "level": "intermediate",
+          "objective": "Write a scope with inclusions, exclusions and assumptions, and handle a change request without damaging the relationship.",
+          "baseline": "Established practice: the statement of work with a change-order process for anything outside the agreed scope.",
+          "upgrade": "Adds a three-column scope template (included, excluded, assumed), a short script for the moment a client asks for something extra, and a scope-creep metric - unbilled hours as a share of sold hours per engagement - with a threshold that tells you whether the fix is a tighter scope, a higher price or a different client."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Case Studies and Proof",
+      "description": "Building the evidence that lets a prospect believe you before they have worked with you: a proof inventory matched to buyer doubts, case studies built around decisions, capturing results deliberately, honest proof when you are new, and reference calls.",
+      "lessons": [
+        {
+          "slug": "proof-inventory-doubt-matrix",
+          "title": "Build a Proof Inventory: Match Every Buyer Doubt to a Piece of Evidence",
+          "level": "intermediate",
+          "objective": "List the doubts a service buyer holds and audit which ones your current proof does and does not answer.",
+          "baseline": "Gary Bencivenga - proof-driven persuasion: buyers rarely lack desire; they lack belief, so the claim with the strongest proof wins.",
+          "upgrade": "Converts the principle into a doubt-by-proof matrix built for service firms: rows are the doubts specific to hiring expertise (have you solved this for someone like me, will the people I met do the work, how much of my time will it take, what happens if it fails), columns are proof types, and the empty cells become a ranked production list with a note on where in the buying process each asset is shown."
+        },
+        {
+          "slug": "decision-centered-case-studies",
+          "title": "Write Case Studies Around the Client's Decision, Not Your Deliverables",
+          "level": "intermediate",
+          "objective": "Write a case study that a prospect in the same situation can use to justify hiring you.",
+          "baseline": "Established practice: the problem-solution-result case study format.",
+          "upgrade": "Adds the three elements the standard format omits and prospects look for: the stakes and the alternatives the client considered, the hard judgment call made during the work, and a result stated with its baseline, time frame and an honest account of what else contributed - plus a rule from Robert Cialdini's work on social proof to lead with the case most similar to the reader rather than the most impressive logo."
+        },
+        {
+          "slug": "capture-results-baseline-at-kickoff",
+          "title": "Capture Results on Purpose: Set the Baseline Before the Work Starts",
+          "level": "intermediate",
+          "objective": "Set up every engagement so that measurable proof exists at the end without a scramble.",
+          "baseline": "Alan Weiss - Million Dollar Consulting: agree the objectives and the measures of success with the buyer before the project begins.",
+          "upgrade": "Reuses Weiss's measures as a proof pipeline: a baseline snapshot at kickoff, scheduled check-ins after delivery, and a permission clause in the agreement - with specific fallbacks for the two cases that stall most firms, results that cannot be measured directly (proxy measures and client-observed changes) and results that are confidential (anonymized but situation-specific write-ups)."
+        },
+        {
+          "slug": "honest-proof-without-clients",
+          "title": "Proof When You Have No Clients Yet: Build Credibility Without Faking It",
+          "level": "beginner",
+          "objective": "Assemble credible evidence for a new service or niche using structured pilots and public demonstration.",
+          "baseline": "Alex Hormozi - $100M Leads: when starting out, work with a handful of people for free or at a steep discount in exchange for feedback and testimonials.",
+          "upgrade": "Fixes the side effects of free work in an expertise business - poor-fit clients and a vendor dynamic from day one - with a conditional pilot (stated full price, defined scope, agreed measurement, case-study permission, limited number) and two other honest sources of proof: public teardowns that demonstrate your thinking, and results from previous employment credited accurately."
+        },
+        {
+          "slug": "reference-calls-that-close",
+          "title": "Turn Happy Clients into References Who Help Prospects Decide",
+          "level": "intermediate",
+          "objective": "Run a small reference program that gives late-stage prospects a credible peer to talk to without wearing out your clients.",
+          "baseline": "Robert Cialdini - Influence: under uncertainty people look to what similar others have done, so social proof is strongest when it comes from someone the buyer sees as like themselves.",
+          "upgrade": "Turns the principle into an operating procedure for the highest-trust form of proof a service firm has: choose references by similarity to the prospect, offer the call only once the prospect is decision-ready, brief the client on the prospect's concern without scripting them, cap how often each client is asked, and close the loop with thanks and the outcome."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Authority Marketing",
+      "description": "Becoming the firm prospects already believe before they call: a point of view worth paying for, a clear line between what you teach free and what you charge for, publishing the answers competitors hide, speaking where buyers gather, and choosing the next authority asset.",
+      "lessons": [
+        {
+          "slug": "point-of-view-clients-pay-for",
+          "title": "Develop a Point of View Clients Will Pay to Hear",
+          "level": "intermediate",
+          "objective": "Write a single, defensible argument about your niche that reframes how prospects see their problem.",
+          "baseline": "Matthew Dixon and Brent Adamson - The Challenger Sale: the most effective sellers teach buyers something new about their own business that changes how they see the problem.",
+          "upgrade": "Moves the idea from the sales call to the firm's public authority with a formula and three tests: state what most of your niche believes, what you have observed across your own engagements, and what to do instead - then check that a credible person could disagree, that the evidence comes from your work, and that the argument leads back to your specialization."
+        },
+        {
+          "slug": "teach-general-charge-for-specific",
+          "title": "Teach the General, Charge for the Specific: What Experts Should Give Away",
+          "level": "intermediate",
+          "objective": "Decide what expertise to publish freely and what to reserve for paid work, and explain the line to a prospect asking for free advice.",
+          "baseline": "Alex Hormozi - $100M Leads: give away the secrets and sell the implementation; set against Blair Enns - The Win Without Pitching Manifesto: 'We will not solve problems before we are paid.'",
+          "upgrade": "Reconciles two teachings that seem to conflict with one rule - teach principles and patterns publicly, diagnose a specific client's situation for a fee, and never prescribe a custom solution unpaid - delivered as a classification table for your own material and a script for redirecting a 'can I pick your brain' request to a paid diagnostic."
+        },
+        {
+          "slug": "publish-pricing-and-fit-for-custom-services",
+          "title": "Publish the Answers Other Firms Hide: Pricing, Problems and Who You Are Not For",
+          "level": "intermediate",
+          "objective": "Create honest pricing and fit content for a custom service so inquiries arrive pre-qualified.",
+          "baseline": "Marcus Sheridan - They Ask, You Answer: buyers research cost, problems, comparisons, reviews and best-in-class options, and the firm that answers openly earns the trust.",
+          "upgrade": "Solves the objection service firms raise - 'our pricing depends' - with a format for custom work: a typical range, the factors that move a project up or down, a stated minimum engagement, and a 'not a fit if' section, measured by the share of inbound inquiries that meet your minimum before and after publishing."
+        },
+        {
+          "slug": "speaking-talk-to-pipeline",
+          "title": "Speak Where Your Buyers Gather: Turn One Talk into Booked Conversations",
+          "level": "intermediate",
+          "objective": "Choose a speaking opportunity by buyer density and structure the talk and follow-up so it produces qualified conversations.",
+          "baseline": "Chet Holmes - The Ultimate Sales Machine: education-based marketing, where you teach an audience valuable information about their market instead of pitching your service.",
+          "upgrade": "Adds the structure and the measurement that turn a well-received talk into pipeline: select events by the share of the room that matches your niche rather than prestige, build the talk around your point of view and a self-scoring diagnostic, offer one next step, follow up within two days, and count conversations booked per talk rather than applause."
+        },
+        {
+          "slug": "visible-expert-next-level-plan",
+          "title": "Climb the Visible Expert Ladder: Choose the One Authority Asset to Build Next",
+          "level": "intermediate",
+          "objective": "Place yourself honestly on a visibility ladder and commit to the single asset that moves you up one level.",
+          "baseline": "Lee Frederiksen and co-authors at Hinge - The Visible Expert: experts progress through levels of visibility, from known inside their own firm to widely recognized, and reach and fees rise with each level.",
+          "upgrade": "Adds a decision rule for the next asset (book, signature talk, original research, newsletter or podcast) based on how buyers in your niche verify expertise and the weekly hours you can sustain, and updates the model for AI-generated sameness: prioritize assets that rest on your own data, named results and live demonstration, and track how often inbound inquiries mention your idea by name."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Client Acquisition Systems",
+      "description": "Replacing feast and famine with a steady rhythm: protected marketing time, pipeline targets counted backwards from capacity, a channel you control beyond referrals, a scorecard that starts diagnostic conversations, and a qualification policy.",
+      "lessons": [
+        {
+          "slug": "end-feast-and-famine-marketing-rhythm",
+          "title": "End Feast and Famine: Keep Marketing Constant When Delivery Gets Busy",
+          "level": "intermediate",
+          "objective": "Set a minimum marketing rhythm that survives busy periods and know which lever to adjust when demand changes.",
+          "baseline": "Michael Gerber - The E-Myth Revisited: owners must work on the business, not only in it, and build systems that run without heroics.",
+          "upgrade": "Applies Gerber to the specific cycle that hurts service firms - marketing stops when delivery is full, and the pipeline empties months later - with a thermostat rule: marketing activity stays fixed in a protected weekly block, and what you vary with demand is qualification strictness and price, tracked on a small dashboard of leading indicators."
+        },
+        {
+          "slug": "pipeline-math-backwards-from-capacity",
+          "title": "Count Your Pipeline Backwards: How Many Conversations Your Firm Really Needs",
+          "level": "intermediate",
+          "objective": "Calculate weekly activity targets from the number of clients you can serve and measure whether you have enough opportunity to be selective.",
+          "baseline": "David C. Baker - The Business of Expertise: a well-positioned firm has more opportunity than capacity, which is what makes it possible to say no.",
+          "upgrade": "Adds the arithmetic and the metric: start from client slots opening in the next two quarters, work back through your own win rates to proposals, qualified conversations and first conversations per week, and track a surplus ratio - qualified opportunities divided by open slots - with thresholds for when to increase marketing and when to tighten qualification."
+        },
+        {
+          "slug": "break-the-referral-ceiling",
+          "title": "Break the Referral Ceiling: Add One Acquisition Channel You Control",
+          "level": "intermediate",
+          "objective": "Measure how dependent you are on referrals and choose one controllable channel to build for the next ninety days.",
+          "baseline": "Alan Weiss - Million Dollar Consulting: market gravity, the idea that a consultant should use several methods at once (publishing, speaking, referrals, networking and others) to draw buyers toward them.",
+          "upgrade": "Fixes the overwhelm of a wheel with many spokes for a small firm: audit the source of your last twenty clients to get a referral-dependence ratio, then use a selection rule - where your niche gathers, what you can sustain weekly, how quickly the channel gives feedback - to commit to one controllable channel with leading indicators reviewed monthly."
+        },
+        {
+          "slug": "scorecard-lead-magnet-for-services",
+          "title": "Start Conversations with a Scorecard: A Lead Magnet Built for High-Trust Services",
+          "level": "intermediate",
+          "objective": "Design a self-assessment that gives prospects a useful result and routes the right ones to a diagnostic conversation.",
+          "baseline": "Daniel Priestley - Scorecard Marketing: an online assessment that scores prospects on the areas you help with and starts a tailored conversation.",
+          "upgrade": "Adds design rules for expertise firms and an honesty line: questions map to the same dimensions as your paid diagnostic, the result must be useful even if the person never buys, scores route people to content, a diagnostic or a call, and results are never engineered to alarm - measured by the share of completions that become qualified conversations."
+        },
+        {
+          "slug": "red-velvet-rope-qualification-policy",
+          "title": "Qualify Before You Invest: A Red Velvet Rope Policy for Your Calendar",
+          "level": "intermediate",
+          "objective": "Write intake criteria and a minimum level of engagement, and decline poor-fit prospects without burning goodwill.",
+          "baseline": "Michael Port - Book Yourself Solid: the red velvet rope policy of working only with ideal clients; and Blair Enns - The Win Without Pitching Manifesto: 'We will be selective' and 'We will address issues of money early.'",
+          "upgrade": "Turns a mindset into a scored intake: five criteria checked before any proposal effort (fit to your specialization, problem size against your minimum engagement, access to the decision maker, a trigger for acting now, and how they behave in early contact), a public minimum that raises money early, and a decline script that refers the prospect elsewhere - tracked by proposal win rate and hours spent on leads that never qualified."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Pitching, Proposals and Value-Based Fees",
+      "description": "Winning work without giving it away and pricing it on outcomes: alternatives to free pitching, the value conversation, three-option proposals, the one-page proposal as written confirmation, and performance-based fees.",
+      "lessons": [
+        {
+          "slug": "stop-pitching-free-reassurance-playbook",
+          "title": "Stop Pitching for Free: Offer Reassurance Without Giving Away the Work",
+          "level": "intermediate",
+          "objective": "Respond to an RFP, a request for free ideas or a competitive pitch with an alternative that protects your thinking.",
+          "baseline": "Blair Enns - The Win Without Pitching Manifesto: replace presentations with conversations, and offer alternative forms of reassurance instead of unpaid speculative work.",
+          "upgrade": "Converts the stance into a decision tree for the three situations firms actually face - a formal RFP, 'send us some ideas' and a competitive pitch - covering when to ask for an exception, which reassurance to offer (case walk-through, paid diagnostic, phased start, guarantee), when to walk away, and how to track win rate by path so the policy is judged on evidence."
+        },
+        {
+          "slug": "value-conversation-fee-worksheet",
+          "title": "Run the Value Conversation: Agree What Success Is Worth Before You Name a Fee",
+          "level": "advanced",
+          "objective": "Lead a buyer through defining the desired outcome, its measures and its value, and turn the answers into a defensible fee range.",
+          "baseline": "Blair Enns - Pricing Creativity: the value conversation (desired future state, metrics, value, pricing guidance); and Alan Weiss - Million Dollar Consulting: conceptual agreement on objectives, measures and value.",
+          "upgrade": "Adds the worksheet between the conversation and the number: convert the client's stated value into a conservative range by discounting for probability and for the share of the result your work can claim, set the fee as a fraction of that range, and use a fallback rule - return to a fixed-scope price - when the buyer cannot or will not quantify value."
+        },
+        {
+          "slug": "three-option-proposals",
+          "title": "Propose Three Options: Let the Client Choose How to Hire You, Not Whether",
+          "level": "advanced",
+          "objective": "Construct three genuine engagement options that differ in value and risk rather than in hours.",
+          "baseline": "Alan Weiss - Million Dollar Consulting: give the buyer a choice of yeses; and Blair Enns - Pricing Creativity: offer options and present the highest first.",
+          "upgrade": "Adds construction rules and a feedback metric: every option must achieve the core objective, options differ by the value added and the risk you take on (speed, senior access, guarantees, follow-through) rather than by volume of work, no option is a decoy you would not happily deliver, and the mix of options chosen over time tells you whether the top option is weak or your prices are low."
+        },
+        {
+          "slug": "one-page-proposal-written-confirmation",
+          "title": "The Proposal as Written Confirmation: Close in Conversation, Document on One Page",
+          "level": "advanced",
+          "objective": "Replace long exploratory proposals with a short document that confirms what the buyer has already agreed to.",
+          "baseline": "Alan Weiss - Million Dollar Consulting Proposals: a proposal is a summation of an agreement already reached with the economic buyer, not an exploration or a negotiation.",
+          "upgrade": "Adds a pre-send gate and an update: a no-surprises checklist (the economic buyer has confirmed objectives, measures and value, and has heard the fee range aloud) must pass before anything is written; and because AI makes long proposals effortless, length no longer signals care - the one-page template quotes the buyer's own words, and you track proposal win rate and days to decision."
+        },
+        {
+          "slug": "performance-fees-control-test",
+          "title": "Performance Fees and Guarantees: Share Risk Only Where You Control the Outcome",
+          "level": "advanced",
+          "objective": "Decide whether a pay-for-results or guaranteed arrangement is safe for a given engagement and structure it clearly.",
+          "baseline": "Alex Hormozi - $100M Offers: guarantee types including performance-based arrangements; and Jay Abraham - risk reversal, taking the risk off the buyer.",
+          "upgrade": "Fixes where risk reversal breaks for service firms, whose results depend on the client's own actions: a three-question control test (do you control the key inputs, is the outcome measurable and attributable, can the firm survive the downside), a hybrid structure of a base fee that covers cost plus an upside share, and written definitions of the metric, data source and time frame."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Capacity-Aware Growth",
+      "description": "Growing an expertise business without breaking delivery: knowing your capacity number, using waitlists and price to manage demand, pruning the client list, scaling delivery without thinning it, and repositioning as AI takes over execution work.",
+      "lessons": [
+        {
+          "slug": "capacity-number-marketing-throttle",
+          "title": "Know Your Capacity Number: Sell Only What You Can Deliver Well",
+          "level": "intermediate",
+          "objective": "Build a simple capacity model and connect it to how hard you push acquisition each month.",
+          "baseline": "Established practice in professional services: utilization targets and capacity planning, discussed by David Maister in Managing the Professional Service Firm among others.",
+          "upgrade": "Connects an operations tool to marketing decisions: a one-page model of sellable hours per person after admin and marketing time, hours consumed per productized service and open slots per month, with throttle thresholds you set (push acquisition below one level of utilization, open a waitlist or raise price above another) so sales and delivery stop working against each other."
+        },
+        {
+          "slug": "waitlist-and-price-demand-management",
+          "title": "Use a Waitlist and Price to Manage Demand Instead of Overloading Delivery",
+          "level": "advanced",
+          "objective": "Run honest intake windows and a waitlist, and decide when excess demand should trigger a price increase rather than a hire.",
+          "baseline": "Daniel Priestley - Oversubscribed: a business becomes more desirable when demand visibly exceeds its supply, and it should build that demand before releasing capacity.",
+          "upgrade": "Adds operating rules and the ethical line for service firms: publish real start dates, hold slots with a deposit, and apply a decision rule - when the wait passes a length you set, raise fees for new clients before adding headcount - while never claiming limited places that are not truly limited, because the scarcity must be a fact about your capacity."
+        },
+        {
+          "slug": "prune-client-list-to-grow",
+          "title": "Prune to Grow: Raise the Floor on Clients, Fees and Fit Every Year",
+          "level": "advanced",
+          "objective": "Rank your client list and decide which relationships to expand, reprice, re-scope or end.",
+          "baseline": "Mike Michalowicz - The Pumpkin Plan: concentrate on your best clients and remove the worst; and Blair Enns - The Win Without Pitching Manifesto: 'We will refuse to work at a loss.'",
+          "upgrade": "Adds a scoring model and safeguards: rank each client on profit after true delivery cost, fit to your specialization and value as proof or referral source; apply reprice, re-scope or refer-out rules to the bottom tier with a respectful transition script; prune only when your pipeline surplus supports it; and set a ceiling on the share of revenue any single client may represent."
+        },
+        {
+          "slug": "scale-delivery-without-thinning",
+          "title": "Scale Delivery Without Thinning It: What to Systemize and What Stays Expert",
+          "level": "advanced",
+          "objective": "Sort delivery work into judgment, pattern and procedure, and scale each differently while watching client results.",
+          "baseline": "Gerald Weinberg - The Secrets of Consulting: the Law of Raspberry Jam, the wider you spread expertise the thinner it gets; combined with Michael Gerber - The E-Myth Revisited on building systems.",
+          "upgrade": "Combines the two so each covers the other's gap: classify every delivery step as judgment, pattern or procedure; systemize, delegate or AI-assist procedure, give pattern work checklists and review, keep judgment with senior people - and watch a thinning indicator (client results and time to first result per cohort) as volume grows, including when moving from one-to-one to group programs."
+        },
+        {
+          "slug": "reposition-from-output-to-judgment-ai",
+          "title": "When AI Does the Deliverable: Reposition from Output to Judgment and Accountability",
+          "level": "advanced",
+          "objective": "Assess how exposed each revenue line is to clients doing the work themselves with AI and choose a response for each.",
+          "baseline": "Peter Block - Flawless Consulting: a consultant can act as an expert, a pair of hands or a collaborator, and the pair-of-hands role carries the least influence.",
+          "upgrade": "Updates Block's roles for a market where pair-of-hands execution is increasingly automated: audit each service by the share of its value that is execution a client could now produce in-house, then choose one of three moves - wrap the work in accountability for an outcome, move upstream to diagnosis and decisions, or productize it at a lower price with AI-assisted margin - and state plainly to clients where AI is used."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "track": "webinars-launches",
+  "overview": "How to sell one-to-many through a scheduled event: webinars, launches, challenges and workshops. Built for founders, freelancers, creators and in-house marketers who have an offer and an audience of any size. You will learn to plan an event backward from the sales you need, fill it, run it, make an honest pitch, manage open and close cart, follow up by behavior, and decide what to automate, with real deadlines and no manufactured pressure.",
+  "outcomes": [
+    "Choose the right event format for an offer and plan it backward from a sales target using five numbers",
+    "Structure a webinar, challenge or workshop that delivers real value and makes the offer the logical next step",
+    "Raise registration and show-up rates with commitment, reminders and a rehearsed run of show",
+    "Run a launch from waitlist to close cart with deadlines that are true and follow-up based on what people actually did",
+    "Debrief each event, decide what to turn evergreen, and scale with paid traffic and partners without burning out the list"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Why Events Sell: The Foundations of Event-Based Selling",
+      "description": "The logic under every selling event: why a date creates action, which format fits which buyer, the five numbers that predict revenue, the commitments that carry people from sign-up to purchase, and the timeline all events share.",
+      "lessons": [
+        {
+          "slug": "why-a-date-sells-event-test",
+          "title": "Why a Date Sells: Turn an Always-Open Offer Into an Event Worth Showing Up For",
+          "level": "beginner",
+          "objective": "Explain why a scheduled event with a real deadline outsells the same offer left permanently open, and test whether your offer has what an event needs.",
+          "baseline": "Dan Kennedy — No B.S. Direct Marketing: every promotion needs a reason to respond right now, and tying an offer to an event with a date supplies one.",
+          "upgrade": "Adds a three-part Event Test (something genuinely happens on the date, something genuinely ends after it, and attending is valuable even for people who do not buy) plus a decision rule for when an always-on offer is the better choice, so the urgency is never manufactured."
+        },
+        {
+          "slug": "choose-event-format-webinar-launch-challenge-workshop",
+          "title": "Webinar, Launch, Challenge or Workshop: Pick the Format That Fits Your Buyer",
+          "level": "beginner",
+          "objective": "Match an offer to the event format most likely to sell it, based on how aware the audience is and what the offer demands of the buyer.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five levels of awareness determine how much a prospect must be told before an offer makes sense.",
+          "upgrade": "Turns awareness into a format-selection matrix that also weighs price point, audience size and delivery capacity, giving a clear rule for when a single webinar is enough, when a multi-day challenge is justified, and when a full launch sequence earns its extra work."
+        },
+        {
+          "slug": "five-numbers-plan-event-backward",
+          "title": "The Five Numbers Behind Every Selling Event: Plan Backward From the Sales You Need",
+          "level": "beginner",
+          "objective": "Calculate how many registrants an event needs to hit a sales target and identify which stage of the event is limiting results.",
+          "baseline": "Established practice: measuring a webinar funnel by registration rate, show-up rate and sales conversion.",
+          "upgrade": "Adds two numbers the standard view misses (the share of attendees still present when the offer is made, and earnings per registrant), then uses Eliyahu Goldratt's constraint thinking from The Goal to work backward from a sales target and name the single stage to fix first."
+        },
+        {
+          "slug": "commitment-ladder-registration-to-purchase",
+          "title": "The Commitment Ladder: Design Small Yeses From Registration to Purchase",
+          "level": "beginner",
+          "objective": "Plan a sequence of small, voluntary commitments that makes attending and deciding feel like natural next steps rather than leaps.",
+          "baseline": "Robert Cialdini — Influence: commitment and consistency; commitments shape later behavior most when they are active, public, effortful and freely chosen.",
+          "upgrade": "Maps one micro-commitment to each stage of an event (register, confirm, prepare, attend, participate, decide) and adds a voluntariness check that separates commitments people own from pressure tactics that inflate sign-ups and then produce refunds."
+        },
+        {
+          "slug": "four-phase-event-timeline-go-no-go",
+          "title": "Runway, Event, Decision, Follow-Up: Build a One-Page Timeline for Any Selling Event",
+          "level": "beginner",
+          "objective": "Lay out the four phases of a selling event on one page with dates, owners and the conditions that must be true before moving to the next phase.",
+          "baseline": "Jeff Walker — Launch: a launch unfolds in distinct phases (pre-prelaunch, prelaunch, open cart and post-launch) rather than as a single announcement.",
+          "upgrade": "Generalizes the phases into a one-page timeline that works for webinars, challenges and workshops as well as launches, with an hours budget per phase and go/no-go gates (minimum registrations, tested checkout, delivery capacity) that tell a small team when to postpone instead of pushing ahead."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "The Webinar That Teaches and Sells",
+      "description": "The content half of a selling webinar: a title that draws the right people, the one belief the session must earn, the false beliefs it has to replace, an opening that sets honest expectations, and teaching that leads naturally to the offer.",
+      "lessons": [
+        {
+          "slug": "webinar-title-stadium-pitch-test",
+          "title": "Name Your Webinar So the Right People Register: The Stadium Pitch Test",
+          "level": "beginner",
+          "objective": "Write and score a webinar title that attracts future buyers, including the many who are not shopping today.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: the stadium pitch and education-based marketing; a title built around what the whole market wants to learn draws far more people than one about your product.",
+          "upgrade": "Adds a five-point title rubric (specific outcome, named audience, a reason to believe, honest curiosity, value for people who never buy) and a simple two-title registration test, so the title attracts future buyers instead of freebie seekers or misled clicks."
+        },
+        {
+          "slug": "big-domino-one-belief-webinar",
+          "title": "Find the Big Domino: The One Belief Your Whole Webinar Must Earn",
+          "level": "beginner",
+          "objective": "Identify the single belief a buyer must hold before your offer makes sense and write it as a statement the webinar can prove.",
+          "baseline": "Russell Brunson — Expert Secrets: the Big Domino statement; identify the single belief that, once accepted, makes most other objections fall away.",
+          "upgrade": "Sources the domino from real lost-sale reasons instead of guesswork, adds a falsifiability check (could a reasonable buyer verify it?), and requires an evidence inventory for the belief so the webinar earns it with proof rather than asserting it."
+        },
+        {
+          "slug": "three-false-beliefs-story-plus-evidence",
+          "title": "Break the Three False Beliefs With Story-Plus-Evidence Pairs",
+          "level": "beginner",
+          "objective": "Build the three core teaching sections of a webinar so each replaces one false belief with a story and a checkable piece of proof.",
+          "baseline": "Russell Brunson — the Perfect Webinar (Expert Secrets): three secrets that replace false beliefs about the vehicle, the buyer's own ability and outside obstacles, each carried by an Epiphany Bridge story.",
+          "upgrade": "Fixes the framework's reliance on story alone for skeptical buyers: each belief gets a story paired with checkable evidence (a demo, data or a typical-result case), ranked by how often the objection appears in real buyer conversations, with a clear line against implied income or outcome claims."
+        },
+        {
+          "slug": "webinar-opening-five-minutes-script",
+          "title": "Win the First Five Minutes: An Opening That Earns Attention and Discloses the Offer",
+          "level": "beginner",
+          "objective": "Script a webinar opening that sets the promise, the audience, the agenda and the fact that an offer is coming, and gets attendees participating early.",
+          "baseline": "Robert Cialdini — Pre-Suasion: what an audience focuses on immediately before a message shapes how they receive it.",
+          "upgrade": "Turns the principle into an opening script template (promise, who it is and is not for, agenda, an early interaction) that states up front that an offer will be made at the end, removing the ambush effect, and names the check: attendee drop-off in the first ten minutes."
+        },
+        {
+          "slug": "teach-content-that-reveals-the-gap",
+          "title": "Teach So the Offer Becomes the Logical Next Step, Not a Bait-and-Switch",
+          "level": "beginner",
+          "objective": "Choose and structure webinar teaching content that is useful on its own and honestly shows what the paid offer adds.",
+          "baseline": "Nancy Duarte — Resonate: persuasive presentations move the audience back and forth between what is and what could be.",
+          "upgrade": "Adds the Useful-but-Incomplete test for every teaching segment: it must deliver a win the attendee can use without buying and honestly expose the gap the paid offer closes, replacing the common 'tell them what, sell them how' pattern that leaves attendees feeling cheated."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "The Pitch: Transition, Stack and Close",
+      "description": "The selling half of a webinar: moving from teaching to the offer with permission, presenting the stack with values you can defend, revealing the price, handling objections and questions, and choosing the right call to action.",
+      "lessons": [
+        {
+          "slug": "permission-transition-teaching-to-offer",
+          "title": "The Permission Transition: Move From Teaching to Selling Without Losing the Room",
+          "level": "intermediate",
+          "objective": "Script the transition from content to offer so attendees stay, and measure whether it worked.",
+          "baseline": "Russell Brunson — the Perfect Webinar (Expert Secrets): the pivot from the three secrets into the offer, made by asking the audience's permission to present it.",
+          "upgrade": "Combines the permission ask with a recap-and-fork script (here is what you can do alone, here is the faster path) and adds the measurement: attendee count in the minute before and five minutes after the transition, with a fix for each drop-off pattern."
+        },
+        {
+          "slug": "present-the-stack-live-honest-values",
+          "title": "Present the Stack Live: Reveal Order, Pacing and Values You Can Defend",
+          "level": "intermediate",
+          "objective": "Present an offer's components live in an order and at a pace that builds understanding, using values that survive a skeptical buyer's scrutiny.",
+          "baseline": "Russell Brunson — the Stack (Expert Secrets): reveal the offer one component at a time and recap the growing whole before naming the price.",
+          "upgrade": "Adds a stack audit for the live setting: every stated value must be defensible against a real price or alternative cost, every component must lower the buyer's effort or doubt, and the list is capped so the recap stays readable on one slide; inflated totals are cut because skeptical buyers discount them."
+        },
+        {
+          "slug": "price-reveal-and-closes-without-pressure",
+          "title": "Reveal the Price and Ask for the Decision Without Pressure Tactics",
+          "level": "intermediate",
+          "objective": "Deliver a price reveal and closing sequence that helps attendees decide clearly, and recognize which classic closes cross the line.",
+          "baseline": "Russell Brunson — the Perfect Webinar (Expert Secrets): trial closes throughout the presentation and a price reveal that follows the full Stack, supported by a set of scripted closes.",
+          "upgrade": "Replaces reflexive 'say yes in the chat' prompts with questions that surface real hesitation, anchors the price to the buyer's actual alternative rather than an inflated total, and gives a keep-or-cut rule for each scripted close: keep those that clarify the decision, cut those that shame or rush the buyer."
+        },
+        {
+          "slug": "objections-and-live-qa-that-sell",
+          "title": "Answer Objections Before They Are Asked, Then Run a Q&A That Helps People Decide",
+          "level": "intermediate",
+          "objective": "Prepare an objection bank and run a live question-and-answer session that resolves real concerns honestly.",
+          "baseline": "Jason Fladlien — One to Many: objection handling is a planned part of the webinar and its question-and-answer session, not an afterthought.",
+          "upgrade": "Builds the objection bank from past chat logs, sales emails and refund reasons, sorts each objection into fit versus fear, and scripts honest answers, including telling poor-fit attendees not to buy, with a moderator workflow for triaging live questions."
+        },
+        {
+          "slug": "choose-cta-buy-apply-or-book",
+          "title": "Buy Now, Apply or Book a Call: Choose the Right Call to Action for Your Price",
+          "level": "intermediate",
+          "objective": "Decide whether an event should end in a direct purchase, an application or a booked call, and set up the handoff so no context is lost.",
+          "baseline": "Russell Brunson — DotCom Secrets: the webinar funnel for direct purchases and the high-ticket application funnel for offers that need a conversation.",
+          "upgrade": "Adds a decision rule based on price, complexity and how much qualification the offer needs, plus a handoff template that passes attendance and question data to whoever takes the call, and the metric that proves the choice: revenue per attendee, not calls booked."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Fill the Room and Run the Room",
+      "description": "Getting people registered and actually present: the registration page, a dated promotion calendar, confirmation and reminder systems that raise show-up rates, and the rehearsal and checklists that keep a live event from failing.",
+      "lessons": [
+        {
+          "slug": "registration-page-that-earns-attendance",
+          "title": "Build a Registration Page That Earns Attendance, Not Just Sign-Ups",
+          "level": "intermediate",
+          "objective": "Write a registration page that attracts people who will show up, and judge it by attendees rather than form fills.",
+          "baseline": "Established practice: the single-purpose webinar registration page with a headline, benefit bullets, date and time, and a short form.",
+          "upgrade": "Adds a registration checklist built for attendance (what you will leave with, time required, time-zone handling, session choice, disclosure that an offer will be made) and shifts the success metric from registration rate to attendees per hundred visitors, tracked by traffic source."
+        },
+        {
+          "slug": "promotion-calendar-fill-the-event",
+          "title": "The 14-Day Promotion Calendar: Fill Your Event From Four Lead Sources",
+          "level": "intermediate",
+          "objective": "Build a day-by-day promotion plan with registration targets per source and adjust it when sign-ups run behind.",
+          "baseline": "Alex Hormozi — $100M Leads: the core four ways to get leads (warm outreach, content, cold outreach and paid ads).",
+          "upgrade": "Converts the core four into a dated promotion calendar with a registration target per source and per day, a check in your own data on whether late registrants attend at a higher rate, and a mid-promotion checkpoint with a rule for what to add when registrations fall behind pace."
+        },
+        {
+          "slug": "active-confirmation-and-attendance-plan",
+          "title": "Raise Show-Up Rates With an Active Confirmation and a Simple Attendance Plan",
+          "level": "intermediate",
+          "objective": "Redesign the thank-you page and first email so registrants actively confirm and plan how they will attend.",
+          "baseline": "Robert Cialdini — Influence: the restaurant owner who reduced no-shows by turning a request to call if plans changed into a question callers had to answer; an active commitment changes follow-through.",
+          "upgrade": "Combines the active commitment with Peter Gollwitzer's implementation intentions: the thank-you page asks registrants to confirm by reply and choose when, where and on which device they will attend, with supplied wording and a way to compare show-up rates with and without the step."
+        },
+        {
+          "slug": "reminder-sequence-across-channels",
+          "title": "Design a Reminder Sequence Where Every Message Adds a New Reason to Attend",
+          "level": "intermediate",
+          "objective": "Schedule reminders across email, calendar and text so prompts arrive when joining is easy and each one gives a fresh reason to come.",
+          "baseline": "BJ Fogg — the Fogg Behavior Model: a behavior happens when motivation, ability and a prompt arrive at the same moment.",
+          "upgrade": "Applies the model as a reminder timeline across email, calendar and consented SMS in which each prompt lands when joining is one tap away and carries one new reason to attend, with consent and opt-out rules noted and show-up rate by reminder channel as the check."
+        },
+        {
+          "slug": "run-of-show-and-rehearsal-checklist",
+          "title": "Run of Show: The Rehearsal and Checklists That Prevent Live-Event Disasters",
+          "level": "intermediate",
+          "objective": "Prepare a cue sheet, assign roles and rehearse a live event so common technical and human failures are caught beforehand.",
+          "baseline": "Atul Gawande — The Checklist Manifesto: short, well-designed checklists catch the avoidable errors that even experts make in complex work.",
+          "upgrade": "Applies checklist design to live selling events: a minute-by-minute cue sheet, defined host, moderator and tech roles, a rehearsal that tests the checkout link and the recording, and a written fallback for each likely failure (audio loss, platform crash, broken payment page)."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Challenges and Workshops That Lead to a Sale",
+      "description": "Multi-day and hands-on formats: scoping a challenge people can finish, keeping participants moving day by day, deciding whether to charge, designing workshops where attendees do real work, and placing the offer without ambushing anyone.",
+      "lessons": [
+        {
+          "slug": "scope-challenge-one-result",
+          "title": "Scope a Challenge Around One Result Most Participants Can Actually Finish",
+          "level": "intermediate",
+          "objective": "Define a challenge promise and day-by-day plan that a typical participant can complete and that leads honestly to the paid offer.",
+          "baseline": "Alex Hormozi — $100M Leads: a strong lead magnet completely solves one narrow problem and, in doing so, reveals the next problem your core offer solves.",
+          "upgrade": "Adds a scoping rule for multi-day challenges: the promised result must be reachable by a typical participant in a set number of minutes per day, laid out as a day-by-day outcome ladder, with a pilot check that most testers finish before the challenge is promoted."
+        },
+        {
+          "slug": "day-one-win-and-completion-curve",
+          "title": "Engineer a Day-One Win and Track the Completion Curve of Your Challenge",
+          "level": "intermediate",
+          "objective": "Design the first day of a challenge to produce a visible win and measure how many participants complete each day.",
+          "baseline": "Teresa Amabile and Steven Kramer — The Progress Principle: visible small wins are a powerful driver of continued motivation.",
+          "upgrade": "Combines small wins with the endowed progress effect (Joseph Nunes and Xavier Drèze) by giving participants a visible head start and a tracked daily task, then adds the measurement: a day-by-day completion curve, a catch-up mechanism for people who fall behind, and purchase rate by days completed."
+        },
+        {
+          "slug": "free-paid-or-deposit-challenge-decision",
+          "title": "Free, Paid or Refundable Deposit: Price Your Challenge or Workshop on Purpose",
+          "level": "intermediate",
+          "objective": "Choose whether to charge for a challenge or workshop and write terms that are clear and fair to participants.",
+          "baseline": "Alex Hormozi — $100M Money Models: the win-your-money-back attraction offer, where participants pay up front and earn it back by completing the work.",
+          "upgrade": "Adds a decision rule for choosing free, low-ticket paid or earn-it-back pricing based on audience warmth, acquisition cost and the show-up rate you need, and specifies the terms that keep an earn-it-back offer honest: completion criteria stated before purchase and refunds paid without friction."
+        },
+        {
+          "slug": "workshop-design-attendees-build-live",
+          "title": "Design a Workshop Where Attendees Build Something Before You Make an Offer",
+          "level": "intermediate",
+          "objective": "Plan a live workshop in which every attendee produces a tangible piece of work and the offer continues that work.",
+          "baseline": "Rob Fitzpatrick and Devin Hunt — The Workshop Survival Guide: design a workshop backward from learning outcomes and vary the teaching format to hold energy.",
+          "upgrade": "Adds an implementation block in which every attendee produces a tangible piece of work during the session, positions the offer as the continuation of that work, and uses the share of attendees who completed the piece as the leading indicator of sales."
+        },
+        {
+          "slug": "offer-placement-in-multi-day-events",
+          "title": "Where to Put the Offer in a Multi-Day Event So the Last Day Is Not an Ambush",
+          "level": "intermediate",
+          "objective": "Decide when to foreshadow, present and close the offer across a multi-day challenge or virtual event.",
+          "baseline": "Daniel Kahneman — the peak-end rule: people judge an experience largely by its most intense moment and its ending.",
+          "upgrade": "Applies peak-end to pitch placement: the offer is foreshadowed from day one, presented in full before the final session, and the last day is reserved for celebrating results and answering decision questions, with final-day attendance and post-event satisfaction tracked alongside sales."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Launch Sequences: From Waitlist to Open Cart",
+      "description": "The launch as a sequence rather than an announcement: building a waitlist that forecasts demand, spreading the sales argument across prelaunch content, ordering that content to build belief, pre-selling a first cohort, and launching with partners.",
+      "lessons": [
+        {
+          "slug": "pre-prelaunch-waitlist-segmentation",
+          "title": "Start Before the Launch: A Waitlist That Segments Buyers and Forecasts Demand",
+          "level": "intermediate",
+          "objective": "Open a waitlist with one survey question that segments future buyers and gives an early read on launch demand.",
+          "baseline": "Jeff Walker — Launch: the pre-prelaunch 'shot across the bow', a low-key message asking your audience for input before any selling starts.",
+          "upgrade": "Combines it with the single-most-important-question survey from Ryan Levesque's Ask to tag each waitlist member by their main obstacle, then uses waitlist size and reply rate as an early demand forecast that sets the launch target and tells you whether to proceed."
+        },
+        {
+          "slug": "sideways-sales-letter-modern-sequence",
+          "title": "The Sideways Sales Letter: Spread One Sales Argument Across a Sequence People Finish",
+          "level": "intermediate",
+          "objective": "Break a full sales argument into a sequence of prelaunch pieces that each deliver value and resolve one objection.",
+          "baseline": "Jeff Walker — Launch: the Sideways Sales Letter, which turns one long sales message into a sequence of valuable prelaunch pieces delivered over days.",
+          "upgrade": "Updates the sequence for fragmented attention: every piece must work on its own for someone who missed the others, each is assigned one objection to resolve, the format is chosen per piece (video, email or live session), and consumption per piece is tracked to find where the argument breaks."
+        },
+        {
+          "slug": "prelaunch-content-opportunity-transformation-ownership",
+          "title": "Opportunity, Transformation, Ownership: Plan Prelaunch Content That Builds Belief in Order",
+          "level": "intermediate",
+          "objective": "Outline three prelaunch pieces, each with one belief to establish and a signal that shows whether it landed.",
+          "baseline": "Jeff Walker — Launch: the three-part prelaunch content sequence that moves from the opportunity, to the transformation, to the experience of ownership.",
+          "upgrade": "Turns the sequence into a diagnostic: each piece has a single belief to establish and a response signal that shows whether it did (replies, completion, task submissions), and the ownership piece is upgraded from a description to a small task that gives the audience a real first result."
+        },
+        {
+          "slug": "seed-launch-sell-before-you-build",
+          "title": "Run a Seed Launch: Sell a Small First Cohort Before You Build the Product",
+          "level": "intermediate",
+          "objective": "Pre-sell a first version of an offer to a small audience with honest terms and a clear rule for whether to proceed.",
+          "baseline": "Jeff Walker — Launch: the Seed Launch, selling a first version to a small audience and creating the product with those buyers.",
+          "upgrade": "Adds honest pre-sale terms and a decision rule: a minimum number of buyers set in advance, a full refund if the threshold is missed, a plain statement that the product will be built live with the cohort, and a weekly feedback loop that becomes the finished product's outline and proof."
+        },
+        {
+          "slug": "partner-launch-kit-and-fit-score",
+          "title": "Launch With Partners: The Promo Kit, Fit Score and Rules That Protect Everyone's List",
+          "level": "advanced",
+          "objective": "Select launch partners, equip them to promote honestly, and report results in a way that earns a second promotion.",
+          "baseline": "Jeff Walker — Launch: the JV Launch, in which partners promote your prelaunch content and offer to their own audiences.",
+          "upgrade": "Adds a partner fit score (audience overlap, trust, past response), a launch kit with tracked links, disclosure wording and a promotion calendar, and guardrails the original lacks: staggered sends, a cap on partner emails, and earnings per click reported to every partner so they can judge the promotion on evidence."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Open Cart, Close Cart and the Follow-Up",
+      "description": "The decision window and what comes after: deadlines that are true, follow-up based on what each person did, a mid-cart plan driven by real objections, a respectful last call, and a debrief that improves the next event.",
+      "lessons": [
+        {
+          "slug": "deadline-integrity-open-close-cart",
+          "title": "Deadline Integrity: Give Your Cart Close a Real Reason and Keep Your Word",
+          "level": "intermediate",
+          "objective": "Set an enrollment window whose deadline is backed by something that truly changes, and state the reopening policy before you open.",
+          "baseline": "Jeff Walker — Launch: open cart and close cart, a defined enrollment window that ends on a stated date.",
+          "upgrade": "Combines the enrollment window with the honest urgency types in Alex Hormozi's $100M Offers (cohort start dates, limited capacity, expiring bonuses) to build a deadline integrity test: name what truly changes at close, state the reopening policy in advance, and never extend quietly, because a broken deadline weakens every later launch."
+        },
+        {
+          "slug": "post-event-follow-up-by-behavior",
+          "title": "Follow Up by Behavior: Different Paths for Stayers, Early Leavers and No-Shows",
+          "level": "advanced",
+          "objective": "Build separate post-event follow-up paths for people who stayed, left early or never attended, and decide how to offer the replay.",
+          "baseline": "Dan Kennedy — No B.S. Direct Marketing: there will be follow-up; one presentation of an offer is never the whole campaign.",
+          "upgrade": "Replaces the single replay blast with three follow-up paths based on what each registrant actually did, adds a replay with chapters and a stated availability window, and measures the share of sales that arrive after the live event to size how much follow-up effort is justified."
+        },
+        {
+          "slug": "mid-cart-objection-log",
+          "title": "Beat the Mid-Cart Slump: Let a Daily Objection Log Decide What You Say Next",
+          "level": "advanced",
+          "objective": "Run a daily objection log during open cart and use it to choose what each mid-launch message should add.",
+          "baseline": "Jeff Walker — Launch: the launch conversation; reading audience replies and comments during a launch and responding to them inside the launch itself.",
+          "upgrade": "Formalizes the conversation into a daily objection log drawn from replies, chat, support tickets and abandoned checkouts, with a rule that every mid-cart message must add new information for a specific segment (a case study, a live Q&A, a clarified term) and a freeze list of things you never change mid-launch, such as price and deadline."
+        },
+        {
+          "slug": "closing-48-hours-last-call",
+          "title": "The Final 48 Hours: A Last-Call Sequence That Is Urgent and Still Respectful",
+          "level": "advanced",
+          "objective": "Plan the closing messages of a launch so the deadline is unmistakable, buyers are left alone, and the list stays healthy.",
+          "baseline": "Dan Ariely and Klaus Wertenbroch — research on procrastination and deadlines: firm external deadlines prompt action that open-ended choices do not.",
+          "upgrade": "Turns the finding into a closing-day template (what closes, exactly when and in which time zone, what happens next for buyers) with buyers suppressed from sales messages, an opt-out link for launch emails that keeps people on the main list, and unsubscribe and complaint rates per send as the limit on frequency."
+        },
+        {
+          "slug": "launch-debrief-after-action-review",
+          "title": "The Launch Debrief: Turn One Event Into a Better Next One",
+          "level": "advanced",
+          "objective": "Run a structured debrief within two weeks of an event and leave with three specific changes for the next one.",
+          "baseline": "The US Army's after-action review: a structured discussion of what was expected, what happened, why, and what to do differently.",
+          "upgrade": "Adapts the review to selling events with a fixed input pack (the five-number scorecard, the objection log, a non-buyer survey, refund and support data from the first weeks) and an output limited to three changes for the next event, so lessons become decisions rather than a long list."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Evergreen, Scale and the Current Edge",
+      "description": "What to do once an event works: when and how to automate it honestly, deadlines that stay true without a live date, the math for buying registrations, how often to launch without wearing out the list, and rebuilding the format for skeptical buyers.",
+      "lessons": [
+        {
+          "slug": "evergreen-readiness-and-honest-automation",
+          "title": "Live First, Evergreen Later: The Readiness Test for Automating a Webinar",
+          "level": "advanced",
+          "objective": "Judge whether a live webinar is ready to run on demand and set it up without misleading viewers about what is live.",
+          "baseline": "Russell Brunson — Expert Secrets: present a webinar live many times and refine it before turning it into an automated version.",
+          "upgrade": "Defines readiness as a stable conversion rate across several live runs with different audiences, and sets honesty rules the original leaves open: never present a recording as live, no simulated chat or attendee counts, and a real route to human answers, with on-demand conversion compared against your own live baseline."
+        },
+        {
+          "slug": "evergreen-deadlines-that-are-true",
+          "title": "Evergreen Deadlines That Are True: Per-Person Windows and Rolling Cohorts",
+          "level": "advanced",
+          "objective": "Create urgency in an always-available funnel using deadlines that are actually enforced.",
+          "baseline": "Established practice: the evergreen deadline funnel, in which each new subscriber gets their own limited-time window on an offer.",
+          "upgrade": "Draws the line between a real and a fake deadline (the offer or bonus must actually become unavailable to that person, and timers must never reset) and adds an alternative from the cohort-based urgency in Alex Hormozi's $100M Offers: fixed recurring enrollment dates that create a truthful deadline without tracking tricks."
+        },
+        {
+          "slug": "paid-traffic-event-economics",
+          "title": "Buy Registrations Profitably: The Break-Even Math for Paid Traffic to an Event",
+          "level": "advanced",
+          "objective": "Calculate the most you can pay for a registrant from cold and warm audiences and decide whether paid traffic to an event is viable.",
+          "baseline": "Dan Kennedy — the business that can spend the most to acquire a customer wins.",
+          "upgrade": "Supplies the formula that makes the principle usable for events: allowable cost per registrant derived from earnings per registrant over a set cash window, calculated separately for cold and warm audiences, using first-party registration and checkout data in place of ad-platform attribution that privacy limits have made less reliable."
+        },
+        {
+          "slug": "launch-calendar-and-list-fatigue",
+          "title": "How Often to Launch: Build a Yearly Event Calendar With List-Fatigue Guardrails",
+          "level": "advanced",
+          "objective": "Plan a year of selling events and use guardrail metrics to decide when to launch again and when to grow the audience first.",
+          "baseline": "Jeff Walker — Launch: growing a business by repeating and building on launches, from seed launch to internal launch to partner launch.",
+          "upgrade": "Combines the repeat-launch model with Seth Godin's permission standard (messages that are anticipated, personal and relevant) by adding guardrail metrics tracked launch over launch (earnings per subscriber, unsubscribes, share of sales from new versus existing subscribers) and a rule for when to grow the audience instead of launching again."
+        },
+        {
+          "slug": "rebuild-webinar-for-skeptical-buyers",
+          "title": "Rebuild the Classic Webinar for Skeptical Buyers in an AI-Saturated Market",
+          "level": "advanced",
+          "objective": "Redesign a long-form webinar for audiences who have seen the format many times and distrust polished claims.",
+          "baseline": "Russell Brunson — the Perfect Webinar (Expert Secrets): a long-form live presentation that teaches, breaks false beliefs and closes in one sitting.",
+          "upgrade": "Updates the format for webinar-fatigued audiences: uses the attendee retention curve to decide how much to shorten, leads with proof that cannot be generated (a live build, an unscripted Q&A, a customer on screen), and sets rules for AI: use it to mine objections and summarize chat, never for synthetic presenters, fake chat or invented testimonials."
+        }
+      ]
+    }
+  ]
+}

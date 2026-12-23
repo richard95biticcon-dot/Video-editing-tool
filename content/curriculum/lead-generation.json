@@ -1,0 +1,389 @@
+{
+  "track": "lead-generation",
+  "overview": "This track builds a lead generation system rather than a pile of tactics. It starts with what a lead actually is, then moves through designing lead magnets, working the core four channels (warm outreach, free content, cold outreach, paid ads) as one portfolio, qualifying leads, recruiting lead getters, and scaling by more, better, new. It is for founders, freelancers and in-house marketers who want lead flow they can count, explain and improve instead of hoping the next post or campaign works.",
+  "outcomes": [
+    "Define contact, engaged lead and qualified lead for your business and count each one every week",
+    "Design, name and test a lead magnet that solves one narrow problem and leads naturally to your paid offer",
+    "Choose and sequence the core four channels as a portfolio, with a maximum cost per lead and a scorecard for every source",
+    "Qualify leads with clear definitions, self-selection steps and deliberate friction, and feed sales outcomes back into your marketing",
+    "Scale lead flow through lead getters and the more, better, new sequence without breaking sales or delivery capacity"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Foundations: What a Lead Is and Where Leads Come From",
+      "description": "Build the mental model for the whole track: what counts as a lead, why most of your market is not ready to buy today, how to get interested people to identify themselves, and the four ways any business lets people know it exists.",
+      "lessons": [
+        {
+          "slug": "engaged-leads-not-contacts",
+          "title": "Engaged Leads, Not Contacts: Define the Lead You Are Actually Trying to Get",
+          "level": "beginner",
+          "objective": "Write a three-tier lead definition (contact, engaged lead, qualified lead) for your business and count how many of each you produced last week.",
+          "baseline": "Alex Hormozi — $100M Leads: a lead is anyone you can contact, but the goal of advertising is engaged leads, people who have shown interest in what you sell.",
+          "upgrade": "Turns the distinction into a tool: each tier is defined by an observable behavior rather than a feeling, written on one page and counted weekly, so list size and follower counts stop passing for lead flow. Adds a third tier, qualified, which the original definition leaves to the sales process."
+        },
+        {
+          "slug": "message-market-media-lead-diagnosis",
+          "title": "Message, Market, Media: Diagnose Why Leads Are Thin Before You Change Tactics",
+          "level": "beginner",
+          "objective": "Use three signals to identify whether your market, your message or your media is the reason leads are scarce or poor, and decide which one to change first.",
+          "baseline": "Dan Kennedy — Magnetic Marketing: the message-market-media triangle, in which results depend on the right message reaching the right market through the right media.",
+          "upgrade": "Adds a fixed diagnostic order and a symptom table: check market first, then message, then media, using reach, response rate and lead fit as the three signals. This stops the most common and most expensive misdiagnosis, switching platforms when the real fault is who you are talking to or what you are saying."
+        },
+        {
+          "slug": "buyers-pyramid-two-asks",
+          "title": "The Buyer's Pyramid: Capture the Many Who Are Not Ready to Buy Yet",
+          "level": "beginner",
+          "objective": "Pair every lead source with one ask for people buying now and one ask for people who are only interested, so you stop losing the majority of your market.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: the buyer's pyramid, in which only a small slice of any market (about three percent in his illustration) is buying now and most of the rest is not looking.",
+          "upgrade": "Treats Holmes's percentages as an illustration rather than a measured law, then turns the idea into a two-ask rule: each lead source carries a buy-now ask for the in-market few and a learn-more ask for everyone else. Adds a tag at the point of capture so you can see which ask each lead answered and plan follow-up accordingly."
+        },
+        {
+          "slug": "hand-raise-offer-invisible-prospects",
+          "title": "Get Invisible Prospects to Raise Their Hand With One Low-Risk Offer",
+          "level": "beginner",
+          "objective": "Write a one-sentence hand-raise offer with a single response mechanism and test whether your audience wants it before you build anything.",
+          "baseline": "Dean Jackson — Breakthrough DNA (Profit Activator 2): compel prospects to identify themselves with a direct-response offer, turning invisible prospects into visible ones.",
+          "upgrade": "Adds a pre-build test: before making any lead magnet, put a one-sentence offer with one way to respond (reply, comment or form) in front of an audience you already have and measure the hand-raise rate against a pass mark you set in advance. You only build what people have already asked for."
+        },
+        {
+          "slug": "core-four-first-channel",
+          "title": "The Core Four: Choose Your First Lead Channel From What You Already Have",
+          "level": "beginner",
+          "objective": "Explain the four ways to get leads and pick the one to start with based on the contacts, audience, time and cash you have today.",
+          "baseline": "Alex Hormozi — $100M Leads: the core four (warm outreach, free content, cold outreach, paid ads), which come from two questions: do they already know you, and are you contacting one person or many.",
+          "upgrade": "The book explains all four but leaves the first choice largely to the reader. This lesson adds a starting-channel decision rule scored on four assets you can count today (existing contacts, audience size, hours per week, cash you can afford to risk) and names the one condition that should override the score."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Lead Magnets: Design the Free Thing People Actually Want",
+      "description": "Design a lead magnet end to end: choose the type, pick a narrow problem, name it, make it fast to use and worth paying for, and build in a clear next step toward your paid offer.",
+      "lessons": [
+        {
+          "slug": "lead-magnet-type-fit",
+          "title": "Three Types of Lead Magnet: Pick the One That Sets Up Your Paid Offer",
+          "level": "beginner",
+          "objective": "Choose between a reveal-a-problem, sample or one-step lead magnet for your business and state in one sentence how it leads to your paid offer.",
+          "baseline": "Alex Hormozi — $100M Leads: a lead magnet is a complete solution to a narrow problem and comes in three types: reveal a problem, give a sample or trial, or deliver one step of a multi-step process.",
+          "upgrade": "Combines the three types with Eugene Schwartz's stages of awareness (Breakthrough Advertising) to make a selection rule: reveal-a-problem for buyers who do not yet feel the pain, samples where proof is fast, one-step where the service has a clear sequence. Adds a bridge test, one sentence showing why finishing the magnet makes the paid offer the obvious next move."
+        },
+        {
+          "slug": "narrow-problem-scorecard",
+          "title": "Solve One Narrow Problem: A Scorecard for Choosing Your Lead Magnet Topic",
+          "level": "beginner",
+          "objective": "Score candidate lead magnet topics on five criteria and select the one most likely to attract buyers rather than freebie collectors.",
+          "baseline": "Alex Hormozi — $100M Leads: the first steps in building a lead magnet are choosing a narrowly defined problem and the specific person you are solving it for.",
+          "upgrade": "Fixes the two most common topic failures, magnets that attract people who will never buy and magnets that solve so much the paid offer feels unnecessary. Adds a five-question scorecard (urgency, specificity, quick win, buyer fit, natural next problem) and a minimum score a topic must reach before you build it."
+        },
+        {
+          "slug": "name-your-lead-magnet-test",
+          "title": "Name It Before You Build It: Test Lead Magnet Titles With Real Signals",
+          "level": "beginner",
+          "objective": "Generate ten candidate names for a lead magnet and choose the winner using response data instead of personal preference.",
+          "baseline": "Alex Hormozi — $100M Leads: test what to name the lead magnet, because the name decides whether anyone wants it. John Caples — Tested Advertising Methods: judge headlines by testing them against each other, not by opinion.",
+          "upgrade": "Supplies the protocol the advice assumes: write ten names from four patterns (outcome, time frame, number, named method), run the best three as cheap signals such as post variants, a poll, subject lines or small ad tests, and choose by hand-raise rate. Adds a specificity check to weed out the generic titles AI tools produce by default."
+        },
+        {
+          "slug": "lead-magnet-time-to-first-value",
+          "title": "Make It Easy to Consume: Design Your Lead Magnet Around Time to First Value",
+          "level": "beginner",
+          "objective": "Set a time-to-first-value target for your lead magnet, choose a format that meets it, and track whether people actually use what they requested.",
+          "baseline": "Alex Hormozi — $100M Leads: make the lead magnet easy to consume and good enough that people would have paid for it, because the free thing sets expectations for everything you sell.",
+          "upgrade": "Adds the measurement the principle lacks. You set a time-to-first-value target (the minutes until the lead holds a usable result), pick the format that meets it, and treat consumption rate rather than opt-in rate as the quality signal. Includes specific fixes for the case where people opt in but never open or finish."
+        },
+        {
+          "slug": "lead-magnet-next-step-cta",
+          "title": "More Cheese, Less Whiskers: Build a Next Step Into Every Lead Magnet",
+          "level": "beginner",
+          "objective": "Add one primary call to action and one lower-commitment fallback to a lead magnet, and measure how many leads start a conversation.",
+          "baseline": "Alex Hormozi — $100M Leads: the last step of a lead magnet is making it easy for people to tell you they want more. Dean Jackson — 'more cheese, less whiskers': make the next step feel like something the prospect wants rather than a sales approach.",
+          "upgrade": "Combines the two into a next-step ladder: one primary call to action placed at the moment the magnet delivers its result and framed as help with the next problem, plus a smaller fallback step. Adds the proving metric, magnet-to-conversation rate, and marks the line between an honest reason to act now and manufactured urgency."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Lead Magnet Formats and the Capture Moment",
+      "description": "Go deeper on the formats that suit different businesses (education-based reports, assessments, samples and audits) and on the exchange itself: when to ask for contact details, what to promise, and what permission you are really being given.",
+      "lessons": [
+        {
+          "slug": "stadium-pitch-market-education",
+          "title": "The Stadium Pitch: Lead With Market Education Instead of a Product Pitch",
+          "level": "intermediate",
+          "objective": "Outline an education-based lead magnet whose title appeals to most of your market, built only from evidence you can stand behind.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: education-based marketing and the stadium pitch, where a title built on information the whole market cares about holds far more of the audience than a pitch about your product.",
+          "upgrade": "Updates the method for skeptical buyers who have seen a hundred 'industry reports': build the education from evidence you actually hold (your own customer data, documented observations, properly sourced public figures) and never from invented statistics. Adds a five-point outline template that moves from the market's problem to your category of solution."
+        },
+        {
+          "slug": "assessment-quiz-lead-magnet",
+          "title": "Assessments and Quizzes: Reveal the Problem and Segment the Lead in One Step",
+          "level": "intermediate",
+          "objective": "Draft a short assessment with three result buckets that shows each lead their main gap and tells you which follow-up they need.",
+          "baseline": "Ryan Levesque — Ask: use a short sequence of questions to sort prospects into buckets and respond to each bucket differently. It pairs naturally with Hormozi's reveal-a-problem lead magnet type.",
+          "upgrade": "Turns the idea into a build template: six to eight questions, three result buckets, and a result page that names the lead's main gap and the next step for that bucket. Adds a scoring rule so answers double as qualification data, and a check against results that flatter the lead but give them nothing to act on."
+        },
+        {
+          "slug": "free-sample-audit-capacity-math",
+          "title": "Free Audits, Trials and Samples: Give a Real First Win Without Drowning in Free Work",
+          "level": "intermediate",
+          "objective": "Work out what a free audit, trial or sample costs you to deliver, set a weekly cap, and structure it so it ends with a finding and a next step.",
+          "baseline": "Alex Hormozi — $100M Leads: samples, trials and one step of a multi-step process as lead magnets, delivered through software, information, services or physical products.",
+          "upgrade": "Fixes a blind spot for service businesses: a free audit or session costs real hours. Adds capacity math (cost per delivered magnet, a weekly cap and the conversion rate needed to break even), a short qualifying gate before delivery, and a standard output format so every sample ends with one specific finding and one next step."
+        },
+        {
+          "slug": "gate-or-ungate-decision-rule",
+          "title": "Gate It or Give It Away? A Decision Rule for Asking for Contact Details",
+          "level": "intermediate",
+          "objective": "Decide for each piece of content whether to gate it, leave it open or offer an optional gate, and judge the choice by qualified conversations.",
+          "baseline": "Established practice: placing valuable content behind an opt-in form. Counterpoint from David Meerman Scott — The New Rules of Marketing and PR: content spreads further and earns more trust when it is free of registration barriers.",
+          "upgrade": "Replaces the preference debate with a decision rule: leave open what builds awareness and trust, gate what is personalized, ongoing or tool-like, and offer an optional 'send me the working file' gate in between. Each choice is measured by qualified conversations created rather than by form fills."
+        },
+        {
+          "slug": "opt-in-permission-promise",
+          "title": "The Opt-In Promise: Earn Permission People Remember Giving",
+          "level": "intermediate",
+          "objective": "Write a plain permission statement for your capture form and monitor two early signals that show whether new leads wanted to hear from you.",
+          "baseline": "Seth Godin — Permission Marketing: the privilege of sending messages that are anticipated, personal and relevant to people who asked to receive them.",
+          "upgrade": "Turns the principle into a capture-form template: a plain statement of what arrives, how often and how to stop, shown at the point of opt-in. Updates it for privacy rules and inbox filtering (consent requirements differ by country; this is education, not legal advice) and adds two early-warning metrics, first-message engagement and first-day unsubscribe or complaint rate."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Core Four, Part 1: Warm Outreach, Free Content and Daily Volume",
+      "description": "Work the two channels that start with people who already know you: one-to-one warm outreach and one-to-many free content. Learn to turn attention into contacts you own and to hold a daily volume long enough to judge a channel fairly.",
+      "lessons": [
+        {
+          "slug": "warm-outreach-tiered-list",
+          "title": "Warm Outreach Without the Cringe: Work Your Contact List in Tiers",
+          "level": "beginner",
+          "objective": "Build a warm contact list from every platform you use, sort it into three tiers, and send openers suited to each relationship.",
+          "baseline": "Alex Hormozi — $100M Leads: warm outreach, including building a list from every platform you have, personalized greetings, the acknowledge-compliment-ask opener, and asking whether they know anyone who needs what you offer.",
+          "upgrade": "Fixes where the method strains: it can feel like using friends, and the list runs out. Adds a three-tier list (close, familiar, dormant) with a different opener and ask for each, a rule for when a direct offer is appropriate, and a weekly habit of adding new warm contacts so the channel survives its first pass."
+        },
+        {
+          "slug": "nine-word-email-reactivation",
+          "title": "The 9-Word Email: Reactivate Old Leads Before You Pay for New Ones",
+          "level": "intermediate",
+          "objective": "Run a small-batch reactivation of past leads, handle the replies personally, and compare the result with the cost of generating new leads.",
+          "baseline": "Dean Jackson — the 9-word email: a short, personal, single-question message to past leads asking whether they are still looking to solve the problem they first inquired about.",
+          "upgrade": "Places reactivation inside the lead portfolio with a decision rule: run it before raising spend on any new source. Adds segmentation by lead age and original source, a small-batch send plan so every reply gets a same-day personal answer, a reply-triage script, and reply rate and conversations booked as the numbers to set against new-lead cost."
+        },
+        {
+          "slug": "content-give-ask-capture-layer",
+          "title": "Give Until They Ask: Add a Lead Capture Layer to Your Free Content",
+          "level": "intermediate",
+          "objective": "Assign every content piece one of three calls to action by intent and score your content on leads produced rather than views.",
+          "baseline": "Alex Hormozi — $100M Leads: post free content, give far more than you ask, and make asks either integrated into the content or intermittently between value pieces. The rhythm echoes Gary Vaynerchuk's Jab, Jab, Jab, Right Hook.",
+          "upgrade": "Adds the mechanics of the ask that the give-ask principle leaves open: a capture layer that maps each piece to one of three calls to action by intent (reply or comment keyword, lead magnet, direct offer), each with a fixed place. Replaces views with leads per thousand views as the scoring metric, so you can see which topics attract buyers rather than spectators."
+        },
+        {
+          "slug": "turn-attention-into-owned-contacts",
+          "title": "From Rented Attention to Owned Contacts: Bridge Every Channel to a List You Control",
+          "level": "intermediate",
+          "objective": "Audit each lead source for a working bridge to a contact list you own and track how exposed you are to any single platform.",
+          "baseline": "Russell Brunson — DotCom Secrets: three types of traffic (traffic you control, traffic you do not control and traffic you own), with the aim of converting the first two into traffic you own.",
+          "upgrade": "Updates the idea for algorithm swings, account suspensions and privacy-limited tracking: every lead source gets a named bridge to an owned list, and you track two numbers each month, owned-contact growth and the share of leads you could still reach if one platform disappeared. Includes a bridge audit that takes about fifteen minutes."
+        },
+        {
+          "slug": "rule-of-100-right-sized",
+          "title": "The Rule of 100: Set a Daily Lead-Getting Quota You Can Actually Hold",
+          "level": "intermediate",
+          "objective": "Set a daily input quota matched to your available hours and budget, and apply a day-30 rule to decide whether to continue, adjust or stop.",
+          "baseline": "Alex Hormozi — $100M Leads: the Rule of 100, doing one hundred primary actions a day (outreaches, minutes of content work or dollars of ad spend) for one hundred days.",
+          "upgrade": "Keeps the principle, enough volume over a long enough window, and fixes the blind spot: a fixed number ignores your real capacity and supplies no feedback loop. Adds a right-sizing formula for the daily quota, a weekly check of three leading indicators, and a day-30 rule for continuing unchanged, changing the message, or stopping."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Core Four, Part 2: Cold Outreach, Paid Ads and the Portfolio",
+      "description": "Decide when reaching strangers belongs in your mix, what a lead is allowed to cost, and how to manage all four channels as one portfolio so that no single source can sink you.",
+      "lessons": [
+        {
+          "slug": "cold-outreach-go-no-go",
+          "title": "Should You Add Cold Outreach? Run the Go/No-Go Math First",
+          "level": "intermediate",
+          "objective": "Decide whether cold outreach belongs in your lead portfolio using your gross profit per customer, a small pilot and the availability of a reachable list.",
+          "baseline": "Alex Hormozi — $100M Leads: cold outreach reaches strangers one to one and has three problems to solve: finding a way to contact them, getting their attention, and reaching enough of them.",
+          "upgrade": "Adds the portfolio decision that comes before any execution: a go/no-go worksheet built on gross profit per customer, a conversations-per-hundred-contacts figure taken from a small pilot rather than a guess, and whether a reachable list exists. Shows which business models cold outreach rarely suits and what to run instead."
+        },
+        {
+          "slug": "max-cost-per-lead-paid-readiness",
+          "title": "Know Your Maximum Cost Per Lead Before You Spend a Dollar on Ads",
+          "level": "intermediate",
+          "objective": "Calculate the most you can pay for a lead and check four readiness conditions before adding paid ads to your lead mix.",
+          "baseline": "Alex Hormozi — $100M Leads: paid ads reach strangers at scale, and they work when lifetime gross profit per customer comfortably exceeds the cost of acquiring one.",
+          "upgrade": "Turns the ratio into a pre-launch tool: a maximum cost per lead formula (gross profit per customer, multiplied by your lead-to-customer rate, divided by your target ratio) and a four-item readiness checklist that includes a lead magnet already proven on free channels. Explains your options when the ceiling sits below the going price of a lead."
+        },
+        {
+          "slug": "one-is-the-worst-number-portfolio",
+          "title": "One Is the Worst Number: When to Add a Second Lead Source and When to Wait",
+          "level": "intermediate",
+          "objective": "Measure how concentrated your lead flow is and apply a trigger-based rule for when to diversify beyond your main source.",
+          "baseline": "Dan Kennedy — the No B.S. books: one is the most dangerous number in business, including reliance on a single source of customers. Alex Hormozi argues for the opposite sequence in $100M Leads: get the most out of one channel before adding another.",
+          "upgrade": "Reconciles the two with a trigger: go deep on one source until it is documented and repeatable, then diversify once lead concentration (the share of leads from your top source) passes a threshold you set. Adds a quarterly concentration check and a 'what if it stopped tomorrow' drill for every source."
+        },
+        {
+          "slug": "seeds-nets-spears-time-horizons",
+          "title": "Seeds, Nets and Spears: Balance Fast Leads Against Leads That Compound",
+          "level": "intermediate",
+          "objective": "Classify your lead sources by speed and compounding, and plan a 90-day mix that pays now and builds for later.",
+          "baseline": "Aaron Ross — Predictable Revenue (expanded with Jason Lemkin in From Impossible to Inevitable): three kinds of leads, seeds from relationships and word of mouth, nets from one-to-many marketing, and spears from targeted outbound.",
+          "upgrade": "Combines Ross's three lead types with the core four and the lead getters in one planning table, comparing each on speed to first lead, cost, typical lead quality and how well it compounds. Adds a 90-day mix rule: keep at least one source that pays this month and one that is building for next year."
+        },
+        {
+          "slug": "lead-source-scorecard",
+          "title": "The Lead Source Scorecard: Compare Channels on Customers, Not Cost Per Lead",
+          "level": "intermediate",
+          "objective": "Build a one-page scorecard that compares every lead source on qualified leads, customers and gross profit, including the hours you put in.",
+          "baseline": "Established practice: tracking cost per lead by channel to decide where time and budget should go.",
+          "upgrade": "Fixes cost per lead's blind spot, cheap leads that never buy, with a one-page scorecard per source: cost per qualified lead, lead-to-customer rate, time to close and gross profit per lead, counting your hours as a cost. Because tracking is now incomplete, adds a self-reported 'how did you hear about us' field and a rule for reconciling it with platform numbers."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Qualification: Filter for Buyers Without Starving the Pipeline",
+      "description": "Decide who counts as a qualified lead, let prospects sort themselves through what they do, use friction on purpose, and build the feedback loop that keeps lead quality improving.",
+      "lessons": [
+        {
+          "slug": "qualified-lead-definition-beyond-bant",
+          "title": "Beyond BANT: Write a Qualified-Lead Definition Your Whole Team Can Apply",
+          "level": "intermediate",
+          "objective": "Write a one-page qualified-lead definition with must-haves, disqualifiers and the observable evidence for each.",
+          "baseline": "BANT (budget, authority, need, timeline), the qualification checklist that originated at IBM, and Perry Marshall's five power disqualifiers in 80/20 Sales and Marketing.",
+          "upgrade": "BANT assumes a salesperson asking questions during a long enterprise sale. This lesson adapts qualification for small teams and self-serve leads: a one-page definition with three must-haves, two disqualifiers and the evidence for each, written so it can be checked from form answers and behavior before anyone joins a call."
+        },
+        {
+          "slug": "racking-the-shotgun-self-selection",
+          "title": "Racking the Shotgun: Let Your Best Leads Identify Themselves by What They Do",
+          "level": "intermediate",
+          "objective": "Design two or three small voluntary actions after the opt-in that reveal which leads are most interested, and route them accordingly.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: racking the shotgun, sending a signal that makes the most interested few reveal themselves so effort goes where the 80/20 principle says the results are.",
+          "upgrade": "Turns the metaphor into a sequence of small voluntary actions after the opt-in (answer one question, use the tool, request the next piece), each a stronger signal than the one before. Adds a 'rack rate' metric per step and a rule that anyone taking the second action gets a personal follow-up."
+        },
+        {
+          "slug": "friction-as-a-filter",
+          "title": "Friction on Purpose: Tune Your Form to Sales Capacity, Not Maximum Opt-Ins",
+          "level": "intermediate",
+          "objective": "Decide how much friction your capture step should have based on whether lead volume or follow-up capacity is your constraint.",
+          "baseline": "Established practice in conversion optimization: fewer form fields and fewer steps produce more submissions.",
+          "upgrade": "Fixes the blind spot: more submissions is the wrong goal when call slots or follow-up hours are the limit. Adds a decision rule for adding or removing friction depending on whether capacity or volume is the constraint, a short set of questions that qualify without interrogating, and cost per qualified lead as the metric that settles the test."
+        },
+        {
+          "slug": "five-star-prospects-now-soon-later",
+          "title": "Five-Star Prospects: Sort Leads Into Now, Soon and Later Without Discarding Anyone",
+          "level": "intermediate",
+          "objective": "Triage new leads into three readiness buckets with a defined next action and review date for each.",
+          "baseline": "Dean Jackson — the five-star prospect: someone willing to engage in a dialogue, friendly and cooperative, who knows what they want, knows when they want it, and would like your help getting it.",
+          "upgrade": "Turns the five criteria into a triage rule with three buckets, each with its own next action and review date, so leads who are not ready stay an asset instead of clogging the sales calendar or being deleted. Adds the measurement most teams skip: the share of 'later' leads who become customers within six months, by source."
+        },
+        {
+          "slug": "lead-quality-feedback-loop",
+          "title": "Close the Loop: Use Rejected Leads to Fix Your Magnet and Targeting",
+          "level": "intermediate",
+          "objective": "Run a weekly fifteen-minute review of rejected and won leads and convert recurring rejection reasons into specific marketing changes.",
+          "baseline": "Established practice: the marketing-to-sales handoff, in which marketing passes on leads that meet an agreed standard and sales accepts or rejects them.",
+          "upgrade": "Adds the feedback mechanism most handoffs lack: a short list of rejection reason codes, a fifteen-minute weekly review of rejected and won leads by source, and a rule that each recurring reason triggers one change to the lead magnet, the targeting or the form. Tracks lead acceptance rate as the health metric, and works for a solo operator reviewing their own calls."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Lead Getters: Recruit Other People to Bring You Leads",
+      "description": "Move from doing all the advertising yourself to having customers, employees, agencies and affiliates do it with you. Learn what must be proven first, how to brief and measure each lead getter, and what each one is worth paying.",
+      "lessons": [
+        {
+          "slug": "lead-getter-readiness",
+          "title": "Lead Getters: Know When Your Lead Engine Is Ready to Hand to Other People",
+          "level": "advanced",
+          "objective": "Check whether a lead channel is ready to delegate and choose the type of lead getter that removes your current constraint.",
+          "baseline": "Alex Hormozi — $100M Leads: four kinds of lead getters (customers, employees, agencies and affiliates) who do the advertising on your behalf and give you leverage beyond your own hours.",
+          "upgrade": "Adds a readiness gate the book implies but does not spell out: a channel is delegable only when it has a written playbook, known conversion numbers and a lead definition. Includes a chooser that matches each lead getter to the constraint it removes (time, skill, reach or trust) and describes the usual way each one fails."
+        },
+        {
+          "slug": "customers-as-lead-source",
+          "title": "Customers as a Lead Source: Put Referred Leads on the Scorecard and Ask on a Schedule",
+          "level": "intermediate",
+          "objective": "Measure referred leads alongside your other sources and set one scheduled ask moment tied to a delivered result.",
+          "baseline": "Alex Hormozi — $100M Leads: customers become lead getters when they receive more value than they paid for and when you actually ask for referrals instead of waiting for them.",
+          "upgrade": "Treats referrals as a managed line in the lead portfolio rather than a separate program: track referred leads per hundred active customers, pick one ask moment tied to a delivered result, and compare the referred-lead close rate with every other source. Incentive and program design belong to the referrals track; this lesson decides how much attention the source deserves."
+        },
+        {
+          "slug": "employees-document-demonstrate-duplicate",
+          "title": "Train Lead-Getting Employees: Document, Demonstrate, Duplicate, Then Measure",
+          "level": "advanced",
+          "objective": "Turn a proven lead-getting routine into a checklist, train someone else to run it, and judge their ramp with a simple input and output scorecard.",
+          "baseline": "Alex Hormozi — $100M Leads: employees as lead getters, trained with the document, demonstrate, duplicate method: write the checklist, do it in front of them, then have them do it in front of you.",
+          "upgrade": "Fixes the transfer problem: founders often win leads through personal credibility that a checklist cannot carry. Adds a pre-hire test of whether results come from the process or from you, a ramp scorecard of daily inputs and weekly outputs with expected ranges, and a rule for telling a training problem from a playbook problem."
+        },
+        {
+          "slug": "agencies-brief-scorecard-exit",
+          "title": "Hire an Agency to Learn the Skill: The Brief, the Scorecard and the Exit Plan",
+          "level": "advanced",
+          "objective": "Brief a lead generation agency with your lead definition and cost ceiling, and decide at a fixed date whether to keep, renegotiate or bring the work in-house.",
+          "baseline": "Alex Hormozi — $100M Leads: use agencies to acquire a lead-getting skill faster, with the aim of learning how it works and eventually bringing it in-house rather than renting it indefinitely.",
+          "upgrade": "Supplies the tools for doing that safely: a one-page brief containing your lead definition and maximum cost per qualified lead, a contract checklist (you own the accounts, data and creative), reporting on qualified leads rather than clicks, and a keep, renegotiate or in-house decision made at a review date set on day one."
+        },
+        {
+          "slug": "affiliate-ready-lead-engine",
+          "title": "Make Your Lead Engine Affiliate-Ready: The Kit, the Payout Ceiling and the Activation Metric",
+          "level": "advanced",
+          "objective": "Prepare the minimum kit an affiliate needs, calculate the most you can pay per qualified lead, and track early affiliate activation.",
+          "baseline": "Alex Hormozi — $100M Leads: affiliates and partners as lead getters, other businesses that advertise your offer to their own audiences in return for a share of the result.",
+          "upgrade": "Covers only what your side must have ready before recruiting anyone: a proven lead magnet partners can offer, tracking that credits them fairly, and a payout ceiling derived from the value of a qualified lead. Adds the activation metric, the share of new affiliates who send a first lead within 30 days, as the early signal. Recruitment and deal design live in the partnerships track."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Scale and Future-Proof: More, Better, New",
+      "description": "Scale the engine in the right order: do more of what works until something breaks, fix the weakest step, then expand. Finish with lead magnets that survive AI sameness and a weekly review that keeps the whole system honest.",
+      "lessons": [
+        {
+          "slug": "more-find-the-ceiling",
+          "title": "More: Scale What Works Until It Breaks, and Know What Will Break First",
+          "level": "advanced",
+          "objective": "Map what fails first downstream when lead volume rises and track marginal cost per qualified lead as you increase inputs in steps.",
+          "baseline": "Alex Hormozi — $100M Leads: 'more', the first of more, better, new. Before changing anything, do more of the lead-getting activity that already works.",
+          "upgrade": "Adds the two checks that keep 'more' from doing damage: a capacity map of what breaks first downstream (response time, call slots, delivery) and marginal cost per qualified lead tracked at each step up, so you see diminishing returns as they begin instead of after the budget is spent."
+        },
+        {
+          "slug": "better-fix-biggest-drop-off",
+          "title": "Better: Find the Biggest Drop-Off in Your Lead Flow and Test One Fix a Week",
+          "level": "advanced",
+          "objective": "Chart every step from first impression to qualified lead, locate the weakest one, and run single-variable tests with a minimum sample.",
+          "baseline": "Alex Hormozi — $100M Leads: 'better', finding the step in the process where the most people drop off and testing improvements there. The logic matches Eliyahu Goldratt's theory of constraints in The Goal.",
+          "upgrade": "Turns the idea into a worksheet: each step from first impression to qualified lead with its conversion rate, compared with your own past numbers rather than borrowed benchmarks. Adds a one-change-per-week test rhythm and a minimum-sample rule so you do not declare a step improved on the strength of a handful of leads."
+        },
+        {
+          "slug": "new-expansion-order-kill-criteria",
+          "title": "New: Expand to New Placements, Platforms and Channels With Kill Criteria Set in Advance",
+          "level": "advanced",
+          "objective": "Plan an expansion into a new placement, platform or channel with a capped test budget and written success and kill criteria.",
+          "baseline": "Alex Hormozi — $100M Leads: 'new', expanding to new placements, then new platforms, then new core four activities, and only after more and better have been worked.",
+          "upgrade": "Adds discipline to the riskiest of the three moves: an expansion order that reuses your proven magnet and message, a capped test budget of money and hours, and success and kill criteria written before launch. Includes a pre-mortem on the usual failure, attention drifting away from the channel that pays the bills."
+        },
+        {
+          "slug": "ai-proof-lead-magnets",
+          "title": "Lead Magnets AI Cannot Commoditize: Proprietary Data, Personal Diagnosis and Access",
+          "level": "advanced",
+          "objective": "Audit a lead magnet against four sources of value an AI assistant cannot reproduce and redesign it around at least one of them.",
+          "baseline": "Alex Hormozi — $100M Leads: make the lead magnet good enough that people would pay for it. Alongside it, the long-standing practice of trading checklists, guides and templates for an email address.",
+          "upgrade": "Updates the standard for a market where anyone can generate a passable guide in seconds, so generic information no longer earns an opt-in. Adds a four-source rubric for magnets that hold their value (data only you have, a diagnosis personal to the lead, a done-for-you asset, access to people) and one test: could a prospect get this by asking an AI assistant?"
+        },
+        {
+          "slug": "weekly-lead-engine-review",
+          "title": "Open to Goal: Run a Weekly Lead Engine Review With a Diagnosis Tree",
+          "level": "advanced",
+          "objective": "Run a one-page weekly review of your lead engine and trace any shortfall to its cause using a diagnosis tree.",
+          "baseline": "Alex Hormozi — $100M Leads: 'open to goal', committing to keep doing the lead-getting work until the goal is reached rather than for a fixed stretch of effort.",
+          "upgrade": "Persistence without diagnosis can lock you onto a broken channel. This capstone adds a one-page weekly review (inputs completed, leads by tier, cost per qualified lead, source concentration) and a diagnosis tree that traces a shortfall to the magnet, the channel, qualification or capacity, ending in a persist, adjust or pivot rule."
+        }
+      ]
+    }
+  ]
+}

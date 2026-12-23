@@ -1,0 +1,389 @@
+{
+  "track": "partnerships-affiliates",
+  "overview": "How to grow through audiences and trust that other people already built. You will learn to find the right audience owners, pitch and structure joint ventures, run an affiliate program, work with creators and influencers, build B2B channel and co-selling relationships, and measure what partners truly add. It is for founders, freelancers and in-house marketers who want a growth channel that does not depend on outspending competitors on ads. By the end you can run partnerships as a measured system instead of a string of one-off favors.",
+  "outcomes": [
+    "Build a scored shortlist of audience owners and win a first pilot promotion with a pitch that leads with what the partner and their audience gain",
+    "Structure joint ventures, co-marketing campaigns and creator deals with clear terms, fair pay, honest disclosure and a small test before any big commitment",
+    "Launch and manage an affiliate program with commissions that reward the right behavior, a first-14-days activation sequence and assets partners actually use",
+    "Set up B2B channel, agency and co-selling partnerships with enablement, deal registration and rules that prevent channel conflict",
+    "Measure partner performance by incremental revenue, catch low-value or non-compliant partners, and keep any single partner from becoming a dangerous dependency"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Borrowed Trust: The Foundations of Partner Growth",
+      "description": "Why promoting through someone else's audience works, which partnership model fits your business, who already has your customers, what you can afford to pay, and whether you are ready to be promoted at all.",
+      "lessons": [
+        {
+          "slug": "host-beneficiary-borrowed-trust-fit-test",
+          "title": "Borrow Trust Instead of Building It: The Host-Beneficiary Deal and Its Three-Question Fit Test",
+          "level": "beginner",
+          "objective": "Explain how a host-beneficiary deal transfers trust from an audience owner to you, and screen any potential host with three fit questions before investing time in the relationship.",
+          "baseline": "Jay Abraham — Getting Everything You Can Out of All You've Got: the host-beneficiary relationship, in which a business that already has the trust of your ideal buyers (the host) endorses your offer to them for a share of the result.",
+          "upgrade": "Turns the concept into a decision rule: a three-question fit test (same buyer, non-competing purchase, natural timing before or after the host's sale) plus a trust-depth check that separates an audience that acts on the host's recommendations from one that merely follows. Explains why borrowed trust is discounted when the audience sees constant sponsored endorsements, and how to compensate with the host's real experience of your product."
+        },
+        {
+          "slug": "choose-partnership-model-decision-matrix",
+          "title": "Affiliate, Referral Partner, Reseller or Co-Marketer: Choose the Right Partnership Model",
+          "level": "beginner",
+          "objective": "Distinguish the main partnership models and pick the one that fits your price point, sales process and capacity using a simple decision matrix.",
+          "baseline": "Gabriel Weinberg and Justin Mares — Traction: business development and affiliate programs are treated as separate traction channels with different mechanics, and each should be tested rather than assumed.",
+          "upgrade": "Adds a decision matrix that sorts six models (affiliate, referral partner, reseller, joint venture, co-marketing, creator sponsorship) by four questions: who does the selling, who owns the customer relationship, how the partner is paid, and how much management each one demands. Includes a rule for when a customer referral program is the better fit, so members stop forcing an affiliate program onto a business that needs something else."
+        },
+        {
+          "slug": "dream-100-audience-owners-scoring",
+          "title": "Who Already Has Your Customers? Build and Score a Dream 100 of Audience Owners",
+          "level": "beginner",
+          "objective": "Build a list of the people, publications, communities and businesses that already hold your buyers' attention, and rank it so effort goes to the partners most likely to matter.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: the Dream 100, a short list of ideal targets pursued with persistence; adapted by Russell Brunson in Traffic Secrets to mean the people and channels where your dream customers already congregate.",
+          "upgrade": "Adds a four-factor scoring rubric (audience overlap, depth of trust, reachability, commercial fit) and a three-tier plan that assigns a different level of effort to the top 10, the next 30 and the remaining 60. Fixes the common failure of an unranked list of famous names nobody can reach by forcing at least half the list to be small, reachable audience owners."
+        },
+        {
+          "slug": "partner-payout-math-what-you-can-afford",
+          "title": "What Can You Afford to Pay a Partner? The Math Behind a Generous Deal",
+          "level": "beginner",
+          "objective": "Calculate the maximum commission or revenue share you can offer a partner without losing money or running short of cash.",
+          "baseline": "Jay Abraham — lifetime value, which he calls the marginal net worth of a customer: once you know what a customer is worth over time, you can afford to give a host most or all of the first sale to acquire them.",
+          "upgrade": "Replaces the optimistic lifetime-value guess with a payout ceiling formula built on contribution margin, refund rate and a payback window you choose in advance. Adds guardrails for cash-constrained businesses: pay on collected and kept revenue, cap the giveaway of first-sale profit to the cash you can float, and a worked table showing how the ceiling changes for one-time, recurring and high-ticket offers."
+        },
+        {
+          "slug": "partner-readiness-checklist-before-you-pitch",
+          "title": "Be a Partner Worth Promoting: The Readiness Checklist to Pass Before You Pitch Anyone",
+          "level": "beginner",
+          "objective": "Audit your offer, proof, tracking and delivery against a readiness checklist so a partner's first promotion goes well instead of burning the relationship.",
+          "baseline": "Alex Hormozi — $100M Leads: affiliates are other businesses that will advertise your offer only when doing so clearly makes them money and serves their own customers.",
+          "upgrade": "Turns that principle into a seven-item readiness checklist with pass or fail thresholds: a conversion rate measured on traffic that did not already know you, proof a stranger can verify, working attribution, a tested checkout, support capacity for a spike, an acceptable refund rate, and a one-page partner summary. Includes the rule that any failed item is fixed before outreach, because a partner's reputation is spent on the first send."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Finding and Winning Partners",
+      "description": "Prospecting for complementary partners, warming up relationships before the ask, writing the pitch, proposing a low-risk pilot, and deciding when to pay for access instead of earning it.",
+      "lessons": [
+        {
+          "slug": "complementors-before-during-after-partner-map",
+          "title": "Complementors, Not Competitors: Find Partners Who Sell Before, During and After You",
+          "level": "beginner",
+          "objective": "Generate a list of at least thirty non-competing partner candidates by mapping what your customer buys before, alongside and after your product.",
+          "baseline": "Adam Brandenburger and Barry Nalebuff — Co-opetition: complementors, the players whose products make yours more valuable to the same customer, as one corner of their Value Net.",
+          "upgrade": "Converts the strategy concept into a prospecting template: a before, during and after purchase map with five partner categories in each column (service providers, software, educators, communities, publications). Adds a decision rule for borderline cases where a partner overlaps with part of your offer, so members know when a partial competitor is still worth approaching."
+        },
+        {
+          "slug": "warm-up-dream-partner-give-first-sequence",
+          "title": "Dig the Well First: A 30-Day Give-First Sequence to Warm Up a Dream Partner",
+          "level": "beginner",
+          "objective": "Run a 30-day sequence of useful, low-pressure touchpoints that earns a reply from a target partner, and recognize the signal that it is time to make the ask.",
+          "baseline": "Russell Brunson — Traffic Secrets: work your way in by building a relationship with your Dream 100 before you need anything, echoing Harvey Mackay's advice in Dig Your Well Before You're Thirsty.",
+          "upgrade": "Combines it with Adam Grant's finding in Give and Take that givers who succeed set limits on their giving. The result is a time-boxed sequence of five specific gives (share their work with a result, send a customer insight, make an introduction, supply a testimonial, contribute a small asset), a clear trigger for when to pitch, and a stop rule after 30 days so relationship building does not become a way to avoid asking."
+        },
+        {
+          "slug": "partnership-pitch-template-audience-owners",
+          "title": "Write a Partnership Pitch That Gets a Yes From a Busy Audience Owner",
+          "level": "beginner",
+          "objective": "Write a short partnership pitch that leads with the partner's audience and upside, and track whether it is working with two simple metrics.",
+          "baseline": "Alex Hormozi — $100M Leads: recruiting affiliates is itself lead generation, so you reach them with the same core methods and make them an offer that spells out what is in it for them.",
+          "upgrade": "Supplies a five-part pitch template (why you specifically, evidence your buyers are in their audience, what their audience gets, what they earn, the smallest possible first step) with a filled-in example and a pre-made assets line that removes their work. Adds the measurement: reply rate and yes-to-pilot rate per 20 pitches, with a diagnosis table for which part of the pitch to rewrite when each number is low."
+        },
+        {
+          "slug": "pilot-promotion-de-risk-partnership",
+          "title": "Start With a Small Test: The Pilot Promotion That De-Risks a Partnership for Both Sides",
+          "level": "beginner",
+          "objective": "Propose and run a small pilot promotion with success thresholds agreed in advance, so both sides know whether to scale up, adjust or stop.",
+          "baseline": "Jay Abraham — risk reversal, applied to the host: take the risk and the work off the other party so that saying yes costs them almost nothing.",
+          "upgrade": "Adds a pilot design the original leaves open: promote to a small slice of the partner's audience first, agree on two numbers before sending (revenue per thousand recipients and complaint or unsubscribe rate), and use a three-outcome rollout rule. Covers the blind spot that a pilot too small to read proves nothing, with a minimum-size check and what to do when the partner's audience is tiny."
+        },
+        {
+          "slug": "work-your-way-in-or-buy-your-way-in",
+          "title": "Work Your Way In or Buy Your Way In? A Decision Rule for Paying for Access",
+          "level": "intermediate",
+          "objective": "Decide for each target audience owner whether to earn a placement through relationship or pay for one, and turn a paid placement into a longer partnership.",
+          "baseline": "Russell Brunson — Traffic Secrets: there are two ways to reach your Dream 100's audience, work your way in (earned) and buy your way in (paid sponsorships and placements).",
+          "upgrade": "Adds a decision rule based on three factors (how fast you need data, how much cash you can risk, and whether the owner sells access at all) and a way to value a paid placement before buying: cost per engaged click from a small first booking rather than the quoted audience size. Shows how to use a paid sponsorship as a paid test that produces the conversion evidence needed to propose a revenue-share deal afterwards."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Joint Ventures and Co-Marketing Campaigns",
+      "description": "Structuring the deal and running the main collaboration formats: endorsed emails, co-created assets, partner workshops and launches, and list-building swaps and bundles that do not fill your list with junk.",
+      "lessons": [
+        {
+          "slug": "joint-venture-one-page-term-sheet",
+          "title": "Structure a Joint Venture on One Page: Who Does What, Who Gets What, and For How Long",
+          "level": "intermediate",
+          "objective": "Negotiate and document a joint venture using a one-page term sheet that covers the terms most partnerships later argue about.",
+          "baseline": "Roger Fisher and William Ury — Getting to Yes: negotiate on underlying interests rather than stated positions, and invent options that serve both sides.",
+          "upgrade": "Turns principled negotiation into a partnership tool: an interest map for each side followed by a one-page term sheet with eight terms (roles, revenue split and what it is calculated on, tracking method, who owns the customer and the list, timing, exclusivity, payment schedule, exit). Flags the three terms most often left vague and what goes wrong with each. Educational only; members are told when a lawyer should review the agreement."
+        },
+        {
+          "slug": "endorsed-email-host-introduction",
+          "title": "The Endorsed Email: Help a Host Introduce You Without Sounding Like an Ad",
+          "level": "intermediate",
+          "objective": "Equip a host to send a personal, disclosed endorsement of your offer in their own voice, and judge the result by revenue per send.",
+          "baseline": "Jay Abraham — the endorsed mailing: the host writes to its own customers in its own name, personally recommending the beneficiary's product, which carries far more weight than the beneficiary's own advertising.",
+          "upgrade": "Updates it for skeptical readers and disclosure expectations: an endorsement brief that requires the host to try the product first and write from that experience, a clear statement of the commercial relationship, and raw material (facts, proof, one story) instead of copy-and-paste swipe that makes every partner's email identical. Adds revenue per send and unsubscribe rate as the two numbers that show whether trust was borrowed or burned."
+        },
+        {
+          "slug": "co-marketing-campaign-shared-asset-fair-split",
+          "title": "Co-Marketing Campaigns: Build One Asset Together and Split the Leads Fairly",
+          "level": "intermediate",
+          "objective": "Plan a co-created asset with a partner, with contributions, promotion commitments and consent-safe lead sharing agreed before any work starts.",
+          "baseline": "Established practice: co-marketing, in which two non-competing companies with a shared audience create one asset together (a guide, study, tool or event) and both promote it.",
+          "upgrade": "Adds a co-marketing agreement checklist with three parts most campaigns skip: a contribution ledger listing who produces and promotes what by date, consent-safe lead sharing in which each person actively opts in to hear from both companies, and a lead-quality parity check comparing how each side's leads engage 30 days later. Privacy rules differ by country, so the lesson teaches the principle and where to check."
+        },
+        {
+          "slug": "partner-workshops-jv-launch-scorecard",
+          "title": "Partner Workshops and JV Launches: Turn a Borrowed Audience Into Your Own List",
+          "level": "intermediate",
+          "objective": "Run a partner-promoted workshop or launch that leaves the partner's audience better off, and score each partner on show-up and conversion rather than raw registrations.",
+          "baseline": "Jeff Walker — Launch: the JV launch, in which partners promote your launch sequence to their own lists in return for commission.",
+          "upgrade": "Fixes the known weak spots of large JV launches: audiences that receive the same promotion from many senders at once, and leaderboards that reward volume over fit. Replaces them with a single-partner, value-first workshop model, a shared promotion calendar that avoids pile-ups, and a per-partner scorecard (registrations, show-up rate, sales per registrant, refund rate) that decides who is invited back."
+        },
+        {
+          "slug": "bundles-giveaways-swaps-without-junk-leads",
+          "title": "Bundles, Giveaways and Newsletter Swaps That Grow Your List Without Junk Leads",
+          "level": "intermediate",
+          "objective": "Set up a cross-promotion, joint giveaway or bundle that attracts likely buyers, and check afterwards whether the new subscribers were worth having.",
+          "baseline": "Established practice: list-building collaborations among newsletter operators and small brands, including recommendation swaps, joint giveaways and multi-brand bundles.",
+          "upgrade": "Adds three controls: a prize-relevance rule (the incentive must be something only a likely buyer wants), a fairness formula that balances swaps on clicks delivered rather than claimed list size, and a 30-day quality check comparing the engagement and purchase rate of swap-sourced subscribers with your normal subscribers. Includes the decision rule for dropping a swap partner whose subscribers do not engage."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Building an Affiliate Program",
+      "description": "Designing the program terms, choosing commission structures that reward the behavior you want, recruiting the right first affiliates, activating them quickly, and giving them material that sells.",
+      "lessons": [
+        {
+          "slug": "affiliate-program-one-page-spec",
+          "title": "Design Your Affiliate Program on One Page: Terms, Tracking and Rules Before You Recruit",
+          "level": "intermediate",
+          "objective": "Write a one-page affiliate program specification covering commission, attribution window, payout terms and conduct rules, and choose between running it in-house or through a network.",
+          "baseline": "Evgenii Prussakov — Affiliate Program Management: An Hour a Day: a program needs its fundamentals set before launch, including the commission structure, tracking, the affiliate agreement and the creative material.",
+          "upgrade": "Condenses the setup into a one-page program spec with ten fields and a default choice plus the reason for each, and adds a decision rule for in-house tracking software versus an affiliate network based on existing partner relationships, internal time and the need for recruitment reach. Updates the tracking section for privacy-limited browsers by pairing link tracking with partner-specific codes and server-side confirmation of the sale."
+        },
+        {
+          "slug": "affiliate-commission-structures-behavior-test",
+          "title": "Commission Structures That Motivate: Test Each Payout for the Behavior It Really Rewards",
+          "level": "intermediate",
+          "objective": "Compare flat, percentage, recurring and tiered commissions, and choose a structure by simulating what affiliates would rationally do under each.",
+          "baseline": "Alex Hormozi — $100M Leads: the different ways to pay affiliates, such as one-time and ongoing payouts and rewards that rise with performance.",
+          "upgrade": "Combines it with Steven Kerr's classic management paper On the Folly of Rewarding A, While Hoping for B. For each structure the lesson asks what behavior the payout actually buys (volume, quality, retention, discount chasing) and provides a comparison table and a three-volume payout simulation. Adds the rules of paying on revenue kept after refunds and of never cutting a rate for affiliates who are already active."
+        },
+        {
+          "slug": "recruit-first-25-affiliates-who-already-recommend-you",
+          "title": "Recruit Your First 25 Affiliates From People Who Already Recommend You",
+          "level": "intermediate",
+          "objective": "Source and qualify a first group of affiliates from customers, reviewers and adjacent service providers who already know the product.",
+          "baseline": "Pat Flynn — Smart Passive Income: an affiliate should recommend only products they have used and trust, because the audience's trust is the real asset.",
+          "upgrade": "Flips the principle to the program owner's side: if the best affiliates are genuine users, recruit there first. Provides five sourcing lists (customers with an audience, people who have reviewed or compared you, complementary service providers, educators in your niche, community organizers) and a qualification rubric that scores audience fit and product knowledge above audience size, with a rejection rule for applicants who cannot say who their audience is."
+        },
+        {
+          "slug": "activate-affiliates-first-14-days",
+          "title": "Activate New Affiliates in Their First 14 Days So They Do Not Go Silent",
+          "level": "intermediate",
+          "objective": "Build a 14-day onboarding sequence that gets a new affiliate to a first tracked click and first sale, and track activation rate as the program's leading indicator.",
+          "baseline": "Evgenii Prussakov — Affiliate Program Management: An Hour a Day: recruitment is only the start, since many affiliates who join never promote; ongoing activation and communication are central to the manager's job.",
+          "upgrade": "Combines it with BJ Fogg's Behavior Model by making the first action tiny and prompting it at the moment of highest motivation, right after approval. Supplies a day-by-day 14-day sequence (first link in ten minutes, one ready-to-adapt post, a personal check-in, a first-sale bonus) and defines activation rate and time-to-first-sale, with what to change when either stalls."
+        },
+        {
+          "slug": "affiliate-toolkit-raw-material-not-swipe",
+          "title": "The Affiliate Toolkit: Give Partners Material That Sells Without Making Everyone Sound the Same",
+          "level": "intermediate",
+          "objective": "Assemble an affiliate toolkit built from proof, angles and permitted claims, and measure which assets partners actually use and which convert.",
+          "baseline": "Established practice: affiliate managers supply swipe copy, banners and prewritten emails so partners can promote with minimal effort.",
+          "upgrade": "Fixes the sameness problem: when every affiliate pastes the same swipe, and AI tools make near-identical rewrites effortless, audiences who follow several partners see one message many times and tune it out. Replaces copy-and-paste swipe with a raw-material kit (verified proof points, five distinct angles, a claims sheet of what may and may not be said, demo access, a partner-specific landing page) and tracks asset usage and conversion by asset."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Influencer and Creator Partnerships",
+      "description": "Choosing creators for fit rather than fame, spreading the bet across a portfolio, seeding product honestly, paying fairly, and briefing so the message lands in the creator's own voice.",
+      "lessons": [
+        {
+          "slug": "creator-fit-test-meaning-transfer",
+          "title": "Match the Creator to the Product: A Fit Test That Beats Follower Count",
+          "level": "intermediate",
+          "objective": "Evaluate a creator on what they stand for and whether their audience matches your buyer, using a scored fit test before any money changes hands.",
+          "baseline": "Grant McCracken — the meaning transfer model of endorsement: an endorser carries cultural meanings that pass to the product and then to the buyer. David Ogilvy warned in Ogilvy on Advertising that audiences tend to remember the celebrity and forget the product.",
+          "upgrade": "Turns both ideas into a five-item creator fit test: the meanings the creator carries, audience overlap with your buyer, whether they would plausibly use the product unpaid, how central the product can be in their usual content, and the quality of comments rather than their count. Adds red flags for purchased followers and engagement, and a rule to pass on any creator who fails the would-use-it-unpaid question."
+        },
+        {
+          "slug": "micro-or-macro-creator-portfolio",
+          "title": "Micro or Macro? Build a Creator Portfolio Instead of Betting on One Big Name",
+          "level": "intermediate",
+          "objective": "Allocate a creator budget across many small and a few larger partners, and use first-round results to decide where the next round of spend goes.",
+          "baseline": "Malcolm Gladwell — The Tipping Point: the Law of the Few, the idea that a small number of exceptionally connected or persuasive people drive what spreads.",
+          "upgrade": "Corrects it with Duncan Watts and Peter Dodds's research on influentials, which found that spread depends heavily on how receptive the wider audience is and is hard to predict from the individual who starts it. The practical consequence is a portfolio: many small tests, reallocation toward what performs, and a budget rule limiting how much goes to any single creator before they have produced measured results."
+        },
+        {
+          "slug": "product-seeding-gifting-without-strings",
+          "title": "Product Seeding Done Right: Gift Without Strings and Still Earn Honest Coverage",
+          "level": "intermediate",
+          "objective": "Run a product seeding campaign with no hidden obligations, and track it as a funnel that also auditions creators for paid deals.",
+          "baseline": "Robert Cialdini — Influence: reciprocity, the tendency to want to give something back after receiving a gift.",
+          "upgrade": "Marks where reciprocity crosses the line: a gift that carries an unstated demand for a positive post is manipulation, and a post about a free product still needs disclosure. Provides an opt-in seeding process (ask before shipping, state plainly that nothing is required), the seeding funnel metrics (accepted, received, posted, content worth licensing) and a follow-up script that converts the best unpaid posters into paid partners."
+        },
+        {
+          "slug": "pay-creators-flat-commission-hybrid",
+          "title": "Pay Creators Fairly: Flat Fees, Commission and Hybrid Deals, and When Each One Works",
+          "level": "intermediate",
+          "objective": "Choose a compensation structure for a creator deal based on who carries the risk, and sanity-check any quoted fee before agreeing to it.",
+          "baseline": "Robert Glazer — Performance Partnerships: the case for paying partners on measured outcomes rather than for exposure alone.",
+          "upgrade": "Fixes the blind spot that pure commission shifts all the risk onto creators, so the best ones decline it. Adds a decision rule by who is better placed to carry the risk (proven offer and proven creator point to a flat fee; unproven on either side points to a hybrid of a smaller fee plus commission) and a sanity check that converts any quote into cost per expected engaged view and break-even sales, with no reliance on quoted market rates that go stale."
+        },
+        {
+          "slug": "creator-brief-protect-message-keep-voice",
+          "title": "Write a Creator Brief That Protects the Message Without Killing the Creator's Voice",
+          "level": "intermediate",
+          "objective": "Write a one-page creator brief that fixes the few things that must be right and leaves everything else to the creator.",
+          "baseline": "Established practice: the creative brief, the advertising agency discipline of stating the audience, the single message and the constraints before creative work begins.",
+          "upgrade": "Adapts the agency brief for independent creators with a three-three-free structure: three musts (the one claim, the proof behind it, the call to action with disclosure), three must-nots (unsupported claims, competitor attacks, off-limits topics), and everything else left to the creator. Replaces script approval with concept approval, and adds a review checklist that only checks the six fixed items so feedback does not flatten the content into an ad."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Channel Partners and B2B Alliances",
+      "description": "Partnerships where another company helps sell or complete your product: integration and service partners, agencies and consultants, enablement, co-selling rules, and account mapping.",
+      "lessons": [
+        {
+          "slug": "whole-product-partner-gap-map",
+          "title": "Complete the Whole Product: Find the Partners Your Buyer Needs Before They Can Say Yes",
+          "level": "intermediate",
+          "objective": "Map everything a buyer needs around your product to get the promised result, and assign a partner type to each gap you will not fill yourself.",
+          "baseline": "Geoffrey Moore — Crossing the Chasm: the whole product, the idea that mainstream buyers need the complete solution (services, integrations, support) and that partners and allies supply what the core product lacks.",
+          "upgrade": "Turns the concept into a gap-mapping worksheet: list every step between purchase and result, mark each as built, missing or painful, and assign missing items to an integration, service, training or data partner. Adds a build-versus-partner decision rule using three questions (is it core to your difference, can a partner do it better now, would the buyer accept a second vendor), and uses lost-deal reasons to rank which gap to close first."
+        },
+        {
+          "slug": "recruit-agencies-consultants-channel-partners",
+          "title": "Recruit Agencies and Consultants as Channel Partners With an Offer Built for Their Business",
+          "level": "intermediate",
+          "objective": "Design a partner offer that makes commercial sense for a service business, and pitch it in terms of the partner's own revenue and client retention.",
+          "baseline": "Established practice: agency and solutions partner programs, in which service providers recommend or resell a product to their clients and earn commission, resale margin or service revenue.",
+          "upgrade": "Fixes the usual mistake of pitching a commission to firms that earn most of their money from services. Adds a partner value worksheet that estimates what the partnership is worth to the agency across four sources (commission or margin, new billable services, client retention, differentiation) and translates it into value per hour of the agency's effort. Includes a rule to lead with the largest of the four, which is rarely the commission."
+        },
+        {
+          "slug": "partner-enablement-first-deal-kit",
+          "title": "Enable Partners to Sell: The First-Deal Kit That Actually Gets Used",
+          "level": "intermediate",
+          "objective": "Build a minimal enablement kit and a co-selling routine that gets a new partner to a first closed deal, and measure enablement by time to first deal.",
+          "baseline": "Established practice: partner enablement in channel programs, including training, certification, sales playbooks and partner portals.",
+          "upgrade": "Fixes the blind spot that large content libraries and certifications are produced but rarely opened. Replaces them with a first-deal kit of five items (who to sell to, three discovery questions, a one-page pitch, a demo path, an objection sheet) and a rule that you co-sell the first deal alongside the partner. Adds time to first deal and share of partners with a deal in 90 days as the measures, with certification added only after those move."
+        },
+        {
+          "slug": "co-selling-deal-registration-rules-of-engagement",
+          "title": "Co-Sell Without Conflict: Deal Registration and Rules of Engagement With Your Own Sales Team",
+          "level": "advanced",
+          "objective": "Write deal registration and rules of engagement that protect partners who bring opportunities, and remove the incentives that set your direct sales team against them.",
+          "baseline": "Established practice: deal registration in channel programs, in which a partner registers an opportunity and receives protection or better terms on that deal for a fixed period.",
+          "upgrade": "Adds the cause most programs ignore: channel conflict is usually a compensation problem, because direct reps lose commission when a partner is involved. Supplies a rules-of-engagement template (account ownership, registration window and expiry, a fast dispute process with a named decider) and the principle of compensation neutrality, so a rep earns the same with or without a partner. Tracks registered-deal win rate and dispute count."
+        },
+        {
+          "slug": "account-mapping-warm-path-target-accounts",
+          "title": "Use Account Mapping to Find a Warm Path Into Your Target Accounts",
+          "level": "advanced",
+          "objective": "Compare account lists with a partner in a privacy-safe way, prioritize the overlaps, and request introductions that partners are glad to make.",
+          "baseline": "Bob Moore — Ecosystem-Led Growth: account mapping, comparing your customers and prospects with a partner's to find where a partner already has the relationship you need.",
+          "upgrade": "Adds a manual, low-data version for teams without dedicated software (share only account names for an agreed segment, after checking what your contracts and privacy obligations allow), a prioritization grid that ranks overlaps by partner relationship strength and your deal stage, and an introduction request script that gives the partner a reason to help. Measures win rate and cycle length on partner-assisted deals against comparable unassisted ones."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Measuring Partners, Proving Incrementality and Staying Compliant",
+      "description": "The numbers and controls that keep a partner program honest: sourced versus influenced versus incremental revenue, coupon and last-click poaching, partner scorecards, creator measurement, and compliance policing.",
+      "lessons": [
+        {
+          "slug": "partner-sourced-influenced-incremental-revenue",
+          "title": "Sourced, Influenced or Incremental? Report What Partners Really Add",
+          "level": "intermediate",
+          "objective": "Report partner results in three separate columns and decide which of them determines payouts, budget and executive reporting.",
+          "baseline": "Established practice: partner teams report partner-sourced revenue (the partner originated the opportunity) and partner-influenced revenue (the partner helped an existing one).",
+          "upgrade": "Adds the column both of those miss: incremental revenue, meaning sales that would not have happened without the partner. Provides a three-column scorecard, a plain rule for each use (commissions follow the agreed attribution, budget follows incrementality, influence is reported but never summed with sourced), and three inexpensive ways to estimate the incremental share when a formal experiment is not possible."
+        },
+        {
+          "slug": "affiliate-incrementality-coupon-poaching",
+          "title": "Are Your Affiliates Incremental? Catch Coupon Poaching and Last-Click Hijacking",
+          "level": "advanced",
+          "objective": "Identify affiliates who collect commission on sales that were already happening, and restructure terms so payouts track new customers.",
+          "baseline": "Robert Glazer — Performance Partnerships: the affiliate industry's history of low-value tactics that claim credit for sales the merchant would have made anyway, and the argument for paying only for real outcomes.",
+          "upgrade": "Adds the detection method: segment affiliates by type, examine how close to checkout the affiliate click occurs, and run a pause test on a suspect segment while watching total sales rather than affiliate-attributed sales. Then the fixes: lower or zero commission on existing customers, different rates by affiliate type, and rules for coupon codes. Explains where coupon and loyalty partners are useful, so the audit is fair rather than a purge."
+        },
+        {
+          "slug": "partner-scorecard-epc-activation-80-20",
+          "title": "The Partner Scorecard: Earnings Per Click, Activation and the 80/20 of Your Program",
+          "level": "advanced",
+          "objective": "Score every partner on a small set of metrics, tier them, and allocate management time and perks by tier.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: results follow a power law, and the 80/20 pattern repeats inside the top 20 percent.",
+          "upgrade": "Applies the power law as a management system instead of an observation. Supplies a scorecard with five measures (earnings per click, active rate, share of new customers, refund rate, trend), a three-tier model with a defined service level for each, and a rule for finding rising partners in the middle tier before they are obvious. Adds a pruning rule for partners whose customers refund or churn at unusual rates."
+        },
+        {
+          "slug": "measure-creator-campaigns-beyond-clicks",
+          "title": "Measure Creator Campaigns When Clicks and Codes Do Not Tell the Whole Story",
+          "level": "advanced",
+          "objective": "Estimate the true contribution of a creator campaign by triangulating several imperfect signals into one cost per incremental customer.",
+          "baseline": "Les Binet and Peter Field — The Long and the Short of It: short-term sales activation and longer-term brand effects work on different timescales and must be measured differently.",
+          "upgrade": "Applies the distinction to creator work, where most viewers never click a tracked link. Adds a triangulation method using four signals (codes and links, a post-purchase survey asking how the buyer heard of you, movement in branded search and direct visits during the campaign window, and a comparison against a period or region without creator activity) and a worksheet that combines them into a range rather than a falsely precise number."
+        },
+        {
+          "slug": "partner-compliance-disclosure-claims-brand-bidding",
+          "title": "Disclosure, Claims and Brand Bidding: Police Your Partner Program Before Someone Else Does",
+          "level": "advanced",
+          "objective": "Set up a lightweight compliance system that keeps partner promotions disclosed, accurate and within your rules.",
+          "baseline": "The US Federal Trade Commission's Endorsement Guides: a material connection between an endorser and a brand must be clearly disclosed, and the brand can be held responsible for what its endorsers claim. Other countries have their own rules.",
+          "upgrade": "Turns the rules into an operating system for a program owner: agreement clauses for disclosure, claims and bidding on your brand name in search ads; a claims sheet listing what partners may and may not say; a monthly spot audit of a sample of partner content; and an escalation ladder from correction to removal. Educational, not legal advice, with a prompt to check the rules in each country where partners publish."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Scaling a Partner Ecosystem",
+      "description": "Advanced and current-edge plays: nearbound strategy, licensing creator content for paid use, co-created products and equity-style deals, managing concentration risk, and running partnerships on a repeating rhythm.",
+      "lessons": [
+        {
+          "slug": "nearbound-who-surrounds-the-buyer-map",
+          "title": "Nearbound: Reach Buyers Through the People and Products They Already Trust",
+          "level": "advanced",
+          "objective": "Map who already surrounds your buyer and choose one partner-assisted play for each stage of your marketing and sales process.",
+          "baseline": "Jared Fuller — Nearbound and the Rise of the Who Economy: buyers increasingly decide based on who they trust rather than on what vendors tell them, so companies should work with the partners already surrounding their customers.",
+          "upgrade": "Makes the strategy usable by small teams without partner software: a who-surrounds-the-buyer map built from ten customer conversations, a menu of one partner play per stage (awareness, evaluation, purchase, onboarding, expansion), and a rule for picking the first play by where your funnel is weakest. Adds the measure for each play and the caution that influence borrowed without a real customer benefit erodes the partner's trust."
+        },
+        {
+          "slug": "license-creator-content-usage-rights-partnership-ads",
+          "title": "License Creator Content for Paid Use: Usage Rights, Partnership Ads and Paying for What You Use",
+          "level": "advanced",
+          "objective": "Negotiate usage rights for creator content and decide which organic posts are worth running as paid ads from the creator's own handle.",
+          "baseline": "Established practice: creator licensing, sometimes called whitelisting or partnership ads, in which a brand pays to reuse a creator's content or to run it as advertising from the creator's account.",
+          "upgrade": "Adds a usage-rights term sheet with five fields (channels, duration, paid amplification, exclusivity, edits allowed) and a pricing principle of paying for each right separately instead of demanding everything forever. Includes a selection rule for which posts to amplify based on organic watch and comment signals, and the creator-side protections (approval of edits, an end date) that keep good creators willing to work with you again."
+        },
+        {
+          "slug": "co-create-products-with-creators-revenue-share",
+          "title": "Co-Create a Product With a Creator: Revenue Share and Ownership Deals Beyond Sponsorship",
+          "level": "advanced",
+          "objective": "Assess whether a creator relationship is ready for a co-created product or long-term revenue share, and outline the deal terms that keep both sides committed.",
+          "baseline": "Kevin Kelly — 1,000 True Fans: a creator with a direct relationship to a modest number of devoted fans can sustain a business from them.",
+          "upgrade": "Extends the idea from the creator's own business to a joint one: the brand supplies product, operations and capital, the creator supplies trust and direction. Adds a readiness test (repeat sponsored results, audience buying history, creator involvement beyond promotion) and a deal outline covering revenue share or ownership, minimum commitments on each side, creative control, and what happens to the product if either party leaves. Flags the need for legal advice."
+        },
+        {
+          "slug": "partner-concentration-risk-portfolio",
+          "title": "Do Not Build on One Partner: Concentration Risk and the Partner Portfolio",
+          "level": "advanced",
+          "objective": "Measure how dependent your partner revenue is on any single partner, platform or partner type, and put limits and contingency plans in place.",
+          "baseline": "Dan Kennedy — the No B.S. series: one is the most dangerous number in business, whether that is one customer, one traffic source or one channel.",
+          "upgrade": "Turns the warning into a quarterly audit with three concentration measures (largest partner's share, largest partner type's share, share dependent on one tracking or marketplace platform) and a threshold you set for each. Adds the mitigations: recruit against the gap, move partner-sourced buyers onto your own list, and spread across partner types as discovery shifts between search, creators, newsletters and AI assistants."
+        },
+        {
+          "slug": "quarterly-partner-plan-review-always-on",
+          "title": "Run Partnerships on a Rhythm: The Quarterly Partner Plan That Turns One-Offs Into Always-On",
+          "level": "advanced",
+          "objective": "Run a joint quarterly plan and review with your key partners that schedules the next collaboration before the current one ends.",
+          "baseline": "Alex Hormozi — $100M Leads: getting an affiliate to advertise once is not enough; you have to keep giving them reasons to keep advertising.",
+          "upgrade": "Combines it with Robert Axelrod's finding in The Evolution of Cooperation that cooperation holds when both sides expect to deal with each other again. Supplies a one-page quarterly partner plan (one campaign, one evergreen placement such as a resource page or onboarding mention, one shared metric) and a 30-minute review agenda. Adds evergreen placement share as the measure that shows a partnership no longer depends on one-off pushes."
+        }
+      ]
+    }
+  ]
+}

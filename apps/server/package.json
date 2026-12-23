@@ -11,7 +11,11 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@guild/content": "*",
-    "@guild/shared": "*"
+    "@guild/shared": "*",
+    "@hono/node-server": "^2.1.13",
+    "hono": "^5.0.5",
+    "zod": "^4.6.7"
   }
 }

@@ -1,0 +1,389 @@
+{
+  "track": "marketing-strategy",
+  "overview": "The strategic layer that sits above every channel and tactic: diagnosing the situation, segmenting and targeting, setting objectives, shaping the marketing mix, building and allocating a budget, and running a planning rhythm that fits the business model. For founders, freelancers and in-house marketers who are busy with tactics but unsure they are the right ones. You finish able to make a small number of clear choices, put them on a page, fund them properly, and change course on evidence instead of opinion.",
+  "outcomes": [
+    "Diagnose a market situation and name the one challenge the strategy must solve before choosing any tactic",
+    "Segment a market, choose targets you can afford to serve, and write objectives with baselines, guardrails and controllable inputs",
+    "Audit the full marketing mix for coherence and build a budget from objectives rather than from last year's number",
+    "Produce a one-page strategy, an annual plan and a quarterly rhythm with reviews that stop, continue or scale each initiative",
+    "Stress-test a plan against the business model, future scenarios and failure risks, with kill criteria set in advance"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Strategy Before Tactics",
+      "description": "What strategy is, what it is not, and why the order of work matters. You learn to separate diagnosis, strategy and tactics, tell a strategy from a goal or a to-do list, make real trade-offs, and get a first draft of your whole marketing system onto one page.",
+      "lessons": [
+        {
+          "slug": "diagnosis-strategy-tactics-order",
+          "title": "Diagnosis, Strategy, Tactics: Put Your Marketing Work in the Right Order",
+          "level": "beginner",
+          "objective": "Sort any marketing activity into diagnosis, strategy or tactics and spot the tactics that are running with no strategy behind them.",
+          "baseline": "Mark Ritson - the three-stage marketing process: diagnose the market first, then make the strategic choices (targeting, positioning, objectives), and only then choose tactics.",
+          "upgrade": "Turns the sequence into an audit: tag every budget line and recurring task D, S or T, then apply an orphan-tactic rule - any tactic that cannot name the target segment and the objective it serves is paused until it can. Adds a three-question gate to run before any new tactic is approved."
+        },
+        {
+          "slug": "strategy-kernel-wish-list-to-strategy",
+          "title": "The Strategy Kernel: Turn a Wish List Into a Diagnosis, a Policy and Actions",
+          "level": "beginner",
+          "objective": "Write a marketing strategy as a diagnosis, a guiding policy and a set of coherent actions, and recognise the warning signs of bad strategy in an existing plan.",
+          "baseline": "Richard Rumelt - Good Strategy Bad Strategy: the kernel of a good strategy (diagnosis, guiding policy, coherent actions) and the four hallmarks of bad strategy (fluff, failure to face the challenge, mistaking goals for strategy, bad strategic objectives).",
+          "upgrade": "A fill-in kernel template translated for marketers (diagnosis = the market challenge, guiding policy = who you target and what you will be chosen for, actions = the mix), plus a red-flag checklist that scores an existing plan against Rumelt's four hallmarks so you can see which paragraphs are goals or fluff rather than strategy."
+        },
+        {
+          "slug": "plan-is-not-a-strategy-customer-bet",
+          "title": "A Plan Is Not a Strategy: Find the Customer Bet Behind Every Line Item",
+          "level": "beginner",
+          "objective": "Tell a list of planned activities from a strategy and rewrite a plan so each activity states the customer behavior it is betting on.",
+          "baseline": "Roger Martin - 'The Big Lie of Strategic Planning' (Harvard Business Review) and his talk 'A Plan Is Not a Strategy': plans list activities and costs you control, while strategy is a set of choices about customers you do not control.",
+          "upgrade": "Adds a customer-bet column to any plan: for each activity, write the customer behavior it is expected to change and how you would see that change. Lines with no bet are comfort work and are cut or rewritten. Finishes with a one-sentence strategy statement that must sit above the activity list before the plan is accepted."
+        },
+        {
+          "slug": "strategic-trade-offs-not-doing-list",
+          "title": "Strategy Is Sacrifice: Write the Not-Doing List That Protects Your Focus",
+          "level": "beginner",
+          "objective": "Make explicit trade-offs and produce a written list of segments, channels and offers you will not pursue, with the condition for revisiting each.",
+          "baseline": "Michael Porter - 'What Is Strategy?' (Harvard Business Review, 1996): strategy requires trade-offs, and deciding what not to do is as much a part of strategy as deciding what to do.",
+          "upgrade": "Combines Porter with Roger Martin's opposite test (if the opposite of a choice is obviously foolish, it is not a real choice) as a decision rule, then produces a not-doing list where each excluded item carries a re-entry condition - so 'no' means 'not until X' and the list survives pressure from sales and leadership."
+        },
+        {
+          "slug": "one-page-marketing-plan-weakest-square",
+          "title": "The 1-Page Marketing Plan: Draft Your Whole System, Then Find the Weak Square",
+          "level": "beginner",
+          "objective": "Draft a complete nine-square marketing plan in one sitting and identify the single square that most limits results.",
+          "baseline": "Allan Dib - The 1-Page Marketing Plan: nine squares across three phases (before: target market, message, media; during: lead capture, lead nurture, sales conversion; after: deliver a world-class experience, increase lifetime value, stimulate referrals).",
+          "upgrade": "Fixes two gaps in the canvas: it has no place for diagnosis, objectives or budget, and it treats all nine squares as equally urgent. Adds a three-box header (the challenge, the objective, the money) and a 0-2 score per square backed by evidence, so the plan points to one weakest square to fix this quarter instead of nine things to do at once."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Diagnosis: See the Situation Before You Choose",
+      "description": "The fact-finding and sense-making that good strategy rests on. You gather the essential facts fast, define the market from the buyer's side, locate where buyers are being lost, turn observations into options, and name the one challenge worth organising the year around.",
+      "lessons": [
+        {
+          "slug": "five-c-situation-analysis-one-afternoon",
+          "title": "The 5C Situation Analysis: Get the Facts Straight in One Afternoon",
+          "level": "beginner",
+          "objective": "Complete a short, evidence-graded situation analysis that separates what you know about your market from what you are assuming.",
+          "baseline": "Established practice: the 5C situation analysis (company, customers, competitors, collaborators, context) taught in business-school marketing courses; it has no single clear originator.",
+          "upgrade": "A time-boxed version with two constraints the classic lacks: a cap of three facts per C, and an evidence grade for each fact (measured, observed or assumed). Every assumed fact becomes a named research task, so the analysis ends with a short list of what you know and what you must find out before choosing."
+        },
+        {
+          "slug": "marketing-myopia-market-definition",
+          "title": "Marketing Myopia: Define the Market You Actually Compete In",
+          "level": "beginner",
+          "objective": "Write a market definition based on the customer need you serve and list the real substitutes buyers choose between.",
+          "baseline": "Theodore Levitt - 'Marketing Myopia' (Harvard Business Review, 1960): define your business by the customer need it serves rather than by the product you happen to make.",
+          "upgrade": "Levitt's fix can overshoot into definitions too broad to act on. Adds a three-width test: write a narrow, a middle and a broad market definition, list the substitutes buyers switch between at each width (including doing nothing, doing it themselves and asking an AI assistant), and choose the widest definition you can still afford to reach."
+        },
+        {
+          "slug": "market-level-funnel-diagnosis",
+          "title": "The Market-Level Funnel: Is Your Problem Awareness, Consideration or Conversion?",
+          "level": "intermediate",
+          "objective": "Estimate how your target market moves from awareness to purchase and identify the stage where you lose the most ground to competitors.",
+          "baseline": "Mark Ritson - using a brand funnel built for the target market (awareness, consideration, preference, purchase) to diagnose where buyers are lost and to decide which objectives to set.",
+          "upgrade": "A low-budget way to build it: a small survey of category buyers plus proxies such as branded search, direct traffic and sales win rate. Adds a decision rule - focus on the stage with the worst stage-to-stage ratio relative to your main competitor, not the smallest absolute number - and keeps it separate from the on-site conversion funnel that analytics tools show."
+        },
+        {
+          "slug": "swot-to-tows-strategic-options",
+          "title": "From SWOT to TOWS: Turn a List of Observations Into Strategic Options",
+          "level": "beginner",
+          "objective": "Convert a SWOT analysis into a ranked set of concrete strategic options instead of four static lists.",
+          "baseline": "Established practice: SWOT analysis (no single agreed originator); and Heinz Weihrich - the TOWS matrix (1982), which pairs external opportunities and threats with internal strengths and weaknesses to generate options.",
+          "upgrade": "Stops SWOT from ending as four lists: limits each box to three evidence-backed items, applies a 'so what?' rewrite to each one, then uses Weihrich's four pairings (SO, WO, ST, WT) to write at least one concrete option per pairing and rank the options by impact and feasibility."
+        },
+        {
+          "slug": "find-the-crux-one-challenge",
+          "title": "Find the Crux: Name the One Challenge Your Marketing Must Solve This Year",
+          "level": "intermediate",
+          "objective": "Choose the single most important addressable challenge from a list of problems and write it as a one-paragraph diagnosis statement.",
+          "baseline": "Richard Rumelt - The Crux: a strategy should concentrate on the crux, the most important part of the challenge that can actually be addressed with the resources at hand.",
+          "upgrade": "A scoring method for picking the crux: rate each candidate problem on importance (how much of the performance gap it explains) and addressability (can you move it with the time and resources you have), then write a diagnosis statement with its evidence. Adds a validity test - a real crux must rule some tempting work out."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Segmentation and Targeting",
+      "description": "Deciding who the strategy is for. You map the whole market before picking favourites, segment on behavior and need, rank segments by attractiveness and your ability to win, settle the broad-versus-narrow question for your budget, and target only as many segments as you can fund properly.",
+      "lessons": [
+        {
+          "slug": "segment-whole-market-before-targeting",
+          "title": "Segment First, Target Second: Map Every Buyer Before You Pick Favorites",
+          "level": "intermediate",
+          "objective": "Build a segment grid that covers the entire market, including the buyers you do not serve today, before making any targeting decision.",
+          "baseline": "Wendell Smith - market segmentation as a strategy (Journal of Marketing, 1956) and Philip Kotler - segmentation, targeting, positioning: divide the whole market into distinct groups before deciding which to serve.",
+          "upgrade": "Fixes the common collapse of segmentation into a persona of your favourite customer. Provides a segment grid for the whole market - size, value, growth and your current share for every segment, including those you will not serve - and a completeness test: every buyer in the market must fall into exactly one segment."
+        },
+        {
+          "slug": "segment-by-behavior-and-need",
+          "title": "Segment by What Buyers Do and Need, Not by Who They Are",
+          "level": "intermediate",
+          "objective": "Choose segmentation variables that predict different buying behavior and that you can actually use to find and reach each group.",
+          "baseline": "Daniel Yankelovich - 'New Criteria for Market Segmentation' (Harvard Business Review, 1964): demographics alone predict buying poorly, so segment on the needs, attitudes and behavior tied to the purchase.",
+          "upgrade": "Combines Yankelovich with Clayton Christensen's job-based view of markets and adds a two-part usability test for any segmentation variable: do the groups respond differently, and can you find them? Updated for privacy-limited targeting - a segment must be reachable through context, first-party data or communities rather than third-party demographic data."
+        },
+        {
+          "slug": "rank-segments-attractiveness-ability-to-win",
+          "title": "Invest, Hold or Harvest: Rank Segments by Attractiveness and Your Ability to Win",
+          "level": "intermediate",
+          "objective": "Score every segment on attractiveness and on your ability to win it, and use the result to decide how budget and attention are divided.",
+          "baseline": "The GE-McKinsey nine-box matrix (market attractiveness against competitive strength), developed by McKinsey for General Electric, and Philip Kotler's criteria for evaluating market segments.",
+          "upgrade": "Converts the matrix into a weighted scoring sheet for segments rather than business units: four attractiveness factors and four ability-to-win factors, each requiring a line of evidence. Adds an allocation rule - invest, hold or harvest - so the scores decide how resources are split, not just which segment is named first."
+        },
+        {
+          "slug": "broad-or-narrow-targeting-two-speed",
+          "title": "Target Broad or Narrow? Use Mass Reach for the Long Term and Tight Segments for Now",
+          "level": "intermediate",
+          "objective": "Decide how broad each part of your marketing should reach, using different targeting rules for long-term and short-term work.",
+          "baseline": "Byron Sharp - How Brands Grow: sophisticated mass marketing that reaches all buyers of the category, set against Philip Kotler's target marketing; and Mark Ritson's 'bothism', the argument that marketers need both.",
+          "upgrade": "A two-speed targeting rule: broad category-buyer reach for long-term work and tightly defined segments for short-term activation, with a decision table by budget size and purchase cycle. Adds a minimum-presence check - if you cannot reach a meaningful share of an audience repeatedly, narrow the audience rather than thin the spend."
+        },
+        {
+          "slug": "how-many-segments-can-you-afford",
+          "title": "How Many Segments Can You Afford? Match Targeting Breadth to Your Resources",
+          "level": "intermediate",
+          "objective": "Work out how many target segments your budget and team can serve properly and set the trigger for adding the next one.",
+          "baseline": "Philip Kotler - the market targeting strategies: undifferentiated, differentiated, concentrated and micromarketing.",
+          "upgrade": "Adds the affordability math Kotler's menu leaves out: cost a minimum viable program (message, offer, channel, sales support) for each target segment and stop adding segments when budget or team capacity runs out. Includes a sequencing rule - a trigger metric in segment one that must be reached before segment two is funded."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Objectives That Steer the Work",
+      "description": "Turning strategic choices into a few measurable objectives. You write objectives with a segment, a baseline and a deadline, derive them from the revenue target, keep them within reach, pair them with inputs the team controls, and protect them from being gamed.",
+      "lessons": [
+        {
+          "slug": "smart-objectives-segment-baseline-cap",
+          "title": "Fewer, Sharper Objectives: SMART Goals With a Segment, a Baseline and a Hard Cap",
+          "level": "beginner",
+          "objective": "Write a short set of marketing objectives that each name a target segment, a measured starting point, a target and a deadline.",
+          "baseline": "George Doran - 'There's a S.M.A.R.T. Way to Write Management's Goals and Objectives' (Management Review, 1981): the SMART criteria for writing objectives.",
+          "upgrade": "SMART says how to phrase one objective, not how many to have or who it is about. Adds a marketing objective formula (target segment + stage + from X to Y + by when), a rule that no objective is accepted without a measured starting point, and a hard cap on the number of objectives so the budget is not spread too thin to work."
+        },
+        {
+          "slug": "revenue-target-to-marketing-objectives",
+          "title": "Translate the Revenue Target Into Marketing Objectives You Can Actually Move",
+          "level": "intermediate",
+          "objective": "Break a business revenue target into the customer behaviors marketing must change and check whether the target is achievable at current rates.",
+          "baseline": "Peter Drucker - The Practice of Management: management by objectives, in which each unit's objectives are derived from the goals of the business as a whole.",
+          "upgrade": "A driver tree that breaks revenue into number of buyers, purchase frequency and average value, then into the customer behaviors marketing must change. Adds a reality check against your own historical conversion rates that exposes an unfunded target early - so you renegotiate the number or the budget before the year starts, not after it is missed."
+        },
+        {
+          "slug": "proximate-objectives-commit-or-stretch",
+          "title": "Proximate Objectives: Choose Goals Close Enough to Hit From Where You Stand",
+          "level": "intermediate",
+          "objective": "Replace a distant ambition with a ladder of feasible objectives and label each one as a commitment or a stretch.",
+          "baseline": "Richard Rumelt - Good Strategy Bad Strategy: the proximate objective, a target close enough to be feasible that it removes ambiguity and focuses effort.",
+          "upgrade": "Combines Rumelt with John Doerr's distinction between committed and aspirational OKRs (Measure What Matters): a three-question feasibility test, a ladder of proximate objectives leading toward the ambitious goal, and a commit-or-stretch label on each objective so budgets and forecasts are built only on commitments."
+        },
+        {
+          "slug": "input-metrics-for-output-goals",
+          "title": "Lead With Inputs: Pair Every Outcome Goal With Metrics You Can Move This Week",
+          "level": "intermediate",
+          "objective": "Attach controllable input metrics to each outcome objective and verify that those inputs still drive the outcome.",
+          "baseline": "Colin Bryar and Bill Carr - Working Backwards: Amazon's practice of managing controllable input metrics rather than output metrics such as revenue.",
+          "upgrade": "A pairing template that gives each output objective two or three input metrics the team controls directly, plus the step most teams skip: a quarterly check that each input still moves the output, with a rule for replacing inputs that have stopped predicting results."
+        },
+        {
+          "slug": "goodhart-proof-targets-guardrails",
+          "title": "Goodhart-Proof Your Targets: Add Guardrails So Goals Cannot Be Gamed",
+          "level": "intermediate",
+          "objective": "Design each marketing target with a paired guardrail metric so that hitting the number cannot quietly damage the business.",
+          "baseline": "Charles Goodhart - Goodhart's law: once a measure is used as a target, people optimise the number and it stops reflecting the thing it was meant to measure.",
+          "upgrade": "Turns the warning into a design step: every target gets a paired guardrail metric (lead volume with lead-to-sale rate, promotional revenue with margin, reach with qualified response), a pre-sign-off question - how could we hit this while hurting the business? - and a review trigger when the target improves while its guardrail falls."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "The Marketing Mix as a System",
+      "description": "Where strategy becomes something a customer can buy. You audit all of the mix rather than promotion alone, check it from the buyer's side, extend it for services, test whether its parts reinforce or fight each other, and treat distribution as a strategic choice.",
+      "lessons": [
+        {
+          "slug": "four-ps-audit-beyond-promotion",
+          "title": "The 4Ps Are Not Just Promotion: Audit Product, Price and Place Before You Advertise",
+          "level": "intermediate",
+          "objective": "Audit all four elements of the marketing mix against your target segment's main barrier to buying and decide which element to fix first.",
+          "baseline": "E. Jerome McCarthy - Basic Marketing (1960): the 4Ps of product, price, place and promotion, later popularized by Philip Kotler; and Mark Ritson's criticism that many marketers have shrunk their role to promotion alone.",
+          "upgrade": "An influence map for the mix: for each P, record who owns the decision, what evidence marketing can bring, and how well that P removes the target segment's biggest barrier to buying. The weakest P is fixed first, even when marketing does not own it - with a one-page case template for the person who does."
+        },
+        {
+          "slug": "four-cs-buyer-side-mix-check",
+          "title": "Flip the 4Ps Into the 4Cs: Check Your Mix From the Buyer's Side of the Counter",
+          "level": "intermediate",
+          "objective": "Re-examine your marketing mix from the customer's perspective and measure how hard it actually is to buy from you.",
+          "baseline": "Robert Lauterborn - the 4Cs (Advertising Age, 1990): consumer wants and needs, cost to satisfy, convenience to buy, and communication, as the customer-side mirror of the 4Ps.",
+          "upgrade": "A P-versus-C gap table plus a buy-it-yourself walkthrough: time every step from first search to confirmed purchase and count the buyer's full cost in money, time, effort and risk. Adds two tracking metrics, steps-to-buy and time-to-buy, so improvements to the mix are measured rather than assumed."
+        },
+        {
+          "slug": "seven-ps-service-mix-people-process-proof",
+          "title": "Selling a Service? Design People, Process and Proof Into Your Mix",
+          "level": "intermediate",
+          "objective": "Extend the marketing mix for a service business by setting standards for the people, process and evidence a buyer experiences.",
+          "baseline": "Bernard Booms and Mary Jo Bitner - the extended marketing mix for services (1981): people, process and physical evidence added to the original 4Ps.",
+          "upgrade": "Updates physical evidence for services delivered remotely - onboarding portals, previews of deliverables, response times and public reviews now do the job a premises once did. Provides a touchpoint blueprint that gives each service moment an owner, a standard and a visible proof point."
+        },
+        {
+          "slug": "marketing-mix-coherence-matrix",
+          "title": "Make the Mix Coherent: Find the Tactics That Quietly Fight Each Other",
+          "level": "intermediate",
+          "objective": "Test every pair of mix decisions for fit with each other and with your chosen target, and resolve the conflicts.",
+          "baseline": "Michael Porter - 'What Is Strategy?' (Harvard Business Review, 1996): advantage comes from fit among a company's activities, which reinforce one another and are hard to copy as a set.",
+          "upgrade": "A pairwise coherence matrix for the mix: rate each pair of elements (price and promotion, product and channel, and so on) as reinforcing, neutral or conflicting against the chosen target and position. Conflicts such as a premium price with constant discounting are resolved before any new tactic is added."
+        },
+        {
+          "slug": "place-channel-strategy-choice",
+          "title": "Place Is a Strategy Choice: Decide Where People Can Buy Before You Spend on Demand",
+          "level": "intermediate",
+          "objective": "Compare the routes through which customers could buy from you and choose them deliberately on margin, control, reach and risk.",
+          "baseline": "Established practice in the marketing mix, as set out in Philip Kotler's Marketing Management: distribution decisions - direct or indirect channels, and intensive, selective or exclusive coverage.",
+          "upgrade": "Updates the channel decision for marketplaces, social commerce, creator storefronts and AI shopping assistants. Adds a scorecard comparing each route on margin, ownership of customer data, reach and dependence risk, and a simple availability-gap measure: the share of buying occasions where your target can actually find you and complete a purchase."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Budgeting and Allocation",
+      "description": "Putting money behind the choices. You build a budget from objectives, split it between long-term and short-term work for your own context, protect room for new channels, move money by marginal return, and prepare scenario budgets you can switch to quickly.",
+      "lessons": [
+        {
+          "slug": "objective-and-task-budget-three-numbers",
+          "title": "Build the Budget From the Objective Up, Not From Last Year's Number",
+          "level": "intermediate",
+          "objective": "Build a marketing budget task by task from your objectives and reconcile it with what the business can afford.",
+          "baseline": "Philip Kotler - Marketing Management: the four budget-setting methods (affordable, percentage-of-sales, competitive-parity, objective-and-task); and Peter Pyhrr's zero-based budgeting, which justifies every line from zero.",
+          "upgrade": "A three-number method: build the budget task by task from the objectives, sanity-check it as a percentage of revenue, and cap it with what the business can afford. Adds the rule for when the numbers disagree - cut whole objectives rather than shaving every line until nothing is funded well enough to work."
+        },
+        {
+          "slug": "long-short-budget-split-in-context",
+          "title": "Split the Budget Between Tomorrow's Demand and Today's Sales Without Copying 60/40",
+          "level": "intermediate",
+          "objective": "Set and monitor a split between long-term demand building and short-term sales activation that suits your category, size and cash position.",
+          "baseline": "Les Binet and Peter Field - The Long and the Short of It: balancing long-term brand building with short-term sales activation, with a split of roughly 60/40 as the average finding in their data.",
+          "upgrade": "Fixes the misuse of 60/40 as a universal rule: it is an average drawn largely from established advertisers, and Binet and Field's own later work (Effectiveness in Context) shows the best split shifts with category, brand size and stage. Adds a context worksheet, a cash-based activation floor for small firms, and a quarterly tag-and-total check of the real split."
+        },
+        {
+          "slug": "seventy-twenty-ten-channel-allocation",
+          "title": "The 70/20/10 Rule: Fund Proven Channels Without Starving the Next One",
+          "level": "intermediate",
+          "objective": "Divide a budget between proven, emerging and experimental activity and define the evidence that moves a channel from one bucket to the next.",
+          "baseline": "Established practice: the 70/20/10 allocation rule, popularized by Google's leadership for innovation effort and widely adapted to marketing budgets as proven, emerging and experimental spend.",
+          "upgrade": "Adds what the rule of thumb lacks: written entry criteria for each bucket, the evidence that graduates a channel from 10 to 20 to 70, and a ring-fence that stops the experimental share being raided in a weak month. Shows how to adjust the ratio for a young business that has no proven channel yet."
+        },
+        {
+          "slug": "marginal-return-budget-allocation",
+          "title": "Allocate by the Next Dollar: Use Diminishing Returns to Move Money Between Channels",
+          "level": "advanced",
+          "objective": "Estimate the marginal return of each channel from stepped spend changes and reallocate budget toward the best next dollar.",
+          "baseline": "Established practice: diminishing-returns (response) curves in media planning and the equimarginal principle from economics - shift spend until the return on the last dollar is equal across the options.",
+          "upgrade": "A method that needs no econometric model: run stepped spend changes per channel, compute the marginal cost of each extra customer between steps, and move budget from the worst margin to the best. Corrects for the way click-based attribution flatters demand-capture channels by checking every shift against blended business results."
+        },
+        {
+          "slug": "scenario-budgets-three-futures",
+          "title": "Budget for Three Futures: Build Scenario Plans You Can Switch to in a Week",
+          "level": "advanced",
+          "objective": "Prepare base, downside and upside versions of a marketing budget with pre-agreed triggers and a ranked list of cuts and additions.",
+          "baseline": "Pierre Wack - scenario planning at Royal Dutch Shell ('Scenarios: Uncharted Waters Ahead', Harvard Business Review, 1985): prepare for several plausible futures rather than a single forecast.",
+          "upgrade": "Scales scenario planning down to a marketing budget: base, downside and upside versions, each tied to a trigger metric agreed in advance, with a pre-ranked list of what is cut first and what is added first. The cut list is ordered by how reversible each cut is and how long its effect takes to rebuild, so a bad quarter does not destroy next year's demand."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "The Plan and the Planning Rhythm",
+      "description": "Making strategy a habit rather than an annual document. You put the full set of choices on one page with their assumptions, write the annual plan as a reasoned memo, convert it into quarterly priorities and a demand-led calendar, and run reviews that end in decisions.",
+      "lessons": [
+        {
+          "slug": "strategy-choice-cascade-on-one-page",
+          "title": "Where to Play, How to Win: Put Your Whole Marketing Strategy on One Page",
+          "level": "advanced",
+          "objective": "Write a five-choice strategy cascade for your marketing and list the assumptions that must hold for it to work.",
+          "baseline": "A.G. Lafley and Roger Martin - Playing to Win: the strategy choice cascade (winning aspiration, where to play, how to win, capabilities, management systems) and the question 'what would have to be true?'",
+          "upgrade": "Adapts the corporate cascade to a marketing function or a small business as a one-page document, and adds a testable-assumptions panel: for each choice, list what would have to be true about customers, competitors and your own capabilities, mark the least certain condition, and design the cheapest test of it before budget is committed."
+        },
+        {
+          "slug": "narrative-annual-marketing-plan-memo",
+          "title": "Write the Annual Plan as a Narrative Memo, Not a Slide Deck",
+          "level": "advanced",
+          "objective": "Write and review an annual marketing plan as a narrative whose reasoning runs from diagnosis through choices to budget.",
+          "baseline": "Colin Bryar and Bill Carr - Working Backwards: Amazon's six-page narrative memos and annual operating-plan process, used in place of slide presentations.",
+          "upgrade": "A marketing-plan memo outline in the order the reasoning runs - diagnosis, choices, objectives, budget, risks - with a hard-questions section the author must answer in writing. Adds a review protocol (silent read, comments on logic before tactics) and a checklist that catches the most common gap: a budget line with no objective above it."
+        },
+        {
+          "slug": "quarterly-rocks-capacity-math",
+          "title": "Quarterly Rocks: Turn the Annual Strategy Into 90 Days of Finished Work",
+          "level": "intermediate",
+          "objective": "Set a realistic list of 90-day priorities that trace to annual objectives and fit the team's actual capacity.",
+          "baseline": "Gino Wickman - Traction (the Entrepreneurial Operating System): Rocks, a short list of the most important priorities for the next 90 days.",
+          "upgrade": "Adds the two checks that keep Rocks honest in a marketing team: every Rock must trace to an annual objective and carry a written definition of done, and the list is sized by capacity math - available person-weeks minus the time routine work already consumes. Each quarter ends with a done or not-done score rather than a percent-complete estimate."
+        },
+        {
+          "slug": "demand-led-marketing-calendar",
+          "title": "Build a Marketing Calendar Around Buyer Demand, Not Your Own Convenience",
+          "level": "intermediate",
+          "objective": "Build a twelve-month marketing calendar layered from real demand patterns, with lead times planned backwards from each peak.",
+          "baseline": "Established practice: the annual marketing or promotional calendar that schedules campaigns, launches and seasonal pushes across the year.",
+          "upgrade": "A demand-first layering method: start with category seasonality and buyer trigger events taken from your own sales and search data, add always-on activity, then campaign peaks, then team capacity. Includes back-planning from each peak using real lead times, and a rule for deliberate quiet periods so campaigns stop colliding."
+        },
+        {
+          "slug": "quarterly-strategy-review-stop-start-scale",
+          "title": "The Quarterly Strategy Review: Decide What to Stop, Start and Scale",
+          "level": "advanced",
+          "objective": "Run a quarterly review that separates strategy problems from execution problems and ends with a reallocation decision for every initiative.",
+          "baseline": "Established practice: the after-action review developed by the US Army - what was supposed to happen, what actually happened, why there was a difference, and what to do next.",
+          "upgrade": "A fixed agenda for marketing strategy reviews with a two-question grid (did we execute it? did it work?) that separates a wrong strategy from poor execution and from a test that has not run long enough. Each initiative leaves with one of three verdicts - stop, continue or scale - and a held-back reserve is reallocated in the meeting."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Business-Model Fit and Strategy Under Uncertainty",
+      "description": "Mastery-level judgment: making sure the marketing approach suits the economics of the business, choosing a growth direction with open eyes, anticipating failure, deciding in advance when to quit, and building on advantages that survive cheap AI-powered execution.",
+      "lessons": [
+        {
+          "slug": "marketing-motion-business-model-fit",
+          "title": "Match the Marketing Motion to the Business Model: Let Revenue per Customer Pick the Playbook",
+          "level": "advanced",
+          "objective": "Check whether your acquisition approach fits your revenue per customer and margin, and decide which side to change when it does not.",
+          "baseline": "Christoph Janz - 'Five Ways to Build a $100 Million Business': revenue per customer (elephants, deer, rabbits, mice, flies) determines how many customers you need and which acquisition approaches can work; supported by Dan Kennedy's principle that the business able to spend the most to acquire a customer wins.",
+          "upgrade": "Turns the idea into a fit check: from revenue per customer and gross margin, derive an allowable acquisition cost limited by a cash payback window, then compare it with what each motion (sales-led, content-led, paid, partner, self-serve) realistically costs. Flags mismatches such as high-touch selling for a low-price product and shows which side to change."
+        },
+        {
+          "slug": "ansoff-growth-direction-newness-count",
+          "title": "Choose Your Growth Direction: Rank Ansoff's Four Options by Risk Before You Commit",
+          "level": "advanced",
+          "objective": "Compare penetration, market development, product development and diversification for your business and limit how much novelty one plan carries.",
+          "baseline": "Igor Ansoff - 'Strategies for Diversification' (Harvard Business Review, 1957): the product-market matrix of market penetration, market development, product development and diversification.",
+          "upgrade": "Combines Ansoff with Byron Sharp's evidence on penetration and the double jeopardy pattern, so growth plans that rely on extra loyalty alone are checked against how brands typically grow. Adds a newness count for each option - new customers, new product, new channel, new capability - and a rule limiting how much newness the plan may carry at once."
+        },
+        {
+          "slug": "premortem-marketing-plan-tripwires",
+          "title": "Pre-Mortem Your Plan: Turn the Likeliest Failures Into Tripwires You Watch Monthly",
+          "level": "advanced",
+          "objective": "Run a pre-mortem on a marketing plan and convert its top risks into monitored indicators with owners and agreed responses.",
+          "baseline": "Gary Klein - 'Performing a Project Premortem' (Harvard Business Review, 2007): imagine the plan has already failed and work backwards to the most plausible reasons.",
+          "upgrade": "Adds a marketing-specific failure checklist (dependence on one platform, loss of tracking signal, competitor response, delivery capacity, cash timing) to prompt the session, then converts the top three risks into leading indicators with a threshold, an owner and a pre-agreed response - so the exercise changes the plan instead of ending as a list."
+        },
+        {
+          "slug": "kill-criteria-marketing-bets",
+          "title": "Set Kill Criteria in Advance: Decide When to Quit a Channel Before You Are Invested",
+          "level": "advanced",
+          "objective": "Write kill criteria and a minimum fair test for each major marketing bet before the money is spent.",
+          "baseline": "Annie Duke - Quit: kill criteria set in advance as a state and a date, to counter sunk-cost thinking and escalation of commitment.",
+          "upgrade": "A template for marketing bets - if by [date] we have not seen [state], we stop or halve it - paired with a minimum fair test (the spend, time and execution quality needed before a verdict is valid). The pairing guards against both errors: abandoning a channel before it had a chance, and feeding one long after the evidence turned."
+        },
+        {
+          "slug": "durable-advantage-when-ai-makes-tactics-cheap",
+          "title": "When AI Makes Tactics Cheap: Anchor Your Strategy in an Advantage Rivals Cannot Copy",
+          "level": "advanced",
+          "objective": "Audit your strategy for advantages that a competitor with the same AI tools could not quickly match and shift investment toward them.",
+          "baseline": "Hamilton Helmer - 7 Powers: a durable advantage needs both a benefit to the business and a barrier that stops competitors from matching it.",
+          "upgrade": "A copy-test audit for a marketing strategy: for each claimed advantage, estimate how long and how much it would cost a competitor with the same AI tools to match it. Execution speed and content volume score low; owned audiences, proprietary data, distribution relationships, community and brand memory score high. Budget is then shifted toward the assets with a barrier."
+        }
+      ]
+    }
+  ]
+}

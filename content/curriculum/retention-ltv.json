@@ -1,0 +1,389 @@
+{
+  "track": "retention-ltv",
+  "overview": "Most growth plans pour new customers into a bucket nobody has checked for holes. This track teaches founders, freelancers and in-house marketers to keep the customers they win: deliver a fast first win, find the early behavior that predicts who stays, build repeat use, diagnose why people really leave, prevent avoidable churn, win back the right former customers and model lifetime value honestly. You finish with a retention system that works for subscriptions, services and repeat-purchase products, and the numbers to show whether it is working.",
+  "outcomes": [
+    "Define and measure churn, retention curves and lifetime value correctly for your business model",
+    "Design an onboarding and activation path that gets new customers to a verifiable first win quickly",
+    "Diagnose the real causes of churn and spot at-risk customers before they decide to leave",
+    "Run honest prevention, repeat-purchase, expansion and win-back plays matched to the reason and the customer",
+    "Decide how much to invest in keeping which customers, using cohort value and holdout tests instead of averages"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "The Economics of Keeping Customers",
+      "description": "Why retention is worth the work, how to measure it without fooling yourself, and how the promise you make before the sale decides who stays.",
+      "lessons": [
+        {
+          "slug": "what-one-point-of-churn-is-worth",
+          "title": "What One Point of Churn Is Worth: Put a Price on Keeping Customers",
+          "level": "beginner",
+          "objective": "Calculate what a small change in retention is worth to your business in customer lifetime and gross profit, and decide whether retention or acquisition is your current constraint.",
+          "baseline": "Fred Reichheld — The Loyalty Effect: the profit a customer generates tends to grow the longer they stay, so small gains in retention compound into large gains in value.",
+          "upgrade": "Turns the principle into a one-page calculator (average lifetime is one divided by the churn rate, multiplied by gross profit per period) that prices one point of churn in your own numbers, plus a decision rule: if new customers leave before they repay what it cost to acquire them, fix retention before buying more traffic. Flags where the simple formula misleads, so the result is treated as a planning estimate and not a forecast."
+        },
+        {
+          "slug": "define-churn-for-your-business-model",
+          "title": "Define Churn Properly: Customer Churn, Revenue Churn and the Lapsed Buyer",
+          "level": "beginner",
+          "objective": "Write a precise churn definition for your business model and report customer churn and revenue churn separately.",
+          "baseline": "David Skok — SaaS Metrics 2.0: customer churn and revenue churn are different numbers and must be tracked separately.",
+          "upgrade": "Extends a subscription-only idea to businesses with no cancel button: a lapsed-buyer rule based on your typical repurchase gap, with ready-made definitions for subscriptions, retainers, repeat-purchase products and project work. Names three reporting traps to avoid: mixing cohorts, counting pauses as losses, and dividing by the wrong starting base."
+        },
+        {
+          "slug": "read-a-retention-curve",
+          "title": "Read a Retention Curve: Three Shapes and What Each One Tells You to Fix",
+          "level": "beginner",
+          "objective": "Plot a cohort retention curve from a simple export and use its shape to decide where retention work will pay off first.",
+          "baseline": "Established growth practice: cohort retention curves, where a curve that flattens shows a group of customers who have found lasting value.",
+          "upgrade": "Adds a three-shape diagnostic with a decision rule: a steep early drop points to onboarding and expectation problems, a curve that never flattens points to an offer or fit problem that messaging cannot fix, and slow late decay points to weak habit or changing needs. Includes a spreadsheet layout for small customer counts and a warning about reading noise in small cohorts as a trend."
+        },
+        {
+          "slug": "desired-outcome-statement",
+          "title": "Write the Desired Outcome Statement That Defines Success for Your Customer",
+          "level": "beginner",
+          "objective": "Write a desired outcome statement for each main customer segment and check whether your current delivery can actually produce it.",
+          "baseline": "Lincoln Murphy — customer success: the desired outcome is the required outcome plus the appropriate experience.",
+          "upgrade": "Turns the definition into a fill-in template with a verification test: the customer must be able to confirm the outcome themselves, by a date, without taking your word for it. Adds a success-gap check that compares what your product or service does with what the customer still has to do alone to get the result."
+        },
+        {
+          "slug": "bad-fit-filter-churn-starts-at-the-sale",
+          "title": "Churn Starts at the Sale: Build a Bad-Fit Filter From Your Lost Customers",
+          "level": "beginner",
+          "objective": "Identify the customer traits and marketing promises that predict early churn and turn them into qualification criteria and message edits.",
+          "baseline": "Nick Mehta, Dan Steinman and Lincoln Murphy — Customer Success: the first of the book's ten laws, sell to the right customer.",
+          "upgrade": "Adds a method: profile customers who left in their first 90 days against those who stayed a year, score three to five fit traits, and run an expectation-gap audit that compares ad and sales promises with what delivery really provides. The output is a short do-not-sell list and rewritten promises handed back to acquisition, with early-churn rate by lead source as the proof metric."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Onboarding and the First Win",
+      "description": "The first days decide most of what follows. Build an onboarding experience that calms doubt, delivers a quick result and tells the customer exactly what to do next.",
+      "lessons": [
+        {
+          "slug": "first-100-days-phase-audit",
+          "title": "Audit the First 100 Days: Find the Phase Where New Customers Go Cold",
+          "level": "beginner",
+          "objective": "Map your customer's first 100 days phase by phase and choose the single phase to repair first.",
+          "baseline": "Joey Coleman — Never Lose a Customer Again: the first 100 days and its eight phases, from Assess and Admit through to Adopt and Advocate.",
+          "upgrade": "Adds a scoring audit: for each phase record what the customer is feeling, what you currently send and the gap between them, score it 0 to 2, and repair the earliest weak phase first because later touches cannot rescue an early failure. Includes a cut-down version for self-serve and low-price products where there is no human contact."
+        },
+        {
+          "slug": "first-24-hours-buyers-remorse",
+          "title": "Beat Buyer's Remorse: The First 24 Hours After Someone Pays",
+          "level": "beginner",
+          "objective": "Write the three messages a new customer receives in the first 24 hours so that doubt turns into momentum.",
+          "baseline": "Joey Coleman — Never Lose a Customer Again: the Affirm phase, when new customers feel buyer's remorse and need their decision reinforced.",
+          "upgrade": "Combines it with Leon Festinger's theory of cognitive dissonance to explain what reassurance has to do, then supplies a three-message script: confirm the decision with proof, give the next step with a date and a name, and deliver one small win immediately. Measured by refunds and cancellations in the first seven days and by 'what happens now' support contacts."
+        },
+        {
+          "slug": "shorten-time-to-first-value",
+          "title": "Shorten Time to First Value: Design a Win New Customers Reach in One Sitting",
+          "level": "beginner",
+          "objective": "Define a first win for your product or service and remove the steps that delay it.",
+          "baseline": "Nick Mehta, Dan Steinman and Lincoln Murphy — Customer Success: the law of obsessively improving time-to-value.",
+          "upgrade": "Adds a first-win specification (visible to the customer, reachable in one sitting, on the path to the main outcome) and a step audit that sorts every onboarding task into needed now, defer or delete. Tracks median time to first value and the share of new customers reaching it within seven days, with a rule for what to cut when that share is low."
+        },
+        {
+          "slug": "behavior-triggered-onboarding-messages",
+          "title": "Onboarding Messages That Get Action: One Step per Message, Triggered by Behavior",
+          "level": "beginner",
+          "objective": "Build an onboarding message sequence that advances customers by what they have and have not done instead of by the calendar.",
+          "baseline": "Samuel Hulick — The Elements of User Onboarding: onboarding should help people become a better version of themselves, not tour them through features.",
+          "upgrade": "Converts the principle into a sequence design: each message asks for one action tied to the customer's result, the next message fires on completion, and a stalled-at-step branch offers help instead of repeating the request. Works for services and physical products through a milestone checklist, and replaces open rate with step-completion rate as the metric."
+        },
+        {
+          "slug": "onboarding-touch-plan-beyond-email",
+          "title": "Stand Out After the Sale: Plan Onboarding Touches Beyond the Inbox",
+          "level": "beginner",
+          "objective": "Build an onboarding touch plan that mixes channels deliberately and stays within a sensible cost per customer.",
+          "baseline": "Joey Coleman — Never Lose a Customer Again: the six communication tools of in-person, email, mail, phone, video and presents.",
+          "upgrade": "Updates it for inboxes full of automated, AI-written email: a phase-by-channel matrix that reserves a personal video, a call or physical mail for the two moments where doubt is highest, and a budget rule that caps touch cost as a share of first-year gross profit per customer. Adds a simple comparison of 90-day retention with and without the high-effort touch."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Activation: Engineering the Moment Customers Stick",
+      "description": "Find the early behavior that separates customers who stay from customers who drift, then remove friction, add honest progress cues and step in personally so more people reach it.",
+      "lessons": [
+        {
+          "slug": "find-your-activation-point",
+          "title": "Find Your Activation Point: The Early Behavior That Predicts Who Stays",
+          "level": "intermediate",
+          "objective": "Identify a candidate activation point for your business and state it as a measurable behavior with a count and a deadline.",
+          "baseline": "Established growth practice, also taught by Alex Hormozi in his retention material: customers who reach a specific early usage milestone stay far longer than those who do not.",
+          "upgrade": "Gives a method that needs no data team: compare the first-30-day behavior of your 20 best retained customers with 20 who left, pick the sharpest difference, and write it as 'does X, N times, within D days'. Fixes the usual blind spot by treating the result as a correlation until a nudge test shows that pushing more customers to it actually improves retention."
+        },
+        {
+          "slug": "friction-log-activation",
+          "title": "Run a Friction Log: Remove What Stops New Customers From Taking the Key Action",
+          "level": "intermediate",
+          "objective": "Walk your own onboarding as a new customer, log every obstacle and fix the ones that block activation.",
+          "baseline": "BJ Fogg — the Fogg Behavior Model: a behavior happens when motivation, ability and a prompt come together at the same moment.",
+          "upgrade": "Turns the model into a friction log: record every step, wait and decision on the way to the activation point, tag each obstacle as a motivation, ability or prompt problem, and fix ability first because it is usually the cheapest to change. Adds three standard fixes (shrink the first action, do the setup for them, supply defaults) and step-to-step drop-off as the measure."
+        },
+        {
+          "slug": "onboarding-checklist-endowed-progress",
+          "title": "Build an Onboarding Checklist Customers Finish, Using Honest Progress Cues",
+          "level": "intermediate",
+          "objective": "Design a short onboarding checklist that ends at your activation point and uses visible progress to keep customers moving.",
+          "baseline": "Joseph Nunes and Xavier Drèze — the endowed progress effect: people given a head start toward a goal are more likely to complete it.",
+          "upgrade": "Applies the finding to onboarding with rules: three to five steps, the last one is the activation event, and credit is given only for steps the customer has truly completed, such as paying or creating an account. States the ethical line (no invented progress, no fake deadlines) and checks that checklist completion is followed by better retention, not just more ticks."
+        },
+        {
+          "slug": "stall-rule-rescue-new-customers",
+          "title": "The Stall Rule: Rescue New Customers Who Have Not Started",
+          "level": "intermediate",
+          "objective": "Set time-based triggers and write scripts for reaching out to new customers who have not taken their first steps.",
+          "baseline": "Established customer success practice: proactive outreach to new customers who have not begun using what they bought.",
+          "upgrade": "Adds a decision rule with deadlines you tune to your own buying cycle: no first action after a couple of days triggers an automated nudge, a few days later a personal message, and after that a call offering to do the step together. Supplies scripts that offer help instead of checking up, and tracks rescue rate and the later retention of rescued customers to judge whether the effort pays."
+        },
+        {
+          "slug": "onboarding-paths-by-job",
+          "title": "One Question, Three Paths: Route New Customers to the First Win They Came For",
+          "level": "intermediate",
+          "objective": "Segment new customers by the job they hired you for and give each segment its own first win.",
+          "baseline": "Clayton Christensen — Competing Against Luck: customers hire a product to do a job, and different customers hire the same product for different jobs.",
+          "upgrade": "Turns the theory into onboarding design: ask one question at signup about what the customer wants done first, route to at most three paths that each have their own first win and activation point, and compare activation and 90-day retention by path. Includes a rule for telling apart a path that is weak because of onboarding from one that is weak because the job is a poor fit."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Habits, Engagement and Reasons to Return",
+      "description": "Turn early success into ongoing use: build habits at the product's natural frequency, let customers accumulate value, create moments they remember and make everything easier to do.",
+      "lessons": [
+        {
+          "slug": "hook-model-natural-frequency",
+          "title": "Use the Hook Model at Your Product's Natural Frequency, Not Every Day",
+          "level": "intermediate",
+          "objective": "Design a trigger, action, reward and investment loop that fits how often your customer's problem really occurs.",
+          "baseline": "Nir Eyal — Hooked: the Hook Model of trigger, action, variable reward and investment.",
+          "upgrade": "Fixes the model's blind spot for products nobody needs daily: start with a natural-frequency check (how often the underlying problem occurs), then design the loop at that cadence instead of manufacturing engagement. Uses Eyal's own Manipulation Matrix as an ethics gate, and replaces daily-active counts with a usage-interval metric matched to the cadence."
+        },
+        {
+          "slug": "stored-value-inventory",
+          "title": "Stored Value: Help Customers Build Something They Would Hate to Lose",
+          "level": "intermediate",
+          "objective": "List the value customers accumulate with you over time and make it visible to them without trapping them.",
+          "baseline": "Nir Eyal — Hooked: the investment phase, where the work a user puts in stores value and makes the product better with use.",
+          "upgrade": "Turns the idea into a stored-value inventory covering history, data, customization, progress, results and relationships, with a plan to show customers their accumulated value at set intervals. Draws the line between earned switching costs and hostage-taking: exports stay easy, and the test is whether a customer would thank you for what you kept for them."
+        },
+        {
+          "slug": "peak-and-end-moments",
+          "title": "Engineer Peaks and Endings: Make the Moments Customers Remember Count",
+          "level": "intermediate",
+          "objective": "Map the high points, low points and endings in your customer experience and design one deliberate peak.",
+          "baseline": "Chip and Dan Heath — The Power of Moments, building on Daniel Kahneman's peak-end rule: people remember an experience largely by its peaks and its ending.",
+          "upgrade": "Adds a moment map that marks peaks, pits and endings across the customer's year and applies the Heaths' four elements (elevation, insight, pride, connection) to one milestone such as the first result or the anniversary. Covers the ending most businesses ignore, the renewal or final-invoice moment, and sets an order of work: repair the worst pit before building a new peak."
+        },
+        {
+          "slug": "effort-audit-top-contact-reasons",
+          "title": "Make Staying Effortless: Audit the Five Reasons Customers Have to Contact You",
+          "level": "intermediate",
+          "objective": "Find the highest-effort moments in your customer experience and remove, automate or pre-empt them.",
+          "baseline": "Matthew Dixon, Nick Toman and Rick DeLisi — The Effortless Experience: reducing customer effort does more for loyalty than trying to delight.",
+          "upgrade": "Adapts contact-center research for small teams: list the top five reasons customers get in touch, then for each one remove the cause, offer self-service or answer it before it is asked. Adds a current rule for AI chat (it must shorten the path to an answer and never block the path to a person) and tracks a one-question effort rating and repeat-contact rate."
+        },
+        {
+          "slug": "loyalty-program-incrementality",
+          "title": "Loyalty Programs That Change Behavior: Design for the Next Purchase, Then Test It",
+          "level": "intermediate",
+          "objective": "Design or redesign a loyalty reward so it brings the next purchase forward, and test whether it changes behavior at all.",
+          "baseline": "Ran Kivetz, Oleg Urminsky and Yuhuang Zheng — goal-gradient research: people speed up their purchases as they get closer to a reward.",
+          "upgrade": "Combines the effect with Byron Sharp's critique in How Brands Grow that loyalty programs mostly reward people who would have bought anyway. Adds a design rule (a short distance to the first reward, rewards that prompt the next visit) and an incrementality check against a comparable group left out, with a decision to simplify or scrap the program if purchase frequency does not move."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Churn Diagnosis: Why Customers Really Leave",
+      "description": "Stop guessing at churn. Separate stated reasons from root causes, interview people who left, locate where in the customer's life the leak sits and build early-warning signals.",
+      "lessons": [
+        {
+          "slug": "churn-reason-codes-root-cause",
+          "title": "Treat Every Lost Customer as Data: Build Churn Reason Codes That Find Root Causes",
+          "level": "intermediate",
+          "objective": "Create a short list of churn reason codes and run a monthly review that traces the top reasons to root causes you can fix.",
+          "baseline": "Fred Reichheld — Learning from Customer Defections (Harvard Business Review): study the customers who leave as rigorously as a manufacturer studies defects.",
+          "upgrade": "Turns the principle into a working system: six to eight reason codes that separate the stated reason from the root cause, an avoidable-or-unavoidable flag, and a monthly review that ranks reasons by lost revenue and assigns one fix. Corrects the common failure where 'too expensive' is recorded at face value instead of being traced to missing value or poor fit."
+        },
+        {
+          "slug": "churn-interview-switch-timeline",
+          "title": "Interview Customers Who Left: Trace the Timeline Back to the First Thought of Leaving",
+          "level": "intermediate",
+          "objective": "Run a structured interview with a former customer that uncovers when and why the decision to leave really began.",
+          "baseline": "Bob Moesta — Demand-Side Sales 101: the switch interview and the four forces of progress (push, pull, anxiety and habit).",
+          "upgrade": "Runs the switch interview in reverse on customers who cancelled: rebuild the timeline from the first thought of leaving to the cancellation, and map the forces that pushed them out and pulled them elsewhere. Supplies an eight-question script, a rule that the interviewer should not be the customer's account owner, and a way to turn first-thought events into early-warning signals."
+        },
+        {
+          "slug": "churn-map-by-tenure-and-source",
+          "title": "Map Where Churn Clusters: Break It Down by Tenure, Source and Offer",
+          "level": "intermediate",
+          "objective": "Build a churn map that shows which customers leave and when, and match each cluster to its most likely cause.",
+          "baseline": "Established subscription practice, also taught by Alex Hormozi: churn concentrates at predictable checkpoints in the customer's life, so intervene before each one.",
+          "upgrade": "Adds a churn map (tenure bucket by acquisition source and entry offer) with a reading guide: early exits point to expectations and onboarding, mid-life exits to weak habit or unproven value, late exits to changed needs or better alternatives. Shows how discount-led and incentive-led cohorts distort the average and why they should be reported separately."
+        },
+        {
+          "slug": "three-signal-health-score",
+          "title": "Build a Three-Signal Health Score You Can Run in a Spreadsheet",
+          "level": "intermediate",
+          "objective": "Create a simple red, amber and green customer health score, validate it against past churn and attach an action to each color.",
+          "baseline": "Nick Mehta, Dan Steinman and Lincoln Murphy — Customer Success: the law of relentlessly monitoring and managing customer health.",
+          "upgrade": "Replaces heavyweight weighted scores with three signals a small team can maintain: usage trend, outcome achieved and relationship signal. Adds a back-test against your last 20 churned customers to see whether the score would have flagged them, and a playbook per color so a red flag always triggers a named action by a named person within a set time."
+        },
+        {
+          "slug": "feedback-signals-silence-is-risk",
+          "title": "Use Feedback as a Churn Signal: Close the Loop and Treat Silence as Risk",
+          "level": "intermediate",
+          "objective": "Set up a feedback routine that catches unhappy customers early and follows up before they decide to leave.",
+          "baseline": "Fred Reichheld — The Ultimate Question: the Net Promoter question and closing the loop with customers who give low scores.",
+          "upgrade": "Fixes two blind spots: a survey score says little about what one individual customer will do, and not answering at all can itself be a sign of disengagement. Adds a follow-up rule for low scores within two working days, one question that surfaces near-exits, and the habit of pairing every score with usage data so stated happiness is checked against behavior."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Churn Prevention and Customer Success in Practice",
+      "description": "The routines that keep customers on track: a shared success plan, reviews that prove value, recovery when things go wrong, failed-payment recovery and an honest cancellation experience.",
+      "lessons": [
+        {
+          "slug": "one-page-success-plan-and-handoff",
+          "title": "The One-Page Success Plan: Carry the Promise From the Sale Into Delivery",
+          "level": "intermediate",
+          "objective": "Write a one-page success plan at kickoff that carries the customer's goals from the sale into delivery with dated milestones.",
+          "baseline": "Established customer success practice, drawing on Lincoln Murphy's success milestones: agree the outcome and the steps toward it with the customer at the start.",
+          "upgrade": "Supplies a one-page template (the outcome in the customer's words, three dated milestones, who does what, how both sides will know it worked) filled in from sales notes so the customer never has to repeat themselves. Adds a handoff checklist covering why they bought, what was promised and what they fear, with first-milestone hit rate as the metric."
+        },
+        {
+          "slug": "value-reviews-before-renewal",
+          "title": "Run Value Reviews That Earn the Renewal Long Before It Is Due",
+          "level": "intermediate",
+          "objective": "Run a short value review that shows customers the results they have had and agrees what happens next.",
+          "baseline": "Established customer success practice: the quarterly or executive business review.",
+          "upgrade": "Fixes the vendor-centered review by replacing the feature and roadmap deck with three parts: results against the agreed outcome, gaps, and next steps. Adds a one-screen value recap for low-touch customers and a timing rule that puts the review well ahead of the renewal date, then compares renewal rates for reviewed and unreviewed accounts."
+        },
+        {
+          "slug": "service-recovery-protocol",
+          "title": "Turn a Failure Into Loyalty: A Service Recovery Protocol Your Team Can Follow",
+          "level": "intermediate",
+          "objective": "Handle a service failure with a clear protocol and use complaints to remove the underlying cause.",
+          "baseline": "Christopher Hart, James Heskett and W. Earl Sasser — The Profitable Art of Service Recovery (Harvard Business Review): a well-handled failure can strengthen a customer relationship.",
+          "upgrade": "Is honest about the limit: recovery does not reliably hold customers after repeated or severe failures, so the lesson pairs a five-step protocol (acknowledge, own, fix, make right, follow up) with spending authority for frontline staff and a complaint log that feeds root-cause fixes. Tracks the retention of customers who complained against those who did not."
+        },
+        {
+          "slug": "recover-failed-payments",
+          "title": "Stop Losing Customers to Failed Payments: Build a Payment Recovery Sequence",
+          "level": "intermediate",
+          "objective": "Measure involuntary churn separately and set up a sequence that recovers failed payments without annoying customers.",
+          "baseline": "Established subscription practice: dunning, the process of retrying failed payments and prompting customers to update their details.",
+          "upgrade": "Adds a recovery checklist (a notice before a card expires, spaced retries, an easy update link, a plainly written message from a person, a grace period before access ends) and a recovery-rate metric reported apart from voluntary churn. Sets the honesty line: tell customers clearly what failed and what will happen next, and never keep charging quietly."
+        },
+        {
+          "slug": "honest-cancellation-flow",
+          "title": "Design an Honest Cancellation Flow That Saves the Savable and Lets the Rest Go",
+          "level": "intermediate",
+          "objective": "Design a cancellation experience that offers a fitting alternative based on the reason for leaving and still lets people leave easily.",
+          "baseline": "Established subscription practice: the cancellation flow that asks for a reason and offers an alternative before the customer leaves.",
+          "upgrade": "Adds a reason-to-remedy table (not using it: a pause or hands-on help; paying for more than they use: a smaller plan; no result yet: a rescue session; the need has ended: a clean goodbye) and a hard line drawn from Harry Brignull's work on deceptive patterns: cancelling must be as easy as joining. Counts a save only if the customer is still active 60 days later."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Repeat Purchase, Expansion and Win-Back",
+      "description": "Grow the value of the customers you keep: earn the second purchase, time outreach to each customer's buying rhythm, expand once success is proven and win back the right former customers.",
+      "lessons": [
+        {
+          "slug": "second-purchase-window",
+          "title": "Win the Second Purchase: Find Your Repeat Window and Build the Sequence for It",
+          "level": "intermediate",
+          "objective": "Find the window in which first-time buyers typically reorder and build a post-purchase sequence that earns the second purchase.",
+          "baseline": "Jay Abraham — three ways to grow a business: one of the three is getting customers to buy more often.",
+          "upgrade": "Adds the measurement the lever lacks: the median gap between first and second purchase among customers who did repeat, and the repeat rate by first product bought. Builds a three-part sequence inside that window (help them use it, check the result, suggest the logical next purchase) and identifies gateway products whose buyers come back more often."
+        },
+        {
+          "slug": "overdue-customer-triggers-rfm",
+          "title": "Catch Customers Before They Lapse: Personal Overdue Triggers Built on RFM",
+          "level": "intermediate",
+          "objective": "Segment customers by recency, frequency and spend, and flag each one when they are overdue against their own buying rhythm.",
+          "baseline": "Established direct-marketing practice: RFM segmentation, which ranks customers by recency, frequency and monetary value.",
+          "upgrade": "Adds a per-customer overdue trigger: compare days since the last purchase with that customer's usual gap and act when it stretches well past normal, instead of waiting for one fixed lapsed date for everyone. Gives a five-segment action table and a rule against discounting to customers who are on schedule to buy anyway."
+        },
+        {
+          "slug": "expansion-readiness-signals",
+          "title": "Expand Only After Success: Readiness Signals That Tell You When to Offer More",
+          "level": "advanced",
+          "objective": "Define the signals that show a customer is ready for more and separate expansion revenue from retention in your reporting.",
+          "baseline": "Lincoln Murphy — success milestones: an expansion offer lands best as the logical next step right after a customer achieves an outcome.",
+          "upgrade": "Adds an expansion-readiness check with three signals (outcome achieved, usage near a limit, an engaged decision-maker) and a rule that at-risk accounts get help, not an offer. Reports net revenue retention split into gross retention and expansion, so growth from a few accounts cannot hide a leak in the rest."
+        },
+        {
+          "slug": "who-to-win-back-first",
+          "title": "Choose Who to Win Back: Rank Former Customers by Why They Left and How They Behaved",
+          "level": "advanced",
+          "objective": "Rank former customers by their likelihood and value of returning, and decide who not to pursue.",
+          "baseline": "V. Kumar, Yashoda Bhagwat and Xi Zhang — research on winning back lost customers: how customers behaved before leaving and why they left help predict who will return.",
+          "upgrade": "Turns the research into a scoring sheet a small business can fill in from its own records: reason for leaving, past value, complaints and whether they were resolved, and referrals made. Adds a do-not-pursue list for reasons you have not yet fixed, and judges success by second-lifetime value instead of the reactivation count."
+        },
+        {
+          "slug": "reason-matched-win-back-sequence",
+          "title": "Write a Win-Back Sequence Matched to the Reason They Left",
+          "level": "advanced",
+          "objective": "Write a three-touch win-back sequence for each main reason customers left and measure whether returning customers stay.",
+          "baseline": "Established direct-marketing practice: the reactivation campaign sent to lapsed customers.",
+          "upgrade": "Replaces the blanket 'we miss you' discount with reason-matched sequences: what has changed since they left, an easy way back with their history and preferences intact, and a time-limited incentive reserved for those who left over price. Covers using AI to draft personal notes from exit reasons without faking familiarity, and tracks retention 90 days after the return."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Lifetime Value Mastery: Who to Keep and What It Is Worth",
+      "description": "The advanced economics of retention: model value by cohort, put retention effort where it changes behavior, know the limits of loyalty and scale customer success without losing the human moments.",
+      "lessons": [
+        {
+          "slug": "cohort-ltv-not-averages",
+          "title": "Model Lifetime Value by Cohort: Why the Average Customer Does Not Exist",
+          "level": "advanced",
+          "objective": "Build a cohort-based lifetime value table by acquisition source and first purchase, and use it to steer acquisition and retention spend.",
+          "baseline": "Peter Fader — Customer Centricity: customers differ enormously in value, so a business should be organized around its best customers instead of the average one.",
+          "upgrade": "Adds the modeling consequence, drawing on Fader and Bruce Hardie's work on projecting retention: because weaker-fit customers leave first, a cohort's churn rate falls over time and one average churn figure misstates lifetime value. Supplies a cohort table built from observed retention with a stated cut-off, and shows how to use value by source to set acquisition limits and retention priorities."
+        },
+        {
+          "slug": "loyal-is-not-always-profitable",
+          "title": "Loyal Is Not Always Profitable: Set Retention Spend by Customer Value",
+          "level": "advanced",
+          "objective": "Sort customers by tenure and profitability and set a different level of retention investment for each group.",
+          "baseline": "Werner Reinartz and V. Kumar — The Mismanagement of Customer Loyalty (Harvard Business Review): long-standing customers are not automatically profitable, shown through four groups they call true friends, butterflies, barnacles and strangers.",
+          "upgrade": "Adds the missing input, cost to serve, with a quick way to estimate it from support time and discounts given, then sets a retention spend cap for each group and a respectful rule for when to reprice, restructure or part ways. Shows how this corrects the simple loyalty-economics picture from the first lesson of the track."
+        },
+        {
+          "slug": "target-persuadables-not-highest-risk",
+          "title": "Target the Persuadable, Not the Highest-Risk: Stop Wasting Retention Spend",
+          "level": "advanced",
+          "objective": "Design a retention campaign with a holdout group and target the customers whose behavior the intervention actually changes.",
+          "baseline": "Eva Ascarza — Retention Futility (Journal of Marketing Research): the customers most likely to churn are not necessarily the ones a retention effort will change.",
+          "upgrade": "Turns the finding into a procedure usable without a data science team: hold back a random control group, compare retention by segment, and move spend to the segments where the gap is largest. Adds the warning from Ascarza's field experiments that proactive contact can prompt some customers to leave, plus a checklist for treating AI churn predictions as a list to test, not a list to discount."
+        },
+        {
+          "slug": "limits-of-loyalty-double-jeopardy",
+          "title": "Know the Limits of Loyalty: When to Stop Fixing Retention and Go Win Customers",
+          "level": "advanced",
+          "objective": "Judge how much room your retention has to improve and decide how to split effort between keeping customers and winning new ones.",
+          "baseline": "Byron Sharp — How Brands Grow: the double jeopardy law, under which smaller brands have fewer buyers who are also slightly less loyal, so loyalty rises mainly with market share.",
+          "upgrade": "Combines Sharp with Reichheld instead of picking a side: a decision rule that asks whether your churn is far worse than comparable businesses (a fixable leak) or close to them (a ceiling), and where each view fits best, from brands bought alongside rivals to contracted services with real switching costs. Ends in a quarterly keep-versus-win budget review."
+        },
+        {
+          "slug": "scale-customer-success-human-moments",
+          "title": "Scale Customer Success With Automation and AI While Keeping the Human Moments",
+          "level": "advanced",
+          "objective": "Design a tiered coverage model that automates routine contact and protects the customer moments that need a person.",
+          "baseline": "Nick Mehta, Dan Steinman and Lincoln Murphy — Customer Success: high-touch, low-touch and tech-touch coverage models matched to customer value.",
+          "upgrade": "Updates the model for AI assistants: a human-moments map that keeps a person on kickoff, the first result, at-risk conversations and renewal or exit, automates the rest and always offers a route to a human. Adds a cost-to-serve budget per tier as a share of gross profit, and compares retention and effort ratings by tier to confirm automation is not raising churn."
+        }
+      ]
+    }
+  ]
+}

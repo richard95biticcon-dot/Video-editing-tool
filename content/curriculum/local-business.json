@@ -1,0 +1,389 @@
+{
+  "track": "local-business",
+  "overview": "A complete marketing system for businesses that serve a place: shops, restaurants, clinics, studios, trades and other location-based services. It starts with how nearby buyers choose and where your customers really come from, then builds map visibility, a review engine, phone and walk-in conversion, honest local offers, neighborhood partnerships, ads that pay back, and reactivation of past customers. Owners, managers and the marketers who serve them finish with a measured weekly routine instead of a pile of disconnected tactics.",
+  "outcomes": [
+    "Audit a local business from first search to first visit and name the single weakest stop on the path",
+    "Build and maintain map listings, location pages and a review system that earn calls, directions and bookings",
+    "Convert more calls and walk-ins with scripts, scorecards and a premises audit, and cut no-shows",
+    "Design local offers, partnerships and ads that are judged on booked customers and payback rather than on reach or redemptions",
+    "Reactivate past customers with permission and run the whole system from a weekly eight-number scoreboard"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "How Local Buyers Choose: The Foundations",
+      "description": "The mental model for everything that follows: the path a nearby buyer takes, the area you can realistically draw from, the stages a local customer moves through, whether your limit is demand or capacity, and the response discipline every local promotion needs.",
+      "lessons": [
+        {
+          "slug": "local-decision-path-audit",
+          "title": "The Local Decision Path: Audit the Five Stops Between a Search and a Visit",
+          "level": "beginner",
+          "objective": "Trace the path a nearby buyer takes from need to visit and find the stop where your business loses them.",
+          "baseline": "Jim Lecinski (Google) — Winning the Zero Moment of Truth: buyers research and decide online before they ever reach the shelf or the store.",
+          "upgrade": "Turns the zero moment of truth into a 15-minute secret-shop of your own business from a phone: search, map listing, reviews, website or booking link, then the call or the door. Each stop is scored pass or fail against one local competitor, so you fix the weakest stop first instead of buying more traffic."
+        },
+        {
+          "slug": "trade-area-customer-map",
+          "title": "Map Your Trade Area: Find Where Your Customers Really Come From",
+          "level": "beginner",
+          "objective": "Draw your real trade area from customer data and use it to decide where marketing money and effort should go.",
+          "baseline": "William J. Reilly — the law of retail gravitation, and David Huff — the Huff model: a location's pull falls with distance and rises with its attractiveness relative to the alternatives.",
+          "upgrade": "Replaces the models' assumptions with your own records: plot recent customer postcodes, draw the travel-time ring that holds most of your revenue, and apply a decision rule to spend inside the ring first. It also shows why storefront, service-area and appointment businesses get differently shaped rings and need different tactics."
+        },
+        {
+          "slug": "local-marketing-hourglass",
+          "title": "The Marketing Hourglass for a Local Business: Find Your Empty Stage",
+          "level": "beginner",
+          "objective": "Lay out your current marketing against the seven hourglass stages and identify the stage with nothing in it.",
+          "baseline": "John Jantsch — Duct Tape Marketing: the Marketing Hourglass (know, like, trust, try, buy, repeat, refer), which gives as much weight to what happens after the sale as before it.",
+          "upgrade": "Adds a local touchpoint inventory and one number per stage, such as map views, review rating, first-visit offers taken, second visits and referrals named at intake. The numbers expose the empty stage, so you stop adding awareness tactics when the real leak is at try, repeat or refer."
+        },
+        {
+          "slug": "demand-or-capacity-constraint",
+          "title": "Demand Problem or Capacity Problem? Diagnose Before You Advertise",
+          "level": "beginner",
+          "objective": "Measure how full your business is by day and hour and decide whether marketing should create demand, move it or wait.",
+          "baseline": "Eliyahu Goldratt — The Goal: the theory of constraints, in which a system's output is set by its single tightest bottleneck.",
+          "upgrade": "Applies the constraint idea to chairs, tables, bays, trucks and staff hours with a day-by-hour fill-rate heat map and a decision rule: below a chosen fill rate, market for new demand; above it, shift demand to quiet slots, raise the ticket or add capacity before spending on ads."
+        },
+        {
+          "slug": "no-bs-rules-local-check",
+          "title": "Kennedy's No B.S. Rules, Localized: A Five-Point Check for Every Flyer, Post and Ad",
+          "level": "beginner",
+          "objective": "Check any piece of local marketing for an offer, a reason to act, clear instructions, tracking and follow-up before it goes out.",
+          "baseline": "Dan Kennedy — No B.S. Direct Marketing: every piece of marketing carries an offer, a reason to respond now, clear instructions, tracking and follow-up.",
+          "upgrade": "Fixes the rule set's blind spot on brand. Kennedy treats brand building as a by-product, while Byron Sharp's work on mental availability shows locals need to think of you before the need arises. The lesson adds a consistent-local-identity check (name, colors, face, landmark) to the response checklist and gives a modern tracking method for each rule."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Local Search and Map Listings",
+      "description": "How to be found when someone nearby searches: what map rankings respond to, a business profile built to earn actions, the category decision, consistent listings across the sources people and devices use, and a location page that backs the listing up.",
+      "lessons": [
+        {
+          "slug": "relevance-distance-prominence-priorities",
+          "title": "Relevance, Distance, Prominence: Work on the Map Ranking Factors You Can Actually Move",
+          "level": "beginner",
+          "objective": "Explain the three factors behind local map results and choose which gaps to work on for your own business.",
+          "baseline": "Google's published guidance on local results: rankings are based mainly on relevance, distance and prominence.",
+          "upgrade": "Converts the three factors into a priority order. Distance is fixed, so you score relevance and prominence gaps against the three businesses outranking you, and you check your position from several points across your trade area because map results change with where the searcher is standing."
+        },
+        {
+          "slug": "business-profile-as-homepage",
+          "title": "Treat Your Business Profile as Your Homepage: Build It to Earn Calls, Directions and Bookings",
+          "level": "beginner",
+          "objective": "Complete and maintain a business profile so that a searcher can decide and act without ever visiting your website.",
+          "baseline": "Mike Blumenthal — the argument that the search results page, led by the business profile, has become a local business's new homepage.",
+          "upgrade": "Turns the idea into a conversion checklist ordered by the action each element drives: accurate hours, services, photos that answer parking and entrance questions, booking and message links, and regular updates. It adds a ten-minute monthly upkeep routine and the profile actions to record each month."
+        },
+        {
+          "slug": "primary-category-and-services",
+          "title": "Pick the Right Primary Category: A Small Profile Choice That Decides Which Searches You Appear In",
+          "level": "beginner",
+          "objective": "Choose a primary category, secondary categories and listed services that match the searches worth the most to you.",
+          "baseline": "David Mihm and Darren Shaw (Whitespark) — the Local Search Ranking Factors survey, in which practitioners consistently rate the primary category among the most influential profile signals.",
+          "upgrade": "Adds the method the survey does not give: compare the categories used by the businesses winning your most valuable searches, choose the primary by revenue rather than habit, tie each secondary category to a service described on your site, and review the choice when the season shifts demand."
+        },
+        {
+          "slug": "listings-beyond-google-tiered",
+          "title": "Consistent Listings Beyond Google: A Tiered Plan for Maps, Directories and Data Sources",
+          "level": "beginner",
+          "objective": "Prioritize which listings to claim and correct, and keep your name, address and phone consistent through changes.",
+          "baseline": "Established local SEO practice: keep name, address and phone (NAP) identical across directory listings, known as citations.",
+          "upgrade": "Updates the practice for how people find places now. Instead of chasing hundreds of directories, you rank listings in three tiers (map apps and the sources behind voice and in-car navigation, the review sites your category really uses, everything else), fix tier one by hand, and follow a rule for moves, rebrands and tracking numbers that keeps the record consistent."
+        },
+        {
+          "slug": "location-page-backs-up-listing",
+          "title": "Build a Location Page That Backs Up Your Listing and Converts the Click",
+          "level": "intermediate",
+          "objective": "Write a location or service-area page that proves you are local, matches your listing and turns a visit into a call or booking.",
+          "baseline": "Established local SEO practice: give each location, and each core service, its own page on your website for the listing to link to.",
+          "upgrade": "Supplies a page template built on proof only that location has: staff, real photos, landmark directions, neighborhoods served, local reviews and prices or price ranges. It adds a test for avoiding the near-duplicate city pages that search engines treat as doorway pages, with calls and bookings from the page as the measure."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Reviews and Reputation",
+      "description": "A reputation you manage instead of hope for: a review ask the whole team can run, replies written for future readers, a scorecard that looks past the star average, a complaint recovery system, and a clear process for unfair or fake reviews.",
+      "lessons": [
+        {
+          "slug": "review-ask-at-peak-moment",
+          "title": "Ask for Reviews at the Peak Moment: A Script and System Your Whole Team Can Run",
+          "level": "beginner",
+          "objective": "Set up a repeatable review request tied to the best moment of your service and measure how often it is made and answered.",
+          "baseline": "Daniel Kahneman — the peak-end rule: people judge an experience largely by its most intense moment and by how it ends.",
+          "upgrade": "Turns the rule into a review system: identify your service's peak moment, attach a named person, a two-sentence ask and a one-tap link to it, and track reviews per hundred customers. It also marks the line that platforms and regulators draw: ask everyone, never filter for happy customers, never pay for reviews."
+        },
+        {
+          "slug": "review-responses-for-next-reader",
+          "title": "Reply to Every Review for the Next Reader, Not the Reviewer",
+          "level": "intermediate",
+          "objective": "Write review replies that reassure future customers, and set a response standard your team can keep.",
+          "baseline": "Jay Baer — Hug Your Haters: answer every complaint, in every channel, every time, because the real audience is everyone watching.",
+          "upgrade": "Adds reply templates for four review types (praise, fair complaint, unfair complaint, rating with no text), a response-time standard, a rule for moving details offline without revealing private information, and a guard against identical AI-written replies, which readers spot and discount."
+        },
+        {
+          "slug": "reputation-scorecard-four-numbers",
+          "title": "Why 4.7 Can Beat 5.0: Score Your Reputation on Four Numbers, Not One",
+          "level": "intermediate",
+          "objective": "Compare your review profile with your nearest map competitors on four measures and pick the gap to close first.",
+          "baseline": "Northwestern University's Spiegel Research Center — How Online Reviews Influence Sales: likelihood of purchase peaks at a high but not perfect average rating.",
+          "upgrade": "Builds a reputation scorecard with four numbers (average rating, review count, recency of the latest reviews, share answered by the business), set beside the top three map competitors, with a decision rule for which gap to close first and why chasing a perfect score is the wrong target."
+        },
+        {
+          "slug": "complaint-recovery-system",
+          "title": "Turn Complaints Into Loyalty: A Five-Step Recovery System With a Budget",
+          "level": "intermediate",
+          "objective": "Train any employee to resolve a complaint on the spot and use the record of complaints to fix root causes.",
+          "baseline": "Ari Weinzweig — Zingerman's Guide to Giving Great Service: five steps to handling a complaint (acknowledge, apologize, make it right, thank the customer, document it).",
+          "upgrade": "Adds what lets the steps run without the owner: a recovery budget each employee may spend without approval, a same-day resolution standard, a no-pressure way to invite a recovered customer to update a public review, and a monthly tally of documented complaints that selects one root cause to fix."
+        },
+        {
+          "slug": "unfair-fake-reviews-decision-tree",
+          "title": "Unfair and Fake Reviews: A Decision Tree for Flag, Reply, Ignore or Escalate",
+          "level": "intermediate",
+          "objective": "Classify a damaging review, choose the right response, and stay inside platform and consumer-protection rules.",
+          "baseline": "Established practice: report reviews that break a platform's content policies, and reply publicly to the ones that stay.",
+          "upgrade": "Provides a decision tree that sorts a bad review into policy violation, mistaken identity, harsh but honest, or coordinated attack, with the evidence to gather and the reply to post for each. It marks the lines owners must not cross under platform policies and rules on fake and incentivized reviews (educational, not legal advice; rules vary by country)."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Phone and Walk-In Conversion",
+      "description": "Turning the interest you already have into visits: answering the phone, a call that books, premises seen through a first-timer's eyes, hospitality that gets talked about, and appointments that are actually kept.",
+      "lessons": [
+        {
+          "slug": "missed-call-audit-answer-rate",
+          "title": "Stop Losing Customers to Voicemail: Run a Missed-Call Audit and Fix Your Answer Rate",
+          "level": "intermediate",
+          "objective": "Calculate your phone answer rate by hour and put staffing, routing and callback standards in place to raise it.",
+          "baseline": "James Oldroyd, Kristina McElheran and David Elkington — The Short Life of Online Sales Leads (Harvard Business Review): the chance of qualifying a lead falls quickly as response time grows.",
+          "upgrade": "Moves the finding from web leads to the local phone line: pull the call log, compute answer rate by hour and day, staff or route calls to match the peaks, add a missed-call text-back and a callback standard, and review answer rate weekly as a core marketing number."
+        },
+        {
+          "slug": "inbound-call-booking-script",
+          "title": "The Inbound Call That Books: A Five-Part Script and a Scorecard for Your Front Desk",
+          "level": "intermediate",
+          "objective": "Write a booking script for inbound calls, including the price question, and coach it with a call scorecard.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: repeated training and scripted best practices so every employee handles a customer the way your best one does.",
+          "upgrade": "Supplies the script Holmes leaves you to write: greet, ask what prompted the call, reassure with one proof point, offer two specific times, confirm. It adds an honest answer to the price shopper's first question, a ten-point call scoring sheet, and booked-call rate reviewed in a ten-minute weekly drill."
+        },
+        {
+          "slug": "curb-to-counter-walk-in-audit",
+          "title": "From Curb to Counter: Audit Your Premises the Way a First-Time Visitor Sees Them",
+          "level": "intermediate",
+          "objective": "Walk your premises as a stranger would, fix what stops people entering or buying, and measure walk-in conversion.",
+          "baseline": "Paco Underhill — Why We Buy: observation of real shoppers, including the transition zone just inside the door where people miss whatever is placed there.",
+          "upgrade": "Extends Underhill's retail observation to any local premises with a seven-point walk-through (visibility from the road, signage, parking, entrance, transition zone, first greeting, path to purchase) and a simple conversion measure: people through the door against transactions, counted for a week before and after each change."
+        },
+        {
+          "slug": "small-budget-unreasonable-hospitality",
+          "title": "Unreasonable Hospitality on a Small Budget: Systemize the Gestures People Talk About",
+          "level": "intermediate",
+          "objective": "Set up a simple routine that lets staff deliver personal gestures regularly and connect them to reviews and referrals.",
+          "baseline": "Will Guidara — Unreasonable Hospitality: bespoke, one-size-fits-one gestures that make guests feel seen and give them a story to tell.",
+          "upgrade": "Adapts a fine-dining practice to an ordinary local business: three listening triggers staff watch for, a small weekly gesture budget, a log of what was done, and a link to outcomes you can count (reviews that mention staff by name, referrals named at intake) so the habit survives a busy month."
+        },
+        {
+          "slug": "no-show-reduction-stack",
+          "title": "Cut No-Shows With Commitment: Confirmations, Reminders, Deposits and a Waitlist",
+          "level": "intermediate",
+          "objective": "Lower your no-show rate with confirmation wording, reminder timing, a deposit decision rule and a waitlist.",
+          "baseline": "Robert Cialdini — Influence: commitment and consistency, illustrated by a restaurant that reduced no-shows by asking callers to actively agree to phone if their plans changed.",
+          "upgrade": "Builds the full stack around that one sentence: confirmation wording that asks for a reply, reminder timing, a frictionless reschedule link, a decision rule for when a deposit is worth the bookings it costs, and a waitlist that backfills gaps, measured by no-show rate and recovered slots."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Local Offers and Promotions",
+      "description": "Offers that bring locals in without training them to wait for a discount: a front-end offer that leads to the core service, the break-even test for any deal, a calendar of honest reasons to act, off-peak offers, and loyalty cards that change behavior.",
+      "lessons": [
+        {
+          "slug": "front-end-offer-that-converts-to-core",
+          "title": "The Front-End Offer: Bring Locals In With a Specific Result, Not a Discount on Membership",
+          "level": "intermediate",
+          "objective": "Design a time-bound front-end offer for a local business and build in the step that converts buyers to your core service.",
+          "baseline": "Alex Hormozi — the Gym Launch model described in $100M Offers: sell a specific, time-bound, results-focused program as the way in, rather than a generic membership.",
+          "upgrade": "Fixes the model's common failure outside fitness: front-end buyers who never become regulars. The lesson designs the conversion step into the offer (a scheduled review visit and a next-step offer made before the program ends) and scores it on three numbers: take rate, conversion to the core service, and 90-day retention."
+        },
+        {
+          "slug": "local-promo-break-even-test",
+          "title": "The Deep-Discount Trap: Run the Break-Even Test Before You Launch Any Local Deal",
+          "level": "intermediate",
+          "objective": "Calculate whether a planned promotion can pay for itself and choose an offer shape that protects your regular price.",
+          "baseline": "Utpal Dholakia — research on daily-deal promotions for small businesses: a substantial share were unprofitable, and results depended on whether deal buyers spent beyond the voucher and returned at full price.",
+          "upgrade": "Provides a one-line break-even formula covering the margin given away, regulars who would have paid full price, and the repeat rate needed to earn it back. It adds a go or no-go rule and three offer shapes that protect the core price: a bonus with purchase, a first-visit add-on and a bundle."
+        },
+        {
+          "slug": "local-promotion-calendar-real-reasons",
+          "title": "Build a 12-Month Local Promotion Calendar Around Real Reasons to Act Now",
+          "level": "intermediate",
+          "objective": "Plan a year of local promotions tied to genuine local triggers, each with an honest deadline.",
+          "baseline": "Bill Glazer — Outrageous Advertising That's Outrageously Successful: themed, attention-getting promotions with a stated reason, developed in his own menswear stores.",
+          "upgrade": "Replaces invented excuses with a calendar tied to real local triggers (school terms, weather shifts, paydays, town events, your own anniversaries), adds an honesty test for every deadline (does the offer truly end?), and caps the number of promotions so regulars are not trained to wait for the next one."
+        },
+        {
+          "slug": "off-peak-offers-with-fences",
+          "title": "Fill Your Slow Hours: Design Off-Peak Offers With Fences That Protect Peak Revenue",
+          "level": "intermediate",
+          "objective": "Create an offer that fills quiet time slots without pulling full-price customers out of busy ones.",
+          "baseline": "Established practice from airlines and hotels: yield management, which prices perishable capacity differently according to when demand is high or low.",
+          "upgrade": "Scales the practice down to one location: use your fill-rate heat map to choose the slots, add a fence (time window, advance booking or a specific service) so peak customers do not trade down, and judge the offer by incremental revenue per slow slot rather than by redemptions."
+        },
+        {
+          "slug": "loyalty-card-endowed-progress",
+          "title": "Loyalty Cards That Change Behavior: Use Endowed Progress and a Reward You Can Afford",
+          "level": "intermediate",
+          "objective": "Design a simple loyalty card or stamp scheme that raises visit frequency and pays for itself.",
+          "baseline": "Joseph Nunes and Xavier Drèze — the endowed progress effect: in a car-wash field study, customers given a head start on a loyalty card were more likely to complete it.",
+          "upgrade": "Adds the design rules the study implies but does not spell out: a head start, a short first goal, a reward costed against margin and aimed at slow periods, and contact capture at sign-up so the card doubles as a reactivation list. The proof is visit frequency of card holders against comparable non-holders."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Neighborhood Partnerships and Community Presence",
+      "description": "Borrowing the trust that already exists in your area: cross-promotions with neighboring businesses, a network of referral partners, sponsorships that are activated, events with a purpose, and a way to show up in local groups and with local creators.",
+      "lessons": [
+        {
+          "slug": "neighbor-cross-promotions",
+          "title": "Cross-Promote With the Business Next Door: Score Partners and Track Every Referral",
+          "level": "intermediate",
+          "objective": "Select a neighboring business to cross-promote with, set up a trackable exchange and review whether it works.",
+          "baseline": "Jeff Slutsky — Street Fighter Marketing: neighborhood cross-promotions in which non-competing local businesses hand out each other's offers.",
+          "upgrade": "Adds a partner-fit score (shared customer, non-competing, visited just before or after you, comparable reputation), a coded offer so each partner's results can be counted, and a one-page agreement with a 60-day review, so weak partnerships end instead of lingering."
+        },
+        {
+          "slug": "referral-partner-network-upstream",
+          "title": "Build a Referral Partner Network From the People Who See Your Customer First",
+          "level": "intermediate",
+          "objective": "Identify the local professionals who meet your customer before you do and build a two-way referral relationship with them.",
+          "baseline": "John Jantsch — The Referral Engine: a strategic partner network of best-in-class providers who serve the same ideal customer.",
+          "upgrade": "Adds an upstream map (who serves your customer in the weeks before they need you), a give-first asset partners can hand out under their own name, and a quarterly scorecard of introductions sent and received that shows which partners to invest in and which to drop."
+        },
+        {
+          "slug": "sponsorship-scoring-and-activation",
+          "title": "Sponsor Local Teams and Causes Without Wasting Money: Score the Fit, Then Activate It",
+          "level": "intermediate",
+          "objective": "Evaluate a sponsorship request with a rubric and plan the activation that makes it produce contacts and customers.",
+          "baseline": "Established practice: local sponsorship of teams, schools, charities and events to build goodwill and name recognition.",
+          "upgrade": "Adds a scoring rubric (audience overlap with your trade area, frequency of contact, exclusivity, the right to be present) and an activation rule: every sponsorship gets a presence, an offer and a permission-based way to collect contacts, so you can report cost per new contact instead of hoping the logo worked."
+        },
+        {
+          "slug": "in-store-events-with-purpose",
+          "title": "Host an Event Worth Leaving the House For: Purpose First, Follow-Up Within 48 Hours",
+          "level": "intermediate",
+          "objective": "Plan an on-premises event with a clear purpose, the right guest list and a follow-up that turns attendees into customers.",
+          "baseline": "Priya Parker — The Art of Gathering: a gathering works when it has a specific, disputable purpose that shapes who is invited and what happens.",
+          "upgrade": "Adds the commercial path Parker's book does not set out to cover: partner-sourced invitations, a reason to register, a low-pressure first-purchase offer and a 48-hour follow-up sequence, measured by attendees who become customers within 30 days."
+        },
+        {
+          "slug": "local-groups-and-creators-as-a-neighbor",
+          "title": "Show Up in Local Groups and With Local Creators as a Neighbor, Not an Advertiser",
+          "level": "intermediate",
+          "objective": "Take part in neighborhood online groups and work with local creators in a way that builds goodwill and traceable visits.",
+          "baseline": "Gary Vaynerchuk — The Thank You Economy: businesses win by caring for customers one to one in public social spaces, the way a small-town shop once did.",
+          "upgrade": "Updates the idea for neighborhood groups and local creators: a helpful-to-promotional ratio for posts, rules for employees who answer on the business's behalf, a hosted-visit program for local creators with clear disclosure, and tracking by mentions and by customers who name the group or creator at intake."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Local Ads That Pay Back",
+      "description": "Paid local advertising from the owner's side of the table: which channels fit which buyers, search ads judged on booked jobs, social ads that work in a small radius, tracing every response to its source, and knowing what a new customer may cost.",
+      "lessons": [
+        {
+          "slug": "local-ad-channel-by-buyer-pyramid",
+          "title": "Choose Local Ad Channels by Buyer Readiness: Capture the Ready Few, Stay Known to the Rest",
+          "level": "intermediate",
+          "objective": "Split a local ad budget between capturing people who are buying now and staying known to those who will buy later.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: the buyer pyramid, in which only a small slice of any market is buying now and most people are not yet looking.",
+          "upgrade": "Maps each layer of the pyramid to local media (search and pay-per-lead ads for people buying now, social and neighborhood reach for everyone else) and gives a budget-split rule based on whether your service is an emergency, a planned purchase or a habit."
+        },
+        {
+          "slug": "local-search-ads-to-booked-calls",
+          "title": "Local Search Ads That Ring the Phone: Radius, Schedule and Cost per Booked Job",
+          "level": "advanced",
+          "objective": "Set up and judge local search advertising on booked jobs using your trade area, your answering hours and a lead-quality log.",
+          "baseline": "Perry Marshall and Talor Zamir — Ultimate Guide to Local Business Marketing: search ads that send nearby, ready-to-buy searchers to a focused page built to produce a call.",
+          "upgrade": "Tightens the method with three local controls: a targeting radius drawn from your trade-area map, ad schedules matched to the hours calls are answered, and lead-quality logging for pay-per-lead placements. Success is judged on cost per booked job, not cost per click or per call."
+        },
+        {
+          "slug": "local-social-ads-callout-and-proof",
+          "title": "Local Social Ads: Call Out the Neighborhood and Let Recognizable Proof Do the Targeting",
+          "level": "advanced",
+          "objective": "Build a social ad for a small local radius whose creative attracts the right neighbors and leads to a booked first visit.",
+          "baseline": "Alex Hormozi — $100M Leads: paid ads built from a callout that gets the right people to notice, value that earns interest, and a clear call to action.",
+          "upgrade": "Adapts the structure to a small radius, where narrow audience settings choke delivery. The creative does the targeting with place names, recognizable streets and staff faces; the form asks one qualifying question; follow-up happens within minutes. The measure is cost per booked first visit."
+        },
+        {
+          "slug": "keyed-source-tracking-local",
+          "title": "Key Every Local Offer: Trace Calls, Walk-Ins and Bookings Back to Their Source",
+          "level": "advanced",
+          "objective": "Build a source-tracking system for a business whose responses arrive mostly by phone and in person.",
+          "baseline": "Claude Hopkins — Scientific Advertising: keyed coupons and ads, so the advertiser knows which one produced each response.",
+          "upgrade": "Updates keying for a business where most responses are calls and walk-ins: offer codes, QR codes, tracking numbers set up so listings stay consistent, tagged links on the business profile, and a mandatory how-did-you-hear question. Everything feeds one weekly source log that also records what could not be traced."
+        },
+        {
+          "slug": "allowable-cost-per-new-customer",
+          "title": "Set Your Allowable Cost per New Local Customer and a Rule for When to Stop an Ad",
+          "level": "advanced",
+          "objective": "Work out what you can afford to pay for a new customer from your own records and set stop and pause rules for ads.",
+          "baseline": "Jay Abraham — the lifetime value (marginal net worth) of a customer: know what a customer is worth over time in order to decide what you can spend to win one.",
+          "upgrade": "Makes the calculation safe for a cash-tight local business: first-visit gross margin plus 12-month repeat margin taken from your own records, a payback limit tied to cash on hand, a stop rule after a fixed number of leads without a booking, and a pause rule for when the calendar is full."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Reactivation, AI Search and Running the System",
+      "description": "The compounding end of local marketing: a permission list built at the counter, past customers ranked and brought back in batches, being the business AI assistants recommend, and a weekly scoreboard that keeps the whole system running.",
+      "lessons": [
+        {
+          "slug": "counter-permission-list",
+          "title": "Capture Every Customer at the Counter: Build a Permission List You Are Allowed to Use",
+          "level": "intermediate",
+          "objective": "Set up a point-of-sale routine that collects contact details with clear consent and track how many customers join.",
+          "baseline": "Seth Godin — Permission Marketing: messages that are anticipated, personal and relevant, sent only to people who agreed to receive them.",
+          "upgrade": "Turns the principle into a point-of-sale routine: a specific reason to join, the two fields worth asking for, a staff script, consent wording for email and text (educational, not legal advice; rules vary by country), and capture rate per hundred transactions as the number to manage."
+        },
+        {
+          "slug": "overdue-customer-list-visit-cycle",
+          "title": "Find Your Overdue Customers: Rank Past Buyers by Visit Cycle Before You Contact Anyone",
+          "level": "advanced",
+          "objective": "Segment your customer file by each person's normal visit interval and decide who gets a call, a message or a broadcast.",
+          "baseline": "Established direct-marketing practice: recency, frequency and monetary value (RFM) segmentation of a customer file.",
+          "upgrade": "Adapts RFM to local visit cycles: calculate each customer's normal interval, flag anyone past one and a half times that interval as overdue, and sort them into three tiers that get a personal call, a personal message or a broadcast, with reactivation rate tracked for each tier."
+        },
+        {
+          "slug": "reactivation-messages-in-batches",
+          "title": "Reactivate Lapsed Customers With a Short Message, Sent in Batches Your Calendar Can Absorb",
+          "level": "advanced",
+          "objective": "Write and send a reactivation sequence to lapsed customers at a pace your capacity can handle.",
+          "baseline": "Dean Jackson — the 9-word email: a short, personal, single-question message that restarts conversations with leads who went quiet.",
+          "upgrade": "Extends the idea from unconverted leads to lapsed local customers across text, email and phone: three message variants with an honest reason to return, batch sizes matched to open appointment slots, a three-touch limit, and a consent check before any text is sent."
+        },
+        {
+          "slug": "ai-assistant-local-recommendations",
+          "title": "Get Recommended by AI Assistants: Make Your Local Facts Consistent, Specific and Quotable",
+          "level": "advanced",
+          "objective": "Make your business easy for AI assistants to describe accurately and check each month what they say about you.",
+          "baseline": "Marcus Sheridan — They Ask, You Answer: publicly answer the questions buyers actually ask, including cost, problems and comparisons.",
+          "upgrade": "Updates the approach for buyers who ask an AI assistant instead of scanning a map: one fact sheet (services, prices or ranges, areas served, who you are best for) repeated consistently on your site, listing and profiles, review asks that invite specifics, and a monthly prompt test recording whether and how assistants describe you."
+        },
+        {
+          "slug": "weekly-local-marketing-scoreboard",
+          "title": "Run Local Marketing on a Weekly Scoreboard: Eight Numbers, One Meeting, One Fix",
+          "level": "advanced",
+          "objective": "Run a weekly review of eight local marketing numbers and document the system so someone else could operate it.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: pigheaded discipline, and Michael Gerber — The E-Myth Revisited: document the business as a system someone else could run.",
+          "upgrade": "Combines the two into an operating rhythm: eight numbers from this track (answer rate, profile actions, review velocity, new customers by source, cost per new customer, repeat rate, reactivated customers, capacity fill), a 30-minute weekly agenda that picks one constraint to fix, and a written playbook tested by handing it to a manager or a second location."
+        }
+      ]
+    }
+  ]
+}
