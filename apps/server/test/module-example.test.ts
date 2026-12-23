@@ -287,6 +287,17 @@ describe('example module: bookmarks', () => {
     expect(t.ctx.stats.collect().bookmarks).toEqual({ total: 0 });
   });
 
+  it('pushes realtime messages to the member', async () => {
+    const ada = await t.signUp();
+    const inbox = await ada.listen();
+
+    await ada.post('/api/bookmarks', { lessonId: FIXTURE.freeLesson, note: 'Reread this' });
+    expect(await inbox.next<Bookmark>('bookmark.created')).toMatchObject({ data: { lessonId: FIXTURE.freeLesson, note: 'Reread this' } });
+
+    t.ctx.bus.emit('lesson.completed', { userId: ada.id, lessonId: FIXTURE.freeLesson, trackId: 'offers', firstTime: true });
+    expect(await inbox.next('bookmark.removed')).toEqual({ type: 'bookmark.removed', data: { lessonId: FIXTURE.freeLesson } });
+  });
+
   it('reads typed settings, runs its migrations in order and seeds idempotently', async () => {
     const ada = await t.signUp();
     t.ctx.settings.set('bookmarks.limit', 1);

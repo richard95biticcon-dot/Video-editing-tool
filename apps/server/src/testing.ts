@@ -14,7 +14,7 @@ import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { ApiFailure, ApiResponse, Me, Role, Tier } from '@guild/shared';
+import type { ApiFailure, ApiResponse, Me, RealtimeMessage, Role, Tier } from '@guild/shared';
 import { type CreateAppOptions, type GuildApp, createApp } from './app.ts';
 import { CLIENT_HEADER, SESSION_COOKIE } from './core/auth.ts';
 import type { UserPatch } from './core/users.ts';
@@ -97,6 +97,17 @@ export interface SignUpOptions {
   onboarded?: boolean;
 }
 
+/** A member's open realtime stream (GET /api/stream), as their browser tab would hold it. */
+export interface TestInbox {
+  /**
+   * The next message the server pushed to this member; with `type`, the next message of that type (others are
+   * skipped). The initial `stream.ready` is never returned. Rejects after two seconds if nothing arrives.
+   */
+  next<T = unknown>(type?: string): Promise<RealtimeMessage<T>>;
+  /** Closes the stream. `t.close()` also ends every open stream. */
+  close(): Promise<void>;
+}
+
 /** A member created for a test, with a client that is signed in as them (bearer token). */
 export interface TestMember extends TestClient {
   id: string;
@@ -109,6 +120,8 @@ export interface TestMember extends TestClient {
   me: Me;
   /** a second client for the same member that authenticates like the browser does: cookie + X-Guild-Client */
   browser: TestClient;
+  /** opens the member's realtime stream, to assert on what `ctx.realtime` publishes to them */
+  listen(): Promise<TestInbox>;
   /** reloads the member from the database */
   fresh(): Me;
   /** changes the member directly in the database (tier, role, status, xp...) */
@@ -186,6 +199,69 @@ function buildClient(guild: GuildApp, defaults: Record<string, string>): TestCli
   };
 }
 
+const INBOX_TIMEOUT_MS = 2000;
+
+function openInbox(body: ReadableStream<Uint8Array>): TestInbox {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  const queue: RealtimeMessage[] = [];
+  let buffer = '';
+  let ended = false;
+  // Set while next() is waiting; called when a chunk arrives or the stream ends.
+  const waiter: { wake: (() => void) | null } = { wake: null };
+
+  const pump = (async () => {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) return;
+      buffer += decoder.decode(value, { stream: true });
+      const frames = buffer.split('\n\n');
+      buffer = frames.pop() ?? '';
+      for (const frame of frames) {
+        const data = frame.split('\n').find((line) => line.startsWith('data: '));
+        if (data) queue.push(JSON.parse(data.slice(6)) as RealtimeMessage);
+      }
+      waiter.wake?.();
+    }
+  })()
+    .catch(() => undefined)
+    .finally(() => {
+      ended = true;
+      waiter.wake?.();
+    });
+
+  return {
+    async next<T>(type?: string): Promise<RealtimeMessage<T>> {
+      const skipped: string[] = [];
+      const deadline = Date.now() + INBOX_TIMEOUT_MS;
+      for (;;) {
+        for (let message = queue.shift(); message; message = queue.shift()) {
+          if (message.type === 'stream.ready') continue;
+          if (type === undefined || message.type === type) return message as RealtimeMessage<T>;
+          skipped.push(message.type);
+        }
+        const left = deadline - Date.now();
+        if (ended || left <= 0) {
+          const seen = skipped.length > 0 ? ` (it did receive: ${skipped.join(', ')})` : '';
+          throw new Error(`No realtime message${type ? ` of type "${type}"` : ''} arrived${ended ? ' before the stream ended' : ` within ${INBOX_TIMEOUT_MS} ms`}${seen}`);
+        }
+        await new Promise<void>((resolve) => {
+          const timer = setTimeout(resolve, left);
+          waiter.wake = () => {
+            clearTimeout(timer);
+            resolve();
+          };
+        });
+        waiter.wake = null;
+      }
+    },
+    async close() {
+      await reader.cancel().catch(() => undefined);
+      await pump;
+    },
+  };
+}
+
 /**
  * A complete app for one test file or one test: real routes, real modules, a temporary database and the
  * fixture library. Always `await t.close()` when done (it also deletes the temporary files).
@@ -243,9 +319,15 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
       if (!current) throw new Error(`Test member ${user.id} no longer exists`);
       return ctx.users.toMe(current);
     };
+    const client = buildClient(guild, { Authorization: `Bearer ${token}` });
     return {
-      ...buildClient(guild, { Authorization: `Bearer ${token}` }),
+      ...client,
       browser: buildClient(guild, { Cookie: `${SESSION_COOKIE}=${token}`, [CLIENT_HEADER]: 'web' }),
+      async listen() {
+        const res = await client.raw('GET', '/api/stream');
+        if (res.status !== 200 || !res.body) throw new Error(`GET /api/stream failed with ${res.status}`);
+        return openInbox(res.body);
+      },
       id: user.id,
       email: user.email,
       handle: user.handle,

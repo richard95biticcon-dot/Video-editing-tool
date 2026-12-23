@@ -4,7 +4,6 @@
  */
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { RealtimeMessage } from '@guild/shared';
 import { afterEach, describe, expect, it } from 'vitest';
 import { AppError, authUser, defineModule, ok, requireTier } from '../src/core/index.ts';
 import { type TestApp, FIXTURE, createTestApp } from '../src/testing.ts';
@@ -13,28 +12,6 @@ let t: TestApp;
 afterEach(async () => {
   await t.close();
 });
-
-/** Reads `data:` frames from an open /api/stream response until `count` messages arrived. */
-async function readMessages(res: Response, count: number): Promise<RealtimeMessage[]> {
-  const reader = res.body?.getReader();
-  if (!reader) throw new Error('The response has no body');
-  const decoder = new TextDecoder();
-  const messages: RealtimeMessage[] = [];
-  let buffer = '';
-  while (messages.length < count) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    const frames = buffer.split('\n\n');
-    buffer = frames.pop() ?? '';
-    for (const frame of frames) {
-      const data = frame.split('\n').find((line) => line.startsWith('data: '));
-      if (data) messages.push(JSON.parse(data.slice(6)) as RealtimeMessage);
-    }
-  }
-  await reader.cancel();
-  return messages;
-}
 
 describe('extension points', () => {
   it('migrations: a module migration runs at start-up, after the core tables exist', async () => {
@@ -74,31 +51,36 @@ describe('extension points', () => {
     expect(seen).toEqual([FIXTURE.freeLesson]);
   });
 
-  it('realtime: publish reaches a connected /api/stream client', async () => {
+  it('realtime: publish reaches a connected /api/stream client, and only the member it is for', async () => {
     t = createTestApp({ modules: [] });
     const ada = await t.signUp();
-    const stream = await ada.raw('GET', '/api/stream');
-    expect(stream.status).toBe(200);
+    const grace = await t.signUp();
+    const adaInbox = await ada.listen();
+    const graceInbox = await grace.listen();
 
     t.ctx.realtime.publish(ada.id, { type: 'notes.created', data: { id: 'n1' } });
+    t.ctx.realtime.broadcast({ type: 'notes.announcement', data: { title: 'Hello' } });
 
-    expect(await readMessages(stream, 2)).toEqual([
-      { type: 'stream.ready', data: {} },
-      { type: 'notes.created', data: { id: 'n1' } },
-    ]);
+    expect(await adaInbox.next()).toEqual({ type: 'notes.created', data: { id: 'n1' } });
+    expect(await adaInbox.next()).toEqual({ type: 'notes.announcement', data: { title: 'Hello' } });
+    expect(await graceInbox.next()).toEqual({ type: 'notes.announcement', data: { title: 'Hello' } });
   });
 
   it('realtime: the core tells a member when their own account changed (me.updated)', async () => {
     t = createTestApp({ modules: [] });
     const ada = await t.signUp();
-    const stream = await ada.raw('GET', '/api/stream');
+    const inbox = await ada.listen();
 
     t.ctx.users.setTier(ada.id, 'pro', { source: 'test', aiCredits: 600 });
+    expect(await inbox.next()).toEqual({ type: 'me.updated', data: {} });
     t.ctx.users.adjustCredits(ada.id, -5);
-    t.ctx.users.update(ada.id, { xp: 40 });
+    expect(await inbox.next()).toEqual({ type: 'me.updated', data: {} });
+    await ada.patch('/api/me', { headline: 'Writes offers' });
+    expect(await inbox.next('me.updated')).toEqual({ type: 'me.updated', data: {} });
 
-    const messages = await readMessages(stream, 4);
-    expect(messages.map((message) => message.type)).toEqual(['stream.ready', 'me.updated', 'me.updated', 'me.updated']);
+    // Nothing else is waiting: one message per change.
+    await inbox.close();
+    await expect(inbox.next()).rejects.toThrow('No realtime message arrived before the stream ended');
   });
 
   it('requireTier: answers 402 upgrade_required with the tier that is needed', async () => {
