@@ -151,8 +151,8 @@ function MemberList() {
 
   return (
     <>
-      <form role="search" aria-label="Find members" onSubmit={(event) => event.preventDefault()} className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-[minmax(0,1fr)_repeat(4,10.5rem)]">
-        <Field label="Search members" hideLabel className="col-span-2 lg:col-span-1">
+      <form role="search" aria-label="Find members" onSubmit={(event) => event.preventDefault()} className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-[minmax(12rem,1fr)_repeat(4,10.5rem)]">
+        <Field label="Search members" hideLabel className="col-span-2 md:col-span-4 xl:col-span-1">
           <Input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name, handle or email" leading={<Search aria-hidden="true" />} />
         </Field>
         <Field label="Plan" hideLabel>

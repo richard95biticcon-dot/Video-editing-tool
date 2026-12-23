@@ -150,6 +150,7 @@ function MembershipCard({ member }: { member: AdminMemberDetail }) {
       <CardHeader
         title="Membership"
         description="What the member's plan rests on. Time-limited grants end by themselves."
+        className="flex-col sm:flex-row"
         action={
           <Button size="sm" variant="secondary" icon={Gift} onClick={openGrant}>
             Grant a plan
@@ -446,6 +447,7 @@ export default function MemberDetail({ id }: { id: string }) {
           <CardHeader
             title="Signed-in devices"
             description={data.sessions.length === 0 ? undefined : 'Sessions that are still valid, most recently used first.'}
+            className="flex-col sm:flex-row"
             action={
               data.sessions.length > 0 ? (
                 <Button size="sm" variant="secondary" icon={KeyRound} onClick={() => setAction({ kind: 'revoke', member: data })}>

@@ -20,8 +20,8 @@ export interface AdminNavItem {
  */
 export function AdminNav({ items }: { items: ReadonlyArray<AdminNavItem> }) {
   return (
-    <nav aria-label="Admin sections" className="mb-6 xl:mb-0">
-      <ul className="scrollbar-none -mx-1 flex gap-1 overflow-x-auto border-b border-line px-1 pb-2 xl:sticky xl:top-[calc(var(--shell-topbar-h)+1.5rem)] xl:mx-0 xl:flex-col xl:overflow-visible xl:border-b-0 xl:px-0 xl:pb-0">
+    <nav aria-label="Admin sections" className="mb-6 2xl:mb-0">
+      <ul className="scrollbar-none -mx-1 flex gap-1 overflow-x-auto border-b border-line px-1 pb-2 2xl:sticky 2xl:top-[calc(var(--shell-topbar-h)+1.5rem)] 2xl:mx-0 2xl:flex-col 2xl:overflow-visible 2xl:border-b-0 2xl:px-0 2xl:pb-0">
         {items.map((item) => (
           <li key={item.to} className="shrink-0">
             <NavLink
@@ -29,7 +29,7 @@ export function AdminNav({ items }: { items: ReadonlyArray<AdminNavItem> }) {
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  'flex min-h-11 items-center gap-2.5 rounded-full px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-(--duration-fast) xl:min-h-10 xl:rounded-lg',
+                  'flex min-h-11 items-center gap-2.5 rounded-full px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-(--duration-fast) 2xl:min-h-10 2xl:rounded-lg',
                   isActive ? 'bg-brand-soft text-brand-text' : 'text-muted hover:bg-fg/7 hover:text-fg',
                 )
               }

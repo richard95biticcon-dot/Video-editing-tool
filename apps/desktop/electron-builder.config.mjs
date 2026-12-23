@@ -43,7 +43,13 @@ export default {
   productName,
   copyright: `Copyright © ${new Date().getFullYear()} ${legalName}`,
   // Publisher details for the installers (the .deb needs a maintainer with an address).
-  extraMetadata: { author: { name: legalName, email: supportEmail } },
+  // The website defaults to the domain of BRAND.supportEmail; set GUILD_HOMEPAGE to name another.
+  extraMetadata: {
+    author: { name: legalName, email: supportEmail },
+    homepage: process.env.GUILD_HOMEPAGE ?? `https://${supportEmail.split('@')[1]}`,
+    // Linux: lets the desktop environment tie the running window to the installed launcher.
+    desktopName: `${slug}.desktop`,
+  },
   artifactName: `${slug}-\${version}-\${os}-\${arch}.\${ext}`,
   directories: { output: 'release', buildResources: 'resources' },
   // Only the compiled shell goes into app.asar. No dependencies are needed at run time: everything is bundled.
@@ -83,6 +89,7 @@ export default {
     icon: 'resources/icons',
     category: 'Education',
     executableName: slug,
+    syncDesktopName: true,
     synopsis: 'Membership community and learning platform for marketers',
     maintainer: `${legalName} <${supportEmail}>`,
   },

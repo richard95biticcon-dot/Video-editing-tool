@@ -272,7 +272,7 @@ export default function InvitesSection() {
     },
     { key: 'status', header: 'Status', cell: (code) => <Badge tone={CODE_STATUS_TONES[code.status]}>{CODE_STATUS_LABELS[code.status]}</Badge> },
     { key: 'expires', header: 'Expires', cell: (code) => <span className="whitespace-nowrap text-muted">{code.expiresAt ? formatDate(code.expiresAt) : 'Never'}</span> },
-    { key: 'note', header: 'Note', className: 'min-w-40 text-muted', cell: (code) => code.note || <span className="text-faint">None</span> },
+    { key: 'note', header: 'Note', className: 'min-w-64 text-muted', cell: (code) => code.note || <span className="text-faint">None</span> },
     {
       key: 'created',
       header: 'Created',

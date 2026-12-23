@@ -117,7 +117,7 @@ export default function AdminPage() {
   return (
     <div className="mx-auto max-w-[96rem]">
       <PageHeader eyebrow="Admin" title={section?.label ?? 'Admin'} description={detail ? undefined : section?.description} className="mb-5 sm:mb-6" />
-      <div className="xl:grid xl:grid-cols-[12.5rem_minmax(0,1fr)] xl:gap-8">
+      <div className="2xl:grid 2xl:grid-cols-[12.5rem_minmax(0,1fr)] 2xl:gap-8">
         <AdminNav items={nav} />
         <div className="min-w-0">
           {section === undefined ? (

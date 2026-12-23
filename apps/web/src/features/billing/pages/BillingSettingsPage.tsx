@@ -21,6 +21,14 @@ const STATUS_LABELS: Record<NonNullable<Membership['subscription']>['status'], s
   paused: 'Paused',
 };
 
+const SOURCE_BADGES: Record<Membership['source'], string> = {
+  free: 'Free plan',
+  subscription: 'Subscription',
+  grant: 'Granted by the team',
+  code: 'Unlocked with a code',
+  included: 'Included',
+};
+
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-4 py-2.5">
@@ -127,7 +135,7 @@ export default function BillingSettingsPage() {
             <div className="flex flex-wrap items-center gap-2.5">
               <p className="font-display text-2xl font-semibold text-fg">{plan.name}</p>
               <Badge tone={data.tier === 'free' ? 'neutral' : 'gold'} icon={data.tier === 'free' ? undefined : Sparkles}>
-                {data.tier === 'free' ? 'Free plan' : 'Paid plan'}
+                {SOURCE_BADGES[data.source]}
               </Badge>
             </div>
             <p className="mt-2 max-w-prose text-[0.9375rem] text-muted">{describeMembership(data)}</p>
