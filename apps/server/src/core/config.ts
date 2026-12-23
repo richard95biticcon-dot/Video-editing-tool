@@ -205,7 +205,10 @@ export function loadConfig(overrides: ConfigOverrides = {}, env: Env = process.e
   const standalone = overrides.standalone ?? bool('GUILD_STANDALONE', env.GUILD_STANDALONE) ?? false;
 
   const root = findRepoRoot();
-  const abs = (p: string): string => (isAbsolute(p) ? p : resolve(process.cwd(), p));
+  // Relative paths are anchored to the repository root (where .env lives), not to the working directory:
+  // npm runs workspace scripts from apps/server, so "./data" would otherwise mean a different folder for
+  // "npm run dev" than for "npm start". Outside a checkout the root is the working directory.
+  const abs = (p: string): string => (isAbsolute(p) ? p : resolve(root, p));
 
   const port = overrides.port ?? integer('PORT', env.PORT, 0, 65535) ?? 8787;
   const host = overrides.host ?? text(env.HOST) ?? (standalone ? '127.0.0.1' : '0.0.0.0');

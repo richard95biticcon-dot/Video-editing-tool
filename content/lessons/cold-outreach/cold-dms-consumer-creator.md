@@ -24,7 +24,7 @@ When your buyer is an individual, there is no switchboard and often no public em
 
 In *$100M Leads*, Alex Hormozi treats cold outreach as one of the core ways to get leads and makes the point that it is not tied to a channel. Anywhere you can privately contact a stranger, the same approach applies: find people who fit, personalize the first line so it is clearly meant for them, and lead with something valuable instead of a request. He pairs that with volume, since most strangers will not respond.
 
-For consumer and creator offers this is a real opening. The gaps appear in practice. The advice covers the first message well and the conversation after it thinly, so sellers improvise and jump to a pitch. Volume on a personal social account triggers spam systems quickly. And "lead with value" has been bent into deception: the "love your content, want to collab?" message that turns out to be a sales funnel.
+For consumer and creator offers this is a real opening. The gaps appear in practice. His cold outreach advice concentrates on getting contacted, getting a response and doing it at volume; many sellers apply only the first message and improvise the conversation after it, so they jump to a pitch. Volume on a personal social account triggers spam systems quickly. And "lead with value" has been bent into deception: the "love your content, want to collab?" message that turns out to be a sales funnel.
 
 ## The Upgrade
 

@@ -24,7 +24,7 @@ updated: "2026-12"
 
 Sociologist Erving Goffman, in *The Presentation of Self in Everyday Life*, described social life through the language of theatre. In front of an audience people give a performance: they manage their manner, appearance and setting to create a particular impression. He called this the **front stage**. Away from that audience is the **back stage**, where the performance is dropped, people relax, and they prepare for the next one.
 
-Two things in Goffman's account matter here. First, performing is not lying. A nurse being calm with a patient and a waiter being attentive at a table are both real people doing what the situation calls for. Second, the back stage is necessary. People need somewhere the audience cannot go, and a performance with no back stage wears the performer down.
+Two things in Goffman's account matter here. First, performing is not lying. A nurse being calm with a patient and a waiter being attentive at a table are both real people doing what the situation calls for. Second, the back stage is necessary. Performers need somewhere the audience cannot go, where they can step out of character. This lesson draws the practical inference: a performance with no back stage wears the performer down.
 
 ## The Upgrade
 
@@ -50,7 +50,7 @@ The backstage item can be a trait, a relationship or a part of life. Its job is 
 
 **The bad-day test (catches burnout).** Picture your worst ordinary day: tired, a deal lost, a child ill. Could you still publish in this persona without acting? Now picture doing so most weeks for five years. Any amplified trait you would have to fake on a bad day gets turned down to neutral.
 
-A persona that is relentlessly upbeat, permanently outraged or always winning fails the bad-day test for almost everyone. Those are the personas that end with a sudden disappearance or an abrupt change of tone that confuses the audience.
+A persona that is relentlessly upbeat, permanently outraged or always winning fails the bad-day test for almost everyone. Those are the personas that tend to end with a sudden disappearance or an abrupt change of tone that confuses the audience.
 
 ### A release valve
 
@@ -120,4 +120,4 @@ In 15 minutes, write your five traits, score each E or W, and set the dial. Then
 - [ ] Platforms penalize personal content
 - [x] A performer needs a place where the performance stops, or it becomes unsustainable
 
-**Why:** Goffman's back stage is where people recover and prepare; removing it is a direct route to burnout.
+**Why:** Goffman's back stage is where people drop the performance and prepare for the next one; without it, the persona has no place to rest and is hard to sustain.

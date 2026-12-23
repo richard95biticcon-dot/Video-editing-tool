@@ -22,13 +22,13 @@ The first sentence of an objection rarely tells you what kind of obstacle you ar
 
 ## The Baseline
 
-In his closing teachings around the CLOSER framework, Alex Hormozi sorts the obstacles buyers raise by where they place the cause. Some point at **circumstances**: not enough time, not enough money, bad timing. Some point at **other people**: a partner, a boss, a co-founder who has to agree. Some point at **themselves**: they want to wait, think, or avoid deciding.
+In his closing teachings around the CLOSER framework, Alex Hormozi sorts the obstacles buyers raise by where they place the cause. Some point at **circumstances**: not enough time, not enough money, doubts about whether it fits their situation. Some point at **other people**: a partner, a boss, a co-founder who has to agree. Some point at **themselves**: they want to wait, think, or avoid deciding.
 
-The value of the sorting is that each kind needs a different conversation. A circumstance is examined against the buyer's priorities. Another person's approval is explored by asking what that person would want for the buyer. Self-directed delay is handled by looking at what waiting would actually change. Responding to a partner objection with a payment plan misses entirely.
+The value of the sorting is that each kind needs a different conversation. In broad terms: a circumstance such as time is treated as a question of priorities, another person's approval is explored by asking whether that person would support what the buyer wants, and self-directed delay is brought into the open so the real hesitation can be discussed. Responding to a partner objection with a payment plan misses entirely.
 
 ## The Upgrade
 
-The three-way sort assumes the obstacle is something to be worked through. Sometimes it is not. A buyer who says they cannot afford it may be describing their real bank balance. The original underweights that case, and a seller trained only on three categories will treat every no as a puzzle.
+The three-way sort is taught as a way to work through obstacles. Sometimes the obstacle is not there to be worked through. A buyer who says they cannot afford it may be describing their real bank balance. The three categories have no separate place for that case, and a seller who learns only those three can end up treating every no as a puzzle.
 
 ### Add the fourth branch
 

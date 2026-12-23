@@ -23,7 +23,7 @@ A content pillar is a promise about what you will keep talking about. Most pilla
 
 ## The Baseline
 
-Brian Clark popularised the idea of **cornerstone content** at Copyblogger: a few foundational pieces that explain the basics a newcomer must understand, that you want to be known for, and that the rest of the site links back to. Content pillars are the planning habit that grew from that. Instead of a handful of cornerstone pages, you commit to a small set of recurring themes, usually three to five, and expect most of what you publish to sit under one of them.
+Brian Clark popularised the idea of **cornerstone content** at Copyblogger: a few foundational pieces that explain the basics a newcomer must understand, that you want to be known for, and that the rest of the site links back to. Content pillars are a related planning habit with no single originator. Instead of a handful of cornerstone pages, you commit to a small set of recurring themes, usually three to five, and expect most of what you publish to sit under one of them.
 
 The reasoning is sound. Repetition builds association, so a business that returns to the same few themes becomes the name people attach to them. A short list also speeds up planning, because the question changes from what to post to which pillar is due.
 

@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The last message in a sequence has a different job from every message before it. It tells the prospect, truthfully, that you are about to stop, and it makes the easiest possible reply a small one. Done honestly, it clears your list and restarts a surprising share of stalled conversations. Done as a bluff, it teaches prospects that your word means nothing.
+The last message in a sequence has a different job from every message before it. It tells the prospect, truthfully, that you are about to stop, and it makes the easiest possible reply a small one. Done honestly, it clears your list and can restart conversations that had stalled. Done as a bluff, it teaches prospects that your word means nothing.
 
 ## The Baseline
 

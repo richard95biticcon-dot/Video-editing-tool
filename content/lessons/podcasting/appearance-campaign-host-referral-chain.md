@@ -12,6 +12,7 @@ objectives:
   - "Score each appearance on five measures and use the totals to choose which tier of show to pursue"
 builds_on:
   - "Robert Cialdini — Influence: reciprocity, the tendency to return what another person has given us"
+  - "Robert Cialdini — Pre-Suasion: a first gift counts most when it is meaningful, unexpected and customized"
 tags: ["podcast-guesting", "reciprocity", "referrals", "relationship-building", "scorecard"]
 updated: "2026-12"
 ---
@@ -24,7 +25,7 @@ Most guests treat an interview as an event: show up, talk, post the link once, m
 
 Robert Cialdini's *Influence* describes reciprocity as one of the most dependable forces in human behavior: when someone gives us something, we feel an obligation to give back. The pull works even for small, uninvited favors, which is why it is so often abused in sales.
 
-Cialdini has also written about what makes a first gift count. It carries more weight when it matters to the recipient, when they did not expect it, and when it is clearly made for them rather than handed to everyone. A generic thank-you is forgettable. A favor that solves a problem the other person actually has is not.
+In his later book *Pre-Suasion*, Cialdini adds what makes a first gift count. It carries more weight when it matters to the recipient, when they did not expect it, and when it is clearly made for them rather than handed to everyone. A generic thank-you is forgettable. A favor that solves a problem the other person actually has is not.
 
 ## The Upgrade
 

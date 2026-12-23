@@ -51,7 +51,7 @@ Respondents answer from memory of what similar things cost. If you do not know w
 
 ### Blind spot 3: non-prospects distort everything
 
-People who would never buy still answer, and they tend to answer low.
+People who would never buy still answer, and their numbers can drag the range away from what real prospects accept, often downward.
 
 **Repair:** put a behavioural screener first, a question about what people have done, not what they might do. "Have you paid for [category] in the past 12 months?" Report screened respondents only, and read each segment on its own chart.
 

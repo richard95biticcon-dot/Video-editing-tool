@@ -27,11 +27,11 @@ Joe Pulizzi's *Content Inc.* reverses the usual order of starting a company. Ins
 
 Arvid Kahl's *The Embedded Entrepreneur* reaches a similar order from the software side: choose an audience you want to serve, spend time inside its communities, observe the problems people complain about, and build a solution to one of those problems last.
 
-Both are right about direction. Products built for a known audience fail less often than products looking for one.
+Both are right about direction. Building for an audience you already know removes the largest guess in a new product: whether anyone wants it.
 
 ## The Upgrade
 
-The blind spot is the word "then". Neither model gives a clear trigger for when audience-building ends and selling starts, so many creators treat it as "when I am big enough" and publish unpaid for years. Two things go wrong. You learn what earns attention but never what earns payment, and those are different. And your audience learns that everything from you is free, which makes the first offer feel like a change of character.
+The risk lies in how the word "then" gets read. Taken as a slogan, audience-first has no obvious trigger for when audience-building ends and selling starts, so many creators treat it as "when I am big enough" and publish unpaid for years. Two things go wrong. You learn what earns attention but never what earns payment, and those are different. And your audience learns that everything from you is free, which makes the first offer feel like a change of character.
 
 Replace the size threshold with a signal threshold.
 

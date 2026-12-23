@@ -27,7 +27,7 @@ In *Content Strategy for the Web*, Kristina Halvorson and Melissa Rach describe 
 **Content components**
 
 - **Substance:** what content you need. Topics, messages, audience, purpose, voice.
-- **Structure:** how that content is prioritised, organised, formatted and found.
+- **Structure:** how that content is prioritised, organised, formatted and displayed.
 
 **People components**
 

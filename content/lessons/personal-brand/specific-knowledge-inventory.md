@@ -24,7 +24,7 @@ The knowledge worth building a brand on is usually the knowledge you cannot see,
 
 In his 2018 thread *How to Get Rich (without getting lucky)*, Naval Ravikant describes **specific knowledge**: knowledge you cannot be trained for in a classroom, because if a course could hand it to you, a course could hand it to everyone else and you would be replaceable.
 
-He says you find it by following your real curiosity instead of chasing whatever is fashionable. Building it feels like play to you while it looks like work to other people. It tends to be technical or creative, and it is passed on through something closer to apprenticeship than schooling. His conclusion is that being authentically yourself is the way out of competition, since nobody can beat you at being the particular mix of interests and experience that you are.
+He says you find it by following your real curiosity instead of chasing whatever is fashionable. Building it feels like play to you while it looks like work to other people. It tends to be technical or creative, and it is passed on through something closer to apprenticeship than schooling. In his later commentary on the thread he adds that being authentically yourself is the way out of competition, since nobody can beat you at being the particular mix of interests and experience that you are.
 
 ## The Upgrade
 
@@ -44,7 +44,7 @@ The description is right and it has no instructions. "Follow your curiosity" giv
 
 ### The demand check
 
-Naval's idea covers what is rare about you. It says nothing on whether that rarity is wanted. For each candidate theme, look for four signals that money already moves around the problem:
+Specific knowledge covers what is rare about you. The same thread also says wealth comes from giving society something it wants and cannot yet get, but it offers no test for whether your particular rarity is wanted. For each candidate theme, look for four signals that money already moves around the problem:
 
 1. **A job exists.** Companies hire employees or freelancers to handle it.
 2. **A tool exists.** Someone sells software or equipment for it.

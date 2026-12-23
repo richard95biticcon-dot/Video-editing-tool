@@ -29,7 +29,7 @@ All three are sound. The trailer and the multi-episode start in particular solve
 
 ## The Upgrade
 
-The blind spot is the goal that usually gets attached to the playbook: a high position on a directory chart in launch week. Charts respond to a short burst of new activity, so chasing them pushes you to ask everyone you know to tap follow on the same day, whether or not the show is for them. Your cousin and your old college roommate oblige and never play a second episode. You end up with a spike, a misleading baseline for every later episode, and no idea whether your real listener likes the show.
+The blind spot is the goal that usually gets attached to the playbook: a high position on a directory chart in launch week. Charts are widely understood to reward a short burst of new activity more than steady listening, though directories do not publish their formulas, so chasing them pushes you to ask everyone you know to tap follow on the same day, whether or not the show is for them. Your cousin and your old college roommate oblige and never play a second episode. You end up with a spike, a misleading baseline for every later episode, and no idea whether your real listener likes the show.
 
 Alex Hormozi's warm outreach in *$100M Leads* supplies the missing piece. His starting point for anyone without an audience is not a broadcast. It is personal messages, sent one at a time, to people who already know you. Applied to a launch, with one filter added, it becomes a tool.
 

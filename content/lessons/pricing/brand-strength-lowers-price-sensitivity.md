@@ -28,7 +28,7 @@ Les Binet and Peter Field analyzed a large set of advertising effectiveness case
 
 **Brand building** reaches a broad audience, most of whom are not in the market today, with memorable and often emotional work. Its effect accumulates slowly and lasts.
 
-Their pricing point is the one that matters here. Among the long-term effects of brand building, they found reduced price sensitivity to be a major source of profit: stronger brands can hold a firmer price. Activation mostly moves volume. They also warned that because activation shows up at once in short-term metrics, budgets drift toward it, and the firm slowly loses the ability to sell without a deal. Their analysis suggested a rough starting balance of about 60 percent brand to 40 percent activation, which they noted varies with context.
+Their pricing point is the one that matters here. Among the long-term effects of brand building, they found reduced price sensitivity to be a major source of profit: stronger brands can hold a firmer price. Activation mostly moves volume. They also warned that because activation shows up at once in short-term metrics, budgets drift toward it, and the firm slowly loses the ability to sell without a deal. Their analysis suggested a rough balance, on average, of about 60 percent brand to 40 percent activation, and their later work shows the best split varies with context.
 
 ## The Upgrade
 

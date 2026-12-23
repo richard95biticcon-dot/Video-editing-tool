@@ -36,7 +36,7 @@ The standard conclusion: end prices in 9.
 
 That conclusion ignores what else a 9 communicates, and it ignores a third option.
 
-Monica Wadhwa and Kuangjie Zhang found that the fit between the number and the type of decision matters. Round prices are processed fluently and "feel right", which suits purchases driven by feeling. Non-round prices suit purchases the buyer approaches by reasoning and calculating. A 9-ending on an emotional or premium purchase introduces a bargain signal exactly where the buyer wanted reassurance.
+Monica Wadhwa and Kuangjie Zhang found that the fit between the number and the type of decision matters. Round prices are processed fluently and feel right, which suits purchases driven by feeling. Non-round prices suit purchases the buyer approaches by reasoning and calculating. Extending their finding to charm prices, which is this lesson's inference and not something they tested: a 9-ending on an emotional or premium purchase introduces a bargain signal exactly where the buyer wanted reassurance.
 
 A separate line of research on price precision suggests that exact, non-round figures are read as the product of calculation rather than a number plucked from the air, which is useful when you want a quote to look reasoned and hard to haggle.
 

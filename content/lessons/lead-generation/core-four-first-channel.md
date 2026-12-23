@@ -35,7 +35,7 @@ The book walks through all four, beginning with warm outreach, and advises getti
 
 ## The Upgrade
 
-The framework tells you what the options are. It gives a sequence but not a rule for your particular starting position, and positions differ a great deal: a consultant with twenty years of contacts and a creator with a large following should not start in the same place.
+The framework tells you what the options are. It gives a default sequence rather than a rule fitted to your particular starting position, and positions differ a great deal: a consultant with twenty years of contacts and a creator with a large following should not start in the same place.
 
 Each channel has a **primary fuel** you can count today:
 

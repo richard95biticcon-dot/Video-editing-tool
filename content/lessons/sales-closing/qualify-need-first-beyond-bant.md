@@ -103,7 +103,7 @@ An opening "what's your budget?" would probably have drawn "we're not sure yet".
 ## Common Mistakes
 
 - **Leading with budget.** It makes the buyer guarded before they see value. Run need first, money last.
-- **Asking "are you the decision-maker?"** Most people say yes to save face. Ask how the decision gets made.
+- **Asking "are you the decision-maker?"** It is easy to say yes to save face. Ask how the decision gets made.
 - **Leaving every prospect in "maybe".** A pipeline full of maybes hides the truth. Force one of three outcomes on each call.
 - **Releasing with a vague brush-off.** "We'll be in touch" is neither honest nor kind. Use the script and name an alternative.
 - **Withholding your range.** Asking about their money while hiding your price feels like a trap. Share the range once you understand the need.

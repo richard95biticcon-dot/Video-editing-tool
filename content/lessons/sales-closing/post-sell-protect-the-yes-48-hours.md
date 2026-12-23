@@ -26,9 +26,9 @@ A yes on a call is a decision made in good company. The real test comes that eve
 
 Three ideas meet here.
 
-**David Sandler's post-sell step.** The Sandler Selling System does not end at the agreement. After the buyer says yes, the seller deliberately gives them room to voice second thoughts or even back out, right there in the meeting. Sandler's reasoning: remorse will arrive either way, so it is better handled face to face than discovered later as a cancellation.
+**David Sandler's post-sell step.** The Sandler Selling System does not end at the agreement. After the buyer says yes, the seller deliberately gives them room to voice second thoughts or even back out, right there in the meeting. The reasoning: if remorse is coming, it is better handled face to face than discovered later as a cancellation.
 
-**Alex Hormozi's "Reinforce the decision".** The last stage of his CLOSER framework treats the moments after the sale as part of the sale: the buyer should feel immediately that they chose well, through a warm, organised handover.
+**Alex Hormozi's "Reinforce the decision".** The last stage of his CLOSER framework treats the moments after the sale as part of the sale: the buyer should feel straight away that they chose well, for example through a personal welcome and a well-run start to onboarding.
 
 **Daniel Kahneman's peak-end rule.** Kahneman's research on remembered experience found that people judge an episode largely by its most intense moment and by how it ended, not by an average of every minute. For a sales call, the ending is whatever happens after "yes".
 

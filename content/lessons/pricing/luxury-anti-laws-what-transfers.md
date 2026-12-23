@@ -23,7 +23,7 @@ Luxury houses break the usual pricing rules on purpose, and it works for them be
 
 ## The Baseline
 
-Thorstein Veblen observed more than a century ago that some goods are bought partly to display the ability to pay. For those goods a high price is part of the product, and demand can weaken when the price falls.
+Thorstein Veblen observed more than a century ago that some goods are bought partly to display the ability to pay. For those goods a high price is part of the product. Economists later named the Veblen effect after him: demand for such a good can weaken when its price falls.
 
 Jean-Noël Kapferer and Vincent Bastien built a management system on that idea in *The Luxury Strategy*. They argue that luxury runs on what they call anti-laws: practices that reverse standard marketing advice. Among them:
 
@@ -34,7 +34,7 @@ Jean-Noël Kapferer and Vincent Bastien built a management system on that idea i
 - Do not let customer requests steer the product; the house leads.
 - Communicate to people who will never buy, so that those who do buy are recognized.
 
-Kapferer and Bastien are careful about scope. They separate luxury from **premium** (pay more, get more, and the buyer can explain why) and from **fashion** (the value lies in being current, and it expires). They warn that the anti-laws belong to luxury alone.
+Kapferer and Bastien are careful about scope. They separate luxury from **premium** (pay more, get more, and the buyer can explain why) and from **fashion** (the value lies in being current, and it expires). They treat these as three different strategies with different rules, and warn against mixing them: the anti-laws belong to a luxury strategy followed as a whole, not to a premium or fashion business picking out the parts it likes.
 
 ## The Upgrade
 

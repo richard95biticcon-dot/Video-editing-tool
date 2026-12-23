@@ -24,7 +24,7 @@ There is no neutral way to present a set of prices. Something has to come first,
 
 In *Nudge*, Richard Thaler and Cass Sunstein use the term **choice architecture** for the way options are arranged and presented. Their argument is that arrangement changes behaviour without changing the options: the order in which things appear, which option applies when a person makes no active choice (the **default**), how many options there are, and how easy they are to compare.
 
-Defaults are the strongest of these. People tend to stay with a pre-selected option, partly from inertia and partly because they read it as a recommendation. Thaler and Sunstein's condition for using this power is that a nudge should steer people toward what they themselves would judge to be the better choice, and that opting out must stay easy.
+Defaults are among the most powerful of these. People tend to stay with a pre-selected option, partly from inertia and partly because they read it as a recommendation. Thaler and Sunstein's condition for using this power is that a nudge should steer people toward what they themselves would judge to be the better choice, and that opting out must stay easy.
 
 ## The Upgrade
 

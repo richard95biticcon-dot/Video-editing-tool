@@ -123,7 +123,7 @@ Score the six statements now and write the total at the top of a page. Underneat
 - [x] Cynicism is an early burnout signal in its own right and warrants a structural change now
 - [ ] They should hide the feeling and wait for it to pass
 
-**Why:** Burnout has three dimensions, and cynicism can appear before exhaustion. A single statement at 3 triggers action, and contempt for the audience damages the work quickly.
+**Why:** Burnout has three dimensions, and this lesson's check does not wait for all of them. A single statement at 3 triggers action, and contempt for the audience damages the work quickly.
 
 ### Q2. You can comfortably produce three pieces a week most of the time, and one in a bad week. What should your public cadence be?
 - [x] One piece a week, with extra pieces published as unannounced bonuses

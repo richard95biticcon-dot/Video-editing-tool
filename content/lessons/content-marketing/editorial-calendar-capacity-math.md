@@ -22,7 +22,7 @@ An editorial calendar fails for one of two reasons: it was filled with topics th
 
 ## The Baseline
 
-Publishers have used editorial calendars for as long as there have been issues to fill. The calendar sets out, ahead of time, what will be published, when, and who is responsible. Magazines plan issues months ahead around seasons and themes so that writers, editors, designers and advertisers can all work toward the same dates.
+Publishers have long used editorial calendars to fill their issues. The calendar sets out, ahead of time, what will be published, when, and who is responsible. Magazines plan issues months ahead around seasons and themes so that writers, editors, designers and advertisers can all work toward the same dates.
 
 Marketing teams adopted the practice for the same reasons. A calendar makes the plan visible, spreads work across people, prevents the last-minute scramble for something to post, and lets you check that your themes are getting balanced attention. In its standard form it is a grid: a row per piece, with columns for topic, format, owner and publish date.
 

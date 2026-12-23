@@ -33,7 +33,7 @@ Now compare that with a typical podcast answer: "We struggled for a couple of ye
 
 ## The Upgrade
 
-Chris Voss, a former hostage negotiator, describes two listening tools in *Never Split the Difference* that fit this gap. **Mirroring** is repeating the last few words, or the key few words, of what the other person said, with an upward inflection. It prompts them to expand without steering them. **Labeling** is naming the emotion you hear, in a tentative form such as "it sounds like", so the person can confirm or correct it.
+Chris Voss, a former hostage negotiator, describes two listening tools in *Never Split the Difference* that fit this gap. **Mirroring** is repeating the last few words, or the key few words, of what the other person said. It prompts them to expand without steering them. **Labeling** is naming the emotion you hear, in a tentative form such as "it sounds like", so the person can confirm or correct it.
 
 Voss developed these for negotiation. Combined with Glass's two blocks, they form a ladder a host can climb after any summary answer.
 

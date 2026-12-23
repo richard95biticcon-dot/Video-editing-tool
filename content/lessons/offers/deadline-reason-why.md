@@ -13,7 +13,7 @@ objectives:
 builds_on:
   - "John E. Kennedy and Claude Hopkins — reason-why advertising"
   - "Ellen Langer — the photocopier study, as popularized in Robert Cialdini's Influence"
-  - "Dan Kennedy — Magnetic Marketing: direct-response offers carry a deadline"
+  - "Dan Kennedy — No B.S. Direct Marketing: every offer needs a reason to respond right now"
 tags: ["offers", "urgency", "deadlines", "reason-why", "copywriting"]
 updated: "2026-12"
 ---
@@ -26,11 +26,11 @@ A deadline is a claim, and buyers treat it like any other claim: they believe it
 
 Three strands of teaching meet here.
 
-**Reason-why advertising.** Early in the twentieth century, John E. Kennedy and Claude Hopkins argued that advertising should work like a salesperson making a case: give the reader reasons, not just assertions. Hopkins applied this to offers too, explaining why a price or sample was available.
+**Reason-why advertising.** Early in the twentieth century, John E. Kennedy and Claude Hopkins argued that advertising should work like a salesperson making a case: give the reader reasons, not just assertions. Hopkins's *Scientific Advertising* presses the same point: specific claims backed by reasons outpull general assertions.
 
 **The "because" study.** Robert Cialdini's *Influence* popularized an experiment by psychologist Ellen Langer and colleagues in which a person asked to cut in line at a photocopier. Giving a reason increased compliance, and for a small request even a reason that added no real information did about as well as a genuine one.
 
-**Deadlines as standard practice.** Dan Kennedy has long insisted that a direct-response offer needs a deadline, because an open-ended offer gives people nothing to respond to.
+**Deadlines as standard practice.** Dan Kennedy's rules for direct marketing in *No B.S. Direct Marketing* include giving people a reason to respond right now, because a prospect who can respond at any time tends to put it off. In practice that reason is usually a deadline.
 
 Put together, the common advice is: always set a deadline, and attach the word "because" to it.
 

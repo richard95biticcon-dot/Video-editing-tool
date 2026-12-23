@@ -24,7 +24,7 @@ Your average customer does not exist. Behind any single price there are usually 
 
 In *Monetizing Innovation*, Madhavan Ramanujam and Georg Tacke treat segmentation as a pricing task. Their argument is that customers should be grouped by what they need, the value they get and what they are willing to pay for it. Age, company size and industry are convenient labels, but two firms of the same size in the same industry can value the same product very differently. A one-size offer at one price therefore suits almost nobody: some buyers are forced to pay for things they do not want, and others would gladly pay more for something you never offered them.
 
-The authors work mainly with large companies that can commission research. A small business reads this, agrees, and has no obvious way to begin.
+Their method leans on customer research that many small businesses have neither the time nor the budget to commission. A small business reads this, agrees, and has no obvious way to begin.
 
 ## The Upgrade
 

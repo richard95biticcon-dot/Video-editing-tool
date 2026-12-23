@@ -12,7 +12,7 @@ objectives:
   - "Track full-price revenue share and the post-promotion baseline to judge whether discounting is working"
 builds_on:
   - "Andrew Ehrenberg, Kathy Hammond and Gerald Goodhardt — The After-Effects of Price-Related Consumer Promotions (1994): promotion spikes leave little lasting gain"
-  - "Byron Sharp — How Brands Grow: price promotions mostly reach existing buyers"
+  - "Byron Sharp and Ehrenberg-Bass Institute colleagues — How Brands Grow (the chapter on price promotions, by John Dawes and John Scriven): price promotions mostly reach existing buyers"
   - "Carl Mela, Sunil Gupta and Donald Lehmann — research on the long-term impact of promotion: frequent promotion raises price sensitivity"
 tags: ["discounting", "promotion-policy", "price-integrity", "price-sensitivity", "full-price-share"]
 updated: "2026-12"
@@ -26,7 +26,7 @@ A sale is a loan from your future self. The week looks great, the money mostly c
 
 Andrew Ehrenberg, Kathy Hammond and Gerald Goodhardt studied what happens to a brand after a price promotion ends. Their finding was uncomfortable for anyone who likes a sale: sales jumped during the promotion and then returned to roughly where they had been. There was no visible after-effect on repeat buying. The reason was who responded. The people who bought on deal were overwhelmingly people who had bought the brand before, so the promotion was not recruiting a new crowd who then stayed.
 
-Byron Sharp carries the same argument in *How Brands Grow*: price promotions mainly hand a lower price to existing buyers, produce a short spike, and do little to grow the customer base.
+Byron Sharp's *How Brands Grow* carries the same argument in its chapter on price promotions, contributed by his Ehrenberg-Bass Institute colleagues John Dawes and John Scriven: promotions mainly hand a lower price to people who already buy the brand, produce a short spike, and do little to grow the customer base.
 
 The practical reading: a promotion can move stock this week, but you should not count on it to build next month.
 
@@ -62,7 +62,7 @@ PROMOTION POLICY - [business] - reviewed every [quarter]
 
 **How to read the two numbers.** Full-price share falling quarter after quarter means buyers are learning to wait; cut frequency before you cut anything else. A post-promotion baseline under 1.0 means the sale borrowed purchases from the following weeks rather than adding any. A ratio at or above 1.0 with a healthy full-price share is the only pattern that earns a promotion a repeat. Compare like with like: if your trade is seasonal, set the same weeks against last year as well.
 
-One honest limit: the research above was done largely on packaged goods bought often. In a business with rare, large purchases the stockpiling effect is weaker, but the lesson about training buyers to expect a deal applies at least as strongly.
+One honest limit: the research above was done largely on packaged goods bought often. In a business with rare, large purchases there is less to stockpile, and the studies do not cover that case directly. The caution about training buyers to expect a deal is still a reasonable one to carry over, which is why the policy asks you to check it against your own two numbers.
 
 ## How to Apply It
 

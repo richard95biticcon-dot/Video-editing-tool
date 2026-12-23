@@ -12,7 +12,7 @@ objectives:
   - "Tell a clear no from silence and stop contacting the person when you get one"
 builds_on:
   - "Chet Holmes — The Ultimate Sales Machine: pigheaded discipline and determination in follow-up"
-  - "Steli Efti — follow-up advice: keep following up until you get an answer"
+  - "Steli Efti — follow-up advice: keep following up with an engaged prospect until you get an answer"
 tags: ["follow-up", "cold-email", "sequences", "persistence", "copywriting"]
 updated: "2026-12"
 ---
@@ -25,13 +25,13 @@ Persistence only works when each attempt carries something the last one did not.
 
 Chet Holmes built much of *The Ultimate Sales Machine* around what he called pigheaded discipline and determination. Applied to prospecting, his point is that the buyers worth having rarely respond to the first approach, and that most sellers quit long before a reasonable number of attempts. The ones who keep going, politely and consistently, end up with the meetings.
 
-Steli Efti, the founder of the sales software company Close, pushes the same idea in his writing on follow-up: silence is not an answer, so keep following up until you get one. A yes is good, a no is good, and only not knowing is a problem.
+Steli Efti, co-founder of the sales software company Close, pushes the same idea in his writing on follow-up: silence is not an answer, so keep following up until you get one. A yes is good, a no is good, and only not knowing is a problem. He applies the open-ended version to people who have already engaged with him; for contacts who are completely cold he recommends a small, fixed number of attempts.
 
 Both are right about the core fact. Silence usually means busy, not hostile.
 
 ## The Upgrade
 
-The blind spot is that persistence advice tells you how often to show up and says little about what to bring. Followed literally, it produces a chain of messages that read as one thought repeated: checking in, bumping this, any thoughts, circling back. Each bump adds pressure without adding a reason, and inboxes now contain plenty of automated ones that look exactly the same. Three fixes.
+The blind spot is in how persistence advice gets used: people remember how often to show up and forget what to bring. Reduced to "keep going", it produces a chain of messages that read as one thought repeated: checking in, bumping this, any thoughts, circling back. Each bump adds pressure without adding a reason, and inboxes now contain plenty of automated ones that look exactly the same. Three fixes.
 
 ### 1. The follow-up content menu
 

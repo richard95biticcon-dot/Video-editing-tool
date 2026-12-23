@@ -27,7 +27,7 @@ Alex Hormozi's advice on free content in *$100M Leads* rests on a ratio. Give fa
 
 Gary Vaynerchuk made a similar case earlier in *Jab, Jab, Jab, Right Hook*: a run of posts that serve the audience, then one that asks for something, each shaped to the platform it appears on.
 
-Both are right about the rhythm, and both leave you to work out the ask itself: which one, on which piece, placed where.
+Both are right about the rhythm. The work that remains is the ask itself: which one, on which piece, placed where.
 
 ## The Upgrade
 

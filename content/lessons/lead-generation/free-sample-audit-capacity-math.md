@@ -26,7 +26,7 @@ In *$100M Leads*, Alex Hormozi lists three types of lead magnet. Two of them inv
 
 The logic is sound. Nothing builds belief like experiencing a result, and a prospect who has had one small win with you has a reason to want the next one.
 
-The blind spot is cost. A software trial costs almost nothing to hand to one more person. A PDF costs nothing. A service delivered by a human costs the same hours whether the recipient ever buys or not, and the book's examples do not dwell on what happens when forty people want your free hour.
+The blind spot, when a small service business applies this, is cost. A software trial costs almost nothing to hand to one more person. A PDF costs nothing. A service delivered by a human costs the same hours whether the recipient ever buys or not, and you need a plan for what happens when forty people want your free hour.
 
 ## The Upgrade
 

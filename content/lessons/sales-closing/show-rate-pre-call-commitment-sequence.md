@@ -63,7 +63,7 @@ Every message carries the same line: "If the time stops working, reply R and we'
 
 ### The booking-window rule
 
-Commitment decays with waiting. Group your last sixty or more booked calls by days between booking and call, and calculate show rate for each group. Then set your calendar to offer slots **no further out than the longest wait whose show rate is within ten percentage points of your same-day and next-day bookings**. If you lack the data, start by offering only the next three working days and measure from there.
+Commitment tends to fade with waiting, and your own numbers will show how fast. Group your last sixty or more booked calls by days between booking and call, and calculate show rate for each group. Then set your calendar to offer slots **no further out than the longest wait whose show rate is within ten percentage points of your same-day and next-day bookings**. If you lack the data, start by offering only the next three working days and measure from there.
 
 ### What to track
 

@@ -67,7 +67,7 @@ Conditions:   I use the product first. I write the copy. I state flaws.
 
 ### 4. A sponsor-share cap
 
-Decide in advance the largest share of your income sponsors may supply, and the largest share any one sponsor may supply. The numbers are yours to set; a common starting point to pressure-test is one third in total and half of that for any single sponsor. The cap protects your ability to say no.
+Decide in advance the largest share of your income sponsors may supply, and the largest share any one sponsor may supply. The numbers are yours to set; one starting point to pressure-test (this lesson's suggestion, not an industry benchmark) is one third in total and half of that for any single sponsor. The cap protects your ability to say no.
 
 ### 5. The clear-disclosure rule
 

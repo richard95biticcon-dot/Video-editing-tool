@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Many buyers would sooner type than talk, and a growing share will never book a call for a purchase they consider simple. Text removes tone, pace and the natural pause, so the usual failure is to skip diagnosis and paste a pitch. The skill is to keep the same sequence you would use on a call (understand, confirm, then propose) in a form that suits a thumb and a small screen.
+Many buyers would sooner type than talk, and some will never book a call for a purchase they consider simple. Text removes tone, pace and the natural pause, so the usual failure is to skip diagnosis and paste a pitch. The skill is to keep the same sequence you would use on a call (understand, confirm, then propose) in a form that suits a thumb and a small screen.
 
 ## The Baseline
 

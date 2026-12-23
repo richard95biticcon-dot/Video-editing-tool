@@ -22,7 +22,7 @@ A message from a name the prospect has seen twice this week lands differently fr
 
 ## The Baseline
 
-In *Fanatical Prospecting*, Jeb Blount describes the Law of Familiarity: the more familiar a prospect is with you, your brand or your company, the more likely they are to engage when you reach out. He treats familiarity as something a prospector builds deliberately, through persistent contact over time, introductions, networking, the reputation of the company, and a personal presence on the channels buyers use.
+In *Fanatical Prospecting*, Jeb Blount describes the Law of Familiarity: the more familiar a prospect is with you, your brand or your company, the more likely they are to engage when you reach out. He treats familiarity as something a prospector builds deliberately, through persistent and consistent prospecting, referrals and introductions, networking, the reputation of the company, and the seller's own personal brand.
 
 The principle is hard to argue with. What it leaves open is the practical part for social channels: how many touches, of what kind, over how long, and how to know whether they are paying for themselves. Two failure modes fill that gap. One is the drive-by: a like and then an immediate pitch. The other is the endless lurker, who comments for three months and never asks for anything.
 

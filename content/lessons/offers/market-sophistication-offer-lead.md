@@ -25,7 +25,7 @@ How strong your promise needs to be depends less on your product than on how man
 In *Breakthrough Advertising*, Eugene Schwartz describes market sophistication: the number of similar products and claims a market has already been exposed to. He sets out five stages.
 
 1. **First to market.** Buyers have heard nothing like it. State the claim plainly.
-2. **Second wave.** Competitors arrive with the same claim. The winning move is to enlarge it: faster, more, cheaper.
+2. **Second wave.** Competitors arrive with the same claim. The winning move is to enlarge it and push it as far as it will credibly go.
 3. **Claims exhausted.** Buyers stop believing enlarged claims. What works now is the **mechanism**, a new explanation of how the product produces the result.
 4. **Mechanisms compete.** Rivals copy the mechanism approach. You elaborate yours: easier, quicker, solving more of the problem.
 5. **Belief has run out.** The market is tired of claims and mechanisms alike. Schwartz's answer is identification: the prospect buys because they recognise themselves in the product and the people who use it.
@@ -63,7 +63,7 @@ Never lead more than one stage below the market. A plain claim in a stage-four m
 
 ### 3. The update: generated marketing compresses the stages
 
-Schwartz assumed a stage lasted while competitors slowly caught up. Writing a bolder claim or a plausible-sounding named method now takes minutes with an AI assistant, so the surface signs of stages two to four can appear in a market almost at once, including in markets where delivery has not changed at all. Two consequences follow:
+In Schwartz's account, a market moves from one stage to the next as competitors catch up, which in the print era took time. Writing a bolder claim or a plausible-sounding named method now takes minutes with an AI assistant, so the surface signs of stages two to four can appear in a market almost at once, including in markets where delivery has not changed at all. Two consequences follow:
 
 - **Assume you are one stage later than it looks.** If your tally sits on a boundary, round up.
 - **Proof is the differentiator at every stage.** Words are cheap to copy; evidence a buyer can check is not. Whatever your lead, attach proof of the matching kind: a guarantee for a claim, a demonstration for a mechanism, a side-by-side measurement for an improved mechanism, named members for an identity.

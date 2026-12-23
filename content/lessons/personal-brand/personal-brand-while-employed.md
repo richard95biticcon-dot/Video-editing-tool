@@ -24,7 +24,7 @@ An employee's personal brand is safe when three parties gain from it: the people
 
 In *Linchpin*, Seth Godin argues that the secure position in an organization no longer belongs to the person who follows instructions well. It belongs to the linchpin: someone who brings judgment where there is no manual, gives generously without keeping score, does the emotional labor of caring about people and outcomes, and ships work instead of polishing it forever. Such people are hard to replace because what they contribute cannot be written into a job description.
 
-The book is about how you work inside an organization. It does not address the next question many readers have: once you work that way, how do you become known for it beyond your own building without creating a problem with the employer who is, for now, the source of your best material?
+The book is mostly about how you work inside an organization. Godin does urge readers to build a visible body of work and a reputation instead of leaning on a résumé, but he spends little time on the next question many readers have: once you work that way, how do you become known for it beyond your own building without creating a problem with the employer who is, for now, the source of your best material?
 
 ## The Upgrade
 

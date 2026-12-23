@@ -24,7 +24,7 @@ If the heart of your offer is explanation, you are now selling something buyers 
 
 In his essay "Better Than Free", Kevin Kelly observed that the internet is a machine for making copies, and that anything which can be copied freely loses its price. Value, he argued, shifts to qualities that cannot be copied and have to be generated fresh each time. He called these generatives and listed eight: immediacy, personalization, interpretation, authenticity, accessibility, embodiment, patronage and findability.
 
-His examples were about media. A recording may be free, while the live performance is not. The software may be free, while the help making sense of it is paid for. The underlying point is general: when the copy is worth nothing, sell what surrounds the copy.
+His examples came mostly from media and software. A recording may be free, while the live performance is not. The software may be free, while the help making sense of it is paid for. The underlying point is general: when the copy is worth nothing, sell what surrounds the copy.
 
 ## The Upgrade
 

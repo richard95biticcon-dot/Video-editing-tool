@@ -11,7 +11,7 @@ objectives:
   - "Choose a delivery format by whether it can meet that target"
   - "Track consumption rate and apply the right fix when people opt in but do not open or finish"
 builds_on:
-  - "Alex Hormozi — $100M Leads: make the lead magnet easy to consume and good enough that people would pay for it"
+  - "Alex Hormozi — $100M Leads: make the lead magnet easy to consume and make it very good"
 tags: ["lead-magnets", "time-to-first-value", "consumption-rate", "format", "measurement"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ A lead magnet that is requested but never used has taught the lead one thing: yo
 
 ## The Baseline
 
-Two of the steps in Alex Hormozi's lead magnet process in *$100M Leads* concern what happens after the opt-in. First, make it easy to consume: people prefer things they can use on their phone, quickly, in a format that suits them, and he recommends offering more than one format where practical. Second, make it good enough that people would have paid for it, because the free experience is the evidence a prospect uses to predict what paying you will be like.
+Two of the steps in Alex Hormozi's lead magnet process in *$100M Leads* concern what happens after the opt-in. First, make it easy to consume: people prefer things they can use on their phone, quickly, in a format that suits them, and he recommends offering more than one format where practical. Second, make it very good instead of holding quality back for paying customers, because the free experience is the evidence a prospect uses to predict what paying you will be like.
 
 Both points are correct, and both are qualities with no gauge attached. "Easy" and "good" can be claimed about almost anything, and the usual scoreboard, opt-in rate, cannot tell a magnet that changed someone's week from one sitting unopened in a downloads folder.
 

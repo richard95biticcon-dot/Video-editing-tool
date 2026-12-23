@@ -25,7 +25,7 @@ A call can be warm, long and full of compliments and still move the sale nowhere
 In *SPIN Selling*, Neil Rackham reports research on what separates successful sales calls from unsuccessful ones in larger sales, where a decision takes several meetings. He sorts every call into one of four outcomes:
 
 - **Order:** the buyer commits to purchase.
-- **Advance:** something happens, in the call or after it, that moves the sale forward towards a decision.
+- **Advance:** the buyer commits to a specific action, during the call or afterwards, that takes the sale a step closer to a decision.
 - **Continuation:** the conversation will go on, but the buyer has agreed to no specific action. "Great meeting, let's stay in touch" is the classic form.
 - **No-sale:** the buyer declines.
 

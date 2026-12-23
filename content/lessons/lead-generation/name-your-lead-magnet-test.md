@@ -25,9 +25,9 @@ Nobody can judge a lead magnet they have not opened, so they judge the name. The
 
 Alex Hormozi makes naming its own step in the lead magnet process in *$100M Leads*. His reasoning is that the same free item under a different name can draw a very different response, so the name should be tested rather than assumed.
 
-John Caples built a career on that discipline. In *Tested Advertising Methods* he argued that the headline does most of the work of an advertisement and that the only reliable way to know which headline is best is to run them against each other and count replies. Experienced writers, he observed, are regularly wrong about which will win.
+John Caples built a career on that discipline. In *Tested Advertising Methods* he argued that the headline does most of the work of an advertisement and that the only reliable way to know which headline is best is to run them against each other and count replies. Opinion, in his view, including expert opinion, is no substitute for a counted result.
 
-Both give the instruction to test. Neither hands a small business a procedure it can run this week with a modest audience and no budget.
+Both give the instruction to test. What a small business still needs is a procedure it can run this week with a modest audience and no budget.
 
 ## The Upgrade
 

@@ -26,11 +26,11 @@ In *Co-Intelligence*, Ethan Mollick, a professor at the Wharton School, offers w
 
 The first is to invite AI to the table: try it on the tasks you actually do, because that is the only way to learn where it is strong and where it fails. Its abilities are uneven in ways that are hard to predict, so experience beats assumption.
 
-The second is to be the human in the loop. These systems can produce fluent, confident text that is wrong, and they do not carry responsibility for what they produce. A person has to stay involved, check the output and remain accountable for the result. Mollick treats the two principles as a pair: use the tools widely, and keep judgment and responsibility with a person.
+The second is to be the human in the loop. These systems can produce fluent, confident text that is wrong, and they do not carry responsibility for what they produce. A person has to stay involved, check the output and remain accountable for the result. Read together, the two principles say: use the tools widely, and keep judgment and responsibility with a person.
 
 ## The Upgrade
 
-Mollick's principles are written for individuals. A content operation has several people, freelancers, a brand voice and public claims, so "the loop" has to be defined. Otherwise each contributor draws the line somewhere different and the reader gets whatever the least careful one decided. The policy has five parts.
+Mollick's principles are addressed mainly to the individual user. A content operation has several people, freelancers, a brand voice and public claims, so "the loop" has to be defined. Otherwise each contributor draws the line somewhere different and the reader gets whatever the least careful one decided. The policy has five parts.
 
 ### Part 1: the stage map
 

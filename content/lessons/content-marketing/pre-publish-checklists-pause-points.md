@@ -24,7 +24,7 @@ The errors that embarrass a content team are rarely the hard ones. They are a br
 
 In *The Checklist Manifesto*, Atul Gawande examines how surgeons, pilots and builders handle work too complex to hold in memory. His argument is that skilled people fail less from ignorance than from skipping steps they know perfectly well, and that a brief checklist used at a defined **pause point**, a natural break before a critical step, catches those lapses.
 
-He describes two forms. In a **do-confirm** list, people do the work from memory and then stop to confirm that each critical item was done. In a **read-do** list, they carry out each step as they read it, as with a recipe. He is firm about design: a good checklist is short, uses plain wording, covers only the steps that are both dangerous to miss and easy to miss, and is tested in real use and revised. It supports judgment and does not replace it.
+He describes two forms. In a **do-confirm** list, people do the work from memory and then stop to confirm that each critical item was done. In a **read-do** list, they carry out each step as they read it, as with a recipe. Passing on what aviation checklist designers taught him, he is firm about design: a good checklist is short, uses plain wording, covers only the steps that are both dangerous to miss and easy to miss, and is tested in real use and revised. It supports judgment and does not replace it.
 
 ## The Upgrade
 

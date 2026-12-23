@@ -7,12 +7,12 @@ order: 4
 level: "intermediate"
 summary: "Draft offer names with a lighter version of the MAGIC formula, screen them with a four-part test and choose the winner from real audience response."
 objectives:
-  - "Generate offer name candidates using two or three MAGIC elements instead of all five"
+  - "Generate offer name candidates using two or three MAGIC elements instead of four or five"
   - "Screen names with a four-part test covering clarity, speakability, truth and distinctness"
   - "Run a quick comparison of five names with a real audience and pick the winner on response"
 builds_on:
   - "Alex Hormozi — $100M Offers: the MAGIC naming formula"
-  - "Al Ries and Jack Trout — Positioning: the name as the first positioning decision"
+  - "Al Ries and Jack Trout — Positioning: the name as the most important positioning decision"
 tags: ["offers", "naming", "magic-formula", "positioning", "message-testing"]
 updated: "2026-12"
 ---
@@ -31,15 +31,17 @@ Alex Hormozi's *$100M Offers* gives a naming formula under the acronym MAGIC:
 - **I — Indicate a time interval:** how long it takes.
 - **C — Complete with a container word:** the noun that packages it, such as challenge, blueprint or system.
 
-Al Ries and Jack Trout made a related argument in *Positioning*: the name is the first thing that lodges in the prospect's mind, so a name that starts explaining the benefit does positioning work before any other message arrives.
+Hormozi does not ask for all five in every name. He says a name will typically use three to five of them, and that fitting in every one tends to make it too long.
+
+Al Ries and Jack Trout made a related argument in *Positioning*: choosing the name is the most important marketing decision, because the name is what fixes the product in the prospect's mind, so a name that starts explaining the benefit does positioning work before any other message arrives.
 
 ## The Upgrade
 
-The formula has been used so widely that its output has become a recognisable style. A name with all five elements, ending in a familiar container word, now signals "marketing template" before it signals anything about you, and that is the opposite of what a name is for. Three changes keep the useful part of the formula and remove the sameness.
+The formula has been used so widely that its output has become a recognisable style. A name with four or five elements, ending in a familiar container word, now signals "marketing template" before it signals anything about you, and that is the opposite of what a name is for. Four changes keep the useful part of the formula and remove the sameness.
 
-### 1. Use two or three elements, not five
+### 1. Use two or three elements
 
-Avatar plus goal is the dependable core. Add a third element only if it is a real feature of the offer: a time interval you actually run to, or a reason why that is actually true. Five-element names are long, hard to say and hard to remember.
+Hormozi's range is three to five; go one step lighter. Avatar plus goal is the dependable core. Add a third element only if it is a real feature of the offer: a time interval you actually run to, or a reason why that is actually true. Four- and five-element names are long, hard to say and hard to remember.
 
 ### 2. Replace worn-out container words
 

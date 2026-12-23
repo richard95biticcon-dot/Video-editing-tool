@@ -24,9 +24,9 @@ updated: "2026-12"
 
 In *Everybody Writes*, Ann Handley gives a compact formula for quality content: utility times inspiration times empathy.
 
-- **Utility** means the piece clearly helps the reader do something that matters to them.
-- **Inspiration** means it is driven by data or by creativity (ideally both), so it feels fresh rather than assembled.
-- **Empathy** means it is relentlessly focused on the reader: their situation, their worries, their vocabulary.
+- **Utility** means the reader comes away able to do something they care about.
+- **Inspiration** means the piece draws on data, on creative thinking, or on both, so it feels fresh rather than assembled.
+- **Empathy** means the piece keeps its attention on the reader throughout: their situation, their worries, their vocabulary.
 
 The important detail is the multiplication sign. Handley's point is that the factors do not compensate for each other. If one of them is zero, the total is zero, however strong the other two are. A beautifully written piece nobody can use is worth nothing to the reader, and so is a useful one written as if the reader did not exist.
 

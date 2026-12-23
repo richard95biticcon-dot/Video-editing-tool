@@ -23,7 +23,7 @@ A cold pitch asks a stranger for their time so you can sell. An interview invita
 
 ## The Baseline
 
-In *The Ultimate Sales Machine*, Chet Holmes argues that a small number of ideal buyers are worth far more than the rest of the market combined, so they deserve a different kind of effort. His Dream 100 is a named list of those best buyers, pursued with steady, repeated contact over months instead of a single attempt. The discipline is in the persistence: most sellers give up after one or two touches, and the list rewards the ones who do not.
+In *The Ultimate Sales Machine*, Chet Holmes argues that in any market the best buyers are few and worth far more to you than ordinary ones, so concentrating your effort on them costs less and returns more than marketing to everyone. His Dream 100 is a named list of those best buyers, pursued with steady, repeated contact over months instead of a single attempt. The discipline is in the persistence: he expects the first approaches to be ignored, and the list rewards the sellers who keep going.
 
 James Carbary's *Content-Based Networking* supplies the method that suits a podcast. His argument is that you can stop hoping to meet the right people and instead create content with them. Ask the exact person you want to know to be a guest, and you start the relationship by giving them something.
 

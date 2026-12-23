@@ -26,7 +26,7 @@ In *$100M Leads*, Alex Hormozi breaks a unit of content into three jobs.
 
 - **Hook:** give people a reason to move their attention to you. Headlines, titles, opening lines and thumbnails do this work.
 - **Retain:** keep that attention. He leans on curiosity for this: raise questions the audience wants resolved, and use devices such as lists, steps and stories to carry them forward.
-- **Reward:** satisfy the reason they showed up. The measure he uses is whether the content was worth the time it took to consume, which is what makes people come back and tell others.
+- **Reward:** satisfy the reason they showed up. Content that pays off the promise of its hook is what brings people back and gets them to tell others.
 
 The three work as a chain. A great reward nobody reaches does nothing, and a strong hook attached to a thin payoff teaches the audience to stop trusting your hooks.
 

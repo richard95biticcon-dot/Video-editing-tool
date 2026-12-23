@@ -22,7 +22,7 @@ Experiments rarely fail loudly. They linger: a podcast nobody reviews, a video s
 
 ## The Baseline
 
-In 2011 Coca-Cola published its Content 2020 strategy, an initiative led by Jonathan Mildenhall, then a senior marketing executive at the company. One principle from it has travelled far beyond soft drinks: the **70/20/10** approach to content investment.
+In 2011 Coca-Cola published its Content 2020 strategy, an initiative led by Jonathan Mildenhall, then a senior marketing executive at the company. One principle from it has travelled far beyond soft drinks: the **70/20/10** approach to content investment. The ratio was not new, since similar splits were already used elsewhere to divide effort between core work and innovation, but Content 2020 is what applied it to content.
 
 - **70 percent** goes to low-risk content: the dependable work that is known to perform and pays the bills.
 - **20 percent** goes to innovating on what already works: taking proven ideas somewhere slightly new.

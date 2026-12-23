@@ -32,7 +32,7 @@ Later practice added a third posture: **matching** the going rate and competing 
 
 ## The Upgrade
 
-Dean's article gives the considerations. It leaves the weighing to you, and it was written for manufacturers with funding behind them. Two additions make it usable for a small business.
+Dean's article gives the considerations. It leaves the weighing to you, and it was written with established manufacturers in mind. Two additions make it usable for a small business.
 
 ### The five-condition scorecard
 
@@ -53,7 +53,7 @@ Mark each condition S or P.
 - **Anything else:** match the reference price buyers already know and win on visible differentiation.
 - **Cash veto:** if cash is marked S, do not penetrate, whatever the other marks say. A low price you cannot afford to sustain is not a strategy.
 
-### The asymmetry Dean's choice hides
+### The asymmetry behind the choice
 
 A published price is easy to lower and hard to raise. Lowering it pleases people. Raising it sets off every fairness alarm covered in *Why Some Price Increases Feel Fair and Others Feel Like Betrayal*, and your first customers, the ones who took the risk on you, feel it most. A small business that launches cheap to get traction often stays cheap.
 

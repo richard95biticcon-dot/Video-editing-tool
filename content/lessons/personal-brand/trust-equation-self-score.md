@@ -32,7 +32,7 @@ One term sits underneath and divides the total:
 
 - **Self-orientation**: how much your attention is on yourself rather than on the person you are advising. Selling too soon is one form. So are needing to look clever, steering every conversation back to your own story, and not listening.
 
-The authors wrote for advisors in one-to-one client relationships, and their central observation is that professionals over-invest in credibility and under-invest in intimacy and low self-orientation.
+The authors wrote for advisors in one-to-one client relationships, and a recurring observation in the book is that professionals lean on credibility and neglect intimacy and low self-orientation.
 
 ## The Upgrade
 

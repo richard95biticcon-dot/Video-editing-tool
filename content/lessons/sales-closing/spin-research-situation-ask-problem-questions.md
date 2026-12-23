@@ -26,7 +26,7 @@ Neil Rackham's *SPIN Selling* came out of a large observational study of sales c
 
 **Situation questions** collect facts and background: how many people, which tools, what the current process is. They are necessary, but Rackham found they help the seller far more than the buyer. Sellers in less successful calls asked more of them, and newer sellers leaned on them because they feel safe.
 
-**Problem questions** ask about difficulties, dissatisfactions and things that go wrong. They were more closely linked to successful calls, because a buyer cannot want a solution to a problem that has never been said out loud. Rackham's advice follows directly: ask fewer situation questions, make each one count, and move to problems sooner.
+**Problem questions** ask about difficulties, dissatisfactions and things that go wrong. They were more closely linked to successful calls, most clearly in smaller sales, because a buyer cannot want a solution to a problem that has never been said out loud. Rackham's advice follows directly: ask fewer situation questions, make each one count, and move to problems sooner.
 
 ## The Upgrade
 

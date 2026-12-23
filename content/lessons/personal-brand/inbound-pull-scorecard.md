@@ -22,7 +22,7 @@ A working personal brand shows up as people coming to you: enquiries you did not
 
 ## The Baseline
 
-In *The Lean Startup*, Eric Ries separates two kinds of numbers. **Vanity metrics** tend to go up over time and make a team feel good, but they do not tell anyone what to do next. **Actionable metrics** connect a specific thing you did to a specific result, so they can change a decision. His test is practical: if a number rises or falls, would you do anything differently? If not, it is decoration.
+In *The Lean Startup*, Eric Ries separates two kinds of numbers. **Vanity metrics** tend to go up over time and make a team feel good, but they do not tell anyone what to do next. **Actionable metrics** connect a specific thing you did to a specific result, so they can change a decision. A practical way to apply his distinction: if a number rises or falls, would you do anything differently? If not, it is decoration.
 
 Ries was writing about startups and product development, where totals such as registered users can hide whether the product is improving.
 

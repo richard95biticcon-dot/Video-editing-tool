@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The recommendation that settles a purchase is usually a link pasted into a private message with a line such as "this is what I meant." You cannot see that moment, and you cannot enter the chat. You can make the piece easy to pass along, and you can watch for the traces it leaves.
+The recommendation that settles a purchase is often a link pasted into a private message with a line such as "this is what I meant." You cannot see that moment, and you cannot enter the chat. You can make the piece easy to pass along, and you can watch for the traces it leaves.
 
 ## The Baseline
 
@@ -52,7 +52,7 @@ If you cannot finish it in one plain line, neither can they, and the piece stays
 
 ### Part two: three proxy signals
 
-1. **Direct visits to deep pages.** Hardly anyone types a long article address from memory. Direct traffic landing on a deep page is, in large part, links that were passed on.
+1. **Direct visits to deep pages.** This is Madrigal's own reasoning: hardly anyone types a long article address from memory. Direct traffic landing on a deep page is, in large part, links that were passed on.
 2. **Copy and share actions.** Count clicks on a copy-link or share button. A share button may add a tag marking the link as shared; that identifies the route, never the person.
 3. **A "how did you hear about us?" field.** One optional free-text box on your enquiry or sign-up form. Read the answers monthly and tally mentions of chats, groups and colleagues.
 

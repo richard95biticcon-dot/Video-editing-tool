@@ -11,7 +11,7 @@ objectives:
   - "Set up a recording space and microphone position using a priority-ordered checklist before spending on gear"
   - "Decide whether a flawed recording should be fixed, re-recorded or released with a note"
 builds_on:
-  - "Eryn Newman and Norbert Schwarz - 2018 research on audio quality: the same talk was judged less favorably, and the speaker less credible, when the sound was poor"
+  - "Eryn Newman and Norbert Schwarz - Good Sound, Good Research (2018): the same talk, and the researcher giving it, were judged less favorably when the sound was poor"
 tags: ["podcasting", "audio-quality", "recording-setup", "credibility", "guest-prep"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Listeners do not separate how you sound from what you say. When audio is hard to
 
 ## The Baseline
 
-Eryn Newman and Norbert Schwarz published research in 2018 in which people heard the same material, including research talks, in either clear or degraded audio. The words were identical. When the sound was poor, listeners rated the talk less favorably and judged the speaker as less capable and the work as less worthwhile.
+Eryn Newman and Norbert Schwarz published research in 2018 in which people were given the same conference talks and radio interviews about research in either clear or degraded audio. The words were identical. When the sound was poor, people rated the talk less favorably, thought less of the researcher's ability and judged the research itself as less important.
 
 The usual explanation is processing ease: when something is effortful to take in, people read that effort as a signal about the content itself. The practical lesson for a marketing show is blunt. Bad audio is not a cosmetic flaw. It quietly discounts your expertise in every episode.
 

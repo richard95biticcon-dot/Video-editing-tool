@@ -24,7 +24,7 @@ The most valuable thing you can bring to a sales conversation is a view of the b
 
 In *The Challenger Sale*, Matthew Dixon and Brent Adamson describe commercial teaching. Based on their research into sales performance, they argue that the strongest sellers in complex sales do not simply uncover needs and respond; they teach buyers something new about their own business. The teaching reframes the problem: the buyer arrives believing the issue is one thing and leaves seeing that a larger or different issue sits underneath it.
 
-Two conditions make it commercial and not just interesting. The insight has to matter enough that ignoring it has a cost. And it has to lead to the supplier's unique strengths, not begin with them. You change how the buyer thinks about the problem first; your capability comes last, as the natural answer to the reframed problem.
+They set several rules for what makes teaching commercial and not just interesting. Two matter most here. The insight has to matter enough that ignoring it has a cost. And it has to lead to the supplier's unique strengths, not begin with them. You change how the buyer thinks about the problem first; your capability comes last, as the natural answer to the reframed problem.
 
 ## The Upgrade
 

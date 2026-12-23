@@ -22,7 +22,7 @@ Being a little better than what already exists earns you nothing, because nobody
 
 ## The Baseline
 
-Rand Fishkin introduced the idea of 10x content while he was at Moz. His argument: "good, unique content" stopped being enough once every topic already had plenty of it. To earn attention, links and shares, a new piece has to be dramatically better (he put it at ten times better) than the best thing currently available on that topic.
+Rand Fishkin introduced the idea of 10x content while he was at Moz. His argument: content that was merely good and unique stopped being enough once every topic already had plenty of it. To earn attention, links and shares, a new piece has to be dramatically better (he put it at ten times better) than the best thing currently available on that topic.
 
 His description of what "better" means was broad. It included the experience of using the page, the quality and trustworthiness of the information, how different it is in scope and detail from what exists, and whether it produces a real reaction and solves the problem completely. Length was never the definition.
 

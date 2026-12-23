@@ -99,7 +99,7 @@ Cost per pillar settles the investment question. The compliance pillar takes 25 
 
 - **Reporting the touched-pipeline figure as the result.** It is a ceiling. Label it as one.
 - **Averaging the three signals into one number.** That hides the uncertainty you are trying to show. Keep the range.
-- **Using a multiple-choice source field.** People pick the first option. Ask an open question and code the answers yourself.
+- **Using a multiple-choice source field.** A fixed list steers people toward whatever is on it, often the first plausible option. Ask an open question and code the answers yourself.
 - **Leaving internal hours out of cost.** This makes every pillar look profitable. Count time at a loaded rate.
 - **Running a holdout on customers who would be harmed by missing the content.** Never withhold safety, compliance or account information for a test.
 

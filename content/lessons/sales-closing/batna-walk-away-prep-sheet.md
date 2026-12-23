@@ -49,7 +49,7 @@ WALK-AWAY PREP SHEET              Deal: ____________  Date: ______
 5. IF BELOW FLOOR  My decline sentence: __________________________
 ```
 
-**The original assumes you have an alternative.** For many small sellers the honest BATNA is "no client and an empty month". When that is true, every concession feels rational, and it is why talented people work at half their rate. Fisher and Ury advise developing your BATNA; in selling, the practical way to do that is **pipeline**. Your alternative to this buyer is the next buyer.
+**Your alternative may be close to nothing.** For many small sellers the honest BATNA is "no client and an empty month". When that is true, every concession feels rational, and it is why talented people work at half their rate. Fisher and Ury advise developing your BATNA; in selling, the practical way to do that is **pipeline**. Your alternative to this buyer is the next buyer.
 
 So line 1 carries a number: **qualified conversations booked in the next 14 days**, counting only calls with people who fit and have a date in the calendar. Use it as a decision rule:
 

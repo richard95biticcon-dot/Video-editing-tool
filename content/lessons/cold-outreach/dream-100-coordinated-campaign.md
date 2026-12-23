@@ -29,7 +29,7 @@ Stu Heinecke's *How to Get a Meeting with Anyone* supplies the other half. He ca
 
 ## The Upgrade
 
-Holmes gives you persistence without a plan for what to send in week nine. Heinecke gives you a memorable touch without the surrounding system. Put together, and given a scoreboard, they become a campaign you can run.
+Holmes's own programme ran on regular mailings backed by follow-up calls, and it was designed before buyers spent their days on social channels. Heinecke's attention is on the memorable touch more than on a quarter-long schedule around it. Put together, spread across today's channels and given a scoreboard, they become a campaign you can run.
 
 ### 1. A selection scorecard
 

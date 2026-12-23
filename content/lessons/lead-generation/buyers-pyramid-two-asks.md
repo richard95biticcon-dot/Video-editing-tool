@@ -30,7 +30,7 @@ His conclusion is that marketing aimed only at "buy now" competes for the smalle
 
 Two things need fixing before the pyramid is usable.
 
-**First, the percentages are an illustration, not a measurement.** Holmes used them to make a point about proportion. Your real split depends on what you sell: an emergency plumber's market behaves nothing like the market for a kitchen extension. Do not plan around three percent. Plan around the shape — a few now, many later — and measure your own split.
+**First, the percentages are an illustration, not a measurement.** Holmes offers them as a rule of thumb about proportion, not as a study of your market. Your real split depends on what you sell: an emergency plumber's market behaves nothing like the market for a kitchen extension. Do not plan around three percent. Plan around the shape — a few now, many later — and measure your own split.
 
 **Second, the idea needs a mechanism.** That mechanism is the **two-ask rule**:
 

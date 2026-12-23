@@ -27,7 +27,7 @@ In *Will It Fly?*, Pat Flynn argues that the final test of a product idea is a t
 
 Rob Fitzpatrick's *The Mom Test* explains why the money matters. People are kind. Ask whether your idea is good and they will say yes, especially if they follow you. He separates soft signals, such as praise and statements about what someone would do in the future, from commitments: giving up something that costs them, such as time, reputation or money.
 
-Put together: do not ask the audience for opinions, ask for a commitment. Neither source focuses on a creator whose main asset is reputation, selling to the same people every week. For that person a clumsy presale has an extra cost: an audience that feels it was sold something vague, or that watched a launch quietly vanish.
+Put together: do not ask the audience for opinions, ask for a commitment. This lesson adds one concern of its own: the creator whose main asset is reputation and who sells to the same people every week. For that person a clumsy presale has an extra cost: an audience that feels it was sold something vague, or that watched a launch quietly vanish.
 
 ## The Upgrade
 

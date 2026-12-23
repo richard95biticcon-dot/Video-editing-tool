@@ -28,7 +28,7 @@ He is equally clear about the limit. In his ordering, the market you sell to mat
 
 ## The Upgrade
 
-The book says to be incomparable. It does not give a method for finding what makes you comparable in the first place. The comparison-unit test does.
+The book's route to being incomparable is to rebuild the offer from the buyer's problems upward. What it does not include is a quick way to spot what makes your current offer comparable in the first place. The comparison-unit test, this lesson's own addition, does that.
 
 ### Step one: find the unit
 

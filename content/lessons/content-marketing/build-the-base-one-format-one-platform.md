@@ -26,7 +26,7 @@ In *Content Inc.*, Joe Pulizzi calls this stage **building the base**. After you
 
 His reasoning is that the businesses which built loyal audiences generally became known for one thing in one place first. Spreading early divides limited time and teaches the audience nothing about when or where to expect you. Diversification comes later in his model, once an audience exists to carry to the next channel.
 
-The advice is sound, and most people who agree with it still break it within a quarter.
+The advice is sound, and it is far easier to agree with than to keep.
 
 ## The Upgrade
 

@@ -29,7 +29,7 @@ In *$100M Leads*, Alex Hormozi defines a lead magnet as a complete solution to a
 - **Sample or trial.** Give a short, limited piece of the real product or service so they experience it directly.
 - **One step of a multi-step process.** Deliver the first step of a longer job in full. The remaining steps are what they pay for.
 
-He also notes that any of the three can be delivered as software, information, a service or a physical product. All of that is sound. What it leaves open is the choice: most businesses could plausibly build all three, and the framework does not say which to build first.
+He also notes that any of the three can be delivered as software, information, a service or a physical product. All of that is sound. What it leaves open is the choice: most businesses could plausibly build all three, and the list of types does not by itself say which to build first.
 
 ## The Upgrade
 

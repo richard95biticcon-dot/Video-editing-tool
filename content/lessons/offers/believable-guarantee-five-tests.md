@@ -64,7 +64,7 @@ A **trigger** is the event that activates the guarantee. Good triggers are obser
 
 ### 3. The surprise test for hidden terms
 
-Hart wrote for an era when guarantees were rare. Today buyers have met enough refund runarounds to assume the catch is in the small print. So apply this line: **any condition that would surprise a customer at claim time is a hidden term**, no matter where it is technically disclosed. The fix is never to bury it deeper. Either delete the condition or move it up beside the promise, in the same type size. Conditions are legitimate; concealed ones are not.
+Hart wrote in the late 1980s, when strong service guarantees were unusual. Today buyers have met enough refund runarounds to assume the catch is in the small print. So apply this line: **any condition that would surprise a customer at claim time is a hidden term**, no matter where it is technically disclosed. The fix is never to bury it deeper. Either delete the condition or move it up beside the promise, in the same type size. Conditions are legitimate; concealed ones are not.
 
 One note on scope: laws on guarantees, warranties and refund rights differ by country and can override your wording. This is educational, not legal advice.
 

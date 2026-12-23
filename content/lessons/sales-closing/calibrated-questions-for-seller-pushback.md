@@ -28,7 +28,7 @@ The best-known use is a polite way of saying no: asking how you are supposed to 
 
 ## The Upgrade
 
-Voss developed these tools in negotiations where the relationship ends when the incident ends. A sale is the opposite: you will work with this person for months, and how you negotiate is their first sample of how you operate. Used carelessly, calibrated questions create three problems in commercial conversations. A buyer who asks a direct question and gets a question back feels dodged. A string of questions feels like a technique being run on them. And some demands deserve a clear no, not a puzzle.
+Voss learned these tools in crisis negotiation, where the relationship usually ends when the incident ends, and his book carries them into business. A sale sits at the far end of that range: you will work with this person for months, and how you negotiate is their first sample of how you operate. Used carelessly, calibrated questions create three problems in commercial conversations. A buyer who asks a direct question and gets a question back feels dodged. A string of questions feels like a technique being run on them. And some demands deserve a clear no, not a puzzle.
 
 Three additions fix this.
 

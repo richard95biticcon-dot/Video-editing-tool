@@ -28,7 +28,7 @@ The principle underneath is sound. Buyers compare what they give with what they 
 
 ## The Upgrade
 
-The blind spot is the value column. Buyers have now seen hundreds of stacks ending in totals many times the price, with figures attached to items that have never been sold to anyone. They have learned to ignore the total, and once one figure looks invented, they discount the rest of the page as well.
+The weak point, as the technique is widely imitated, is the value column. Many buyers have now seen stack after stack ending in a total many times the price, with figures attached to items that have never been sold to anyone. A skeptical buyer learns to ignore the total, and once one figure looks invented, the rest of the page is easy to discount as well.
 
 The fix is a stricter line and a stricter rule for numbers.
 
@@ -53,7 +53,7 @@ No anchor, no figure. Describe what the component does and leave the "Worth" row
 
 ### The cap and the fail rule
 
-Keep the stack to **seven lines or fewer**. Beyond that, buyers stop reading line by line and start skimming for the price.
+Keep the stack to **seven lines or fewer**. That is a working limit, not a researched one: a longer list invites buyers to stop reading line by line and skim for the price.
 
 A component that cannot fill in all of "Solves", "You get" and "Proof" does not get its own line. Choose one of three outcomes:
 

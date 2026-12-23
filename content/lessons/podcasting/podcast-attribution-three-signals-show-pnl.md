@@ -22,7 +22,7 @@ Somebody hears you on a walk, remembers your name three weeks later, searches fo
 
 ## The Baseline
 
-Chris Walker, through his work at Refine Labs, popularized **self-reported attribution**. His argument: attribution software records the last trackable click, and channels such as podcasts, word of mouth, communities and social feeds produce few trackable clicks. They get labelled "direct" or "organic search" and look worthless. The fix is to ask buyers in their own words how they heard about you, with a required free-text field on high-intent forms, then read the answers next to the software data.
+Chris Walker, through his work at Refine Labs, popularized **self-reported attribution**. His argument: attribution software can only credit the touches it can track, and channels such as podcasts, word of mouth, communities and social feeds produce few trackable clicks. They get labelled "direct" or "organic search" and look worthless. The fix is to ask buyers in their own words how they heard about you, with a required free-text field on high-intent forms, then read the answers next to the software data.
 
 Free text matters. A dropdown offers the buyer your categories; an open field returns theirs, including the show, guest or episode they remember.
 
@@ -120,7 +120,7 @@ Add a required free-text "How did you hear about us?" field to your main enquiry
 - [x] Point out that listeners rarely click, and propose measuring with self-report, a podcast-only address and a guest ledger before deciding
 - [ ] Put more links in the show notes
 
-**Why:** Software sees the last trackable click, which podcasts seldom produce. The decision needs signals designed for an untrackable channel, not faith and not a dashboard that cannot see it.
+**Why:** Software sees only trackable clicks, which podcasts seldom produce. The decision needs signals designed for an untrackable channel, not faith and not a dashboard that cannot see it.
 
 ### Q2. A deal came from a former guest's introduction, and the buyer also wrote "your podcast" in the form. How should it be tagged?
 - [x] Once, under the guest ledger

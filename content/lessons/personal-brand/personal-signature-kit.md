@@ -18,14 +18,14 @@ updated: "2026-12"
 
 ## The Core Idea
 
-In a feed, your name is the smallest thing on the screen and the last thing read. If a person only knows a piece is yours after checking the byline, most of your work passes them unattributed. A signature kit is a small set of repeated cues that let someone identify you from the work itself. Its value comes almost entirely from repetition, which is why the commitment matters more than the cleverness.
+In a feed, your name is usually one of the smallest things on the screen and easy to skip. If a person only knows a piece is yours after checking the byline, most of your work passes them unattributed. A signature kit is a small set of repeated cues that let someone identify you from the work itself. Its value comes almost entirely from repetition, which is why the commitment matters more than the cleverness.
 
 ## The Baseline
 
 Jenni Romaniuk of the Ehrenberg-Bass Institute, in *Building Distinctive Brand Assets*, studies the non-name elements that trigger a brand in memory: colors, logos, characters, taglines, sounds, shapes. She measures any such asset on two things.
 
 - **Fame:** what share of the relevant audience links the asset to your brand.
-- **Uniqueness:** of the people who link it to anything, how many link it to you alone and not to competitors.
+- **Uniqueness:** of all the links people make from the asset to any brand, what share go to you and not to competitors.
 
 An asset high on both can stand in for the name. One high on fame but low on uniqueness prompts rivals as readily as you. One low on both is only a candidate. Her wider argument is that assets are built by consistent use over a long time, and that brands often discard them just as they start to work because the team, not the audience, has grown bored. An asset does not need to mean anything; it needs to be linked to you.
 

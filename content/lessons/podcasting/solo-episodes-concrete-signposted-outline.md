@@ -30,7 +30,7 @@ Their remedy is a set of qualities that sticky ideas share. Three matter most fo
 - **Concrete.** Use things a person can picture or do. Abstraction is where the curse of knowledge shows.
 - **Stories.** A story lets the audience run through a situation in their head, which makes the idea easier to remember and act on.
 
-The Heaths wrote about ideas in general: speeches, lessons, campaigns. Much of their advice assumes the audience can re-read or see the material. A podcast listener is often driving or washing dishes, hears each sentence once, and is one tap from leaving.
+The Heaths wrote about ideas in general: speeches, lessons, campaigns. They were not writing specifically for a medium that is heard once, in order, with nothing to look at. A podcast listener is often driving or washing dishes, hears each sentence once, and is one tap from leaving.
 
 ## The Upgrade
 

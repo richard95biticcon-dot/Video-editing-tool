@@ -24,7 +24,7 @@ You do not start a personal brand. You inherit one. People already describe you 
 
 In his 1997 Fast Company article "The Brand Called You", Tom Peters argued that every professional is in charge of a brand of one. Whether you are employed or independent, people form a view of what you are good for, and that view decides which projects, clients and opportunities reach you. His point was about ownership: the brand exists whether you manage it or not, so you may as well manage it. He encouraged readers to work out what makes them distinctive and to make that visible through the work they take on and how they show up.
 
-That argument has aged well. What the article does not give you is a method for measuring the starting point. Most people skip straight to deciding what they want to be known for, then promote that, without checking how far it is from what people currently believe.
+That argument has aged well. The article is a call to action, not a measurement tool: it lays out no step-by-step way to compare the reputation you intend with the one you have. Most people skip straight to deciding what they want to be known for, then promote that, without checking how far it is from what people currently believe.
 
 ## The Upgrade
 

@@ -25,13 +25,13 @@ The same saving can feel generous or forgettable depending on how you state it, 
 
 Jonah Berger describes the Rule of 100 in *Contagious*. When a price is under 100, express the discount as a percentage, because the percentage is the bigger number: 25 percent off a 40 item sounds like more than 10 off, though they are identical. When a price is over 100, express it as an amount: 120 off a 1,200 item sounds like more than 10 percent. At exactly 100 the two figures match.
 
-The rule rests on prospect theory, Daniel Kahneman and Amos Tversky's account of how people judge outcomes. People do not evaluate a price in isolation; they evaluate the difference from a reference point and register that difference as a gain or a loss. A discount is a gain against the usual price, and a larger-looking number reads as a larger gain.
+Berger sets the rule in a discussion of prospect theory, Daniel Kahneman and Amos Tversky's account of how people judge outcomes. People do not evaluate a price in isolation; they evaluate the difference from a reference point and register that difference as a gain or a loss. A discount is a gain against the usual price, and a larger-looking number reads as a larger gain.
 
 It is a rule of thumb about first impressions. Close to 100 the difference is small, and a buyer who does the arithmetic ends up in the same place either way.
 
 ## The Upgrade
 
-The rule compares only two frames, and both are direct price cuts. That misses the more important half of prospect theory: the reference point moves. The price someone last paid, or last saw advertised, becomes part of what they expect to pay. A promotion that prints a lower price beside your product nudges the reference down. One that leaves the price alone and adds something does not.
+The rule compares only two frames, and both are direct price cuts. That misses the more important consequence of judging against a reference point: the reference point moves. The price someone last paid, or last saw advertised, becomes part of what they expect to pay. A promotion that prints a lower price beside your product nudges the reference down. One that leaves the price alone and adds something does not.
 
 So choose from six frames, not two.
 

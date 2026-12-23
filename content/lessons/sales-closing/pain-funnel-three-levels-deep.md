@@ -11,7 +11,8 @@ objectives:
   - "Run a label-then-question sequence with a permission check before personal-impact questions"
   - "Score a call for depth and decide whether to proceed or nurture"
 builds_on:
-  - "David Sandler — the Sandler Selling System: the pain funnel and the three levels of pain"
+  - "David Sandler — the Sandler Selling System: the pain funnel"
+  - "Sandler sales training practice: the three levels of pain (surface problem, business impact, personal impact)"
   - "Chris Voss — Never Split the Difference: labeling"
 tags: ["discovery", "pain-funnel", "sandler", "labeling", "call-scoring"]
 updated: "2026-12"
@@ -25,13 +26,13 @@ The first problem a buyer mentions is rarely the reason they will act. Underneat
 
 David Sandler's selling system treats discovery as a descent. His **pain funnel** is a sequence of questions that start broad and get steadily more specific and more personal: asking for detail and an example, how long the problem has existed, what has been tried, what it has cost, and how the buyer feels about it.
 
-Sandler also described **three levels of pain**:
+Trainers in the Sandler tradition commonly pair the funnel with **three levels of pain**. The labels vary a little from trainer to trainer:
 
 1. **The surface problem**, usually technical: something is broken, slow or missing.
 2. **The business impact**: what that problem costs in money, time, customers or risk.
 3. **The personal impact**: what it means for this individual, such as their workload, standing or peace of mind.
 
-His argument is that sellers who present after level 1 are prescribing for a symptom. People justify purchases with level 2 and commit because of level 3.
+The argument is that sellers who present after level 1 are prescribing for a symptom. People justify purchases with level 2 and commit because of level 3.
 
 ## The Upgrade
 

@@ -25,7 +25,7 @@ The cheapest moment to learn that nobody will pay your price is before you have 
 
 In *Monetizing Innovation*, Madhavan Ramanujam and Georg Tacke argue that most new products fail commercially because price is the last thing decided. A team builds what it finds exciting, then attaches a number and hopes. Their alternative is to talk to customers about willingness to pay at the start, learn which features people value enough to pay for, and shape the product to fit a price the market accepts.
 
-The instruction is right. It leaves a beginner with a practical problem: walk up to a prospect, ask what they would pay for an idea, and you get an answer that is friendly, quick and close to worthless.
+The instruction is right, and the book describes several ways to ask. A beginner without a research budget still faces a practical problem: walk up to a prospect, ask what they would pay for an idea, and you get an answer that is friendly, quick and close to worthless.
 
 ## The Upgrade
 

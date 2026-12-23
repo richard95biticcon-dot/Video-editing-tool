@@ -24,7 +24,7 @@ Being good at a subject does not make your content worth following, because your
 
 In *Content Inc.*, Joe Pulizzi describes two steps that come before any publishing.
 
-The **sweet spot** is the overlap between something you have real knowledge or skill in and something a particular audience needs or wants. Expertise with no audience need is a hobby. An audience need you know little about is a topic you will cover badly.
+The **sweet spot** is the overlap between something you have real knowledge or skill in and something a particular audience needs or wants. That is the revised edition's wording; the first edition paired knowledge with your own passion instead of an audience need. Expertise with no audience need is a hobby. An audience need you know little about is a topic you will cover badly.
 
 The sweet spot alone is rarely enough, because others usually occupy it too. So the second step is the **content tilt**: the differentiating angle on that territory, placed where there is little or no competition, so that you have a realistic chance of becoming the leading source for it.
 

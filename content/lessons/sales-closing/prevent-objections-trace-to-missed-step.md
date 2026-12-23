@@ -22,13 +22,13 @@ A recurring objection is a symptom with a cause earlier in the conversation. If 
 
 ## The Baseline
 
-Neil Rackham's research for *SPIN Selling* challenged the belief that objection handling is the mark of a strong seller. His team observed that successful sellers were not noticeably better at rebuttals. They simply received fewer objections, because of what they did before presenting.
+Neil Rackham's research for *SPIN Selling* challenged the belief that objection handling is the mark of a strong seller. He reports that skill at rebuttals mattered less than sales training assumed. The more skilled sellers received fewer objections in the first place, because of what they did before presenting.
 
 The mechanism he described is about timing. When a seller describes what the product does before the buyer has said, in their own words, that they want a problem solved, the buyer has nothing to weigh the solution against. So they weigh it against the price, or against their doubts. Rackham's conclusion was that a large share of objections are created by the seller, and that developing the need first is a more reliable skill than answering resistance afterwards.
 
 ## The Upgrade
 
-Rackham explains one cause: solutions offered too early. In practice there are several upstream gaps, and each one produces a recognisable family of objections. That makes prevention something you can diagnose from your own calls.
+Rackham concentrates on one cause: solutions offered too early. In practice there are several upstream gaps, and each one produces a recognisable family of objections. That makes prevention something you can diagnose from your own calls.
 
 ### The five gaps
 

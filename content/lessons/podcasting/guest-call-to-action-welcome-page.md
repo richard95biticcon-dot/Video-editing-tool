@@ -22,7 +22,7 @@ The person hearing you on a podcast is probably driving, cooking or walking a do
 
 ## The Baseline
 
-In *Podcast Guest Profits*, Tom Schwab makes the case that guesting should be run as a lead channel, not a publicity exercise. A listener who has spent half an hour with you arrives far warmer than a visitor from a search result, and he argues that sending them to your home page wastes that warmth: they land among menus and messages written for strangers and have to work out what to do. His answer is a dedicated welcome page for podcast listeners, with offers suited to people at different levels of readiness.
+In *Podcast Guest Profits*, Tom Schwab makes the case that guesting should be run as a lead channel, not a publicity exercise. A listener who has spent half an hour with you arrives far warmer than a visitor from a search result, and he argues that sending them to your home page wastes that warmth: they land among menus and messages written for strangers and have to work out what to do. His answer, in the book and in his later teaching, is a dedicated welcome page for podcast listeners, with more than one way to respond depending on how ready they are.
 
 ## The Upgrade
 

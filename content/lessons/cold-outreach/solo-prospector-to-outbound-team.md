@@ -25,11 +25,11 @@ Hiring someone to prospect does not create an outbound process. It multiplies wh
 
 *Predictable Revenue* by Aaron Ross and Marylou Tyler argues that prospecting and closing are different jobs and suffer when one person does both. Closers put off prospecting when deals heat up, so the pipeline swings between full and empty. Their answer is specialization: one role dedicated to creating new opportunities, another to closing them.
 
-Trish Bertuzzi's *The Sales Development Playbook* adds a design choice. A prospecting role can be built to **set introductory meetings**, where the closer does the qualifying, or to **generate qualified opportunities**, where the prospector qualifies first. Which you choose depends on how complex the sale is and how much the closer's time costs, and it shapes who you hire and what you measure.
+Trish Bertuzzi's *The Sales Development Playbook* adds a design choice. A prospecting role can be built to **set introductory meetings**, where the closer does the qualifying, or to **generate qualified opportunities**, where the prospector qualifies first. She ties the choice to the company's situation, such as how established its market and message are, and it shapes who you hire and what you measure.
 
 ## The Upgrade
 
-Both books were written with funded sales teams in mind. A founder or small agency needs four things they leave open: when to hand off, what exactly to hand over, how to pay, and to whom.
+Both books speak mainly to companies building a sales team. A founder or small agency still has four things to settle for a business of their size: when to hand off, what exactly to hand over, how to pay, and to whom.
 
 ### 1. The readiness rule
 

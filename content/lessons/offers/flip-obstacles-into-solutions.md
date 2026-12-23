@@ -22,13 +22,13 @@ Every obstacle your buyer faces can be reversed into a solution, but not every s
 
 ## The Baseline
 
-In *$100M Offers*, Alex Hormozi follows the problem list with a mechanical step. Take each problem and restate it as its solution, usually by writing "how to" in front of the reversed problem. "I don't have time to cook" becomes "how to make dinner in ten minutes". Then, for each solution, brainstorm the different ways you could deliver it, without judging them yet.
+In *$100M Offers*, Alex Hormozi follows the problem list with a mechanical step. Take each problem and restate it as its solution, usually by writing "how to" in front of the reversed problem. To illustrate with an example of our own: "I don't have time to cook" becomes "how to make dinner in ten minutes". Then, for each solution, brainstorm the different ways you could deliver it, without judging them yet.
 
 The step is valuable because it produces wording buyers recognise at once: the solution names their own complaint with the outcome reversed. It also generates far more options than a founder would otherwise consider.
 
 ## The Upgrade
 
-Run as written, the exercise gives you 40 solutions and several delivery ideas for each. The temptation is to build as many as possible. That raises delivery cost, buries the strong components and commits you to things few buyers asked for. A tagging table adds the three decisions the brainstorm leaves open.
+Run in full, the exercise can leave you with dozens of solutions and several delivery ideas for each. The temptation is to build as many as possible. That raises delivery cost, buries the strong components and commits you to things few buyers asked for. Hormozi's own next step trims the list by weighing cost against value. The tagging table below, this lesson's addition, makes three decisions explicit before you reach that trim.
 
 ### Tag 1: the lever
 

@@ -26,7 +26,7 @@ Joe Pulizzi's *Content Inc.* gives two ideas for choosing what to make.
 
 The **sweet spot** is the overlap between something you know or can do unusually well and something a definable audience wants. It keeps you away from subjects you cannot sustain and subjects nobody is asking about.
 
-The sweet spot is rarely enough, because other people share it. So he adds the **content tilt**: the angle on the sweet spot that separates you, ideally one where you face little or no competition. The tilt might be a narrower audience, a different point of view, or a format nobody else in the field uses. His test is blunt: if your content disappeared, would anyone notice a gap?
+The sweet spot is rarely enough, because other people share it. So he adds the **content tilt**: the angle on the sweet spot that separates you, ideally one where you face little or no competition. The tilt might be a narrower audience, an underserved subtopic, or a format nobody else in the field uses. A blunt way to test it: if your content disappeared, would anyone notice a gap?
 
 ## The Upgrade
 

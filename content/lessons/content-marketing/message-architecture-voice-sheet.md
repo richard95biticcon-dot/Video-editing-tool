@@ -22,7 +22,7 @@ Adjectives do not make writing consistent. Two people told to sound "friendly an
 
 ## The Baseline
 
-In *Content Strategy at Work*, Margot Bloomstein describes **message architecture**: a hierarchy of communication goals that reflects a shared vocabulary inside the organisation. It is not a tagline or a list of features. It is an ordered statement of what every piece of communication should convey, such as being seen as approachable first and technically rigorous second.
+In *Content Strategy at Work*, Margot Bloomstein describes **message architecture**: the organisation's communication goals placed in priority order and expressed in words its people have agreed on. It is not a tagline or a list of features. It is an ordered statement of what every piece of communication should convey, such as being seen as approachable first and technically rigorous second.
 
 She arrives at it with a card sort. Stakeholders are given a large set of adjectives on cards and sort them into three groups: who we are now, who we would like to be, and who we are not. They then narrow the aspirational group, cluster related words, and rank the clusters. The ranking is the valuable part, because it settles in advance what wins when two qualities pull against each other.
 

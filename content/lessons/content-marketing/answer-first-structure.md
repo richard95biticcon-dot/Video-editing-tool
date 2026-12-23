@@ -22,18 +22,18 @@ Most people who open your piece will see the top of it and a handful of headings
 
 ## The Baseline
 
-In the late 1990s Jakob Nielsen, with colleagues at what became Nielsen Norman Group, published usability research under the title *How Users Read on the Web*. The short version of the finding: they mostly do not. People scan a page, picking out individual words, headings and sentences, and decide quickly whether to stay.
+In 1997 Jakob Nielsen published a short article, *How Users Read on the Web*, reporting usability studies he had run with John Morkes. It is now hosted by Nielsen Norman Group, the firm Nielsen went on to co-found. The short version of the finding: most people do not read a web page word by word. They scan it, stopping only at the words, headings and sentences that look relevant to them.
 
 From that came guidance that still holds:
 
 - **Inverted pyramid.** Borrowed from news writing: start with the conclusion, then supporting detail, then background.
 - **Meaningful subheadings.** Headings that say what a section contains, not clever ones.
-- **One idea per paragraph**, because a scanner who skips the first few words of a paragraph will miss a second idea buried in it.
+- **One idea per paragraph**, because a scanner who is not caught by a paragraph's opening words moves on, and any second idea goes unread.
 - Highlighted keywords, bulleted lists and fewer words overall.
 
 ## The Upgrade
 
-Two things have changed since that guidance was written. Reading happens mostly on phones, where the first screen holds perhaps a headline and two short paragraphs. And a growing share of readers get a machine-made summary: search features and AI assistants pull passages out of pages and present them without the surrounding text. A passage that depends on the paragraph before it gets mangled or ignored.
+Two things have changed since that guidance was written. Much reading now happens on phones, where the first screen holds perhaps a headline and two short paragraphs. And a growing share of readers get a machine-made summary: search features and AI assistants pull passages out of pages and present them without the surrounding text. A passage that depends on the paragraph before it gets mangled or ignored.
 
 How these systems choose passages is not public and keeps changing, so do not treat any of this as a ranking trick. The durable principle is simpler: write each part so that it still makes sense when it is lifted out and read alone. That serves the human scanner and the machine equally.
 

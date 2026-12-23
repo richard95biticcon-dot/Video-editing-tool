@@ -31,7 +31,7 @@ In *Who Not How*, Dan Sullivan with Benjamin Hardy propose a change of question.
 
 ## The Upgrade
 
-Both books treat dependence on the owner as a defect to engineer out. In a personal brand, some of that dependence is the product. People subscribed for your judgment, not for a competent summary of your topic. Delegate the wrong thing and the audience notices within weeks, usually without being able to say why: the posts are fine, and nobody forwards them any more. AI drafting tools make this failure faster, because they can produce plausible text in roughly your style with none of your opinions in it.
+Both books push in one direction: take work off the owner. Neither was written about a business whose product is one person's name and judgment, and in a personal brand some of that dependence is the product. People subscribed for your judgment, not for a competent summary of your topic. Delegate the wrong thing and the audience tends to notice, often without being able to say why: the posts are fine, and nobody forwards them any more. AI drafting tools make this failure faster, because they can produce plausible text in roughly your style with none of your opinions in it.
 
 So the useful question is not how to remove yourself but which parts must stay you. Three tools answer it.
 

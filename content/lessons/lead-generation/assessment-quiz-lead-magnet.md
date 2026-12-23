@@ -27,7 +27,7 @@ Ryan Levesque's *Ask* is built on a simple observation: people in the same marke
 
 That lines up with one of the lead magnet types Alex Hormozi describes in *$100M Leads*: the kind that reveals a problem. The lead learns something uncomfortable but useful about their situation, and solving it is what you sell.
 
-Both sources give you the strategy. Neither hands you a build sheet, and that is where most first attempts go wrong: too many questions, vague results, and outcomes that tell everyone they are doing rather well.
+Both sources give you the strategy, and Levesque's book sets out his own full survey process. What a first-time builder needs is a short build sheet, because first attempts tend to go wrong in the same places: too many questions, vague results, and outcomes that tell everyone they are doing rather well.
 
 ## The Upgrade
 

@@ -27,7 +27,7 @@ In *$100M Leads*, Alex Hormozi argues that content builds an audience by giving:
 
 Gary Vaynerchuk made a similar point earlier with the image of several jabs before a right hook. Both treat goodwill as a balance you build up and spend.
 
-The principle holds. The trouble is in how it gets applied: teams turn it into a ratio, such as three gives per ask, and follow it mechanically.
+The principle holds. Hormozi points to the give-to-ask ratios of established media as a reference point, not a formula. The trouble is in how the idea gets applied: teams turn it into a fixed ratio, such as three gives per ask, and follow it mechanically.
 
 ## The Upgrade
 

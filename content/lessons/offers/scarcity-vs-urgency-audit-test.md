@@ -30,7 +30,7 @@ Alex Hormozi, in *$100M Offers*, splits the idea into two levers a seller can de
 - **Scarcity** is a limit on quantity: a fixed number of seats, units, clients or bonuses.
 - **Urgency** is a limit on time: a date after which the offer closes or changes.
 
-His practical point is that most offers have neither, so buyers have no cost for deciding later, and "later" quietly becomes "never".
+The practical consequence: an offer with neither gives buyers no cost for deciding later, and "later" quietly becomes "never".
 
 ## The Upgrade
 

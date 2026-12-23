@@ -29,7 +29,7 @@ In his Harvard Business Review article *Marketing Success Through Differentiatio
 - **Augmented product:** what you add beyond what the buyer expected. This is where competitors differ from one another.
 - **Potential product:** everything that could still be done to attract and keep the customer, not yet built.
 
-Levitt also observed that the rings move. Once buyers get used to an extra, they stop seeing it as extra and start demanding it. Geoffrey Moore later built on this in *Crossing the Chasm* under the name "whole product": the full set of things a customer needs in order to get the result they bought for.
+Levitt also made clear that the rings are not fixed: what buyers expect, and which extras still win their business, varies between customers and changes as they gain experience. Later marketing writers sharpened this into a familiar rule of thumb: once buyers get used to an extra, they stop seeing it as extra and start demanding it. Geoffrey Moore, crediting Levitt, built on the model in *Crossing the Chasm* under the name "whole product": the full set of things a customer needs in order to get the result they bought for.
 
 ## The Upgrade
 
@@ -41,7 +41,7 @@ List every component of your offer on its own row and assign it one ring. Then a
 
 ### 2. Look for augmentation where it now lives
 
-When Levitt wrote, extra information and extra features were strong augmentations. Today a buyer can get competent explanations, templates and basic functionality free or nearly free, including from AI tools. Guides, tutorials and feature lists have drifted into the expected ring. Augmentation that still holds tends to come from three sources:
+For a long time, extra information and extra features could work as augmentations. Today a buyer can get competent explanations, templates and basic functionality free or nearly free, including from AI tools. Guides, tutorials and feature lists have drifted into the expected ring. Augmentation that still holds tends to come from three sources:
 
 | Source | What it is | Example components |
 | --- | --- | --- |

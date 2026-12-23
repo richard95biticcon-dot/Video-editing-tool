@@ -22,7 +22,7 @@ Your back catalogue already answers many of the questions your prospects ask on 
 
 ## The Baseline
 
-In *They Ask, You Answer*, Marcus Sheridan describes assignment selling. Before a sales conversation, you ask the prospect to read or watch specific educational content that covers the questions buyers always raise: cost, problems, comparisons, how the process works. The prospect arrives informed, so the meeting is spent on their situation instead of on basics. Sheridan also treats the assignment as a filter. A prospect who will not spend a little time preparing for a significant purchase is telling you something about how serious they are.
+In *They Ask, You Answer*, Marcus Sheridan describes assignment selling. Before a sales conversation, you ask the prospect to read or watch specific educational content that covers the questions buyers always raise, such as cost, problems and comparisons with the alternatives. The prospect arrives informed, so the meeting is spent on their situation instead of on basics. Sheridan also treats the assignment as a filter. A prospect who will not spend a little time preparing for a significant purchase is telling you something about how serious they are.
 
 The method depends on having content that answers real buyer questions candidly, including the uncomfortable ones.
 

@@ -106,7 +106,7 @@ Extraction takes 80 minutes. After twelve episodes her log shows the email produ
 ## Common Mistakes
 
 - **Adding a fourth and fifth format because the tools make it easy.** AI clipping tools lower the cost of cutting, not the cost of choosing. Stay at three until one clearly earns its place.
-- **Letting software pick the clips.** Automated picks favour loud or fast passages. Use tools to cut and caption the sections you marked.
+- **Letting software pick the clips.** Automated picks are made without knowing your listener or the point of the episode. Use tools to cut and caption the sections you marked.
 - **Asking clip questions that need the previous ten minutes.** Test each question: would the answer make sense to someone who heard nothing else?
 - **Counting views as success.** Record follower and opt-in signals per format, even if rough.
 - **Turning the interview into a clip factory.** Two planned questions is the limit. The rest of the conversation belongs to the listener of the full episode.

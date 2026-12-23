@@ -22,7 +22,7 @@ Your first product is rarely a new idea. It is something you have already explai
 
 ## The Baseline
 
-Jack Butcher built Visualize Value around a principle he summarizes as build once, sell twice. Client work is sold one time: you do it, you are paid, and the next client means doing it again. A product is an asset: the effort goes in once and the result can be sold to many people without more of your hours. His suggested path is practical. Do the work for clients first, notice what you solve again and again, then turn that solution into something that sells while you are doing other things.
+Jack Butcher built Visualize Value around a principle he summarizes as build once, sell twice. Client work is sold one time: you do it, you are paid, and the next client means doing it again. A product is an asset: the effort goes in once and the result can be sold to many people without more of your hours. The path he describes is practical: do the work for clients first, then turn what that work taught you into something that sells while you are doing other things.
 
 The principle is sound and it changes how you look at a calendar full of client work. What it leaves open is the choice. Anyone with a few years of experience repeats dozens of things. Most people pick the one they find most interesting, which is usually the most advanced, the least requested and the hardest to teach.
 

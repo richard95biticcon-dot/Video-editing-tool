@@ -24,7 +24,7 @@ The best topic list you will ever have is already being spoken aloud inside your
 
 In *They Ask, You Answer*, Marcus Sheridan argues that the business that teaches buyers most honestly earns their trust, and that the teaching should start with the questions buyers already ask. His starting exercise is simple: gather the people who talk to customers, such as sales, service and the owner, and brainstorm every question they have ever been asked. Each question becomes a title, and each title becomes a piece of content that answers it plainly, including the awkward ones.
 
-The exercise works. One session usually produces more useful topics than a month of keyword browsing, because the questions come from people who are close to spending money.
+The exercise works. One session can produce more useful topics than a month of keyword browsing, because the questions come from people who are close to spending money.
 
 ## The Upgrade
 

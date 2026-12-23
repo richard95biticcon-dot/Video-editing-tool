@@ -33,9 +33,9 @@ Her central argument is integration. Communications teams used to treat these as
 
 ## The Upgrade
 
-PESO is usually drawn as four overlapping circles, which describes a whole communications programme. It does not tell a three-person team what to do on Monday with one finished report. The most tempting route is paid, because it is the only one that works on demand.
+PESO is usually drawn as four overlapping circles, which describes a whole communications programme. Dietrich herself says that, whatever the order of the letters, the work should start with owned media. What the diagram does not give a three-person team is the step-by-step for one finished report on a Monday, or a test for when paid is justified. The most tempting route is paid, because it is the only one that works on demand.
 
-Turn the model into a **per-piece plan with an order of operations**: owned, then shared, then earned, then paid. Each stage has a job and a gate.
+Turn the model into a **per-piece plan with an order of operations**: owned first, as she advises, then shared, then earned, then paid. Each stage has a job and a gate.
 
 | Stage | Job | Gate to the next stage |
 | --- | --- | --- |

@@ -31,7 +31,7 @@ Together these suggest a cheap price can do two kinds of damage: it can put off 
 
 ## The Upgrade
 
-Read carelessly, the baseline says "charge more and people will think you are better". That fails often, and the original accounts do not say when. Two additions make the idea safe to use.
+Read carelessly, the baseline says "charge more and people will think you are better". That fails often. Cialdini points to the condition, buyers who cannot judge quality for themselves, but the popular retelling drops it. Two additions make the idea safe to use.
 
 ### The signal test: when price speaks
 

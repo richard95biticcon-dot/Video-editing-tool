@@ -22,7 +22,7 @@ Standards written in a calm week hold in a bad month; standards left in your hea
 
 ## The Baseline
 
-In *To Sell Is Human*, Daniel Pink argues that selling at its best is a form of service, and he offers two questions to test any attempt to move someone. If the person agrees to buy, will their life be better? And when the interaction is over, will the world be a better place than before it began? If either answer is no, he says, you are doing something wrong.
+In *To Sell Is Human*, Daniel Pink argues that selling at its best is a form of service, and he offers two questions to test any attempt to move someone. The first asks whether the buyer's own life will improve if they say yes. The second asks whether the world will be a little better off once the exchange is over. A no to either, he argues, means the approach needs to change.
 
 The test is a good compass. Its limit is that it relies on your judgment at the moment your judgment is least reliable. With rent due and a hesitant buyer in front of you, almost any sale can be made to look like it improves their life.
 

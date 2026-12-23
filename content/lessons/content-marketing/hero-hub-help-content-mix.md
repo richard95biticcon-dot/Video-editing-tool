@@ -25,7 +25,7 @@ Hero, Hub, Help names three kinds of content. Its more useful job is as a budget
 Google published the framework in its YouTube Creator Playbook for Brands as a way to programme a channel. The first version called the three tiers Hero, Hub and Hygiene; the third was later renamed Help.
 
 - **Help** is always-on content that answers what your audience is already searching for: how-tos, explanations, fixes. People pull it toward themselves when they need it.
-- **Hub** is regularly scheduled content made for people who already know you. It gives them a reason to subscribe and return.
+- **Hub** is regularly scheduled content pushed to your best prospects and built around what they care about. It gives them a reason to subscribe and return.
 - **Hero** is the large, occasional piece aimed at a broad audience, usually tied to a launch or a moment and pushed hard to reach people who have never heard of you.
 
 The playbook's point was that a channel needs all three working together: Help brings people in through their own questions, Hub keeps them, and Hero creates spikes of new attention that the other two convert into a lasting audience.
@@ -127,4 +127,4 @@ Write down your content hours for last month. Next to each piece you produced, m
 - [ ] The reach of its best-performing instalment
 - [ ] How many of the top buyer questions it has covered
 
-**Why:** Hub exists to give known audiences a reason to return, so returning audience across the run is the right measure. Single-instalment reach, same-month sales and question coverage belong to other tiers or to no tier.
+**Why:** Hub exists to give its audience a reason to return, so returning audience across the run is the right measure. Single-instalment reach, same-month sales and question coverage belong to other tiers or to no tier.

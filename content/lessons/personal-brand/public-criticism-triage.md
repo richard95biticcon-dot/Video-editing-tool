@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-When you are criticized in public, the damage rarely comes from the criticism. It comes from the reply you write in the first hour. A person working alone needs a rule simple enough to run while their heart is pounding: answer two questions, take the one response they point to, and do nothing else.
+When you are criticized in public, the worst damage often comes less from the criticism than from the reply you write in the first hour. A person working alone needs a rule simple enough to run while their heart is pounding: answer two questions, take the one response they point to, and do nothing else.
 
 ## The Baseline
 

@@ -31,7 +31,7 @@ The lesson most marketers took away is simple: show a big number first, and your
 
 ## The Upgrade
 
-That takeaway is half right, and the wrong half is expensive. The experiments used numbers people had no reason to distrust. Your buyer has every reason. They have seen crossed-out prices nobody ever paid and "total value" stacks that add up to a fantasy. An anchor the buyer disbelieves does not lift your price; it lowers their trust in everything else on the page.
+That takeaway is half right, and the wrong half is expensive. The experiments used openly arbitrary numbers that made no claim, so participants had nothing to distrust. A number on a sales page is a claim, and your buyer has every reason to doubt it. They have seen crossed-out prices nobody ever paid and "total value" stacks that add up to a fantasy. An anchor the buyer disbelieves does not lift your price; it lowers their trust in everything else on the page.
 
 So replace the arbitrary anchor with one the buyer can check. There are three.
 

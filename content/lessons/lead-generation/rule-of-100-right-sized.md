@@ -32,7 +32,7 @@ The logic is sound. Small, irregular effort produces small, irregular data, so y
 
 ## The Upgrade
 
-The principle is volume held over a long window. The number 100 is a round figure, and it has two blind spots. It ignores capacity: one hundred personalized messages is a full working day for many people, so the quota collapses in week two and takes the habit with it. And it has no feedback loop: one hundred days is a long time to repeat a message nobody answers.
+The principle is volume held over a long window. The number 100 is a round figure, and applied literally it has two blind spots. It ignores capacity: one hundred personalized messages is a full working day for many people, so the quota collapses in week two and takes the habit with it. And on its own it has no feedback loop: one hundred days is a long time to repeat a message nobody answers.
 
 ### 1. Right-size the quota
 

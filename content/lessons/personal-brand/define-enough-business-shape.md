@@ -101,7 +101,7 @@ Her worksheet:
 
 The gap is large, so solo as currently run does not work. Her week log shows why: 14 of her 50 weekly hours go to audio editing, show notes, invoicing and class scheduling. None of it needs her voice or judgment.
 
-Shape: **solo with contractors.** An editor and a part-time assistant, paid by the task, cost about €11,000 a year. She adds that to C, which lifts the enough number to roughly €94,650. She also raises group-class prices and drops her lowest-yield offer, a €9 monthly phrase club that consumed six hours a week.
+Shape: **solo with contractors.** An editor and a part-time assistant, paid by the task, cost about €11,000 a year. She adds that to C, which lifts the enough number to roughly €94,300. She also raises group-class prices and drops her lowest-yield offer, a €9 monthly phrase club that consumed six hours a week.
 
 Her decline rules: no hires on payroll; no new recurring show or series unless an existing one ends; no partnership whose main benefit is exposure.
 

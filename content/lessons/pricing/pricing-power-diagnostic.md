@@ -26,8 +26,7 @@ price increase stops being an act of courage and becomes a conclusion.
 
 Warren Buffett has said, in remarks that are widely repeated, that the most important thing he looks at when
 judging a business is its pricing power: whether it can raise prices without losing customers to a competitor.
-His companion point is that a business which has to agonize before a modest increase is a weak one, however
-good its other numbers look.
+His companion point is that a business which has to agonize before even a small increase is a poor one.
 
 The idea is sound. Pricing power is what remains when the buyer has options and chooses you anyway. It is the
 result of differentiation, trust and switching costs, all compressed into one observable behavior.

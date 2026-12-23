@@ -28,7 +28,7 @@ His central argument is that superfans are made, not found. They come from a run
 
 ## The Upgrade
 
-The pyramid tells you where people should go. It gives you no way to know where they are. Without counts, "build community" stays a mood, and you cannot tell whether last month's effort moved anyone. Three additions turn the pyramid into an instrument.
+The pyramid tells you where people should go, and the book concentrates on the experiences that move them there. This lesson adds a way to count where they are now. Without counts, "build community" stays a mood, and you cannot tell whether last month's effort moved anyone. Three additions turn the pyramid into an instrument.
 
 ### 1. Define each level by a behavior you can observe
 

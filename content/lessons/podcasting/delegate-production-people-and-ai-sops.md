@@ -28,7 +28,7 @@ For a podcast, the standard application is to write procedures for editing, show
 
 ## The Upgrade
 
-Applied literally, "document everything and hand it off" produces a show that sounds like every other show. Gerber's model assumes the product can be fully specified. A podcast's value sits partly in one person's judgment, which cannot. Four additions adapt it.
+Applied literally, "document everything and hand it off" produces a show that sounds like every other show. Gerber's model, built around a business that can be replicated like a franchise, fits best where the work can be fully specified. A podcast's value sits partly in one person's judgment, which cannot. Four additions adapt it.
 
 ### 1. The keep-or-delegate split
 

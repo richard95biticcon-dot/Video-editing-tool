@@ -35,11 +35,11 @@ Hormozi tells you effort lowers value. Fogg tells you what kinds of effort exist
 
 ### 1. Walk the first thirty days as the customer
 
-Most abandonment happens early, while new behavior is still fragile. List every step the customer has to take from payment to day thirty, including the ones you do not think of as steps: finding a password, gathering documents, telling someone at home or work.
+Abandonment often happens early, while new behavior is still fragile. List every step the customer has to take from payment to day thirty, including the ones you do not think of as steps: finding a password, gathering documents, telling someone at home or work.
 
 ### 2. Score each step on six costs
 
-Score 0 (none) to 3 (heavy). The first five are Fogg's ability factors. The sixth is the addition.
+Score 0 (none) to 3 (heavy). The first five are the ability factors from *Tiny Habits*. The sixth is added here. It is not in that list, though Fogg's earlier writing on simplicity included a related factor, going against social norms; this audit widens it to any exposure in front of other people.
 
 | Cost | Question to ask about the step |
 | --- | --- |
@@ -50,7 +50,7 @@ Score 0 (none) to 3 (heavy). The first five are Fogg's ability factors. The sixt
 | Routine fit | Does it break an existing habit or need a new one? |
 | **Social cost** | What must they admit, expose or change in front of other people? |
 
-Social cost is the one audits miss. Showing messy records to a professional, telling a team the old way is ending, practising a skill badly in front of a group: none of these takes long or costs money, and each stops people cold.
+Social cost is the one audits tend to miss. Showing messy records to a professional, telling a team the old way is ending, practising a skill badly in front of a group: none of these takes long or costs money, and each stops people cold.
 
 ### 3. Remove the peak, not the average
 

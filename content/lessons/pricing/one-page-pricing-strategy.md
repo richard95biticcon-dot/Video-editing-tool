@@ -11,7 +11,7 @@ objectives:
   - "Draft a first version alone in one hour using timed blocks and marked guesses"
   - "Apply the page-first rule to a live pricing request and decide whether the page or the request should change"
 builds_on:
-  - "Madhavan Ramanujam and Georg Tacke — Monetizing Innovation: a written pricing strategy covering goals, price positioning, the monetization model and principles for promotions and competitive reactions"
+  - "Madhavan Ramanujam and Georg Tacke — Monetizing Innovation: a written pricing strategy document built on clear goals, the type of pricing strategy, price-setting principles and principles for promotional and competitive reactions"
 tags: ["pricing-strategy", "pricing-policy", "templates", "discount-rules", "solo-founders"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Most pricing damage is done in moments: a prospect pushes back on a call, a riva
 
 ## The Baseline
 
-In *Monetizing Innovation*, Madhavan Ramanujam and Georg Tacke argue that a company should write its pricing strategy down before setting any price. Their document covers what the pricing is meant to achieve, where the offer sits against the market, how the product will be monetized, and principles agreed ahead of time for promotions and for reacting to competitors. The purpose is to stop pricing from being improvised deal by deal by whoever is under the most pressure.
+In *Monetizing Innovation*, Madhavan Ramanujam and Georg Tacke argue that a company should put its pricing strategy in writing instead of improvising it. Their document has four building blocks: clear goals for the pricing, the type of pricing strategy (aim for the most revenue or profit now, price low to penetrate the market, or price high and skim), the principles by which prices will be set, and principles agreed ahead of time for promotions and for reacting to competitors. The purpose is to stop pricing from being improvised deal by deal by whoever is under the most pressure.
 
 The book is written largely for companies with product teams and executive committees. A freelancer or five-person business rarely writes the document at all, and when one does it tends to be filed and forgotten.
 

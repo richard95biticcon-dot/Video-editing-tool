@@ -23,7 +23,7 @@ A guarantee only works if it removes the risk the buyer is actually afraid of. M
 
 ## The Baseline
 
-Jay Abraham made risk reversal a core strategy in *Getting Everything You Can Out of All You've Got*. His argument: in every transaction, one side carries the risk that things will go wrong. Usually the seller leaves it with the buyer, and the buyer's hesitation is the price the seller pays. If you believe in what you sell, take that risk onto your own shoulders and say so plainly. The barrier to buying drops, and you are the party best placed to carry the risk because you control the delivery.
+Jay Abraham made risk reversal a core strategy in *Getting Everything You Can Out of All You've Got*. His argument: in every transaction, one side carries the risk that things will go wrong. Usually the seller leaves it with the buyer, and the buyer's hesitation is the price the seller pays. If you believe in what you sell, take that risk onto your own shoulders and say so plainly. The barrier to buying drops. It also makes sense on its own terms: you control the delivery, so you are the party best placed to carry the risk.
 
 In practice, this teaching has been compressed into a habit: add a money-back guarantee. That handles one risk well and ignores the others.
 

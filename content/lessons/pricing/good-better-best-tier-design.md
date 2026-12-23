@@ -29,7 +29,7 @@ The logic is that a single price is wrong for most people: too high for some, to
 
 ## The Upgrade
 
-The baseline tells you to make three versions. It does not tell you what decides the contents of each, so most tier pages become a feature list sliced into three columns of increasing length. Three additions fix that.
+Mohammed does give guidance on choosing features and fences for each version. In practice, though, many tier pages still become a feature list sliced into three columns of increasing length, because nothing ties each column to a buyer. Four additions fix that.
 
 ### 1. One tier, one segment
 

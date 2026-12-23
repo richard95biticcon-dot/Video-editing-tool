@@ -11,7 +11,7 @@ objectives:
   - "Write a method box and apply claim-size rules so findings are never stretched beyond the sample"
   - "Plan a quarter of derivative content from a single study before the data is collected"
 builds_on:
-  - "Andy Crestodina — Content Chemistry and Orbit Media's annual blogger survey: original research and the missing statistic"
+  - "Andy Crestodina — Orbit Media articles and the firm's annual blogger survey: original research and the missing statistic"
 tags: ["original-research", "surveys", "data-storytelling", "research-ethics", "repurposing"]
 updated: "2026-12"
 ---

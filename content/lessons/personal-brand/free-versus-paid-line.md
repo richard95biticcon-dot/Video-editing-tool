@@ -22,9 +22,9 @@ You can publish your best thinking free and still have plenty to sell, because i
 
 ## The Baseline
 
-In *Authority*, Nathan Barry makes the case for a habit he calls teach everything you know. His argument: when you teach in public what you have learned, without holding back the good parts, strangers find you, come to trust you and see you as someone who knows the subject. That audience and that trust are what a later book, course or service is sold to. Hoarding knowledge protects nothing, since most of it can be found elsewhere, and it leaves you unknown.
+In *Authority*, Nathan Barry makes the case for a habit he calls teach everything you know. His argument: when you teach in public what you have learned, without holding back the good parts, strangers find you, come to trust you and see you as someone who knows the subject. That audience and that trust are what a later book, course or service is sold to. Holding knowledge back, on this view, mostly keeps you unknown.
 
-It leaves one practical question open, and it stops many experts from publishing at all: if everything is free, what is the product? The honest answer in the current market is sharper still. An AI assistant will now produce a competent summary of almost any topic on request, so plain information is worth even less than when Barry wrote.
+One practical question stops many experts from following the advice at all: if everything is free, what is the product? This lesson answers it with a sorting rule of its own. The question is sharper still in the current market. An AI assistant will now produce a competent summary of almost any topic on request, so plain information is worth even less than when Barry wrote.
 
 ## The Upgrade
 

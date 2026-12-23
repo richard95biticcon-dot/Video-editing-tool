@@ -22,7 +22,7 @@ A bonus nobody opens adds nothing after the sale and, once buyers learn to expec
 
 ## The Baseline
 
-Alex Hormozi makes a practical point about bonuses in *$100M Offers*: tools, checklists and similar shortcuts tend to be better bonuses than extra trainings. More training asks the buyer for more hours and more effort, which lowers value in his equation. A tool does the opposite. It shortens the path and reduces what the buyer has to work out alone, so it is both more appealing and cheaper for you to deliver.
+Alex Hormozi makes a practical point about bonuses in *$100M Offers*: tools, checklists and similar shortcuts tend to be better bonuses than extra trainings. More training asks the buyer for more hours and more effort, which lowers value in his equation. A tool does the opposite. It shortens the path and reduces what the buyer has to work out alone, so the buyer values it more.
 
 ## The Upgrade
 

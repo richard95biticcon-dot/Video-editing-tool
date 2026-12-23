@@ -22,13 +22,13 @@ Most outbound programmes produce too few replies to support the tests people run
 
 ## The Baseline
 
-Claude Hopkins, in *Scientific Advertising*, made the case that advertising should not be settled by opinion. Run one approach against another under the same conditions, count the responses each brings in, and let the count decide. He worked with mail-order advertising, where coded coupons made it possible to trace every response to the advertisement that produced it and where a single test could reach many thousands of readers.
+Claude Hopkins, in *Scientific Advertising*, made the case that advertising should not be settled by opinion. Run one approach against another under the same conditions, count the responses each brings in, and let the count decide. His model was mail-order and coupon advertising, where keyed coupons made it possible to trace a response to the advertisement that produced it and where a test could reach thousands of readers.
 
-The logic is sound and is the foundation of every split test run since.
+The logic is sound and underlies the split tests marketers run today.
 
 ## The Upgrade
 
-The blind spot is scale. A mail-order advertiser counted responses in the hundreds. A founder sending 150 cold emails a week counts positive replies in single digits. At that size, chance alone will regularly make one identical email look twice as good as another. Three tools adapt the method.
+The blind spot is scale. A mail-order advertiser could count responses in the hundreds. A founder sending 150 cold emails a week counts positive replies in single digits. At that size, chance alone will regularly make one identical email look twice as good as another. Three tools adapt the method.
 
 ### 1. A fixed priority order
 

@@ -27,7 +27,7 @@ Daniel Priestley's *Oversubscribed* argues that a business becomes sought after 
 
 Alex Hormozi's *$100M Offers* lists limited seats or slots as a direct form of scarcity: you accept a fixed number of customers, in total or per period, and say so.
 
-Both assume you know what the number should be. Most small businesses do not. They pick a round figure that sounds exclusive, or they have no cap and discover their limit when quality slips.
+Neither sets out in detail how a small business should calculate the number, and most have not. They pick a round figure that sounds exclusive, or they have no cap and discover their limit when quality slips.
 
 ## The Upgrade
 

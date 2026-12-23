@@ -11,7 +11,7 @@ objectives:
   - "Apply a rule for each mark: cut, tighten, explain, or promote to the cold open"
   - "Use transcript and AI editing tools without distorting what a guest meant, and check the edit against the consumption chart"
 builds_on:
-  - "Jessica Abel - Out on the Wire: narrative radio teams improve stories in a group edit, where colleagues say where they were bored, confused or delighted"
+  - "Jessica Abel - Out on the Wire: narrative radio teams improve stories in a group edit, where colleagues listen as an audience would and report how they reacted"
 tags: ["podcasting", "editing", "listener-retention", "ai-assisted-editing", "editorial-ethics"]
 updated: "2026-12"
 ---
@@ -22,9 +22,9 @@ Editing is not removing "um". It is removing every stretch where a listener who 
 
 ## The Baseline
 
-Jessica Abel's *Out on the Wire* documents how narrative radio and podcast teams make their work. A central practice she describes is the group edit: a producer plays or reads a draft to colleagues, who listen straight through and then report their experience as listeners. Where did attention wander? Where did they lose the thread? What moment did they love?
+Jessica Abel's *Out on the Wire* documents how narrative radio and podcast teams make their work. A central practice she describes is the group edit: a producer plays or reads a draft to colleagues, who listen straight through and then report their experience as listeners: the kind of notes that say where attention wandered, where the thread was lost and which moment landed.
 
-The power of the method is that the feedback is about reactions, not taste or technique. Nobody argues about whether a section is good. They report that they were bored at this point, and the producer's job is to work out why. The story gets rebuilt around what held people.
+The power of the method is that the feedback is about reactions, not taste or technique. The useful note is not that a section is bad. It is that a listener was bored at this point, and the producer's job is to work out why. The story gets rebuilt around what held people.
 
 ## The Upgrade
 
@@ -36,7 +36,7 @@ Wait at least a day after recording. Listen at normal speed, away from the editi
 
 ### Three marks, each with a rule
 
-Note a timestamp and a single letter.
+The three letters are this lesson's shorthand, not a system from the book. Note a timestamp and a single letter.
 
 | Mark | It means | Rule |
 | --- | --- | --- |

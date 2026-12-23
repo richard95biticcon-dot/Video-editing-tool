@@ -22,7 +22,7 @@ Price sensitivity is not a personality trait of your customers. It is produced b
 
 ## The Baseline
 
-*The Strategy and Tactics of Pricing* by Thomas Nagle and co-authors sets out a list of effects that raise or lower sensitivity to price. Seven of them cover most small-business cases.
+*The Strategy and Tactics of Pricing* by Thomas Nagle and co-authors sets out a list of effects that raise or lower sensitivity to price, most fully in the editions written with Reed Holden. Seven of them cover most small-business cases; the one-line descriptions below are a summary, not the book's wording.
 
 | Driver | Buyers care less about price when... |
 | --- | --- |
@@ -42,7 +42,7 @@ A list explains sensitivity after the fact. A score predicts it, and shows where
 
 **Weakened: difficult comparison.** If your difference can be written in a feature grid, assume the buyer has seen the grid. Being obscure or confusing no longer protects a price, and making comparison deliberately hard now mostly costs trust. What survives is difference that is hard to copy into a table: results measured with real customers, a named method, a specialism.
 
-**Weakened in compared categories: price-quality.** Where ratings and reviews are plentiful, buyers lean on those instead of price. The lesson Price Is a Message: When a Low Price Makes Buyers Trust You Less covers when the signal still operates.
+**Weakened in compared categories: price-quality.** Where ratings and reviews are plentiful, buyers can lean on those and need price less as a clue. The lesson Price Is a Message: When a Low Price Makes Buyers Trust You Less covers when the signal still operates.
 
 **Still strong: switching cost, end benefit, shared cost and expenditure.** No comparison tool removes the effort of migrating, the importance of the outcome, or the fact that an employer is paying.
 

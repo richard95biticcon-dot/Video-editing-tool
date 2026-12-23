@@ -28,7 +28,7 @@ His prescription has two parts. First, distribution is a planned activity with i
 
 ## The Upgrade
 
-Taken literally, "distribute everything, forever" breaks a small team within a month. Some pieces deserve ten hours of pushing and some deserve ten minutes. What is missing is a way to ration the effort and a number that shows whether the rationing works.
+Applied to every piece without limit, that advice would break a small team within a month. Some pieces deserve ten hours of pushing and some deserve ten minutes. What is missing is a way to ration the effort and a number that shows whether the rationing works.
 
 ### Step one: tier every piece at the brief stage
 

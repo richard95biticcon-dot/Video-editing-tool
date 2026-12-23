@@ -25,18 +25,19 @@ never use those things.
 
 ## The Baseline
 
-Hermann Simon, in *Confessions of the Pricing Man*, treats a price as a structure. Around the headline number sit
-discounts, surcharges, payment terms, package sizes, minimums and conditions, and each one changes what the
-seller ends up with. Two businesses with the same list price can earn very different amounts depending on how
-those elements are set. It follows that you can change what you earn without moving the number customers
-remember.
+Hermann Simon, in *Confessions of the Pricing Man*, shows again and again that a price is rarely a single
+number. His cases include multi-part price structures, bundles and discount systems, and in each the profit
+depends on how the parts are set. Carry that view into a small business and the list of parts grows: around the
+headline number sit discounts, surcharges, payment terms, package sizes, minimums and conditions. Two businesses
+with the same list price can earn very different amounts depending on how those elements are set. It follows
+that you can change what you earn without moving the number customers remember.
 
 That is a powerful observation, and it cuts both ways. The same toolkit, used quietly, produces the practices
 buyers hate most: packs that shrink without a word, and fees that appear on the last screen of checkout.
 
 ## The Upgrade
 
-Simon gives the map. What an owner needs is an order of work and a boundary. Here is a menu of six levers, each
+Simon gives the principle. What an owner needs is an order of work and a boundary. Here is a menu of six levers, each
 with the risk it carries.
 
 | # | Lever | What changes | Who notices | Fairness risk |

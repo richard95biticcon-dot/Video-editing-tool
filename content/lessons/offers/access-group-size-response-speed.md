@@ -26,9 +26,9 @@ Among the delivery choices Alex Hormozi lays out in *$100M Offers* are three tha
 
 - **Personal attention:** one-on-one, small group, or one-to-many.
 - **Support medium:** how help reaches the buyer, such as chat, email, phone, video call or in person.
-- **Response speed:** how fast you reply and during which hours, from around the clock to a set number of days.
+- **Response speed:** how fast you reply, on which days and during which hours, from around the clock to office hours, and from minutes to a day.
 
-Each combination creates a different product at a different price. More personal, more immediate access is worth more and costs more, and Hormozi encourages listing the combinations before settling, because the default most businesses fall into is rarely the best one.
+Each combination creates a different product at a different price. More personal, more immediate access is generally worth more and costs more to provide, and Hormozi encourages listing the combinations before settling on one.
 
 ## The Upgrade
 

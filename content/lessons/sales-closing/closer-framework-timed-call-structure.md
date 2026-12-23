@@ -36,7 +36,7 @@ The order is the insight. Three of the six stages are about the buyer before a s
 
 ## The Upgrade
 
-CLOSER was built around a sale that finishes in one conversation with one person who can say yes. It strains in three places: it has no clock, it has no test for whether a stage is done, and it assumes the decision-maker is on the call. Three additions fix that.
+CLOSER is usually taught for a sale that finishes in one conversation with one person who can say yes. Used as a bare list of six letters, it leaves three things open: there is no clock, no test for whether a stage is done, and no plan for a call where a decision-maker is missing. Three additions fill those gaps.
 
 ### 1. A time budget and an exit checkpoint
 

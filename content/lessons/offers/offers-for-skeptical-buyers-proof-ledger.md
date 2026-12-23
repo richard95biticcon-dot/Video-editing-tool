@@ -25,7 +25,7 @@ A skeptical buyer does not add up your promises; they discount each one by how m
 
 Gary Bencivenga, one of the most respected direct-response copywriters, taught that the real obstacle in most sales is not desire but belief. Prospects usually want the result. What they lack is confidence that this product will deliver it for them. His remedy was to attach proof to every claim and to prefer a modest claim that is fully believed over a large one that is not.
 
-Robert Cialdini supplies the second half. In *Influence* he describes how a communicator who mentions a drawback early is seen as more trustworthy, and the strengths presented afterwards are believed more readily. The admission has to come before the main argument, and the strength that follows should be relevant to the weakness.
+Robert Cialdini supplies the second half. In *Influence* and his later writing he describes how a communicator who mentions a drawback early is seen as more trustworthy, and the strengths presented afterwards are believed more readily. The admission has to come before the main argument, and the strength that follows should be relevant to the weakness.
 
 Put together: prove what you claim, and earn the right to be believed by volunteering what is not perfect.
 

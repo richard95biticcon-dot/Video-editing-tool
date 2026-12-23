@@ -24,7 +24,7 @@ An AI model will write you five hundred opening lines in the time it takes to ma
 
 The common workflow looks like this. You export a prospect list, feed each row to a language model along with whatever it can gather about the company or person (website text, a profile summary, recent news), and ask it to write a one-sentence opener that refers to something specific. The lines are merged into an email template and the campaign goes out.
 
-Done well, this gives a small team the reach that used to need a room of researchers. It is now standard practice, which is exactly the problem: every prospect receives the same style of machine compliment several times a week, and models state guesses with the same confidence as facts.
+Done well, this gives a small team the reach that used to need a room of researchers. It is now standard practice, which is exactly the problem: prospects now receive the same style of machine compliment again and again, and models can state guesses with the same confidence as facts.
 
 ## The Upgrade
 
@@ -44,7 +44,7 @@ CONFIDENCE: HIGH or LOW
 If the text contains no specific, recent fact, return LINE: NONE.
 ```
 
-A model that is permitted to say NONE invents far less than one that must always produce something.
+A model that is permitted to say NONE tends to invent less than one that must always produce something.
 
 ### Gate 2: Sampled fact-check
 
@@ -95,7 +95,7 @@ One honesty rule sits above the gates: never let a line claim a human experience
 
 His first run uses a loose prompt and lets the model draw on general knowledge. He samples 20 lines and finds three errors: a reference to a product the brand stopped selling, a fact that belongs to a different brand with a near-identical name, and "your recent UK launch" taken from a three-year-old post. Error rate: 15 percent. The batch is held.
 
-He switches to the source-or-nothing prompt, feeds in only product and shipping pages fetched that week, and reruns. This time 48 rows return NONE or LOW. The phrase filter flags 9 more. A new sample of 20 shows one error (5 percent), which he corrects. The sent-to-anyone test removes another 5 from the sample, which tells him to scan the rest of the batch for the same pattern; 14 more go to fallback.
+He switches to the source-or-nothing prompt, feeds in only product and shipping pages fetched that week, and reruns. This time 48 rows return NONE or LOW. The phrase filter flags 9 more. A new sample of 20 shows one error (5 percent), which he corrects. The sent-to-anyone test removes another 5 from the sample, which tells him to scan the rest of the batch for the same pattern; 9 more go to fallback, 14 in all.
 
 Final batch: 129 personal lines such as "Your subscription refill ships in a padded poly bag, which is where most crushed-jar complaints start", and 71 emails opening with the segment line about breakage on glass jars. His log reads: 200 rows, 20 sampled, 5 percent error, 36 percent fallback.
 

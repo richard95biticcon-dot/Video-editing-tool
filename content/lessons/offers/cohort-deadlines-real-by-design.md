@@ -22,9 +22,9 @@ A start date is a deadline nobody has to invent. If a group begins on the 6th, e
 
 ## The Baseline
 
-In *$100M Offers*, Alex Hormozi describes urgency that comes from how the business runs. With cohort-based urgency, customers start together on fixed dates, so each start creates a natural cutoff. He extends this to rolling versions, where the business starts new customers on a regular rhythm, such as weekly or monthly, giving it a recurring and truthful "next start" to point at.
+In *$100M Offers*, Alex Hormozi describes urgency that comes from how the business runs. With what he calls cohort-based rolling urgency, customers start together on fixed dates, so each start creates a natural cutoff. Because the business starts new customers on a regular rhythm, such as weekly or twice a month, it always has a recurring and truthful "next start" to point at, and a buyer who misses one simply waits for the next.
 
-The strength of the idea is that the deadline is a by-product of delivery. The gaps are practical: he leaves the cadence to you, and he does not address what the missed buyer hears or the automated per-person timers now common in evergreen funnels.
+The strength of the idea is that the deadline is a by-product of delivery. The gaps are practical: the book leaves the choice of cadence to you, gives little detail on how to word the message to a buyer who misses a start, and predates the automated per-person timers now common in evergreen funnels.
 
 ## The Upgrade
 

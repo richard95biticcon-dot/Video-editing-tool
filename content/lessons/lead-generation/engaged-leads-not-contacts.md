@@ -24,11 +24,11 @@ A lead is not a number on a dashboard; it is a person who did something. Until y
 
 In *$100M Leads*, Alex Hormozi starts with a deliberately plain definition: a lead is a person you are able to contact. A phone number, an email address, a social profile you can message — all leads.
 
-He then separates out the group that matters. An **engaged lead** is someone who has shown interest in what you sell. That is the real target of advertising. A list of ten thousand people who never asked about anything is worth less than fifty people who replied, requested something or asked a question. His point is that the goal of lead generation is not reach or list size but getting people to signal interest.
+He then separates out the group that matters. An **engaged lead** is someone who has shown interest in what you sell. That is the real target of advertising. To put the idea in an illustration of our own: a list of ten thousand people who never asked about anything is worth less than fifty people who replied, requested something or asked a question. His point is that the goal of lead generation is not reach or list size but getting people to signal interest.
 
 ## The Upgrade
 
-The distinction is right, but "shown interest" is a judgment call, and judgment calls drift. On a good week a like counts as interest; on a bad week a booked call barely does. The original definition also stops at interest and leaves the question of whether the person can and should buy to the sales process. For a small business, that means discovering on the call that half your "leads" were never candidates.
+The distinction is right, but "shown interest" is a judgment call, and judgment calls drift. On a good week a like counts as interest; on a bad week a booked call barely does. The definition itself also stops at interest; whether the person can and should buy is a separate question. For a small business that never writes that second test down, that means discovering on the call that half your "leads" were never candidates.
 
 The fix is a **three-tier lead definition** where each tier is an observable behavior with a time window.
 

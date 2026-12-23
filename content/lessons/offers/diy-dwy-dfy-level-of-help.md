@@ -11,7 +11,7 @@ objectives:
   - "Check a chosen level of help against delivery hours per customer before selling it"
   - "Design a hybrid offer that does the hardest step for the buyer and teaches the rest"
 builds_on:
-  - "Alex Hormozi — $100M Offers: the delivery cube, starting with the level of effort expected from the customer"
+  - "Alex Hormozi — $100M Offers: the delivery cube, specifically the level of effort expected from the customer"
 tags: ["offers", "delivery-vehicle", "done-for-you", "service-design", "capacity"]
 updated: "2026-12"
 ---
@@ -32,7 +32,7 @@ The same solution can be sold at all three levels, and they sit at very differen
 
 ## The Upgrade
 
-The cube shows the options. It does not say which one to pick, and it predates a market in which a capable AI assistant will explain almost any method for free. Three additions make the choice a decision instead of a habit.
+The cube shows the options. Hormozi's later trimming step weighs each option's cost against its value, but it does not tie the choice to what a particular buyer is short of, and the book predates a market in which a capable AI assistant will explain almost any method for free. Three additions make the choice a decision instead of a habit.
 
 ### 1. Choose from the buyer's scarcest resource
 

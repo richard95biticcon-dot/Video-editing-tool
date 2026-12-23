@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Catalog, PublicConfig } from '@guild/shared';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ConfigError, loadConfig } from '../src/core/config.ts';
+import { ConfigError, findRepoRoot, loadConfig } from '../src/core/config.ts';
 import { type TestApp, FIXTURE, FIXTURE_CONTENT_DIR, createTestApp } from '../src/testing.ts';
 
 let t: TestApp;
@@ -218,6 +218,25 @@ describe('loadConfig', () => {
     expect(config.stripe.prices.proMonthly).toBe('price_1');
     expect(config.corsOrigins).toEqual(expect.arrayContaining(['https://guild.example.com', 'https://a.example.com', 'https://b.example.com']));
     expect(config.corsOrigins).not.toContain('http://localhost:5173');
+  });
+
+  it('anchors relative paths to the repository root, whatever the working directory is', () => {
+    const root = findRepoRoot();
+    const env = { DATA_DIR: './tmp-data', CONTENT_DIR: 'content', WEB_DIST: 'apps/web/dist', APP_SECRET: 'x'.repeat(40) };
+    const config = loadConfig({}, env);
+    expect(config.dataDir).toBe(join(root, 'tmp-data'));
+    expect(config.databasePath).toBe(join(root, 'tmp-data', 'guild.sqlite'));
+    expect(config.contentDir).toBe(join(root, 'content'));
+    expect(config.webDist).toBe(join(root, 'apps', 'web', 'dist'));
+    expect(loadConfig({ databasePath: ':memory:' }, env).databasePath).toBe(':memory:');
+
+    const cwd = process.cwd();
+    process.chdir(tmpdir());
+    try {
+      expect(loadConfig({}, env).dataDir).toBe(config.dataDir);
+    } finally {
+      process.chdir(cwd);
+    }
   });
 
   it('refuses to start in production without APP_SECRET, unless it is a standalone install', () => {

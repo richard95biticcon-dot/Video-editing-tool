@@ -28,7 +28,7 @@ The principle holds for audio. A show that asks constantly trains people to skip
 
 ## The Upgrade
 
-Hormozi's rule covers how often to ask. Audio adds three problems it does not address.
+Hormozi's rule covers how often to ask, across every kind of content. Audio adds three problems a general rule is not built to handle.
 
 - **The action is delayed.** On a web page the gap between ask and action is a second. In audio it can be hours.
 - **Nothing is visible.** A spoken address must be understood and spelled correctly from sound alone. Show notes help, but few listeners open them mid-episode.

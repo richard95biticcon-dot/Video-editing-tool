@@ -23,7 +23,7 @@ updated: "2026-12"
 
 ## The Baseline
 
-Kevin Kelly's 2008 essay "1,000 True Fans" made a simple case. A creator does not need a mass audience. They need a modest number of true fans, people who will buy more or less anything they make, and a direct relationship with them so the money is not shared with a middleman. His illustration: 1,000 fans each providing about $100 of profit a year comes to $100,000. He was explicit that 1,000 is not a magic figure; it scales with your costs, your needs and how many people share the income.
+Kevin Kelly's 2008 essay "1,000 True Fans" made a simple case. A creator does not need a mass audience. They need a modest number of true fans, people who will buy more or less anything they make, and a direct relationship with them so the money is not shared with a middleman. His illustration: 1,000 fans each providing about $100 a year comes to $100,000, a figure his later revision of the essay frames as profit. He was explicit that 1,000 is not a magic figure; it scales with your costs, your needs and how many people share the income.
 
 In 2020 Li Jin proposed a second version, "1,000 True Fans? Try 100". Her argument: tools now let creators charge far more than $100 a year, so 100 fans paying around $1,000 reaches the same total. The catch she spelled out is that the product must change. At that price people are not paying to support you or be entertained. They are paying for a meaningful result in their own life or work.
 
@@ -37,7 +37,7 @@ Kelly and Jin are two points on one line. Put them into a single calculator and 
 Fans needed = yearly income target / realistic yearly spend per fan
 ```
 
-Use profit after direct costs for the spend figure, as Kelly did, not the sticker price.
+Use profit after direct costs for the spend figure, as Kelly's revised essay does, not the sticker price.
 
 **The spend ladder.** The number you put under the line is a promise about what you will deliver:
 
@@ -50,7 +50,7 @@ Use profit after direct costs for the spend figure, as Kelly did, not the sticke
 
 These tiers are illustrative, not benchmarks. The pattern is what matters: every step down the fan column is a step up in the transformation and the access you owe each buyer. Sixteen clients sounds easy until you price the hours.
 
-**Count behavior, not followers.** The most common misreading of Kelly is "I need 1,000 followers". A follower has done one free thing once. Define a true fan by actions you can count, and treat the audience as three layers:
+**Count behavior, not followers.** A common misreading of Kelly is "I need 1,000 followers". A follower has done one free thing once. Define a true fan by actions you can count, and treat the audience as three layers:
 
 - **Follower:** subscribed or followed. Costs them nothing.
 - **Engaged:** in the last 90 days, replied to you, shared your work with a named person, or attended something live.

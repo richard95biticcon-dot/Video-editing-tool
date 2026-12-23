@@ -31,7 +31,7 @@ Both make the same point: the buyer is evaluating a package of promises, and the
 
 ## The Upgrade
 
-The four questions tell you what the buyer is asking. They do not tell you what to build, and they leave out two things that stall many sales: what happens if it goes wrong, and why to decide now. The fix is to treat the offer as six parts you can check off.
+The four questions tell you what the buyer is asking. On their own they do not tell you what to build, and they do not name two things that stall many sales: what happens if it goes wrong, and why to decide now. Joyner treats both elsewhere in his book, as ways to strengthen an offer once it exists. This lesson moves them into the offer itself and treats it as six parts you can check off.
 
 | Part | The line you must be able to write | Buyer question it answers |
 | --- | --- | --- |

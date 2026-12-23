@@ -11,7 +11,7 @@ objectives:
   - "Recognize which of three bottleneck profiles describes you"
   - "Write a ninety-day plan for the weakest pillar with one weekly action and one exit measure"
 builds_on:
-  - "Dorie Clark — the Recognized Expert framework and Stand Out: content creation, social proof and network"
+  - "Dorie Clark — the Recognized Expert framework (building on her book Stand Out): content creation, social proof and network"
 tags: ["authority", "recognized-expert", "social-proof", "network", "ninety-day-plan"]
 updated: "2026-12"
 ---

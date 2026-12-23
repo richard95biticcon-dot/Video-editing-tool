@@ -25,11 +25,11 @@ A bundle earns money in one way only: it gets buyers to take items they would no
 
 Economists William Adams and Janet Yellen compared three ways to sell a set of products: each item separately, only as a package (**pure bundling**), or both separately and as a discounted package (**mixed bundling**). They showed that mixed bundling can earn more than either of the others, because buyers value the parts differently. Someone who prizes item A and is lukewarm about B will not pay full price for B, but will take the package when the extra cost of B is small. The buyer who only wants A can still buy A at full price.
 
-Hermann Simon describes how widely this is used in practice, from meal deals to software suites, and treats bundling as a way to capture willingness to pay that separate prices leave untouched.
+Bundling is everywhere in practice, from meal deals to software suites. Hermann Simon, in *Confessions of the Pricing Man*, treats it as a way to capture willingness to pay that separate prices leave untouched.
 
 ## The Upgrade
 
-The theory says mixed bundling *can* win. It does not say when, or what discount to give. Small businesses usually answer both by instinct: bundle everything, 20 percent off. Three tools replace the instinct.
+The theory says mixed bundling *can* win, and that it depends on how differently buyers value the parts. It does not hand a small business a test to run on its own orders, or a discount to give. Small businesses usually answer both by instinct: bundle everything, 20 percent off. Three tools replace the instinct.
 
 ### 1. The decision rule
 

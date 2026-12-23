@@ -22,7 +22,7 @@ The closeness that makes a personal brand work is also what makes it dangerous t
 
 ## The Baseline
 
-In 1956 the sociologists Donald Horton and Richard Wohl described what they called para-social interaction. Watching television and radio hosts who spoke directly to the camera in a warm, conversational style, audiences developed a sense of knowing the performer personally. The relationship felt two-way to the viewer and was one-way in fact: the performer could not know or answer the individual.
+In a 1956 paper, the researchers Donald Horton and Richard Wohl described what they called para-social interaction. Watching television and radio hosts who spoke directly to the camera in a warm, conversational style, audiences developed a sense of knowing the performer personally. The relationship felt two-way to the viewer and was one-way in fact: the performer could not know or answer the individual.
 
 They also noted that performers cultivated this deliberately, through direct address, informality and the appearance of intimacy. The bond was a feature of the format, and for most viewers a harmless and pleasant one.
 

@@ -22,13 +22,13 @@ Splitting sales into a setter (who qualifies and books) and a closer (who runs t
 
 ## The Baseline
 
-In *Predictable Revenue*, Aaron Ross argues that asking one person to prospect, qualify, close and look after accounts guarantees that the least pleasant task gets neglected, usually prospecting. His answer is specialization: separate people open and qualify opportunities, others close them, and others manage customers afterwards. Each role gets its own focus, its own metrics and a clear path for new hires to learn the business from the front of the funnel.
+In *Predictable Revenue*, written with Marylou Tyler, Aaron Ross argues that asking one person to prospect, qualify, close and look after accounts guarantees that the least pleasant task gets neglected, usually prospecting. His answer is specialization: separate people open and qualify opportunities, others close them, and others manage customers afterwards. Each role gets its own focus, its own metrics and a clear path for new hires to learn the business from the front of the funnel.
 
-The model spread well beyond the software companies it came from. Coaching, home services and agencies now commonly run a setter who books calls and a closer who takes them.
+Ross wrote about software companies. The same division of labour is common well beyond them, and in some trades it is older than the book: coaching, home services and agencies run a setter who books calls and a closer who takes them.
 
 ## The Upgrade
 
-The model assumes you already have the volume and the clarity to specialize. Most small teams split too early, or split and then pay for the wrong thing. Three additions fix that.
+Ross's guidance on when to break out a role is written for a growing sales team with the volume to specialize. Most small teams split too early, or split and then pay for the wrong thing. Three additions fix that.
 
 ### 1. A two-part test before you split
 

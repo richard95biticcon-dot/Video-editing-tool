@@ -24,7 +24,7 @@ The same 1,000 listeners can be worth a few dollars a month or several thousand,
 
 In *Content Inc.*, Joe Pulizzi argues that you build a loyal audience first and monetize second, and that once the audience exists, revenue can come from many directions: advertising and sponsorship, premium content, subscriptions, affiliate income, events, and your own products and services. He also encourages diversifying over time so the business does not hang on one line.
 
-That is sound, and it corrects the common error of trying to sell before anyone is listening. What it leaves open is the order. A menu of seven options does not tell a host with 900 listeners and six spare hours a month which one to start on.
+That is sound, and it corrects the common error of trying to sell before anyone is listening. What it leaves open is the order. A long menu of options does not tell a host with 900 listeners and six spare hours a month which one to start on.
 
 ## The Upgrade
 

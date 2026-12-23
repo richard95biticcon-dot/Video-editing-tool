@@ -60,7 +60,7 @@ Knowing the five categories is easy. Producing the pieces is where teams stall, 
 
 ### Template 3: "who this is not for"
 
-List three to five situations where a buyer should not hire you or buy from you, give the reason for each, and say what would serve them better. This piece feels like turning away money. In practice it filters out poor-fit enquiries and tells good-fit buyers that the rest of your site can be believed.
+List three to five situations where a buyer should not hire you or buy from you, give the reason for each, and say what would serve them better. This piece feels like turning away money. Its job is to filter out poor-fit enquiries and to tell good-fit buyers that the rest of your site can be believed.
 
 ### The sourcing rule
 
@@ -68,7 +68,7 @@ List three to five situations where a buyer should not hire you or buy from you,
 
 ### The priority rule
 
-Generic explanations are now supplied by AI summaries before a buyer reaches any website. So order your Big 5 backlog by one test: **could only we have written this?** Your prices, your process, your failure cases and your results come first. A general definition anyone could produce comes last, or not at all.
+Generic explanations are now often supplied by AI summaries before a buyer reaches any website. So order your Big 5 backlog by one test: **could only we have written this?** Your prices, your process, your failure cases and your results come first. A general definition anyone could produce comes last, or not at all.
 
 ## How to Apply It
 
@@ -127,4 +127,4 @@ Write the first two parts of your cost page: one sentence giving an honest low-t
 - [ ] A history of how your product category developed
 - [x] A breakdown of what your last 20 projects cost and why they differed
 
-**Why:** Only you hold your own project data, whereas definitions, trends and history are generic answers a buyer can already get from an AI summary.
+**Why:** Only you hold your own project data, whereas definitions, trends and history are generic answers a buyer can usually get from an AI summary.

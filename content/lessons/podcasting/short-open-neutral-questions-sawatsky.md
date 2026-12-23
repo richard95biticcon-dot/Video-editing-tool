@@ -28,7 +28,7 @@ John Sawatsky is a Canadian investigative journalist who became known for studyi
 - **Open.** Begin with what, how or why, so the answer cannot be yes or no.
 - **Neutral.** No charged words and no built-in conclusion for the guest to accept or fight.
 
-He also catalogues the habits that damage answers:
+He also catalogues the habits that damage answers. Four of them, with examples written for this lesson:
 
 | Habit | Example | What it does |
 | --- | --- | --- |

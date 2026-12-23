@@ -11,7 +11,7 @@ objectives:
   - "Track followers, average consumption, second-episode rate and email opt-ins per 1,000 plays on one page"
   - "Choose the specific action that matches whichever scorecard number has fallen"
 builds_on:
-  - "IAB — Podcast Measurement Technical Guidelines: the industry standard for how a download is counted"
+  - "IAB Tech Lab — Podcast Measurement Technical Guidelines: the industry standard for how a download is counted"
   - "Tom Webster — audience research for podcasts: ask listeners directly rather than infer from server data"
 tags: ["podcasting", "podcast-metrics", "downloads", "scorecard", "listener-survey", "measurement"]
 updated: "2026-12"
@@ -23,7 +23,7 @@ A download tells you a file was requested. It does not tell you anyone listened,
 
 ## The Baseline
 
-The Interactive Advertising Bureau (IAB) publishes the Podcast Measurement Technical Guidelines, the industry's shared definition of how downloads should be counted. In broad terms, the guidelines tell hosting companies how to filter out automated traffic and repeated requests from the same source, so that one show's figure can be compared with another's. Hosting platforms that follow them report on a common basis.
+The IAB Tech Lab, the technical standards body of the Interactive Advertising Bureau (IAB), publishes the Podcast Measurement Technical Guidelines, the industry's shared definition of how downloads should be counted. In broad terms, the guidelines tell hosting companies how to filter out automated traffic and repeated requests from the same source, so that one show's figure can be compared with another's. Hosting platforms that follow them report on a common basis.
 
 That standard is valuable. Before it, two hosts could count the same activity very differently. Downloads became the common currency of podcasting, particularly for advertising, because they are the one thing every show's server can count.
 
@@ -31,7 +31,7 @@ That standard is valuable. Before it, two hosts could count the same activity ve
 
 The blind spot is in what is being counted. A download is a file request, and that causes two opposite errors.
 
-- **It can overstate attention.** Apps often fetch new episodes automatically for followers. An episode fetched by the phone of someone who stopped listening months ago still counts.
+- **It can overstate attention.** Apps often fetch new episodes automatically for followers. An episode fetched by the phone of someone who has stopped listening can still count, although some apps now pause automatic downloads for followers who have gone quiet.
 - **It can miss attention.** Listening that happens on platforms which stream or host the content themselves, including video platforms, may never touch your host's download count.
 
 For a marketer there is a third problem: downloads give no instruction. When the number drops, it does not say what to fix.

@@ -26,7 +26,7 @@ This lesson is educational and is not legal advice. Rules differ by country, cha
 
 The rules members meet most often take different starting positions.
 
-- **United States, email: CAN-SPAM.** It covers commercial email, including business-to-business. It does not require consent beforehand. It does require truthful sender and subject information, a valid physical postal address, a clear way to opt out, and that opt-outs are honoured promptly; the law sets a deadline of ten business days.
+- **United States, email: CAN-SPAM.** It covers commercial email, including business-to-business. It does not require consent beforehand. It does require truthful sender and subject information, identifying an advertisement as one, a valid physical postal address, a clear way to opt out, and that opt-outs are honoured promptly; the law sets a deadline of ten business days.
 - **Europe and the United Kingdom: GDPR plus ePrivacy rules.** GDPR governs the use of personal data, which includes a named person's work email address. You need a lawful basis; businesses often rely on legitimate interests, which requires weighing your interest against the individual's, and people have a right to object to direct marketing. Separately, each country's ePrivacy rules decide whether marketing email needs prior consent. Countries differ, some treat business contacts more leniently than consumers, and some are strict for both.
 - **Canada: CASL.** It starts from consent, either express or implied under defined conditions, and requires sender identification and an unsubscribe mechanism.
 - **Phone and text.** Telemarketing rules are separate from email rules. Many countries keep do-not-call registers, and automated calls and marketing texts to mobile phones are commonly restricted far more tightly than a manually dialled call to a business line.
@@ -39,7 +39,7 @@ Reading statutes does not tell you what to do on a Tuesday with a list of 300 na
 
 | Question | Why it changes the answer |
 | --- | --- |
-| Where is the recipient located? | The recipient's country usually decides which rules apply, not yours |
+| Where is the recipient located? | The recipient's country usually brings its own rules into play, on top of any that bind you at home |
 | Business role or private individual? | Consumers, and in some places sole traders, get stronger protection |
 | Which channel? | Email, calls, texts and social DMs are regulated differently; texts are usually strictest |
 
@@ -119,7 +119,7 @@ Open your current prospect list and add the three sort columns. Fill them in for
 - [x] As three campaigns, each checked against the rules for where those recipients are
 - [ ] As exempt, because every recipient is a business contact
 
-**Why:** The recipient's location usually determines the rules, so a mixed list must be split and checked separately.
+**Why:** The recipient's location usually brings its own rules into play, so a mixed list must be split and checked separately.
 
 ### Q2. A prospect replies to your email with "please stop contacting me". What must happen?
 - [ ] Remove them from that email sequence only

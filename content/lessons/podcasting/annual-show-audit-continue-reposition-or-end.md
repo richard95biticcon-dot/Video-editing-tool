@@ -22,7 +22,7 @@ Shows rarely get cancelled. They drift: the host keeps publishing out of habit, 
 
 ## The Baseline
 
-In *The Audience Is Listening*, Tom Webster argues that podcasters know far less about their listeners than they think, because download counts say nothing about who is listening, why, or what they would change. His remedy is audience research: ask real listeners structured questions, listen to the answers without defending the show, and make changes based on what you learn.
+In *The Audience Is Listening*, Tom Webster argues that podcasters know far less about their listeners than they think, because download counts say nothing about who is listening, why, or what they would change. His remedy is audience research: ask real listeners directly instead of inferring from server data, and make changes based on what you learn.
 
 That is the right foundation for improving a show. It answers "what do listeners want from this?" It does not answer three other questions an owner has to face: is the audience growing or shrinking, is the show paying its way, and can the host keep making it.
 

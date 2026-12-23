@@ -28,7 +28,7 @@ Two working consequences follow from his approach. First, you find the ending be
 
 ## The Upgrade
 
-Dicks writes for people telling personal stories on a stage, where the story is the whole performance. A podcast guest is in a different position. You do not choose the questions, you have a minute or two per answer, and the story has to teach something and return the floor to the host. So the principle needs a container.
+Dicks draws most of his examples from personal stories told on a stage, where the story is the whole performance, although he means the method for everyday use too. A podcast guest is in a particular position. You do not choose the questions, you have a minute or two per answer, and the story has to teach something and return the floor to the host. So the principle needs a container.
 
 ### The story bank
 

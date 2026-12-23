@@ -24,7 +24,7 @@ Video is a second product with its own audience, costs and standards, and it sho
 
 It has become common for shows to film their recording sessions and publish the result on video platforms and in podcast apps that support video, alongside the usual audio feed. The reasoning behind the practice is reasonable:
 
-- Video platforms have search and recommendation systems that can put an episode in front of people who have never heard of the show. Audio apps offer much less of this.
+- Video platforms have search and recommendation systems that can put an episode in front of people who have never heard of the show. Audio apps have generally offered less of this.
 - Filmed sessions supply footage for short clips.
 - Some people simply prefer to watch, or to have a show on a screen in the background.
 

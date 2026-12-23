@@ -29,11 +29,11 @@ In his essay "The Ladders of Wealth Creation", Nathan Barry lays income models s
 3. **Productized services** — a service with a fixed scope, fixed price and repeatable process.
 4. **Selling products** — courses, software, books, physical goods. Income is no longer tied to hours.
 
-His central observations are that the ladders to the right have a higher ceiling but are harder to start on, that skills learned on one ladder carry to the next, and that you can step sideways onto a low rung of a new ladder rather than leaping to its top.
+His central observations are that the ladders to the right have a higher ceiling but are harder to climb, that each one demands new skills and the skills learned on one carry to the next, that an earlier ladder can fund the move to a later one, and that switching ladders often means earning less for a while. He allows that you can skip ahead, but says you still have to learn what the skipped steps teach.
 
 ## The Upgrade
 
-Barry's map shows where the ladders are. It does not tell you whether you are ready to move, or when it is safe to. Two tools fill that gap.
+Barry's map shows where the ladders are and gives the principles for moving between them. It stops short of a test you can score yourself against, or a rule for when it is safe to let go of the lower ladder. The two tools below are this lesson's additions, not his.
 
 ### Tool 1: the rung-readiness checklist
 

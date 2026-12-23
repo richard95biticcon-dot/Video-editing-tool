@@ -2,6 +2,7 @@ import { Outlet, createBrowserRouter, type RouteObject } from 'react-router-dom'
 import { RequireAuth, RequireRole } from '@/lib/auth.tsx';
 import { lazyPage, type FeatureRoute } from './feature.tsx';
 import { featurePublicRoutes, featureRoutes } from './registry.ts';
+import NotFoundPage from './NotFoundPage.tsx';
 import { RootLayout } from './RootLayout.tsx';
 import { RouteError } from './RouteError.tsx';
 import { SettingsLayout } from './settings/SettingsLayout.tsx';
@@ -65,9 +66,9 @@ export function buildRoutes(): RouteObject[] {
           ],
         },
         ...(UI_GALLERY_ENABLED
-          ? [{ path: '/dev/ui', element: lazyPage(() => import('./dev/UiGallery.tsx')), handle: { title: 'UI gallery' } }]
+          ? [{ path: '/dev/ui/*', element: lazyPage(() => import('./dev/UiGallery.tsx')), handle: { title: 'UI gallery' } }]
           : []),
-        { path: '*', element: lazyPage(() => import('./NotFoundPage.tsx')) },
+        { path: '*', element: <NotFoundPage /> },
       ],
     },
   ];

@@ -37,7 +37,7 @@ The effect is to push a team toward topics where teaching the reader and showing
 
 The score was built for search-led content, where keyword tools supply the demand figure. Two gaps open when you use it more widely.
 
-**Gap one: demand that keyword tools cannot see.** Plenty of valuable questions are asked in sales calls, private communities and inboxes and barely register in search data. Other topics show healthy volume, but the reader's need is now met by an AI summary before they click anything.
+**Gap one: demand that keyword tools cannot see.** Plenty of valuable questions are asked in sales calls, private communities and inboxes and barely register in search data. Other topics show healthy volume, but the reader's need may now be met by an AI summary before they click anything.
 
 **Gap two: fit without substance.** A topic can score 3 for business potential and still produce a forgettable piece, because the team has no experience, data or access that makes its version different from the fifty that exist.
 

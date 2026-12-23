@@ -11,7 +11,7 @@ objectives:
   - "Build a one-page listener profile that includes the listening occasion and what it implies for length, pace and density"
   - "Run a play-back test with five target listeners and decide whether to rewrite before recording"
 builds_on:
-  - "Eric Nuzum — Make Noise: the ten-word description and the single imagined listener"
+  - "Eric Nuzum — Make Noise: the ten-word description and starting from a specific listener"
   - "Clayton Christensen — jobs-to-be-done: people hire a product for a job in a particular circumstance"
 tags: ["podcasting", "show-description", "listener-profile", "jobs-to-be-done", "audience-research"]
 updated: "2026-12"
@@ -27,7 +27,7 @@ In *Make Noise*, Eric Nuzum, a long-time audio producer and executive, gives cre
 
 The first is to describe the show in **about ten words**. The limit forces choices. It will not hold three audiences and four promises, so you find out what the show is by finding out what you are willing to leave out. He treats the sentence as a working tool: every later decision about episodes, guests and segments is checked against it.
 
-The second is to picture **one specific listener**, a single imagined person with a name, a life and a face, and make the show for them. Writing for "everyone interested in the topic" yields vague episodes. Writing for one person yields choices.
+The second is to start from the listener: decide precisely who the show is for before deciding what it is. This lesson takes that to its limit, as audience-first creators commonly do, and pictures **one specific listener**, a single imagined person. Writing for "everyone interested in the topic" yields vague episodes. Writing for one person yields choices.
 
 ## The Upgrade
 

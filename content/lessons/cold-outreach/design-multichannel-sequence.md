@@ -22,13 +22,13 @@ A sequence is a decision you make once so you do not have to make it forty times
 
 ## The Baseline
 
-In *The Sales Development Playbook*, Trish Bertuzzi argues that a single attempt is not prospecting. Her case is that reaching a busy buyer takes a planned series of touches across more than one channel, typically phone, email and social, laid out as a cadence that a rep follows rather than improvises. The channels cover for each other: a person who never picks up an unknown number may answer email, and someone whose inbox is a wasteland may respond to a voicemail or a LinkedIn note.
+In *The Sales Development Playbook*, Trish Bertuzzi argues that one or two attempts are not enough. Her case is that reaching a busy buyer takes a planned series of touches across more than one channel, typically phone, email and social, laid out as a cadence that a rep follows rather than improvises. The channels cover for each other: a person who never picks up an unknown number may answer email, and someone whose inbox is a wasteland may respond to a voicemail or a LinkedIn note.
 
 The planning matters as much as the persistence. A written cadence makes effort consistent across reps, lets you compare one approach with another, and stops good prospects from being dropped because somebody forgot.
 
 ## The Upgrade
 
-Bertuzzi establishes that you need a cadence. She leaves the specific build to you, and that is where most sequences go wrong: every prospect gets the same twelve steps, the channels are scattered at random, and there is no ending. Four rules turn the principle into a blueprint.
+Bertuzzi establishes that you need a cadence and shows what one can look like. Adapting it to your own list is still your job, and that is where many sequences go wrong: every prospect gets the same twelve steps, the channels are scattered at random, and there is no ending. The four rules below are this lesson's own blueprint for that build.
 
 ### Rule 1: Set a touch budget by account tier
 

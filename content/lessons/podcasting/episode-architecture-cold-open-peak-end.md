@@ -23,7 +23,7 @@ A listener decides in the first minutes whether to stay, and decides afterward w
 
 ## The Baseline
 
-Daniel Kahneman and his research colleagues found that people do not rate an experience by averaging every moment of it. Their memory of it is dominated by two points: the most intense moment, the peak, and the way it finished, the end. A long experience with a good ending can be remembered more kindly than a shorter one that ended badly.
+In studies of short, mostly unpleasant experiences, Daniel Kahneman and his research colleagues found that people do not rate an experience afterward by averaging every moment of it. Their memory of it leans heavily on two points: the most intense moment, the peak, and the way it finished, the end. A longer uncomfortable experience that eased off at the end could be remembered more kindly than a shorter one that stopped at its worst. An episode is a different kind of experience, so treat the rule as a design guide, not a law.
 
 For a podcast this is both a warning and a relief. The warning: an episode that trails off into "so, yeah, that's about it" is remembered as weaker than it was. The relief: you do not need forty perfect minutes. You need the listener to stay, one moment worth retelling, and a clean finish.
 

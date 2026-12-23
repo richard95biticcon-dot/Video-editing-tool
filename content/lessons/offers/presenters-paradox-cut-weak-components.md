@@ -32,7 +32,7 @@ Knowing the finding does not tell you which of your components is the problem, a
 
 ### Step one: the averaging test
 
-Ask eight to ten buyers or prospects to rate each component from 1 to 10 on this question: *if this were the only thing you received, how attractive would it be?* Rating items alone matters; rated inside the bundle, weak items borrow shine from strong ones.
+Ask eight to ten buyers or prospects to rate each component from 1 to 10 on this question: *if this were the only thing you received, how attractive would it be?* Rating items alone matters; rated inside the bundle, weak items can borrow shine from strong ones.
 
 Average the ratings per component, then average those to get the **stack average**. Every list has something below its average, so use a margin: **flag any component two or more points below the stack average.**
 
@@ -89,7 +89,7 @@ The advertised package drops to four lines with an average of 8. Nothing a coupl
 
 ## Common Mistakes
 
-- **Rating components inside the bundle.** Context inflates weak items. Ask about each one alone.
+- **Rating components inside the bundle.** Context can inflate weak items. Ask about each one alone.
 - **Flagging everything below average.** Half of any list sits below its average. Use the two-point margin and stop when nothing crosses it.
 - **Cutting something buyers expect.** A dull essential that disappears causes complaints. Hide it from the pitch, keep it in delivery.
 - **Advertising the surprise.** Once the unannounced gift is promised on the page, it is a listed weak item again.

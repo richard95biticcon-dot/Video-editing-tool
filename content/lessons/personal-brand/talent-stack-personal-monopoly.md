@@ -23,13 +23,13 @@ You do not need to be the best in the world at anything. You need a combination 
 
 ## The Baseline
 
-Scott Adams makes the case in *How to Fail at Almost Everything and Still Win Big*. Reaching the very top of a single skill is a long shot. Becoming good, well above average but not elite, at two or three skills that work together is within most people's reach, and the combination can be scarce. He uses himself as the example: he describes his drawing, his humor and his knowledge of office life as individually unremarkable, and the mix as what made his comic strip possible. He calls this a **talent stack**.
+Scott Adams makes the case in *How to Fail at Almost Everything and Still Win Big*. Reaching the very top of a single skill is a long shot. Becoming good, well above average but not elite, at two or three skills that work together is within most people's reach, and the combination can be scarce. He uses himself as the example: he describes his drawing, his humor and his knowledge of office life as individually unremarkable, and the mix as what made his comic strip possible. This is the idea he came to call the **talent stack**.
 
 David Perell extends the thought with the **personal monopoly**: the unusual intersection of your skills, interests and personality that you become known for, usually by publishing your thinking online. Once people associate that intersection with you, direct comparison with others gets difficult.
 
 ## The Upgrade
 
-Both ideas reward what is unusual. Neither asks who is waiting for it. A beekeeper who also does tax law and plays the cello has a combination no one else holds, and no customer for it. **A rare stack nobody needs is a hobby.** The stack grid adds the missing question.
+Both ideas reward what is unusual, and both assume the combination is useful to someone. Neither gives you a way to check who is waiting for it. A beekeeper who also does tax law and plays the cello has a combination no one else holds, and no customer for it. **A rare stack nobody needs is a hobby.** The stack grid adds the missing question.
 
 ### The stack grid
 

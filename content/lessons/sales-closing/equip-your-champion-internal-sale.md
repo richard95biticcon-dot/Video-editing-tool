@@ -28,7 +28,7 @@ The uncomfortable implication is that sellers gravitate to Talkers because those
 
 ## The Upgrade
 
-Two gaps remain. First, you cannot identify a Mobilizer by personality in a 30-minute call; friendliness and skepticism are both poor signals on their own. Second, "equip them" is left open, so most sellers forward a slide deck and hope.
+The book goes on to describe how to spot Mobilizers and how to support them, mostly for larger sales organizations. Two practical gaps remain for a small seller. First, you cannot identify a Mobilizer by personality in a 30-minute call; friendliness and skepticism are both poor signals on their own. Second, without a concrete list, "equip them" shrinks into forwarding a slide deck and hoping.
 
 ### The test: a small costly ask
 

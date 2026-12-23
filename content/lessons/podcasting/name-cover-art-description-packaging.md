@@ -56,7 +56,7 @@ A clever name is one whose meaning is clear only once explained. Keep it only if
 1. **At least three of five strangers** state the topic correctly in the stranger test.
 2. **You already have an audience** that will search for the show or for you by name, so discovery does not depend on the title.
 
-If neither holds, trade it.You can move it into a segment name or the newsletter.
+If neither holds, trade it. You can move it into a segment name or the newsletter.
 
 ## How to Apply It
 

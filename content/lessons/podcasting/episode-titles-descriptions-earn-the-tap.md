@@ -28,7 +28,7 @@ Swap "advertisement" for "episode" and the logic holds. The hours you spend book
 
 ## The Upgrade
 
-Ogilvy wrote for a magazine page, where a headline sat in large type above a picture. A podcast title appears in a worse spot: one line in an app list or search result, cut off after a handful of words, next to cover art that is identical for every episode you publish. Four tools adapt the principle to that spot.
+Ogilvy wrote for a magazine page, where a headline sat in large type beside a picture. A podcast title appears in a worse spot: one line in an app list or search result, cut off after a handful of words, next to cover art that is identical for every episode you publish. Four tools adapt the principle to that spot.
 
 ### 1. The title formula
 
@@ -40,11 +40,11 @@ Order the parts by how much they help a stranger decide:
 
 - **Result or question first.** The opening words are the ones that survive truncation. Make them the thing the listener gets.
 - **Guest name second, unless the guest is the draw.** A name leads only when your listener would recognise it and press play because of it. For most guests on most shows, they would not.
-- **Episode number last or never.** "Ep. 142:" spends your best characters on information the app already displays.
+- **Episode number last or never.** "Ep. 142:" spends your best characters on information the feed can carry in its own episode-number field.
 
 ### 2. The first-two-lines rule
 
-Apps show only the beginning of a description before a "more" tap. So line one states what the listener will be able to do or know afterwards. Line two says who is speaking and why they are worth hearing on this subject. Sponsor notes, links, timestamps and your standard show blurb go below.
+Apps typically show only the beginning of a description before a "more" tap. So line one states what the listener will be able to do or know afterwards. Line two says who is speaking and why they are worth hearing on this subject. Sponsor notes, links, timestamps and your standard show blurb go below.
 
 ### 3. Patterns to retire
 

@@ -28,7 +28,7 @@ The advice is sound and it explains why so many shows fail: they stop long befor
 
 ## The Upgrade
 
-Pulizzi's model starts after the choice of base has been made. It tells you to commit; it does not tell you whether a podcast deserves the commitment, and it treats the choice as host or nothing. Audio has two cheaper paths he does not weigh: appearing on other people's shows, and making a short, finished series.
+The base principle is about commitment once you have chosen. It is not a test of whether a podcast, specifically, deserves that commitment from your business, and read on its own it can make the choice look like host or nothing. Audio has two cheaper paths worth weighing first: appearing on other people's shows, and making a short, finished series.
 
 ### The five-question scorecard
 

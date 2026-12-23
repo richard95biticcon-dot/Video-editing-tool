@@ -31,7 +31,7 @@ In *Strategic Selling*, Robert Miller and Stephen Heiman explain that a complex 
 
 ## The Upgrade
 
-The "who is the right person?" email has been copied so widely that senior people recognise it on sight. It also asks an executive to do research you could have done yourself, since job titles are usually public. Keep the logic of going to several levels and drop the lazy question: use the role map to decide who hears from you, when and about what.
+The "who is the right person?" email has been copied so widely that many senior people recognise it on sight. It also asks an executive to do research you could have done yourself, since job titles are usually public. Keep the logic of going to several levels and drop the lazy question: use the role map to decide who hears from you, when and about what.
 
 ### The thread plan
 

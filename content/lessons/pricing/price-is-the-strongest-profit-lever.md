@@ -12,7 +12,7 @@ objectives:
   - "Use contribution margin and spare capacity to decide which lever deserves attention first"
 builds_on:
   - "Hermann Simon — Confessions of the Pricing Man: profit has three drivers and price usually has the most leverage"
-  - "Michael Marn and Robert Rosiello — Managing Price, Gain Profit (Harvard Business Review, 1992): the profit effect of a one percent price improvement"
+  - "Michael Marn and Robert Rosiello — Managing Price, Gaining Profit (Harvard Business Review, 1992): the profit effect of a one percent price improvement"
 tags: ["pricing", "profit-levers", "contribution-margin", "sensitivity-analysis", "unit-economics"]
 updated: "2026-12"
 ---
@@ -25,7 +25,7 @@ A one percent price improvement lands on your profit almost whole, because nothi
 
 Hermann Simon, in *Confessions of the Pricing Man*, reduces profit to its drivers: price, volume and cost. Profit is price times volume, minus costs. He argues that managers pour their energy into volume (more leads, more sales) and cost (cheaper suppliers, leaner teams) while the driver with the most leverage gets a decision once a year, if that.
 
-Michael Marn and Robert Rosiello made the same case with company financials in their 1992 *Harvard Business Review* article. For a typical large company in their data, a one percent improvement in price, with volume held steady, lifted operating profit several times more than a one percent gain in volume did, and more than a one percent cut in either kind of cost.
+Michael Marn and Robert Rosiello made the same case with company financials in their 1992 *Harvard Business Review* article. For a typical large company in their data, a one percent improvement in price, with volume held steady, lifted operating profit more than three times as much as a one percent gain in volume did, and more than a one percent cut in either kind of cost.
 
 The logic is arithmetic, not opinion. Profit is a thin slice of revenue. A price gain is added to that thin slice directly, so a small percentage of revenue becomes a large percentage of profit.
 
@@ -48,7 +48,7 @@ Divide each result by current profit to get the percentage lift, then rank the f
 
 ### The blind spot: margin changes the ranking
 
-The gap between price and volume depends on your **contribution margin**: the share of each sale left after variable costs. At a 40 percent margin, volume is worth only four tenths as much as price. At a 90 percent margin, which is normal for software, courses and templates, a point of volume is worth nine tenths of a point of price. The famous gap nearly closes.
+The gap between price and volume depends on your **contribution margin**: the share of each sale left after variable costs. At a 40 percent margin, volume is worth only four tenths as much as price. At a 90 percent margin, which digital products such as software, courses and templates can reach, a point of volume is worth nine tenths of a point of price. The famous gap nearly closes.
 
 Two things follow. First, the volume lever beats the variable cost lever only when your margin is above 50 percent. Second, price can rarely move by more than a few percent at a time, while a high-margin business with room to grow can sometimes move volume by far more.
 

@@ -25,8 +25,8 @@ Many objections are not resistance to your offer. They are reactions to somethin
 In *SPIN Selling*, Neil Rackham separates three kinds of statement that sellers tend to lump together as "benefits":
 
 - A **feature** is a fact about the product: what it is or has.
-- An **advantage** explains how a feature can be used or can help. It sounds persuasive, but it is the seller's assumption about what matters.
-- A **benefit**, in his stricter definition, shows how the offer meets a need the buyer has explicitly expressed.
+- An **advantage** describes how a feature could be useful to a buyer. It sounds persuasive, but it is the seller's assumption about what matters.
+- A **benefit**, in his stricter definition, ties the offer to a need the buyer has stated out loud.
 
 His research on larger sales found the three land differently. Features did little for the sale and tended to turn attention to price. Advantages tended to draw objections, because the buyer is being offered a solution to a problem they never agreed they had. Benefits, tied to a need the buyer had stated, tended to draw support.
 

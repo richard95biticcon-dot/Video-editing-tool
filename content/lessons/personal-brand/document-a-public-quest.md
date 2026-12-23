@@ -27,7 +27,7 @@ In *Crushing It!*, Gary Vaynerchuk tells people who feel unqualified to stop try
 
 Austin Kleon makes a related case in *Show Your Work!*. He argues that sharing your process, a little at a time, lets people find you and get interested in what you do long before there is a finished product to show.
 
-Both are right, and both leave a gap that shows up after about three weeks.
+Both are right, and both leave a gap that tends to show up within a few weeks of starting.
 
 ## The Upgrade
 

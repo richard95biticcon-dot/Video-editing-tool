@@ -25,9 +25,9 @@ A lead magnet without a next step is a gift to a stranger who then leaves. The n
 
 Alex Hormozi ends his lead magnet process in *$100M Leads* with an instruction that is easy to skip: make it easy for people to tell you they want more. Once the magnet has given value, give the lead a clear way to take the next step, with a reason to do it now.
 
-Dean Jackson supplies the tone. His phrase "more cheese, less whiskers" pictures the prospect as a mouse that wants cheese and fears the cat. Cheese is anything the prospect wants for its own sake. Whiskers are any sign that a salesperson is about to pounce: "book a call with our team," "request a consultation." His advice is to make offers that are all cheese.
+Dean Jackson supplies the tone. His phrase "more cheese, less whiskers" pictures the prospect as a mouse that wants cheese and fears the cat. Cheese is anything the prospect wants for its own sake. Whiskers are any sign that a salesperson is about to pounce; in our examples, lines such as "book a call with our team" or "request a consultation." His advice is to lead with the cheese.
 
-Hormozi says to ask; Jackson says how the ask should feel. Neither settles where the ask goes, what happens to the people who decline, or how you know it is working.
+Hormozi says to ask; Jackson says how the ask should feel. Put together, the two ideas still leave practical choices to you: where the ask goes, what to offer people who decline, and how you know it is working.
 
 ## The Upgrade
 

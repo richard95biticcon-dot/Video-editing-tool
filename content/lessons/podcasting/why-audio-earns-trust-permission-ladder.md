@@ -31,7 +31,7 @@ A followed podcast fits this almost exactly.
 
 ## The Upgrade
 
-Godin explains why permission works. He does not explain why audio earns it so readily, or tell a host which permission to ask for next. Two additions close that gap.
+Godin explains why permission works. Writing before podcasts existed, he had no reason to explain why audio earns it so readily, or to tell a host which permission to ask for next. Two additions close that gap.
 
 ### Why a voice builds familiarity
 

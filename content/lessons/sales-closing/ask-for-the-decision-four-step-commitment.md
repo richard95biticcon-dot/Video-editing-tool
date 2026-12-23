@@ -33,7 +33,7 @@ What he found successful sellers doing instead was four things:
 
 ## The Upgrade
 
-Rackham describes the actions. Three additions make them something you can run, size and measure.
+Rackham describes the actions. The additions below make them something you can run, size and measure.
 
 ### 1. The script
 
@@ -53,7 +53,7 @@ Then wait. If the check surfaces a concern, deal with it before you summarize. N
 
 ### 2. The sizing rule
 
-Propose **the largest step the buyer can realistically take today**. Test your intended ask with three questions:
+Rackham's own guidance is to propose the highest commitment the buyer can realistically give: **the largest step they can take today**. The addition here is a way to find it. Test your intended ask with three questions:
 
 | Question | If the answer is no |
 | --- | --- |

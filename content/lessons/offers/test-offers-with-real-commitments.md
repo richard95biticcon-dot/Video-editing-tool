@@ -23,7 +23,7 @@ Most testing effort goes into headlines and images, yet the thing buyers accept 
 
 ## The Baseline
 
-Claude Hopkins argued in *Scientific Advertising* that advertising questions should not be settled around a table. He ran competing versions, traced replies back to each one, and let the cheaper, better-pulling version win. He applied this to offers as much as to wording: a sample, a trial, a different guarantee were all things to try against each other on a small scale before spending heavily.
+Claude Hopkins argued in *Scientific Advertising* that advertising questions should not be settled around a table. He ran competing versions, traced replies back to each one, and let the cheaper, better-pulling version win. He applied this to offers as much as to wording: whether to give a sample, send goods on trial or attach a coupon were all things to try against each other on a small scale before spending heavily.
 
 Alberto Savoia, in *The Right It*, adds a filter for the evidence itself. Opinions, compliments and "I would definitely buy that" cost the speaker nothing, so they predict little. He tells you to collect your own fresh data, and to weight it by how much the person put at stake: a payment counts for far more than an email address, which counts for more than a kind word.
 
@@ -31,7 +31,7 @@ Together: test versions against each other, and only count responses that cost t
 
 ## The Upgrade
 
-Both thinkers assume you can generate enough responses to compare. Many members cannot: a consultant, an agency or an installer may hold ten sales conversations a month. And neither says *what* to vary inside an offer. The upgrade is a test design that works at any volume.
+Both approaches are easiest to use when you can generate plenty of responses to compare. Many members cannot: a consultant, an agency or an installer may hold ten sales conversations a month. And neither is a guide to *what* to vary inside an existing offer. The upgrade is a test design that works at any volume.
 
 ### 1. Change one offer variable
 

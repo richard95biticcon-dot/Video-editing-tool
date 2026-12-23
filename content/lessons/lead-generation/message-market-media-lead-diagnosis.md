@@ -24,7 +24,7 @@ When leads dry up, the reflex is to try a new platform. That is usually the wron
 
 Dan Kennedy teaches marketing as a triangle with three points. The **market** is the specific group of people you are trying to reach. The **message** is what you say to them, including the offer. The **media** is the means of delivery: a letter, an advert, a social post, a talk, a phone call.
 
-His argument, set out in *Magnetic Marketing* and repeated throughout his work, is that all three have to match. A strong message sent to people who do not have the problem fails. The right people reached with a vague message ignore it. A good message for the right people placed where they never look is never seen. Kennedy also criticises starting with media — picking the channel first and then working out what to say and to whom — because it puts the least important decision at the front.
+His argument, set out in *Magnetic Marketing* and repeated throughout his work, is that all three have to match. A strong message sent to people who do not have the problem fails. The right people reached with a vague message ignore it. A good message for the right people placed where they never look is never seen. The practical consequence is that no corner can be judged alone: picking the channel first and then working out what to say and to whom leaves the match to chance.
 
 ## The Upgrade
 

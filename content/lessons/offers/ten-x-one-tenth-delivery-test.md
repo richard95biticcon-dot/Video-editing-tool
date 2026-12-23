@@ -22,9 +22,9 @@ Your current price quietly limits the delivery ideas you allow yourself to have.
 
 ## The Baseline
 
-In *$100M Offers*, Alex Hormozi suggests two questions when you are generating ways to deliver a solution. First: if customers paid ten times your current price, what would you provide to make that feel worth it? Second: if you could charge only a tenth, how would you still get them the result and stay in business?
+In *$100M Offers*, Alex Hormozi suggests two questions when you are generating ways to deliver a solution. First: if customers paid ten times your current price, what would you provide to make that feel worth it? Second: if you could charge only a tenth, how would you still make them successful?
 
-The first question pushes toward more attention, more certainty and more done for the buyer. The second pushes toward leverage: formats that serve many people at once and ask more of the buyer or of systems. Hormozi's point is that the best ideas from each end can often be included at your real price, because some high-end touches cost little and some low-cost methods deliver as well as the expensive ones.
+In practice the first question pushes toward more attention, more certainty and more done for the buyer. The second pushes toward leverage: formats that serve many people at once and ask more of the buyer or of systems. Hormozi's point is that stretching in both directions produces very different solutions from the ones you would otherwise list. His trimming step then keeps the ideas that are valuable to the buyer and cheap to deliver, wherever they came from, which is how ideas from either end can end up in an offer at your real price.
 
 ## The Upgrade
 

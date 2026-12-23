@@ -11,7 +11,7 @@ objectives:
   - "Plot the spread of pocket prices across orders or customers and spot the unearned low ones"
   - "Apply a three-question rule to choose which leak to close first"
 builds_on:
-  - "Michael Marn and Robert Rosiello — Managing Price, Gain Profit (Harvard Business Review, 1992): the pocket price waterfall and the pocket price band"
+  - "Michael Marn and Robert Rosiello — Managing Price, Gaining Profit (Harvard Business Review, 1992): the pocket price waterfall and the pocket price band"
 tags: ["pocket-price", "price-waterfall", "realized-price", "discount-leakage", "margin"]
 updated: "2026-12"
 ---
@@ -24,11 +24,11 @@ Your list price is a headline. What you actually keep from an order, after every
 
 Michael Marn and Robert Rosiello introduced the pocket price waterfall in their 1992 Harvard Business Review article. Their observation was that companies watch the invoice price and ignore what happens after it. Between list price and invoice sit the visible discounts. Below the invoice sit quieter deductions: prompt-payment discounts, volume rebates, promotional allowances, freight the seller absorbs. Subtract them all and you reach the pocket price, the revenue that truly lands.
 
-They added a second tool, the pocket price band: plot the pocket price of every transaction and you usually find a wide spread, with similar customers paying very different net amounts for the same product. Their argument was that each deduction is small enough to escape attention and that nobody owns the total.
+They added a second tool, the pocket price band: plot the pocket price of every transaction and you usually find a wide spread, with similar customers paying very different net amounts for the same product. Their argument was that these deductions escape attention because they are recorded in different places and rarely added up for each transaction or customer.
 
 ## The Upgrade
 
-The original was drawn for manufacturers selling through distributors. A small or online business has a different set of leaks, and several of them never appear on an invoice at all.
+The original was illustrated with manufacturers selling to trade customers such as retailers and distributors. A small or online business has a different set of leaks, and several of them never appear on an invoice at all.
 
 ### The small-business waterfall
 

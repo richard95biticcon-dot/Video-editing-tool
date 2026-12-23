@@ -75,7 +75,7 @@ words. If it goes well for both of us, we could try a feed drop.
 
 ### 3. A promo that is a recommendation
 
-Listeners skip ads and lean in for recommendations. The difference is a reason. Structure the spot the host will read:
+Listeners tend to skip ads and lean in for recommendations. The difference is a reason. Structure the spot the host will read:
 
 ```
 If you [specific situation the listener is in], you should hear

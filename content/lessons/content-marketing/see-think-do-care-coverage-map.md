@@ -27,7 +27,7 @@ Avinash Kaushik's See, Think, Do, Care framework replaces demographic segments w
 - **See** — the largest audience you could reasonably serve: people who fit your market but are not considering a purchase.
 - **Think** — the part of that audience showing some commercial intent: they are weighing whether and how to solve the problem.
 - **Do** — the part with strong commercial intent: they are ready to choose and buy.
-- **Care** — existing customers, whose loyalty and repeat business you want to earn.
+- **Care** — existing customers. Kaushik draws this group narrowly, as people who have already bought more than once; this lesson uses it for anyone who has bought.
 
 Kaushik's two demands follow from that. First, have content and marketing for every stage, since most businesses pour effort into Do and neglect the rest. Second, measure each stage by what it is meant to achieve instead of holding everything to a sales conversion.
 
@@ -61,6 +61,8 @@ Kaushik's point about neglected stages was aimed at companies fixated on Do. Sma
 The logic: attention sent into a library with no Think or Do content has nowhere to go.
 
 ### One metric per stage
+
+Kaushik suggests several metrics of his own for each stage. For a small team, the working version is one per stage, chosen before the piece is made.
 
 | Stage | Judge it by | Do not judge it by |
 | --- | --- | --- |

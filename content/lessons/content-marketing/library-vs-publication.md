@@ -28,7 +28,7 @@ A library is organised by topic. Pieces are written to stay useful, grouped so a
 
 ## The Upgrade
 
-Daly's argument is right about where most business content should live, and it has a blind spot. **A pure library gives nobody a reason to subscribe.** People do not follow a reference shelf. They follow a voice with something to say about what is happening now. A business with only library content has visitors and no audience, and depends on other people's platforms to send every reader.
+Daly's original argument is right about where most business content should live, and taken as the whole plan it leaves a gap, one Daly himself has since written about in a later update arguing that a blog is not only a library and that building an audience matters. **A pure library gives nobody a reason to subscribe.** People do not follow a reference shelf. They follow a voice with something to say about what is happening now. A business with only library content has visitors and no audience, and depends on other people's platforms to send every reader.
 
 The opposite failure is as common: a team publishes opinion and news on a treadmill, and three months later none of it is findable or useful.
 
@@ -115,7 +115,7 @@ Open your content plan or your last ten published pieces. Run the three question
 - [ ] Reorganise the guides into a dated feed
 - [x] Shift some capacity to publication pieces that give readers a reason to subscribe
 
-**Why:** This is the blind spot of a pure library: visitors arrive, get an answer and leave. Timely, opinionated pieces sent to subscribers create the reason to return.
+**Why:** This is the gap a pure library leaves: visitors arrive, get an answer and leave. Timely, opinionated pieces sent to subscribers create the reason to return.
 
 ### Q3. A founder's commentary on an industry announcement got many replies and forwards in its first week and almost no visits after that. How should it be judged?
 - [x] As a success, because first-week response is the right metric for a publication piece
