@@ -21,6 +21,8 @@ import {
   type MembershipSource,
   type MembershipSubscription,
   type PaidTier,
+  type PlanPrice,
+  type PriceReport,
   type StaffRef,
   type SubscriptionStatus,
   BILLING_INTERVALS,
@@ -30,9 +32,16 @@ import {
 } from '@guild/shared/billing';
 import { randomInt } from 'node:crypto';
 import { type Ctx, type Logger, type User, AppError, isoFromNow, newId, nowIso } from '../../core/index.ts';
-import { type StripeSubscription, periodEndOf, priceIdOf } from './stripe.ts';
+import { type PriceSlot, createPriceBook } from './prices.ts';
+import { type StripeClient, type StripeSubscription, periodEndOf, priceIdOf } from './stripe.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
+/**
+ * How long a sign-up keeps a use of its invite code reserved while the account is being created. Long enough
+ * for the slowest password hash, short enough that a sign-up that failed gives the use back almost at once.
+ */
+const CODE_HOLD_MS = 2 * 60_000;
 const ENTITLING_SQL = ENTITLING_SUBSCRIPTION_STATUSES.map((status) => `'${status}'`).join(', ');
 
 export interface SubscriptionRow {
@@ -122,19 +131,25 @@ const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 export type BillingService = ReturnType<typeof createBillingService>;
 
-export function createBillingService(ctx: Ctx, log: Logger) {
+/** How a webhook about a subscription relates to what is already stored for it. */
+export type EventOrder = 'first' | 'newer' | 'same_second' | 'older';
+
+export function createBillingService(ctx: Ctx, log: Logger, stripe: StripeClient | null = null) {
   const { db, users, config, realtime, bus } = ctx;
 
   // -------------------------------------------------------------------------
   // Prices
   // -------------------------------------------------------------------------
 
-  const priceTable = (): { priceId: string | null; tier: PaidTier; interval: BillingInterval }[] => [
-    { priceId: config.stripe.prices.proMonthly, tier: 'pro', interval: 'month' },
-    { priceId: config.stripe.prices.proYearly, tier: 'pro', interval: 'year' },
-    { priceId: config.stripe.prices.eliteMonthly, tier: 'elite', interval: 'month' },
-    { priceId: config.stripe.prices.eliteYearly, tier: 'elite', interval: 'year' },
+  const priceTable = (): PriceSlot[] => [
+    { priceId: config.stripe.prices.proMonthly, tier: 'pro', interval: 'month', variable: 'STRIPE_PRICE_PRO_MONTHLY' },
+    { priceId: config.stripe.prices.proYearly, tier: 'pro', interval: 'year', variable: 'STRIPE_PRICE_PRO_YEARLY' },
+    { priceId: config.stripe.prices.eliteMonthly, tier: 'elite', interval: 'month', variable: 'STRIPE_PRICE_ELITE_MONTHLY' },
+    { priceId: config.stripe.prices.eliteYearly, tier: 'elite', interval: 'year', variable: 'STRIPE_PRICE_ELITE_YEARLY' },
   ];
+
+  /** The amounts Stripe charges for those prices, read from Stripe itself. */
+  const priceBook = createPriceBook(priceTable, stripe, log);
 
   const priceFor = (tier: PaidTier, interval: BillingInterval): string | null =>
     priceTable().find((entry) => entry.tier === tier && entry.interval === interval)?.priceId ?? null;
@@ -354,6 +369,19 @@ export function createBillingService(ctx: Ctx, log: Logger) {
   const entitlingSubscriptionOf = (userId: string): SubscriptionRow | undefined => subscriptionsOf(userId).find((row) => isEntitling(row.status));
 
   /**
+   * Where an event created at `eventAt` (unix seconds) stands against what is stored for the subscription.
+   * The provider stamps events to the second and delivers them in no particular order, so two events of the
+   * same second cannot be put in order: the caller must then ask the provider for the current state instead of
+   * trusting either payload.
+   */
+  const orderOf = (stripeSubscriptionId: string, eventAt: number): EventOrder => {
+    const existing = subscriptionByStripeId(stripeSubscriptionId);
+    if (!existing) return 'first';
+    if (eventAt < existing.provider_event_at) return 'older';
+    return eventAt === existing.provider_event_at ? 'same_second' : 'newer';
+  };
+
+  /**
    * Writes down what the provider says about a subscription and moves the member accordingly.
    * `eventAt` (unix seconds) orders updates: one older than what is stored is ignored, because webhooks
    * can arrive out of order. Applying the same state twice changes nothing.
@@ -455,15 +483,41 @@ export function createBillingService(ctx: Ctx, log: Logger) {
     notify(row.user_id);
   };
 
-  /** Subscriptions whose paid period ended a while ago without any word from the provider (a lost webhook). */
+  /**
+   * Subscriptions the provider should be asked about, because a webhook may have been lost: one whose paid
+   * period ended a while ago without any word, and one that has sat at "waiting for the first payment" for a
+   * while (the provider either activates it or lets it expire within a day, so silence means a missed event).
+   */
   const staleSubscriptions = (limit: number): SubscriptionRow[] =>
     db.all<SubscriptionRow>(
       `SELECT ${SUBSCRIPTION_COLUMNS} FROM billing_subscriptions
-        WHERE status IN (${ENTITLING_SQL}) AND current_period_end IS NOT NULL AND current_period_end < ?
-          AND (checked_at IS NULL OR checked_at < ?)
-        ORDER BY current_period_end LIMIT ?`,
-      isoFromNow(-DAY_MS),
-      isoFromNow(-6 * 60 * 60 * 1000),
+        WHERE (status IN (${ENTITLING_SQL}) AND current_period_end IS NOT NULL AND current_period_end < :periodEndedBefore
+               AND (checked_at IS NULL OR checked_at < :entitlingCheckedBefore))
+           OR (status = 'incomplete' AND created_at > :incompleteSince
+               AND (checked_at IS NULL OR checked_at < :incompleteCheckedBefore))
+        ORDER BY COALESCE(checked_at, ''), id LIMIT :limit`,
+      {
+        periodEndedBefore: isoFromNow(-DAY_MS),
+        entitlingCheckedBefore: isoFromNow(-6 * HOUR_MS),
+        incompleteSince: isoFromNow(-2 * DAY_MS),
+        incompleteCheckedBefore: isoFromNow(-10 * 60_000),
+        limit,
+      },
+    );
+
+  /**
+   * Subscriptions that would keep charging a member who can no longer sign in: a suspended member's
+   * subscription that still renews, and any live subscription of a closed account.
+   */
+  const subscriptionsToStop = (limit: number): (SubscriptionRow & { user_status: string })[] =>
+    db.all<SubscriptionRow & { user_status: string }>(
+      `SELECT ${SUBSCRIPTION_COLUMNS.split(', ')
+        .map((column) => `s.${column}`)
+        .join(', ')}, u.status AS user_status
+         FROM billing_subscriptions s JOIN users u ON u.id = s.user_id
+        WHERE s.status IN (${ENTITLING_SQL}) AND u.status <> 'active'
+          AND (u.status = 'deleted' OR (s.cancel_at_period_end = 0 AND s.cancel_at IS NULL))
+        ORDER BY s.id LIMIT ?`,
       limit,
     );
 
@@ -519,18 +573,25 @@ export function createBillingService(ctx: Ctx, log: Logger) {
 
   const toGrant = (row: GrantRow): MembershipGrant => ({ id: row.id, tier: row.tier, source: row.source, endsAt: row.ends_at, createdAt: row.created_at });
 
-  const availabilityFor = (userId: string): BillingAvailability => {
-    const configured = isConfigured();
-    const sellable = (tier: PaidTier, interval: BillingInterval): boolean => configured && priceFor(tier, interval) !== null;
-    return {
-      configured,
-      prices: {
-        pro: { month: sellable('pro', 'month'), year: sellable('pro', 'year') },
-        elite: { month: sellable('elite', 'month'), year: sellable('elite', 'year') },
-      },
-      portal: config.stripe.secretKey !== null && customerIdOf(userId) !== null,
-    };
-  };
+  /** The plan and billing period can be bought right now: payments are set up and its price is fit to sell. */
+  const canSell = (tier: PaidTier, interval: BillingInterval): boolean => isConfigured() && priceBook.sellable(tier, interval);
+
+  /** What the plan cards show: the amount Stripe charges for what can be bought, the list price for what cannot. */
+  const amountFor = (tier: PaidTier, interval: BillingInterval): PlanPrice | null =>
+    canSell(tier, interval) ? priceBook.charged(tier, interval) : priceBook.listPrice(tier, interval);
+
+  const availabilityFor = (userId: string): BillingAvailability => ({
+    configured: isConfigured(),
+    prices: {
+      pro: { month: canSell('pro', 'month'), year: canSell('pro', 'year') },
+      elite: { month: canSell('elite', 'month'), year: canSell('elite', 'year') },
+    },
+    amounts: {
+      pro: { month: amountFor('pro', 'month'), year: amountFor('pro', 'year') },
+      elite: { month: amountFor('elite', 'month'), year: amountFor('elite', 'year') },
+    },
+    portal: config.stripe.secretKey !== null && customerIdOf(userId) !== null,
+  });
 
   const membershipOf = (user: User): Membership => {
     const now = Date.now();
@@ -651,6 +712,29 @@ export function createBillingService(ctx: Ctx, log: Logger) {
     return status === 'active' ? { code: row } : { problem: status };
   };
 
+  /**
+   * Reserves one use of a code for a sign-up that is about to create its account. The check and the
+   * reservation are one step, so however many people sign up with a code at the same moment, no more of them
+   * get past this than the code has uses left. The use is counted for good by `redeemCode`; a sign-up that
+   * fails afterwards simply never redeems, and its reservation lapses.
+   */
+  const holdCode = (code: CodeRow): { holdId: string } | { problem: Exclude<CodeProblem, 'unknown'> } =>
+    db.transaction(() => {
+      const now = nowIso();
+      db.run('DELETE FROM billing_code_holds WHERE expires_at <= ?', now);
+      const row = codeById(code.id);
+      if (!row) return { problem: 'disabled' as const };
+      const status = codeStatusOf(row);
+      if (status !== 'active') return { problem: status };
+      if (row.max_uses !== null) {
+        const held = db.get<{ n: number }>('SELECT COUNT(*) AS n FROM billing_code_holds WHERE code_id = ?', row.id)?.n ?? 0;
+        if (row.uses + held >= row.max_uses) return { problem: 'used_up' as const };
+      }
+      const holdId = newId();
+      db.run('INSERT INTO billing_code_holds (id, code_id, expires_at, created_at) VALUES (?, ?, ?, ?)', holdId, row.id, isoFromNow(CODE_HOLD_MS), now);
+      return { holdId };
+    });
+
   const hasRedeemed = (codeId: string, userId: string): boolean =>
     db.get('SELECT 1 AS found FROM billing_code_redemptions WHERE code_id = ? AND user_id = ?', codeId, userId) !== undefined;
 
@@ -664,16 +748,24 @@ export function createBillingService(ctx: Ctx, log: Logger) {
   /**
    * Uses a code for a member: counts the use (never past the limit, even when two people race for the last
    * one), remembers who used it and, for a code that carries a plan, grants that plan. Time-limited codes
-   * stack: a second code starts where the member's current time-limited access ends.
+   * stack: a second code starts where the member's current time-limited access ends. `holdId` is the
+   * reservation a sign-up made with `holdCode`; uses reserved by other sign-ups are left for them.
    */
-  const redeemCode = (code: CodeRow, userId: string, context: CodeRedemption['context']): { tier: PaidTier; endsAt: string | null } | null => {
+  const redeemCode = (
+    code: CodeRow,
+    userId: string,
+    context: CodeRedemption['context'],
+    holdId: string | null = null,
+  ): { tier: PaidTier; endsAt: string | null } | null => {
     const granted = db.transaction(() => {
       const now = nowIso();
+      if (holdId !== null) db.run('DELETE FROM billing_code_holds WHERE id = ?', holdId);
       const counted = db.run(
         `UPDATE billing_codes SET uses = uses + 1
-          WHERE id = ? AND disabled_at IS NULL AND (expires_at IS NULL OR expires_at > ?) AND (max_uses IS NULL OR uses < max_uses)`,
-        code.id,
-        now,
+          WHERE id = :id AND disabled_at IS NULL AND (expires_at IS NULL OR expires_at > :now)
+            AND (max_uses IS NULL
+                 OR uses + (SELECT COUNT(*) FROM billing_code_holds WHERE code_id = :id AND expires_at > :now) < max_uses)`,
+        { id: code.id, now },
       );
       if (counted.changes === 0) throw AppError.conflict('That code has just run out of uses');
       const recorded = db.run(
@@ -832,12 +924,22 @@ export function createBillingService(ctx: Ctx, log: Logger) {
         now,
       ),
       codeRedemptions: count('SELECT COUNT(*) AS n FROM billing_code_redemptions'),
+      // Configured prices that disagree with the pricing pages or cannot be sold; see GET /api/billing/prices.
+      pricesNeedingAttention: priceBook.problemCount(),
     };
   };
+
+  const priceReport = (): PriceReport => priceBook.report(isConfigured());
 
   return {
     isConfigured,
     priceFor,
+    canSell,
+    pricesReady: priceBook.ready,
+    priceReport,
+    orderOf,
+    subscriptionsToStop,
+    holdCode,
     customerIdOf,
     linkCustomer,
     isApplying,

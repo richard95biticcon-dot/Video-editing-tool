@@ -55,11 +55,12 @@ import { type Ctx, type PageQuery, type User, decodeCursor, newId, toPage } from
  * curve, and users.streak mirrors gamification_streaks.current. All three are written through ctx.users.
  *
  * Days are UTC days. A streak grows by one for every UTC day with at least one completed lesson and ends when a
- * whole UTC day passes without one; the hourly maintenance run sets ended streaks back to 0.
+ * whole UTC day passes without one; the hourly maintenance run sets every ended streak back to 0.
  */
 
 const DAY_MS = 86_400_000;
-const LEADERBOARD_CACHE_MS = 10_000;
+/** How long a computed board is served. A member's own XP shows on their next look whatever its age. */
+const LEADERBOARD_CACHE_MS = 30_000;
 const MAINTENANCE_BATCH = 500;
 const RECENT_XP = 8;
 const LATEST_BADGES = 4;
@@ -86,10 +87,32 @@ interface RankRow {
 interface Ranking {
   rows: RankRow[];
   byUser: Map<string, RankRow>;
-  version: number;
+  /** members who earned XP after the board was computed: it is recomputed before one of them reads it */
+  outdatedFor: Set<string>;
   since: string | null;
   computedAt: number;
 }
+
+/**
+ * XP per member since a UTC day (week and month boards), best first; ties go to whoever got there first.
+ * It reads one range of the covering index on (day, user_id, amount, id), so its cost follows the XP earned in
+ * the period, not the size of the ledger. Left to itself SQLite walks the whole ledger in user order to save the
+ * GROUP BY a sort, which is why the index is named.
+ */
+export const PERIOD_RANKING_SQL = `
+  WITH totals AS (
+    SELECT l.user_id, SUM(l.amount) AS xp, MAX(l.id) AS last_id
+      FROM gamification_xp_ledger l INDEXED BY gamification_xp_by_day
+     WHERE l.day >= ? AND l.amount > 0
+     GROUP BY l.user_id
+  )
+  SELECT t.user_id, t.xp, ROW_NUMBER() OVER (ORDER BY t.xp DESC, t.last_id ASC, t.user_id ASC) AS rank
+    FROM totals t JOIN users u ON u.id = t.user_id
+   WHERE u.status = 'active'
+   ORDER BY rank`;
+
+/** Lets requests that arrived in the meantime run before the next slice of a long job. */
+const yieldToRequests = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
 
 export interface AwardInput {
   userId: string;
@@ -120,6 +143,11 @@ export interface MaintenanceReport {
   badgesGranted: number;
 }
 
+export interface EngineOptions {
+  /** how many members one slice of the maintenance run handles before it lets requests through */
+  maintenanceBatch?: number;
+}
+
 export type Engine = ReturnType<typeof createEngine>;
 
 const toXpEntry = (row: LedgerRow): XpEntry => ({
@@ -139,12 +167,11 @@ const toMember = (user: User): LeaderboardMember => ({
   level: user.level,
 });
 
-export function createEngine(ctx: Ctx) {
+export function createEngine(ctx: Ctx, options: EngineOptions = {}) {
   const { db, users, bus, realtime } = ctx;
   const log = ctx.log.child('gamification');
+  const maintenanceBatch = options.maintenanceBatch ?? MAINTENANCE_BATCH;
 
-  /** Bumped on every XP change, so cached rankings never outlive the data they were computed from. */
-  let ledgerVersion = 0;
   const rankings = new Map<LeaderboardPeriod, Ranking>();
 
   // --- XP ---------------------------------------------------------------------------------------------------
@@ -205,7 +232,8 @@ export function createEngine(ctx: Ctx) {
     const amount = record(input);
     if (amount === null || amount === 0) return null;
 
-    ledgerVersion += 1;
+    // The cached boards stay for everyone else; the member who earned this sees it on their next look.
+    for (const board of rankings.values()) board.outdatedFor.add(user.id);
     const { xp: newXp, level: newLevel } = syncXp(user.id);
     const leveledUp = newLevel > user.level;
     const result: AwardResult = { amount, newXp, newLevel, leveledUp };
@@ -500,36 +528,30 @@ export function createEngine(ctx: Ctx) {
   /**
    * Everyone with XP in the period, best first. Ties go to whoever got there first. The all-time board reads
    * users.xp (which mirrors the ledger); week and month sum the ledger rows of the period.
+   *
+   * A board is computed at most once per LEADERBOARD_CACHE_MS, however much XP is awarded meanwhile, with one
+   * exception: a member who earned XP since then gets a fresh one, so their own points never look lost.
    */
-  function ranking(period: LeaderboardPeriod, now: Date): Ranking {
+  function ranking(period: LeaderboardPeriod, viewerId: string, now: Date): Ranking {
     const since = leaderboardRange(period, now).startsAt;
     const cached = rankings.get(period);
-    if (cached && cached.version === ledgerVersion && cached.since === since && now.getTime() - cached.computedAt < LEADERBOARD_CACHE_MS && now.getTime() >= cached.computedAt) {
-      return cached;
-    }
+    const age = cached ? now.getTime() - cached.computedAt : -1;
+    if (cached && cached.since === since && age >= 0 && age < LEADERBOARD_CACHE_MS && !cached.outdatedFor.has(viewerId)) return cached;
     const rows =
       since === null
         ? db.all<RankRow>(
             `SELECT id AS user_id, xp, ROW_NUMBER() OVER (ORDER BY xp DESC, id ASC) AS rank
                FROM users WHERE status = 'active' AND xp > 0 ORDER BY rank`,
           )
-        : db.all<RankRow>(
-            `WITH totals AS (
-               SELECT l.user_id, SUM(l.amount) AS xp, MAX(l.id) AS last_id
-                 FROM gamification_xp_ledger l JOIN users u ON u.id = l.user_id
-                WHERE l.created_at >= ? AND l.amount > 0 AND u.status = 'active'
-                GROUP BY l.user_id
-             )
-             SELECT user_id, xp, ROW_NUMBER() OVER (ORDER BY xp DESC, last_id ASC, user_id ASC) AS rank FROM totals ORDER BY rank`,
-            since,
-          );
-    const fresh: Ranking = { rows, byUser: new Map(rows.map((row) => [row.user_id, row])), version: ledgerVersion, since, computedAt: now.getTime() };
+        : // Periods start at midnight UTC and every ledger row carries its UTC day.
+          db.all<RankRow>(PERIOD_RANKING_SQL, utcDay(since));
+    const fresh: Ranking = { rows, byUser: new Map(rows.map((row) => [row.user_id, row])), outdatedFor: new Set(), since, computedAt: now.getTime() };
     rankings.set(period, fresh);
     return fresh;
   }
 
   function leaderboard(me: User, period: LeaderboardPeriod, limit: number, now: Date = new Date()): Leaderboard {
-    const board = ranking(period, now);
+    const board = ranking(period, me.id, now);
     const top = board.rows.slice(0, limit);
     const members = users.getMany(top.map((row) => row.user_id));
     const entries: LeaderboardEntry[] = [];
@@ -558,23 +580,24 @@ export function createEngine(ctx: Ctx) {
   // --- maintenance ------------------------------------------------------------------------------------------
 
   /**
-   * Housekeeping that depends on the clock rather than on an event: streaks that ended because a UTC day passed
-   * without a lesson go back to 0, and membership badges are granted when their anniversary arrives.
+   * One slice of the housekeeping: up to a batch of ended streaks and, per membership badge, a batch of members
+   * who are due it. `more` says a batch came back full, so there is probably work left.
    */
-  function runMaintenance(now: Date = new Date()): MaintenanceReport {
+  function maintenanceSlice(now: Date): MaintenanceReport & { more: boolean } {
     const today = utcDay(now);
-    const report: MaintenanceReport = { streaksEnded: 0, badgesGranted: 0 };
+    const slice = { streaksEnded: 0, badgesGranted: 0, more: false };
 
     const ended = db.all<{ user_id: string; longest: number; last_active_day: string | null }>(
       'SELECT user_id, longest, last_active_day FROM gamification_streaks WHERE current > 0 AND last_active_day < ? LIMIT ?',
       addUtcDays(today, -1),
-      MAINTENANCE_BATCH,
+      maintenanceBatch,
     );
     for (const row of ended) {
       writeStreak(row.user_id, 0, row.longest, row.last_active_day);
       publishStreak(row.user_id, 0);
-      report.streaksEnded += 1;
+      slice.streaksEnded += 1;
     }
+    let full = ended.length >= maintenanceBatch;
 
     for (const badge of BADGES) {
       if (badge.metric !== 'tenureDays') continue;
@@ -586,9 +609,33 @@ export function createEngine(ctx: Ctx) {
           LIMIT ?`,
         cutoff,
         badge.id,
-        MAINTENANCE_BATCH,
+        maintenanceBatch,
       );
-      for (const row of due) if (grant(row.id, badge, now, false)) report.badgesGranted += 1;
+      for (const row of due) if (grant(row.id, badge, now, false)) slice.badgesGranted += 1;
+      full ||= due.length >= maintenanceBatch;
+    }
+    // A slice that changed nothing cannot be followed by one that does.
+    slice.more = full && slice.streaksEnded + slice.badgesGranted > 0;
+    return slice;
+  }
+
+  /**
+   * Housekeeping that depends on the clock rather than on an event: streaks that ended because a UTC day passed
+   * without a lesson go back to 0, and membership badges are granted when their anniversary arrives.
+   *
+   * One run finishes the whole job, so users.streak (what profiles and member cards show) is right for every
+   * member after it. It works in slices and lets waiting requests run between them; `keepGoing` returning
+   * false stops it after the current slice (the server is closing).
+   */
+  async function runMaintenance(now: Date = new Date(), keepGoing: () => boolean = () => true): Promise<MaintenanceReport> {
+    const report: MaintenanceReport = { streaksEnded: 0, badgesGranted: 0 };
+    for (;;) {
+      const slice = maintenanceSlice(now);
+      report.streaksEnded += slice.streaksEnded;
+      report.badgesGranted += slice.badgesGranted;
+      if (!slice.more) break;
+      await yieldToRequests();
+      if (!keepGoing()) break;
     }
     if (report.streaksEnded > 0 || report.badgesGranted > 0) log.info('maintenance', { ...report });
     return report;
@@ -621,7 +668,7 @@ export function createEngine(ctx: Ctx) {
 
   /** After ledger rows were written with `record`: forget cached rankings and bring the member's totals up to date. */
   function refreshMember(userId: string, now: Date = new Date()): void {
-    ledgerVersion += 1;
+    rankings.clear();
     syncXp(userId);
     rebuildStreak(userId, utcDay(now));
   }

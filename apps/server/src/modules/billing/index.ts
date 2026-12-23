@@ -5,6 +5,7 @@ import {
   type CodeRedemption,
   type InviteCode,
   type Membership,
+  type PriceReport,
   type RedeemResult,
   type WebhookAck,
   CODE_LIST_STATUSES,
@@ -162,15 +163,28 @@ export default defineModule({
         CREATE INDEX billing_events_received_at ON billing_events (received_at);
       `,
     },
+    {
+      // A use of a code that a sign-up has reserved while its account is being created (see holdCode).
+      id: 'billing-002-code-holds',
+      sql: `
+        CREATE TABLE billing_code_holds (
+          id         TEXT PRIMARY KEY,
+          code_id    TEXT NOT NULL REFERENCES billing_codes (id) ON DELETE CASCADE,
+          expires_at TEXT NOT NULL,
+          created_at TEXT NOT NULL
+        );
+        CREATE INDEX billing_code_holds_by_code ON billing_code_holds (code_id, expires_at);
+      `,
+    },
   ],
 
   register(app, ctx) {
     const { db, bus, users, config } = ctx;
     const log = ctx.log.child('billing');
-    const service = createBillingService(ctx, log);
+    const stripe = config.stripe.secretKey ? createStripeClient(config.stripe.secretKey) : null;
+    const service = createBillingService(ctx, log, stripe);
     services.set(ctx, service);
 
-    const stripe = config.stripe.secretKey ? createStripeClient(config.stripe.secretKey) : null;
     const webhookSecret = config.stripe.webhookSecret;
 
     ctx.features.set('billing', () => service.isConfigured());
@@ -188,7 +202,7 @@ export default defineModule({
       return new AppError('internal', 'The payment provider could not complete this right now. Nothing was charged. Please try again in a moment.');
     };
 
-    const audit = (actorId: string, action: string, targetType: string, targetId: string, summary: string): void => {
+    const audit = (actorId: string | null, action: string, targetType: string, targetId: string, summary: string): void => {
       bus.emit('admin.action', { actorId, action: `billing.${action}`, targetType, targetId, summary });
     };
 
@@ -212,10 +226,26 @@ export default defineModule({
         throw AppError.forbidden(INVITE_MESSAGES[found.problem]);
       }
       const { code } = found;
+
+      // The account is created after this guard returns, and hashing the password takes a moment. A use of
+      // the code is therefore reserved here, in the same step that checks the limit: sign-ups that arrive
+      // together cannot all see the code as unused. A sign-up the core is about to refuse anyway (the email
+      // or handle is taken) reserves nothing, so a typo does not lock a single-use code for two minutes.
+      const doomed = users.getByEmail(input.email) !== null || (input.handle !== undefined && !users.isHandleAvailable(input.handle));
+      let holdId: string | null = null;
+      if (!doomed) {
+        const held = service.holdCode(code);
+        if ('problem' in held) throw AppError.forbidden(INVITE_MESSAGES[held.problem]);
+        holdId = held.holdId;
+      }
       return {
         inviteAccepted: true,
         onRegistered: (user) => {
-          service.redeemCode(code, user.id, 'registration');
+          service.redeemCode(code, user.id, 'registration', holdId);
+          // The code may just have changed the member's plan and credits. The sign-up answer is built from
+          // this object, so bring it up to date: a new Pro member is not told they are on the free plan.
+          const fresh = users.getById(user.id);
+          if (fresh) Object.assign(user, fresh);
         },
       };
     });
@@ -240,6 +270,67 @@ export default defineModule({
         refreshing = false;
       }
     };
+
+    // A member who is suspended or whose account is closed cannot sign in, so they cannot reach the billing
+    // portal to cancel. Their subscription must not keep charging them: a suspended member's subscription is
+    // set to end with the period already paid for, a closed account's subscription is cancelled at once.
+    // This works from the stored state rather than from an event, so it also covers a suspension made while
+    // the provider was unreachable or the server was restarting.
+    const STOP_RETRY_MS = 10 * 60_000;
+    const stopRetryAt = new Map<string, number>();
+    let stopping = false;
+    const stopBillingForLockedOutMembers = async (): Promise<void> => {
+      if (!stripe || stopping) return;
+      stopping = true;
+      try {
+        for (const row of service.subscriptionsToStop(20)) {
+          if ((stopRetryAt.get(row.id) ?? 0) > Date.now()) continue;
+          const closed = row.user_status === 'deleted';
+          const member = users.getById(row.user_id);
+          const who = closed || !member ? 'a closed account' : `${member.name} (@${member.handle})`;
+          const plan = planFor(row.tier).name;
+          try {
+            const updated = closed ? await stripe.cancelSubscription(row.stripe_subscription_id) : await stripe.stopRenewal(row.stripe_subscription_id);
+            service.applySubscription(updated, Math.floor(Date.now() / 1000), row.user_id);
+            stopRetryAt.delete(row.id);
+            audit(
+              null,
+              closed ? 'subscription_cancelled' : 'subscription_renewal_stopped',
+              'user',
+              row.user_id,
+              closed
+                ? `Cancelled the ${plan} subscription of ${who} because the account was closed. Nothing further is charged.`
+                : `Stopped the ${plan} subscription of ${who} from renewing because the account is suspended. It ends with the period already paid for; a refund, if one is due, is made in Stripe.`,
+            );
+            log.info('subscription stopped for a member who cannot sign in', { userId: row.user_id, closed });
+          } catch (err) {
+            if (err instanceof StripeApiError && err.notFound) {
+              service.endMissingSubscription(row);
+              continue;
+            }
+            log.error('Could not stop the subscription of a member who cannot sign in', { userId: row.user_id, subscription: row.id, error: err });
+            if (!stopRetryAt.has(row.id)) {
+              audit(
+                null,
+                'subscription_stop_failed',
+                'user',
+                row.user_id,
+                `Could not stop the ${plan} subscription of ${who}, whose account is ${closed ? 'closed' : 'suspended'}: the payment provider did not accept the request. ` +
+                  `The server keeps trying; until it succeeds, cancel subscription ${row.stripe_subscription_id} in the Stripe dashboard.`,
+              );
+            }
+            stopRetryAt.set(row.id, Date.now() + STOP_RETRY_MS);
+          }
+        }
+      } finally {
+        stopping = false;
+      }
+    };
+    const stopBillingSoon = (): void => {
+      stopBillingForLockedOutMembers().catch((err: unknown) => log.warn('Stopping subscriptions failed', { error: err }));
+    };
+    // Closing an account is announced, so it is handled at once; a suspension is picked up by the next sweep.
+    bus.on('user.deleted', () => stopBillingForLockedOutMembers());
     const sweeper = setInterval(() => {
       try {
         service.sweepExpiredGrants();
@@ -249,6 +340,7 @@ export default defineModule({
         log.error('The membership sweep failed', { error: err });
       }
       refreshStaleSubscriptions().catch((err: unknown) => log.warn('Refreshing subscriptions failed', { error: err }));
+      stopBillingSoon();
     }, SWEEP_MS);
     sweeper.unref();
     ctx.onClose(() => clearInterval(sweeper));
@@ -257,8 +349,10 @@ export default defineModule({
     // Members
     // -----------------------------------------------------------------------
 
-    app.get('/api/billing/membership', requireAuth, (c) => {
+    app.get('/api/billing/membership', requireAuth, async (c) => {
       const me = authUser(c);
+      // The amounts on the plan cards are the ones the payment provider charges: read them before answering.
+      await service.pricesReady();
       // A grant that ended a moment ago is applied now rather than at the next sweep, so this answer is exact.
       const user = service.expireDue(me.id) ? (users.getById(me.id) ?? me) : me;
       const body: Membership = service.membershipOf(user);
@@ -275,7 +369,10 @@ export default defineModule({
         const client = requireStripe();
         const plan = planFor(input.tier);
         const priceId = service.priceFor(input.tier, input.interval);
-        if (!priceId) {
+        // A price that would bill differently from what the plan card says (another schedule, an archived or
+        // unknown price) is not sold: the member must be charged what they were shown.
+        await service.pricesReady();
+        if (!priceId || !service.canSell(input.tier, input.interval)) {
           throw notConfigured(`${plan.name} with ${input.interval === 'year' ? 'yearly' : 'monthly'} billing cannot be bought here yet. Nothing was charged.`);
         }
         if (service.entitlingSubscriptionOf(me.id)) {
@@ -407,7 +504,23 @@ export default defineModule({
         case 'customer.subscription.deleted':
         case 'customer.subscription.paused':
         case 'customer.subscription.resumed': {
-          service.applySubscription(validate(StripeSubscriptionSchema, event.data.object), event.created);
+          const reported = validate(StripeSubscriptionSchema, event.data.object);
+          const order = service.orderOf(reported.id, event.created);
+          if (order === 'older') return;
+          if (order === 'same_second' && stripe) {
+            // Events carry a timestamp to the second and arrive in any order, so this one and the one already
+            // stored cannot be put in order. Neither payload is trusted: the provider says what is true now.
+            // A failure here is thrown, the event stays unprocessed and the provider delivers it again.
+            let current = reported;
+            try {
+              current = await stripe.retrieveSubscription(reported.id);
+            } catch (err) {
+              if (!(err instanceof StripeApiError && err.notFound)) throw err;
+            }
+            service.applySubscription(current, event.created);
+            return;
+          }
+          service.applySubscription(reported, event.created);
           return;
         }
         case 'invoice.payment_failed': {
@@ -539,8 +652,16 @@ export default defineModule({
       return user;
     };
 
-    app.get('/api/billing/members/:userId', requireRole('admin'), (c) => {
+    // What the plan cards show against what Stripe charges, with every disagreement spelled out.
+    app.get('/api/billing/prices', requireRole('admin'), async (c) => {
+      await service.pricesReady();
+      const body: PriceReport = service.priceReport();
+      return ok(c, body);
+    });
+
+    app.get('/api/billing/members/:userId', requireRole('admin'), async (c) => {
       const member = requireMember(c.req.param('userId'));
+      await service.pricesReady();
       service.expireDue(member.id);
       const body: AdminMembership = service.adminMembershipOf(requireMember(member.id));
       return ok(c, body);

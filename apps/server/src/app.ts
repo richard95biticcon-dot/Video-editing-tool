@@ -3,7 +3,7 @@ import { bodyLimit } from 'hono/body-limit';
 import { compress } from 'hono/compress';
 import { HTTPException } from 'hono/http-exception';
 import { ZodError } from 'zod';
-import { createAuth, createRegistration } from './core/auth.ts';
+import { createAuth, createBootstrap, createRegistration } from './core/auth.ts';
 import { createEventBus } from './core/bus.ts';
 import { type ConfigOverrides, type Env, loadConfig } from './core/config.ts';
 import { createContentService } from './core/content.ts';
@@ -78,7 +78,7 @@ export function createApp(options: CreateAppOptions = {}): GuildApp {
     const hub = createRealtimeHub(log.child('realtime'));
     const settings = createSettingsStore(db, log.child('settings'));
     const users = createUsers(db, bus, log.child('users'), {
-      // A suspended member loses access immediately, not when their session would have expired.
+      // A suspended member (or a closed account) loses access immediately, not when their session would have expired.
       onSuspended: (userId) => hub.disconnect(userId),
       // Whoever changed the member (their other device, billing, gamification, an admin), every open tab of
       // theirs refetches GET /api/auth/me: tier, credits and XP on screen never go stale.
@@ -87,7 +87,21 @@ export function createApp(options: CreateAppOptions = {}): GuildApp {
     const content = createContentService(config.contentDir, log.child('content'), { watch: config.contentWatch });
     const rateLimits = createRateLimits(config.rateLimits);
     const registration = createRegistration(config, settings);
-    const authHandle = createAuth({ config, db, log: log.child('auth'), bus, users, registration, rateLimits });
+    const bootstrap = createBootstrap(config, db, settings, users);
+    const authHandle = createAuth({
+      config,
+      db,
+      log: log.child('auth'),
+      bus,
+      users,
+      registration,
+      bootstrap,
+      rateLimits,
+      // A realtime stream is authorized when it opens, so it must not outlive the session that opened it:
+      // signing out, changing the password and "sign out everywhere" all cut the streams at once.
+      onSessionRevoked: (sessionId) => hub.disconnectSession(sessionId),
+      onSessionsRevoked: (userId, exceptSessionId) => hub.disconnect(userId, exceptSessionId),
+    });
     const features = createFeatures(log);
     const stats = createStats(log.child('stats'));
     const csp = createContentSecurityPolicy();
@@ -126,8 +140,9 @@ export function createApp(options: CreateAppOptions = {}): GuildApp {
     stats.register('members', () => {
       const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
       const row = db.get<Record<string, number | null>>(
-        `SELECT COUNT(*) AS total,
+        `SELECT SUM(status <> 'deleted') AS total,
                 SUM(status = 'suspended') AS suspended,
+                SUM(status = 'deleted') AS closed,
                 SUM(tier = 'pro') AS pro,
                 SUM(tier = 'elite') AS elite,
                 SUM(onboarded) AS onboarded,
@@ -202,13 +217,23 @@ export function createApp(options: CreateAppOptions = {}): GuildApp {
     app.use('/api/*', authHandle.middleware);
 
     authHandle.routes(app);
-    registerCoreRoutes(app, ctx, hub);
+    registerCoreRoutes(app, ctx, hub, bootstrap);
     for (const module of modules) {
       try {
         module.register(app, ctx);
       } catch (err) {
         throw new Error(`Module "${module.name}" failed to start: ${err instanceof Error ? err.message : String(err)}`, { cause: err });
       }
+    }
+
+    const setupCode = bootstrap.setupCode();
+    if (setupCode !== null) {
+      // The one place a credential is logged on purpose: whoever can read the server log owns the server.
+      log.warn(
+        `This server has no admin account yet. Create it at ${config.publicUrl}/register?setup=${setupCode} ` +
+          `(setup code: ${setupCode}). Nobody can register until then, and the code stops working once the admin ` +
+          'exists. To skip the code, set ADMIN_EMAIL: the account registered with that address becomes the admin.',
+      );
     }
 
     // Unknown /api paths fall through to notFound (the JSON envelope); everything else is the web app.

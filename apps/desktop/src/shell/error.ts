@@ -42,7 +42,10 @@ retry.addEventListener('click', () => {
   // If the retry fails, this page is loaded again; if nothing happens at all, let the member try once more.
   setTimeout(() => (retry.disabled = false), 4000);
 });
-settings.addEventListener('click', () => bridge?.openConnectionSettings());
+// A build that belongs to one community has no connection to change.
+const openConnectionSettings = bridge?.openConnectionSettings;
+if (openConnectionSettings) settings.addEventListener('click', () => openConnectionSettings());
+else settings.hidden = true;
 // Back online: try again without being asked.
 if (kind === 'hosted') window.addEventListener('online', () => bridge?.retry());
 retry.focus();

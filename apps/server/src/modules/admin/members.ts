@@ -79,6 +79,13 @@ export function registerMemberRoutes(app: App, ctx: Ctx, tools: AdminTools): voi
     return user;
   };
 
+  /** A closed account is a record, not a member: nothing about it can be changed any more. */
+  const requireOpenAccount = (id: string): User => {
+    const user = requireMember(id);
+    if (user.status === 'deleted') throw AppError.conflict('This account was closed by its owner. It cannot be changed or reopened.');
+    return user;
+  };
+
   app.get('/api/admin/members', adminOnly, (c) => {
     const query = parseQuery(c, MemberListSchema);
     const filters = { q: query.q, tier: query.tier ?? null, role: query.role ?? null, status: query.status ?? null, limit: query.limit + 1 };
@@ -159,7 +166,7 @@ export function registerMemberRoutes(app: App, ctx: Ctx, tools: AdminTools): voi
 
   app.patch('/api/admin/members/:id/role', adminOnly, async (c) => {
     const me = authUser(c);
-    const member = requireMember(c.req.param('id'));
+    const member = requireOpenAccount(c.req.param('id'));
     const { role } = await parseBody(c, ChangeRoleSchema);
     // An admin cannot demote themself, so the platform can never be left without one.
     if (member.id === me.id) throw AppError.conflict('You cannot change your own role. Ask another admin to do it.');
@@ -173,7 +180,7 @@ export function registerMemberRoutes(app: App, ctx: Ctx, tools: AdminTools): voi
 
   app.patch('/api/admin/members/:id/tier', adminOnly, async (c) => {
     const me = authUser(c);
-    const member = requireMember(c.req.param('id'));
+    const member = requireOpenAccount(c.req.param('id'));
     const { tier } = await parseBody(c, ChangeTierSchema);
     if (member.tier === tier) return ok(c, toAdminMember(member));
 
@@ -195,7 +202,7 @@ export function registerMemberRoutes(app: App, ctx: Ctx, tools: AdminTools): voi
 
   app.patch('/api/admin/members/:id/credits', adminOnly, async (c) => {
     const me = authUser(c);
-    const member = requireMember(c.req.param('id'));
+    const member = requireOpenAccount(c.req.param('id'));
     const { aiCredits } = await parseBody(c, ChangeCreditsSchema);
     if (member.aiCredits !== aiCredits) {
       const balance = users.setCredits(member.id, aiCredits);
@@ -213,7 +220,7 @@ export function registerMemberRoutes(app: App, ctx: Ctx, tools: AdminTools): voi
 
   app.post('/api/admin/members/:id/suspend', adminOnly, async (c) => {
     const me = authUser(c);
-    const member = requireMember(c.req.param('id'));
+    const member = requireOpenAccount(c.req.param('id'));
     const { reason } = await parseBody(c, SuspendSchema);
     if (member.id === me.id) throw AppError.conflict('You cannot suspend your own account');
     if (member.status === 'suspended') return ok(c, toAdminMember(member));
@@ -226,7 +233,7 @@ export function registerMemberRoutes(app: App, ctx: Ctx, tools: AdminTools): voi
 
   app.post('/api/admin/members/:id/reinstate', adminOnly, (c) => {
     const me = authUser(c);
-    const member = requireMember(c.req.param('id'));
+    const member = requireOpenAccount(c.req.param('id'));
     if (member.status === 'active') return ok(c, toAdminMember(member));
 
     const updated = users.update(member.id, { status: 'active' });

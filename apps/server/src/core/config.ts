@@ -59,8 +59,10 @@ export interface Config {
   corsOrigins: string[];
   /** default registration mode; an admin can override it at runtime (see ctx.registration) */
   registration: RegistrationMode;
-  /** the account that registers with this email becomes an admin */
+  /** the account that registers with this email becomes the admin while the platform has none */
   adminEmail: string | null;
+  /** where members write for help (SUPPORT_EMAIL); null means the built-in default. An admin can override it in the app. */
+  supportEmail: string | null;
   anthropicApiKey: string | null;
   stripe: StripeConfig;
   /**
@@ -71,6 +73,11 @@ export interface Config {
   cookieSecure: boolean;
   /** number of reverse proxies in front of the server whose X-Forwarded-For entry can be trusted */
   trustProxy: number;
+  /**
+   * How long an idle keep-alive connection stays open, in milliseconds. It must be longer than the idle timeout
+   * of the proxy in front (usually 60 s), or the proxy sends a request on a connection Node is closing.
+   */
+  keepAliveTimeoutMs: number;
   /** maximum request body size in bytes */
   bodyLimitBytes: number;
   /** set to false to disable every rate limit (tests) */
@@ -95,11 +102,13 @@ export interface ConfigOverrides {
   corsOrigins?: string[];
   registration?: RegistrationMode;
   adminEmail?: string | null;
+  supportEmail?: string | null;
   anthropicApiKey?: string | null;
   stripe?: Partial<Omit<StripeConfig, 'prices'>> & { prices?: Partial<StripeConfig['prices']> };
   standalone?: boolean;
   cookieSecure?: boolean;
   trustProxy?: number;
+  keepAliveTimeoutMs?: number;
   bodyLimitBytes?: number;
   rateLimits?: boolean;
   scryptCost?: number;
@@ -242,6 +251,10 @@ export function loadConfig(overrides: ConfigOverrides = {}, env: Env = process.e
   const corsOrigins = [...new Set([publicUrl, ...extraOrigins, ...NATIVE_ORIGINS, ...(isProduction ? [] : DEV_ORIGINS)])];
 
   const adminEmail = overrides.adminEmail !== undefined ? overrides.adminEmail : (text(env.ADMIN_EMAIL) ?? null);
+  const supportEmail = (overrides.supportEmail !== undefined ? overrides.supportEmail : (text(env.SUPPORT_EMAIL) ?? null))?.trim().toLowerCase() || null;
+  if (supportEmail !== null && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(supportEmail)) {
+    throw new ConfigError(`SUPPORT_EMAIL must be an email address (got "${supportEmail}")`);
+  }
   const anthropicApiKey =
     overrides.anthropicApiKey !== undefined ? overrides.anthropicApiKey : (text(env.ANTHROPIC_API_KEY) ?? null);
 
@@ -270,6 +283,7 @@ export function loadConfig(overrides: ConfigOverrides = {}, env: Env = process.e
     corsOrigins,
     registration: overrides.registration ?? oneOf('REGISTRATION', env.REGISTRATION, REGISTRATION_MODES) ?? 'open',
     adminEmail: adminEmail ? adminEmail.trim().toLowerCase() : null,
+    supportEmail,
     anthropicApiKey: anthropicApiKey || null,
     stripe: {
       secretKey: overrides.stripe?.secretKey ?? text(env.STRIPE_SECRET_KEY) ?? null,
@@ -285,6 +299,7 @@ export function loadConfig(overrides: ConfigOverrides = {}, env: Env = process.e
     standalone,
     cookieSecure,
     trustProxy: overrides.trustProxy ?? integer('TRUST_PROXY', env.TRUST_PROXY, 0, 10) ?? 0,
+    keepAliveTimeoutMs: overrides.keepAliveTimeoutMs ?? integer('KEEP_ALIVE_TIMEOUT_MS', env.KEEP_ALIVE_TIMEOUT_MS, 1000, 600_000) ?? 75_000,
     bodyLimitBytes: overrides.bodyLimitBytes ?? integer('BODY_LIMIT_BYTES', env.BODY_LIMIT_BYTES, 1024, 100 * 1024 * 1024) ?? 1024 * 1024,
     rateLimits: overrides.rateLimits ?? bool('RATE_LIMITS', env.RATE_LIMITS) ?? true,
     scryptCost,

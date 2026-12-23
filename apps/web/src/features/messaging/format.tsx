@@ -84,3 +84,17 @@ export function linkify(text: string): ReactNode[] {
 export function isInternalLink(link: string): boolean {
   return link.startsWith('/') && !link.startsWith('//');
 }
+
+const HOUR_MS = 60 * 60_000;
+
+/**
+ * What a member with a spot can expect before the start. Reminders are notifications inside the app, sent about
+ * a day and about an hour ahead to whoever has a spot at that moment; nothing is sent by email.
+ */
+export function reminderNote(event: { startsAt: string }, remindersMuted: boolean, now: number = Date.now()): string {
+  if (remindersMuted) return 'Event reminders are switched off in your notification preferences, so you will not get one.';
+  const untilStart = Date.parse(event.startsAt) - now;
+  if (untilStart <= HOUR_MS) return 'It starts within the hour, so there is no reminder left to come.';
+  const when = untilStart > 24 * HOUR_MS ? 'the day before and about an hour before the start' : 'about an hour before the start';
+  return `A reminder appears in your notifications in the app ${when}. No email is sent: add the event to your calendar to be reminded outside the app.`;
+}

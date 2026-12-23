@@ -60,6 +60,15 @@ export default defineModule({
         CREATE INDEX gamification_badges_by_badge ON gamification_badges (badge_id);
       `,
     },
+    {
+      // The week and month leaderboards read one range of this index and nothing else (see PERIOD_RANKING_SQL).
+      // It replaces the index on created_at, which no query uses any more.
+      id: 'gamification-002-xp-by-day',
+      sql: `
+        CREATE INDEX gamification_xp_by_day ON gamification_xp_ledger (day, user_id, amount, id);
+        DROP INDEX gamification_xp_by_time;
+      `,
+    },
   ],
 
   register(app, ctx) {
@@ -140,18 +149,16 @@ export default defineModule({
 
     // --- clock-driven housekeeping ----------------------------------------------------------------------------
 
+    let closing = false;
     const maintain = (): void => {
-      try {
-        engine.runMaintenance();
-      } catch (err) {
-        log.error('maintenance failed', { error: err });
-      }
+      engine.runMaintenance(new Date(), () => !closing).catch((err: unknown) => log.error('maintenance failed', { error: err }));
     };
     const first = setTimeout(maintain, FIRST_MAINTENANCE_MS);
     const every = setInterval(maintain, MAINTENANCE_INTERVAL_MS);
     first.unref();
     every.unref();
     ctx.onClose(() => {
+      closing = true;
       clearTimeout(first);
       clearInterval(every);
     });

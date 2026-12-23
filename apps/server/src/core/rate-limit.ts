@@ -25,6 +25,8 @@ export interface RateLimiter {
   take(key: string): RateLimitDecision;
   /** Forgets the hits of `key` (e.g. after a successful login). */
   reset(key: string): void;
+  /** Gives back the most recent hit of `key`: for a limit that counts failures only, after the attempt succeeded. */
+  refund(key: string): void;
 }
 
 export interface RateLimits {
@@ -73,6 +75,12 @@ export function createRateLimits(enabled: boolean): RateLimits {
       },
       reset(key) {
         hits.delete(key);
+      },
+      refund(key) {
+        const times = hits.get(key);
+        if (!times) return;
+        times.pop();
+        if (times.length === 0) hits.delete(key);
       },
     };
   };

@@ -3,6 +3,7 @@ import { BrowserWindow, type IpcMainEvent, type IpcMainInvokeEvent, Menu, app, i
 import { BRAND } from '@guild/shared/brand';
 import { type ConnectChoice, type ConnectResult, type ConnectState, IPC } from '../shell/bridge.ts';
 import { checkServer, normalizeServerUrl } from './connection.ts';
+import { BUILD, canChangeConnection, hasLocalServer, isConnectionAllowed, startupConnection } from './edition.ts';
 import { type LocalServer, startLocalServer } from './local-server.ts';
 import { type FileLog, openLog } from './log.ts';
 import { buildMenu } from './menu.ts';
@@ -15,14 +16,16 @@ import { backgroundColor, createMainWindow } from './window.ts';
 /**
  * The desktop app's main process.
  *
- *   standalone   starts the product's server inside this process (local-server.ts) and shows it through the
- *                app:// protocol (protocol.ts): the whole product on one computer, no account anywhere else.
- *   hosted       shows a community's server in the same hardened window.
+ *   hosted       shows a community's server in a hardened window. This is all the community edition does: the
+ *                edition members install. It asks for the community's address on first run, or is built for one
+ *                community and opens it directly (edition.ts).
+ *   standalone   local edition only: starts the product's server inside this process (local-server.ts) and shows
+ *                it through the app:// protocol (protocol.ts). The whole product on the owner's computer.
  *
- * The choice is made once in the connection window (first run) and can be changed from the menu.
+ * Where a choice exists it is made in the connection window (first run) and can be changed from the menu.
  * Command-line switches, for managed installs and tests, override it for one run without storing anything:
- *   --standalone                    use this computer
  *   --server-url=<address>          connect to that community
+ *   --standalone                    use this computer (local edition only; ignored otherwise)
  *   --user-data-dir=<folder>        keep settings, the database and the browser profile there (a Chromium switch)
  */
 
@@ -76,6 +79,7 @@ function errorPage(kind: 'standalone' | 'hosted', detail: string): string {
 }
 
 async function ensureLocalServer(): Promise<LocalServer> {
+  if (!hasLocalServer(BUILD)) throw new Error('This app connects to a community. It has no server of its own.');
   if (localServer) return localServer;
   startingServer ??= startLocalServer({
     resources: resolveResources({ packaged: app.isPackaged, resourcesPath: process.resourcesPath, appDir, env: process.env }),
@@ -137,7 +141,12 @@ function openMainWindow(): void {
     settings,
     distDir,
     devTools,
-    info: { version: app.getVersion(), mode: connection.mode, serverUrl: connection.mode === 'hosted' ? connection.serverUrl : null },
+    info: {
+      version: app.getVersion(),
+      mode: connection.mode,
+      serverUrl: connection.mode === 'hosted' ? connection.serverUrl : null,
+      connectionSettings: canChangeConnection(BUILD),
+    },
   });
   mainWindow = window;
   previous?.destroy();
@@ -161,7 +170,7 @@ function openMainWindow(): void {
       go: navigateTo,
       goBack: () => mainWindow?.webContents.navigationHistory.goBack(),
       goForward: () => mainWindow?.webContents.navigationHistory.goForward(),
-      openConnection: () => openConnectWindow(),
+      openConnection: canChangeConnection(BUILD) ? () => openConnectWindow() : null,
       dataDir,
       logsDir,
       standalone: connection.mode === 'standalone',
@@ -192,6 +201,8 @@ async function applyConnection(next: Connection): Promise<void> {
 // ---------------------------------------------------------------------------------------------------------
 
 function openConnectWindow(): void {
+  // A build that belongs to one community has nothing to choose.
+  if (!canChangeConnection(BUILD)) return;
   if (connectWindow) {
     connectWindow.focus();
     return;
@@ -246,6 +257,7 @@ async function saveConnection(choice: unknown): Promise<ConnectResult> {
   const candidate = choice as Partial<ConnectChoice> | null;
   let next: Connection;
   if (candidate?.mode === 'standalone') {
+    if (!hasLocalServer(BUILD)) return { ok: false, message: 'This app connects to a community. Enter its address.' };
     next = { mode: 'standalone' };
   } else if (candidate?.mode === 'hosted' && typeof (candidate as { serverUrl?: unknown }).serverUrl === 'string') {
     const normalized = normalizeServerUrl((candidate as { serverUrl: string }).serverUrl);
@@ -256,8 +268,9 @@ async function saveConnection(choice: unknown): Promise<ConnectResult> {
     log.write(`Connected to ${check.url} (server ${check.version}, ${check.lessons} lessons)`);
     next = { mode: 'hosted', serverUrl: check.url };
   } else {
-    return { ok: false, message: 'Choose one of the two options.' };
+    return { ok: false, message: hasLocalServer(BUILD) ? 'Choose one of the two options.' : 'Enter the address of your community.' };
   }
+  if (!isConnectionAllowed(BUILD, next)) return { ok: false, message: 'This app belongs to one community and cannot connect to another.' };
   settings.update({ connection: next });
   await applyConnection(next);
   connectWindow?.close();
@@ -268,11 +281,13 @@ function registerIpc(): void {
   ipcMain.handle(IPC.connectState, (event): ConnectState => {
     if (!fromConnectWindow(event)) throw new Error('Not allowed');
     const stored = settings.get().connection;
+    const localAvailable = hasLocalServer(BUILD);
     return {
       name: BRAND.name,
       version: app.getVersion(),
       firstRun: connection === null,
-      mode: (connection ?? stored)?.mode ?? 'standalone',
+      localAvailable,
+      mode: localAvailable ? ((connection ?? stored)?.mode ?? 'standalone') : 'hosted',
       serverUrl: connection?.mode === 'hosted' ? connection.serverUrl : stored?.mode === 'hosted' ? stored.serverUrl : '',
       dataDir,
     };
@@ -334,16 +349,6 @@ function hardenWebContents(): void {
 // Start-up and shutdown
 // ---------------------------------------------------------------------------------------------------------
 
-function connectionFromCommandLine(): Connection | null {
-  if (app.commandLine.hasSwitch('server-url')) {
-    const normalized = normalizeServerUrl(app.commandLine.getSwitchValue('server-url'));
-    if (normalized.ok) return { mode: 'hosted', serverUrl: normalized.url };
-    log.write(`Ignoring --server-url: ${normalized.message}`);
-  }
-  if (app.commandLine.hasSwitch('standalone')) return { mode: 'standalone' };
-  return null;
-}
-
 function focusApp(): void {
   const window = connectWindow ?? mainWindow;
   if (!window) return;
@@ -356,7 +361,10 @@ function start(): void {
   log = openLog(logsDir, 'desktop.log', (line) => console.log(line));
   serverLog = openLog(logsDir, 'server.log');
   settings = new SettingsStore(join(userData, 'desktop-settings.json'));
-  log.write(`${BRAND.name} desktop ${app.getVersion()} (Electron ${process.versions.electron}, Node ${process.versions.node}, ${process.platform} ${process.arch})`);
+  log.write(
+    `${BRAND.name} desktop ${app.getVersion()}, ${BUILD.edition} edition${BUILD.serverUrl ? ` for ${BUILD.serverUrl}` : ''} ` +
+      `(Electron ${process.versions.electron}, Node ${process.versions.node}, ${process.platform} ${process.arch})`,
+  );
 
   app.setAboutPanelOptions({ applicationName: BRAND.name, applicationVersion: app.getVersion(), copyright: BRAND.legalName });
   hardenWebContents();
@@ -368,7 +376,14 @@ function start(): void {
   registerIpc();
   nativeTheme.themeSource = 'system';
 
-  connection = connectionFromCommandLine() ?? settings.get().connection;
+  const startup = startupConnection({
+    build: BUILD,
+    serverUrlSwitch: app.commandLine.hasSwitch('server-url') ? app.commandLine.getSwitchValue('server-url') : null,
+    standaloneSwitch: app.commandLine.hasSwitch('standalone'),
+    stored: settings.get().connection,
+  });
+  for (const note of startup.notes) log.write(note);
+  connection = startup.connection;
   if (connection) openMainWindow();
   else openConnectWindow();
 }

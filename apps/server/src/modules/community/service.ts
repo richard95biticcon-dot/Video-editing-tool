@@ -31,7 +31,7 @@ import {
   extractMentions,
 } from '@guild/shared/community';
 import { z } from 'zod';
-import { AppError, type Ctx, type SqlParam, type User, decodeCursor, isoFromNow, newId, nowIso, toPage } from '../../core/index.ts';
+import { AppError, type Ctx, type LoadedLesson, type SqlParam, type User, decodeCursor, isoFromNow, newId, nowIso, toPage } from '../../core/index.ts';
 import { excerptOf, ftsQuery, likePattern, placeholders, slugify } from './text.ts';
 
 // ---------------------------------------------------------------------------
@@ -46,6 +46,8 @@ interface SpaceRow {
   icon: string;
   min_tier: Tier;
   position: number;
+  /** posts by active members; kept in step by every write, never counted on read */
+  post_count: number;
 }
 
 interface PostRow {
@@ -85,7 +87,7 @@ interface CommentRow {
   created_at: string;
 }
 
-const SPACE_COLUMNS = 'id, slug, name, description, icon, min_tier, position';
+const SPACE_COLUMNS = 'id, slug, name, description, icon, min_tier, position, post_count';
 
 const postSelect = (withBody: boolean): string => `
   SELECT p.id, p.space_id, p.user_id, p.title, ${withBody ? 'p.body' : "'' AS body"}, p.excerpt, p.kind, p.lesson_id, p.pinned, p.locked,
@@ -101,10 +103,32 @@ const COMMENT_COLUMNS = 'id, post_id, user_id, parent_id, body, mentions, edited
 const KeysetCursor = z.object({ k: z.union([z.number(), z.string()]).nullable(), id: z.string() });
 const IdCursor = z.object({ id: z.string() });
 
+/** The posts members can see in a space: the ones whose author is active. */
+const ACTIVE_POSTS_OF_SPACE = `(SELECT COUNT(*) FROM community_posts p JOIN users u ON u.id = p.user_id
+                                 WHERE p.space_id = community_spaces.id AND u.status = 'active')`;
+
+/** Brings the stored post count of every space back in line with its rows (for writes that bypass the service, such as the seed). */
+export const RECOUNT_SPACES_SQL = `UPDATE community_spaces SET post_count = ${ACTIVE_POSTS_OF_SPACE}`;
+
+/**
+ * What a post's ranking is made of: one point per reaction to the post and two per comment, from active members
+ * only. Writes keep it in step one change at a time; this recomputes it from the rows.
+ */
+const ACTIVE_SCORE_OF_POST = `(
+  (SELECT COUNT(*) FROM community_reactions r JOIN users u ON u.id = r.user_id
+    WHERE r.target_type = 'post' AND r.target_id = community_posts.id AND u.status = 'active')
+  + 2 * (SELECT COUNT(*) FROM community_comments c JOIN users u ON u.id = c.user_id
+          WHERE c.post_id = community_posts.id AND c.deleted_at IS NULL AND u.status = 'active'))`;
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** how many @handles of one text are resolved to members (and rendered as links) */
 const MAX_LINKED_MENTIONS = 30;
 const RECENT_POSTS_ON_PROFILE = 5;
+/**
+ * Search ranks inside the full-text index and reads only this many of the best matches; the second, wider
+ * window is used when most of the first one turned out to be hidden from the member.
+ */
+const SEARCH_WINDOWS = [100, 1000] as const;
 
 // ---------------------------------------------------------------------------
 // Inputs (the validated output of the schemas in @guild/shared/community)
@@ -145,12 +169,24 @@ export interface CursorInput {
   cursor?: string;
 }
 
+/** What decides whether a member may read something. */
+type Reader = Pick<User, 'role' | 'tier'>;
+
+/** What a post asks of its readers: the tier of its space and, for a lesson discussion, access to the lesson. */
+interface Audience {
+  min_tier: Tier;
+  lesson_id: string | null;
+}
+
+/** The reader with the least access: what they may open, every member may open. */
+const ANY_MEMBER: Reader = { role: 'member', tier: 'free' };
+
 const isStaff = (user: Pick<User, 'role'>): boolean => roleAtLeast(user.role, 'moderator');
 
 /** Moderators and admins read every space: they cannot moderate what they cannot see. */
-const canRead = (viewer: Pick<User, 'role' | 'tier'>, minTier: Tier): boolean => isStaff(viewer) || tierAtLeast(viewer.tier, minTier);
+const canRead = (viewer: Reader, minTier: Tier): boolean => isStaff(viewer) || tierAtLeast(viewer.tier, minTier);
 
-const readableTiers = (viewer: Pick<User, 'role' | 'tier'>): Tier[] => TIERS.filter((tier) => canRead(viewer, tier));
+const readableTiers = (viewer: Reader): Tier[] => TIERS.filter((tier) => canRead(viewer, tier));
 
 const toIcon = (icon: string): SpaceIcon => ((SPACE_ICONS as readonly string[]).includes(icon) ? (icon as SpaceIcon) : SPACE_ICONS[0]);
 
@@ -186,14 +222,14 @@ export function createCommunity(ctx: Ctx) {
   const spaceLockedError = (space: Pick<SpaceRow, 'name' | 'min_tier'>): AppError =>
     AppError.upgradeRequired(space.min_tier, `${space.name} is for ${planFor(space.min_tier).name} members`);
 
-  const toSpace = (row: SpaceRow, postCount: number, viewer: User): Space => ({
+  const toSpace = (row: SpaceRow, viewer: User): Space => ({
     id: row.id,
     slug: row.slug,
     name: row.name,
     description: row.description,
     icon: toIcon(row.icon),
     minTier: row.min_tier,
-    postCount,
+    postCount: row.post_count,
     locked: !canRead(viewer, row.min_tier),
   });
 
@@ -203,30 +239,13 @@ export function createCommunity(ctx: Ctx) {
     return row;
   };
 
-  const postCountOf = (spaceId: string): number =>
-    db.get<{ n: number }>(
-      `SELECT COUNT(*) AS n FROM community_posts p JOIN users u ON u.id = p.user_id WHERE p.space_id = ? AND u.status = 'active'`,
-      spaceId,
-    )?.n ?? 0;
-
-  function listSpaces(viewer: User): Space[] {
-    const counts = new Map(
-      db
-        .all<{ space_id: string; n: number }>(
-          `SELECT p.space_id, COUNT(*) AS n FROM community_posts p JOIN users u ON u.id = p.user_id
-            WHERE u.status = 'active' GROUP BY p.space_id`,
-        )
-        .map((row) => [row.space_id, row.n]),
-    );
-    return db
-      .all<SpaceRow>(`SELECT ${SPACE_COLUMNS} FROM community_spaces ORDER BY position, name`)
-      .map((row) => toSpace(row, counts.get(row.id) ?? 0, viewer));
-  }
+  const listSpaces = (viewer: User): Space[] =>
+    db.all<SpaceRow>(`SELECT ${SPACE_COLUMNS} FROM community_spaces ORDER BY position, name`).map((row) => toSpace(row, viewer));
 
   function getSpace(viewer: User, slug: string): Space {
     const row = spaceBySlug(slug);
     if (!canRead(viewer, row.min_tier)) throw spaceLockedError(row);
-    return toSpace(row, postCountOf(row.id), viewer);
+    return toSpace(row, viewer);
   }
 
   function createSpace(viewer: User, input: { name: string; slug?: string; description: string; icon: SpaceIcon; minTier: Tier }): Space {
@@ -246,7 +265,7 @@ export function createCommunity(ctx: Ctx) {
       nowIso(),
     );
     if (inserted.changes === 0) throw AppError.fieldConflict(input.slug === undefined ? 'name' : 'slug', 'A space with that address already exists');
-    return toSpace(spaceBySlug(slug), 0, viewer);
+    return toSpace(spaceBySlug(slug), viewer);
   }
 
   function updateSpace(viewer: User, slug: string, patch: { name?: string; description?: string; icon?: SpaceIcon; minTier?: Tier }): Space {
@@ -259,7 +278,52 @@ export function createCommunity(ctx: Ctx) {
       patch.minTier ?? row.min_tier,
       row.id,
     );
-    return toSpace(spaceBySlug(slug), postCountOf(row.id), viewer);
+    return toSpace(spaceBySlug(slug), viewer);
+  }
+
+  // -------------------------------------------------------------------------
+  // Lesson discussions: as locked as their lesson
+  // -------------------------------------------------------------------------
+
+  /**
+   * The lesson that keeps this member out of a discussion, or null. A discussion quotes and explains its lesson,
+   * so it is as locked as the lesson itself, whichever space it was posted in. Staff read everything (they cannot
+   * moderate what they cannot see), and a lesson that has left the library locks nothing.
+   */
+  function lockingLesson(viewer: Reader, lessonId: string | null): LoadedLesson | null {
+    if (lessonId === null || isStaff(viewer)) return null;
+    const lesson = content.getLesson(lessonId);
+    return lesson && !canAccessLesson(viewer.tier, lesson) ? lesson : null;
+  }
+
+  const lessonLockedError = (lesson: LoadedLesson): AppError => {
+    const tier = requiredTierForLesson(lesson);
+    return AppError.upgradeRequired(tier, `This discussion is about a lesson for ${planFor(tier).name} members`);
+  };
+
+  /** May this member open such a post? The one rule behind every read, write, mention and realtime hint. */
+  const canOpen = (viewer: Reader, audience: Audience): boolean =>
+    canRead(viewer, audience.min_tier) && lockingLesson(viewer, audience.lesson_id) === null;
+
+  const audienceOf = (row: PostRow): Audience => ({ min_tier: row.space_min_tier, lesson_id: row.lesson_id });
+
+  /** The ids of the lessons each tier cannot open, as JSON, for the library revision they were computed from. */
+  let lockedLessons: { revision: number; byTier: Map<Tier, string | null> } = { revision: content.revision, byTier: new Map() };
+
+  /**
+   * The same rule for queries that list posts (aliased `p`): a condition that drops the discussions of lessons
+   * the member cannot open, with its one parameter, or null when no lesson is locked for them.
+   */
+  function lessonGate(viewer: Reader): { sql: string; param: string } | null {
+    if (isStaff(viewer)) return null;
+    if (lockedLessons.revision !== content.revision) lockedLessons = { revision: content.revision, byTier: new Map() };
+    let ids = lockedLessons.byTier.get(viewer.tier);
+    if (ids === undefined) {
+      const locked = content.lessons.filter((lesson) => !canAccessLesson(viewer.tier, lesson)).map((lesson) => lesson.id);
+      ids = locked.length > 0 ? JSON.stringify(locked) : null;
+      lockedLessons.byTier.set(viewer.tier, ids);
+    }
+    return ids === null ? null : { sql: '(p.lesson_id IS NULL OR p.lesson_id NOT IN (SELECT value FROM json_each(?)))', param: ids };
   }
 
   // -------------------------------------------------------------------------
@@ -269,11 +333,13 @@ export function createCommunity(ctx: Ctx) {
   function reactionSummaries(targetType: 'post' | 'comment', ids: string[], viewerId: string): Map<string, ReactionSummary> {
     const out = new Map<string, ReactionSummary>();
     if (ids.length === 0) return out;
+    // A suspended member's reactions are hidden with everything else they did, so they are not counted.
     const rows = db.all<{ target_id: string; reaction: string; n: number; mine: number }>(
-      `SELECT target_id, reaction, COUNT(*) AS n, MAX(user_id = ?) AS mine
-         FROM community_reactions
-        WHERE target_type = ? AND target_id IN (${placeholders(ids.length)})
-        GROUP BY target_id, reaction`,
+      `SELECT r.target_id, r.reaction, COUNT(*) AS n, MAX(r.user_id = ?) AS mine
+         FROM community_reactions r
+         JOIN users u ON u.id = r.user_id
+        WHERE r.target_type = ? AND r.target_id IN (${placeholders(ids.length)}) AND u.status = 'active'
+        GROUP BY r.target_id, r.reaction`,
       viewerId,
       targetType,
       ...ids,
@@ -291,7 +357,7 @@ export function createCommunity(ctx: Ctx) {
   }
 
   /** Who a text mentions: the handles to render as links, and the members to tell about it. */
-  function resolveMentions(body: string, author: User, minTier: Tier): { handles: string[]; notifyIds: string[] } {
+  function resolveMentions(body: string, author: User, audience: Audience): { handles: string[]; notifyIds: string[] } {
     const handles: string[] = [];
     const notifyIds: string[] = [];
     for (const handle of extractMentions(body).slice(0, MAX_LINKED_MENTIONS)) {
@@ -299,7 +365,7 @@ export function createCommunity(ctx: Ctx) {
       if (!member || member.status !== 'active') continue;
       handles.push(member.handle);
       // Never tell a member about something they cannot open, and never about their own writing.
-      if (member.id !== author.id && canRead(member, minTier) && notifyIds.length < COMMUNITY_LIMITS.mentionsMax) notifyIds.push(member.id);
+      if (member.id !== author.id && canOpen(member, audience) && notifyIds.length < COMMUNITY_LIMITS.mentionsMax) notifyIds.push(member.id);
     }
     return { handles, notifyIds };
   }
@@ -309,17 +375,38 @@ export function createCommunity(ctx: Ctx) {
     db.run('INSERT OR IGNORE INTO community_emitted (kind, actor_id, target_id, created_at) VALUES (?, ?, ?, ?)', kind, actorId, targetId, nowIso())
       .changes > 0;
 
-  /** A refetch hint for everyone who is online and may read the space. */
-  function broadcastToSpace(minTier: Tier, type: string, data: Record<string, unknown>): void {
-    if (minTier === 'free') {
+  /** A refetch hint for everyone who is online and may open the post. */
+  function broadcastToReaders(audience: Audience, type: string, data: Record<string, unknown>): void {
+    if (canOpen(ANY_MEMBER, audience)) {
       realtime.broadcast({ type, data });
       return;
     }
     const online = users.getMany(realtime.onlineUserIds());
     realtime.broadcast({ type, data }, (userId) => {
       const member = online.get(userId);
-      return member !== undefined && canRead(member, minTier);
+      return member !== undefined && canOpen(member, audience);
     });
+  }
+
+  /**
+   * How many comments of each post this member can read. Staff read every comment that is still there, which is
+   * what the stored counter holds; for everyone else the comments of suspended members are hidden, so they are
+   * counted out. Posts without comments cost nothing.
+   */
+  function commentCounts(rows: PostRow[], viewer: User): Map<string, number> {
+    if (isStaff(viewer)) return new Map(rows.map((row) => [row.id, row.comment_count]));
+    const ids = rows.filter((row) => row.comment_count > 0).map((row) => row.id);
+    if (ids.length === 0) return new Map();
+    return new Map(
+      db
+        .all<{ post_id: string; n: number }>(
+          `SELECT c.post_id, COUNT(*) AS n FROM community_comments c JOIN users u ON u.id = c.user_id
+            WHERE c.post_id IN (${placeholders(ids.length)}) AND c.deleted_at IS NULL AND u.status = 'active'
+            GROUP BY c.post_id`,
+          ...ids,
+        )
+        .map((row) => [row.post_id, row.n]),
+    );
   }
 
   // -------------------------------------------------------------------------
@@ -334,7 +421,7 @@ export function createCommunity(ctx: Ctx) {
     minTier: row.space_min_tier,
   });
 
-  function toSummary(row: PostRow, author: PublicUser, reactions: ReactionSummary, viewer: User): PostSummary {
+  function toSummary(row: PostRow, author: PublicUser, reactions: ReactionSummary, commentCount: number, viewer: User): PostSummary {
     const mine = row.user_id === viewer.id;
     const staff = isStaff(viewer);
     const locked = row.locked === 1;
@@ -350,7 +437,7 @@ export function createCommunity(ctx: Ctx) {
       locked,
       edited: row.edited_at !== null,
       editedAt: row.edited_at,
-      commentCount: row.comment_count,
+      commentCount,
       reactions,
       createdAt: row.created_at,
       lastActivityAt: row.last_activity_at,
@@ -365,17 +452,24 @@ export function createCommunity(ctx: Ctx) {
       rows.map((row) => row.id),
       viewer.id,
     );
+    const comments = commentCounts(rows, viewer);
     return rows.flatMap((row) => {
       const author = authors.get(row.user_id);
-      return author ? [toSummary(row, author, reactions.get(row.id) ?? emptyReactions(), viewer)] : [];
+      return author ? [toSummary(row, author, reactions.get(row.id) ?? emptyReactions(), comments.get(row.id) ?? 0, viewer)] : [];
     });
   }
 
-  /** The post, if the viewer may open it: 404 when it does not exist (or its author is suspended), 402 below the space's tier. */
+  /**
+   * The post, if the viewer may open it: 404 when it does not exist (or its author is suspended), 402 below the
+   * space's tier or without access to the lesson it discusses. Every read and write of a post, its comments and
+   * its reactions goes through here.
+   */
   function loadPost(viewer: User, id: string): PostRow {
     const row = db.get<PostRow>(`${postSelect(true)} WHERE p.id = ?`, id);
     if (!row || (row.author_status !== 'active' && !isStaff(viewer))) throw AppError.notFound('Post not found');
     if (!canRead(viewer, row.space_min_tier)) throw spaceLockedError({ name: row.space_name, min_tier: row.space_min_tier });
+    const lesson = lockingLesson(viewer, row.lesson_id);
+    if (lesson) throw lessonLockedError(lesson);
     return row;
   }
 
@@ -383,7 +477,8 @@ export function createCommunity(ctx: Ctx) {
     const author = users.getById(row.user_id);
     if (!author) throw AppError.notFound('Post not found');
     const reactions = reactionSummaries('post', [row.id], viewer.id).get(row.id) ?? emptyReactions();
-    return { ...toSummary(row, users.toPublic(author), reactions, viewer), body: row.body, mentions: parseHandles(row.mentions) };
+    const commentCount = commentCounts([row], viewer).get(row.id) ?? 0;
+    return { ...toSummary(row, users.toPublic(author), reactions, commentCount, viewer), body: row.body, mentions: parseHandles(row.mentions) };
   }
 
   const getPost = (viewer: User, id: string): Post => toPost(loadPost(viewer, id), viewer);
@@ -400,11 +495,17 @@ export function createCommunity(ctx: Ctx) {
       params.push(space.id);
     }
     if (query.lessonId !== undefined) {
-      const lesson = content.getLesson(query.lessonId);
-      // A discussion quotes and explains its lesson, so it is as locked as the lesson itself.
-      if (lesson && !canAccessLesson(viewer.tier, lesson)) throw AppError.upgradeRequired(requiredTierForLesson(lesson));
+      const lesson = lockingLesson(viewer, query.lessonId);
+      if (lesson) throw lessonLockedError(lesson);
       where.push('p.lesson_id = ?');
       params.push(query.lessonId);
+    } else {
+      // Every other list leaves out the discussions of lessons the member cannot open.
+      const gate = lessonGate(viewer);
+      if (gate) {
+        where.push(gate.sql);
+        params.push(gate.param);
+      }
     }
     if (query.author !== undefined) {
       const author = users.getByHandle(query.author);
@@ -461,7 +562,8 @@ export function createCommunity(ctx: Ctx) {
       if (!canAccessLesson(viewer.tier, lesson)) throw AppError.upgradeRequired(requiredTierForLesson(lesson));
     }
 
-    const mentions = resolveMentions(input.body, viewer, space.min_tier);
+    const audience: Audience = { min_tier: space.min_tier, lesson_id: input.lessonId ?? null };
+    const mentions = resolveMentions(input.body, viewer, audience);
     const id = newId();
     const now = nowIso();
     db.transaction(() => {
@@ -481,11 +583,12 @@ export function createCommunity(ctx: Ctx) {
         now,
       );
       db.run('INSERT INTO community_posts_fts (post_id, title, body) VALUES (?, ?, ?)', id, input.title, input.body);
+      db.run('UPDATE community_spaces SET post_count = post_count + 1 WHERE id = ?', space.id);
     });
 
     // Announce only after the write is committed, so subscribers read the new post.
     bus.emit('post.created', { userId: viewer.id, postId: id, spaceId: space.id, lessonId: input.lessonId ?? null, mentionedUserIds: mentions.notifyIds });
-    broadcastToSpace(space.min_tier, 'community.post.created', { postId: id, spaceId: space.id, spaceSlug: space.slug, authorId: viewer.id });
+    broadcastToReaders(audience, 'community.post.created', { postId: id, spaceId: space.id, spaceSlug: space.slug, authorId: viewer.id });
     return getPost(viewer, id);
   }
 
@@ -497,7 +600,7 @@ export function createCommunity(ctx: Ctx) {
     const title = patch.title ?? row.title;
     const body = patch.body ?? row.body;
     const textChanged = title !== row.title || body !== row.body;
-    const mentions = body !== row.body ? JSON.stringify(resolveMentions(body, viewer, row.space_min_tier).handles) : row.mentions;
+    const mentions = body !== row.body ? JSON.stringify(resolveMentions(body, viewer, audienceOf(row)).handles) : row.mentions;
     db.transaction(() => {
       db.run(
         'UPDATE community_posts SET title = ?, body = ?, excerpt = ?, kind = ?, mentions = ?, edited_at = ? WHERE id = ?',
@@ -520,11 +623,21 @@ export function createCommunity(ctx: Ctx) {
   function deletePost(viewer: User, id: string): void {
     const row = loadPost(viewer, id);
     if (row.user_id !== viewer.id && !isStaff(viewer)) throw AppError.forbidden('You can only delete your own posts');
-    db.transaction(() => {
+    const comments = db.transaction(() => {
+      // Placeholders are left out: their deletion was announced when it happened.
+      const gone = db.all<{ id: string; user_id: string }>('SELECT id, user_id FROM community_comments WHERE post_id = ? AND deleted_at IS NULL ORDER BY id', id);
       db.run('DELETE FROM community_posts_fts WHERE post_id = ?', id);
       // Comments and every reaction under the post go with it (foreign keys).
       db.run('DELETE FROM community_posts WHERE id = ?', id);
+      // A suspended author's post was counted out of its space when they were suspended.
+      if (row.author_status === 'active') db.run('UPDATE community_spaces SET post_count = MAX(0, post_count - 1) WHERE id = ?', row.space_id);
+      return gone;
     });
+
+    // Announce only after the delete is committed: reports and notifications about the post, and about every
+    // comment that went with it, have nothing left to point at.
+    for (const comment of comments) bus.emit('comment.deleted', { commentId: comment.id, postId: id, authorId: comment.user_id, deletedBy: viewer.id });
+    bus.emit('post.deleted', { postId: id, authorId: row.user_id, deletedBy: viewer.id });
   }
 
   function moderatePost(viewer: User, id: string, patch: { pinned?: boolean; locked?: boolean }): Post {
@@ -663,7 +776,7 @@ export function createCommunity(ctx: Ctx) {
       parentAuthorId = parent.deleted_at === null ? parent.user_id : null;
     }
 
-    const mentions = resolveMentions(input.body, viewer, post.space_min_tier);
+    const mentions = resolveMentions(input.body, viewer, audienceOf(post));
     const row: CommentRow = {
       id: newId(),
       post_id: postId,
@@ -697,7 +810,7 @@ export function createCommunity(ctx: Ctx) {
       parentCommentAuthorId: parentAuthorId,
       mentionedUserIds: mentions.notifyIds,
     });
-    broadcastToSpace(post.space_min_tier, 'community.comment.created', { postId, commentId: row.id, authorId: viewer.id });
+    broadcastToReaders(audienceOf(post), 'community.comment.created', { postId, commentId: row.id, authorId: viewer.id });
 
     return toComment(row, post, viewer);
   }
@@ -709,7 +822,7 @@ export function createCommunity(ctx: Ctx) {
     const updated: CommentRow = {
       ...comment,
       body: input.body,
-      mentions: JSON.stringify(resolveMentions(input.body, viewer, post.space_min_tier).handles),
+      mentions: JSON.stringify(resolveMentions(input.body, viewer, audienceOf(post)).handles),
       edited_at: input.body === comment.body ? comment.edited_at : nowIso(),
     };
     db.run('UPDATE community_comments SET body = ?, mentions = ?, edited_at = ? WHERE id = ?', updated.body, updated.mentions, updated.edited_at, id);
@@ -719,6 +832,8 @@ export function createCommunity(ctx: Ctx) {
   function deleteComment(viewer: User, id: string): void {
     const { comment } = loadComment(viewer, id);
     if (comment.user_id !== viewer.id && !isStaff(viewer)) throw AppError.forbidden('You can only delete your own comments');
+    // A suspended author's comment stopped counting towards the ranking when they were suspended.
+    const ranked = users.getById(comment.user_id)?.status === 'active';
     db.transaction(() => {
       db.run("DELETE FROM community_reactions WHERE target_type = 'comment' AND target_id = ?", id);
       const hasReplies = db.get<{ n: number }>('SELECT COUNT(*) AS n FROM community_comments WHERE parent_id = ?', id)?.n ?? 0;
@@ -737,8 +852,11 @@ export function createCommunity(ctx: Ctx) {
           );
         }
       }
-      db.run('UPDATE community_posts SET comment_count = MAX(0, comment_count - 1), score = MAX(0, score - 2) WHERE id = ?', comment.post_id);
+      db.run('UPDATE community_posts SET comment_count = MAX(0, comment_count - 1), score = MAX(0, score - ?) WHERE id = ?', ranked ? 2 : 0, comment.post_id);
     });
+
+    // Announce only after the delete is committed, whether the row is gone or stays behind as an empty placeholder.
+    bus.emit('comment.deleted', { commentId: id, postId: comment.post_id, authorId: comment.user_id, deletedBy: viewer.id });
   }
 
   // -------------------------------------------------------------------------
@@ -923,10 +1041,13 @@ export function createCommunity(ctx: Ctx) {
   function getProfile(viewer: User, handle: string): MemberProfile {
     const member = activeMember(handle);
     const tiers = readableTiers(viewer);
+    const gate = lessonGate(viewer);
     const recent = db.all<PostRow>(
-      `${postSelect(false)} WHERE p.user_id = ? AND s.min_tier IN (${placeholders(tiers.length)}) ORDER BY p.id DESC LIMIT ?`,
+      `${postSelect(false)} WHERE p.user_id = ? AND s.min_tier IN (${placeholders(tiers.length)})${gate ? ` AND ${gate.sql}` : ''}
+        ORDER BY p.id DESC LIMIT ?`,
       member.id,
       ...tiers,
+      ...(gate ? [gate.param] : []),
       RECENT_POSTS_ON_PROFILE,
     );
     return {
@@ -994,6 +1115,55 @@ export function createCommunity(ctx: Ctx) {
   // Search
   // -------------------------------------------------------------------------
 
+  interface PostHit {
+    id: string;
+    title: string;
+    space_name: string;
+    user_id: string;
+  }
+
+  /**
+   * The best matches the member may read, best first. Ranking happens inside the full-text index and only a
+   * bounded window of the best matches is then read from the posts, their spaces and their authors: a word
+   * that half the community has used must not cost three row lookups per post that contains it.
+   */
+  function searchPosts(viewer: User, match: string, limit: number): PostHit[] {
+    const tiers = readableTiers(viewer);
+    const gate = lessonGate(viewer);
+    let hits: PostHit[] = [];
+    for (const window of SEARCH_WINDOWS) {
+      // A match in the title weighs four times a match in the body; the post id column is not ranked.
+      const ranked = db.all<{ post_id: string; rank: number }>(
+        `SELECT post_id, rank FROM community_posts_fts
+          WHERE community_posts_fts MATCH ? AND rank MATCH 'bm25(0.0, 4.0, 1.0)'
+          ORDER BY rank LIMIT ?`,
+        match,
+        window,
+      );
+      // Equally good matches: the newer post first (ids are time-ordered).
+      ranked.sort((a, b) => a.rank - b.rank || (a.post_id < b.post_id ? 1 : -1));
+      const readable = new Map(
+        db
+          .all<PostHit>(
+            `SELECT p.id, p.title, s.name AS space_name, p.user_id
+               FROM community_posts p
+               JOIN community_spaces s ON s.id = p.space_id
+               JOIN users u ON u.id = p.user_id
+              WHERE p.id IN (SELECT value FROM json_each(?)) AND u.status = 'active'
+                AND s.min_tier IN (${placeholders(tiers.length)})${gate ? ` AND ${gate.sql}` : ''}`,
+            JSON.stringify(ranked.map((row) => row.post_id)),
+            ...tiers,
+            ...(gate ? [gate.param] : []),
+          )
+          .map((row) => [row.id, row]),
+      );
+      hits = ranked.flatMap((row) => readable.get(row.post_id) ?? []).slice(0, limit);
+      // Widen the window only when it was full and too much of it was hidden from this member.
+      if (hits.length >= limit || ranked.length < window) break;
+    }
+    return hits;
+  }
+
   function search(viewer: User, text: string, limit: number): SearchHit[] {
     if (text.length < 2) return [];
     const hits: SearchHit[] = [];
@@ -1020,20 +1190,7 @@ export function createCommunity(ctx: Ctx) {
 
     const match = ftsQuery(text);
     if (match) {
-      const tiers = readableTiers(viewer);
-      const rows = db.all<{ id: string; title: string; space_name: string; user_id: string }>(
-        `SELECT p.id, p.title, s.name AS space_name, p.user_id
-           FROM community_posts_fts
-           JOIN community_posts p ON p.id = community_posts_fts.post_id
-           JOIN community_spaces s ON s.id = p.space_id
-           JOIN users u ON u.id = p.user_id
-          WHERE community_posts_fts MATCH ? AND u.status = 'active' AND s.min_tier IN (${placeholders(tiers.length)})
-          ORDER BY bm25(community_posts_fts, 0.0, 4.0, 1.0), p.id DESC
-          LIMIT ?`,
-        match,
-        ...tiers,
-        limit,
-      );
+      const rows = searchPosts(viewer, match, limit);
       const authors = users.publicByIds(rows.map((row) => row.user_id));
       for (const row of rows) {
         const author = authors.get(row.user_id);
@@ -1076,6 +1233,36 @@ export function createCommunity(ctx: Ctx) {
   }
 
   // -------------------------------------------------------------------------
+  // Members who were suspended, reinstated or closed their account
+  // -------------------------------------------------------------------------
+
+  /**
+   * Call when a member may have stopped or started being active. What a member who is not active wrote is
+   * hidden, so it is counted out of the post counts of the spaces they posted in and out of the ranking of the
+   * posts they commented on or reacted to, and counted back in when they are reinstated. A member whose
+   * visibility did not change costs one lookup.
+   */
+  function syncMember(userId: string): void {
+    const member = users.getById(userId);
+    if (!member) return;
+    const hidden = member.status !== 'active';
+    db.transaction(() => {
+      const changed = hidden
+        ? db.run('INSERT OR IGNORE INTO community_hidden_members (user_id) VALUES (?)', userId).changes > 0
+        : db.run('DELETE FROM community_hidden_members WHERE user_id = ?', userId).changes > 0;
+      if (!changed) return;
+      db.run(`${RECOUNT_SPACES_SQL} WHERE id IN (SELECT space_id FROM community_posts WHERE user_id = ?)`, userId);
+      db.run(
+        `UPDATE community_posts SET score = ${ACTIVE_SCORE_OF_POST}
+          WHERE id IN (SELECT post_id FROM community_comments WHERE user_id = ?
+                        UNION SELECT target_id FROM community_reactions WHERE user_id = ? AND target_type = 'post')`,
+        userId,
+        userId,
+      );
+    });
+  }
+
+  // -------------------------------------------------------------------------
   // Counters for the admin overview
   // -------------------------------------------------------------------------
 
@@ -1111,6 +1298,7 @@ export function createCommunity(ctx: Ctx) {
     listConnections,
     setFollow,
     search,
+    syncMember,
     stats,
   };
 }

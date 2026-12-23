@@ -17,7 +17,8 @@ import { type SystemBlock, estimateTokens } from './prompts.ts';
  *   - goes through the official SDK's streaming helper (no request timeouts on long replies);
  *   - uses adaptive thinking with an explicit effort level, and no sampling parameters or prefill;
  *   - opts into server-side refusal fallbacks on the models that support them;
- *   - reports real token usage, per attempt, so credits are charged for what the API billed.
+ *   - reports real token usage, per attempt, so credits are charged for what the API billed. A request that is
+ *     cancelled never gets that report, so its reply tokens are estimated (see `cancelled` in `runModel`).
  */
 
 type BetaMessage = Anthropic.Beta.BetaMessage;
@@ -46,6 +47,13 @@ export const createAnthropicClient: AiClientFactory = (apiKey) => {
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 
 export type Effort = 'low' | 'medium' | 'high';
+
+/**
+ * How fast a model is assumed to produce tokens (thinking included) when a request is cancelled before the API
+ * has reported any. It is an assumption, not a measurement, and is set on the high side on purpose: stopping a
+ * reply must never be a way to have the community's key pay for reasoning that no credits were charged for.
+ */
+export const CANCELLED_TOKENS_PER_SECOND = 100;
 
 export interface ModelRequest {
   client: AiClient;
@@ -143,14 +151,21 @@ export async function runModel(request: ModelRequest): Promise<ModelResult> {
   };
 
   // What the stream has told us so far; it is what a cancelled request is settled with.
-  const seen: { text: string; model: string | null; usage: ReportedUsage | null } = { text: '', model: null, usage: null };
+  const seen: { text: string; model: string | null; usage: ReportedUsage | null; generatingSince: number | null } = { text: '', model: null, usage: null, generatingSince: null };
 
-  /** What is known when the request is cut short: real prompt tokens, and reply tokens estimated from the text. */
+  /**
+   * What is known when the request is cut short. The prompt tokens are real: `message_start` reported them.
+   * The reply tokens are not: the API only reports them at the end, and they include thinking, which arrives
+   * without text. So they are estimated as the larger of the text received and the time the model spent
+   * generating at `CANCELLED_TOKENS_PER_SECOND`, and never more than the request allowed.
+   */
   const cancelled = (): ModelResult => {
     const base = { text: seen.text, stopReason: 'cancelled', model: seen.model ?? model, cancelled: true };
     if (!seen.usage) return { ...base, usage: EMPTY_AI_USAGE, costNanoUsd: 0 };
     const known = toUsage(seen.usage);
-    const usage = { ...known, outputTokens: Math.max(known.outputTokens, estimateTokens(seen.text)) };
+    const seconds = seen.generatingSince === null ? 0 : Math.max(0, performance.now() - seen.generatingSince) / 1000;
+    const estimated = Math.max(estimateTokens(seen.text), Math.ceil(seconds * CANCELLED_TOKENS_PER_SECOND));
+    const usage = { ...known, outputTokens: Math.max(known.outputTokens, Math.min(request.maxTokens, estimated)) };
     return { ...base, usage, costNanoUsd: aiCostNanoUsd(usage, aiPriceFor(seen.model, model)) };
   };
 
@@ -163,6 +178,8 @@ export async function runModel(request: ModelRequest): Promise<ModelResult> {
       if (event.type === 'message_start') {
         seen.model = event.message.model;
         seen.usage = event.message.usage;
+        // A fallback attempt starts a new message: the clock keeps running from the first one.
+        seen.generatingSince ??= performance.now();
       } else if (event.type === 'message_delta') {
         // Cumulative counters; a null field means "unchanged since message_start".
         const before: ReportedUsage | null = seen.usage;

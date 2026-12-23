@@ -54,11 +54,15 @@ describe('slugify, likePattern and ftsQuery', () => {
     expect(likePattern('100%_done\\')).toBe('%100\\%\\_done\\\\%');
   });
 
-  it('quotes every word and prefixes the last', () => {
+  it('quotes every word and prefixes the last once it has three characters', () => {
     expect(ftsQuery('Pricing a work')).toBe('"pricing" "a" "work"*');
-    expect(ftsQuery('x" OR "y')).toBe('"x" "or" "y"*');
+    expect(ftsQuery('x" OR "yes')).toBe('"x" "or" "yes"*');
     expect(ftsQuery('  *** ')).toBeNull();
-    expect(ftsQuery('a b c d e f g h i j')).toBe('"a" "b" "c" "d" "e" "f" "g" "h"*');
+    expect(ftsQuery('a b c d e f g hij k l')).toBe('"a" "b" "c" "d" "e" "f" "g" "hij"*');
+    // Two letters start most of the words in the community: they match as a whole word, never as a prefix.
+    expect(ftsQuery('ma')).toBe('"ma"');
+    expect(ftsQuery('email ad')).toBe('"email" "ad"');
+    expect(ftsQuery('mar')).toBe('"mar"*');
   });
 });
 

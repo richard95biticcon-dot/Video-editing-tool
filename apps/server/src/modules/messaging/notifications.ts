@@ -6,6 +6,7 @@ import {
   type NotificationReadPayload,
   type NotificationType,
   MESSAGING_REALTIME,
+  NOTIFICATION_RETENTION_DAYS,
   NOTIFICATION_TYPES,
   NOTIFICATION_TYPE_INFO,
   NotificationListQuerySchema,
@@ -85,6 +86,8 @@ export interface NotifyInput {
   kind: NotificationKind;
   /** the member who caused it; people are never notified about their own actions */
   actorId?: string | null;
+  /** the comment it is about; remembered across collapsing so the notification can be withdrawn when the comment is deleted */
+  subjectId?: string;
   data?: NotificationData;
   link?: string | null;
   dedupeKey?: string;
@@ -99,8 +102,10 @@ export interface Notifier {
   unreadCount(userId: string): number;
   /** Stored rows as the API returns them (the wording is built here, from current names). */
   render(rows: NotificationRow[]): Notification[];
-  /** Deletes read notifications that are older than the retention period. */
+  /** Deletes notifications that are older than their retention period (NOTIFICATION_RETENTION_DAYS). Returns how many. */
   prune(): number;
+  /** Tells a member's open tabs their unread count after it changed without a new notification. */
+  publishUnread(userId: string): void;
 }
 
 export interface NotificationRow {
@@ -115,22 +120,38 @@ export interface NotificationRow {
   dedupe_key: string | null;
   read_at: string | null;
   created_at: string;
+  /** JSON: the [commentId, authorId] pairs behind a comment or reply notification, latest first */
+  subjects: string;
 }
 
-const COLUMNS = 'id, user_id, type, kind, actor_id, actor_ids, data, link, dedupe_key, read_at, created_at';
+const COLUMNS = 'id, user_id, type, kind, actor_id, actor_ids, data, link, dedupe_key, read_at, created_at, subjects';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-/** Read notifications are kept this long. */
-const RETENTION_MS = 90 * DAY_MS;
 /** An identical announcement inside this window is a double submit, not news. */
 const ANNOUNCEMENT_WINDOW_MS = 10 * 60_000;
 const MAX_COLLAPSED_ACTORS = 50;
+const MAX_COLLAPSED_SUBJECTS = 50;
 const MAX_MENTIONS = 50;
+
+/** The notifications that point at a post or at something under it; an announcement that links to a post is not one of them. */
+const POST_KINDS: readonly NotificationKind[] = ['post_comment', 'comment_reply', 'post_mention', 'comment_mention', 'post_reaction', 'comment_reaction'];
+const postLink = (postId: string): string => `/community/post/${postId}`;
 
 function parseIds(value: string): string[] {
   try {
     const parsed: unknown = JSON.parse(value);
     return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+/** [commentId, authorId] pairs, as stored in `subjects`. */
+function parseSubjects(value: string): Array<[string, string]> {
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((pair): pair is [string, string] => Array.isArray(pair) && pair.length === 2 && typeof pair[0] === 'string' && typeof pair[1] === 'string');
   } catch {
     return [];
   }
@@ -237,8 +258,8 @@ export function createNotifier(ctx: Ctx): Notifier {
 
   const insert = (row: NotificationRow): void => {
     db.run(
-      `INSERT INTO messaging_notifications (id, user_id, type, kind, actor_id, actor_ids, data, link, dedupe_key, read_at, created_at)
-       VALUES (:id, :user_id, :type, :kind, :actor_id, :actor_ids, :data, :link, :dedupe_key, :read_at, :created_at)`,
+      `INSERT INTO messaging_notifications (id, user_id, type, kind, actor_id, actor_ids, data, link, dedupe_key, read_at, created_at, subjects)
+       VALUES (:id, :user_id, :type, :kind, :actor_id, :actor_ids, :data, :link, :dedupe_key, :read_at, :created_at, :subjects)`,
       { ...row },
     );
   };
@@ -250,8 +271,14 @@ export function createNotifier(ctx: Ctx): Notifier {
     return notification;
   };
 
+  const publishUnread = (userId: string): void => {
+    const payload: NotificationReadPayload = { unreadCount: unreadCount(userId) };
+    realtime.publish(userId, { type: MESSAGING_REALTIME.notificationRead, data: payload });
+  };
+
   const notifier: Notifier = {
     unreadCount,
+    publishUnread,
 
     render(rows) {
       const actors = users.getMany(rows.flatMap((row) => (row.actor_id ? [row.actor_id] : [])));
@@ -271,6 +298,7 @@ export function createNotifier(ctx: Ctx): Notifier {
 
       const actor = actorId ? users.getById(actorId) : null;
       let actorIds = actor ? [actor.id] : [];
+      let subjects: Array<[string, string]> = actor && input.subjectId !== undefined ? [[input.subjectId, actor.id]] : [];
       let replacedId: string | null = null;
 
       const key = input.dedupeKey ?? null;
@@ -297,14 +325,15 @@ export function createNotifier(ctx: Ctx): Notifier {
             );
             if (repeat) return null;
           }
-          const unread = db.get<{ id: string; actor_ids: string }>(
-            'SELECT id, actor_ids FROM messaging_notifications WHERE user_id = ? AND dedupe_key = ? AND read_at IS NULL ORDER BY id DESC LIMIT 1',
+          const unread = db.get<{ id: string; actor_ids: string; subjects: string }>(
+            'SELECT id, actor_ids, subjects FROM messaging_notifications WHERE user_id = ? AND dedupe_key = ? AND read_at IS NULL ORDER BY id DESC LIMIT 1',
             recipient.id,
             key,
           );
           if (unread) {
             replacedId = unread.id;
             actorIds = [...new Set([...actorIds, ...parseIds(unread.actor_ids)])].slice(0, MAX_COLLAPSED_ACTORS);
+            subjects = [...subjects, ...parseSubjects(unread.subjects)].slice(0, MAX_COLLAPSED_SUBJECTS);
           }
         }
       }
@@ -321,6 +350,7 @@ export function createNotifier(ctx: Ctx): Notifier {
         dedupe_key: key,
         read_at: null,
         created_at: nowIso(),
+        subjects: JSON.stringify(subjects),
       };
       db.transaction(() => {
         // Collapsing replaces the unread row, so the merged notification gets a fresh id and sorts first.
@@ -363,6 +393,7 @@ export function createNotifier(ctx: Ctx): Notifier {
             dedupe_key: `announcement:${fingerprint.slice(0, 16)}`,
             read_at: null,
             created_at: createdAt,
+            subjects: '[]',
           };
           insert(row);
           rows.set(userId, row);
@@ -377,7 +408,21 @@ export function createNotifier(ctx: Ctx): Notifier {
     },
 
     prune() {
-      return db.run('DELETE FROM messaging_notifications WHERE read_at IS NOT NULL AND created_at < ?', isoFromNow(-RETENTION_MS)).changes;
+      // An id starts with its creation time, so "older than" is a range on the primary key: the statement visits
+      // only the rows at the old end of the table instead of reading every notification there is.
+      const now = Date.now();
+      const read = db.run(
+        'DELETE FROM messaging_notifications WHERE id < ? AND read_at IS NOT NULL',
+        newId(now - NOTIFICATION_RETENTION_DAYS.read * DAY_MS),
+      ).changes;
+      const unread = db.all<{ user_id: string }>(
+        'DELETE FROM messaging_notifications WHERE id < ? RETURNING user_id',
+        newId(now - NOTIFICATION_RETENTION_DAYS.unread * DAY_MS),
+      );
+      for (const userId of new Set(unread.map((row) => row.user_id))) {
+        if (realtime.isOnline(userId)) publishUnread(userId);
+      }
+      return read + unread.length;
     },
   };
   return notifier;
@@ -385,13 +430,9 @@ export function createNotifier(ctx: Ctx): Notifier {
 
 /** The notification endpoints, and the subscriptions that turn domain events into notifications. */
 export function registerNotifications(app: App, ctx: Ctx, notifier: Notifier): void {
-  const { db, bus, realtime } = ctx;
+  const { db, bus } = ctx;
   const log = ctx.log.child('messaging');
-
-  const publishRead = (userId: string): void => {
-    const payload: NotificationReadPayload = { unreadCount: notifier.unreadCount(userId) };
-    realtime.publish(userId, { type: MESSAGING_REALTIME.notificationRead, data: payload });
-  };
+  const publishRead = notifier.publishUnread;
 
   // --- endpoints -----------------------------------------------------------------------------------------------
 
@@ -460,17 +501,77 @@ export function registerNotifications(app: App, ctx: Ctx, notifier: Notifier): v
 
     attempt(event.parentCommentAuthorId, {
       kind: 'comment_reply',
+      subjectId: event.commentId,
       dedupeKey: `reply:${event.postId}`,
       collapse: { mode: 'merge', repeatActor: 'bump' },
     });
     attempt(event.postAuthorId, {
       kind: 'post_comment',
+      subjectId: event.commentId,
       dedupeKey: `comment:${event.postId}`,
       collapse: { mode: 'merge', repeatActor: 'bump' },
     });
     for (const userId of new Set(event.mentionedUserIds.slice(0, MAX_MENTIONS))) {
       attempt(userId, { kind: 'comment_mention', dedupeKey: `mention:comment:${event.commentId}`, collapse: { mode: 'once', withinMs: null } });
     }
+  });
+
+  // --- deleted content: a notification must never lead to something that is no longer there ----------------------
+
+  const kindList = POST_KINDS.map((kind) => `'${kind}'`).join(', ');
+
+  /** Tells the members who lost an unread notification their new count. */
+  const afterWithdrawal = (removed: Array<{ user_id: string; read_at: string | null }>): void => {
+    for (const userId of new Set(removed.filter((row) => row.read_at === null).map((row) => row.user_id))) publishRead(userId);
+  };
+
+  bus.on('post.deleted', (event) => {
+    const removed = db.all<{ user_id: string; read_at: string | null }>(
+      `DELETE FROM messaging_notifications WHERE link = ? AND kind IN (${kindList}) RETURNING user_id, read_at`,
+      postLink(event.postId),
+    );
+    afterWithdrawal(removed);
+  });
+
+  bus.on('comment.deleted', (event) => {
+    const link = postLink(event.postId);
+    const removed = db.transaction(() => {
+      // The mentions inside the comment and the reactions to it are about the comment alone.
+      const gone = db.all<{ user_id: string; read_at: string | null }>(
+        'DELETE FROM messaging_notifications WHERE link = ? AND dedupe_key IN (?, ?) RETURNING user_id, read_at',
+        link,
+        `mention:comment:${event.commentId}`,
+        `reaction:comment:${event.commentId}`,
+      );
+      // "Commented on your post" and "replied to your comment" may stand for several comments: take this one out,
+      // and withdraw the notification when nothing is left behind it.
+      const collapsed = db.all<Pick<NotificationRow, 'id' | 'user_id' | 'actor_id' | 'actor_ids' | 'subjects' | 'read_at'>>(
+        `SELECT id, user_id, actor_id, actor_ids, subjects, read_at FROM messaging_notifications
+          WHERE link = ? AND kind IN ('post_comment', 'comment_reply')`,
+        link,
+      );
+      for (const row of collapsed) {
+        const before = parseSubjects(row.subjects);
+        const subjects = before.filter(([commentId]) => commentId !== event.commentId);
+        if (subjects.length === before.length) continue;
+        const authorRemains = subjects.some(([, authorId]) => authorId === event.authorId);
+        const actorIds = parseIds(row.actor_ids).filter((id) => authorRemains || id !== event.authorId);
+        if (actorIds.length === 0) {
+          db.run('DELETE FROM messaging_notifications WHERE id = ?', row.id);
+          gone.push({ user_id: row.user_id, read_at: row.read_at });
+        } else {
+          db.run(
+            'UPDATE messaging_notifications SET subjects = ?, actor_ids = ?, actor_id = ? WHERE id = ?',
+            JSON.stringify(subjects),
+            JSON.stringify(actorIds),
+            row.actor_id !== null && actorIds.includes(row.actor_id) ? row.actor_id : (actorIds[0] ?? null),
+            row.id,
+          );
+        }
+      }
+      return gone;
+    });
+    afterWithdrawal(removed);
   });
 
   bus.on('post.created', (event) => {

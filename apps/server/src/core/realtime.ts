@@ -13,23 +13,41 @@ export interface Realtime {
   onlineUserIds(): string[];
   /** number of open streams */
   connectionCount(): number;
-  /** Closes every stream of one member (after sign-out everywhere or a suspension). */
-  disconnect(userId: string): void;
+  /**
+   * Closes every stream of one member (after sign-out everywhere or a suspension). With `exceptSessionId`, the
+   * streams that session opened stay: the device that changed the password keeps its connection.
+   */
+  disconnect(userId: string, exceptSessionId?: string): void;
+  /** Closes the streams opened with one session (that session signed out or was revoked). */
+  disconnectSession(sessionId: string): void;
   /** Closes every open stream (shutdown, maintenance). Clients reconnect on their own. */
   disconnectAll(): void;
 }
 
 export interface RealtimeHub extends Realtime {
-  /** Opens a server-sent event stream for a member; the Response body stays open until the client leaves. */
-  open(userId: string, signal?: AbortSignal): Response;
+  /**
+   * Opens a server-sent event stream for a member; the Response body stays open until the client leaves.
+   * Pass the session that authenticated the request: the stream then ends with that session.
+   */
+  open(userId: string, signal?: AbortSignal, sessionId?: string | null): Response;
 }
 
 const HEARTBEAT_MS = 25_000;
-const MAX_STREAMS_PER_USER = 6;
+/**
+ * Browsers allow six HTTP/1.1 connections per origin across all tabs, and every tab holds one stream: the
+ * cap stays below that, so a member with many tabs still has connections left for ordinary requests.
+ */
+export const MAX_STREAMS_PER_USER = 4;
+/**
+ * The last message of a stream that was closed to make room for a newer one. A client that receives it does
+ * not reconnect until its tab is looked at again: reconnecting at once would only evict the next tab.
+ */
+export const STREAM_REPLACED = 'stream.replaced';
 const encoder = new TextEncoder();
 
 interface Client {
   userId: string;
+  sessionId: string | null;
   send(chunk: string): void;
   close(): void;
 }
@@ -73,13 +91,20 @@ export function createRealtimeHub(log: Logger, heartbeatMs: number = HEARTBEAT_M
       for (const set of clients.values()) total += set.size;
       return total;
     },
-    disconnect(userId) {
-      for (const client of [...(clients.get(userId) ?? [])]) client.close();
+    disconnect(userId, exceptSessionId) {
+      for (const client of [...(clients.get(userId) ?? [])]) {
+        if (exceptSessionId === undefined || client.sessionId !== exceptSessionId) client.close();
+      }
+    },
+    disconnectSession(sessionId) {
+      for (const set of [...clients.values()]) {
+        for (const client of [...set]) if (client.sessionId === sessionId) client.close();
+      }
     },
     disconnectAll() {
       for (const set of [...clients.values()]) for (const client of [...set]) client.close();
     },
-    open(userId, signal) {
+    open(userId, signal, sessionId = null) {
       let client: Client | null = null;
       let heartbeat: ReturnType<typeof setInterval> | null = null;
 
@@ -94,6 +119,7 @@ export function createRealtimeHub(log: Logger, heartbeatMs: number = HEARTBEAT_M
         start(controller) {
           const self: Client = {
             userId,
+            sessionId,
             send(chunk) {
               try {
                 controller.enqueue(encoder.encode(chunk));
@@ -122,6 +148,7 @@ export function createRealtimeHub(log: Logger, heartbeatMs: number = HEARTBEAT_M
           while (set.size >= MAX_STREAMS_PER_USER) {
             const oldest = set.values().next().value;
             if (!oldest) break;
+            oldest.send(frame({ type: STREAM_REPLACED, data: {} }));
             oldest.close();
             set = clients.get(userId) ?? new Set();
             clients.set(userId, set);

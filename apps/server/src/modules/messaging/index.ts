@@ -7,8 +7,10 @@ import { migrations } from './migrations.ts';
 import { createNotifier, registerNotifications } from './notifications.ts';
 import { seedMessaging } from './seed.ts';
 
-/** How often due event reminders are sent and old notifications are cleared. */
+/** How often due event reminders are sent. */
 const SWEEP_MS = 60_000;
+/** How often old notifications are cleared: retention is counted in months, so once an hour is plenty. */
+const PRUNE_MS = 60 * 60_000;
 
 /**
  * Messaging: direct messages, notifications and community events.
@@ -36,10 +38,16 @@ export default defineModule({
       return ok(c, body);
     });
 
+    // The first sweep also prunes, so a server that never runs for a whole hour (the desktop app) still cleans up.
+    let pruneDueAt = 0;
     const sweep = setInterval(() => {
       try {
         const reminders = sendEventReminders(ctx, notifier);
-        const pruned = notifier.prune();
+        let pruned = 0;
+        if (Date.now() >= pruneDueAt) {
+          pruneDueAt = Date.now() + PRUNE_MS;
+          pruned = notifier.prune();
+        }
         if (reminders > 0 || pruned > 0) log.debug('sweep', { reminders, pruned });
       } catch (err) {
         log.error('The reminder sweep failed', { error: err });

@@ -1,6 +1,6 @@
 import type { DomainEvents, Page, SearchHit } from '@guild/shared';
 import type { Comment, FollowState, MemberProfile, MemberSummary, Post, PostSummary, ReactionSummary, Space } from '@guild/shared/community';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type TestApp, type TestMember, FIXTURE, createTestApp } from '../../testing.ts';
 import community from './index.ts';
 import { DEFAULT_SPACES } from './migrations.ts';
@@ -30,6 +30,25 @@ async function comment(member: TestMember, postId: string, body: string, parentI
   const res = await member.post<Comment>(`/api/posts/${postId}/comments`, { body, parentId });
   expect(res.status).toBe(201);
   return res.data;
+}
+
+/** Every SQL statement the app reads with from now on. */
+function watchReads(): string[] {
+  const seen: string[] = [];
+  for (const method of ['get', 'all'] as const) {
+    const original = t.ctx.db[method].bind(t.ctx.db);
+    vi.spyOn(t.ctx.db, method).mockImplementation((sql: string, ...params: never[]) => {
+      seen.push(sql);
+      return original(sql, ...params) as never;
+    });
+  }
+  return seen;
+}
+
+/** What the admin console does when it suspends or reinstates a member: the status change, then its audit entry. */
+function setStatus(member: TestMember, status: 'active' | 'suspended'): void {
+  member.update({ status });
+  t.ctx.bus.emit('admin.action', { actorId: null, action: `admin.member_${status}`, targetType: 'user', targetId: member.id, summary: 'Changed a member' });
 }
 
 describe('spaces', () => {
@@ -737,6 +756,221 @@ describe('lesson discussions', () => {
   });
 });
 
+describe('lesson discussions of a locked lesson', () => {
+  it('are gated everywhere they can surface: feeds, the post, its comments, reactions, profiles and search', async () => {
+    const created = record('post.created');
+    const free = await t.signUp({ handle: 'free_member' });
+    const pro = await t.signUp({ tier: 'pro', handle: 'pro_member' });
+    const moderator = await t.signUp({ role: 'moderator' });
+    const inbox = await free.listen();
+
+    // The discussion lands in Questions, a space every member can read.
+    const gated = await post(pro, { lessonId: FIXTURE.proLesson, title: 'Guarantee wording', body: 'The lesson caps the refund window. @free_member, thoughts?' });
+    expect(gated.space).toMatchObject({ slug: 'questions', minTier: 'free' });
+    const reply = await comment(pro, gated.id, 'Quoting the lesson: a refund you can afford.');
+    const open = await post(pro, { title: 'An open thread about guarantees', body: 'Nothing from the lesson here.' });
+
+    const ids = async (member: TestMember, query: Record<string, string> = {}) =>
+      (await member.get<Page<PostSummary>>('/api/posts', { query })).data.items.map((item) => item.id);
+    expect(await ids(free)).toEqual([open.id]);
+    expect(await ids(free, { space: 'questions' })).toEqual([open.id]);
+    expect(await ids(free, { author: 'pro_member' })).toEqual([open.id]);
+    expect(await ids(free, { sort: 'top', period: 'all' })).toEqual([open.id]);
+    expect((await free.get<MemberProfile>('/api/members/pro_member')).data.recentPosts.map((item) => item.id)).toEqual([open.id]);
+
+    const refusals = [
+      await free.get(`/api/posts/${gated.id}`),
+      await free.get(`/api/posts/${gated.id}/comments`),
+      await free.post(`/api/posts/${gated.id}/comments`, { body: 'Let me in' }),
+      await free.put(`/api/posts/${gated.id}/reactions/like`),
+      await free.get(`/api/comments/${reply.id}`),
+      await free.put(`/api/comments/${reply.id}/reactions/like`),
+    ];
+    for (const refused of refusals) {
+      expect(refused.status).toBe(402);
+      expect(refused.error).toMatchObject({ code: 'upgrade_required', details: { requiredTier: 'pro' } });
+    }
+    expect(t.ctx.db.get<{ n: number }>('SELECT COUNT(*) AS n FROM community_comments WHERE post_id = ?', gated.id)?.n).toBe(1);
+
+    const found = async (member: TestMember, q: string) =>
+      (await member.get<SearchHit[]>('/api/search/community', { query: { q } })).data.filter((hit) => hit.kind === 'post').map((hit) => hit.id);
+    expect(await found(free, 'guarantee')).toEqual([open.id]);
+    expect(await found(free, 'refund window')).toEqual([]);
+    expect(await found(pro, 'refund window')).toEqual([gated.id]);
+
+    // Nobody is told about a discussion they cannot open: no mention, no realtime hint.
+    expect(created[0]).toMatchObject({ postId: gated.id, mentionedUserIds: [] });
+    const openReply = await comment(pro, open.id, 'Anyone can read this one.');
+    expect(await inbox.next()).toMatchObject({ type: 'community.post.created', data: { postId: open.id } });
+    expect(await inbox.next()).toMatchObject({ type: 'community.comment.created', data: { commentId: openReply.id } });
+
+    // Staff moderate everything, and the plan that opens the lesson opens its discussion.
+    expect((await moderator.get<Post>(`/api/posts/${gated.id}`)).data.title).toBe('Guarantee wording');
+    expect(await ids(moderator)).toEqual([open.id, gated.id]);
+    free.update({ tier: 'pro' });
+    expect(await ids(free)).toEqual([open.id, gated.id]);
+    expect((await free.get<Page<Comment>>(`/api/posts/${gated.id}/comments`)).data.items.map((item) => item.id)).toEqual([reply.id]);
+    expect(await found(free, 'refund window')).toEqual([gated.id]);
+  });
+
+  it('leaves a discussion open when its lesson is free or no longer in the library', async () => {
+    const free = await t.signUp();
+    const pro = await t.signUp({ tier: 'pro' });
+    const onFree = await post(pro, { lessonId: FIXTURE.freeLesson, title: 'About the first lesson' });
+    const orphan = await post(pro, { lessonId: FIXTURE.proLesson, title: 'About a lesson that was withdrawn' });
+    t.ctx.db.run("UPDATE community_posts SET lesson_id = 'offers/withdrawn-lesson' WHERE id = ?", orphan.id);
+
+    expect((await free.get<Page<PostSummary>>('/api/posts')).data.items.map((item) => item.id)).toEqual([orphan.id, onFree.id]);
+    expect((await free.get<Post>(`/api/posts/${orphan.id}`)).data.lesson).toMatchObject({ id: 'offers/withdrawn-lesson', title: null });
+  });
+});
+
+describe('deleted content is announced', () => {
+  it('emits post.deleted and comment.deleted after the delete commits, and nothing for a refused delete', async () => {
+    const posts = record('post.deleted');
+    const comments = record('comment.deleted');
+    const stillThere: boolean[] = [];
+    t.ctx.bus.on('post.deleted', ({ postId }) => void stillThere.push(t.ctx.db.get('SELECT 1 AS yes FROM community_posts WHERE id = ?', postId) !== undefined));
+    t.ctx.bus.on('comment.deleted', ({ commentId }) => {
+      stillThere.push(t.ctx.db.get('SELECT 1 AS yes FROM community_comments WHERE id = ? AND deleted_at IS NULL', commentId) !== undefined);
+    });
+    const ada = await t.signUp();
+    const grace = await t.signUp();
+    const moderator = await t.signUp({ role: 'moderator' });
+    const thread = await post(ada);
+    const first = await comment(grace, thread.id, 'First');
+    const withReply = await comment(grace, thread.id, 'Second, with a reply');
+    const answer = await comment(ada, thread.id, 'A reply', withReply.id);
+    const last = await comment(ada, thread.id, 'Third');
+
+    expect((await ada.delete(`/api/comments/${first.id}`)).status).toBe(403);
+    expect((await grace.delete(`/api/posts/${thread.id}`)).status).toBe(403);
+    expect([posts, comments]).toEqual([[], []]);
+
+    // By its author; by a moderator; and one that stays behind as a placeholder because it has a reply.
+    expect((await grace.delete(`/api/comments/${first.id}`)).status).toBe(200);
+    expect((await moderator.delete(`/api/comments/${last.id}`)).status).toBe(200);
+    expect((await grace.delete(`/api/comments/${withReply.id}`)).status).toBe(200);
+    expect(comments).toEqual([
+      { commentId: first.id, postId: thread.id, authorId: grace.id, deletedBy: grace.id },
+      { commentId: last.id, postId: thread.id, authorId: ada.id, deletedBy: moderator.id },
+      { commentId: withReply.id, postId: thread.id, authorId: grace.id, deletedBy: grace.id },
+    ]);
+    expect((await grace.delete(`/api/comments/${withReply.id}`)).status).toBe(404);
+    expect(comments).toHaveLength(3);
+
+    // The post takes its remaining comment with it: reports and notifications about either can be let go.
+    expect((await moderator.delete(`/api/posts/${thread.id}`)).status).toBe(200);
+    expect(comments.slice(3)).toEqual([{ commentId: answer.id, postId: thread.id, authorId: ada.id, deletedBy: moderator.id }]);
+    expect(posts).toEqual([{ postId: thread.id, authorId: ada.id, deletedBy: moderator.id }]);
+    expect(stillThere).toEqual([false, false, false, false, false]);
+  });
+});
+
+describe('suspended members', () => {
+  it('are left out of comment counts and reaction totals', async () => {
+    const ada = await t.signUp();
+    const grace = await t.signUp();
+    const spammer = await t.signUp();
+    const moderator = await t.signUp({ role: 'moderator' });
+    const thread = await post(ada);
+    const real = await comment(grace, thread.id, 'A real answer');
+    const spam = await comment(spammer, thread.id, 'Buy followers');
+    await comment(spammer, thread.id, 'Seriously, buy followers', spam.id);
+    await grace.put(`/api/posts/${thread.id}/reactions/like`);
+    await spammer.put(`/api/posts/${thread.id}/reactions/like`);
+    await spammer.put(`/api/posts/${thread.id}/reactions/celebrate`);
+    await spammer.put(`/api/comments/${real.id}/reactions/love`);
+
+    const read = async (member: TestMember) => {
+      const one = (await member.get<Post>(`/api/posts/${thread.id}`)).data;
+      const listed = (await member.get<Page<PostSummary>>('/api/posts')).data.items[0];
+      expect(listed).toMatchObject({ commentCount: one.commentCount, reactions: one.reactions });
+      const comments = (await member.get<Page<Comment>>(`/api/posts/${thread.id}/comments`)).data.items;
+      return { commentCount: one.commentCount, reactions: one.reactions, shown: comments.reduce((n, item) => n + (item.deleted ? 0 : 1) + item.replies.length, 0), comments };
+    };
+    expect(await read(ada)).toMatchObject({ commentCount: 3, shown: 3, reactions: { total: 3, counts: { like: 2, celebrate: 1 } } });
+
+    spammer.update({ status: 'suspended' });
+    const after = await read(ada);
+    expect(after).toMatchObject({ commentCount: 1, shown: 1, reactions: { total: 1, counts: { like: 1, celebrate: 0 } } });
+    expect(after.comments[0]?.reactions).toMatchObject({ total: 0, counts: { love: 0 } });
+    // Staff still read the hidden comments, so their count still includes them.
+    expect(await read(moderator)).toMatchObject({ commentCount: 3, shown: 3, reactions: { total: 1 } });
+
+    spammer.update({ status: 'active' });
+    expect(await read(ada)).toMatchObject({ commentCount: 3, shown: 3, reactions: { total: 3 } });
+  });
+
+  it('stop counting towards the top ranking, and count again once reinstated', async () => {
+    const ada = await t.signUp();
+    const grace = await t.signUp();
+    const spammer = await t.signUp();
+    const moderator = await t.signUp({ role: 'moderator' });
+    const pushed = await post(ada, { title: 'Pushed up by a spam account' });
+    const liked = await post(grace, { title: 'Liked by real members' });
+    await ada.put(`/api/posts/${liked.id}/reactions/like`);
+    await comment(ada, liked.id, 'Useful, thank you');
+    const spam = await comment(spammer, pushed.id, 'Great post');
+    await comment(spammer, pushed.id, 'Really great post');
+    await spammer.put(`/api/posts/${pushed.id}/reactions/like`);
+
+    const top = async () => (await ada.get<Page<PostSummary>>('/api/posts', { query: { sort: 'top', period: 'all' } })).data.items.map((item) => item.title);
+    expect(await top()).toEqual(['Pushed up by a spam account', 'Liked by real members']);
+
+    setStatus(spammer, 'suspended');
+    expect(await top()).toEqual(['Liked by real members', 'Pushed up by a spam account']);
+    await grace.put(`/api/posts/${pushed.id}/reactions/like`);
+    await ada.put(`/api/posts/${pushed.id}/reactions/like`);
+    await comment(grace, pushed.id, 'A real comment');
+    // Removing a hidden comment must not lower the ranking a second time.
+    expect((await moderator.delete(`/api/comments/${spam.id}`)).status).toBe(200);
+    expect(await top()).toEqual(['Pushed up by a spam account', 'Liked by real members']);
+    expect(t.ctx.db.get<{ score: number }>('SELECT score FROM community_posts WHERE id = ?', pushed.id)?.score).toBe(4);
+
+    setStatus(spammer, 'active');
+    expect(t.ctx.db.get<{ score: number }>('SELECT score FROM community_posts WHERE id = ?', pushed.id)?.score).toBe(7);
+  });
+});
+
+describe('space post counts', () => {
+  it('are kept as a counter instead of being counted on every read', async () => {
+    const ada = await t.signUp();
+    const spammer = await t.signUp();
+    const moderator = await t.signUp({ role: 'moderator' });
+    const first = await post(ada, { space: 'wins' });
+    await post(ada, { space: 'wins' });
+    const spam = await post(spammer, { space: 'wins' });
+    await post(spammer, { space: 'sales' });
+
+    const counts = async () => {
+      const spaces = (await ada.get<Space[]>('/api/spaces')).data;
+      const of = (slug: string) => spaces.find((space) => space.slug === slug)?.postCount;
+      expect((await ada.get<Space>('/api/spaces/wins')).data.postCount).toBe(of('wins'));
+      return { wins: of('wins'), sales: of('sales'), questions: of('questions') };
+    };
+    expect(await counts()).toEqual({ wins: 3, sales: 1, questions: 0 });
+
+    const reads = watchReads();
+    await ada.get('/api/spaces');
+    await ada.get('/api/spaces/wins');
+    vi.restoreAllMocks();
+    expect(reads.some((sql) => sql.includes('community_spaces'))).toBe(true);
+    expect(reads.filter((sql) => sql.includes('community_posts'))).toEqual([]);
+
+    expect((await ada.delete(`/api/posts/${first.id}`)).status).toBe(200);
+    expect(await counts()).toEqual({ wins: 2, sales: 1, questions: 0 });
+
+    // A suspended member's posts are hidden, so they are not counted either; deleting one changes nothing more.
+    setStatus(spammer, 'suspended');
+    expect(await counts()).toEqual({ wins: 1, sales: 0, questions: 0 });
+    expect((await moderator.delete(`/api/posts/${spam.id}`)).status).toBe(200);
+    expect(await counts()).toEqual({ wins: 1, sales: 0, questions: 0 });
+    setStatus(spammer, 'active');
+    expect(await counts()).toEqual({ wins: 1, sales: 1, questions: 0 });
+  });
+});
+
 describe('member directory and profiles', () => {
   it('searches, filters, sorts and paginates the directory', async () => {
     const ada = await t.signUp({ name: 'Ada Lovelace', handle: 'ada_l' });
@@ -853,6 +1087,33 @@ describe('search', () => {
     expect(locked).toEqual([expect.objectContaining({ kind: 'space', title: 'Pro Lounge', subtitle: expect.stringMatching(/^Pro members · /) })]);
     const members = (await ada.get<SearchHit[]>('/api/search/community', { query: { q: '@grace' } })).data;
     expect(members).toEqual([expect.objectContaining({ kind: 'member', url: '/u/grace_h' })]);
+  });
+
+  it('ranks inside the full-text index before it reads a single post', async () => {
+    const ada = await t.signUp();
+    await post(ada, { title: 'Marketing a workshop', body: 'Marketing, marketing, marketing.' });
+
+    const reads = watchReads();
+    const hits = (await ada.get<SearchHit[]>('/api/search/community', { query: { q: 'marketing' } })).data;
+    vi.restoreAllMocks();
+    expect(hits.filter((hit) => hit.kind === 'post')).toHaveLength(1);
+    const ranking = reads.filter((sql) => sql.includes('MATCH'));
+    expect(ranking).toHaveLength(1);
+    // The statement that ranks touches the index only, and is bounded: no row per matching post is fetched to sort it.
+    expect(ranking[0]).not.toMatch(/JOIN|community_posts\b|users/);
+    expect(ranking[0]).toMatch(/LIMIT/);
+  });
+
+  it('still finds a post the member can read when many better matches are hidden from them', async () => {
+    const free = await t.signUp();
+    const pro = await t.signUp({ tier: 'pro' });
+    const visible = await post(pro, { space: 'wins', title: 'A small win', body: 'One mention of retention, far down the ranking.' });
+    for (let i = 0; i < 105; i++) await post(pro, { space: 'pro-lounge', title: `Retention teardown ${i}`, body: 'Retention, retention, retention.' });
+
+    const hits = (await free.get<SearchHit[]>('/api/search/community', { query: { q: 'retention' } })).data;
+    expect(hits.filter((hit) => hit.kind === 'post').map((hit) => hit.id)).toEqual([visible.id]);
+    const forPro = (await pro.get<SearchHit[]>('/api/search/community', { query: { q: 'retention', limit: 3 } })).data;
+    expect(forPro.filter((hit) => hit.kind === 'post').every((hit) => hit.title.startsWith('Retention teardown'))).toBe(true);
   });
 
   it('treats search syntax as plain text, ignores very short queries and requires a session', async () => {

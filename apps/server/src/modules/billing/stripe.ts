@@ -132,6 +132,25 @@ export type StripeInvoice = z.infer<typeof StripeInvoiceSchema>;
 
 const StripePortalSessionSchema = z.object({ url: z.string() });
 
+export const StripePriceSchema = z.object({
+  id: z.string().min(1),
+  active: z.boolean().nullish(),
+  currency: z.string().min(3).max(3),
+  /** in the currency's smallest unit; null for a price that is not one fixed amount (tiered or metered) */
+  unit_amount: z.number().nullish(),
+  recurring: z.object({ interval: z.string(), interval_count: z.number().nullish() }).nullish(),
+});
+export type StripePrice = z.infer<typeof StripePriceSchema>;
+
+/** Currencies Stripe counts in whole units: their `unit_amount` is already the amount a buyer reads. */
+const ZERO_DECIMAL_CURRENCIES = new Set(['bif', 'clp', 'djf', 'gnf', 'jpy', 'kmf', 'krw', 'mga', 'pyg', 'rwf', 'ugx', 'vnd', 'vuv', 'xaf', 'xof', 'xpf']);
+
+/** A price's amount in whole currency units (4900 cents -> 49), or null when it is not one fixed amount. */
+export function amountOfPrice(price: StripePrice): number | null {
+  if (typeof price.unit_amount !== 'number') return null;
+  return ZERO_DECIMAL_CURRENCIES.has(price.currency.toLowerCase()) ? price.unit_amount : price.unit_amount / 100;
+}
+
 /** The subscription an invoice belongs to, wherever this API version keeps it. */
 export const subscriptionIdOfInvoice = (invoice: StripeInvoice): string | null =>
   invoice.subscription ?? invoice.parent?.subscription_details?.subscription ?? null;
@@ -201,6 +220,11 @@ export interface StripeClient {
   retrieveCheckoutSession(id: string): Promise<StripeCheckoutSession>;
   createPortalSession(customerId: string, returnUrl: string): Promise<{ url: string }>;
   retrieveSubscription(id: string): Promise<StripeSubscription>;
+  /** Stops the subscription from renewing: it stays active until the end of the period that is paid for. */
+  stopRenewal(id: string): Promise<StripeSubscription>;
+  /** Ends the subscription now. Nothing further is charged; Stripe makes no refund by itself. */
+  cancelSubscription(id: string): Promise<StripeSubscription>;
+  retrievePrice(id: string): Promise<StripePrice>;
 }
 
 const ErrorBodySchema = z.object({
@@ -208,7 +232,7 @@ const ErrorBodySchema = z.object({
 });
 
 export function createStripeClient(secretKey: string): StripeClient {
-  const request = async <S extends z.ZodType>(method: 'GET' | 'POST', path: string, schema: S, form?: Record<string, FormValue>): Promise<z.output<S>> => {
+  const request = async <S extends z.ZodType>(method: 'GET' | 'POST' | 'DELETE', path: string, schema: S, form?: Record<string, FormValue>): Promise<z.output<S>> => {
     let response: Response;
     try {
       response = await fetch(`${STRIPE_API_BASE}${path}`, {
@@ -264,6 +288,15 @@ export function createStripeClient(secretKey: string): StripeClient {
     },
     retrieveSubscription(id) {
       return request('GET', `/subscriptions/${encodeURIComponent(id)}`, StripeSubscriptionSchema);
+    },
+    stopRenewal(id) {
+      return request('POST', `/subscriptions/${encodeURIComponent(id)}`, StripeSubscriptionSchema, { cancel_at_period_end: true });
+    },
+    cancelSubscription(id) {
+      return request('DELETE', `/subscriptions/${encodeURIComponent(id)}`, StripeSubscriptionSchema);
+    },
+    retrievePrice(id) {
+      return request('GET', `/prices/${encodeURIComponent(id)}`, StripePriceSchema);
     },
   };
 }

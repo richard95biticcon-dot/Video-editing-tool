@@ -7,7 +7,7 @@ import type { CommunityEvent } from '@guild/shared/messaging';
 import { RequireAuth } from '@/lib/auth.tsx';
 import { type MockRoute, fail, makeUser, mockApi, ok, renderApp, requestsTo } from '@/test/utils.tsx';
 import { makeEvent, makeMember, pageOf } from './fixtures.ts';
-import { toLocalInputValue } from './format.tsx';
+import { reminderNote, toLocalInputValue } from './format.tsx';
 import EventEditorPage from './pages/EventEditorPage.tsx';
 import EventPage from './pages/EventPage.tsx';
 import EventsPage from './pages/EventsPage.tsx';
@@ -205,13 +205,39 @@ describe('EventPage', () => {
     expect(await screen.findByRole('link', { name: 'Edit' })).toHaveAttribute('href', '/events/e1/edit');
     await user.click(screen.getByRole('button', { name: 'Cancel event' }));
     const dialog = await screen.findByRole('dialog', { name: 'Cancel this event?' });
-    expect(within(dialog).getByText(/2 members with a spot will be notified/)).toBeInTheDocument();
+    // The notice lives in the app: the dialog does not promise an email that is never sent.
+    expect(within(dialog).getByText(/2 members with a spot will get a notice in the app, which they see the next time they open it. No email is sent/)).toBeInTheDocument();
     await user.click(within(dialog).getByRole('button', { name: 'Cancel event' }));
 
     await waitFor(() => expect(requestsTo(fetchMock, 'POST /api/messaging/events/e1/cancel')).toHaveLength(1));
     expect(await screen.findByText('This event was cancelled')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Edit' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Release my spot' })).not.toBeInTheDocument();
+  });
+
+  it('tells a member with a spot where the reminder will appear, and never promises an email', async () => {
+    const soon = new Date(Date.now() + 5 * HOUR).toISOString();
+    const routes = {
+      'GET /api/messaging/events/e1': ok(makeEvent({ attending: true, startsAt: soon, endsAt: new Date(Date.parse(soon) + HOUR).toISOString() })),
+      'GET /api/messaging/events/e1/attendees': ok(pageOf([makeMember()])),
+    };
+    const first = setup(<EventPage />, { ...routes, 'GET /api/messaging/notifications/preferences': ok({ muted: [] }) }, { path: '/events/e1', route });
+    expect(await screen.findByText(/A reminder appears in your notifications in the app about an hour before the start. No email is sent/)).toBeInTheDocument();
+    expect(screen.queryByText(/We will remind you/)).not.toBeInTheDocument();
+    first.unmount();
+
+    // A member who switched event reminders off is not promised one.
+    setup(<EventPage />, { ...routes, 'GET /api/messaging/notifications/preferences': ok({ muted: ['event'] }) }, { path: '/events/e1', route });
+    expect(await screen.findByText(/Event reminders are switched off in your notification preferences/)).toBeInTheDocument();
+  });
+
+  it('words the reminder by how far away the start is', () => {
+    const now = Date.parse('2026-03-01T10:00:00.000Z');
+    const startsIn = (ms: number) => ({ startsAt: new Date(now + ms).toISOString() });
+    expect(reminderNote(startsIn(72 * HOUR), false, now)).toMatch(/the day before and about an hour before the start/);
+    expect(reminderNote(startsIn(5 * HOUR), false, now)).toMatch(/in the app about an hour before the start/);
+    expect(reminderNote(startsIn(HOUR / 2), false, now)).toBe('It starts within the hour, so there is no reminder left to come.');
+    expect(reminderNote(startsIn(72 * HOUR), true, now)).toMatch(/switched off/);
   });
 
   it('says so when the event does not exist', async () => {

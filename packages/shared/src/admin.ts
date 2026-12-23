@@ -35,7 +35,12 @@ import { type BusinessProfile, type PublicConfig, type Role, type Tier, ROLES, T
  *
  * Invite codes and manual plan grants are managed through the billing contract (`@guild/shared/billing`).
  * Reported posts and comments are read and removed through the community API (`GET /api/posts/:id`,
- * `DELETE /api/posts/:id`, `DELETE /api/comments/:id`).
+ * `DELETE /api/posts/:id`, `GET /api/comments/:id`, `DELETE /api/comments/:id`). When one is deleted, by
+ * anyone, the open reports about it are resolved automatically with the action `content_removed`.
+ *
+ * Password reset links, a member's email address and the site settings (support address, Terms, Privacy
+ * policy) belong to the core contract (`@guild/shared`): `POST /api/users/:userId/password-reset`,
+ * `PATCH /api/users/:userId/email`, `GET` and `PUT /api/site`.
  */
 
 export interface MemberRef {
@@ -84,7 +89,7 @@ export interface Report {
   targetType: ReportTargetType;
   targetId: string;
   /** the reported member when `targetType` is `user` and the account still exists */
-  targetUser: (MemberRef & { status: 'active' | 'suspended'; role: Role }) | null;
+  targetUser: (MemberRef & { status: MemberStatus; role: Role }) | null;
   reason: string;
   status: ReportStatus;
   /** null when the reporting account no longer exists */
@@ -145,6 +150,8 @@ export interface AdminOverview {
     byTier: Record<Tier, number>;
     byRole: Record<Role, number>;
     suspended: number;
+    /** accounts their owners closed; they are not counted in `total`, `byTier` or `byRole` */
+    closed: number;
     onboarded: number;
     activeLast7Days: number;
     online: number;
@@ -169,7 +176,8 @@ export interface AdminOverview {
 // Members
 // ---------------------------------------------------------------------------
 
-export const MEMBER_STATUSES = ['active', 'suspended'] as const;
+/** `deleted` is an account its owner closed: anonymised, signed out for good, kept only so its posts keep an author. */
+export const MEMBER_STATUSES = ['active', 'suspended', 'deleted'] as const;
 export type MemberStatus = (typeof MEMBER_STATUSES)[number];
 
 export const MEMBER_SORTS = ['newest', 'oldest', 'recently_active'] as const;

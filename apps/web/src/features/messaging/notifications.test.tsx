@@ -1,9 +1,11 @@
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { BRAND } from '@guild/shared';
 import type { Notification } from '@guild/shared/messaging';
 import { RequireAuth } from '@/lib/auth.tsx';
 import { realtime } from '@/lib/realtime.ts';
+import { storage } from '@/lib/storage.ts';
 import { type MockRoute, fail, makeUser, mockApi, ok, renderApp, requestsTo } from '@/test/utils.tsx';
 import { MessagesBadge, NotificationsBadge } from './components/badges.tsx';
 import { makeMember, makeMessage, makeNotification, pageOf } from './fixtures.ts';
@@ -258,5 +260,167 @@ describe('NotificationsPage', () => {
     await user.click(mentions);
     expect(await screen.findByText('Your preference was not saved')).toBeInTheDocument();
     expect(mentions).toBeChecked();
+  });
+});
+
+/** A stand-in for the browser's Notification API, which jsdom does not have. */
+function stubNotificationApi(permission: NotificationPermission, { refuses = false, throws = false } = {}) {
+  const shown: Array<{ title: string; options: NotificationOptions; onclick: (() => void) | null; close: () => void }> = [];
+  class FakeNotification {
+    static permission = permission;
+    static requestPermission = vi.fn(async () => {
+      FakeNotification.permission = refuses ? 'denied' : 'granted';
+      return FakeNotification.permission;
+    });
+    onclick: (() => void) | null = null;
+    close = vi.fn();
+    constructor(
+      public title: string,
+      public options: NotificationOptions = {},
+    ) {
+      if (throws) throw new TypeError('Illegal constructor');
+      shown.push(this);
+    }
+  }
+  vi.stubGlobal('Notification', FakeNotification);
+  return { shown, api: FakeNotification };
+}
+
+const inBackground = (hidden: boolean) => {
+  vi.spyOn(document, 'visibilityState', 'get').mockReturnValue(hidden ? 'hidden' : 'visible');
+  vi.spyOn(document, 'hasFocus').mockReturnValue(!hidden);
+};
+
+describe('system notifications', () => {
+  const preferences = {
+    'GET /api/messaging/notifications': ok(pageOf<Notification>([])),
+    'GET /api/messaging/notifications/preferences': ok({ muted: [] }),
+    'POST /api/messaging/notifications/n7/read': ok(makeNotification({ id: 'n7', read: true })),
+  };
+  const openPreferences = async (user: ReturnType<typeof userEvent.setup>) => {
+    await user.click(await screen.findByRole('button', { name: 'Preferences' }));
+    return screen.findByRole('dialog', { name: 'Notification preferences' });
+  };
+
+  it('says plainly what is and is not sent, on the page and in the preferences', async () => {
+    const user = userEvent.setup();
+    setup(<NotificationsPage />, preferences, '/notifications');
+
+    expect(await screen.findByText(new RegExp(`${BRAND.name} does not send email or push notifications, so nothing reaches you while the app is closed`))).toBeInTheDocument();
+    expect(screen.getByText(/Read notifications are kept for\s+90 days, unread ones for 180/)).toBeInTheDocument();
+
+    const dialog = await openPreferences(user);
+    expect(within(dialog).getByText(new RegExp(`${BRAND.name} does not send email or push notifications. While the app is closed nothing reaches you`))).toBeInTheDocument();
+    // jsdom has no Notification API, like the mobile shells: the switch says so instead of pretending.
+    const device = within(dialog).getByRole('switch', { name: /System notifications/ });
+    expect(device).toBeDisabled();
+    expect(device).not.toBeChecked();
+    expect(within(dialog).getByText('This browser or app cannot show system notifications.')).toBeInTheDocument();
+  });
+
+  it('is off until the member switches it on, asks the browser, and then announces what arrives in the background', async () => {
+    const user = userEvent.setup();
+    const { shown, api } = stubNotificationApi('default');
+    const { fetchMock, router } = setup(
+      <>
+        <NotificationBell />
+        <NotificationsPage />
+      </>,
+      preferences,
+      '/notifications',
+    );
+    const incoming = makeNotification({ id: 'n7', title: 'Joan Clarke replied to your comment', body: '', link: '/community/post/p9' });
+
+    // Not switched on: nothing is shown, even in the background.
+    inBackground(true);
+    act(() => realtime.dispatch({ type: 'notification.new', data: { notification: incoming, unreadCount: 1 } }));
+    expect(shown).toHaveLength(0);
+    expect(api.requestPermission).not.toHaveBeenCalled();
+
+    inBackground(false);
+    const dialog = await openPreferences(user);
+    const device = within(dialog).getByRole('switch', { name: /System notifications/ });
+    expect(device).toBeEnabled();
+    await user.click(device);
+    await waitFor(() => expect(device).toBeChecked());
+    expect(api.requestPermission).toHaveBeenCalledTimes(1);
+    expect(shown.map((item) => item.title)).toEqual([`${BRAND.name} notifications are on`]);
+    expect(storage.get('messaging.systemNotifications', false)).toBe(true);
+    await user.click(within(dialog).getByRole('button', { name: 'Done' }));
+
+    // In front of the member the app itself shows what arrived.
+    act(() => realtime.dispatch({ type: 'notification.new', data: { notification: incoming, unreadCount: 1 } }));
+    expect(shown).toHaveLength(1);
+
+    inBackground(true);
+    act(() => {
+      realtime.dispatch({ type: 'notification.new', data: { notification: incoming, unreadCount: 1 } });
+      realtime.dispatch({ type: 'message.new', data: { conversationId: 'c1', message: makeMessage({ body: 'Are you joining on Thursday?' }) } });
+    });
+    expect(shown.slice(1).map((item) => [item.title, item.options.body, item.options.tag])).toEqual([
+      ['Joan Clarke replied to your comment', undefined, 'guild.notification.n7'],
+      ['New message from Grace Hopper', 'Are you joining on Thursday?', 'guild.conversation.c1'],
+    ]);
+    // The system notification stands in for the toast.
+    expect(screen.queryByText('New message from Grace Hopper')).not.toBeInTheDocument();
+
+    // Clicking it opens what it is about and marks it read.
+    act(() => shown[1]?.onclick?.());
+    await waitFor(() => expect(router.state.location.pathname).toBe('/community/post/p9'));
+    expect(shown[1]?.close).toHaveBeenCalled();
+    await waitFor(() => expect(requestsTo(fetchMock, 'POST /api/messaging/notifications/n7/read')).toHaveLength(1));
+  });
+
+  it('can be switched off again', async () => {
+    const user = userEvent.setup();
+    const { shown } = stubNotificationApi('granted');
+    storage.set('messaging.systemNotifications', true);
+    setup(
+      <>
+        <NotificationBell />
+        <NotificationsPage />
+      </>,
+      preferences,
+      '/notifications',
+    );
+    const dialog = await openPreferences(user);
+    const device = within(dialog).getByRole('switch', { name: /System notifications/ });
+    expect(device).toBeChecked();
+    await user.click(device);
+    expect(device).not.toBeChecked();
+
+    inBackground(true);
+    act(() => realtime.dispatch({ type: 'notification.new', data: { notification: makeNotification({ id: 'n8' }), unreadCount: 1 } }));
+    expect(shown).toHaveLength(0);
+  });
+
+  it('stays off and explains why when the browser blocks notifications', async () => {
+    const user = userEvent.setup();
+    const { shown } = stubNotificationApi('default', { refuses: true });
+    setup(<NotificationsPage />, preferences, '/notifications');
+    const dialog = await openPreferences(user);
+    const device = within(dialog).getByRole('switch', { name: /System notifications/ });
+
+    await user.click(device);
+    expect(await screen.findByText('Notifications are blocked')).toBeInTheDocument();
+    expect(device).not.toBeChecked();
+    expect(device).toBeDisabled();
+    expect(within(dialog).getByText(/Notifications from this site are blocked in your browser settings/)).toBeInTheDocument();
+    expect(shown).toHaveLength(0);
+    expect(storage.get('messaging.systemNotifications', false)).toBe(false);
+  });
+
+  it('stays off in a browser that has the API but cannot show a notification from a page', async () => {
+    const user = userEvent.setup();
+    stubNotificationApi('granted', { throws: true });
+    setup(<NotificationsPage />, preferences, '/notifications');
+    const dialog = await openPreferences(user);
+    const device = within(dialog).getByRole('switch', { name: /System notifications/ });
+
+    await user.click(device);
+    expect(await screen.findByText('This device cannot show them')).toBeInTheDocument();
+    expect(device).not.toBeChecked();
+    expect(device).toBeDisabled();
+    expect(storage.get('messaging.systemNotifications', false)).toBe(false);
   });
 });

@@ -1,6 +1,14 @@
 import type { Page } from '@guild/shared';
-import type { Notification, NotificationNewPayload, NotificationPreferences, NotificationReadPayload, UnreadCounts } from '@guild/shared/messaging';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import {
+  type Notification,
+  type NotificationNewPayload,
+  type NotificationPreferences,
+  type NotificationReadPayload,
+  type UnreadCounts,
+  NOTIFICATION_RETENTION_DAYS,
+} from '@guild/shared/messaging';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { newId } from '../../core/index.ts';
 import { type TestApp, type TestMember, FIXTURE, createTestApp } from '../../testing.ts';
 import messaging from './index.ts';
 import { createNotifier } from './notifications.ts';
@@ -312,7 +320,7 @@ describe('the notification endpoints', () => {
     }
   });
 
-  it('clears read notifications after the retention period and counts unread ones for the admin overview', async () => {
+  it('counts unread notifications for the admin overview', async () => {
     const ada = await t.signUp();
     for (const badge of ['one', 'two', 'three']) t.ctx.bus.emit('badge.earned', { userId: ada.id, badgeId: badge, badgeName: badge });
     await t.settled();
@@ -320,11 +328,199 @@ describe('the notification endpoints', () => {
     await ada.post(`/api/messaging/notifications/${items[0]?.id}/read`);
     await ada.post(`/api/messaging/notifications/${items[1]?.id}/read`);
     expect(t.ctx.stats.collect().messaging?.unreadNotifications).toBe(1);
+  });
+});
 
-    const old = new Date(Date.now() - 91 * 24 * 60 * 60 * 1000).toISOString();
-    t.ctx.db.run('UPDATE messaging_notifications SET created_at = ? WHERE id IN (?, ?)', old, items[0]?.id, items[2]?.id);
-    // Only the old notification that was read goes; the old unread one stays.
-    expect(createNotifier(t.ctx).prune()).toBe(1);
-    expect((await list(ada)).map((n) => n.id)).toEqual([items[1]?.id, items[2]?.id]);
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** A stored notification created `ageDays` ago (an id carries its creation time). */
+const stored = (member: TestMember, ageDays: number, read: boolean): string => {
+  const at = Date.now() - ageDays * DAY_MS;
+  const id = newId(at);
+  const createdAt = new Date(at).toISOString();
+  t.ctx.db.run(
+    `INSERT INTO messaging_notifications (id, user_id, type, kind, data, link, read_at, created_at)
+     VALUES (?, ?, 'badge', 'badge', '{"badgeName":"Old"}', '/achievements', ?, ?)`,
+    id,
+    member.id,
+    read ? createdAt : null,
+    createdAt,
+  );
+  return id;
+};
+
+const exists = (id: string): boolean => t.ctx.db.get('SELECT 1 AS hit FROM messaging_notifications WHERE id = ?', id) !== undefined;
+
+/** The query plan of every statement that touched the notifications table while `action` ran. */
+const plansOf = (action: () => void): string[] => {
+  const run = vi.spyOn(t.ctx.db, 'run');
+  const all = vi.spyOn(t.ctx.db, 'all');
+  try {
+    action();
+    return [...run.mock.calls, ...all.mock.calls]
+      .filter(([sql]) => /messaging_notifications/.test(sql))
+      .flatMap(([sql, ...params]) => t.ctx.db.all<{ detail: string }>(`EXPLAIN QUERY PLAN ${sql}`, ...params).map((step) => step.detail));
+  } finally {
+    run.mockRestore();
+    all.mockRestore();
+  }
+};
+
+describe('retention', () => {
+  it('clears read notifications after 90 days and unread ones after 180, and tells the member their new count', async () => {
+    expect(NOTIFICATION_RETENTION_DAYS).toEqual({ read: 90, unread: 180 });
+    const ada = await t.signUp();
+    const keptRead = stored(ada, 89, true);
+    const keptUnread = stored(ada, 179, false);
+    stored(ada, 91, true);
+    stored(ada, 181, false);
+    stored(ada, 400, true);
+    expect((await ada.get<UnreadCounts>('/api/messaging/unread')).data.notifications).toBe(2);
+
+    const inbox = await ada.listen();
+    expect(createNotifier(t.ctx).prune()).toBe(3);
+    expect((await list(ada)).map((n) => n.id)).toEqual([keptRead, keptUnread]);
+    // The badge of a member who has the app open follows the cleanup.
+    expect((await inbox.next<NotificationReadPayload>('notification.read')).data).toEqual({ unreadCount: 1 });
+
+    expect(createNotifier(t.ctx).prune()).toBe(0);
+  });
+
+  it('prunes through the primary key instead of reading the whole table', async () => {
+    const ada = await t.signUp();
+    stored(ada, 400, true);
+    stored(ada, 400, false);
+    stored(ada, 1, false);
+
+    const plans = plansOf(() => expect(createNotifier(t.ctx).prune()).toBe(2));
+    expect(plans.length).toBeGreaterThan(0);
+    for (const step of plans) expect(step).toMatch(/^SEARCH messaging_notifications USING (?:COVERING )?INDEX \S+ \(id<\?\)$/);
+  });
+
+  it('prunes soon after start-up and then once an hour, not on every reminder sweep', async () => {
+    await t.close();
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] });
+    try {
+      t = createTestApp({ modules: [messaging] });
+      const ada = await t.signUp();
+
+      const first = stored(ada, 400, true);
+      vi.advanceTimersByTime(60_000);
+      expect(exists(first)).toBe(false);
+
+      const second = stored(ada, 400, true);
+      vi.advanceTimersByTime(30 * 60_000);
+      expect(exists(second)).toBe(true);
+      vi.advanceTimersByTime(31 * 60_000);
+      expect(exists(second)).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('deleted posts and comments', () => {
+  const postLink = '/community/post/post1';
+  const deletePost = (author: TestMember, by: TestMember = author): void =>
+    t.ctx.bus.emit('post.deleted', { postId: 'post1', authorId: author.id, deletedBy: by.id });
+  const deleteComment = (id: string, author: TestMember): void =>
+    t.ctx.bus.emit('comment.deleted', { commentId: id, postId: 'post1', authorId: author.id, deletedBy: author.id });
+
+  it('withdraws every notification that points at a deleted post, and nothing else', async () => {
+    const author = await t.signUp({ name: 'Ada Author' });
+    const cory = await t.signUp({ name: 'Cory' });
+    const dana = await t.signUp({ name: 'Dana' });
+    const post = { id: 'post1', author };
+
+    comment(cory, post, { id: 'c1', mentions: [dana] });
+    comment(author, post, { id: 'c2', parent: cory });
+    t.ctx.bus.emit('reaction.added', { userId: cory.id, targetType: 'post', targetId: 'post1', targetAuthorId: author.id, postId: 'post1' });
+    t.ctx.bus.emit('reaction.added', { userId: dana.id, targetType: 'comment', targetId: 'c1', targetAuthorId: cory.id, postId: 'post1' });
+    t.ctx.bus.emit('post.created', { userId: author.id, postId: 'post1', spaceId: 's1', lessonId: null, mentionedUserIds: [dana.id] });
+    // Things that must survive: another post, a follow, and an announcement that happens to link to the post.
+    comment(cory, { id: 'post2', author }, { id: 'c9' });
+    t.ctx.bus.emit('user.followed', { followerId: cory.id, followeeId: author.id });
+    t.ctx.bus.emit('announcement.created', { title: 'Read this thread', body: 'Worth your time.', link: postLink, minTier: 'free' });
+    await t.settled();
+
+    expect((await list(author)).filter((n) => n.link === postLink)).toHaveLength(3);
+    expect((await list(cory)).filter((n) => n.link === postLink)).toHaveLength(3);
+    expect((await list(dana)).filter((n) => n.link === postLink)).toHaveLength(3);
+
+    const inbox = await author.listen();
+    deletePost(author);
+    await t.settled();
+
+    expect((await list(author)).map((n) => n.title)).toEqual(['Read this thread', 'Cory started following you', 'Cory commented on your post']);
+    expect((await list(author)).find((n) => n.type === 'comment')?.link).toBe('/community/post/post2');
+    expect((await list(cory)).map((n) => n.title)).toEqual(['Read this thread']);
+    expect((await list(dana)).map((n) => n.title)).toEqual(['Read this thread']);
+    // The bell follows: two unread notifications left the author's list.
+    expect((await inbox.next<NotificationReadPayload>('notification.read')).data).toEqual({ unreadCount: 3 });
+    expect((await author.get<UnreadCounts>('/api/messaging/unread')).data.notifications).toBe(3);
+  });
+
+  it('withdraws what was about a deleted comment and keeps what other members did', async () => {
+    const author = await t.signUp({ name: 'Ada Author' });
+    const cory = await t.signUp({ name: 'Cory' });
+    const dana = await t.signUp({ name: 'Dana' });
+    const eli = await t.signUp({ name: 'Eli' });
+    const post = { id: 'post1', author };
+
+    comment(cory, post, { id: 'c1', mentions: [eli] });
+    comment(dana, post, { id: 'c2' });
+    t.ctx.bus.emit('reaction.added', { userId: dana.id, targetType: 'comment', targetId: 'c1', targetAuthorId: cory.id, postId: 'post1' });
+    t.ctx.bus.emit('reaction.added', { userId: eli.id, targetType: 'comment', targetId: 'c2', targetAuthorId: dana.id, postId: 'post1' });
+    await t.settled();
+    expect((await list(author)).map((n) => n.title)).toEqual(['Dana and 1 other commented on your post']);
+
+    deleteComment('c1', cory);
+    await t.settled();
+
+    // Cory's comment is gone from the collapsed notification, the mention in it and the reaction to it are withdrawn.
+    expect(await list(author)).toEqual([expect.objectContaining({ title: 'Dana commented on your post', actorCount: 1, actor: expect.objectContaining({ id: dana.id }) })]);
+    expect(await list(eli)).toEqual([]);
+    expect(await list(cory)).toEqual([]);
+    // The reaction to Dana's comment is about a comment that still exists.
+    expect((await list(dana)).map((n) => n.title)).toEqual(['Eli reacted to your comment']);
+
+    // When the last comment behind a notification goes, so does the notification.
+    deleteComment('c2', dana);
+    await t.settled();
+    expect(await list(author)).toEqual([]);
+    expect(await list(dana)).toEqual([]);
+    expect((await author.get<UnreadCounts>('/api/messaging/unread')).data.notifications).toBe(0);
+  });
+
+  it('keeps a member in a collapsed notification while another comment of theirs remains', async () => {
+    const author = await t.signUp();
+    const cory = await t.signUp({ name: 'Cory' });
+    const parent = await t.signUp({ name: 'Pat' });
+    const post = { id: 'post1', author };
+
+    comment(cory, post, { id: 'c1', parent });
+    comment(cory, post, { id: 'c2', parent });
+    await t.settled();
+
+    deleteComment('c2', cory);
+    await t.settled();
+    expect((await list(author)).map((n) => n.title)).toEqual(['Cory commented on your post']);
+    expect((await list(parent)).map((n) => n.title)).toEqual(['Cory replied to your comment']);
+
+    deleteComment('c1', cory);
+    await t.settled();
+    expect(await list(author)).toEqual([]);
+    expect(await list(parent)).toEqual([]);
+  });
+
+  it('finds the notifications of a post through an index', async () => {
+    const author = await t.signUp();
+    const cory = await t.signUp();
+    comment(cory, { id: 'post1', author }, { id: 'c1' });
+    await t.settled();
+
+    const plans = [...plansOf(() => deleteComment('c1', cory)), ...plansOf(() => deletePost(author))];
+    expect(plans.length).toBeGreaterThan(0);
+    for (const step of plans) expect(step).not.toMatch(/^SCAN/);
   });
 });

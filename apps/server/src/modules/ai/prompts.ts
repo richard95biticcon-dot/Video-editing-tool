@@ -167,7 +167,20 @@ export function buildSystem({ role, lesson, member }: PromptParts): SystemBlock[
   return blocks;
 }
 
-/** A rough, deliberately high estimate of prompt tokens, used only to keep a reply inside the member's balance. */
+/**
+ * A rough, deliberately high estimate of tokens, used to keep a request inside the member's balance before the
+ * API has counted anything. English runs at about four characters per token, so ASCII is counted at three.
+ * Other scripts are much denser: accented Latin, Greek, Cyrillic, Hebrew and Arabic letters count as one token each, and
+ * everything above (Indic and Thai scripts, Chinese, Japanese, Korean, emoji) as two per UTF-16 unit, because
+ * one such character is often more than one token.
+ */
 export function estimateTokens(text: string): number {
-  return Math.ceil(text.length / 3);
+  let ascii = 0;
+  let dense = 0;
+  for (let index = 0; index < text.length; index++) {
+    const code = text.charCodeAt(index);
+    if (code < 0x80) ascii += 1;
+    else dense += code < 0x800 ? 1 : 2;
+  }
+  return Math.ceil(ascii / 3) + dense;
 }

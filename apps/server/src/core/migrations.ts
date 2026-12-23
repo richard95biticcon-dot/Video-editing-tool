@@ -60,4 +60,30 @@ export const coreMigrations: Migration[] = [
       );
     `,
   },
+  {
+    // A closed account is a third status. SQLite cannot change a CHECK constraint in place, so the column is
+    // replaced: rename, add the new definition, copy, drop. No row of any other table is touched.
+    id: 'core-004-user-status-deleted',
+    sql: `
+      ALTER TABLE users RENAME COLUMN status TO status_before_004;
+      ALTER TABLE users ADD COLUMN status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'suspended', 'deleted'));
+      UPDATE users SET status = status_before_004;
+      ALTER TABLE users DROP COLUMN status_before_004;
+    `,
+  },
+  {
+    // One-time links an admin issues so a member can choose a new password. Only the hash of a token is kept.
+    id: 'core-005-password-resets',
+    sql: `
+      CREATE TABLE password_resets (
+        id         TEXT PRIMARY KEY,
+        token_hash TEXT NOT NULL UNIQUE,
+        user_id    TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+        created_by TEXT,
+        created_at TEXT NOT NULL,
+        expires_at TEXT NOT NULL
+      );
+      CREATE INDEX password_resets_user_id ON password_resets (user_id);
+    `,
+  },
 ];

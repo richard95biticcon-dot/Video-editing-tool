@@ -6,7 +6,8 @@ export interface MenuActions {
   go(path: string): void;
   goBack(): void;
   goForward(): void;
-  openConnection(): void;
+  /** null in a build that belongs to one community: the menu then has no "Connection…" item. */
+  openConnection: (() => void) | null;
   /** Folder with the database (standalone mode) and the logs. */
   dataDir: string;
   logsDir: string;
@@ -17,7 +18,10 @@ export interface MenuActions {
 /** The application menu: the standard roles every desktop app has, plus the product's own places. */
 export function buildMenu(actions: MenuActions): Menu {
   const isMac = process.platform === 'darwin';
-  const connection: MenuItemConstructorOptions = { label: 'Connection…', accelerator: 'CmdOrCtrl+,', click: () => actions.openConnection() };
+  const { openConnection } = actions;
+  const connection: MenuItemConstructorOptions[] = openConnection
+    ? [{ label: 'Connection…', accelerator: 'CmdOrCtrl+,', click: () => openConnection() }, { type: 'separator' }]
+    : [];
 
   const template: MenuItemConstructorOptions[] = [
     ...(isMac
@@ -27,8 +31,7 @@ export function buildMenu(actions: MenuActions): Menu {
             submenu: [
               { role: 'about' },
               { type: 'separator' },
-              connection,
-              { type: 'separator' },
+              ...connection,
               { role: 'services' },
               { type: 'separator' },
               { role: 'hide' },
@@ -43,7 +46,7 @@ export function buildMenu(actions: MenuActions): Menu {
     {
       label: '&File',
       submenu: [
-        ...(isMac ? [] : [connection, { type: 'separator' } as const]),
+        ...(isMac ? [] : connection),
         ...(actions.standalone ? [{ label: 'Show Data Folder', click: () => void shell.openPath(actions.dataDir) }] : []),
         isMac ? { role: 'close' } : { role: 'quit' },
       ],

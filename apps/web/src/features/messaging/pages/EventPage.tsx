@@ -3,7 +3,7 @@ import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-quer
 import { CalendarClock, CalendarPlus, CalendarX2, Check, ExternalLink, Pencil, Ticket, UserRound, UsersRound, Video, type LucideIcon } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { planFor, type Page } from '@guild/shared';
-import { type CommunityEvent, type MessagingMember, eventTiming } from '@guild/shared/messaging';
+import { type CommunityEvent, type MessagingMember, type NotificationPreferences, eventTiming } from '@guild/shared/messaging';
 import { type ApiError, api, errorMessage, isApiError } from '@/lib/api.ts';
 import { useDocumentTitle } from '@/lib/title.ts';
 import {
@@ -30,7 +30,7 @@ import {
 } from '@/ui';
 import { EventBadges } from '../components/EventBits.tsx';
 import { messagingApi, messagingKeys } from '../data.ts';
-import { eventRange, timeZoneName } from '../format.tsx';
+import { eventRange, reminderNote, timeZoneName } from '../format.tsx';
 
 function Fact({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) {
   return (
@@ -128,6 +128,12 @@ export default function EventPage() {
   });
   const event = query.data;
   useDocumentTitle(event?.title);
+  // Only to word the reminder note truthfully for a member who switched event reminders off.
+  const preferences = useQuery<NotificationPreferences, ApiError>({
+    queryKey: messagingKeys.notificationPreferences,
+    queryFn: ({ signal }) => messagingApi.notificationPreferences(signal),
+    enabled: event?.attending === true,
+  });
 
   if (query.isPending) return <PageSkeleton />;
   if (query.isError || !event) {
@@ -161,7 +167,7 @@ export default function EventPage() {
     try {
       const path = `/messaging/events/${event.id}/rsvp`;
       store(going ? await api.post<CommunityEvent>(path) : await api.delete<CommunityEvent>(path));
-      toast.success(going ? 'Your spot is saved' : 'Your spot was released', going ? 'We will remind you before it starts.' : undefined);
+      toast.success(going ? 'Your spot is saved' : 'Your spot was released');
     } catch (error) {
       toast.error(going ? 'Could not save your spot' : 'Could not release your spot', errorMessage(error));
       void query.refetch();
@@ -173,7 +179,7 @@ export default function EventPage() {
   const cancelEvent = async () => {
     try {
       store(await api.post<CommunityEvent>(`/messaging/events/${event.id}/cancel`));
-      toast.success('The event was cancelled', 'Everyone who had a spot has been notified.');
+      toast.success('The event was cancelled', 'Members who had a spot get a notice in the app. No email is sent.');
     } catch (error) {
       toast.error('Could not cancel the event', errorMessage(error));
     }
@@ -208,7 +214,7 @@ export default function EventPage() {
           <Card>
             {cancelled ? (
               <Alert tone="danger" title="This event was cancelled" className="mb-5">
-                It will not take place. Members who had a spot were notified.
+                It will not take place. Members who had a spot got a notice in the app.
               </Alert>
             ) : null}
             <dl className="flex flex-col gap-4">
@@ -248,6 +254,7 @@ export default function EventPage() {
                       <Check className="size-4" aria-hidden="true" />
                       You are going
                     </p>
+                    <p className="text-sm text-muted">{reminderNote(event, preferences.data?.muted.includes('event') ?? false)}</p>
                     <Button variant="secondary" onClick={() => void rsvp(false)} loading={busy} fullWidth>
                       Release my spot
                     </Button>
@@ -283,7 +290,7 @@ export default function EventPage() {
               ) : event.hasJoinUrl ? (
                 <p className="text-sm text-muted">Seats are limited, so the link is shown to members with a spot. Save yours to see it.</p>
               ) : (
-                <p className="text-sm text-muted">The host has not added a link yet. It will appear here, and members with a spot get a reminder before the start.</p>
+                <p className="text-sm text-muted">The host has not added a link yet. It will appear here when they do.</p>
               )}
             </Card>
           )}
@@ -308,7 +315,7 @@ export default function EventPage() {
         title="Cancel this event?"
         description={
           event.attendeeCount > 0
-            ? `${pluralize(event.attendeeCount, 'member')} with a spot will be notified. A cancelled event cannot be reopened.`
+            ? `${pluralize(event.attendeeCount, 'member')} with a spot will get a notice in the app, which they see the next time they open it. No email is sent, and a cancelled event cannot be reopened.`
             : 'A cancelled event cannot be reopened.'
         }
         confirmLabel="Cancel event"

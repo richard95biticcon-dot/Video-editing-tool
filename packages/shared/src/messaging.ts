@@ -198,6 +198,12 @@ export const NOTIFICATION_TYPE_INFO: Record<NotificationType, NotificationTypeIn
   announcement: { label: 'Announcements', description: 'News from the team. Always on.', mutable: false },
 };
 
+/**
+ * How long a notification is kept, in days. Read ones are cleared first; an unread one waits longer for its
+ * member and is then cleared too, so the list of a member who never returns does not grow without limit.
+ */
+export const NOTIFICATION_RETENTION_DAYS = { read: 90, unread: 180 } as const;
+
 export interface Notification {
   id: string;
   type: NotificationType;

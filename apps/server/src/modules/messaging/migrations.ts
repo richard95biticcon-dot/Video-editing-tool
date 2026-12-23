@@ -115,4 +115,14 @@ export const migrations: Migration[] = [
       CREATE INDEX messaging_event_rsvps_by_user ON messaging_event_rsvps (user_id);
     `,
   },
+  {
+    id: 'messaging-004-notification-subjects',
+    sql: `
+      -- The comments behind a "commented on your post" or "replied to your comment" notification, as a JSON array
+      -- of [commentId, authorId] pairs (latest first), so it can be withdrawn when those comments are deleted.
+      ALTER TABLE messaging_notifications ADD COLUMN subjects TEXT NOT NULL DEFAULT '[]';
+      -- Finds every notification that points at one post when the post, or a comment under it, is deleted.
+      CREATE INDEX messaging_notifications_by_link ON messaging_notifications (link) WHERE link IS NOT NULL;
+    `,
+  },
 ];

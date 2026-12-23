@@ -46,15 +46,18 @@ export function likePattern(text: string): string {
 }
 
 const MAX_SEARCH_TERMS = 8;
+/** Shorter than this, the last word matches as a whole word: "ma" as a prefix is most of what anyone has written. */
+const MIN_PREFIX_LENGTH = 3;
 
 /**
- * An FTS5 query for what a member typed: every word must match, the last one as a prefix ("pric" finds
- * "pricing"). Words are quoted, so nothing a member types is read as FTS syntax. Null when there is no word.
+ * An FTS5 query for what a member typed: every word must match, the last one as a prefix once it has three
+ * characters ("pri" finds "pricing"). Words are quoted, so nothing a member types is read as FTS syntax. Null
+ * when there is no word.
  */
 export function ftsQuery(text: string): string | null {
   const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu)?.slice(0, MAX_SEARCH_TERMS) ?? [];
   if (words.length === 0) return null;
-  return words.map((word, index) => (index === words.length - 1 ? `"${word}"*` : `"${word}"`)).join(' ');
+  return words.map((word, index) => (index === words.length - 1 && word.length >= MIN_PREFIX_LENGTH ? `"${word}"*` : `"${word}"`)).join(' ');
 }
 
 /** `?, ?, ?` for an IN list of `count` values. */

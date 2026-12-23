@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import { BellRing, CheckCheck, SlidersHorizontal } from 'lucide-react';
-import type { Page } from '@guild/shared';
-import type { Notification } from '@guild/shared/messaging';
+import { BRAND, type Page } from '@guild/shared';
+import { type Notification, NOTIFICATION_RETENTION_DAYS } from '@guild/shared/messaging';
 import { type ApiError, errorMessage } from '@/lib/api.ts';
 import { useRealtime, useRealtimeReconnect } from '@/lib/realtime.ts';
 import { Button, Card, EmptyState, ErrorState, LoadMore, PageHeader, SegmentedControl, Skeleton, SkeletonGroup, pluralize, useToast } from '@/ui';
@@ -106,7 +106,7 @@ export default function NotificationsPage() {
             description={
               filter === 'unread'
                 ? 'Nothing is waiting for you right now.'
-                : 'When someone replies to you, mentions you or an event you joined is about to start, you will see it here.'
+                : 'When someone replies to you, mentions you or an event you joined is about to start, you will see it here, in the app.'
             }
             action={filter === 'unread' ? { label: 'Show all notifications', onClick: () => setFilter('all'), variant: 'secondary' } : undefined}
           />
@@ -128,6 +128,12 @@ export default function NotificationsPage() {
           endLabel={query.data.length > PAGE_SIZE.notifications ? 'That is everything.' : undefined}
         />
       ) : null}
+
+      <p className="mt-6 text-caption text-muted">
+        Notifications appear here and on the bell. {BRAND.name} does not send email or push notifications, so nothing reaches you while the app is closed;
+        in Preferences you can let this device show a system notification while the app is open in the background. Read notifications are kept for{' '}
+        {NOTIFICATION_RETENTION_DAYS.read} days, unread ones for {NOTIFICATION_RETENTION_DAYS.unread}.
+      </p>
 
       {preferencesOpen ? <NotificationPreferencesDialog onClose={() => setPreferencesOpen(false)} /> : null}
     </>

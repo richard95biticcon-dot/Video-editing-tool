@@ -17,6 +17,7 @@ interface ServerBundle {
     port: number;
     host: string;
     standalone: boolean;
+    registration: 'closed';
     env: 'production';
     dataDir: string;
     contentDir: string;
@@ -48,12 +49,14 @@ export interface LocalServerOptions {
 const PASSED_ENV = ['ANTHROPIC_API_KEY', 'LOG_LEVEL'] as const;
 
 /**
+ * Local edition only (the community edition ships no server bundle and never calls this).
  * Starts the product's own server inside this process, for this computer only:
  *
  * - 127.0.0.1 and a port chosen by the operating system (nothing else on the machine has to be configured,
  *   and nothing is reachable from the network);
  * - `standalone`: the encryption secret is generated once and kept next to the database, cookies are not
  *   marked Secure;
+ * - single user: registration is closed once the first account exists;
  * - the database in the user data folder, the bundled lesson library and web build as read-only resources.
  *
  * The same server bundle runs a hosted community; `node:sqlite` is part of Electron's Node, so there is no
@@ -73,6 +76,9 @@ export async function startLocalServer(options: LocalServerOptions): Promise<Loc
     port: 0,
     host: '127.0.0.1',
     standalone: true,
+    // One person, one computer: the first account can always be created (and administers the installation);
+    // after that the server accepts no further sign-ups unless that person opens registration themselves.
+    registration: 'closed',
     env: 'production',
     dataDir: options.dataDir,
     contentDir: options.resources.contentDir,

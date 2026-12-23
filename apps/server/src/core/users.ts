@@ -15,7 +15,11 @@ import { AppError } from './errors.ts';
 import { newId, nowIso } from './ids.ts';
 import type { Logger } from './logger.ts';
 
-export const USER_STATUSES = ['active', 'suspended'] as const;
+/**
+ * "deleted" is a closed account: the row stays so that what the member wrote keeps an author, but it holds no
+ * personal data any more and nobody can sign in to it.
+ */
+export const USER_STATUSES = ['active', 'suspended', 'deleted'] as const;
 export type UserStatus = (typeof USER_STATUSES)[number];
 
 /** A member as the server sees them. It never carries the password hash. */
@@ -122,8 +126,19 @@ export interface Users {
   count(): number;
   /** Inserts a member. Throws `conflict` when the email or handle is taken. Does not emit events. */
   create(input: CreateUserInput): User;
-  /** Applies a patch and returns the updated member. Emits `user.onboarded` the first time onboarded becomes true. */
+  /**
+   * Applies a patch and returns the updated member. Emits `user.onboarded` the first time onboarded becomes true.
+   * A closed account cannot be changed: it throws `conflict`.
+   */
   update(id: string, patch: UserPatch): User;
+  /** Changes the address a member signs in with. Throws `conflict` (field `email`) when another account has it. */
+  setEmail(id: string, email: string): User;
+  /**
+   * Closes an account for good: the row is anonymised (name, handle, email, bio, headline, avatar, business
+   * profile and settings cleared), the status becomes "deleted", the password is made unusable and every
+   * session ends. Emits `user.deleted` after the change is committed. Closing a closed account does nothing.
+   */
+  close(id: string): User;
   /**
    * Adds (or, with a negative amount, spends) AI credits atomically and returns the new balance.
    * Spending more than the balance throws `insufficient_credits` and changes nothing.
@@ -177,7 +192,8 @@ function toUser(row: UserRow): User {
   const settings = UserSettingsSchema.safeParse(parseJson(row.settings));
   return {
     id: row.id,
-    email: row.email,
+    // A closed account keeps a unique placeholder in the column; to everyone else it has no address.
+    email: row.status === 'deleted' ? '' : row.email,
     handle: row.handle,
     name: row.name,
     headline: row.headline,
@@ -204,8 +220,13 @@ const isUniqueViolation = (err: unknown, column: string): boolean =>
 
 const TOUCH_INTERVAL_MS = 5 * 60_000;
 
+/** The name every closed account carries. */
+export const DELETED_MEMBER_NAME = 'Deleted member';
+/** What the password column holds for a closed account: not a hash, so no password can ever match it. */
+const NO_PASSWORD = 'closed';
+
 export interface UsersHooks {
-  /** called after a member's status changes to "suspended" (their sessions are already gone) */
+  /** called after a member's status changes to "suspended" or their account is closed (their sessions are already gone) */
   onSuspended?: (userId: string) => void;
   /** called after anything the member sees about themself changed (profile, settings, tier, credits, XP...) */
   onChanged?: (userId: string) => void;
@@ -333,6 +354,7 @@ export function createUsers(db: Db, bus: EventBus, log: Logger, hooks: UsersHook
       const updated = db.transaction(() => {
         const current = db.get<UserRow>(`SELECT ${USER_COLUMNS} FROM users WHERE id = ?`, id);
         if (!current) throw AppError.notFound('Member not found');
+        if (current.status === 'deleted') throw AppError.conflict('This account has been closed and cannot be changed');
         const before = toUser(current);
         const sets: string[] = [];
         const values: (string | number | boolean | null)[] = [];
@@ -392,6 +414,49 @@ export function createUsers(db: Db, bus: EventBus, log: Logger, hooks: UsersHook
       // Emit only after the change is committed, so subscribers always read the new state.
       if (becameOnboarded) bus.emit('user.onboarded', { userId: id });
       return updated;
+    },
+    setEmail(id, rawEmail) {
+      const email = rawEmail.trim().toLowerCase();
+      const current = requireUser(id);
+      if (current.status === 'deleted') throw AppError.conflict('This account has been closed and cannot be changed');
+      if (current.email === email) return current;
+      try {
+        db.run('UPDATE users SET email = ?, updated_at = ? WHERE id = ?', email, nowIso(), id);
+      } catch (err) {
+        if (isUniqueViolation(err, 'email')) throw AppError.fieldConflict('email', 'An account with this email already exists');
+        throw err;
+      }
+      hooks.onChanged?.(id);
+      return requireUser(id);
+    },
+    close(id) {
+      const closed = db.transaction(() => {
+        const current = requireUser(id);
+        if (current.status === 'deleted') return false;
+        // The random half of the id keeps the handle unique and within the 24 characters a handle may have.
+        const tag = id.slice(-16);
+        db.run(
+          `UPDATE users
+              SET name = ?, handle = ?, email = ?, password_hash = ?, headline = '', bio = '', avatar_url = NULL,
+                  business = '{}', settings = '{}', role = 'member', status = 'deleted', updated_at = ?
+            WHERE id = ?`,
+          DELETED_MEMBER_NAME,
+          `deleted_${tag}`,
+          `deleted_${id}@deleted.invalid`,
+          NO_PASSWORD,
+          nowIso(),
+          id,
+        );
+        db.run('DELETE FROM sessions WHERE user_id = ?', id);
+        return true;
+      });
+      if (closed) {
+        log.info('account closed', { userId: id });
+        hooks.onSuspended?.(id);
+        // Emit only after the change is committed, so subscribers read the anonymised row.
+        bus.emit('user.deleted', { userId: id });
+      }
+      return requireUser(id);
     },
     adjustCredits(id, delta) {
       if (!Number.isInteger(delta)) throw new Error('Credit adjustments must be whole numbers');

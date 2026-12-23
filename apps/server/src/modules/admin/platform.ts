@@ -93,11 +93,14 @@ export function registerPlatformRoutes(app: App, ctx: Ctx, tools: AdminTools): v
     const previous = db.get<{ n: number }>('SELECT COUNT(*) AS n FROM users WHERE created_at >= ? AND created_at < ?', previousIso, fromIso)?.n ?? 0;
 
     const byTier: Record<Tier, number> = { free: 0, pro: 0, elite: 0 };
-    for (const row of db.all<{ tier: Tier; n: number }>('SELECT tier, COUNT(*) AS n FROM users GROUP BY tier')) byTier[row.tier] = row.n;
+    // An account its owner closed stays as an anonymised row; it is not a member any more and is counted apart.
+    for (const row of db.all<{ tier: Tier; n: number }>("SELECT tier, COUNT(*) AS n FROM users WHERE status <> 'deleted' GROUP BY tier")) byTier[row.tier] = row.n;
     const byRole: Record<Role, number> = { member: 0, moderator: 0, admin: 0 };
-    for (const row of db.all<{ role: Role; n: number }>('SELECT role, COUNT(*) AS n FROM users GROUP BY role')) byRole[row.role] = row.n;
-    const totals = db.get<{ total: number; suspended: number | null; onboarded: number | null; active: number | null }>(
-      `SELECT COUNT(*) AS total, SUM(status = 'suspended') AS suspended, SUM(onboarded) AS onboarded, SUM(last_seen_at >= ?) AS active FROM users`,
+    for (const row of db.all<{ role: Role; n: number }>("SELECT role, COUNT(*) AS n FROM users WHERE status <> 'deleted' GROUP BY role")) byRole[row.role] = row.n;
+    const totals = db.get<{ total: number | null; suspended: number | null; closed: number | null; onboarded: number | null; active: number | null }>(
+      `SELECT SUM(status <> 'deleted') AS total, SUM(status = 'suspended') AS suspended, SUM(status = 'deleted') AS closed,
+              SUM(onboarded AND status <> 'deleted') AS onboarded, SUM(last_seen_at >= ? AND status <> 'deleted') AS active
+         FROM users`,
       new Date(now - 7 * DAY_MS).toISOString(),
     );
 
@@ -108,6 +111,7 @@ export function registerPlatformRoutes(app: App, ctx: Ctx, tools: AdminTools): v
         byTier,
         byRole,
         suspended: totals?.suspended ?? 0,
+        closed: totals?.closed ?? 0,
         onboarded: totals?.onboarded ?? 0,
         activeLast7Days: totals?.active ?? 0,
         online: realtime.onlineUserIds().length,

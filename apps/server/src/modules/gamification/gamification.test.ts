@@ -23,7 +23,7 @@ import {
 } from '@guild/shared/gamification';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type SignUpOptions, type TestApp, type TestMember, FIXTURE, createTestApp } from '../../testing.ts';
-import { createEngine } from './engine.ts';
+import { PERIOD_RANKING_SQL, createEngine } from './engine.ts';
 import gamification from './index.ts';
 
 /** A Wednesday, so the week (Monday to Sunday) has room on both sides. Only `Date` is faked: timers stay real. */
@@ -262,22 +262,55 @@ describe('streaks', () => {
     advanceDays(1);
     summary = (await ada.get<GamificationSummary>('/api/gamification/me')).data;
     expect(summary.streak).toMatchObject({ current: 3, activeToday: false });
-    expect(createEngine(t.ctx).runMaintenance()).toEqual({ streaksEnded: 0, badgesGranted: 0 });
+    expect(await createEngine(t.ctx).runMaintenance()).toEqual({ streaksEnded: 0, badgesGranted: 0 });
 
     // ...and after a whole missed day it has ended, for the member's own view at once and for everyone after maintenance.
     advanceDays(1);
     summary = (await ada.get<GamificationSummary>('/api/gamification/me')).data;
     expect(summary.streak).toMatchObject({ current: 0, longest: 3 });
-    expect(createEngine(t.ctx).runMaintenance()).toMatchObject({ streaksEnded: 1 });
+    expect(await createEngine(t.ctx).runMaintenance()).toMatchObject({ streaksEnded: 1 });
     expect(ada.fresh().streak).toBe(0);
     expect(streaks).toEqual([1, 2, 3, 0]);
-    expect(createEngine(t.ctx).runMaintenance()).toMatchObject({ streaksEnded: 0 });
+    expect(await createEngine(t.ctx).runMaintenance()).toMatchObject({ streaksEnded: 0 });
 
     await completeLesson(ada, FIXTURE.lessons[3]);
     expect(ada.fresh().streak).toBe(1);
     summary = (await ada.get<GamificationSummary>('/api/gamification/me')).data;
     expect(summary.streak).toMatchObject({ current: 1, longest: 3, activeToday: true });
     expect(streaks).toEqual([1, 2, 3, 0, 1]);
+  });
+
+  it('are all set back by one maintenance run, however many ended', async () => {
+    // One more than a slice of the run handles, so the run has to come back for the rest.
+    const members: TestMember[] = [];
+    for (let n = 0; n < 501; n++) members.push(await join());
+    for (const member of members) t.ctx.bus.emit('lesson.completed', { userId: member.id, lessonId: FIXTURE.lessons[0], trackId: 'offers', firstTime: true });
+    advanceDays(1);
+    const still = await join();
+    await completeLesson(still, FIXTURE.lessons[0]);
+    advanceDays(1);
+    expect(members.filter((member) => member.fresh().streak === 1)).toHaveLength(501);
+
+    expect(await createEngine(t.ctx).runMaintenance()).toEqual({ streaksEnded: 501, badgesGranted: 0 });
+    expect(members.filter((member) => member.fresh().streak !== 0)).toEqual([]);
+    expect(still.fresh().streak).toBe(1);
+  });
+
+  it('are set back in slices that let waiting requests through, and stop when the server closes', async () => {
+    const members = [await join(), await join(), await join(), await join(), await join()];
+    for (const member of members) await completeLesson(member, FIXTURE.lessons[0]);
+    advanceDays(2);
+
+    const engine = createEngine(t.ctx, { maintenanceBatch: 2 });
+    let between = 0;
+    const run = engine.runMaintenance(new Date(), () => {
+      between += 1;
+      return between < 2;
+    });
+    // The first slice ran synchronously; the rest waits for the event loop.
+    expect(members.filter((member) => member.fresh().streak === 0)).toHaveLength(2);
+    expect(await run).toEqual({ streaksEnded: 4, badgesGranted: 0 });
+    expect(await engine.runMaintenance()).toEqual({ streaksEnded: 1, badgesGranted: 0 });
   });
 
   it('restart at one when a lesson arrives after a gap that maintenance has not swept yet', async () => {
@@ -353,9 +386,9 @@ describe('badges', () => {
     t.ctx.db.run('UPDATE users SET created_at = ? WHERE id = ?', longAgo, ada.id);
 
     const engine = createEngine(t.ctx);
-    expect(engine.runMaintenance()).toEqual({ streaksEnded: 0, badgesGranted: 2 });
+    expect(await engine.runMaintenance()).toEqual({ streaksEnded: 0, badgesGranted: 2 });
     expect((await inbox.next<BadgeEarnedMessage>('badge.earned')).data.badge.category).toBe('tenure');
-    expect(engine.runMaintenance()).toEqual({ streaksEnded: 0, badgesGranted: 0 });
+    expect(await engine.runMaintenance()).toEqual({ streaksEnded: 0, badgesGranted: 0 });
 
     const mine = (await ada.get<UserBadges>(`/api/users/${ada.id}/badges`)).data.earned.map((badge) => badge.id).sort();
     expect(mine).toEqual(['tenure-180', 'tenure-30']);
@@ -436,6 +469,55 @@ describe('leaderboards', () => {
     expect(await names()).toEqual(['Grace', 'Ada']);
     await passQuiz(ada, FIXTURE.lessons[0], 2);
     expect(await names()).toEqual(['Ada', 'Grace']);
+  });
+
+  it('read only the XP of the period, whatever the size of the ledger', async () => {
+    const ada = await join();
+    await completeLesson(ada, FIXTURE.lessons[0]);
+    const plan = t.ctx.db
+      .all<{ detail: string }>(`EXPLAIN QUERY PLAN ${PERIOD_RANKING_SQL}`, '2027-03-08')
+      .map((step) => step.detail)
+      .join('\n');
+    expect(plan).toContain('SEARCH l USING COVERING INDEX gamification_xp_by_day (day>?)');
+    expect(plan).not.toMatch(/SCAN l\b/);
+  });
+
+  it('are computed once per half minute however much XP others earn, and at once for a member who just earned some', async () => {
+    const ada = await join({ name: 'Ada' });
+    const grace = await join({ name: 'Grace' });
+    await completeLesson(grace, FIXTURE.lessons[0]);
+    await completeLesson(grace, FIXTURE.lessons[1]);
+    await completeLesson(ada, FIXTURE.lessons[0]);
+
+    const queries = vi.spyOn(t.ctx.db, 'all');
+    const computed = (): number => queries.mock.calls.filter(([sql]) => sql.includes('ROW_NUMBER()')).length;
+    const board = async (member: TestMember, period: 'week' | 'month' | 'all'): Promise<[string, number][]> =>
+      (await member.get<Leaderboard>('/api/gamification/leaderboard', { query: { period } })).data.entries.map((entry) => [entry.member.name, entry.xp]);
+
+    const periods = ['week', 'month', 'all'] as const;
+    for (const period of periods) expect(await board(grace, period)).toEqual([['Grace', 100], ['Ada', 50]]);
+    expect(computed()).toBe(3);
+
+    // Somebody else's XP does not throw the boards away...
+    await passQuiz(ada, FIXTURE.lessons[0], 2);
+    for (const period of periods) expect(await board(grace, period)).toEqual([['Grace', 100], ['Ada', 50]]);
+    expect(computed()).toBe(3);
+    // ...but the member who earned it sees it on their next look, and from then on so does everyone.
+    for (const period of periods) {
+      expect(await board(ada, period)).toEqual([['Grace', 100], ['Ada', 70]]);
+      expect(await board(grace, period)).toEqual([['Grace', 100], ['Ada', 70]]);
+      expect(await board(ada, period)).toEqual([['Grace', 100], ['Ada', 70]]);
+    }
+    expect(computed()).toBe(6);
+
+    // Without a look from the member who earned it, a board is at most half a minute behind.
+    await completeLesson(grace, FIXTURE.lessons[2]);
+    queries.mockClear();
+    expect(await board(ada, 'week')).toEqual([['Grace', 100], ['Ada', 70]]);
+    expect(computed()).toBe(0);
+    vi.setSystemTime(new Date(Date.now() + 30_000));
+    expect(await board(ada, 'week')).toEqual([['Grace', 150], ['Ada', 70]]);
+    expect(computed()).toBe(1);
   });
 
   it('rejects visitors and invalid queries', async () => {

@@ -18,6 +18,7 @@ const title = element('title');
 const intro = element('intro');
 const dataDir = element('data-dir');
 const hostedText = element('hosted-text');
+const modeChoice = element('modes');
 const hostedFields = element('hosted-fields');
 const urlInput = element<HTMLInputElement>('server-url');
 const status = element('status');
@@ -27,9 +28,12 @@ const modes = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="mo
 
 let firstRun = false;
 let busy = false;
+/** Only the local edition can run on this computer; every other build is a client of a community and only asks for its address. */
+let localAvailable = false;
 
 function selectedMode(): 'standalone' | 'hosted' {
-  return modes.find((input) => input.checked)?.value === 'hosted' ? 'hosted' : 'standalone';
+  if (!localAvailable) return 'hosted';
+  return modes.find((input) => input.checked)?.value === 'standalone' ? 'standalone' : 'hosted';
 }
 
 function setStatus(text: string, tone: 'neutral' | 'error' | 'success' = 'neutral'): void {
@@ -55,19 +59,28 @@ function showMode(focus: boolean): void {
 
 function render(state: ConnectState): void {
   firstRun = state.firstRun;
+  localAvailable = state.localAvailable;
   document.title = state.firstRun ? `Welcome to ${state.name}` : 'Connection';
   title.textContent = state.firstRun ? `Welcome to ${state.name}` : 'Connection';
-  intro.textContent = state.firstRun
-    ? 'How would you like to use it? You can change this later from the menu.'
-    : `Where ${state.name} keeps your account and your progress.`;
-  dataDir.textContent = `Data folder: ${state.dataDir}`;
-  hostedText.textContent = `Sign in to a ${state.name} server that a team or community hosts. Your account and progress live there.`;
+  if (localAvailable) {
+    intro.textContent = state.firstRun
+      ? 'How would you like to use it? You can change this later from the menu.'
+      : `Where ${state.name} keeps your account and your progress.`;
+    dataDir.textContent = `Data folder: ${state.dataDir}`;
+    hostedText.textContent = `Sign in to a ${state.name} server that a team or community hosts. Your account and progress live there.`;
+  } else {
+    intro.textContent = state.firstRun
+      ? 'Enter the address of your community. You then sign in with your account there; your lessons and your progress stay on its server.'
+      : `The community this app opens. Your account and your progress live on its server.`;
+  }
+  modeChoice.hidden = !localAvailable;
   submit.textContent = state.firstRun ? 'Continue' : 'Save';
   cancel.textContent = state.firstRun ? 'Quit' : 'Cancel';
   urlInput.value = state.serverUrl;
-  for (const input of modes) input.checked = input.value === state.mode;
+  for (const input of modes) input.checked = localAvailable && input.value === state.mode;
   showMode(false);
-  (modes.find((input) => input.checked) ?? modes[0])?.focus();
+  if (localAvailable) (modes.find((input) => input.checked) ?? modes[0])?.focus();
+  else urlInput.focus();
 }
 
 async function save(): Promise<void> {

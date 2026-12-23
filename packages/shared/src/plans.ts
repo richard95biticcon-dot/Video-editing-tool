@@ -50,8 +50,8 @@ export const PLANS: Plan[] = [
     highlighted: true,
     features: [
       'Every track and every lesson',
-      'Pro member spaces, and starting direct messages',
-      'Live events, including sessions for Pro members',
+      'Pro member spaces, and direct messages you start yourself',
+      'Live events, including any the team reserves for Pro members',
       '600 AI coach credits every month',
       'AI tools: offer grader, hook lab and copy critique',
     ],
@@ -59,14 +59,14 @@ export const PLANS: Plan[] = [
   {
     tier: 'elite',
     name: 'Elite',
-    tagline: 'A smaller room and far more AI coaching.',
+    tagline: 'For operators who want the inner circle.',
     priceMonthly: 149,
     priceYearly: 1428,
     monthlyAiCredits: 3000,
     features: [
       'Everything in Pro',
       'The Elite Roundtable, a space only Elite members can open',
-      'Live events reserved for Elite members, when the team hosts them',
+      'Live events the team reserves for Elite members',
       '3,000 AI coach credits every month',
     ],
   },

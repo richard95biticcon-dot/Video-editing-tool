@@ -57,7 +57,7 @@ const ReportListSchema = PageQuerySchema.extend({
 const TARGET_NAMES: Record<ReportTargetType, string> = { post: 'post', comment: 'comment', user: 'member' };
 
 export function registerReportRoutes(app: App, ctx: Ctx, tools: AdminTools): void {
-  const { db, users } = ctx;
+  const { db, users, bus } = ctx;
   const staffOnly = requireRole('moderator');
 
   const toReports = (rows: ReportRow[]): Report[] => {
@@ -236,6 +236,43 @@ export function registerReportRoutes(app: App, ctx: Ctx, tools: AdminTools): voi
     db.run('UPDATE admin_reports SET note = ? WHERE id = ?', note, row.id);
     return ok(c, one(row.id));
   });
+
+  // -------------------------------------------------------------------------
+  // The reported thing went away: nothing is left to decide
+  // -------------------------------------------------------------------------
+
+  /**
+   * Resolves every open report about something that no longer exists, so the queue never holds a report a
+   * moderator could only dismiss without seeing what it was about. `closedBy` is the staff member whose
+   * action removed it, or null when nobody on the team did (the author deleted it, a member left).
+   */
+  const closeOpenReports = (targetType: ReportTargetType, targetId: string, action: ReportAction, why: string, closedBy: User | null): void => {
+    const note = `Closed automatically: ${why}.`;
+    const closed = db.run(
+      `UPDATE admin_reports
+          SET status = 'resolved', action = :action, closed_by = :by, closed_at = :now,
+              note = CASE WHEN note = '' THEN :note ELSE note || char(10) || :note END
+        WHERE status = 'open' AND target_type = :targetType AND target_id = :targetId`,
+      { action, by: closedBy?.id ?? null, now: nowIso(), note, targetType, targetId },
+    ).changes;
+    if (closed === 0) return;
+    const what = `${closed === 1 ? 'a report' : `${closed} reports`} about ${describeTarget({ target_type: targetType, target_id: targetId }, null)}`;
+    tools.audit(closedBy, 'report_resolved', targetType, targetId, `Resolved ${what}: ${why}`);
+    tools.notifyStaff({ type: 'admin.report_updated', data: { targetType, targetId, status: 'resolved' } });
+  };
+
+  const contentDeleted = (targetType: 'post' | 'comment', targetId: string, authorId: string, deletedBy: string): void => {
+    if (deletedBy === authorId) {
+      closeOpenReports(targetType, targetId, 'content_removed', `the author deleted the ${TARGET_NAMES[targetType]}`, null);
+      return;
+    }
+    const remover = users.getById(deletedBy);
+    closeOpenReports(targetType, targetId, 'content_removed', `${remover ? remover.name : 'a member of the team'} removed the ${TARGET_NAMES[targetType]}`, remover);
+  };
+
+  bus.on('post.deleted', ({ postId, authorId, deletedBy }) => contentDeleted('post', postId, authorId, deletedBy));
+  bus.on('comment.deleted', ({ commentId, authorId, deletedBy }) => contentDeleted('comment', commentId, authorId, deletedBy));
+  bus.on('user.deleted', ({ userId }) => closeOpenReports('user', userId, 'none', 'the member closed their account', null));
 }
 
 function describeTarget(row: Pick<ReportRow, 'target_type' | 'target_id'>, member: User | null): string {

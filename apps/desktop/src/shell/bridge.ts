@@ -22,9 +22,11 @@ export interface ConnectState {
   version: string;
   /** True until a choice has been stored: the window is then the first thing the member sees. */
   firstRun: boolean;
+  /** True only in the local edition: "use it on this computer" is then offered next to "connect to a community". */
+  localAvailable: boolean;
   mode: 'standalone' | 'hosted';
   serverUrl: string;
-  /** Where the standalone app keeps its database. */
+  /** Where the local edition keeps its database. */
   dataDir: string;
 }
 
@@ -44,6 +46,7 @@ export interface DesktopBridge {
   platform: string;
   mode: 'standalone' | 'hosted';
   serverUrl?: string;
-  openConnectionSettings(): void;
+  /** Absent in a build that belongs to one community. */
+  openConnectionSettings?: () => void;
   retry(): void;
 }

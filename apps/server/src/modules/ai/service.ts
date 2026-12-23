@@ -42,10 +42,13 @@ export interface Connection {
   client: AiClient;
 }
 
+/** What one request may spend. On the platform connection it holds credits until `settle` or `release`. */
 export interface Budget {
   maxTokens: number;
   /** true when the reply limit was lowered to fit the member's balance */
   capped: boolean;
+  /** credits set aside for this request: the most it can cost at `maxTokens` (0 on a member's own key) */
+  hold: number;
 }
 
 export interface Settlement {
@@ -272,21 +275,35 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
     );
   }
 
-  const setPeriod = (userId: string, period: string): void => {
+  interface PeriodRow {
+    period: string;
+    /** the highest plan allowance this member was given in `period`; null on rows older than this column */
+    granted: number | null;
+  }
+
+  const periodRow = (userId: string): PeriodRow | undefined => db.get<PeriodRow>('SELECT period, granted FROM ai_credit_periods WHERE user_id = ?', userId);
+
+  const setPeriod = (userId: string, period: string, granted: number): void => {
     db.run(
-      'INSERT INTO ai_credit_periods (user_id, period, updated_at) VALUES (?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET period = excluded.period, updated_at = excluded.updated_at',
+      `INSERT INTO ai_credit_periods (user_id, period, granted, updated_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT (user_id) DO UPDATE SET period = excluded.period, granted = excluded.granted, updated_at = excluded.updated_at`,
       userId,
       period,
+      granted,
       nowIso(),
     );
   };
 
-  /** Raises the balance to the plan's allowance if it is below it. Returns the new balance, or null if nothing changed. */
-  function topUpTo(user: User, kind: 'monthly_topup' | 'plan_change', note: string): number | null {
-    const allowance = planFor(user.tier).monthlyAiCredits;
-    if (user.aiCredits >= allowance) return null;
-    const balance = users.setCredits(user.id, allowance);
-    addLedger(user.id, kind, allowance - user.aiCredits, balance, note);
+  /**
+   * The monthly top-up: raises the balance to the plan's allowance if it is below it, and remembers that this
+   * allowance has been given for `period`. Run inside a transaction. Returns the balance that applies now.
+   */
+  function monthlyTopUp(user: User, period: string): number {
+    const plan = planFor(user.tier);
+    setPeriod(user.id, period, plan.monthlyAiCredits);
+    if (user.aiCredits >= plan.monthlyAiCredits) return user.aiCredits;
+    const balance = users.setCredits(user.id, plan.monthlyAiCredits);
+    addLedger(user.id, 'monthly_topup', plan.monthlyAiCredits - user.aiCredits, balance, `Monthly top-up to ${plan.monthlyAiCredits.toLocaleString('en-US')} (${plan.name})`);
     return balance;
   }
 
@@ -299,38 +316,63 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
     const user = users.getById(userId);
     if (!user) throw AppError.unauthorized();
     const period = periodOf(now);
-    const row = db.get<{ period: string }>('SELECT period FROM ai_credit_periods WHERE user_id = ?', userId);
+    const row = periodRow(userId);
     if (!row) {
       // First contact: the member already holds the credits their plan gave them at sign-up.
-      setPeriod(userId, period);
+      setPeriod(userId, period, planFor(user.tier).monthlyAiCredits);
       return user;
     }
     if (row.period >= period) return user;
-    const plan = planFor(user.tier);
-    const balance = db.transaction(() => {
-      setPeriod(userId, period);
-      return topUpTo(user, 'monthly_topup', `Monthly top-up to ${plan.monthlyAiCredits.toLocaleString('en-US')} (${plan.name})`);
-    });
-    return balance === null ? user : { ...user, aiCredits: balance };
+    const balance = db.transaction(() => monthlyTopUp(user, period));
+    return balance === user.aiCredits ? user : { ...user, aiCredits: balance };
   }
 
-  /** A plan change tops the balance up to the new plan's allowance at once, and starts a fresh period. */
-  function onTierChanged(userId: string): void {
+  /**
+   * A plan change, applied by this module alone. Within a month a member is given each plan allowance at most
+   * once: moving up adds only the part of the new allowance that the month has not given them yet, and moving
+   * down adds nothing. So going back and forth between plans cannot add credits twice, however often it is
+   * done. `from` is the plan the member held before; it stands in for the memory when there is none yet.
+   */
+  function onTierChanged(userId: string, from: Tier, now: Date = new Date()): void {
     const user = users.getById(userId);
     if (!user) return;
+    const period = periodOf(now);
     const plan = planFor(user.tier);
     db.transaction(() => {
-      setPeriod(userId, periodOf(new Date()));
-      topUpTo(user, 'plan_change', `Plan changed to ${plan.name}: topped up to ${plan.monthlyAiCredits.toLocaleString('en-US')}`);
+      const row = periodRow(userId);
+      // The month's top-up has not happened yet: it is due now, at the allowance of the plan they are on.
+      if (row && row.period < period) {
+        monthlyTopUp(user, period);
+        return;
+      }
+      const granted = row?.granted ?? planFor(from).monthlyAiCredits;
+      const due = plan.monthlyAiCredits - granted;
+      if (due <= 0) {
+        if (!row || row.granted === null) setPeriod(userId, period, granted);
+        return;
+      }
+      setPeriod(userId, period, plan.monthlyAiCredits);
+      const balance = users.adjustCredits(userId, due);
+      addLedger(userId, 'plan_change', due, balance, `Plan changed to ${plan.name}: ${due.toLocaleString('en-US')} credits added`);
     });
   }
 
   /**
-   * A balance change made outside this module (a plan change that set the new allowance with the tier, an admin
-   * correcting a balance). The balance is already written; this adds the ledger line that explains it.
+   * A balance change made outside this module, announced after the write.
+   *
+   * - An admin correcting a balance is recorded in the member's ledger as it is.
+   * - Credits another module added together with a plan change are taken back at once and leave no trace:
+   *   what a plan change is worth is decided in `onTierChanged`, which remembers what the month already gave.
+   *   A writer without that memory would hand out the whole allowance again on every move up.
    */
   function recordOutsideChange(event: DomainEvents['credits.adjusted']): void {
-    if (event.delta === 0 || !users.getById(event.userId)) return;
+    const user = users.getById(event.userId);
+    if (event.delta === 0 || !user) return;
+    if (event.reason === 'plan_change' && event.delta > 0) {
+      const back = Math.min(event.delta, user.aiCredits);
+      if (back > 0) users.adjustCredits(user.id, -back);
+      return;
+    }
     addLedger(event.userId, event.reason === 'plan_change' ? 'plan_change' : 'admin_grant', event.delta, event.balance, event.note);
   }
 

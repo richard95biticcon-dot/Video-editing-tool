@@ -18,7 +18,7 @@ import type { Tier } from './core.ts';
  *   DELETE /api/ai/conversations/:id               -> {}
  *   POST   /api/ai/chat           CoachChatInput   -> text/event-stream of CoachStreamEvent
  *
- *   POST   /api/ai/tools/:toolId/run  (the tool's input) -> AiToolRunResult
+ *   POST   /api/ai/tools/:toolId/run  (the tool's input) -> text/event-stream of ToolStreamEvent
  *   GET    /api/ai/lessons?trackId=                -> AiLessonOption[]   (lesson picker of the action plan tool)
  *   GET    /api/ai/tools/:toolId/runs              -> Page<AiToolRun>
  *   GET    /api/ai/tools/runs/:id                  -> AiToolRun
@@ -166,6 +166,15 @@ export function creditsForCost(nanoUsd: number): number {
 }
 
 export const creditsForUsage = (usage: AiTokenUsage, price: AiModelPrice): number => creditsForCost(aiCostNanoUsd(usage, price));
+
+/**
+ * When credits come back, in the words every screen uses. It describes what the server does: a top-up to the
+ * plan's allowance on the first AI request of each calendar month (UTC), and on a move to a higher plan only
+ * the part of the new allowance the member has not been given yet that month, so changing plans back and forth
+ * never adds credits twice.
+ */
+export const AI_CREDITS_RULE =
+  "AI credits are topped up to your plan's allowance at the start of every calendar month (UTC). When you move to a higher plan, the part of its allowance you have not been given yet that month is added right away.";
 
 /** The most a call can cost: the whole prompt written to the cache, plus `outputTokens` of reply. */
 export function worstCaseNanoUsd(promptTokens: number, outputTokens: number, price: AiModelPrice): number {
@@ -412,7 +421,11 @@ export type CoachStreamEvent =
   | { event: 'delta'; data: CoachDeltaEvent }
   | { event: 'done'; data: CoachDoneEvent };
 
-/** `details` of an `ai_not_configured` or `ai_error` failure, so clients can show the right state. */
+/**
+ * `details` of an `ai_not_configured` or `ai_error` failure, so clients can show the right state.
+ * `connection` says whose credentials failed: "own" is the member's key, "platform" the community's, which only
+ * an admin can repair.
+ */
 export interface AiErrorDetails {
   reason:
     | 'not_connected'
@@ -428,6 +441,9 @@ export interface AiErrorDetails {
     | 'truncated'
     | 'provider';
   connection: AiConnectionKind | null;
+  /** set when the failed attempt was still billed: the credits it cost and the balance after it */
+  charged?: number;
+  balance?: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -714,3 +730,17 @@ export interface AiToolRunResult<T extends AiToolId = AiToolId> {
   connection: AiConnectionKind;
   model: string;
 }
+
+/** First event of a tool run: the input was accepted and the model is working on it. */
+export interface ToolStartEvent {
+  toolId: AiToolId;
+  connection: AiConnectionKind;
+  model: AiModelId;
+}
+
+/**
+ * A tool run answers as a stream, because a structured result can take minutes and a silent connection is cut
+ * by proxies: `start`, keep-alive comments while the model works, then one `done` with the stored result. A
+ * failure after `start` arrives as an `error` event carrying `{ code, message, details }`.
+ */
+export type ToolStreamEvent<T extends AiToolId = AiToolId> = { event: 'start'; data: ToolStartEvent } | { event: 'done'; data: AiToolRunResult<T> };

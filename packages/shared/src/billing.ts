@@ -115,11 +115,23 @@ export interface MembershipGrant {
  */
 export type MembershipSource = 'free' | 'subscription' | 'grant' | 'code' | 'included';
 
+/** An amount of money as a buyer reads it: whole currency units (49, or 39.5) and a lower-case ISO currency code. */
+export interface PlanPrice {
+  amount: number;
+  currency: string;
+}
+
 export interface BillingAvailability {
   /** card payments are set up on this server */
   configured: boolean;
   /** which plan and billing period combinations can be bought right now */
   prices: Record<PaidTier, Record<BillingInterval, boolean>>;
+  /**
+   * What to show as the price of each plan and billing period. For a combination that can be bought it is the
+   * amount the payment provider charges, read from the provider itself, or null while that could not be read
+   * (show no figure then). For one that cannot be bought it is the list price from PLANS.
+   */
+  amounts: Record<PaidTier, Record<BillingInterval, PlanPrice | null>>;
   /** the member has a billing account that can be managed in the customer portal */
   portal: boolean;
 }
@@ -271,4 +283,33 @@ export interface AdminMembership {
   subscriptions: AdminSubscription[];
   /** every grant, newest first, including ended and revoked ones */
   grants: AdminGrant[];
+}
+
+// ---------------------------------------------------------------------------
+// Admin: the prices members are shown against the prices they are charged
+// ---------------------------------------------------------------------------
+
+export interface PriceCheck {
+  tier: PaidTier;
+  interval: BillingInterval;
+  /** the server variable that names the Stripe price, e.g. STRIPE_PRICE_PRO_MONTHLY */
+  variable: string;
+  /** a Stripe price id is set for this plan and billing period */
+  configured: boolean;
+  /** the list price from PLANS, which the public pricing pages show */
+  list: PlanPrice;
+  /** what Stripe charges; null when no price is set or it could not be read */
+  charged: PlanPrice | null;
+  /** false when the price is set but must not be sold as it is (it could not be found, or bills on another schedule) */
+  sellable: boolean;
+  /** plain sentences for the operator; empty when the list price and the charged price agree */
+  problems: string[];
+}
+
+export interface PriceReport {
+  /** card payments are set up on this server */
+  configured: boolean;
+  /** when the prices were last read from Stripe; null when they have not been read (or there is nothing to read) */
+  checkedAt: string | null;
+  prices: PriceCheck[];
 }

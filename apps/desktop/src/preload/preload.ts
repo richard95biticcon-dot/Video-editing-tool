@@ -3,7 +3,7 @@ import { type DesktopBridge, IPC } from '../shell/bridge.ts';
 
 /**
  * Preload script of the main window: the only bridge between the page and the shell. It runs sandboxed, next
- * to a page that may come from a hosted server, so it exposes a handful of facts and three one-way requests,
+ * to a page that may come from a hosted server, so it exposes a handful of facts and at most three one-way requests,
  * never `ipcRenderer` itself and nothing that takes a path, a URL or code from the page.
  */
 
@@ -13,6 +13,7 @@ interface ShellInfo {
   version?: string;
   mode?: 'standalone' | 'hosted';
   serverUrl?: string | null;
+  connectionSettings?: boolean;
 }
 
 function readInfo(): ShellInfo {
@@ -32,7 +33,8 @@ const bridge: DesktopBridge = {
   platform: process.platform,
   mode: info.mode === 'hosted' ? 'hosted' : 'standalone',
   ...(info.serverUrl ? { serverUrl: info.serverUrl } : {}),
-  openConnectionSettings: () => ipcRenderer.send(IPC.openConnection),
+  // Absent when there is nothing to change (the app was built for one community): pages hide their button then.
+  ...(info.connectionSettings === false ? {} : { openConnectionSettings: () => ipcRenderer.send(IPC.openConnection) }),
   retry: () => ipcRenderer.send(IPC.retry),
 };
 contextBridge.exposeInMainWorld('guildDesktop', bridge);

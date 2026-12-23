@@ -13,6 +13,8 @@ export interface ShellInfo {
   version: string;
   mode: 'standalone' | 'hosted';
   serverUrl: string | null;
+  /** False in a build that belongs to one community: the page is then given no way to open the connection window. */
+  connectionSettings: boolean;
 }
 
 export const SHELL_INFO_ARGUMENT = '--guild-shell=';
