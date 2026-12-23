@@ -418,7 +418,9 @@ export default function MemberDetail({ id }: { id: string }) {
         {self ? <p className="mt-3 text-caption text-muted">You cannot change your own role or suspend yourself. Another admin can.</p> : null}
       </Card>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2 lg:items-start">
+      {/* grid-cols-1 gives the single column a zero minimum, so a long device name is cut off inside its card
+          instead of widening every card past the window. */}
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
         <MembershipCard member={data} closed={closed} />
         {closed ? null : <AccountAccessCard member={data} />}
 
