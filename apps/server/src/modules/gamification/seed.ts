@@ -72,27 +72,72 @@ function scheduleFor(count: number, streak: number, doubleEvery: number): number
   return offsets.sort((a, b) => b - a);
 }
 
-function seedMember(ctx: Ctx, engine: Engine, user: User, profile: DemoProfile, now: Date): void {
+interface DemoCompletion {
+  lesson: LoadedLesson;
+  at: Date;
+  quizPassed: boolean;
+  quizPerfect: boolean;
+}
+
+/**
+ * The lessons the demo member has already finished according to the learning history in this database, oldest
+ * first; null when there is none. `npm run seed` runs the learning seed before this one, and a dashboard that
+ * says "2 lessons this week" in one card and "4 lessons this week" in the next reads as broken, so when that
+ * history exists the demo XP, streak and weekly goal are built from the same completions. The table belongs to
+ * another module: it is only read, only here in the demo seed, and its absence (this module seeded alone) is fine.
+ */
+function recordedCompletions(ctx: Ctx, user: User): DemoCompletion[] | null {
+  let rows: { lesson_id: string; completed_at: string; quiz_best_score: number | null; quiz_total: number | null; quiz_passed_at: string | null }[];
+  try {
+    rows = ctx.db.all(
+      `SELECT lesson_id, completed_at, quiz_best_score, quiz_total, quiz_passed_at FROM learning_progress
+        WHERE user_id = ? AND completed_at IS NOT NULL ORDER BY completed_at`,
+      user.id,
+    );
+  } catch {
+    return null;
+  }
+  const completions: DemoCompletion[] = [];
+  for (const row of rows) {
+    const lesson = ctx.content.getLesson(row.lesson_id);
+    const at = new Date(row.completed_at);
+    if (!lesson || Number.isNaN(at.getTime())) continue;
+    const total = row.quiz_total ?? 0;
+    completions.push({ lesson, at, quizPassed: row.quiz_passed_at !== null, quizPerfect: total > 0 && row.quiz_best_score === total });
+  }
+  return completions.length > 0 ? completions : null;
+}
+
+/** An invented history for a demo member, used when no learning history is recorded. */
+function inventedCompletions(ctx: Ctx, user: User, profile: DemoProfile, moment: (daysAgo: number, slot: number) => Date): DemoCompletion[] {
   const lessons = lessonsFor(ctx, user, profile.lessons);
   const offsets = scheduleFor(lessons.length, profile.streak, profile.doubleEvery);
+  return lessons.map((lesson, index) => ({
+    lesson,
+    at: moment(offsets[index] ?? 0, index),
+    quizPassed: lesson.quiz.length > 0,
+    quizPerfect: lesson.quiz.length > 0 && index % 3 !== 2,
+  }));
+}
+
+function seedMember(ctx: Ctx, engine: Engine, user: User, profile: DemoProfile, now: Date): void {
   const startOfToday = Math.floor(now.getTime() / DAY_MS) * DAY_MS;
   /** A moment during the working day `daysAgo` days back, never in the future. */
   const moment = (daysAgo: number, slot: number): Date =>
     new Date(Math.min(startOfToday - daysAgo * DAY_MS + (8 + ((slot * 5) % 12)) * 3_600_000 + slot * 1000, now.getTime() - (slot + 1) * 1000));
 
-  engine.record({ userId: user.id, reason: 'onboarding', sourceKey: 'onboarding', at: moment(offsets[0] ?? 0, 0) });
+  const completions = recordedCompletions(ctx, user) ?? inventedCompletions(ctx, user, profile, moment);
+  const firstDay = completions[0]?.at ?? moment(0, 0);
+  engine.record({ userId: user.id, reason: 'onboarding', sourceKey: 'onboarding', at: new Date(firstDay.getTime() - 3_600_000) });
 
   const done = new Map<string, Date>();
-  lessons.forEach((lesson, index) => {
-    const at = moment(offsets[index] ?? 0, index);
+  for (const { lesson, at, quizPassed, quizPerfect } of completions) {
     engine.recordLessonDay(user.id, lesson.id, at);
     engine.record({ userId: user.id, reason: 'lesson', sourceKey: `lesson:${lesson.id}`, at });
-    if (lesson.quiz.length > 0) {
-      engine.record({ userId: user.id, reason: 'quiz', sourceKey: `quiz:${lesson.id}`, at });
-      if (index % 3 !== 2) engine.record({ userId: user.id, reason: 'quiz_perfect', sourceKey: `quiz-perfect:${lesson.id}`, at });
-    }
+    if (quizPassed) engine.record({ userId: user.id, reason: 'quiz', sourceKey: `quiz:${lesson.id}`, at });
+    if (quizPerfect) engine.record({ userId: user.id, reason: 'quiz_perfect', sourceKey: `quiz-perfect:${lesson.id}`, at });
     done.set(lesson.id, at);
-  });
+  }
 
   for (const track of ctx.content.tracks) {
     if (track.lessons.length === 0 || !track.lessons.every((lesson) => done.has(lesson.id))) continue;
