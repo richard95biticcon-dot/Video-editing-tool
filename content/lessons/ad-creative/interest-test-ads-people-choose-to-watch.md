@@ -45,7 +45,7 @@ Write the idea as one sentence describing what the viewer sees and hears. Then s
 
 ### 2. Two gates that fix the modern failure
 
-Taken carelessly, Gossage's idea produces ads so "native" that the product vanishes: a funny skit with a logo in the last second. People enjoy it and buy nothing. Two pass-or-fail gates prevent that.
+Taken carelessly, Gossage's idea produces ads so "native", meaning styled like the ordinary posts around them, that the product vanishes: a funny skit with a logo in the last second. People enjoy it and buy nothing. Two pass-or-fail gates prevent that.
 
 - **The removal test.** Mentally delete your product from the idea. If the content is just as interesting without it, the idea fails. The product has to be the *reason* the content is interesting: the thing being tested, the cause of the surprise, the answer to the viewer's problem.
 - **The honesty gate.** Would a viewer feel tricked on realising this is an ad? Looking like the content around it is fine. Disguising who is speaking, staging a "customer" who is not one, or dodging the platform's disclosure rules is not. Native is a style choice, never a concealment.
@@ -111,23 +111,23 @@ Write down the three ad ideas you are most likely to make next, one sentence eac
 ## Quiz
 
 ### Q1. An idea scores 2 for entertaining and 1 each for surprising and about the viewer. Removing the product would not change the video at all. What should you do?
-- [ ] Film it, because it clears the pass mark of 4
-- [x] Rework it so the product causes the entertaining part, because it fails the removal test
+- [ ] Film it, because it has a clear 2 and reaches the pass mark of 4
+- [x] Rework it so the product causes the entertaining part
 - [ ] Drop it, because entertaining ads never sell
 - [ ] Film it and add a longer logo screen at the end
 
-**Why:** The score only matters if the product is the reason the content is interesting. A bigger logo does not connect the interest to the product.
+**Why:** The idea fails the removal test, and the score only matters if the product is the reason the content is interesting. A bigger logo does not connect the interest to the product.
 
 ### Q2. A founder scores her own idea, a tour of the factory, as 2 for surprising. Two people outside the business say they would scroll past. Which score should she use?
-- [ ] Hers, because she knows the product best
+- [ ] Hers, because she knows the product and the process best
 - [ ] The average of all three opinions
 - [ ] Neither, because scores before production are guesses
-- [x] The outsiders' reaction, because the viewer is a stranger and not the maker
+- [x] The outsiders', because the viewer is a stranger too
 
 **Why:** The test asks whether a stranger would give attention. People inside the business tend to overrate how interesting their own process is.
 
 ### Q3. Which of these ideas respects the honesty gate?
-- [x] A phone-shot video in a casual style where the brand's own account demonstrates the product
+- [x] A casual phone-shot demo posted from the brand's own account
 - [ ] A paid actor presented as an unpaid customer sharing a spontaneous review
 - [ ] A post written to look like a news report with the brand name left out
 - [ ] A creator's paid recommendation with the paid partnership label removed

@@ -11,7 +11,8 @@ objectives:
   - "Classify each objection as fit or fear and write a three-line answer that includes who should not buy"
   - "Run a live Q&A with a moderator tagging and routing questions so decision questions are answered first"
 builds_on:
-  - "Jason Fladlien — One to Many: objection handling is planned into the webinar and its question-and-answer session"
+  - "Jason Fladlien — One to Many: objections are anticipated and answered as a planned part of the webinar"
+  - "Established webinar practice: the question-and-answer session as a prepared part of the sale"
 tags: ["webinars", "objections", "live-q-and-a", "moderation", "sales-ethics"]
 updated: "2026-12"
 ---
@@ -22,7 +23,7 @@ Most attendees who do not buy never tell you why. The few who type a question ar
 
 ## The Baseline
 
-In *One to Many*, Jason Fladlien argues that objections should not be left to chance or squeezed into a rushed few minutes at the end. A presenter can predict most of what an audience will worry about, deal with the major concerns inside the presentation itself, and then use an extended question-and-answer session to work through the rest. In his approach the Q&A continues the selling; it is not an optional extra after the selling is over.
+In *One to Many*, Jason Fladlien argues that objections should not be left to chance. A presenter can predict most of what an audience will worry about and deal with those concerns deliberately, inside the presentation itself, instead of hoping nobody raises them. Experienced webinar sellers extend the same thinking to the question-and-answer session: it is prepared in advance and continues the selling, and is not an optional extra squeezed into a rushed few minutes at the end.
 
 The point that planning beats improvising holds up well. A presenter answering a hard question for the first time, live, usually answers it badly.
 

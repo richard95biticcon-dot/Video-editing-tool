@@ -22,7 +22,7 @@ A joining bonus has two possible jobs: get the sign-up, or get the member starte
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi describes the continuity bonus offer. When a customer is deciding whether to join a recurring program, you add a bonus they receive for joining today, and you make that bonus worth more than the first payment. The buyer's comparison changes. They are no longer weighing a monthly fee against an uncertain future benefit; they are weighing one small payment against something valuable they get right now.
+The continuity bonus offer comes from Alex Hormozi's *$100M Money Models*. When a customer is deciding whether to join a recurring program, you add a bonus they receive for joining today, and you make that bonus worth more than the first payment. The buyer's comparison changes. They are no longer weighing a monthly fee against an uncertain future benefit; they are weighing one small payment against something valuable they get right now.
 
 The structure works because it moves value to the front of a purchase whose value normally arrives slowly. It also keeps the recurring price intact, since you are adding something and not discounting.
 

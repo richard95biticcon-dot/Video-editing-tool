@@ -33,7 +33,7 @@ In *The Business of Belonging*, David Spinks offers the SPACES model, a list of 
 | E | Engagement | Belonging keeps customers around longer |
 | S | Success | Members teach each other to get more from the product |
 
-Spinks advises picking a primary objective rather than chasing all six, because each needs a different design and a different measure.
+Spinks advises choosing a focus rather than chasing all six. Each objective calls for a different design and a different measure.
 
 ## The Upgrade
 

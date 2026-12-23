@@ -67,7 +67,7 @@ A link in a post is not forbidden; sometimes it is exactly what the reader needs
 
 | Metric | How to read it | Signal |
 | --- | --- | --- |
-| Profile visits per 1,000 impressions | Visits on the day of the post and the day after, divided by impressions, times 1,000 | The post made people curious about you |
+| Profile visits per 1,000 impressions | Visits on the day of the post and the day after, divided by impressions (the number of times the post was shown), times 1,000 | The post made people curious about you |
 | New follows in the same window | Against your usual daily average | The profile confirmed the promise |
 | Direct and branded signups over the next 3 days | Signups that arrive by typing your address or searching your name, against a normal 3-day stretch | The trail reached the end |
 
@@ -87,15 +87,15 @@ These numbers are evidence, not proof. A rise in signups after a strong post sug
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Imani Brooks is a freelance grant writer for small arts nonprofits. She posts on LinkedIn and sends a Friday email called Deadline Friday.
+*Hypothetical business; numbers are illustrative.* Imani Brooks is a freelance editor who helps first-time nonfiction authors with their book proposals. She posts on LinkedIn and sends a Friday email called Proposal Friday.
 
-Her usual post: "New on the blog: five reasons funders reject first-time applicants. Link in comments." Score: 0. It reaches about 600 people and brings two or three clicks.
+Her usual post: "New on the blog: five reasons agents turn down first-time proposals. Link in comments." Score: 0. It reaches about 600 people and brings two or three clicks.
 
-She rewrites it. The post now gives all five reasons, each with one sentence on how to fix it, plus a real before-and-after of a weak need statement, with the client's details removed. Score: 2. The final line reads: "Every Friday I send one funder deadline and one tip like these to small arts organizations. It's on my profile."
+She rewrites it. The post now gives all five reasons, each with one sentence on how to fix it, plus a real before-and-after of a weak overview paragraph, with the author's details removed. Score: 2. The final line reads: "Every Friday I send one proposal fix like these to first-time nonfiction authors. It's on my profile."
 
-Her headline already says "Grant writing for small arts nonprofits", and the featured section shows one item: the Deadline Friday signup.
+Her headline already says "Book proposal editing for first-time nonfiction authors", and the featured section shows one item: the Proposal Friday signup.
 
-Her baseline is 9 profile visits, 1 follow and 0.5 signups a day. The rewritten post reaches 4,200 people. Over two days she sees 96 profile visits (about 23 per 1,000 impressions) and 31 follows. Over three days she gets 14 signups against a normal 1 or 2, and five of the new subscribers write "LinkedIn" in the how-did-you-hear field.
+Her baseline is 9 profile visits, 1 follow and 0.5 signups a day. The rewritten post is shown 4,200 times. Over two days she sees 96 profile visits (about 23 per 1,000 impressions) and 31 follows. Over three days she gets 14 signups against a normal 1 or 2, and five of the new subscribers write "LinkedIn" in the how-did-you-hear field.
 
 The blog received almost no traffic. The email list, where her clients come from, had its best week of the quarter.
 
@@ -121,10 +121,10 @@ Find your most recent post that pointed to a link. Rewrite it so it scores 2 on 
 **Why:** Holding back the how makes the post partial. The fuller version elsewhere should add depth, not supply the missing piece.
 
 ### Q2. A zero-click post earns high impressions and many profile visits, but follows and signups stay flat. Where is the trail most likely broken?
-- [ ] In the post's opening line
-- [ ] In the trail line at the end of the post
-- [x] On the profile, which does not continue the post's topic or show a clear next step
-- [ ] In the platform's treatment of links
+- [ ] In the post's opening line, which failed to stop the right readers
+- [ ] In the trail line, which gave readers no reason to look you up
+- [x] On the profile, which does not continue the post's topic
+- [ ] In the platform's treatment of posts that carry no link
 
 **Why:** Profile visits show the post did its job. When visitors arrive and do not follow or sign up, the mismatch is at the profile.
 
@@ -132,6 +132,6 @@ Find your most recent post that pointed to a link. Rewrite it so it scores 2 on 
 - [ ] As proof the post caused every extra signup
 - [ ] As coincidence, since no clicks were tracked
 - [ ] As a reason to return to link posts so results can be measured
-- [x] As evidence the post contributed, backed by how-did-you-hear answers where you have them
+- [x] As evidence the post contributed, not as proof
 
 **Why:** A lift against baseline is a real signal but not exact attribution. Stating it as evidence, with self-reported answers alongside, is both honest and useful.

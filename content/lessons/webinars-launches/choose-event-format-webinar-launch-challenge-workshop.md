@@ -22,7 +22,7 @@ An event format is a container for a certain amount of persuasion. A one-hour we
 
 ## The Baseline
 
-In *Breakthrough Advertising*, Eugene Schwartz argued that the right message depends on what the prospect already knows. He described five levels of awareness:
+In *Breakthrough Advertising*, Eugene Schwartz argued that the right message depends on what the prospect already knows. He described five levels of awareness, working from the most aware prospect down to the completely unaware one. Here they are in the reverse order, least aware first, under the short labels marketers now commonly use for them:
 
 - **Unaware:** does not recognize the problem.
 - **Problem aware:** feels the problem, does not know solutions exist.

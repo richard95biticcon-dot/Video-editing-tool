@@ -68,15 +68,14 @@ describe('sessions', () => {
     const member = await t.signUp();
     t.ctx.auth.createSession(member.id);
     t.ctx.db.run('UPDATE sessions SET expires_at = ?', iso(-1000));
-    const dataDir = t.dataDir;
-    await t.app.request('/api/health');
+    expect(t.ctx.db.get<{ n: number }>('SELECT COUNT(*) AS n FROM sessions')?.n).toBe(2);
 
-    const again = createTestApp({ dataDir });
+    const restarted = createTestApp({ dataDir: t.dataDir });
     try {
-      expect(again.ctx.db.get<{ n: number }>('SELECT COUNT(*) AS n FROM sessions')?.n).toBe(0);
-      expect(again.ctx.users.count()).toBe(1);
+      expect(restarted.ctx.db.get<{ n: number }>('SELECT COUNT(*) AS n FROM sessions')?.n).toBe(0);
+      expect(restarted.ctx.users.count()).toBe(1);
     } finally {
-      await again.ctx.db.close();
+      await restarted.close();
     }
   });
 

@@ -76,7 +76,7 @@ The third question matters most on segmented lists. Someone who clicked your pri
 
 ## Worked Example
 
-*Hypothetical business; details and numbers are illustrative.* Ledgerline runs payroll for independent restaurants. The email goes to owners who downloaded a tip-pooling guide and have not booked a call.
+*Hypothetical business; details and numbers are illustrative.* Tillhouse runs payroll for independent restaurants. The email goes to owners who downloaded a tip-pooling guide and have not booked a call.
 
 ```text
 Subject: Sunday night, the tip spreadsheet
@@ -89,11 +89,11 @@ and the till report, and on Friday someone still asks why their
 cheque looks short.
 
 Marisol, who owns a 40-seat taqueria, sent us her last four weeks
-of tip sheets. We ran them through Ledgerline beside her own
+of tip sheets. We ran them through Tillhouse beside her own
 numbers. Three of the four weeks had a split error, each under
 twenty dollars, each one a conversation she had to have.
 
-Ledgerline pulls hours straight from your schedule, applies your
+Tillhouse pulls hours straight from your schedule, applies your
 tip rules, and shows every server how their share was worked out.
 
 Want the same check on your sheets? Reply with last week's and
@@ -102,7 +102,7 @@ I'll send back the comparison, free, by Thursday.
 Dana
 ```
 
-The body runs close to 150 words. The agitation is ordinary, a lost Sunday evening and an awkward Friday, not fines or lawsuits. The proof is rung 1 with a touch of rung 2: a specific customer, and a check the reader can have run on their own data. The ask is one action with a stated outcome and date.
+The body runs to about 130 words, inside the 150-word target. The agitation is ordinary, a lost Sunday evening and an awkward Friday, not fines or lawsuits. The proof is rung 1 with a touch of rung 2: a specific customer, and a check the reader can have run on their own data. The ask is one action with a stated outcome and date.
 
 For owners who had already requested a quote, Dana cuts the second paragraph entirely. They know the Sunday-night problem; they want to know whether it works.
 
@@ -129,10 +129,10 @@ Take the last sales email you sent. Label each sentence P, A, PR, S or ASK in th
 **Why:** These readers already feel the problem enough to start buying. What they lack is belief or a reason to finish, so proof does the work and more agitation reads as pressure.
 
 ### Q2. Your email claims your scheduling tool cuts no-shows. Which proof best matches the claim?
-- [ ] A line saying you have served over 500 businesses
-- [x] A named clinic's no-show count for the month before and the month after switching
-- [ ] An award for best customer support
-- [ ] A photo of your team
+- [ ] A line saying you have served more than 500 businesses across a dozen industries
+- [x] A named clinic's no-show count for the month before and after switching
+- [ ] A recent industry award for the best customer support team in your category
+- [ ] A photo of your team with a short note on the values you all work by
 
 **Why:** Proof has to support the specific claim the email makes. Customer counts and awards speak to general credibility, not to whether no-shows fall.
 

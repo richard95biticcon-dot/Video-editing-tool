@@ -108,11 +108,11 @@ Open your highest-spending video ad, mute it, and pause at the two-second mark. 
 
 ## Quiz
 
-### Q1. Your ad opens with a creator saying "Nobody told me this about mattresses" over a shot of her face. The product appears at second seven. What is the smallest change that satisfies the two-second rule?
+### Q1. Your ad opens with a creator saying "Nobody told me this about air fryers" over a shot of her face. The product appears at second seven. What is the smallest change that satisfies the two-second rule?
 - [ ] Replace the opening with a five-second animated logo
 - [ ] Move the call to action to the first frame
 - [ ] Make the ad shorter so the product appears at second four
-- [x] Reframe the first shot so the branded mattress is visible and add an on-screen claim
+- [x] Reframe the first shot so the branded air fryer is visible and add an on-screen claim
 
 **Why:** The rule needs a brand cue and one claim in the first two seconds without sound. Putting both inside the existing hook shot keeps the hook and passes the check.
 
@@ -125,7 +125,7 @@ Open your highest-spending video ad, mute it, and pause at the two-second mark. 
 **Why:** The test has two parts. Strong brand recall with no claim recall points at the on-screen text, not the cue.
 
 ### Q3. After adding a two-second version, your three-second view rate is unchanged. How should you read that?
-- [x] As expected: the change is aimed at viewers who leave, so check recall and branded search too
+- [x] As expected: the change serves viewers who leave
 - [ ] As failure: remove the brand cue and return to the old opening
 - [ ] As proof that attention research does not apply to your account
 - [ ] As a reason to add two more claims to the first frame

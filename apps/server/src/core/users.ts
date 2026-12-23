@@ -218,8 +218,8 @@ export function createUsers(db: Db, bus: EventBus, log: Logger, hooks: UsersHook
 
   const assertHandle = (handle: string, exceptUserId?: string): void => {
     if (!HANDLE_RE.test(handle)) throw AppError.badRequest('Use 3-24 lowercase letters, numbers or underscores for the handle');
-    if (RESERVED_HANDLES.has(handle)) throw AppError.conflict('That handle is reserved', { field: 'handle' });
-    if (!users.isHandleAvailable(handle, exceptUserId)) throw AppError.conflict('That handle is already taken', { field: 'handle' });
+    if (RESERVED_HANDLES.has(handle)) throw AppError.fieldConflict('handle', 'That handle is reserved');
+    if (!users.isHandleAvailable(handle, exceptUserId)) throw AppError.fieldConflict('handle', 'That handle is already taken');
   };
 
   const users: Users = {
@@ -311,8 +311,8 @@ export function createUsers(db: Db, bus: EventBus, log: Logger, hooks: UsersHook
           now,
         );
       } catch (err) {
-        if (isUniqueViolation(err, 'email')) throw AppError.conflict('An account with this email already exists', { field: 'email' });
-        if (isUniqueViolation(err, 'handle')) throw AppError.conflict('That handle is already taken', { field: 'handle' });
+        if (isUniqueViolation(err, 'email')) throw AppError.fieldConflict('email', 'An account with this email already exists');
+        if (isUniqueViolation(err, 'handle')) throw AppError.fieldConflict('handle', 'That handle is already taken');
         throw err;
       }
       return requireUser(id);
@@ -366,7 +366,7 @@ export function createUsers(db: Db, bus: EventBus, log: Logger, hooks: UsersHook
         try {
           db.run(`UPDATE users SET ${sets.join(', ')} WHERE id = ?`, ...values, id);
         } catch (err) {
-          if (isUniqueViolation(err, 'handle')) throw AppError.conflict('That handle is already taken', { field: 'handle' });
+          if (isUniqueViolation(err, 'handle')) throw AppError.fieldConflict('handle', 'That handle is already taken');
           throw err;
         }
         if (becameSuspended) db.run('DELETE FROM sessions WHERE user_id = ?', id);

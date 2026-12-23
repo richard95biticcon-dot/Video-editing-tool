@@ -51,7 +51,7 @@ Rules that make the table work:
 
 ### Consent and opt-out
 
-Text messages are more intrusive than email and more tightly regulated. Collect a mobile number with a separate, unticked, optional checkbox that says what you will send ("up to three text reminders for this event"). Include an opt-out instruction, honor it immediately, and do not reuse the number for other promotions. This is educational rather than legal advice; rules on marketing texts and email differ by country, so check those that apply where your registrants live.
+Text messages are more intrusive than email and, in many countries, more tightly regulated. Collect a mobile number with a separate, unticked, optional checkbox that says what you will send ("up to three text reminders for this event"). Include an opt-out instruction, honor it immediately, and do not reuse the number for other promotions. This is educational rather than legal advice; rules on marketing texts and email differ by country, so check those that apply where your registrants live.
 
 ### The check
 

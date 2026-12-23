@@ -79,7 +79,7 @@ The old way is **the bike in the garage**. The criteria buyers mentioned most: h
 
 The ad is a 25-second split screen: on the left, a dusty bike behind storage boxes; on the right, a mechanic setting up a stand on a driveway. The closing line: "If you like fixing bikes, keep doing it — it's cheaper. If yours has been flat since spring, we come to you."
 
-Comments fill with people naming how long their bike has sat. Bookings from the ad cost less than from the earlier rival-comparison draft she had tested, and two viewers tag the bike shop to say it is cheaper for big jobs — which she agrees with in her reply.
+Comments fill with people naming how long their bike has sat. Bookings from the ad cost less than those from the rival-comparison version, which she runs alongside it as a check, and two viewers tag the bike shop to say it is cheaper for big jobs — which she agrees with in her reply.
 
 ## Common Mistakes
 
@@ -95,10 +95,10 @@ Send three customers this message now: "Quick question — what were you doing a
 
 ## Quiz
 
-### Q1. You sell invoicing software to freelancers. Eight of ten customers say they previously used a word-processor template and chased payments by email. What should your comparison ad be against?
-- [ ] The market-leading accounting suite
-- [x] The template-and-email routine
-- [ ] All invoicing competitors in one chart
+### Q1. You sell a password manager to small offices. Eight of ten customers say they previously kept logins in a shared spreadsheet. What should your comparison ad be against?
+- [ ] The market-leading security suite
+- [x] The shared spreadsheet
+- [ ] All password managers in one chart
 - [ ] No comparison; lead with features
 
 **Why:** The real alternative is what buyers were actually doing. Comparing against a suite they never considered answers a question they are not asking.

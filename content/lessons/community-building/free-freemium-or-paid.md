@@ -22,9 +22,9 @@ A free seat costs you something even when it costs the member nothing: your atte
 
 ## The Baseline
 
-In *The Membership Economy*, Robbie Kellman Baxter argues that free should be a tactic and never the strategy. A free tier or a free trial is legitimate when it does specific work. It can bring in people who would not pay before they have sampled the thing. It can add network value, because the free members make the membership better for the people who pay. Or it can be a step toward conversion, where a known share of free users move to paid.
+In *The Membership Economy*, Robbie Kellman Baxter argues that free should be a tactic and never the strategy. A free tier or a free trial is legitimate when it does specific work. It can drive awareness and trial, bringing in people who would not pay before they have sampled the thing. It can add network value, because the free members make the membership better for the people who pay. Or it can spread the word, when free members themselves bring in new people, some of whom go on to pay.
 
-Her warning is about the default case: an organization offers free because charging feels uncomfortable, then finds it has a large group with costs attached and no route to revenue.
+Her warning is about free with no defined job: an organization gives access away without knowing what the free offer is meant to return, then finds it has a large group with costs attached and no route to revenue.
 
 ## The Upgrade
 

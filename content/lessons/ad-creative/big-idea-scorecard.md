@@ -43,7 +43,7 @@ The rebuilt version keeps Ogilvy's intent, gives every line a 1-5 score and repl
 | 1 | **Surprise** (the gasp) | Describe the concept in one sentence to someone outside the project. Polite nod = 1. They react, laugh or ask a question = 5. |
 | 2 | **Envy** | If a competitor ran this, would you save it and feel annoyed? Honest no = 1, yes = 5. |
 | 3 | **Ownable** (unique) | Swap in a competitor's name. Still works unchanged = 1. Falls apart without your product or proof = 5. |
-| 4 | **Strategy fit** | Does it deliver the single angle in the brief, with the product at the centre of the idea rather than added at the end? |
+| 4 | **Strategy fit** | Does it deliver the single angle in the brief, with the product at the centre of the idea rather than added at the end? Off the brief = 1. Delivers the angle with the product driving the idea = 5. |
 | 5 | **Legs** (replaces thirty years) | Set a ten-minute timer and list different executions of the same idea. |
 | 6 | **Stranger test** | Show a rough version once to five people outside the company and ask what the ad was saying. |
 
@@ -55,14 +55,14 @@ Legs matter because a concept with only one execution is finished the day that e
 
 ### The stranger test
 
-A rough version is enough: a phone recording of you reading the script over stills, or a static mockup. Each person sees it once. Then ask, "What was that ad telling you?" Your score is the number of people out of five who restate the idea in their own words without help. Do not explain, and do not count "it was nice".
+A rough version is enough: a phone recording of you reading the script over stills, or a static mockup. Each person sees it once. Then ask, "What was that ad telling you?" Your score is the number of people out of five who restate the idea in their own words without help; if nobody can, score 1. Do not explain, and do not count "it was nice".
 
 ### The production rule
 
 Maximum is 30. Use this as a starting threshold and adjust it once you have compared scores with results for ten or so concepts:
 
 - **22 or more, with at least 3 on strategy fit, legs and stranger test:** produce it.
-- **18-21, or any of those three below 3:** rework the weakest line and rescore.
+- **18 or more but short of the line above** (a total of 18-21, or any of those three below 3): rework the weakest line and rescore.
 - **Below 18:** shelve it.
 
 ## How to Apply It
@@ -113,22 +113,22 @@ Take the concept you are closest to producing. Write it as one sentence, set a t
 - [ ] Produce it, because 24 clears the threshold
 - [x] Rework it until the stranger test reaches at least 3, then rescore
 - [ ] Shelve it permanently
-- [ ] Rerun the test with colleagues who understand the product
+- [ ] Rerun the stranger test with colleagues who already understand the product
 
 **Why:** The rule needs both a total of 22 and a minimum of 3 on strategy fit, legs and the stranger test. An idea people cannot restate will not survive a single viewing in a feed.
 
-### Q2. During a legs test a teammate lists: same video with a new song, same video with a different caption font, same video cropped square. How many executions is that?
-- [ ] Three, because each will be a separate ad
-- [ ] One and a half, counting the crop as partial
-- [ ] Two, because the crop changes the format
-- [x] None beyond the original, because the scene, person, format and proof are unchanged
+### Q2. During a legs test a teammate lists: same video with a new song, same video with a different caption font, same video with a new thumbnail. How many executions is that?
+- [ ] Three, because each will run as a separate ad
+- [ ] One, because the thumbnail changes what viewers see first
+- [ ] Two, because the song and the thumbnail change how it feels
+- [x] None beyond the original, which all three still are
 
-**Why:** Legs measures whether the idea can be expressed in different ways. Cosmetic edits to one asset show nothing about the idea's range.
+**Why:** An execution counts only if the scene, person, format or proof changes. Cosmetic edits to one asset show nothing about the idea's range.
 
 ### Q3. Why does the scorecard replace Ogilvy's thirty-year question instead of keeping it?
-- [x] A performance concept needs to generate many variations over weeks, which the legs test measures directly
+- [x] Paid social needs range over weeks, and legs measures that
 - [ ] Ogilvy's question was wrong for brand campaigns too
-- [ ] Ideas cannot last longer than a few weeks on any platform
+- [ ] Ideas cannot last longer than a few weeks on any ad platform today
 - [ ] Thirty years is too hard to score on a 1-5 scale
 
 **Why:** Ogilvy was judging durability for long-running brand campaigns. For paid social the equivalent quality is range, and counting executions is a way to observe it.

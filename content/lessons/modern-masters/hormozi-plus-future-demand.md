@@ -53,7 +53,7 @@ A purchase made every 10 years gives 2.5 percent a quarter. If the purchase is m
 | Payback target met and lead cost is stable | 20 percent |
 | Payback target met and cost per lead has risen for three months running | 30 percent |
 
-These shares are a working rule, not a research finding. Rising cost suggests you have reached most of the ready buyers and are paying more for the rest. Two rules keep the reserve honest. It is **fixed for a quarter**, so a slow week cannot raid it. And it is **never judged by leads**.
+Your payback target is the number of months you allow yourself to recover the cost of winning a customer. The shares in the table are a working rule, not a research finding. Rising cost suggests you have reached most of the ready buyers and are paying more for the rest. Two rules keep the reserve honest. It is **fixed for a quarter**, so a slow week cannot raid it. And it is **never judged by leads**.
 
 ### 3. Build three trust assets
 
@@ -120,17 +120,17 @@ Calculate your in-market share with the formula, choose your reserve from the ta
 **Why:** One divided by eight years times four quarters is about 3 percent, which is why most of the audience cannot respond to a buy-now message.
 
 ### Q2. After one quarter, your future-demand content has produced almost no leads. What should you do?
-- [ ] Cancel it and return the budget to search ads
-- [x] Keep the reserve fixed and assess it against the lagging indicators at the quarterly review
-- [ ] Triple the reserve to force a result
-- [ ] Add a discount code to every post so it produces leads
+- [ ] Cancel it and return the hours and budget to search ads
+- [x] Keep the reserve fixed and judge it on the lagging indicators
+- [ ] Triple the reserve next quarter to force a visible result
+- [ ] Add a discount code to every post so it starts producing leads
 
 **Why:** The reserve is aimed at people who are not buying yet, so lead count is the wrong test. Brand searches, direct inquiries and how people first heard of you are the right ones.
 
 ### Q3. A new business has not yet reached its payback target and is short of cash. Which reserve fits?
-- [x] 10 percent, raised only once the direct-response engine pays for itself
-- [ ] 30 percent, because future buyers are the majority
-- [ ] Zero, because brand work is only for large companies
+- [x] 10 percent, held there until the payback target is met
+- [ ] 30 percent, because future buyers are the large majority
+- [ ] Zero, because brand work only pays off for large companies
 - [ ] 50 percent, split evenly with lead generation
 
 **Why:** The reserve must not starve the offers that pay today. A small fixed share keeps future demand alive without risking the cash the business runs on.

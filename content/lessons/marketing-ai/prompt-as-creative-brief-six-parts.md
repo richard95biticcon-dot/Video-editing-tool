@@ -24,11 +24,11 @@ A model fills every gap in your request with the most likely guess, and the most
 
 Agencies learned long ago that creative work goes wrong at the start. The **creative brief** is their fix: a short document, usually a page, agreed before anyone writes or designs. Formats differ between agencies, but the essentials are stable. It names who the work is for, the single thing the work must communicate, the reasons that message is believable, and the constraints: mandatory elements, tone, deadline, format.
 
-The discipline is in the narrowing. A brief that lists five messages has not made a decision, and the creative team will make it for you, usually not the way you wanted. A good brief is a set of decisions the client has already taken, so the team can spend its effort on execution.
+The discipline is in the narrowing. A brief that lists five messages has not made a decision, and the creative team will make it for you. A good brief is a set of decisions already taken.
 
 ## The Upgrade
 
-A human creative team pushes back on a thin brief. A model does not. It accepts one line, answers instantly and sounds confident, which hides the fact that it invented your audience, your tone and your offer. The brief therefore has to be stricter for a machine than for a person. Three tools make it so.
+A human creative team pushes back on a thin brief. A model does not. It accepts one line and answers confidently, which hides the fact that it invented your audience, tone and offer. The brief therefore has to be stricter for a machine than for a person. Three tools make it so.
 
 ### 1. The six-part prompt
 
@@ -58,7 +58,7 @@ When an output disappoints, do not rewrite the request from scratch or type "mak
 | Right content, wrong shape or rhythm | Examples |
 | One blob when you wanted options, or commentary wrapped around the copy | Output format |
 
-Fix that one part and rerun. You learn which part of your briefing is habitually weak, and that knowledge carries to every later prompt.
+Fix that one part and rerun. Over time you learn which part of your briefing is habitually weak.
 
 ## How to Apply It
 
@@ -97,11 +97,11 @@ The second output is specific and usable, but all three versions spend a paragra
 
 ## Common Mistakes
 
-- **Treating length as quality.** A long prompt full of adjectives is not a brief. Each part should hold decisions and facts. Cut anything a freelancer would not use.
+- **Treating length as quality.** A long prompt full of adjectives is not a brief. Cut anything a freelancer would not use.
 - **Giving the reader as a demographic.** "Women 30 to 45" tells a writer almost nothing. State the situation and the doubt instead.
 - **Asking the model for the context.** If you write "include some impressive statistics", it will produce plausible ones. Supply the facts or leave them out.
 - **Patching with "make it punchier".** That treats the symptom. Find the missing part in the table and fix the brief so the next run starts right.
-- **Skipping the output format.** Without it you get one version, wrapped in commentary, in a shape you then reformat by hand.
+- **Skipping the output format.** Without it you get one version wrapped in commentary.
 
 ## Action Step
 

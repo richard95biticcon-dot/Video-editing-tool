@@ -23,7 +23,7 @@ updated: "2026-12"
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi teaches that a refusal at the point of sale is rarely a refusal of everything. The buyer is usually turning down this version or these terms, so the right reply is a different shape of offer and not a cheaper copy of the same one. The lesson The Downsell Rule: Change the Terms or the Scope, Never the Price of the Same Thing covers that for new buyers.
+A refusal at the point of sale is rarely a refusal of everything, Alex Hormozi teaches in *$100M Money Models*. The buyer is usually turning down this version or these terms, so the right reply is a different shape of offer and not a cheaper copy of the same one. The lesson The Downsell Rule: Change the Terms or the Scope, Never the Price of the Same Thing covers that for new buyers.
 
 Subscription businesses apply a similar idea at the other end of the relationship. When a member moves to cancel, they are shown a pause or a lower tier first.
 
@@ -51,7 +51,7 @@ Durable save rate = customers who accepted an alternative AND are active and pay
                     90 days later / all cancel attempts
 ```
 
-A member who takes a pause and never returns was not saved, only delayed. Calculate the figure per branch. A branch with a high acceptance rate and a low 90-day figure needs redesigning, and the usual causes are specific: pauses with no return date, lighter tiers too thin to be useful, alumni options nobody is reminded to use.
+A member who takes a pause and never returns was not saved, only delayed. For a pause, start the 90 days on the return date. Calculate the figure per branch. A branch with a high acceptance rate and a low 90-day figure needs redesigning, and the usual causes are specific: pauses with no return date, lighter tiers too thin to be useful, alumni options nobody is reminded to use.
 
 Also watch one side effect: members with no intention of leaving who discover the lighter tier and move down. Compare downgrades that begin in the cancellation flow with those that begin elsewhere.
 
@@ -97,15 +97,15 @@ Take your last 20 cancellations and write the stated reason next to each. Sort t
 
 ### Q1. A member of a meal-kit subscription says she is cancelling because she will be travelling for work for two months. Which response fits the decision tree?
 - [ ] Offer 30% off her next four boxes
-- [ ] Offer a smaller box at a lower price
+- [ ] Offer a smaller box at a lower price for those two months
 - [ ] Process the cancellation with no alternative
-- [x] Offer a pause with a return date she chooses, a reminder before billing resumes, and a visible cancel button
+- [x] Offer a pause with a return date she chooses
 
 **Why:** Her need is intact and her calendar is the obstacle, so the matching offer is a dated pause. A discount or smaller box answers a cost problem she did not raise.
 
-### Q2. Your new cancellation flow has a 45% save rate, but only 12% of cancel attempts are still active customers after 90 days. What is the right reading?
-- [ ] The flow is working well and should be left alone
-- [x] Most saves are delays, so examine each branch to find where accepters fail to stay
+### Q2. Your new cancellation flow has a 45% save rate, but only 12% of cancel attempts are still active customers after 90 days. What does the gap tell you?
+- [ ] The flow is working well, since nearly half of leavers changed their mind
+- [x] Most saves are delays; find the branch where accepters fail to stay
 - [ ] Add a second save offer after the first is declined
 - [ ] Remove the cancel button from the offer screen
 
@@ -114,7 +114,7 @@ Take your last 20 cancellations and write the stated reason next to each. Sort t
 ### Q3. A competitor requires members to phone during office hours to cancel, and reports excellent retention. Should you copy it?
 - [ ] Yes, because friction lowers cancellations
 - [ ] Yes, but only for annual members
-- [x] No, because obstruction keeps payments, not customers, and turns into disputes, complaints and lost trust
+- [x] No, because obstruction keeps payments, not customers, and ends in disputes
 - [ ] No, because phone calls cost too much to staff
 
 **Why:** The lesson's standard is that cancelling stays one clear step. Retention produced by obstruction is not a saved customer, and consumer rules in some countries restrict it.

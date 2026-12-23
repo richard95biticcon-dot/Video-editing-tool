@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A story makes a new belief feel possible. Evidence makes it safe to act on. Webinar teaching sections built on story alone move the hopeful and lose the skeptical, and the skeptical are now most of the room. Give every belief both halves, and spend your minutes where buyers resist most.
+A story makes a new belief feel possible. Evidence makes it safe to act on. Webinar teaching sections built on story alone move the hopeful and lose the skeptical, and anyone who has sat through a few webinars arrives skeptical. Give every belief both halves, and spend your minutes where buyers resist most.
 
 ## The Baseline
 

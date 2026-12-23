@@ -113,8 +113,8 @@ Open a public ad library, search three competitors, and paraphrase the lead clai
 ## Quiz
 
 ### Q1. Your tally shows 13 mechanism ads and 11 bigger-claim ads, with the rest split between the other buckets. Most of the mechanisms are different from one another. Which stage do you plan for?
-- [ ] Stage 2, because bigger claims are still common
-- [x] Stage 3, because the buckets are within three of each other and the later stage applies
+- [ ] Stage 2, because bigger claims are still common and easier to answer
+- [x] Stage 3, because a near-tie goes to the later stage
 - [ ] Stage 5, because the market is clearly mixed
 - [ ] Stage 1, because no bucket has a majority
 
@@ -124,14 +124,14 @@ Open a public ad library, search three competitors, and paraphrase the lead clai
 - [ ] Approve it, because stage 3 markets need a named mechanism
 - [ ] Approve it only if the name tests well with strangers
 - [ ] Use it, but add a disclaimer in small text
-- [x] Reject it: it is not a real difference in how the product works, so it fails the first honesty test
+- [x] Reject it: nothing real sits behind the name
 
-**Why:** A mechanism must be real, explainable in one sentence and showable. An invented label over an ordinary product is a deceptive claim, and sophisticated buyers tend to distrust it anyway.
+**Why:** A mechanism must be real, explainable in one sentence and showable, and this fails the first test. An invented label over an ordinary product is a deceptive claim, and sophisticated buyers tend to distrust it anyway.
 
 ### Q3. Why is promising a bigger result usually the wrong move in a market where bigger claims already dominate?
-- [ ] Platforms reject all ads with numbers in them
+- [ ] Ad platforms tend to reject claims that contain specific numbers
 - [ ] Bigger claims only work for expensive products
-- [x] Buyers have stopped believing enlarged promises, so belief has to be rebuilt with a new explanation of how the result happens
-- [ ] Bigger claims work only at stage 5
+- [x] Buyers no longer believe enlarged promises; a mechanism rebuilds belief
+- [ ] By then claims of every kind have stopped working, so only identity is left
 
 **Why:** Once a market has heard every escalation, another one adds doubt rather than desire. A credible mechanism gives buyers a fresh reason to believe the same promise.

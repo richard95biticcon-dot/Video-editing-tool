@@ -88,7 +88,6 @@ The line for the pitch: "The optician that replaces a child's broken glasses fre
 - **Hedging the extreme.** A guarantee with six exclusions fails the first-line test and reads as a trick. If you must add conditions, keep them few and state them up front.
 - **Being extreme on everything.** One edge is a story; five is confusion and a cost problem. Stay ordinary elsewhere on purpose.
 - **Announcing before it is real.** If the policy is not live and already used by a customer, a reporter has nothing to verify.
-- **Ignoring the people the edge excludes.** Going narrow or changing price model will lose some customers. Decide in advance that this is acceptable, and say who you are no longer for.
 
 ## Action Step
 

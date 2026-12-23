@@ -67,7 +67,7 @@ The order runs from cheapest and most reversible to most expensive and hardest t
 
 ## How to Apply It
 
-1. **List each offer slot** with its eligibility rule: who should be shown it, and when.
+1. **Write an eligibility rule for each offer slot**: who should be shown it, and when.
 2. **Pull last month's counts** for eligible, shown, bought and gross profit collected. Where shown is not recorded, write unknown and start recording today.
 3. **Compute the four numbers** for every slot.
 4. **Set a realistic target** for the weakest number in each slot and calculate the gain.
@@ -112,7 +112,7 @@ Draw the four-column scorecard for your sequence and fill in what you can from l
 - [ ] Discount the retail products
 - [x] Make the offer a recorded step for every eligible client
 - [ ] Replace the products with a different brand
-- [ ] Train stylists in closing techniques
+- [ ] Train stylists in closing techniques so that more clients say yes
 
 **Why:** The take rate is strong and the offer rate is weak, so the leak is that most clients never hear it. Offer rate is first in the repair order and costs least to fix.
 
@@ -125,9 +125,9 @@ Draw the four-column scorecard for your sequence and fill in what you can from l
 **Why:** The constraint is the slot whose improvement raises the system's output most, measured in contribution, not the one with the smallest percentage.
 
 ### Q3. An upsell is shown to every eligible customer at the right moment in clear wording, and still almost nobody takes it. What does the repair order say to do next?
-- [ ] Cut the price by half
+- [ ] Cut the price by half and watch whether the take rate responds
 - [ ] Show it twice in the same session
-- [x] Re-examine whether it solves a problem customers have at that point, and redesign it
+- [x] Ask whether it solves a problem buyers have then, and redesign it
 - [ ] Remove the record of how often it is offered
 
 **Why:** Offer rate and take-rate mechanics are already sound, so the next step is the offer itself. Price comes only after the offer is one people want.

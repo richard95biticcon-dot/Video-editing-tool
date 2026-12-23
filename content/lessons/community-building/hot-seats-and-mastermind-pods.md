@@ -24,7 +24,7 @@ A hot seat is a block of time in which one member brings a real problem and the 
 
 In *Think and Grow Rich*, Napoleon Hill describes what he calls the Master Mind: two or more people who coordinate their knowledge and effort, in a cooperative spirit, toward a definite purpose. His claim is that a group aligned like this gives each member access to experience and thinking they could not assemble alone, and that the alliance has to be maintained through regular meetings.
 
-Today's mastermind groups and hot seats descend from that idea. What Hill supplies is the principle and the insistence on a definite purpose. He does not supply a meeting procedure, which is why groups that borrow the name vary so much in usefulness.
+Today's mastermind groups, and the hot seats many of them run, take their name and premise from that idea. What Hill supplies is the principle and the insistence on a definite purpose. He does not supply a meeting procedure, which is why groups that borrow the name vary so much in usefulness.
 
 ## The Upgrade
 

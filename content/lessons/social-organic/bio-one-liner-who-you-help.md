@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A bio is the shortest piece of copy you will ever write and the one read by the most strangers. It has to answer three questions in one breath: who is this for, what do they get, and why follow rather than just leave. A proven sentence structure exists for the first two. Social adds the third, and takes away most of the space.
+A bio is the shortest piece of copy (marketing text) you will ever write and the one read by the most strangers. It has to answer three questions in one breath: who is this for, what do they get, and why follow rather than just leave. A proven sentence structure exists for the first two. Social adds the third, and takes away most of the space.
 
 ## The Baseline
 
@@ -54,7 +54,7 @@ Line 3: [Follow reason] + pointer to the link
 
 A proof token is one item, not a list: years doing the work, number of clients or projects, a former role, a credential. It must be true and specific. "Award-winning" with no award named is not a token.
 
-A follow reason names the content and a rhythm: "One teardown every Tuesday", "Daily scripts for hard conversations".
+A follow reason names the content and a rhythm: "One teardown (a critique of a real example) every Tuesday", "Daily scripts for hard conversations".
 
 ### The search check
 
@@ -82,7 +82,7 @@ His full one-liner: "Most engineers get promoted to manager with no training and
 The four parts:
 
 - **Audience:** new engineering managers
-- **Result:** lead a team that ships, without burning out
+- **Result:** get through the first year with a team that still ships
 - **Proof token:** eleven years as an engineering manager before coaching
 - **Follow reason:** one script for a hard conversation every week
 
@@ -102,7 +102,7 @@ First-year survival for new eng managers
 Weekly conversation scripts. Free 1:1 template below
 ```
 
-Search check: his phrases are "engineering manager", "new manager" and "engineering leadership". The old headline contained none of them. The new one contains the first outright in every version. He also notices the LinkedIn headline's first 60 characters ("I help new engineering managers survive year one") stand alone, which matters because only the start of a headline shows next to his comments.
+Search check: his phrases are "engineering manager", "new manager" and "engineering leadership". The old headline contained none of them. The new one contains the first outright in every version. He also checks the budget: the first segment of the LinkedIn headline ("I help new engineering managers survive year one") is 48 characters, inside the 60 he allowed, and it stands alone. That matters because only the start of a headline shows next to his comments.
 
 ## Common Mistakes
 
@@ -127,17 +127,17 @@ Write your four parts on four lines: audience, result, proof token, follow reaso
 **Why:** The bio never says who it is for or what a follower gets. Naming the audience and the content does both, and puts searchable words in the bio.
 
 ### Q2. Which of these is a follow reason rather than a purchase result?
-- [ ] "Clients cut churn by a third"
+- [ ] "Clients cut cancellations by a third"
 - [x] "One pricing-page teardown every Monday"
 - [ ] "Book a strategy call"
-- [ ] "Trusted by 40 SaaS teams"
+- [ ] "Trusted by 40 software teams"
 
 **Why:** A follow reason describes what appears in the follower's feed and how often. The others are a client outcome, a call to action and a proof token.
 
-### Q3. Your bio is over budget. In what order should you cut?
-- [x] Adjectives, then the solution description, and keep the audience
-- [ ] The audience, then the proof token, and keep the adjectives
-- [ ] The follow reason first, since it is optional
-- [ ] The searchable keyword, since it sounds plain
+### Q3. Your draft headline reads "I help busy, overwhelmed first-time landlords stay compliant using my proven 5-step system | 9 yrs in lettings". It runs over your budget. What do you cut first?
+- [x] "busy, overwhelmed" and "proven", then the 5-step system
+- [ ] "first-time landlords", because the result implies the audience
+- [ ] "9 yrs in lettings", because proof belongs in posts
+- [ ] "stay compliant", because naming the audience is enough
 
-**Why:** The audience name carries the implied problem and the search match, so it is the last thing to go. Adjectives and how-you-do-it detail cost the most space for the least meaning.
+**Why:** Adjectives cost the most space for the least meaning, and how-you-do-it detail goes next. The audience name carries the implied problem and the search match, so it is the last thing to go.

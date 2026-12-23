@@ -35,7 +35,7 @@ A strong proposition needs all four: something desirable that everyone offers is
 
 ## The Upgrade
 
-The four qualities are easy to nod along to and hard to use, because "our appeal is pretty good" is not a finding. Three changes make them operational.
+The four qualities are easy to nod along to and hard to use, because "our appeal is pretty good" is not a finding. Four changes make them operational.
 
 ### 1. Name the real alternative first
 
@@ -75,7 +75,7 @@ Change the element responsible for the minimum and leave the rest. Rewrite every
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Clean provides contract cleaning for medical and dental offices in one metropolitan area. Its first screen reads:
+*Hypothetical business; numbers are illustrative.* Stonebridge Clean provides contract cleaning for veterinary practices in one metropolitan area. Its first screen reads:
 
 ```text
 Headline:    Professional commercial cleaning you can trust
@@ -86,12 +86,12 @@ Below:       Row of four client logos
 
 **Real alternative:** the general office cleaning contractor the practice already uses.
 
-**Scores:** appeal 3 (a clean office is wanted, but this is not the worry a practice manager loses sleep over), clarity 3 (the category is obvious, the offer is not), credibility 3 (logos only), exclusivity 1. The swap test settles the last one: every line fits any cleaning company in the country.
+**Scores:** appeal 3 (a clean practice is wanted, but this is not the worry a practice manager loses sleep over), clarity 3 (the category is obvious, the offer is not), credibility 3 (logos only), exclusivity 1. The swap test settles the last one: every line fits any cleaning company in the country.
 
-Exclusivity is the minimum, so that is the only rewrite. The owner lists what is true of Northgate and not of a general contractor: it cleans clinical spaces only, every cleaner completes infection-control training before a first shift, and each visit ends with a signed room-by-room checklist the practice can file for inspections.
+Exclusivity is the minimum, so that is the only rewrite. The owner lists what is true of Stonebridge and not of a general contractor: it cleans veterinary premises only, every cleaner completes infection-control training before a first shift, and each visit ends with a signed room-by-room checklist the practice can file for inspections.
 
 ```text
-Headline:    Cleaning for medical and dental practices only
+Headline:    Cleaning for veterinary practices only
 Subheadline: Every cleaner is trained in infection control before their first
              shift, and you get a signed room-by-room checklist after each
              visit, ready for your inspection file.
@@ -99,7 +99,7 @@ Button:      Get a quote
 Below:       Row of four client logos
 ```
 
-Re-scored by a colleague who had not seen the original: exclusivity 4, and clarity rose to 4 as a side effect, because the audience is now named. Credibility is now the lowest and becomes the next round's job, perhaps by naming the training standard.
+Re-scored by a colleague who had not seen the original: exclusivity 4. Two side effects: clarity rose to 4, because the audience is now named, and appeal rose to 4, because the inspection file is a worry practice managers do have. Credibility, still 3, is now the lowest and becomes the next round's job, perhaps by naming the training standard.
 
 ## Common Mistakes
 
@@ -111,13 +111,13 @@ Re-scored by a colleague who had not seen the original: exclusivity 4, and clari
 
 ## Action Step
 
-Screenshot your main landing page's first screen on your phone. Write your visitor's real alternative above it, score the four qualities, and run the swap test against one competitor. Then write one replacement line for the lowest-scoring quality that contains a checkable detail. You finish with four numbers and one rewritten line.
+Write your visitor's real alternative at the top of a note. Under it, paste a phone screenshot of your main landing page's first screen, score the four qualities, and run the swap test against one competitor. Then write one replacement line for the lowest-scoring quality that contains a checkable detail. You finish with four numbers and one rewritten line.
 
 ## Quiz
 
 ### Q1. A meal-kit company's first screen says "Fresh, delicious dinners made easy." Scores: appeal 4, clarity 4, credibility 3. The headline would fit any rival unchanged. What should the team do?
 - [ ] Raise credibility first, because 3 is the lowest score
-- [ ] Rewrite the whole first screen to lift every score together
+- [ ] Rewrite the whole first screen so that all four scores are lifted in a single pass
 - [ ] Change "delicious" to "restaurant-quality"
 - [x] Set exclusivity to 1 and rewrite it around a specific, checkable difference
 

@@ -22,7 +22,7 @@ The price of a challenge or workshop is a filter and a funding source before it 
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi describes a family of attraction offers designed to bring in new customers while covering the cost of getting them. One is **win your money back**: the customer pays up front and can earn that money back by doing the work, meaning the specified actions or milestones of the program. People who have paid show up, people who show up get results, and people who get results are the likeliest to continue.
+In *$100M Money Models*, Alex Hormozi describes a family of attraction offers designed to bring in new customers while covering the cost of getting them. One is **win your money back**: the customer pays up front and can earn that money back, as a refund or as credit toward a further purchase, by doing the work, meaning the specified actions or milestones of the program. People who have paid show up, people who show up get results, and people who get results are the likeliest to continue.
 
 The mechanism is sound. The risk lies in the execution. If the criteria are vague, discovered after payment or awkward to claim against, the offer stops being an incentive and becomes a trap, and the participants it traps are the ones who talk.
 
@@ -36,7 +36,7 @@ Answer in order and stop at the first match.
 
 | Question | If yes | Why |
 | --- | --- | --- |
-| 1. Is the audience mostly cold, and are you getting registrations without paying for them? | **Free** | Strangers will not pay to find out who you are, and nothing needs funding |
+| 1. Is the audience mostly cold, and are you getting registrations without paying for them? | **Free** | Strangers rarely pay to find out who you are, and nothing needs funding |
 | 2. Are you buying registrations, or is seating limited? | **Low-ticket paid** | The fee offsets acquisition cost and screens for intent |
 | 3. Does the event only work if most people complete the tasks, and is the audience warm enough to trust you with money? | **Earn-it-back deposit** | A stake the participant controls raises completion |
 

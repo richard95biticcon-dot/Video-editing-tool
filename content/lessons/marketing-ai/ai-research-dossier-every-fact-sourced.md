@@ -22,7 +22,7 @@ Research used to be slow, so the risk was writing with too little of it. With AI
 
 ## The Baseline
 
-In *Ogilvy on Advertising*, David Ogilvy insists that the work before the writing decides the quality of the writing. His instruction is to study three things thoroughly: the product itself, the people who buy it, and the advertising competitors are already running. He describes spending weeks reading about a product before drafting, on the view that the selling idea is usually found in the material and rarely invented at the desk.
+In *Ogilvy on Advertising*, David Ogilvy insists that the work before the writing decides the quality of the writing. His instruction is to study three things thoroughly: the product itself, the people who buy it, and the advertising competitors are already running. His view is that the selling idea is usually found in the material and rarely invented at the desk.
 
 The principle has held up. A writer who knows one true, specific fact about the product that competitors have not used will beat a writer with better sentences and nothing to say.
 
@@ -51,7 +51,7 @@ The upgrade is a structure that restores the control without giving up the speed
 
 The firm rule: **a U line never reaches copy.** It gets upgraded by finding the source, or it is cut.
 
-**3. The spot-check rule.** Open five citations, chosen from the lines you most want to use. For each, confirm the source exists, says what the line says, and has the right tier. If one of the five fails, audit every line. One failure in five is not bad luck; it tells you the error rate is too high to trust the rest.
+**3. The spot-check rule.** Open five citations, chosen from the lines you most want to use. For each, confirm the source exists, says what the line says, and has the right tier. If one of the five fails, audit every line.
 
 **4. One job stays human.** Read, in full, the primary material your main idea will rest on. A summary tells you what a document says. Only reading it tells you what it leaves out, and the angle is often in what the summary dropped.
 

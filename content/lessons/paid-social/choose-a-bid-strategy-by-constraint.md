@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A bid strategy is an instruction about what the system should do when results get expensive: keep buying, slow down, or stop. Most advertisers choose by menu order or by rumor. Choose by constraint instead. Name the one thing that limits you right now, and the strategy follows from it.
+When results get expensive, should the system keep buying, slow down, or stop? Your bid strategy is the answer you give in advance. Most advertisers choose it by menu order or by rumor. Choose by constraint instead. Name the one thing that limits you right now, and the strategy follows from it.
 
 ## The Baseline
 
@@ -33,7 +33,7 @@ The documentation is consistent on the trade-off: the more control you add, the 
 
 ## The Upgrade
 
-Feature descriptions tell you what each option does, not when to use it. Three tools fill the gap.
+Feature descriptions tell you what each option does, not when to use it. Start from your constraint, set the number from your margins, and diagnose before you loosen anything.
 
 ### 1. The constraint table
 
@@ -81,7 +81,7 @@ The second row matters most. Loosening a cap to force spend from ads that cannot
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Solvane Home Energy installs rooftop solar and buys leads through paid social. One booked consultation in six becomes an installation, and after costs the business can pay up to $900 for a booked consultation and break even. With a 30 percent buffer, the cost goal is $630.
+*Hypothetical business; numbers are illustrative.* Hearthline Kitchens designs and fits made-to-measure kitchens and buys leads through paid social. One booked consultation in six becomes an order, and after costs the business can pay up to $900 for a booked consultation and break even. With a 30 percent buffer, the cost goal is $630.
 
 The owner has been on highest volume at $500 a day. Cost per booked consultation has drifted between $520 and $840. She completes the sentence: she would happily double spend if consultations stayed under $630. That is the efficiency row, so she moves to a cost goal of $630.
 
@@ -125,8 +125,8 @@ Write the sentence "I would buy more results tomorrow if only..." and finish it 
 
 ### Q3. An ad set with a bid cap barely spends. Without any control, the same ads produced a CPA of more than double your break-even. What does that tell you?
 - [ ] The cap should be raised until the budget is spent
-- [ ] The audience is too small
+- [ ] The audience is too small for a capped ad set
 - [ ] Bid caps do not work on this platform
-- [x] The ads or offer cannot convert at your economics, so the cap is doing its job
+- [x] The ads or offer cannot convert at your economics
 
 **Why:** When uncontrolled performance is far above break-even, under-delivery is the cap protecting you. The fix is better creative or a better offer, not a looser limit.

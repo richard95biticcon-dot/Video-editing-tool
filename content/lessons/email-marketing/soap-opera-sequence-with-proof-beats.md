@@ -22,7 +22,7 @@ Story is still the fastest way to make a stranger care, but a story on its own n
 
 ## The Baseline
 
-In *DotCom Secrets*, Russell Brunson lays out a five-email welcome sequence (the automatic series a new subscriber receives) modelled on serial television, and he credits Andre Chaperon's story-driven autoresponders, another name for such automatic series, as the influence. Each email ends unfinished, so the next one is wanted.
+In *DotCom Secrets*, Russell Brunson lays out a five-email welcome sequence, the automatic series a new subscriber receives, modelled on serial television. He credits Andre Chaperon's story-driven autoresponders (automated email series) as the influence. Each email ends unfinished, so the next one is wanted.
 
 | Email | Job in the original |
 | --- | --- |
@@ -83,9 +83,9 @@ Three yes answers: write the story sequence, with yourself as the main character
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Saltmarsh Paddle School teaches adult beginners to sea kayak on a three-weekend course priced at $480. People join the list by downloading a guide to choosing a first kayak.
+*Hypothetical business; details are illustrative.* Brinemark Paddle School teaches adult beginners to sea kayak on a three-weekend course priced at $480. People join the list by downloading a guide to choosing a first kayak.
 
-The owner, a former outdoor instructor, has no crisis in his past. The rule gives him one yes for a true story (a student's, not his), one yes for a considered purchase, and a no for the signup, which was for a guide. With two yes answers he writes the restrained form, and because the story is a student's it is the customer-story version, with a tip on choosing or handling a boat in each email.
+The owner, a former outdoor instructor, has no crisis in his past. The rule gives him one yes for a true story (a student's, not his), one yes for a considered purchase, and a no for the signup, which was for a guide. With two yes answers he writes the restrained form, with a student as the main character and one boat-handling tip in each email.
 
 - **Email 1:** introduces Marta, a student who agreed to share her story and who booked at 56 after avoiding open water for years. Proof: eleven seasons of teaching and a qualified coach on every session.
 - **Email 2:** her first capsize drill, and the minute she nearly walked back up the beach. Proof: her own account of the day.

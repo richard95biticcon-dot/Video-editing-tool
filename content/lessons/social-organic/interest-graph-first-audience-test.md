@@ -77,22 +77,22 @@ PARK    Everything else: screenshots of "leaked" rules, magic posting
 2. **Run the four questions** and write yes or no beside each.
 3. **Fix the lowest failing question first.** A post that fails Stop never gets the chance to pass the others.
 4. **Name the target rung** in your notes, for example "save" or "send".
-5. **Publish, then record** impressions and counts for each rung your platform reports.
-6. **After ten posts, compare.** Check whether posts with four yeses reached more people per follower than the rest.
+5. **Publish, then record** impressions (the number of times the post was shown) and the count for each rung your platform reports.
+6. **After ten checked posts, compare.** Set them beside the ten posts you published before using the check and see whether the checked ones reached more people per follower.
 7. **Sort every tip you hear** into Trust, Verify or Park before acting on it.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Osei & Lund is a three-person architecture practice that designs home extensions. It posts on Instagram to about 900 followers, mostly local homeowners.
+*Hypothetical business; numbers are illustrative.* Osei & Lund is a three-person workshop that converts vans into campervans. It posts on Instagram to about 900 followers, mostly people planning a conversion of their own.
 
-The draft: a finished-kitchen photo with the caption "Thrilled to share our latest project in Northfield!"
+The draft: a finished-interior photo with the caption "Thrilled to share our latest build!"
 
 - **Stop:** no. A pleasant photo, but nothing names the viewer's situation.
 - **Stay:** no. There is nothing after the first line.
 - **Respond:** no. The only available response is a like.
 - **Fit:** yes. It is on the subject followers came for.
 
-One yes. They rebuild it as a carousel. The cover reads "The three decisions that added most to the cost of this extension, and the one we would skip next time." Each slide covers one decision with a rough cost range from the project, and the last slide is a recap list. The intended response is a save, by people planning their own build, and a send to a partner.
+One yes. They rebuild it as a carousel, a post of several swipeable slides. The cover reads "The three decisions that added most to the cost of this conversion, and the one we would skip next time." Each slide covers one decision with a rough cost range from the build, and the last slide is a recap list. The intended response is a save, by people planning their own van, and a send to whoever they will travel with.
 
 They log the result against their usual posts. Typical photo posts reach about 400 accounts and earn 25 likes and no saves. The carousel reaches 1,300, with 41 saves and 17 sends. One result is not proof, so they keep running the check for ten posts before changing their whole plan.
 
@@ -121,7 +121,7 @@ Open your last five posts. For each, answer the four questions as if you had not
 
 ### Q2. A popular account claims that posts with more than three hashtags are now hidden. You cannot find any statement from the platform. What does the trust rule say?
 - [ ] Follow it, because the account is large
-- [x] Park it, or test it with ten posts each way before believing it
+- [x] Park it, or test it on your own posts first
 - [ ] Do the opposite, to stand out
 - [ ] Stop using hashtags on every platform
 

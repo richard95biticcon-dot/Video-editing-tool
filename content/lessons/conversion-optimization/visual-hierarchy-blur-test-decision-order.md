@@ -33,7 +33,7 @@ Neither source hands you a way to check the hierarchy you actually have, or a ru
 
 ### Tool 1: The blur test
 
-You cannot judge your own page by looking at it, because you already know where everything is. Remove the knowledge.
+Your own eye is a poor judge here: it goes straight to where you know things are. Remove the knowledge.
 
 1. Take a full-page screenshot.
 2. Blur it until no word is legible (an image editor's blur filter works; so does stepping well back from the screen and squinting).
@@ -91,7 +91,7 @@ An element that answers none of the four goes to the bottom or goes away.
 
 **Mobile order.** The original column ran: sale banner, lifestyle photo, press logos, headline, long description, reviews, price, button. Reordered by the four questions: headline and product photo (what is it), sizes, weight capacity and price (is it for me), review summary and the 10-year frame warranty (can I trust it), button with delivery time (what do I do).
 
-A second blur test returns: desk photo, headline, orange button. Kestrel then tracks add-to-cart rate by device to see whether the change shows up where it was aimed.
+A second blur test returns: headline, desk photo, orange button. Kestrel then tracks add-to-cart rate by device to see whether the change shows up where it was aimed.
 
 ## Common Mistakes
 
@@ -102,7 +102,7 @@ A second blur test returns: desk photo, headline, orange button. Kestrel then tr
 
 ## Action Step
 
-Screenshot the first screen of your key page on your phone, blur it, and write down the three things that stand out. Next to that list write the three you want. For each mismatch, write one change of size, contrast or whitespace that would fix it. You end with two lists and a short set of design instructions.
+Blur a phone screenshot of your key page's first screen and write down the three things that stand out. Next to that list write the three you want. For each mismatch, write one change of size, contrast or whitespace that would fix it. You end with two lists and a short set of design instructions.
 
 ## Quiz
 
@@ -115,10 +115,10 @@ Screenshot the first screen of your key page on your phone, blur it, and write d
 **Why:** The blurred list shows the wrong elements holding the top tiers. Promotion only works if the intruders are demoted, because prominence is relative.
 
 ### Q2. A designer wants the headline, the discount badge and the button all treated as primary on the first screen. What does the ranking rule say?
-- [ ] Allow it, as long as each uses a different colour
+- [ ] Allow it, as long as each of the three is given its own distinct accent colour
 - [ ] Allow it on desktop but not on mobile
 - [ ] Rotate which one is primary each week
-- [x] Choose one primary and one secondary; the third takes the shared tertiary style
+- [x] Choose one primary and one secondary; the third goes tertiary
 
 **Why:** When several elements compete at the top level, none of them leads the eye. The rule forces a choice so the visitor gets a clear starting point.
 

@@ -124,7 +124,7 @@ export interface TestApp extends GuildApp {
   client(headers?: Record<string, string>): TestClient;
   /** Waits for asynchronous event handlers to finish. */
   settled(): Promise<void>;
-  /** the temporary directory holding this app's database */
+  /** the temporary directory holding this app's database (deleted by `close()`) */
   dataDir: string;
 }
 
@@ -192,7 +192,9 @@ function buildClient(guild: GuildApp, defaults: Record<string, string>): TestCli
  */
 export function createTestApp(options: TestAppOptions = {}): TestApp {
   const { writableContent, ...appOptions } = options;
-  const dataDir = mkdtempSync(join(tmpdir(), 'guild-test-'));
+  // Pass `dataDir` to reopen another test app's database (restart tests); that app's owner deletes it.
+  const ownsDataDir = appOptions.dataDir === undefined;
+  const dataDir = appOptions.dataDir ?? mkdtempSync(join(tmpdir(), 'guild-test-'));
   let contentDir = appOptions.contentDir ?? FIXTURE_CONTENT_DIR;
   if (writableContent) {
     contentDir = join(dataDir, 'content');
@@ -215,7 +217,7 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
       contentDir,
     });
   } catch (err) {
-    rmSync(dataDir, { recursive: true, force: true });
+    if (ownsDataDir) rmSync(dataDir, { recursive: true, force: true });
     throw err;
   }
 
@@ -270,7 +272,7 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
     settled: () => ctx.bus.settled(),
     async close() {
       await guild.close();
-      rmSync(dataDir, { recursive: true, force: true });
+      if (ownsDataDir) rmSync(dataDir, { recursive: true, force: true });
     },
   };
 }

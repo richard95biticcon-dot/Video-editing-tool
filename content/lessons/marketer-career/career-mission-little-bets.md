@@ -57,7 +57,7 @@ Decide the verdict rules now, while you are calm. At the quarterly review each b
 | **Continue** | A weak version of the signal appeared (some response, but not from the people you named). Run one more bet in the same direction with a changed venue or format. |
 | **Double** | The named signal appeared and you wanted to keep going after the deadline. The next quarter's version gets twice the cost cap and replaces one other bet slot. |
 
-A bet that never shipped is not evidence about the direction. It is evidence about scoping. Halve it and rerun it, or drop it.
+A bet that never shipped is evidence about scoping, not direction. Halve it and rerun it, or drop it.
 
 ### The remarkability test, made practical
 
@@ -66,7 +66,7 @@ Newport's filter becomes two questions you can answer with yes or no:
 1. **Would a peer bring this up unprompted?** Picture a respected marketer in your field talking to a colleague. Can you write the sentence they would say? If the best you can manage is "she wrote a good post about email", the project is competent, not remarkable.
 2. **Is it published where such people already gather?** A sharp analysis sitting on your own drive fails. Name the specific community, newsletter, event or forum.
 
-Apply the test when writing the card, not afterwards. If a bet fails question one, sharpen the angle until the sentence writes itself.
+Apply the test when writing the card. If a bet fails question one, sharpen the angle.
 
 ### What a mission looks like when it arrives
 

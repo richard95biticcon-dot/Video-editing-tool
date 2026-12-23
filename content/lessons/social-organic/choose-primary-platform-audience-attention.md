@@ -42,7 +42,7 @@ Score each platform 1 (poor) to 5 (strong). Audience presence counts double. Max
 | Path to an owned channel | A follower can reach your email signup in two taps | Walk the path yourself on a phone |
 | Weekly time cost | You can keep a steady cadence in the hours you really have | Time one post from idea to published |
 
-Note the direction of the last three: less crowding, a shorter path and a lower time cost all earn a higher score.
+Two terms: an **owned channel** is one you control, such as an email list, and **cadence** is how often you post. Note the direction of the last three rows: less crowding, a shorter path and a lower time cost all earn a higher score.
 
 **Tie rule.** If two platforms land within 2 points of each other, take the one with the higher audience presence score. If that is also tied, take the lower time cost.
 
@@ -93,9 +93,9 @@ They ask twelve clients the two questions. Nine say Instagram: they post dishes 
 | Weekly time cost | 2 | 4 | 4 |
 | **Total** | **22** | **20** | **16** |
 
-The partners write better than they design, so Instagram loses points on fit and time: a checklist carousel took them 70 minutes against 25 for a LinkedIn text post. The totals sit within 2 points, so the tie rule applies, and audience presence sends them to Instagram.
+The partners write better than they design, so Instagram loses points on fit and time: a checklist carousel (a post of several swipeable slides) took them 70 minutes against 25 for a LinkedIn text post. Instagram leads, but only by 2 points, so the tie rule applies: audience presence decides, and it points to Instagram as well.
 
-Their commitment: three posts a week and 15 minutes of daily commenting on local restaurant accounts. Switch only if they kept the cadence, fewer than six owners started a conversation, and clients say they look elsewhere. Add LinkedIn only once Instagram takes under four hours a week for eight weeks. To bring the time cost down they build one reusable carousel layout before posting anything.
+Their commitment: three posts a week and 15 minutes of daily commenting on local restaurant accounts. Switch only if they kept the cadence, fewer than six owners started a conversation, and clients say they look elsewhere. Add LinkedIn only once Instagram takes under four hours a week for eight weeks and followers are joining their email list. To bring the time cost down they build one reusable carousel layout before posting anything.
 
 ## Common Mistakes
 

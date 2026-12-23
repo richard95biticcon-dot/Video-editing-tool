@@ -12,7 +12,7 @@ objectives:
   - "Read two early signals and apply a rule for slowing, holding or raising the next intake"
 builds_on:
   - "Clay Shirky — A Group Is Its Own Worst Enemy: groups need structure, a core that cares about the whole, and protection from scale"
-  - "Internet history: Eternal September, the 1993 influx of new users into Usenet"
+  - "Internet history: Eternal September, the continuous influx of new users into Usenet that began around 1993"
 tags: ["community-culture", "scaling-community", "onboarding", "intake", "norms"]
 updated: "2026-12"
 ---
@@ -23,7 +23,7 @@ Culture passes from person to person. A newcomer learns how things are done by w
 
 ## The Baseline
 
-In his 2003 talk *A Group Is Its Own Worst Enemy*, Clay Shirky argued that online groups reliably undermine themselves unless they are given structure. Three of his points matter here. First, every lasting group has a core of members who care about the health of the whole, not only about their own experience, and the design should acknowledge them. Second, some barrier to participation is useful, because a group where joining costs nothing has nothing to defend. Third, a group needs a way to be spared from scale, since conversation that works among a few dozen people fails among thousands.
+In his 2003 talk *A Group Is Its Own Worst Enemy*, Clay Shirky argued that online groups reliably undermine themselves unless they are given structure. Three of his points matter here. First, every lasting group has a core of members who care about the health of the whole, not only about their own experience, and the design should acknowledge them. Second, some barrier to participation is useful, because a group where everything is effortless for everyone leaves its core with no means of defending it. Third, a group needs a way to be spared from scale, since conversation that works among a few dozen people fails among thousands.
 
 Shirky's argument is a warning and a set of design goals. It does not tell a host how many people to admit next month.
 
@@ -31,7 +31,7 @@ Shirky's argument is a warning and a set of design goals. It does not tell a hos
 
 ### The lesson of Eternal September
 
-Usenet, the early internet discussion system, used to receive a wave of new university students every September. They broke the conventions for a few weeks, regulars corrected them, and things settled. In 1993 a large consumer online service gave its users access, and the newcomers did not stop arriving. The regulars could never catch up, and long-time users named the period Eternal September. The useful reading: the old system worked because intake came in a batch small enough for veterans to absorb. It failed when intake became continuous and outran them.
+Usenet, the early internet discussion system, used to receive a wave of new university students every September. They broke the conventions for a few weeks, regulars corrected them, and things settled. From around 1993, consumer online services and commercial internet providers began giving their subscribers access, and the newcomers did not stop arriving. The regulars could never catch up, and long-time users named the period Eternal September. The useful reading: the old system worked because intake came in a batch small enough for veterans to absorb. It failed when intake became continuous and outran them.
 
 That gives you a governor, a device that limits speed, with three parts.
 
@@ -121,7 +121,7 @@ Count your active veterans using the three-part definition, multiply by 0.5, and
 
 **Why:** One signal has worsened, so the next batch is held, not raised. Falling veteran activity is the more serious signal and needs a direct conversation.
 
-### Q3. Why did the yearly September wave on Usenet do little lasting harm while the 1993 influx did?
+### Q3. Why did the yearly September wave on Usenet do little lasting harm while the influx that began around 1993 did?
 - [ ] The earlier newcomers were more polite
 - [ ] The rules were stricter before 1993
 - [ ] Veterans stopped caring in 1993

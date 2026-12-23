@@ -99,18 +99,18 @@ Log each reject with its reason. A persistently high reject rate means the libra
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chairfill sells scheduling software to dental clinics for $240 a month. A two-person marketing team had been prompting for complete ads and getting interchangeable lines about streamlining workflows.
+*Hypothetical business; numbers are illustrative.* Greenway Linen rents and launders bed linen for small hotels and guesthouses, from $180 a week. A two-person marketing team had been prompting for complete ads and getting interchangeable lines about effortless hospitality.
 
-They build a library of 34 components. Hook H-04 comes from a practice manager's interview: "I spent Monday mornings on the phone filling Friday's cancellations." Proof P-02 is a documented case, used with the clinic's permission: a three-chair practice that went from eleven unfilled slots a week to four in its first two months. Offer O-01 is the live one: a 30-day trial with setup included.
+They build a library of 34 components. Hook H-04 comes from a guesthouse owner's interview: "I was ironing duvet covers at eleven at night with a full house arriving." Proof P-02 is a documented case, used with the owner's permission: a twelve-room guesthouse whose staff went from fourteen hours of laundry a week to two in its first month. Offer O-01 is the live one: a two-week trial with no contract.
 
-The model assembles ten scripts for practice managers who know the problem but not the product. The gate rejects six:
+The model assembles ten scripts for owners who know the problem but not the service. The gate rejects six:
 
-- Two added "cuts no-shows by half", a figure in no component.
-- Two passed the competitor swap test unchanged.
-- One paired the cancellations hook with a proof about billing.
+- Two added "cuts laundry costs by half", a figure in no component.
+- Two failed the competitor swap test: each would work unchanged under a rival's name.
+- One paired the late-night ironing hook with a proof about towel quality.
 - One promised a trial length that was not the live offer.
 
-Four go to production, filmed with a real practice manager and screen recordings of the product. After a month, results are written back: H-04 earns the best three-second view rate of the hooks tested and is marked "tested, strong"; one ending is marked "tested, weak" and retired.
+Four go to production, filmed with a real guesthouse owner and footage of an actual delivery. After a month, results are written back: H-04 earns the best three-second view rate of the hooks tested and is marked "tested, strong"; one ending is marked "tested, weak" and retired.
 
 ## Common Mistakes
 
@@ -124,10 +124,10 @@ Open a blank sheet with four columns: ID, wording, source, evidence. Paste in te
 
 ## Quiz
 
-### Q1. An assembled script includes the line "trusted by over 2,000 clinics", with no component ID. Your customer count is roughly that. What should the reviewer do?
+### Q1. An assembled script includes the line "trusted by over 2,000 businesses", with no component ID. Your customer count is roughly that. What should the reviewer do?
 - [ ] Approve it, since the number is about right
-- [x] Reject it, then add a sourced, exact proof component if the claim is worth making
-- [ ] Ask the model whether the figure is accurate
+- [x] Reject it; add a sourced proof component if it matters
+- [ ] Ask the model to confirm whether the figure is accurate
 - [ ] Round the number up to make it more persuasive
 
 **Why:** A line without an ID has no source. The fix is to document the fact as a component, not to wave through an unsourced claim.
@@ -143,7 +143,7 @@ Open a blank sheet with four columns: ID, wording, source, evidence. Paste in te
 ### Q3. Six of ten assembled scripts fail the competitor swap test. Where is the problem most likely to be?
 - [ ] The reviewer is too strict and should approve more
 - [ ] The model needs a longer prompt asking it to be more creative
-- [x] The library is thin on specific customer language and documented proof
+- [x] The library lacks specific customer language and proof
 - [ ] The offer is priced too high
 
 **Why:** Generic output from a model restricted to your library means the library itself is generic. Add components only your business could supply.

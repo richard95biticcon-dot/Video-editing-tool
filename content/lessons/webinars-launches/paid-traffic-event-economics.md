@@ -22,9 +22,9 @@ Before you pay for a single registration, you need one number: the most a regist
 
 ## The Baseline
 
-Dan Kennedy has long taught that the business able to spend the most to acquire a customer wins. The reasoning is that advertising is an auction. If your offer and follow-up earn more from each customer than a rival's do, you can outbid that rival for attention and still profit, while they are forced out.
+Dan Kennedy has long taught that the business able to spend the most to acquire a customer wins. One way to see why: paid advertising behaves like an auction. If your offer and follow-up earn more from each customer than a rival's do, you can outbid that rival for attention and still profit, while they are forced out.
 
-The principle is correct and it is strategic, not operational. It tells you to raise what a customer is worth. It does not tell you what to bid for a webinar registration next Tuesday. It also predates a practical problem: ad platforms now see less of what people do after the click, because of privacy settings, consent rules and blocked tracking. Their reports of which sales came from which ad are estimates, and they tend to merge your warm audience with strangers.
+The principle is correct and it is strategic, not operational. It tells you to raise what a customer is worth. It does not tell you what to bid for a webinar registration next Tuesday. It also predates a practical problem: ad platforms now see less of what people do after the click, because of privacy settings, consent rules and blocked tracking. Their reports of which sales came from which ad are estimates, and they can blend your warm audience with strangers.
 
 ## The Upgrade
 

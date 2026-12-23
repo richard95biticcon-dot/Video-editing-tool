@@ -28,14 +28,14 @@ Social ad platforms share a three-level hierarchy, even where the labels differ.
 | Level | What it holds | The question it answers |
 | --- | --- | --- |
 | Campaign | The objective (sales, leads, traffic, awareness) and sometimes the budget | What result am I buying? |
-| Ad set (ad group on some platforms) | Audience, placements, schedule, the optimization event, and the budget if it is not set above | Who sees it, where, and what action is the system hunting for? |
-| Ad | The creative, the copy and the destination | What do people actually see and where do they land? |
+| Ad set (ad group on some platforms) | Audience, placements (where the ad appears, such as feed or stories), schedule, the optimization event (the action you tell the system to find more of), and the budget if it is not set above | Who sees it, where, and what action is the system hunting for? |
+| Ad | The creative (the image or video), the copy and the destination | What do people actually see and where do they land? |
 
 Settings flow downward. Every ad inherits the audience of its ad set, and every ad set inherits the objective of its campaign. That teaching is accurate. It leaves out how to decide what goes where when you have an actual idea to launch.
 
 ## The Upgrade
 
-The hierarchy describes the containers. It does not stop you from filling them in a way that ruins your reporting. Two additions fix that.
+The hierarchy describes the containers. It does not stop you from filling them in a way that ruins your reporting. A rule and a one-page map do.
 
 ### The one-decision-per-level rule
 
@@ -77,7 +77,7 @@ If you cannot complete the last line in one sentence, the structure is not ready
 | Error | Why the report becomes useless | Corrected layout |
 | --- | --- | --- |
 | Audience and creative varied at once (each ad set has its own audience *and* its own ads) | A winner could be the people or the message; you cannot tell | Put the identical set of ads in every ad set, or use one ad set and vary only the ads |
-| One ad per ad set | Each ad gets its own budget and its own learning, so the system cannot shift delivery toward the better ad, and small budgets are spread thin | Group the ads into one ad set and let delivery compare them on the same audience |
+| One ad per ad set | Each ad gets its own budget and has to gather its own results before delivery settles, so the system cannot shift spend toward the better ad, and small budgets are spread thin | Group the ads into one ad set and let delivery compare them on the same audience |
 | Duplicate ad sets aimed at the same or heavily overlapping people | Your own ad sets compete for the same impressions and split the conversion data between them | Merge them into one ad set; keep separate ad sets only when the audiences are truly different |
 
 One limit: ads sharing an ad set do not get equal spend. The platform favors the ad it predicts will perform, so the top spender is the system's pick, not a controlled experiment. Formal creative tests are covered in the lesson Run Creative Tests Like Hopkins: One Hypothesis, One Budget, One Verdict.
@@ -92,18 +92,18 @@ One limit: ads sharing an ad set do not get equal spend. The platform favors the
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chalkline Climbing is an indoor bouldering gym with a $30 a day budget. The owner wants trial-pass sign-ups and has three ad ideas: a first-timer video, a "bring a friend" photo, and an after-work social clip.
+*Hypothetical business; numbers are illustrative.* Meeplewick is a board-game café with a $30 a day budget. The owner wants sign-ups for a free first-visit table and has three ad ideas: a first-timer video, a "bring a friend" photo, and an after-work social clip.
 
 Her first build has three ad sets: students with the first-timer video, young professionals with the after-work clip, parents with the friend photo. After two weeks the student ad set has the cheapest sign-ups. Is it students, or the video? Nobody can say.
 
-The account map forces a choice. Her real question is which message brings in trial passes, so:
+The account map forces a choice. Her real question is which message fills free tables, so:
 
-- **Campaign:** leads, optimized for the trial-pass form submission.
-- **Ad set (one):** adults within a short drive of the gym. Nothing varies here.
+- **Campaign:** leads, optimized for the free-table form submission.
+- **Ad set (one):** adults within a short drive of the café. Nothing varies here.
 - **Ads (three):** the video, the photo and the clip.
-- **Question answered:** which message produces the cheapest trial sign-ups in our catchment area?
+- **Question answered:** which message produces the cheapest first-visit sign-ups in our catchment area?
 
-All $30 now feeds one ad set. After three weeks the report shows a clear split by ad, and the only thing that differs between those rows is the creative.
+All $30 now feeds one ad set. After three weeks the report shows a clear split by ad, and the only thing that differs between those rows is the creative. Spend is uneven across the three, as the limit above warns, so she compares cost per sign-up and ignores which ad spent the most.
 
 ## Common Mistakes
 

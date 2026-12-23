@@ -60,7 +60,7 @@ Read several answers aloud by name. Link one to part 1.
 Then begin part 1.
 ```
 
-Two rules make the template work. The interaction must ask for something specific and short, such as a number, a single word or a choice of A, B or C, because open questions get silence. And your credentials come last and stay brief, since the promise is what earns the right to keep talking.
+Two rules make the template work. The interaction must ask for something specific and short, such as a number, a single word or a choice of A, B or C, because open questions tend to get silence. And your credentials come last and stay brief, since the promise is what earns the right to keep talking.
 
 ### The check: first-ten-minute drop-off
 

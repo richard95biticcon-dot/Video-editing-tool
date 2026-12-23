@@ -79,22 +79,22 @@ A claim with no evidence on file is cut or reworded to what you can support. A r
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Plotline is a $49-a-month client-follow-up tool for independent estate agents. The draft landing page headline calls it a revolutionary new way to never lose a lead again.
+*Hypothetical business; numbers are illustrative.* Plainpage is a CV-writing service for mid-career job changers, charging $180 per rewrite. The draft landing page headline calls it a revolutionary new system that means you never get ignored by a recruiter again.
 
-The founder collects ten competing headlines: seven contain new, secret or system. In agent forums, the recurring complaint is having paid for three "game-changing" lead tools that became another inbox to ignore. This is the third row: a market tired of claims and mechanisms alike.
+The founder collects ten competing headlines: seven contain new, secret or system. In job-search forums, the recurring complaint is having paid for a "game-changing" career system that turned out to be the same template everyone gets. This is the third row: a market tired of claims and mechanisms alike.
 
-The newness test fails at question one. Plotline is a follow-up reminder tool; it works much like others. What differs is narrower: it drafts follow-ups inside the agent's existing email account, so there is no new inbox.
+The newness test fails at question one. Plainpage rewrites CVs; it works much like other services. What differs is narrower: each CV is rewritten against three real job adverts the client picks, not against a general template.
 
-So he drops newness for improvement framing in the buyer's terms: follow-up that lives in the inbox you already use, with setup taking about 20 minutes.
+So he drops newness for improvement framing in the buyer's terms: a CV rewritten for the three jobs you actually want, with a first draft in about four working days.
 
 The substantiation check on the draft:
 
-| Claim | Type | Evidence | Decision |
-| --- | --- | --- | --- |
-| Never lose a lead again | Result | None; no tool can ensure this | Cut |
-| Setup in about 20 minutes | Fact | Median from 140 onboarding logs is 18 minutes | Keep |
-| Agents close 40% more deals | Result | One customer's report | Cut; replace with that customer's story, labelled as one agent's experience |
-| Works inside your existing email | Fact | Product behaviour | Keep |
+| Claim | Type | Evidence on file | Typical or exceptional? | Decision |
+| --- | --- | --- | --- | --- |
+| Never get ignored by a recruiter again | Result | None; no service can ensure this | Unknown | Cut |
+| First draft in about four working days | Fact | Median across 140 order logs is three working days | Typical | Keep |
+| Clients get 40% more interviews | Result | One client's report | Exceptional | Cut; replace with that client's story, labelled as one person's experience |
+| Written against three job adverts you choose | Fact | How every order is handled | Typical | Keep |
 
 The page is quieter than the draft and every line on it is defensible.
 
@@ -115,23 +115,23 @@ Copy the headline and first screen of your main sales page into a document. Unde
 ### Q1. You sell a meal-planning app. Buyers in reviews say they have tried "five apps that all claimed to be a whole new way to eat." Which framing fits best?
 - [ ] A bolder claim that this one truly is the new way
 - [ ] A newly coined name for your recipe filter
-- [ ] A countdown timer to create urgency
+- [ ] New-opportunity framing built around a leader and a cause
 - [x] A specific, proven improvement stated in the buyer's own terms
 
 **Why:** This market has heard newness and mechanism claims repeatedly. Plain, specific, evidenced improvement is what remains believable.
 
 ### Q2. Your product uses the same method as competitors but has a faster onboarding process. What does the newness test say?
 - [ ] Call it a new opportunity because onboarding is part of the product
-- [x] Use improvement framing and lead with the onboarding difference and its evidence
-- [ ] Avoid mentioning onboarding at all
-- [ ] Describe the method as secret
+- [x] Use improvement framing and lead with the faster onboarding
+- [ ] Avoid mentioning onboarding, since it is not a new method
+- [ ] Describe the shared method as a secret competitors lack
 
-**Why:** The way it works is not materially different, so question one fails. The honest and effective move is to state the real improvement.
+**Why:** The way it works is not materially different, so question one fails. The honest and effective move is to state the real improvement, with its evidence.
 
 ### Q3. A draft page says "Our clients double their revenue." You have one client for whom this happened and results data for forty others showing modest gains. What is the right call?
-- [x] Remove the general claim; tell that client's story as one case and state what is typical
+- [x] Cut the general claim and tell that client's story beside the typical result
 - [ ] Keep it, since it is true for at least one client
-- [ ] Change "double" to "triple" so it stands out
-- [ ] Keep it but move it lower on the page
+- [ ] Change "double" to "triple" so the claim stands out
+- [ ] Keep it but move it lower on the page where fewer people read it
 
 **Why:** One exceptional result presented as the norm misleads buyers. The substantiation check requires labelling exceptions and showing the typical outcome.

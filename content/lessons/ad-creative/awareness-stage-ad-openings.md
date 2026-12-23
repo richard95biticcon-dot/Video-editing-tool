@@ -56,9 +56,9 @@ Define a **qualified click** before launch: a click followed by a meaningful ste
 
 - The stage with the lowest cost per qualified click, at reasonable volume, is the best evidence of where most of your reachable market sits.
 - A cheap click that rarely qualifies means the opening attracted curiosity, not buyers.
-- If the most-aware ad wins on cost but delivery stays tiny, that pool is small; the next stage down is where growth lies.
+- If the most-aware ad wins on cost but delivery stays tiny, that pool is small; growth lies in the cheapest stage that also has volume.
 
-Treat the reading as evidence, not proof. Platforms deliver each ad to different people, and small numbers mislead, so wait until every ad has a few dozen qualified clicks before you conclude anything. Then aim most new briefs at the winning stage and keep one ad running in each neighbouring stage, because markets move.
+The reading is a strong hint, not a measurement. Platforms deliver each ad to different people, and small numbers mislead, so wait until every ad has at least a couple of dozen qualified clicks before you conclude anything. Then aim most new briefs at the winning stage and keep one ad running in each neighbouring stage, because markets move.
 
 ## How to Apply It
 
@@ -67,7 +67,7 @@ Treat the reading as evidence, not proof. Platforms deliver each ad to different
 3. **Hold everything else constant:** same body, offer, call to action and landing page.
 4. **Define a qualified click** and confirm you can measure it before spending anything.
 5. **Run the five ads together** and wait for enough qualified clicks on each.
-6. **Rank the stages by cost per qualified click and by volume,** then write your next three briefs for the winning stage.
+6. **Rank the stages by cost per qualified click and by volume,** then write your next three briefs (the short written instructions ads are made from) for the winning stage.
 
 ## Worked Example
 
@@ -85,13 +85,13 @@ A qualified click is defined as starting the postcode checker on the landing pag
 
 | Stage | Qualified clicks | Cost per qualified click |
 | --- | --- | --- |
-| Most aware | 22 | $9 |
+| Most aware | 26 | $9 |
 | Product aware | 41 | $14 |
 | Solution aware | 137 | $11 |
 | Problem aware | 96 | $18 |
 | Unaware | 38 | $37 |
 
-The most-aware ad is cheapest but reaches few people. The solution-aware ad is nearly as cheap with six times the volume. The reading: most of Emberline's reachable market already knows heat pumps exist and is unsure about living with one. The next three briefs open with mechanism and demonstration, covering noise, running cost and radiator changes. The original "book a survey" ad stays for people who are ready.
+The most-aware ad is cheapest but reaches few people. The solution-aware ad is nearly as cheap with five times the volume. The reading: most of Emberline's reachable market already knows heat pumps exist and is unsure about living with one. The next three briefs open with mechanism and demonstration, covering noise, running cost and radiator changes. The original "book a survey" ad stays for people who are ready.
 
 ## Common Mistakes
 
@@ -107,18 +107,18 @@ Write five openings for one product, one per stage, each no longer than a senten
 
 ## Quiz
 
-### Q1. A viewer knows several products like yours exist and is unsure which to pick. Which opening fits?
-- [x] The strongest reason to choose you, backed by a customer result or comparison
+### Q1. A viewer has looked at your product and two rivals and has not decided between them. Which opening fits?
+- [x] The best reason to pick you, with a customer result
 - [ ] A scene from daily life with no mention of the category
-- [ ] A long explanation of why the problem exists
-- [ ] Nothing but the price
+- [ ] A patient explanation of why the problem exists in the first place
+- [ ] The price and the deadline, with nothing else on screen
 
-**Why:** Deciding between options is product-level awareness. That viewer needs a reason to prefer you and proof, not an introduction to the problem.
+**Why:** Knowing your product without being convinced is the product-aware stage. That viewer needs a reason to prefer you and proof, not an introduction to the problem or a bare offer.
 
 ### Q2. In your set, the unaware ad has the cheapest clicks but almost none of them start the form. What is the right reading?
 - [ ] The market is mostly unaware, so move all budget there
-- [ ] The landing page is broken
-- [x] The opening draws curiosity without buying interest, so judge it on qualified clicks
+- [ ] The landing page is broken and needs rebuilding first
+- [x] The opening draws curiosity, not buyers
 - [ ] Awareness stages do not apply to your market
 
 **Why:** Cheap clicks that do not take the next step are attention without intent. Cost per qualified click is the measure that points to where buyers are.
@@ -126,7 +126,7 @@ Write five openings for one product, one per stage, each no longer than a senten
 ### Q3. Your offer-first ad has the lowest cost per qualified click but tiny volume. The solution-aware ad costs slightly more with far greater volume. Where should the next briefs go?
 - [ ] All into more offer-first ads
 - [ ] Into unaware ads, to build the market from scratch
-- [ ] Nowhere until the offer-first ad scales by itself
+- [ ] Nowhere new until the offer-first ad has had more time to scale by itself
 - [x] Mostly into solution-aware openings, keeping the offer-first ad live
 
 **Why:** The offer ad harvests a small ready pool. The larger group that responds efficiently sits at the solution-aware stage, so that is where new creative has room to grow.

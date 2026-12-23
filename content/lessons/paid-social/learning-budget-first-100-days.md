@@ -36,7 +36,7 @@ Keep the 100 days. Change three things.
 
 ### 1. Size the budget in units of your own target CPA
 
-A "unit" is one target CPA, taken from the lesson "Know Your Break-Even CPA Before You Spend a Dollar on Ads". Budgeting in units means you are paying for a number of chances at a customer, not for a number of days. The multiples below are planning defaults, not laws. Adjust them, but decide before you start.
+CPA (cost per acquisition) is the ad spend it takes to win one customer. A "unit" is one target CPA, taken from the lesson "Know Your Break-Even CPA Before You Spend a Dollar on Ads". Budgeting in units means you are paying for a number of chances at a customer, not for a number of days. The multiples below are planning defaults, not laws. Adjust them, but decide before you start.
 
 ### 2. Three stages, one question each
 
@@ -64,11 +64,12 @@ Stage: __   Dates: ______   Spent: $____ of $____
 Question: ______________________________
 Evidence: ______________________________
 Verdict:  STOP / FIX / CONTINUE
-If FIX:   one change: ____________  extra budget: at most 50% of this stage, once
+If FIX:   one change: ____________  retry budget: at most 50% of this stage,
+          once, taken out of the next stage
 Signed off with: ____________ (partner, mentor or a colleague)
 ```
 
-**Stop** means the question was answered no and the remaining budget stays in the bank. **Fix** means one named change and one bounded retry. **Continue** unlocks the next stage's budget, and not before. The second signature matters: someone without your attachment to the idea reads the evidence.
+**Stop** means the question was answered no and the remaining budget stays in the bank. **Fix** means one named change and one bounded retry, paid for out of the stages still ahead so the maximum loss does not move. At the last gate nothing is ahead, so a fix there needs a new written limit and the second signature. **Continue** unlocks the next stage's budget, and not before. The second signature matters: someone without your attachment to the idea reads the evidence.
 
 ## How to Apply It
 
@@ -81,7 +82,7 @@ Signed off with: ____________ (partner, mentor or a colleague)
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northpine Tutoring sells online maths tutoring for teenagers at $240 a month. Its break-even CPA on the first month is $150 and its target CPA is $120.
+*Hypothetical business; numbers are illustrative.* Northpine Cycle Works sells a $240 annual bike-servicing membership in one city. Its break-even CPA on the first year is $150 and its target CPA is $120.
 
 - Stage 1: 2 units, $240 over 14 days, about $17 a day
 - Stage 2: 10 units, $1,200 over 36 days, about $33 a day
@@ -90,13 +91,13 @@ Signed off with: ____________ (partner, mentor or a colleague)
 
 The two founders agree they can lose $3,840 without harming the business.
 
-**Gate 1.** A test enrolment appears in the ad platform and the booking system but not in analytics. Verdict: fix. One change, a corrected tag on the confirmation page, and $60 of extra spend. Three days later all three records agree. Continue.
+**Gate 1.** A test sign-up appears in the ad platform and the booking system but not in analytics. Verdict: fix. One change, a corrected tag on the confirmation page, and a $60 retry taken from stage 2. Three days later all three records agree. Continue.
 
-**Gate 2.** $1,200 spent, 6 enrolments, a CPA of $200. Above break-even, and that is not the question. Five of the six came from one ad in which a tutor works through an exam problem. Verdict: continue, with stage 3 built around that format.
+**Gate 2.** $1,140 spent (stage 2's $1,200 less the retry), 6 memberships, a CPA of $190. Above break-even, and that is not the question. Five of the six came from one ad in which a mechanic strips and rebuilds a gear system in a time-lapse. Verdict: continue, with stage 3 built around that format.
 
-**Gate 3.** Over the last 21 days: $1,008 spent, 8 enrolments, a CPA of $126. Below break-even, above target, and well down from $200. Verdict: continue past day 100 at the same daily spend, with a new review in 30 days and no budget increase until CPA reaches $120.
+**Gate 3.** Over the last 21 days: $1,008 spent, 8 memberships, a CPA of $126. Below break-even, above target, and well down from $190. Verdict: continue past day 100 at the same daily spend, with a new review in 30 days and no budget increase until CPA reaches $120.
 
-Had gate 2 shown one enrolment, the verdict would have been stop, and $2,400 would have stayed unspent.
+Had gate 2 shown one membership, the verdict would have been stop, and $2,400 would have stayed unspent.
 
 ## Common Mistakes
 
@@ -128,9 +129,9 @@ Write your target CPA, multiply it by 2, 10 and 20, and total the three. Put tha
 **Why:** Stage 2 tests for signal, not economics; cost becomes the pass or fail test only in stage 3.
 
 ### Q3. After a failed stage 3, a founder wants to add another 20 units because surely it is about to work. What does the plan require?
-- [x] A written verdict; at most one bounded fix with one named change, otherwise stop
+- [x] A written verdict: stop, or one named fix under a new countersigned limit
 - [ ] Carrying on, since persistence is the point of 100 days
 - [ ] Restarting at stage 1 with the same campaigns
 - [ ] Switching platforms and keeping the same budget
 
-**Why:** The loss limit and the single bounded retry exist so that persistence does not become spending without examination.
+**Why:** The loss limit and the single bounded retry exist so that persistence does not become spending without examination. Past the last gate, any further money needs a fresh limit that someone else has signed.

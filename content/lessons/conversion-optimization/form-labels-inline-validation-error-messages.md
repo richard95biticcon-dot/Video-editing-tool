@@ -32,7 +32,7 @@ Luke Wroblewski's *Web Form Design* and his later writing on inline validation s
 
 ## The Upgrade
 
-The baseline tells you what a good form looks like. It does not tell you where your form is failing, what to write when it does, or how any of this plays out on a phone. Three additions.
+The baseline tells you what a good form looks like. It does not tell you where your form is failing, what to write when it does, or how any of this plays out on a phone. The three parts below fill those gaps.
 
 ### 1. Measure first: find the one field
 
@@ -85,7 +85,7 @@ The message should also not rely on colour alone; pair red with an icon and text
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Swim School takes children's lesson enrolments through a twelve-field web form. Of parents who start the form, 58% finish.
+*Hypothetical business; numbers are illustrative.* Otterbank Swim School takes children's lesson enrolments through a twelve-field web form. Of parents who start the form, 58% finish.
 
 Field tracking over three weeks shows one outlier. "Child's date of birth" produces errors for 31% of the people who reach it, and it is the last field touched in more exits than any other. The next worst field has a 6% error rate.
 
@@ -98,7 +98,7 @@ The fixes, all on one field:
 - A message beside the field: "That date is in the future. Check the year, for example 2019."
 - A server-side fix so a failed submit returns with every answer intact.
 
-Four weeks later the field's error rate is 5% and form completion is 66%. No other field was touched, which is why the school can say what caused the change.
+Four weeks later the field's error rate is 5% and form completion is 66%. No other field was touched, which makes this one the likeliest cause, though a before-and-after comparison cannot prove it.
 
 ## Common Mistakes
 
@@ -116,24 +116,24 @@ On your phone, open your main form and deliberately get three fields wrong: an e
 
 ### Q1. Field tracking shows your postcode field has four times the error rate of any other field. What should you do first?
 - [ ] Rewrite the error messages across the whole form for consistency
+- [x] Trigger the postcode error yourself and check whether the rule rejects reasonable input such as spaces or lowercase letters
 - [ ] Remove the postcode field
 - [ ] Move all labels to the left of their fields
-- [x] Trigger the postcode error yourself and check whether the rule rejects reasonable input such as spaces or lowercase letters
 
 **Why:** One field is causing the damage, so diagnose that field. Over-strict format rules are a frequent cause and can be removed entirely rather than explained.
 
 ### Q2. Which error message meets the three-part template?
 - [ ] "Please correct the errors highlighted below."
-- [x] "This email is missing an @ sign. It should look like name@example.com." shown beside the field with the typed text still in place
 - [ ] "Invalid email address." shown in red beside the field
+- [x] "This email is missing an @ sign. It should look like name@example.com." shown beside the field with the typed text still in place
 - [ ] "Oops! Something went wrong. Please try again."
 
 **Why:** It names what went wrong, shows how to fix it with an example, and keeps the visitor's input.
 
 ### Q3. On mobile, a card-number field shows the full letter keyboard and the browser does not offer the saved card. What is the most likely fix?
-- [x] Set a numeric input mode and the standard autocomplete hint for a card number
-- [ ] Add placeholder text showing sixteen digits
+- [ ] Add placeholder text showing sixteen digits grouped in fours as an example
 - [ ] Validate the field on every keystroke
 - [ ] Split the card number into four separate boxes
+- [x] Set a numeric input mode and the card-number autocomplete hint
 
 **Why:** Keyboard type and autofill are controlled by the field's input mode and autocomplete hints. Splitting the field tends to break autofill further.

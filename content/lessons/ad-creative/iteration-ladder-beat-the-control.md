@@ -32,7 +32,7 @@ Its strengths are real. It protects you from replacing a proven ad on a whim, an
 
 ## The Upgrade
 
-The control method tells you to challenge the winner. It does not say what to change, in what order, or when to give up. That leaves teams making cosmetic tweaks for months, or betting everything on one ad.
+Beat-the-control leaves three questions open: what to change, in what order, and when to give up. Without answers, teams make cosmetic tweaks for months or bet everything on one ad.
 
 ### The iteration ladder
 
@@ -54,7 +54,7 @@ The order is a default, not a law. Let the control's numbers overrule it: if vie
 
 - **One rung per challenger.** Change the hook or the presenter, not both, or you cannot credit the result.
 - **Three attempts per rung.** One failed hook proves little. Three failed hooks suggest the hook is not the limit.
-- **Promote on evidence.** A challenger replaces the control only after it passes your minimum-evidence gates and holds up in blended results.
+- **Promote on evidence.** A challenger replaces the control only after it passes your minimum-evidence gates (see *Read an Ad's Numbers Like a Creative Director*) and holds up in blended results.
 
 ### The stop rule
 
@@ -92,15 +92,15 @@ Shift toward new concepts when one ad family takes more than half your spend, or
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Corran Cycles sells a $640 kit that converts an ordinary bicycle to electric. Its control, "Hill Test", shows a commuter in his fifties riding up a steep street without standing on the pedals. It takes 70% of spend.
+*Hypothetical business; numbers are illustrative.* Corran Mowers sells a $640 robot lawn mower. Its control, "Slope Test", shows the mower climbing a steep back lawn while its owner, a man in his fifties, watches from a deckchair. It takes 70% of spend.
 
-**Batch 1 (six ads).** Four iterations, two new concepts. Three hook challengers at rung 1: "I stopped driving to work", "This is the same bike I have had for ten years", and "The hill that used to beat me". The second wins on stop rate and holds cost per purchase, so it becomes the control. The fourth iteration, a new first frame, loses.
+**Batch 1 (six ads).** Four iterations, two new concepts. Three hook challengers at rung 1: "I stopped mowing in April", "This is the same lawn I have fought for ten years", and "The slope that used to beat me". The second wins on stop rate and holds cost per purchase, so it becomes the control. The fourth iteration, a new first frame, loses.
 
-**Batch 2.** Two more first-frame challengers lose. That is three at rung 2, so the team climbs. A static format version loses. A presenter change, a woman in her thirties carrying a child seat, loses on cost per purchase despite a strong click rate.
+**Batch 2.** Two more first-frame challengers lose. That is three at rung 2, so the team climbs. Two format versions of the same message, a static and a customer-filmed clip, both lose on cost per purchase.
 
-**Tally:** five straight losses across rungs 2, 3 and 4. One more triggers the stop rule.
+**Tally:** five straight losses across rungs 2 and 3. One more triggers the stop rule.
 
-**Batch 3.** A proof challenger at rung 5, showing a full week's commute on one charge, also loses. Rule A fires. "Hill Test" stays live at reduced spend, and the next batch flips to two iterations and four new concepts. One of the earlier new concepts, about fitting the kit in an evening with ordinary tools, has been quietly matching the control. It becomes the second family, and the 70% dependence begins to fall.
+**Batch 3.** The third format challenger, a screen recording of the mower's app tracing its route, also loses. Rule A fires. "Slope Test" stays live at reduced spend, and the next batch flips to two iterations and four new concepts. One of the earlier new concepts, about setting the mower up in an afternoon without burying a boundary wire, has been quietly matching the control. It becomes the second family, and the 70% dependence begins to fall.
 
 ## Common Mistakes
 
@@ -125,7 +125,7 @@ Write the name of your current best ad at the top of a page and list the seven r
 **Why:** The default order gives way to the data. Attention is fine here, so the weakness lies in belief or the reason to act.
 
 ### Q2. A challenger changes the hook, the presenter and the offer framing, and beats the control. What is the problem?
-- [x] You have a new control but no idea which change produced the gain, so you cannot repeat it
+- [x] You cannot tell which change produced the gain
 - [ ] Nothing; a win is a win and nothing more is needed
 - [ ] The challenger should be discarded
 - [ ] It proves the presenter was the weak point

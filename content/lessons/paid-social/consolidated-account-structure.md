@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Every campaign and ad set you create is a wall between pools of data. Delivery systems learn from conversions, and a wall means each side learns only from its own. So the default should be one pool, and every split should have to earn its place with a reason the algorithm cannot work out for itself.
+Delivery systems learn from conversions (the sales, leads or other results your ads produce), and the boundary around a campaign or ad set walls one pool of conversions off from the next. Each side learns only from its own. So the default should be one pool, and every split should have to earn its place with a reason the algorithm cannot work out for itself.
 
 ## The Baseline
 
@@ -42,11 +42,11 @@ Keep two things separate only if at least one of these is true.
 | Reason to split | Why the algorithm cannot handle it alone | Example |
 | --- | --- | --- |
 | **1. Different objective or conversion event** | A campaign or ad set optimizes toward one action; it cannot chase two | Purchases versus quote requests |
-| **2. Different unit economics** | The system sees a conversion, not your margin; a CPA that is profitable for one product can lose money on another | A $40 item and a $900 item |
+| **2. Different unit economics** | The system sees a conversion, not your margin; a CPA (cost per acquisition, the ad spend behind one sale) that is profitable for one product can lose money on another | A $40 item and a $900 item |
 | **3. Different country or language** | Prices, shipping, legal rules and ad copy differ, and auction costs vary by market | English ads for Ireland, German ads for Austria |
 | **4. A budget you must protect** | Left alone, delivery drifts toward the easiest conversions, often existing customers or the best-selling product | A fixed amount reserved for new customers or a launch |
 
-Notice what is not on the list: age bands, interests, devices, placements, time of day, and "I wanted to see it separately." You can see those in breakdown reports without building walls. (Reading those breakdowns has its own trap, covered in the lesson The Breakdown Effect.)
+Notice what is not on the list: age bands, interests, devices, placements, time of day, and "I wanted to see it separately." You can see those in breakdown reports without building walls. (Reading those breakdowns has its own trap, covered in the lesson The Breakdown Effect: Why Pausing Your Worst-Looking Ad Set Can Raise Your Costs.)
 
 ### The merge rule
 
@@ -80,17 +80,17 @@ A line you cannot complete is a line to merge.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernway sells houseplant subscriptions and one-off large plants online in the United Kingdom, spending £1,500 a week. The account has 4 campaigns and 14 ad sets: splits by age band, by interest ("gardening", "interior design", "new home"), by device, plus a small campaign for large statement plants and a retargeting ad set.
+*Hypothetical business; numbers are illustrative.* Fernway sells houseplant subscriptions and one-off large plants online in the United Kingdom, spending £1,500 a week. The account has 4 campaigns and 14 ad sets: splits by age band, by interest ("gardening", "interior design", "new home"), by device, plus a small campaign for large statement plants and a retargeting ad set (retargeting shows ads to people who have already visited or bought).
 
-At a realistic CPA of £25, the account buys about 60 conversions a week. Across 14 ad sets that averages four each. Nothing ever settles, and results swing weekly.
+The account records about 54 conversions a week. Across 14 ad sets that averages fewer than four each. Nothing ever settles, and results swing weekly.
 
 Running the split test:
 
 - Age, interest and device ad sets: no reason applies. **Merge** into one broad ad set.
 - Statement plants campaign: reason 2. A £140 plant with a higher margin can afford a much higher CPA than a £18 first subscription box. **Keep separate.**
-- A reserved budget for people who have never ordered: reason 4. **Keep**, with past buyers excluded.
+- Retargeting ad set: the owner checks reason 4. She does want subscription spend kept for people who have never ordered, but that takes an exclusion, not a wall. **Merge** it into the broad ad set and exclude past buyers there.
 
-The result is two campaigns and three ad sets. The subscription ad set now expects roughly 40 conversions a week. The statement-plant campaign, at £300 a week and a £50 CPA, expects only six, so the owner switches its optimization event to add-to-cart for now and notes a date to revisit.
+The result is two campaigns and two ad sets. The subscription ad set, at £1,200 a week and a £25 CPA, now expects 48 conversions a week. The statement-plant campaign, at £300 a week and a £50 CPA, expects only six, so the owner switches its optimization event to add-to-cart for now and notes a date to revisit.
 
 ## Common Mistakes
 
@@ -108,8 +108,8 @@ List your active ad sets on one sheet. Next to each, write the split-test reason
 
 ### Q1. An advertiser has separate ad sets for ages 25-34, 35-44 and 45-54, all with the same product, country and conversion event. Each gets about five purchases a week. What should they do?
 - [ ] Keep them, because each age group responds to different messages
-- [x] Merge them into one ad set and use an age breakdown to view results
-- [ ] Add more age bands for finer control
+- [x] Merge them and read age from a breakdown report
+- [ ] Add more age bands so that each one can be controlled more finely
 - [ ] Give each ad set its own campaign
 
 **Why:** Age is not one of the four split reasons and none of the ad sets can gather enough conversions alone. A breakdown gives the same view without dividing the data.
@@ -123,9 +123,9 @@ List your active ad sets on one sheet. Next to each, write the split-test reason
 **Why:** Different unit economics is split reason 2. Combined, delivery would favor the cheapest conversions regardless of what each one is worth to the business.
 
 ### Q3. An ad set passes the split test (different country) but expects only three conversions a week. What is the sound response?
-- [ ] Leave it running, since the split is justified
-- [ ] Merge it with the other country anyway
-- [x] Raise its budget, optimize it toward an earlier event, or pause it until it can be funded
-- [ ] Duplicate it so two ad sets gather data in parallel
+- [ ] Leave it running exactly as it is, since the split itself is justified
+- [ ] Merge it with the other country anyway and accept the mixed prices
+- [x] Fund it properly, move it to an earlier event, or pause it
+- [ ] Duplicate it so that two ad sets can gather data in parallel
 
 **Why:** A justified split still has to learn. The options are to give it enough volume, pick a more frequent event, or stop underfeeding it; duplicating it divides the data further.

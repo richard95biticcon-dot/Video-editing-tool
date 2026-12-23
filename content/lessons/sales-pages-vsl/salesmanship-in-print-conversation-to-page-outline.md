@@ -23,9 +23,9 @@ A sales page is a sales conversation with one side missing. The fastest route to
 
 ## The Baseline
 
-In the early 1900s the copywriter John E. Kennedy defined advertising as salesmanship in print. Claude Hopkins built on the idea in *Scientific Advertising*: an advertisement is a salesperson multiplied, so hold it to a salesperson's standards. Would this sentence help someone sell face to face? Would a good salesperson open with a clever pun, or with what the customer cares about? Would they stop talking after thirty seconds if the buyer was still asking questions?
+In the early 1900s the copywriter John E. Kennedy defined advertising as salesmanship in print. Claude Hopkins built on the idea in *Scientific Advertising*: an advertisement is a salesperson multiplied, so hold it to a salesperson's standards. Would this sentence help someone sell face to face? Would a good salesperson open with a clever pun, or with what the customer cares about?
 
-The principle clears away a lot of confusion. A page is not there to impress, entertain or win awards. It is there to do what your best salesperson does: find out what the buyer wants, show that you can deliver it, deal with doubts and ask for the order.
+The principle clears away a lot of confusion. A page is not there to impress, entertain or win awards.
 
 ## The Upgrade
 
@@ -56,8 +56,6 @@ In a conversation some questions never get asked, because the situation answers 
 5. **What happens right after I pay?** The salesperson walks them through it. The page must describe the first day.
 6. **What if it does not work for me?** Often unspoken because it sounds rude.
 7. **Why now rather than next month?** Only if there is a true reason. If there is none, do not invent one.
-
-One more limit: a single conversation is a single buyer. Use it for the first outline, then check it against two more before you draft.
 
 ## How to Apply It
 
@@ -96,15 +94,13 @@ Her outline becomes:
 8. "What if we get stuck?" - weekly video review; refund terms
 ```
 
-Her philosophy section is gone. Nobody on a call ever asked for it.
+Her philosophy section is gone; no buyer ever asked for it.
 
 ## Common Mistakes
 
 - **Outlining from your pitch deck.** That is the order you like to talk in. Use the order the buyer asked in.
 - **Tidying the buyer's wording.** "How is this different from treats?" beats "Our unique methodology". Keep their phrasing in the subhead.
-- **Using only your smoothest call.** A buyer who arrived sold asked nothing. Choose a call with real doubts.
 - **Skipping the silent list.** Cost and next steps are the questions people are least likely to voice and most likely to leave over.
-- **Treating one buyer as the market.** Confirm with two more conversations before drafting.
 
 ## Action Step
 

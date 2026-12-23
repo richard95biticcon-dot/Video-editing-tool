@@ -59,7 +59,7 @@ Question 1 uses a simple calculation:
 Sales needed to pay for one refund = cost of one refund / gross profit per sale
 ```
 
-Refund cost includes the money returned and any unrecoverable delivery cost. The two-sale line is a rule of thumb, not a benchmark.
+The cost of one refund is the money you hand back, less anything you can recover, such as a product you can resell. When the delivery cost is already spent, that is the full price. The two-sale line is a rule of thumb, not a benchmark.
 
 Question 5 matters most in fields such as health, finance and legal services, where regulators or professional bodies commonly restrict outcome promises and testimonials. The rules differ by country and profession. This lesson is educational, not legal advice.
 
@@ -80,7 +80,7 @@ Question 5 matters most in fields such as health, finance and legal services, wh
 1. **Margin: no.** Therapist time and room costs take $630 of the $900, leaving $270 gross profit. A full refund after six weeks costs the $900 returned, with the $630 of delivery already spent. That is $900 / $270, more than three sales to pay for one refund.
 2. **Frequency: no.** Most patients finish a course of treatment and do not return within the year.
 3. **Sales cycle: yes.** One person decides, usually within days.
-4. **Capacity: no.** The diary has room for about 12 more patients a week.
+4. **Capacity: no.** The clinic takes on about 15 new patients a week and the diary has room for about 12 more, so doubled demand would overflow it.
 5. **Claims: no.** Health advertising rules where Tomas practises restrict promises of a cure, and his professional body has its own code.
 
 Four noes. Tomas keeps the principles and rebuilds the tactics:
@@ -108,23 +108,23 @@ Draw the five-question table on one page and answer each question for your busin
 ### Q1. A custom furniture maker earns $400 gross profit on a $2,000 table, and a refunded table cannot be resold. Which guarantee fits?
 - [ ] A full money-back guarantee, because bold guarantees always raise sales
 - [ ] No commitments of any kind, because guarantees are too risky
-- [ ] A money-back guarantee hidden in the small print
+- [ ] A money-back guarantee limited to the first 30 days after delivery
 - [x] A service guarantee such as free repair or adjustment within a stated period
 
-**Why:** One refund would cost the profit of five sales, so question 1 fails. The adaptation keeps risk reversal while changing its form to something the margin can carry.
+**Why:** One refund would cost the profit of five sales, so question 1 fails, and a time limit does not change that sum. The adaptation keeps risk reversal while changing its form to something the margin can carry.
 
 ### Q2. An enterprise software seller with a five-month, six-person buying process wants to use a "sign today" bonus. What does the fit check advise?
 - [ ] Use it, because urgency works on every buyer
-- [x] Drop urgency closing and give each meeting a defined next step with material the buyer can share internally
+- [x] Drop the urgency bonus and end each meeting with a defined next step
 - [ ] Shorten the sales cycle by refusing to meet more than one stakeholder
 - [ ] Double the bonus so the deadline feels stronger
 
-**Why:** Question 3 fails: no single person can decide quickly. Progress between stages is what can be influenced.
+**Why:** Question 3 fails: no single person can decide quickly. Progress between stages is what can be influenced, helped by material the buyer can share internally.
 
 ### Q3. A business answers no to four of the five questions. What is the right conclusion?
 - [ ] Hormozi's books have nothing to offer it
 - [ ] It should change its business model to match the playbook
-- [x] Use the books for principles and design the tactics around its own model
+- [x] Keep the principles and build its own tactics
 - [ ] Apply the playbook unchanged and see what happens
 
 **Why:** Three or more noes means the tactics will not transfer, but principles such as clear offers and knowing your numbers still apply.

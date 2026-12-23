@@ -117,7 +117,7 @@ Pull up the last 20 replies, survey answers or enquiry messages from new subscri
 - [ ] Write it a full five-email sequence right away, before the bucket grows
 - [ ] Make it the default path, so that everyone receives those emails
 - [ ] Double the number of answers so that the split between them is finer
-- [x] Fold it into a neighbouring bucket or the general path
+- [x] Fold it into a neighbouring bucket or the general path for now
 
 **Why:** 200 × 0.25 × 0.10 is five people a month, far too few to justify separate emails or to learn whether they work.
 

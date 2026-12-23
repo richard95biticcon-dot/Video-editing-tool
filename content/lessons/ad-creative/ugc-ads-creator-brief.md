@@ -31,7 +31,7 @@ UGC (user-generated content, here meaning ads filmed by customers or paid creato
 
 ## The Upgrade
 
-The baseline says who should speak. It says nothing about how to brief them, and that is where most UGC goes wrong. A marketer writes a script full of brand phrases, the creator reads it, and viewers hear an advertiser wearing a borrowed face. The similarity is gone. Three changes fix it.
+Choosing the right witness is half the job. The other half is how you brief them, and that is where most UGC goes wrong. A marketer writes a script full of brand phrases, the creator reads it, and viewers hear an advertiser wearing a borrowed face. The similarity is gone. Three changes fix it.
 
 ### 1. Brief four beats, not lines
 
@@ -105,7 +105,7 @@ Take one creator or customer video you have run or plan to run. On one page, wri
 
 ### Q1. A creator sends back a take in which she reads your three brand taglines perfectly. What is the best next step?
 - [ ] Run it, because the messaging is accurate
-- [ ] Add captions so the taglines are easier to read
+- [ ] Add captions so the taglines are easier to read with the sound off
 - [x] Ask her to re-film, answering the beat questions in her own words
 - [ ] Replace her with a creator who has a larger following
 
@@ -113,11 +113,11 @@ Take one creator or customer video you have run or plan to run. On one page, wri
 
 ### Q2. You sell a meal-planning app for parents of children with food allergies. Which creator should you brief?
 - [ ] A fitness creator with a very large audience who has never used the app
-- [x] A parent of an allergic child with a small audience who has used the app for a month
+- [x] A parent of an allergic child, small audience, a month of real use
 - [ ] A professional actor who can play a stressed parent convincingly
 - [ ] A chef who will describe the app's features accurately
 
-**Why:** She matches the buyer's situation and setting and has real use to report. The actor posing as a customer would also break the honesty rules.
+**Why:** This parent matches the buyer's situation and setting and has real use to report. The actor posing as a customer would also break the honesty rules.
 
 ### Q3. A creator tried your product for two weeks and noticed no change. What do you do with beat three?
 - [ ] Give her a result reported by another customer to describe as her own

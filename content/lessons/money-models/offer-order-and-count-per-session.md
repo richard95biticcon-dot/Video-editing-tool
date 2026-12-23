@@ -31,7 +31,7 @@ Both observations hold up. A committed buyer is more receptive, and a one-click 
 
 ## The Upgrade
 
-Sugarman tells you the door is open. He does not tell you how many times you can walk through it. Sequences built on the principle alone tend to grow until the buyer clicks through five pages to reach their receipt. Three rules and one measurement fix that.
+Sugarman shows that the door is open. How many times you can walk through it is left to you, and sequences built on the principle alone tend to grow until the buyer clicks through five pages to reach their receipt. Three rules and one measurement set the limit.
 
 ### Rule 1: Order by relevance, not by price
 
@@ -70,7 +70,7 @@ The right count is the highest one where net value per buyer is still rising.
 
 ## How to Apply It
 
-1. **List every offer** a buyer can currently see between clicking buy and reaching the confirmation page.
+1. **Walk through your own checkout** and write down every offer a buyer can see between clicking buy and reaching the confirmation page.
 2. **Label each one** completes, accelerates, extends or unrelated. Move the last two categories out of the session and into follow-up.
 3. **Reorder** what remains by strength of relevance.
 4. **Set the cap and the stop rule** in your checkout tool or sales script.
@@ -80,11 +80,11 @@ The right count is the highest one where net value per buyer is still rising.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Selvedge Studio sells downloadable sewing patterns. A typical order is one $14 pattern. After payment, buyers currently see four offers in price order: a $149 video course, a $59 pattern bundle, a $29 fitting guide, and a $9 printable size chart.
+*Hypothetical business; numbers are illustrative.* Selvedge Studio sells downloadable sewing patterns. A typical order is one $14 pattern. After payment, buyers currently see four offers in price order: a $149 video course, a $29 fitting guide, a $19 sew-along video for the pattern just bought, and a $9 printable size chart.
 
-Labelling them changes the order. The fitting guide completes the purchase, since most returns to the help desk are about fit. The size chart also completes it and is small enough to be a checkout bump. The bundle extends. The course extends too, and its price reopens the whole buying decision.
+Labelling them changes the order. The fitting guide completes the purchase, since most returns to the help desk are about fit. The size chart also completes it and is small enough to be a checkout bump. The sew-along accelerates: the same garment with fewer wrong turns. The course extends, and its price reopens the whole buying decision.
 
-The new session: size chart as a bump, the fitting guide first after payment, then the bundle, and stop. The course moves to an email on day ten.
+The new session: size chart as a bump, the fitting guide first after payment, then the sew-along, and stop. The course moves to an email on day ten.
 
 For three months, buyers are split at random. Group A sees the old four-offer flow. Group B sees the new flow.
 
@@ -96,7 +96,7 @@ For three months, buyers are split at random. Group A sees the old four-offer fl
 | 90-day repeat gross profit | $540 | $790 |
 | **Net value** (before support cost) | **$1,690** | **$1,910** |
 
-Group A wins the session by $130 and loses the quarter by $220, before counting the time spent answering nine complaints. The owner keeps the shorter flow and plans the next test: bump plus one, to see whether the bundle is also earning its place.
+Group A wins the session by $130 and loses the quarter by $220, before counting the time spent answering nine complaints. The owner keeps the new flow. Because order and count both changed, this test cannot say which did the work, so the next one changes only the count: bump plus one against bump plus two, to see whether the sew-along is earning its place.
 
 ## Common Mistakes
 
@@ -112,19 +112,19 @@ Buy your own product with a test card and screenshot every offer between the buy
 
 ## Quiz
 
-### Q1. A buyer of a $40 planner template is shown, in order: a $300 coaching call, a $12 set of matching inserts, and a $25 tutorial on setting the planner up. Which reordering follows the relevance rule?
-- [ ] Coaching call, tutorial, inserts, from highest price down
-- [ ] Inserts, tutorial, coaching call, from lowest price up
-- [x] Tutorial first, inserts second, coaching call moved to a later email
-- [ ] Keep all three but add a discount on the coaching call
+### Q1. A buyer of a $40 planner template is shown, in order: a $300 coaching call, a $12 video walkthrough of setting the planner up, and a $25 pack of the dated pages the template needs after its sample month. Which reordering follows the relevance rule?
+- [ ] Coaching call, dated pages, walkthrough, from highest price down
+- [ ] Walkthrough, dated pages, coaching call, from lowest price up
+- [x] Dated pages, then walkthrough; coaching call in a later email
+- [ ] Keep all three in place but add a discount on the coaching call
 
-**Why:** The tutorial makes the purchase work sooner and the inserts complete it. The coaching call is a new, larger decision that belongs outside the session.
+**Why:** The dated pages complete the purchase, since the planner is harder to use without them, and the walkthrough accelerates it. The coaching call is a new, larger decision that belongs outside the session.
 
 ### Q2. Your data shows buyers who saw three offers have a higher repeat-purchase rate than those who saw one. In your flow, the third offer appears only to people who accepted the second. What can you conclude?
-- [ ] Three offers build loyalty, so add a fourth
+- [ ] Three offers build loyalty, so a fourth should build even more
 - [ ] The third offer should become the first
 - [ ] Repeat purchase is unaffected by offer count
-- [x] Nothing yet, because the groups differ in keenness; assign the cap at random and compare again
+- [x] Nothing yet; assign the cap at random and compare again
 
 **Why:** People who accept offers are already more engaged, so the difference may come from who they are. Random assignment isolates the effect of the count.
 

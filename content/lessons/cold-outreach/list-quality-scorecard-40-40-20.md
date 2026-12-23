@@ -80,7 +80,6 @@ Timing is tracked separately because many good prospects show no visible trigger
 4. **Mark four columns** pass or fail: F, R, A, T.
 5. **Calculate the sendable rate and the timing rate.**
 6. **Apply the threshold.** If the answer is repair, name the weakest part and fix only that.
-7. **Record the score and date** next to the list name, so you can compare sources later.
 
 ## Worked Example
 
@@ -93,7 +92,7 @@ Before sending, she samples every 28th row to get 50 records.
 - **Accuracy:** 44 pass. Six people have left their company.
 - **Timing:** 9 pass, each with a recent announcement about entering a new country.
 
-Only 24 records pass all three gates: a sendable rate of 48 percent. Sent as it stands, more than half of her effort would land on people who could never buy, and she would have blamed the email.
+Only 24 records pass all three gates: a sendable rate of 48 percent. Sent as it stands, she would have blamed the email.
 
 Fit is the weakest part, so she repairs the filters: manufacturers only, with a regulatory or quality role in the company, selling in more than one country. The list shrinks to 520. A fresh 20-record sample scores 17 sendable, 85 percent. Now she writes, and she contacts the new-market accounts first.
 
@@ -103,7 +102,6 @@ Fit is the weakest part, so she repairs the filters: manufacturers only, with a 
 - **Scoring generously.** "They might need it" is a fail. If you would not bet a personal phone call on the record, mark it down.
 - **Fixing copy when the score says fix the list.** Below the threshold, a rewrite changes nothing. Do the repair.
 - **Treating a bigger list as a better one.** A 500-record list at 85 percent sendable beats a 1,400-record list at 48 percent and does less harm to your sending reputation.
-- **Grading once and never again.** Data goes stale as people change jobs. Re-sample any list you have not touched for a few months.
 
 ## Action Step
 

@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-After a live event your registrants are in three different places: some heard the whole offer, some left before it, and some never arrived. One replay email treats them as the same person. Follow-up that begins where each one stopped is more useful to them and usually sells more than a single blast.
+After a live event your registrants are in three different places: some heard the whole offer, some left before it, and some never arrived. One replay email treats them as the same person. Follow-up that begins where each one stopped is more useful to them, and you can measure whether it sells more than a single blast.
 
 ## The Baseline
 

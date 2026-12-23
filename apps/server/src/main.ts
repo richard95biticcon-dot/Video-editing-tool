@@ -40,13 +40,18 @@ export function startServer(options: CreateAppOptions = {}): Promise<RunningServ
         // (up to the grace period), 4. only then close the database.
         const drained = new Promise<void>((done) => server.close(() => done()));
         guild.ctx.realtime.disconnectAll();
-        if ('closeIdleConnections' in server) server.closeIdleConnections();
+        // Keep-alive sockets become idle as their last response finishes; keep sweeping them until none are left.
+        const closeIdle = (): void => {
+          if ('closeIdleConnections' in server) server.closeIdleConnections();
+        };
+        closeIdle();
+        const sweep = setInterval(closeIdle, 100);
         const force = setTimeout(() => {
           log.warn('Some connections did not close in time; closing them now');
           if ('closeAllConnections' in server) server.closeAllConnections();
         }, SHUTDOWN_GRACE_MS);
-        force.unref();
         await drained;
+        clearInterval(sweep);
         clearTimeout(force);
         await guild.close();
       })();
@@ -72,6 +77,12 @@ export function startServer(options: CreateAppOptions = {}): Promise<RunningServ
         lessons: guild.ctx.content.totals.lessons,
         tracks: guild.ctx.content.totals.tracks,
       });
+      if (config.isProduction && !config.standalone && !config.publicUrlConfigured) {
+        log.warn(
+          'PUBLIC_URL is not set. Set it to the https:// address members use, otherwise browsers on that address ' +
+            'may be refused when the server sits behind a proxy that rewrites the Host header.',
+        );
+      }
       if (!webBuildExists(config)) {
         log.info(
           config.isProduction

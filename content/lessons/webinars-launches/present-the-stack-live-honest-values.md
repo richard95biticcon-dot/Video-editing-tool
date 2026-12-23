@@ -11,7 +11,7 @@ objectives:
   - "Assign each stated value a source that a skeptical attendee could check"
   - "Sequence and pace the reveal so each component answers a problem the buyer already recognises"
 builds_on:
-  - "Russell Brunson — Expert Secrets: the Stack, revealing the offer one component at a time and recapping the growing whole before the price"
+  - "Russell Brunson — Expert Secrets: the Stack (which he credits to Armand Morin), revealing the offer one component at a time and recapping the growing whole before the price"
   - "Alex Hormozi — $100M Offers: bonuses should each solve a specific obstacle the buyer expects to face"
 tags: ["webinars", "offer-stack", "pricing", "pitch", "trust"]
 updated: "2026-12"
@@ -23,7 +23,7 @@ A stack works when the buyer finishes it understanding exactly what they get and
 
 ## The Baseline
 
-Russell Brunson's Stack, taught in *Expert Secrets*, solves a real presentation problem. If you list an offer once and move on, people remember only the last thing you said and weigh the price against that single item. So you introduce the first component on a slide by itself, explain it, then show a slide listing everything revealed so far. You add the next component, and show the list again, now one line longer. By the time the price appears, the audience has seen the whole offer several times and compares the price with all of it.
+The Stack, which Russell Brunson teaches in *Expert Secrets* and credits to Armand Morin, solves a real presentation problem. If you list an offer once and move on, people remember only the last thing you showed them and weigh the price against that single item. So you introduce the first component on a slide by itself, explain it, then show a slide listing everything revealed so far. You add the next component, and show the list again, now one line longer. By the time the price appears, the audience has seen the whole offer several times and compares the price with all of it.
 
 The repetition is sound teaching practice: one new idea at a time, with a running summary.
 

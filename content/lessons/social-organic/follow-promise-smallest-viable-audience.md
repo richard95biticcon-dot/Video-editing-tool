@@ -41,8 +41,8 @@ Each slot has a test:
 
 | Slot | Weak | Strong | Test |
 | --- | --- | --- | --- |
-| Who | "Business owners" | "Owners of two-to-five-chair dental practices" | Could a person say "that's me" or "that's not me" at once? |
-| Change | "Grow" | "Fill hygiene appointments without discounting" | Is it something they would say they want, in their words? |
+| Who | "Business owners" | "Owners of single-site veterinary clinics" | Could a person say "that's me" or "that's not me" at once? |
+| Change | "Grow" | "Fill weekday appointments without discounting" | Is it something they would say they want, in their words? |
 | What and how often | "Tips and insights" | "One front-desk script every Tuesday and Thursday" | Could they picture the next post? |
 
 The promise is a working tool first. A shortened form may go in your bio later; "Write a Bio That Says Who You Help, How, and Why to Follow" covers that.
@@ -58,7 +58,7 @@ Compare the answers with your promise.
 
 - **Both match:** your posts keep the promise. Low growth is a reach or profile problem.
 - **They name the audience but cannot predict the fourth post:** the audience is clear and the content wanders. Tighten the "what".
-- **They cannot name either:** the account has a topic problem. More posting, better hooks and different timing will not fix it, because new visitors have no bet to place.
+- **They cannot name either:** the account has a topic problem. More posting, better opening lines and different timing will not fix it, because new visitors have no bet to place.
 
 This matters because the usual response to slow growth is to chase reach. If a stranger cannot predict your next post, extra reach only sends more people to a profile that gives them no reason to stay.
 
@@ -69,7 +69,7 @@ Accounts run by people will drift, and some drift is healthy. The rule sets the 
 > A post may change the topic or the audience, never both.
 
 - **On-promise:** promised audience, promised topic.
-- **One step off:** the same audience with an adjacent topic, or the same topic told through a personal angle.
+- **One step off:** the promised audience with an adjacent topic, which includes a personal story that bears on the topic; or the promised topic for a neighbouring audience.
 - **Two steps off:** a different audience and a different topic. It goes somewhere else, or nowhere.
 
 Keep one-step posts to at most one in five, so the three most recent posts will nearly always still pass the test.
@@ -124,12 +124,12 @@ Write your follow promise with the formula. Then send screenshots of your three 
 **Why:** The audience came through clearly; the content wandered. The fix is in the "what" slot, not in reach or in the "who".
 
 ### Q2. Your promise is weekday pricing advice for wedding photographers. Which post fits the one-step rule?
-- [ ] A review of a new season of a television drama
-- [ ] Pricing advice for software companies
-- [ ] A general post about productivity for anyone who is self-employed
-- [x] The story of the first time you raised your own photography prices and what you felt
+- [ ] A review of the television drama everyone is discussing this month
+- [ ] Fundraising advice for founders of software startups
+- [ ] A list of productivity apps for corporate project managers
+- [x] How you plan your own bookings after burning out one peak wedding season
 
-**Why:** It keeps the same audience and topic and changes only the angle to a personal one. The others change both the topic and the audience.
+**Why:** It keeps the promised audience and moves the topic one step, to an adjacent subject told from your own experience. Each of the others changes both the audience and the topic.
 
 ### Q3. You tag your last ten posts and find eight are consistent with one another but describe a different audience from the promise you wrote, and those eight get your best responses. What is the sensible move?
 - [x] Rewrite the promise to match what the posts and the response are telling you

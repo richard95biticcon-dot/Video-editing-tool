@@ -18,13 +18,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Your ad account is a business asset with a history: its conversion data, its audiences and its standing with the platform took time and money to build. Advertisers usually lose access through ordinary events: a freelancer leaves, a card expires, a login is compromised, or rejected ads trigger a restriction. Each is preventable.
+Advertisers usually lose access to an ad account through ordinary events: a freelancer leaves, a card expires, a login is compromised, or rejected ads trigger a restriction. What goes with the account took time and money to build: its conversion data, its audiences and its standing with the platform. Each of those events is preventable.
 
 ## The Baseline
 
 Established practice across the major platforms comes to three points.
 
-- **Own the container.** Create a business-level account (at the time of writing Meta calls it a business portfolio, TikTok a Business Center, and others have their own terms) in the name of the company, and hold the ad account, the page or profile, the pixel or dataset, the product catalog and the payment method inside it.
+- **Own the container.** Create a business-level account (at the time of writing Meta calls it a business portfolio, TikTok a Business Center, and others have their own terms) in the name of the company, and hold the ad account, the page or profile, the pixel or dataset (the tracking code that reports site actions to the platform), the product catalog and the payment method inside it.
 - **Grant roles, not logins.** People and agencies get access as partners or users with the least permission the job needs. Nobody shares a password.
 - **Read the advertising policies before launching.** Health, finance, employment, housing and similar categories carry extra rules.
 
@@ -32,7 +32,7 @@ This advice is sound, but it arrives as scattered tips and says little about the
 
 ## The Upgrade
 
-Three tools turn the advice into something you can check, follow and measure.
+What follows is a checklist to complete, a flow for the day an ad is rejected, and one number to watch.
 
 ### 1. The pre-flight checklist
 
@@ -42,7 +42,7 @@ Complete this before spending, and again every quarter.
 | --- | --- |
 | **Asset ownership** | Ad account, page, pixel, catalog and domain all sit in *your* business account. An agency has partner access, not ownership. |
 | **Two administrators** | At least two trusted people at the company have full admin rights, each using their own login. |
-| **Two-factor login** | Turned on for every person with access, and required at the business-account level where the platform allows. |
+| **Two-factor login** | A second proof of identity beyond the password, such as a code from a phone app. Turned on for every person with access, and required at the business-account level where the platform allows. |
 | **Verified domain and business** | Domain verification done; business verification completed if the platform offers it. |
 | **Backup payment method** | A second card or method on file, plus a calendar reminder a month before either expires. |
 | **Access list reviewed** | Every user and partner is someone currently working with you. Leavers are removed the day they leave. |
@@ -121,7 +121,7 @@ Open your business account and write down, for each of these, the name of the ow
 ### Q1. An agency offers to set up a new ad account inside its own business account and manage everything, saying it is faster. What should you do?
 - [ ] Accept, since agencies handle this routinely
 - [ ] Accept, but ask for the agency's login details as a backup
-- [x] Create the ad account inside your own business account and give the agency partner access
+- [x] Create it in your own business account and give the agency partner access
 - [ ] Decline to use an agency at all
 
 **Why:** Whoever holds the asset in their business account controls it. Partner access lets the agency do the work while the data and history stay with you; shared logins create a different risk.
@@ -136,7 +136,7 @@ Open your business account and write down, for each of these, the name of the ow
 
 ### Q3. Your rejection rate was 5 percent for three months and is 25 percent this month, mostly for one policy. What is the best next move?
 - [ ] Submit more ads so the approved ones outnumber the rejected
-- [x] Pause new submissions, find the shared cause, and correct the creative brief
+- [x] Pause new submissions, find the shared cause and fix the brief
 - [ ] Request review on every rejected ad
 - [ ] Ignore it, because individual rejections carry no consequence
 

@@ -75,6 +75,8 @@ Verdict on CPA across the observation period:
   Over break-even ............... return to the previous budget the same day.
 ```
 
+Break-even CPA is the cost at which a new customer brings neither profit nor loss.
+
 The observation period exists because single days lie. The rollback line exists because, without it, a bad step
 turns into a debate that lasts two weeks while the money keeps going out.
 
@@ -93,7 +95,7 @@ turns into a debate that lasts two weeks while the money keeps going out.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettle Row Coffee sells a roast-to-order coffee subscription.
+*Hypothetical business; numbers are illustrative.* Bristlecone Shave sells razor blade refills on subscription.
 Its one prospecting campaign spends $400 a day. Target CPA is $40, break-even CPA is $52, and the last seven
 days produced 84 subscribers at $33.
 
@@ -104,10 +106,10 @@ to go straight to $800 because the month was going well. The card says otherwise
 - **Observe:** three full days and at least $400 of spend at the new level, so through Friday.
 - **Result:** $1,440 spent, 39 subscribers, CPA $36.92. Under target, so the step is confirmed.
 
-Headroom is now 7.7%, which reads as hold. Kettle Row holds for a week, CPA settles at $35 (12.5% headroom), and
+Headroom is now 7.7%, which reads as hold. Bristlecone holds for a week, CPA settles at $35 (12.5% headroom), and
 a second step takes the budget to $570. This time the observation period returns a CPA of $54, above break-even.
-The budget goes back to $480 that afternoon. Nobody argues about it, because the decision was made on Tuesday of
-the week before.
+The budget goes back to $480 that afternoon. Nobody argues about it, because the decision was written on the
+card before the step was taken.
 
 The founder now knows something worth having: with the current ads, this campaign's comfortable level is around
 $480 a day. The next growth has to come from new creative or new territory, not from the budget field.
@@ -141,7 +143,7 @@ into your change log, even if the table says hold.
 
 ### Q2. You raised a budget on Monday. On Tuesday the CPA is far above break-even. Your step card says to observe for three full days and 10 x target CPA in spend. What should you do?
 - [x] Keep observing until the written period ends, then apply the verdict
-- [ ] Roll back immediately because the trigger has been hit
+- [ ] Roll back immediately, because a CPA over break-even is the written rollback trigger
 - [ ] Raise the budget again to push through the learning period
 - [ ] Swap in new ads to bring the cost down
 

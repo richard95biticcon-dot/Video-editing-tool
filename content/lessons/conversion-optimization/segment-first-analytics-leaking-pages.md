@@ -72,19 +72,19 @@ Two cautions. Take conversion totals from your backend, where orders and leads a
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chairside sells appointment-scheduling software to dental clinics and counts demo requests. Over four weeks its three paid landing pages look like this:
+*Hypothetical business; numbers are illustrative.* Wrenfield Print makes custom packaging for small brands and counts sample-kit requests. Over four weeks its three paid landing pages look like this:
 
-| Page | Visitors | Demo requests | Rate |
+| Page | Visitors | Sample requests | Rate |
 | --- | --- | --- | --- |
-| Reduce no-shows | 4,000 | 120 | 3.0% |
-| Online booking | 2,500 | 100 | 4.0% |
-| Switch from your current system | 900 | 9 | 1.0% |
+| Mailer boxes | 4,000 | 120 | 3.0% |
+| Product labels | 2,500 | 100 | 4.0% |
+| Tissue and inserts | 900 | 9 | 1.0% |
 
-The group's combined rate is 229 out of 7,400, about 3.1%. The marketer's instinct is to fix the "switch" page, the obvious laggard. Its score is 900 x (3.1% - 1.0%), about 19 demo requests, resting on nine conversions, which is too thin to rank.
+The group's combined rate is 229 out of 7,400, about 3.1%. The marketer's instinct is to fix the "tissue and inserts" page, the obvious laggard. Its score is 900 x (3.1% - 1.0%), about 19 sample requests, resting on nine conversions, which is too thin to rank.
 
-The no-shows page sits almost exactly at the group rate, so its page-level score is near zero. The device cut inside it tells a different story: phones bring 2,400 visitors at 1.5% (36 requests) while desktop brings 1,600 at 5.25% (84). Scoring phones against desktop gives 2,400 x 3.75%, about 90 requests a month.
+The mailer boxes page sits almost exactly at the group rate, so its page-level score is near zero. The device cut inside it tells a different story: phones bring 2,400 visitors at 1.5% (36 requests) while desktop brings 1,600 at 5.25% (84). Scoring phones against desktop gives 2,400 x 3.75%, about 90 requests a month.
 
-The finding sentence: "On the no-shows page, phone visitors convert at 1.5% against 5.25% on desktop, costing roughly 90 demo requests a month." That is where recordings and a phone walkthrough go next. Whether phone traffic can ever fully match desktop is unknown, so 90 is a ceiling, not a promise.
+The finding sentence: "On the mailer boxes page, phone visitors convert at 1.5% against 5.25% on desktop, costing roughly 90 sample requests a month." That is where recordings and a phone walkthrough go next. Whether phone traffic can ever fully match desktop is unknown, so 90 is a ceiling, not a promise.
 
 ## Common Mistakes
 
@@ -101,8 +101,8 @@ Export one table from your analytics: landing pages with visitors and conversion
 ## Quiz
 
 ### Q1. Page A has 300 visitors at 0.5% and Page B has 6,000 visitors at 2.5%. Comparable pages convert at 3.5%. Which deserves research first?
-- [ ] Page A, because its rate is furthest below the comparable rate
 - [x] Page B, because its gap multiplied by traffic is far larger
+- [ ] Page A, because its rate is furthest below the comparable rate
 - [ ] Neither, because both are below the comparable rate
 - [ ] Page A, because small pages are quicker to fix
 
@@ -117,9 +117,9 @@ Export one table from your analytics: landing pages with visitors and conversion
 **Why:** Consent choices and tracking limits remove sessions from analytics, so totals are understated. Ratios between segments remain useful because the loss affects both sides of the comparison in a broadly similar way.
 
 ### Q3. A landing page converts at the same rate as its sibling pages. What does the segment-first method tell you to do before moving on?
-- [x] Split it by device and source, because an average page can hide one badly served group
 - [ ] Mark it as healthy and exclude it from future analysis
 - [ ] Redesign it anyway, since average is not good enough
+- [x] Split it by device and source, because an average page can hide one badly served group
 - [ ] Compare it with the blog to find a larger gap
 
 **Why:** A page-level rate is itself an aggregate. A strong segment can mask a weak one, and the loss only appears when the page is cut again.

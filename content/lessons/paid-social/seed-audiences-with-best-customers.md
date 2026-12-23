@@ -91,17 +91,17 @@ Export your customer list for the last twelve months into a spreadsheet, add a g
 - [ ] Upload all 900 as the seed, since ranking has failed
 - [ ] Buy a third-party email list to pad the seed
 - [ ] Abandon customer lists and rely on interests instead
-- [x] Widen the seed to the top 30 to 40 percent and check the matched size again
+- [x] Widen the seed to the top 30 to 40 percent and recheck
 
 **Why:** The size check comes before the ideal cut. A wider ranked slice keeps most of the quality signal while giving the platform enough matched people.
 
-### Q2. After switching to a top-customer seed, cost per first purchase rises 12 percent while 60-day gross profit per new customer rises 35 percent. How should you read this?
-- [ ] The change failed because CPA went up
-- [x] The change is working, because each new customer is worth more than the extra cost
+### Q2. After switching to a top-customer seed, cost per first purchase rises from 25 to 28 dollars while 60-day gross profit per new customer rises from 40 to 54 dollars. How should you read this?
+- [ ] The change failed, because the cost of a first purchase went up
+- [x] The change is working: each customer adds more than the extra cost
 - [ ] The result is meaningless until CPA returns to its old level
 - [ ] The seed should be replaced with the full customer list
 
-**Why:** The goal was more profitable buyers, not cheaper ones. Profit per customer rose faster than acquisition cost, which is the outcome the seed was meant to produce.
+**Why:** The goal was more profitable buyers, not cheaper ones. Each new customer costs 3 dollars more and returns 14 dollars more, which is the outcome the seed was meant to produce.
 
 ### Q3. Which list should be attached as an exclusion to a prospecting campaign?
 - [x] Every past buyer and current subscriber

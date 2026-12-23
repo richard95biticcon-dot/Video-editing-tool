@@ -29,7 +29,7 @@ The practical conclusion is that a business with one price is leaving the top en
 
 ## The Upgrade
 
-The curve describes customer bases in general. It does not guarantee the shape of yours, and it says nothing about whether you can deliver what the top group wants. Sellers read the idea, spend three months building a high-ticket program, and discover that their top spenders were loyal, not hungry. Three additions turn the curve into a test.
+The curve describes customer bases in general. Yours may have a different shape, and a hungry top group is no use if you cannot deliver what it wants. Sellers read the idea, spend three months building a high-ticket program, and discover that their top spenders were loyal, not hungry. A ranking, a capacity sum and a deposit rule make the curve something you test.
 
 **1. Rank on two signals, not one.** Spend shows ability to pay. Engagement shows wanting more. Give each customer one point for each of these:
 
@@ -73,13 +73,13 @@ Then track two numbers: **premium take rate** (deposits divided by people in the
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fretwork Studio is an online guitar membership with 1,400 members paying $29 a month. The founder, Dalia, scores the list and finds 70 members at 4 or 5 points. Their requests cluster around one thing: recording their own songs.
+*Hypothetical business; numbers are illustrative.* Second Draft is an online fiction-writing membership with 1,400 members paying $29 a month. The founder, Dalia, scores the list and finds 70 members at 4 or 5 points. Their requests cluster around one thing: finishing a novel and getting it ready to submit.
 
-She can spare 2.5 hours a week. A cohort format needs a 90-minute weekly group session plus one 30-minute private call per member each month, so eight members fit. Mixing by a freelance engineer costs $400 per member. Her price floor comes out near $2,000; she sets the price at $3,600 for a six-month "Record Your First EP" program, eight seats, with a $300 refundable deposit. Her go number is six.
+She can spare 2.5 hours a week. A cohort format needs a 90-minute weekly group workshop plus one 30-minute private call per member each month, so eight members fit: the workshop takes 1.5 hours and eight calls a month take about an hour a week. Each member uses about 8 of her hours over six months, which she values at $200 each, and a freelance editor's manuscript report costs $400 per member. Her price floor is 8 x $200 + $400 = $2,000; she sets the price at $3,600 for a six-month "Finish Your Manuscript" program, eight seats, with a $300 refundable deposit. Her go number is six.
 
 She messages all 70 personally. Nine pay a deposit in 14 days: a take rate of about 13%. Eight get seats and one joins a waitlist.
 
-Over six months the program brings roughly $24,700 in gross profit after mixing and payment fees. The membership produces about $207,000 in the same period, so the back end is close to 11% of total gross profit from 0.6% of members. Dalia keeps it, and keeps the cap at eight.
+Over six months the program brings roughly $24,700 in gross profit after editing and payment fees. The membership produces about $207,000 in the same period, so the back end is close to 11% of total gross profit from 0.6% of members. Dalia keeps it, and keeps the cap at eight.
 
 ## Common Mistakes
 
@@ -97,24 +97,24 @@ Open your customer export and score your top 30 spenders on the five signals. Li
 
 ### Q1. You pitch a described premium offer to 50 top-scored customers with a go number of five. After 14 days you have two deposits and several warm replies saying "maybe later." What do you do?
 - [ ] Build it anyway, since warm replies show demand
-- [x] Refund both deposits, ask all respondents what was missing, and revise before testing again
+- [x] Refund both deposits and ask respondents what was missing
 - [ ] Halve the price and extend the deadline by a week
-- [ ] Tell the list only one seat remains to prompt a decision
+- [ ] Tell the list only one seat remains, to prompt a faster decision
 
-**Why:** The rule was set in advance so that enthusiasm could not overrule evidence. Deposits are the test; interest without payment is information for the next version.
+**Why:** The rule was set in advance so that enthusiasm could not overrule evidence. Deposits are the test; interest without payment is information for a revised version to test again.
 
 ### Q2. Which customer is the strongest candidate for a premium invitation?
-- [ ] A five-year subscriber on autopay who has not logged in for months
+- [ ] A five-year subscriber on autopay who has not logged in for several months
 - [ ] A new customer who bought your cheapest product yesterday
 - [ ] Someone who opens every email but has never purchased
-- [x] A top-quintile spender, active this month, who asked whether you offer one-to-one help
+- [x] A top-20% spender, active this month, who asked for one-to-one help
 
 **Why:** That customer combines ability to pay, current engagement and a stated wish for more, which is what the two-signal ranking is looking for.
 
 ### Q3. Your capacity math gives four seats, and twelve people pay deposits. What is the sound response?
-- [x] Fill four seats, waitlist the rest with deposits refunded or held by their choice, and consider a format that needs fewer hours per client
+- [x] Fill four seats, waitlist the rest and refund deposits on request
 - [ ] Accept all twelve and work the extra hours
 - [ ] Raise the price for the last eight after they have paid a deposit
 - [ ] Accept all twelve and quietly shorten the calls
 
-**Why:** Capacity was designed in to protect delivery and the core business. Strong demand is a reason to redesign the format, not to break the promise made on the page.
+**Why:** Capacity was designed in to protect delivery and the core business. Strong demand is a reason to consider a format that needs fewer hours per client, not to break the promise made on the page.

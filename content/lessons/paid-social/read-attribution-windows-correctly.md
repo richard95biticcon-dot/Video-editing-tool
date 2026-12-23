@@ -76,7 +76,7 @@ On modeled conversions: treat recent days as provisional, and judge on periods l
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Hammocks sells camping hammocks online with a target CPA of $48. Last month's report, read under a click-plus-view setting, makes retargeting look like the star.
+*Hypothetical business; numbers are illustrative.* Plume & Paper sells framed art prints online with a target CPA of $48. Last month's report, read under a click-plus-view setting, makes retargeting look like the star.
 
 | Campaign | Spend | Reported conversions | Reported CPA | Click-only conversions |
 | --- | --- | --- | --- | --- |
@@ -105,8 +105,8 @@ Open your ad account, pick your two highest-spend campaigns, and add click-only 
 
 ### Q1. A retargeting campaign reports 200 conversions under a click-plus-view setting and 70 under click-only. What should you conclude first?
 - [ ] The campaign is performing 65 percent better than it looks
-- [ ] The click-only number is wrong because it misses modeled conversions
-- [x] About 65 percent of its credit depends on views, so its reported CPA needs a discount before any budget decision
+- [ ] The click-only number is the wrong one, because it leaves out modeled conversions and late purchases the wider setting catches
+- [x] About 65 percent of its credit depends on views, so discount its reported CPA before any budget decision
 - [ ] View-through conversions should be removed from all reporting
 
 **Why:** View dependence is (200 - 70) / 200 = 65 percent. That does not make the result false, but it rests on the weakest evidence and should be discounted until tested.
@@ -121,8 +121,8 @@ Open your ad account, pick your two highest-spend campaigns, and add click-only 
 
 ### Q3. Your dashboard for one platform shows 150 purchases and a second platform shows 130, but your store recorded 210 orders from all sources. Which reading is sound?
 - [ ] The store is under-counting by 70 orders
-- [ ] The platform with the higher count deserves the larger budget
+- [ ] The platform with the higher count is driving more of the 210 orders and deserves the larger budget
 - [ ] Each platform should be credited with exactly half of the 210 orders
-- [x] The platforms are each crediting themselves under their own rules, so their totals cannot be added or ranked against each other directly
+- [x] Each platform credits itself under its own rules, so the totals cannot be added or ranked directly
 
 **Why:** Self-reported totals overlap because both platforms can claim the same order. They have to be reconciled against your own records or judged with blended measures.

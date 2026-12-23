@@ -42,7 +42,7 @@ Use the rule as a placement plan with three positions and three measurements.
 | Final day | **Celebrate and answer.** Participant results first, then decision questions for anyone considering | Questions only |
 | After the event | **Close.** Stated deadline, with follow-up to those who asked | By email |
 
-The peak of the event should be a participant win, so schedule the most satisfying task before or on the last day, away from the pitch. Presenting a day early gives people a night to think, which leads to steadier decisions than a pitch-and-close in one sitting. And the final day stays worth attending for someone who has already decided not to buy.
+The peak of the event should be a participant win, so schedule the most satisfying task before or on the last day, away from the pitch. Presenting a day early gives people a night to think, so nobody has to decide in the same sitting as the pitch. And the final day stays worth attending for someone who has already decided not to buy.
 
 ### The day-one script
 

@@ -79,7 +79,7 @@ Two ways to verify:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyroom sells stock-control software to independent restaurants. Its pricing page gets about 40,000 visitors a month and 3.0 percent start a free trial, which is 1,200 trials.
+*Hypothetical business; numbers are illustrative.* Mossbank sells membership software to amateur sports clubs. Its pricing page gets about 40,000 visitors a month and 3.0 percent start a free trial, which is 1,200 trials.
 
 A test of a redesigned plan comparison finishes with 20,000 visitors per arm: 600 trials on control, 672 on the variation. The observed relative lift is 12 percent. The interval runs from about 0.5 percent to about 23 percent.
 
@@ -92,7 +92,7 @@ The head of growth wants to tell the sales team to expect 144 more trials a mont
 - **Label:** fragile
 - **Verification:** holdback, read in six weeks, because a hire depends on the size
 
-Tallyroom ships to 90 percent of visitors and keeps 10 percent on the old page. After six weeks the holdback has 6,000 visitors and 180 trials (3.0 percent); the new page has 54,000 visitors and 1,728 trials (3.2 percent). That is a relative lift of roughly 7 percent, with an interval from about minus 9 to plus 22 percent.
+Mossbank ships to 90 percent of visitors and keeps 10 percent on the old page. After six weeks the holdback has 6,000 visitors and 180 trials (3.0 percent); the new page has 54,000 visitors and 1,728 trials (3.2 percent). That is a relative lift of roughly 7 percent, with an interval from about minus 9 to plus 22 percent.
 
 The honest reading: the change did not collapse, the best current estimate is a little over half the original figure, and the holdback is too small to pin it down further. The weekly lift was flat and new visitors showed a similar difference, so novelty is not the explanation; ordinary magnitude error is. The page stays; the hire waits until trial volume over matched months shows the need.
 

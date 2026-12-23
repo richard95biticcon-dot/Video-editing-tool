@@ -87,7 +87,7 @@ Give every test one theme from a short fixed list, such as *clarity of offer*, *
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Larkrise Walks sells small-group walking holidays. Its marketing team is three people.
+*Hypothetical business; numbers are illustrative.* Larkrise Garden Rooms sells self-assembly garden office kits online. Its marketing team is three people.
 
 At the end of the quarter the team counts:
 
@@ -96,7 +96,7 @@ At the end of the quarter the team counts:
 - Wins among valid tests: 2, a win rate of 40 percent.
 - Significant page changes shipped: 9, of which 4 were tested. Tested share: 44 percent.
 
-The tested share is the uncomfortable number. Five changes went live on opinion, including a new pricing layout. The team agrees that pricing and booking-form changes will always be tested from now on.
+The tested share is the uncomfortable number. Five changes went live on opinion, including a new pricing layout. The team agrees that pricing and checkout changes will always be tested from now on.
 
 Then the theme review, across the 11 valid tests in the archive so far:
 
@@ -107,7 +107,7 @@ Then the theme review, across the 11 valid tests in the archive so far:
 | Proof | 2 | 0 | 2 | 0 |
 | Friction | 2 | 1 | 1 | 0 |
 
-Urgency has four valid tests and no win, so the first rule applies: no more deadline and countdown ideas until research suggests otherwise. Both clarity wins involved showing the day-by-day itinerary before the price. The "what we now believe" lines say the same thing twice: travellers want to see what each day demands before committing. Three tour pages still hide the itinerary, and they move to the top of the backlog.
+Urgency has four valid tests and no win, so the first rule applies: no more deadline and countdown ideas until research suggests otherwise. Both clarity wins involved showing the stage-by-stage build guide before the price. The "what we now believe" lines say the same thing twice: buyers want to see how much work the build is before committing. Three kit pages still hide the build guide, and they move to the top of the backlog.
 
 ## Common Mistakes
 

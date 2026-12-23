@@ -41,7 +41,7 @@ Typing is work. Give four links, each of which tags the subscriber and opens a t
 ```text
 Subject: You didn't join, and that's fine
 
-Enrolment closed on Friday and nothing here is for sale. I would
+The offer closed on Friday and nothing here is for sale. I would
 like to know what held you back so I can make this better.
 
 One click is all it takes:
@@ -51,7 +51,7 @@ One click is all it takes:
 - I was not sure it would work in my situation
 - It is not really meant for someone like me
 
-Thank you. I read every answer.
+Thank you. Every answer comes straight to me.
 ```
 
 On the thank-you page: "Anything you want to add? What would have needed to be different?" The click gives you a count. The box gives you the wording.
@@ -119,7 +119,7 @@ Draft your non-buyer survey email now, before your next promotion: the subject l
 ## Quiz
 
 ### Q1. Your promotion closed yesterday. Who should receive the non-buyer survey?
-- [ ] Everyone on the list who did not buy
+- [ ] Everyone on the list who did not buy, so that no reason is missed
 - [ ] Only people who bought, to learn what convinced them
 - [ ] Subscribers who opened nothing during the promotion
 - [x] People who clicked a promotion email and did not buy or skip
@@ -127,17 +127,17 @@ Draft your non-buyer survey email now, before your next promotion: the subject l
 **Why:** Clickers weighed the offer, so their reason says something about it. Non-clickers mostly were not paying attention, and skippers have already given their answer.
 
 ### Q2. Half of your respondents click "I was not sure it would work in my situation." What should change next time?
-- [x] Add proof from customers who match those readers, drawing the angle from their comments
-- [ ] Lower the price by a third
-- [ ] Extend the promotion by a week
-- [ ] Send more reminder emails on the final day
+- [x] Add proof from customers whose situation matches those readers
+- [ ] Lower the price by a third for the next promotion, to remove the risk
+- [ ] Extend the next promotion by a week, to give doubters longer to decide
+- [ ] Send more reminder emails on the final day, to push the undecided over
 
-**Why:** That reason maps to proof. Price cuts, longer windows and extra reminders act on other problems and leave the doubt in place.
+**Why:** That reason maps to proof, with the angle drawn from respondents' own comments. Price cuts, longer windows and extra reminders act on other problems and leave the doubt in place.
 
 ### Q3. The survey went out on Tuesday and a new product is ready. When should the next dedicated offer go out?
-- [ ] On Thursday, while respondents are still engaged
-- [ ] Inside the survey thank-you page, as a private discount
-- [x] After a rest period of value-only emails at least as long as the promotion was
-- [ ] Never to the people who answered the survey
+- [ ] On Thursday, while the people who responded are still paying attention
+- [ ] Inside the survey thank-you page, offered there as a private discount
+- [x] After at least as many value-only emails as the promotion had
+- [ ] Never to the people who answered the survey, to keep their trust
 
 **Why:** An offer straight after the survey makes the survey look like a sales device and breaks the deadline you enforced. The rest period keeps the request for candor believable.

@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The first and last five minutes of a call are the minutes members remember, and most hosts spend them on housekeeping. Open by putting members in contact with each other, close by having each person say what they will do next, and give the announcements a small fixed slot in the middle where they can do no damage.
+The first and last five minutes of a call are the minutes members are most likely to remember, and many hosts spend them on housekeeping. Open by putting members in contact with each other, close by having each person say what they will do next, and give the announcements a small fixed slot in the middle where they can do no damage.
 
 ## The Baseline
 

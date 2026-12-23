@@ -25,11 +25,11 @@ A deadline only works if your audience believes it, and they only keep believing
 
 In *Launch*, Jeff Walker teaches that an offer should be sold inside a defined window. The cart opens on a stated date and closes on a stated date. Because the window ends, people who have been meaning to decide actually decide, and a large share of orders tends to arrive close to the end. The close is announced from the start, not sprung on people.
 
-The model says less about what makes a particular closing date legitimate. Often the date is picked because launches are supposed to have one, and when sales disappoint, the cart stays open.
+Walker is clear that the close has to mean something: missing it must carry a real consequence. Where people go wrong is in applying the model. Often the date is picked because launches are supposed to have one, and when sales disappoint, the cart stays open.
 
 ## The Upgrade
 
-Alex Hormozi's *$100M Offers* supplies the missing piece. He grounds urgency and scarcity in things that are actually so: a cohort that starts on a date, capacity that is limited by delivery, bonuses that expire. Combine that with Walker's window and you get a test every cart close must pass before you announce it.
+Alex Hormozi's *$100M Offers* helps make that consequence concrete. He grounds urgency and scarcity in things that are actually so: a cohort that starts on a date, capacity that is limited by delivery, bonuses that expire. Combine that with Walker's window and you get a test every cart close must pass before you announce it.
 
 ### The Deadline Integrity Test
 

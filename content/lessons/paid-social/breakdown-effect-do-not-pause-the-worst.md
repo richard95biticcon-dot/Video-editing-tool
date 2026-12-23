@@ -38,7 +38,7 @@ It looks as if the system wasted most of the money on the expensive placement. I
 
 ## The Upgrade
 
-The documentation explains why you should hesitate. It does not say when you should act anyway, and sometimes you should, because the system optimizes the event you gave it and knows nothing beyond that event. The upgrade is a rule for intervention.
+Hesitating is not the same as never acting. Sometimes you should override the allocation, because the system optimizes the event you gave it and knows nothing beyond that event. The upgrade is a rule for intervention.
 
 ### The three-question override rule
 
@@ -116,15 +116,15 @@ Open your largest automated campaign and find the segment you have been most tem
 
 ### Q1. A campaign is on target overall. In the placement breakdown, one placement has a 40 percent higher average cost and receives most of the budget. You have no quality data suggesting a problem. What should you do?
 - [ ] Pause that placement so budget flows to the cheaper one
-- [ ] Split each placement into its own ad set with equal budgets
+- [ ] Split each placement into its own ad set with equal budgets, so the cheaper one gets a fair share
 - [ ] Lower the campaign budget until the costly placement stops spending
-- [x] Leave the allocation alone, because the total is on target and a higher average cost is not a reason to override
+- [x] Leave the allocation alone; a higher average cost is not a reason to override
 
 **Why:** The system spends where the next result is cheapest. With the total on target and no business reason, intervening is likely to raise costs.
 
 ### Q2. Which of these is a valid reason to override the system's allocation?
-- [ ] One age group has the highest average cost per lead in the report
-- [x] Leads from one region close at a fraction of the rate of other regions according to your CRM
+- [ ] One age group has had the highest average cost per lead in the report for three months running
+- [x] Your CRM shows leads from one region close at a fraction of the usual rate
 - [ ] One ad set is receiving more budget than the others
 - [ ] A placement you personally dislike is getting impressions
 

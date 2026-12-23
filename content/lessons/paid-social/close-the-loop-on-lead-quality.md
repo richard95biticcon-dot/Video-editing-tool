@@ -56,7 +56,7 @@ Keep optimizing for raw leads while reporting on qualified ones. Move optimizati
 | Ad | Spend | Leads | CPL | Qualified | Qualified rate | CPQL |
 | --- | --- | --- | --- | --- | --- | --- |
 
-CPQL is spend divided by qualified leads. When CPL and CPQL rank ads differently, CPQL wins.
+CPL is cost per lead: spend divided by leads. CPQL is spend divided by qualified leads. When the two rank ads differently, CPQL wins.
 
 ### 5. Decide how much friction to add
 
@@ -82,18 +82,18 @@ If a sale takes months, the platform cannot learn from it. Choose an earlier eve
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbor Ridge Kitchens remodels kitchens in one metro area, with a typical project around $40,000 and one salesperson who can run about twelve consultations a week. Contracts are signed six to ten weeks after first contact.
+*Hypothetical business; numbers are illustrative.* Northbank IT runs outsourced IT support for small offices in one metro area, with a typical contract around $40,000 a year and one salesperson who can run about twelve assessment calls a week. Contracts are signed six to ten weeks after first contact.
 
-Qualified means: owns the home, lives in the service area, states a budget of $25,000 or more, and books a design consultation. Because signing takes too long, consultation booked is also the proxy event; past records show nearly all signed projects began with one.
+Qualified means: has ten or more staff, is located in the service area, states a monthly budget at or above the smallest plan, and books an assessment call. Because signing takes too long, assessment booked is also the proxy event; past records show nearly all signed contracts began with one.
 
 Last month's scoreboard:
 
 | Ad | Spend | Leads | CPL | Qualified | Qualified rate | CPQL |
 | --- | --- | --- | --- | --- | --- | --- |
-| Free kitchen design guide, native form | $1,500 | 100 | $15 | 8 | 8% | $187.50 |
-| See price ranges for your kitchen size, landing page with budget question | $1,500 | 30 | $50 | 12 | 40% | $125.00 |
+| Free office security checklist, native form | $1,500 | 100 | $15 | 8 | 8% | $187.50 |
+| See monthly pricing for your team size, landing page with budget question | $1,500 | 30 | $50 | 12 | 40% | $125.00 |
 
-On CPL the design guide wins easily and had been getting most of the budget. On CPQL it loses, and it handed the salesperson 92 dead-end calls. Capacity is the constraint, so the friction rule says add friction. The owner moves budget toward the price-range ad, adds a budget question to the native form, and keeps sending booked consultations back to the platform until there are enough to optimize on.
+On CPL the checklist wins easily and had been getting most of the budget. On CPQL it loses, and it handed the salesperson 92 dead-end calls. One person cannot work 100 form fills quickly and only 8% of them qualify, so the friction rule says add friction. The owner moves budget toward the pricing ad, adds a budget question to the native form, and keeps sending booked assessments back to the platform until there are enough to optimize on.
 
 ## Common Mistakes
 
@@ -119,15 +119,15 @@ Write your qualified-lead definition as three or four yes-or-no criteria and sen
 
 ### Q2. Your sales team is fully booked and most native-form leads do not answer the phone. What does the friction rule say?
 - [ ] Remove form fields so that more leads come in
-- [ ] Raise the budget so the platform finds better people
+- [ ] Raise the budget, so the platform has more room to find people who will answer the phone
 - [ ] Stop following up on leads until capacity frees up
-- [x] Add honest qualifying steps, such as a budget question or required booking, to trade volume for intent
+- [x] Add honest qualifying steps, such as a budget question or a required booking
 
 **Why:** When capacity is the constraint and quality is low, extra friction filters out low-intent contacts so the team spends its limited time on real prospects.
 
 ### Q3. Your average sale closes four months after the lead arrives, and you get only a handful of sales each month. What should the platform optimize toward?
-- [x] An earlier event, such as a held consultation, that past data shows is strongly linked to closing
-- [ ] Closed sales, because they are the only true outcome
+- [x] An earlier event, such as a held consultation, that past data links strongly to closing
+- [ ] Closed sales, because they are the only outcome that reflects real revenue for the business
 - [ ] Link clicks, because they are the most frequent event
 - [ ] Raw form fills permanently, since nothing better is possible
 

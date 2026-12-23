@@ -18,11 +18,11 @@ updated: "2026-12"
 
 ## The Core Idea
 
-How closely you supervise a piece of work should depend on two things: how many times this person has done this exact task, and how much a mistake would cost. Seniority, job title and how much you like their last project are not on the list. Get this wrong in one direction and you smother your best people; get it wrong in the other and a first-timer ships an expensive error alone.
+How closely you supervise a piece of work should depend on two things: how many times this person has done this exact task, and how much a mistake would cost. Seniority, job title and how much you like their last project are not on the list.
 
 ## The Baseline
 
-In *High Output Management*, Andrew Grove defines a manager's output as the output of the team they run, plus the output of the neighboring teams they influence. Your own polished deliverables stop being the measure. The question becomes what the group produced because you were there.
+In *High Output Management*, Andrew Grove defines a manager's output as the output of the team they run, plus the output of the neighboring teams they influence.
 
 His guide to supervision is **task-relevant maturity**: a person's experience and readiness for one specific task, not their general ability. Grove's point is that the same person can be highly mature on one task and a beginner on the next. When maturity is low, the manager is structured and specific about what, when and how. As it rises, the manager moves to two-way discussion and support, and at high maturity sets objectives and monitors lightly. He is equally firm that handing off work without monitoring it is not delegation, and that checking progress on a schedule is part of the job rather than interference.
 
@@ -42,7 +42,7 @@ Decision rights: What you decide alone / what you check with me first.
 Check-in points: Dates and what you will show at each one.
 ```
 
-**2. A matrix with the second input Grove leaves implicit: the cost of a mistake.** A newsletter typo and a wrong price sent to a full customer list are not the same risk.
+**2. A matrix with the second input Grove leaves implicit: the cost of a mistake.**
 
 | Experience with this exact task | Mistake is cheap and reversible | Mistake is costly or hard to undo |
 | --- | --- | --- |
@@ -50,15 +50,13 @@ Check-in points: Dates and what you will show at each one.
 | **Some** (done it with help) | One midpoint check | Review the plan and do a pre-launch check |
 | **Proven** (done it well, repeatedly) | Results only, after the fact | Pre-launch check on the risky element only |
 
-Check-ins are set when you hand over the brief. A surprise inspection reads as distrust; a scheduled one is just the plan.
-
 **3. Three reasons you may step in, and no others.** New managers rewrite work because it is not how they would have done it. Decide beforehand that you intervene only when:
 
 1. **A constraint in the brief is broken** — a claim, a price, a budget or a brand rule.
 2. **The work will not deliver the outcome for the audience named in the brief.**
 3. **A costly, hard-to-reverse mistake is about to go live** and there is no time for the owner to fix it.
 
-"I would have written it differently" is not a fourth reason. If none applies, you may ask questions and offer a view, and the owner decides. When one does apply, name which reason, hand the problem back if time allows, and update the brief template so the gap does not recur.
+"I would have written it differently" is not a fourth reason. If none applies, you may ask questions and offer a view, and the owner decides. When one does apply, name which reason, hand the problem back if time allows.
 
 ## How to Apply It
 
@@ -67,7 +65,7 @@ Check-ins are set when you hand over the brief. A surprise inspection reads as d
 3. **Read the check-in rhythm off the matrix** and put the dates in the calendar before the work starts.
 4. **Write the six-part brief.** If you cannot fill in "examples of good", you are not ready to delegate; you are still figuring out what you want.
 5. **Hold the three-reason rule in reviews.** Before changing anything, say which reason applies. If you cannot, switch to questions.
-6. **Move the person one cell after each clean delivery.** Supervision should loosen as evidence accumulates, and tighten again when the task changes.
+6. **Move the person one cell after each clean delivery.**
 
 ## Worked Example
 
@@ -87,7 +85,6 @@ On Friday Priya dislikes the playful subject line. No reason applies, so she say
 - **Treating check-ins as a verdict on the person.** Explain the matrix to the team so a pre-launch check signals a risky task, not a doubted employee.
 - **Handing over tasks without decision rights.** If every choice comes back to you, you have kept the work and added a messenger. State what they decide alone.
 - **Fixing it yourself silently.** The work ships, the person learns nothing, and you will fix it again next month. Name the reason and return it.
-- **Never loosening.** If someone has delivered cleanly three times and your rhythm has not changed, you are supervising out of habit.
 
 ## Action Step
 

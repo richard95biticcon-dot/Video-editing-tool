@@ -48,7 +48,7 @@ Then rate the visitor's readiness from the traffic the page receives:
 - **Warm:** returning visitor, email subscriber, or a search that names your product or category precisely. They are comparing.
 - **Hot:** came from your pricing page, a cart, a trial or a sales conversation. They are deciding.
 
-**The rule:** the primary button should sit at most one rung above what this visitor has already given. Cold pages lead with rung 1 or 2. Warm pages can lead with rung 3. Rung 4 belongs where visitors arrive hot, or where the price is low enough that buying is itself a small step. On mixed traffic, match the primary button to the largest group and offer the neighbouring rung as a quieter second option.
+**The rule:** the primary button should sit at most one rung above what this visitor has already given. A cold visitor has given only a click, which is rung 1, so cold pages lead with rung 1 or 2. Warm pages can lead with rung 3. Rung 4 belongs where visitors arrive hot, or where the price is low enough that buying is itself a small step. On mixed traffic, match the primary button to the largest group and offer the neighbouring rung as a quieter second option.
 
 ### Fix 2: One line beside the button
 
@@ -75,9 +75,9 @@ Multiply them for the number that matters: completed next steps per visitor.
 | What you see | What it means | What to do |
 | --- | --- | --- |
 | Clicks up, follow-through steady or up | The copy clarified real value | Keep it |
-| Clicks up, follow-through down, product about level | The button moved people who were never going to finish | No gain; prefer the more accurate wording |
-| Clicks up, product down | The button overpromises | Revert, and make the button describe the next screen truthfully |
-| Clicks down, follow-through up, product up | A more honest ask filtered well | Keep it |
+| Clicks up, follow-through down, completions per visitor about level | The button moved people who were never going to finish | No gain; prefer the more accurate wording |
+| Clicks up, completions per visitor down | The button overpromises | Revert, and make the button describe the next screen truthfully |
+| Clicks down, follow-through up, completions per visitor up | A more honest ask filtered well | Keep it |
 
 ## How to Apply It
 
@@ -90,15 +90,15 @@ Multiply them for the number that matters: completed next steps per visitor.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyroot makes inventory software for independent breweries, at $240 a month. Its feature page receives mostly cold traffic from trade-newsletter ads. The button reads "Request a demo", which leads to a nine-field form and a 45-minute call.
+*Hypothetical business; numbers are illustrative.* Hollin Ovens builds bread ovens for independent bakeries, priced from $18,000. Its product page receives mostly cold traffic from trade-newsletter ads. The button reads "Request a quote", which leads to a nine-field form and a 45-minute call.
 
-**Commitment match.** Cold visitors have given nothing; a demo request is rung 3. A rung 1 step toward the same goal: a three-minute recorded walkthrough, with the demo offered at the end and as a quieter link on the page.
+**Commitment match.** Cold visitors have given only a click; a quote request is rung 3, two rungs up. A rung 1 step toward the same goal: a three-minute video of one full bake, with the quote offered at the end and as a quieter link on the page.
 
-**Copy.** "Watch the walkthrough" is accurate but flat. "See Tallyroot track a batch from grain to keg" finishes the sentence with something a brewer wants to see and describes the video exactly.
+**Copy.** "Watch the video" is accurate but flat. "See a full bake, from loading to crust" finishes the sentence with something a baker wants to see and describes the video exactly.
 
 **The one line.** Sales notes show the top hesitation is being chased by a salesperson. The line: "3-minute video. No form, no email."
 
-**Measurement.** Before: 2.0 percent of visitors clicked "Request a demo" and 40 percent of those finished the form, so 0.8 demo requests per 100 visitors. After: 11 percent click to the walkthrough, 45 percent watch to the end, and a share of those request a demo from the final frame, giving 1.3 demo requests per 100 visitors in this illustration.
+**Measurement.** Before: 2.0 percent of visitors clicked "Request a quote" and 40 percent of those finished the form, so 0.8 quote requests per 100 visitors. After: 12 percent click to the video and 50 percent of those watch to the end, so 6 in 100 visitors complete the next step. One in five of them then requests a quote from the final frame, giving 1.2 quote requests per 100 visitors in this illustration.
 
 ## Common Mistakes
 
@@ -119,7 +119,7 @@ Pick one page. Write down its dominant traffic temperature and the rung of its c
 - [ ] Reword it as "Get started today" so the price is less obvious
 - [ ] Remove every call to action from blog articles
 
-**Why:** Cold visitors have given nothing, and a large purchase is several rungs up. A smaller step toward the same end fits their readiness; disguising the ask would only move the disappointment to the next screen.
+**Why:** Cold visitors have given only a click, and a large purchase is three rungs up. A smaller step toward the same end fits their readiness; disguising the ask would only move the disappointment to the next screen.
 
 ### Q2. You change a button from "Start free trial" to "Unlock everything now". Click rate rises from 5 to 8 percent, and trial sign-up completion after the click falls from 50 to 25 percent. What is the right conclusion?
 - [ ] The new button wins, because click rate rose by more than half
@@ -133,6 +133,6 @@ Pick one page. Write down its dominant traffic temperature and the rung of its c
 - [ ] "Trusted by hundreds of local businesses"
 - [ ] "Limited slots available this week, act fast"
 - [ ] "We reply to all enquiries, we are fully qualified, and your data is safe with us"
-- [x] "The first 30 minutes are free, and you will know the fee before any work starts"
+- [x] "The first 30 minutes are free, and the fee is agreed before any work starts"
 
 **Why:** The line should answer the single top hesitation truthfully. General proof and a stack of reassurances miss it, and pressure wording would be manufactured urgency.

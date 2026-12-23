@@ -11,7 +11,7 @@ objectives:
   - "Adapt 1-2-4-All and related structures to the constraints of video breakout rooms"
   - "Calculate contribution share after each session and act on it against your own baseline"
 builds_on:
-  - "Henri Lipmanowicz and Keith McCandless — Liberating Structures: 1-2-4-All and other formats that distribute participation"
+  - "Henri Lipmanowicz and Keith McCandless — The Surprising Power of Liberating Structures: 1-2-4-All and other formats that distribute participation"
 tags: ["facilitation", "live-sessions", "breakout-rooms", "participation", "community-events"]
 updated: "2026-12"
 ---
@@ -45,7 +45,7 @@ Read down to your goal and across to your headcount.
 
 - **Budget a minute for every room change.** People take time to arrive and unmute. A format that fills 12 minutes in person needs about 16 on video.
 - **Paste the prompt in chat before you open rooms.** Members cannot see your slide once they leave the main room.
-- **Reshuffle instead of merging.** Most video tools cannot neatly join two pairs into a four. Close the pairs, open fresh rooms of four, and have each person bring the best idea from their pair.
+- **Reshuffle instead of merging.** Many video tools cannot neatly join two pairs into a four. Close the pairs, open fresh rooms of four, and have each person bring the best idea from their pair.
 - **Name a first speaker.** "Whoever has the earliest birthday in the year starts" removes the ten seconds of silence that eats a short room.
 - **Give people a written route.** Some members will not speak on a given day. A typed contribution counts.
 

@@ -87,13 +87,13 @@ A refresh changes the second list and never the first. The viewer gets something
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Juniper Tax prepares returns for self-employed people at a flat $290. Its best ad, "Shoebox", opens on a founder tipping a box of receipts onto a teal desk.
+*Hypothetical business; numbers are illustrative.* Juniper Tax prepares returns for self-employed people at a flat $290. Its best ad, "Shoebox", opens on a founder tipping a box of receipts onto a yellow desk.
 
 **Scare one, late February.** Cost per booking rises from $38 to $55. The team drafts a replacement. The check says otherwise: frequency is steady at 1.8, stop rate is unchanged at 31%, and all five live ads rose together. The change log shows two things: a "book early, save $40" offer ended, and rival firms increased spend ahead of the filing deadline. Signals 1, 2 and 4 fail. Not fatigue. "Shoebox" stays, and the team tests a new offer framing instead.
 
 **Scare two, late March.** Cost per booking on "Shoebox" climbs again, to $61, while the other ads hold. Frequency has gone from 1.8 to 4.3. Stop rate has slid from 31% to 19%. On-page conversion is steady at 9%. No offer or page changes. All four signals pass.
 
-**The refresh.** Fixed kit: teal desk, the founder, the three-note sound at the end, the line "flat fee, no surprises". Refresh layer: three new openings on the same body.
+**The refresh.** Fixed kit: yellow desk, the founder, the three-note sound at the end, the line "flat fee, no surprises". Refresh layer: three new openings on the same body.
 
 - A phone showing forty unread bank notifications
 - The founder holding one receipt: "This one is worth more than you think."
@@ -115,8 +115,8 @@ For your best-performing ad, write two short lists: the fixed kit of three to fi
 ## Quiz
 
 ### Q1. Cost per purchase rose on your best ad. Frequency is flat, stop rate is steady, and on-page conversion fell sharply. What is the most likely cause?
-- [ ] Creative fatigue; replace the ad
-- [x] Something after the click, such as the page, price, stock or offer
+- [ ] Creative fatigue, so the ad should be replaced with a new concept
+- [x] Something after the click: page, price, stock or offer
 - [ ] The hook has worn out
 - [ ] The audience is too small
 
@@ -131,7 +131,7 @@ For your best-performing ad, write two short lists: the fixed kit of three to fi
 **Why:** The opening is what viewers have learned to skip. Refreshing it is the cheapest fix and preserves the argument and assets that already work.
 
 ### Q3. Every ad in your account got more expensive in the same two weeks, with frequency unchanged. How should you read it?
-- [ ] All of the ads fatigued at the same moment
+- [ ] All of the ads fatigued at the same moment and each needs a new opening
 - [ ] The newest ad dragged the others down
 - [x] An outside cause such as season, auction pressure or an offer change
 - [ ] Stop rate no longer matters

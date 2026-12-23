@@ -46,6 +46,9 @@ already proven than the rung before it, so climb from the top of the table down.
 | 4 | Additional placements | Low to build, medium to judge | Cheap results that are low quality | 2-week campaign-level comparison with and without |
 | 5 | New countries and languages | High: shipping, tax, support, translation | Operations fail after the ad succeeds | One country, 4 weeks, own break-even CPA |
 
+The 3 x figure is a screen: the least a move gets before you may drop it. A move that clears its entry test is
+then funded to your normal keep threshold before it graduates.
+
 Three rules make the ladder usable.
 
 **Prove the ceiling first.** Expand only when a budget step has failed its rollback trigger, or marginal CPA
@@ -78,28 +81,29 @@ paid-partnership disclosure visible, and never script a creator to claim an expe
 3. **Fill in the test card,** including what you will do in both outcomes.
 4. **Give the test protected spend.** Use its own ad set budget or equivalent so established ads do not absorb
    the delivery.
-5. **Judge on the success line only.** A cheap click-through rate does not rescue a test that missed on CPA.
+5. **Judge on the success line only.** A high click-through rate does not rescue a test that missed on CPA.
 6. **Graduate or log it.** Move winners into the main campaign, record losers with the reason, then return to
    step 2.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Loyal Paws sells a no-pull dog harness for $48. Target CPA is
+*Hypothetical business; numbers are illustrative.* Stillhours sells a contoured blackout sleep mask for $48. Target CPA is
 $20. The main campaign spends $600 a day, and the last step to $720 was rolled back after CPA reached $27. The
 owner's plan is to launch in Canada and Australia.
 
-The audit says to slow down. Every live ad uses one angle, the walk without pulling, in one format, a 20-second
+The audit says to slow down. Every live ad uses one angle, total darkness in a bright room, in one format, a 20-second
 demonstration video. Rungs 1 and 2 are untouched.
 
-**Rung 1 card:** three new angles for the same buyers: shoulder strain from collars, escape-proofing for
-nervous rescue dogs, and fit for deep-chested breeds. Budget 3 x $20 per angle, $180 total, over seven days.
+**Rung 1 card:** three new angles for the same buyers: daytime sleep for shift workers, no pressure on
+the eyes for side sleepers, and rest on long flights. Budget 3 x $20 per angle, $180 total, over seven days.
 Success line: at least three purchases at or under $20 for an angle to pass.
 
-**Result:** the escape-proofing angle returns 5 purchases at $12. The other two miss. The winner graduates into
-the main campaign, and the $720 step is retried and holds.
+**Result:** the shift-worker angle returns 5 purchases at $12. The other two miss. Extended to the account's
+keep threshold, the winner stays under $20, graduates into the main campaign, and the $720 step is retried
+and holds.
 
-**Rung 2 card:** the escape-proofing angle as a still image with a customer photo and as a carousel of the three
-fastening points. The carousel passes; the still does not.
+**Rung 2 card:** the shift-worker angle as a still image with a customer photo and as a carousel of the three
+adjustment points. The carousel passes; the still does not.
 
 Six weeks later the account spends $900 a day at target. Canada is still on the list, now with two proven
 angles to take there and enough margin to pay for learning its shipping and returns.
@@ -124,8 +128,8 @@ the success line as a number.
 ## Quiz
 
 ### Q1. Your campaign's last two budget increases both passed their observation periods at target CPA. A colleague proposes adding a second country. What is the best response?
-- [x] Keep scaling the budget; the ceiling has not been reached, so expansion is premature
-- [ ] Launch the country now to get ahead of the ceiling
+- [x] Keep scaling the budget; there is no evidence of a ceiling yet
+- [ ] Launch the country now, so it is already running by the time the ceiling arrives
 - [ ] Add new placements instead, since they are cheaper
 - [ ] Pause the campaign and rebuild it with new angles
 

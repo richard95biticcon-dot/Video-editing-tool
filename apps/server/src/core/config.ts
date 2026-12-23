@@ -53,6 +53,8 @@ export interface Config {
   appSecret: string;
   /** the URL members use to reach this server, without a trailing slash */
   publicUrl: string;
+  /** false when PUBLIC_URL was not set and `publicUrl` is only the localhost default */
+  publicUrlConfigured: boolean;
   /** every origin allowed to call the API with credentials (public URL, CORS_ORIGINS, native shells) */
   corsOrigins: string[];
   /** default registration mode; an admin can override it at runtime (see ctx.registration) */
@@ -261,6 +263,7 @@ export function loadConfig(overrides: ConfigOverrides = {}, env: Env = process.e
     webDist,
     appSecret,
     publicUrl,
+    publicUrlConfigured: explicitPublicUrl !== undefined,
     corsOrigins,
     registration: overrides.registration ?? oneOf('REGISTRATION', env.REGISTRATION, REGISTRATION_MODES) ?? 'open',
     adminEmail: adminEmail ? adminEmail.trim().toLowerCase() : null,

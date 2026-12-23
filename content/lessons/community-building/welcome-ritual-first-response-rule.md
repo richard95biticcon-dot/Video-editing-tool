@@ -11,7 +11,7 @@ objectives:
   - "Set a first-response window and a backstop so that no first post goes unanswered"
   - "Run a rotating welcome crew and measure the share of first posts answered by members"
 builds_on:
-  - "Robert Kraut and Paul Resnick — Building Successful Online Communities: responses to newcomers' early contributions and their return"
+  - "Robert Kraut, Paul Resnick and co-authors — Building Successful Online Communities: research on responses to newcomers' early contributions and whether they return"
 tags: ["community-building", "onboarding", "welcome-ritual", "introductions", "response-time"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ A first post is a test the newcomer is running on your community: if I speak her
 
 ## The Baseline
 
-In *Building Successful Online Communities*, Robert Kraut, Paul Resnick and their co-authors pull together social science research into design claims for people who run online groups. One of the claims about newcomers is the foundation of this lesson: people whose early contributions get a response are more likely to return and to contribute again than people whose first attempts are met with silence.
+In *Building Successful Online Communities*, Robert Kraut, Paul Resnick and their co-authors pull together social science research into design claims for people who run online groups. The research on newcomers that the book reviews is the foundation of this lesson: people whose early contributions get a response are more likely to return and to contribute again than people whose first attempts are met with silence.
 
 Almost every host agrees newcomers should be welcomed. Far fewer can say how fast, by whom, and what happens on the week they are travelling. That takes an operating rule.
 

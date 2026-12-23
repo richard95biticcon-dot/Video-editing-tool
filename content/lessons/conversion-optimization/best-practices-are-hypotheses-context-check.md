@@ -102,8 +102,8 @@ Pick one tactic you have been meaning to copy from a competitor, a case study or
 
 ### Q1. A case study reports that cutting a signup form from seven fields to three raised submissions. It gives no detail on traffic, price or brand. How should you treat it?
 - [ ] Implement it, because shorter forms are a known best practice
-- [x] Count the unknowns as mismatches and log it as a low-priority idea until your own research supports it
 - [ ] Ignore it completely, because case studies are never useful
+- [x] Count the unknowns as mismatches and log it as a low-priority idea until your own research supports it
 - [ ] Test it immediately, ahead of everything in your backlog
 
 **Why:** Form length is a persuasion tactic that depends on context, and a source that hides its context scores as mismatched. It stays an idea, not a priority.
@@ -117,8 +117,8 @@ Pick one tactic you have been meaning to copy from a competitor, a case study or
 **Why:** Telling people what went wrong and how to fix it rests on how people use forms, not on a particular audience's motivations, so it does not need a context check or a test.
 
 ### Q3. A tactic matches your site on all four questions, and your page gets very little traffic. What does the rule say?
-- [x] Implement it and watch your deciding metric
 - [ ] Park it until traffic grows
+- [x] Implement it and watch your deciding metric
 - [ ] Run a test anyway and stop when one version looks ahead
 - [ ] Reclassify it as a usability convention
 

@@ -1,6 +1,8 @@
+import { Hono } from 'hono';
 import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import {
+  type AppEnv,
   type ServerModule,
   AppError,
   PageQuerySchema,
@@ -52,6 +54,13 @@ const probe: ServerModule = {
     app.get('/api/probe/teapot', () => {
       throw new AppError('conflict', 'Already done', { reason: 'duplicate' });
     });
+    // Modules may also build a sub-app and mount it; the core middleware and error handling still apply.
+    const sub = new Hono<AppEnv>();
+    sub.get('/whoami', requireAuth, (c) => ok(c, { handle: authUser(c).handle }));
+    sub.get('/boom', () => {
+      throw new AppError('ai_not_configured', 'No AI connection yet');
+    });
+    app.route('/api/probe/sub', sub);
     app.post('/api/probe/limited', ctx.rateLimit({ name: 'probe.limited', limit: 2, windowMs: 60_000 }), (c) => ok(c, {}));
   },
 };
@@ -173,6 +182,16 @@ describe('validation and the response envelope', () => {
     expect(res.body).toEqual({ ok: false, error: { code: 'conflict', message: 'Already done', details: { reason: 'duplicate' } } });
   });
 
+  it('applies auth, the envelope and error handling to routes of a mounted sub-app', async () => {
+    t = createTestApp({ modules: [probe] });
+    const member = await t.signUp({ handle: 'ada_l' });
+    expect((await t.anon.get('/api/probe/sub/whoami')).error?.code).toBe('unauthorized');
+    expect((await member.get('/api/probe/sub/whoami')).data).toEqual({ handle: 'ada_l' });
+    const failed = await member.get('/api/probe/sub/boom');
+    expect(failed.status).toBe(503);
+    expect(failed.error).toEqual({ code: 'ai_not_configured', message: 'No AI connection yet' });
+  });
+
   it('refuses request bodies over the size limit', async () => {
     t = createTestApp({ modules: [probe], bodyLimitBytes: 2048 });
     const member = await t.signUp();
@@ -202,6 +221,13 @@ describe('validation and the response envelope', () => {
     expect(res.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
     expect(res.headers.get('x-frame-options')).toBe('DENY');
     expect(res.headers.get('content-security-policy')).toContain("frame-ancestors 'none'");
+
+    // error responses carry them too, together with the CORS headers a native shell needs to read the error
+    const denied = await t.anon.get('/api/auth/me', { headers: { Origin: 'capacitor://localhost' } });
+    expect(denied.status).toBe(401);
+    expect(denied.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(denied.headers.get('access-control-allow-origin')).toBe('capacitor://localhost');
+    expect(denied.headers.get('access-control-allow-credentials')).toBe('true');
   });
 });
 

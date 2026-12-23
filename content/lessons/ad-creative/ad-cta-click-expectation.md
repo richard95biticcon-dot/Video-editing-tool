@@ -82,11 +82,11 @@ A mismatch has a recognisable signature: **click-through at or above your normal
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Loft runs small-group Spanish classes online for adults, at $149 for an eight-week course. Its video ad shows a learner ordering dinner in Spanish on holiday and ends with "Start speaking Spanish today. Learn more."
+*Hypothetical business; numbers are illustrative.* Harbour Lane Swim runs small-group swimming lessons for adults at two local pools, at $149 for an eight-week course. Its video ad shows a learner in her forties swimming a full length for the first time and ends with "Start swimming today. Learn more."
 
 Click-through is 1.8 percent against an account norm of about 1.2. Of those who land, 0.5 percent enrol; other campaigns manage around 2 percent. Strong clicks, weak page: the signature of a mismatch.
 
-The side-by-side confirms it. The ad promises speaking; the page opens on a grid of eight course levels with prices and asks the visitor to choose one.
+The side-by-side confirms it. The ad promises swimming a length; the page opens on a grid of eight course levels with prices and asks the visitor to choose one.
 
 **Rung chosen:** 2, a placement check, because cold viewers do not know their level.
 
@@ -94,14 +94,14 @@ The side-by-side confirms it. The ad promises speaking; the page opens on a grid
 
 ```text
 DO:    "Tap to take the free placement check."
-NOW:   "The next groups start on the 6th, with eight seats in each."
+NOW:   "The next groups start on the 6th, with eight places in each."
 NEXT:  "Ten questions, about four minutes. You see your level and the
         group times that fit it. No card needed."
 ```
 
 The start date and the cap of eight are real.
 
-**Page changes:** the headline becomes "Free placement check: find your Spanish level in four minutes", the first button reads "Start the check", and the same learner from the ad appears beside it. The level grid moves to the results screen.
+**Page changes:** the headline becomes "Free placement check: find your swimming level in four minutes", the first button reads "Start the check", and the same learner from the ad appears beside it. The level grid moves to the results screen.
 
 All four checks pass. The team expects click-through to dip slightly, since the ending now tells people it is a quiz, and tracks whether enrolments per click rise by more than clicks fall.
 
@@ -114,21 +114,21 @@ All four checks pass. The team expects click-through to dip slightly, since the 
 
 ## Action Step
 
-Take your highest-spending ad. Screenshot its final frame and the first screen of the page it links to, place them side by side, and tick or cross the four match checks. Then rewrite the ending as three lines labelled DO, NOW and NEXT.
+Screenshot the final frame of your highest-spending ad and the first screen of the page it links to. Place them side by side and tick or cross the four match checks. Then rewrite the ending as three lines labelled DO, NOW and NEXT.
 
 ## Quiz
 
 ### Q1. An ad for a kitchen-renovation company targets cold homeowners and ends with "Book your installation today." Clicks are scarce. What is the most likely problem with the ending?
-- [ ] It lacks a countdown timer
+- [ ] It lacks a countdown timer to give cold viewers a reason to act now
 - [ ] It is too short to be noticed
-- [x] It asks for a rung of commitment far above what a cold viewer is ready for
+- [x] It asks for more commitment than a cold viewer is ready for
 - [ ] It should be replaced with "learn more"
 
 **Why:** A cold viewer facing a major purchase is ready for a lower rung, such as a gallery, a cost guide or a design consultation, not a booking.
 
 ### Q2. Your ad says "Get the free budgeting template" and earns an above-normal click-through. The page headline reads "Join our premium membership" with the template mentioned further down. Conversion is poor. What do you fix first?
 - [ ] The hook, because it is attracting the wrong people
-- [x] The page's first screen, so it names the template and offers the same action as the ad
+- [x] The page's first screen, so it names the template
 - [ ] The price of the membership
 - [ ] The ad's length
 

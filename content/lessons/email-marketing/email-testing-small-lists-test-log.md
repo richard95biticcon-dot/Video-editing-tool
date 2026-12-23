@@ -73,9 +73,9 @@ A "no call" is a legitimate entry. Over a year the log is worth more than any si
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Grainline Workshop sells downloadable woodworking plans to a list of 3,200 hobbyists. Its platform has been picking subject-line winners after two hours. The latest: version A opened at 41 percent and version B at 38 percent, so A went to the rest of the list. When the owner checks later, B's slice had produced more clicks and more orders, on counts too small to mean anything either way.
+*Hypothetical business; numbers are illustrative.* Switchback Plans sells downloadable training plans to a list of 3,200 amateur trail runners. Its platform has been picking subject-line winners after two hours. The latest: version A opened at 41 percent and version B at 38 percent, so A went to the rest of the list. When the owner checks later, B's slice had produced more clicks and more orders, on counts too small to mean anything either way.
 
-He switches method. The question he cares about is the angle of his weekly plan email: **"build it in a weekend"** (A) against **"avoid the three mistakes that ruin this project"** (B). Half the list is 1,600 people, and his click rate is around 4 percent, so one send gives about 64 clicks per version. That is under the floor, so he plans four sends.
+He switches method. The question he cares about is the angle of his weekly plan email: **"race-ready in twelve weeks"** (A) against **"avoid the three mistakes that end a first trail race early"** (B). Half the list is 1,600 people, and his click rate is around 4 percent, so one send gives about 64 clicks per version. That is under the floor, so he plans four sends.
 
 | Send | A clicks | B clicks | A orders | B orders |
 | --- | --- | --- | --- | --- |
@@ -104,13 +104,13 @@ Create the test log as a document or spreadsheet with the nine fields above. The
 ### Q1. Your list has 2,000 subscribers and a click rate near 3 percent. You want to learn whether a story opening beats a direct opening. What is the best design?
 - [ ] Send each version to 10 percent and let the tool pick on opens after an hour
 - [x] Split 50/50 and repeat the same contrast over several sends, pooling clicks until each side passes the floor
-- [ ] Run one 50/50 send and go with whichever side has more clicks
+- [ ] Run one 50/50 send to the full list, wait three days for late readers, and go with whichever side has more unique clicks
 - [ ] Test it once on the 200 most engaged subscribers
 
 **Why:** One send yields about 30 clicks per version, far too few to separate signal from chance. Repeating the contrast and pooling is the way a small list reaches a usable count.
 
 ### Q2. After a planned test, version A has 104 clicks and version B has 118. What goes in the log?
-- [ ] Win for B, because it had more clicks
+- [ ] Win for B, because both versions cleared the floor of 100 and B finished ahead
 - [ ] Win for A, because B's lead is suspicious
 - [ ] Nothing, since the test failed
 - [x] No call: the floor was met but the gap is well within what chance produces

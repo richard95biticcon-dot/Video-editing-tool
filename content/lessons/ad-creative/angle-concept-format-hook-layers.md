@@ -48,7 +48,7 @@ Ogilvy's "what you say" is the angle. Bernbach's territory is mostly the concept
 
 **Change one layer per new ad, starting with the highest layer that is still unproven.**
 
-The order from highest to lowest is angle, concept, format, hook. A layer is **proven** when at least one ad built on it has beaten your account's usual cost per result over a meaningful amount of spend. Set that bar in advance and write it down.
+The order from highest to lowest is angle, concept, format, hook. An angle is **proven** when at least one ad built on it has beaten your account's usual cost per result (what you normally pay for one sale, lead or sign-up) over a meaningful amount of spend. Set that bar in advance and write it down. A lower layer is proven only once you have tried at least two versions of it under the same proven layers above and one has met the bar. A single concept that wins shows the angle works, not that the concept is the best way to tell it.
 
 | Situation | Change next | Hold steady |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ Keep a one-page key of the codes and reuse them exactly.
 2. **Count the distinct entries per column.** One angle and nine hooks tells you where your testing has been hiding.
 3. **Write your "proven" bar:** the cost per result and minimum spend an ad must reach.
 4. **Mark each layer proven or unproven** against that bar.
-5. **Find the highest unproven layer** and brief new ads that change only that layer.
+5. **Find the highest unproven layer** and brief new ads that change only that layer. A brief is the short written instruction an ad is made from.
 6. **Name every new ad with the template** and note in the brief which layer it tests.
 7. **Review by layer.** Sort results by angle first, then concept, then format, then hook.
 
@@ -102,7 +102,7 @@ The marketer labels the eight live ads and finds this:
 
 Eight ads, one message, and the best runs at $41 per purchase. Two months of hook tests on an angle that has never met the bar.
 
-The highest unproven layer is the angle, so the next batch changes angle and holds the format steady. Three angles are briefed, each as a 20-second phone video:
+The highest unproven layer is the angle, so the next batch changes angle and gives every angle the same format. Three angles are briefed, each as a 20-second phone video with a concept of its own:
 
 - NO-CAST: it disappears on deep skin tones, shown as a half-face application in daylight.
 - UNDER-MAKEUP: it does not pill beneath foundation, shown by applying foundation on top.
@@ -126,7 +126,7 @@ Open your ad account and list your five highest-spending ads. Beside each, write
 ## Quiz
 
 ### Q1. Your account has one angle, delivered through one concept, and none of your twelve ads has beaten your usual cost per result. A colleague proposes ten new opening lines. What does the decision rule say?
-- [ ] Test the opening lines, since hooks are the cheapest layer to change
+- [ ] Test the opening lines, since hooks are the quickest and cheapest layer to change
 - [ ] Change the format to static images first
 - [ ] Change angle, concept, format and hook together to save time
 - [x] Test new angles, because the angle is the highest layer still unproven
@@ -141,10 +141,10 @@ Open your ad account and list your five highest-spending ads. Beside each, write
 
 **Why:** The concept is the idea that dramatizes the angle. The cooling claim is the angle, the video length is the format and the opening shot is the hook.
 
-### Q3. A new ad beats your control. It used a different angle, a different creator and a different opening. What can you conclude?
-- [x] Something in the new ad is better, but you cannot say which layer caused it
-- [ ] The new angle is proven
-- [ ] The new hook is the reason
-- [ ] The control should be relaunched with the new creator
+### Q3. One of your angles has met your proven bar, in a single ad built on a single concept. A teammate wants to test five new hooks on that ad next. What does the decision rule say?
+- [ ] Go ahead: the angle is proven, so only the hook is left to test
+- [ ] Go back and test more angles until three have met the bar
+- [x] Test a second concept on that angle before any hooks
+- [ ] Change the format and the hook together to save a round of testing
 
-**Why:** Several layers changed at once, so the result cannot be assigned to any one of them. Keep the winner, then isolate the layers in follow-up ads.
+**Why:** The angle has met the bar, but only one concept has carried it, so the concept is the highest layer still unproven. Format and hooks come after it.

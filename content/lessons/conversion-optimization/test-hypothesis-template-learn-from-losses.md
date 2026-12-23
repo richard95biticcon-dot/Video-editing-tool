@@ -80,7 +80,7 @@ A softer version of the rule catches a subtler waste: if the "what we will belie
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Alder Barn is a wedding and event venue that takes enquiries through a "Check my date" page. About 6 percent of visitors submit the form.
+*Hypothetical business; numbers are illustrative.* Hollin Barn is a wedding and event venue that takes enquiries through a "Check my date" page. About 6 percent of visitors submit the form.
 
 The marketer's first draft reads: "Test a shorter headline." There is no evidence, audience or reason in it. She goes back to her research. In an exit poll on the enquiry page, 31 of 80 answers ask whether enquiring means paying a deposit or sitting through a sales tour. Session recordings show visitors scrolling up and down the form before leaving.
 

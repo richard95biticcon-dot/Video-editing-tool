@@ -11,7 +11,7 @@ objectives:
   - "Set up buyer suppression and a launch-only opt-out before the final sends"
   - "Use unsubscribe and complaint rates per send as a stop rule for closing-day frequency"
 builds_on:
-  - "Dan Ariely and Klaus Wertenbroch — research on procrastination and deadlines: externally set deadlines prompt action better than leaving timing open"
+  - "Dan Ariely and Klaus Wertenbroch — research on procrastination and deadlines: externally set deadlines improved performance more than leaving timing to the individual"
   - "Common direct-response practice: the multi-email closing day"
 tags: ["launches", "deadlines", "email-sequences", "list-health", "last-call"]
 updated: "2026-12"
@@ -19,13 +19,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Most people who intend to buy will put it off until something makes them act, so the last two days of a launch carry a large part of the result. The job of those days is narrow: make the deadline impossible to miss for people still deciding, and impossible to be annoyed by for everyone else.
+Many people who intend to buy will put it off until something makes them act, so the last two days of a launch carry a large part of the result. The job of those days is narrow: make the deadline impossible to miss for people still deciding, and impossible to be annoyed by for everyone else.
 
 ## The Baseline
 
-Dan Ariely and Klaus Wertenbroch studied how deadlines affect procrastination, using tasks such as coursework with different deadline arrangements. Their findings, in brief: people know they procrastinate and will accept deadlines to counter it, and firm deadlines imposed from outside produced better follow-through than leaving people to manage timing on their own.
+Dan Ariely and Klaus Wertenbroch studied how deadlines affect procrastination, using tasks such as coursework with different deadline arrangements. Their findings, in brief: people know they procrastinate and will set deadlines for themselves to counter it, and firm deadlines imposed from outside produced better results than leaving people to manage timing on their own.
 
-The research was about completing work, not buying, so apply it with care. What it supports is modest and useful: an open-ended "enroll whenever" invites indefinite delay, and a clear, fixed end point helps people who already mean to act. Direct-response practice turned that into the closing-day email run, often three or more sends on the final day.
+The research was about completing work, not buying, so apply it with care. What it supports is modest and useful: an open-ended "enroll whenever" invites indefinite delay, and a clear, fixed end point helps people who already mean to act. Direct-response practice reached a similar conclusion independently, in the form of the closing-day email run, often three or more sends on the final day.
 
 The blind spot is everything around the deadline. The classic run sends the same push to people who bought on day one, to people who have decided no, and to people who never wanted launch emails at all. The deadline does its work; the collateral damage is unsubscribes, spam complaints and a list that flinches at your next launch.
 

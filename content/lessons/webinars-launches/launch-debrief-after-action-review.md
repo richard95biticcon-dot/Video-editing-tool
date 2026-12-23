@@ -82,7 +82,7 @@ Why three? Change more than a few things at once and you cannot tell which one m
 
 *Hypothetical business; numbers are illustrative.* Hartwell & Reyes is a small architecture practice that runs a paid online workshop, "Plan Your Extension Before You Call a Builder," and offers attendees a $1,200 feasibility study. Eleven days after the March workshop, the four people involved meet.
 
-The scorecard: 220 registrants against a target of 200; show-up 61 percent against 60; stay-to-offer 48 percent against a target of 75; offer conversion 12 percent of those present against 15; earnings per registrant of about $35 against a target of $80.
+The scorecard: 220 registrants against a target of 200; show-up 61 percent against 60; stay-to-offer 48 percent against a target of 75; offer conversion 12 percent of those present against 15; earnings per registrant of about $42 against a target of $80.
 
 Registration and show-up are fine. The break is stay-to-offer. Attendance data shows people leaving during a 25-minute segment on planning regulations. The objection log's top category is "not sure my project is big enough." The survey has nine replies; five say they left because the regulations section did not apply to their area. Delivery data shows one refund, from a buyer whose project turned out to be a loft conversion the study does not cover.
 

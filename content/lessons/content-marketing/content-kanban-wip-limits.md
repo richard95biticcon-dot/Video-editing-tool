@@ -27,9 +27,9 @@ Kanban began in Toyota's factories, where Taiichi Ohno used cards to signal that
 
 - **Visualise the work.** Put every item on a board with one column per stage, so the whole queue is visible at once.
 - **Limit work in progress (WIP).** Give each column a maximum number of items. When a column is full, nobody starts anything new in it.
-- **Manage flow.** Watch how smoothly items move through the board, not how busy each person looks. A full calendar and a stalled board can exist together.
+- **Manage flow.** Watch how smoothly items move through the board, not how busy each person looks.
 
-The result is a pull system: work enters a stage only when that stage has room. Anderson also asks teams to write their working rules down, so nobody has to guess when an item may move.
+The result is a pull system: work enters a stage only when that stage has room.
 
 ## The Upgrade
 
@@ -57,7 +57,7 @@ When a column is at its limit, the people upstream do not begin a new piece. The
 
 ### 3. Cycle time is the headline metric
 
-**Cycle time** is the number of calendar days from the brief being agreed to the piece going live. Record it for each piece and report the median each month, plus the age of the oldest card on the board. Pieces published per month tells you what happened; cycle time and oldest card tell you why.
+**Cycle time** is the number of calendar days from the brief being agreed to the piece going live. Record it for each piece and report the median each month, plus the age of the oldest card on the board.
 
 ### 4. Fix approval, the usual bottleneck
 
@@ -83,7 +83,7 @@ Some teams agree that silence after the deadline counts as approval. Use that on
 
 When the lead puts all current work on a board, there are 14 pieces in progress: six in Draft, five in Approve, three elsewhere. The team published two pieces last month, and the median cycle time for the last ten was 41 days. The oldest card, a customer story, has been awaiting approval for nine weeks.
 
-The lead applies the limits. Draft drops to one for the writer, so five drafts go back to Idea. With Approve at more than double its limit of two, nobody starts anything. Instead the lead meets the head of product, who agrees to a two-working-day deadline in exchange for a brief agreed up front and a promise that only two pieces will ever be waiting. Feature articles stay with the head of product; customer stories move to the account manager who knows the client.
+The lead applies the limits. Draft drops to one for the writer, so five drafts go back to Idea. With Approve at more than double its limit of two, nobody starts anything. Instead the lead meets the head of product, who agrees to a two-working-day deadline in exchange for a brief agreed up front and a promise that only two pieces will ever be waiting.
 
 Eight weeks later the board holds six cards. Median cycle time is 16 days and the team has published five pieces in each of the last two months, with no extra hours.
 
@@ -92,7 +92,6 @@ Eight weeks later the board holds six cards. Median cycle time is 16 days and th
 - **Raising a limit the first time it hurts.** The discomfort is the signal. Clear the blockage, then decide whether the number was wrong.
 - **Using the board as a status display.** If cards move without the definition of done being met, the board only decorates the old habits. Check the statement before every move.
 - **Stopping the board at Publish.** A live piece nobody has distributed is still unfinished. Keep the Distribute column and its limit.
-- **Counting output only.** Pieces per month can rise while old cards rot. Always report oldest card age beside it.
 - **Approval by committee.** Three approvers means three queues. Collect comments from many, a decision from one.
 
 ## Action Step

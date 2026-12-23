@@ -106,7 +106,7 @@ Write your premise sentence with all four blanks filled. Underneath, list five n
 ## Quiz
 
 ### Q1. Your premise scores 3 against four competing newsletters and 1 against the fifth, which most of your target readers open. What should you do?
-- [ ] Publish, because the average score is high
+- [ ] Publish, because an average of 2.6 across the five is comfortably above the threshold of 2
 - [x] Rework the premise until it scores at least 2 against that fifth newsletter
 - [ ] Drop the fifth newsletter from the audit as an outlier
 - [ ] Add more topics so the newsletter covers more than the fifth one
@@ -123,8 +123,8 @@ Write your premise sentence with all four blanks filled. Underneath, list five n
 
 ### Q3. Which premise sentence is ready to test?
 - [x] Every Friday, heads of small-school maths departments get one lesson-tested starter activity, from a teacher who ran it with her own classes that week
-- [ ] A regular newsletter with insights and inspiration for educators everywhere
-- [ ] Weekly thoughts on teaching from a passionate teacher
-- [ ] Everything you need to know about education, delivered when there is news
+- [ ] Every Friday, teachers and school leaders of all kinds get insights, inspiration and the week's most interesting education stories, from a passionate fellow educator
+- [ ] Every week, maths teachers get my thoughts on teaching, from a teacher with twenty years in the classroom
+- [ ] Whenever there is news, heads of maths departments get everything they need to know about education policy
 
-**Why:** Only the first names a rhythm, a specific reader, a usable promise and a source that belongs to the writer. The others leave at least two of the four blanks empty.
+**Why:** Only the first names a rhythm, a specific reader, a usable promise and a source that belongs to the writer. Each of the others leaves at least one blank vague or empty: an everyone reader, a promise of "thoughts" or "insights", no fixed rhythm, or no source of its own.

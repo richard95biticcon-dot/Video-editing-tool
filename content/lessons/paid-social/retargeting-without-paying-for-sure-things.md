@@ -101,7 +101,7 @@ Pull last month's figures and write four numbers on one line: retargeting's shar
 **Why:** Lost orders divided by claimed orders is 30 over 200, or 15 percent. The other 170 claimed orders appear to have happened without the ads.
 
 ### Q2. Most customers of a meal-prep service order within four days of first visiting. Retargeting runs on a 120-day window at a weekly frequency of 9. What is the best change?
-- [x] Shorten the window to around a week or two and bring frequency under a set ceiling
+- [x] Shorten the window to a week or two and set a frequency ceiling
 - [ ] Extend the window to 180 days to enlarge the audience
 - [ ] Raise the budget, since frequency shows strong engagement
 - [ ] Leave the settings and add more ads
@@ -109,9 +109,9 @@ Pull last month's figures and write four numbers on one line: retargeting's shar
 **Why:** The window should reflect the purchase cycle. Past the first days, the ads mostly reach people who decided against buying, and high frequency signals too much budget on too few people.
 
 ### Q3. An automated campaign reports an excellent return, and a breakdown shows 55 percent of its sales come from existing customers. What should you do first?
-- [ ] Scale it, because the return is the best in the account
-- [ ] Pause it permanently as it cannot be trusted
-- [ ] Switch its objective to traffic
-- [x] Define existing customers in the account, limit or exclude them where possible, and report new-customer cost separately
+- [ ] Scale it, because its return is the best in the whole account
+- [ ] Pause it permanently, since its reporting cannot be trusted
+- [ ] Switch its objective to traffic so that it reaches colder people
+- [x] Cap or exclude existing customers and report new-customer cost
 
 **Why:** The headline return is inflated by people who already buy from you. Making new-customer spend visible shows what the campaign costs to acquire someone new.

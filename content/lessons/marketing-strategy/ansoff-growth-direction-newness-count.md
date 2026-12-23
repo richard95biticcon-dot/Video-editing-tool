@@ -97,7 +97,6 @@ The decision: 75 percent of the growth budget to A, 15 percent to B as core grow
 - **Calling a frequency wish "penetration."** Penetration in Sharp's sense means more buyers. Split the target and see.
 - **Scoring generously.** Selling to a customer type you have served twice by accident is still new. If you have no repeatable process, it earns the point.
 - **Running several staged bets in parallel.** Each starves the others of attention. Finish one test, then start the next.
-- **Avoiding all newness.** A plan with only zero-count options can stall when the core market saturates. Keep one staged bet alive.
 
 ## Action Step
 

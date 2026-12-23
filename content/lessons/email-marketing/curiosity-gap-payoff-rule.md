@@ -70,7 +70,7 @@ Tag every send as "curiosity" or "plain" in a simple log, and compare the two gr
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Puente Spanish runs live online classes for nurses who want to speak with Spanish-speaking patients. Its list has 3,400 subscribers, and the tutor, Camila, wants more people reading her weekly tip.
+*Hypothetical business; numbers are illustrative.* Puente Spanish runs live online classes for nurses who want to speak with Spanish-speaking patients. Its list has 3,600 subscribers, and the tutor, Camila, wants more people reading her weekly tip.
 
 Her payoff sentence: nurses should learn the phrase for "show me where it hurts" before any anatomy vocabulary, because the patient then points and the nurse needs fewer words.
 
@@ -102,21 +102,21 @@ More people opened and they clicked at least as readily, with no rise in leavers
 
 ## Action Step
 
-Take the next email you plan to send. Write its payoff in one sentence, remove one piece to create a subject line, and check the line against the three tests. Then move the answer into the opening lines and add two columns to your send log: "type" and "clicks per open".
+Take the next email you plan to send. Write its payoff in one sentence, remove one piece to create a subject line, and check the line against the three tests. Then move the answer into the opening lines and add three columns to your send log: "type", "clicks per open" and "unsubscribes per open".
 
 ## Quiz
 
 ### Q1. Which subject line best passes the payoff rule for a list of home bakers?
-- [ ] You are doing it wrong
-- [ ] Open this before the weekend
+- [ ] You are doing it wrong, and I can prove it
+- [ ] Open this before you bake anything this weekend
 - [x] The step that keeps sourdough from going flat
-- [ ] I could not believe what happened
+- [ ] I could not believe what happened in my kitchen today
 
 **Why:** It points at one definite thing and is tied to the reader's goal, so the email can close the gap immediately; the others could sit above any email.
 
 ### Q2. Your curiosity subject lines get 25 percent more opens than plain ones, but clicks per open fall by half and unsubscribes per open double. What is the right reading?
 - [x] The gap was bait: it pulled in opens the email did not satisfy
-- [ ] The test worked, because opens are the goal of a subject line
+- [ ] The test worked, because raising opens is the whole job of a subject line
 - [ ] The email body needs more links
 - [ ] The list has gone stale and needs pruning
 

@@ -89,8 +89,8 @@ belongs to the offer.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Brightbyte Tutoring runs an online coding club for children
-at $120 a month, billed at signup, with $72 of gross profit each month after tutor costs. Ads spend $1,200 a day
+*Hypothetical business; numbers are illustrative.* Fretwise runs live online group guitar lessons for adults
+at $120 a month, billed at signup, with $72 of gross profit each month after teacher costs. Ads spend $1,200 a day
 at a CPA of $180. The dashboard shows a healthy return, yet the bank balance has fallen for three months.
 
 Cumulative gross profit per member is $72 at day 0, $144 at day 30 and $216 at day 60. Payback is 60 days. The
@@ -106,7 +106,7 @@ They are spending $450 a day beyond what their cash supports. Spend comes down t
 Next, the diagnosis. The 30-day tier needs a CPA of $144. The best the account has held for a month is $170, about
 15% away, so the gap is beyond what creative work is likely to close. It is an offer problem.
 
-The fix: a $95 starter project kit offered at signup, carrying $72 of gross profit. Half of new members take it,
+The fix: a $95 starter pack (a one-to-one setup session and a songbook) offered at signup, carrying $72 of gross profit. Half of new members take it,
 adding an average of $36 on day zero. Now day-zero gross profit is $108 and the day-30 total is $180, equal to
 the CPA.
 
@@ -156,7 +156,7 @@ larger figure, note whether the fix belongs to the account or the offer.
 
 ### Q3. A business collects more gross profit at purchase than it pays to acquire the customer. What limits its ad spend?
 - [x] Marginal CPA rising to the target, since cash sets no ceiling
-- [ ] The size of its cash reserve
+- [ ] The size of its cash reserve, divided by payback days as in the ceiling formula
 - [ ] A 30-day payback window
 - [ ] The number of ad sets in the account
 

@@ -73,9 +73,9 @@ If the platform offers a built-in split test that divides the audience so no per
 
 The condition check: the campaign records about 70 purchases a week, so history is fine. Dog owners are a large share of households, so the pool is wide. Pawstead ships nationwide. Three yeses.
 
-The founder writes the card: four existing ads, purchase optimization, 60 pounds a day per ad set, three weeks, verdict "move to broad unless its CPA is more than 15 percent worse". The only rules kept on both sides are UK and adults.
+The founder writes the card: four existing ads, purchase optimization, 115 pounds a day per ad set (the usual 230 split in two), three weeks, verdict "move to broad unless its CPA is more than 15 percent worse". The only rules kept on both sides are UK and adults.
 
-After three weeks each side has spent about 1,260 pounds. Interest stack: 57 backend orders, CPA 22.10. Broad: 61 orders, CPA 20.66. The gap is modest and could partly be chance, which is exactly why the verdict was written first: broad was not more than 15 percent worse, so it wins. The secondary check is the more interesting one. In the broad ad set, 82 percent of orders came from first-time customers, against 71 percent in the stack, which had kept finding people who already followed pet brands.
+After three weeks each side has spent 2,415 pounds. Interest stack: 109 backend orders, CPA 22.16. Broad: 117 orders, CPA 20.64. The gap is modest and could partly be chance, which is exactly why the verdict was written first: broad was not more than 15 percent worse, so it wins. The secondary check is the more interesting one. In the broad ad set, 82 percent of orders came from first-time customers, against 71 percent in the stack, which had kept finding people who already followed pet brands.
 
 Pawstead moves prospecting to broad and schedules a retest for when it launches a cat range.
 
@@ -94,11 +94,11 @@ Open your main prospecting ad set and copy every targeting rule into a list. Bes
 
 ### Q1. A firm sells calibration software used only by licensed aircraft maintenance engineers, a few thousand people nationally. Should it move its ads to fully broad targeting?
 - [ ] Yes, because broad always lets the system find buyers more cheaply
-- [x] No, the buyer pool is tiny and strictly defined, so lists or job-based options are justified
+- [x] No, because the buyer pool is tiny and strictly defined
 - [ ] Yes, as long as the ads are short-form video
 - [ ] No, because broad targeting only works for products under a certain price
 
-**Why:** The buyer-pool condition fails. With so few possible buyers, the system would spend most of its learning on people who can never purchase.
+**Why:** The buyer-pool condition fails. With so few possible buyers, the system would spend most of its learning on people who can never purchase, so lists or job-based options are justified.
 
 ### Q2. In a test, the broad ad set gets 100 a day and three new ads, while the interest ad set keeps 40 a day and the old ads. Broad wins. What can you conclude?
 - [ ] Broad targeting is better for this account

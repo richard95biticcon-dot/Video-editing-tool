@@ -88,7 +88,7 @@ Before a brief goes out, ask:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Halden Sleep sells a $189 mattress topper online. Its best ad is a polished lifestyle video called "Hotel Bed". The team suspects it speaks to people who want luxury and misses people in pain.
+*Hypothetical business; numbers are illustrative.* Quillrest sells a $189 mattress topper online. Its best ad is a polished lifestyle video called "Hotel Bed". The team suspects it speaks to people who want luxury and misses people in pain.
 
 ```text
 AD NAME: Side Sleeper Shoulder Test
@@ -98,9 +98,12 @@ AD NAME: Side Sleeper Shoulder Test
 3. This topper lets your shoulder sink in so it is not pressed all night.
 4. Customer lies on her side on the bare mattress, then on the topper,
    with a pressure-map sheet visible under her shoulder both times.
-5. a) "If you sleep on your side, watch my shoulder."
+5. a) "If you sleep on your side, watch my shoulder." Frame: she
+      lies down on the pressure-map sheet.
    b) "I nearly bought a new mattress. I bought this instead."
-   c) First frame: hand pushing into foam, text "side sleepers".
+      Frame: the topper unrolling across the bed.
+   c) "Side sleepers, press your hand into this." Frame: a hand
+      pushing into the foam.
 6. MUST SHOW: both pressure-map shots, the topper being unrolled.
    MUST NOT SAY: cures, treats or fixes pain; any medical claim.
 7. Customer on phone camera in her bedroom, vertical, 30-40 seconds.
@@ -112,7 +115,7 @@ AD NAME: Side Sleeper Shoulder Test
    mattresses before dropping the angle.
 ```
 
-Suppose the ad stops more viewers than "Hotel Bed" but converts worse. The note under the brief reads: demonstration earns attention; the promise did not carry to the page, which still opens with hotel imagery. That is a lesson about the landing page, found only because the brief said what was expected.
+Suppose the ad stops more viewers than "Hotel Bed" but converts worse. The note under the brief reads: unclear. The demonstration earns attention; the promise did not carry to the page, which still opens with hotel imagery. That is a lesson about the landing page, found only because the brief said what was expected.
 
 ## Common Mistakes
 
@@ -123,21 +126,21 @@ Suppose the ad stops more viewers than "Hotel Bed" but converts worse. The note 
 
 ## Action Step
 
-Take the next ad you plan to make and fill in the nine-line template. Spend most of your time on lines 3, 8 and 9. Then hand the page to someone outside the project and ask them to tell you, in their own words, what the ad must prove. If their answer differs from line 3, rewrite it.
+Fill in the nine-line template for the next ad you plan to make. Spend most of your time on lines 3, 8 and 9. Then hand the page to someone outside the project and ask them to tell you, in their own words, what the ad must prove. If their answer differs from line 3, rewrite it.
 
 ## Quiz
 
 ### Q1. A brief's hypothesis reads: "We believe this ad will perform well because it is more engaging." What is the main problem?
 - [ ] It is too short to guide a creator
-- [x] It names no comparison ad and gives a circular reason, so no result could prove it wrong
+- [x] It names no comparison and its reason is circular
 - [ ] It should mention the budget
 - [ ] Hypotheses belong in the media plan, not the brief
 
 **Why:** A hypothesis is useful only if a result can falsify it. That needs a named rival, a metric and a reason about the buyer.
 
 ### Q2. Your new brief changes only the opening three seconds of an existing ad. Which metric should confirm the hypothesis?
-- [x] The share of people served the ad who stop to watch the opening
-- [ ] Average order value
+- [x] The share of viewers who stop to watch
+- [ ] Cost per purchase alone, since it is closest to revenue
 - [ ] Refund rate over the next month
 - [ ] Total followers gained
 

@@ -61,7 +61,7 @@ Then measure. **Upgrade rate per trigger** is acceptances divided by offers made
 
 ## How to Apply It
 
-1. **List what customers do just before they upgrade today.** Pull your last ten upgrades and look at the 30 days before each.
+1. **Pull your last ten upgrades** and look at the 30 days before each. What customers did just before upgrading gives you the candidate signals.
 2. **Sort the candidates** into limit, growth and result, and run the four tests on each.
 3. **Write the table**: signal, where you see it, the one upgrade, the message, who sends it, and within how many days.
 4. **Set the response window short.** Three working days is a reasonable starting point; the moment fades.
@@ -76,11 +76,11 @@ The owner, Tomasz, builds three rows.
 
 | Trigger | Seen in | Upgrade |
 | --- | --- | --- |
-| Three rush top-up deliveries in 60 days ($45 fee each) | Delivery log | Next stock level, +$90 a month, no rush fees |
+| Three rush top-up deliveries in 30 days ($45 fee each) | Delivery log | Next stock level, +$90 a month, no rush fees |
 | Customer opens a second site | Driver notes, new delivery address request | Two-site plan with shared stock |
 | 12 months with no shortages | Delivery log | Add uniform rental for front-of-house staff |
 
-The first message reads: "You needed three rush deliveries in the last eight weeks, $135 in fees. That usually means your weekly stock is one level too low. The next level is $90 a month and ends the rush fees and the Friday-night scramble. Want me to switch you from the 1st? You can move back any time in the first two months."
+The first message reads: "You needed three rush deliveries in the last month, $135 in fees. That usually means your weekly stock is one level too low. The next level is $90 a month, $45 less than those fees, and ends the Friday-night scramble. Want me to switch you from the 1st? You can move back any time in the first two months."
 
 In one quarter the rush trigger fires 14 times and 9 restaurants accept: 64%. The second-site trigger fires 3 times with 2 acceptances. The no-shortage trigger fires 11 times with 1 acceptance, below the old 10% calendar rate, so it is flagged for rewriting; a quiet year is a result Tomasz noticed, not one the customer felt.
 
@@ -101,15 +101,15 @@ Pull your last ten upgrades or repeat purchases. For each, write what the custom
 ## Quiz
 
 ### Q1. A coworking space sees that one member company has booked the paid meeting room eleven times this month at an hourly rate. Which response fits the lesson?
-- [ ] Wait for the annual renewal conversation to mention larger plans
+- [ ] Raise it at the annual renewal conversation, when plans are normally reviewed
 - [ ] Email every member about the premium plan
-- [x] Message that company this week with their booking total and the plan that includes meeting-room hours for less
+- [x] Message that company this week with its total and the plan that costs less
 - [ ] Raise the hourly meeting-room rate
 
 **Why:** Repeated paid bookings are a limit trigger the customer has felt, pointing to one upgrade that leaves them better off, and it should be acted on while the moment is fresh.
 
 ### Q2. A trigger has fired 25 times and produced an 8% upgrade rate. Your old calendar offer converted at 12%. What should you do?
-- [x] Retire or redefine the trigger, because it is not identifying a moment the customer feels
+- [x] Retire or redefine the trigger
 - [ ] Keep it, since any upgrades are extra revenue
 - [ ] Send the same offer twice to each customer
 - [ ] Add a discount to the upgrade
@@ -119,7 +119,7 @@ Pull your last ten upgrades or repeat purchases. For each, write what the custom
 ### Q3. Your net revenue retention is 104%, but nearly all expansion comes from one trigger and two others convert almost nobody. What does this tell you?
 - [ ] The system is healthy and needs no changes
 - [ ] Net revenue retention is the wrong metric to use
-- [ ] You should add more triggers until all perform equally
-- [x] The total is hiding two rows that are wasting offers and should be rewritten or removed
+- [ ] You should add more triggers until all of them perform equally well
+- [x] Two rows are wasting offers and should be rewritten or removed
 
 **Why:** Net revenue retention judges the whole base; upgrade rate per trigger shows which signals deserve attention. Both are needed.

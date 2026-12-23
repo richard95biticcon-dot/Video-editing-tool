@@ -73,7 +73,7 @@ One caution on clicks: security scanners sometimes follow links automatically. I
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettle and Crane sells loose-leaf tea by subscription and emails 18,000 people twice a week. The monthly report leads with a 52 percent open rate, up from 44 percent a year earlier. Sales from email are flat and the owner cannot see why.
+*Hypothetical business; numbers are illustrative.* Rindhouse sells cheese boxes by subscription and emails 18,000 people twice a week. The monthly report leads with a 52 percent open rate, up from 44 percent a year earlier. Sales from email have slipped and the owner cannot see why.
 
 She rebuilds the report as a stack using the last 8 sends against the same period two quarters back:
 
@@ -83,29 +83,29 @@ She rebuilds the report as a stack using the last 8 sends against the same perio
 | 1. Complaints per delivered | 0.02% | 0.02% |
 | 2. Clicks per delivered | 2.9% | 2.0% |
 | 3. Revenue per recipient | $0.30 | $0.21 |
-| 4. Revenue per subscriber per month | $1.10 | $0.88 |
+| 4. Revenue per subscriber per month | $2.60 | $1.82 |
 | 4. Net growth per month | +350 | +400 |
 
 Level 1 is steady, so the numbers above it can be read. The first level that breaks is level 2: clicks per delivered are down by nearly a third. Levels 3 and 4 follow it down. The rising open rate was noise; more of her list now reads in apps that preload mail.
 
-Her decision sentence for level 2 says to compare click rates by email type. Brewing guides average 3.4 percent; product roundups, which now make up most sends, average 1.3 percent. She shifts the mix back to one guide and one roundup a week and leaves the offer alone until level 2 recovers.
+Her decision sentence for level 2 says to compare click rates by email type. Pairing guides average 3.4 percent; product roundups, which now make up most sends, average 1.3 percent. She shifts the mix back to one guide and one roundup a week and leaves the offer alone until level 2 recovers.
 
 ## Common Mistakes
 
 - **Swapping open rate for click-to-open rate.** It still depends on the broken number. Use clicks per delivered.
 - **Reading level 3 when level 1 is failing.** If mail is not arriving, low revenue tells you nothing about the offer. Fix the lowest level first.
-- **Borrowing triggers from benchmark reports.** Your list, offer and frequency differ. Use your own trailing average.
+- **Setting a trigger with no action attached.** A threshold that only starts a discussion changes nothing. Finish the decision sentence before the number moves.
 - **Tracking replies nowhere.** Replies are a strong sign of a human reader. Count them, even by hand.
 - **Keeping a metric because the platform shows it.** If no decision sentence can be written for it, it leaves the report.
 
 ## Action Step
 
-Open your most recent campaign report and list every number on it. Next to each, write the decision you would make if it dropped by a quarter. Cross out every number where you wrote nothing, then write the four decision sentences for the levels above using your last 8 sends.
+List every number on your most recent campaign report. Next to each, write the decision you would make if it dropped by a quarter. Cross out every number where you wrote nothing, then write the four decision sentences for the levels above using your last 8 sends.
 
 ## Quiz
 
 ### Q1. Your open rate rose four points this quarter while clicks per delivered and revenue per recipient stayed flat. What is the soundest reading?
-- [ ] Subject lines improved and the body copy now needs work
+- [ ] Subject lines improved, so more people are opening, and the body copy is now what needs the work
 - [ ] The list is more engaged, so frequency can go up
 - [x] Nothing meaningful changed; the rise most likely reflects how opens are recorded
 - [ ] Deliverability improved across all providers
@@ -114,7 +114,7 @@ Open your most recent campaign report and list every number on it. Next to each,
 
 ### Q2. Revenue per recipient has fallen for three sends. Before changing the offer, what should you check first?
 - [x] Whether delivered rate and complaints are steady, then whether clicks per delivered also fell
-- [ ] Whether the open rate fell on the same sends
+- [ ] Whether the open rate fell on the same sends, since fewer opens would explain fewer purchases without any change in the offer
 - [ ] Whether competitors are discounting
 - [ ] Whether the subject lines were shorter than usual
 

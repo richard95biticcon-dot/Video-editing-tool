@@ -28,7 +28,7 @@ Wiebe developed the method mainly for websites and landing pages, where the mine
 
 ## The Upgrade
 
-An ad needs something narrower than a page does: a first line that makes a stranger stop. Three additions aim review mining at that.
+An ad needs something narrower than a page does: a hook, the first line or shot that makes a stranger stop. Three additions aim review mining at that.
 
 ### Sort into five columns
 
@@ -91,8 +91,9 @@ The founder mines 100 lines: 40 from Saltmarsh reviews, 40 from two fragrance-fr
 | "Sensitive" liquids that still smelled of something | Failed alternatives | 11 |
 | "Do sheets actually get clothes clean?" | Lingering objection | 9 |
 | Less plastic in the cupboard | Desired after-state | 4 |
+| Smaller themes, one or two mentions each | Mixed | 43 |
 
-The message Saltmarsh has been leading with is the smallest theme in the bank. The lead themes produce new hooks: a parent sniffing a clean towel with the text "Why does *unscented* still smell like something?" (pain plus failed alternatives), and a muddy football kit going into the drum under "I didn't believe a sheet could handle this" (objection).
+The message Saltmarsh has been leading with has 4 mentions, a test theme at best, while four other themes clear the lead threshold. The lead themes produce new hooks: a parent sniffing a clean towel with the text "Why does *unscented* still smell like something?" (pain plus failed alternatives), and a muddy football kit going into the drum under "I didn't believe a sheet could handle this" (objection).
 
 One review says the sheets cured a child's eczema. It is vivid and it is in the bank, but it stays out of the ads: it is a medical claim Saltmarsh cannot support. The usable theme is the trigger, a parent looking for a detergent with no fragrance.
 
@@ -112,14 +113,14 @@ Open the reviews of your product or its closest competitor. Copy 20 lines exactl
 
 ### Q1. A review says "I finally stopped re-washing everything twice". Eleven other lines describe the same thing in duller words. How should you use it?
 - [ ] Ignore it, because a single review proves nothing
-- [ ] Rewrite it in brand language so it sounds professional
+- [ ] Rewrite it in brand language so that it sounds more professional
 - [x] Treat the theme as a lead and use this phrasing for the hook
 - [ ] Present it as a statistic about all customers
 
 **Why:** Twelve mentions make the theme a lead; the vivid line is the best wording for it. Count ranks the theme, vividness picks the words.
 
 ### Q2. Your AI clustering returns a strong line that you cannot find anywhere in your numbered sheet. What do you do?
-- [x] Leave it out, because it is not verified customer language
+- [x] Leave it out; it is not customer language
 - [ ] Use it, since it matches the general theme
 - [ ] Attribute it to "a customer" in the ad
 - [ ] Ask the AI to confirm that it is real
@@ -127,9 +128,9 @@ Open the reviews of your product or its closest competitor. Copy 20 lines exactl
 **Why:** Assistants merge and invent phrases. A line with no original review behind it is the tool's wording, and presenting it as a customer's would be fabrication.
 
 ### Q3. Your bank shows 3 mentions of the benefit your current ads lead with and 17 mentions of a doubt about whether the product works. What is the sensible next ad?
-- [ ] A louder version of the current benefit ad
+- [ ] A louder version of the current benefit ad with a bigger headline
 - [ ] An ad listing every theme in the bank
-- [ ] A discount ad to overcome hesitation
-- [x] An objection-led ad that opens on the doubt and answers it with proof
+- [ ] A discount ad, since a lower price overcomes most hesitation
+- [x] An ad that opens on the doubt and answers it with proof
 
 **Why:** The count says the doubt is the common barrier. An opening that names it and proof that resolves it addresses what most buyers are actually thinking.

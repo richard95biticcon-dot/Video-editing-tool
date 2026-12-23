@@ -20,19 +20,17 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A sales letter is a row of blocks, and each block earns its place by answering one question the reader is silently asking. When you can name the question, you know what the block must contain, when it is finished, and whether it is in the right spot. Most weak drafts are not badly written. They have a block missing, a block doing two jobs, or a block answering a question nobody has asked yet.
+A sales letter is a row of blocks, and each block earns its place by answering one question the reader is silently asking. When you can name the question, you know what the block must contain, when it is finished, and whether it is in the right spot. Most weak drafts have a block missing, a block doing two jobs, or a block answering a question nobody has asked yet.
 
 ## The Baseline
 
 In *The Boron Letters*, Gary Halbert teaches AIDA as the backbone of a letter: get **attention**, build **interest**, create **desire**, ask for **action**. The formula is much older than Halbert and is usually credited to the advertising man E. St. Elmo Lewis.
 
-AIDA is correct, and it is a good first check. If a draft asks for the order before it has created any desire, AIDA will catch it.
-
-Its limit is resolution. Four stages cannot tell you whether the guarantee goes before or after the price, or why a letter with a strong headline and a clear offer still feels thin in the middle. "Desire" alone can cover two thousand words.
+AIDA is correct, and a good first check. Its limit is resolution. Four stages cannot tell you whether the guarantee goes before or after the price, or why a letter with a strong headline and a clear offer still feels thin in the middle. "Desire" alone can cover two thousand words.
 
 ## The Upgrade
 
-Siegfried Vögele, a German direct-mail researcher, taught what he called the dialogue method. His starting point was that a mailing is a sales conversation carried out on paper. A salesperson in the room hears the prospect's questions and answers them. A letter cannot hear anything, so it has to predict the questions and answer them in the order they come up.
+Siegfried Vögele, a German direct-mail researcher, taught what he called the dialogue method. His starting point was that a mailing is a sales conversation carried out on paper. A letter cannot hear the prospect's questions, so it has to predict them and answer them in the order they come up.
 
 Put that inside AIDA and four stages become twelve blocks, each defined by one question.
 
@@ -65,23 +63,22 @@ A block passes when you can finish this sentence without the word "and": **"Afte
 
 ## How to Apply It
 
-1. **Print the draft** or paste it into a document with a wide margin.
-2. **Number every paragraph** with the block it belongs to. If a paragraph fits none, mark it with a question mark.
-3. **List the numbers in the order they appear**, for example 1, 2, 3, 7, 4, 6, 8, 11.
-4. **Circle the faults**: numbers that never show up, numbers that return, and numbers out of sequence.
-5. **Write the one-sentence job** for each block you keep, using the "the reader knows ___" test.
-6. **Fix in this order**: add missing blocks first, move misplaced ones second, merge duplicates last. Cut question-mark paragraphs unless you can give them a number.
+1. **Number every paragraph** with the block it belongs to. If a paragraph fits none, mark it with a question mark.
+2. **List the numbers in the order they appear**, for example 1, 2, 3, 7, 4, 6, 8, 11.
+3. **Circle the faults**: numbers that never show up, numbers that return, and numbers out of sequence.
+4. **Write the one-sentence job** for each block you keep, using the "the reader knows ___" test.
+5. **Fix in this order**: add missing blocks first, move misplaced ones second, merge duplicates last. Cut question-mark paragraphs unless you can give them a number.
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Steady Lead sells a $149 six-week online course for owners of dogs that lunge and bark on walks. The founder, a trainer, wrote the page herself. Visitors read a fair way down, but few buy.
+*Hypothetical business; details are illustrative.* Steady Lead sells a $149 six-week online course for owners of dogs that lunge and bark on walks. Visitors read a fair way down, but few buy.
 
 She numbers the paragraphs. The sequence comes out as: 1, 5, 5, 3, 7, 8, 11, 6, 5, 11.
 
 The audit finds all three faults.
 
 - **Missing:** blocks 2, 4, 9, 10 and 12. The biggest gap is block 4. Nothing explains why her approach works for a dog that has already failed a group class, which is the first thing these owners want to know.
-- **Duplicated:** credibility appears three times. Her qualifications open the page, her story follows, and her years of experience return near the end.
+- **Duplicated:** credibility appears three times.
 - **Misplaced:** credibility comes before the problem, so the reader hears about the trainer before learning whether the page is about their dog. The main proof arrives after the buy button.
 
 Her rebuilt outline:
@@ -101,14 +98,13 @@ Her rebuilt outline:
 12 FAQ: puppies, big dogs, dogs that react to people
 ```
 
-No sentence has been polished yet. The page now answers twelve questions instead of seven, in the order an owner asks them.
+The page now answers twelve questions instead of seven, in the order an owner asks them.
 
 ## Common Mistakes
 
-- **Treating blocks as equal in length.** A block is a job, not a word count. The call to action may be three lines; the mechanism may be four hundred words.
 - **Opening with credibility.** Readers ask "who are you?" only after they care about the claim. Put it after the mechanism, where it backs something up.
 - **Stuffing two questions into one block.** Offer and price in one paragraph means neither is clear. Split them.
-- **Inventing a reason to act.** If there is no real deadline, cap or cost of waiting, write the honest cost of delay or leave block 10 short. A fake deadline is deception, and readers who notice it distrust the rest.
+- **Inventing a reason to act.** If there is no real deadline, cap or cost of waiting, write the honest cost of delay or leave block 10 short. A fake deadline is deception.
 - **Using the FAQ as a dump.** If a question in block 12 is one that most readers have, its answer belongs in the body.
 
 ## Action Step

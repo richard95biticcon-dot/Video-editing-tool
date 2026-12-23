@@ -47,7 +47,7 @@ What follows is a selection worksheet. It is a synthesis of the reasoning behind
 | **Service** | High margin, tight capacity, high cost to serve, person sells | Paid diagnostic or win your money back | Menu or anchor upsell in conversation | Payment plan, then a reduced scope | Retainer or maintenance plan | Free work in volume |
 | **Physical product** | Lower margin, stock-bound, real unit cost, page sells | Buy X get Y free where the unit margin allows | Order bump, then one post-purchase add-on | Smaller size or quantity | Replenishment subscription | Unpaid trials, deferred payment |
 | **Software** | High margin, loose capacity, near-zero cost to serve, page sells | Free trial, or pay less now or pay more later | Upgrade at a usage limit; annual plan | Lighter tier or pause | The core product itself | Bonuses that need staff hours |
-| **Local** | Mixed margin, capacity fixed by hours or seats, person at the counter | Giveaway, or a paid intro credited to the next purchase | Classic upsell at the visit | Payment plan or conditional trial | Membership with a waived start-up fee | Standing deep discounts |
+| **Local** | Mixed margin, capacity fixed by hours or seats, cost to serve that depends on how full you are, person at the counter | Giveaway, or a paid intro credited to the next purchase | Classic upsell at the visit | Payment plan or conditional trial | Membership with a waived start-up fee | Standing deep discounts |
 
 ### Step 3: Read the reasoning, because that is what you adapt
 
@@ -94,15 +94,15 @@ Write the four inputs for your core offer with one real figure each. Circle the 
 ## Quiz
 
 ### Q1. A two-person branding agency is always fully booked. A competitor that sells design templates online runs a popular buy-one-get-one promotion. Should the agency copy it?
-- [ ] Yes, because the promotion is proven in the same industry
+- [ ] Yes, because the promotion is already proven with buyers in the same industry
 - [ ] Yes, but only for new clients
-- [x] No, because tight capacity and a high cost to serve mean the free project displaces a paid one
+- [x] No, because with tight capacity a free project displaces a paid one
 - [ ] No, because agencies should never run promotions
 
 **Why:** The template seller has near-zero cost per extra unit and no capacity limit. The agency's inputs are the opposite, so the same structure gives away its scarcest resource.
 
-### Q2. A scheduling app sells itself from a pricing page, but every new account gets six hours of hands-on setup from staff. Which attraction offer fits the first 30 days best?
-- [x] A paid or conditional start, since the early cost to serve looks like a service business
+### Q2. A payroll app sells itself from a pricing page, but every new account gets six hours of hands-on setup from staff. Which attraction offer fits the first 30 days best?
+- [x] A paid or conditional start, since early cost to serve is high
 - [ ] An open free trial with no card, since all software should offer one
 - [ ] A giveaway of a year's subscription
 - [ ] A buy-one-seat-get-one-free promotion
@@ -110,9 +110,9 @@ Write the four inputs for your core offer with one real figure each. Circle the 
 **Why:** Inputs outrank the label. Six staff hours per account makes the cost to serve high, so unfiltered free entry is expensive until onboarding is automated.
 
 ### Q3. A yoga studio's evening classes are full and its mid-morning classes are a third full. What does the worksheet suggest?
-- [ ] One pattern for the whole studio based on the average fill rate
+- [ ] One pattern for the whole studio, chosen from the average fill rate across all classes
 - [ ] Free trial weeks at all times to grow membership
 - [ ] Higher prices at every time of day
-- [x] Generous entry offers for mid-morning and value-raising offers, not free seats, in the evening
+- [x] Generous entry offers mid-morning; value-raising offers in the evening
 
 **Why:** Capacity differs by time slot, so the reasoning gives different answers. Spare seats are cheap to give away; full ones are not.

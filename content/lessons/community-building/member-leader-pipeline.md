@@ -22,7 +22,7 @@ A community that runs through one host has a ceiling and a single point of failu
 
 ## The Baseline
 
-In *Get Together*, Bailey Richardson, Kevin Huynh and Kai Elmer Sotto describe the last stage of building a community as passing the torch. Their advice: watch for the people who keep showing up, who are already hosting, helping and organizing without being asked, and turn them into leaders. Then support those leaders with resources, structure and recognition, because a community grows only as far as its leaders can carry it. They are clear that leaders are found among the committed, not recruited from outside.
+In *Get Together*, Bailey Richardson, Kevin Huynh and Kai Elmer Sotto describe the last stage of building a community as passing the torch: creating more leaders, then supporting them. Earlier in the book they tell hosts to pay attention to the people who keep showing up, and those members, already hosting, helping and organizing without being asked, are the ones to develop. Leaders then need backing with resources, structure and recognition, because in their account a community grows by spreading leadership beyond its founders. Leaders come from among the committed, not from outside.
 
 ## The Upgrade
 

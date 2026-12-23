@@ -22,7 +22,7 @@ A webinar that tries to answer every objection answers none of them well. Most o
 
 ## The Baseline
 
-In *Expert Secrets*, Russell Brunson describes the Big Domino: the one belief that, once a prospect accepts it, knocks over most of their smaller objections. His version follows a pattern. You want the audience to believe that a particular new approach is the key to the result they most want, and that your specific vehicle is the way to get that approach. If they accept this, he argues, questions about price, timing and alternatives lose most of their force, because the buyer has already concluded that this is the route.
+In *Expert Secrets*, Russell Brunson describes the Big Domino: the one belief that, once a prospect accepts it, knocks over most of their smaller objections. His version follows a pattern. You want the audience to believe that a particular new opportunity (his term for a fresh route to the goal, as opposed to an improvement on what they already do) is the key to the result they most want, and that your specific vehicle is the way to get it. If they accept this, he argues, questions about price, timing and alternatives lose most of their force, because the buyer has already concluded that this is the route.
 
 The practical instruction is focus. Instead of a presentation that lists features and handles ten objections in turn, you build everything around tipping one belief.
 

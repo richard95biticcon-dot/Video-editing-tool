@@ -11,7 +11,7 @@ objectives:
   - "Write a three-part AI policy covering disclosure, permitted uses and human replies"
   - "Measure the share of threads that contain first-hand experience and act when it falls"
 builds_on:
-  - "Etienne Wenger — Communities of Practice: a shared domain, a community of relationships and a practice developed together"
+  - "Etienne Wenger, Richard McDermott and William Snyder — Cultivating Communities of Practice: a shared domain, a community of relationships and a practice developed together"
 tags: ["ai", "community-positioning", "communities-of-practice", "community-policy", "first-hand-experience"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ If the main thing members get from your community is answers, you are now compet
 
 ## The Baseline
 
-Etienne Wenger, who developed the idea of communities of practice with Jean Lave, describes three elements that together make one. The **domain** is the shared area of concern that gives members a common identity. The **community** is the set of relationships through which members engage, help each other and share. The **practice** is the body of methods, stories, tools and ways of handling recurring problems that members build by doing the work, not just discussing it.
+Etienne Wenger, who developed the idea of communities of practice with Jean Lave, describes three elements that together make one, set out most fully in *Cultivating Communities of Practice*, written with Richard McDermott and William Snyder. The **domain** is the shared area of concern that gives members a common identity. The **community** is the set of relationships through which members engage, help each other and share. The **practice** is the shared know-how members build by doing the work, not just discussing it: their methods, their tools and what they have learned from the problems that keep coming up.
 
 Wenger's point is that all three are needed. A shared interest without relationships is a readership. Relationships without a practice are a social club.
 

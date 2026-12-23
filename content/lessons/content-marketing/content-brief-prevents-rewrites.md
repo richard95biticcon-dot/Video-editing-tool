@@ -22,7 +22,7 @@ Most rewrites are not writing problems. They are decisions that were never made,
 
 ## The Baseline
 
-Agencies and publishers have long used a brief: a short document agreed before a writer, designer or producer begins. A typical content brief states the topic, the audience, the goal, a working title, a word count, a deadline and often a target keyword or a list of points to cover. Its purpose is alignment. The person commissioning the work and the person making it should hold the same picture before effort is spent.
+Agencies and publishers have long used a brief: a short document agreed before a writer, designer or producer begins. A typical content brief states the topic, the audience, the goal, a working title, a word count, a deadline and often a target keyword or a list of points to cover. Its purpose is alignment before effort is spent.
 
 The practice is sound, and it commonly fails in one of two ways. Either the brief is a title and a word count, which decides nothing, or it is a three-page outline that does the writer's thinking badly and still does not say what the piece is for.
 
@@ -59,11 +59,11 @@ CONTENT BRIEF                                   Owner:        Approver:
 Signed off by approver on: ____
 ```
 
-Each field blocks a specific failure. The trigger stops you writing for a job title instead of a moment. The single point stops a piece that covers everything and argues nothing. The angle stops a rewrite of the first page of search results. The evidence field matters most when a freelancer or an AI tool is drafting: neither knows your customers, and a tool will fill a gap with plausible detail unless you hand it the real material. Field four is where the facts come from; anything not supplied there should be queried, not invented.
+Each field blocks a specific failure. The trigger stops you writing for a job title instead of a moment. The single point stops a piece that covers everything and argues nothing. The angle stops a rewrite of the first page of search results. The evidence field matters most when a freelancer or an AI tool is drafting: neither knows your customers, and a tool will fill a gap with plausible detail unless you hand it the real material.
 
 ### The sign-off rule
 
-**No drafting starts until the person who will approve the finished piece has signed the brief.** Not the content lead on their behalf; the actual approver. If they would have objected to the angle in the draft, they can object to it now. Any field left blank means the brief is not ready.
+**No drafting starts until the person who will approve the finished piece has signed the brief.** If they would have objected to the angle in the draft, they can object to it now. Any field left blank means the brief is not ready.
 
 ### The measure: revision rounds per piece
 
@@ -82,7 +82,7 @@ The field that shows up most often across a quarter is the one to tighten in you
 
 ## How to Apply It
 
-1. **Copy the six-field template** into a one-page document. Resist adding fields; move anything optional to a notes line at the bottom.
+1. **Copy the six-field template** into a one-page document.
 2. **Write field two first.** If you cannot state the point in one sentence, the piece is not ready to be briefed.
 3. **Read the top three existing pieces on the topic** and complete field three in two lines: what they say, what yours adds.
 4. **Chase the evidence before the writer starts.** Put a name and a date beside every item in field four.
@@ -91,7 +91,7 @@ The field that shows up most often across a quarter is the one to tighten in you
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Solar installs rooftop solar for homeowners. Its marketing manager commissions two articles a month from a freelance writer, and the operations director approves them. Over the last six pieces the average was 3.5 revision rounds, and most comments were versions of "this is generic" and "that is not how we do it".
+*Hypothetical business; numbers are illustrative.* Kestrel Solar installs rooftop solar for homeowners. Its marketing manager commissions two articles a month from a freelance writer, and the operations director approves them. The last six pieces averaged 3.5 revision rounds, mostly over comments like "this is generic".
 
 For the next piece, on how long an installation takes, the manager fills in the brief:
 
@@ -109,12 +109,11 @@ The operations director reads the brief and corrects one thing: the grid connect
 - **Briefing with an outline instead of decisions.** Headings tell a writer what to include, not what to argue. Fill the six fields, then let the writer structure it.
 - **Leaving evidence to the writer.** An outsider can only find what is already public. Supply your numbers, examples and people, or expect a generic draft.
 - **Sign-off by the wrong person.** If the brief is agreed by someone who does not approve the final piece, the real disagreement is only postponed.
-- **Treating the brief as fixed once the facts change.** If research overturns the point, update the brief and get it re-signed before continuing.
 - **Skipping the brief for AI-assisted drafts.** A tool needs the reader, point, angle and evidence even more than a person does. Paste the brief in as the instruction.
 
 ## Action Step
 
-Take the next piece on your calendar and fill in the six fields on one page. Send it to whoever will approve the finished piece and ask for a written yes or a correction. Note how long the exchange takes, and compare it with the time your last rewrite cost.
+Take the next piece on your calendar and fill in the six fields on one page. Send it to whoever will approve the finished piece and ask for a written yes or a correction.
 
 ## Quiz
 

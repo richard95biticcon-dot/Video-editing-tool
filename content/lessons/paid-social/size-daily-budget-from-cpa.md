@@ -28,7 +28,7 @@ The platform considers the ad set to have learned once it has collected a thresh
 
 ## The Upgrade
 
-The documentation gives you a threshold. It does not tell you what that threshold costs you. Three additions turn it into a budgeting tool.
+The documentation gives you a threshold. It does not tell you what that threshold costs you. Put a price on it, and it becomes a budgeting tool.
 
 ### 1. The formula
 
@@ -105,7 +105,7 @@ Open your ad account and list every active ad set with its daily budget and opti
 ### Q1. Your target CPA is $60, the platform currently asks for 50 events in 7 days, and you run two ad sets on $150 a day in total. What does the formula tell you?
 - [ ] You are comfortably funded because $150 is more than $60
 - [ ] Each ad set needs about $60 a day, so you are slightly over budget
-- [x] Each ad set needs about $429 a day, so neither is close and you need the decision tree
+- [x] Each ad set needs about $429 a day, so you need the decision tree
 - [ ] You should double the number of ad sets to collect events faster
 
 **Why:** $60 x 50 / 7 is about $429 per ad set. At $75 each you are nowhere near, which is the situation that calls for consolidating, an earlier event or a deliberately longer review window.

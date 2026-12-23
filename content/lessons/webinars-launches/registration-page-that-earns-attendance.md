@@ -24,7 +24,7 @@ A registration page has two jobs, and most pages do only the first. It has to ge
 
 The standard webinar registration page is a single-purpose page: no navigation, one action. It carries a headline that states the promise, three to five benefit bullets, the date and time, a line about the presenter, and a short form that asks for a name and an email address. Its success is measured by registration rate, the share of visitors who sign up.
 
-That structure is sound. Removing distractions and keeping the form short does raise sign-ups, and none of it should be thrown away.
+That structure is sound. Removing distractions and keeping the form short generally raises sign-ups, and none of it should be thrown away.
 
 ## The Upgrade
 
@@ -49,7 +49,7 @@ Attendees per 100 visitors = (live attendees / page visitors) x 100
                            = registration rate x show-up rate x 100
 ```
 
-Calculate it **per traffic source**, because sources differ far more in show-up rate than in sign-up rate. To do that, tag each link you share with a source label, store the label with the registration, and match it against the attendance export from your webinar platform. This uses only your own data, so it still works when ad-platform tracking is incomplete.
+Calculate it **per traffic source**, because sources can differ far more in show-up rate than in sign-up rate. To do that, tag each link you share with a source label, store the label with the registration, and match it against the attendance export from your webinar platform. This uses only your own data, so it still works when ad-platform tracking is incomplete.
 
 **Decision rule:** keep a page change only if attendees per 100 visitors rises or holds. If registration rate goes up and attendees per 100 goes down, the change bought you non-attendees; revert it.
 
@@ -81,9 +81,9 @@ Paid social produced the most registrants and, per visitor, a quarter of the att
 ## Common Mistakes
 
 - **Celebrating a higher registration rate on its own.** Check show-up rate for the same period before you call a change a win.
-- **Hiding the offer to protect sign-ups.** The people you lose by disclosing were unlikely buyers. Say it in one calm sentence.
+- **Hiding the offer to protect sign-ups.** The people you lose by disclosing were mostly unlikely buyers. Say it in one calm sentence.
 - **Listing a single time zone.** Show the zones your audience lives in and send a calendar file.
-- **Adding form fields to "qualify" people.** Every extra field costs sign-ups from good attendees too. Let the page copy do the filtering.
+- **Adding form fields to "qualify" people.** Extra fields tend to cost sign-ups from good attendees too. Let the page copy do the filtering.
 - **Pooling all traffic into one number.** A blended figure hides the source that fills the room and the one that fills the list.
 
 ## Action Step

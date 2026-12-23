@@ -27,7 +27,7 @@ Igor Ansoff's growth matrix sorts growth options by two questions: is the produc
 
 Chris Zook, in *Beyond the Core*, studied how companies grow by moving into areas next to their strongest business. His central idea is distance: a move can be measured by how many steps it takes away from the core, and the further a move reaches, the less of the company's existing strength it can use.
 
-Both are sound. The limit for a small business is that "market" and "product" are too coarse. A new city and a new customer type are both "new market", yet they break different things.
+The limit for a small business is that "market" and "product" are too coarse. A new city and a new customer type are both "new market", yet they break different things.
 
 ## The Upgrade
 
@@ -55,7 +55,7 @@ Watch for hidden steps. Selling to larger companies looks like a price-tier chan
 
 ### The one-variable rule
 
-If a move counts two or more steps, sequence it. Pick the step that lets you keep the most proof, run that alone, and take the next step only once the first is working. A test that changes one thing also teaches you something: when it fails, you know which variable failed.
+If a move counts two or more steps, sequence it. Pick the step that lets you keep the most proof, run that alone, and take the next step only once the first is working.
 
 ### The capped test
 

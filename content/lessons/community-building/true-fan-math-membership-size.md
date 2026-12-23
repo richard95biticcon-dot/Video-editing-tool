@@ -12,7 +12,7 @@ objectives:
   - "Compare the required share of your audience with what your past offers converted and adjust the plan"
 builds_on:
   - "Kevin Kelly — 1,000 True Fans: a living from a modest number of committed fans"
-  - "Li Jin — 100 True Fans: fewer fans paying more for higher value"
+  - "Li Jin — 1,000 True Fans? Try 100: fewer fans paying more for higher value"
 tags: ["community-building", "membership-math", "true-fans", "pricing", "retention"]
 updated: "2026-12"
 ---
@@ -69,7 +69,7 @@ If you have never sold anything to this audience, you have no number, and that i
 - **Grow the audience first** and set the date you will rerun the sheet.
 - **Raise the stay rate.** Each point matters more than it looks, because it lowers the number of joiners you need every single month.
 
-One trap sits in line 8. A recurring offer draws on the same pool month after month. People who did not join in the first three months are less likely to join in the tenth, so the monthly pull must come mainly from new audience members. If your audience is not growing, your replacements dry up.
+One trap sits in line 8. A recurring offer draws on the same pool month after month. Someone who has seen the offer several times and passed is, as a working assumption, a weaker prospect than someone seeing it for the first time, so plan for the monthly pull to come mainly from new audience members. If your audience is not growing, your replacements dry up.
 
 ## How to Apply It
 

@@ -69,7 +69,7 @@ Re-test when the channel mix, spend level or offer changes materially, and other
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Oven and Acre delivers prepared meals in eight metro areas. Break-even CPA is $55 and the platform reports $30. A lift study is not available to the account, so the founder runs a matched-region holdout: ads off in two metros for four weeks.
+*Hypothetical business; numbers are illustrative.* Foldline collects, washes and returns laundry in eight metro areas. Break-even CPA is $55 and the platform reports $30. A lift study is not available to the account, so the founder runs a matched-region holdout: ads off in two metros for four weeks.
 
 **Pre-period.** Over the prior eight weeks, the six ads-on metros averaged 1,200 orders a week and the two holdout metros 400, a ratio of 3.0. Week to week it ranged from 2.8 to 3.2.
 
@@ -81,7 +81,7 @@ Re-test when the channel mix, spend level or offer changes materially, and other
 
 **Factor:** 200 / 320 = about 0.63. Adjusted CPA: $30 / 0.63 = about $48.
 
-**Range.** With the ratio at 3.2, expected orders are 1,500 and incremental orders 100, a factor of 0.31 and an adjusted CPA near $97. With the ratio at 2.8, expected orders are 1,714 and incremental orders 314, a factor of 0.98 and an adjusted CPA near $31.
+**Range.** With the ratio at 3.2, expected orders are 1,500 and incremental orders 100, a factor of 0.31 and an adjusted CPA of $96. With the ratio at 2.8, expected orders are 1,714 and incremental orders 314, a factor of 0.98 and an adjusted CPA near $31.
 
 The central estimate is under break-even, but the range straddles it. Following the pre-written rule, the founder holds spend instead of scaling, uses 0.6 as a provisional factor, and plans a second test with three holdout metros over six weeks to narrow the range.
 
@@ -100,7 +100,7 @@ Write a half-page test plan. Using the menu, name the design you can support and
 ## Quiz
 
 ### Q1. You sell in a single city, have no access to a platform lift study, and your sales are steady outside two annual promotions. Which design fits?
-- [ ] A matched-region holdout across neighborhoods chosen at random
+- [ ] A region holdout between two neighborhoods, with no sales history by neighborhood to match them on
 - [ ] Comparing customers who saw ads with customers who did not
 - [ ] No test is possible, so rely on platform attribution
 - [x] A planned switch-off in a quiet period away from both promotions, compared with the expected baseline

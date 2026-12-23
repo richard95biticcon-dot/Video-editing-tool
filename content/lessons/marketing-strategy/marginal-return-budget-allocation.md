@@ -67,7 +67,38 @@ Here is the trap. Channels that sit close to the purchase, such as branded searc
 
 So do not compute margins from platform-reported conversions alone. Use two checks.
 
-- **Blended check.** Baseline: $20,000 for 180 enrolments, or $111 each. The founder's plan, $23,000 with the increase in search, would have brought about 192, or $120 each. The month after the actual changes, $23,000 brings 199, or $116 each. The move stays, and social will be stepped again next quarter to see where its margin now sits.
+- **Blended check.** Count customers in the business's own system (orders, bookings, billing), not in the ad dashboards. After a shift at the same total budget, cost per new customer across all channels should hold or improve. If platform numbers improved while the blended figure got worse, the shift moved credit, not customers.
+- **Step-down test for capture channels.** Reduce a demand-capture channel in one region or for a set period and watch total customers there. If total customers barely change, most of that channel's reported result was not incremental, meaning it was not caused by the spend.
+
+## How to Apply It
+
+1. **Set the allowable cost per customer** from your margins and how fast you need the money back.
+2. **Record a baseline** for each channel: spend, platform-reported customers and total customers from your own records.
+3. **Step one channel at a time** by 20-30 percent, up or down, and hold everything else as steady as you can.
+4. **Hold the step for at least one purchase cycle.** Avoid weeks distorted by holidays or promotions.
+5. **Calculate the marginal cost** for the step, using the change in total customers where possible.
+6. **Rank channels by margin** and apply the reallocation rule.
+7. **Run the blended check** over the following cycle and reverse the move if the blended figure worsens.
+8. **Repeat each quarter.** Curves move with seasons, competitors and creative fatigue.
+
+## Worked Example
+
+*Hypothetical business; numbers are illustrative.* Northlight Tutoring sells online maths tuition for teenagers. A new family is worth enough that the allowable cost per enrolment is $220. Monthly spend is $20,000 and the founder wants to add $3,000 to search ads, the channel with the best average.
+
+Over three months the team steps each channel in turn, counting enrolments in the billing system:
+
+| Channel | Step 1 spend / enrolments | Step 2 spend / enrolments | Average at step 1 | Marginal cost |
+| --- | --- | --- | --- | --- |
+| Non-brand search | $9,000 / 90 | $12,000 / 102 | $100 | $3,000 / 12 = $250 |
+| Paid social video | $6,000 / 40 | $8,000 / 52 | $150 | $2,000 / 12 = $167 |
+| Parent-newsletter sponsorships | $4,000 / 20 | $6,000 / 31 | $200 | $2,000 / 11 = $182 |
+| Branded search | $1,000 / 30 reported | $500 / 28 reported | $33 | See below |
+
+Search has the best average and the worst margin. At $250 it is past the $220 limit, so search goes back to $9,000. Of the $3,000 the founder meant to add there, $2,000 goes to paid social, the best margin, and $1,000 to sponsorships.
+
+Branded search looked unbeatable at $33. When its spend was halved, total enrolments in the billing system barely moved. Most families searching the company's name were going to enrol anyway. The team keeps $500 to defend against competitors bidding on the name, moves the other $500 to sponsorships, and stops counting those enrolments as won by the ads.
+
+**Blended check.** Baseline: $20,000 for 180 enrolments, or $111 each. The founder's plan, $23,000 with the increase in search, would have brought about 192, or $120 each. The month after the actual changes, $23,000 brings 199, or $116 each. The move stays, and social will be stepped again next quarter to see where its margin now sits.
 
 ## Common Mistakes
 

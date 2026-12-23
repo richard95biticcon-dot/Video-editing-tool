@@ -23,11 +23,9 @@ A stunt is worth staging only when the spectacle is the evidence. If people who 
 
 ## The Baseline
 
-In *The Image*, the historian Daniel Boorstin named the **pseudo-event**: a happening that is planned rather than spontaneous and arranged mainly so that it will be reported. Its success is measured by how widely it is covered, and its link to the underlying reality is left vague, which is part of what makes it interesting to discuss. Press conferences, anniversaries invented for the cameras and ribbon cuttings all fit.
+In *The Image*, the historian Daniel Boorstin named the **pseudo-event**: a happening that is planned rather than spontaneous and arranged mainly so that it will be reported. Its success is measured by how widely it is covered, and its link to the underlying reality is left vague, which is part of what makes it interesting to discuss.
 
 Boorstin was describing a problem, not offering a method. He pointed to the events Edward Bernays arranged for clients as the pattern: when there is no news, a publicist manufactures an occasion. His worry was that staged events are more vivid, more convenient to report and easier to repeat than real ones, so they crowd reality out and leave audiences unsure what, if anything, actually happened.
-
-Most stunt advice ignores the criticism and keeps the technique. That is why so many stunts are loud and empty.
 
 ## The Upgrade
 

@@ -103,21 +103,21 @@ Cost per trial is 6 percent worse, inside the tolerance. The team keeps the ad r
 
 ## Action Step
 
-Take your best-performing response ad and score it on the seven points. For every "no", write one sentence describing the specific change: who the character is, where they are, what changes, and which asset appears in the first three seconds.
+Score your best-performing response ad on the seven points. For every "no", write one sentence describing the specific change: who the character is, where they are, what changes, and which asset appears in the first three seconds.
 
 ## Quiz
 
 ### Q1. Your reworked ad's cost per purchase is 9 percent above the control after two weeks, inside the 15 percent tolerance you set. What do you do?
-- [ ] Turn it off, because the control is cheaper
+- [ ] Turn it off, because the control is cheaper and the gap may widen
 - [ ] Declare it a brand-building success immediately
-- [x] Keep it running and read branded search, new-customer share and blended cost at week twelve
+- [x] Keep it running and wait for the week-twelve brand readout
 - [ ] Remove the offer so the story has more room
 
 **Why:** The guardrail only confirms the response half survived. The brand effect is slower, so the decision waits for the longer readout.
 
 ### Q2. An ad shows a touching scene of a grandfather and grandchild, with your logo appearing only on the final frame. What is the main weakness?
 - [ ] It contains a character, which lowers response
-- [x] Viewers who leave early cannot tell whose ad it was, so the feeling is not credited to you
+- [x] Early leavers cannot tell whose ad it was
 - [ ] Emotional scenes are not allowed in performance placements
 - [ ] The scene has a recognisable place
 

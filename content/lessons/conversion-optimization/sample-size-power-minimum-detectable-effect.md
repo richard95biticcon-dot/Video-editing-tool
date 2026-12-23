@@ -78,13 +78,13 @@ Weekday and weekend visitors often differ in device, intent and time available. 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettle and Leaf sells loose-leaf tea online. Its product pages receive 4,000 visitors a week and 3 percent of them buy. The owner wants to test a brewing-guide block under the product photos, with a four-week ceiling.
+*Hypothetical business; numbers are illustrative.* Woolgather sells knitting yarn online. Its product pages receive 4,000 visitors a week and 3 percent of them buy. The owner wants to test a pattern-ideas block under the product photos, with a four-week ceiling.
 
 **As designed.** She decides a 20 percent relative lift (3.0 to 3.6 percent) is the smallest worth keeping. Absolute difference: 0.006. Sample per version: 16 x 0.03 x 0.97 / 0.006 squared, which is about 12,900. Two versions need about 25,900 visitors: 6.5 weeks, rounded up to 7. **No-go.**
 
-**Exit 1, bolder.** Her research shows shoppers unsure which tea suits them. A guided "find your tea" selector replacing the top of the page is a change she could plausibly expect to be worth 40 percent or nothing. Absolute difference: 0.012. Sample per version: about 3,200, so 6,500 in total: under two weeks, run for 2 whole weeks. **Go.**
+**Exit 1, bolder.** Her research shows shoppers unsure which yarn suits their project. A guided "find your yarn" selector replacing the top of the page is a change she could plausibly expect to be worth 40 percent or nothing. Absolute difference: 0.012. Sample per version: about 3,200, so 6,500 in total: under two weeks, run for 2 whole weeks. **Go.**
 
-**Exit 2, busier step.** Keep the brewing guide but decide on add-to-cart, which sits at 12 percent. A 15 percent relative lift is 0.018. Sample per version: 16 x 0.12 x 0.88 / 0.018 squared, about 5,200, so 10,400 in total: 2.6 weeks, run for 3. **Go**, with purchases recorded alongside.
+**Exit 2, busier step.** Keep the pattern-ideas block but decide on add-to-cart, which sits at 12 percent. A 15 percent relative lift is 0.018. Sample per version: 16 x 0.12 x 0.88 / 0.018 squared, about 5,200, so 10,400 in total: 2.6 weeks, run for 3. **Go**, with purchases recorded alongside.
 
 She picks the selector, because it tests the stronger research finding, and books the two-week end date.
 

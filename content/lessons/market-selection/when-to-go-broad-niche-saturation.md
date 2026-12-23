@@ -38,8 +38,6 @@ Mark Ritson has long argued that the targeting-versus-mass debate is a false cho
 
 > **Niche while reach and proof are scarce. Broaden when the niche shows saturation. After that, run both.**
 
-Niche-first is a budget constraint dressed as a strategy. When the constraint lifts, or the niche runs out, the reasoning behind it expires.
-
 ### The saturation check
 
 Track three signals each quarter. All are measured inside the niche only.
@@ -74,9 +72,7 @@ Stop rule:       if blended cost per new customer rises more than [__%] for two
                  quarters with no growth in outside-niche customers, pull back a ring.
 ```
 
-Start the reach budget small, perhaps a fifth of spend, and raise it as the outside-niche share grows. The split is yours to tune; do not treat any ratio as a law.
-
-One thing changes with breadth: the message. Niche copy can be full of insider detail. Reach copy has to make sense to someone who gives it two seconds and is not looking for you.
+Start the reach budget small, perhaps a fifth of spend, and raise it as the outside-niche share grows.
 
 ## How to Apply It
 
@@ -86,7 +82,6 @@ One thing changes with breadth: the message. Niche copy can be full of insider d
 4. **Name your three rings** in plain words.
 5. **Write the two-budget plan for Ring 1** with a starting split and your stop-rule percentage.
 6. **Add an inside-or-outside tag** to your order form, intake call or sales records.
-7. **Review quarterly.** Move out a ring only when outside-niche customers are growing and blended cost is holding.
 
 ## Worked Example
 
@@ -105,7 +100,7 @@ Rings: (1) road runners and cyclists, (2) anyone who exercises in heat, (3) anyo
 
 For Ring 1, Kettlebrook moves 20 percent of spend to reach: short videos with its orange packet and a single line about long, sweaty efforts, shown to broad endurance-sport audiences. The other 80 percent stays on trail-specific offers. Stop rule: pull back if blended cost rises more than 25 percent for two quarters with no outside-niche growth.
 
-Two quarters later, 18 percent of new customers are road runners or cyclists and blended cost is $28. The reach share rises to 30 percent. Trail sponsorships continue unchanged.
+Two quarters later, 18 percent of new customers are road runners or cyclists and blended cost is $28. The reach share rises to 30 percent.
 
 ## Common Mistakes
 

@@ -114,7 +114,7 @@ Draw the three-test table on one page. List your email streams down the side, op
 ### Q3. One of your four streams scores 1 out of 6 while the others score 5 or 6. Overall list numbers look fine. What does the scorecard tell you to do?
 - [ ] Nothing, because averaged across four streams the list still looks healthy
 - [ ] Rewrite the subject lines on all four streams to lift engagement everywhere
-- [x] Pause or rebuild the weak stream before its next send
+- [x] Pause or rebuild the weak stream before it costs the others more
 - [ ] Move the weak stream to a different day and time, when fewer emails compete
 
 **Why:** Averages hide a stream that is spending the permission the others earned. A 0-2 score means pause or rebuild that stream specifically.

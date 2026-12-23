@@ -77,6 +77,16 @@ An unanswered reply is worse than no campaign. Write the scripts first.
 
 Seven days after the question, non-responders get one **last notice**: a plain statement that you will stop emailing them on a named date unless they click a single link to stay. Then keep the promise.
 
+```text
+Subject: Should I keep writing to you?
+
+I have not heard from you in a while, so I will stop emailing
+you on [date]. If you would like to stay, click here: [link].
+If not, you do not need to do anything.
+
+[Your name]
+```
+
 Two limits apply. Send only to people who opted in to hear from you, and keep the unsubscribe link and sender details that marketing emails must legally carry; the rules differ by country. And send from an address a person reads, since the email implies someone is listening.
 
 ## How to Apply It
@@ -84,7 +94,7 @@ Two limits apply. Send only to people who opted in to hear from you, and keep th
 1. **Define the dormant segment** using your sunset policy, and sort it by last real action.
 2. **Choose the question pattern** and write your one-line version. Read it aloud; if it sounds like marketing, shorten it.
 3. **Write the four reply scripts** and the last-notice email.
-4. **Set batch size and stop rules**, using the triggers from your weekly dashboard.
+4. **Set batch size and stop rules**, using the triggers from your weekly dashboard. If you have none yet, the lesson "Why Emails Land in Spam: Read Sender Reputation With a Four-Signal Weekly Dashboard" sets amber at 1.5 times and red at 2 times your own median rate.
 5. **Send batch one** on a day when you can answer replies within a few hours.
 6. **Check at 24 hours**, apply the stop rules, continue.
 7. **Send the last notice** on day seven of each batch, and suppress on the stated date.
@@ -95,7 +105,7 @@ Two limits apply. Send only to people who opted in to hear from you, and keep th
 
 The owner, Marguerite, picks the lapsed-buyer pattern. Subject: the first name. Body: "Are you still planning your week on paper?" followed by her name and the required footer.
 
-She sets the age cutoff at three years, which removes 1,100 addresses unsent, and sorts the remaining 5,300. Batches are 800 a day. Batches one to four run clean and bring 212 replies. Many say yes and ask about the new undated format, which the first script anticipated; 61 orders follow from those conversations. Batch five, reaching people silent for over two years, produces hard bounces at more than double the amber level. The stop rule applies: she pauses, sees that the bounces cluster in addresses from an old checkout form, and suppresses the last 1,300 unsent.
+She sets the age cutoff at three years, which removes 1,100 addresses unsent, and sorts the remaining 5,300. Batches are 800 a day. Batches one to four run clean and bring 212 replies. Many say yes and ask about the new undated format, which the first script anticipated; 61 orders follow from those conversations. Batch five, reaching people silent for over two years, produces hard bounces above her red trigger. The stop rule applies: she ends the campaign, sees that the bounces cluster in addresses from an old checkout form, and suppresses the last 1,300 unsent.
 
 The last notice goes to non-responders in batches one to five. Another 380 click to stay. Everyone else is suppressed on the stated date.
 
@@ -113,7 +123,7 @@ Write three things on one page: your one-line question using the pattern that fi
 ## Quiz
 
 ### Q1. You have 12,000 dormant subscribers and usually mail 5,000 active ones a day. Which plan fits the lesson?
-- [ ] Send to all 12,000 on a quiet day so replies arrive together
+- [ ] Send to all 12,000 on one quiet day, so the replies arrive together and can be answered in a single sitting by the team
 - [x] Send about 500 a day, most recently active first, checking bounces and complaints after each batch
 - [ ] Send to the oldest addresses first to clear them out
 - [ ] Send 6,000 on each of two days
@@ -123,14 +133,14 @@ Write three things on one page: your one-line question using the pattern that fi
 ### Q2. A newsletter about home energy savings wants to re-engage quiet readers. Which question is best?
 - [ ] Have you seen our redesigned website yet?
 - [ ] Would you like 20 percent off our premium tier?
-- [ ] Why have you stopped reading our emails?
+- [ ] We noticed you have stopped reading our emails. Could you tell us why?
 - [x] Do you still want a weekly idea for cutting your energy bill?
 
 **Why:** It is one line, answerable with yes or no, and about what the reader wants, not about the publisher.
 
-### Q3. Batch three returns hard bounces well above your amber trigger. What should you do?
+### Q3. Batch three returns hard bounces above your amber trigger but below red. What should you do?
 - [x] Pause, find which addresses caused it, and resume only if the cause is contained
-- [ ] Continue, since the campaign is nearly halfway done
+- [ ] Continue with the next batch, since one amber reading is not red and the campaign is already nearly halfway done
 - [ ] Double the next batch to finish faster
 - [ ] Switch to a designed template to look more legitimate
 

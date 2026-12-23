@@ -73,7 +73,7 @@ The rule keeps you away from the tempting project, usually a clever win-back ser
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Paperkite posts a monthly box of picture books for children aged three to seven at $29 a month. It has 3,400 subscribers, gains about 260 a month from a free reading-list download, and signs about 35 new paying customers a month, a third of whom arrive through a gift or a friend's referral code without joining the list first.
+*Hypothetical business; numbers are illustrative.* Pagebound posts a monthly box of picture books for children aged three to seven at $29 a month. It has 3,400 subscribers, gains about 260 a month from a free reading-list download, and signs about 35 new paying customers a month, a third of whom arrive through a gift or a friend's referral code without joining the list first.
 
 Owner Hana fills in the grid.
 

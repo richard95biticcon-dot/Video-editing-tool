@@ -85,15 +85,15 @@ Quality data arrives late. Refunds and cancellations happen weeks after the purc
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Copperline Payroll runs payroll for small employers. Its landing page gets 9,000 visitors a week and 2.5 percent request a call. Control's form asks for headcount and current payroll method; the variation drops both questions. The team's ceiling is four weeks, and the smallest lift worth acting on is 20 percent relative.
+*Hypothetical business; numbers are illustrative.* Wayfield Fleet leases vans to small businesses. Its landing page gets 9,000 visitors a week and 2.5 percent request a call. Control's form asks for fleet size and current supplier; the variation drops both questions. The team's ceiling is four weeks, and the smallest lift worth acting on is 20 percent relative.
 
-Working down the ladder, revenue per visitor is out of reach: contracts are signed weeks after the enquiry and their value varies widely with headcount. Call requests need about 15,600 visitors per version: 3.5 weeks, so four. **Rung 2 decides**; revenue is recorded later as supporting evidence.
+Working down the ladder, revenue per visitor is out of reach: contracts are signed weeks after the enquiry and their value varies widely with fleet size. Call requests need about 15,600 visitors per version: 3.5 weeks, so four. **Rung 2 decides**; revenue is recorded later as supporting evidence.
 
 Guardrails: the sales team currently accepts 70 percent of call requests as a fit, and that share has stayed between 67 and 73 over the past quarter. Veto limit: 62 percent or lower in the variation. Speed: no slower than control by more than half a second on a phone. The quality read date is two weeks after the test ends, when sales has worked every test lead.
 
 After four weeks the variation shows 22 percent more call requests, a clear win on the deciding metric. Two weeks later the quality read comes in: sales accepted 51 percent of variation leads, against 69 percent in control. The veto applies. Counting accepted leads only, the variation produced fewer per 100 visitors than control, about 1.56 against 1.73, while the sales team spent more hours on calls that went nowhere.
 
-The team does not ship. They record what they now believe, that the headcount question was screening out employers too small for the service, and plan a test that keeps the question and explains why it is asked.
+The team does not ship. They record what they now believe, that the fleet-size question was screening out enquiries below the minimum lease, and plan a test that keeps the question and explains why it is asked.
 
 ## Common Mistakes
 

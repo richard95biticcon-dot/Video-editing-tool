@@ -22,7 +22,7 @@ A workshop earns its name when attendees leave with something they made. If ever
 
 ## The Baseline
 
-In *The Workshop Survival Guide*, Rob Fitzpatrick and Devin Hunt teach workshop design from the end backward. You begin with **learning outcomes**, the specific things attendees should be able to do afterward, and treat them as the skeleton of the schedule. Only then do you choose a **teaching format** for each one, and you vary those formats, mixing short lectures with exercises, discussion and practice, so that energy and attention recover across the session. Much of what goes wrong in a workshop, they argue, is decided at the design stage, well before anyone presents.
+In *The Workshop Survival Guide*, Rob Fitzpatrick and Devin Hunt teach workshop design from the end backward. You begin with who will be in the room and the **learning outcomes**, the specific things those attendees should leave with, and build the schedule around them. Only then do you choose a **teaching format** for each one, and you vary those formats, mixing short lectures with exercises, discussion and practice, so that energy and attention recover across the session. Much of what goes wrong in a workshop, they argue, is decided at the design stage, well before anyone presents.
 
 This is the right foundation for a selling workshop. It still leaves two gaps for our purpose: an outcome can be met with an exercise that produces nothing lasting, and the book is about teaching well, so it says little about where an offer belongs.
 

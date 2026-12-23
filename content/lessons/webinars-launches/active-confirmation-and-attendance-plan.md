@@ -29,7 +29,7 @@ The detail that matters is the word *active*. A statement read to someone commit
 
 ## The Upgrade
 
-A yes handles motivation. It does not handle the ordinary reasons people miss online events: a meeting runs over, they are driving, they cannot find the link. Psychologist Peter Gollwitzer's work on **implementation intentions** addresses that gap. An implementation intention is an if-then plan that links an intended action to a specific cue: "when it is X, I will do Y in place Z." His research found that people who form such plans follow through on intentions more reliably than people who hold the goal alone, because the situation itself becomes the trigger.
+A yes handles motivation. It does not handle the ordinary reasons people miss online events: a meeting runs over, they are driving, they cannot find the link. Psychologist Peter Gollwitzer's work on **implementation intentions** addresses that gap. An implementation intention is an if-then plan that links an intended action to a specific cue: if situation X comes up, then I will do Y. Settling when, where and how in advance is the heart of it. His research found that people who form such plans follow through on intentions more reliably than people who hold the goal alone, because the situation itself becomes the trigger.
 
 Combine the two and the thank-you page stops being a receipt. It asks for a confirmation, then walks the registrant through three choices.
 

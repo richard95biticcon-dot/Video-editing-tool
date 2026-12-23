@@ -27,8 +27,6 @@ The argument between "nobody reads" and "long copy sells" is old. David Ogilvy t
 
 Dan Kennedy makes the same case for letters in *The Ultimate Sales Letter*. Worrying about length is the wrong worry: people who are not interested will not read a short letter either, and people who are interested will read everything that helps them decide. The real danger is being dull or leaving a question unanswered.
 
-Both are careful about the condition. Long copy works on interested readers when it stays factual and relevant. Neither says to pad.
-
 ## The Upgrade
 
 The baseline tells you long copy *can* win. It does not tell you how long *this* page should be, which is why teams still settle it by whoever argues loudest. Two additions turn it into a decision.
@@ -68,8 +66,6 @@ The scorecard describes your *most doubtful* serious buyer. Your readiest buyer 
 
 For video, Layer 1 is a written summary and button beside or under the player, so nobody has to sit through 20 minutes to find the price.
 
-This is also the honest way to be long. Nothing is hidden behind the length, and the reader chooses the depth.
-
 ## How to Apply It
 
 1. **Score the five factors** for one offer and one main traffic source. If you run both cold ads and a warm email list, score awareness for each; you may need two openings.
@@ -105,7 +101,6 @@ The busy dentist who was already sold still buys from the first screen. The prac
 - **Hitting a word count with padding.** The range is a ceiling for useful material. Repetition and throat-clearing do not count as length.
 - **Burying the price and button at the bottom of a long page.** That taxes ready buyers. Build Layer 1.
 - **One length for every traffic source.** A returning customer and a cold visitor score differently on awareness. Give colder traffic the longer path.
-- **Treating the scorecard as a verdict.** It sets the first draft. Button-position and scroll data set the second.
 
 ## Action Step
 

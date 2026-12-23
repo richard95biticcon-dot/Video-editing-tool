@@ -58,7 +58,7 @@ The bands are starting points, not platform rules. If a placement cannot hold yo
 
 A long ad must contain a complete short ad in its opening. By roughly second ten the viewer should have seen **who it is for, the main promise, one piece of proof and the brand**. Everything afterwards is depth for people who want it.
 
-Test it by cutting the video at second ten. If the remaining clip would make sense as an ad on its own, the long version is front-loaded. If it ends mid-setup, you have built a long ad that only works for the few who wait.
+Test it by cutting the video off at second ten. If those first ten seconds would make sense as an ad on their own, the long version is front-loaded. If they end mid-setup, you have built a long ad that only works for the few who wait.
 
 The early leaver still gets the message; the one who stays gets Ogilvy's information.
 
@@ -114,7 +114,7 @@ Against the montage, the 90-second cut holds a far smaller share of viewers to t
 
 ## Action Step
 
-Score your current best ad's audience on the three factors and note the band. Then cut the ad at second ten, watch only that clip, and write down which of the four front-load elements (who it is for, promise, proof, brand) are missing.
+Score your current best ad's audience on the three factors and note the band. Then watch only the first ten seconds of the ad and write down which of the four front-load elements (who it is for, promise, proof, brand) are missing.
 
 ## Quiz
 

@@ -37,7 +37,7 @@ Ask what your account needs most this quarter and pin accordingly.
 | Stage | You are here when | Pin this | It should make the visitor |
 | --- | --- | --- | --- |
 | **Growing** | You need more of the right followers before anything else | The post that best proves your follow promise: a typical, excellent example of what you post | Follow |
-| **Capturing** | Followers arrive steadily but few are on your email list or other owned channel | The invitation to your lead magnet or newsletter, saying what they get | Sign up |
+| **Capturing** | Followers arrive steadily but few are on your email list or another owned channel (one you control) | The invitation to your newsletter or lead magnet (a free resource given in exchange for an email address), saying what they get | Sign up |
 | **Selling** | You have an offer open and an audience that knows you | A case story showing a result with context, ending in the offer | Enquire or buy |
 
 Two notes on the growing stage. The follow promise is the statement of who your account is for and what they get, covered in "Write a Follow Promise: Who Your Account Is For and What They Get". And the right pin is a *representative* great post, not a one-off viral one about an unrelated topic. A visitor who follows for the viral post and never sees its like again will drift away.
@@ -76,15 +76,15 @@ When you replace a growing-stage pin, choose from your recent posts by the measu
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Imani is the founder of Clipperbook, appointment software for independent dog groomers. She posts on X. Her pinned post is a two-year-old launch announcement with 400 likes, mostly from other founders.
+*Hypothetical business; numbers are illustrative.* Greta is the founder of Clipperbook, appointment software for independent dog groomers. She posts on X. Her pinned post is a two-year-old launch announcement with 400 likes, mostly from other founders.
 
 Stage: she has 2,100 followers and wants groomers, not founders. That is **growing**. Her follow promise is practical numbers for running a one-person grooming salon.
 
-Shortlist: a thread on pricing a full groom by time, a joke about doodle coats that went far, and a post on reducing no-shows with a deposit policy. The joke had the most likes. The no-show post had the most bookmarks and, according to her analytics, sent the most profile visits. It is also the most typical of what she posts. She pins that one.
+Shortlist: a thread (a chain of connected posts) on pricing a full groom by time, a joke about doodle coats that went far, and a post on spacing a solo groomer's day so one late arrival does not wreck it. The joke had the most likes. The day-spacing post had the most bookmarks and, according to her analytics, sent the most profile visits. It is also the most typical of what she posts. She pins that one.
 
 First two weeks as the pin: 64 new engagements. At the six-week review: 41 in the last fortnight. That is above half of 64, so it stays.
 
-At the next review her situation has changed. Followers are now mostly groomers, and only a handful are on her email list. Condition B applies: the stage is now **capturing**. She writes a new post inviting groomers to a free no-show policy template, pins it, and records link clicks as the new baseline: 58 in the first fortnight. Six weeks later it is at 22. Under half, so she replaces it with a fresh invitation built around a different template.
+At the next review her situation has changed. Followers are now mostly groomers, and only a handful are on her email list. Condition B applies: the stage is now **capturing**. She writes a new post inviting groomers to a free day-planner template, pins it, and records link clicks as the new baseline: 58 in the first fortnight. Six weeks later it is at 22. Under half, so she replaces it with a fresh invitation built around a different template.
 
 ## Common Mistakes
 
@@ -100,7 +100,7 @@ Write the sentence "This quarter the account needs ___" and name your stage. Ope
 ## Quiz
 
 ### Q1. Your account has 12,000 engaged followers in your niche and almost none are on your newsletter. Your pin is your most-liked post ever. What should replace it?
-- [x] A post inviting people to the newsletter that says what they will get
+- [x] A newsletter invitation that says what subscribers get
 - [ ] A case story with your consulting offer
 - [ ] Your second most-liked post
 - [ ] Nothing; the most-liked post is the best first impression
@@ -115,10 +115,10 @@ Write the sentence "This quarter the account needs ___" and name your stage. Ope
 
 **Why:** Fifty is more than half of ninety and the stage has not changed, so neither condition is met. Some decline is normal.
 
-### Q3. In the growing stage, why pin a representative strong post instead of your one viral post on an unrelated topic?
-- [ ] Viral posts are penalized when pinned
-- [ ] Representative posts always get more likes
-- [x] The pin should show what a follower will actually keep getting, so the right people follow and stay
-- [ ] Unrelated posts cannot be pinned on most platforms
+### Q3. You are in the growing stage and your promise is weekly tax tips for freelancers. One candidate pin is a joke about Monday meetings with 5,000 likes. The other is a typical tax tip with your most saves and profile visits. Which do you pin?
+- [ ] The joke, because it has proved it can travel
+- [ ] The joke now, then the tax tip once followers arrive
+- [x] The tax tip, because it shows what followers will keep getting
+- [ ] Both, so that visitors see your range
 
-**Why:** The growing-stage pin exists to prove the follow promise. An unrepresentative hit attracts people who will not find more of it.
+**Why:** The growing-stage pin exists to prove the follow promise. An unrepresentative hit attracts people who will not find more of it, and a second slot is for proof, not range.

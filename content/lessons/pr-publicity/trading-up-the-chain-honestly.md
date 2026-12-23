@@ -71,7 +71,6 @@ What I can show you: [the data] and [name, role] who has no tie to us and is wil
 My interest: I [own/work for] [company], which [did the work/sells the product].
 ```
 
-7. **Credit the lower rungs** when the bigger piece runs. Small publishers remember who came back.
 
 ## Worked Example
 
@@ -79,7 +78,7 @@ My interest: I [own/work for] [company], which [did the work/sells the product].
 
 **Thresholds set in advance:** rung 1 needs enquiries from at least five other streets within six weeks. Rung 2 needs one winter of before-and-after energy use from at least ten of the homes, plus one independent expert.
 
-**Rung 1.** The founder posts in the neighborhood group, opening with "I run the company that did this, so read it with that in mind," and explains how the street organized itself. A resident adds her own account unprompted. The local history society's newsletter runs a paragraph. In four weeks, eight streets get in touch. Threshold met.
+**Rung 1.** The founder posts in the neighborhood group, opening with "I run the company that did this, so read it with that in mind," and explains how the street organized itself. A resident adds her own account unprompted. In four weeks, eight streets get in touch. Threshold met.
 
 **Rung 2.** Twelve households agree to share meter readings. Across the winter their heating use falls by roughly a quarter against the previous one, a figure the founder presents with the caveat that winters differ. A building-physics lecturer at the regional university reviews the readings, is unpaid, and agrees to be quoted, including on what the data cannot show. A trade magazine for builders and the regional daily both run the story.
 
@@ -91,7 +90,6 @@ My interest: I [own/work for] [company], which [did the work/sells the product].
 - **Posing as a customer or fan.** Posting about your own business without saying so deceives readers, breaks most community rules and can breach advertising and consumer rules, which differ by country. Use your own name.
 - **Creating the response yourself.** Asking staff or friends to pile in corrupts the threshold you are relying on. Count only people you do not know.
 - **Dressing up a stall.** If five weeks pass with two enquiries, do not describe it as growing interest. Improve the story or stop.
-- **Treating small outlets as stepping stones.** Give them first access and something exclusive. They are also where many of your buyers are.
 
 ## Action Step
 

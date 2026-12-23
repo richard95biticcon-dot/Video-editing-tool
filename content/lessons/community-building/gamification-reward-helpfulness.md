@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Whatever your points system counts, members will produce more of. If it counts posts, you get posts. If it counts posts that other members found helpful, you get help. Most community platforms ship with the first kind switched on, so the default setup quietly pays members to make noise.
+Whatever your points system counts, members will produce more of. If it counts posts, you get posts. If it counts posts that other members found helpful, you get help. Many points systems, including the default settings on some community platforms, are the first kind, so the setup quietly pays members to make noise. Check what yours counts before you assume.
 
 ## The Baseline
 
@@ -36,7 +36,7 @@ The theory tells you what to worry about. It does not tell you how to set up the
 
 Points should come from another member signalling that a contribution was useful: marking a reply as the answer, saving a post, an explicit "this helped" reaction. Posting and commenting on their own earn nothing, or close to nothing. Because the points arrive from a peer, they read as feedback on competence and as a moment of connection, the two needs the reward can support.
 
-| Action | Typical default | Redesigned |
+| Action | Volume-based setup | Redesigned |
 | --- | --- | --- |
 | Create a post | Points | 0 |
 | Write a comment | Points | 0 |

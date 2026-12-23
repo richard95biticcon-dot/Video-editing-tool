@@ -68,7 +68,7 @@ Moving comes first in most rows because position is cheap to change and often th
 
 ## How to Apply It
 
-1. **List every offer added in the past 12 months** and note which were never tested against a world without them.
+1. **Go back 12 months and mark every offer you added** that was never tested against a world without it.
 2. **Write three thresholds** on one page: minimum lift, maximum completion drop, downsell-share ceiling.
 3. **Set up a holdout** for the newest offer. Assign people at random, not by day of the week or traffic source.
 4. **Pull monthly downsell share** for the last six months and plot it as a simple line.
@@ -102,9 +102,9 @@ Choose the offer you added most recently. Write the three thresholds for it on o
 ## Quiz
 
 ### Q1. You add a cheaper starter tier. Sign-ups rise 12 percent and the starter tier sells well. What must you check before calling it a success?
-- [ ] Whether the starter tier's take rate is above average
+- [ ] Whether the starter tier's take rate is above the average for your other tiers
 - [ ] Whether revenue per order went up
-- [x] Whether gross profit per visitor is higher than in a holdout group that never saw it
+- [x] Whether gross profit per visitor beats a holdout that never saw it
 - [ ] Whether customers say they like having the choice
 
 **Why:** More sign-ups at a lower margin can mean less total profit. Only a per-visitor comparison against a holdout shows whether the tier added money or moved it.
@@ -121,6 +121,6 @@ Choose the offer you added most recently. Write the three thresholds for it on o
 - [ ] Make the downsell cheaper so it converts even more people
 - [ ] Present the downsell first to save time on calls
 - [ ] Ignore it, because total sales are steady
-- [x] Offer the downsell only after a clear no with a reason, and make it a change of scope or terms
+- [x] Offer it only after a clear no with a reason, as a change of scope or terms
 
 **Why:** A rising share means the downsell is being reached too easily or buyers are waiting for it. Restoring its position and making it a different thing, not a cheaper same thing, stops the spiral.

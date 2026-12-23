@@ -24,13 +24,13 @@ Many of the people registering for your webinar have sat through the format befo
 
 Russell Brunson's Perfect Webinar, described in *Expert Secrets*, is a long-form live presentation with a defined arc. It opens with a promise and the presenter's story, teaches a small number of core ideas that each overturn a belief stopping the audience from acting, then moves into a stacked offer and a close, all in a single sitting that commonly runs well over an hour.
 
-The underlying logic remains strong: people buy when a belief changes, and stories change beliefs better than feature lists. What has shifted is the audience. An arc that felt fresh is now recognizable, so attendees leave when they sense the familiar pattern, and proof presented on a slide is discounted because anyone could have made that slide.
+The underlying logic remains strong: people buy when a belief changes, and stories change beliefs better than feature lists. What has shifted is the audience. An arc that felt fresh is now recognizable, so attendees may leave when they sense the familiar pattern, and proof presented on a slide is discounted because anyone could have made that slide.
 
 ## The Upgrade
 
 ### 1. Let the retention curve set the length
 
-Your webinar platform can show how many people were present at each minute. That is your **retention curve**. Read three points from your last two or three sessions:
+Many webinar platforms report how many people were present minute by minute; if yours does not, note the head count every few minutes. That is your **retention curve**. Read three points from your last two or three sessions:
 
 - **Peak**: the highest number present, usually a few minutes in.
 - **Offer start**: the share of the peak still present when you begin the offer.
@@ -48,7 +48,7 @@ Replace at least one claimed proof with proof produced in the session.
 | **Unscripted Q&A early** | Ten minutes of open questions before the offer, including hard ones | Avoided questions are visible to everyone |
 | **Customer on screen** | A real customer joins live and takes audience questions | The audience, not you, directs the testimony |
 
-Say plainly when something goes imperfectly. A live build that hits a snag and recovers persuades more than a flawless demo.
+Say plainly when something goes imperfectly. A live build that hits a snag and recovers can be more convincing than a flawless demo.
 
 ### 3. Rules for AI
 

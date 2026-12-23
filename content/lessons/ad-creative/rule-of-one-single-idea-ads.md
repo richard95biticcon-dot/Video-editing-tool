@@ -46,7 +46,7 @@ Do not throw the extra claims away. Each is a candidate for its own ad.
 
 1. List every separate claim in the crowded ad.
 2. Write a fifteen-word sentence for each. Drop any claim that cannot produce one.
-3. Build one ad per surviving sentence. Hold everything else as steady as you can: same format, similar length, same offer, same call to action, same audience and budget settings.
+3. Build one ad per surviving sentence. Hold everything else as steady as you can: same format, similar length, same offer, same call to action (the line or button that asks the viewer to act), same audience and budget settings.
 
 Because only the idea differs, the difference in results can be read as a difference between ideas.
 
@@ -57,7 +57,7 @@ When the ads have run, do not ask "did the ad work?" Ask "which idea pulled hard
 | Position | What it means | What to do next |
 | --- | --- | --- |
 | First | The idea your market responds to most, as far as this test shows | Make it the lead idea and build more ads on it |
-| Second | A live idea | Queue it as the next angle |
+| Second | A live idea | Queue it as the next idea to build ads on |
 | Bottom | Weak in this execution | Park it; do not declare it dead after one attempt |
 
 Rank on the result you care about, usually cost per lead, trial or sale, and only once each ad has enough volume to mean something.
@@ -82,7 +82,7 @@ The other "ones" still apply. Each ad keeps one main emotion and one requested a
 
 The fifteen-word test fails at once; the only honest summary is a list. So the marketer splits it. Support and the trial are not ideas but reassurance and offer, so they stay as the closing line of every ad. The other four each get a sentence:
 
-- For restaurant owners, Rosterly builds next week's rota in ten minutes, shown on screen in real time.
+- For restaurant owners, Rosterly builds next week's rota in ten minutes, shown in real time.
 - For restaurant owners, Rosterly lets staff swap shifts themselves, so your phone stops buzzing on Sundays.
 - For restaurant owners, Rosterly shows labour cost before you publish the rota, not after payday.
 - For restaurant owners, Rosterly sends hours straight to payroll, ending the monthly spreadsheet.
@@ -114,7 +114,7 @@ Take your longest current ad and list every claim in it. Write the fifteen-word 
 ## Quiz
 
 ### Q1. Your ad for a standing desk says it sets up in five minutes, eases back pain, looks good in a small flat and comes with a ten-year warranty. Cost per sale is acceptable. What is the main thing you cannot learn from this ad?
-- [ ] Whether the audience settings are right
+- [ ] Whether the audience settings are sending it to the right people
 - [x] Which of the four claims is producing the sales
 - [ ] Whether the price is too high
 - [ ] Whether video outperforms static images
@@ -122,17 +122,17 @@ Take your longest current ad and list every claim in it. Write the fifteen-word 
 **Why:** With several claims in one ad, the result belongs to the bundle. Splitting the claims into separate ads is what reveals which idea pulls.
 
 ### Q2. You split a crowded ad into three single-idea ads. One uses a creator on camera, one is an animation twice as long, and one offers a discount the others lack. Why is the ranking unreliable?
-- [ ] Three ads are too few to compare
+- [ ] Three ads are too few to produce any ranking worth reading
 - [ ] Creator videos always win, so the result is known in advance
 - [ ] Single-idea ads should never be compared with each other
-- [x] Format, length and offer differ as well as the idea, so you cannot tell which difference caused the result
+- [x] Format, length and offer changed along with the idea
 
-**Why:** The split only ranks ideas when the idea is the one thing that changes. Otherwise several causes are mixed together.
+**Why:** The split only ranks ideas when the idea is the one thing that changes. Otherwise several causes are mixed together and you cannot tell which one produced the result.
 
 ### Q3. Which of these passes the fifteen-word test?
-- [x] For new runners, the Stride app builds a plan that adapts after every missed session
-- [ ] For new runners, the Stride app adapts your plan and tracks sleep and suggests recipes
-- [ ] The Stride app is the most complete running companion on the market today
-- [ ] For everyone, Stride improves fitness, mood, sleep and confidence in thirty days
+- [x] For renters, the Latch shelf hangs without drilling, shown holding forty books
+- [ ] For renters, the Latch shelf hangs without drilling and folds flat and comes in six colours
+- [ ] The Latch shelf is the most versatile storage solution on the market today
+- [ ] For everyone, Latch makes any room tidier, calmer, brighter and more stylish in minutes
 
-**Why:** It names one audience and one thing the product does in under fifteen words. The others list several ideas or state no specific idea at all.
+**Why:** It names one audience, one thing the product does and one proof, in fewer than fifteen words. The others list several ideas or state no specific idea at all.

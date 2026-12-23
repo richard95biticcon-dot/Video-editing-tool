@@ -28,7 +28,7 @@ Applied to advertising, that means a few ads will carry most of your profitable 
 
 ## The Upgrade
 
-The principle tells you to focus on the vital few. It does not say which tests those are. In an ad account you can rank them before you spend anything, because the size of the change you make limits the size of the effect you can get.
+Which tests are the vital few? In an ad account you can rank them before you spend anything, because the size of the change you make limits the size of the effect you can get.
 
 ### The testing hierarchy
 
@@ -46,7 +46,7 @@ The lower the level, the more data you need to see a real difference, because sm
 Divide the monthly test budget as a starting split, then adjust it from your own results:
 
 - **60% to concepts**
-- **25% to formats of concepts that passed**
+- **25% to formats of concepts that have earned variation testing** (the rule below)
 - **15% to openings of ads that are scaling**
 - **0% to small edits** unless an ad is already taking a large share of account spend, where a small gain is worth real money
 
@@ -77,7 +77,7 @@ Read the trend against your own history, not an outside benchmark:
 1. **List every test on your plan** and label each with its level, 1 to 4.
 2. **Apply the difference check to each level 1 idea:** if a stranger could not tell in one sentence how its reason to buy differs from your current best ad, relabel it as level 2 or 3.
 3. **Add up the planned budget by level** and compare it with the 60/25/15 split.
-4. **Cut or postpone** tests at levels 3 and 4 on ads that have not met the earned-variation rule.
+4. **Cut or postpone** tests at levels 2 to 4 on concepts that have not met the earned-variation rule.
 5. **Fill the gap with concepts.** Write each as one sentence: who it is for, the reason to buy, and the proof.
 6. **Record the outcome of every concept** as graduated, killed or inconclusive, and compute the graduation rate at the end of the quarter.
 
@@ -111,15 +111,15 @@ Open your last ten launched ads. Next to each write its level (1 to 4) and its s
 
 ### Q1. An account spends $3,000 a month, with $500 for testing, and has one ad carrying most of its results. Which test deserves the money first?
 - [x] Two new concepts built on reasons to buy that appear in customer reviews
+- [ ] Three new opening lines on the winning ad, because it is the only ad that has proved itself
 - [ ] Four button-text variants on the winning ad
-- [ ] A new background track on the winning ad
-- [ ] A caption with and without emoji
+- [ ] The winning video recut to three different lengths
 
-**Why:** With a small test budget, only large effects are detectable, and the account depends on a single winner. New concepts are where a large swing is possible.
+**Why:** With a small test budget, only large effects are detectable, and the account depends on a single winner. New concepts are where a large swing is possible; openings and edits on the winner can wait.
 
 ### Q2. A new concept got cheap clicks in testing but has not yet met your keep threshold. A colleague wants to make five new hooks for it. What is the right call?
 - [ ] Make the hooks, since cheap clicks show the concept works
-- [ ] Make the hooks but give them half the usual budget
+- [ ] Make the hooks but give each one half the usual budget, so little is lost if the concept fails
 - [x] Hold the hooks until the concept passes the keep threshold and holds at scale
 - [ ] Kill the concept immediately because it has not passed
 

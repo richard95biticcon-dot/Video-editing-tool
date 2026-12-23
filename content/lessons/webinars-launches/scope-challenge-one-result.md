@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A challenge sells only to the people who finish it, and most challenges are scoped for the host's enthusiasm rather than the participant's Tuesday evening. Set the promise by what a typical participant can complete in the minutes they really have, and prove it with a pilot before you promote. A small result that most people reach beats an impressive one that most people abandon on day three.
+A challenge makes its strongest case to the people who finish it, and many challenges are scoped for the host's enthusiasm rather than the participant's Tuesday evening. Set the promise by what a typical participant can complete in the minutes they really have, and prove it with a pilot before you promote. A small result that most people reach beats an impressive one that most people abandon on day three.
 
 ## The Baseline
 

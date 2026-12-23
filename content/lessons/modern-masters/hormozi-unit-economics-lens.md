@@ -49,9 +49,11 @@ Before copying any tactic, put it in a bucket.
 
 Then ask which bucket your business needs. Bucket C tactics do not create profit; they move it earlier. Bucket A tactics do nothing for a company that cannot afford to win the customer in the first place. A tactic is right when its bucket matches your weak number.
 
+Four terms from the table: an upsell is an extra purchase offered at or just after the sale; a continuity offer is anything billed on a recurring basis; a lead magnet is something useful given away in exchange for contact details; close rate is the share of sales conversations that end in a sale.
+
 ### 2. Your own payback target
 
-The three-to-one guideline and the 30-day payback come from businesses with high gross margins and short sales cycles. Two kinds of business get misled by borrowing them.
+The three-to-one guideline and the 30-day payback come from businesses with high gross margins (most of the price is left after delivery cost) and short sales cycles. Two kinds of business get misled by borrowing them.
 
 **Thin-margin businesses** (physical products, food, resale) often cannot recover CAC in 30 days on a first order, and concluding "our marketing is broken" would be wrong. Their model depends on repeat purchases.
 
@@ -97,7 +99,7 @@ Payback misses the target by two months, and the ratio is thin. The founder had 
 - A "give a bag, get a bag" referral: Bucket B. Kept.
 - A six-month prepaid plan at $132, a small discount for paying upfront: Bucket C. Kept.
 
-A prepaid subscriber brings in $132 on day one against $93.60 of product cost over six months. Cash arrives before most of the cost does, so acquisition is funded immediately even though total profit per customer barely changes. She launches the prepaid plan first and the referral second, and re-runs the numbers after 60 days rather than concluding from the old 30-day view that paid social does not work.
+A prepaid subscriber brings in $132 on day one against $93.60 of product cost spread over six months. The $42 acquisition cost is covered the day they join, where the monthly plan took five months. The price of that speed is the $12 discount: six months of gross profit falls from $50.40 to $38.40, so she keeps the discount small and will watch whether prepaid subscribers renew. She launches the prepaid plan first and the referral second, and re-runs the numbers after 60 days rather than concluding from the old 30-day view that paid social does not work.
 
 ## Common Mistakes
 
@@ -113,7 +115,7 @@ On one sheet, write your gross margin, CAC, payback months and payback target. U
 
 ## Quiz
 
-### Q1. An agency has a lifetime gross profit of $9,000 per client and a CAC of $1,500, but clients pay monthly in arrears and the agency keeps running short of cash when it grows. Which bucket should it look in?
+### Q1. An agency has a lifetime gross profit of $9,000 per client and a CAC of $1,500, but clients pay at the end of each month's work and the agency keeps running short of cash when it grows. Which bucket should it look in?
 - [ ] Bucket A, because lifetime profit is too low
 - [ ] Bucket B, because acquisition cost is too high
 - [x] Bucket C, because the profit is fine but arrives too late
@@ -122,12 +124,12 @@ On one sheet, write your gross margin, CAC, payback months and payback target. U
 **Why:** The ratio is healthy, so profit and cost are not the issue. The symptom is timing, which payback tactics such as deposits or prepayment address.
 
 ### Q2. A grocery delivery startup with a 20 percent gross margin cannot recover CAC within 30 days. What is the sound conclusion?
-- [x] The 30-day target was borrowed from a different kind of business, so calculate a target from its own cash and customer lifetime
-- [ ] Its marketing has failed and should be switched off
+- [x] The 30-day target was borrowed, so it should calculate its own
+- [ ] Its marketing has failed and should be switched off until margins improve
 - [ ] It should use revenue in the calculation so the figure looks achievable
-- [ ] It should ignore payback entirely and focus on growth
+- [ ] It should ignore payback entirely and focus on growing order volume
 
-**Why:** Thin-margin models rely on repeat purchases. The right response is a payback target derived from its own numbers, not abandoning the measure or flattering it.
+**Why:** Thin-margin models rely on repeat purchases. The right response is a payback target derived from its own cash position and customer lifetime, not abandoning the measure or flattering it.
 
 ### Q3. A software firm with a four-month sales cycle recovers CAC two months after a contract is signed. How long is its cash actually out?
 - [ ] Two months

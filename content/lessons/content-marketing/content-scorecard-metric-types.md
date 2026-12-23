@@ -96,7 +96,7 @@ Five to seven rows. If it needs a second page, it has become a report again.
 | Opinion posts on industry news | Travel through peers | Shares per 1,000 views | 3 | 11 | Stop |
 | Switching guide used by sales | Help deals close | Deals progressed after use | 7 | 4 | Double down |
 
-The email has beaten 1.5 times its median, 180, for a second month, so it gets a second send each month built from reader replies. The switching guide also clears its line, and sales asks for a version per competing system. The opinion posts have sat under half their median for three months; their six hours a month move to the switching guides. The two fix rows each get one test: the calculator gains a shorter form, and the guides get answer-first introductions.
+The email has beaten 1.5 times its median, 180, for a second month, so it gets a second send each month built from reader replies. The switching guide clears its line for a second month too, and sales asks for a version per competing system. The opinion posts have sat under half their median for three months; their six hours a month move to the switching guides. The two fix rows each get one test: the calculator gains a shorter form, and the guides get answer-first introductions.
 
 The meeting takes 25 minutes and produces five decisions, each with a name beside it.
 

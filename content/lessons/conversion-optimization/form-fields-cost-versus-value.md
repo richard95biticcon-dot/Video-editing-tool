@@ -75,18 +75,19 @@ The first number is the one you are trying to raise. The second tells you whethe
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyhand sells payroll software to independent restaurants. Its demo request form has eleven fields: first name, last name, work email, phone, restaurant name, job title, number of locations, number of employees, current payroll provider, "How did you hear about us?" and a comments box.
+*Hypothetical business; numbers are illustrative.* Brightwater Fleet leases delivery vans to small businesses. Its quote request form has eleven fields: first name, last name, work email, phone, company name, job title, number of locations, number of vans needed, current leasing provider, "How did you hear about us?" and a comments box.
 
 The marketer fills in the ledger with the two sales reps.
 
-- **Number of employees** changes a real decision: under ten staff, the rep sends a self-serve trial instead of booking a demo. Keep, as four tappable ranges.
+- **Number of vans** changes a real decision: for one or two vans, the rep sends the self-serve online order link instead of booking a call. Keep, as four tappable ranges.
 - **Work email** is needed to deliver the next step. Keep.
 - **First name** is used in the confirmation and the call. Keep; **last name** changes nothing, so remove.
-- **Phone** is used only when someone misses a demo. Move it to the calendar booking step, where giving a number for a scheduled call feels reasonable.
-- **Current provider** shapes the demo but is not needed to book it. Ask on the confirmation page.
+- **Company name** lets the rep check for an existing account before the call. Keep.
+- **Phone** is used only when someone misses a call. Move it to the calendar booking step, where giving a number for a scheduled call feels reasonable.
+- **Current provider** shapes the call but is not needed to book it. Ask on the confirmation page.
 - **Job title, number of locations, how did you hear, comments:** no rep could name a decision they change. Remove; attribution can come from analytics.
 
-Eleven fields become four. Over the next four full weeks, suppose submissions rise from 60 to 84 per 2,000 form viewers, and submissions the reps accept as qualified rise from 33 to 41. Qualified completion rate moves from 1.65% to 2.05%, while qualified share falls from 55% to about 49%. The form is doing better at its actual job, and the lower share is visible and manageable because the employee-count question routes small accounts to the trial automatically. Had the team also cut that question, they would have had no way to sort the extra volume.
+Eleven fields become four. Over the next four full weeks, suppose submissions rise from 60 to 84 per 2,000 form viewers, and submissions the reps accept as qualified rise from 33 to 41. Qualified completion rate moves from 1.65% to 2.05%, while qualified share falls from 55% to about 49%. The form is doing better at its actual job, and the lower share is visible and manageable because the van-count question routes small accounts to self-serve ordering automatically. Had the team also cut that question, they would have had no way to sort the extra volume.
 
 ## Common Mistakes
 
@@ -114,7 +115,7 @@ Open your most important form and create the six-column ledger in a spreadsheet.
 - [ ] Keep it as a required field
 - [x] Ask it after the conversion, in a named place with an owner
 - [ ] Remove it permanently
-- [ ] Make it optional on the signup form
+- [ ] Make it optional on the signup form so that keen visitors can still answer it
 
 **Why:** It changes a decision but is not needed to deliver the next step, so it belongs after the conversion where it costs no signups.
 

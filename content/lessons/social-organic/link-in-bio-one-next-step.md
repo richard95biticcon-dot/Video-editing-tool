@@ -47,7 +47,7 @@ Lay the three steps side by side:
 
 | Step | What to compare |
 | --- | --- |
-| Post or bio call to action | The exact name of the thing and its benefit |
+| Post or bio call to action (the line that asks the reader to do something) | The exact name of the thing and its benefit |
 | Link label | Same name, same benefit |
 | Destination headline and button | Same name, same benefit, and the form visible without hunting |
 
@@ -118,17 +118,17 @@ Open your profile link on your phone and count the options. Write your one prima
 ## Quiz
 
 ### Q1. Your tagged LinkedIn link shows 500 clicks and 15 signups in a month. Where is the problem most likely to be?
-- [ ] The bio is not sending enough people
-- [x] The destination page or the match between promise and page
+- [ ] The bio and pin, which are not sending enough people
+- [x] The destination page, or its match with the promise
 - [ ] LinkedIn's audience is wrong for you
 - [ ] The UTM tags are malformed
 
 **Why:** Clicks are plentiful, so the profile is doing its job. A 3% rate points at what happens after the tap: the page, the form or a mismatched promise.
 
 ### Q2. Your post promises "the client onboarding checklist". Which link label keeps message match?
-- [ ] "Resources"
-- [ ] "Join my newsletter"
-- [ ] "Work with me"
+- [ ] "Free templates and resources for freelancers"
+- [ ] "Join my weekly newsletter"
+- [ ] "See how we can work together"
 - [x] "Get the client onboarding checklist"
 
 **Why:** The visitor arrives holding that exact phrase. Repeating it confirms they are in the right place without making them think.

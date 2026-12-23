@@ -24,11 +24,11 @@ A sales call is the most expensive place to explain something for the fortieth t
 
 In *They Ask, You Answer*, Marcus Sheridan describes **assignment selling**: salespeople deliberately use the company's educational content during the sales process, asking prospects to read or watch specific pieces before a meeting. His reasoning is that an informed prospect asks better questions, has already worked through the common worries, and reaches a decision sooner. A prospect who will not spend a few minutes preparing is also telling you something about how serious they are.
 
-Sheridan treats this as a habit for the sales team, not a marketing campaign. The content has to answer the questions buyers really ask, including price and problems, and the salesperson has to ask for the homework plainly rather than hide a link in an email signature.
+Sheridan treats this as a sales habit, not a marketing campaign. The content has to answer the questions buyers really ask, including price and problems, and the salesperson has to ask for the homework plainly.
 
 ## The Upgrade
 
-The idea is sound, yet it usually fails in practice for three ordinary reasons: reps cannot find the right piece, they do not know how to ask without sounding pushy, and nobody checks whether it works. Four additions fix that.
+The idea is sound, yet it usually fails for three ordinary reasons: reps cannot find the right piece, they do not know how to ask without sounding pushy, and nobody checks whether it works. Four additions fix that.
 
 ### 1. A sales content map
 
@@ -41,7 +41,7 @@ One row per recurring question or objection. One asset per row, never a list of 
 | Between calls | Why are you more expensive than X? | Comparison article | 7 min | No |
 | Before proposal | What goes wrong on projects like mine? | None yet | n/a | Yes |
 
-Cap any single assignment at about fifteen minutes of total effort. More than that and it stops being homework and becomes a favour.
+Cap any single assignment at about fifteen minutes of total effort.
 
 ### 2. An assignment script
 
@@ -80,7 +80,7 @@ Once a month, sales lists the questions it answered more than twice with no asse
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harrow & Finch designs and fits kitchens, with a typical project around $38,000. Two designers run the sales process: a discovery call, a home visit, then a proposal. Deals take about nine weeks, and home visits keep getting eaten by the same explanations of cost and timelines.
+*Hypothetical business; numbers are illustrative.* Harrow & Finch designs and fits kitchens, with a typical project around $38,000. Two designers run the sales process: a discovery call, a home visit, then a proposal. Deals take about nine weeks, and home visits are eaten by the same explanations of cost and timelines.
 
 The designers list 14 recurring questions. Nine already have an article or video; five are gaps. The map assigns two pieces before the home visit: a seven-minute article on what drives the price of a fitted kitchen and a five-minute video walking through the twelve-week installation schedule. Between the visit and the proposal, prospects get one piece on choosing worktop materials.
 
@@ -94,7 +94,6 @@ The gap list supplies the next three pieces, starting with the question asked mo
 - **Assigning by email only.** Ask out loud on the call or by voice message, then send the links. The verbal yes is what gets it done.
 - **Never mentioning it again.** If the call ignores the homework, prospects learn it was optional. Open with it.
 - **Treating the comparison as proof.** It shows association. Say so when you report it.
-- **Letting marketing build the map alone.** The questions must come from the people who hear them.
 
 ## Action Step
 

@@ -64,7 +64,7 @@ Send at 4 out of 4. Rewrite at 3 or below. "Why now" must be real: a date, a cha
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Ridgeback Outfitters rents camping and trekking gear in a mountain town and emails 6,200 past renters. In March it has real news: a new range of lightweight two-person tents, and a rule that anyone booking before April 1 keeps last year's prices.
+*Hypothetical business; details are illustrative.* Ridgeback Outfitters rents camping and trekking gear in a mountain town and emails 4,800 past renters. In March it has real news: a new range of lightweight two-person tents, and a rule that anyone booking before April 1 keeps last year's prices.
 
 The first draft:
 
@@ -76,17 +76,17 @@ Preview: View this email in your browser | Unsubscribe
 
 Score: 0. The sender is a department, nothing is offered, nothing is timely, and the preview is boilerplate.
 
-The owner, Imani, writes three sets and scores them. The news-led one wins:
+The owner, Soren, writes three sets and scores them. The news-led one wins:
 
 ```text
-From:    Imani at Ridgeback Outfitters
+From:    Soren at Ridgeback Outfitters
 Subject: New 2-person tents, at last year's rental price
 Preview: Book before April 1 and last year's rate holds for your whole trip.
 ```
 
-From: a named person plus the shop renters know. For me: lighter tents at a lower price. Why now: a real cutoff with a real reason, since new-season prices start April 1. Adds: the preview carries the date and the condition, which the subject does not.
+From: a named person plus the shop renters know. For me: new lightweight tents at last year's price. Why now: a real cutoff with a real reason, since new-season prices start April 1. Adds: the preview carries the date and the condition, which the subject does not.
 
-The honesty test: the first screen shows one paragraph naming the tents, the weight difference, the April 1 rule, and a link reading "See dates and book at last year's rate". The promise is kept before any scrolling. Imani tracks clicks and bookings from the send.
+The honesty test: the first screen shows one paragraph naming the tents, the weight difference, the April 1 rule, and a link reading "See dates and book at last year's rate". The promise is kept before any scrolling. Soren tracks clicks and bookings from the send.
 
 ## Common Mistakes
 
@@ -102,26 +102,26 @@ Open the last email you sent and copy its sender name, subject and preview text 
 
 ## Quiz
 
-### Q1. Your subject line is "The pricing change that helps annual members" and the preview reads "The pricing change that helps annual members. Read more below." Which check fails?
+### Q1. From your usual sender name, the subject reads "From June 1, annual members pay less" and the preview reads "From June 1, annual members pay less. Read more below." Which check fails?
 - [ ] From
 - [ ] For me
 - [ ] Why now
 - [x] Adds
 
-**Why:** The preview repeats the subject instead of supplying a new fact such as the amount, the date or who qualifies.
+**Why:** The sender is familiar, the benefit is plain and the date is real, but the preview repeats the subject instead of supplying a new fact such as the amount or who qualifies.
 
 ### Q2. You have a truthful, useful announcement: a feature customers have asked for is now live. Following Caples, which subject approach should lead?
 - [ ] A pure teaser that hides what the feature is
 - [x] A plain statement of the news and what it lets the reader do
-- [ ] A question unrelated to the feature, to stand out
+- [ ] A question unrelated to the feature, chosen only to stand out in the inbox
 - [ ] A line about how hard your team worked on it
 
 **Why:** Self-interest and news are the stronger appeals; when you have both, state them directly rather than hiding them behind a tease.
 
 ### Q3. A set scores 4 out of 4, but on a phone the promised tip only appears after three paragraphs of introduction. What should you do?
-- [x] Move the tip, or a clear path to it, into the first screen before sending
-- [ ] Send it, because the rubric score is what matters
-- [ ] Make the subject line vaguer so less is promised
+- [x] Move the tip, or a clear path to it, into the first screen
+- [ ] Send it as it is, because a 4 out of 4 rubric score is what matters
+- [ ] Make the subject line vaguer, so that much less is promised in the first place
 - [ ] Add a second subject line appeal to compensate
 
 **Why:** The honesty test requires the first screen to deliver what the inbox line promised; the fix is to restructure the email, not to weaken a good promise.

@@ -23,7 +23,7 @@ The most believable advertisement for a community is something a member made or 
 
 ## The Baseline
 
-In their Harvard Business Review article *Getting Brand Communities Right*, Susan Fournier and Lara Lee argue against treating a community as a marketing channel. Their central claim is that a community exists to serve the people in it. Members join to meet their own needs: to get help, build skills, find people like them, earn standing. A company that builds the community around its own sales targets gets a quiet, resentful room. A company that serves those needs gets loyalty as a consequence, and the community works as a business strategy only on those terms.
+In their Harvard Business Review article *Getting Brand Communities Right*, Susan Fournier and Lara Lee argue against treating a community as a marketing channel. Their central claim is that a community exists to serve the people in it. Members join to meet their own needs: to get help, build skills, find people like them, earn standing. A company that builds the community around its own sales targets misses the reason people take part. A company that serves those needs gets loyalty as a consequence, and the community works as a business strategy only on those terms.
 
 That gives you a hard constraint for growth. Any acquisition tactic that uses members for the host's benefit, at the cost of their experience, eats the thing that made the community worth joining.
 
@@ -44,7 +44,7 @@ Each step serves the member first. The win is why they joined. The artifact give
 
 ### No payment for referrals
 
-Paying commission changes the reason a member speaks. Outsiders discount paid praise, and inside the community every recommendation becomes suspect. In many countries a paid recommendation must also be disclosed. Keep the loop unpaid. Thank members with recognition, never with a fee per signup.
+Paying commission changes the reason a member speaks. Outsiders tend to discount paid praise, and inside the community recommendations start to look suspect. In many countries a paid recommendation must also be disclosed. Keep the loop unpaid. Thank members with recognition, never with a fee per signup.
 
 ### The consent and credit standard
 

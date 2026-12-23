@@ -22,7 +22,7 @@ Attention you reach through someone else's platform can be repriced, throttled o
 
 ## The Baseline
 
-Across *DotCom Secrets* and *Traffic Secrets*, Russell Brunson sorts all traffic into three kinds.
+Across *DotCom Secrets* and *Traffic Secrets*, Russell Brunson sorts all traffic, meaning the people who arrive at your pages or see your posts, into three kinds.
 
 - **Traffic you control.** You decide where it goes because you pay for it: ads, sponsorships, paid placements. It stops the day you stop paying.
 - **Traffic you do not control.** People find you through search, social posts, podcast guest spots, shares and mentions. You earned it, but the platform or host decides who sees it.
@@ -34,7 +34,7 @@ His instruction follows from the definitions: the purpose of the first two kinds
 
 The model is sound, and conditions have made it more urgent. Reach on social platforms shifts with ranking changes you cannot predict. Ad costs rise as more advertisers compete. Privacy rules and browser restrictions mean you can no longer reliably follow a stranger around the web, so a contact who gave you permission is worth more than before.
 
-But "build your list" is not a measurement. Three additions turn the model into a risk map.
+But "build your list" is not a measurement. A counting rule and two numbers turn the model into a risk map.
 
 ### 1. The active rule: an owned contact counts only if recently engaged
 
@@ -90,9 +90,9 @@ Her target for the quarter: 2,700 active contacts and a second source at 20% of 
 
 - **Bridge:** shop updates go to the email list 24 hours before the public post. This is a real difference in timing, not manufactured scarcity: batches are small and often sell through.
 - **Second source:** a monthly pattern collaboration with independent designers, who share it with their own readers.
-- **List hygiene:** a re-engagement email to inactive addresses, then removal of those who do not respond.
+- **List clean-up:** one email asking inactive addresses whether they still want to hear from her, then removal of those who do not respond.
 
-Twelve weeks later she has 2,650 active contacts, the ratio is 6.1%, and designer collaborations supply 17% of sign-ups. She missed both targets narrowly, and she now has a number to watch that her follower count never gave her.
+Twelve weeks later she has 2,650 active contacts against about 40,800 followers, the ratio is 6.1%, and designer collaborations supply 17% of sign-ups. She missed both targets narrowly, and she now has a number to watch that her follower count never gave her.
 
 ## Common Mistakes
 
@@ -108,19 +108,19 @@ Make a four-column table: source, kind (C, E or O), size, and active count for o
 
 ## Quiz
 
-### Q1. Your list has 12,000 addresses. In the last 90 days, 1,800 people clicked, replied or bought. Which number goes into the owned-audience ratio?
-- [x] 1,800
-- [ ] 12,000
-- [ ] 6,900, the midpoint
-- [ ] 10,200, the inactive addresses
+### Q1. Your list has 12,000 addresses, of which 1,800 people clicked, replied or bought in the last 90 days. You also have 7,200 followers on one social platform. What is your owned-audience ratio?
+- [x] 20%
+- [ ] About 63%
+- [ ] 25%
+- [ ] 15%
 
-**Why:** Only recently engaged contacts are an audience you can actually reach. The rest are addresses, not attention.
+**Why:** Only the 1,800 recently engaged contacts count as owned, and they sit on both lines of the formula: 1,800 ÷ (1,800 + 7,200) = 20%. Counting all 12,000 addresses gives a flattering 63%.
 
 ### Q2. Your followers doubled this year while your ratio stayed flat. What does that tell you?
-- [ ] Your marketing is failing and should be paused
-- [ ] The ratio is the wrong metric for a growing account
-- [x] Your rented audience is growing as fast as your owned one, so your dependence has not fallen
-- [ ] You should stop posting on social platforms
+- [ ] Your marketing is failing and should be paused until it recovers
+- [ ] The ratio is the wrong metric for an account growing this fast
+- [x] Owned contacts only kept pace, so your dependence has not fallen
+- [ ] You should stop posting on social platforms and rely on email
 
 **Why:** The ratio measures balance, not growth. A flat ratio means your owned contacts merely kept pace, and the bridge to owned channels needs strengthening while you keep the growth.
 

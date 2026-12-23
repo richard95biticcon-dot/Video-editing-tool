@@ -79,21 +79,21 @@ The preview has to be accurate. If the honest description of the next step loses
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Physio is a physiotherapy clinic. Its site has a button reading "Book a free assessment" that leads to a calendar. Of 100 people who reach the calendar, 21 book, and 29 percent of those who book do not turn up.
+*Hypothetical business; numbers are illustrative.* Wrenfield Hearing is an audiology clinic. Its site has a button reading "Book a free hearing check" that leads to a calendar. Of 100 people who reach the calendar, 21 book, and 29 percent of those who book do not turn up.
 
-The practice manager collects front-desk notes and a short poll on the booking page. The recurring questions: is it really free, will I be pushed into a package, how long is it, do I need a referral.
+The practice manager collects front-desk notes and a short poll on the booking page. The recurring questions: is it really free, will I be pushed into buying hearing aids, how long is it, do I need a referral.
 
 She fills in the template with what the clinic actually does:
 
 ```text
-WHAT:     A 20-minute assessment in the clinic: questions, movement tests, a written summary
+WHAT:     A 20-minute hearing check in the clinic: questions, a listening test, a written summary
 WHEN:     Pick a slot now; a confirmation text arrives within a minute
-WHO:      A named physiotherapist, shown before you confirm
-COST:     Free. No card or referral needed. Treatment plans are optional and priced on the summary
+WHO:      A named audiologist, shown before you confirm
+COST:     Free. No card or referral needed. Hearing aids are optional and priced on the summary
 WAY OUT:  Reschedule or cancel from the text link up to 2 hours before
 ```
 
-At the button, this becomes three lines: "20 minutes with a physiotherapist. Free, no card and no referral needed. Reschedule by text up to 2 hours before." The confirmation screen and text repeat it and add what to wear and where to park.
+At the button, this becomes three lines: "20 minutes with an audiologist. Free, no card and no referral needed. Reschedule by text up to 2 hours before." The confirmation screen and text repeat it and add what to bring and where to park.
 
 Over the next four weeks, bookings rise to 27 per 100 calendar visitors and no-shows fall to 17 percent. Completion up, kept commitment up: the first row of the table.
 

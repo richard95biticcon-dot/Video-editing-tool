@@ -23,7 +23,7 @@ Members rarely refuse to contribute. They refuse an ask that is too big for wher
 
 ## The Baseline
 
-The commitment curve comes from Douglas Atkin, who developed it during his community work at organizations including Meetup and Airbnb, and David Spinks has taught it widely to community builders. Picture a graph: time in the community along the bottom, level of commitment up the side. Along the rising line you plot the actions you want from members, starting with tiny ones and ending with large ones.
+The commitment curve is credited to Douglas Atkin, who used it in his community work at organizations including Meetup and Airbnb, and David Spinks has taught it widely to community builders. Picture a graph: time in the community along the bottom, level of commitment up the side. Along the rising line you plot the actions you want from members, starting with tiny ones and ending with large ones.
 
 The reasoning is that commitment is built, not found. Each small action a member completes makes them a little more attached and a little more willing to do the next one. Start with a large ask and most people decline, and a declined ask can leave them less inclined to say yes later.
 

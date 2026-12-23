@@ -24,7 +24,7 @@ A real deadline does something useful for the buyer: it ends the postponing and 
 
 In *Influence*, Robert Cialdini describes the scarcity principle: people place more value on opportunities as they become less available. A limited number or a limited time makes the thing itself feel more desirable, partly because losing an option we had feels worse than never having it. Cialdini also shows how the principle is exploited by sellers who invent the limit, and he treats recognising that as a skill worth having.
 
-Marketers took the first half and built countdown timers. The principle explains why deadlines move people. It does not tell you what makes a deadline legitimate or how to run the day it arrives.
+Marketing practice kept the mechanism, dropped the warning and added countdown timers. The principle explains why deadlines move people. It does not tell you what makes a deadline legitimate or how to run the day it arrives.
 
 ## The Upgrade
 
@@ -93,7 +93,7 @@ Result: 4 seats from the morning send, 5 from the afternoon, 3 from the final no
 - **"Closing soon" with no time.** Vague urgency reads as fake urgency. Give the hour and the time zone.
 - **Sending all three emails to everyone.** Reserve the last one for readers who clicked.
 - **Letting stragglers in.** One exception makes the next deadline a suggestion. Offer the waiting list.
-- **Counting only revenue.** A big final day with a spike in complaints is a loan against future deliverability.
+- **Counting only revenue.** A big final day with a spike in complaints is paid for by the inbox placement of every email after it.
 
 ## Action Step
 
@@ -102,10 +102,10 @@ Write down the deadline for your next promotion and run it through the three che
 ## Quiz
 
 ### Q1. Your offer has no natural end date, but you want a deadline. Which option passes the honesty test?
-- [ ] A page timer that restarts for each new visitor
-- [ ] A stated close date that you extend if sales are slow
-- [x] A bonus live session on a fixed date, available only to people who join before it happens
-- [ ] A line saying stock is nearly gone when it is not
+- [ ] A page timer that restarts from the top for each new visitor to the page
+- [ ] A stated close date that you quietly extend whenever sales are slow
+- [x] A bonus live session on a fixed date, for people who join before it
+- [ ] A line saying stock is nearly gone when plenty remains in the warehouse
 
 **Why:** The bonus session has a real reason, applies to everyone and cannot be reopened once it has happened. The other options invent or bend the limit.
 
@@ -118,9 +118,9 @@ Write down the deadline for your next promotion and run it through the three che
 **Why:** Clickers have shown interest, so a third email that day is relevant to them. Sending it to the whole list triples the load on people who never engaged.
 
 ### Q3. An hour after the deadline, a loyal subscriber asks to be let in. What protects the business most over the long run?
-- [x] Decline kindly, explain that the close applies to everyone, and offer a place on the next waiting list
-- [ ] Let them in quietly, since nobody else will know
-- [ ] Reopen the cart for 24 hours for everyone
-- [ ] Ignore the message
+- [x] Decline kindly, say the close applies to all, and offer the waiting list
+- [ ] Let them in quietly, since nobody else on the list will ever know about it
+- [ ] Reopen the cart for 24 hours for everyone, so the exception is at least fair
+- [ ] Ignore the message, because any reply at all would invite an argument
 
 **Why:** A deadline only works next time if it held this time. A kind refusal with a next step keeps both the relationship and the credibility of every future close.

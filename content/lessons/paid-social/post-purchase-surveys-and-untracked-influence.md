@@ -116,13 +116,13 @@ The owner keeps TikTok running, stops crediting brand search with creating deman
 
 ## Action Step
 
-Write your one survey question and its option list now, using the template above and only the channels you are active in. Add it to your confirmation page with shuffled options, and put a date in your calendar one month out labelled "build credit ratio grid".
+Write your one survey question and its option list now, using the template above and only the channels you are active in. Add it to your confirmation page with shuffled options, or send the wording to whoever manages the store today, and put a date in your calendar one month out labelled "build credit ratio grid".
 
 ## Quiz
 
 ### Q1. Your survey says 30 percent of new customers first heard of you on a video platform, while click analytics credit it with 5 percent of orders. What is the sound next step?
-- [ ] Move most of the budget to that platform immediately
-- [x] Treat it as likely under-credited, keep it running, and plan a holdout or pause test to confirm
+- [ ] Move most of the budget to that platform now, since a gap this wide cannot come from faulty recall
+- [x] Treat it as likely under-credited, keep it running, and plan a holdout or pause test
 - [ ] Ignore the survey, because click data is objective
 - [ ] Remove the platform from the survey options, since the numbers conflict
 
@@ -130,14 +130,14 @@ Write your one survey question and its option list now, using the template above
 
 ### Q2. Which survey setup will produce the most usable answers?
 - [ ] Five questions in the checkout, with options in alphabetical order
-- [ ] A free-text box emailed two weeks after delivery
-- [ ] One question on the confirmation page asking "How did you find us?" with "Social media" as an option
-- [x] One question on the confirmation page asking where they first heard of you, with named platforms in shuffled order and an "I don't remember" option
+- [ ] A free-text box emailed two weeks after delivery, so buyers have had time to reflect on what influenced them
+- [ ] "How did you find us?" on the confirmation page, with "Social media" as one option in a fixed list
+- [x] "Where did you first hear about us?" on the confirmation page, with named platforms in shuffled order
 
-**Why:** Timing after purchase, a single unambiguous question, specific options, randomized order and an honest escape option each remove a known source of bad data.
+**Why:** Timing after purchase, a single unambiguous question, specific options and randomized order each remove a known source of bad data.
 
 ### Q3. Search shows a credit ratio of 0.3 in your grid. How should you read that?
-- [x] Search is collecting many orders that were first prompted somewhere else, so its click-based share overstates its role in creating demand
+- [x] Search closes many orders that were first prompted elsewhere, so clicks overstate its role in creating demand
 - [ ] Search advertising is losing money and should be switched off
 - [ ] The survey is broken, because search has the most tracked orders
 - [ ] Customers are lying about where they heard of you

@@ -82,15 +82,15 @@ Every draft gets three passes before it becomes a test candidate.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Heating installs heat pumps in a cold-winter region. Its quote-request page gets steady traffic and few requests. An exit poll asking what held visitors back has collected 240 answers.
+*Hypothetical business; numbers are illustrative.* Fellside Heating installs heat pumps in a cold-winter region. Its quote-request page gets steady traffic and few requests. An exit poll asking what held visitors back has collected 240 answers.
 
 **Coding.** The AI tool sorts them: unsure of total cost 78, doubt it works in deep cold 61, disruption during installation 44, confusion about grants 37, other 20. The marketer hand-codes 40 answers and agrees on 33, about 83 percent. Five of the seven disagreements are comments about outdoor unit noise that the tool filed under "other". She adds a noise theme and re-codes; it holds 14 answers.
 
 **Hypothesis.** Cost is the largest theme, but the page already has a cost calculator and recordings show people using it. The cold-weather doubt is unanswered anywhere on the page. She chooses it, and writes that reasoning down.
 
-**Facts list.** Installations completed in the region: 412. Lowest outdoor temperature at which Northgate's standard unit is rated by its manufacturer, from the specification sheet. Three customers who agreed to be named, with their towns.
+**Facts list.** Installations completed in the region: 412. Lowest outdoor temperature at which Fellside's standard unit is rated by its manufacturer, from the specification sheet. Three customers who agreed to be named, with their towns.
 
-**Drafts.** The divergence brief returns four variations. In the truth pass she strikes an efficiency percentage and a "trusted by thousands" line that appear in no source. In the sameness pass, one draft reads "Stay warm all winter with efficient, reliable heating", which every competitor could use. It is rewritten around the checkable detail: the rated temperature, and a named customer in the coldest town Northgate serves, with last January's indoor reading from their own thermostat log.
+**Drafts.** The divergence brief returns four variations. In the truth pass she strikes an efficiency percentage and a "trusted by thousands" line that appear in no source. In the sameness pass, one draft reads "Stay warm all winter with efficient, reliable heating", which every competitor could use. It is rewritten around the checkable detail: the rated temperature, and a named customer in the coldest town Fellside serves, with last January's indoor reading from their own thermostat log.
 
 Two variations go forward: one built on the specification and customer evidence, one built on a "what happens on the coldest night" explanation of the backup heating.
 

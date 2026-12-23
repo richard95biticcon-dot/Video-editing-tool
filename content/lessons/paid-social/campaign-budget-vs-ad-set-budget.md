@@ -70,7 +70,7 @@ Judge allocation by the **campaign total** first. Uneven spend is not a fault on
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harrow and Pine sells standing desks online. It runs one campaign at $400 a day with a campaign budget and three ad sets: a broad United States audience, a past-customer lookalike, and a newly added Canada ad set. Target CPA is $95.
+*Hypothetical business; numbers are illustrative.* Harrow Lane sells home espresso machines online. It runs one campaign at $400 a day with a campaign budget and three ad sets: a broad United States audience, a past-customer lookalike, and a newly added Canada ad set. Target CPA is $95.
 
 After ten days, the broad ad set has taken $3,300 of the $4,000 spent, the lookalike $640 and Canada $60. Campaign CPA is $91.
 
@@ -79,7 +79,7 @@ The marketing lead works through the rule.
 - **Broad versus lookalike:** same event, same margins, campaign CPA on target. The lopsided split is not a problem. No change.
 - **Canada:** this is a question, not a proven option. It also has different economics, because shipping costs more and returns are slower. $60 tells her nothing.
 
-She moves Canada into its own test campaign with an ad set budget of $70 a day for three weeks, with a separate target CPA of $80 to cover the extra shipping. She writes the graduation rule: if Canada reaches 20 purchases at or under $80, it gets its own scale campaign rather than joining the United States one, because the margins differ.
+She moves Canada into its own test campaign with an ad set budget of $80 a day for three weeks, $1,680 in all, with a separate target CPA of $80 to cover the extra shipping. She writes the graduation rule: if Canada reaches 20 purchases at or under $80, it gets its own scale campaign rather than joining the United States one, because the margins differ.
 
 She also finds a $50 daily minimum on the lookalike, set months ago with no note. She removes it and compares the following week.
 
@@ -109,9 +109,9 @@ Open your account and make a four-column list: campaign, job (scale or test), cu
 - [ ] Inside your main scale campaign, so it benefits from existing learning
 - [ ] Inside your main scale campaign with a permanent minimum spend
 - [ ] Nowhere until the main campaign has scaled further
-- [x] In a separate test campaign with its own ad set budget and a pre-written graduation rule
+- [x] In a separate test campaign with its own ad set budget
 
-**Why:** A question needs guaranteed spend to produce a verdict, and a new country often has different economics that the system cannot see inside a shared budget.
+**Why:** A question needs guaranteed spend to produce a verdict, and a new country often has different economics that the system cannot see inside a shared budget. Write the graduation rule before it starts.
 
 ### Q3. You find a minimum spend limit on an ad set with no note explaining it. What is the best next move?
 - [x] Remove it and compare campaign results over the next full week

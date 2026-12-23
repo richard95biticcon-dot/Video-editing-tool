@@ -81,7 +81,7 @@ For software, never demonstrate on a build or with data that customers will not 
 
 **First design:** an animated diagram of the waiting-list feature with a voiceover. Scored: point 1 fails (meaningless without sound), point 4 fails (an animation is not the product).
 
-**Second design:** a split screen. Left, the clinic's live calendar on a laptop. Right, a patient's phone lying on a desk. A timer runs in the corner. A hand clicks "cancel" on the 2:30 pm slot. The phone lights up with a text offering the slot. A thumb taps "book." The calendar slot refills. The timer reads 41 seconds. One take, a test account running the same version customers use.
+**Second design:** a split screen. Left, the clinic's live calendar on a laptop. Right, a patient's phone lying on a desk. A timer runs in the corner. A hand clicks "cancel" on the 2:30 pm slot. The phone lights up with a text offering the slot. A thumb taps "book." The calendar slot refills. The timer reads 9 seconds. One take, a test account running the same version customers use.
 
 | Point | Result |
 | --- | --- |
@@ -90,7 +90,7 @@ For software, never demonstrate on a build or with data that customers will not 
 | Repeatable | Pass: any clinic can try it in a trial account |
 | Nothing rigged | Pass, with an on-screen note: "Test patient. Real patients take longer to reply, or may not." |
 
-The ad opens on the click at second zero. From second eight the founder explains the waiting-list setting and offers a 14-day trial. The on-screen note matters: the software's speed is demonstrated, and the ad does not pretend to prove how real patients behave.
+The ad opens on the click at second zero and the slot refills at second nine. From second ten the founder explains the waiting-list setting and offers a 14-day trial. The on-screen note matters: the software's speed is demonstrated, and the ad does not pretend to prove how real patients behave.
 
 ## Common Mistakes
 
@@ -107,7 +107,7 @@ Write your most doubted claim as one sentence. Underneath, describe a test in th
 
 ### Q1. A cookware brand wants to open its ad by showing a pan heating evenly, pulling off a scratch, and releasing a fried egg, all in five seconds. What is the main design problem?
 - [ ] Five seconds is too long for an opening
-- [x] It tests three claims, so the viewer cannot tell what was proved
+- [x] It tests three claims at once
 - [ ] Demonstrations belong in the middle of an ad
 - [ ] Food footage does not work without sound
 
@@ -121,10 +121,10 @@ Write your most doubted claim as one sentence. Underneath, describe a test in th
 
 **Why:** If a typical buyer would not get the result shown, the demo misleads. Either show the typical outcome or state the condition under which the result holds.
 
-### Q3. You run a tax-preparation service for freelancers. The result, an accurate filed return, is invisible. What is the strongest demonstration?
-- [ ] A graphic listing the number of returns you have filed
-- [ ] An actor looking relieved at a kitchen table
-- [x] A scroll through a real, anonymized deductions summary a client receives, with the line items readable
+### Q3. You run a pre-purchase home inspection service. The result, a house properly checked, is invisible to the buyer. What is the strongest demonstration?
+- [ ] A graphic listing the number of homes you have inspected
+- [ ] An actor playing a relieved buyer outside a house with a sold sign
+- [x] A scroll through a real report a client received, address hidden
 - [ ] A voiceover explaining your three-step process
 
 **Why:** For a service with an invisible result, the deliverable itself is the visible proof. The other options are claims or mood, not something the viewer can inspect.

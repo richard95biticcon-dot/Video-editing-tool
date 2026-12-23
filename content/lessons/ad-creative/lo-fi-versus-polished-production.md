@@ -71,15 +71,15 @@ An ad that looks at home in the feed respects the viewer's attention. One that t
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marlow Bench makes solid-oak standing desks at $1,250. The founder has seen lo-fi ads work for cheaper products and wants everything shot on a phone. The designer wants a studio film. They score instead of arguing.
+*Hypothetical business; numbers are illustrative.* Tanner & Wren makes full-grain leather work bags at $420. The founder has seen lo-fi ads work for cheaper products and wants everything shot on a phone. The designer wants a studio film. They score instead of arguing.
 
 **Ad A, cold feed prospecting.** Placement: feed, cold (0). Product: high price, and the finish is much of the appeal (2). Proof needed: it works and the company is legitimate (1). Total 3: **hybrid**.
 
 **Ad B, pre-roll to people who visited the site.** Placement 2, product 2, proof "this is premium" 2. Total 6: **polished**.
 
-For Ad A they build the hybrid: a customer, filmed on her own phone in a spare-room office, says her old desk wobbled whenever she typed. Then it cuts to four seconds of clean close-ups — the oak grain, the joinery, a full glass of water sitting still on the top while the desk rises. As a challenger they cut a pure lo-fi version of the same script with phone footage only.
+For Ad A they build the hybrid: a customer, filmed on her own phone on a station platform, says the strap on her last bag gave way inside a year. Then it cuts to four seconds of clean close-ups — the grain of the leather, the stitching at the handle, the bag lifted by one strap with a laptop inside. As a challenger they cut a pure lo-fi version of the same script with phone footage only.
 
-After three weeks, both versions stop a similar share of viewers, but the hybrid brings in purchases at a lower cost. Their reading: the phone opening earns the hearing, and the clean close-ups do the convincing a $1,250 price requires. They log it as "cold feed, premium furniture: hybrid over pure lo-fi" and plan to retest on the next concept before trusting it.
+After three weeks, both versions stop a similar share of viewers, but the hybrid brings in purchases at a lower cost. Their reading: the phone opening earns the hearing, and the clean close-ups do the convincing a $420 price requires. They log it as "cold feed, premium leather goods: hybrid over pure lo-fi" and plan to retest on the next concept before trusting it.
 
 ## Common Mistakes
 
@@ -91,7 +91,7 @@ After three weeks, both versions stop a similar share of viewers, but the hybrid
 
 ## Action Step
 
-Take the next ad on your production list. Score it on the three questions, write the total and the level, and then write one sentence describing the version one level away. You now have a two-cell production test ready to brief.
+Score the next ad on your production list on the three questions. Write the total and the level, then one sentence describing the version one level away. You now have a two-cell production test ready to brief.
 
 ## Quiz
 
@@ -113,7 +113,7 @@ Take the next ad on your production list. Score it on the three questions, write
 
 ### Q3. A colleague proposes styling an ad as a breaking-news broadcast with no ad label so viewers take it seriously. How does this relate to camouflage?
 - [ ] It is camouflage used well
-- [ ] It is acceptable if the claims in it are true
+- [ ] It is acceptable as long as every claim made in the broadcast-style ad is true
 - [x] It crosses the line from borrowing a style to disguising that it is an ad
 - [ ] It is fine for warm audiences only
 

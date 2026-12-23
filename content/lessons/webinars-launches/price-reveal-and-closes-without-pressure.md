@@ -26,7 +26,7 @@ Russell Brunson's Perfect Webinar, described in *Expert Secrets*, treats closing
 
 - **Trial closes.** Small questions asked throughout that invite a yes, often typed into the chat, so that agreeing has become familiar by the time the real ask arrives.
 - **The price after the Stack.** The price is held back until every component has been shown and totalled, so it is compared with the whole offer, and a higher figure is mentioned before the actual one.
-- **Scripted closes.** A set of short prepared arguments delivered after the price, each approaching the decision from a different angle.
+- **Scripted closes.** A set of short prepared arguments used around the Stack and the price, each approaching the decision from a different angle.
 
 The underlying insight is correct: people need help reaching a decision, and a price heard with no context is judged badly.
 
@@ -69,7 +69,7 @@ Put every scripted close through two questions.
 1. **Information:** does it give the buyer a fact, comparison or term they need in order to decide?
 2. **Daylight:** would it still be persuasive if the buyer had a calm day to think and a sensible friend beside them?
 
-Two yeses: keep. One: rewrite. None: cut.
+Two yeses: keep. One: rewrite. None: cut. The examples below are closes heard widely on sales webinars; they are not a summary of any one teacher's list.
 
 | Close | Verdict |
 | --- | --- |
@@ -109,7 +109,7 @@ The rebuilt close:
 ## Common Mistakes
 
 - **Asking a hesitation question and skipping past the answers.** Read three aloud and respond to the most common one.
-- **Naming a high "normal price" you have never charged.** That is a false reference price and is regulated in many countries. Use the real alternative.
+- **Naming a high "normal price" you have never charged.** That is a false reference price, and many countries regulate such claims; the rules differ by country, and this is not legal advice. Use the real alternative.
 - **Talking through the silence after the ask.** Give people a quiet half minute with the link on screen.
 - **Treating every doubt as an excuse to overcome.** Some doubts are correct. Say who should wait or go elsewhere.
 - **Stacking closes until someone gives in.** Two or three that pass the rule are enough. Then open the Q&A.

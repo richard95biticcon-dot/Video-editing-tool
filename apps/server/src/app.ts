@@ -209,7 +209,8 @@ export function createApp(options: CreateAppOptions = {}): GuildApp {
     }
 
     // Unknown /api paths fall through to notFound (the JSON envelope); everything else is the web app.
-    app.use('*', async (c, next) => (isApiPath(c.req.path) ? next() : staticFiles(config)(c, next)));
+    const webApp = staticFiles(config);
+    app.use('*', async (c, next) => (isApiPath(c.req.path) ? next() : webApp(c, next)));
 
     return {
       app,

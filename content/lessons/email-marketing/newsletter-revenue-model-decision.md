@@ -107,16 +107,16 @@ Copy the worksheet into a document and fill in low estimates for all three model
 
 ## Quiz
 
-### Q1. A newsletter has 900 subscribers, all owners of independent dental practices who regularly ask the author how to reduce no-show appointments. Which first model does the decision rule point to?
-- [x] An own offer that solves the no-show problem, since the list is small but shares a costly, specific problem
-- [ ] Sponsorship, because dentists are a valuable audience
+### Q1. A newsletter has 900 subscribers, all owners of small breweries who regularly ask the author how to price wholesale kegs without losing money. Which first model does the decision rule point to?
+- [x] An own offer that solves the pricing problem, since the list is small but shares a costly, specific problem
+- [ ] Sponsorship, because business owners with purchasing budgets are exactly the audience equipment suppliers pay to reach
 - [ ] A paid tier, because professionals are used to subscriptions
 - [ ] All three at once to diversify income
 
 **Why:** With 900 readers, sponsor clicks will be few, but a small buyer share at a meaningful price can still be worthwhile. The shared, expensive problem is the strongest signal on the page.
 
 ### Q2. Your plan assumes 400 paying subscribers at $60 a year, based on the number who signed up in launch week. What is the main flaw?
-- [ ] The price is too low for a paid newsletter
+- [ ] At $60 a year the price is too low for a paid newsletter to cover the extra publishing work, whatever the subscriber count
 - [ ] Launch-week signups are always fake
 - [x] It budgets on the peak count and ignores cancellations, so the average number paying across the year will be lower
 - [ ] Paid subscriptions cannot be combined with other models

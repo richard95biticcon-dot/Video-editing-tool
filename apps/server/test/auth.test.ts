@@ -75,7 +75,7 @@ describe('registration', () => {
     await t.anon.post('/api/auth/register', registration());
     const res = await t.anon.post('/api/auth/register', registration({ email: 'ADA@example.com' }));
     expect(res.status).toBe(409);
-    expect(res.error).toMatchObject({ code: 'conflict', details: { field: 'email' } });
+    expect(res.error).toMatchObject({ code: 'conflict', details: { field: 'email', fields: { email: 'An account with this email already exists' } } });
   });
 
   it('rejects a taken or reserved handle and derives a unique one when none is given', async () => {

@@ -106,15 +106,15 @@ Neither outline spends a second on what its viewer already knows.
 
 ## Action Step
 
-Take one ad you are running now. Write its starting sentence, find its row in the picker, and write the beats for that skeleton as five lines with second counts. If your current ad uses a different skeleton, note the first beat that would change.
+Take one ad you are running now. Write its starting sentence, find its row in the picker, and write one line per beat for that skeleton, with second counts. If your current ad uses a different skeleton, note the first beat that would change.
 
 ## Quiz
 
-### Q1. You sell a standing desk converter. Your audience has searched for and compared several models and keeps asking whether yours wobbles. Which skeleton fits best?
-- [ ] Problem-led, opening on back pain from sitting
+### Q1. You sell a carry-on suitcase. Your audience has compared several brands and keeps asking whether your wheels survive rough streets. Which skeleton fits best?
+- [ ] Problem-led, opening on a traveller struggling with a heavy bag at check-in
 - [ ] Offer-first, opening on a discount code
-- [x] Demonstration, opening on someone typing hard with a full glass of water on the desk
-- [ ] Testimonial, opening on a customer describing their office
+- [x] Demonstration, opening on the case pulled fast over cobblestones
+- [ ] Testimonial, opening on a customer describing her favourite trips
 
 **Why:** These buyers know the problem and the category; their doubt is about one claim. Showing the result directly answers it faster than any other order.
 
@@ -127,7 +127,7 @@ Take one ad you are running now. Write its starting sentence, find its row in th
 **Why:** The cap is one beat that shows a recognizable moment. A list of predicted worst cases is the fear-mongering the cap exists to prevent.
 
 ### Q3. Your audience knows your product and is unsure it suits them, but you have no customer who has agreed to appear. What should you do?
-- [x] Move to the next best skeleton you have proof for, such as a demonstration
+- [x] Move to a skeleton you do have proof for, such as a demonstration
 - [ ] Write a testimonial in a customer's voice and have an actor deliver it
 - [ ] Run problem-agitate-solve, since it always works
 - [ ] Use offer-first with a larger discount to overcome the doubt

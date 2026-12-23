@@ -213,7 +213,7 @@ export function createAuth(deps: AuthDeps): AuthHandle {
     async createUser(input) {
       const { password, ...rest } = input;
       const email = rest.email.trim().toLowerCase();
-      if (users.getByEmail(email)) throw AppError.conflict('An account with this email already exists', { field: 'email' });
+      if (users.getByEmail(email)) throw AppError.fieldConflict('email', 'An account with this email already exists');
       const passwordHash = await hashPassword(password, config.scryptCost);
       // Everything from here to the insert is synchronous, so two simultaneous sign-ups cannot both be "first".
       const isAdmin = users.count() === 0 || (config.adminEmail !== null && email === config.adminEmail);

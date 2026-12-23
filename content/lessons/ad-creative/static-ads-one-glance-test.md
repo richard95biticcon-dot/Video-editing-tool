@@ -76,27 +76,27 @@ Benefit callouts are the archetype most likely to fail the one-glance test with 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rota Fox is a staff-scheduling app for independent cafes at $39 a month. Its current static shows a phone mock-up, the logo, the line "Smarter scheduling for modern teams", four feature icons and a "14-day free trial" badge.
+*Hypothetical business; numbers are illustrative.* Pantry Fox is a stock-ordering app for independent bakeries at $39 a month. Its current static shows a phone mock-up, the logo, the line "Smarter ordering for modern kitchens", four feature icons and a "14-day free trial" badge.
 
-The marketer shrinks it and shows it to three people for a second each. Answers: "Some app?", "A phone thing", "Something about teams." None names a benefit. The ad fails.
+The marketer shrinks it and shows it to three people for a second each. Answers: "Some app?", "A phone thing", "Something about kitchens." None names a benefit. The ad fails.
 
-The audience is cold cafe owners who know the pain of last-minute swaps but have not looked for software. That is problem aware, so the archetype is the **handwritten note**. The message: *shift swaps without the group chat.*
+The audience is cold bakery owners who know the pain of running out of an ingredient mid-week but have not looked for software. That is problem aware, so the archetype is the **handwritten note**. The message: *reorder before you run out.*
 
-The rebuilt static is a photo of a sticky note on an espresso machine reading "Can anyone cover Sat?? - M", with one bold line across the top: "Shift swaps without the group-chat chaos." A small Rota Fox mark sits in a corner. The primary text opens: "Staff swap shifts themselves. You approve with one tap."
+The rebuilt static is a photo of a sticky note on a walk-in fridge door reading "OUT of butter AGAIN - M", with one bold line across the top: "Reorder before you run out, not after." A small Pantry Fox mark sits in a corner. The primary text opens: "Count stock on your phone at close. Tomorrow's order is drafted for you."
 
-Retest answers: "An app so cafe staff can swap shifts", "Rota thing for cafes - no more group chat." Both questions answered. For site visitors who did not sign up, a second static uses the **customer review** archetype with a real owner's review about getting Sunday evenings back. The feature-icon version is kept only for retargeting.
+Retest answers: "An app that tells a bakery when to reorder", "Stock thing for bakers - order before you run out", "Bakery ordering app, so you don't run short." All three answer both questions. For site visitors who did not sign up, a second static uses the **customer review** archetype with a real owner's review about no longer writing the order late at night. The feature-icon version is kept only for retargeting.
 
 ## Common Mistakes
 
 - **Judging at full size.** Approve statics on a phone, shrunk, never on a desktop artboard.
-- **Making the headline describe the category.** "Smarter scheduling" is a label. State what the buyer gets.
+- **Making the headline describe the category.** "Smarter ordering" is a label. State what the buyer gets.
 - **Putting the promise only in the text outside the image.** Many viewers never read it. The image must stand alone.
 - **Stacking archetypes.** A review plus callouts plus a comparison is three ads. Make three.
 - **Faking the native look.** A notes-style image is fine; implying the ad is a friend's post or a news article is not.
 
 ## Action Step
 
-Take your best-performing or newest static. Shrink it on your phone, show it to one person for a second, and write down their answers to the two questions. Then write the message in eight words or fewer and name the archetype that fits your coldest audience. Sketch that version on paper.
+Shrink your best-performing or newest static on your phone, show it to one person for a second, and write down their answers to the two questions. Then write the message in eight words or fewer and name the archetype that fits your coldest audience. Sketch that version on paper.
 
 ## Quiz
 
@@ -112,13 +112,13 @@ Take your best-performing or newest static. Shrink it on your phone, show it to 
 - [ ] Benefit callouts with four labelled features
 - [ ] Headline on product with a discount
 - [ ] Us versus a named competitor
-- [x] A handwritten note that states the problem in plain words
+- [x] A handwritten note naming the problem
 
 **Why:** Problem-aware viewers respond to their own pain named simply. Feature callouts and competitor comparisons assume knowledge and interest they do not yet have.
 
 ### Q3. A designer wants to place the main benefit only in the primary text under the image to keep the picture clean. What is the right call?
 - [x] Put the promise in the image and let the primary text extend it
-- [ ] Agree, since captions are well read
+- [ ] Agree, since Ogilvy found that captions under a picture are well read
 - [ ] Remove the primary text entirely
 - [ ] Add all the benefits to the image as callouts
 

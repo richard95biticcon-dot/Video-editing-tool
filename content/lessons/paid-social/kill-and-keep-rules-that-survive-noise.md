@@ -86,7 +86,7 @@ Four ads enter testing in separate ad sets:
 - **Ad A** reaches $120 with no subscribers. Killed, despite the highest click-through rate of the four.
 - **Ad B** has 2 subscribers at $90 on day two, a $45 CPA. Not a keep: too few conversions. It extends, and at $400 has 7 subscribers at $57. Killed as not proven.
 - **Ad C** reaches $200 with 2 subscribers, a $100 CPA. Killed at the 5x row.
-- **Ad D** shows 9 subscribers at $18 each. That is less than half the account's best ever. The Twyman check finds a welcome-back email went out the same day and half the orders came from lapsed subscribers. With those removed, Ad D has 5 new subscribers at about $32. It extends, reaches 9 at $38, and is kept.
+- **Ad D** shows 9 subscribers at $18 each. That is less than half the account's best ever. The Twyman check finds a welcome-back email went out the same day and four of the nine orders came from lapsed subscribers. With those removed, Ad D has 5 new subscribers at about $32. It extends, reaches 9 at $38, and is kept.
 
 After graduation, Ad D's next $400 brings 9 subscribers at about $44, within 1.2x target. Confirmed, at a more modest level than the test suggested.
 
@@ -105,7 +105,7 @@ Write your target CPA, multiply it by 3, 5 and 10, and fill those amounts into t
 ## Quiz
 
 ### Q1. Your target CPA is $50. A new ad has spent $160 with strong click-through rate and no purchases. What does the table say?
-- [ ] Extend, because the early indicators are strong
+- [ ] Extend to the 10x ceiling, because a strong click-through rate shows purchases are close
 - [x] Kill, because spend has passed 3x target with zero conversions
 - [ ] Keep, because click-through rate predicts sales
 - [ ] Wait until it has spent $500
@@ -122,7 +122,7 @@ Write your target CPA, multiply it by 3, 5 and 10, and fill those amounts into t
 
 ### Q3. A graduated winner had a $30 CPA in testing against a $40 target. Its next spend block comes in at $46. How should you read this?
 - [ ] The ad has fatigued and needs replacing
-- [ ] Scaling broke the ad, so return it to the test campaign
+- [ ] Scaling broke the ad, so move it back to the test campaign where it achieved its $30 CPA
 - [x] This is expected regression; it is within 1.2x target and counts as confirmed
 - [ ] The test was invalid and should be rerun from scratch
 

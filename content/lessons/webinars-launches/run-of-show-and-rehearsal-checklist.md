@@ -22,7 +22,7 @@ Live selling events rarely fail because the presenter did not know the material.
 
 ## The Baseline
 
-In *The Checklist Manifesto*, surgeon Atul Gawande separates two kinds of failure: not knowing what to do, and knowing but failing to do it. In complex work, he argues, the second kind is the bigger problem, and experts are not immune. His remedy, drawn from aviation and tested in operating theatres, is the checklist.
+In *The Checklist Manifesto*, surgeon Atul Gawande, drawing on the philosophers Samuel Gorovitz and Alasdair MacIntyre, separates two kinds of failure: not knowing what to do, and knowing but failing to do it. In complex work, he argues, the second kind is the bigger problem, and experts are not immune. His remedy, drawn from aviation and tested in operating theatres, is the checklist.
 
 He is specific about what a good one looks like. It is short, commonly five to nine items, so it gets used. It covers only the steps that are both critical and easy to skip, not everything. It is tied to a defined **pause point**, a moment when work stops and the list is run. And it comes in two types: **do-confirm**, where people do the work from memory and then stop to verify, and **read-do**, where each step is read and carried out in turn, like a recipe.
 

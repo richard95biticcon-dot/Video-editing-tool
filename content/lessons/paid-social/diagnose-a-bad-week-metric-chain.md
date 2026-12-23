@@ -46,7 +46,7 @@ Because the links multiply, a small-looking drop compounds: a conversion rate th
 
 **1. Compare with your own trailing baseline.** Use the same account, same campaigns and same attribution setting over the previous four weeks. Outside benchmarks describe other businesses with other prices and audiences, so they cannot tell you what changed in yours.
 
-**2. Respect the normal wobble.** For each link, note its highest and lowest weekly value over the last eight weeks. A link has "moved" only when it lands outside that range. Inside it, you are looking at noise.
+**2. Respect the normal wobble.** For each link, note its highest and lowest weekly value over the eight weeks before the one you are diagnosing. A link has "moved" only when it lands outside that range. Inside it, you are looking at noise.
 
 **3. Isolate each link.** Recalculate CPA changing one link at a time while holding the other two at baseline. The link that reproduces most of the damage is the constraint.
 
@@ -105,9 +105,9 @@ Build the chain sheet now, while nothing is wrong. In a spreadsheet, enter spend
 ## Quiz
 
 ### Q1. CPA rose 30 percent. CPM is up 28 percent and outside its range; CTR and CVR are inside theirs. Nothing was edited, and a major retail holiday is ten days away. What is the right response?
-- [ ] Replace the current ads with new creative
+- [ ] Replace the current ads with new creative, since rising costs usually mean the ads have worn out
 - [ ] Rebuild the landing page
-- [x] Treat it as auction pressure and adjust targets or budgets for the period, leaving the ads alone
+- [x] Treat it as auction pressure and adjust targets or budgets for the period
 - [ ] Switch the campaign to a cheaper optimization event
 
 **Why:** Only the impression cost moved, and the calendar explains it. Creative and page fixes act on links that are healthy.
@@ -116,14 +116,14 @@ Build the chain sheet now, while nothing is wrong. In a spreadsheet, enter spend
 - [x] A tracking fault: the purchase event is not being received correctly
 - [ ] The offer has stopped appealing to buyers
 - [ ] The ads have fatigued
-- [ ] Competitors have raised their bids
+- [ ] The landing page or checkout has broken for a large share of mobile visitors
 
 **Why:** Real orders did not fall, so the business is fine and the measurement is broken. Fix the event before changing anything else.
 
-### Q3. Why isolate each link by recalculating CPA with only that link changed?
-- [ ] It makes the report look more thorough to a client
-- [ ] It removes the need to check backend orders
-- [ ] It shows which ad should be paused
-- [x] It shows how much of the increase each link accounts for, so you act on the constraint rather than on the most visible number
+### Q3. CPA went from $50 to $75. Recalculated with one link changed at a time, it would be $52 with only the CPM change, $53 with only the CTR change and $68 with only the CVR change. Backend orders fell in line with the platform's count. Where does the work go?
+- [ ] Into new creative, because click-through rate also slipped and ads are the quickest thing to change
+- [x] Into the page, checkout and offer, because the conversion step explains most of the rise
+- [ ] Into bids and budgets, because the impression cost went up
+- [ ] Into the purchase event, because a conversion-rate drop usually means tracking broke
 
-**Why:** The links multiply, so a modest-looking change in one can explain almost everything. Isolation points you at the constraint.
+**Why:** The conversion-rate change alone reproduces most of the damage, and backend orders confirm it is real, so the constraint sits after the click. The other two links moved too little to matter.

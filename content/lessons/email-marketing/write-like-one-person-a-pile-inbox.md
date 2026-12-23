@@ -139,7 +139,7 @@ Open your most recent broadcast. Write down its sender name, reply-to address an
 **Why:** Sender name and reply-to are the first signals readers sort on. A personal message from an anonymous, unanswerable sender contradicts itself.
 
 ### Q3. An online homeware shop sends a weekly email of new products with photos. Should it switch to plain text to reach the A-pile?
-- [x] Not necessarily; keep the photos and apply the other three checks
+- [x] Not necessarily; keep the photos and apply the other three checklist rows
 - [ ] Yes, because images always signal advertising and send the email to the B-pile
 - [ ] Yes, and remove the company name from the sender field as well, to look personal
 - [ ] No, because the checklist is for service businesses and does not apply to shops

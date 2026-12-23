@@ -66,9 +66,9 @@ Review the three layers together once a week. The pattern of disagreement is its
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marlow and Finch sells coffee subscriptions. Its maximum nCAC is $65 and it needs MER of at least 3.5.
+*Hypothetical business; numbers are illustrative.* Saltgrass Skincare sells refillable skincare online. Its maximum nCAC is $65 and it needs MER of at least 3.5.
 
-Week one: revenue $60,000, ad spend $15,000, 250 new customers. MER is 4.0 and nCAC is $60. Layer 1 says the total is healthy and can rise modestly.
+Week one: revenue $60,000, ad spend $15,000, 250 new customers. MER is 4.0 and nCAC is $60. Layer 1 says the total is healthy and can rise modestly, so the team adds $1,500 a week.
 
 Layer 2 shows where:
 
@@ -79,7 +79,7 @@ Layer 2 shows where:
 
 On reported CPA, Meta looks clearly better. Adjusted, the two are close, and TikTok's factor is only an assumption. The team sends the extra $1,500 to TikTok and books a test to replace the assumed factor.
 
-Week four: Meta's reported CPA drops to $32 and the media buyer asks for more budget. Layer 1 disagrees: new customers have fallen to 215 on the same $15,000, so nCAC is about $70, over the limit. That is the first pattern in the table. A look at the campaigns shows an automated campaign shifting delivery toward past buyers. The team adds an existing-customer exclusion, holds total spend, and declines the increase.
+Week four: Meta's reported CPA drops to $32 and the media buyer asks for more budget. Layer 1 disagrees: new customers have slipped to 236 on $16,500 of spend, so nCAC is about $70, over the limit. That is the first pattern in the table. A look at the campaigns shows an automated campaign shifting delivery toward past buyers. The team adds an existing-customer exclusion, holds total spend, and declines the increase.
 
 ## Common Mistakes
 
@@ -96,8 +96,8 @@ Create a one-tab spreadsheet with three blocks labelled Business, Channel and Ad
 ## Quiz
 
 ### Q1. Your platform dashboard shows CPA falling for three weeks while blended new-customer cost rises. What is the most useful next check?
-- [ ] Increase budget, because the platform has become more efficient
-- [x] Look at the new-customer share of orders and how much spend is reaching existing customers
+- [ ] Increase the budget, because three weeks of falling CPA show the platform has become more efficient
+- [x] Check the new-customer share of orders and how much spend reaches existing customers
 - [ ] Switch to a longer attribution window
 - [ ] Replace all running ads with new creative
 
@@ -112,7 +112,7 @@ Create a one-tab spreadsheet with three blocks labelled Business, Channel and Ad
 **Why:** Ads in one campaign share the same measurement bias, so their relative order is reliable even though the absolute figures are not.
 
 ### Q3. A platform reports a CPA of $45 and your tested correction factor for it is 0.75. Your maximum acceptable cost is $55. What do you conclude?
-- [x] Adjusted CPA is $60, so this channel is over the limit despite the reported figure
+- [x] Adjusted CPA is $60, so this channel is over the limit
 - [ ] Adjusted CPA is about $34, so the channel has plenty of headroom
 - [ ] The factor is irrelevant because reported CPA is under $55
 - [ ] The channel should be switched off immediately without further review

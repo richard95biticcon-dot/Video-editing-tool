@@ -45,7 +45,7 @@ Add the three scores, then read the rule.
 
 | Total | Starting mix |
 | --- | --- |
-| **0-2** | Give-led. Integrated asks only (a P.S. or one line) in most emails. A dedicated offer email no more than about one send in five, saved for planned promotions. |
+| **0-2** | Give-led. Integrated asks (a P.S. or one line) in most emails. A dedicated offer email no more than about one send in five, saved for planned promotions. |
 | **3-4** | Blended. An integrated ask in every email, plus a dedicated offer email about one send in three. |
 | **5-6** | Offer-led. An offer in every email is reasonable, as long as each email would still be worth reading if the reader did not buy. |
 
@@ -53,7 +53,7 @@ The logic: a warm list has goodwill to spend. Many offers mean each ask is new i
 
 ### The ask-load log
 
-The score is a starting point, not a verdict. Log every send on one line and compare the two types.
+The score is a starting point, not a verdict. Log every send on one line. For the rules below, give and integrated emails count together as give emails, and dedicated offer emails are the ask emails.
 
 ```text
 Date | Type (give / integrated / dedicated) | Delivered | Unsubs per 1,000 | Complaints | Revenue per 1,000 delivered
@@ -77,11 +77,11 @@ These thresholds are working rules, not industry benchmarks. Adjust them once yo
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Seeds sells heirloom vegetable seed online to home gardeners. The owner emails twice a week and has been following a strict "three tips, then one sale" pattern because a course said so.
+*Hypothetical business; numbers are illustrative.* Tabletop Lantern sells board games and expansions online to hobby players. The owner emails twice a week and has been following a strict "three tips, then one sale" pattern because a course said so.
 
-The score: most of the 9,000 subscribers joined at checkout and about a third clicked in the past 90 days (warmth 2). The catalogue has over 200 varieties (offers 2). Gardeners order a few times a year around sowing seasons (frequency 1). Total: 5, the offer-led band. The fixed ratio has been holding back a list that is happy to hear about products.
+The score: most of the 9,000 subscribers joined at checkout and about a third clicked in the past 90 days (warmth 2). The catalogue has over 200 titles (offers 2). Players order a few times a year, around holidays and new releases (frequency 1). Total: 5, the offer-led band. The fixed ratio has been holding back a list that is happy to hear about products.
 
-The new mix: every email leads with something useful for that week, such as what to sow now, and features one variety that fits it. The dedicated-only emails are kept for restocks.
+The new mix: every email leads with something useful for that week, such as how to teach a rules-heavy game in ten minutes, and features one title that fits it. The dedicated-only emails are kept for restocks.
 
 Four weeks of the log, averaged:
 

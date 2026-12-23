@@ -74,14 +74,14 @@ One modern caution: an AI assistant is useful for sorting notes you gathered, an
 After one sprint the file holds 25 lines. A sample:
 
 - **F-03 (product, measured):** holds two bikes totalling 38 kg in the owner's load test.
+- **F-06 (product, documented):** the fit list covers 212 of the 240 car models checked.
 - **F-07 (product, measured):** mounts in 4 minutes 10 seconds with no tools.
 - **F-11 (customers, documented):** 41 of the last 200 reviews mention fitting it alone.
 - **F-14 (customers, customer-reported):** a reviewer writes that she stopped asking her neighbour for help every Saturday.
 - **F-19 (competitors, documented):** the three best-selling rivals all require a hex key, according to their own manuals.
-- **F-21 (product, documented):** the fit list covers 212 of the 240 car models checked.
 - **F-24 (culture, documented):** in two cycling forums, the most repeated worry about trunk racks is scratched paint.
 
-The new script opens on a single person fitting the rack against an on-screen timer (F-07, F-11). The line "fits any car" has no fact behind it; F-21 says otherwise. It becomes "fits most hatchbacks and sedans; check yours in ten seconds". F-24 exposes a gap: nobody has tested the pads on paint, so that claim waits for a test.
+The new script opens on a single person fitting the rack against an on-screen timer (F-07, F-11). The line "fits any car" has no fact behind it; F-06 says otherwise. It becomes "fits most hatchbacks and sedans; check yours in ten seconds". F-24 exposes a gap: nobody has tested the pads on paint, so that claim waits for a test.
 
 ## Common Mistakes
 
@@ -98,9 +98,9 @@ Take your best-running ad or your latest script. Underline every claim in it. Ne
 ## Quiz
 
 ### Q1. Your sprint notes include the line "customers say setup is really quick". What should happen to it in the sort block?
-- [ ] Keep it as written, because it reflects real feedback
+- [ ] Keep it as written, because it reflects real feedback from real customers
 - [x] Rewrite it with a count, exact words and a source, or delete it
-- [ ] Move it to the culture block
+- [ ] Move it to the culture block, where looser observations belong
 - [ ] Upgrade it to "the fastest setup available"
 
 **Why:** The line fails the specific and sourced tests. A count of reviews, a quoted phrase and a location make it usable; inflating it creates a claim with no evidence.
@@ -109,13 +109,13 @@ Take your best-running ad or your latest script. Underline every claim in it. Ne
 - [ ] Run it and gather evidence if someone complains
 - [ ] Keep it because competitors make similar claims
 - [ ] Ask an AI assistant whether it is probably true
-- [x] Cut or soften the claim until a tested or documented fact supports it
+- [x] Cut it or soften it to what the file supports
 
 **Why:** No fact number means no claim. A comparative claim needs evidence you hold before the ad runs, and an AI assistant is not a source.
 
 ### Q3. With 20 minutes of the sprint left, you have 14 product facts and nothing else. What is the best use of the remaining time?
-- [x] Stop product research and gather customer facts, noting the gaps left in competitors and culture
-- [ ] Keep going on the product until you reach 25
+- [x] Move to customer facts and note the gaps you leave
+- [ ] Keep going on the product until you reach all 25 facts
 - [ ] End the sprint early because 14 facts is enough to write from
 - [ ] Spend the time polishing the wording of the 14 facts
 

@@ -85,13 +85,13 @@ Send yourself your own link in each app that drives meaningful traffic, tap it t
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Greenfork delivers weekly prepared meals by subscription. Most new visitors come from short video ads on a social app. Overall, 4.8% of desktop sessions and 1.9% of mobile sessions start a subscription.
+*Hypothetical business; numbers are illustrative.* Greenfork delivers weekly prepared meals by subscription. Most new visitors come from short video ads on a social app. Within that paid social traffic, 4.9% of desktop sessions and 2.1% of mobile sessions start a subscription.
 
-Within paid social traffic, step completion looks like this:
+Step completion looks like this:
 
 | Step | Desktop | Mobile | Gap ratio |
 | --- | --- | --- | --- |
-| Landing to plan chosen | 42% | 39% | 0.93 |
+| Landing to plan chosen | 14% | 13% | 0.93 |
 | Plan chosen to meals selected | 71% | 66% | 0.93 |
 | Meals selected to delivery details | 80% | 44% | 0.55 |
 | Delivery details to payment complete | 62% | 55% | 0.89 |
@@ -116,30 +116,30 @@ Fixes: delivery days as five large buttons, a Continue bar fixed above the keybo
 
 ## Action Step
 
-Message yourself the link from your most recent social ad or post. Tap it inside that app, and go as far as you can towards converting using one hand. At the step where you first struggle, switch apps for thirty seconds and return. Write down which of the five checks failed and what you saw.
+Write your conversion path as four to six steps in a sheet. From your largest traffic source, enter the sessions reaching each step on phone and on desktop over the last four full weeks, then calculate step completion and the gap ratio for each row. Circle the lowest ratio, do that one step on your phone with one hand, and note which of the five checks fail.
 
 ## Quiz
 
 ### Q1. Mobile converts at 2% and desktop at 5%. Gap ratios by step are 0.95, 0.91, 0.52 and 0.94. What do you do next?
 - [ ] Redesign the whole mobile site, since the overall rate is less than half of desktop
-- [x] Audit the third step on a real phone, because that is where mobile visitors fall behind
 - [ ] Shift budget to desktop traffic
 - [ ] Audit the first step, because it has the most visitors
+- [x] Audit the third step on a real phone, where mobile visitors fall behind
 
 **Why:** The overall difference is concentrated in one step. The lowest gap ratio tells you where to run the audit.
 
 ### Q2. Your form works perfectly in the phone's main browser, yet completions from a social app are poor. What should you check first?
+- [x] How the form behaves inside that app's built-in browser, including autofill, wallet buttons and returning after leaving
 - [ ] Whether the form's button colour contrasts enough
 - [ ] Whether desktop visitors have the same problem
 - [ ] Whether the form has too many fields
-- [x] How the form behaves inside that app's built-in browser, including autofill, wallet buttons and returning after leaving
 
 **Why:** Social links usually open in an in-app browser, which can lack autofill and saved payment details and may lose the page on app switching.
 
 ### Q3. A visitor is halfway through booking on a phone when a call comes in. Two minutes later they reopen the browser and the page reloads empty. Which check failed, and what is the fix?
-- [x] Resume; save progress so that a reload restores the selections
 - [ ] Reach; move the button to the centre of the screen
 - [ ] Tap targets; enlarge the booking buttons
+- [x] Resume; save progress so that a reload restores the selections
 - [ ] Input types; set the numeric keyboard
 
 **Why:** Phone sessions are routinely interrupted, so a step that cannot be resumed forces the visitor to start again, and many will not.

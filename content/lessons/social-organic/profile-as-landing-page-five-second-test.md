@@ -30,7 +30,7 @@ It holds up because few people visit a profile cold. Most come from a post or a 
 
 ## The Upgrade
 
-This advice is usually given for LinkedIn, and it is a principle. Two additions make it something you can run on any of the three platforms and check with evidence.
+This advice is usually given for LinkedIn, and it stays a principle until you can score a profile and check the score against evidence. The rubric, test and metric below work on any of the three platforms.
 
 ### 1. A six-element rubric
 
@@ -45,7 +45,7 @@ Every profile on LinkedIn, X and Instagram has the same six parts under differen
 | Pinned or featured | Nothing, or whatever was pinned long ago | A popular post unrelated to the promise | Your best proof that the promise is true |
 | Link | None, or a menu of many options | One link, vague label | One link with a label that says what the visitor gets |
 
-On Instagram, the "banner" is the top row of the grid and any highlight covers: what the eye lands on under the bio.
+On Instagram, the "banner" is the top row of the grid (the tiled view of your posts) and the covers of any highlights (saved Stories shown as circles under the bio): what the eye lands on first.
 
 A total of 12 is not the goal. Any element scoring 0 is, because a zero actively sends the wrong signal. Fix zeros first, then ones.
 
@@ -74,40 +74,40 @@ The number that shows the profile is working is **follows per profile visit**: n
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rosalind runs Fernhook Gardens, a one-person garden design studio for owners of small city yards. Her Instagram posts get shared, but the follower count barely moves.
+*Hypothetical business; numbers are illustrative.* Rosalind runs Longline Patterns, a one-person business selling sewing patterns drafted for tall women. Her Instagram posts get shared, but the follower count barely moves.
 
 Before: 620 profile visits and 19 new followers in 14 days, about 3 per 100 visits.
 
-Her rubric: photo 0 (a logo of a leaf), name line 1 ("Fernhook"), bio 1 ("Garden design. Plant lover. Coffee first."), grid top 1 (pretty, no words), pinned 0 (nothing), link 0 (a menu of seven buttons). Total 3 of 12.
+Her rubric: photo 0 (a logo of a needle), name line 1 ("Longline"), bio 1 ("Sewing patterns. Fabric lover. Coffee first."), grid top 1 (pretty, no words), pinned 0 (nothing), link 0 (a menu of seven buttons). Total 3 of 12.
 
-Five-second test: four of five people said "a plant shop" or "someone who likes gardens". None mentioned small yards.
+Five-second test: four of five people said "a fabric shop" or "someone who likes sewing". None mentioned tall women.
 
 Her fixes:
 
-- **Photo:** her face, outdoors, tight crop.
-- **Name line:** "Rosalind | Small Garden Design".
-- **Bio:** "Design ideas for city yards under 40 square metres. One plan breakdown every week."
-- **Pinned:** a before-and-after carousel of a 5-by-6 metre courtyard.
-- **Link:** one link labelled "Free small-yard planting plan".
+- **Photo:** her face, at the cutting table, tight crop.
+- **Name line:** "Rosalind | Sewing Patterns for Tall Women".
+- **Bio:** "Patterns drafted for women 175 cm and taller. One fit adjustment explained every week."
+- **Pinned:** a carousel (a post of several swipeable images) showing one dress before and after a length adjustment.
+- **Link:** one link labelled "Free sleeve-lengthening guide".
 
-She leaves the grid alone for now. Retest: four of five strangers say some version of "people with tiny gardens who want design ideas". Over the next 14 days she records 580 visits and 41 new followers, about 7 per 100. Fewer visits, more than double the follows, which is exactly why she tracks the ratio.
+She leaves the grid alone for now. Retest: four of five strangers say some version of "tall women who sew their own clothes". Over the next 14 days she records 580 visits and 41 new followers, about 7 per 100. Fewer visits, more than double the follows, which is exactly why she tracks the ratio.
 
 ## Common Mistakes
 
-- **Testing with colleagues.** People in your field fill in the gaps for you. Use strangers or friends from other industries.
+- **Explaining before you show.** Any introduction, even "this is my work account", hands the tester the answer. Show the screenshot with no context, to someone who does not know what you do.
 - **Giving testers more time.** A minute of reading flatters the profile. Real visitors glance; keep it to five seconds.
 - **Reviewing on desktop.** Many visitors see the phone layout, where banners crop and bios truncate. Check there.
 - **Rewriting everything at once and never measuring.** Without a before number, you only have an opinion. Record the ratio first.
 
 ## Action Step
 
-Take a logged-out phone screenshot of your primary-platform profile. Score the six elements, total the score, and send the screenshot to one person outside your industry with the two test questions. Write down their exact answers next to your intended sentence, and circle the element you will fix first.
+Take a logged-out phone screenshot of your primary-platform profile. Score the six elements, total the score, and send the screenshot to one person outside your industry, asking them to glance at it for five seconds and then answer the two test questions from memory. Write down their exact answers next to your intended sentence, and circle the element you will fix first.
 
 ## Quiz
 
-### Q1. Three of five testers say your account is "for marketers, I think" when you meant "for dental practice owners". Your photo, banner and link all score 2. What do you change first?
+### Q1. Three of five testers say your account is "for marketers, I think" when you meant "for driving instructors". Your photo, banner and link all score 2. What do you change first?
 - [ ] Post more often so visitors see more examples
-- [x] Rewrite the bio or headline so it names dental practice owners
+- [x] Rewrite the bio or headline so it names that audience
 - [ ] Redesign the banner with brighter colours
 - [ ] Add more links so visitors can explore
 
@@ -121,10 +121,10 @@ Take a logged-out phone screenshot of your primary-platform profile. Score the s
 
 **Why:** Raw follows depend on how many people reached the profile. The ratio isolates the profile's own performance, and it improved.
 
-### Q3. Why is a zero on the rubric more urgent than a one?
-- [x] A zero sends a wrong or confusing signal, while a one is merely neutral
-- [ ] Zeros are faster to fix than ones
-- [ ] Platforms penalize profiles with missing elements
-- [ ] A one cannot be improved without design help
+### Q3. Your rubric shows pinned at 1 (a popular post unrelated to your promise) and link at 0 (a menu of eight options). You have time to fix one today. Which, and why?
+- [x] The link, because a zero sends the wrong signal
+- [ ] The pin, because visitors reach it before they reach the link
+- [ ] The pin, because a popular post has more to lose
+- [ ] Neither, until five strangers have taken the five-second test
 
-**Why:** A logo for a face or a seven-button link menu actively pushes the right visitor away. A neutral element only fails to help.
+**Why:** Fix zeros first, then ones. A menu of eight options actively misdirects the right visitor, while an unrelated popular pin only fails to help.

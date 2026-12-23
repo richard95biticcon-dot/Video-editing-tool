@@ -87,7 +87,7 @@ Take the layer, never the execution. Learning that proof-by-demonstration is com
 
 Twenty-six of the 30 ads assume the viewer already knows reminder software exists. Only four speak to a clinic owner who simply knows the diary has holes in it.
 
-Two cells are open. "Refill a cancelled slot" passes both checks: clinic managers raise it on sales calls, and Chairside has a waiting-list feature with usage logs. "Confirm by text" passes demand but every competitor can do it, so it is unclaimed rather than distinctive. The brief: a problem-aware ad that opens on a receptionist looking at a 2 p.m. gap, and shows the waiting-list message filling it.
+Two angles are open or nearly so. "Refill a cancelled slot" passes both checks: clinic managers raise it on sales calls, and Chairside has a waiting-list feature with usage logs. "Confirm by text" passes demand but every competitor can do it, so it is unclaimed rather than distinctive. The brief: an ad for the owner who knows the problem but not the fix, opening on a receptionist looking at a 2 p.m. gap and showing the waiting-list message filling it.
 
 The longest-running competitor ad, a no-shows claim live for many months, is noted as a clue that the theme matters. It is not a reason to make the eighteenth no-shows ad.
 
@@ -106,25 +106,25 @@ Pick one competitor and open a public ad library. Tear down five of their live a
 ## Quiz
 
 ### Q1. Your teardown shows 18 of 30 competitor ads arguing the same angle. What does that tell you?
-- [ ] That angle is proven, so your next ad should use it too
+- [ ] That angle is proven to be profitable, so your next ad should use it too
 - [ ] The competitors are all unprofitable
 - [ ] Your market has no white space
-- [x] Buyers have heard it often, so repeating it will be hard to notice without stronger proof or a different angle
+- [x] Buyers have heard it often, so one more version will be hard to notice
 
 **Why:** A crowded cell shows what the market is saturated with. It may reflect a real desire, but another ad saying the same thing in the same way has little chance of standing out.
 
 ### Q2. A rival's ad has been live for a long time in a single version, while another of their angles appears in six recent versions. Which is the stronger clue about what works for them?
-- [ ] The long-running single ad, because age equals profit
-- [x] The angle with six versions, because repeated investment suggests it earns its place
+- [ ] The long-running single ad, because an ad only stays live if it is profitable
+- [x] The angle with six versions, because someone keeps investing in it
 - [ ] Neither is any use, so skip competitor research
 - [ ] Whichever has more comments
 
 **Why:** A lone old ad may be neglected or barely funded. Iterating on an angle takes effort, which makes it better evidence, though still something to confirm in your own test.
 
 ### Q3. Your map shows an angle no competitor uses. Your reviews never mention it and you have no evidence for it. What should you do?
-- [ ] Brief it at once, since being first is the whole point
+- [ ] Brief it at once, since being first to an empty cell is the whole point
 - [ ] Copy the leader's most used ad instead
-- [x] Hold it back until research shows demand and you have a fact to support it
-- [ ] Run it with a bolder claim to make up for the missing proof
+- [x] Hold it until research shows demand and you have a fact behind it
+- [ ] Run it now and look for supporting evidence once it starts to sell
 
 **Why:** White space must pass the demand and proof checks. An unused angle that buyers do not care about, or that you cannot back up, is empty for a reason.

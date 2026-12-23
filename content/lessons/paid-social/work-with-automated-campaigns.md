@@ -74,21 +74,21 @@ Check three things every month:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Pawprint Provisions sells fresh dog food on subscription. Its automated sales campaign reports a return that looks excellent, yet new subscriptions have been flat for two months. The founder runs the audit.
+*Hypothetical business; numbers are illustrative.* Stem & Sill sells fresh flowers on subscription. Its automated sales campaign reports a return that looks excellent, yet new subscriptions have been flat for two months. The founder runs the audit.
 
 | Input | Score | Evidence |
 | --- | --- | --- |
 | Conversion signal | 1 | Purchase event fires for renewals as well as first orders |
-| Creative variety | 1 | Six ads, all the same "fresh ingredients" angle |
-| Offer and page | 2 | Trial box page tested last quarter |
-| Constraint | 2 | Cost goal set from first-box margin |
+| Creative variety | 1 | Six ads, all the same "seasonal stems" angle |
+| Offer and page | 2 | First-bouquet page tested last quarter |
+| Constraint | 2 | Cost goal set from first-delivery margin |
 | Guardrails | 0 | No existing-customer definition, no exclusions |
 
 The monitoring check explains the flat growth. Of 400 purchases the campaign reported last month, only 150 matched first-time subscribers in the order system. The rest were renewals and returning customers the campaign was being credited for.
 
 Two fixes follow, lowest scores first. An up-to-date customer list is uploaded and defined as existing customers, so the split can be read every month and their share of spend limited where the campaign type offers that control, and the optimization event is changed to a first-subscription event that renewals do not trigger. Reported return falls sharply the next month, which the founder expected and noted in advance. First-time subscribers rise to 210 on the same budget.
 
-Creative variety is next: three new angles are briefed, one for picky eaters, one for dogs with sensitive stomachs, and one on the cost per day compared with premium dry food.
+Creative variety is next: three new angles are briefed, one for people who send flowers as gifts, one for people who want an easy way to brighten a home office, and one on the cost per week compared with supermarket bouquets.
 
 ## Common Mistakes
 
@@ -107,7 +107,7 @@ Copy the five-input scorecard into a document and score your main automated camp
 ### Q1. An automated campaign reports strong return on ad spend, but first-time customers in your order system have not grown. What should you check first?
 - [ ] Whether the ads need brighter thumbnails
 - [x] What share of the campaign's spend and reported purchases involves existing customers
-- [ ] Whether the daily budget is too low
+- [ ] Whether the daily budget is too low for the campaign to reach enough new people each week
 - [ ] Whether a competitor has copied your offer
 
 **Why:** Automated campaigns can spend on people who already buy from you, which inflates reported return without adding customers.
@@ -115,7 +115,7 @@ Copy the five-input scorecard into a document and score your main automated camp
 ### Q2. Your scorecard reads: signal 2, creative variety 0, offer and page 2, constraint 1, guardrails 2. Where should the next effort go?
 - [ ] Tightening the cost goal
 - [ ] Adding more exclusions
-- [ ] Rebuilding the landing page
+- [ ] Rebuilding the landing page, since even a score of 2 leaves room to convert more visitors
 - [x] Producing ads with different angles, formats and target buyers
 
 **Why:** The lowest score limits the system. With targeting automated, varied creative is how it finds different buyer groups.

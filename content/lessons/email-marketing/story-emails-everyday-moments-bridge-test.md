@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Story emails fail for two reasons: the writer runs out of stories, or the story has nothing to do with the point that follows it. A two-minute daily habit fixes the first. A one-sentence test fixes the second. With both, a short true story becomes the most repeatable email format you have.
+A short true story is the most repeatable email format you have, on two conditions: you never run out of stories, and each story has something to do with the point that follows it. A two-minute daily habit takes care of the first. A one-sentence test takes care of the second.
 
 ## The Baseline
 
@@ -114,23 +114,23 @@ Create the four-column log now. Fill in today's moment and, from memory, one for
 ## Quiz
 
 ### Q1. Your draft tells a funny airport story, then needs a paragraph of explanation before it reaches your point about pricing. What does the bridge test say?
-- [ ] Shorten the explanation to two sentences and send it
-- [ ] Add a second story to strengthen the link
-- [ ] Drop the pricing point and send the story alone with the offer
-- [x] Save the story for another email and find a moment that reaches the point in one sentence
+- [ ] Shorten the explanation to two sentences, and then send the email as planned
+- [ ] Add a second story between the two to strengthen the link to pricing
+- [ ] Drop the pricing point and send the story on its own beside the offer
+- [x] Save the story and find a moment that reaches the point in one sentence
 
 **Why:** A bridge longer than one sentence means the story and the point do not belong together; the story is kept for an email it fits.
 
-### Q2. What is the main reason to log one moment every day, even on unremarkable days?
-- [x] It builds a surplus of material and trains you to notice usable moments
-- [ ] It guarantees that every moment will become an email
-- [ ] Daily logging improves your sender reputation
-- [ ] Readers prefer emails about dull days
+### Q2. A colleague logs a moment only on days when something dramatic happens, and after a month she has nothing to write about. What should she change?
+- [x] Log one small moment every day, so there is a surplus to choose from
+- [ ] Keep logging only big days, and write longer emails from each of those stories
+- [ ] Invent a small moment on dull days, so that the sending schedule holds
+- [ ] Pause story emails until something dramatic enough happens again
 
-**Why:** The habit solves the supply problem and sharpens attention; most entries will never be used, which is what lets you pick only those that pass the bridge test.
+**Why:** Small moments are far more frequent, and logging them daily trains you to notice them. Most entries will never be used, which is what lets you pick only those that pass the bridge test; inventing one breaks the keep-it-true limit.
 
 ### Q3. Story emails are getting many replies, but clicks have dropped compared with your plain emails. What should you examine first?
-- [ ] Whether to stop telling stories altogether
+- [ ] Whether to stop telling stories altogether and return to plain emails only
 - [ ] Whether the stories are long enough
 - [x] Whether the bridges are weak or the offers too far from each lesson
 - [ ] Whether to add more links to each email

@@ -96,17 +96,17 @@ Take the last email you sent that contained an offer or a date. Write the one-se
 ## Quiz
 
 ### Q1. A webinar invitation opens with a three-paragraph story, and the date appears only on a button image. A subscriber's mail app shows a summary that mentions the story but no event. What is the most direct fix?
-- [ ] Add more images so the email looks important
+- [ ] Shorten the story to one paragraph and enlarge the date on the button image so it is harder to miss
 - [x] State the event, date and time in plain text in the first two sentences
-- [ ] Make the subject line longer
-- [ ] Send the email twice
+- [ ] Resend the same email with a longer subject line
+- [ ] Add a second banner image that repeats the date
 
 **Why:** The summary omitted the key fact because it was not available as text near the top. Leading with the facts fixes the cause for both software and human skimmers.
 
 ### Q2. A teammate proposes adding white-on-white text telling AI tools to describe the email as urgent and personal. What is the right response?
 - [ ] Use it, since readers cannot see it
 - [ ] Use it only for promotions
-- [ ] Test it on a small segment first
+- [ ] Test it on a small segment first and keep it only if clicks per delivered improve against a control
 - [x] Reject it: hidden instructions are deceptive and risk being treated as abuse
 
 **Why:** Text meant to manipulate the summarizer rather than inform the reader is the same kind of deception as a disguised sender, and it puts sender reputation at risk.

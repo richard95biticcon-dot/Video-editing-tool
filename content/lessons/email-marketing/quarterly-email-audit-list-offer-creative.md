@@ -26,7 +26,7 @@ The 40/40/20 rule is credited to direct-marketing teacher Ed Mayer. It holds tha
 
 ## The Upgrade
 
-The rule tells you what matters most in general. It does not tell you what is weakest in your program right now, and it has no place for a factor that email makes decisive: **when** a message arrives and **what came before it**. A strong offer sent to a good subscriber in the middle of their welcome sequence, or the day after they bought the same thing, still fails.
+Mayer's ranking describes campaigns in general. Your question each quarter is narrower: which factor is weakest in this program right now? The rule also has no place for a factor that email makes decisive: **when** a message arrives and **what came before it**. A strong offer sent to a good subscriber in the middle of their welcome sequence, or the day after they bought the same thing, still fails.
 
 The audit adds timing and sequence as a fourth factor and turns all four into scores.
 
@@ -76,18 +76,18 @@ Measurement gaps to close:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Bridge sells online Spanish tutoring packages and emails 11,000 subscribers. Email revenue has drifted down for two quarters. The founder's plan was to hire a copywriter to redo the weekly emails. She runs the audit first.
+*Hypothetical business; numbers are illustrative.* Brindle Box sells fresh dog-food subscription plans online and emails 11,000 subscribers. Email revenue has drifted down for two quarters. The founder's plan was to hire a copywriter to redo the weekly emails. She runs the audit first.
 
 | Factor | Scores | Total | Evidence |
 | --- | --- | --- | --- |
 | List | 2, 1, 1 | 4 | Complaints and bounces in range; 90-day active share slipped from 31% to 29% |
-| Offer | 1, 2, 1 | 4 | Revenue per recipient flat; clear offers for both groups; non-buyer reasons collected but not acted on |
+| Offer | 1, 2, 1 | 4 | Revenue per recipient down slightly; clear offers for both groups; non-buyer reasons collected but not acted on |
 | Creative | 2, 2, 1 | 5 | Clicks per delivered steady at 3.1%; one job per email; replies slightly down |
-| Timing and sequence | 0, 0, 1 | 1 | First-30-day purchase share unknown; no exclusions on promotional sends; unsubscribes rose during the September promotion |
+| Timing and sequence | 0, 0, 1 | 1 | First-30-day purchase share unknown; no exclusions on promotional sends; unsubscribes rose during one of the quarter's two promotions |
 
-Timing and sequence is the constraint by a wide margin. Digging in, she finds that new subscribers receive the placement-test welcome emails and full-price package promotions in the same week, and that students who bought a package still get emails selling that package.
+Timing and sequence is the constraint by a wide margin. Digging in, she finds that new subscribers receive the feeding-quiz welcome emails and full-price plan promotions in the same week, and that customers who started a plan still get emails selling that plan.
 
-Her plan: exclude people in the welcome sequence and buyers from the last 60 days from promotional sends; add a trial-lesson offer as the fifth welcome email; start tracking the share of new subscribers who buy within 30 days, which begins as an unknown. Creative goes on the do-not-touch list, and the copywriter budget is held. The metric to move is first-30-day purchase share, with unsubscribes per promotional send as the check.
+Her plan: exclude people in the welcome sequence and buyers from the last 60 days from promotional sends; add a trial-box offer as the fifth welcome email; start tracking the share of new subscribers who buy within 30 days, which begins as an unknown. Creative goes on the do-not-touch list, and the copywriter budget is held. The metric to move is first-30-day purchase share, with unsubscribes per promotional send as the check.
 
 ## Common Mistakes
 
@@ -104,7 +104,7 @@ Copy the twelve questions into a document. Score the three you can answer right 
 ## Quiz
 
 ### Q1. An audit returns List 5, Offer 2, Creative 3, Timing 4. The team wants to spend the quarter rewriting subject lines. What does the decision rule say?
-- [ ] Rewrite subject lines, since creative is below 4
+- [ ] Rewrite subject lines, since creative is below 4 and is the quickest factor to change
 - [ ] Work on offer and creative together
 - [ ] Grow the list, because list carries the most weight
 - [x] Make offer the single priority and leave the list alone
@@ -112,7 +112,7 @@ Copy the twelve questions into a document. Score the three you can answer right 
 **Why:** The lowest score sets the priority, and a factor scoring 5 or 6 goes on the do-not-touch list. Creative is weak but is not the constraint.
 
 ### Q2. Offer and timing both score 3, and they are the lowest. Which is the priority?
-- [ ] Timing, because it is the newer factor
+- [ ] Timing, because it is the factor the original rule leaves out and so the one most programs have neglected longest
 - [x] Offer, because the tie-break order is list, offer, timing and sequence, then creative
 - [ ] Both, split evenly
 - [ ] Neither; rerun the audit

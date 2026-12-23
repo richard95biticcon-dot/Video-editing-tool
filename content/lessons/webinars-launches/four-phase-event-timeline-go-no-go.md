@@ -28,7 +28,7 @@ Each phase has a different job, and the work before the cart opens largely shape
 
 ## The Upgrade
 
-Walker's phases are named for full launches with a cart, and people running a single webinar or a weekend workshop often assume phased planning does not apply to them. It does. And the original model, built to create momentum, gives little guidance on two things a small team needs badly: how many hours each phase will consume, and when to stop.
+Walker's phases are named for full launches with a cart, and people running a single webinar or a weekend workshop often assume phased planning does not apply to them. It does. And the phases on their own, which are about building momentum, do not answer two questions a small team needs answered: how many hours each phase will consume, and when to stop.
 
 ### Four phases for any format
 

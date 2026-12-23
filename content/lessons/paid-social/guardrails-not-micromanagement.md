@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A targeting restriction is a purchase. You pay for it in higher costs, because the system must find your results inside a smaller pool, and you should know what you are getting in return. Some restrictions buy something essential and are not up for debate. The rest are preferences, and a preference has to prove it pays.
+You pay for every targeting restriction, whether or not you meant to buy anything: the system has to find your results inside a smaller pool, and costs rise. So know what each one gets you in return. Some restrictions buy something essential and are not up for debate. The rest are preferences, and a preference has to prove it pays.
 
 ## The Baseline
 
@@ -71,18 +71,18 @@ Confirm with downstream data before acting: tag leads by placement using URL par
 1. **List every restriction** in your active ad sets: location, age, gender, language, placements, devices, exclusions.
 2. **Sort each into the two columns** using the 20 percent question. Write the reason beside each guardrail.
 3. **Rank preferences by how much they shrink the audience.** Test the largest first.
-4. **Run the preference check**, one preference at a time, long enough for each version to collect a meaningful number of qualified results.
+4. **Run the preference check**, one preference at a time, long enough for each version to collect a meaningful number of qualified results. Preferences that came from the same assumption can be tested as one bundle; split them if the result is close.
 5. **Remove preferences that fail** and note the date in your change log.
 6. **Review quality signals monthly** by placement. Add an exclusion only when downstream data supports it.
 7. **Re-sort when the business changes**: new service areas, new products, new regulations.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Brightwater Dental runs three clinics in one city and advertises a new-patient check-up for 59 dollars, optimizing for lead forms. Its settings: a 15-kilometre radius around each clinic, ages 30 to 55, women only, feeds and stories only, existing patients excluded.
+*Hypothetical business; numbers are illustrative.* Brightwater Dental runs three clinics in one city and advertises a new-patient check-up for 59 dollars, optimizing for lead forms. Its settings: a 15-kilometre radius around each clinic, English speakers, ages 30 to 55, women only, feeds and stories only, existing patients excluded.
 
-Sorting: the radius is a guardrail, since patients will not travel further. English and the patient exclusion are guardrails. Age, gender and placements were all chosen because the manager pictured a typical patient as a mother in her forties. All three are preferences.
+Sorting: the radius is a guardrail, since patients will not travel further. English, the only language the ads and booking page use, and the patient exclusion are guardrails too. Age, gender and placements were all chosen because the manager pictured a typical patient as a mother in her forties. All three are preferences.
 
-The manager tests the age and gender limits together first, as the largest restriction. Two campaigns, 50 dollars a day each, four weeks.
+The manager tests the age and gender limits together first: they came from the same persona and together remove the most people. Two campaigns, 50 dollars a day each, four weeks.
 
 | | Restricted | Open (18+, all genders) |
 | --- | --- | --- |
@@ -130,6 +130,6 @@ Open one active ad set and write every restriction in a two-column table: guardr
 - [ ] Keep everything, because cost per lead is what the campaign optimizes for
 - [ ] Return at once to the original manual placements
 - [ ] Raise the budget to take advantage of cheap leads
-- [x] Tag leads by placement, compare cost per qualified lead, and exclude only a placement that fails
+- [x] Tag leads by placement and exclude only one that fails on qualified cost
 
 **Why:** Cheap events are not the goal; qualified results are. Downstream data identifies the specific source of junk so you remove that and keep the placements that perform.

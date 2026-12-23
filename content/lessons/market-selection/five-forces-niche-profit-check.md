@@ -48,7 +48,7 @@ Score each from 1 (works strongly against you) to 5 (works in your favour), for 
 | Buyer power | Does any one buyer or platform control more than a fifth of your revenue or set the price? | Many small buyers, none dominant |
 | Supplier power | Is there a platform, tool, licence or talent pool you cannot work without, and can it change terms on you? | Several interchangeable options |
 
-**Pass rule:** 18 or more out of 25, with no single score of 1. A 1 is a veto because one overwhelming force is enough to drain a niche. These thresholds are a working convention, not a law; what matters is that you set them before you score.
+**Pass rule:** 18 or more out of 25, with no single score of 1. A 1 is a veto because one overwhelming force is enough to drain a niche. These thresholds are a convention; set them before you score.
 
 ### Reading the substitute force now
 
@@ -58,7 +58,7 @@ For services, the substitute used to be "do it yourself, badly". Buyers can now 
 2. **Who pays if the output is wrong?** Where an error has legal, safety or financial consequences, buyers still want someone accountable.
 3. **Does the work need something the tool lacks?** Physical presence, private data, relationships, or sign-off from a qualified person.
 
-Three "no" answers mean a substitute score of 1 or 2, whatever demand looks like.
+If the result is good enough, an error costs little and nothing extra is needed, score substitutes 1 or 2, whatever demand looks like.
 
 ### When the total is low
 
@@ -89,7 +89,7 @@ Total: 12, with a veto. Demand is real, yet the studio cannot hold a price.
 
 The substitute score is the cause, so they look for neighbours where a wrong image is costly or presence is required. Candidate: on-site photography of installed commercial kitchen equipment for manufacturers' catalogues and tender documents. Images must show the actual installation accurately, the photographer must be on a working site, and a buyer finds few specialists.
 
-Re-scored: rivalry 4, entry 3, substitutes 4, buyer power 3, supplier power 4. Total 18, no veto. Same craft, same underlying demand for product imagery, a different answer on who keeps the margin. Harbor & Pine moves its outreach there and keeps the homeware work only as filler.
+Re-scored: rivalry 4, entry 3, substitutes 4, buyer power 3, supplier power 4. Total 18, no veto. Same craft, same underlying demand for product imagery, a different answer on who keeps the margin.
 
 ## Common Mistakes
 

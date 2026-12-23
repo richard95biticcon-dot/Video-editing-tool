@@ -96,7 +96,7 @@ A typical Thursday send drops from 9,000 emails to 3,300 (1,900 active readers p
 
 ## Action Step
 
-Open your email platform and build one filter: subscribers who joined more than 90 days ago and have not clicked in the last 90 days. Write down the count and what share of your list it is. Then write one sentence stating what that group will and will not receive from next week.
+Build one filter in your email platform: subscribers who joined more than 90 days ago and have not clicked in the last 90 days. Write down the count and what share of your list it is. Then write one sentence stating what that group will and will not receive from next week.
 
 ## Quiz
 

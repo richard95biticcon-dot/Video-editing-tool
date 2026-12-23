@@ -76,7 +76,7 @@ Use alternating periods. For an automated sequence, switch it on for people who 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Pawbook is appointment software for dog groomers with a free plan and a $29-a-month paid plan. A five-email upgrade sequence goes to free users who hit their booking limit. The email platform credits it with every upgrade that follows a click.
+*Hypothetical business; numbers are illustrative.* Snagsheet is a site-inspection app for small building contractors with a free plan and a $29-a-month paid plan. A five-email upgrade sequence goes to free users who hit their monthly report limit. The email platform is set to credit the sequence with every upgrade made within 30 days of receiving it.
 
 The founder holds out a random 10 percent of qualifying users and measures first-month revenue for 30 days after each person hits the limit. She runs it until the holdout has passed 30 upgrades.
 
@@ -89,7 +89,7 @@ The founder holds out a random 10 percent of qualifying users and measures first
 
 Lift per person is $0.145. Multiplied by 7,200 mailed users, incremental first-month revenue is about $1,044, or roughly 36 extra upgrades. The platform had credited the sequence with $9,396. Around nine in ten of those upgrades came from people who were going to upgrade once they hit the limit.
 
-The sequence is cheap, so it stays, but it is cut from five emails to two, and its third email, which offered a discounted first month, is removed. The founder also sees in the data that users who had never set up online booking upgraded at a much lower rate in both groups, so the next test sends a setup-help sequence to that group, with its own holdout.
+The sequence is cheap, so it stays, but it is cut from five emails to two, and its third email, which added a free second month for anyone upgrading, is removed, since most takers would have upgraded anyway. The founder also sees in the data that users who had never shared a report with a client upgraded at a much lower rate in both groups, so the next test sends a setup-help sequence to that group, with its own holdout.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ List your automated sequences with the revenue your platform attributes to each 
 ## Quiz
 
 ### Q1. An abandoned-cart sequence is credited with $12,000 a month. A proper holdout shows mailed customers spend $4.10 per person and held-out customers $3.90. What is the most accurate conclusion?
-- [ ] The sequence earns $12,000 a month and should be extended
+- [ ] The sequence earns $12,000 a month, and the holdout confirms it because mailed customers spent more than held-out ones
 - [ ] The test is broken, because the holdout group still bought
 - [ ] Email does not work for this business
 - [x] The sequence adds about $0.20 per person, so most of the credited revenue would have arrived anyway
@@ -115,7 +115,7 @@ List your automated sequences with the revenue your platform attributes to each 
 
 ### Q2. A colleague suggests using subscribers who have not clicked in six months as the holdout, since they will not be missed. Why is that a bad design?
 - [x] The groups would differ before the test starts, so any gap could come from who they are, not from the email
-- [ ] Inactive subscribers cannot legally be excluded
+- [ ] Inactive subscribers generate too few opens for the email platform to attribute their purchases to the right group
 - [ ] The holdout would be too large
 - [ ] It would lower the open rate of the mailed group
 

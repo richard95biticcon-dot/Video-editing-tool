@@ -97,24 +97,24 @@ Open your checkout page next to your cancellation path. Score each of the five p
 ## Quiz
 
 ### Q1. Your trial-to-paid numbers look strong, but a tenth of first charges produce a message saying the customer did not expect it. What do you fix first?
-- [x] The disclosure beside the buy button and the reminder before the first charge
+- [x] The disclosure beside the button and the pre-charge reminder
 - [ ] The price of the membership
-- [ ] The speed of your refund processing
+- [ ] The speed of your refund processing, so complaints are settled sooner
 - [ ] The content inside the membership
 
 **Why:** Surprise complaints point to a consent problem. Refund requests and disputes follow from it, so disclosure and reminders come before everything else.
 
 ### Q2. A colleague suggests pre-ticking the "add membership" box because more people will end up subscribed. What is the best reply?
 - [ ] Agree, since defaults are proven to work
-- [ ] Agree, as long as the terms page explains it
-- [x] Decline, because a default the buyer never noticed produces payers, not members, and the standard requires an active yes
+- [ ] Agree, as long as the terms page explains the recurring charge in full
+- [x] Decline, because the standard requires an active yes from the buyer
 - [ ] Decline, because defaults have no effect on sign-ups
 
-**Why:** Defaults do raise sign-ups, which is exactly the risk. The standard asks for an action by the buyer so the recurring part is chosen, not overlooked.
+**Why:** Defaults do raise sign-ups, which is exactly the risk: a default the buyer never noticed produces payers, not members. The standard asks for an action by the buyer so the recurring part is chosen, not overlooked.
 
 ### Q3. Joining your subscription takes two clicks. Cancelling requires an email to support and a reply within two working days. How does this score?
 - [ ] It passes, because cancellation is possible
-- [x] It fails the symmetric exit point, and cancelling should be brought down to the same channel and step count
+- [x] It fails symmetric exit: cancelling needs the same channel and step count
 - [ ] It passes if the reminder email is sent
 - [ ] It fails only if customers complain
 

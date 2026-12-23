@@ -63,7 +63,7 @@ Only three statuses exist:
 - **Verified** — you opened the original source yourself and it says this.
 - **Cut** — everything else.
 
-A model's assurance that a fact is correct is not verification. Neither is a second model agreeing. You may ask a model to list the claims for you, but you assign the status.
+A model's assurance that a fact is correct is not verification. Neither is a second model agreeing.
 
 ### Rule 3 — The hard line: delete, do not soften
 
@@ -101,9 +101,7 @@ He deletes both. The opening paragraph relied on the industry statistic, so he r
 
 - **Asking the model whether its facts are true.** It will often say yes. Open the source instead.
 - **Accepting a citation because it looks like one.** Titles, authors and web addresses can be invented. A source counts only when you have opened it and found the claim in it.
-- **Checking the big number and skipping the small ones.** Dates, job titles and product names go wrong just as easily.
 - **Letting the model polish quotations.** A quote is the person's exact words or it is a paraphrase without quotation marks.
-- **Verifying against a summary.** Check against the original document, not another AI-written account of it.
 
 ## Action Step
 

@@ -22,13 +22,13 @@ A money model is built like a wall: each course has to set before the next one g
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi argues that the sequence should be assembled in stages. First you get customers reliably, because nothing downstream can be tested without a steady flow of buyers. Then you add the offers that raise what each buyer is worth, and you stabilise each one before starting on the next.
+Alex Hormozi's advice in *$100M Money Models* is to assemble the sequence in stages. First you get customers reliably, because nothing downstream can be tested without a steady flow of buyers. Then you add the offers that raise what each buyer is worth, and you stabilise each one before starting on the next.
 
 The reasoning is sound. Every offer needs a script or a page, a delivery process and somebody's attention, and four half-built offers produce less cash than one that runs properly.
 
 ## The Upgrade
 
-The advice says to move on once an offer works. It does not say what "works" means, so in practice people move on when they are bored, excited or short of cash. Three additions turn the advice into a procedure.
+Move on once an offer works, the advice goes, and "works" is left undefined. In practice people move on when they are bored, excited or short of cash. A gate, a log and one exception make it a procedure.
 
 ### 1. A stage gate with numbers written down first
 
@@ -45,7 +45,7 @@ Cash check:    30-day gross profit per customer is higher than before
 Decision date: review on ___ whether or not the sample is complete
 ```
 
-The stability line matters most. Split your sample into the first half and the second half by date. If 12 of the first 20 took the offer (60 percent) and 5 of the next 20 did (25 percent), the early result was probably enthusiasm, a warm audience or the founder selling it personally. A quarter is a rough tolerance, not statistics: with samples this small you are checking for collapse, not measuring to the decimal.
+The stability line matters most. Split your sample into the first half and the second half by date. "Within one quarter" is relative: a first-half rate of 40 percent passes if the second half lands between 30 and 50. If 12 of the first 20 took the offer (60 percent) and 5 of the next 20 did (25 percent), the early result was probably enthusiasm, a warm audience or the founder selling it personally. A quarter is a rough tolerance, not statistics: with samples this small you are checking for collapse, not measuring to the decimal.
 
 Set the refund limit from what your cash math can absorb, not from an industry figure. If your first-30-day numbers only work at refunds under 8 percent, 8 percent is your limit.
 
@@ -80,15 +80,15 @@ If any one fails, return to the standard order.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Loft sells a 12-week online Spanish course with a live tutor for $480. It signs about 25 students a month from ads and referrals, steadily, so stage one is done.
+*Hypothetical business; numbers are illustrative.* Gloss Bay is a car detailing shop. Its main offer is a $480 paint-correction and coating package, and it books about 25 customers a month from ads and referrals, steadily, so stage one is done.
 
-The founder wants to add conversation-club membership, a pronunciation upsell and a payment plan this quarter. The staged plan picks one: a $120 pack of four private pronunciation sessions, offered in week two when students first hear themselves speak.
+The founder wants to add a maintenance-wash membership, an interior-protection upsell and a payment plan this quarter. The staged plan picks one: a $120 interior protection treatment, offered at drop-off while owner and detailer walk round the car together.
 
-The gate card says 30 students shown, stability within a quarter, refunds under 10 percent, review on 30 April.
+The gate card says 30 customers shown, stability within a quarter, refunds under 10 percent, review on 30 April.
 
-By the review date 32 students have been shown the pack. First 16: 6 took it (38 percent). Second 16: 5 took it (31 percent). The second half is within a quarter of the first, so stability passes. One refund in 11 sales is 9 percent, inside the limit. Tutors delivered every session on schedule. First-30-day gross profit per student rose by roughly $30. The gate is passed.
+By the review date 32 customers have been shown the treatment. First 16: 6 took it (38 percent). Second 16: 5 took it (31 percent). The second half is within a quarter of the first, so stability passes. One refund in 11 sales is 9 percent, inside the limit. Every car went back to its owner on schedule. First-30-day gross profit per customer rose by roughly $25. The gate is passed.
 
-The log shows a single entry in that period: the offer email moved from week one to week two. Because nothing else changed, the result belongs to the pack. The founder opens the next gate, a three-payment plan for students who decline at the price.
+The log shows a single entry in that period: the offer moved from the booking confirmation email to the drop-off walk-round. Because nothing else changed, the result belongs to the treatment. The founder opens the next gate, a three-payment plan for customers who decline the package at the price.
 
 ## Common Mistakes
 
@@ -105,7 +105,7 @@ Write your offers in build order on one page and circle the earliest one without
 
 ### Q1. Your new upsell sold to 8 of the first 12 buyers. Your gate card says 30 buyers. A team member wants to start building the subscription now. What do you do?
 - [ ] Start the subscription, because 67 percent is far above any reasonable target
-- [x] Keep collecting until the sample is complete and compare the second half with the first
+- [x] Finish the sample, then compare its second half with the first
 - [ ] Raise the upsell price while demand is strong
 - [ ] Lower the gate to 12 buyers so the upsell passes
 
@@ -115,12 +115,12 @@ Write your offers in build order on one page and circle the earliest one without
 - [ ] The script is to blame, since scripts affect take rate directly
 - [ ] The audience is to blame, since colder traffic always buys less
 - [ ] The offer has failed and should be removed
-- [x] The cause cannot be isolated; revert one change and restart the sample
+- [x] The cause cannot be isolated; revert one change and restart
 
 **Why:** Two changes at once make the result untraceable. The one-change rule exists so a movement in the number can be tied to a single cause.
 
 ### Q3. Which business has the strongest case for building continuity first?
-- [x] A pool-supplies shop with 900 past customers on its email list and a steady flow of new ones
+- [x] A pool-supplies shop with 900 past buyers on its list and steady new sales
 - [ ] A new wedding planner with no clients yet
 - [ ] A resume-writing service with 40 past clients who each needed one document
 - [ ] A course creator whose new-student numbers swing wildly from month to month

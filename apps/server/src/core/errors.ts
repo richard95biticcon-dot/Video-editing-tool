@@ -53,6 +53,13 @@ export class AppError extends Error {
   static conflict(message: string, details?: unknown): AppError {
     return new AppError('conflict', message, details);
   }
+  /**
+   * A conflict caused by one input field (a taken handle, an email already in use). The details name the
+   * field and carry a `{ fields: { [field]: message } }` map, which forms show next to that field.
+   */
+  static fieldConflict(field: string, message: string): AppError {
+    return new AppError('conflict', message, { field, fields: { [field]: message } });
+  }
   static upgradeRequired(requiredTier: Tier, message?: string): AppError {
     return new AppError('upgrade_required', message ?? `This needs the ${requiredTier} plan`, { requiredTier });
   }

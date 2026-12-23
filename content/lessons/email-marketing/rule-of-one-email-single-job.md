@@ -72,23 +72,23 @@ For a single-job email, clicks should be concentrated: nearly all on your one de
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rotawise sells shift-scheduling software to small dental and veterinary clinics. The marketing lead, Tomasz, drafts a customer email containing: a new shift-swap feature, a webinar invitation, a case study, a hiring announcement and a referral offer. Five ideas, nine links, seven destinations.
+*Hypothetical business; numbers are illustrative.* Gantry Yard is a co-working space that emails 2,200 members and day-pass users. The community manager, Tomasz, drafts an email containing: a new room-booking feature in the member app, an invitation to a members' breakfast, a profile of one member's business, a hiring announcement and a referral offer. Five ideas, nine links, seven destinations.
 
-He asks what the business most needs this week. Usage data shows that clinics using shift swaps raise fewer support requests, so adoption of the feature is the job.
+He asks what the space most needs this week. Front-desk records show that most double-booked rooms trace back to requests made in person or by email, so getting people to book in the app is the job.
 
 ```text
-After reading this, a practice manager on Rotawise will turn on
-shift swaps because they now believe it ends the group-chat
-scramble when someone calls in sick.
+After reading this, a member of Gantry Yard will book their next
+meeting room in the app because they now believe it ends turning
+up to a room someone else is already using.
 ```
 
-**Link pass:** all links now go to the settings page with the swap toggle. The same destination appears three times: in the second paragraph, as a button, and in the P.S.
+**Link pass:** all links now go to the room-booking screen. The same destination appears three times: in the second paragraph, as a button, and in the P.S.
 
-**Cut or save:** the webinar becomes Thursday's email, sent only to managers who have not enabled the feature. The case study becomes a follow-up for those who enable it. The hiring news goes to the company blog. The referral offer is saved for the monthly digest.
+**Cut or save:** the breakfast invitation becomes Thursday's email. The member profile becomes next week's. The hiring news goes on the noticeboard. The referral offer is saved for the monthly digest.
 
-That monthly digest is a legitimate exception, since customers were told at signup they would get a product roundup. Tomasz gives it a primary action too: the referral offer sits first with the only button, followed by four items of two lines each.
+That monthly digest is a legitimate exception, since members were told when they joined that they would get a monthly roundup. Tomasz gives it a primary action too: the referral offer sits first with the only button, followed by four items of two lines each.
 
-The earlier five-idea email had spread 210 clicks across seven destinations, with 38 reaching the feature. The single-job version draws 190 clicks, all on the swap setting. Fewer total clicks, five times as many on the thing that mattered.
+The earlier five-idea email had spread 210 clicks across seven destinations, with 38 reaching the booking feature. The single-job version draws 190 clicks, all on the booking screen. Fewer total clicks, five times as many on the thing that mattered.
 
 ## Common Mistakes
 
@@ -105,7 +105,7 @@ Open the last email you sent and list every link destination, ignoring unsubscri
 ## Quiz
 
 ### Q1. A draft invites readers to book a demo and also to download a guide, "so there is something for everyone". What does the rule of one recommend?
-- [ ] Keep both, but make the demo button larger
+- [ ] Keep both, but make the demo button larger so it draws most of the clicks
 - [ ] Remove both and send a pure content email
 - [x] Choose one action for this email and move the other to a separate send
 - [ ] Add a third option so the choice feels less forced
@@ -114,7 +114,7 @@ Open the last email you sent and list every link destination, ignoring unsubscri
 
 ### Q2. Your subscribers signed up for a weekly roundup of industry links. How should the rule apply?
 - [ ] Convert the roundup to a single-idea essay, since digests break the rule
-- [x] Keep the digest, but lead with one primary action and give it the only button
+- [x] Keep the digest, led by one primary action with the only button
 - [ ] Give every item its own button so all are equally visible
 - [ ] Split the roundup into six separate emails each week
 
@@ -122,8 +122,8 @@ Open the last email you sent and list every link destination, ignoring unsubscri
 
 ### Q3. After the edit, a strong customer story no longer fits the email's purpose sentence. What is the best move?
 - [x] Move it to a save file and note which future email it can anchor
-- [ ] Shorten it to two lines and leave it in
+- [ ] Shorten it to two lines and leave it in, so the work is not wasted
 - [ ] Delete it to keep the archive tidy
-- [ ] Rewrite the purpose sentence so the story fits
+- [ ] Rewrite the purpose sentence so that the story fits this email after all
 
 **Why:** The cut-or-save pass removes material from this email without wasting it, turning it into the start of a later one.

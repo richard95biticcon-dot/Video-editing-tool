@@ -102,7 +102,7 @@ After 30 days the small-flat concept holds 14 percent of spend, and 81 percent o
 
 ## Action Step
 
-Take your ten highest-spending ads from the last 30 days. In a four-column table, write each ad's situation, angle, format and presenter. Circle every ad that shares both message coordinates with another, count the distinct pairs left, and write down one empty cell you have customer evidence for.
+List your ten highest-spending ads from the last 30 days. In a four-column table, write each ad's situation, angle, format and presenter. Circle every ad that shares both message coordinates with another, count the distinct pairs left, and write down one empty cell you have customer evidence for.
 
 ## Quiz
 
@@ -126,6 +126,6 @@ Take your ten highest-spending ads from the last 30 days. In a four-column table
 - [ ] Brief three ads for it immediately, since empty cells are always opportunities
 - [ ] Delete the retiree row so the grid looks fuller
 - [ ] Run your best existing ad again with an older presenter
-- [x] Leave it unfilled until research gives evidence that this buyer exists and a claim you can prove
+- [x] Leave it unfilled until research shows this buyer exists
 
 **Why:** Empty cells are candidates, not instructions. Production effort should follow evidence of a real buyer and available proof.

@@ -84,7 +84,7 @@ Count **replies per issue**, as a share of delivered emails, in a simple log. A 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tomasz owns Second Gear, a bike repair shop, and sends a Thursday newsletter to 2,900 commuter cyclists. Issues took him four hours, read like a product catalogue, and drew one or two replies.
+*Hypothetical business; numbers are illustrative.* Tomasz owns Second Gear, a bike repair shop, and sends a Saturday-morning newsletter to 2,900 commuter cyclists. Issues took him four hours, read like a product catalogue, and drew one or two replies.
 
 His skeleton: an opening called nothing at all, just a scene from the workshop; a main piece answering one maintenance question; a recurring section named "The Bench" showing the strangest repair of the week; and one ask.
 
@@ -112,14 +112,14 @@ Open your three best past emails and a blank page. Write a voice sheet: three be
 - [ ] The recurring section, because it is the shortest
 - [ ] The subject line, because tools cannot write those
 - [x] The personal opening, because it must be a true account of something that happened to you
-- [ ] None, as long as the voice pass is done afterwards
+- [ ] None: once the voice pass has been run on every part, it no longer matters who or what produced the first draft
 
 **Why:** The opening is where the letter lives. A generated scene would be fabricated, and readers reply to a real person, not a plausible one.
 
 ### Q2. After six issues on the new format, production time is down but replies per issue are unchanged from your baseline. What is the best next move?
 - [x] Change the opening or the ask, the two parts that invite an answer, and compare the next four issues
 - [ ] Abandon the skeleton and return to a free-form issue
-- [ ] Add a second and third ask so more readers find something to respond to
+- [ ] Add a second and third ask, so that more readers find at least one thing in the issue they feel like responding to
 - [ ] Stop counting replies and judge the format on production time alone
 
 **Why:** The skeleton is doing its production job. Replies depend mostly on whether the opening sounds like a person and whether the ask makes answering easy, so adjust those one at a time.

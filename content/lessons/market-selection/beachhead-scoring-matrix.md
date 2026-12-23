@@ -39,7 +39,7 @@ Aulet is also clear that the perfect choice matters less than making one and foc
 
 ## The Upgrade
 
-Used as a checklist, the seven questions produce a familiar result: every segment gets a few ticks, the founder picks the favourite, and three weeks later an inbound lead from a different segment reopens the whole debate. Four additions fix that.
+Used as a checklist, the seven questions produce a familiar result: every segment gets a few ticks, the founder picks the favourite, and three weeks later an inbound lead from a different segment reopens the whole debate. Five additions fix that.
 
 **1. Weight the criteria before you score.** Not every question matters equally to your business. Distribute 100 points across the seven criteria first, so the weights cannot be bent toward a favourite. A business short on cash should weight "compelling reason" and "reachable" heavily.
 
@@ -89,8 +89,6 @@ The parking list is what makes the commitment bearable. Nothing is rejected fore
 Holiday-let managers lead. Their compelling reason is evidenced: in interviews, six of eight managers described a leak in an empty property that went unnoticed for days.
 
 Stress test: lowering the three G scores for holiday lets by one point each removes 20, 15 and 10 points, leaving 360. That ties dental practices, so the tie-breaker decides. A holiday-let manager with 30 properties can approve a trial personally and install within a fortnight. A dental practice needs a plumber to integrate the kit with treatment-room supply lines, which Siltguard cannot yet arrange. Holiday lets win on speed to a reference.
-
-The founders also note the heaviest guess, reachability, and plan to confirm it by building a list of 200 managers in the first week.
 
 The commitment: holiday-let managers with 20 or more properties, review in five months, judged on paying customers, two named references and win rate. Dental and storage enquiries go on the parking list.
 

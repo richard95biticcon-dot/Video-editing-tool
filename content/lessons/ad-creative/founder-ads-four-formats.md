@@ -102,13 +102,13 @@ Run to site visitors, it sends a higher share of them on to start a subscription
 
 ## Action Step
 
-Write the sentence "People do not buy because ______" for your product and pick the matching format. Draft five interview questions for it, then record the founder (or yourself) answering them as a voice memo. Highlight the three most specific sentences. That is the spine of your first founder ad.
+Write the sentence "People do not buy because ______" for your product and pick the matching format. Draft five interview questions for it, then record the founder (or yourself) answering them in a five-minute voice memo. Play it back and write down the three most specific sentences. They are the spine of your first founder ad.
 
 ## Quiz
 
 ### Q1. Cold viewers have never heard of your brand, and your founder started the company after a personal run-in with the problem. Which format fits first?
 - [x] Why I built this, opening on the moment the problem hit
-- [ ] The direct offer with a deadline
+- [ ] The direct offer, opening on the deal and its real deadline
 - [ ] Answering the top objection
 - [ ] A behind-the-scenes tour of the office
 
@@ -118,7 +118,7 @@ Write the sentence "People do not buy because ______" for your product and pick 
 - [ ] Write a tighter script so there is less to remember
 - [ ] Drop founder ads permanently
 - [ ] Use a teleprompter and more rehearsals
-- [x] Move down to voice-over or filmed-at-work footage and record interview answers
+- [x] Move down a rung and record interview answers
 
 **Why:** The low-pressure rungs keep the founder's real speech while removing the lens. More scripting makes stiffness worse.
 

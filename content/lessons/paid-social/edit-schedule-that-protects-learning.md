@@ -81,7 +81,7 @@ A bad CPA day is not on the list.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerly sells invoicing software to freelancers and optimizes for paid subscriptions at a target CPA of $70. Its solo marketer, Dana, checks the account every morning. In March she made 31 edits: budgets nudged, ads paused and restarted, audiences swapped. The ad sets were in learning for most of the month, and weekly CPA ran from $62 to $118.
+*Hypothetical business; numbers are illustrative.* Seamwright sells annual memberships to an online sewing-pattern library and optimizes for paid memberships at a target CPA of $70. Its solo marketer, Dana, checks the account every morning. In March she made 31 edits: budgets nudged, ads paused and restarted, audiences swapped. The ad sets were in learning for most of the month, and weekly CPA ran from $62 to $118.
 
 She looks back at six quiet weeks from the previous autumn. Weekly CPA ranged from $64 to $86. That is her band.
 
@@ -91,9 +91,9 @@ Her new rules:
 - **Minimum data:** $210 of spend (3 x $70) and seven days since the last significant edit.
 - **Emergencies:** tracking, link or content errors, runaway spend.
 
-On the following Friday, daily CPA hits $140. Under the old habit she would have cut the budget. She checks the emergency list: subscriptions in the billing system match the platform's count, links work, spend is on plan. No emergency, so no edit.
+On the following Friday, daily CPA hits $140. Under the old habit she would have cut the budget. She checks the emergency list: memberships in the billing system match the platform's count, links work, spend is on plan. No emergency, so no edit.
 
-On Tuesday the trailing week stands at $81, inside the band. No action. One ad set has spent $450 across twelve days with two subscriptions, a CPA of $225 that is well outside the band on enough data. She pauses its weakest ad, adds two new ones in the same sitting, and logs it with a review date two weeks out.
+On Tuesday the trailing week stands at $81, inside the band. No action. One ad set has spent $450 across twelve days with two memberships, a CPA of $225 that is well outside the band on enough data. She pauses its weakest ad, adds two new ones in the same sitting, and logs it with a review date two weeks out.
 
 April ends with five logged edits instead of 31.
 
@@ -127,10 +127,10 @@ Pull weekly CPA for your last six stable weeks and write down the lowest and hig
 
 **Why:** A mismatch between recorded conversions and real orders means tracking is broken, so the system is optimizing on wrong data. That is a true emergency.
 
-### Q3. In Deming's funnel experiment, what happened when the operator moved the funnel after each drop to correct for the last miss?
-- [x] The results became more scattered than if the funnel had been left alone
-- [ ] The marbles gradually converged on the target
-- [ ] The scatter stayed exactly the same
-- [ ] The first few corrections helped and later ones made no difference
+### Q3. A marketer cuts the budget after every above-target day and restores it after every good one. Nothing else in the account has changed, yet weekly CPA swings more than it did last quarter. What does the funnel experiment say about this habit?
+- [x] It widens the swings, because each correction adds variation of its own
+- [ ] It narrows the swings slowly, so the habit needs more weeks before it pays off
+- [ ] It leaves the swings untouched and only costs the marketer some time
+- [ ] It helps after bad days and does harm only when applied after good ones
 
 **Why:** Compensating for random misses adds the adjustment's variation to the natural variation. The ad-account version is worse, because edits also restart learning.

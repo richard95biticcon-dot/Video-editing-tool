@@ -81,7 +81,7 @@ The owner lists five situations: a senior dog with stiff hips, a large-breed che
 | Sleeps on owner's bed | Desire | Getting your own bed back without the guilt | 4 | 3 | 5 | 12 |
 | Post-surgery | Objection | "Is it firm enough?" answered by a vet technician pressing on the foam | 4 | 3 | 4 | 11 |
 
-Two things came out of the exercise. A second senior-dog cell also scored 13, and the spread rule would have allowed it, but she chose to hold it back so each of the five tests a different situation. And the original comfort claim, sitting in the senior-dog desire cell, scored 3-3-1: wanted, loosely provable, and run by every competitor in the category.
+Two things came out of the exercise. A second senior-dog cell tied with the post-surgery cell on 11. The spread rule allowed either, and she took post-surgery so that each of the five tests a different situation. And the original comfort claim, sitting in the senior-dog desire cell, scored 3-3-1: wanted, loosely provable, and run by every competitor in the category.
 
 ## Common Mistakes
 
@@ -98,15 +98,15 @@ Open a blank spreadsheet. Put four column headers across the top (Desire, Pain, 
 ## Quiz
 
 ### Q1. Your top five cells by total score are all in the "new parent" row. What should you do?
-- [ ] Brief all five, since the scores say they are the best
+- [ ] Brief all five, since the scores say they are the five best angles
 - [ ] Rescore the grid until other rows rise
-- [x] Keep the best two from that row and fill the other three places from different rows
+- [x] Keep the best two and fill three places from other rows
 - [ ] Drop the row entirely because it is over-represented
 
 **Why:** The spread rule caps any row or column at two so the tests cover different reasons to buy. Five angles from one row mostly test the same thing.
 
 ### Q2. An angle scores 5 for desire and 5 for difference, but 1 for proof because you have nothing to show yet. What is the right call?
-- [x] Leave it off the shortlist and note what proof you would need to gather
+- [x] Leave it off the shortlist and note the proof it needs
 - [ ] Brief it first because its total is 11
 - [ ] Run it with a bolder claim to make up for the missing proof
 - [ ] Lower the desire score so the total reflects the risk
@@ -115,8 +115,8 @@ Open a blank spreadsheet. Put four column headers across the top (Desire, Pain, 
 
 ### Q3. A teammate fills the grid with rows labelled "men 25-34", "women 25-34" and "parents". What is the main problem?
 - [ ] There are too few rows to reach twenty angles
-- [ ] Demographic rows make the proof column impossible to score
+- [ ] Demographic rows make the proof column impossible to score fairly
 - [ ] The rows overlap, so the spread rule cannot be applied
-- [x] The rows describe who people are rather than the situation they buy in, so the cells will not suggest specific angles
+- [x] The rows say who people are, not the situation they buy in
 
 **Why:** Angles come from circumstances: a moment, a trigger, a problem in progress. Demographic labels give you nothing concrete to cross with desire, pain, objection or proof.

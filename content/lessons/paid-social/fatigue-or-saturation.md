@@ -71,7 +71,7 @@ Saturation is a supply problem, so the fix is more supply or a new reason to act
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Corewell Pilates runs two studios in one mid-sized city and advertises a three-class intro pack to people within eight kilometres of either studio. Cost per intro-pack sale has gone from $38 to $57 over five weeks. The manager has already commissioned two new videos, and they launched poorly.
+*Hypothetical business; numbers are illustrative.* Kiln Street Pottery runs two studios in one mid-sized city and advertises a two-session taster course to people within eight kilometres of either studio. Cost per taster sale has gone from $38 to $57 over five weeks. The manager has already commissioned two new videos, and they launched poorly.
 
 The readings:
 
@@ -81,9 +81,9 @@ The readings:
 | 3 | 2.9 | 5,200 | $12.10 | 1.3% | 1.3% |
 | 5 | 3.8 | 2,100 | $12.30 | 1.0% | 1.1% |
 
-CPM has barely moved, so this is not the auction. Old and new ads are falling together, and the new videos opened at 1.1% where launches three months ago opened near 1.7%. Frequency has almost doubled while new reach has dropped by more than three quarters. The diagnosis is saturation: within eight kilometres, most people likely to respond have seen the intro pack several times.
+CPM has barely moved, so this is not the auction. Old and new ads are falling together, and the new videos opened at 1.1% where launches three months ago opened near 1.7%. Frequency has almost doubled while new reach has dropped by more than three quarters. The diagnosis is saturation: within eight kilometres, most people likely to respond have seen the taster offer several times.
 
-The response has three parts. The radius is extended to twelve kilometres along the two transit lines that serve the studios. A second entry offer, a single early-morning trial class aimed at commuters, runs beside the intro pack. And the weekly budget is cut by a quarter until new reach recovers. The manager writes down the expected signs of success: frequency back under 3 and new reach above 5,000 within two weeks. No further creative is commissioned until those readings are in.
+The response has three parts. The radius is extended to twelve kilometres along the two transit lines that serve the studios. A second entry offer, a single Friday-evening session for two, runs beside the taster course. And the weekly budget is cut by a quarter until new reach recovers. The manager writes down the expected signs of success: frequency back under 3 and new reach above 5,000 within two weeks. No further creative is commissioned until those readings are in.
 
 ## Common Mistakes
 
@@ -100,17 +100,17 @@ Pull the last six weeks of frequency, cumulative reach and CPM for your largest 
 
 ### Q1. Your three oldest ads have lost a third of their CTR. Two ads launched last week are performing as well as past launches did, and frequency is flat. What should you do?
 - [x] Replace or rework the three older ads and leave audience and budget alone
-- [ ] Expand the audience to new regions
+- [ ] Expand the audience to new regions, because falling CTR means the current one is used up
 - [ ] Lower your CPA target for the season
 - [ ] Cut the budget in half
 
 **Why:** New ads holding up while old ones fade, with stable frequency, is the fatigue pattern. The audience is fine; specific ads are worn out.
 
 ### Q2. A local service business sees every ad decline, including brand-new ones, while frequency rises and new reach falls each week. Which response fits?
-- [ ] Commission a larger batch of new creative
+- [ ] Commission a larger batch of new creative, since weak results from the newest ads show they were poor concepts
 - [ ] Raise the budget so the system can find more people
 - [ ] Wait for auction prices to come down
-- [x] Widen the service-area targeting where it can deliver, test a new entry offer, or reduce spend to match the pool
+- [x] Widen the area it targets, test a new entry offer, or cut spend to match the pool
 
 **Why:** This is saturation, a shortage of unreached people. More creative or more budget pushes more repetition into the same audience.
 

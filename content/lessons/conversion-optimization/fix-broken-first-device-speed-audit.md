@@ -29,11 +29,11 @@ For speed, Google's Core Web Vitals give everyone a common vocabulary. They meas
 
 ## The Upgrade
 
-The standard advice is "test on all browsers and devices", which nobody with a small team does, because the list is endless. Two additions tell you where to look and how to look.
+The standard advice is "test on all browsers and devices", which nobody with a small team does, because the list is endless. A rule tells you where to look, and a script tells you how.
 
 ### 1. The sibling rule
 
-A sibling segment is one that should behave similarly: two browsers on the same device type, or two phone operating systems receiving the same campaigns.
+A segment is a group of visitors who share a trait, such as a browser or a device. A sibling segment is one that should behave similarly: two browsers on the same device type, or two phone operating systems receiving the same campaigns.
 
 ```text
 IF a browser or device segment converts at less than half the rate of its sibling
@@ -45,7 +45,7 @@ THEN treat it as a suspected bug first, and an audience difference only after yo
 
 Half is a working threshold, not a law. The value of the rule is the order of suspicion: a story about the users ("those visitors are just browsing") costs nothing to invent and delays the fix for months, while a walkthrough takes half an hour.
 
-One caveat: tracking can fail in a browser too, so check your backend for orders from that segment.
+One caveat: tracking can fail in a browser too, so check your backend (the system where orders or bookings are actually recorded) for conversions from that segment.
 
 ### 2. The 30-minute hostile-conditions walkthrough
 
@@ -84,11 +84,11 @@ LOG (5 min)
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Physio is a two-location clinic that takes bookings through an online form. Over six weeks, visitors on one phone operating system book at 4.2%. Visitors on the other book at 1.6%, on 1,900 sessions. Both arrive mostly from the same local social ads.
+*Hypothetical business; numbers are illustrative.* Pawsmith Grooming is a two-location dog grooming salon that takes bookings through an online form. Over six weeks, visitors on one phone operating system book at 4.2%. Visitors on the other book at 1.6%, on 1,900 sessions. Both arrive mostly from the same local social ads.
 
 The owner's theory was that the second group is younger and less likely to book. The sibling rule says check for a bug first.
 
-She opens the clinic's ad in the social app on a borrowed phone, on mobile data. The headline is readable after about six seconds because a full-width video loads first. The form works until the date picker: with the keyboard open, the picker's confirm button sits below the visible area and the page will not scroll to it. Nobody on that setup can choose a date without knowing to dismiss the keyboard.
+She opens the salon's ad in the social app on a borrowed phone, on mobile data. The headline is readable after about six seconds because a full-width video loads first. The form works until the date picker: with the keyboard open, the picker's confirm button sits below the visible area and the page will not scroll to it. Nobody on that setup can choose a date without knowing to dismiss the keyboard.
 
 Her fault report reads: "Booking form, step 2, [phone model], in-app browser. Tap date field, picker opens, Confirm is off-screen under the keyboard, page does not scroll. Expected: Confirm visible." The site builder fixes it in an afternoon and swaps the video for an image. She will compare the two segments again after two full weeks.
 
@@ -107,7 +107,7 @@ Send yourself the link from your most-used ad or post in a messaging or social a
 
 ### Q1. Visitors on one desktop browser convert at 1.1%; visitors on the other major desktop browser, from the same campaigns, convert at 3.4%. What should you do first?
 - [ ] Shift ad budget away from users of the weaker browser
-- [ ] Design an A/B test of a new headline for that browser
+- [ ] Plan a split test of a new, more persuasive headline shown only to that browser's visitors
 - [ ] Conclude that this browser's users are less affluent
 - [x] Walk the full conversion path in that browser looking for a fault
 

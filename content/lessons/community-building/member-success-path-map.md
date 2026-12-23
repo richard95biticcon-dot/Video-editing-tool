@@ -11,7 +11,7 @@ objectives:
   - "Assign every stage a specific way to help members one stage behind"
   - "Use a stuck-stage count to decide where the next resource or ritual goes"
 builds_on:
-  - "Stu McLaren — membership teaching: the Success Path"
+  - "Stu McLaren — membership teaching: the Success Path, a staged map with a milestone and next actions for each stage"
 tags: ["success-path", "member-journey", "membership", "peer-help", "community-design"]
 updated: "2026-12"
 ---
@@ -22,17 +22,17 @@ A member who cannot say where they are or what comes next will drift, however go
 
 ## The Baseline
 
-Stu McLaren, who teaches people how to build membership businesses, uses a tool he calls the Success Path. The idea is to break the journey from a member's starting point to the result they want into a small number of stages. For each stage you describe what a member at that point is typically experiencing and what they should do to move on.
+Stu McLaren, who teaches people how to build membership businesses, uses a tool he calls the Success Path. The idea is to break the journey from a member's starting point to the result they want into a small number of stages. For each stage you describe what a member at that point is typically experiencing, the milestone that shows they have completed it, and the actions that move them on.
 
 The path does several jobs in his teaching. New members can locate themselves instead of facing a whole library. Each person gets a next step that suits their stage. And the host has a structure for deciding what content to make, because every piece should help someone move from one stage to the next.
 
 ## The Upgrade
 
-The Success Path as usually drawn has three soft spots when you apply it to a community and not only to a content library.
+McLaren's path already asks for a milestone per stage. The soft spots are in how hosts tend to fill it in, and in what a community needs beyond a content library. There are three.
 
 ### 1. Stages defined by feelings cannot be checked
 
-Stage descriptions often read like moods: "overwhelmed," "gaining confidence," "ready to scale." A member cannot be sure which one they are in, and you cannot count how many members are there. Replace each with a **behaviour milestone**: something a member has done that another person could see.
+In practice, stage descriptions and milestones often get written as moods: "overwhelmed," "gaining confidence," "ready to scale." A member cannot be sure which one they are in, and you cannot count how many members are there. Hold every stage to a stricter standard, a **behaviour milestone**: something a member has done that another person could see.
 
 | Feeling-based stage | Behaviour milestone |
 | --- | --- |
@@ -46,9 +46,9 @@ Test: could a member prove they reached it with a link, a screenshot or a post?
 
 If every stage says "watch this, then do that," members progress alone. Add a **give-back** to each stage: one specific thing a member there is qualified to offer the people one stage behind. Someone who just cleared a hurdle remembers it better than an expert does, and helping fixes their own learning. It also means progress feeds conversation without the host answering everything.
 
-### 3. The map does not tell you what to build next
+### 3. The map does not tell you which stage to build for next
 
-Add the **stuck-stage count**. For each stage record:
+The path says every resource should move someone between stages. It does not say which stage needs help most. Add the **stuck-stage count**. For each stage record:
 
 ```
 Stuck count = members who have been in the stage longer than its expected time

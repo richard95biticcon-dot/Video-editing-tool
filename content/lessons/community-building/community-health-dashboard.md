@@ -55,7 +55,7 @@ Add the single number that proves the community is doing its business job. For a
 
 ### What stays off the dashboard
 
-Total members and total posts only ever go up, so they cannot warn you of anything. A community can add members every month while its reply rate collapses. Report them if a stakeholder insists, but never steer by them.
+Running totals such as total members and total posts almost always rise, so they cannot warn you of anything. A community can add members every month while its reply rate collapses. Report them if a stakeholder insists, but never steer by them.
 
 ## How to Apply It
 

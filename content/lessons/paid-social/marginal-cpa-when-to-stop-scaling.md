@@ -68,9 +68,10 @@ than either. Four guards:
 2. **Compare like with like.** Full weeks against full weeks, with creative and offer unchanged between levels.
 3. **Leave out distorted periods.** Sales, launches, holidays and stockouts shift conversion rates for reasons
    unrelated to spend. Use the nearest ordinary weeks instead.
-4. **Run a flip check.** Hold each level for at least two weeks. Recompute marginal CPA using the worst week
-   at the higher level and the best at the lower. If the verdict flips, you do not have an answer yet; hold the
-   level for another week.
+4. **Run a flip check.** Hold each level for at least two weeks. Recompute marginal CPA with the pair of weeks
+   least kind to your conclusion: if the estimate says stop, the best week at the higher level against the
+   worst at the lower; if it says keep going, the reverse. If the verdict flips, you do not have an answer
+   yet; hold the level for another week and decide on the average of all weeks at each level.
 
 When the extra customers between two levels number fewer than about 20, treat the figure as a direction, not a
 measurement.
@@ -82,7 +83,7 @@ measurement.
    backend new customers for each.
 3. **Fill in the spreadsheet** and compute marginal CPA between adjacent levels.
 4. **Run the flip check** on the most recent step.
-5. **Set the ceiling** at the last level where marginal CPA stays under the allowable. If you are above it,
+5. **Set the ceiling** at the last level where marginal CPA stays at or under the allowable. If you are above it,
    step back down to it.
 6. **Re-measure when something real changes:** a new winning ad, a better offer or a new market shifts the
    whole curve and may raise the ceiling.
@@ -103,10 +104,11 @@ On the average column, level C looks fine: $45.45 against a $50 target. The marg
 story. The last $1,750 a week bought 25 customers at $70 each, $10 over what Harbor Plate can afford. That step
 loses about $250 a week while the dashboard stays green.
 
-The flip check on the step from B to C: the worst week at C had 224 customers and the best week at B had 210,
-giving a marginal CPA of $125. The best case for C (238 against 202) gives about $49. The range straddles the
-allowable, so the marketer holds level C for one more ordinary week. It lands at 229 customers. The estimate
-stays near $70, and spend returns to $8,750.
+The flip check on the step from B to C: the estimate says stop, so the test is the best week at C against the
+worst at B. That is 238 customers against 202, a marginal CPA of about $49, under the allowable. (The opposite
+pair, 224 against 210, gives $125.) The verdict flips, so the marketer holds level C for one more ordinary
+week. It lands at 229 customers. The three-week average at C is 230, the estimate is about $72, and spend
+returns to $8,750.
 
 The ceiling is not permanent. Harbor Plate's next job is to move the curve, with new creative concepts and a
 stronger first-box offer, and then measure the step to level C again.
@@ -147,7 +149,7 @@ sentence next to it: above or below allowable, and what you will do about it thi
 
 **Why:** A promotion changes conversion rates for reasons unrelated to spend, so including it credits the budget with customers the sale produced.
 
-### Q3. Marginal CPA came out well above allowable, but swapping in the worst and best weeks flips the verdict. What is the right move?
+### Q3. Marginal CPA came out well above allowable, but recomputing with the best week at the higher level and the worst at the lower puts it under. What is the right move?
 - [x] Hold the current level for another ordinary week before deciding
 - [ ] Cut the budget in half immediately
 - [ ] Ignore the marginal figure and go back to average CPA

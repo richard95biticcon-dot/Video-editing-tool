@@ -93,7 +93,7 @@ The first showcase thread carries nine posts. Seven come from members who meet t
 ## Common Mistakes
 
 - **Banning links entirely.** It punishes the most helpful replies. Rule on whether the answer was requested and complete without the link.
-- **Policing the feed and ignoring direct messages.** Unrequested pitches cause more quiet departures than public posts. Give members an easy way to report them.
+- **Policing the feed and ignoring direct messages.** Unrequested pitches can drive quiet departures that never show up in the feed. Give members an easy way to report them.
 - **Exempting yourself.** If the host promotes freely while members cannot, the policy reads as protecting your sales. Label your own offers and keep them to a predictable place.
 - **Treating disclosure as optional for small amounts.** Members cannot weigh a recommendation without knowing the relationship. Any benefit gets a line.
 

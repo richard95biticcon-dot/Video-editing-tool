@@ -55,9 +55,9 @@ One signal alone usually has another explanation, such as tired creative.
 ```text
 Start:   10% of paid social budget to reach activity, fixed for one full quarter.
 Review:  at quarter end, score the four slow indicators (below).
-Step up: if 3 of 4 improved, add 5 points, to a working cap of 30%.
-Hold:    if 2 improved, keep the share and change the creative.
-Step down: if 0 or 1 improved after two quarters, return to 5% and re-check the trigger.
+Step up: if 3 or 4 improved, add 5 points, to a working cap of 30%.
+Hold:    if 2 improved, or fewer after only one quarter, keep the share and change the creative.
+Step down: if 0 or 1 improved for two quarters running, return to 5% and re-check the trigger.
 ```
 
 The cap is a working limit for a direct-response business, not a finding. Go past it only with an
@@ -128,7 +128,7 @@ stating whether the trigger is met and the date you will check again.
 ## Quiz
 
 ### Q1. An account spends $3,000 a month. Budget steps still pass at target CPA, frequency is low and branded search is rising. A consultant recommends moving 60% of budget to brand campaigns. What is the sound decision?
-- [ ] Follow the recommendation, since the research supports that split
+- [ ] Follow the recommendation, since the published research supports roughly that split
 - [ ] Move 30% as a compromise
 - [x] Stay on conversion campaigns and re-check the three signals next quarter
 - [ ] Stop advertising until brand awareness grows on its own
@@ -138,7 +138,7 @@ stating whether the trigger is met and the date you will check again.
 ### Q2. Six weeks into a reach campaign, its platform-reported CPA is four times your target. What should you do?
 - [ ] Pause it, because it has failed the test
 - [x] Leave it running and judge it on the slow indicators at the quarter review
-- [ ] Switch it to purchase optimization to improve the number
+- [ ] Switch it to purchase optimization so its CPA can be compared with the other campaigns
 - [ ] Add a discount code to the creative
 
 **Why:** Short-term CPA cannot see the effect reach spend is meant to produce. The agreed measure is the quarterly scoreboard, and changing the campaign to convert defeats its purpose.

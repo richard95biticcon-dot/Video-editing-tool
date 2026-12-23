@@ -75,12 +75,15 @@ These multipliers are a starting point, not a standard. One override applies: if
           most active segment only for two weeks.
 4. Did clicks fall everywhere, with bounces and complaints flat?
    YES -> CONTENT problem (topic, offer, subject line).
+   NO  -> go to 5.
 5. Did hard bounces jump alone?
    YES -> LIST problem at the point of entry: an import, an
           old segment, or a form collecting mistyped addresses.
+   NO  -> go to 6.
 6. Did complaints and unsubscribes jump after one send?
    YES -> CONTENT or expectation problem with that send,
           unless they cluster in one signup source (then LIST).
+   NO  -> no clear pattern yet. Log it and check again next week.
 ```
 
 ## How to Apply It
@@ -93,13 +96,13 @@ These multipliers are a starting point, not a standard. One override applies: if
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Hollow Oak Roasters sells coffee subscriptions and mails 18,000 subscribers each Thursday. Median values over eight sends: complaints 0.02 percent, hard bounces 0.3 percent, unsubscribes 0.25 percent, click rate 3.2 percent overall.
+*Hypothetical business; numbers are illustrative.* Glasswater Aquatics sells aquarium equipment and fish food online and mails 16,000 subscribers each Wednesday. Median values over eight sends: complaints 0.02 percent, hard bounces 0.3 percent, unsubscribes 0.25 percent, click rate 3.2 percent overall.
 
 In week 11 the overall click rate reads 2.7 percent, which looks like an ordinary dip. The provider split says otherwise: Gmail addresses clicked at 3.3 percent, Yahoo at 3.0 percent, and Microsoft-hosted addresses at 1.1 percent against a median of 3.1. That is a red trigger.
 
-The owner runs the tree. Question 1: yes, one provider. Question 2: no sending changes. Question 3: hard bounces were 0.7 percent, also red. So it is a list problem. The notes column shows that two weeks earlier, 900 addresses from a trade-fair giveaway were imported, typed up from paper forms.
+The owner runs the tree. Question 1: yes, one provider. Question 2: no sending changes. Question 3: hard bounces were 0.7 percent, also red. So it is a list problem. The notes column shows why: five days before this send, 900 addresses from a hobby-show giveaway, typed up from paper forms, were imported, and this was the first email they received.
 
-The fix targets the cause. The fair contacts are pulled out of the main list and paused, bounced addresses are removed, and for two weeks only subscribers who clicked or bought in the last 90 days receive the Thursday email. By week 14 the Microsoft click rate is back near 2.9 percent. Rewriting subject lines would have fixed nothing.
+The fix targets the cause. The show contacts are pulled out of the main list and paused, bounced addresses are removed, and for two weeks only subscribers who clicked or bought in the last 90 days receive the Wednesday email. By week 14 the Microsoft click rate is back near 2.9 percent. Rewriting subject lines would have fixed nothing.
 
 ## Common Mistakes
 
@@ -123,17 +126,17 @@ Open your email platform's reports for the last eight regular sends. In a spread
 **Why:** A single-provider drop with no sending changes and elevated bounces leads to the list branch; the cause is which addresses you mailed, not what you wrote.
 
 ### Q2. Why set trigger levels from your own last eight sends instead of an industry average?
-- [x] Your normal level depends on your list, frequency and audience, so only a change from your own baseline is a reliable warning
+- [x] Normal levels differ by list and frequency, so only a move away from your own baseline is a reliable warning
 - [ ] Industry averages are always lower than real results
 - [ ] Mailbox providers ignore senders who match the average
-- [ ] It removes the need to check provider dashboards
+- [ ] Once you have your own baseline, provider dashboards and published complaint ceilings no longer need checking at all
 
 **Why:** The dashboard exists to detect change early, and change is only visible against what is normal for your program.
 
 ### Q3. Clicks fall by a similar amount at every provider in the same week. Complaints, bounces and unsubscribes are flat. What should you do first?
 - [ ] Remove all subscribers who did not click
 - [ ] Move to a new sending domain
-- [ ] Pause sending for two weeks to let reputation recover
+- [ ] Pause all sending for two weeks so reputation can recover before the next email goes out
 - [x] Review that email's topic, offer and subject line against recent sends
 
 **Why:** An even fall everywhere with clean list signals suggests readers saw the email and were less interested, which is a content question.

@@ -18,11 +18,11 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Cancellation is the last step of leaving, not the first. Weeks earlier, the member quietly stopped doing the things that made membership worth paying for. That change is visible if you look for it, and a short personal message at that point does more than any offer made on the cancel page.
+Cancellation is the last step of leaving, not the first. Weeks earlier, the member quietly stopped doing the things that made membership worth paying for. That change is visible if you look for it, and a short personal message at that point can do more than an offer made on the cancel page.
 
 ## The Baseline
 
-Alex Hormozi built his early reputation helping gym owners, and his retention teaching from that work is plainly operational. Track attendance. When a member stops showing up, a person contacts them personally and soon. Hold events so members know each other. Send handwritten notes. When someone does leave, run an exit interview to learn why.
+Alex Hormozi built his early reputation helping gym owners, and his retention teaching from that work is plainly operational. Track attendance. When a member stops showing up, a person contacts them personally and soon. Hold events so members know each other. Send handwritten notes. When someone asks to leave, hold an exit interview: a real conversation to learn why and to see whether a different option would suit them better.
 
 The logic underneath is that a gym has an obvious signal, the check-in, and that members who feel noticed by a human are slower to drift away. Most of the work is paying attention on a schedule.
 
@@ -107,7 +107,7 @@ The quarterly exit codes tell the same story at scale. Of 21 cancellations: Time
 - **Counting logins as engagement.** Count actions that deliver the membership's value.
 - **Flagging against the community average.** Use each member's own baseline so quiet regulars are left alone and real drops are caught.
 - **Opening with the absence.** Ask about their goal; do not send an activity report.
-- **Answering a flag with a discount.** Most drift is not about price. Find the reason before offering anything.
+- **Answering a flag with a discount.** Drift is often not about price. Find the reason before offering anything.
 - **Treating "goal reached" as a loss to prevent.** It is a success. Thank them, ask for their story with permission, and leave the door open.
 
 ## Action Step

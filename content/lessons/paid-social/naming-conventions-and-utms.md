@@ -32,7 +32,7 @@ That is correct and most advertisers agree with it. Accounts still end up unread
 
 ## The Upgrade
 
-A convention survives when it is rigid enough to parse and cheap enough to follow. Three tools make it so.
+A convention survives when it is rigid enough to parse and cheap enough to follow. That takes a fixed template, URL tags that fill themselves in, and a routine check.
 
 ### 1. A fill-in template with fixed field order
 
@@ -93,7 +93,7 @@ Fix what fails the same day. Drift caught monthly is a five-minute rename; drift
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Slotwise makes appointment software for dental clinics and advertises a free trial. After a year, the account holds names such as "Trial push NEW", "Sarah video v2 FINAL" and "Lookalike test (copy)". The founder asks which message drove trials last quarter, and the marketer needs two days to open 60 ads and guess.
+*Hypothetical business; details are illustrative.* Slotwise makes appointment software for hair salons and advertises a free trial. After a year, the account holds names such as "Trial push NEW", "Sarah video v2 FINAL" and "Lookalike test (copy)". The founder asks which message drove trials last quarter, and the marketer needs two days to open 60 ads and guess.
 
 They define fields and values:
 
@@ -103,13 +103,13 @@ They define fields and values:
 
 A new ad becomes `noshow_video_textmsg_customer_v1_2026-11` inside ad set `broad-25plus_auto_trialstart` in campaign `uk_leads_freetrial_2026-11`. The dynamic parameters pass all three names to analytics.
 
-A month later the same question takes minutes. The export splits into columns, and a pivot by angle shows trial starts and cost for each one across every campaign. Analytics, grouped by utm_content, shows which ads sent visitors who went on to book a demo. In this illustration the no-show angle leads on both, which tells the team what to brief next.
+A month later the same kind of question takes minutes. The export splits into columns, and a pivot table by angle (a spreadsheet summary that groups rows by one column) shows trial starts and cost for each one across every campaign. Analytics, grouped by utm_content, shows which ads sent visitors who went on to book a demo. In this illustration the no-show angle leads on both, which tells the team what to brief next.
 
 The first audit finds two ads with seven fields instead of six (someone added "blue") and one with "Video" capitalized. Three renames, done.
 
 ## Common Mistakes
 
-- **Free-text fields.** "dentists", "dental" and "clinics" split one audience into three rows. Choose from the written list.
+- **Free-text fields.** "salons", "hairdressers" and "stylists" split one audience into three rows. Choose from the written list.
 - **Too many fields.** A twelve-part name gets abandoned. Keep only fields tied to a question you will ask.
 - **Skipping fields that do not apply.** A missing field shifts every later column. Enter `na`.
 - **Putting personal data in URLs.** Never pass emails, names or phone numbers in parameters. It breaches platform and analytics terms and may breach privacy law.
@@ -117,7 +117,7 @@ The first audit finds two ads with seven fields instead of six (someone added "b
 
 ## Action Step
 
-Write your three templates and the allowed values for each field on one page. Rename your five highest-spending active ads to match, then paste the dynamic parameter snippet into a note you can reuse for every future ad.
+Write your three templates and the allowed values for each field on one page. Beside the current names of your five highest-spending active ads, write the name each would carry under the template; that is your test of whether the fields work. Use the template for the next ad you publish, and paste the dynamic parameter snippet into a note you can reuse.
 
 ## Quiz
 
@@ -138,9 +138,9 @@ Write your three templates and the allowed values for each field on one page. Re
 **Why:** Analytics treats each spelling as a different source. One saved parameter snippet with fixed source and medium values removes the variation.
 
 ### Q3. During the monthly audit, most ad names split into six fields but four split into five. What does that most likely mean?
-- [ ] Those four ads are underperforming
-- [ ] The platform shortened the names
-- [x] A field was left out instead of being entered as na, so later columns are shifted
+- [ ] Those four ads are underperforming and need new creative
+- [ ] The platform shortened the names when they were exported
+- [x] A field was skipped instead of being entered as na
 - [ ] Those ads have no URL parameters
 
 **Why:** An omitted field moves every following value one column left, so those ads will be misfiled in any analysis. Entering na keeps the field count constant.

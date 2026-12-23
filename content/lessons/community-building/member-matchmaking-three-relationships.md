@@ -11,7 +11,7 @@ objectives:
   - "Write a two-line introduction that gives both people a reason to talk"
   - "Compare stay rates for matched and unmatched members while accounting for self-selection"
 builds_on:
-  - "Alex Hormozi — community as a retention lever: members with relationships to other members are harder to lose"
+  - "Alex Hormozi — teaching on reducing churn: customers with relationships to other customers are harder to lose, so link them early"
 tags: ["community-building", "onboarding", "member-matching", "retention", "introductions"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ People cancel subscriptions. They are far slower to walk away from people they k
 
 ## The Baseline
 
-Alex Hormozi, drawing on his background in the gym business, makes a point about retention that he returns to often: members who form relationships with other members are much harder to lose than members who only use the service. His practical conclusion is to link new members to each other early.
+Alex Hormozi, whose first businesses were in the gym industry, makes a point about retention in his teaching on reducing churn: customers who form relationships with other customers are much harder to lose than customers who only use the service. His practical advice is to link new customers to each other early.
 
 What it lacks is a method: who gets introduced to whom, what you say so the introduction does not die after two polite messages, and how you would know whether any of it affects retention.
 

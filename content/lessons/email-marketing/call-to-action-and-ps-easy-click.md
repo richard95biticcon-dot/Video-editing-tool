@@ -54,7 +54,7 @@ Not sure it fits? Reply with one line about what you want to make,
 and I will tell you honestly whether this is the right class.
 ```
 
-Only offer this if you will answer. Replies are also widely regarded as a positive engagement signal to mailbox providers.
+Only offer this if you will answer. Mailbox providers are also widely thought to read replies as a sign of wanted mail.
 
 **Honesty limits.** State the real effort: do not call a twenty-minute application "quick". Put a deadline in the P.S. only if it exists and will be enforced.
 
@@ -110,7 +110,7 @@ I can order clay on Monday. Dates and booking are here: reserve a wheel
 
 All three links go to the same booking page. The limit and the deadline are both real and both explained.
 
-Of 2,060 delivered, 74 click and 12 reply. Nine of the repliers book after a short exchange. Clicks per delivered moved from about 1.5 percent to 3.6 percent, and the replies opened conversations the first version never invited.
+Of 2,060 delivered, 74 click and 12 reply. Three of the repliers book after a short exchange, and with five bookings from clickers the eight wheels are taken before Sunday. Clicks per delivered moved from about 1.5 percent to 3.6 percent, and the replies opened conversations the first version never invited.
 
 ## Common Mistakes
 
@@ -127,7 +127,7 @@ Take your most recent email that asked for something. Rewrite its link text to d
 ## Quiz
 
 ### Q1. Readers reply saying they like your offer, yet very few click the link to a long application form. According to the model, what is most likely missing?
-- [ ] Motivation, so add more benefits
+- [ ] Motivation, so add more benefits and a stronger opening to the email
 - [x] Ability, so make the step smaller or describe it more clearly
 - [ ] A prompt, so add more buttons to different pages
 - [ ] Urgency, so add a countdown
@@ -135,16 +135,16 @@ Take your most recent email that asked for something. Rewrite its link text to d
 **Why:** Replies show the motivation is there; the step looks like too much work, which is an ability problem.
 
 ### Q2. Which link text best follows the checklist?
-- [ ] Click here
-- [ ] Learn more about our services
-- [ ] Do not miss out
+- [ ] Click here to find out everything you need to know about working with us
+- [ ] Learn more about our full range of services and packages
+- [ ] Do not miss out: claim your exclusive spot before it is gone
 - [x] Pick a 15-minute call time (three slots left this week)
 
 **Why:** It tells the reader what they will see next and how much effort it takes, provided the slot count is true.
 
 ### Q3. You changed only the call to action in a weekly email and want to know whether it helped. What should you compare?
 - [x] Clicks and replies per delivered email against recent similar sends
-- [ ] Open rate against the previous week
+- [ ] Open rate for this send against the open rate for the previous week's send
 - [ ] Total list size before and after
 - [ ] The number of links in each version
 

@@ -91,7 +91,7 @@ Baseline: 0.15% unsubscribes per send, no complaints, $1.80 revenue per subscrib
 
 He announces a move to weekly, explaining that each email will contain one rehearsal technique, and adds a "fortnightly roundup only" link. About 310 people choose the roundup. After four weeks at weekly: unsubscribes per send spike to 0.4% for the first two sends, then settle at 0.12%; complaints stay at zero; revenue per subscriber rises to $2.60.
 
-He steps to twice weekly. After four weeks unsubscribes hold at 0.13%, but revenue per subscriber is $2.65, essentially flat. The second weekly email is not adding sales. Following the guardrail, Kofi holds at twice weekly for one more four-week step while he tries a different kind of second email, and will drop back to weekly if the number still has not moved. The daily plan is shelved.
+He steps to twice weekly. After four weeks unsubscribes hold at 0.13%, but revenue per subscriber is $2.65, essentially flat. The second weekly email is not adding sales. Following the guardrail, Kofi holds for one more four-week step while he tries a different kind of second email, and will drop back to weekly if the number stays flat. The daily plan is shelved.
 
 ## Common Mistakes
 
@@ -103,7 +103,7 @@ He steps to twice weekly. After four weeks unsubscribes hold at 0.13%, but reven
 
 ## Action Step
 
-Create a note titled "Email ideas" and write down every idea you can think of in ten minutes. Halve the count twice for a rough figure of sendable ideas per week, to be checked later against a real two-week log. Then count your distinct offers and copy the frequency wording from your signup form beneath it. Use the table to write one line: "My ceiling is ___; my next step is ___."
+Create a note titled "Email ideas" and write down every idea you can think of in ten minutes. Halve the count twice for a rough sendable-per-week figure. Then count your distinct offers and copy the frequency wording from your signup form beneath it. Use the table to write one line: "My ceiling is ___; my next step is ___."
 
 ## Quiz
 

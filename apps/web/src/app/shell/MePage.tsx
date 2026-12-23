@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import { ChevronRight, Lock, LogOut, Monitor, Moon, Settings, Sun, UserRound, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { planFor, tierAtLeast } from '@guild/shared';
@@ -8,7 +9,7 @@ import { useNavSections } from '../registry.ts';
 import { useSignOut } from './AvatarMenu.tsx';
 import { SlotBoundary } from './SlotBoundary.tsx';
 
-function HubLink({ to, label, icon: Icon, locked = false, badge: BadgeSlot }: { to: string; label: string; icon: LucideIcon; locked?: boolean; badge?: React.ComponentType }) {
+function HubLink({ to, label, icon: Icon, locked = false, badge: BadgeSlot }: { to: string; label: string; icon: LucideIcon; locked?: boolean; badge?: ComponentType }) {
   return (
     <Link to={to} className="flex min-h-13 items-center gap-3.5 px-4 text-[0.9375rem] font-medium text-fg transition-colors duration-(--duration-fast) hover:bg-fg/5">
       <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-text" aria-hidden="true">

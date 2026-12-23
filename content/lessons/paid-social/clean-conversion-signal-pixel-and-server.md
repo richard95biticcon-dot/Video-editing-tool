@@ -69,7 +69,7 @@ This is Goodhart's law in practice: the event count is the target you hand the a
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Oak and Ember sells made-to-order standing desks online. The ads report has looked excellent for a month while the bank balance has not moved.
+*Hypothetical business; numbers are illustrative.* Lowmill Audio sells refurbished turntables and speakers online. The ads report has looked excellent for a month while the bank balance has not moved.
 
 The marketer audits the week of 2 to 8 November:
 
@@ -77,7 +77,7 @@ The marketer audits the week of 2 to 8 November:
 - Platform events received: 131 purchases, $101,300 value.
 - Count ratio: 131 / 84 = **1.56**. Value ratio: **1.72**.
 
-Both are far outside the band. Sampling ten orders shows seven appear twice, once from the browser and once from the server, with different event IDs. A second e-commerce app, installed during a theme change, is sending its own server events alongside the original integration. The value gap is larger than the count gap because the new app includes sales tax and shipping while the backend report excludes them.
+Both are far outside the band. Sampling ten orders shows six appear twice, once from the browser and once from the server, with different event IDs. A second e-commerce app, installed during a theme change, is sending its own server events alongside the original integration. The value gap is larger than the count gap because the new app includes sales tax and shipping while the backend report excludes them.
 
 Fixes: remove the duplicate integration, confirm one shared event ID format, and standardize value as order total excluding tax and shipping. The following week shows 79 orders and 76 platform events: a ratio of 0.96.
 
@@ -96,25 +96,25 @@ Pull last week's order count and revenue from your backend and the purchase even
 ## Quiz
 
 ### Q1. An audit shows 200 backend orders and 118 purchase events received by the platform. Most missing orders were paid through a third-party payment page on another domain. What is the most likely diagnosis?
-- [ ] Over-counting caused by missing event IDs
-- [x] Under-counting because the confirmation step happens where your tracking does not run
-- [ ] A currency mismatch in the value field
-- [ ] Normal variation inside a sensible tolerance band
+- [ ] Over-counting, because browser and server events lack a shared event ID
+- [x] Under-counting: the purchase completes where your tracking does not run
+- [ ] A currency mismatch between the value field and your backend report
+- [ ] Normal variation that sits inside a sensible tolerance band
 
 **Why:** A ratio of 0.59 is well below any reasonable band, and an off-site payment step is a classic reason purchase events never fire. Server events from the order system would close the gap.
 
 ### Q2. After a signal fix, reported CPA rises from $40 to $65 while actual orders stay the same. How should you read this?
-- [ ] The fix damaged performance and should be reversed
+- [ ] The fix damaged performance and should be reversed before more budget is lost
 - [ ] The algorithm is punishing the account for the change
-- [ ] Creative fatigue arrived in the same week
-- [x] The earlier figure was inflated by duplicates and the new figure is closer to the truth
+- [ ] Creative fatigue happened to arrive in the same week as the fix
+- [x] The old figure counted duplicates; the new one is nearer the truth
 
 **Why:** Orders did not change; only the counting did. Removing phantom conversions raises reported CPA to its real level, which is the number decisions should be based on.
 
 ### Q3. Count ratio is 0.98 but value ratio is 1.25. Where should you look first?
-- [x] How order value is defined on each side: tax, shipping, discounts and currency
-- [ ] Duplicate event IDs between browser and server
-- [ ] The campaign objective
-- [ ] Ad blockers suppressing browser events
+- [x] How each side defines order value: tax, shipping, currency
+- [ ] Duplicate purchase events arriving from both browser and server
+- [ ] The campaign objective and the optimization event chosen for it
+- [ ] Ad blockers and consent refusals suppressing browser events
 
 **Why:** Matching counts with mismatched value means the right events arrive carrying the wrong amounts. Duplicates or blocking would move the count ratio as well.

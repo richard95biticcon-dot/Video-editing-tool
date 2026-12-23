@@ -32,7 +32,7 @@ Other feed platforms describe their systems in similar terms: money, predicted r
 
 ## The Upgrade
 
-Knowing the three inputs is trivia until you use them to diagnose a cost change. **CPM** is the cost of a thousand impressions. **CPA** is the cost per acquisition. When either moves, exactly one of three things has usually shifted, and each has a different signature and a different remedy.
+Knowing the three inputs is trivia until you use them to diagnose a cost change. Four terms carry the diagnosis. An impression is one showing of your ad, and **CPM** is the cost of a thousand of them. **Click-through rate** is the share of impressions that get a click. **Conversion rate** is the share of clicks that end in the result you want. **CPA** (cost per acquisition) is ad spend divided by those results. When CPM or CPA moves, one of three things has usually shifted, and each has a different signature and a different remedy.
 
 ### Why relevance works like a discount
 
@@ -52,7 +52,7 @@ Run it in this order whenever cost moves for more than a few days.
 | Check | If yes, the cause is | The one action |
 | --- | --- | --- |
 | Did CPM rise across all your campaigns and ads at once, at a time when many advertisers spend more (major shopping periods, big events)? | **Competition** — the market's bids went up | Accept it or pace spend down; judge against break-even CPA, and do not rebuild ads that did nothing wrong |
-| Did cost rise on specific ads while others held, with click-through or conversion rate falling on those ads? | **Predicted action rate** — your ad or your conversion path is earning fewer responses | Replace or refresh the creative, or repair the page or checkout that stopped converting |
+| Did cost rise on specific ads while others held, with click-through or conversion rate falling on those ads? | **Predicted action rate** — your ad or your conversion path is earning fewer responses | Replace or refresh the creative (the image, video and words of the ad), or repair the page or checkout that stopped converting |
 | Do the platform's quality diagnostics show a below-average ranking, or are hides, reports and negative comments climbing? Is the landing page slow or different from what the ad promised? | **Quality penalty** | Remove the bait: make the ad and page say the same thing, drop exaggerated claims, fix the page experience |
 | Did conversion tracking change or break in the same period? | **Missing signal** — the system has less history to predict from | Restore tracking before judging any ad |
 
@@ -71,16 +71,16 @@ Two honest limits. You cannot see competitors' bids, so competition is inferred 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbor Row Pilates has three studios and advertises a $39 three-class intro pack. In the second week of January, cost per intro pack sold climbs from $26 to $41.
+*Hypothetical business; numbers are illustrative.* Kilnyard Pottery runs three studios and advertises a $39 three-class beginner pack. In the second week of January, cost per pack sold climbs from $26 to $48.
 
 The manager's first thought is that the ads are worn out. The diagnostic says otherwise.
 
-- **Breadth:** CPM moved from $14 to $15 across the account. Nearly flat. The market is not the story, even though January is busy for fitness advertisers.
+- **Breadth:** CPM moved from $14 to $15 across the account. Nearly flat, so the market is not the story.
 - **Response:** click-through rate is steady. Conversion rate on the booking page fell from 6% to 3.5%.
 - **Quality:** rankings are average; comments are ordinary.
 - **Signal:** purchases are still being recorded.
 
-So the response row fits, and the problem sits after the click. The team checks the booking page and finds that a schedule update on January 6 removed all evening classes from the intro-pack calendar at two studios. People clicked, found no times they could attend, and left.
+So the response row fits, and the problem sits after the click. Clicks cost about the same as before, but each one is now little more than half as likely to become a sale, and that alone accounts for the jump. The team checks the booking page and finds that a schedule update on January 6 removed all evening classes from the beginner-pack calendar at two studios. People clicked, found no times they could attend, and left.
 
 The evening classes go back into the calendar. Over the following ten days the conversion rate recovers and cost per pack returns to the high twenties. No ad was changed. Had the manager replaced the creative, the new ads would have inherited the same broken page.
 

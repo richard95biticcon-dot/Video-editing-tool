@@ -110,25 +110,25 @@ Write down the six stages your product or service passes through between order a
 ## Quiz
 
 ### Q1. On a process walk you find that your bakery rests its dough for 48 hours. Two of the ten competitors you check already advertise long fermentation. What should you do?
-- [ ] Use it anyway, since eight competitors do not mention it
+- [ ] Use it anyway, since eight of the ten competitors do not mention it
 - [ ] Claim 72 hours to stand out
-- [x] Treat it as failing the unclaimed test and look for another fact from the walk
+- [x] Mark it as failing the unclaimed test and pick another fact
 - [ ] Run it with a line saying other bakeries rush their dough
 
 **Why:** The value of a preemptive claim comes from being the one associated with it. If competitors already tell that story, pick another true fact; inflating the number or disparaging rivals crosses the honesty line.
 
 ### Q2. Which script line stays on the right side of the line described in this lesson?
-- [ ] "The inspection other brands skip."
-- [x] "Each frame is inspected by hand under a lamp before it ships."
+- [ ] "The hand inspection that other brands have quietly dropped."
+- [x] "Each frame is inspected by hand before it ships."
 - [ ] "Unlike the big names, we check every frame."
-- [ ] "Most companies never bother to inspect."
+- [ ] "Most companies never bother to inspect a single frame."
 
 **Why:** It describes your own practice and makes no statement about anyone else. The other three imply competitors omit the step, which you would need evidence to support.
 
 ### Q3. Why does the upgrade insist on a fixed distinctive visual alongside the claim?
-- [ ] Platforms reward ads that reuse the same colours
+- [ ] Platforms reward advertisers that reuse the same colours in every ad
 - [ ] It removes the need for a spoken claim
 - [ ] It makes the ad cheaper to produce
-- [x] A sentence is easy to copy, but a claim fused to a recognisable visual keeps pointing back to you when others imitate it
+- [x] A copied sentence still points to you when the visual is yours
 
 **Why:** Hopkins's edge relied on slow competitors. Now that wording is copied quickly, the repeated visual is what keeps the claim identified with your brand.

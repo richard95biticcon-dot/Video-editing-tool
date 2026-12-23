@@ -22,7 +22,7 @@ A partner who promotes your launch is lending you something that took years to b
 
 ## The Baseline
 
-In *Launch*, Jeff Walker presents the JV Launch (joint venture launch) as the step after you have proven an offer with your own list. Partners send their audiences to your prelaunch content, those people join your list, and when the cart opens partners earn a commission on the sales they referred. Walker is clear that this is built on relationships, and that you should only bring partners an offer that has already converted, because they are risking their reputation on your funnel.
+In *Launch*, Jeff Walker presents the JV Launch (joint venture launch) as the step that normally follows an internal launch to your own list. Partners send their audiences to your prelaunch content, those people join your list, and when the cart opens partners earn a commission on the sales they referred. Walker is clear that this is built on relationships. Because partners are risking their reputation on your funnel, it makes sense to bring them an offer that has already converted.
 
 The appeal is reach: a good partner can put your launch in front of more of the right people in a week than you could reach alone in a year.
 

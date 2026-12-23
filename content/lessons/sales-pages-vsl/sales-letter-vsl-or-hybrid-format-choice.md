@@ -24,7 +24,7 @@ Text and video carry the same argument at different costs. Video sets the pace a
 
 A video sales letter, or VSL, is a sales letter delivered as a video. Jon Benson is widely credited with pioneering the plain version: the words of the letter appear on simple slides while a voice reads them aloud. No studio, no presenter on camera.
 
-The logic is about control. A reader of a long letter decides what to skip, and most skip a lot, often jumping to the price before the case for it has been made. A video plays in the order the writer chose, at the speed the writer chose, with voice and text reinforcing each other. An argument that depends on its sequence gets heard in sequence. That is a real advantage, and the format spread widely among direct-response marketers because of it.
+The logic is about control. A reader of a long letter decides what to skip, and most skip a lot, often jumping to the price before the case for it has been made. A video plays in the order the writer chose, at the speed the writer chose, with voice and text reinforcing each other. An argument that depends on its sequence gets heard in sequence.
 
 ## The Upgrade
 
@@ -105,15 +105,13 @@ Their trade-off sentence: "Video shows the grind; text holds everything that cha
 
 ## Common Mistakes
 
-- **Choosing video because competitors use it.** Fill in the matrix for your own buyer and source.
 - **Putting the price and deadline inside the video.** They are the details most likely to change. Keep them in text.
 - **Video with no text version.** Everyone who will not or cannot watch is lost. Put the letter underneath.
 - **Letting the two versions drift.** After each edit to one, check the claims, price and terms in the other.
-- **Hiding the player controls.** Show the length and let people scrub; a buyer who feels trapped stops trusting the page.
 
 ## Action Step
 
-Draw the six-row matrix for your main offer and main traffic source and mark each lean. Write the format it points to and your one-sentence trade-off. If you already have a video-only page, note which of the hybrid layout's elements are missing.
+Draw the six-row matrix for your main offer and main traffic source and mark each lean. Write the format it points to and your one-sentence trade-off. If your current page is video-only, list which hybrid layout elements are missing.
 
 ## Quiz
 

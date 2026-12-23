@@ -55,7 +55,9 @@ Target ROAS      = A / Target CPA
 | Above break-even after enough data | Cut or rebuild |
 | Break-even CPA is lower than any realistic cost | Do not launch; fix price, order value or margin first |
 
-Use first-order margin unless you have real repeat-purchase data. Counting on lifetime value you have never observed is how accounts lose money politely.
+"Enough data" means the campaign has spent several times your break-even CPA; one expensive day is not a verdict.
+
+Use first-order margin unless you have real repeat-purchase data. Counting on lifetime value (what a customer is worth across every later purchase) that you have never observed is how accounts lose money politely.
 
 ### 2. The bank-account check
 
@@ -64,6 +66,8 @@ Platforms estimate conversions. They can claim a sale that another channel also 
 ```text
 Blended new-customer CPA = total ad spend / new customers in your store or CRM
 ```
+
+A CRM is the customer database where your sales are recorded. "Blended" means every new customer is counted, whichever channel claims them.
 
 Then apply this rule: **the platform's CPA ranks ads against each other; the blended CPA decides whether the whole effort passes.** If platform CPA says pass and blended CPA says fail, believe your records and treat the account as failing. If the reverse, the platform is under-counting, and you should not cut on its number alone. The lesson "Steer by Blended Efficiency: A Three-Layer Scoreboard Beyond Platform ROAS" builds this out further.
 
@@ -79,7 +83,7 @@ Then apply this rule: **the platform's CPA ranks ads against each other; the ble
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernwood Candle Co. sells scented candle sets online.
+*Hypothetical business; numbers are illustrative.* Fennel Row Soap Co. sells handmade soap gift sets online.
 
 - Average first order: $60
 - Variable costs: product $18, shipping and packaging $9, payment fees $2, refund allowance $1, total $30
@@ -116,17 +120,17 @@ Fill in the worksheet for your main offer now, using estimates where you lack da
 **Why:** Contribution margin is $32, so break-even CPA is $32 and break-even ROAS is 80 / 32 = 2.5.
 
 ### Q2. The platform reports a CPA of $18 against a target of $20, but ad spend divided by new customers in your store gives $31, above your $28 break-even. What do you do?
-- [x] Treat the account as failing, and use the platform's numbers only to compare ads with each other
-- [ ] Increase the budget because the platform shows you are under target
+- [x] Treat the account as failing and use the platform's figure only to rank ads
+- [ ] Increase the budget, because the platform shows you are comfortably under target
 - [ ] Average the two figures and act on the result
-- [ ] Ignore your store records because the platform has more data
+- [ ] Set your store records aside, because the platform sees more data than you do
 
 **Why:** Your own records decide pass or fail for the whole effort; the platform's figure is still useful for ranking one ad against another.
 
 ### Q3. A new store with no repeat-purchase history wants to set its target CPA above first-order margin because customers will surely buy again. What is the sound response?
 - [ ] Agree, since lifetime value is always higher than first-order value
-- [ ] Agree, as long as the ads have a high click-through rate
-- [ ] Refuse to advertise until three years of data exist
-- [x] Use first-order margin for now and raise the limit only when real repeat data supports it
+- [ ] Agree, as long as the ads keep earning a high click-through rate
+- [ ] Refuse to advertise at all until three years of data exist
+- [x] Use first-order margin until real repeat data supports more
 
 **Why:** Unobserved lifetime value is a guess; paying more than the first order earns is only safe once your own data shows the later purchases happen.

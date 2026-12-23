@@ -37,7 +37,7 @@ The three-rate view has two gaps, and it gives no rule for choosing what to fix.
 
 ### Gap 1: who was still there for the offer
 
-Sales conversion is measured against everyone who attended, but only people present when the offer is made can respond to it live. Add **stay-to-offer rate**: attendees still present when you begin the offer, divided by total attendees. Most platforms provide attendance over time; if yours does not, note the attendee count at the moment you begin the offer.
+Sales conversion is measured against everyone who attended, but only people present when the offer is made can respond to it live. Add **stay-to-offer rate**: attendees still present when you begin the offer, divided by total attendees. Many webinar platforms report attendance over time; if yours does not, note the attendee count at the moment you begin the offer.
 
 With this number, sales conversion becomes more honest too. Measure it as buyers divided by people who heard the offer. A webinar where half the room left before the pitch and one where everyone stayed but few bought look identical on the old measure and need opposite fixes.
 
@@ -68,7 +68,7 @@ For a first event you have no rates of your own. Use cautious estimates, label t
 
 ### The rule for what to fix
 
-In *The Goal*, Eliyahu Goldratt showed that a system's output is set by its constraint, the stage that limits everything downstream, and that effort spent anywhere else adds little. Applied to an event:
+In his business novel *The Goal*, Eliyahu Goldratt argues that a system's output is set by its constraint, the stage that limits everything downstream, and that effort spent anywhere else adds little. Applied to an event:
 
 1. Lay your four rates side by side with your own previous events, or with your planning estimates.
 2. The constraint is the stage that fell furthest short, in proportion, of what you expected or have achieved before.

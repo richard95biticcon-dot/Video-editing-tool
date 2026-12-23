@@ -54,7 +54,7 @@ Check 5 is the one older guidance lacks. Wallets and one-tap payment services ca
 The scorecard tells you what is wrong. Step-level abandonment tells you what is costing the most. Track how many sessions reach each step:
 
 ```
-Cart -> Checkout start -> Shipping details -> Payment -> Order placed
+Cart -> Checkout start -> Shipping details -> Payment -> Review (if separate) -> Order placed
 
 Step abandonment = 1 - (sessions reaching the next step / sessions reaching this step)
 ```
@@ -83,7 +83,7 @@ Then pair the two:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Oxbow Cycle Parts sells bicycle components online. The owner does the walkthrough on her phone and scores:
+*Hypothetical business; numbers are illustrative.* Oxbow Aquatics sells aquarium filters and lighting online. The owner does the walkthrough on her phone and scores:
 
 - Account: 0. The first screen is "Sign in or create an account"; guest checkout is a small grey link beneath.
 - Total cost: 0. Shipping appears only after the address is entered.
@@ -99,7 +99,7 @@ Four weeks of mobile data, per 1,000 carts: 610 start checkout, 380 reach shippi
 
 Two steps are close, so she takes the cheaper fixes at each. For the cart: a shipping estimator by postcode and the wallet button moved up into the cart. For checkout start: guest checkout made the default path, with "Save your details for next time?" on the confirmation page.
 
-A month later, per 1,000 mobile carts, 680 start checkout and 510 reach shipping details. The fourteen-field form is now the worst remaining step, and it is next on the list.
+A month later, per 1,000 mobile carts, 730 start checkout and 570 reach shipping details: abandonment is down to 27% after cart and 22% at checkout start. The shipping step, where the fourteen-field form sits and 29% were leaving, is now the worst, and it is next on the list.
 
 ## Common Mistakes
 
@@ -116,7 +116,7 @@ Take your phone, open a private window, and buy your cheapest product up to the 
 ## Quiz
 
 ### Q1. Your scorecard shows failed checks for account (first step) and error recovery (payment step). Abandonment is 12% at the first step and 41% at payment. Which do you fix first?
-- [ ] Account, because forced registration is the best-known cause
+- [ ] Account, because forced registration is the best-known cause of checkout abandonment
 - [ ] Both together, to save time
 - [ ] Neither until you have run a customer survey
 - [x] Error recovery, because it matches the step losing the most buyers

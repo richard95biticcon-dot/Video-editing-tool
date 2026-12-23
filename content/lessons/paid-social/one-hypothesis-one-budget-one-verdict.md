@@ -107,7 +107,7 @@ Take the next ad you planned to launch and fill in the test card for it in full,
 ## Quiz
 
 ### Q1. You put a new ad and your control in the same ad set. After three days the new ad has received 6% of the spend and no purchases. What is the right conclusion?
-- [ ] The new ad lost and should be paused
+- [ ] The new ad lost: the system saw early that it was weaker, so pause it and keep the control
 - [ ] The control is fatigued and should be replaced
 - [x] The new ad has not been tested; rebuild the test so each ad is guaranteed its budget
 - [ ] The audience is too small for testing
@@ -123,7 +123,7 @@ Take the next ad you planned to launch and fill in the test card for it in full,
 **Why:** It names a customer reason, a single change and a deciding metric, so either outcome tells you something about buyers that later ads can use.
 
 ### Q3. Your test reaches its end date with both ads close to target CPA and neither meeting the keep or kill threshold. What should you do?
-- [ ] Extend it one more week until a winner appears
+- [ ] Extend it one more week, since two ads this close usually separate with a little more spend
 - [ ] Declare the ad with the higher click-through rate the winner
 - [ ] Switch the deciding metric to cost per add-to-cart
 - [x] Record it as inconclusive, keep the control, and move to the next question

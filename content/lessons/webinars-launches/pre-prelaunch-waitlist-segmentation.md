@@ -31,7 +31,7 @@ The technique works because it is small. People who would ignore an announcement
 
 The shot across the bow gives you a pile of replies. It does not tell you how to organize them or whether to launch at all. Two additions fix that.
 
-**1. Ask one specific question, the same way, of everyone.** In *Ask*, Ryan Levesque builds his Deep Dive Survey around a single open-ended question about the respondent's biggest challenge, and he pays most attention to long, detailed answers because effort signals a real problem. Put that question on the waitlist confirmation page:
+**1. Ask one specific question, the same way, of everyone.** In *Ask*, Ryan Levesque builds his Deep Dive Survey around a single open-ended question about the respondent's biggest challenge, and he gives the most weight to long, detailed answers, treating depth of response as the sign of a motivated prospect. Put that question on the waitlist confirmation page:
 
 ```text
 You're on the list. One question before you go:

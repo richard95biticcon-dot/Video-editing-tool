@@ -39,7 +39,7 @@ You have the opposite problem. A dashboard offers a dozen numbers per ad, most o
 - **Click rate:** link clicks ÷ impressions.
 - **Conversion rate:** purchases or leads ÷ link clicks.
 
-Mark each one high, typical or low against your own account median, as in The Three Jobs of Every Ad. Then read across.
+Mark each one high, typical or low against your own account median, as in *The Three Jobs of Every Ad*. Then read across.
 
 ### The diagnosis table
 
@@ -88,19 +88,19 @@ How to structure the test itself belongs to the paid-social track.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marrow and Oats sells a fresh dog food subscription, with a target cost per first order of $45. Account medians: stop 28%, hold 35%, click 1.1%, conversion 4%.
+*Hypothetical business; numbers are illustrative.* Hearthline sells a $160 cordless handheld vacuum, with a target cost per first order of $45. Account medians: stop 28%, hold 35%, click 1.1%, conversion 4%.
 
 | Ad | Impressions | Spend | Stop | Hold | Click | Convert |
 | --- | --- | --- | --- | --- | --- | --- |
-| Picky Eater | 41,000 | $520 | 39% | 19% | 0.6% | 4.2% |
-| Vet Bill | 38,000 | $480 | 30% | 37% | 1.9% | 1.4% |
-| Kitchen Tour | 900 | $14 | 12% | 50% | 2.2% | none |
+| Crumb Test | 41,000 | $520 | 39% | 19% | 0.6% | 4.2% |
+| Last Vacuum | 38,000 | $480 | 36% | 37% | 1.9% | 1.4% |
+| Factory Tour | 900 | $14 | 12% | 50% | 2.2% | none |
 
-**Picky Eater** passes both gates. High, low, low, typical. The opening shows a dog refusing a bowl, then the ad cuts to a founder talking about sourcing. Edit: "Keep seconds zero to three. Replace seconds three to ten with the same dog eating our food, then go to sourcing."
+**Crumb Test** passes both gates. High, low, low, typical. The opening shows cereal spilled across a car seat, then the ad cuts to an engineer talking about the motor. Edit: "Keep seconds zero to three. Replace seconds three to ten with the same spill being cleared in one pass, then go to the motor."
 
-**Vet Bill** passes. Typical, typical, high, low. The hook implies savings on vet costs; the page sells ingredients. Edit: "Change the hook to a claim the page supports, and remove the implied health saving, which we cannot substantiate."
+**Last Vacuum** passes. High, typical, high, low. The hook implies it replaces a full-size vacuum; the page sells a handheld for cars and stairs. Edit: "Change the hook to a claim the page supports, and remove the implied replacement for a full-size vacuum, which we cannot substantiate."
 
-**Kitchen Tour** fails gate 1. Verdict: not enough data. The team resists the urge to call a 2.2% click rate a breakthrough.
+**Factory Tour** fails gate 1. Verdict: not enough data. The team resists the urge to call a 2.2% click rate a breakthrough.
 
 ## Common Mistakes
 
@@ -119,13 +119,13 @@ Pick your three highest-spend ads from the last two weeks. Write their four rate
 - [ ] Replace the opening three seconds
 - [ ] Rebuild the landing page
 - [x] Bring the product in earlier and add a specific call to action
-- [ ] Abandon the angle and brief a new concept
+- [ ] Abandon the angle and brief a new concept from the research file
 
 **Why:** People stop and watch but are given no reason to act. The opening and the page are doing their jobs; the push to click is missing.
 
 ### Q2. A new ad has 600 impressions, a click rate three times your median and one purchase. What should you do?
-- [ ] Move most of the budget to it immediately
-- [x] Record "not enough data" and wait until it passes your evidence gates
+- [ ] Move most of the budget to it while the click rate is high
+- [x] Record "not enough data" and wait for the gates
 - [ ] Pause it because one purchase is too few
 - [ ] Copy its hook onto every other ad
 

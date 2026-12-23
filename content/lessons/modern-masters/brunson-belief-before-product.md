@@ -52,7 +52,7 @@ For each of the three doubts, ask: **for this buyer, is the doubt actually false
 | Verdict | What it means | What you do |
 | --- | --- | --- |
 | False for nearly everyone who raises it | A real objection | Answer it with a true story and proof |
-| True for a recognisable group | A qualification signal | Say who the offer is not for and point them elsewhere |
+| True for a recognisable group | A qualification signal: these buyers are not a fit | Say who the offer is not for and point them elsewhere |
 | True for most buyers | An offer problem | Change the product or its terms, not the message |
 
 "Check your records" means evidence you hold: completion rates, results by customer type, refund reasons. If you have no evidence either way, treat the doubt as unproven and say so plainly rather than arguing against it.
@@ -83,7 +83,7 @@ She audits 36 snippets from enquiry emails, cancelled-trial surveys and reviews 
 - **Internal (11):** "I have never stuck with exercise for more than a month."
 - **External (8):** "My doctor told me to avoid loading my back."
 
-Only two snippets mention price.
+Only two of the 36, both in the external group, mention price.
 
 Her domino: *If my buyer believes that supervised, gradually loaded strength training is the most reliable way for a person over 55 to stay independent, the other objections stop mattering.*
 
@@ -111,17 +111,17 @@ Open your inbox, reviews or call notes and copy ten buyer statements of doubt, w
 
 ### Q1. Several prospects for your bookkeeping course say "I run a business with staff in three countries, so this will not cover my situation." Your course covers single-country sole traders only. What does the falsity test tell you to do?
 - [ ] Tell a customer story showing that anyone can adapt the material
-- [x] Treat it as a qualification signal and state clearly who the course is not for
+- [x] State clearly who the course is not for
 - [ ] Add a discount to offset the doubt
 - [ ] Ignore it because it is an external belief
 
-**Why:** The doubt is true for that group. Arguing against a true doubt misleads the buyer, so the honest response is to qualify them out and point them elsewhere.
+**Why:** The doubt is true for that group, which makes it a qualification signal. Arguing against a true doubt misleads the buyer, so the honest response is to qualify them out and point them elsewhere.
 
 ### Q2. You have drafted three "false beliefs" in a planning session without looking at customer messages. What is the main risk?
-- [ ] The stories will be too short
-- [ ] Buyers will not understand the word vehicle
-- [ ] The domino statement will be too long
-- [x] You may be answering doubts your buyers do not hold while missing the ones they do
+- [ ] Your stories will sound less polished than researched ones
+- [ ] You will write three stories when one would have done
+- [ ] The domino statement will come out longer than the template
+- [x] You may answer doubts buyers do not hold and miss the ones they do
 
 **Why:** Guessed beliefs reflect the marketer's assumptions. The audit replaces them with the frequency of doubts in buyers' own words.
 

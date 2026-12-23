@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Mailbox providers trust what they have seen before. A domain with no history, or a familiar one that abruptly sends ten times its usual volume, looks the way a hijacked account or a spammer looks, and gets filtered until proven otherwise. A ramp gives providers a run of good evidence at rising volume.
+A domain with no history, or a familiar one that abruptly sends ten times its usual volume, looks to a mailbox provider the way a hijacked account or a spammer looks, and gets filtered until proven otherwise. Trust rests on what a provider has already seen from you, so a ramp supplies a run of good evidence at rising volume.
 
 ## The Baseline
 
@@ -46,7 +46,7 @@ Rank subscribers by last real action: clicks, replies, purchases. The first step
 
 ### Steps and the decision rule
 
-Plan steps that roughly double, and judge each one 24 to 48 hours after sending, using the amber and red levels from your weekly dashboard.
+Plan steps that roughly double, and judge each one 24 to 48 hours after sending, using the amber and red levels from your weekly dashboard (the lesson "Why Emails Land in Spam: Read Sender Reputation With a Four-Signal Weekly Dashboard" sets them at 1.5 and 2 times your own median rates).
 
 ```text
 After each step, per mailbox provider:
@@ -98,10 +98,11 @@ The marketing manager, Tobias, counts back from the announcement date. The list 
 | 2 | Members | 3,000 | Clean | Advance |
 | 3 | Members plus recent buyers | 6,000 | Clean | Advance |
 | 4 | Bought within 18 months | 12,000 | Hard bounces amber | Hold |
-| 5 | Same band, next 12,000 | 12,000 | Clean | Hold, then advance |
-| 6 | Bought within 3 years | 24,000 | Clean | Advance |
+| 5 | Same band, old import removed | 12,000 | Clean | Hold (first clean) |
+| 6 | Same band | 12,000 | Clean | Advance (second clean) |
+| 7 | Bought within 3 years | 24,000 | Clean | Advance |
 
-Each step carries real content: cast news, a backstage piece, a members' booking reminder. The amber at step 4 is traced to addresses from an old box-office import, which are suppressed.
+Each step carries real content: cast news, a backstage piece, a members' booking reminder. The amber at step 4 is traced to addresses from an old box-office import, which are suppressed before step 5. The rule asks for two clean holds, so steps 5 and 6 repeat the volume before step 7 doubles it.
 
 By announcement week the last clean step is 24,000, half the audience. So the announcement goes out over two days: members and recent buyers on day one, as their priority booking already promised, and everyone else on day two with the same public on-sale date.
 
@@ -119,18 +120,18 @@ Find your largest planned send of the next six months and your typical send volu
 ## Quiz
 
 ### Q1. Step 4 of your ramp shows complaints at amber for one provider and clean results elsewhere. What does the rule say?
-- [ ] Advance everywhere, since most providers are clean
+- [ ] Advance everywhere, since one amber among several clean providers is within normal variation
 - [ ] Stop the ramp and wait a month
 - [x] Hold volume for that provider's addresses and let the others advance
 - [ ] Step back to step 1 for the whole list
 
 **Why:** Reputation is kept per provider, so an amber at one calls for a hold there while clean providers continue.
 
-### Q2. A garden centre emails 4,000 loyalty members monthly and plans a spring sale email to all 50,000 contacts next week. What is the main risk?
+### Q2. A ski-hire shop emails 4,000 season-pass holders monthly and plans a pre-season sale email to all 50,000 contacts next week. What is the main risk?
 - [x] The sudden jump in volume looks abnormal, and filters may treat the send with suspicion
-- [ ] The loyalty members will unsubscribe
-- [ ] The platform will charge more for the larger send
-- [ ] Spring is a poor season for email engagement
+- [ ] The season-pass holders will unsubscribe
+- [ ] The platform will bill for 46,000 extra emails, which a single sale email is unlikely to earn back
+- [ ] Early autumn is a poor season for email engagement
 
 **Why:** A send many times normal volume from a domain with a small sending history is the occasional-sender case and needs a pre-ramp.
 

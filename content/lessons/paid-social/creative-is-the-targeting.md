@@ -30,7 +30,7 @@ In that teaching the callout is a copy device: a way to make one ad work harder.
 
 On a platform that learns from response, the callout is also a media-buying instruction. Who responds early shapes who is shown the ad next. So the question changes from "does this ad have a good hook?" to "across all my live ads, which buyers have I told the system to go and find?"
 
-Three tools make that question answerable.
+You answer it with a grid, a delivery check and a brief.
 
 **1. The coverage grid.** Rows are your buyer segments, defined by situation or motive, not by demographics alone. Columns are your live ads. Put a mark where an ad's opening and proof clearly speak to that segment.
 

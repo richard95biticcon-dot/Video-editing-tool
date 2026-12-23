@@ -28,7 +28,7 @@ Higher prices do not automatically mean worse results. During a strong promotion
 
 ## The Upgrade
 
-Knowing that some weeks cost more is an observation. Three tools turn it into a plan.
+Knowing that some weeks cost more is an observation. A plan needs a tolerance, a ramp and an exit.
 
 ### 1. A tolerance for each period, from your own history
 
@@ -97,7 +97,7 @@ The run-up row surprises the owner. Paying nearly $30 feels wrong, but last year
 
 **Ramp.** The baseline is $300 a day and the peak is $600. The account has handled steps of about 20 percent without relearning. Four steps take the budget to roughly $620, so the owner uses four steps and trims the last to $600. At three days per step, with the final step due by the 23rd, the first step happens on the 14th. No structural edits from the 23rd to the 30th.
 
-**Week after.** The note reads: on December 1, budgets return to $300. If the 3-day CPA exceeds $30 before then, step down that day.
+**Week after.** The note reads: on December 1, budgets return to $300. If the 3-day CPA exceeds $18.70 during the promotion, step down that day. Budgets rise again only when the 7-day CPA is back at $22 or under.
 
 On December 1 the previous four days look excellent and the owner is tempted to hold $600. The note says $300. She follows it.
 
@@ -134,7 +134,7 @@ Pick your next promotion. Write its start and end dates, the peak daily budget, 
 ### Q3. The promotion ended yesterday with the best four days of the year. Your pre-written rule says budgets return to baseline today. What is the right action?
 - [ ] Keep peak budgets for another week to ride the momentum
 - [ ] Raise budgets further, since the ads are clearly working
-- [x] Return to baseline as written, and raise budgets again only when the 7-day CPA supports it
+- [x] Return to baseline as written; raise again only when 7-day CPA allows
 - [ ] Turn off all campaigns for a week
 
 **Why:** The strong days came from the offer and from buyers who have now bought. Conversion rates usually fall afterwards, which is exactly why the decision was made in advance.

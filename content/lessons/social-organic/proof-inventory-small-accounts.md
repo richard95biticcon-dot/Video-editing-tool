@@ -39,7 +39,7 @@ You do. It is just not counted in followers. A follower number is evidence about
 | **Results with context** | An outcome you produced, with the starting point and conditions | "Cut onboarding from 9 steps to 4 for a 12-person agency" |
 | **Volume of work** | How much of the work you have done | "140 product pages rewritten", "8 years, 300+ installs" |
 | **Who you worked with** | Named clients or employers with permission, or the type if not | "Three regional credit unions" |
-| **Artifacts** | Things a visitor can inspect: a template, a teardown, a before-and-after | A real anonymized page of your work |
+| **Artifacts** | Things a visitor can inspect: a template, a critique of a real example, a before-and-after | A real anonymized page of your work |
 | **Process evidence** | Screenshots and photos of the work in progress | Your annotated draft, your spreadsheet, your workbench |
 
 A result needs its context to be honest and to be believed. "Tripled signups" with no baseline invites doubt; "from about 20 to about 60 a month, over a quarter, for a local gym" does not.
@@ -112,13 +112,13 @@ Draw five rows labelled results, volume, who-with, artifacts and process. Spend 
 ### Q1. A new freelance illustrator has no paying clients yet, 90 followers, and 200 finished personal pieces. Which proof should lead her profile?
 - [ ] A line saying she is "new but passionate"
 - [ ] A claim that brands love her work
-- [ ] Nothing until she has client results
-- [x] The volume of finished work and a featured artifact visitors can inspect
+- [ ] Nothing on the profile until she has client results to show
+- [x] Her volume of finished work, plus an artifact to inspect
 
 **Why:** Volume and artifacts are honest proof that do not depend on clients or followers, and they let a visitor judge the work directly.
 
-### Q2. Why do bought followers tend to reduce the reach of your posts?
-- [x] Feeds test posts on a slice of your audience first, and fake accounts never respond
+### Q2. A contact recommends a service that adds 2,000 followers overnight so your profile "looks established". Apart from being dishonest, why does this tend to reduce the reach of your posts?
+- [x] Fake accounts in your first audience never respond
 - [ ] Platforms charge a fee to accounts with fake followers
 - [ ] Bought followers unfollow within a day
 - [ ] They change which country your posts are shown in

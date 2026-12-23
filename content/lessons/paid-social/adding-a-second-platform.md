@@ -28,13 +28,13 @@ For an advertiser thinking about a second platform, the lesson is direct. The ad
 
 ## The Upgrade
 
-Kennedy's match tells you what must line up. It does not say when to expand or how to know whether the expansion worked. This version adds a trigger, a brief and a test protocol.
+The match is a checklist for the moment you expand. Two questions sit either side of it: when to expand at all, and how to know afterwards whether it worked. This version adds a trigger, a brief and a test protocol.
 
 ### The expansion trigger
 
 Test a second platform when all three are true:
 
-1. **Marginal CPA on your first platform is rising.** The cost of the extra customers bought by your last two budget increases is climbing toward your allowable limit (see the lesson *Marginal CPA: The Number That Tells You When to Stop Scaling*).
+1. **Marginal CPA on your first platform is rising.** The cost of the extra customers bought by your last two budget increases is climbing toward, or has passed, your allowable limit (see the lesson *Marginal CPA: The Number That Tells You When to Stop Scaling*).
 2. **Fresh creative has not fixed it.** New concepts, not just new edits, have run and the marginal cost is still high.
 3. **You can afford the test without cutting the first platform.** If the money has to come out of what already works, you are swapping, not expanding.
 
@@ -81,7 +81,7 @@ The new platform's own dashboard is not the judge. Every platform credits itself
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerleaf sells undated paper planners and desk stationery online. All of its advertising runs on Meta: $12,000 over four weeks, 300 new customers, a blended cost of $40. Target CPA is $42 and break-even is $55. The last two budget increases bought extra customers at about $58 and then $61 each, and three new concepts did not change that. The trigger is met.
+*Hypothetical business; numbers are illustrative.* Ledgerleaf sells undated paper planners and desk stationery online. All of its advertising runs on Meta: $12,000 over four weeks, 300 new customers, a blended cost of $40. Target CPA is $42 and break-even is $55. The last two budget increases bought extra customers at about $58 and then $61 each, above break-even, so both were rolled back, and three new concepts did not change that. The trigger is met.
 
 The brief picks Pinterest. Buyers there are often planning: setting up a home office, preparing for a new term, organizing a year. The mindset is slower and more deliberate than a feed built for entertainment, so the brief calls for clean vertical images and short videos showing a planner spread being filled in, with text overlays naming the use, such as a weekly layout for shift workers. The founder's fast, talk-to-camera Meta videos are not reused.
 
@@ -105,8 +105,8 @@ Write the platform brief for the one platform you are most tempted to add, filli
 ## Quiz
 
 ### Q1. Your first platform's marginal CPA is comfortably under target and you have not tested new creative concepts in three months. A competitor has started advertising on a newer platform. What is the sound decision?
-- [ ] Open an account on the newer platform immediately to avoid falling behind
-- [x] Keep scaling and testing creative on the first platform, since the expansion trigger has not been met
+- [ ] Open an account on the newer platform now, before the competitor locks in the cheap attention there
+- [x] Keep scaling and testing creative on the first platform; the trigger has not been met
 - [ ] Move half the budget to the newer platform
 - [ ] Run small tests on three new platforms at once
 
@@ -114,9 +114,9 @@ Write the platform brief for the one platform you are most tempted to add, filli
 
 ### Q2. After a four-week test with the first platform held flat, the new platform's dashboard shows a CPA well under target, but total new customers in your order data barely moved. How should you read this?
 - [ ] The test passed, because the dashboard CPA is under target
-- [ ] The first platform must have declined, so shift budget to the new one
+- [ ] The first platform must have declined by about as much as the new one added, so shift budget to the new one
 - [ ] The test was too long
-- [x] The new platform is mostly claiming customers you would have gained anyway, so on incremental cost the test failed
+- [x] The new platform is mostly claiming customers you would have gained anyway; on incremental cost it failed
 
 **Why:** Platforms credit themselves for overlapping sales. Blended and incremental new-customer cost from your own data is the judge.
 

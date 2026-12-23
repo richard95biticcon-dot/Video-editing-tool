@@ -37,10 +37,10 @@ Start from the job: the reason the person opened the app a moment ago.
 | | LinkedIn | X | Instagram |
 | --- | --- | --- | --- |
 | Job the user opened it to do | Get better at work; keep up with their field and the people in it | See what is happening now and what sharp people think about it | Look at things: be shown, inspired or entertained |
-| Default format | Text post in short paragraphs, or a document carousel | A single short post, or a thread | A carousel or single image, with a caption |
+| Default format | Text post in short paragraphs, or a document carousel (swipeable slides) | A single short post, or a thread (a chain of connected posts) | A carousel or single image, with a caption |
 | Length | A few short paragraphs with one lesson | One point per post | Few words on the image; detail in the caption |
 | Tone | First person, professional, practical | Conversational, direct, opinionated | Warm, visual, personal |
-| Where an ask can live | Closing line, or your profile | A reply under your own post, or your profile | End of the caption, pointing to your profile |
+| Where an ask (a request to follow, sign up or buy) can live | Closing line, or your profile | A reply under your own post, or your profile | End of the caption, pointing to your profile |
 
 These describe how the platforms are used at the time of writing. Features change; the job changes slowly. When in doubt, look at what the strongest small accounts in your niche post and treat that as the current default.
 
@@ -77,21 +77,21 @@ On your second platform, publish ideas in pairs over a month: for one idea, post
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Sable & Rye is a small coffee roaster that sells wholesale to cafes and retail to home brewers. Its primary platform is LinkedIn, where cafe owners follow the founder. Instagram is second.
+*Hypothetical business; numbers are illustrative.* Sable & Wren is a small candle maker that sells wholesale to gift shops and retail to people buying for their own homes. Its primary platform is LinkedIn, where shop owners follow the founder. Instagram is second.
 
-**Idea:** cutting the range from twelve coffees to four made buying easier and reorders rose. **Evidence:** wholesale reorders went from 31 to 44 a month in the following quarter.
+**Idea:** cutting the range from twelve scents to four made buying easier and reorders rose. **Evidence:** wholesale reorders went from 31 to 44 a month in the following quarter.
 
-The LinkedIn original opens with the business lesson: the founder thought choice was a service to cafes and found it was a chore for them. Four short paragraphs, the reorder numbers, and a closing question asking owners what they have removed from their own menus.
+The LinkedIn original opens with the business lesson: the founder thought choice was a service to shops and found it was a chore for them. Four short paragraphs, the reorder numbers, and a closing question asking owners what they have removed from their own shelves.
 
-Pasted to Instagram as a screenshot of that text, it reaches 2,000 people and earns 38 responses: 1.9 percent.
+An earlier LinkedIn post of similar weight, pasted to Instagram as a screenshot of its text, was shown 2,000 times and earned 38 responses: 1.9 percent.
 
-The translation runs the job check first. People on Instagram came to look, and home brewers care about choosing a bag, not about reorder rates. So:
+The translation runs the job check first. People on Instagram came to look, and home buyers care about choosing a candle, not about reorder rates. So:
 
-- **Opening:** a cover slide reading "Why we only sell four coffees", over a photo of the four bags.
-- **Format:** a five-slide carousel, one coffee per slide, each with a line on who it suits.
-- **Ending:** a caption that tells the twelve-to-four story in three sentences and points to the profile for the tasting guide.
+- **Opening:** a cover slide reading "Why we only make four candles", over a photo of the four jars.
+- **Format:** a five-slide carousel, one candle per slide, each with a line on the room it suits.
+- **Ending:** a caption that tells the twelve-to-four story in three sentences and points to the profile for the scent guide.
 
-It reaches 2,400 people and earns 110 responses: 4.6 percent. The founder repeats the pairing with three more ideas before treating the gap as real. The pattern holds in three of four, so translation stays in the weekly routine.
+It is shown 2,400 times and earns 110 responses: 4.6 percent. The founder runs three more pairs before treating the gap as real. The translated post wins in three of the four pairs, so translation stays in the weekly routine.
 
 ## Common Mistakes
 
@@ -126,6 +126,6 @@ Take your best post from the last month and fill in the worksheet for one other 
 - [ ] Translation works on X and you should always do it
 - [ ] Translation makes no difference on X
 - [ ] X is the wrong platform for you
-- [x] Nothing yet; run more pairs and look for a gap that repeats
+- [x] Nothing yet; one pair is not enough to judge
 
 **Why:** A single pair is noise. The measurement needs several translated and several pasted posts before the difference means anything.

@@ -68,12 +68,13 @@ The practice manager counts 37 clickable elements: nine navigation items, the lo
 
 A consultant's first advice was to strip the page to the button alone. The manager classifies instead:
 
-- **Escape (31):** navigation, logo link, social icons, other treatments, blog, most of the footer. Removed, except privacy and terms.
+- **Escape (30):** navigation, logo link, social icons, other treatments, the blog teaser and nine footer links. Removed.
+- **Required (2):** the footer's privacy and terms links. Kept, in small text.
 - **Supporting (3):** pricing, the dentist's profile, suitability. All three are questions a person spending $3,200 on their teeth will not skip. They become three expandable sections directly under the button: "What it costs and how payments work", "Who treats you", "Who aligners suit and who they do not".
-- **Stepping-stone (1):** a 60-second "Check your suitability" questionnaire that ends on the booking calendar. Kept as a text link under the main button.
 - **Primary (2):** the booking button and the phone number, which also books assessments.
+- **Stepping-stone (new):** a 60-second "Check your suitability" questionnaire that ends on the booking calendar. Added as a text link under the main button.
 
-The page goes from 37 actions with 31 escapes to 6 actions with none. In the first month, the illustrative data shows the pricing section opened by more than half of visitors who book, so the manager moves the starting price and monthly payment figure into plain view and keeps the detail expandable.
+The page goes from 37 clickable elements with 30 escapes to 8 with none: two primary actions, three expandable answers, one stepping-stone and the two required links. In the first month, the illustrative data shows the pricing section opened by more than half of visitors who book, so the manager moves the starting price and monthly payment figure into plain view and keeps the detail expandable.
 
 ## Common Mistakes
 
@@ -90,25 +91,25 @@ Open your most important campaign landing page and write its one-sentence goal. 
 ## Quiz
 
 ### Q1. A landing page for a $9 ebook has full site navigation, a footer and three social icons. Which approach fits?
-- [ ] Keep everything, because buyers may want to research the company first
-- [x] Remove the navigation, social icons and most footer links, since the decision is small and these are escapes
+- [ ] Keep everything, because some buyers may want to research the company before they pay
 - [ ] Convert the navigation into expandable sections
+- [x] Remove the navigation, social icons and most footer links, which are escapes
 - [ ] Add a second button offering a free consultation
 
 **Why:** A low-commitment decision rarely needs supporting information, so strict focus works. Navigation and social icons lead away from the decision and classify as escapes.
 
 ### Q2. A page selling a 12-month software contract has one button and nothing else. Recordings show visitors scrolling to the bottom, pausing, then leaving, and a poll shows many asking about contract terms. What is the best fix?
 - [ ] Add the full site navigation back so they can find the terms
+- [x] Add an expandable section near the button that summarizes the contract terms in place
 - [ ] Make the button larger and repeat it more often
 - [ ] Link to the terms page in a new tab
-- [x] Add an expandable section near the button that summarizes the contract terms in place
 
 **Why:** The terms are a supporting need for a high-commitment decision. Answering in place settles the question without sending the visitor away from the action.
 
 ### Q3. Which second action passes the stepping-stone test on a page whose goal is a booked kitchen design visit?
-- [x] "Get a rough price for your kitchen size", which ends on the booking calendar
 - [ ] "See our bathroom range"
 - [ ] "Follow our projects on social media"
 - [ ] "Read the story of our workshop"
+- [x] "Get a rough price for your kitchen size", which ends on the booking calendar
 
 **Why:** A stepping-stone is a smaller commitment that leads to the same goal. The price estimate moves the visitor toward booking; the others lead somewhere else.

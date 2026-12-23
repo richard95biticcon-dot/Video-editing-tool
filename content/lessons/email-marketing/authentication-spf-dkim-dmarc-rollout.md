@@ -36,7 +36,7 @@ DMARC adds **alignment**: the domain that passed SPF or DKIM must match the doma
 
 ## The Upgrade
 
-A checklist tells you where to end up. It does not tell you how to get there without blocking your own mail. Most damage comes from one cause: a service nobody remembered was sending as the company domain. The rollout below is built around finding those first. You, the marketer, own the plan; a technical helper edits the DNS.
+The requirements describe the destination and say nothing about the route, and the route is where senders block their own mail. Most damage comes from one cause: a service nobody remembered was sending as the company domain. The rollout below is built around finding those first. You, the marketer, own the plan; a technical helper edits the DNS.
 
 ### Stage 0: the sender inventory
 
@@ -95,13 +95,13 @@ Monday. I will decide when we advance, using the attached rule.
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Tallyhouse makes payroll software for independent restaurants. Its marketer, Ines, is told that newsletters are reaching spam and asks the company's part-time IT contractor for help.
+*Hypothetical business; details are illustrative.* Quayside Desks runs four co-working spaces. Its marketer, Ines, is told that newsletters are reaching spam and asks the company's part-time IT contractor for help.
 
-The inventory turns up six senders, not the two she expected: the newsletter platform, the product itself (payslip notices), the helpdesk, the sales team's outreach tool, the billing system and staff mailboxes. Monitoring begins. After two weeks the report summary shows the newsletter and staff mail passing, but the billing system and helpdesk failing alignment: both sign with their vendor's domain, not Tallyhouse's.
+The inventory turns up six senders, not the two she expected: the newsletter platform, the room-booking system (booking confirmations), the helpdesk, the sales team's outreach tool, the billing system and staff mailboxes. Monitoring begins. After two weeks the report summary shows four of the six passing, but the billing system and helpdesk failing alignment: both sign with their vendor's domain, not Quayside's.
 
-Had the policy gone straight to reject, customer invoices would have been refused. Instead the contractor turns on custom DKIM in both tools, the newsletter moves to a `news` subdomain, and payslip notices and invoices to a `mail` subdomain.
+Had the policy gone straight to reject, members' invoices would have been refused. Instead the contractor turns on custom DKIM in both tools, the newsletter moves to a `news` subdomain, and booking confirmations and invoices to a `mail` subdomain.
 
-Ines applies the advance rule: 14 clean days, then quarantine on the `news` subdomain, 14 more, quarantine across the domain, 14 more, then reject. The whole move takes about three months, and no customer email is lost.
+Ines applies the advance rule: 14 clean days, then quarantine on the `news` subdomain, 14 more, quarantine across the domain, 14 more, then reject. The whole move takes about three months, and no member email is lost.
 
 ## Common Mistakes
 
@@ -117,7 +117,7 @@ Create the six-column inventory table and fill in every sending service you can 
 ## Quiz
 
 ### Q1. Your DMARC reports show the billing tool failing alignment while everything else passes. You are at policy `none` and planned to move to quarantine this week. What do you do?
-- [ ] Move to quarantine on schedule, since most mail passes
+- [ ] Move to quarantine on schedule, since every other source passes and one failing tool should not hold up the plan
 - [x] Hold, enable signing with your own domain in the billing tool, and restart the 14-day count
 - [ ] Remove the DMARC record until billing is fixed
 - [ ] Skip quarantine and go to reject so the problem surfaces faster
@@ -126,7 +126,7 @@ Create the six-column inventory table and fill in every sending service you can 
 
 ### Q2. Why put marketing and transactional mail on separate subdomains?
 - [ ] It doubles the sending volume you are allowed
-- [ ] It hides marketing mail from spam filters
+- [ ] It lets marketing mail build a fresh reputation that filters cannot connect to the complaints on the main domain
 - [ ] It removes the need for DKIM on transactional mail
 - [x] It limits how far a reputation problem in one stream spreads, and makes reports easier to read
 
@@ -134,7 +134,7 @@ Create the six-column inventory table and fill in every sending service you can 
 
 ### Q3. A colleague says the domain is now at reject, so deliverability is solved. What is the accurate reply?
 - [x] Authentication proves the mail is ours; placement still depends on complaints and engagement
-- [ ] Correct, authenticated mail always reaches the inbox
+- [ ] Correct: once every message passes at reject, providers have no remaining reason to place it anywhere but the inbox
 - [ ] Reject only matters for transactional mail
 - [ ] We should now lower the policy to none to be safe
 

@@ -134,7 +134,7 @@ Draft your preference page in a document: two to four topics, one lighter versio
 **Why:** Some people really do want to leave. A near-perfect stay rate often means leaving has been made difficult, which invites complaints and breaches good faith.
 
 ### Q3. A subscriber unticked "offers" last month and has just received a discount email. What does this most urgently call for?
-- [ ] A reminder that they can unsubscribe at any time
+- [ ] A reminder in the next email that they can unsubscribe at any time if the content is not what they want
 - [ ] A larger discount as an apology
 - [ ] No action, since one mistake is tolerable
 - [x] Finding the untagged or mis-segmented email and adding a topic check before sends

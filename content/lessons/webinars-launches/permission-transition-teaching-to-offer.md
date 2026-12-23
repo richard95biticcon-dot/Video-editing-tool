@@ -22,7 +22,7 @@ The moment you stop teaching and start selling is the most fragile minute of a w
 
 ## The Baseline
 
-In the Perfect Webinar framework from *Expert Secrets*, Russell Brunson teaches three content sections and then a deliberate pivot. Rather than sliding into a pitch and hoping nobody notices, the presenter asks the audience whether it is all right to spend a few minutes showing them a way to go further, waits for agreement, and only then starts the offer.
+In the Perfect Webinar framework from *Expert Secrets*, Russell Brunson teaches three content sections and then a deliberate pivot. Rather than sliding into a pitch and hoping nobody notices, the presenter asks the audience whether it is all right to spend a few minutes on an offer that helps them go further, and only then starts it. Brunson credits the move to Armand Morin, from whom he learned it.
 
 The ask marks the boundary, so nobody feels the content quietly turned into an advert, and it gives attendees a small, real choice about staying.
 

@@ -78,7 +78,6 @@ Ask one question: **do buyers need the expensive part?** Look at whether people 
 4. **Cost every motion fully loaded**, including salaries and your own hours at a realistic rate.
 5. **Compute each fit ratio** and label it fits, fragile, tune or mismatch.
 6. **For every mismatch, run the need test** and write one sentence: change the motion to X, or change the model by Y.
-7. **Recheck quarterly.** Costs drift upward and prices change; a fit can expire.
 
 ## Worked Example
 
@@ -99,7 +98,6 @@ One segment is different. Salons with several groomers stall in trial because th
 - **Leaving people out of the cost.** Founder-led selling looks free until you price the hours. Cost your own time as if you had to hire for it.
 - **Borrowing someone else's payback window.** A funded company can wait far longer than you can. Set yours from your cash.
 - **Optimising a structural mismatch.** At a fit ratio above 1.5, better scripts and landing pages will not save the motion. Change a side.
-- **Averaging across segments.** One blended number hid Pawdock's salon opportunity. Run the check per segment when revenue per customer differs widely.
 
 ## Action Step
 

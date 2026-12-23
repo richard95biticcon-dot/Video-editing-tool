@@ -46,7 +46,7 @@ There is no universal good number. Your yardstick is **your own account median**
 ### 2. Walk the decision tree
 
 ```text
-0. Fewer than about 2,000 impressions or 20 clicks?  -> Wait. The numbers are noise.
+0. Fewer than about 2,000 impressions or 100 clicks? -> Wait. The numbers are noise.
 1. Stop rate below median?                           -> Fix the HOOK. Ignore everything else.
 2. Stop rate fine, hold rate below median?           -> Fix the STORY.
 3. Both fine, click-through below median?            -> Fix the OFFER as stated in the ad.
@@ -86,7 +86,7 @@ For static ads, there is no stop or hold rate. Treat the image and headline as t
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhaus sells a houseplant subscription for $29 a month: one hard-to-kill plant, already potted, with a care card. Its newest video ad costs twice the account's usual amount per new subscriber.
+*Hypothetical business; numbers are illustrative.* Fernhaus sells a houseplant subscription for $29 a month: one hard-to-kill plant, already potted, with a care card. Its newest video ad costs about 70% more than the account's usual amount per new subscriber.
 
 The founder marks the timeline. Seconds 0-3: a hand dropping a dead fern into a bin, with the line "third one this year?" Seconds 3-19: the founder explaining how the company sources plants from three growers. Seconds 19-25: the offer, first plant half price.
 
@@ -116,7 +116,7 @@ Pick your worst-performing video ad from the last 30 days that passed the data f
 
 ### Q1. An ad has a stop rate well above your median, a hold rate near median, click-through near median, and a conversion rate far below median on a page that converts normally for other ads. What is the most likely fault?
 - [ ] The offer is too expensive
-- [x] The hook is attracting people who are curious but not potential buyers
+- [x] The hook is attracting the curious, not buyers
 - [ ] The story is too short
 - [ ] The ad needs more impressions before any reading is possible
 

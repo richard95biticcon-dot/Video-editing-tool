@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Members do not remember your calendar. They remember two or three moments from it. A year of forty identical weekly calls leaves a thinner memory than a year with a handful of occasions that were plainly different from the rest, so plan the few high points first and fit the routine around them.
+Members do not remember your calendar. They remember a handful of moments from it. A year of forty identical weekly calls leaves a thinner memory than a year with a handful of occasions that were plainly different from the rest, so plan the few high points first and fit the routine around them.
 
 ## The Baseline
 
@@ -33,7 +33,7 @@ The Heaths tell you what a peak is made of. Two additions turn that into a yearl
 
 ### Fewer and higher, because of how memory keeps score
 
-The psychologist Daniel Kahneman, working with colleagues, described the **peak-end rule**: when people look back on an experience, their judgment leans heavily on its most intense point and on how it ended, far more than on its length or its average. For a host this is an argument about budget. Twelve medium events cost more time than four strong ones and are remembered less. It also says the end matters, and in a membership "the end" arrives every renewal date.
+The psychologist Daniel Kahneman, working with colleagues, described the **peak-end rule**: when people look back on an experience, their judgment leans heavily on its most intense point and on how it ended, far more than on its length or its average. For a host this is an argument about budget. Twelve medium events can cost more time than four strong ones and are likely to leave a fainter memory. It also says the end matters, and in a membership "the end" arrives every renewal date.
 
 ### The calendar template
 

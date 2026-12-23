@@ -31,7 +31,7 @@ There are two plainer reasons as well. A first screen with one question looks li
 
 ## The Upgrade
 
-The baseline describes a technique that is often copied without asking whether the form in question needs it, and often pushed past the point of honesty. Three additions fix that.
+The baseline describes a technique that is often copied without asking whether the form in question needs it, and often pushed past the point of honesty. A decision rule, step tracking and an honesty line fix that.
 
 ### 1. A decision rule
 
@@ -112,25 +112,25 @@ Score your main form on the three-factor table and write the total next to its c
 
 ## Quiz
 
-### Q1. A newsletter signup asks for first name and email. Most traffic is mobile. A colleague wants to split it into two steps to use commitment and consistency. What does the decision rule say?
-- [ ] Split it, because mobile share is high
-- [x] Keep one step; the form scores low on fields and sensitivity, so extra screens only add taps
+### Q1. A newsletter signup asks for first name and email. About half of its traffic is mobile. A colleague wants to split it into two steps to use commitment and consistency. What does the decision rule say?
+- [x] Keep one step; the form totals 1 point, so extra screens only add taps
+- [ ] Split it, because half the traffic is on phones
 - [ ] Split it, and ask for the email first
 - [ ] Add more questions so that splitting becomes worthwhile
 
-**Why:** High mobile share alone gives 2 points, which is not enough to justify splitting a two-field, low-sensitivity form.
+**Why:** Fields and sensitivity score 0 and mobile share scores 1. A total of 1 falls in the keep-one-step band.
 
 ### Q2. Step tracking on a four-step quote form shows continuation rates of 88%, 85%, 41% and 79%. Where should you work first?
 - [ ] Step one, because it is seen by the most people
-- [ ] Step four, because contact details always cause the biggest loss
+- [ ] Step four, because the contact-details step always causes the biggest loss on any form
+- [x] Step three, because it has the lowest continuation rate
 - [ ] The whole form, since the overall completion rate is low
-- [x] Step three, because it loses the largest share of the people who reach it
 
 **Why:** The lowest step continuation rate marks the step doing the most damage; examine what that step asks and how.
 
 ### Q3. A multi-step form raises completions by a third, but the share of leads who answer the follow-up call drops sharply. The contact step was not mentioned until the final screen. What is the best response?
-- [x] Tell visitors before step one that contact details will be requested and why, number the steps truthfully, and compare reachable leads
 - [ ] Keep the form as it is, because completions are the deciding metric
+- [x] Tell visitors before step one that contact details will be requested and why, number the steps truthfully, and compare reachable leads
 - [ ] Remove the phone field so that nobody can enter a fake number
 - [ ] Return to the single-step form permanently
 

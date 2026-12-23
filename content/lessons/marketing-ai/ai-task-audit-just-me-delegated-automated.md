@@ -97,8 +97,6 @@ After two weeks her log shows the screen reformat down from 40 minutes to 5, and
 
 - **Sorting by how boring the task is.** Dull and low-risk are different things. Score the task; do not trust the yawn.
 - **Scoring check speed for an expert you are not.** Score it for the person who will really do the checking.
-- **Auditing job titles instead of tasks.** "Social media" cannot be binned. "Write alt text for product images" can.
-- **Treating the bins as permanent.** A task that failed in spring may work by autumn, and the reverse. Rescore on schedule.
 - **Counting output instead of time shifted.** More drafts is not the goal. Fewer hours producing and better hours judging is.
 
 ## Action Step

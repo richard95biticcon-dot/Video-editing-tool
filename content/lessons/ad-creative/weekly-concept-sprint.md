@@ -71,9 +71,9 @@ The quota is thirty one-line concepts in sixty minutes. Quantity is the rule on 
 A language model is good at breadth and poor at taste. Give it two jobs only:
 
 - **Gathering:** paste in your own reviews, call notes and fact file and ask it to cluster recurring phrases and list tensions it sees. Do not ask it for facts about your market; it may invent them.
-- **Combining:** give it the grid and your research and ask for two concept lines per cell.
+- **Combining:** give it the grid and your research and ask for a concept line for each cell you name.
 
-Then keep two jobs for a person. The stepping-away stage stays. And selection on Thursday is done by a human against the big-idea scorecard, discarding any line that could run unchanged for a competitor. That last filter matters because every team has access to the same models, and unedited output converges on the same ads.
+Then keep two jobs for a person. The stepping-away stage stays. And selection on Thursday is done by a human against the big-idea scorecard, discarding any line that could run unchanged for a competitor (the competitor swap test). That last filter matters because every team has access to the same models, and unedited output converges on the same ads.
 
 ## How to Apply It
 
@@ -82,7 +82,7 @@ Then keep two jobs for a person. The stepping-away stage stays. And selection on
 3. **Tuesday, first ten minutes:** fill the grid headers from the file.
 4. **Tuesday, next fifty minutes:** write or generate one or two lines per cell until you reach thirty. Do not delete anything.
 5. **Close the document** until Thursday.
-6. **Thursday:** strike every line that fails the competitor swap test, score the survivors with the scorecard from Score Your Big Idea Before You Shoot It, and keep the top three.
+6. **Thursday:** strike every line that fails the competitor swap test, score the survivors with the scorecard from *Score Your Big Idea Before You Shoot It*, and keep the top three.
 7. **Write a one-page brief** for each of the three.
 8. **Track two numbers:** concepts briefed per week, and the share of briefed concepts that later beat your account median. If the second number is low for a month, the problem is the research going in, not the sprint.
 
@@ -92,7 +92,7 @@ Then keep two jobs for a person. The stepping-away stage stays. And selection on
 
 **Monday.** They add five items, including a review that says the customer stopped "feeling like a debt collector" and a support ticket asking whether reminders can sound polite.
 
-**Tuesday.** Angles: late payment awkwardness, hours lost to admin, looking professional to big clients, tax-time panic. Formats: customer UGC, screen-recording demonstration, founder to camera. Hook types: callout, curiosity, bold claim. A model drafts two lines per cell from the pasted reviews; the team adds their own and stops at thirty-four.
+**Tuesday.** Angles: late payment awkwardness, hours lost to admin, looking professional to big clients, tax-time panic. Formats: customer UGC, screen-recording demonstration, founder to camera. Hook types: callout, curiosity, bold claim. A model drafts a line for each of eighteen cells from the pasted reviews; the team writes sixteen more themselves and stops at thirty-four.
 
 **Thursday.** Eleven lines fail the swap test, such as "Invoicing made simple". The scorecard picks three:
 
@@ -119,7 +119,7 @@ Build this week's grid now. Write four angles from material you already have, th
 ### Q1. Your team wants to merge Tuesday and Thursday into a single two-hour meeting to save time. What is lost?
 - [ ] Nothing, as long as the quota is still met
 - [ ] The chance to gather research
-- [x] The break between producing and judging, which is part of how ideas mature and how selection becomes honest
+- [x] The break between producing and judging
 - [ ] The ability to use the grid
 
 **Why:** Young treats stepping away as a required stage. Separating the sessions also stops the group from defending lines it has just written.
@@ -134,7 +134,7 @@ Build this week's grid now. Write four angles from material you already have, th
 
 ### Q3. After four weeks, you brief three concepts weekly but almost none beat your account median. Where should you look first?
 - [x] The research going into Monday's session
-- [ ] The length of the Tuesday session
+- [ ] Whether sixty minutes is long enough for Tuesday
 - [ ] The number of hook types in the grid
 - [ ] Whether Thursday should move to Friday
 

@@ -29,7 +29,7 @@ Peep Laja, founder of CXL, built ResearchXL as a structured way to diagnose a si
 | Technical analysis | Does the site work on every device and browser, and is it fast enough? |
 | Heuristic analysis | What does a trained reviewer notice about clarity, friction, anxiety and distraction? |
 | Web analytics analysis | Where in the path are visitors lost, and which groups are lost most? |
-| Mouse-tracking analysis | What do click maps, scroll maps and session replays show people doing? |
+| Mouse-tracking analysis | What do click maps (where people click), scroll maps (how far they scroll) and session replays (playbacks of single visits) show people doing? |
 | Qualitative surveys | What do visitors and recent buyers say stopped or nearly stopped them? |
 | User testing | Where do people struggle when you watch them attempt a task? |
 
@@ -39,7 +39,7 @@ The strength of the framework is coverage. Analytics shows where, surveys and us
 
 ## The Upgrade
 
-Run in full, ResearchXL suits a specialist who can spend weeks on one site. If you are the whole marketing team, the full version never gets started. Two additions make it finishable and keep it honest.
+Run in full, ResearchXL suits a specialist who can spend weeks on one site. If you are the whole marketing team, the full version never gets started. A time box makes it finishable, and a confirmation rule keeps it honest.
 
 ### 1. A one-week sprint with a hard time box
 
@@ -49,7 +49,7 @@ Nine hours across five days. When a box runs out, you stop and write down what y
 | --- | --- | --- | --- |
 | Mon | Technical: walk the path on two phones and one laptop; run a speed report | 90 min | List of faults |
 | Mon | Launch one on-page poll and one buyer question so answers collect all week | 30 min | Live poll |
-| Tue | Analytics: funnel drop-off by device and source | 90 min | Top two leak points |
+| Tue | Analytics: drop-off at each step of the path, by device and source | 90 min | Top two leak points |
 | Wed | Heuristic review of the two leak points only | 60 min | Written observations |
 | Thu | Mouse tracking: 20 replays that reached a leak point and left | 90 min | Counted behaviors |
 | Fri | User testing: three people attempt the main task aloud | 90 min | Stuck points |
@@ -84,17 +84,17 @@ The exception matters: a button that fails in one browser, or a form submit that
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Copperline Solar installs home solar panels and gets leads through a quote-request page fed by search ads. The marketing manager, working alone, runs the sprint on that one path.
+*Hypothetical business; numbers are illustrative.* Pinecrest Movers is a household moving company that gets leads through a quote-request page fed by search ads. The marketing manager, working alone, runs the sprint on that one path.
 
 Friday's log has 14 rows. After merging, nine issues remain:
 
-- **Roof-type dropdown** has seven options with trade names. Seen in replays (11 of 20 sessions opened it more than once) and in user testing (two of three people said they did not know their roof type). Two sources: **test** an "I'm not sure" option with a photo guide.
+- **Move-size dropdown** has seven options in trade terms. Seen in replays (11 of 20 sessions opened it more than once) and in user testing (two of three people could not tell which size was theirs). Two sources: **test** an "I'm not sure" option with a room-count guide.
 - **"What happens after I submit?"** appears in nine of 31 poll answers and was asked aloud by one tester. Two sources: **test** a next-step line beside the button.
 - **Submit button hidden behind the keyboard** on one phone. A fault: **just do it**.
 - **Form-start event fires twice** in analytics. **Instrument**.
-- **Hero photo feels generic.** The manager's own heuristic note, nothing else supports it: **investigate**, with a poll question named as the second source to check.
+- **Top-of-page photo feels generic.** The manager's own heuristic note, nothing else supports it: **investigate**, with a poll question named as the second source to check.
 
-The manager had planned to redesign the hero first. The log puts it last.
+The manager had planned to redesign the top of the page first. The log puts it last.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ The manager had planned to redesign the hero first. The log puts it last.
 
 ## Action Step
 
-Open a blank sheet and create the findings log with its five columns. In the first row, write the one conversion path you will research. Then put the seven sessions in next week's calendar with their time boxes, and launch the Monday poll question today so answers are waiting: "What nearly stopped you from requesting a quote?" adapted to your action.
+Open a blank sheet and create the findings log with its five columns. In the first row, write the one conversion path you will research. Then put the seven sessions in next week's calendar with their time boxes, and write the buyer question you will launch on Monday, adapting this one to your action: "What nearly stopped you from requesting a quote?"
 
 ## Quiz
 

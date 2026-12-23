@@ -18,11 +18,11 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Most people who say their marketing does not work have not done enough of it to know. Volume is how you find out, but volume without a check on quality and response just produces a larger pile of the same mistake. The useful version is a daily quota you can keep, a standard each action must meet, and one hour a week spent reading what came back.
+Most people who say their marketing does not work have not done enough of it to know. Volume is how you find out, but volume without a check on quality and response just produces a larger pile of the same mistake. The useful version is a daily quota you can keep, a standard each action must meet, and half an hour a week spent reading what came back.
 
 ## The Baseline
 
-In *$100M Leads*, Alex Hormozi offers the Rule of 100 as a starting commitment for anyone who needs leads. Pick one of his four lead activities and do a fixed amount of it every day for 100 days: 100 outreach messages, or 100 minutes making content, or 100 dollars a day on ads.
+In *$100M Leads*, Alex Hormozi offers the Rule of 100 as a starting commitment for anyone who needs leads. Pick one of his four lead activities (contacting people who know you, contacting strangers, publishing content or running paid ads) and do a fixed amount of it every day for 100 days: 100 outreach messages, or 100 minutes making content, or 100 dollars a day on ads.
 
 The thinking behind it is what makes it more than a slogan. You do not control whether a stranger replies or buys. You do control how many times you ask. Early results are noisy and discouraging, so he tells you to measure the input, the thing you can guarantee, and let the outcomes accumulate. Doing one activity instead of four means you repeat it often enough to get good at it. And 100 days is long enough that the first awkward fortnight does not decide your verdict.
 
@@ -30,7 +30,7 @@ He is right about the main failure it corrects: people stop after two weeks and 
 
 ## The Upgrade
 
-The rule as usually repeated has an input and no feedback. Followed literally, it lets you send 10,000 poor messages with a clear conscience. Four additions close the loop.
+The rule as usually repeated has an input and no feedback. Followed literally, it lets you send 10,000 poor messages with a clear conscience. The repair has four parts.
 
 ### 1. A quality floor
 

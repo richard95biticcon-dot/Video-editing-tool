@@ -97,7 +97,7 @@ Three backlog ideas are scored:
 | --- | --- | --- | --- | --- |
 | "Screen time you do not have to feel bad about", parent to camera | 3 | 3 (reviews repeat the phrase; a related ad won in spring) | 2 | 18 |
 | Animated explainer of the curriculum | 3 | 1 | 1 (about $900 to produce) | 3 |
-| New first line on the current best ad | 1 | 2 | 3 | 6 |
+| New first line on the current best ad | 1 | 2 (the log shows a similar line won) | 3 | 6 |
 
 The guilt-free screen time concept and the new first line run this week, with one more concept from the list. The animation waits until evidence supports it.
 
@@ -128,7 +128,7 @@ Write down your weekly test budget and your average spend per finished test, and
 ### Q2. An idea has no support in customer language or your learning log, but the founder is certain it will work. What confidence score does it get?
 - [x] 1, because confidence is scored by counting evidence types
 - [ ] 2, as a compromise
-- [ ] 3, because the founder knows the customer best
+- [ ] 3, because the founder talks to customers every day and knows them best
 - [ ] It is excluded from the backlog
 
 **Why:** The rubric replaces opinion with countable evidence. The idea can still be tested if its total score earns a slot, but conviction alone does not raise confidence.

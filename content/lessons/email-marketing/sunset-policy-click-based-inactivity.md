@@ -102,7 +102,7 @@ Courses are bought about every 100 days by repeat students, so T = 150 days. Seg
 
 Over 17,000 people count as engaged under the old rule only because their mail app loads images.
 
-The marketing lead moves Cooling to two emails a month: the monthly practice plan and new course announcements. Dormant receives a three-email series; about 700 respond and return to Active, and the rest are suppressed. Weekly volume falls from 126,000 emails to about 53,000. Over the next eight weeks, revenue per delivered email roughly doubles while total email revenue is within two percent of the earlier period. Both checks pass, so the policy stays.
+The marketing lead moves Cooling to two emails a month: the monthly practice plan and new course announcements. Dormant receives a three-email series; about 700 respond and return to Active, and the rest are suppressed. Weekly volume falls from 126,000 emails to about 53,000. Over the next eight weeks, revenue per delivered email more than doubles, as it must when volume falls by well over half, while total email revenue is within two percent of the earlier period. Both checks pass, so the policy stays.
 
 ## Common Mistakes
 
@@ -117,8 +117,8 @@ Copy the policy template into a document. Look up your typical gap between repea
 
 ## Quiz
 
-### Q1. A subscriber shows an open on every email for two years but no click, reply, purchase or visit. How should the policy treat them?
-- [ ] Active, because consistent opens show a loyal reader
+### Q1. Your T is 120 days. A subscriber shows an open on every email for two years but no click, reply, purchase or visit. How should the policy treat them?
+- [ ] Active, because an open on every single email for two years is the mark of an unusually loyal reader
 - [ ] Remove immediately without any re-engagement attempt
 - [ ] Active, but excluded from promotions
 - [x] Dormant, because automatic image loading can produce those opens without a reader
@@ -127,16 +127,16 @@ Copy the policy template into a document. Look up your typical gap between repea
 
 ### Q2. After introducing tiers, revenue per delivered email rises sharply but total email revenue drops by a fifth. What is the best reading?
 - [x] The policy is cutting people who still buy, so widen T or add a missing signal such as purchases
-- [ ] The policy is working, because the rate is what matters
+- [ ] The policy is working: a higher rate per email means each send is more efficient, which is what sunsetting is for
 - [ ] Deliverability has collapsed and the policy should be made stricter
 - [ ] The result is noise and can be ignored
 
 **Why:** Cutting volume always lifts the per-email rate; a real fall in total revenue means valuable subscribers were misclassified as inactive.
 
-### Q3. A furniture retailer's customers buy roughly once every 14 months. Which first boundary fits the formula?
+### Q3. A tyre retailer's customers buy roughly once every 14 months. Which first boundary fits the formula?
 - [ ] 90 days, the standard minimum
 - [ ] 30 days, to keep the list as clean as possible
 - [x] About 21 months, one and a half times the purchase gap
-- [ ] No boundary, because furniture buyers should never be sunset
+- [ ] No boundary, because tyre buyers should never be sunset
 
 **Why:** T is the larger of 90 days or 1.5 times the purchase gap, so a long buying cycle calls for a long window before anyone is treated as cooling.

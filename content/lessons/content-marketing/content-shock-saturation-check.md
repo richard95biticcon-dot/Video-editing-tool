@@ -80,7 +80,7 @@ The team had planned three articles of similar size. It now writes two, puts the
 - **Calling a longer version an escape route.** Length is not one of the three routes. More words on a commodity topic is still a commodity.
 - **Faking the narrow audience.** Swapping in a segment name without changing the advice fails the test and readers notice.
 - **Publishing commodity pieces "for completeness".** Each one costs hours and lowers the average quality of your library. Use the two-sentence rule instead.
-- **Scoring AI coverage from memory.** Actually ask the question. Coverage is uneven and often weaker on local, recent or specialist matters than you expect.
+- **Scoring AI coverage from memory.** Actually ask the question; coverage is uneven.
 
 ## Action Step
 

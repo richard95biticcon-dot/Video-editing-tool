@@ -75,11 +75,11 @@ LEAD DESIRE: _______________   NEXT TWO ANGLES: _____ , _____
 
 1. **Highest total leads.** That desire shapes the opening shot and first line of your next ad.
 2. **A showability floor.** A desire scoring below 3 on "show" does not lead a video ad, whatever its total. Keep it for the spoken body, captions or the landing page.
-3. **An honesty gate.** Strike any desire the product does not reliably satisfy. Aiming an ad at a want you cannot deliver buys refunds and complaints.
+3. **A delivery check.** Strike any desire the product does not reliably satisfy. Aiming an ad at a want you cannot deliver buys refunds and complaints.
 
-The second and third totals are your next two angles, already ranked. Break ties with urgency, since an urgent want is the one people act on this week.
+The second and third totals are your next two angles (an angle is the message an ad leads with), already ranked. Break ties with urgency, since an urgent want is the one people act on this week.
 
-Base the scores on evidence where you have it: the reasons customers give in reviews, messages and sales conversations. A later lesson in this track, on mining customer reviews, shows how to gather it. Where you are guessing, put a question mark beside the score and let the ad results correct you.
+Base the scores on evidence where you have it: the reasons customers give in reviews, messages and sales conversations. A later lesson in this track, "Mine Customer Reviews for Hooks: Turn Their Exact Words into a Sorted Hook Bank", shows how to gather it. Where you are guessing, put a question mark beside the score and let the ad results correct you.
 
 ## How to Apply It
 
@@ -87,12 +87,12 @@ Base the scores on evidence where you have it: the reasons customers give in rev
 2. **Remove features posing as desires.** "Wants a 40-hour battery" is a feature. "Wants to stop carrying a charger on trips" is the desire.
 3. **Score the first three columns** using the table, marking guesses with a question mark.
 4. **Describe the five-second shot** for each desire in a few words. If you cannot describe one, the show score is 1 or 2.
-5. **Total the rows, apply the floor and the honesty gate,** and name the lead desire.
+5. **Total the rows, apply the floor and the delivery check,** and name the lead desire.
 6. **Write the opening shot** for the lead desire in one sentence, and list the next two desires as angles to test after it.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fretwise sells online guitar lessons at $19 a month to adults who gave up the instrument as teenagers. Its ads so far lead with "learn at your own pace", which is a feature. The founder builds an inventory from member emails.
+*Hypothetical business; numbers are illustrative.* Fretwise sells a $240 starter bundle (an acoustic guitar, a tuner and a twelve-song book) to adults who gave up the instrument as teenagers. Its ads so far lead with "solid spruce top", which is a feature. The founder builds an inventory from customer emails.
 
 | Desire | Urg | Stay | Scope | Show | Total |
 | --- | --- | --- | --- | --- | --- |
@@ -102,13 +102,13 @@ Base the scores on evidence where you have it: the reasons customers give in rev
 | Finally be someone who plays, after quitting once | 2 | 5 | 4 | 2 | 13 |
 | Understand how music works | 1 | 3 | 2 | 1 | 7 |
 
-"One whole song for my family" leads. Members often mention a birthday or holiday, and the five-second shot is easy to picture: a member at a kitchen table, guitar on her knee, relatives starting to sing along.
+"One whole song for my family" leads. Customers often mention a birthday or holiday, and the five-second shot is easy to picture: a customer at a kitchen table, guitar on her knee, relatives starting to sing along.
 
-The identity desire, "be someone who plays", has the longest staying power of all, yet it scores 2 on show. It is internal. Under the floor rule it does not lead; it goes into the voiceover later in the ad, where a member says what finishing a song meant to her.
+The identity desire, "be someone who plays", scores 5 for staying power, yet only 2 on show. It is internal. The floor rule would keep it from leading a video even if its total were the highest; it goes into the voiceover later in the ad, where a customer says what finishing a song meant to her.
 
 Two desires tie on 14. Urgency breaks the tie in favour of "play along with my kid", which becomes the second angle. "Unwind without a screen" is third.
 
-The opening shot is briefed with a real member and her real timeline, not an actor and a number that sounds good.
+The opening shot is briefed with a real customer and the time it really took her, not an actor and a number that sounds good.
 
 ## Common Mistakes
 
@@ -124,20 +124,20 @@ Fill in the inventory sheet for one product. Write five desires in buyer languag
 ## Quiz
 
 ### Q1. A desire scores 5 for urgency, 4 for staying power, 4 for scope and 1 for showable, giving the highest total on your sheet. How should you use it in a video ad?
-- [ ] Lead with it, because the highest total always wins
-- [ ] Delete it from the sheet
-- [x] Keep it for the spoken body or landing page and lead with the highest total that scores 3 or more on show
+- [ ] Lead with it and add on-screen text to explain it, because the highest total wins
+- [ ] Delete it from the sheet, because an unshowable desire has no use in advertising
+- [x] Use it in the spoken body; lead with the next total that clears the show floor
 - [ ] Lower its other scores so the totals look consistent
 
 **Why:** The floor rule stops an unshowable desire from leading a video. It still has value where words can carry it.
 
-### Q2. A meal-kit founder writes "wants pre-portioned ingredients" as a desire. What is the problem?
-- [x] It is a feature; the desire is what that feature gives the buyer, such as dinner on the table without planning
-- [ ] It is too urgent to be believable
-- [ ] It has too little staying power to score
-- [ ] It cannot be shown on screen
+### Q2. A founder selling a robot lawnmower writes "wants GPS boundary mapping" as a desire. What is the problem?
+- [x] It is a feature, not what the buyer wants from it
+- [ ] It is a real desire, but too urgent to be believable
+- [ ] It is a real desire with too little staying power to lead
+- [ ] It is a real desire that cannot be shown on screen in five seconds
 
-**Why:** Desires exist before the product does. Pre-portioning is the company's mechanism, not something a person wants for its own sake.
+**Why:** Desires exist before the product does. Boundary mapping is how the machine works; the desire is closer to a tidy lawn without giving up Saturday morning.
 
 ### Q3. Two desires tie on total. One is felt constantly but calmly; the other is tied to an event next month. Which leads, by this lesson's rule?
 - [ ] The calm, constant one, because staying power matters most

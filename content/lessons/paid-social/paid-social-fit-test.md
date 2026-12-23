@@ -35,7 +35,7 @@ Balfour's idea is general. To use it for one decision, you need the rules of thi
 - **You pay to be shown.** In most setups you are charged for impressions, so every person shown the ad who could never buy is money spent anyway.
 - **The system learns from conversions.** It needs a steady flow of them to find more buyers.
 
-Those rules produce five questions. Score each 0, 1 or 2.
+Those rules produce five questions. Score each 0, 1 or 2. Two terms first: **contribution margin** is what is left from a sale after the costs that sale caused, and **CPA** (cost per acquisition) is the ad spend it takes to win one new customer.
 
 | Question | 0 | 1 | 2 |
 | --- | --- | --- | --- |
@@ -43,19 +43,21 @@ Those rules produce five questions. Score each 0, 1 or 2.
 | **2. Buyer pool.** How much of a general feed audience could ever buy? | A few thousand specific people | A defined segment of a large population | A broad slice of consumers or businesses |
 | **3. Shown in seconds.** Can a stranger grasp the value from one image or the opening of a video? | Needs a long explanation | Clear with a short demonstration | Obvious at a glance |
 | **4. Price and decision length.** Can one person decide in a short time? | Committee, contract or months of consideration | One decider, days to weeks | One decider, minutes to days |
-| **5. First step.** Is there a low-commitment offer to take now? | Only the full purchase or a sales call | A lead magnet or consultation | A trial, sample, starter product or priced entry offer |
+| **5. First step.** Is there a low-commitment offer to take now? | Only the full purchase or a sales call | A lead magnet (a free resource given in exchange for contact details) or a free consultation | A trial, sample, starter product or priced entry offer |
 
 ### The decision rule
 
-- **8-10, with no zeros:** fund a test now.
-- **5-7, or exactly one zero outside question 1:** later. Fix the lowest score first, then retest.
-- **Under 5, or a zero on question 1:** not here for now. Margin is the one problem no ad can solve.
+Read the three lines from the top and stop at the first one that fits.
+
+- **A zero on question 1, or a total under 5:** not here for now. Margin is the one problem no ad can solve.
+- **Any other zero, or a total of 5-7:** later. Fix the lowest score first, then rescore.
+- **8-10 with no zeros:** fund a test now.
 
 ### What each low score points to
 
 | Low score on | Fix inside the offer | Channel that fits better meanwhile |
 | --- | --- | --- |
-| Margin room | Raise price, bundle, add an upsell | Organic content, referrals, partnerships |
+| Margin room | Raise price, bundle, add an upsell (a second item offered at checkout) | Organic content, referrals, partnerships |
 | Buyer pool | None that ads can provide | Direct outreach, industry events, search |
 | Shown in seconds | Build a demo, a before and after, a visible result | Search, long-form content, webinars |
 | Price and decision length | Advertise a smaller first purchase | Outbound sales, email nurture |
@@ -66,7 +68,7 @@ Treat the score as a judgment aid, not a measurement. Its job is to make you say
 ## How to Apply It
 
 1. **Pick one offer**, not the whole business. Different offers from the same company score differently.
-2. **Do question 1 with numbers.** Use your break-even CPA from the lesson "Know Your Break-Even CPA Before You Spend a Dollar on Ads".
+2. **Do question 1 with numbers.** Take your break-even CPA from the lesson "Know Your Break-Even CPA Before You Spend a Dollar on Ads" and set it beside what a customer has cost you on any channel so far. With no cost history at all, the most you can honestly score is 1.
 3. **Score questions 2 to 5** and write one sentence of evidence beside each score. No evidence, no 2.
 4. **Add it up and apply the rule.** Write the verdict as now, later or not here.
 5. **For a later verdict, write the condition:** the specific change, and the date you will rescore.
@@ -74,21 +76,21 @@ Treat the score as a judgment aid, not a measurement. Its job is to make you say
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyroot sells appointment and reminder software to independent veterinary clinics for $4,800 a year. The founder wants to put $3,000 a month into feed ads.
+*Hypothetical business; numbers are illustrative.* Tallyroot sells a water-testing and quality-report service to independent craft breweries for $4,800 a year. The founder wants to put $3,000 a month into feed ads.
 
 | Question | Score | Evidence |
 | --- | --- | --- |
-| Margin room | 2 | High software margin; a customer could cost several hundred dollars and still pay back in the first year |
-| Buyer pool | 0 | A few thousand independent clinics in the country; almost everyone in a feed is not a clinic owner |
-| Shown in seconds | 1 | A 20-second screen recording of the reminder flow makes sense to a practice manager |
-| Price and decision length | 1 | The owner decides, usually after a few weeks and a talk with the practice manager |
-| First step | 1 | Only a demo call today |
+| Margin room | 2 | High service margin; a customer could cost several hundred dollars and still pay back in the first year |
+| Buyer pool | 0 | A few thousand breweries in the country; almost nobody in a feed runs one |
+| Shown in seconds | 1 | A 20-second clip of the sample kit and the one-page report makes sense to a head brewer |
+| Price and decision length | 1 | The owner decides, usually after a few weeks and a talk with the head brewer |
+| First step | 1 | A downloadable water checklist collects emails; after that, only a sales call |
 
-Total: 5, with a zero on buyer pool. Verdict: **later, and never as broad prospecting.**
+Total: 5, with a zero on buyer pool. Verdict: **later, and never as broad prospecting** (prospecting means advertising to strangers who have not heard of you).
 
-The table says a tiny buyer pool is not something ads can repair, so the prospecting budget moves to direct outreach and two veterinary trade events. Paid social keeps one narrow job: showing the screen recording to an uploaded list of clinics the team is already contacting and to recent website visitors, on a small fixed budget.
+The table says a tiny buyer pool is not something ads can repair, so the prospecting budget moves to direct outreach and two brewing trade events. Paid social keeps one narrow job: showing the clip to an uploaded list of breweries the team is already contacting and to recent website visitors, on a small fixed budget.
 
-The founder also writes the condition for a rescore: a free 30-day trial that a practice manager can start without a call. That would lift question 5 to a 2, though question 2 would still cap how much the channel can ever take.
+The founder also writes the condition for a rescore: a $95 single-batch test that a head brewer can order without a call. That would lift question 5 to a 2, though question 2 would still cap how much the channel can ever take.
 
 ## Common Mistakes
 

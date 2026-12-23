@@ -34,7 +34,7 @@ The linear picture has two blind spots, and both grow once a funnel starts to sc
 
 **Blind spot two: front-end conversion says nothing about what happens next.** A funnel can convert well and still fill the business with customers who refund, cancel or never return. Post-purchase upsells measure wallet size in the first five minutes, not satisfaction.
 
-Three additions cover the gaps.
+The first gap gets a checklist, the second gets a new stage, and a scorecard shows whether both are working.
 
 ### 1. The off-funnel proof checklist
 
@@ -79,11 +79,11 @@ A cohort is a group of customers who started in the same period through the same
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Emberleaf Tea sells loose-leaf tea by subscription at $24 a month. Its main funnel offers a $5 sample box that rolls into the subscription. It converts well, and the founder plans to triple ad spend. A second, smaller funnel sells a full-price first box through a brewing-guide email series.
+*Hypothetical business; numbers are illustrative.* Small Hands Box sells monthly craft kits for children aged four to eight, by subscription at $29 a month. Its main funnel offers a $5 mini kit that rolls into the subscription. It converts well, and the founder plans to triple ad spend. A second, smaller funnel sells a full-price first box through a rainy-day-activities email series.
 
 The cohort scorecard for customers who started in March:
 
-| Measure | $5 sample funnel | Brewing-guide funnel |
+| Measure | $5 mini-kit funnel | Activity-email funnel |
 | --- | --- | --- |
 | New customers | 400 | 90 |
 | Cost to acquire each | $22 | $31 |
@@ -94,9 +94,9 @@ The cohort scorecard for customers who started in March:
 
 The funnel with the better front end loses money at day 90. Tripling its spend would have tripled the loss.
 
-The off-funnel check adds context. Searching the brand name shows several complaints from people who missed the rollover terms, none answered. An AI assistant describes Emberleaf as a company with a subscription that is hard to cancel.
+The off-funnel check adds context. Searching the brand name shows several complaints from parents who missed the rollover terms, none answered. An AI assistant describes Small Hands Box as a company with a subscription that is hard to cancel.
 
-The founder makes three changes. The rollover terms move next to the price on the sample page, and cancellation becomes a single link in every email. A post-purchase sequence arrives with the sample: a brewing guide on day one, a "which did you like?" email on day six that tailors the first full box, and a reminder three days before the first charge. She replies to each public complaint with what has changed. Ad spend stays flat until the June cohort reaches day 30.
+The founder makes three changes. The rollover terms move next to the price on the mini-kit page, and cancellation becomes a single link in every email. A post-purchase sequence arrives with the mini kit: a step-by-step guide on day one, a "which activity did your child enjoy most?" email on day six that tailors the first full box, and a reminder three days before the first charge. She replies to each public complaint with what has changed. Ad spend stays flat until the first cohort after these changes reaches day 30 with cancellations close to the activity-email funnel's.
 
 ## Common Mistakes
 
@@ -120,17 +120,17 @@ Open a private browser window and spend 15 minutes being your own skeptical buye
 **Why:** The cohort scorecard judges a funnel by what customers are worth relative to their cost. Funnel A loses money on each customer however well its pages convert.
 
 ### Q2. An AI assistant describes your product with an outdated price and a feature you removed. What is the most useful response?
-- [ ] Ignore it, since you cannot edit the assistant
+- [ ] Ignore it, since you cannot edit what the assistant says
 - [ ] Publish many promotional posts repeating your brand name
 - [ ] Remove pricing from your site so nothing can be outdated
-- [x] Make your own public pages clear and consistent on price and features, and correct outdated listings you control
+- [x] Make your public pages clear and consistent on price and features
 
-**Why:** You cannot edit an assistant's answer directly, but you can make the public facts about you accurate and consistent, which is what careful buyers and tools draw on.
+**Why:** You cannot edit an assistant's answer directly, but you can make the public facts about you accurate and consistent, including old listings you control, which is what careful buyers and tools draw on.
 
 ### Q3. Your funnel's first-month cancellation rate is far higher than your other channels. What should you examine first?
-- [x] Whether the promise and terms at checkout match what customers actually receive
-- [ ] Whether the ad budget is too small
-- [ ] Whether the upsell price is too low
-- [ ] Whether the thank-you page loads quickly
+- [x] Whether the promise and terms at checkout match what arrives
+- [ ] Whether the ad budget is too small to reach better buyers
+- [ ] Whether the upsell is priced too low to screen customers
+- [ ] Whether the thank-you page loads quickly on a phone
 
 **Why:** Early cancellations signal a gap between what was promised and what arrived. Closing that gap, including clearer terms, comes before anything else.

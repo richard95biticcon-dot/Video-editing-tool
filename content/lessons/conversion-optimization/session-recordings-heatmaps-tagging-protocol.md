@@ -22,7 +22,7 @@ Watching recordings feels like research, but an unstructured hour of it mostly p
 
 ## The Baseline
 
-Three tools make up this method, and they have been standard in conversion research for many years.
+Three tools make up this method, and they have been standard in conversion research for many years. The first two are kinds of heatmap: a picture of a page shaded by how much activity each part receives.
 
 - **Click maps** aggregate where visitors click or tap on a page. They reveal attention on elements you did not expect, and clicks on things that are not links.
 - **Scroll maps** show how far down the page visitors get, which tells you what share of people ever saw a given section.
@@ -32,7 +32,7 @@ The usual instruction is to look at these and note where people struggle. That i
 
 ## The Upgrade
 
-The method fails in a predictable way. Human memory favors the dramatic: the visitor who clicked a dead image fourteen times will dominate your notes even if no one else did it. Random viewing adds a second problem, since most sessions are people who bounced in seconds or converted smoothly, and neither teaches you much. Three rules fix both.
+The method fails in a predictable way. Human memory favors the dramatic: the visitor who clicked a dead image fourteen times will dominate your notes even if no one else did it. Random viewing adds a second problem, since most sessions are people who left within seconds or converted smoothly, and neither teaches you much. Three rules fix both.
 
 ### 1. Sampling rule: one segment, one step, then gone
 
@@ -112,7 +112,7 @@ The click map confirms the rating as the most-tapped non-link on the profile. Sh
 
 ## Action Step
 
-Write your filter sentence for the single largest drop-off on your site. Build the tally sheet with five tag columns and a location column, then watch and tag the first ten matching sessions. Note which tag-location pair is leading, and draft the question you would ask about it.
+Write your filter sentence for the single largest drop-off on your site. Build the tally sheet with five tag columns and a location column, then watch and tag the first five matching sessions. Note which tag-location pair is leading, and draft the question you would ask about it.
 
 ## Quiz
 
@@ -134,7 +134,7 @@ Write your filter sentence for the single largest drop-off on your site. Build t
 
 ### Q3. Which filter best follows the sampling rule?
 - [x] Phone visitors from email who reached the cart and left without starting checkout
-- [ ] All sessions from the last 30 days longer than two minutes
+- [ ] All sessions from the last 30 days that lasted longer than two minutes, on any device or page
 - [ ] Sessions in which the tool detected the most clicks
 - [ ] Every visitor who completed a purchase last week
 

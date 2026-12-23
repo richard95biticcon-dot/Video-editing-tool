@@ -38,7 +38,7 @@ Reach-based price  = (delivered / 1,000) x your rate per thousand delivered
 Quote              = somewhere between the two, and state both in the kit
 ```
 
-The value per click comes from the sponsor's side: what they already pay for a comparable visitor elsewhere, adjusted up if your readers are a closer match. Ask them. If you have no sponsor history, run two unpaid placements for a product you would recommend anyway and use those clicks as your starting figure, labeled as such.
+The rate per thousand is the figure comparable newsletters in your niche publish, or what the sponsor says they pay for similar reach elsewhere; it is a cross-check in the buyer's own language, not the anchor. The value per click also comes from the sponsor's side: what they already pay for a comparable visitor elsewhere, adjusted up if your readers are a closer match. Ask them. If you have no sponsor history, run two unpaid placements for a product you would recommend anyway and use those clicks as your starting figure, labeled as such.
 
 ### The one-page media kit
 
@@ -88,7 +88,7 @@ Send the sponsor delivered count, unique clicks, any replies mentioning them, an
 
 A hand-tool retailer asks for his rate. Henrik's medians: 410 unique clicks on the main editorial link and, from two unpaid test placements for a finishing oil he uses, 160 unique clicks on a sponsor slot. His survey, answered by 380 readers, shows most run one- to three-person shops and nearly all buy tools and materials every year.
 
-The retailer says a qualified visitor from paid search costs them about $2.50. Click-based price: 160 x $2.50 = $400. Reach-based price at $40 per thousand delivered: 7.25 x $40 = $290. Henrik quotes $350 per issue, or $1,200 for four, and shows both calculations.
+The retailer says a qualified visitor from paid search costs them about $2.50. Click-based price: 160 x $2.50 = $400. Reach-based price at the $40 per thousand delivered that the retailer says it pays another trade newsletter: 7.25 x $40 = $290. Henrik quotes $350 per issue, or $1,200 for four, and shows both calculations.
 
 Fit rule: he buys from this retailer himself; readers can order from them; at 160 clicks, a handful of orders covers the fee. Pass. The same week he declines a business-loan broker at a higher offer: he would not recommend it privately, so it fails the first test.
 
@@ -104,12 +104,12 @@ After issue one he reports 148 unique clicks. The retailer replies that 11 order
 
 ## Action Step
 
-Open your last eight issues and write down the median delivered count and median unique clicks on the main link. Draft boxes one to four of the media kit with those numbers, leaving price blank. Then list five possible sponsors and mark each pass or fail on the three fit tests.
+From your last eight issues, write down the median delivered count and median unique clicks on the main link. Draft boxes one to four of the media kit with those numbers, leaving price blank. Then list five possible sponsors and mark each pass or fail on the three fit tests.
 
 ## Quiz
 
 ### Q1. A sponsor offers twice your usual fee for a product you would not recommend to a reader who asked you privately. Under the fit rule, what do you do?
-- [ ] Accept, since the label "Sponsored" makes clear it is not your endorsement
+- [ ] Accept, since the label "Sponsored" makes clear to readers that it is an advertisement and not your endorsement
 - [ ] Accept once to test reader reaction
 - [ ] Accept but place it at the bottom of the issue
 - [x] Decline, because the placement fails the first fit test regardless of price
@@ -117,12 +117,12 @@ Open your last eight issues and write down the median delivered count and median
 **Why:** All three tests must pass. A label discloses that money changed hands; it does not repair the trust lost when you put something you do not believe in before your readers.
 
 ### Q2. Your click-based price works out at $180 and your reach-based price at $520. What does the gap most usefully tell you?
-- [ ] Quote $520, because sponsors expect CPM pricing
-- [x] Sponsor placements earn few clicks relative to audience size, so a sponsor paying the reach price may not renew; improve placement or quote nearer the lower figure
+- [ ] Quote $520, because sponsors think in CPM and the reach figure is the one they can compare with other publications
+- [x] Placements earn few clicks for the audience size, so quote nearer $180 or improve the placement first
 - [ ] The click data must be wrong and should be ignored
 - [ ] Add two more sponsor slots per issue to raise total clicks
 
-**Why:** The cross-check exists to expose this. A price far above what clicks justify sets the sponsor up to lose, and adding slots dilutes each one further.
+**Why:** The cross-check exists to expose this. A price far above what clicks justify sets the sponsor up to lose and not renew, and adding slots dilutes each one further.
 
 ### Q3. A prospective sponsor asks for your open rate. Which response fits this lesson?
 - [ ] Give the figure and build the quote on it

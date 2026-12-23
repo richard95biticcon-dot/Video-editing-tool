@@ -34,17 +34,17 @@ Delivery systems learn from conversions. Every conversion that happens in a test
 
 | Weekly conversions (whole account) | Setup | Why |
 | --- | --- | --- |
-| **Under about 50** | **In-campaign testing.** Add new ads to a separate ad set inside the main campaign, with a minimum spend limit or its own ad-set budget, removed on a set date | Too little signal to divide |
+| **Under about 50** | **In-campaign testing.** Give each new ad its own ad set inside the main campaign, with a minimum spend limit or its own ad-set budget, removed on a set date | Too little signal to divide |
 | **About 50 to 150** | **One lean testing campaign** with roughly 10-20% of spend and only two to four ads at a time | Enough signal to isolate tests, not enough for many at once |
 | **Over about 150** | **Dedicated testing campaign** with one ad set per concept and its own budget | Signal is plentiful; clean reads are worth the split |
 
 These bands are judgment lines, not platform rules. The underlying question is whether your main campaign would still comfortably exceed the platform's stated learning threshold after you take the test budget out. Look that threshold up; it changes.
 
-The small-account setup has its own risk: without a floor on spend, established ads with long histories absorb almost everything and new ads get a few dollars. That is why the test ad set needs guaranteed spend for a limited period.
+The small-account setup has its own risk: without a floor on spend, established ads with long histories absorb almost everything and new ads get a few dollars. That is why each test ad set needs guaranteed spend for a limited period.
 
 ### Blind spot 2: graduation is treated as a copy-and-paste
 
-A test win is a result under test conditions: small budget, short period, sometimes a narrower audience. Three rules carry it across.
+A test win is a result under test conditions: small budget, short period, sometimes a narrower audience. A four-step protocol and one check carry it across.
 
 **The graduation protocol**
 
@@ -79,9 +79,9 @@ The freelancer managing the account had built a testing campaign with six ad set
 
 With 22 weekly conversions, the account belongs in the first row. The rebuild:
 
-- Testing campaign switched off. One "test" ad set added inside the main campaign, with two new ads and a minimum spend equal to 20% of the campaign budget, due to be removed in 14 days.
-- New ad 1, a homeowner walking through her actual electricity bill, reaches 9 bookings at $58. New ad 2 is killed.
-- Graduation: the winning post is added to the main ad set using the existing post, so its 40-odd comments from neighbours come with it. Nothing is paused. The minimum spend limit is removed.
+- Testing campaign switched off. Two test ad sets added inside the main campaign, one new ad in each, each with a minimum spend of $30 a day (15% of the $200 daily budget), due to be removed after 14 days.
+- New ad 1, a homeowner walking through her actual electricity bill, reaches 8 bookings for $416 by day 14, a $52 cost per booking. New ad 2 spends $195, three times target, with no bookings and is killed.
+- Graduation: the winning post is added to the main ad set using the existing post, so its 40-odd comments from neighbours come with it. Nothing is paused. Both test ad sets are removed.
 - After a week it takes 31% of campaign spend and campaign cost per booking moves from $66 to $61. True winner.
 
 ## Common Mistakes
@@ -98,7 +98,7 @@ Count your account's optimization events for the last seven days, find your band
 ## Quiz
 
 ### Q1. An account generates 30 purchases a week. Which testing setup fits best?
-- [ ] A dedicated testing campaign with one ad set per concept
+- [ ] A dedicated testing campaign with one ad set per concept, because a separate campaign gives the cleanest read
 - [ ] Two testing campaigns, one for video and one for static ads
 - [ ] No testing until volume triples
 - [x] A test ad set inside the main campaign with guaranteed spend for a limited period
@@ -106,8 +106,8 @@ Count your account's optimization events for the last seven days, find your band
 **Why:** At this volume, splitting off a campaign starves both of signal. In-campaign testing keeps conversions together, while a temporary spend floor stops incumbents from absorbing all delivery.
 
 ### Q2. A test ad has met your keep threshold. What is the correct way to graduate it?
-- [x] Add the existing post to the scaling campaign alongside current ads and watch its spend share and campaign CPA for a week
-- [ ] Upload it fresh and pause the current best ad on the same day
+- [x] Add the existing post alongside the current ads, then watch its spend share and campaign CPA for a week
+- [ ] Upload it as a fresh ad and pause the current best ad the same day, so the winner gets the full budget at once
 - [ ] Add it together with four other new ads to save time
 - [ ] Move the whole testing ad set's budget into the scaling campaign
 

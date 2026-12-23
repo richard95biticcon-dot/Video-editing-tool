@@ -32,7 +32,7 @@ Oli Gardner at Unbounce made it practical under the name **message match**: the 
 
 ## The Upgrade
 
-Matching the headline is where most teams stop. But the promise can be kept in the headline and dropped everywhere else, and one page is often asked to continue a dozen different promises at once. Three additions deal with both.
+Matching the headline is where most teams stop. But the promise can be kept in the headline and dropped everywhere else, and one page is often asked to continue a dozen different promises at once. The fix has three parts.
 
 ### 1. Audit four points, not one
 
@@ -63,7 +63,7 @@ Group your source messages into **intent clusters**: sets of messages where the 
 
 ### 3. Measure per source message
 
-A page-level conversion rate averages good matches with bad ones and hides both. Tag every link so your analytics can separate visits by source message, then read two numbers per message: an early engagement signal (the share of visitors who scroll or click anything) and the conversion rate. Ad platforms now mix and rewrite creative and tracking is limited, so keep at least one tagged link per intent cluster and judge clusters rather than individual ad variants.
+A page-level conversion rate averages good matches with bad ones and hides both. Tag every link, by adding a short label to its address, so your analytics can separate visits by source message, then read two numbers per message: an early engagement signal (the share of visitors who scroll or click anything) and the conversion rate. Ad platforms now mix and rewrite the text and images of ads, and tracking is limited, so keep at least one tagged link per intent cluster and judge clusters rather than individual ad variants.
 
 ## How to Apply It
 
@@ -86,9 +86,9 @@ The owner audits three source messages:
 | "Kayak team outing for groups of 10 to 30" | 0 | 0 | 0 | 0 |
 | Search result: "Guided estuary kayak tours" | 2 | 1 | 1 | 4 |
 
-The sunset ad showed two beginners paddling at dusk; the page shows no people, and the button sends visitors to a catalogue to find the tour again. The team-outing page never mentions groups.
+The sunset ad showed two beginners paddling at dusk; the page shows no people, and the button sends visitors to a catalogue to find the tour again. For the team-outing ad, the page never mentions groups.
 
-Decision rule: sunset seekers and general searchers both want a public tour, but the sunset promise is specific enough that a shared headline drops to related. Sunset drives the most paid clicks, so it earns its own page: headline "Sunset kayak tour: 2 hours on the water, no experience needed", a dusk photo of beginners, button "Choose a sunset date". Group outings need a different action entirely (a quote, not a booking), so they get a page too. The search traffic keeps the original page.
+Decision rule: sunset seekers and general searchers both want a public tour, so could they share a page? The button settles it. "See all tours" is broken for the sunset ad, and "Choose a sunset date" would be broken for someone who searched for estuary tours in general. No shared button stays at least related for both, and sunset drives enough paid clicks to justify a page, so it gets its own: headline "Sunset kayak tour: 2 hours on the water, no experience needed", a dusk photo of beginners, button "Choose a sunset date". Group outings need a different action entirely (a quote, not a booking), so they get a page too. The search traffic keeps the original page.
 
 After six weeks the owner compares clusters. In this illustration the sunset cluster moves from 1.4 to 3 bookings per 100 visits while search stays level: the page was never the problem, the mismatch was.
 

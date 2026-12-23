@@ -151,7 +151,7 @@ describe('settings, secrets, stats and ids', () => {
     expect(reopened.ctx.settings.get('community.welcome')).toEqual({ text: 'Welcome!', pinned: true });
     reopened.ctx.settings.delete('community.welcome');
     expect(reopened.ctx.settings.has('community.welcome')).toBe(false);
-    reopened.ctx.db.close();
+    await reopened.close();
   });
 
   it('gives modules typed, validated settings with defaults', () => {

@@ -26,7 +26,7 @@ Bob Moesta, one of the architects of jobs-to-be-done thinking, describes buying 
 
 - **Push of the situation:** what is wrong with today that makes the person want to move.
 - **Pull of the new solution:** the better life the new option seems to offer.
-- **Anxiety about change:** worries about the new thing. Will it work, will I regret it, is it hard to set up?
+- **Anxiety about change:** worries about the new thing. Will it work, will I regret it, what if it lets me down?
 - **Habit of the present:** attachment to the current way, including routines, sunk costs and plain familiarity.
 
 A switch happens only when push and pull together outweigh anxiety and habit. Moesta's point for sellers is that adding more pull is rarely enough, because the forces that block the purchase are untouched by it. The model is mostly used in customer interviews and in product and sales decisions.
@@ -108,24 +108,24 @@ List your five highest-spending ads and tag each with one force. Find the force 
 ## Quiz
 
 ### Q1. An account has twelve ads showing the delicious end result and none on any other force. Visitors click but rarely buy. What should be briefed next?
-- [ ] A thirteenth ad with a more beautiful result shot
+- [ ] A thirteenth ad with a more beautiful result shot and better lighting
 - [ ] A bigger discount across all twelve ads
 - [x] Ads that answer the buyer's worries and show how easy switching is
 - [ ] A push ad that warns of dire consequences
 
 **Why:** The clicks show the pull is working. Low conversion suggests anxiety and habit are unanswered, so those forces need their own ads.
 
-### Q2. A prospect writes, "I've used my current tool for six years and moving everything sounds painful." Which force is this, and which ad answers it?
+### Q2. A prospect writes, "I've used my current tool for six years and I know where everything is." Which force is this, and which ad answers it?
 - [ ] Push; a struggle-moment ad
 - [ ] Pull; an after-state ad
-- [ ] Anxiety; a testimonial about results
-- [x] Habit; an easy-switch ad showing the first five minutes of moving over
+- [ ] Anxiety; a risk-removal ad
+- [x] Habit; an easy-switch ad
 
-**Why:** The obstacle is attachment to the present way and the effort of changing. Showing how little has to change addresses it directly.
+**Why:** The obstacle is familiarity with the present way, not a fear about the new one. Showing how little has to change in the first five minutes addresses it directly.
 
 ### Q3. You are writing a push ad. Which approach stays on the right side of the honesty line?
-- [x] Show the specific, ordinary moment of frustration that customers describe in reviews
-- [ ] Invent a worst-case scenario so the problem feels urgent
+- [x] Show the ordinary frustration that customers describe in reviews
+- [ ] Invent a worst-case scenario so the problem feels more urgent than it is
 - [ ] Imply the current product is dangerous without evidence
 - [ ] Use an actor presented as a real customer telling a made-up story
 

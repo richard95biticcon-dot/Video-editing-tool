@@ -52,7 +52,7 @@ Each quality becomes a layout rule once you ask what would destroy it online.
 
 ### The platform checklist
 
-Features change every quarter, so judge a platform on things that do not.
+Features change often, so judge a platform on things that do not.
 
 | Criterion | Question to answer | Weight |
 | --- | --- | --- |

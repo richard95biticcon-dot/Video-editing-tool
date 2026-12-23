@@ -74,7 +74,7 @@ Log each promotion in a table with one row per email: delivered, clicks, revenue
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stillwater Pilates is a studio with 2,400 email subscribers: current members, lapsed members and people who took a trial class. Each September it sells a 12-month membership at the price of ten months, because autumn timetables are set by annual numbers.
+*Hypothetical business; numbers are illustrative.* Anchor Street Pilates is a studio with 2,400 email subscribers: current members, lapsed members and people who took a trial class. Each September it sells a 12-month membership at the price of ten months, because autumn timetables are set by annual numbers.
 
 | # | Day | Angle |
 | --- | --- | --- |
@@ -104,25 +104,25 @@ Draw the six-row arc table for your next promotion. Fill in the reason sentence,
 ## Quiz
 
 ### Q1. Your draft promotion has an offer email, then three emails that each restate the price and the deadline. What is the best fix?
-- [ ] Send all three on the final day for more pressure
-- [ ] Delete two and run a three-email promotion with no proof
-- [x] Give each a distinct job, such as proof, the main objection and questions answered
-- [ ] Keep them but change the subject lines
+- [ ] Send all three on the final day, when the deadline gives them more pressure
+- [ ] Delete two of them and run a shorter three-email promotion with no proof email
+- [x] Give each a distinct job: proof, the main objection, questions
+- [ ] Keep them as they are but change the subject line on each one
 
 **Why:** Repeated reminders reach the same ready buyers again. Different angles reach readers who had a different reason for not acting.
 
 ### Q2. On email 1, an unusually large share of readers click the skip link. What does that most likely mean?
-- [ ] The skip link should be removed next time
-- [x] The promotion went to many people it does not fit, so the audience should be segmented more tightly
-- [ ] The offer price is too low
-- [ ] Email 1 should not mention how many emails are coming
+- [ ] The skip link is too prominent and should be removed next time
+- [x] The promotion reached many people it does not fit; segment tighter
+- [ ] The offer price is set too low for this audience to take it seriously
+- [ ] Email 1 should stop saying how many emails are coming, as it scares readers
 
 **Why:** Skip clicks are readers telling you the offer is not relevant to them. They stayed subscribed, which is the link doing its job; the fix is better targeting.
 
 ### Q3. Across two promotions, most revenue arrives on the last-call email. What is the sound conclusion?
 - [ ] Emails 1 to 5 can be dropped and replaced with one last-call email
-- [ ] The deadline should be extended to capture more late buyers
-- [ ] The proof email should move to the final day
-- [x] The deadline collects decisions the earlier emails helped form, so judge those emails on clicks and replies too
+- [ ] The deadline should be extended to capture more of the late buyers
+- [ ] The proof email should move to the final day, where the buying happens
+- [x] The deadline collects decisions the earlier emails helped form
 
-**Why:** Revenue clusters at a deadline because people postpone, not because earlier emails did nothing. Cutting them removes the persuasion the last call depends on.
+**Why:** Revenue clusters at a deadline because people postpone, not because earlier emails did nothing. Judge those emails on clicks and replies too; cutting them removes the persuasion the last call depends on.

@@ -68,21 +68,21 @@ Customers' words can be shortened with their permission; they cannot be changed 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chairside is scheduling software for dental practices. Its landing page for single-location practices makes three claims: fewer missed appointments, setup in a day, and front-desk staff who learn it without training. All proof sits in one block near the footer.
+*Hypothetical business; numbers are illustrative.* Snipdesk is booking software for hair salons and barbershops. Its landing page for single-location salons makes three claims: fewer missed appointments, setup in a day, and front-desk staff who learn it without training. All proof sits in one block near the footer.
 
 The marketer scores what she has:
 
 | Element | Sim. | Spec. | Verif. | Rec. | Total |
 | --- | --- | --- | --- | --- | --- |
-| Quote from the operations director of a 40-location dental group: "A transformative platform" | 0 | 0 | 2 | 1 | 3 |
-| Review on an independent software review site from a two-dentist practice describing reminder texts cutting missed slots from about nine a week to three | 2 | 2 | 2 | 2 | 8 |
+| Quote from the operations director of a 40-location salon chain: "A transformative platform" | 0 | 0 | 2 | 1 | 3 |
+| Review on an independent software review site from a two-chair barbershop describing reminder texts cutting missed slots from about nine a week to three | 2 | 2 | 2 | 2 | 8 |
 | "Easy to use! — S.K." | 1 | 0 | 0 | 0 | 1 |
-| Named practice manager, with photo, on going live over one weekend, dated four months ago | 2 | 2 | 2 | 2 | 8 |
-| "Used by 600 practices" | 1 | 1 | 1 | 1 | 4 |
+| Named salon manager, with photo, on going live over one weekend, dated four months ago | 2 | 2 | 2 | 2 | 8 |
+| "Used by 600 salons" | 1 | 1 | 1 | 1 | 4 |
 
-The most impressive-sounding name scores lowest for this visitor. The two eights become lead proof: the review sits beside the missed-appointments claim with a note of where it is published, and the practice manager sits beside the setup claim.
+The most impressive-sounding name scores lowest for this visitor. The two eights become lead proof: the review sits beside the missed-appointments claim with a note of where it is published, and the salon manager sits beside the setup claim.
 
-The third claim, about staff needing no training, has nothing above 4. Rather than stretch a weak quote, she emails five recent small-practice customers asking one question: how long before your front desk was using it without help? Until an answer arrives, the claim is reworded to describe the built-in walkthrough, which is a fact she can show.
+The third claim, about staff needing no training, has nothing above 4. Rather than stretch a weak quote, she emails five recent small-salon customers asking one question: how long before your front desk was using it without help? Until an answer arrives, the claim is reworded to describe the built-in walkthrough, which is a fact she can show.
 
 ## Common Mistakes
 

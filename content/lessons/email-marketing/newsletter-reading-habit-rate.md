@@ -78,7 +78,7 @@ Three tests. The reader would thank you for the habit if they saw exactly how it
 
 *Hypothetical business; numbers are illustrative.* Lucía tutors adult Spanish learners and sends *Poco a Poco* to 4,100 subscribers. The list grows every month, yet course signups from the newsletter are flat. Issues go out "when ready", anywhere from Monday to Friday.
 
-Her first habit-rate calculation, by cohort:
+Her first habit-rate calculation, by cohort (the 200 people who joined during the four issues are left out):
 
 | Cohort | Received all 4 | Clicked in 2+ | Habit rate |
 | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ Export clicks for your last four issues into a spreadsheet. Add a column countin
 
 ### Q1. Your blended habit rate has held at 14 percent for six months while the list doubled. By cohort, each group starts near 25 percent and falls steadily toward 3 percent. What is the correct reading?
 - [ ] The newsletter is healthy, because the blended rate is stable
-- [ ] Acquisition quality is falling, because older cohorts are lower
+- [ ] Acquisition quality is falling, because the older cohorts now sit far below where the newest ones are
 - [ ] The send slot is wrong and should be tested weekly
 - [x] No habit is forming; new signups are masking the decay, so the reward needs rework
 
@@ -115,7 +115,7 @@ Export clicks for your last four issues into a spreadsheet. Add a column countin
 ### Q2. Which design best supplies a variable reward in the sense the Hook Model describes?
 - [ ] An identical tip format with nearly identical content every week
 - [x] A named section in a fixed position whose contents are different in every issue
-- [ ] A completely different layout and structure for each issue
+- [ ] A completely different layout, structure and set of sections in each issue, so that nothing is ever predictable
 - [ ] A subject line promising a secret that the email never reveals
 
 **Why:** The reader needs to know where the reward is while not knowing exactly what it will be. Identical content removes the variability, total novelty removes the container, and an unpaid promise is bait.

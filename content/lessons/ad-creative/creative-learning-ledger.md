@@ -90,7 +90,7 @@ One meeting, 45 minutes, a fixed agenda:
 
 They tag 41 ads from the last 90 days and count. The belief rests on two ads, both featuring the same dermatologist, cut from one shoot in one week. That is one independent test: a Hunch.
 
-A second pattern nobody had named shows up in the tags. Four concepts with different creators, across three separate months, opened by showing the product's texture on skin, and all four beat the account average on cost per purchase by between 12 and 30 percent. No texture-first ad did worse than average. That belief is Supported.
+A second pattern nobody had named shows up in the tags. Three concepts with different creators, each in a different month, opened by showing the product's texture on skin, and all three beat the account average on cost per purchase by between 12 and 30 percent. No texture-first ad did worse than average. That belief is Supported.
 
 The review schedules two tests. For the texture belief, a deliberate retest: one script filmed twice, opening on texture in one cut and on the creator's face in the other. For the expert belief, a second dermatologist delivering a different concept.
 
@@ -113,7 +113,7 @@ Write down three things your team "knows" about its ad creative. Beside each, li
 ### Q1. Your best ad this quarter was a founder video. A colleague wants the brief template to require a founder in every ad. What does the ledger say?
 - [ ] Agree, because the best-performing ad shows what works
 - [ ] Refuse, because founder ads are known to fatigue quickly
-- [x] Log it as a Hunch and schedule a second, independent founder test before changing the template
+- [x] Log it as a Hunch and plan a second, independent test
 - [ ] Add it as a Standard and review it in six months
 
 **Why:** One ad is one test. Only Standards enter the brief template, and they need three independent tests including a deliberate retest.
@@ -127,7 +127,7 @@ Write down three things your team "knows" about its ad creative. Beside each, li
 **Why:** Independence needs different concepts, different periods and different people or clips, so one lucky asset cannot be counted twice.
 
 ### Q3. A belief has four supporting tests. You run the deliberate retest and the result goes the other way. What happens to the belief?
-- [x] It becomes Contested and stays out of briefs until a tie-break test is run
+- [x] It becomes Contested and stays out of briefs
 - [ ] It becomes a Standard anyway, since four beats one
 - [ ] It is deleted from the ledger
 - [ ] The retest is discarded as an outlier

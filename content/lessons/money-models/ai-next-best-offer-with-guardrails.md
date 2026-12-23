@@ -63,7 +63,7 @@ Four of those lines carry most of the weight.
 
 ## How to Apply It
 
-1. **List your catalogue** of next offers with fixed prices, and add "no offer."
+1. **Fix your catalogue**: the next offers the system may choose from, each with one price, plus "no offer."
 2. **Write your current standard sequence** as it runs today. That becomes the holdout treatment.
 3. **Draft five to ten if-then rules** from what you know about who benefits from what.
 4. **Fill in the banned-data line** and remove those fields from what the system can see.
@@ -73,11 +73,11 @@ Four of those lines carry most of the weight.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Portafilter Supply sells home espresso machines online. Its standard sequence sends every machine buyer a descaling kit offer at day 30 and a grinder offer at day 45.
+*Hypothetical business; numbers are illustrative.* Tidal Tank sells home aquariums online. Its standard sequence sends every tank buyer a water-test kit offer at day 30 and an upgraded-filter offer at day 45.
 
-The marketer, Kofi, writes a rulebook with a catalogue of five offers plus "no offer." Sample rules: if the customer bought a machine without a grinder and has reordered beans twice, offer the grinder after the second reorder; if they already own a grinder from the store, never offer one; if they chose the water-filter option, delay descaling to day 90.
+The marketer, Kofi, writes a rulebook with a catalogue of five offers plus "no offer." Sample rules: if the customer bought a tank with the basic filter and has reordered fish food twice, offer the upgraded filter after the second reorder; if they already own the upgraded filter, never offer one; if their tank came with test strips, delay the water-test kit to day 90.
 
-Over a quarter, 3,000 machine buyers arrive: 2,400 personalized, 600 holdout.
+Over a quarter, 3,000 tank buyers arrive: 2,400 personalized, 600 holdout.
 
 | Measure over 60 days | Holdout | Personalized |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Over a quarter, 3,000 machine buyers arrive: 2,400 personalized, 600 holdout.
 | Unsubscribe rate | 1.1% | 1.3% |
 | Complaint rate | 0.33% | 0.38% |
 
-Profit per customer is higher and the trust measures are close, so the system stays. The monthly read still catches a problem: one drafted message said a grinder was nearly out of stock, which was untrue. Kofi tightens line 5 so the wording step draws only from the approved claims list, and rechecks the next month's sample.
+Profit per customer is higher and the trust measures are close, so the system stays. The monthly read still catches a problem: one drafted message said the upgraded filter was nearly out of stock, which was untrue. Kofi tightens line 5 so the wording step draws only from the approved claims list, and rechecks the next month's sample.
 
 ## Common Mistakes
 
@@ -103,8 +103,8 @@ Copy the rulebook template and fill in lines 1 to 4 for your business: the catal
 
 ### Q1. Your AI system finds that customers who contact support late at night accept upgrade offers at twice the usual rate, and proposes targeting them. What should you do?
 - [ ] Approve it, since the data supports it
-- [x] Reject it, because time-of-day behaviour is being used to guess vulnerability rather than need
-- [ ] Approve it but lower the price for that group
+- [x] Reject it: time of day is being used to guess vulnerability, not need
+- [ ] Approve it, but lower the price for that group so the offer is fairer to them
 - [ ] Approve it only for a one-month test
 
 **Why:** The rulebook bans inputs used to find who is easiest to push. A fact about what someone bought or uses indicates need; a fact about when they seem worn down does not.
@@ -113,14 +113,14 @@ Copy the rulebook template and fill in lines 1 to 4 for your business: the catal
 - [ ] Scale the system, because profit is the goal
 - [ ] Remove the holdout group so the comparison stops
 - [ ] Switch the system off permanently
-- [x] Tighten frequency limits and rules, then re-measure before expanding
+- [x] Tighten limits and rules, then re-measure
 
 **Why:** Higher profit with clearly worse trust measures means relevance has become pressure. The gain today is being bought with a shrinking audience, so the rules are corrected first.
 
 ### Q3. A vendor says a holdout group wastes revenue, because those customers miss out on better offers. How do you respond?
 - [ ] Agree and personalize for everyone
 - [ ] Agree, and compare against last year's results instead
-- [x] Keep it, because it is the only way to know whether personalization adds profit beyond the standard sequence
+- [x] Keep it, because only a random holdout shows whether personalization adds profit
 - [ ] Keep it, but assign your least valuable customers to it
 
 **Why:** A random holdout measured over the same period is the proof. Comparing with last year, or with a hand-picked group, mixes the effect of personalization with everything else that changed.

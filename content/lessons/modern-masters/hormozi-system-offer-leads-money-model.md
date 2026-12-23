@@ -30,7 +30,7 @@ Read in order, the trilogy answers three questions.
 
 **How do people find out?** *$100M Leads* reduces lead generation to four activities he calls the core four: reaching out to people who know you, publishing free content, reaching out to strangers, and running paid ads. Other people (customers, staff, agencies, affiliates) can then do those same four on your behalf.
 
-**How does it pay for itself?** *$100M Money Models* covers what is sold, in what order: an offer that attracts new customers, then upsells, downsells and continuity offers. The aim is to collect enough cash early from each new customer to cover what it cost to win and serve them, so growth funds itself.
+**How does it pay for itself?** *$100M Money Models* covers what is sold, in what order: an offer that attracts new customers, then upsells (an extra or larger purchase offered to someone who has just bought), downsells (a smaller option for someone who declined) and continuity offers (anything billed on a recurring basis). The aim is to collect enough cash early from each new customer to cover what it cost to win and serve them, so growth funds itself.
 
 The sequence matters to him. A strong offer makes every lead activity work better, and a good money model lets you afford more of them.
 
@@ -46,7 +46,7 @@ What is missing is a way to tell which part is the constraint, the single point 
 | Too few conversations to fill your capacity | Qualified conversations per week | Leads | $100M Leads |
 | Sales are fine, but growing faster would drain the bank account | Cash collected per new customer in the first 30 days, minus the cost to win and serve them | Money model | $100M Money Models |
 
-"Qualified" means the person has the problem, the budget and the authority to buy. Without that filter, a lead-quality problem disguises itself as an offer problem.
+Close rate is the share of conversations that end in a sale. "Qualified" means the person has the problem, the budget and the authority to buy. Without that filter, a lead-quality problem disguises itself as an offer problem.
 
 **The order-of-work rule.** When two symptoms show up together, use this sequence:
 
@@ -80,7 +80,7 @@ Her 90-day numbers:
 
 Two in three qualified homeowners say yes, and each new customer more than covers their cost in the first month. The offer and the money model are healthy. The constraint is the second row of the table: two conversations a week cannot fill a route that has room for 40 more pools.
 
-Dana stops editing the offer. She picks one lead activity, asking each existing customer for an introduction to a neighbour with a pool, and backs it with door hangers on the streets she already drives. Thirty days later conversations are up to five a week, and her technicians are nearly full. The diagnosis now points somewhere new: with capacity tight, the next constraint is likely to be the money model, raising what each stop on the route is worth.
+Dana stops editing the offer. She picks one lead activity, asking each existing customer for an introduction to a neighbour with a pool, and backs it with door hangers on the streets she already drives. Thirty days later conversations are up to five a week. At her close rate that is about three new pools a week, so the 40 open slots will fill in roughly three months. When she re-runs the numbers then, the diagnosis is likely to point somewhere new: with the route full, the next constraint is the money model, raising what each stop is worth.
 
 ## Common Mistakes
 
