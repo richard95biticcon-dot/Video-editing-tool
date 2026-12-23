@@ -52,6 +52,13 @@ jobs:
       - name: End-to-end tests
         run: npm run e2e
 
+      # The installed app in a real browser, against the same production build (the script starts it on a free
+      # port with a throwaway database): a lesson opened earlier still opens when the connection drops while the
+      # app is open, only lesson and library reads are stored, and a sign-out empties that store, also on a
+      # hard-reloaded page that the service worker does not control.
+      - name: Installed-app checks (offline reading, stored data)
+        run: node apps/web/src/platform/tooling/verify-pwa.mjs --serve --content=e2e/fixtures/content
+
       - name: Keep the Playwright report
         if: ${{ !cancelled() && failure() }}
         uses: actions/upload-artifact@v4

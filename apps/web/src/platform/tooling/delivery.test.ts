@@ -45,6 +45,15 @@ describe('the end-to-end step of CI', () => {
     expect([...browsers]).toEqual(['chromium']);
   });
 
+  it('checks the installed app in a real browser against the build, with a script and a library that exist', () => {
+    const command = /run: node (\S+verify-pwa\.mjs) --serve --content=(\S+)\n/.exec(ci);
+    expect(command).not.toBeNull();
+    const [, script, library] = command as RegExpExecArray;
+    expect(ci.indexOf(script as string)).toBeGreaterThan(ci.indexOf('run: npm run build'));
+    expect(existsSync(repo(script as string))).toBe(true);
+    expect(existsSync(repo(`${library}/tracks.json`))).toBe(true);
+  });
+
   it('keeps the report from where the suite writes it', () => {
     const outputDir = /outputDir: '\.\/([^']+)'/.exec(config)?.[1];
     const report = /outputFolder: '\.\/([^']+)'/.exec(config)?.[1];

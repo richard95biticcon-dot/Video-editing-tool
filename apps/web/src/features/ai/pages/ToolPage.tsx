@@ -424,7 +424,7 @@ function Tool({ toolId }: { toolId: AiToolId }) {
                   <Spinner label={null} className="mt-0.5 text-brand-text" />
                   <div>
                     <p className="text-sm font-semibold text-fg">Working on it…</p>
-                    <p className="mt-1 text-[0.9375rem] text-muted">The result arrives in one piece once the model has finished. If you leave this page, the request is cancelled.</p>
+                    <p className="mt-1 text-[0.9375rem] text-muted">The result arrives in one piece once the model has finished. If you cancel or leave this page, the request stops and you pay for the work the model had done by then.</p>
                   </div>
                 </Card>
               ) : failure !== undefined ? (

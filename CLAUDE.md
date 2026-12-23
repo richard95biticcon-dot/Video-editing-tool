@@ -436,9 +436,16 @@ users.suggestHandle(seed) / isHandleAvailable(handle, exceptUserId?) / touch(id)
   So the tier, credits and XP on screen follow the server without any module doing anything.
 - `ctx.auth.createUser({ email, password, name, handle?, role?, tier?, aiCredits?, onboarded?, headline?, bio?,
   avatarUrl?, business?, settings? })` creates a member exactly like registration does.
-- Registration rules: the first account ever created, and the account registered with `ADMIN_EMAIL`, become
-  `admin` on the `elite` tier with that plan's AI credits. Everyone else starts as a `free` `member` with
-  `planFor('free').monthlyAiCredits`. The first account can always be created, whatever the mode.
+- Registration rules: the founding account becomes `admin` on the `elite` tier with that plan's AI credits;
+  everyone else starts as a `free` `member` with `planFor('free').monthlyAiCredits`. In development, in tests and
+  in a single-user install the founder is the first account ever created (and the account registered with
+  `ADMIN_EMAIL`). On a hosted production server it is, while there is no admin, the account registered with
+  `ADMIN_EMAIL`, or without that setting the one created with the one-time setup code the server prints to its
+  log (`RegisterSchema.setupCode`; `PublicConfig.setupRequired` tells the form). The founder can always
+  register, whatever the mode.
+- A member can close their own account (`DELETE /api/me`, `users.close(id)`): the row stays with the status
+  `deleted`, the name "Deleted member" and no personal data, and the core emits `user.deleted`. Treat every
+  status other than `active` as "not a member any more"; a closed account cannot be changed or reinstated.
 
 Core endpoints (implemented; do not redefine them):
 
@@ -450,6 +457,12 @@ Core endpoints (implemented; do not redefine them):
 | `GET /api/auth/me` | member | `Me` |
 | `PATCH /api/me` (`UpdateMeSchema`) | member | `Me`; `business` and `settings` are merged key by key |
 | `POST /api/me/password` (`ChangePasswordSchema`) | member | `{}`; ends the member's other sessions |
+| `DELETE /api/me` (`CloseAccountSchema`) | member | `{}`; closes and anonymises the account, emits `user.deleted` |
+| `POST /api/users/:userId/password-reset` | admin | `PasswordResetLink`: a one-time link, valid for 24 hours |
+| `PATCH /api/users/:userId/email` (`ChangeEmailSchema`) | admin | `PublicUser` |
+| `GET /api/auth/reset/:token`, `POST /api/auth/reset` (`ResetPasswordSchema`) | none | `{ valid }`; `{}` and every session of the member ends |
+| `GET /api/site`, `PUT /api/site` (`UpdateSiteSchema`) | admin | `SiteSettings`: support address, Terms and Privacy as Markdown |
+| `GET /api/legal/:doc` (`terms`, `privacy`) | none | `LegalDocument`; 404 until the operator publishes it |
 | `GET /api/users/:handle` | member | `PublicUser`; 404 for unknown or suspended members |
 | `GET /api/config` | none | `PublicConfig` |
 | `GET /api/catalog` | none | `Catalog` (clients may cache it for 60 s) |
@@ -477,7 +490,7 @@ bus.emit('lesson.completed', { userId, lessonId, trackId, firstTime: true });   
 - `emit` calls the handlers immediately, in subscription order; synchronous handlers have finished when it
   returns. In a test, `await t.settled()` waits for the asynchronous ones.
 - Emit **after** your own write is committed (outside `db.transaction`), so subscribers read the new state.
-- The core emits `user.registered`, `user.onboarded` and `tier.changed`. Every other event in `DomainEvents`
+- The core emits `user.registered`, `user.onboarded`, `user.deleted` and `tier.changed`. Every other event in `DomainEvents`
   belongs to the module its name points at. Two are open to any module: `admin.action` (a staff action for the
   audit log, recorded by admin) and `credits.adjusted` (an AI credit balance changed outside the AI module,
   recorded in the member's credit ledger by ai). Emit `credits.adjusted` whenever you pass `aiCredits` to
@@ -510,8 +523,9 @@ realtime.broadcast({ type: 'staff.only', data: {} }, (userId) => staffIds.has(us
 - Types are `<module>.<event>`; the web subscribes by exact type or by namespace (`'message.*'`). The core's
   own types are `stream.ready` (first message of every stream) and `me.updated`.
 - Offline members simply miss a message, so realtime is a hint to refetch, never the only copy of the data.
-- `GET /api/stream` sends a comment heartbeat every 25 s and keeps at most 6 streams per member (the oldest is
-  closed).
+- `GET /api/stream` sends a comment heartbeat every 25 s and keeps at most 4 streams per member: the oldest is
+  closed after a final `stream.replaced` message, and that tab reconnects when the member returns to it. A stream
+  ends with the session that opened it (sign-out, password change, revoked sessions).
 
 ### The lesson library: ctx.content
 
@@ -532,6 +546,7 @@ content.problems      // { file, errors }[]: files that failed validation in the
 content.revision / content.loadedAt
 content.catalog()     // the Catalog served by GET /api/catalog
 content.reload()      // { ok, tracks, lessons, problems, error }; keeps the previous library if the read fails
+content.reloadAsync() // the same, track by track without blocking the server: use this one in a request handler
 content.onReload(listener) // -> unsubscribe
 ```
 
@@ -743,7 +758,7 @@ Routes that exist, by feature (`src/features/<name>/pages/<File>.tsx`, unless no
 | `ai` | `/coach`, `/coach/:conversationId`, `/tools`, `/tools/:toolId`, `/settings/ai` |
 | `billing` | `/upgrade`, `/settings/billing` |
 | `admin` | `/admin`, `/admin/*` (both AdminPage; moderators and admins only) |
-| foundation | `/login`, `/register`, `/home`, `/me`, `/dev/ui` (development), `*` (not found) |
+| foundation | `/login`, `/register`, `/reset/:token` (password reset link), `/home`, `/me`, `/dev/ui` (development), `*` (not found) |
 
 The foundation already links to these: the top bar search opens `/search?q=`, the avatar menu and `/me` open
 `/u/<handle>` and `/settings`, the sidebar and `/me` link to `/upgrade` for free members, and `UpgradePrompt`
@@ -936,6 +951,10 @@ useRealtimeReconnect(() => void queryClient.invalidateQueries({ queryKey: ['mess
   with `guild.`; namespace yours by feature. A write that fails is kept in memory for the page load.
 - `getPlatformInfo()` returns `{ platform: 'web' | 'pwa' | 'electron' | 'capacitor', os, isNativeShell,
   isStandalone, isTouch }`. `<html>` carries `data-platform` and `data-os` for CSS.
+- `shareUrl(path)` from `@/lib/links.ts` builds the absolute link a member can paste elsewhere (the community's
+  public address, never the shell's internal origin): every "copy link" uses it. `useSupportEmail()` from
+  `@/lib/config.ts` is the address members write to for help (the operator's, from `GET /api/config`): print that,
+  not `BRAND.supportEmail`.
 - `useDocumentTitle(title)`, and `cn(...)`, which merges Tailwind conflicts so the last class wins. That is what
   makes a `className` passed to a `@/ui` component a reliable override: `<PageHeader className="mb-4" />`.
 
@@ -995,7 +1014,9 @@ toast({ title: 'Post deleted', action: { label: 'Undo', onClick: restore } });
   first control. Open one dialog at a time: a dialog opened from inside another in the same render closes in the
   wrong order on Escape.
 - `Markdown` never renders raw HTML, opens external links in a new tab with `rel="noopener noreferrer nofollow"`,
-  routes in-app links (`/learn/...`) through the router, and gives code blocks a copy button. Its parser is a
+  routes in-app links (`/learn/...`) through the router, gives code blocks a copy button, and shows a picture
+  only when the app hosts it itself (a picture on another server becomes a link, so reading never contacts a
+  third party). Its parser is a
   separate chunk: call `preloadMarkdown()` from a page that is about to show Markdown to avoid the placeholder.
 - Controls are 44px tall below the `sm` breakpoint. Give a small interactive element the `touch-target` utility:
   it extends the hit area to 44px without changing the visual size.

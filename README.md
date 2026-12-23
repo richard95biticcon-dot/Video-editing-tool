@@ -92,7 +92,7 @@ environment variables (they win over the file). Relative paths are resolved from
 | `CORS_ORIGINS` | none | Extra origins allowed to call the API with credentials, comma separated. The native shells are always allowed. |
 | `TRUST_PROXY` | `0` | Number of reverse proxies in front of the server. Needed for correct per-client rate limits. |
 | `REGISTRATION` | `open` | `open`, `invite` or `closed`. An admin can override it in the app. The first account can always be created. |
-| `ADMIN_EMAIL` | none | The account registered with this email becomes an admin (so does the very first account). |
+| `ADMIN_EMAIL` | none | In production: the account registered with this email becomes the first admin. Without it the server prints a one-time setup code to its log, and the first account must be created with that code. In development the first account is the admin. |
 | `ANTHROPIC_API_KEY` | none | The platform's Claude API key. An admin can also save one in the app; a saved key wins. |
 | `STRIPE_SECRET_KEY` | none | Turns card payments on (together with at least one price). |
 | `STRIPE_WEBHOOK_SECRET` | none | Signing secret of the webhook endpoint. |
@@ -293,7 +293,8 @@ Checklist:
 - Put it behind a TLS-terminating reverse proxy and set `PUBLIC_URL` to the public address and `TRUST_PROXY` to
   the number of proxies. Do not buffer `/api/stream` or `/api/ai/chat` (server-sent events), and allow long-lived
   connections on them.
-- Register the first account yourself (or set `ADMIN_EMAIL`): it becomes the admin.
+- Create the admin account: set `ADMIN_EMAIL` and register with that address, or open the `/register?setup=...` link the
+  server prints to its log when it starts without an admin. Nobody else can claim the role.
 - Back up `DATA_DIR`. The database runs in WAL mode: copy it with `sqlite3 guild.sqlite ".backup backup.sqlite"`
   or stop the server first. Keep `APP_SECRET` with the backup, or stored API keys cannot be read.
 - Sizing, measured with the full library on the built server: about 2.3 s from start to the first answered
@@ -313,7 +314,7 @@ Checklist:
 | `npm test` | 845 unit and API tests: server (380, including `test/integration.test.ts`, which runs the seams between all seven modules), web (429), desktop (33), mobile (3) | `apps/*/src/**/*.test.ts(x)`, `apps/server/test/` |
 | `npm run e2e` | 49 Playwright journeys against the production build with a fixture library, each in a 1440 × 900 desktop window and on a 390 × 844 phone (Chromium): first run and onboarding, lessons and quizzes, locked lessons, search, bookmarks and notes, the community, direct messages and live notifications, events, the leaderboard and achievements, the AI coach without a connection, plans and upgrade codes, the admin console, settings, sign-out and sign-in, installability and offline reading, registration modes, and every route down to 360 px | `e2e/`, `playwright.config.ts` |
 | `npm run smoke -w @guild/desktop` | 23 checks of the Electron app | `apps/desktop/scripts/smoke.mjs` |
-| `node apps/web/src/platform/tooling/verify-pwa.mjs --url=<server>` | Manifest, icons, offline reading, cache hygiene, update flow | needs a running built server |
+| `node apps/web/src/platform/tooling/verify-pwa.mjs --serve` (or `--url=<server>`) | Manifest, icons, offline reading (after a reload, and when the connection drops while the app is open), cache hygiene (also after a hard reload), update flow | `--serve` starts the built server itself; needs `npm run build` |
 | `npm run content:validate` | Every curriculum and lesson file | `scripts/` |
 
 Tests never use the real library or a real network: server tests and the end-to-end tests run on a temporary

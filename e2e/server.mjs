@@ -42,6 +42,9 @@ const running = await startServer({
   host: '127.0.0.1',
   port,
   publicUrl: `http://localhost:${port}`,
+  // A hosted server does not hand the admin role to whoever registers first: it is claimed with ADMIN_EMAIL
+  // (the owner's address, OWNER.email in support/app.ts) or with the setup code from the server log.
+  adminEmail: 'olive@example.com',
   dataDir,
   contentDir,
   webDist,

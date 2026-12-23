@@ -427,7 +427,9 @@ describe('admin console', () => {
 
     await user.type(within(terms).getByLabelText('Terms in Markdown'), '# House rules{Enter}{Enter}Be kind. Pay on time.');
     await user.click(within(terms).getByRole('radio', { name: 'Preview' }));
-    expect(await within(terms).findByRole('heading', { name: 'House rules' })).toBeInTheDocument();
+    // As on the public page, the document's own headings sit below the page title: the page keeps one h1.
+    expect(await within(terms).findByRole('heading', { level: 2, name: 'House rules' })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(within(terms).getByText('Be kind. Pay on time.')).toBeInTheDocument();
     expect(within(terms).getByText('You have changes that are not saved.')).toBeInTheDocument();
 

@@ -96,8 +96,8 @@ export function CreditsSection({ status }: { status: AiStatus }) {
           <div>
             <dt className="font-semibold">While a reply is being written</dt>
             <dd className="text-muted">
-              The most the reply can cost is set aside until it is finished, then you are charged what it really cost. With a low balance, a second request may have to wait for the first. If you stop a reply, you pay for your question and for an estimate of what the
-              model had produced by then, including the thinking it did before writing.
+              The most the reply can cost is set aside until it is finished, then you are charged what it really cost. With a low balance, a second request may have to wait for the first. If you stop a reply or cancel a tool, you pay for what was
+              sent to the model and for an estimate of what it had produced by then, including the thinking it did before writing.
             </dd>
           </div>
         </dl>

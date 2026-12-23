@@ -101,6 +101,31 @@ const DOCS: Record<LegalDoc, { title: string; name: string; path: string; update
 
 type EditorMode = 'write' | 'preview';
 
+/**
+ * The public page shows the document's name as the page title, so it renders every heading of the document one
+ * level down ("# Refunds" is a second-level heading there). The preview does the same: it shows what visitors
+ * get, and the admin page keeps its single top-level heading. Fenced code is left alone.
+ */
+function asPublished(markdown: string): string {
+  const lines = markdown.split('\n');
+  let fence: string | null = null;
+  return lines
+    .map((line, index) => {
+      const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
+      if (marker) {
+        if (fence === null) fence = marker.charAt(0);
+        else if (marker.charAt(0) === fence) fence = null;
+        return line;
+      }
+      if (fence !== null) return line;
+      if (/^ {0,3}#{1,5}(?:\s|$)/.test(line)) return line.replace('#', '##');
+      // A line underlined with "===" is a top-level heading too; underlined with "---" it is one level down.
+      if (/^ {0,3}=+\s*$/.test(line) && (lines[index - 1] ?? '').trim() !== '') return line.replace(/=/g, '-');
+      return line;
+    })
+    .join('\n');
+}
+
 function LegalDocumentCard({ doc, site, sellingPlans }: { doc: LegalDoc; site: SiteSettings; sellingPlans: boolean }) {
   const { title, name, path, updatedAt } = DOCS[doc];
   const toast = useToast();
@@ -180,12 +205,12 @@ function LegalDocumentCard({ doc, site, sellingPlans }: { doc: LegalDoc; site: S
       </div>
 
       {mode === 'write' ? (
-        <Field label={`${title} in Markdown`} hideLabel error={error} hint="Markdown: # for a heading, an empty line between paragraphs, - for a list item, [text](https://…) for a link.">
+        <Field label={`${title} in Markdown`} hideLabel error={error} hint="Markdown: # for a heading, an empty line between paragraphs, - for a list item, [text](https://…) for a link. The public page shows the document’s name as its title, above your text.">
           <Textarea rows={14} value={text} onChange={(event) => setText(event.target.value)} maxLength={LEGAL_DOC_MAX_LENGTH} className="font-mono text-[0.8125rem]" spellCheck />
         </Field>
       ) : (
         <div className="max-h-[32rem] min-h-40 overflow-y-auto rounded-lg border border-line bg-canvas p-4 sm:p-5" tabIndex={0} role="group" aria-label={`Preview of ${name}`}>
-          {text.trim() === '' ? <p className="text-sm text-muted">Nothing to preview yet.</p> : <Markdown>{text}</Markdown>}
+          {text.trim() === '' ? <p className="text-sm text-muted">Nothing to preview yet.</p> : <Markdown>{asPublished(text)}</Markdown>}
         </div>
       )}
       {mode === 'preview' && error ? (

@@ -37,6 +37,8 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-info}
       REGISTRATION: ${REGISTRATION:-open}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      SUPPORT_EMAIL: ${SUPPORT_EMAIL:-}
+      KEEP_ALIVE_TIMEOUT_MS: ${KEEP_ALIVE_TIMEOUT_MS:-}
       # Optional: the platform's Claude API key for the AI coach (members can also connect their own).
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       # Optional: payments.

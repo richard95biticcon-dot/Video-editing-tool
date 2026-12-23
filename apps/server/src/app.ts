@@ -46,6 +46,8 @@ export interface GuildApp {
 }
 
 const isApiPath = (path: string): boolean => path === '/api' || path.startsWith('/api/');
+/** A request path as it may appear in a log line: a password reset token in it is a credential and is left out. */
+const loggedPath = (path: string): string => path.replace(/^(\/api\/auth\/reset\/|\/reset\/).+$/, '$1[token]');
 
 /**
  * Builds the whole server: configuration, database (migrations included), services, every module and the
@@ -185,7 +187,7 @@ export function createApp(options: CreateAppOptions = {}): GuildApp {
         if (err.status >= 400 && err.status < 500) return c.json(failure('bad_request', 'The request is not valid'), err.status);
       }
       // Anything else is a bug or an outage: log everything, tell the client nothing about the internals.
-      log.error(`Unhandled error on ${c.req.method} ${c.req.path}`, { error: err });
+      log.error(`Unhandled error on ${c.req.method} ${loggedPath(c.req.path)}`, { error: err });
       if (!api) return c.text('Something went wrong on our side. Please try again.', 500);
       return c.json(failure('internal', 'Something went wrong on our side. Please try again.'), 500);
     });
@@ -199,7 +201,7 @@ export function createApp(options: CreateAppOptions = {}): GuildApp {
       const started = performance.now();
       await next();
       if (isApiPath(c.req.path)) {
-        log.debug(`${c.req.method} ${c.req.path} ${c.res.status} ${Math.round(performance.now() - started)}ms`);
+        log.debug(`${c.req.method} ${loggedPath(c.req.path)} ${c.res.status} ${Math.round(performance.now() - started)}ms`);
       }
     });
     app.use('*', securityHeaders(config, csp));

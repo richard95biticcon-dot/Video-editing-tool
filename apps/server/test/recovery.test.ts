@@ -107,6 +107,18 @@ describe('password recovery', () => {
     expect((await t.anon.get<PasswordResetStatus>('/api/auth/reset/short')).data).toEqual({ valid: false });
   });
 
+  it('never writes a reset token to the log, even at the most talkative level', async () => {
+    const lines: string[] = [];
+    t = createTestApp({ logLevel: 'debug', logSink: (_level, line) => void lines.push(line) });
+    const admin = await t.signUp({ role: 'admin' });
+    const ada = await t.signUp();
+    const token = tokenOf(await issue(admin, ada));
+    await t.anon.get(`/api/auth/reset/${token}`);
+    await t.anon.post('/api/auth/reset', { token, newPassword: NEW_PASSWORD });
+    expect(lines.some((line) => line.includes('/api/auth/reset/[token]'))).toBe(true);
+    expect(lines.join('\n')).not.toContain(token);
+  });
+
   it('is for admins only, and only for accounts that exist', async () => {
     t = createTestApp();
     const admin = await t.signUp({ role: 'admin' });
