@@ -1,1 +1,379 @@
-# Video-editing-tool
+# Marketers Guild
+
+A membership community and learning platform for people who love marketing. One codebase runs in the browser,
+installs on phones as a PWA (with Capacitor shells for the app stores) and ships as standalone desktop software
+(Electron).
+
+- **A lesson library**: 1,920 lessons in 48 tracks (about 2.1 million words, 190 hours of reading). Every lesson
+  credits the thinkers it builds on, adds an upgrade of its own, and ends with an action step and a quiz.
+- **A community**: 13 spaces, posts, threaded comments, reactions, follows, mentions, a member directory, direct
+  messages, events with RSVP and calendar files, notifications, reports and a moderation queue.
+- **Progress that feels good**: XP, levels, streaks, a weekly goal, 26 badges and week / month / all-time
+  leaderboards.
+- **An AI coach** that knows the lesson you are reading and your business, plus four structured tools (Offer
+  Grader, Hook Lab, Copy Critique, Lesson Action Plan). It runs on Claude through a platform API key that spends
+  members' credits, or on a member's own key.
+- **Membership**: free, Pro and Elite plans, Stripe subscriptions, upgrade codes, invites and admin grants.
+- **An admin console**: overview, members, moderation, invites, content health, settings, audit log.
+
+"Marketers Guild" is a working title. The name, tagline, support address and legal name live in
+`packages/shared/src/brand.ts` and nowhere else.
+
+`CLAUDE.md` is the architecture guide for anyone changing the code. This file is for running, configuring and
+shipping the product.
+
+## Quick start
+
+Node 22.13 or newer. There are no native dependencies: the database is Node's built-in SQLite.
+
+```bash
+npm ci
+npm run seed     # optional: six demo members and demo activity (development only)
+npm run dev      # API on http://localhost:8787, web app on http://localhost:5173 (hot reload)
+```
+
+Open http://localhost:5173. Without the seed, the first account you register becomes the admin. With it, sign in
+as one of the demo accounts (password `guild-demo-password`):
+
+| Account | Role | Plan |
+| --- | --- | --- |
+| `admin@demo.example.com` | admin | Elite |
+| `maya@demo.example.com` | moderator | Elite |
+| `leo@demo.example.com`, `priya@demo.example.com` | member | Pro |
+| `sam@demo.example.com`, `jo@demo.example.com` | member | Free (Jo has not finished onboarding) |
+
+Demo data is labelled as such, lives only on `@demo.example.com` accounts, and the seed refuses to run against a
+production configuration. Delete `data/` to start from an empty database.
+
+To run it the way production does:
+
+```bash
+npm run build                                   # apps/web/dist and apps/server/dist/server.mjs
+APP_SECRET="$(openssl rand -base64 48)" PUBLIC_URL=http://localhost:8787 npm start
+```
+
+The server hosts the web app on the same port. `apps/server/dist/server.mjs` is a single file with every
+dependency bundled in; it needs only Node 22, the web build and the `content/` folder next to it.
+
+## Commands
+
+```bash
+npm run dev               # server + web with hot reload
+npm run build             # production build of web and server
+npm start                 # run the built server (serves the built web app)
+npm run seed              # demo members and demo data, safe to run twice
+npm run typecheck         # tsc --noEmit in every workspace
+npm test                  # unit and API tests in every workspace (vitest)
+npm run e2e               # Playwright against the production build (run "npm run build" first)
+npm run content:validate  # validate every curriculum and lesson
+npm run content:stats     # how much of the library is written and valid
+```
+
+## Configuration
+
+Everything is optional in development. Copy `.env.example` to `.env` in the repository root, or set real
+environment variables (they win over the file). Relative paths are resolved from the repository root.
+
+### Server
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `NODE_ENV` | `production` for the built server, `development` for `npm run dev` | `development`, `production` or `test`. |
+| `PORT` | `8787` | Port to listen on. |
+| `HOST` | `0.0.0.0` (`127.0.0.1` when standalone) | Interface to listen on. |
+| `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` or `silent`. |
+| `DATA_DIR` | `./data` | Folder for the SQLite database and, in development, the generated secret. |
+| `DATABASE_PATH` | `<DATA_DIR>/guild.sqlite` | The database file. |
+| `CONTENT_DIR` | `./content` | The lesson library. |
+| `CONTENT_WATCH` | `false` | Reload the library automatically when files under `CONTENT_DIR` change. |
+| `WEB_DIST` | `./apps/web/dist` | The built web app the server hosts. |
+| `APP_SECRET` | generated in development | **Required in production**, 32+ characters. Encrypts stored API keys and signs links. Keep it secret and never change it: stored keys become unreadable. |
+| `PUBLIC_URL` | `http://localhost:<PORT>` | The address members use. In production set your `https://` address: it is the origin allowed to make requests and it decides whether session cookies are `Secure`. |
+| `CORS_ORIGINS` | none | Extra origins allowed to call the API with credentials, comma separated. The native shells are always allowed. |
+| `TRUST_PROXY` | `0` | Number of reverse proxies in front of the server. Needed for correct per-client rate limits. |
+| `REGISTRATION` | `open` | `open`, `invite` or `closed`. An admin can override it in the app. The first account can always be created. |
+| `ADMIN_EMAIL` | none | The account registered with this email becomes an admin (so does the very first account). |
+| `ANTHROPIC_API_KEY` | none | The platform's Claude API key. An admin can also save one in the app; a saved key wins. |
+| `STRIPE_SECRET_KEY` | none | Turns card payments on (together with at least one price). |
+| `STRIPE_WEBHOOK_SECRET` | none | Signing secret of the webhook endpoint. |
+| `STRIPE_PUBLISHABLE_KEY` | none | Read into the configuration; checkout is a redirect to Stripe, so nothing uses it today. |
+| `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`, `STRIPE_PRICE_ELITE_MONTHLY`, `STRIPE_PRICE_ELITE_YEARLY` | none | Stripe price ids. A plan and period without a price cannot be bought. |
+| `BODY_LIMIT_BYTES` | `1048576` | Largest request body. |
+| `COOKIE_SECURE` | on in production unless `PUBLIC_URL` is `http://localhost` | Force the cookie's `Secure` flag on or off. |
+| `RATE_LIMITS` | `true` | `false` switches every rate limit off (load tests only). |
+| `SCRYPT_COST` | `32768` | Work factor of the password hash, a power of two. |
+| `GUILD_STANDALONE` | `false` | Single-user mode used by the desktop app: local interface, generated secret kept in `DATA_DIR`, cookies not `Secure`. |
+
+### Build time and shells
+
+| Variable | Used by | What it does |
+| --- | --- | --- |
+| `VITE_API_URL` | web build, mobile build | API origin when the web app is not served by the server. Required for the mobile shells, where `GUILD_API_URL` is accepted as another name for it. |
+| `VITE_ENABLE_UI_GALLERY` | web build | `true` includes the component gallery at `/dev/ui` in a production build. |
+| `GUILD_API_TARGET` | `npm run dev -w @guild/web` | Where the dev server proxies `/api` (default `http://localhost:8787`). |
+| `GUILD_APP_ID` | desktop and mobile builds | Application id under a domain you own. Set it before the first release; it can never change. |
+| `GUILD_HOMEPAGE` | desktop build | Homepage written into the installers. |
+| `GUILD_MOBILE_CLEARTEXT` | mobile build | Allows an `http://` server address for local testing. |
+| `GUILD_DESKTOP_SERVER_BUNDLE`, `GUILD_DESKTOP_WEB_DIST`, `GUILD_DESKTOP_CONTENT_DIR` | desktop app | Point the shell at builds outside the default locations. |
+| `GUILD_DESKTOP_DEVTOOLS`, `GUILD_DESKTOP_NO_SANDBOX`, `GUILD_DESKTOP_DISABLE_GPU` | desktop app | Debugging and CI switches (see `apps/desktop/README.md`). |
+| `E2E_PORT` | `npm run e2e` | Port of the throwaway server the end-to-end tests start (default `8791`). |
+
+## The lesson library
+
+The library is plain files under `content/`:
+
+```
+content/tracks.json                      the 48 tracks and their categories
+content/curriculum/<track>.json          the planned lessons of a track: slug, title, level, module, order
+content/lessons/<track>/<slug>.md        one lesson: frontmatter, eight fixed sections, a three-question quiz
+content/LESSON_FORMAT.md                 the format, the writing standard and the honesty rules
+```
+
+How it works:
+
+- At start-up the server reads and validates every lesson and keeps the valid ones in memory. **A file that fails
+  validation is never shown to members**; it is listed under Admin > Content with its errors.
+- Lessons are never sent to the browser in bulk. The web bundle contains no lesson text; pages fetch a library
+  overview (about 27 KB), one track (about 25 KB) or one lesson (about 10 KB) at a time.
+- Search is a SQLite FTS5 index over titles, summaries and bodies. It is rebuilt when the library changes and
+  reused on restart when it has not. A locked lesson can be found, but never by a snippet of its body.
+- **Access**: module 1 of every track (5 lessons, 240 in total) is free; the rest needs Pro. The rule is one
+  function, `canAccessLesson` in `packages/shared/src/plans.ts`. A locked lesson returns its title, summary,
+  objectives and credits, never its body or quiz. Quiz answers are graded on the server and never sent ahead.
+- Passing a quiz and marking a lesson complete are separate actions. A track is complete when every published
+  lesson in it is complete.
+
+Adding or changing a lesson:
+
+1. Add the lesson to `content/curriculum/<track>.json` (or pick a planned slug that is not written yet).
+2. Write `content/lessons/<track>/<slug>.md` following `content/LESSON_FORMAT.md`. Lessons are original writing
+   that credits its sources; they never reproduce source text and never invent facts, studies or testimonials.
+3. Validate: `node scripts/validate-lessons.mjs content/lessons/<track>/<slug>.md` (or `npm run content:validate`
+   for everything).
+4. Make it live: restart the server, press **Reload** under Admin > Content, or run with `CONTENT_WATCH=true`.
+
+A new track is a new entry in `content/tracks.json` plus its curriculum file. Member progress is stored by lesson
+id (`<track>/<slug>`), so renaming a slug orphans the progress recorded on it.
+
+## AI connections and credits
+
+The coach and the tools call Claude from the server through the official `@anthropic-ai/sdk`; the browser never
+sees a key. A request runs on one of two connections:
+
+- **The platform connection**: `ANTHROPIC_API_KEY`, or a key an admin saves under Settings > AI (the saved key
+  wins). Members spend **AI credits** against it. `GET /api/config` reports `features.ai: true` once it exists.
+- **A member's own key**, saved under Settings > AI. Requests on it spend no credits and are not limited by the
+  plan. Own keys are checked with one small request before they are saved, encrypted at rest with `APP_SECRET`
+  (AES-256-GCM), shown masked, and never returned or logged. A member whose own key is rejected is asked to fix or
+  remove it; the app does not silently fall back to the platform connection.
+
+Without either, every AI screen says so and links to the settings page; nothing else in the product depends on AI.
+
+Credits:
+
+- One credit is one US cent of API list price, computed from the token usage each response reports. The price
+  table is in `packages/shared/src/ai.ts`.
+- Plans include 25 (free), 600 (Pro) and 3,000 (Elite) credits. The balance is topped up to the plan's allowance
+  at the start of every calendar month (UTC), applied the first time the member uses anything AI that month, and
+  at once when a member moves to a higher plan. Credits above the allowance are kept.
+- A request that cannot be afforded is refused before any API call (`insufficient_credits`), and the reply length
+  is capped to what the balance covers.
+- Every change to a balance is a line in the member's ledger: usage, monthly top-ups, plan changes, admin grants
+  and admin corrections.
+- Admins choose the platform model, grant credits, and see usage under Settings > AI. The default model is
+  `claude-opus-5-6`.
+
+Replies stream over server-sent events; a refusal (`stop_reason: "refusal"`) is shown as such, and stopping a
+reply cancels the request upstream.
+
+## Membership and payments
+
+Plans are defined in `packages/shared/src/plans.ts` (names, **placeholder prices**, credits, feature lists).
+
+| Plan | Library | Community | AI |
+| --- | --- | --- | --- |
+| Explorer (free) | Module 1 of every track | Open spaces; can reply to messages | 25 credits a month, or an own key |
+| Pro | Everything | Pro spaces, starting direct messages, Pro events | 600 credits a month, AI tools |
+| Elite | Everything | Elite spaces and events | 3,000 credits a month, AI tools |
+
+A member's plan is the highest thing they are entitled to right now:
+
+- **A Stripe subscription.** Checkout and the customer portal are Stripe-hosted pages reached by redirect. Without
+  Stripe keys, every payment endpoint answers `billing_not_configured` and the upgrade page says payments are not
+  set up; codes and grants still work.
+- **A code.** Admins create codes (plan, duration, maximum uses, expiry) under Admin > Invites. Members redeem them
+  on the upgrade page; in `invite` registration mode a valid code is also what lets someone sign up.
+- **A grant** from an admin, with an optional end date. Changing a member's plan from the admin console creates one.
+
+When an entitlement ends, the member falls back to whatever is left, or to free. Unspent credits are never taken
+away on a downgrade.
+
+Setting up Stripe:
+
+1. Create four recurring prices (Pro and Elite, monthly and yearly) and set the `STRIPE_PRICE_*` variables. Make
+   the amounts match `plans.ts`, which is what the app displays.
+2. Set `STRIPE_SECRET_KEY`.
+3. Add a webhook endpoint at `<PUBLIC_URL>/api/billing/webhook` for `checkout.session.completed`,
+   `customer.subscription.*`, `invoice.paid` and `invoice.payment_failed`, and set `STRIPE_WEBHOOK_SECRET`.
+4. Enable the customer portal in the Stripe dashboard.
+
+The webhook verifies Stripe's signature over the raw body and handles duplicate and out-of-order events.
+
+## Platforms
+
+### Browser
+
+`npm run build` writes `apps/web/dist`; the server hosts it. Measured on this build: the first load is about
+212 KB gzipped (188 KB of JavaScript in 8 files, 23 KB of CSS), and every page is its own chunk (134 in all).
+Fonts are bundled; nothing loads from a CDN. The screens are built for 360 px first and switch from a bottom tab
+bar to a sidebar at 1024 px.
+
+### Installable PWA
+
+The same build is installable: a manifest, icons and a service worker (`/sw.js`). Settings > Profile explains
+how to install on each platform. Lessons and library pages a member has opened stay readable offline; sign-in,
+writes, AI, billing and messaging always go to the network, and cached member data is cleared on sign-out. A new
+version waits for the member to accept it.
+
+### Desktop (Electron)
+
+```bash
+npm ci && npm run build
+npm run start -w @guild/desktop          # run it
+npm run dist -w @guild/desktop           # installers for the platform you are on, in apps/desktop/release/
+xvfb-run -a npm run smoke -w @guild/desktop   # the end-to-end smoke test (Linux without a display)
+```
+
+On first run the app asks whether to **use this computer** (it starts the same server bundle inside the app on a
+loopback port, with the database in the user data folder and the library shipped inside the app) or to **connect
+to a community** someone hosts. Details, signing and command-line switches: `apps/desktop/README.md`.
+
+### Mobile (Capacitor)
+
+```bash
+cd apps/mobile
+VITE_API_URL=https://guild.example.com npm run build:web
+npm run sync:android && npm run open:android      # needs Android Studio
+npm run add:ios && npm run open:ios               # on a Mac with Xcode
+```
+
+The shells carry the web build and talk to your server with bearer tokens. The server address is compiled in, so
+each community builds its own app. Details: `apps/mobile/README.md`.
+
+## Deployment
+
+One Node process, one SQLite file, one folder of lessons.
+
+**Docker**
+
+```bash
+echo "APP_SECRET=$(openssl rand -base64 48)" >> .env
+echo "PUBLIC_URL=https://guild.example.com" >> .env
+docker compose up -d --build
+```
+
+The image runs as a non-root user on a read-only file system with the database on the `guild-data` volume
+(`/data`) and a health check on `/api/health`.
+
+**Without Docker**
+
+```bash
+npm ci && npm run build
+NODE_ENV=production APP_SECRET=... PUBLIC_URL=https://guild.example.com node apps/server/dist/server.mjs
+```
+
+Checklist:
+
+- Put it behind a TLS-terminating reverse proxy and set `PUBLIC_URL` to the public address and `TRUST_PROXY` to
+  the number of proxies. Do not buffer `/api/stream` or `/api/ai/chat` (server-sent events), and allow long-lived
+  connections on them.
+- Register the first account yourself (or set `ADMIN_EMAIL`): it becomes the admin.
+- Back up `DATA_DIR`. The database runs in WAL mode: copy it with `sqlite3 guild.sqlite ".backup backup.sqlite"`
+  or stop the server first. Keep `APP_SECRET` with the backup, or stored API keys cannot be read.
+- Sizing, measured with the full library on the built server: about 2.3 s from start to the first answered
+  request, about 140–155 MB of memory at rest. The first start also builds the search index (about a second).
+  Reloading the library takes about 1.6 s, during which requests wait, and repeated reloads raised memory to
+  about 520 MB before it levelled off: give a server that reloads often 1 GB.
+- Rate limits and the realtime hub live in the process's memory, and SQLite is a local file: run **one**
+  instance. There is no clustering.
+- Before launch, replace the placeholders: prices in `plans.ts`, `supportEmail` and `legalName` in `brand.ts`,
+  the application ids, and the Terms and Privacy pages, which ship as labelled templates with an operator
+  checklist, not as legal text.
+
+## Tests
+
+| Command | What runs | Where |
+| --- | --- | --- |
+| `npm test` | 843 unit and API tests: server (380, including `test/integration.test.ts`, which runs the seams between all seven modules), web (427), desktop (33), mobile (3) | `apps/*/src/**/*.test.ts(x)`, `apps/server/test/` |
+| `npm run e2e` | 8 Playwright tests of the production build in Chromium: sign-up, onboarding, a lesson with its quiz, the lesson discussion, community, search, plans, the admin console, every main route at desktop and phone width | `e2e/` |
+| `npm run smoke -w @guild/desktop` | 23 checks of the Electron app | `apps/desktop/scripts/smoke.mjs` |
+| `node apps/web/src/platform/tooling/verify-pwa.mjs --url=<server>` | Manifest, icons, offline reading, cache hygiene, update flow | needs a running built server |
+| `npm run content:validate` | Every curriculum and lesson file | `scripts/` |
+
+Tests never use the real library or a real network: server tests and the end-to-end tests run on a temporary
+database and the fixture library in `apps/server/test/fixtures/content`; Claude and Stripe are replaced by fakes.
+
+## Layout
+
+```
+apps/server      Hono API on Node 22 + node:sqlite. src/core (shared services), src/modules/<name> (features)
+apps/web         React 19 + Vite + Tailwind 4. src/app (shell), src/ui (design system), src/features/<name>
+apps/desktop     Electron shell
+apps/mobile      Capacitor shell (Android project committed, iOS generated on a Mac)
+packages/shared  Contracts used by server and clients: types, zod schemas, plans, brand, domain events
+packages/content Parser, validator and loader of the lesson library
+content/         The library
+scripts/         Content validators and stats
+e2e/             Playwright end-to-end tests
+```
+
+Server modules (learning, community, messaging, gamification, ai, billing, admin) never import each other. They
+talk through typed domain events (`packages/shared/src/events.ts`) and the HTTP API. `CLAUDE.md` documents the
+conventions with working examples.
+
+## What is not done, and what is not verified
+
+Not verified against the real thing:
+
+- **Claude API.** No API key was available. Every model call in tests goes through a fake client or a local stub
+  of the API, so real model behaviour, the quality of the structured tool results, refusal fallbacks and prompt
+  cache hits are untested. The price table for credits must be checked against the current pricing page, and the
+  default model may need 30-day data retention enabled on the API account.
+- **Stripe.** All Stripe traffic in tests is mocked. Checkout, the portal and real webhook deliveries have never
+  run against a Stripe account.
+- **Docker.** The image and the compose file have not been built or started (no Docker daemon here); only the
+  dependency layer and the runtime command were simulated.
+- **GitHub Actions.** Neither workflow has run.
+- **Installers.** Linux packages were built but not installed; macOS and Windows installers, signing and
+  notarization were never built. The desktop app itself passes its smoke test on Linux with the full library.
+- **Native mobile.** The Android project has never been compiled and the iOS project is not generated (no SDKs
+  here). The native glue is unit-tested only.
+- **Real devices and assistive technology.** The app was checked in desktop Chromium at phone and desktop sizes,
+  not on a physical phone, in Safari or Firefox, or with a screen reader. The install prompts for iOS and macOS
+  are written from platform documentation.
+- **Load.** Nothing was load-tested. Response times above are single-request measurements.
+
+Not built:
+
+- **Email.** The server sends none: no verification, no password reset, no notification digests. A member who
+  forgets their password needs an admin; changing the email address goes through support. The
+  `emailNotifications` setting is stored and does nothing yet.
+- **Uploads.** No image or file uploads; avatars are a URL or generated initials.
+- **Account deletion and data export** are not self-service.
+- **Horizontal scaling**, as noted under Deployment.
+- **Offline in the native shells.** Offline reading is a PWA feature; the Electron and Capacitor shells do not
+  register the service worker.
+- **Push notifications.** Notifications are in-app and realtime only.
+
+Known limitations:
+
+- A report can name a post or comment id that does not exist; it shows in the queue as "no longer exists".
+- A post's comment counter still counts comments by members who were later suspended, though the comments are
+  hidden.
+- The leaderboard is cached for up to 10 seconds.
+- Two simultaneous AI requests from one member can together spend slightly more than the balance; the charge
+  stops at zero and the operator absorbs the difference. A stopped reply is charged on an estimate of its length.
+- Members are refilled by calendar month, not by their billing date.
+- The demo seed creates accounts at seed time, so demo members show a tenure of zero days next to weeks of
+  activity.
+- Plan prices, the support address, the legal name, the application ids and the legal pages are placeholders.

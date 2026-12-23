@@ -76,7 +76,7 @@ npm run content:stats      # how much of the library is written and valid
   shells, and `ApiError`). `src/lib/realtime.ts` exposes the server-sent event stream.
 - **Features** live in `src/features/<name>/` and export `routes` (and optionally `publicRoutes` and `nav`) from
   `index.tsx`; `src/app/router.tsx` composes them. Features do not import each other's internals. The only
-  cross-feature imports are the **slot components** below, which always exist (as stubs until implemented).
+  cross-feature imports are the **slot components** below.
 - Mobile first: every screen must work at 360px wide with touch targets of at least 44px, and scale up to desktop.
   The shell shows a bottom tab bar on small screens and a sidebar on large ones, and respects safe-area insets.
 - Every data view handles loading (skeletons), empty and error states. Forms show field-level validation errors.
@@ -148,8 +148,7 @@ apps/server/test/fixtures/content the fixture library for tests: 2 tracks, 6 val
 packages/shared/src/<feature>.ts  YOUR contract (types + zod schemas), imported as '@guild/shared/<feature>'
 ```
 
-- Each of the seven modules is a stub today (`defineModule({ name, migrations: [], register() {} })`). Replace
-  the contents of `src/modules/<name>/index.ts`; the registry already imports it.
+- All seven modules are implemented. A new module is a new directory plus one line in the registry.
 - Import core things only from `'../../core/index.ts'` (relative imports carry the `.ts` extension) and
   contracts from `'@guild/shared'` / `'@guild/shared/<feature>'`. Never import another module's directory.
 - Namespacing: routes under `/api/<name>/...` (a short alias such as `/api/tracks` is fine for your own
@@ -479,7 +478,25 @@ bus.emit('lesson.completed', { userId, lessonId, trackId, firstTime: true });   
   returns. In a test, `await t.settled()` waits for the asynchronous ones.
 - Emit **after** your own write is committed (outside `db.transaction`), so subscribers read the new state.
 - The core emits `user.registered`, `user.onboarded` and `tier.changed`. Every other event in `DomainEvents`
-  belongs to the module its name points at; nobody emits it until that module does.
+  belongs to the module its name points at. Two are open to any module: `admin.action` (a staff action for the
+  audit log, recorded by admin) and `credits.adjusted` (an AI credit balance changed outside the AI module,
+  recorded in the member's credit ledger by ai). Emit `credits.adjusted` whenever you pass `aiCredits` to
+  `users.setTier` or call `users.setCredits` / `adjustCredits` yourself.
+
+### Contracts between modules
+
+These endpoints are called by another feature's web code, so their paths and shapes are fixed:
+
+| Endpoint | Owner | Used by |
+| --- | --- | --- |
+| `GET /api/search/lessons?q=`, `GET /api/search/community?q=` → `SearchHit[]` | learning, community | the search page (learning) |
+| `GET /api/posts?lessonId=` → `Page<Post>` (locked like the lesson) | community | the lesson discussion |
+| `GET /api/posts/:id`, `DELETE /api/posts/:id`, `GET /api/comments/:id`, `DELETE /api/comments/:id` | community | the moderation queue (admin) |
+| `POST /api/reports` | admin | the report dialog (community) |
+| `GET /api/users/:userId/learning-stats`, `GET /api/users/:userId/badges` | learning, gamification | the profile page (community) |
+
+`apps/server/test/integration.test.ts` runs these seams, and the event chains between modules, with the whole
+registry loaded. `e2e/` runs the same journeys in a browser against the production build.
 
 ### How to send a realtime message
 
@@ -690,7 +707,8 @@ shows every component of the kit in both themes.
 ```
 apps/web/
   index.html, vite.config.ts      foundation. Manifest, theme colour and <title> are generated from BRAND.
-  public/                         favicon, app icons, theme-init.js. There is no service worker yet.
+  public/                         favicon, app icons, theme-init.js. The service worker (/sw.js) is built from
+                                  src/platform/sw by the plugin in src/platform/tooling.
   src/main.tsx                    calls initPlatform() once, then renders <App />
   src/app/                        FOUNDATION, do not edit: App (providers), router, registry, feature contract,
                                   shell (sidebar, top bar, bottom tabs, /me hub), auth screens, /home, settings
@@ -701,12 +719,13 @@ apps/web/
   src/styles/                     tokens.css (design tokens) and index.css (Tailwind theme, type scale, prose)
   src/test/                       setup.ts and utils.tsx (mockApi, renderApp, makeUser ...)
   src/features/<name>/            YOURS: index.tsx (routes / publicRoutes / nav), pages/, widgets/, slot files
-  src/platform/                   the platform team's: index.ts (initPlatform), InstallPrompt.tsx, install.ts
+  src/platform/                   the platform team's: index.ts (initPlatform), InstallPrompt.tsx, the service
+                                  worker (sw/), native shell glue (native.ts), build tooling (tooling/)
 ```
 
 - Imports use the `@/` alias and always carry the file extension: `import { api } from '@/lib/api.ts'`.
-- Every route below already exists and renders `StubPage` (or a small stand-in). Replace the contents of the page
-  file; keep its path and its default export. The same goes for every slot component.
+- Every route below exists and is implemented. Keep a page's path and its default export when you change it; the
+  same goes for every slot component. `StubPage` remains for a route that is added before its page is built.
 - Features never import each other's files, except the slot components in the table near the top of this
   document.
 - Every page renders exactly one `<h1>`: `PageHeader` does it; a page that is only a state uses
@@ -719,7 +738,7 @@ Routes that exist, by feature (`src/features/<name>/pages/<File>.tsx`, unless no
 | `onboarding` | public: `/` (LandingPage), `/pricing`, `/terms`, `/privacy`, `/guidelines`, `/sources`; app: `/welcome` (no shell), `/settings` (redirects to `/settings/profile`), `/settings/profile`, `/settings/account`, `/settings/appearance`, `/settings/learning` |
 | `learning` | `/learn` (LibraryPage), `/learn/paths`, `/learn/:trackId`, `/learn/:trackId/:lessonSlug`, `/search`, `/saved` |
 | `community` | `/community` (FeedPage), `/community/s/:spaceSlug`, `/community/post/:postId`, `/members`, `/u/:handle` (ProfilePage) |
-| `messaging` | `/messages`, `/messages/:conversationId`, `/notifications`, `/events`, `/events/:eventId` |
+| `messaging` | `/messages` (`?to=<handle>` starts a conversation), `/messages/:conversationId`, `/notifications`, `/events`, `/events/new`, `/events/:eventId`, `/events/:eventId/edit` |
 | `gamification` | `/leaderboard`, `/achievements` |
 | `ai` | `/coach`, `/coach/:conversationId`, `/tools`, `/tools/:toolId`, `/settings/ai` |
 | `billing` | `/upgrade`, `/settings/billing` |

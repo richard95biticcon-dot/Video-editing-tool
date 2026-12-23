@@ -7,7 +7,7 @@ export interface Plan {
   /** whole currency units; 0 for the free plan. Placeholder pricing — set real prices before launch. */
   priceMonthly: number;
   priceYearly: number;
-  /** AI coach credits granted at the start of every billing month */
+  /** AI coach credits: the balance is topped up to this at the start of every calendar month (UTC) and when the member moves up to the plan */
   monthlyAiCredits: number;
   features: string[];
   highlighted?: boolean;

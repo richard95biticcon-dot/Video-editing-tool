@@ -136,7 +136,7 @@ const QUESTIONS: ReadonlyArray<FaqItem> = [
     answer: (
       <p>
         Credits are what conversations with the AI coach spend when they run on this community's AI account. Each plan refills its credits at the start of
-        every billing month. Reading lessons, taking quizzes and using the community never spends credits.
+        every calendar month, and tops them up at once when you move to a higher plan. Reading lessons, taking quizzes and using the community never spends credits.
       </p>
     ),
   },

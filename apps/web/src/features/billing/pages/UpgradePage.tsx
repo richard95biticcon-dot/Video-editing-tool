@@ -314,7 +314,7 @@ export default function UpgradePage() {
               you paid for, then your account moves to {planName('free')}.
             </li>
             <li>
-              <strong className="font-semibold">AI credits refill with each billing period.</strong> {PLANS.filter((plan) => plan.priceMonthly > 0)
+              <strong className="font-semibold">AI credits refill at the start of every month.</strong> {PLANS.filter((plan) => plan.priceMonthly > 0)
                 .map((plan) => `${plan.name} includes ${formatNumber(plan.monthlyAiCredits)}`)
                 .join(', ')}{' '}
               a month. Connecting your own AI key removes the limit on any plan.
