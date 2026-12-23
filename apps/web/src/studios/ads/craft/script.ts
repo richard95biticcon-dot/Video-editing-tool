@@ -316,7 +316,7 @@ const [ONLY_NAMED, UNNAMED] = [8, 7];
 /** The first line there is for the argument of the angle. */
 const ARGUES = 6;
 /** Taken off for what the person has to fill in, for a figure that the opening has named already, and for what another hook of the test says. */
-const [OPEN, NAMED, HEARD] = [30, 2, 0.7];
+const [OPEN, NAMED, HEARD] = [30, 2, 2];
 /** When it does not fit, it may take this much longer. */
 const LONGER = [1, 1.2, 1.5, Infinity];
 

@@ -155,7 +155,7 @@ export const framingCommands = [
         rows.set(key, rows.get(key) ?? { track, asset, clips: [] }).get(key)!.clips.push(clip);
       }
       if (!rows.size) {
-        if (missing.size) throw new CommandError(`No face data for ${[...missing].join(', ')}.`, 'Run the analyze_media tool on it first, or frame it by hand with set_clip x and y.');
+        if (missing.size) throw new CommandError(`No face data for ${[...missing].join(', ')}.`, ctx.actor === 'ai' ? 'Run the analyze_media tool on it first, or frame it by hand with set_clip x and y.' : 'Let it be looked through for faces first, or drag the picture where you want it.');
         throw new CommandError(stayed ? 'Every video here shows two pictures at once, which was left as it is.' : 'There are no video clips to reframe.', stayed ? 'Pass clipIds, or both: true or false, to decide it again.' : '');
       }
 

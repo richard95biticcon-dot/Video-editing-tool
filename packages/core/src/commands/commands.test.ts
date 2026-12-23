@@ -323,7 +323,7 @@ it('lets a handle, a logo or a bar stay until the picture ends, to the frame', (
     e.run('add_shape', { shape: 'progress', at: 1, toEnd: true }),
   ].map((made) => made.clipId);
   expect(ids.map((id) => [e.clip(id).start, clipEnd(e.clip(id))])).toEqual([[0, 134], [0, 134], [30, 134]]);
-  expect(() => e.run('add_text', { text: 'Late', at: 30, toEnd: true })).toThrow('The video ends before 30 s.');
+  expect(() => e.run('add_text', { text: 'Late', at: 30, toEnd: true })).toThrow('The video ends before 0:30.0.');
 });
 
 describe('putting something else in a clip', () => {
@@ -517,6 +517,21 @@ describe('copy and paste', () => {
 });
 
 describe('safety', () => {
+  it('speaks of buttons and the clock to people, and of tools and seconds to the AI', () => {
+    const why = (actor: 'human' | 'ai', name: string, input: object): string => {
+      try {
+        new Editor({ actor }).run(name, input);
+      } catch (error) {
+        return `${(error as CommandError).message} ${(error as CommandError).hint}`;
+      }
+      return '';
+    };
+    expect(why('ai', 'split_clip', { at: 90 })).toBe('There is nothing to cut at 90 s. The time must fall inside a clip, not on its edge.');
+    expect(why('human', 'split_clip', { at: 90 })).toBe('There is nothing to cut at 1:30.0. Put the playhead inside a clip, not on its edge.');
+    expect(why('ai', 'pick_out_words', { numbers: true })).toBe('There are no captions yet. Make them first with add_captions.');
+    expect(why('human', 'pick_out_words', { numbers: true })).toBe('There are no captions yet. Make them first with "Add captions".');
+  });
+
   it('protects locked tracks from the AI and tells it what to do', () => {
     const e = new Editor();
     const a = e.run('add_clip', { assetId: 'ast_wide', to: 4 });

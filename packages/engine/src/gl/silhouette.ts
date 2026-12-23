@@ -17,7 +17,10 @@ void main() {
     solid(p + ivec2(1, 0)) * 2.0 + solid(p + ivec2(1, 1)) + solid(p + ivec2(1, -1)) - solid(p - ivec2(1, 0)) * 2.0 - solid(p - ivec2(1, 1)) - solid(p - ivec2(1, -1)),
     solid(p + ivec2(0, 1)) * 2.0 + solid(p + ivec2(1, 1)) + solid(p + ivec2(-1, 1)) - solid(p - ivec2(0, 1)) * 2.0 - solid(p - ivec2(1, 1)) - solid(p - ivec2(-1, 1)));
   vec2 to = a > 0.98 ? vec2(0.0) : slope / max(length(slope), 1e-4) * (0.5 - a);
-  outColor = a > 0.02 ? vec4(to / uRange * 0.5 + 0.5, 0.0, 1.0) : vec4(0.0);
+  // Specks and haze that a cut-out leaves behind are hardly seen, until a line goes around every one of them. An edge has something solid beside it.
+  float most = a;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) most = max(most, solid(p + ivec2(x, y)));
+  outColor = a > 0.02 && most > 0.35 ? vec4(to / uRange * 0.5 + 0.5, 0.0, 1.0) : vec4(0.0);
 }`,
 };
 

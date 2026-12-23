@@ -135,9 +135,9 @@ describe('extend edit', () => {
     expect(e.layout('main')).toEqual([[120, 210]]);
     e.run('extend_edit', { to: 0, clipIds: [clipId] });
     expect(e.layout('main')).toEqual([[90, 210]]);
-    expect(e.lastNotes[0]).toContain('Stopped at 3s');
+    expect(e.lastNotes[0]).toContain('Stopped at 0:03.0,');
     expect(() => e.run('extend_edit', { to: 0, clipIds: [clipId] })).toThrow('cannot go earlier');
-    expect(() => e.run('extend_edit', { to: 3, clipIds: [clipId] })).toThrow('already at 3s');
+    expect(() => e.run('extend_edit', { to: 3, clipIds: [clipId] })).toThrow('already at 0:03.0');
   });
 });
 

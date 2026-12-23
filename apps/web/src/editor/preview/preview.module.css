@@ -212,15 +212,31 @@
   position: absolute;
   border: 1.5px solid var(--accent);
   pointer-events: auto;
+  touch-action: none;
   cursor: move;
 }
 .maskBox[data-shape='ellipse'] {
   border-radius: 50%;
 }
+/* The line of a straight mask, with room around it to take hold of. */
+.maskLine {
+  position: absolute;
+  height: 16px;
+  margin-top: -8px;
+  transform-origin: 0 50%;
+  background: linear-gradient(var(--accent), var(--accent)) center / 100% 1.5px no-repeat;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: move;
+}
+.maskLine .spin {
+  bottom: -26px;
+}
 .placeBox {
   composes: maskBox;
-  touch-action: none;
 }
+.maskBox:focus-visible,
+.maskLine:focus-visible,
 .placeBox:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -409,9 +425,15 @@
   display: flex;
   align-items: center;
   gap: 7px;
+  max-width: calc(100% - 24px);
   padding: 4px 9px;
   border-radius: 6px;
   background: rgb(0 0 0 / 0.7);
+}
+.waiting span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .empty {
   position: absolute;

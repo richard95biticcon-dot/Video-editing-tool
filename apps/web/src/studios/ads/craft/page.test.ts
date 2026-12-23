@@ -10,7 +10,7 @@ const page = {
 
 it('sorts what a shop page says', () => {
   expect(readPage(page)).toEqual({
-    name: 'Halden 26 cm carbon steel pan', callIt: 'the Halden pan', brand: 'Halden', price: '$79', offer: '20% off until Sunday',
+    name: 'Halden 26 cm carbon steel pan', callIt: 'the Halden pan', brand: 'Halden', price: '$79', offer: '20% off until Sunday', occasion: '',
     description: page.description,
     benefits: ['Gets hotter than cast iron', 'Turns naturally non-stick'],
     features: ['1.4 kg', 'Pre-seasoned', 'Oven safe to 260 °C'],
@@ -50,6 +50,15 @@ it('reads a note that somebody typed for themselves', () => {
   expect(quotes).toEqual({ reviews: ['My whole flat smells like a cabin', 'Third order. That says it'], reviewers: { 'My whole flat smells like a cabin': 'Priya', 'Third order. That says it': 'Tom' } });
   expect(readPage({ url: '', title: 'Fig & Cedar', brand: '', price: '£28', images: [], rating: '', description: '', ...quotes, text })).toMatchObject({ offer: 'Three for 72', benefits: [], features: ['Soy wax, cotton wick, burns 50 hours', 'Free UK shipping over 40'], proof: [{ text: 'My whole flat smells like a cabin' }, { text: 'Third order. That says it' }] });
   expect(quotesIn('“Best pan ever” — Ana B., Leeds\n"No name here at all"\nHe said "hello there" once. The button says "Shop now" (Blue).')).toEqual({ reviews: ['Best pan ever', '"No name here at all"'], reviewers: { 'Best pan ever': 'Ana B.' } });
+});
+
+it('finds the last day to order, and does not take it for something the product does', () => {
+  const read = (text: string) => { const { occasion, offer, benefits, features } = readPage({ ...page, description: '', reviews: [], text }); return { occasion, offer, said: [...benefits, ...features] }; };
+  expect(read('Burns for 50 hours\nOrder by 18 Dec for Christmas delivery.')).toEqual({ occasion: 'Christmas, last orders 18 December', offer: '', said: ['Burns for 50 hours'] });
+  expect(read('Last orders for Christmas\nThursday 18 December\nBurns for 50 hours')).toEqual({ occasion: 'Christmas, last orders 18 December', offer: '', said: ['Burns for 50 hours'] });
+  expect(read("Mother's Day: last posting date is Thursday.").occasion).toBe("Mother's Day, last orders Thursday");
+  expect(read('Orders placed before December 19th arrive in time.').occasion).toBe('Last orders December 19th');
+  for (const other of ['Order by Thursday for Saturday.', 'Order before 2pm for same-day dispatch.', 'Free delivery until 18 December.', 'Order by 18 December and get 10% off.', 'Made to order by hand in Leeds.']) expect(read(other).occasion).toBe('');
 });
 
 it('copes with a page that says nothing', () => {

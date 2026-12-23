@@ -1,4 +1,4 @@
-import { exactFps, mainTrack, sequenceDuration, subtractRanges, type Asset } from '@cutroom/core';
+import { exactFps, mainTrack, musicOn, sequenceDuration, subtractRanges, type Asset } from '@cutroom/core';
 import { KeyRound, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
@@ -7,11 +7,12 @@ import { cleanly } from '../../ai/shots';
 import { Thumb } from '../../kit';
 import { clock, cx } from '../../lib/format';
 import { openSettings, showError, toast, useApp } from '../../state/app';
-import { getSequence, run, runTogether, useProject, useProjectStore, useSequence } from '../../state/project';
+import { getProject, getSequence, run, runTogether, useProject, useProjectStore, useSequence } from '../../state/project';
 import { Button, Dialog, Field, Input, NumberField, Segmented, Spinner, Tag } from '../../ui';
 import { choose, inTime, kept, lengthOf, livesFromShots, partsOf, ROOM, type Part } from './parts';
 import { pick } from './pick';
 import css from './shorter.module.css';
+import { songFor } from './song';
 
 const useShorter = create<{ open: boolean }>(() => ({ open: false }));
 
@@ -70,17 +71,22 @@ function ShorterDialog() {
   const now = lengthOf(left);
   const make = () => {
     let name = '';
+    const reel = inTime(project, seq);
+    const part = reel && livesFromShots(parts) ? songFor(project, seq, left) : null;
     const ranges = cleanly(subtractRanges([{ start: 0, end: length }], left).filter((r) => r.end - r.start > 0.01));
     const done = runTogether('Shorter version', (how) => {
       ({ name } = run('duplicate_sequence', { name: `${seq.name}, ${Math.round(now)} s` }, how).output);
       if (ranges.length) run('delete_ranges', { ranges }, how);
       // Every shot that goes is up to a frame longer or shorter than its beats, and that adds up.
       const main = mainTrack(getSequence());
-      if (main && main.clips.length > 1 && inTime(project, seq)) run('snap_cuts_to_beat', { trackId: main.id, within: 0.12 }, how);
+      if (!main || main.clips.length < 2 || !reel) return;
+      const song = part && musicOn(getProject(), getSequence()).find(({ asset }) => asset.id === part.assetId);
+      if (song) run('slip_clip', { clipId: song.clip.id, by: part.by }, how);
+      run('snap_cuts_to_beat', { trackId: main.id, within: 0.12 }, how);
     });
     if (!done) return;
     close();
-    toast(`"${name}" is open.`, { detail: `"${seq.name}" is as it was.`, tone: 'ok' });
+    toast(`"${name}" is open.`, { detail: `${part ? `The song begins ${Math.round(part.by)} seconds in, where it goes with the shots that stayed. ` : ''}"${seq.name}" is as it was.`, tone: 'ok' });
   };
 
   return (

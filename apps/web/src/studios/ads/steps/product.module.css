@@ -471,6 +471,15 @@ p.failed {
   color: var(--text-2);
   border-color: var(--text-3);
 }
+.twins {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 6px;
+  font-size: 11px;
+  color: var(--text-2);
+}
 .pictureActions {
   display: flex;
   flex-wrap: wrap;

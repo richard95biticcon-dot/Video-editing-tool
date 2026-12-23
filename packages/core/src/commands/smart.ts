@@ -56,7 +56,7 @@ export const smartCommands = [
         if (last?.to === i - 1 && spoken[last.to]!.clipId === word.clipId) last.to = i;
         else pieces.push({ from: i, to: i });
       });
-      if (!pieces.length) throw new CommandError('Those words are not on the timeline.', 'Call get_transcript for the words that are currently in the edit.');
+      if (!pieces.length) throw new CommandError('Those words are not on the timeline.', ctx.actor === 'ai' ? 'Call get_transcript for the words that are currently in the edit.' : 'They were cut out before.');
       const clips = new Map(ctx.seq.tracks.flatMap((t) => t.clips).map((c) => [c.id, { start: ctx.seconds(c.start), end: ctx.seconds(clipEnd(c)) }]));
       const said = ({ from, to }: { from: number; to: number }) => spoken.slice(from, to + 1).map((w) => w.text.trim());
       const cut = pieces.map((piece) => said(piece)).map((words) => (words.length > 12 ? [...words.slice(0, 6), '…', ...words.slice(-5)] : words).join(' '));

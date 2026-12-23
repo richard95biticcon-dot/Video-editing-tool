@@ -54,7 +54,7 @@ export { sizeFor as frameFor } from './commands/firstShot';
 export { cutOffShots } from './commands/whole';
 export { lineAt as seamAt, seams } from './seams';
 export { behindAt, behindWords, enoughFor, groundFor, inkFor, mostOf, ownGround, showsOn, type Behind, type Ink } from './legible';
-export { samePicture } from './photos';
+export { samePicture, withoutTwins } from './photos';
 export * from './safe';
 export * from './transcripts';
 export { reactionsIn } from './reactions';
@@ -105,6 +105,7 @@ export type { ForeignMedia, ForeignTimelines, Lost, TimelineFormat } from './tim
 export type { FoundMedia, OpenedTimelines } from './commands/timelines';
 export * from './peaks';
 export * from './cells';
+export * from './cameraFiles';
 export * from './cards';
 export { authorIn, ratingIn, reviewCard, reviewIn, reviewOf, type ReviewCard } from './reviews';
 export { spokenCards, spokenNumbers, type SpokenCard, type SpokenNumber } from './spoken';

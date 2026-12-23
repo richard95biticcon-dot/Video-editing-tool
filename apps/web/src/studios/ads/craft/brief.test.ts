@@ -45,6 +45,13 @@ Do show steam. Never promise "24 hours hot". Price: €34.90 instead of €44.90
     expect(read('Product: Halden bottle\n\nAudience:\nCommuters\n\nBenefits:\nCold for a day.\nFits a bike.\n\nCompetitors:\nThermos cups\n\nObjections:\nIs it heavy?')).toMatchObject(wanted);
   });
 
+  it('knows the day people buy it for, and leaves the days of the job alone', () => {
+    const brief = 'Product: Halden bottle\n\nAudience:\nCommuters\n\nTimeline:\nFirst cut by 5 December.\n\n';
+    expect(read(`${brief}Delivery:\nLast orders for Christmas: 18 December.`)).toMatchObject({ occasion: ['Christmas, last orders 18 December'] });
+    expect(read(`${brief}Occasion: Father's Day`)).toMatchObject({ occasion: ["Father's Day"] });
+    expect(read(brief)).not.toHaveProperty('occasion');
+  });
+
   it('has rules for the brand kit: how to talk, what never to say, and why', () => {
     expect(rules(`# Brief
 # Tone of voice

@@ -1,5 +1,5 @@
 /** Getting files and whole folders into the project. */
-import { isFootage, numbered, type Asset, type AssetRole, type Feed } from '@cutroom/core';
+import { isFootage, numbered, RAW_ENDINGS, rawTwins, TWIN_LEFT, type Asset, type AssetRole, type Feed } from '@cutroom/core';
 import { create } from 'zustand';
 import { openTimelines, timelineIn } from '../foreign/store';
 import { api, ApiFailure, type UploadOptions } from '../lib/api';
@@ -88,7 +88,7 @@ async function tellWords(given: { file: string; asset: Asset }[], then: Paramete
 }
 
 /** Endings of films, photos and timelines that browsers do not know. */
-const FOOTAGE = /\.(mkv|mov|mxf|avi|m2?ts|braw|r3d|insv|psd|hei[cf]|dng|cr[23]|nef|arw|srt|vtt|cube|fcpxml|otio|edl)$/i;
+const FOOTAGE = new RegExp(`\\.(mkv|mov|mxf|avi|m2?ts|braw|r3d|insv|psd|hei[cf]|srt|vtt|cube|fcpxml|otio|edl|${RAW_ENDINGS.join('|')})$`, 'i');
 /** More messages than this at once would push each other away. */
 const MOST_REASONS = 3;
 const someOf = (names: string[]): string => list(names.length > 5 ? [...names.slice(0, 4), `${names.length - 4} more`] : names);
@@ -123,8 +123,11 @@ export async function giveTranscript(assetId: string, file: File): Promise<void>
 export async function importFiles(files: PickedFile[], { wordsFor, ...options }: ImportOptions = {}): Promise<Asset[]> {
   const projectId = getProject().id;
   const then = useProjectStore.getState();
-  const wanted = files.filter(({ file, path }) => !JUNK.test(file.name) && !path?.split('/').some((part) => JUNK.test(part)));
-  const skipped: { name: string; reason: string }[] = [];
+  const there = files.filter(({ file, path }) => !JUNK.test(file.name) && !path?.split('/').some((part) => JUNK.test(part)));
+  const full = ({ file, path }: PickedFile): string => `${path ?? ''}/${file.name}`;
+  const twins = rawTwins(there.map(full));
+  const wanted = there.filter((picked) => !twins.has(full(picked)));
+  const skipped = there.filter((picked) => twins.has(full(picked))).map(({ file }) => ({ name: file.name, reason: TWIN_LEFT }));
   const given: { file: string; asset: Asset }[] = [];
   const results = await Promise.all(
     wanted.map(({ file, path }) => new Promise<Asset[]>((resolve) => {
@@ -313,7 +316,9 @@ export const TIMELINE_TYPES = '.xml,.fcpxml,.otio,.edl';
 /** Transcripts with a time for every line. */
 export const TRANSCRIPT_TYPES = '.srt,.vtt';
 export const RECORDING_TYPES = `video/*,audio/*,.mkv,.mov,.mxf,.avi,.webm,${TRANSCRIPT_TYPES}`;
-export const MEDIA_TYPES = `${RECORDING_TYPES},image/*,.cube,.ttf,.otf,.woff2,${DOCS},${TIMELINE_TYPES}`;
+/** Not every system knows the files of cameras as pictures. */
+export const PICTURE_TYPES = ['image/*', ...RAW_ENDINGS.map((ending) => `.${ending}`)].join();
+export const MEDIA_TYPES = `${RECORDING_TYPES},${PICTURE_TYPES},.cube,.ttf,.otf,.woff2,${DOCS},${TIMELINE_TYPES}`;
 
 export function reportImport(error: unknown): void {
   showError(error, 'The import did not finish.');

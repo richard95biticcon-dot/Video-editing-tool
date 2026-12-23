@@ -8,7 +8,7 @@ import { list, plural } from '../../lib/format';
 import { readTable, type Table } from '../../lib/table';
 import { showError, toast } from '../../state/app';
 import { endLive, getProject, liveEdit, run, runEdits, runTogether, useProject, type Edit } from '../../state/project';
-import { importFromWeb, pickAndImport, reportImport } from '../../state/uploads';
+import { importFromWeb, pickAndImport, PICTURE_TYPES, reportImport } from '../../state/uploads';
 import { openExport } from '../../state/view';
 import { Button, Dialog, Field, IconButton, Input, Select, Spinner, TextArea } from '../../ui';
 import { bestFrame, columnsOf, fillRow, matchFields, missingPictures, rowNames, type Filled, type Match } from './rows';
@@ -176,7 +176,7 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
           <Field label={`Name of each ${kind}`} hint="A column in curly brackets is filled in here too.">{(id) => <Input id={id} value={name} maxLength={200} placeholder={`${seq.name} · {${(fields.find((f) => f.kind === 'text') ?? fields[0])?.name ?? 'Name'}}`} onChange={(e) => setName(e.target.value)} />}</Field>
         </div>
         <div className={css.out}>
-          {missing.files.length > 0 && <Notice action={<Button size="sm" icon={<ImagePlus size={13} />} onClick={() => void pickAndImport({ role: 'product', accept: 'image/*,video/*' }).catch(reportImport)}>Add</Button>}><b>{plural(missing.files.length, 'picture')} not in the library:</b> {missing.files.slice(0, 3).join(', ')}{missing.files.length > 3 ? ` and ${missing.files.length - 3} more` : ''}.</Notice>}
+          {missing.files.length > 0 && <Notice action={<Button size="sm" icon={<ImagePlus size={13} />} onClick={() => void pickAndImport({ role: 'product', accept: `${PICTURE_TYPES},video/*` }).catch(reportImport)}>Add</Button>}><b>{plural(missing.files.length, 'picture')} not in the library:</b> {missing.files.slice(0, 3).join(', ')}{missing.files.length > 3 ? ` and ${missing.files.length - 3} more` : ''}.</Notice>}
           {missing.addresses.length > 0 && <Notice action={<Button size="sm" busy={loading !== null} onClick={() => void load()}>{loading === null ? 'Load' : `${loading} of ${Math.min(MOST, missing.addresses.length)}`}</Button>}><b>{plural(missing.addresses.length, 'picture is', 'pictures are')} on the web.</b> Load {missing.addresses.length === 1 ? 'it' : 'them'} into the library first.</Notice>}
           {!ready ? (
             <p className={css.none}>{open.length ? `Choose a column for {${open[0]!.field.name}} on the left to see the rows filled in.` : 'Click into a text on the left and choose a column for it, or choose one for a picture. The first rows show up here.'}</p>

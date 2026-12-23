@@ -30,6 +30,16 @@ export function samePicture(one: Pick<Asset, 'width' | 'height' | 'tones'>, othe
   return apart <= most;
 }
 
+/** Every photo once: of those that are the same, the largest, at the place where the first of them was. */
+export function withoutTwins<T extends Pick<Asset, 'width' | 'height' | 'tones'>>(photos: readonly T[]): T[] {
+  return photos.reduce<T[]>((kept, photo) => {
+    const twin = kept.findIndex((other) => samePicture(photo, other));
+    if (twin < 0) kept.push(photo);
+    else if (photo.width > kept[twin]!.width) kept[twin] = photo;
+    return kept;
+  }, []);
+}
+
 const CAMERA = ['push-in', 'pan-right', 'pull-out', 'pan-left'];
 /** Enlarged more than this, a photo from a web page looks out of focus. */
 const LARGEST = 2.5;

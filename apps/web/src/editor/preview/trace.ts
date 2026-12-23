@@ -142,7 +142,22 @@ export const turn = (x: number, y: number, degrees: number): Place => {
   return { x: x * c - y * s, y: x * s + y * c };
 };
 
+/** Half of what is seen of a line that has left its box, in pixels. */
+const ASTRAY = 60;
+
 export const scaled = (box: Box, k: number): Box => ({ cx: box.cx * k, cy: box.cy * k, width: box.width * k, height: box.height * k, rotation: box.rotation });
+
+/** How far a line through a place in a box runs until it leaves the box, in both directions. Beside the box it stays a short piece. */
+export function acrossBox({ width, height }: Pick<Box, 'width' | 'height'>, { x, y }: Place, degrees: number): [back: number, on: number] {
+  const [c, s] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+  let [back, on] = [-Infinity, Infinity];
+  for (const [size, at, way] of [[Math.abs(width), x, c], [Math.abs(height), y, s]] as const) {
+    const [a, b] = [(-at * size) / way, ((1 - at) * size) / way];
+    if (Math.abs(way) > 1e-6) [back, on] = [Math.max(back, Math.min(a, b)), Math.min(on, Math.max(a, b))];
+    else if (at < 0 || at > 1) return [-ASTRAY, ASTRAY];
+  }
+  return back < on ? [back, on] : [-ASTRAY, ASTRAY];
+}
 
 /** From fractions of a box, counted from its top left corner, to the picture it lies on, and back. */
 export function outOf<P extends Place>({ cx, cy, width, height, rotation }: Box, p: P): P {

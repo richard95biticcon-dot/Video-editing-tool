@@ -3,6 +3,7 @@
  * phone or camera they are from, and nobody has to work out time zones.
  */
 import { photoExif } from './heif';
+import { rawExif } from './raw';
 import { readExif, type Still } from './still';
 
 /** What a file says itself, like 2026-12-12T10:15:00. `utc` when it only tells the time in Greenwich. */
@@ -37,7 +38,7 @@ export function clockOfFilm(find: Find, makers: string): Clock | undefined {
 
 /** A photo whose date cannot be read is still a photo. */
 export async function clockOfPhoto(path: string, { format }: Pick<Still, 'format'>): Promise<Clock | undefined> {
-  const exif = await (format === 'heic' || format === 'avif' ? photoExif(path) : readExif(path, format)).catch(() => null);
+  const exif = await (format === 'raw' ? rawExif(path) : format === 'heic' || format === 'avif' ? photoExif(path) : readExif(path, format)).catch(() => null);
   const [, year, month, day, time] = /^(\d{4}):(\d\d):(\d\d) (\d\d:\d\d:\d\d)$/.exec(exif?.taken ?? '') ?? [];
   return year ? known(`${year}-${month}-${day}T${time}`) : undefined;
 }

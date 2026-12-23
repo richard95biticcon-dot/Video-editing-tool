@@ -14,6 +14,7 @@ Fields
 - category: what kind of thing it is, in one or two words.
 - price: as written.
 - offer: a discount, bundle or deadline that is running now. Free shipping and return terms are not an offer.
+- occasion: the day people buy it for as a present, such as Christmas, with the last day to order when it is given: "Christmas, last orders 18 December".
 - description: one or two plain sentences saying what it is and what it does.
 - benefits: what it does for people. Something you could film happening. Short: "Eggs slide right off".
 - features: materials, parts, numbers and methods. What makes it work.
@@ -34,7 +35,7 @@ people: one to three groups who buy this, only when the material shows them. Eac
 How much people know
 ${awarenessGuide}`;
 
-const FIELDS = ['name', 'callIt', 'category', 'price', 'offer', 'description', 'benefits', 'features', 'objections', 'competitors', 'proof', 'pains', 'desires', 'language'] as const satisfies FactField[];
+const FIELDS = ['name', 'callIt', 'category', 'price', 'offer', 'occasion', 'description', 'benefits', 'features', 'objections', 'competitors', 'proof', 'pains', 'desires', 'language'] as const satisfies FactField[];
 const fact = z.object({
   field: z.enum(FIELDS), text: z.string(),
   proof_kind: z.enum(['testimonial', 'stat', 'award', 'study', 'press', 'guarantee']).nullable().describe('Only for proof.'),
@@ -43,7 +44,7 @@ const fact = z.object({
 const people = z.object({ name: z.string(), pains: z.array(z.string()), desires: z.array(z.string()), language: z.array(z.string()), awareness: z.enum(['unaware', 'problem', 'solution', 'product', 'most']), why: z.string() });
 const schema = z.object({ facts: z.array(fact), people: z.array(people) });
 
-const LIMITS: Partial<Record<FactField, number>> = { name: 200, callIt: 80, category: 200, price: 100, offer: 500, description: 6000 };
+const LIMITS: Partial<Record<FactField, number>> = { name: 200, callIt: 80, category: 200, price: 100, offer: 500, occasion: 200, description: 6000 };
 
 /** One finished fact. It starts ticked only when the words it was read from are really there. */
 export function readFact(item: unknown, text: string): FoundFact | null {

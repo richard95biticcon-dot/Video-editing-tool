@@ -1,5 +1,6 @@
 /** Reads a shop page without AI: what can be recognised by its shape. Everything found is shown for the person to confirm. */
 import type { ProductPage, ProofPoint } from '@cutroom/core';
+import { lastOrdersIn } from './known';
 import { asOutcome, asPain, asPrice, asRival, countWords, lower, overlap, sameLine, spokenName, upper } from './wording';
 
 export interface Found {
@@ -8,6 +9,8 @@ export interface Found {
   brand: string;
   price: string;
   offer: string;
+  /** What people buy it for, with the last day to order. */
+  occasion: string;
   description: string;
   benefits: string[];
   features: string[];
@@ -131,14 +134,15 @@ export function readPage(page: ProductPage): Found {
   const isOffer = (c: string) => !guarantee.includes(c) && (SEVERAL.test(c) || OFFER.test(c));
   const [offer = '', ...others] = all.filter(isOffer).map((c) => upper(SEVERAL.exec(c)?.[0] ?? c));
   const price = asPrice(page.price) ?? page.price.trim();
-  const rest = all.filter((c) => !guarantee.includes(c) && !isOffer(c) && !/^[$€£]?\s?\d+(?:[.,]\d+)?\s?[$€£]?$/.test(c) && !RATING.test(c) && !saysPrice(c, price));
+  const last = lastOrdersIn(all.filter((c) => !isOffer(c)));
+  const rest = all.filter((c) => !guarantee.includes(c) && !isOffer(c) && !last?.said.includes(c) && !/^[$€£]?\s?\d+(?:[.,]\d+)?\s?[$€£]?$/.test(c) && !RATING.test(c) && !saysPrice(c, price));
   const features = [...rest.filter((c) => MEASURE.test(c) || MADE.test(c) || SENT.test(c)), ...others].slice(0, 8);
   const benefits = [...new Set([...sensed, ...page.description.split(/(?<=[.!?])\s+/).flatMap(claimsOf), ...rest.filter((c) => !features.includes(c) && !claimsOf(c).length && countWords(c) <= 9)])].slice(0, 8);
   const rating = page.rating.trim();
   const [stars, count] = [/\d(?:[.,]\d)?/.exec(rating)?.[0], /(\d[\d.,]{1,}|\d+)\s*(?:reviews?|ratings?)/i.exec(rating)?.[1]];
   return {
     name, callIt: spokenName(name), brand: page.brand.trim(),
-    price, offer,
+    price, offer, occasion: last?.occasion ?? '',
     description: page.description.trim(),
     benefits, features,
     competitors: rivalsIn([page.description, page.text, ...reviews].join('. ')).slice(0, 4),

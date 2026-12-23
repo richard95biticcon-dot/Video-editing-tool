@@ -319,6 +319,23 @@ test('cut-outs have no dark fringe and come back with straight colour', async ()
   }
 });
 
+test('a line around a cut-out leaves out the specks beside it', async () => {
+  library.add('specks', drawing(200, 200, (ctx) => {
+    ctx.fillStyle = '#00ff00';
+    ctx.fillRect(60, 60, 80, 80);
+    ctx.globalAlpha = 0.25;
+    for (const at of [10, 30, 170, 188]) ctx.fillRect(at, at, 3, 3);
+    ctx.fillRect(100, 20, 60, 2);
+  }), { hasAlpha: true });
+  const lined = await draw(only(clip('image', { assetId: 'specks', fit: 'contain', stroke: { color: '#ff0000', width: 80 } })), library, 270, 480, 0, { transparent: true });
+  // The picture fills the width, so one of its pixels is 1.35 of the canvas, and the line is 20 wide.
+  const [x, y] = [(px: number) => Math.round(px * 1.35), (py: number) => Math.round(105 + py * 1.35)];
+  const red = (px: number, py: number) => lined.at(x(px), y(py))[0] > 200 && lined.at(x(px), y(py))[3] > 200;
+  assert(red(52, 100) && red(100, 148), 'there is no line around it');
+  for (const at of [11, 31, 171, 189]) assert(!red(at + 5, at), `a line goes around the speck at ${at}`);
+  assert(!red(130, 26), 'a line goes around the haze');
+});
+
 test('a matte in its own picture becomes the alpha channel', async () => {
   const matte = await createImageBitmap(drawing(270, 480, (ctx) => { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 135, 480); }));
   library.add('matted', await createImageBitmap(pixelsOf('photo').canvas()), { hasAlpha: true }, { matte, premultiplied: false });

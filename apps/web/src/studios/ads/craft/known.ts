@@ -176,9 +176,14 @@ const PRESENTS: [RegExp, string][] = [
 /** Days in everybody's calendar, as opposed to somebody's birthday. */
 const ON_A_DATE = /^(?:Christmas|Hanukkah|Eid|Diwali|Easter)$|Day$/;
 const PRESENT = /\b(?:gifts?|gifting|presents?|to give)\b/i;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
-/** A date or a weekday. Black Friday is neither: it says when something begins, not until when to order. */
-const DATE = new RegExp(`\\b(?:(?:the )?\\d{1,2}(?:st|nd|rd|th)?(?: of)? ${MONTH}|${MONTH} \\d{1,2}(?:st|nd|rd|th)?|(?<!\\b(?:black|good|cyber|easter) )(?:mon|tues|wednes|thurs|fri|satur|sun)day)\\b`, 'i');
+const DATE = new RegExp(`\\b(?:(?:the )?\\d{1,2}(?:st|nd|rd|th)?(?: of)? ${MONTH}|${MONTH} \\d{1,2}(?:st|nd|rd|th)?)\\b`, 'i');
+/** Black Friday says when something begins, not until when to order. */
+const WEEKDAY = /(?<!\b(?:black|good|cyber|easter) )\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b/i;
+/** "18 Dec" the way it is said: "18 December". */
+const dateIn = (text: string): string | undefined => DATE.exec(text)?.[0].replace(new RegExp(`\\b${MONTH}\\b`, 'i'), (m) => MONTHS.find((name) => name.slice(0, 3).toLowerCase() === m.slice(0, 3).toLowerCase())!);
+const dayIn = (text: string): string | null => dateIn(text) ?? WEEKDAY.exec(text)?.[0] ?? null;
 
 export interface Occasion {
   /** "Christmas", or what was typed when it is none of the usual ones. */
@@ -198,7 +203,25 @@ export function occasionOf(product: Product): Occasion | null {
   const named = (text: string, sure = true) => PRESENTS.find(([test, name]) => test.test(text) && (sure || ON_A_DATE.test(name)))?.[1] ?? null;
   const name = named(typed) ?? named(about, given);
   if (!typed && !given && !name) return null;
-  return { name: name ?? named(product.offer) ?? (bare(typed.split(/,|\border|\buntil|\blast/i)[0]!) || null), present: given || !!name, until: DATE.exec(typed)?.[0] ?? null };
+  return { name: name ?? named(product.offer) ?? (bare(typed.split(/,|\border|\buntil|\blast/i)[0]!) || null), present: given || !!name, until: dayIn(typed) };
+}
+
+/** The ways shops say until when to order. "Delivered by Friday" and "free delivery until Sunday" are something else. */
+const LAST_ORDERS = /\border(?:s|ed|ing)?(?: (?:it|yours|them|now|online|placed|received)){0,2} (?:by|before|until|no later than)\b|\borders? (?:close|end|stop)s?\b|\b(?:last|final|latest) (?:[\w']+ ){0,2}?(?:orders?|ordering|day to order|posting|postage|shipping|dispatch)\b|\border(?:ing)? (?:deadline|cut-?off)\b/i;
+
+/** What a page says about the last day to order, the way the field for it holds it: "Christmas, last orders 18 December". And the lines it stands in. */
+export function lastOrdersIn(lines: readonly string[]): { occasion: string; said: string[] } | null {
+  for (const [i, line] of lines.entries()) {
+    if (!LAST_ORDERS.test(line)) continue;
+    const next = lines[i + 1] ?? '';
+    // "Last orders for Christmas" is often a heading, with the date below it.
+    const said = dayIn(line) || countWords(next) > 4 ? [line] : [line, next];
+    const name = [...said, lines[i - 1] ?? '', next].flatMap((text) => PRESENTS.find(([test, name]) => ON_A_DATE.test(name) && test.test(text))?.[1] ?? [])[0];
+    // "Order by Thursday for Saturday" is what the shop says every week.
+    const until = (name ? dayIn : dateIn)(said.join(' '));
+    if (until) return { occasion: `${name ? `${name}, last` : 'Last'} orders ${until}`, said };
+  }
+  return null;
 }
 
 const COUNTS: Record<string, number> = { two: 2, three: 3, four: 4, five: 5, six: 6 };

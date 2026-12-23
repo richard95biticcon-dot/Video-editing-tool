@@ -36,6 +36,7 @@ import css from './preview.module.css';
 import { RoutePen } from './Route';
 import { SafeZones } from './SafeZones';
 import { Scopes, toggleScope } from './Scopes';
+import { soundToCome } from './soundToCome';
 import { saveStill } from './still';
 import { typeWords, useTyping } from './typing';
 
@@ -120,11 +121,11 @@ export function Preview() {
           {empty && <div className={css.empty}>Your video appears here</div>}
         </div>
         <TrimView room={room} stage={canvas} />
-        {waiting && (
+        {waiting ? (
           <div className={css.waiting}>
             <Spinner size={12} /> Loading media
           </div>
-        )}
+        ) : <Silent />}
       </div>
       {/* There is room for one of them beside the picture. */}
       {notes ? <NotesColumn /> : player && scopes && <Scopes player={player} />}
@@ -132,6 +133,18 @@ export function Preview() {
       <StillBar />
       <TransportBar player={player} />
     </section>
+  );
+}
+
+/** Why nothing is heard, while it plays over a file that has only just come in. */
+function Silent() {
+  // Twice a second is often enough to look.
+  const now = useTransport((s) => (s.playing ? Math.floor(s.frame / 15) * 15 : null));
+  const name = useProject((project) => (now === null ? null : (soundToCome(project, now)?.name ?? null)));
+  return name && (
+    <div className={css.waiting} role="status">
+      <Spinner size={12} /> <span>The sound of "{name}" is still being prepared</span>
+    </div>
   );
 }
 

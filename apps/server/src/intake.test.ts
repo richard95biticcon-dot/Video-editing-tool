@@ -9,7 +9,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { isFinished } from './jobs';
 import { createSafeFetch } from './net';
 import { createServices, type MediaServices } from './services';
-import { beep, levels, make, numbered, phonePhoto, photoshop, pixel, tempDir, testConfig, times, until } from './testing';
+import { beep, levels, make, numbered, phonePhoto, photoshop, pixel, tempDir, testConfig, times, u32, until } from './testing';
 
 const dir = tempDir('intake');
 const at = (...name: string[]) => {
@@ -196,6 +196,21 @@ describe('subtitles', () => {
 });
 
 describe('linking', () => {
+  it('takes the finished half of a photo that the camera saved twice', async () => {
+    const root = at('camera', 'x').slice(0, -2);
+    mkdirSync(root, { recursive: true });
+    make(join(root, 'DSC_1.jpg'), '-f', 'lavfi', '-i', 'color=red:s=1200x800', '-frames:v', '1');
+    writeFileSync(join(root, 'DSC_1.RAF'), readFileSync(join(root, 'DSC_1.jpg')));
+    // One that has no such half is shown by the picture inside.
+    writeFileSync(join(root, 'DSC_2.RAF'), Buffer.concat([Buffer.from('FUJIFILMCCD-RAW'.padEnd(84, '\0'), 'latin1'), u32(100), Buffer.alloc(12), readFileSync(join(root, 'DSC_1.jpg'))]));
+    const { assets, skipped } = await services.intake.link(projectId, root);
+    expect(skipped).toEqual([{ name: 'DSC_1.RAF', reason: 'The finished photo of the same name lies beside it, and that one was taken.' }]);
+    await settled();
+    const raw = await asset(assets.find((a) => a.name === 'DSC_2.RAF')!.id);
+    expect(raw).toMatchObject({ kind: 'image', status: 'ready', width: 1200, height: 800, linkedPath: join(root, 'DSC_2.RAF') });
+    expect(pixel(await services.media.file(projectId, raw.id, 'mezzanine'), 600, 400)[0]).toBeGreaterThan(240);
+  });
+
   it('takes a folder in without copying it, and never changes it', async () => {
     const root = at('shoot', 'x').slice(0, -2);
     for (const [name, from] of [['a.mp4', film], ['sub/b.mp3', song], ['sub/b.srt', null], ['.DS_Store', null], ['readme.txt', null]] as const) {

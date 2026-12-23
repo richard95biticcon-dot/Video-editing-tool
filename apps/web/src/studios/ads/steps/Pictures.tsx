@@ -1,4 +1,4 @@
-import { isMadeByAi, type Asset, type AssetKind } from '@cutroom/core';
+import { isMadeByAi, withoutTwins, type Asset, type AssetKind } from '@cutroom/core';
 import { Film, FolderOpen, ImagePlus, Images, LibraryBig, Star, Trash2, Upload } from 'lucide-react';
 import { useState } from 'react';
 import { pickAssets, Thumb, useDrop } from '../../../kit';
@@ -39,6 +39,7 @@ export function Pictures() {
   const pictureDrop = useDrop({ kinds: EVERYTHING, onAssets: sortIn });
   const footageDrop = useDrop({ kinds: EVERYTHING, onAssets: sortIn });
   const pictures = product.imageAssetIds.flatMap((id) => (assets[id]?.kind === 'image' ? [assets[id]] : []));
+  const once = withoutTwins(pictures);
   const footage = Object.values(assets).filter((a) => a.kind === 'video' && a.role !== 'export' && a.status !== 'error');
   const upload = (folder: boolean) => void pickAndImport({ folder, multiple: true, accept: MEDIA_TYPES }).then((made) => made.length && sortIn(made.map((a) => a.id)), reportImport);
   const choose = () => void pickAssets({ title: 'Pictures of the product', about: 'Offer and closing shots take one without a background, or else the first.', kinds: ['image'], multiple: true, role: 'product' }).then((ids) => ids.length && addPictures(ids));
@@ -82,6 +83,12 @@ export function Pictures() {
             <Images size={18} />
             <span>Drop photos here, or choose them. A clean picture of the product is the one thing every ad needs.</span>
           </button>
+        )}
+        {once.length < pictures.length && (
+          <p className={css.twins}>
+            {pictures.length - once.length === 1 ? 'One photo is in here twice.' : `${pictures.length - once.length} photos are in here twice.`}
+            <Button size="sm" variant="ghost" title="The smaller ones stay in the library" onClick={() => run('set_product', { imageAssetIds: once.map((a) => a.id) })}>Keep the larger {pictures.length - once.length === 1 ? 'one' : 'ones'}</Button>
+          </p>
         )}
         {pictures[0] && (
           <div className={css.pictureActions}>

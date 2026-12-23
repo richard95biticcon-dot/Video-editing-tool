@@ -29,7 +29,7 @@ describe('ideas for an ad', () => {
     const [angle] = e.project.ad.angles;
     expect(angle).toMatchObject({ patternId: 'custom', title: 'Three weeks' });
     expect(failure(() => e.run('set_angle', { angleId: 'ang_gone', picked: true }))).toMatchObject({ message: 'No angle "ang_gone".', hint: `Angles: ${angle!.id}.` });
-    expect(failure(() => new Editor().run('set_angle', { angleId: 'ang_gone', picked: true })).hint).toContain('none yet; use add_angles');
+    expect(failure(() => new Editor().run('set_angle', { angleId: 'ang_gone', picked: true })).hint).toContain('none yet; use "Add angles"');
   });
 });
 

@@ -84,7 +84,7 @@ describe('a sound that begins again when it is over', () => {
 
   it('is only for sounds, and says how to get the one of a video', () => {
     const film = e.run('add_clip', { assetId: 'ast_wide', at: 0, duration: 4 }).clipId;
-    expect(refusal(() => e.run('loop_sound', { clipIds: [film] }))).toContain('detach_audio');
+    expect(refusal(() => e.run('loop_sound', { clipIds: [film] }))).toContain('"Detach audio"');
   });
 
   it('has its beats again in every round', () => {

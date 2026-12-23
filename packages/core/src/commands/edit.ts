@@ -516,7 +516,7 @@ export const editCommands = [
         if (linkId && lone.has(clip.id)) right.linkId = linkId;
         created.push(right.id);
       }
-      if (!created.length) throw new CommandError(`There is nothing to cut at ${ctx.seconds(frame)} s.`, ctx.actor === 'ai' ? 'The time must fall inside a clip, not on its edge.' : 'Put the playhead inside a clip, not on its edge.');
+      if (!created.length) throw new CommandError(`There is nothing to cut at ${ctx.at(frame)}.`, ctx.actor === 'ai' ? 'The time must fall inside a clip, not on its edge.' : 'Put the playhead inside a clip, not on its edge.');
       return { newClipIds: created };
     },
   }),
@@ -561,7 +561,7 @@ export const editCommands = [
         if (stands) head = Math.max(head, (previous ? clipEnd(previous) : 0) - first.clip.start);
         if (mode === 'none' && next) tail = Math.min(tail, next.start - clipEnd(last.clip));
       }
-      if (main.clip.duration - head + tail < 1) throw new CommandError('That would leave nothing of the clip.', `It runs ${ctx.seconds(main.clip.start)}s to ${ctx.seconds(clipEnd(main.clip))}s. Use delete_clips to remove it.`);
+      if (main.clip.duration - head + tail < 1) throw new CommandError('That would leave nothing of the clip.', `It runs from ${ctx.at(main.clip.start)} to ${ctx.at(clipEnd(main.clip))}. Use delete_clips to remove it.`);
       const swallowed = rows.map(outer).find(([first, last]) => clipEnd(last.clip) + tail - first.clip.start - head < 1);
       if (swallowed) throw new CommandError(`That would leave nothing of "${swallowed[0].clip.name}", which is linked to this clip.`, 'Unlink them first (link_clips with "unlink"), or trim less.');
       if (head !== headWanted || tail !== tailWanted) ctx.note('Stopped at the end of the available media or at the neighbouring clip.');
@@ -886,7 +886,7 @@ export const editCommands = [
       const { clip, track } = ctx.clip(input.clipId);
       const frame = ctx.frames(input.at);
       if (clip.kind !== 'video') throw new CommandError('Only video clips can be frozen.');
-      if (frame < clip.start || frame >= clipEnd(clip)) throw new CommandError(`${ctx.seconds(frame)} s is not inside that clip.`, `It runs from ${ctx.seconds(clip.start)} to ${ctx.seconds(clipEnd(clip))} s.`);
+      if (frame < clip.start || frame >= clipEnd(clip)) throw new CommandError(`${ctx.at(frame)} is not inside that clip.`, `It runs from ${ctx.at(clip.start)} to ${ctx.at(clipEnd(clip))}.`);
       // A frame or two left over beside it would flash by, so close to an end it holds the very first or the very last picture.
       const end = frame - clip.start <= SCRAP ? 'In' : clipEnd(clip) - frame <= SCRAP ? 'Out' : null;
       const shown = end ? (end === 'In' ? 0 : clip.duration - 1) : frame - clip.start;

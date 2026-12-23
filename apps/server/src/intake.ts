@@ -1,5 +1,5 @@
 /** The ways media gets into a project: uploads, folders, links to files on this computer, addresses on the web and cut-outs. */
-import { clockTime, fileStem, isId, makeAsset, makeId, TIMELINE_FILES, timelineFormat, timelineName, type Asset, type AssetRole, type Bin, type Capability, type Cue, type FilesThere, type ImportResult, type LayerPlace, type LookBody, type MediaRights, type TimelineFile, type TranscriptWord } from '@cutroom/core';
+import { clockTime, fileStem, isId, makeAsset, makeId, rawTwins, TIMELINE_FILES, timelineFormat, timelineName, TWIN_LEFT, type Asset, type AssetRole, type Bin, type Capability, type Cue, type FilesThere, type ImportResult, type LayerPlace, type LookBody, type MediaRights, type TimelineFile, type TranscriptWord } from '@cutroom/core';
 import { mkdir, readdir, readFile, realpath, rm, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, dirname, extname, isAbsolute, join } from 'node:path';
@@ -142,10 +142,12 @@ export class Intake {
       else if (many) skipped.push({ name: tidyName(basename(file.path)), reason: `Only the first ${MAX_TIMELINES} timelines of a folder are opened at once.` });
       else files.push(file);
     }
+    const twins = rawTwins(files.map(({ path }) => path));
+    for (const path of twins) skipped.push({ name: tidyName(basename(path)), reason: TWIN_LEFT });
     const linked = new Set([...(await this.library.all(projectId)).values()].flatMap((r) => (r.linked && !r.trashedAt ? [r.linked.path] : [])));
     const results: ImportResult[] = [];
     // Subtitles last, when the media they belong to is there.
-    const order = [...files.filter((f) => !isSubtitleName(f.path)), ...files.filter((f) => isSubtitleName(f.path))];
+    const order = [...files.filter((f) => !isSubtitleName(f.path) && !twins.has(f.path)), ...files.filter((f) => isSubtitleName(f.path))];
     let next = 0;
     const worker = async () => {
       for (let file = order[next++]; file; file = order[next++]) {

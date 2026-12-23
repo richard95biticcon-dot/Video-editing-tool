@@ -136,6 +136,9 @@ export function checkedInput(def: CommandDef, input: unknown): unknown {
   return parsed.data;
 }
 
+/** For people an edit goes by the name that the undo list shows. */
+const inPlainWords = (text: string): string => text.replace(/\b[a-z]+(?:_[a-z]+)+\b/g, (name) => (COMMANDS.has(name) ? `"${COMMANDS.get(name)!.title}"` : name));
+
 /**
  * Runs one edit. The project passed in is never modified; on any error nothing changes at all.
  * Throws CommandError for anything the caller can fix.
@@ -143,6 +146,17 @@ export function checkedInput(def: CommandDef, input: unknown): unknown {
 export function runCommand(project: Project, name: string, input: unknown, options: RunOptions = {}): CommandResult {
   const def = COMMANDS.get(name);
   if (!def) throw new CommandError(`There is no command "${name}".`, `Closest: ${closest(name, [...COMMANDS.keys()]).join(', ')}.`);
+  if (options.actor === 'ai') return carryOut(project, def, input, options);
+  try {
+    const done = carryOut(project, def, input, options);
+    return { ...done, notes: done.notes.map(inPlainWords), aside: done.aside.map(inPlainWords) };
+  } catch (error) {
+    if (!(error instanceof CommandError) || error instanceof InputError) throw error;
+    throw new CommandError(inPlainWords(error.message), inPlainWords(error.hint));
+  }
+}
+
+function carryOut(project: Project, def: CommandDef, input: unknown, options: RunOptions): CommandResult {
   const wanted = checkedInput(def, input);
 
   const { actor = 'human', transcripts = {}, newId = makeId, now = Date.now() } = options;
@@ -169,11 +183,11 @@ export function runCommand(project: Project, name: string, input: unknown, optio
   const [seated, seats, unseat] = keepSeated(project, spoken.project, { actor, newId, now });
   const [carried, more, back] = carryRemarks(project, seated);
   const [covered, covers, uncover] = carryCovers(project, carried);
-  const [next, marks, unmark] = def.undoable && !EVERYWHERE.has(name) ? markWork(project, covered) : ([covered, [], []] as const);
+  const [next, marks, unmark] = def.undoable && !EVERYWHERE.has(def.name) ? markWork(project, covered) : ([covered, [], []] as const);
   for (const [id, seq] of Object.entries(next.sequences)) {
     if (seq === project.sequences[id]) continue;
     const problems = checkSequence(seq, next);
-    if (problems.length) throw new CommandError(`${name} would have damaged the timeline (${problems[0]}), so nothing was changed.`, 'This is a bug in the editor. Try a different way of making the same edit.');
+    if (problems.length) throw new CommandError(`${def.name} would have damaged the timeline (${problems[0]}), so nothing was changed.`, 'This is a bug in the editor. Try a different way of making the same edit.');
   }
   const behind = behindNews(project, next);
   return { project: next, patches: [...patches, ...steps, ...spoken.patches, ...seats, ...more, ...covers, ...marks], inverse: [...unmark, ...uncover, ...back, ...unseat, ...spoken.inverse, ...unstep, ...inverse], output, notes: [...notes, ...behind], aside: [...asides, ...behind], title: def.title, undoable: def.undoable };

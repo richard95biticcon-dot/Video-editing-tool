@@ -45,15 +45,15 @@ export const toolCommands = [
       if (!chosen.length) throw new CommandError('There is no clip on the main track.', 'Say which clips to extend with clipIds.');
       const edges = chosen.flatMap((clip) => [clip.start, clipEnd(clip)]);
       const cut = edges.reduce((best, edge) => (Math.abs(edge - to) < Math.abs(best - to) ? edge : best));
-      if (cut === to) throw new CommandError(`The nearest edge is already at ${ctx.seconds(to)}s.`, 'Choose a time beside the cut.');
+      if (cut === to) throw new CommandError(`The nearest edge is already at ${ctx.at(to)}.`, 'Choose a time beside the cut.');
 
       const there = chosen.filter((c) => c.start === cut || clipEnd(c) === cut).map((c) => c.id);
       const tracks = new Set([...withPartners(ctx.seq, there, false)].map((id) => ctx.clip(id)).filter(({ clip }) => clip.start === cut || clipEnd(clip) === cut).map((c) => c.track));
       const cuts = [...tracks].map((track) => cutAt(track, cut));
       const rooms = cuts.map((c) => cutRoom(ctx, c, cut));
       const by = Math.min(...rooms.map((r) => r.on), Math.max(...rooms.map((r) => -r.back), to - cut));
-      if (!by) throw new CommandError(`The edge at ${ctx.seconds(cut)}s cannot go ${to > cut ? 'later' : 'earlier'}.`, 'There is no more footage there, or another clip is in the way.');
-      if (by !== to - cut) ctx.note(`Stopped at ${ctx.seconds(cut + by)}s, where the footage ends or the next clip begins.`);
+      if (!by) throw new CommandError(`The edge at ${ctx.at(cut)} cannot go ${to > cut ? 'later' : 'earlier'}.`, 'There is no more footage there, or another clip is in the way.');
+      if (by !== to - cut) ctx.note(`Stopped at ${ctx.at(cut + by)}, where the footage ends or the next clip begins.`);
       for (const { left, right } of cuts) {
         if (left) trimTail(left, by, ctx.fps);
         if (right) trimHead(right, by, ctx.fps);

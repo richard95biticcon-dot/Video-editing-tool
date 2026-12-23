@@ -112,7 +112,7 @@ describe('laying it on a picture', () => {
     e.run('set_speed', { clipId, ramp: 'open', moment: 21.5, keep: 'duration' });
     expect(e.lastNotes[0]).toMatch(/^The moment of the ramp lies [\d.]+ s of footage away from that picture\. Keep the footage instead/);
     expect(() => setUp().e.run('set_speed', { clipId, moment: 5 })).toThrow('has no speed ramp');
-    expect(() => e.run('set_speed', { clipId, moment: 1 })).toThrow('1s is not inside that clip.');
+    expect(() => e.run('set_speed', { clipId, moment: 1 })).toThrow('0:01.0 is not inside that clip.');
     expect(() => e.run('set_speed', { clipId, ramp: [{ t: 0, speed: 1 }, { t: 1, speed: 3 }], moment: 5 })).toThrow('no moment in it to move');
   });
 

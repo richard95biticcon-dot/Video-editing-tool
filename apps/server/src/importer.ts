@@ -13,6 +13,7 @@ import type { RunOptions } from './ffmpeg';
 import { filmedAt } from './filmed';
 import { moveInto, tempPath } from './files';
 import { withTiles } from './heif';
+import { withPicture } from './raw';
 import { isFinished, type JobQueue } from './jobs';
 import { withWhole } from './layerDraw';
 import type { AssetRecord, Library, Step } from './library';
@@ -273,6 +274,7 @@ export class Importer implements MediaCare {
     if (!facts || !path) throw new ServerError('not_found', 'The original file is not here any more.', 'Import it again.', 404);
     const work = (source: Source) => this.everything(projectId, assetId, record, source, signal, tell);
     if (facts.video?.tiles) return withTiles(path, (stream) => work({ path: stream, facts }));
+    if (facts.video?.inside) return withPicture(path, facts.video.inside, (jpeg) => work({ path: jpeg, facts }));
     if (needsFrames(facts)) return withFrames(path, this.convert.ffmpeg, async (png) => work({ path: png, facts: await this.look(png) }), { signal });
     if (facts.ext !== 'psd') return work({ path, facts });
     return withWhole(path, signal, () => this.convert.canRead({ path, facts }, { signal }), async (whole) => work({ path: whole, facts: whole === path ? facts : await this.look(whole) }));

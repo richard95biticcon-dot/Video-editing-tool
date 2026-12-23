@@ -1,6 +1,6 @@
 import { outlineOf, type MaskPoint } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { bends, closest, into, outOf, traced, withPoint, type Place } from './trace';
+import { acrossBox, bends, closest, into, outOf, traced, withPoint, type Place } from './trace';
 
 const around = (from: number, to: number, r = 120, step = 0.04): Place[] => Array.from({ length: Math.round((to - from) / step) }, (_, i) => ({ x: 300 + r * Math.cos(from + i * step), y: 200 + r * Math.sin(from + i * step) }));
 /** A hand is not a machine: whole pixels, and now and then one beside. */
@@ -53,4 +53,21 @@ it('finds the way from a turned clip to the picture and back', () => {
   expect(outOf(box, { x: 0.5, y: 0.5 })).toEqual({ x: 200, y: 120 });
   const there = outOf(box, { x: 0.9, y: 0.1, round: true });
   expect(into(box, there)).toEqual({ x: expect.closeTo(0.9, 9), y: expect.closeTo(0.1, 9), round: true });
+});
+
+describe('the line of a straight mask', () => {
+  const box = { width: 400, height: 200 };
+  const lengths = (x: number, y: number, degrees: number) => acrossBox(box, { x, y }, degrees).map((n) => Math.round(n));
+
+  it('runs from edge to edge of the clip', () => {
+    expect(lengths(0.25, 0.5, 0)).toEqual([-100, 300]);
+    expect(lengths(0.25, 0.5, 180)).toEqual([-300, 100]);
+    expect(lengths(0.5, 0.25, 90)).toEqual([-50, 150]);
+    expect(lengths(0.5, 0.5, 45)).toEqual([-141, 141]);
+  });
+
+  it('stays in reach when it has left the clip', () => {
+    expect(lengths(0.5, 1.2, 0)).toEqual([-60, 60]);
+    expect(lengths(1.4, 1.4, 135)).toEqual([-60, 60]);
+  });
 });

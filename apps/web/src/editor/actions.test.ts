@@ -57,7 +57,7 @@ describe('cutting away up to the playhead', () => {
   it('says so in numbers that can be read when there is nothing', () => {
     seek(400);
     split();
-    expect(messages()).toEqual(['There is nothing to cut at 13.333 s.']);
+    expect(messages()).toEqual(['There is nothing to cut at 0:13.3.']);
   });
 });
 
@@ -101,7 +101,7 @@ describe('cutting a clip in several places', () => {
     seek(60);
     split();
     split();
-    expect(messages()).toEqual(['There is nothing to cut at 2 s.']);
+    expect(messages()).toEqual(['There is nothing to cut at 0:02.0.']);
     expect(titles()).toEqual([[30, 180]]);
     // Nothing that is selected lies here, so every track is cut.
     seek(150);

@@ -8,8 +8,8 @@ import { currentFrame, getPlayer, useTransport } from '../../state/transport';
 import { useView } from '../../state/view';
 import { writeOnGraphic } from '../inspector/Graphic';
 import { propertyEdits, setProperty, valueNow } from '../properties';
-import { maskNow } from './drawing';
 import { edgeOf, roomAround, showsAt } from './grip';
+import { MaskBox, maskDrag } from './MaskBox';
 import { OutlinePoints } from './Outline';
 import { onPiece, sceneIn } from './pieces';
 import { PlaceBox } from './PlaceBox';
@@ -234,21 +234,10 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     });
   };
 
-  /** A mask lies in what is left of the clip after cropping. */
-  const mask = (e: Down, clip: Clip, box: Box, part: 'move' | 'size') => {
+  const mask = (clip: Clip, box: Box) => (e: Down, part: Parameters<typeof maskDrag>[2]) => {
+    if (e.button !== 0) return;
     e.stopPropagation();
-    const start = at(e);
-    const m = maskNow(clip);
-    live(e, (p) => {
-      const by = turn(p.x - start.x, p.y - start.y, -box.rotation);
-      const across = part === 'move' ? by : turn(by.x, by.y, -m.rotation);
-      const [dx, dy] = [across.x / Math.abs(box.width), across.y / Math.abs(box.height)];
-      updateGestureMany(
-        part === 'move'
-          ? [...propertyEdits([clip.id], 'mask.x', m.x + dx), ...propertyEdits([clip.id], 'mask.y', m.y + dy)]
-          : [...propertyEdits([clip.id], 'mask.width', Math.max(0.01, m.width + dx * 2)), ...propertyEdits([clip.id], 'mask.height', Math.max(0.01, m.height + dy * 2))],
-      );
-    });
+    live(e, maskDrag(clip, box, part, at(e)));
   };
 
   const press = (e: Down) => {
@@ -326,13 +315,10 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
           );
         }
         if (overlay === 'mask' && clip.mask.shape !== 'none') {
-          if (clip.mask.shape === 'path') return <OutlinePoints key={clip.id} clip={clip} box={box} width={width} height={height} onMove={(e) => mask(e, clip, box, 'move')} />;
-          const m = maskNow(clip);
+          if (clip.mask.shape === 'path') return <OutlinePoints key={clip.id} clip={clip} box={box} width={width} height={height} onMove={(e) => mask(clip, box)(e, 'move')} />;
           return (
             <div key={clip.id} className={css.outline} data-faint style={placed(box)}>
-              <div className={css.maskBox} data-shape={clip.mask.shape} style={{ left: `${(m.x - m.width / 2) * 100}%`, top: `${(m.y - m.height / 2) * 100}%`, width: `${m.width * 100}%`, height: `${m.height * 100}%`, transform: `rotate(${m.rotation}deg)` }} onPointerDown={(e) => mask(e, clip, box, 'move')}>
-                <i className={css.corner} data-corner="se" onPointerDown={(e) => mask(e, clip, box, 'size')} />
-              </div>
+              <MaskBox clip={clip} box={box} onDrag={mask(clip, box)} />
             </div>
           );
         }

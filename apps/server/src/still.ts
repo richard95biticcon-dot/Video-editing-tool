@@ -8,7 +8,7 @@ export interface Still {
 
 const HEAD = 1 << 20;
 
-async function head(path: string, length = HEAD): Promise<Buffer> {
+export async function head(path: string, length = HEAD): Promise<Buffer> {
   const file: FileHandle = await open(path, 'r');
   try {
     const { buffer, bytesRead } = await file.read(Buffer.alloc(length), 0, length, 0);
@@ -52,7 +52,7 @@ export async function readExif(path: string, format: string): Promise<Exif | nul
 /** How a picture has to be turned. */
 export const readOrientation = async (path: string, { format }: Pick<Still, 'format'>): Promise<number> => (await readExif(path, format))?.orientation ?? 1;
 
-function jpegExif(b: Buffer): Buffer | null {
+export function jpegExif(b: Buffer): Buffer | null {
   for (let at = 2; at + 10 < b.length && b[at] === 0xff; ) {
     const marker = b[at + 1]!;
     if (marker === 0xda) return null;
@@ -100,7 +100,7 @@ export function exifTags(tiff: Buffer): Exif {
   const [turn, more] = [find(first, 0x0112), find(first, 0x8769)];
   const orientation = turn === null ? 1 : u16(turn);
   // The moment it was taken, or for pictures from a scanner the moment they were read in.
-  const taken = more === null ? '' : [0x9003, 0x9004].map((tag) => text(find(u32(more), tag))).find((value) => /^\d{4}:/.test(value));
+  const taken = [...(more === null ? [] : [u32(more)]), first].flatMap((list) => [0x9003, 0x9004].map((tag) => text(find(list, tag)))).find((value) => /^\d{4}:/.test(value));
   return { orientation: orientation >= 1 && orientation <= 8 ? orientation : 1, ...(taken ? { taken } : {}) };
 }
 

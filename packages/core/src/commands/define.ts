@@ -4,7 +4,7 @@ import { makeTrack, numbered } from '../defaults';
 import { fontsOf } from '../fonts';
 import { type IdPrefix } from '../ids';
 import { pictureEnd } from '../musicFit';
-import { framesToSeconds, secondsToFrames } from '../time';
+import { clockTime, framesToSeconds, secondsToFrames } from '../time';
 import { allClips, clipEnd, findClip, type ClipLocation } from '../timeline';
 import type { Asset, Project, Sequence, Track, Transcript } from '../types';
 
@@ -113,12 +113,17 @@ export class CommandContext {
     return Math.round(framesToSeconds(frames, this.fps) * 1000) / 1000;
   }
 
+  /** A place on the timeline, the way whoever reads it counts: people by the clock, the AI in seconds. */
+  at(frame: number): string {
+    return this.actor === 'ai' ? `${this.seconds(frame)} s` : clockTime(this.seconds(frame));
+  }
+
   /** Frames that something new stays: as long as was asked for, or until the video ends. */
   lasting({ at = 0, duration = 3, toEnd }: { at?: number | undefined; duration?: number | undefined; toEnd?: boolean | undefined }): number {
     if (!toEnd) return Math.max(1, this.frames(duration));
     const end = pictureEnd(this.seq);
     if (!end) throw new CommandError('There is nothing on this timeline yet.', 'Put a video on it first.');
-    if (this.frames(at) >= end) throw new CommandError(`The video ends before ${at} s.`, `It is ${this.seconds(end)} s long.`);
+    if (this.frames(at) >= end) throw new CommandError(`The video ends before ${this.at(this.frames(at))}.`, `It is ${this.at(end)} long.`);
     return end - this.frames(at);
   }
 

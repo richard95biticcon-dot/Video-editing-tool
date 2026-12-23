@@ -5,7 +5,7 @@ import type { Found } from './page';
 import { overlap, sameLine } from './wording';
 
 /** Fields with one value, then lists, then what belongs to the audience. */
-export const SINGLE = ['name', 'callIt', 'category', 'price', 'offer', 'description'] as const;
+export const SINGLE = ['name', 'callIt', 'category', 'price', 'offer', 'occasion', 'description'] as const;
 export const LISTS = ['benefits', 'features', 'objections', 'competitors'] as const;
 export const ABOUT_PEOPLE = ['pains', 'desires', 'language'] as const;
 export type FactField = (typeof SINGLE)[number] | (typeof LISTS)[number] | (typeof ABOUT_PEOPLE)[number] | 'proof';
@@ -34,7 +34,7 @@ const single = new Set<string>(SINGLE);
 export function factsFrom(found: Found): FoundFact[] {
   const fact = (field: FactField, text: string, over: Partial<FoundFact> = {}): FoundFact[] => (text.trim() ? [{ id: `${field}:${sameLine(text)}`, field, text: text.trim(), evidence: null, by: 'page', on: true, ...over }] : []);
   return [
-    ...fact('name', found.name), ...fact('callIt', found.callIt), ...fact('price', found.price), ...fact('offer', found.offer), ...fact('description', found.description),
+    ...fact('name', found.name), ...fact('callIt', found.callIt), ...fact('price', found.price), ...fact('offer', found.offer), ...fact('occasion', found.occasion), ...fact('description', found.description),
     ...found.benefits.flatMap((t) => fact('benefits', t)), ...found.features.flatMap((t) => fact('features', t)), ...found.competitors.flatMap((t) => fact('competitors', t)),
     ...found.proof.flatMap((p) => fact('proof', p.text, { kind: p.kind, source: p.source })),
     ...found.pains.flatMap((t) => fact('pains', t)), ...found.desires.flatMap((t) => fact('desires', t)),
@@ -44,7 +44,7 @@ export function factsFrom(found: Found): FoundFact[] {
 /** The value a fact would replace or repeat, for telling the person before they say yes. */
 export function alreadyThere(product: Product, fact: FoundFact): { same: boolean; replaces: string | null } {
   if (single.has(fact.field)) {
-    const now = product[fact.field as (typeof SINGLE)[number]];
+    const now = product[fact.field as (typeof SINGLE)[number]] ?? '';
     return { same: sameLine(now) === sameLine(fact.text), replaces: now.trim() && sameLine(now) !== sameLine(fact.text) ? now : null };
   }
   // "No paraffin" says nothing new next to "Soy wax, no paraffin", in whichever of the two lists that stands.

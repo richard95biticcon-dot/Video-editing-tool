@@ -1,4 +1,4 @@
-import { emptyBrand } from '@cutroom/core';
+import { CAPTION_PRESETS, emptyBrand } from '@cutroom/core';
 import type { Awareness } from '@cutroom/core/marketing';
 import { Check, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -18,7 +18,7 @@ import css from './product.module.css';
 
 const GROUPS: { title: string; fields: FactField[] }[] = [
   { title: 'The product', fields: ['name', 'callIt', 'price', 'category', 'description'] },
-  { title: 'The offer', fields: ['offer'] },
+  { title: 'The offer', fields: ['offer', 'occasion'] },
   { title: 'What it does for people', fields: ['benefits'] },
   { title: 'What makes it work', fields: ['features'] },
   { title: 'What they use today', fields: ['competitors'] },
@@ -26,7 +26,7 @@ const GROUPS: { title: string; fields: FactField[] }[] = [
   { title: 'Proof', fields: ['proof'] },
   { title: 'About the people', fields: ['pains', 'desires', 'language'] },
 ];
-const LABELS: Partial<Record<FactField, string>> = { name: 'Name', callIt: 'Said out loud', price: 'Price', category: 'Kind', description: 'Description', pains: 'Bothers them', desires: 'They want', language: 'In their words' };
+const LABELS: Partial<Record<FactField, string>> = { name: 'Name', callIt: 'Said out loud', price: 'Price', category: 'Kind', description: 'Description', occasion: 'What people buy it for', pains: 'Bothers them', desires: 'They want', language: 'In their words' };
 const RULES = { tone: 'Tone', avoid: 'Never say', rule: 'Rule' };
 const KINDS = { testimonial: 'Review', stat: 'Number', guarantee: 'Guarantee', award: 'Award', study: 'Study', press: 'Press' };
 
@@ -126,7 +126,7 @@ export function ReadDialog() {
 function ShopRow({ shop: { kit, instead, on } }: { shop: NonNullable<ReturnType<typeof useReading.getState>['shop']> }) {
   const colors = useProjectStore((s) => s.project?.brand.colors) ?? [];
   const chosen = kit.colors && String(colors) !== String(emptyBrand().colors);
-  const what = [kit.name && `the name ${kit.name}`, kit.colors && 'the colours of the shop', kit.headingFont && `titles in ${kit.headingFont}${instead ? `, the closest there is here to ${instead}` : ''}`].filter(Boolean).join(', ');
+  const what = [kit.name && `the name ${kit.name}`, kit.colors && 'the colours of the shop', kit.headingFont && `titles in ${kit.headingFont}${instead ? `, the closest there is here to ${instead}` : ''}`, kit.captionPreset && `captions in the style "${CAPTION_PRESETS.find((p) => p.id === kit.captionPreset)!.name}"`].filter(Boolean).join(', ');
   return (
     <li>
       <div className={css.fact} data-off={!on || undefined}>

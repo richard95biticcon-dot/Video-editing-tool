@@ -3,7 +3,7 @@ import { overlap, titleSize, upright } from './boxes';
 import { makeAsset, makeClip } from './defaults';
 import type { Box, Size } from './layout';
 import { STILL } from './motion';
-import { photoFit, samePicture, wordsOver, type WordRoom } from './photos';
+import { photoFit, samePicture, withoutTwins, wordsOver, type WordRoom } from './photos';
 import { pictureOnCanvas, spotOnCanvas } from './picture';
 import { DEFAULT_TEXT_STYLE, mergeStyle } from './textStyles';
 import type { Asset, TextContent } from './types';
@@ -24,6 +24,10 @@ it('tells a smaller copy of a photo from another photo', () => {
   expect(samePicture(large, photo(1200, 800, '2a68b4f6f1e6343f32------'.repeat(16)))).toBe(false);
   expect(samePicture(large, photo(1200, 800, 'b4682af6f1e6343f32343f32'.repeat(16)))).toBe(false);
   expect(samePicture({ ...large, tones: undefined }, { ...large, tones: undefined })).toBe(false);
+
+  const [small, other] = [photo(1200, 800, 'b5682bf5f1e6343e32------'.repeat(16)), photo(1200, 800, '2a68b4f6f1e6343f32------'.repeat(16))];
+  expect(withoutTwins([small, other, large])).toEqual([large, other]);
+  expect(withoutTwins([large, small, large])).toEqual([large]);
 });
 
 function laid(asset: Asset, frame: Size, look = asset.tones?.main) {

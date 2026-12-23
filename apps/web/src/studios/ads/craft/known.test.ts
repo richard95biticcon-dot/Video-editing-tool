@@ -69,6 +69,7 @@ describe('presents and dates', () => {
   it('know that Black Friday is not the last day to order', () => {
     expect(occasionOf(product({ occasion: 'Black Friday' }))).toEqual({ name: 'Black Friday', present: false, until: null });
     expect(occasionOf(product({ occasion: "Mother's Day, last orders on Thursday" }))!.until).toBe('Thursday');
+    expect(occasionOf(product({ occasion: 'Christmas, last orders Thursday 18 Dec' }))!.until).toBe('18 December');
   });
   it('are a gift in America', () => {
     expect(factsOf(product({ name: 'Fig candle', price: '$28', occasion: 'Christmas' })).known.agift).toEqual(['a Christmas gift']);

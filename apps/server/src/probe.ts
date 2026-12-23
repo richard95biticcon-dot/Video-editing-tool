@@ -4,8 +4,9 @@ import { ServerError } from './contracts';
 import { fromUs, fromUser, type Ffmpeg } from './ffmpeg';
 import { clockOfFilm, clockOfPhoto, type Clock } from './filmed';
 import { P3, readPhoto, withTiles, type Photo } from './heif';
+import { pictureIn, rawExif, rawKind, withPicture, type Inside } from './raw';
 import { openLayers } from './layers';
-import { drawnShape, isLargeDesign, readOrientation, type Still } from './still';
+import { drawnShape, head, isLargeDesign, readOrientation, TURN, type Still } from './still';
 import { movingFacts } from './webp';
 
 /** P3 only for stills: browsers know what to do with it in a video. */
@@ -31,10 +32,12 @@ export interface VideoFacts {
   mayBeClear: boolean;
   /** The file says it is see-through, but ffmpeg cannot get at that part. */
   hiddenAlpha?: boolean;
-  /** Filters that turn a HEIC or AVIF picture upright. */
+  /** Filters that turn a HEIC, AVIF or camera RAW picture upright. */
   turn?: string;
   /** A HEIC photo, which is read in parts. See heif.ts. */
   tiles?: Photo['tiles'];
+  /** The finished picture in a camera RAW photo. See raw.ts. */
+  inside?: Inside;
   /** Needed to see the transparency of WebM; the usual decoders drop it without a word. */
   decoder?: string;
   /** The size changes along the way, as when a window was made larger while it was recorded. The size given is the one seen longest. */
@@ -131,6 +134,7 @@ export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promis
 
 async function look(ffmpeg: Ffmpeg, path: string, still?: Still): Promise<Facts> {
   if (still?.format === 'heic') return photo(ffmpeg, path);
+  if (still?.format === 'raw') return fromCamera(ffmpeg, path);
   if (still?.format === 'psd' && (await isLargeDesign(path))) return largeDesign(ffmpeg, path, still);
   const moving = still ? null : await movingFacts(path);
   if (moving) return moving;
@@ -197,6 +201,20 @@ async function photo(ffmpeg: Ffmpeg, path: string): Promise<Facts> {
     return describe(ffmpeg, stream, { color_space: 'smpte170m', ...(Object.fromEntries(told) as Stream), ...colour }, heic);
   });
   return image({ ...video, width, height, turn, tiles, hdr: video.hdr ?? (video.colour?.primaries === P3 ? 'p3' : null) }, heic);
+}
+
+async function fromCamera(ffmpeg: Ffmpeg, path: string): Promise<Facts> {
+  const inside = await pictureIn(path);
+  if (!inside) throw unsupported('This camera RAW photo has no finished picture inside, only what the sensor saw.', 'Export it as JPEG, PNG or TIFF from the program you look at your photos with.');
+  const jpeg = { format: 'jpeg', demuxer: 'jpeg_pipe' };
+  const [{ video, ...facts }, held, own, kind] = await Promise.all([
+    withPicture(path, inside, (file) => look(ffmpeg, file, jpeg)), rawExif(path), withPicture(path, inside, (file) => readOrientation(file, jpeg)), head(path).then(rawKind),
+  ]);
+  const { width, height } = video!;
+  // Some cameras turn the finished picture themselves, others only write down how they were held.
+  const turn = own > 1 ? own : held && !(held.orientation > 4 && height > width) ? held.orientation : 1;
+  const across = turn > 4 && own < 2;
+  return { ...facts, ext: kind!, mime: `image/x-${kind}`, playable: false, video: { ...video!, width: across ? height : width, height: across ? width : height, turn: TURN[turn]!, inside } };
 }
 
 /** Only its size is read here. At the import its picture is drawn from its layers. */

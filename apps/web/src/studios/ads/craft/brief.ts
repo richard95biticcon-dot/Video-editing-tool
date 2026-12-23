@@ -2,6 +2,7 @@
 import { LESSON_LENGTH, type ProofPoint } from '@cutroom/core';
 import type { Block } from '../../../lib/docs';
 import type { FactField, FoundFact, FoundPeople } from './found';
+import { lastOrdersIn } from './known';
 import { readPage } from './page';
 import { asPrice, countWords, sameLine, spokenName, upper } from './wording';
 
@@ -20,6 +21,7 @@ const TOPICS: [heading: RegExp, topic: Topic][] = [
   [/\b(?:competitors?|competition|alternatives?|instead)\b/i, 'competitors'],
   [/\b(?:reviews?|testimonials?|proof|awards?|press (?:quotes?|coverage|mentions?)|in the press|stud(?:y|ies)|results|guarantees?)\b|^press$/i, 'proof'],
   [/\b(?:offers?|promotions?|promo|deals?|discounts?)\b/i, 'offer'],
+  [/\boccasions?\b/i, 'occasion'],
   [/\b(?:prices?|pricing|rrp|costs?)\b/i, 'price'],
   [/\b(?:benefits?|why (?:people|buy|it|us|choose)|reasons?|usps?|selling points?|messages?|advantages?)\b/i, 'benefits'],
   [/\b(?:features?|specs?|specifications?|materials?|ingredients?|facts|details|how it works|what makes it)\b/i, 'features'],
@@ -157,6 +159,8 @@ export function readBrief(blocks: readonly Block[], file: string): Brief | null 
   if (price) add('price', price);
   const offer = of('offer')[0]?.text ?? of('price').find((e) => /\b(?:instead|until|off|was|free|save|bundle)\b/i.test(e.text))?.text;
   if (offer) add('offer', short(offer));
+  const occasion = of('occasion')[0]?.text ?? lastOrdersIn(entries.filter((e) => e.topic !== 'offer').map((e) => e.text))?.occasion;
+  if (occasion) add('occasion', short(occasion));
   const about = entries.filter((e) => e.topic === 'description' || (e.topic === 'name' && countWords(e.text) > 8));
   let description = '';
   for (const { text } of about) if (!FORBIDS.test(text.replace(/’/g, '\'')) && `${description} ${text}`.length <= 400) description = `${description} ${text}`.trim();

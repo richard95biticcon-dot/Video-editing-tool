@@ -2,6 +2,7 @@
 import { parseTranscript, type Cue } from '@cutroom/core';
 import { open, readFile, stat, type FileHandle } from 'node:fs/promises';
 import { ServerError } from './contracts';
+import { rawKind } from './raw';
 import type { Still } from './still';
 
 export type Sniffed =
@@ -48,9 +49,6 @@ const OTHERS: [magic: string, what: string, hint: string][] = [
   ['\x1f\x8b', 'a compressed file or an editing project', 'Export the finished media from the program that made it, or the timeline: Premiere Pro writes one that opens here with File, Export, Final Cut Pro XML.'],
   ['MZ', 'a program', 'Only media can be imported.'],
   ['\x7fELF', 'a program', 'Only media can be imported.'],
-  ['FUJIFILMCCD', 'a camera RAW photo', 'Export it as JPEG, PNG or TIFF first.'],
-  ['IIRO', 'a camera RAW photo', 'Export it as JPEG, PNG or TIFF first.'],
-  ['IIU\0', 'a camera RAW photo', 'Export it as JPEG, PNG or TIFF first.'],
 ];
 
 const OFFICE = 'application/vnd.openxmlformats-officedocument.';
@@ -132,10 +130,8 @@ function still(b: Buffer): Sniffed | null {
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return make('jpeg');
   // One that moves is taken apart in webp.ts.
   if (tag === 'RIFF' && ascii(b, 8, 4) === 'WEBP') return ascii(b, 12, 4) === 'VP8X' && b[20]! & 2 ? { type: 'media' } : make('webp');
-  if (tag === 'II*\0' || tag === 'MM\0*') {
-    if (ascii(b, 8, 2) === 'CR') throw refuse('This is a camera RAW photo, not media.', 'Export it as JPEG, PNG or TIFF first.');
-    return make('tiff');
-  }
+  if (rawKind(b)) return make('raw', 'jpeg_pipe');
+  if (tag === 'II*\0' || tag === 'MM\0*') return make('tiff');
   if (ascii(b, 0, 2) === 'BM' && b.length > 26 && b.readUInt32LE(6) === 0) return make('bmp');
   if (tag === '8BPS') return make('psd');
   if (tag === 'v/1\x01') return make('exr');
@@ -145,7 +141,6 @@ function still(b: Buffer): Sniffed | null {
   if ((b[0] === 0xff && b[1] === 0x0a) || ascii(b, 4, 8) === 'JXL \r\n\x87\n') return make('jpegxl');
   if (ascii(b, 4, 4) === 'ftyp') {
     const brand = ascii(b, 8, 4);
-    if (brand === 'crx ') throw refuse('This is a camera RAW photo, not media.', 'Export it as JPEG, PNG or TIFF first.');
     if (brand === 'avif') return make('avif', 'mov');
     if (['heic', 'heix', 'heim', 'heis', 'mif1'].includes(brand)) return make(b.subarray(0, 64).includes('avif') ? 'avif' : 'heic', 'mov');
   }

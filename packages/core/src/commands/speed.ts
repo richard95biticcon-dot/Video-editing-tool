@@ -193,7 +193,7 @@ function layMoment(ctx: CommandContext, clip: Clip, before: Clip, second: number
   if (!clip.ramp) throw new CommandError('This clip has no speed ramp whose moment could be moved.', 'Choose one with "ramp" first.');
   if (rampMoment(clip.ramp) === null) throw new CommandError('This ramp runs straight from one end of the clip to the other, so there is no moment in it to move.', 'Give it a point in between, or choose a preset.');
   const frame = ctx.frames(second) - before.start;
-  if (frame < 0 || frame >= before.duration) throw new CommandError(`${second}s is not inside that clip.`, `It runs ${ctx.seconds(before.start)}s to ${ctx.seconds(clipEnd(before))}s.`);
+  if (frame < 0 || frame >= before.duration) throw new CommandError(`${ctx.at(ctx.frames(second))} is not inside that clip.`, `It runs from ${ctx.at(before.start)} to ${ctx.at(clipEnd(before))}.`);
   const picture = sourceTimeAt(before, frame, ctx.fps);
   const seen = (ramp: SpeedPoint[]): number => {
     const duration = lengthOf({ ...clip, ramp });
@@ -288,7 +288,7 @@ export const speedCommands = [
       // When later clips follow, the clip keeps its place, as it does for a trim.
       const anchor = input.start !== undefined && mode === 'none' ? clipEnd(clip) : clip.start;
       const { least, most } = stretchRoom(clips, anchor, mode !== 'none');
-      if (wanted < 1 && input.seconds === undefined) throw new CommandError('That would leave nothing of the clip.', `It runs ${ctx.seconds(clip.start)}s to ${ctx.seconds(clipEnd(clip))}s.`);
+      if (wanted < 1 && input.seconds === undefined) throw new CommandError('That would leave nothing of the clip.', `It runs from ${ctx.at(clip.start)} to ${ctx.at(clipEnd(clip))}.`);
       const length = Math.max(Math.ceil(clip.duration * least - 1e-6), Math.min(Math.floor(clip.duration * most + 1e-6), Math.max(1, wanted)));
 
       stretch(clip, anchor === was.start ? anchor : anchor - length, length, ctx.fps);

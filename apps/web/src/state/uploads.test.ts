@@ -101,6 +101,12 @@ it('does not say the same thing for every file, nor more than a person can read'
   ]);
 });
 
+it('takes a photo that the camera saved twice only once', async () => {
+  leaves({});
+  expect((await importFiles(['IMG_1.CR3', 'IMG_1.JPG', 'IMG_2.CR3'].map(file))).map((a) => a.name)).toEqual(['IMG_1.JPG', 'IMG_2.CR3']);
+  expect(said()).toEqual([['info', '"IMG_1.CR3" was left out.', 'The finished photo of the same name lies beside it, and that one was taken.']]);
+});
+
 it('lets nobody wait for a file that was given up', async () => {
   vi.spyOn(api, 'upload').mockRejectedValue(offline());
   const made = importFiles([file('take.webm')]);

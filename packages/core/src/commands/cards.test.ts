@@ -113,7 +113,7 @@ describe('set_card', () => {
   it('refuses other clips', () => {
     const e = new Editor();
     const { clipId } = e.run('add_text', { text: 'Hi', at: 0 });
-    expect(message(() => e.run('set_card', { clipIds: [clipId], fields: { text: 'x' } }))).toMatch(/set_text/);
+    expect(message(() => e.run('set_card', { clipIds: [clipId], fields: { text: 'x' } }))).toMatch(/"Edit text"/);
   });
 });
 

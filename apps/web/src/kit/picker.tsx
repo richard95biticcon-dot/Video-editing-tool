@@ -8,14 +8,14 @@ import { FreeSounds } from '../sounds/FreeSounds';
 import { showError } from '../state/app';
 import { DOCS } from '../lib/docs';
 import { useProject } from '../state/project';
-import { pickAndImport, reportImport } from '../state/uploads';
+import { pickAndImport, PICTURE_TYPES, reportImport } from '../state/uploads';
 import { Button, Dialog, Empty, IconButton, Input, Segmented } from '../ui';
 import { useDrop } from './drop';
 import css from './kit.module.css';
 import { PlayAsset } from './PlayAsset';
 import { Thumb } from './Thumb';
 
-const ACCEPT: Partial<Record<AssetKind, string>> = { video: 'video/*,.mkv,.mov,.mxf,.avi,.webm', audio: 'audio/*', image: 'image/*', lut: '.cube', font: '.ttf,.otf,.woff2', document: DOCS };
+const ACCEPT: Partial<Record<AssetKind, string>> = { video: 'video/*,.mkv,.mov,.mxf,.avi,.webm', audio: 'audio/*', image: PICTURE_TYPES, lut: '.cube', font: '.ttf,.otf,.woff2', document: DOCS };
 const PLURAL: Record<AssetKind, string> = { video: 'Videos', audio: 'Sounds', image: 'Pictures', lut: 'Colour tables', font: 'Fonts', document: 'Documents' };
 const accept = (kinds: AssetKind[]) => kinds.map((k) => ACCEPT[k]).join(',');
 

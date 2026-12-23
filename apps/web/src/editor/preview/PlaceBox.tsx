@@ -63,7 +63,7 @@ export function PlaceBox({ clipId, k, at }: { clipId: string; k: number; at: (e:
     e.stopPropagation();
     if (!step) return setView({ overlay: 'transform' });
     const by = Math.min(seq.width, seq.height) * 0.01;
-    liveEdit(`place ${effectId}`, e.shiftKey
+    liveEdit(`place ${effectId} ${e.shiftKey ? 'size' : 'middle'}`, e.shiftKey
       ? edits({ ...box, width: Math.max(SMALLEST, box.width + step[0] * by), height: Math.max(SMALLEST, box.height + step[1] * by) }, ['width', 'height'])
       : edits({ ...box, cx: box.cx + step[0] * by, cy: box.cy + step[1] * by }, ['x', 'y']));
   };
