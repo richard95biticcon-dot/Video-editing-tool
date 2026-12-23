@@ -1,0 +1,17 @@
+{
+  "name": "@guild/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "iOS and Android shells (Capacitor) around the web build.",
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/status-bar": "^9.0.3"
+  }
+}

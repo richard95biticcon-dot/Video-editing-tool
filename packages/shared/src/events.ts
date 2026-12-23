@@ -35,6 +35,19 @@ export interface DomainEvents {
   'ai.used': { userId: string; feature: string; model: string; inputTokens: number; outputTokens: number; credits: number };
   'tier.changed': { userId: string; from: Tier; to: Tier; source: string };
 
+  /**
+   * Something a staff member did that belongs in the audit log. Any module may emit it (after its own write
+   * is committed); the admin module records it. `action` is namespaced by the emitter: "billing.code_created".
+   * `summary` is one plain sentence without secrets; `actorId` is null for an action the system took itself.
+   */
+  'admin.action': {
+    actorId: string | null;
+    action: string;
+    targetType: string | null;
+    targetId: string | null;
+    summary: string;
+  };
+
   'xp.awarded': { userId: string; amount: number; reason: string; newXp: number; newLevel: number; leveledUp: boolean };
   'badge.earned': { userId: string; badgeId: string; badgeName: string };
   'streak.updated': { userId: string; streak: number };
