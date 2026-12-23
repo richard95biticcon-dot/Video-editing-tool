@@ -3,6 +3,7 @@ import { audibleClips, clipEnd, findClip, mainTrack, openRemarks, sequenceDurati
 import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, ChartColumn, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, Keyboard, KeyRound, Layers, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, Scissors, Settings2, Sparkles, Tags, Users, Video, type LucideIcon } from 'lucide-react';
 import { speakToCopilot } from '../ai/chat/voice';
 import { openBrandKit } from '../brandkit';
+import { openCasting } from '../casting/open';
 import { belongsEntry, openClientWindow } from '../clients';
 import { selectedIds, targets } from '../editor/actions';
 import { openCameras } from '../editor/cameras/CamerasDialog';
@@ -197,6 +198,7 @@ const ai = (mode: Mode): Entry[] => [
   ...under('With AI', Sparkles, [
     { id: 'ai.ask', label: 'Write to the copilot', words: 'chat assistant claude help question', ai: true, run: () => askCopilot('') },
     { id: 'ai.speak', label: 'Speak to the copilot', detail: 'Written down in this browser. Nothing you say leaves this computer.', words: 'voice command microphone dictate dictation talk say hands free', ai: true, run: speakToCopilot },
+    { id: 'ai.person', label: 'Put somebody in front of the camera', detail: 'Made up, or from a photo. They hold, use or wear your product, and can say your lines.', words: 'person model actor creator ugc holds holding hand wears wearing clothes try on fashion presenter avatar product influencer', ai: true, run: () => void openCasting() },
     { id: 'ai.notes', label: 'Let the copilot do the notes', detail: 'One after the other, and it marks what it has done.', words: 'feedback comments client changes revision work through', ai: true, blocked: !openRemarks(getSequence()).length && 'No note on this timeline is open.', run: () => on('edit', () => askAboutNotes()) },
   ]),
 ];

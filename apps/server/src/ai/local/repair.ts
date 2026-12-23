@@ -85,7 +85,7 @@ export async function smoothMotion(task: Task): Promise<Made> {
   // Told how long each piece is, because the files round that to a millisecond.
   await writeFile(list, parts.map((part, i) => `file ${basename(part)}\nduration ${((work[i]![1] - work[i]![0]) / fps).toFixed(6)}\n`).join(''));
   const path = task.temp('mp4');
-  await ffmpeg.run(['-f', 'concat', '-safe', '0', ...fromUs(list), ...fromUs(footage.path), '-map', '0:v:0', '-c:v', 'copy', ...withSoundOf(1), ...FILE, path], { signal });
+  await ffmpeg.run(['-safe', '0', ...fromUs(list, 'concat'), ...fromUs(footage.path), '-map', '0:v:0', '-c:v', 'copy', ...withSoundOf(1), ...FILE, path], { signal });
   return { media: { path } };
 }
 

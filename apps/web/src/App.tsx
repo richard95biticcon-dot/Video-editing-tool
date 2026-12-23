@@ -3,6 +3,7 @@ import { Copilot } from './ai/Copilot';
 import { Outside } from './ai/Outside';
 import { PriceDialog } from './ai/PriceDialog';
 import { APP_NAME } from './brand';
+import { CastingHost } from './casting/open';
 import { ClientWindows } from './clients';
 import { CompareHost } from './compare/WhatChanged';
 import { Home } from './home/Home';
@@ -111,6 +112,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       <VersionsHost />
       <TableHost />
       <CutOutHost />
+      <CastingHost />
       <RecordHost />
       <NotesHost />
       <ForeignHost />

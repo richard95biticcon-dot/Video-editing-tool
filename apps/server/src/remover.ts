@@ -3,7 +3,7 @@
  * or has put in the place of ours, stays, and so does one that a project uses as footage.
  */
 import type { ExportRequest, Job, PageOrder, RemovedExports } from '@cutroom/core';
-import { realpath, rm, stat } from 'node:fs/promises';
+import { rm, stat } from 'node:fs/promises';
 import { beside } from './exporter';
 import { isFinished, type JobQueue } from './jobs';
 import type { Library } from './library';
@@ -17,6 +17,13 @@ const SLACK_MS = 2_000;
 interface Made {
   name: string;
   bytes?: number | undefined;
+}
+
+/** A file outside of the library that a project plays. */
+interface Footage {
+  path: string;
+  sizeBytes: number;
+  project: string;
 }
 
 export class Remover {
@@ -52,12 +59,16 @@ export class Remover {
     return answer;
   }
 
-  private whyNot(job: Job, { name }: Made, footage: Map<string, string>): Promise<string | null> {
-    if (this.queue.list(job.projectId).some((j) => j.kind === 'page' && !isFinished(j.status) && this.queue.state<PageOrder>(j.id)?.videos.some((v) => v.jobId === job.id))) return Promise.resolve('A page to show is being made of it. Try again when that is done.');
-    return realpath(this.path(job, name)).then((path) => {
-      const user = footage.get(path);
-      return user === undefined ? null : `The project "${user}" plays this very file as footage. Remove it there first.`;
-    }, () => null);
+  private async whyNot(job: Job, { name }: Made, footage: Footage[]): Promise<string | null> {
+    if (this.queue.list(job.projectId).some((j) => j.kind === 'page' && !isFinished(j.status) && this.queue.state<PageOrder>(j.id)?.videos.some((v) => v.jobId === job.id))) return 'A page to show is being made of it. Try again when that is done.';
+    // It may have been reached through a link, or by another spelling of its name, so the files are compared and not their paths.
+    const identity = (path: string) => stat(path, { bigint: true }).catch(() => null);
+    const mine = await identity(this.path(job, name));
+    for (const { path, project } of mine ? footage.filter((f) => BigInt(f.sizeBytes) === mine.size) : []) {
+      const other = await identity(path);
+      if (other?.ino === mine!.ino && other.dev === mine!.dev) return `The project "${project}" plays this very file as footage. Remove it there first.`;
+    }
+    return null;
   }
 
   /** Deletes the file if it is still ours, and otherwise says why it stays. Nothing to do when it is gone already. */
@@ -91,11 +102,10 @@ export class Remover {
     return this.paths.project(projectId, 'exports', name);
   }
 
-  /** Files outside of the library that projects play, with the name of one that does. */
-  private async footage(): Promise<Map<string, string>> {
-    const found = new Map<string, string>();
+  private async footage(): Promise<Footage[]> {
+    const found: Footage[] = [];
     for (const { id, name } of await this.projects.list()) {
-      for (const { linked, trashedAt } of (await this.library.all(id)).values()) if (linked && !trashedAt) found.set(linked.path, name);
+      for (const { linked, trashedAt } of (await this.library.all(id)).values()) if (linked && !trashedAt) found.push({ path: linked.path, sizeBytes: linked.sizeBytes, project: name });
     }
     return found;
   }

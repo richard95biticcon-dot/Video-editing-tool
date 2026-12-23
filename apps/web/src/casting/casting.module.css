@@ -1,0 +1,171 @@
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 18px;
+}
+.studio > div {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.studio h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+.canvas {
+  display: grid;
+  height: min(46vh, 460px);
+  padding: 12px;
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+.big {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: none;
+}
+.nobody {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--text-3);
+}
+.nobody p {
+  max-width: 250px;
+  margin: 0;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.faces {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px;
+  overflow-x: auto;
+}
+.faces button {
+  flex: none;
+  width: 48px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.faces button[aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+}
+.faces button[data-new] {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-2);
+  border: 1px dashed var(--line-strong);
+}
+.faces button[data-new]:hover {
+  color: var(--text);
+  border-color: var(--text-3);
+}
+.faces button[data-new='ai'] {
+  color: var(--ai);
+  border-color: var(--ai-line);
+}
+.faces button[data-new='ai']:hover {
+  color: var(--ai-hover);
+  background: var(--ai-soft);
+}
+.face {
+  width: 100%;
+  height: 100%;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.chips button {
+  height: 25px;
+  padding: 0 9px;
+  color: var(--text-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.chips button:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+.chips button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--bg-3);
+  border-color: var(--text-3);
+}
+/* What all of the above is for stays in view on small screens. */
+.make {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 8px;
+  padding: 8px 0 12px;
+  margin-bottom: -12px;
+  background: var(--bg-1);
+}
+.note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+.real {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  background: var(--bg-2);
+  border-radius: var(--radius);
+}
+.real > div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+.real p,
+.real ul {
+  margin: 0;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.real ul {
+  display: grid;
+  gap: 3px;
+  padding-left: 16px;
+  list-style: disc;
+}
+.real li[data-serious] {
+  color: var(--text);
+}
+.real li[data-serious]::marker {
+  color: var(--danger);
+}
+.real [data-ok] {
+  vertical-align: -2px;
+  color: var(--ok);
+}
+.photo {
+  flex: none;
+  width: 74px;
+  height: 92px;
+  background: none;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

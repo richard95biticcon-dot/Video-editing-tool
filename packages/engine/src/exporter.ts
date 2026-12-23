@@ -230,6 +230,7 @@ async function sheet({ columns, cellWidth, ...options }: SheetOptions, label: (i
     const y = GAP + Math.floor(i / across) * (height + GAP);
     ctx.putImageData(image, x, y);
     const text = label(i++);
+    if (!text) continue;
     ctx.fillStyle = '#000000cc';
     ctx.fillRect(x, y, Math.min(width, ctx.measureText(text).width + size), size * 1.6);
     ctx.fillStyle = '#ffffff';
@@ -254,14 +255,14 @@ export interface AssetSheetOptions {
   signal?: AbortSignal;
 }
 
-/** Moments of one media file side by side, each marked with its time. */
+/** Moments of one media file side by side, each marked with its time. A still has none, and stays as it is. */
 export async function assetSheet({ asset, times, ...options }: AssetSheetOptions): Promise<Blob> {
   if (asset.kind !== 'video' && asset.kind !== 'image') throw new Error(`"${asset.name}" has no picture to look at. Choose a video or an image.`);
   // One frozen frame per moment, in a sequence made for the occasion.
   const clips = times.map((time, i) => makeClip(asset.kind === 'image' ? 'image' : 'video', { id: `moment${i}`, start: i, duration: 1, assetId: asset.id, sourceIn: Math.max(0, time), speed: 0, fit: 'contain' }));
   const seq = makeSequence({ width: asset.width || 1280, height: asset.height || 720, background: '#404040', tracks: [makeTrack('video', { clips })] });
   const project = makeProject(asset.name, 'edit', { assets: { [asset.id]: asset }, sequences: { [seq.id]: seq }, activeSequenceId: seq.id });
-  return sheet({ ...options, project, sequenceId: seq.id, frames: times.map((_, i) => i) }, (i) => `${times[i]!.toFixed(2)} s (${clockTime(times[i]!)})`);
+  return sheet({ ...options, project, sequenceId: seq.id, frames: times.map((_, i) => i) }, (i) => (asset.kind === 'image' ? '' : `${times[i]!.toFixed(2)} s (${clockTime(times[i]!)})`));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

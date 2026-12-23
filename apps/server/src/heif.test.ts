@@ -5,7 +5,7 @@ import { Converter } from './convert';
 import { readPhoto, withTiles } from './heif';
 import { probe, type Facts } from './probe';
 import { sniff } from './sniff';
-import { phonePhoto, pixel, tempDir, testFfmpeg, u16, u8, type PhoneShape } from './testing';
+import { box, mostMemory, phonePhoto, pixel, tempDir, testFfmpeg, u16, u32, u8, type PhoneShape } from './testing';
 
 const folder = tempDir('photo');
 const at = (name: string) => join(folder, name);
@@ -97,5 +97,31 @@ describe('photos from phones', () => {
     await expect(facts(at('short.heic'))).rejects.toThrow('This photo is damaged.');
     writeFileSync(at('stub.heic'), whole.subarray(0, 300));
     await expect(facts(at('stub.heic'))).rejects.toThrow('This photo is damaged.');
+  });
+
+  it('are refused before anything is read when they ask for far more than they hold', async () => {
+    const data = Buffer.alloc(3e6);
+    /** The first item says how the photo is put together, the second is its only tile. Places are lists of [where, how long]. */
+    const claiming = (name: string, places: (at: number) => Buffer): string => {
+      const item = (id: number, kind: string) => box('infe', u32(0x02000000), u16(id, 0), Buffer.from(`${kind}\0`));
+      const meta = (from: number) => box('meta', u32(0),
+        box('pitm', u32(0), u16(1)), box('iinf', u32(0), u16(2), item(1, 'grid'), item(2, 'hvc1')), box('iref', u32(0), box('dimg', u16(1, 1, 2))),
+        box('iprp', box('ipco', box('ispe', u32(0, 64, 64)), box('hvcC', u8(1), Buffer.alloc(22))), box('ipma', u32(0, 2), u16(1), u8(1, 1), u16(2), u8(2, 1, 2))),
+        box('idat', u8(0, 0, 0, 0), u16(64, 64)), box('iloc', places(from)));
+      const head = box('ftyp', Buffer.from('heic'), u32(0), Buffer.from('mif1heic'));
+      writeFileSync(at(name), Buffer.concat([head, meta(head.length + meta(0).length + 8), box('mdat', data)]));
+      return at(name);
+    };
+    const often = (from: number, times: number) => Buffer.concat([u16(times), Buffer.concat(Array.from({ length: times }, () => u32(from, data.length)))]);
+    const before = mostMemory();
+    const plan = claiming('plan.heic', (from) => Buffer.concat([u32(0), u8(0x44, 0), u16(1), u16(1, 0), often(from, 600)]));
+    await expect(readPhoto(plan)).rejects.toThrow('This photo is damaged.');
+    const tile = claiming('tile.heic', (from) => Buffer.concat([u32(0x01000000), u8(0x44, 0), u16(2), u16(1, 1, 0, 1), u32(0, 8), u16(2, 0, 0), often(from, 600)]));
+    expect(await readPhoto(tile)).toMatchObject({ width: 64, height: 64 });
+    await expect(withTiles(tile, async () => 'read')).rejects.toThrow('This photo is damaged.');
+    // Entries without a place and a length take no room in the file at all.
+    const empty = claiming('empty.heic', () => Buffer.concat([u32(0), u8(0, 0), u16(4000), ...Array.from({ length: 4000 }, (_, i) => u16(i + 1, 0, 65_535))]));
+    await expect(readPhoto(empty)).rejects.toThrow('This photo is damaged.');
+    expect(mostMemory() - before).toBeLessThan(150);
   });
 });

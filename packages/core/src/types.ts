@@ -1242,6 +1242,8 @@ export interface AdHook {
   /** The part of the voice recording that says the line, when the recording holds more. It counts only for the file it names. */
   voPart?: VoicePart | null;
   jobId: string | null;
+  /** Its words were changed while something was being made for it. A voice that says the old ones is not taken. */
+  rewritten?: boolean;
   origin: 'human' | 'ai';
 }
 
@@ -1269,6 +1271,8 @@ export interface ScriptBeat {
   /** The part of the voice recording that says the line, when the recording holds more. It counts only for the file it names. */
   voPart?: VoicePart | null;
   jobId: string | null;
+  /** Its words were changed while something was being made for it. A voice that says the old ones is not taken. */
+  rewritten?: boolean;
 }
 
 export interface AdScript {

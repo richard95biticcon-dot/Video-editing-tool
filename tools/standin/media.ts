@@ -5,11 +5,12 @@ import { promisify } from 'node:util';
 import { findTools } from '../../apps/server/src/locate';
 
 export async function makeMedia(folder: string): Promise<void> {
-  if (existsSync(`${folder}/tutorial.pcm`)) return;
   mkdirSync(folder, { recursive: true });
   const { ffmpeg } = findTools();
   if (!ffmpeg) throw new Error('ffmpeg was not found. On a Mac: brew install ffmpeg');
   const run = (...args: string[]) => promisify(execFile)(ffmpeg, ['-y', '-loglevel', 'error', ...args], { cwd: folder });
+  if (!existsSync(`${folder}/person.poster.jpg`)) await somebody(run);
+  if (existsSync(`${folder}/tutorial.pcm`)) return;
   // Somebody in a room, small in the corner of an editor whose text changes now and then.
   const inside = (x: string, y: string, r: number) => `lt(hypot(X-${x},Y-${y}),${r})`;
   const [head, body] = [inside('(80+5*sin(T*1.7))', '(52+2*sin(T*2.3))', 25), inside('(80+3*sin(T*1.7))', '131', 46)];
@@ -39,4 +40,17 @@ export async function makeMedia(folder: string): Promise<void> {
   // Last, because its presence means everything is there.
   await run('-i', 'voice.mp3', '-ac', '1', '-ar', '48000', '-f', 'f32le', 'voice.pcm');
   await run('-i', 'tutorial.mp4', '-ac', '1', '-ar', '48000', '-f', 'f32le', 'tutorial.pcm');
+}
+
+/** Somebody who holds the green bottle up next to their face. */
+async function somebody(run: (...args: string[]) => Promise<unknown>): Promise<void> {
+  const inside = (x: number, y: number, w: number, h: number) => `lt(hypot((X-${x})/${w},(Y-${y})/${h}),1)`;
+  const layers: [string, [number, number, number]][] = [
+    [`${inside(292, 420, 13, 15)}+${inside(392, 420, 13, 15)}`, [40, 30, 26]], [`${inside(342, 548, 46, 14)}`, [170, 74, 70]], [`${inside(556, 640, 62, 46)}`, [224, 172, 140]],
+    ['between(X,500,612)*between(Y,340,640)', [47, 107, 79]], ['between(X,524,588)*between(Y,296,340)', [29, 29, 29]], [`${inside(342, 440, 128, 168)}`, [224, 172, 140]],
+    [`${inside(342, 380, 168, 196)}`, [70, 46, 36]], [`${inside(342, 1130, 300, 440)}+${inside(560, 960, 80, 340)}`, [120, 126, 138]],
+  ];
+  const color = (channel: 0 | 1 | 2) => layers.reduceRight((under, [where, rgb]) => `if(${where},${rgb[channel]},${under})`, `${[214, 206, 190][channel]}+18*sin(X/90)*cos(Y/140)`);
+  await run('-f', 'lavfi', '-i', `nullsrc=s=720x1280:d=1,format=gbrp,geq=r='${color(0)}':g='${color(1)}':b='${color(2)}'`, '-frames:v', '1', 'person.png');
+  await run('-i', 'person.png', '-vf', 'scale=480:-2', '-q:v', '4', 'person.poster.jpg');
 }

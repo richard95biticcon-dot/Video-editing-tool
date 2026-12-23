@@ -78,13 +78,15 @@ const total = (s: AdScript) => Math.round(s.beats.reduce((n, b) => n + b.seconds
  * What was recorded for a hook or beat before a change. New words need a new voice, unless the line was filmed: then the shot
  * says the old words either way. A new shot takes the voice of the old one with it.
  */
-const keepRecording = (idea: AdHook | ScriptBeat, v: { assetId?: string | null | undefined; sourceOut?: number | null | undefined; sourceNext?: number | null | undefined; voAssetId?: string | null | undefined; voPart?: object | null | undefined }, newWords: boolean) => {
+const keepRecording = (idea: AdHook | ScriptBeat, v: { assetId?: string | null | undefined; sourceOut?: number | null | undefined; sourceNext?: number | null | undefined; voAssetId?: string | null | undefined; voPart?: object | null | undefined; jobId?: string | null | undefined }, newWords: boolean) => {
   const filmed = isSpokenInShot(idea);
   const newShot = v.assetId !== undefined && v.assetId !== idea.assetId;
   if (v.voAssetId === undefined && (filmed ? newShot : newWords)) idea.voAssetId = null;
   if (newShot && v.sourceOut === undefined) delete idea.sourceOut;
   if ((newShot || v.sourceOut !== undefined) && v.sourceNext === undefined) delete idea.sourceNext;
   if (v.voAssetId !== undefined && v.voPart === undefined) delete idea.voPart;
+  if (v.jobId !== undefined) delete idea.rewritten;
+  else if (newWords && idea.jobId) idea.rewritten = true;
 };
 
 const FILMED = 'When the line is spoken in the shot itself, give the same file as assetId and voAssetId: the shot then keeps its sound, gets captions, and is shown from sourceIn until sourceOut.';

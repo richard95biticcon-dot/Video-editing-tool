@@ -26,6 +26,10 @@
   color: var(--text-2);
 }
 
+.cast {
+  justify-self: start;
+}
+
 .words {
   display: grid;
   gap: 7px;

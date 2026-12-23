@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { WebSocket } from 'ws';
-import { DEV_PORT } from './guard';
+import { readConfig } from './config';
+import { checkSender, DEV_PORT, ownPorts } from './guard';
 import { parseRange } from './serve';
 import { startServer, type RunningServer } from './server';
 import { createServices } from './services';
@@ -140,7 +141,7 @@ describe('nobody else gets in', () => {
       });
       expect(answer, start).toMatch(/^HTTP\/1\.1 40[03]/);
     }
-    for (const host of [`localhost:${server.port}`, `127.0.0.1:${server.port}`, `[::1]:${server.port}`, `localhost:${DEV_PORT}`]) expect((await send('/api/projects', { headers: { host } })).status, host).toBe(200);
+    for (const host of [`localhost:${server.port}`, `127.0.0.1:${server.port}`, `[::1]:${server.port}`]) expect((await send('/api/projects', { headers: { host } })).status, host).toBe(200);
   });
 
   it('from another page', async () => {
@@ -151,6 +152,7 @@ describe('nobody else gets in', () => {
     }
     expect((await send('/api/projects')).json<unknown[]>()).toHaveLength(before);
     expect(await send(`/api/projects/${project.id}`, { headers: { origin: 'https://evil.example' } })).toMatchObject(refused);
+    for (const path of ['/%61pi/projects', '/ap%69/projects?x=1', `/medi%61/${project.id}/${asset.id}/original.mp4`, '/%zz']) expect(await send(path, { headers: { 'sec-fetch-site': 'cross-site' } }), path).toMatchObject(refused);
     for (const path of ['/api/projects', `/media/${project.id}/${asset.id}/original.mp4`]) {
       expect(await send(path, { headers: { 'sec-fetch-site': 'cross-site' } }), path).toMatchObject(refused);
       expect(await send(path, { headers: { 'sec-fetch-site': 'same-site' } }), path).toMatchObject(refused);
@@ -158,8 +160,16 @@ describe('nobody else gets in', () => {
     }
     // A link to the app in a mail or a chat has to work.
     expect((await send(`/p/${project.id}/edit`, { headers: { 'sec-fetch-site': 'cross-site' } })).status).toBe(200);
-    // The development page is served from its own port.
-    expect((await post('/api/projects', body, { host: `127.0.0.1:${server.port}`, origin: `http://localhost:${DEV_PORT}` })).status).toBe(200);
+  });
+
+  it('from the port of the development page, unless that is running', async () => {
+    const [host, origin] = [`127.0.0.1:${server.port}`, `http://localhost:${DEV_PORT}`];
+    for (const headers of [{ host, origin }, { host: `localhost:${DEV_PORT}`, origin }]) expect(await post('/api/projects', { name: 'Stolen', kind: 'edit' }, headers)).toMatchObject(refused);
+    const from = { method: 'POST', url: '/api/projects', headers: { host, origin, 'x-cutroom': '1' } };
+    expect(() => checkSender(from, ownPorts(server.port))).toThrow('Only the Cutroom page itself may do this.');
+    expect(() => checkSender(from, ownPorts(server.port, true))).not.toThrow();
+    expect(readConfig({}, ['node', 'index.ts']).dev).toBe(false);
+    expect(readConfig({}, ['node', 'index.ts', '--dev']).dev).toBe(true);
   });
 
   it('through the sockets', async () => {
@@ -170,6 +180,7 @@ describe('nobody else gets in', () => {
     });
     expect(await attempt('/api/events', { origin: own })).toBe(101);
     expect(await attempt('/api/events', { origin: 'https://evil.example' })).toBe(403);
+    expect(await attempt('/api/events', { origin: `http://localhost:${DEV_PORT}` })).toBe(403);
     expect(await attempt('/api/events', {})).toBe(403);
     expect(await attempt('/api/events', { origin: own, host: 'evil.example' })).toBe(403);
     expect(await attempt('/api/exports/job_abc/frames', { origin: 'https://evil.example' })).toBe(403);

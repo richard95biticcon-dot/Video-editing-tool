@@ -20,8 +20,12 @@ const FORMATS = [
 
 /** Input arguments for a file we did not write ourselves. */
 export const fromUser = (path: string, demuxer?: string): string[] => ['-protocol_whitelist', 'file,pipe', '-format_whitelist', FORMATS, ...(demuxer ? ['-f', demuxer] : []), '-i', path];
-/** Input arguments for something this server made. */
-export const fromUs = (path: string): string[] => ['-protocol_whitelist', 'file,pipe', '-i', path];
+/**
+ * Input arguments for something this server made. It is fenced in as well, because a project that came as one file brought its own copies along, and one
+ * of them could be a list of other films on this computer. The reader for pictures goes by the name of the file, and the names are ours. `forced` is a
+ * list or raw sound that we wrote: no file can turn itself into one.
+ */
+export const fromUs = (path: string, forced?: string): string[] => ['-protocol_whitelist', 'file,pipe', '-format_whitelist', `${FORMATS},image2${forced ? `,${forced}` : ''}`, ...(forced ? ['-f', forced] : []), '-i', path];
 
 const INSTALL: Partial<Record<NodeJS.Platform, string>> = {
   darwin: 'Install it with "brew install ffmpeg", then restart Cutroom.',

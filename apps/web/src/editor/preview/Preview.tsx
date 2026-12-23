@@ -197,6 +197,7 @@ function Picker({ canvas }: { canvas: React.RefObject<HTMLCanvasElement | null> 
         onPointerDown={(e) => finishPick(read(e))}
       >
         {filmed.length > 0 && <canvas ref={shown} />}
+        {!at && <p className={css.hint}>Click the colour in the picture. Esc leaves it as it is</p>}
       </div>
       {at && <div className={css.loupe} style={{ left: at.x, top: at.y, background: at.hex }} />}
     </>

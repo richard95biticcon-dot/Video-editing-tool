@@ -2,18 +2,30 @@ import { isMadeByAi, type Asset } from '@cutroom/core';
 import { Film, FolderOpen, ImagePlus, Images, LibraryBig, Star, Trash2, Upload } from 'lucide-react';
 import { useState } from 'react';
 import { pickAssets, Thumb, useDrop } from '../../../kit';
+import { openCasting } from '../../../casting/open';
 import { cx, plural } from '../../../lib/format';
-import { run, useProject } from '../../../state/project';
+import { toast } from '../../../state/app';
+import { getProject, run, useProject } from '../../../state/project';
 import { pickAndImport, reportImport } from '../../../state/uploads';
 import { showInLibrary } from '../../../state/view';
 import { Button, IconButton, Menu, RightClick, type MenuEntry } from '../../../ui';
+import { productPictures } from '../media/requests';
+import { useSpeaking } from '../media/speaking';
 import { addPictures } from '../reading';
-import { getAd, useAd, useDoing } from '../state';
+import { getAd, goTo, useAd, useDoing } from '../state';
 import { PictureDialog, type PictureTab } from './PictureDialog';
 import css from './product.module.css';
 
 const remove = (id: string): void => void run('set_product', { imageAssetIds: getAd().product.imageAssetIds.filter((x) => x !== id) });
 export const makeMain = (id: string): void => void run('set_product', { imageAssetIds: [id, ...getAd().product.imageAssetIds.filter((x) => x !== id)] });
+
+/** Somebody with this picture of the product, and the others that show it. Whoever it is speaks on the storyboard from then on. */
+async function cast(id: string): Promise<void> {
+  const person = await openCasting({ products: [id, ...productPictures(getAd(), getProject().assets).filter((x) => x !== id)] });
+  if (!person) return;
+  useSpeaking.setState({ speaker: { kind: 'picture', id: person.id } });
+  toast('They are in your library now.', { tone: 'ai', detail: 'On the storyboard, "Presenter" lets them say your lines.', action: { label: 'To the storyboard', run: () => goTo('storyboard') } });
+}
 
 /** The pictures of the product, and the footage the ads can use. */
 export function Pictures() {
@@ -30,6 +42,7 @@ export function Pictures() {
     { label: 'Clear the background', run: () => setOpen({ id: asset.id, tab: 'cut' }) },
     { label: 'Put it in a new scene', tone: 'ai', run: () => setOpen({ id: asset.id, tab: 'scene' }) },
     { label: 'Show it from another side', tone: 'ai', run: () => setOpen({ id: asset.id, tab: 'side' }) },
+    { label: 'Put it into somebody\'s hands', tone: 'ai', run: () => cast(asset.id) },
     'line',
     at > 0 && { label: 'Make it the main picture', icon: <Star size={14} />, run: () => makeMain(asset.id) },
     { label: 'Show in the library', icon: <LibraryBig size={14} />, run: () => showInLibrary(asset.id) },
@@ -71,6 +84,7 @@ export function Pictures() {
             <Button size="sm" onClick={() => setOpen({ id: pictures[0]!.id, tab: 'cut' })}>Clear background</Button>
             <Button size="sm" variant="aiSoft" onClick={() => setOpen({ id: pictures[0]!.id, tab: 'scene' })}>New scene</Button>
             <Button size="sm" variant="aiSoft" onClick={() => setOpen({ id: pictures[0]!.id, tab: 'side' })}>Other side</Button>
+            <Button size="sm" variant="aiSoft" onClick={() => cast(pictures[0]!.id)}>With a person</Button>
           </div>
         )}
       </section>

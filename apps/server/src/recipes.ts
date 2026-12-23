@@ -39,7 +39,7 @@ const FROM_RGB = 'scale=flags=bicubic+accurate_rnd+full_chroma_int:out_color_mat
 const DESCRIBE = 'h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0';
 const PLAIN = ['-map_metadata', '-1', '-map_chapters', '-1'];
 /** The stretches as one film. Nothing is converted at the seams: the same encoder wrote all of them, with the same options. */
-const fromList = (path: string): string[] => ['-f', 'concat', '-auto_convert', '0', ...fromUs(path)];
+const fromList = (path: string): string[] => ['-auto_convert', '0', ...fromUs(path, 'concat')];
 
 export const frameRate = ({ fps: [num, den] }: ExportRequest): number => num / den;
 export const seconds = (request: ExportRequest): number => request.frames / frameRate(request);

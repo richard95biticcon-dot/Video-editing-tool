@@ -135,6 +135,19 @@ describe('a project as one file', () => {
   });
 });
 
+it('says nothing about where files were on the computer it comes from', async () => {
+  const { id } = (await here.projects.create({ name: 'Moved', kind: 'edit' })).project;
+  const song = make(join(dir, 'Somebody Private.mp3'), ...beep(0, 1));
+  const asset = (await here.intake.link(id, song)).assets[0]!;
+  await settled(here, id);
+  rmSync(song);
+  await here.projects.open(id);
+  await until(async () => (await here.media.asset(id, asset.id)).status === 'offline', 'the file to be missed');
+  expect((await here.media.asset(id, asset.id)).error).toContain(dir);
+  expect((await bytesOf((await here.packer.write(id)).body)).toString('latin1')).not.toContain(dir);
+  await here.projects.remove(id);
+});
+
 describe('a file that is not what it should be', () => {
   /** Changes a good file, and returns what opening it says. Nothing may stay behind. */
   async function open(change: (files: Map<string, Buffer>) => void): Promise<string> {

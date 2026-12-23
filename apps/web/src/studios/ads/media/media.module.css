@@ -21,8 +21,7 @@
 .ways {
   width: 100%;
 }
-.ways > * {
-  flex: 1;
+.ways > button {
   padding: 0 4px;
 }
 .quiet {
@@ -61,6 +60,9 @@
   min-width: 0;
   display: grid;
   gap: 2px;
+}
+.current > div > div {
+  grid-template-columns: 48px minmax(0, 1fr);
 }
 .current b,
 .take b {
@@ -283,4 +285,30 @@
   display: grid;
   place-items: center;
   background: rgb(0 0 0 / 0.5);
+}
+
+.acting summary {
+  color: var(--text-2);
+  cursor: pointer;
+}
+.acting summary:hover {
+  color: var(--text);
+}
+.acting textarea {
+  margin-top: 6px;
+}
+.warn {
+  display: flex;
+  gap: 7px;
+  margin: 0;
+  padding: 8px;
+  line-height: 1.45;
+  color: var(--text-2);
+  background: var(--warn-soft);
+  border-radius: var(--radius);
+}
+.warn svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--warn);
 }

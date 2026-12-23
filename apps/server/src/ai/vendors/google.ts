@@ -235,7 +235,7 @@ async function speak(task: Task): Promise<Made> {
       if ((await readFile(file.path)).subarray(0, 4).toString('latin1') === 'RIFF') return file;
       // Bare samples without a header.
       const path = task.temp('wav');
-      await ffmpeg.run(['-f', 's16le', '-ar', '24000', '-ac', '1', ...fromUs(file.path), path], { signal });
+      await ffmpeg.run(['-ar', '24000', '-ac', '1', ...fromUs(file.path, 's16le'), path], { signal });
       return { path };
     },
   );

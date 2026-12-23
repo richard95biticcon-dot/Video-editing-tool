@@ -11,7 +11,7 @@ import { getProject, getSequence, redo, run, select, undo, useProject, useProjec
 import { seek, seekSeconds } from '../../state/transport';
 import { showInLibrary } from '../../state/view';
 import { Button, Dialog, Spinner, TextArea } from '../../ui';
-import { answerLesson, answerPlan, answerPrice, newChat, resume, type Item } from '../agent/chat';
+import { answerLesson, answerPlan, answerQuestion, newChat, resume, type Item } from '../agent/chat';
 import css from './chat.module.css';
 import { Words } from './Words';
 
@@ -35,6 +35,8 @@ export const ItemView = memo(function ItemView({ item, last }: { item: Exclude<I
     case 'text': return <Words text={item.text} />;
     case 'note': return <p className={css.note}>{item.text}</p>;
     case 'price': return <Price item={item} />;
+    case 'address': return <Address item={item} />;
+    case 'consent': return <Consent item={item} />;
     case 'plan': return <PlanCard item={item} />;
     case 'lesson': return <Lesson item={item} />;
     case 'trouble': return <Trouble item={item} last={last} />;
@@ -152,7 +154,7 @@ function PlanCard({ item: { plan: { title, steps, cost }, answer } }: { item: Of
   );
 }
 
-function Price({ item: { id, title, lines, answer } }: { item: Of<'price'> }) {
+function Price({ item: { id, title, lines, before, answer } }: { item: Of<'price'> }) {
   const total = lines.reduce((sum, line) => sum + (line.usd ?? 0), 0);
   const unknown = lines.some((line) => line.usd === null);
   const sum = unknown ? (total ? `at least ${money(total)}` : 'price unknown') : money(total);
@@ -176,9 +178,45 @@ function Price({ item: { id, title, lines, answer } }: { item: Of<'price'> }) {
         ))}
       </ul>
       {unknown && <p className={css.hint}>The vendor does not publish a price for this. It is billed to your own account there.</p>}
+      {before !== undefined && <p className={css.hint}>Smaller things for {money(before)} were made before this without asking.</p>}
       <div className={css.actions}>
-        <Button variant="ai" icon={<Sparkles size={13} />} onClick={() => answerPrice(id, true)}>{unknown ? 'Make it' : `Spend ${money(total)}`}</Button>
-        <Button onClick={() => answerPrice(id, false)}>Not now</Button>
+        <Button variant="ai" icon={<Sparkles size={13} />} onClick={() => answerQuestion(id, true)}>{unknown ? 'Make it' : `Spend ${money(total)}`}</Button>
+        <Button onClick={() => answerQuestion(id, false)}>Not now</Button>
+      </div>
+    </section>
+  );
+}
+
+/** Only whoever sits here knows whether the person in a picture agreed. */
+function Consent({ item: { id, assetId, name, answer } }: { item: Of<'consent'> }) {
+  const picture = useProject((p) => p.assets[assetId]);
+  if (answer !== 'open') return <div className={css.settled}>{answer === 'yes' ? <Check size={12} /> : <X size={12} />}<span>{answer === 'yes' ? 'Agreed to be shown' : 'Not to be shown'}: {name}</span></div>;
+  return (
+    <section className={css.card} data-tone="ai" aria-label="Has this person agreed">
+      <h4>Has this person agreed?</h4>
+      <div className={css.who}>
+        {picture && <Thumb asset={picture} badge={false} scrub={false} className={css.face} />}
+        <p className={css.hint}>"{name}" shows somebody who exists. With AI they would do or say something they never did. Say yes only if it is you, or an adult who agreed to it. Your answer is noted with the picture.</p>
+      </div>
+      <div className={css.actions}>
+        <Button variant="ai" onClick={() => answerQuestion(id, true)}>Yes, they agreed</Button>
+        <Button onClick={() => answerQuestion(id, false)}>No</Button>
+      </div>
+    </section>
+  );
+}
+/** An address says to whoever runs it that somebody has opened it, and can carry words along. So nobody but the person decides about a new one. */
+function Address({ item: { id, addresses, answer } }: { item: Of<'address'> }) {
+  const list = <ul className={css.addresses}>{addresses.map((address) => <li key={address}>{address}</li>)}</ul>;
+  if (answer !== 'open') return <div className={css.settled}>{answer === 'yes' ? <Check size={12} /> : <X size={12} />}<span>{answer === 'yes' ? 'Opened' : 'Not opened'}</span>{list}</div>;
+  return (
+    <section className={css.card} data-tone="ai" aria-label="Open an address">
+      <h4>Open {addresses.length > 1 ? 'these addresses' : 'this address'}?</h4>
+      {list}
+      <p className={css.hint}>You have not named {addresses.length > 1 ? 'them' : 'it'}. Say no if you do not know the site, or if something of yours stands in the address.</p>
+      <div className={css.actions}>
+        <Button variant="ai" onClick={() => answerQuestion(id, true)}>Open {addresses.length > 1 ? 'them' : 'it'}</Button>
+        <Button onClick={() => answerQuestion(id, false)}>No</Button>
       </div>
     </section>
   );

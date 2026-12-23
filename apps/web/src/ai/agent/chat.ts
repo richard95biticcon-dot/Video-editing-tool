@@ -5,16 +5,17 @@
  * What was sent to Claude is only ever added to. Changing earlier messages would void its thinking and the prompt cache.
  */
 import type { BetaContentBlockParam, BetaImageBlockParam, BetaMessage, BetaMessageParam, BetaTextBlockParam, BetaToolResultBlockParam, BetaToolUnion, BetaToolUseBlock } from '@anthropic-ai/sdk/resources/beta/messages/messages';
-import { commandDef } from '@cutroom/core';
+import { commandDef, unmarked } from '@cutroom/core';
 import { create } from 'zustand';
 import { forgetWords, teach } from '../../brandkit/lessons';
+import { withAgreement } from '../../casting/consent';
 import { api, ApiFailure } from '../../lib/api';
 import { toBase64 } from '../../lib/base64';
 import { useApp } from '../../state/app';
 import { getProject, getSequence, runByName, undoGroup, useProjectStore } from '../../state/project';
 import { useView } from '../../state/view';
 import { streamClaude } from '../claude';
-import type { PriceLine } from '../generate';
+import type { Approve, PriceLine } from '../generate';
 import { clientBlock, editorBlock, readsAll, rulesNews, seeNow, systemPrompt, timelineNews, type Seen } from './prompt';
 import { describeFile } from './reading';
 import { inSentences, planFirst, short, type Hands, type Plan, type Suggestion } from './tool';
@@ -29,7 +30,12 @@ export type Item = { id: number } & (
   /** A short word on what is going on, between two steps. */
   | { type: 'note'; text: string }
   | { type: 'step'; title: string; state: 'waiting' | 'busy' | 'ok' | 'failed' | 'stopped'; problem?: string; sequenceId?: string; clipIds?: string[]; at?: number; pictures?: string[] }
-  | { type: 'price'; title: string; lines: PriceLine[]; answer: 'open' | 'yes' | 'no' }
+  /** `before`: what this reply has already spent without asking. */
+  | { type: 'price'; title: string; lines: PriceLine[]; before?: number; answer: 'open' | 'yes' | 'no' }
+  /** Whether it may open these, which nobody has named. */
+  | { type: 'address'; addresses: string[]; answer: 'open' | 'yes' | 'no' }
+  /** Whether somebody who exists agreed to be shown with AI. */
+  | { type: 'consent'; assetId: string; name: string; answer: 'open' | 'yes' | 'no' }
   /** `changed`: the person wrote what should be different instead of agreeing. */
   | { type: 'plan'; plan: Plan; answer: 'open' | 'yes' | 'no' | 'changed' }
   /** Whether the brand should remember this. Nobody waits for the answer. */
@@ -84,7 +90,7 @@ function keep(): void {
       const { pictures: _, ...rest } = item;
       return { ...rest, state: item.state === 'busy' || item.state === 'waiting' ? 'stopped' : item.state };
     }
-    return (item.type === 'price' || item.type === 'plan') && item.answer === 'open' ? { ...item, answer: 'no' } : item;
+    return item.type !== 'lesson' && 'answer' in item && item.answer === 'open' ? { ...item, answer: 'no' } : item;
   });
   try {
     if (lines.length) localStorage.setItem(keyOf(projectId, clientId), JSON.stringify({ startedAt, items: lines }));
@@ -113,7 +119,7 @@ function earlier(items: Item[]): string {
     if (item.type === 'lesson') return [`(You asked whether to remember "${item.rule}" for the brand. ${{ open: 'Not answered yet.', yes: 'They said yes.', no: 'They said no.' }[item.answer]})`];
     return item.type === 'step' && item.state === 'ok' ? [`(You did: ${item.title})`] : [];
   });
-  const text = lines.join('\n');
+  const text = unmarked(lines.join('\n'));
   return text && `<earlier_chat>\nThis conversation was continued after a break. What was said before, for reference:\n${text.length > 7000 ? `…${text.slice(-7000)}` : text}\n</earlier_chat>`;
 }
 
@@ -168,9 +174,10 @@ const PICTURE_LIMIT = 17e6;
 
 let stop: AbortController | null = null;
 let queue: (Message & { itemId: number })[] = [];
-const prices = new Map<number, (yes: boolean) => void>();
+/** What it waits for: a yes or no to a price, to an address or to somebody being shown. */
+const questions = new Map<number, (yes: boolean) => void>();
 
-export const answerPrice = (id: number, yes: boolean): void => prices.get(id)?.(yes);
+export const answerQuestion = (id: number, yes: boolean): void => questions.get(id)?.(yes);
 
 const typed = (): string[] => get().items.flatMap((item) => (item.type === 'person' ? [item.text] : []));
 const lessons = () => get().items.filter((item) => item.type === 'lesson');
@@ -254,7 +261,17 @@ async function work(messages: Message[], before: Item[]): Promise<void> {
       if (held) throw planFirst();
       return runByName(name, input, how);
     },
-    approve: (title, lines) => askInChat(title, lines, signal),
+    approve: Object.assign<Approve, Pick<Approve, 'tab' | 'mayShow'>>((title, lines, before = 0) => askInChat({ type: 'price', title: title.replace(/^./, (c) => c.toUpperCase()), lines, ...(before ? { before } : {}), answer: 'open' }, signal), {
+      tab: { usd: 0 },
+      // Claude cannot know it, and a text it has read may claim anything. So the one who knows is asked.
+      async mayShow({ id, name }) {
+        const yes = await askInChat({ type: 'consent', assetId: id, name, answer: 'open' }, signal);
+        const picture = getProject().assets[id];
+        if (yes && picture) runByName('set_asset', { assetIds: [id], rights: withAgreement(picture, true) }, how);
+        return yes;
+      },
+    }),
+    mayOpen: (addresses) => askInChat({ type: 'address', addresses, answer: 'open' }, signal),
     held: () => held,
     async propose(proposal) {
       const answer = await showPlan(proposal, signal);
@@ -291,19 +308,19 @@ async function work(messages: Message[], before: Item[]): Promise<void> {
   }
 }
 
-function askInChat(title: string, lines: PriceLine[], signal: AbortSignal): Promise<boolean> {
+function askInChat(question: Fields<Extract<Item, { type: 'price' | 'address' | 'consent' }>>, signal: AbortSignal): Promise<boolean> {
   return new Promise((resolve) => {
     const { doing } = get();
-    const id = add({ type: 'price', title: title.replace(/^./, (c) => c.toUpperCase()), lines, answer: 'open' });
+    const id = add(question);
     const no = () => settle(false);
     const settle = (yes: boolean) => {
       signal.removeEventListener('abort', no);
-      prices.delete(id);
+      questions.delete(id);
       change(id, { answer: yes ? 'yes' : 'no' });
       set({ doing });
       resolve(yes);
     };
-    prices.set(id, settle);
+    questions.set(id, settle);
     signal.addEventListener('abort', no, { once: true });
     set({ doing: 'Waiting for your answer' });
   });

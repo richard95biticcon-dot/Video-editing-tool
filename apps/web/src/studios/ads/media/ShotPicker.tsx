@@ -3,7 +3,7 @@ import { SHOTS } from '@cutroom/core/marketing';
 import { Clapperboard, Columns2, ImagePlus, LibraryBig, RotateCcw, Search, Type, Video, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { make, useModels, type MakeRequest } from '../../../ai/generate';
-import { MakeButton, ModelSelect, NeedsKey, pickAsset, PresenterPicker, Thumb, useDrop, useModel, type Settings } from '../../../kit';
+import { MakeButton, ModelSelect, NeedsKey, pickAsset, Thumb, useDrop, useModel, type Settings } from '../../../kit';
 import { api, type ApiFailure } from '../../../lib/api';
 import { clock, cx } from '../../../lib/format';
 import { showError } from '../../../state/app';
@@ -17,6 +17,7 @@ import { EditText, typing } from '../parts/EditText';
 import { factsFor, useAd } from '../state';
 import { dismissFailure, follow, givePicture, setCard, useWaiting, type Card } from './card';
 import { chooseTake, filmCards, isFilmed, setSpoken } from './film';
+import { PresenterShot } from './PresenterShot';
 import { useRecorded } from './recorded';
 import { pictureRequest, videoRequest, type Wish } from './requests';
 import { TakeList } from './TakeList';
@@ -93,7 +94,7 @@ export function Trouble({ card, small }: { card: Card; small?: boolean }) {
     if (!capability) return;
     setBusy(true);
     make({ capability, ...(modelId ? { modelId } : {}), ...(prompt ? { prompt } : {}), ...(inputs ? { inputs } : {}), ...(params ? { params } : {}), ...(name ? { name } : {}), ...(role ? { role } : {}), ...(tags ? { tags } : {}) }, { quiet: true })
-      .then((made) => made && follow(card.id, made, capability === 'voiceover' ? 'voice' : (card.source ?? 'ai-image')))
+      .then((made) => made && follow(card, made, capability === 'voiceover' ? 'voice' : (card.source ?? 'ai-image')))
       .catch(showError).finally(() => setBusy(false));
   };
   return (
@@ -221,27 +222,10 @@ function Generate({ card, aspect, kind }: { card: Card; aspect: string; kind: 'i
       {others.length > 1 && <Row label="Model"><ModelSelect capability={capability} value={model.id} onChange={setModel} /></Row>}
       {kind === 'video' && length && <Row label="Length"><SliderNumber label="Length" min={length.min ?? 3} max={length.max ?? 10} step={1} unit="s" value={fits(seconds ?? card.seconds)} onChange={setSeconds} /></Row>}
       <div className={css.actions}>
-        <MakeButton request={request} why={plain ? undefined : 'Describe what we see first'} onMade={(made) => follow(card.id, made, kind === 'image' ? 'ai-image' : 'ai-video')}>{kind === 'image' ? 'Make the picture' : card.assetId && capability === 'image-to-video' ? 'Make it move' : 'Make the video'}</MakeButton>
+        <MakeButton request={request} why={plain ? undefined : 'Describe what we see first'} onMade={(made) => follow(card, made, kind === 'image' ? 'ai-image' : 'ai-video')}>{kind === 'image' ? 'Make the picture' : card.assetId && capability === 'image-to-video' ? 'Make it move' : 'Make the video'}</MakeButton>
         {request && <Tip label="Opens the full form with everything this model can do"><Button size="sm" variant="ghost" icon={kind === 'image' ? <ImagePlus size={13} /> : <Video size={13} />} onClick={() => openGenerate({ capability, ...(request.prompt ? { prompt: request.prompt } : {}), ...(request.inputs ? { inputs: request.inputs } : {}), ...(request.params ? { params: request.params as Settings } : {}) })}>All settings</Button></Tip>}
       </div>
       <p className={css.quiet}>{kind === 'image' ? 'Look closely at the product before you use it. A changed label or shape counts as a false claim.' : 'For places, textures and metaphors. Never for customers, doctors or results: that is a fake testimonial.'}</p>
     </>
   );
 }
-
-function PresenterShot({ card, aspect }: { card: Card; aspect: string }) {
-  const [who, setWho] = useState('');
-  const assets = useProject((p) => p.assets);
-  const model = useModel('avatar', null);
-  if (!model) return <NeedsKey capability="avatar">A presenter can say this line for you.</NeedsKey>;
-  const voice = card.voAssetId && assets[card.voAssetId]?.status === 'ready' ? card.voAssetId : null;
-  const request: MakeRequest | null = card.vo.trim() && who ? { capability: 'avatar', name: `${card.name}, presenter`, prompt: card.vo, role: 'talking-head', tags: ['ad'], params: { aspect, avatarId: who }, ...(voice ? { inputs: { audio: voice } } : {}) } : null;
-  return (
-    <>
-      <Row label="Presenter"><PresenterPicker value={who} onChange={(p) => setWho(p.id)} /></Row>
-      <div className={css.actions}><MakeButton request={request} why={!card.vo.trim() ? 'There is nothing to say yet' : !who ? 'Choose a presenter first' : undefined} onMade={(made) => follow(card.id, made, 'avatar')}>Let them say it</MakeButton></div>
-      <p className={css.quiet}>{voice ? 'They speak with the voice you made for this line. ' : ''}They can explain. They cannot say they bought or used it, because nobody did. The ad has to be marked as made with AI.</p>
-    </>
-  );
-}
-

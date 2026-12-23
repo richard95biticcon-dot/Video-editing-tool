@@ -1,4 +1,5 @@
 /** Lines filmed with their sound: the picture and the voice of a hook or beat are one and the same file. */
+import type { Capability } from './api';
 import type { Range } from './transcripts';
 import type { Asset, ScriptBeat } from './types';
 
@@ -12,6 +13,9 @@ export function spokenShot(take: Pick<Take, 'assetId' | 'voAssetId' | 'voPart'>,
   const asset = isSpokenInShot(take) ? assets[take.assetId!] : undefined;
   return asset?.kind === 'video' && asset.hasAudio && asset.duration > 0 && (asset.status === 'ready' || asset.status === 'processing') ? asset : null;
 }
+
+/** The film of a presenter who was made for a line. It says that line itself, and only its own sound fits the lips. */
+export const bringsVoice = ({ kind, hasAudio, ai }: Pick<Asset, 'kind' | 'hasAudio' | 'ai'>): boolean => kind === 'video' && hasAudio && ai?.capability === ('avatar' satisfies Capability);
 
 /**
  * How long such a shot is shown: until its line has been said and `tail` seconds more, as far as the file goes, or up to the next words in

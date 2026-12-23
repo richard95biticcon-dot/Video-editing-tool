@@ -4,7 +4,7 @@ import type { Server } from 'node:http';
 import type { Duplex } from 'node:stream';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { toServerError } from './errors';
-import { checkSender } from './guard';
+import { checkSender, ownPorts } from './guard';
 import type { Desk } from './outside/desk';
 import type { MediaServices } from './services';
 
@@ -43,7 +43,7 @@ export function openSockets(server: Server, { config, events, exporter, films }:
     const jobId = /^\/api\/exports\/([\w-]+)\/frames$/.exec(pathname)?.[1];
     const [, projectId, key] = /^\/api\/projects\/([\w-]+)\/films\/([\w-]+)$/.exec(pathname) ?? [];
     try {
-      checkSender(request, port(), true);
+      checkSender(request, ownPorts(port(), config.dev), true);
     } catch (error) {
       return decline(socket, 403, toServerError(error).message);
     }

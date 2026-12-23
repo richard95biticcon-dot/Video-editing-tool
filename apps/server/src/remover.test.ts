@@ -1,6 +1,6 @@
 /** Deleting exports and pages: what goes, and above all what never does. */
 import type { ExportRequest, ImportResult, Job, OpenProject, PageMade, ProjectPages, RemovedExports, ServerEvent } from '@cutroom/core';
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
+import { existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, beforeEach, expect, it } from 'vitest';
 import { WebSocket } from 'ws';
@@ -101,6 +101,22 @@ it('keeps what a project plays as footage, until it does not any more', async ()
   expect(await remove(job)).toMatchObject({ removed: [], left: [{ fileName: 'Ad.mp4', reason: expect.stringContaining('"Best of"') }] });
   expect(files()).toEqual(['Ad.mp4']);
   await server.services.library.change(user.id, asset!.id, (record) => void (record.trashedAt = Date.now()));
+  expect((await remove(job)).removed).toEqual([job.id]);
+});
+
+it('knows its footage again when it was reached another way', async () => {
+  const job = await exported();
+  const { project: user } = await call<OpenProject>('POST', '/projects', { name: 'Best of', kind: 'edit' });
+  const [byFolder, byFile] = [join(dir, `way-${job.id}`), join(dir, `way-${job.id}.mp4`)];
+  symlinkSync(at('exports'), byFolder);
+  linkSync(at('exports', 'Ad.mp4'), byFile);
+  for (const path of [join(byFolder, 'Ad.mp4'), byFile]) {
+    const { assets: [asset] } = await call<ImportResult>('POST', `/projects/${user.id}/assets/link`, { path });
+    // A project from before links were followed, or from another program, names it the way it was reached.
+    await server.services.library.change(user.id, asset!.id, (record) => void (record.linked!.path = path));
+    expect((await remove(job)).left, path).toMatchObject([{ fileName: 'Ad.mp4', reason: expect.stringContaining('"Best of"') }]);
+    await server.services.library.change(user.id, asset!.id, (record) => void (record.trashedAt = Date.now()));
+  }
   expect((await remove(job)).removed).toEqual([job.id]);
 });
 

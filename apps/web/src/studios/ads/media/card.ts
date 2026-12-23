@@ -1,9 +1,9 @@
 /** A place in an ad that needs a picture and a voice: a beat of the script, or a hook that goes in front of it. */
-import type { AdHook, AdScript, AdWorkspace, BeatSource, Job, Project, ScriptBeat, VoicePart } from '@cutroom/core';
+import { bringsVoice, type AdHook, type AdScript, type AdWorkspace, type BeatSource, type Job, type Project, type ScriptBeat, type VoicePart } from '@cutroom/core';
 import type { BeatRole } from '@cutroom/core/marketing';
 import { create } from 'zustand';
 import type { Made } from '../../../ai/generate';
-import { useApp } from '../../../state/app';
+import { toast, useApp } from '../../../state/app';
 import { getProject, run, type RunOptions } from '../../../state/project';
 import { ROLE_NAMES } from '../craft/script';
 import { getAd, hookNumber } from '../state';
@@ -69,25 +69,30 @@ export const isMaking = ({ id, jobId }: Pick<Card, 'id' | 'jobId'>): boolean => 
 
 /**
  * Puts what is being made on the card once it is there. An empty card remembers the job in the project, so it is served even after a restart. A card
- * that has something keeps it until then, and undo brings it back.
+ * that has something keeps it until then, and undo brings it back. `ordered` is the card as it was when this was asked for: its words are the ones
+ * that will be heard.
  */
-export function follow(cardId: string, made: Made, source: BeatSource | 'voice'): void {
+export function follow({ id: cardId, vo }: Pick<Card, 'id' | 'vo'>, made: Made, source: BeatSource | 'voice', how: RunOptions = { actor: 'ai' }): void {
   const card = findCard(cardId);
   if (!card) return;
   const isVoice = source === 'voice';
-  const stored = !(isVoice ? card.voAssetId : card.assetId) && !isMaking(card);
-  if (stored) setCard(card, { jobId: made.jobId, ...(isVoice ? {} : { source }) }, { actor: 'ai' });
+  const stored = !(isVoice ? card.voAssetId : card.assetId) && !isMaking(card) && card.vo === vo;
+  if (stored) setCard(card, { jobId: made.jobId, ...(isVoice ? {} : { source }) }, how);
   useMaking.setState({ [cardId]: stored ? null : made.jobId });
   const { id } = getProject();
   made.done.then((asset) => {
     if (useMaking.getState()[cardId] === made.jobId) useMaking.setState({ [cardId]: null });
     const now = getProject().id === id ? findCard(cardId) : null;
+    if (!now) return;
+    const speaks = bringsVoice(asset);
+    if ((isVoice || speaks) && now.vo !== vo) {
+      toast(`The words of "${now.name}" were changed in the meantime.`, { detail: 'What was made for the old ones is in your library.' });
+      return;
+    }
     // Already put there by the project itself, or taken back by the person in the meantime.
-    if (!now || (stored && now.jobId !== made.jobId)) return;
-    // The words may have changed while the voice was being made.
-    if (isVoice && now.vo !== card.vo) return;
+    if (stored && now.jobId !== made.jobId) return;
     const settled = stored || !isMaking(now) ? { jobId: null } : {};
-    setCard(now, isVoice ? { voAssetId: asset.id, ...settled } : { assetId: asset.id, sourceIn: 0, source, ...settled }, { actor: 'ai' });
+    setCard(now, isVoice ? { voAssetId: asset.id, ...settled } : { assetId: asset.id, sourceIn: 0, source, ...(speaks ? { voAssetId: asset.id, sourceOut: null } : {}), ...settled }, { actor: 'ai' });
   }).catch(() => {
     // The card shows why, with a way to try again.
   });

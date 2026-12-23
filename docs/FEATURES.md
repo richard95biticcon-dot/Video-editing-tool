@@ -24,11 +24,11 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Captions](#captions) | 17 | 0 | 0 | 0 |
 | [Audio](#audio) | 25 | 3 | 0 | 3 |
 | [AI assist](#ai-assist) | 30 | 0 | 1 | 0 |
-| [Generative](#generative) | 17 | 2 | 1 | 0 |
+| [Generative](#generative) | 19 | 1 | 0 | 0 |
 | [Export and delivery](#export-and-delivery) | 17 | 1 | 3 | 1 |
 | [Project and workflow](#project-and-workflow) | 15 | 1 | 4 | 0 |
 | [Shortcuts](#shortcuts) | 9 | 0 | 0 | 0 |
-| **All 345** | **195** | **70** | **67** | **13** |
+| **All 346** | **314** | **9** | **10** | **13** |
 
 ## Media and ingest
 
@@ -381,11 +381,11 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Extend a clip's end | A little extra footage | Menu of a clip, "Film on from its last picture". Offers footage that is there but not used first | `film_on` | could | Built |
 | Image generation and editing | Stills and backgrounds | Generate, Picture; describe a change | text-to-image, edit-image | must | Built |
 | Product scenes | The real product in a new setting | Ads studio, Pictures | edit-image | must | Built |
-| AI presenter | An avatar reads the script | Generate, Presenter | avatar | should | Built |
-| Own avatar with consent | Digital twin | Any picture as the presenter, with a consent step. No trained twin | avatar | could | Partly |
+| AI presenter | An avatar reads the script | Generate, Presenter. On the storyboard one person says one line or all of them; or somebody a service has ready | `say_on_camera`, avatar | should | Built |
+| Own avatar with consent | Digital twin | A photo of you as the presenter, or as somebody who holds the product. Whoever is in a photo is asked about first, and the answer is noted with it. No trained twin | `make_person`, avatar | could | Partly |
 | Lip sync to new audio | Mouth matches new words | On a clip with a new voice | lipsync | should | Built |
-| Product in hand | A presenter holds the item | Reference pictures of person and product | Same | should | Partly |
-| Virtual try-on | Clothes on a model |  |  | could | Not yet |
+| Product in hand | A presenter holds the item | "With a person" at the product pictures, or New under Presenter: made up or from a photo, holding or using the product. Claude compares the picture with the real product and can have it put right | `make_person` | should | Built |
+| Virtual try-on | Clothes on a model | The same window, "Wears it": clothes, glasses or jewellery from their photo, on somebody made up or on your own photo | `make_person` | could | Built |
 | Change a filmed shot by prompt | Video-to-video edit | Restyle a video | edit-video | could | Built |
 | Regenerate only the bad part | Fix seconds, not the whole shot | Clip menu, "Make the bad seconds again": a new shot between the last good picture before and the first one after | `remake_stretch` | should | Built |
 | Camera move control | Push in, orbit, pan | Named camera moves in the request | Same | could | Built |

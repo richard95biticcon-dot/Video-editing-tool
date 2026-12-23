@@ -221,7 +221,7 @@ export class Studio {
     const raw = this.path('f32');
     await writeFile(raw, Buffer.concat(sound.map((s) => Buffer.from(s.buffer, s.byteOffset, s.byteLength))));
     const path = this.path(ext);
-    await this.ffmpeg.run(['-f', 'f32le', '-ar', String(VOICE_RATE), '-ac', '1', ...fromUs(raw), '-af', `atempo=${speed}`, ...ENCODE[ext]!, path]);
+    await this.ffmpeg.run(['-ar', String(VOICE_RATE), '-ac', '1', ...fromUs(raw, 'f32le'), '-af', `atempo=${speed}`, ...ENCODE[ext]!, path]);
     return { path, seconds: at / speed, words: words.map((w) => ({ text: w.text, start: w.start / speed, end: w.end / speed })) };
   }
 

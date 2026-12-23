@@ -1,5 +1,5 @@
 /** What assistants outside of the app can do without a window: find, make and open projects, and go on waiting. The rest is done by the window. */
-import { sameName, type Client, type OfferedTool, type OutsideAnswer, type ProjectKind } from '@cutroom/core';
+import { quote, sameName, type Client, type OfferedTool, type OutsideAnswer, type ProjectKind } from '@cutroom/core';
 import { z } from 'zod';
 import type { Clients } from '../clients';
 import { ServerError } from '../contracts';
@@ -82,7 +82,7 @@ export async function callOutside({ desk, projects, clients, url, openBrowser }:
         const of = await whose(listing.parse(input ?? {}).client);
         const all = (await clients.summaries()).filter((p) => !p.away);
         const own = all.filter((p) => p.clientId === of?.id);
-        const lines = own.slice(0, 100).map((p) => `${p.id} "${p.name}" (${KINDS[p.kind]}), changed ${new Date(p.updatedAt).toISOString().slice(0, 16).replace('T', ' ')} UTC${p.id === desk.openProject ? ', OPEN NOW' : ''}`);
+        const lines = own.slice(0, 100).map((p) => `${p.id} ${quote(p.name)} (${KINDS[p.kind]}), changed ${new Date(p.updatedAt).toISOString().slice(0, 16).replace('T', ' ')} UTC${p.id === desk.openProject ? ', OPEN NOW' : ''}`);
         const others = all.length - own.length;
         return {
           text: [

@@ -96,7 +96,7 @@ function Limits({ budget, askAbove }: { budget: number | null; askAbove: number 
         {budget !== null && <Dollars label="Limit per month" value={budget} step={1} onSave={(monthlyBudget) => void change({ monthlyBudget })} />}
       </div>
       <div>
-        <p>Ask me before anything that costs more than this<small>{askAbove ? 'Cheaper things start at once. Their price is always shown beforehand.' : 'At $0 you are asked every time.'}</small></p>
+        <p>Ask me before anything that costs more than this<small>{askAbove ? 'Cheaper things start at once. What Claude makes in one reply counts together.' : 'At $0 you are asked every time.'}</small></p>
         <Dollars label="Ask me above" value={askAbove} step={0.05} onSave={(amount) => void change({ askAbove: amount })} />
       </div>
     </section>

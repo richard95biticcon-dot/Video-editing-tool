@@ -28,7 +28,7 @@ export function Outside() {
   );
 }
 
-function Question({ client, title, lines, answer }: { client: string } & NonNullable<ReturnType<typeof useOutside.getState>['question']>) {
+function Question({ client, title, lines, before, answer }: { client: string } & NonNullable<ReturnType<typeof useOutside.getState>['question']>) {
   const total = lines.reduce((sum, line) => sum + (line.usd ?? 0), 0);
   const unknown = lines.some((line) => line.usd === null);
   return (
@@ -43,6 +43,7 @@ function Question({ client, title, lines, answer }: { client: string } & NonNull
         ))}
       </ul>
       {unknown && <p>The vendor does not publish a price for this. It is billed to your own account there.</p>}
+      {before > 0 && <p>Smaller things for {money(before)} were made before this without asking.</p>}
       <div>
         <Button onClick={() => answer(false)}>Not now</Button>
         <Button variant="ai" icon={<Sparkles size={13} />} onClick={() => answer(true)}>{unknown ? 'Make it' : `Spend ${money(total)}`}</Button>

@@ -11,7 +11,7 @@ import { toBase64 } from '../../lib/base64';
 import { onServerEvent, tellServer } from '../../lib/events';
 import { go, projectPath, type Mode } from '../../lib/router';
 import { getProject, runByName, undoGroup, useProjectStore } from '../../state/project';
-import type { PriceLine } from '../generate';
+import type { Approve, PriceLine } from '../generate';
 import { clientBlock, editorBlock, outsideGuide, readsAll, rulesNews, seeNow, timelineNews, type Seen } from './prompt';
 import { inSentences, planFirst, type Answer, type Hands } from './tool';
 import { call, outsideTools, titleOf } from './toolbox';
@@ -19,6 +19,8 @@ import { call, outsideTools, titleOf } from './toolbox';
 interface Question {
   title: string;
   lines: PriceLine[];
+  /** What it has already spent without asking. */
+  before: number;
   answer: (yes: boolean) => void;
 }
 
@@ -93,6 +95,8 @@ const QUIET_MS = 10_000;
 const running = new Map<string, AbortController>();
 let seen: Seen | null = null;
 let lastAt = 0;
+/** Small things it made without asking count together until it rests, or the person says yes to a price. */
+let tab = { usd: 0 };
 let refusedAt = 0;
 let linger: ReturnType<typeof setTimeout> | undefined;
 
@@ -114,7 +118,7 @@ export const hideOutside = (): void => set({ shown: false });
 
 /** Prices wait in line: the person answers them one by one. */
 let questions: Promise<unknown> = Promise.resolve();
-function askPerson(callId: string, title: string, lines: PriceLine[], signal: AbortSignal): Promise<boolean> {
+function askPerson(callId: string, title: string, lines: PriceLine[], before: number, signal: AbortSignal): Promise<boolean> {
   const turn = questions.then(() => new Promise<boolean>((resolve) => {
     if (signal.aborted) return resolve(false);
     const answer = (yes: boolean) => {
@@ -125,7 +129,7 @@ function askPerson(callId: string, title: string, lines: PriceLine[], signal: Ab
     };
     const no = () => answer(false);
     signal.addEventListener('abort', no, { once: true });
-    set({ question: { title, lines, answer }, shown: true });
+    set({ question: { title, lines, before, answer }, shown: true });
     tellServer({ type: 'waiting', callId, what: `the Cutroom window asks whether "${title}" may be made, with its price` });
   }));
   questions = turn;
@@ -171,13 +175,15 @@ async function perform(callId: string, client: string, name: string, input: unkn
   if (name === 'open_project') return { text: await openHere(input) };
   if (!openProjectId()) throw new ApiFailure('not_found', 'No project is open.', 'Call list_projects, then open_project or create_project.', 404);
   if (name === LOOK_AROUND.name) return { text: lookAround(input) };
-  if (!get().group || Date.now() - lastAt > PAUSE_MS) set({ group: `out${Date.now()}` });
+  const rested = Date.now() - lastAt > PAUSE_MS;
+  if (!get().group || rested) set({ group: `out${Date.now()}` });
+  if (rested) tab = { usd: 0 };
   const { group } = get();
   const how = { actor: 'ai' as const, by: client, group, groupTitle: `${client}: ${titleOf(name, input).replace(/^./, (c) => c.toLowerCase())}`, strict: true };
   const hands: Hands = {
     signal, how,
     edit: (command, data) => runByName(command, data, how),
-    approve: (title, lines) => askPerson(callId, title.replace(/^./, (c) => c.toUpperCase()), lines, signal),
+    approve: Object.assign<Approve, Pick<Approve, 'tab'>>((title, lines, before = 0) => askPerson(callId, title.replace(/^./, (c) => c.toUpperCase()), lines, before, signal), { tab }),
     propose: () => Promise.reject(planFirst()),
     outside: { client, waitsFor: (what) => tellServer({ type: 'waiting', callId, what }) },
     held: () => false,

@@ -14,6 +14,7 @@ import { expectedSeconds, fittingSettings } from '../fitting';
 import { canMake, CAPABILITY_NAMES, makeMany, modelsFor, pickModel, secondsSent, type MakeRequest } from '../generate';
 import { clipsHeardWith, voiceClip } from '../newSound';
 import { resultKind, ROLES } from '../outcome';
+import { ledTo, mustBeKnown } from './addresses';
 import { episodeList } from './podcast';
 import { id, short, tool, type Hands } from './tool';
 
@@ -414,8 +415,10 @@ export const makingTools = [
     description: 'Reads a web page: title, price, rating, reviews, text and the addresses of its pictures. Use it when the person gives a link to their product or an article.',
     input: z.object({ url: z.string().url().max(2000) }),
     title: ({ url }) => `Reading ${short(url.replace(/^https?:\/\/(www\.)?/, ''), 40)}`,
-    async run({ url }) {
+    async run({ url }, hands) {
+      await mustBeKnown([url], hands);
       const page = await api.productPage(url);
+      ledTo([page.url, ...page.images]);
       const facts = [['Title', page.title], ['Brand', page.brand], ['Price', page.price], ['Rating', page.rating], ['Description', page.description]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
       return material(page.url, [...facts, page.images.length ? `Pictures:\n${page.images.slice(0, 30).join('\n')}` : '', page.reviews.length ? `Reviews:\n${page.reviews.slice(0, 40).map((r) => `- ${r}`).join('\n')}` : '', page.text ? `Text:\n${page.text}` : ''].filter(Boolean).join('\n\n'));
     },
@@ -427,7 +430,9 @@ export const makingTools = [
     description: 'Downloads files from the web into the library: by the address of the file, such as the product pictures found with read_web_page, or by a sharing link of Google Drive or Dropbox. The web page or feed (RSS) of a podcast, or its page on Apple Podcasts, gives the list of its episodes instead, each with the address to call this with next. Folders and sites that allow no downloads, such as YouTube, are refused: tell the person what the answer says to do instead, and look for no way around it. Only for material the person owns or may use.',
     input: z.object({ files: z.array(z.object({ url: z.string().url().max(4000), name: z.string().max(200).optional() })).min(1).max(20), role: role.optional(), find: z.string().max(100).optional().describe('Words from the title of an episode, for a podcast with many') }),
     title: ({ files }) => `Downloading ${plural(files.length, 'file')}`,
-    async run({ files, role, find }, { signal }) {
+    async run({ files, role, find }, hands) {
+      const { signal } = hands;
+      await mustBeKnown(files.map((f) => f.url), hands);
       const results = await Promise.allSettled(files.map((f) => importFromWeb(f as { url: string; name?: string }, { signal, ...(role ? { role } : {}) })));
       signal.throwIfAborted();
       return results.map((r, i) => (r.status === 'fulfilled' ? describeAsset(getProject().assets[r.value.id]!) : r.reason instanceof PodcastFound ? episodeList(r.reason.feed, find) : `${files[i]!.url}: ${failure(r.reason)}`)).join('\n');

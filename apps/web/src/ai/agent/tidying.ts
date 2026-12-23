@@ -8,7 +8,7 @@ import { bytes, plural } from '../../lib/format';
 import { useApp } from '../../state/app';
 import { getProject } from '../../state/project';
 import { material } from '../claude';
-import { freely } from '../generate';
+import { mayCost } from '../generate';
 import { id, tool } from './tool';
 
 const assetIds = z.array(id).min(1).max(2000).optional().describe('Leave out for the whole library.');
@@ -55,7 +55,7 @@ export const tidyingTools = [
       if (seen.length) {
         const usd = roughCost(seen.length, useApp.getState().settings?.claudeModel);
         const line = { name: `Claude looks at ${plural(seen.length, 'file')}`, usd, explain: 'An estimate. Small pictures of each file are sent.' };
-        if (!freely(usd) && !(await approve(`Describe ${plural(seen.length, 'file')}`, [line]))) return 'The person said no to this price. Without look it is free, and goes by names and sound only.';
+        if (!(await mayCost(`Describe ${plural(seen.length, 'file')}`, [line], { signal, approve }))) return 'The person said no to this price. Without look it is free, and goes by names and sound only.';
         await describeFiles(seen, heardIn, (assetId, said) => (rows[assetId] = { role: said.role ?? rows[assetId]?.role ?? null, why: said.description, sure: true, said }), signal);
       }
       // What somebody said about a file is worth more than a guess.

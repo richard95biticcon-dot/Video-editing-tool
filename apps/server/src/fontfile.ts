@@ -48,17 +48,24 @@ function packedTables(b: Buffer): Tables {
   return new Map(sizes.map(([tag, size]) => [tag, all.subarray(from, (from += size))]));
 }
 
+/** Bytes of a name, and in how many languages one is looked for. The entries of the table can all point at the same long stretch. */
+const LONGEST_NAME = 512;
+const MOST_NAMES = 200;
+
 /** One entry of the name table, in English where there is a choice. */
 function nameOf(table: Buffer, id: number): string {
   const strings = table.readUInt16BE(4);
   const found = Array.from({ length: table.readUInt16BE(2) }, (_, i) => {
     const at = 6 + i * 12;
     const [platform, , language, name, length, offset] = [0, 2, 4, 6, 8, 10].map((k) => table.readUInt16BE(at + k)) as [number, number, number, number, number, number];
-    const bytes = table.subarray(strings + offset, strings + offset + length);
-    const text = platform === 1 ? bytes.toString('latin1') : new TextDecoder('utf-16be').decode(bytes);
-    return { name, text, rank: platform === 3 ? (language === 0x409 ? 3 : 1) : 2 };
+    return { name, platform, from: strings + offset, length: Math.min(length, LONGEST_NAME), rank: platform === 3 ? (language === 0x409 ? 3 : 1) : 2 };
   });
-  return found.filter((n) => n.name === id && n.text.trim()).sort((a, b) => b.rank - a.rank)[0]?.text ?? '';
+  for (const { platform, from, length } of found.filter((n) => n.name === id).sort((a, b) => b.rank - a.rank).slice(0, MOST_NAMES)) {
+    const bytes = table.subarray(from, from + length);
+    const text = platform === 1 ? bytes.toString('latin1') : new TextDecoder('utf-16be').decode(bytes);
+    if (text.trim()) return text;
+  }
+  return '';
 }
 
 const WEIGHT_NAME = / (thin|hairline|(extra|ultra)[ -]?light|light|medium|(semi|demi|extra|ultra)?[ -]?bold|black|heavy)$/i;

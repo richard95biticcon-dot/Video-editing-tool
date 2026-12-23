@@ -139,7 +139,9 @@ const MODELS: core.ModelInfo[] = [
   m('local/sound', 'sound-effect', 'Built-in sounds', 'Whooshes, pops, clicks and hits', null, { free: true, needsPrompt: false, params: [{ key: 'sound', label: 'Sound', type: 'select', default: 'whoosh', options: ['whoosh', 'pop', 'click', 'ding', 'riser', 'impact', 'room', 'rain', 'wind', 'sea'].map((v) => ({ value: v, label: v })) }] }),
   m('elevenlabs/music', 'music', 'Eleven Music', 'Full tracks from a description', { unit: 'minute', usd: 0.5 }, { isDefault: true, params: [seconds(30, 300)] }),
   m('local/music', 'music', 'Built-in beds', 'Simple, free background beds', null, { free: true, needsPrompt: false, params: [{ key: 'mood', label: 'Mood', type: 'select', default: 'upbeat', options: ['upbeat', 'chill', 'driving', 'warm', 'tense'].map((v) => ({ value: v, label: v })) }, seconds(30, 300)] }),
-  m('heygen/avatar-v', 'avatar', 'Avatar V', 'A presenter who speaks your script', { unit: 'minute', usd: 1 }, { isDefault: true, available: false, params: [aspect] }),
+  m('fal/avatar-6', 'avatar', 'Avatar 6', 'Makes the person in a picture say a recording', { unit: 'second', usd: 0.1 }, { tier: 'best', isDefault: true, needsPrompt: false, inputs: { required: ['image', 'audio'], optional: [] }, params: [quality] }),
+  m('fal/avatar-6-turbo', 'avatar', 'Avatar 6 Turbo', 'The same for half the price, a little stiffer', { unit: 'second', usd: 0.05 }, { tier: 'fast', needsPrompt: false, inputs: { required: ['image', 'audio'], optional: [] }, params: [quality] }),
+  m('heygen/presenter', 'avatar', 'HeyGen presenter', 'Somebody ready-made says your words', { unit: 'minute', usd: 3 }, { script: true, inputs: { required: [], optional: ['audio'] }, params: [{ key: 'avatarId', label: 'Presenter', type: 'text', default: '' }, { key: 'voiceId', label: 'Voice', type: 'text', default: '' }, aspect] }),
   m('fal/sync-lipsync', 'lipsync', 'Sync lipsync', 'Matches a mouth to new words', { unit: 'minute', usd: 3 }, { isDefault: true, needsPrompt: false, inputs: { required: ['video', 'audio'], optional: [] } }),
   m('fal/birefnet', 'remove-background', 'BiRefNet', 'Clean edges on hair and glass', { unit: 'image', usd: 0.01 }, { needsPrompt: false, inputs: { required: ['image'], optional: [] } }),
   m('local/flat-background', 'remove-background', 'Plain backdrop', 'For packshots on one colour', null, { ...inBrowser, inputs: { required: ['image'], optional: [] } }),
@@ -157,8 +159,12 @@ const priceOf = (r: core.GenerateRequest) => {
   const model = MODELS.find((x) => x.id === r.modelId)!;
   const p = model.price;
   if (!p) return { model, usd: 0, explain: 'Free: this is made on your computer.' };
-  const { from, to, seconds: length = projects.get(r.projectId)?.project.assets[r.inputs?.video ?? '']?.duration ?? 5 } = r.params ?? {};
-  const units = p.unit === 'second' ? (to ? Number(to) - Number(from) : Number(length)) : p.unit.startsWith('minute') ? (Number(r.params?.seconds ?? (to ? Number(to) - Number(from) : 30)) / 60) * (p.unit === 'minute' ? 1 : 3) : p.unit === 'hour' ? 0.01 : p.unit === 'thousand characters' ? (r.prompt?.length ?? 0) / 1000 : 1;
+  const recording = r.inputs?.video ?? r.inputs?.audio;
+  const sent = recording && assetOf(projects.get(r.projectId)!, recording)?.duration;
+  const { from = 0, to = 0, seconds } = r.params ?? {};
+  const usual = model.script && r.prompt ? r.prompt.split(/\s+/).length / 2.5 : p.unit === 'second' ? 5 : 30;
+  const length = to ? Number(to) - Number(from) : Number(seconds ?? sent ?? (r as core.EstimateRequest).later?.audio ?? usual);
+  const units = p.unit === 'second' ? length : p.unit.startsWith('minute') ? (length / 60) * (p.unit === 'minute' ? 1 : 3) : p.unit === 'hour' ? 0.01 : p.unit === 'thousand characters' ? (r.prompt?.length ?? 0) / 1000 : 1;
   return { model, usd: units * p.usd, explain: `${Number(units.toFixed(2))} × ${p.usd} USD per ${p.unit}.` };
 };
 const sockets = new Set<{ send(data: string): void }>();
@@ -188,10 +194,11 @@ const partsOf = (entry: Entry, r: core.GenerateRequest): string[] => (['voiceove
 
 async function generate(entry: Entry, r: core.GenerateRequest) {
   const quote = priceOf(r);
+  const said = r.capability === 'voiceover' ? r.prompt : r.capability === 'avatar' ? (spoken.get(r.inputs?.audio ?? '') ?? r.prompt) : undefined;
   const transcribing = r.capability === 'transcribe';
   const splitting = r.capability === 'split-sound';
   const kind: core.AssetKind = /image$|background$/.test(r.capability) && r.capability !== 'remove-video-background' ? 'image' : /voice|sound|music/.test(r.capability) ? 'audio' : 'video';
-  const asset = transcribing || splitting ? assetOf(entry, (r.inputs?.audio ?? r.inputs?.video)!) : core.makeAsset({ id: core.makeId('ast'), kind, name: r.name ?? r.prompt?.slice(0, 40) ?? r.capability, status: 'processing', ...(r.role ? { role: r.role } : {}), ...(r.tags ? { tags: r.tags } : {}), ai: { provider: quote.model.provider, model: quote.model.id, capability: r.capability, prompt: r.prompt } as never });
+  const asset = transcribing || splitting ? assetOf(entry, (r.inputs?.audio ?? r.inputs?.video)!) : core.makeAsset({ id: core.makeId('ast'), kind, name: r.name ?? r.prompt?.slice(0, 40) ?? r.capability, status: 'processing', ...(r.role ? { role: r.role } : {}), ...(r.tags ? { tags: r.tags } : {}), ai: { provider: quote.model.provider, model: quote.model.id, capability: r.capability, prompt: r.prompt, params: r.params ?? {}, sourceAssetIds: Object.values(r.inputs ?? {}).flat() } as never });
   entry.assets.set(asset.id, asset);
   let job: core.Job = { id: core.makeId('job'), projectId: entry.project.id, kind: transcribing ? 'transcribe' : splitting ? 'split' : 'generate', title: splitting ? `Taking "${asset.name}" apart` : (r.name ?? asset.name), status: 'running', progress: 0.1, createdAt: Date.now(), updatedAt: Date.now(), assetId: asset.id, provider: quote.model.provider, modelId: quote.model.id, estimateUsd: quote.usd, request: r };
   entry.jobs.push(job);
@@ -206,8 +213,8 @@ async function generate(entry: Entry, r: core.GenerateRequest) {
       const { files, thumbs, duration, width, height, fps, hasAudio } = assetOf(entry, r.inputs!.video!);
       change(entry, asset.id, { files, ...(thumbs ? { thumbs } : {}), duration, width, height, fps: fps * Number(r.params?.factor ?? 1), hasAudio, status: 'ready', ai: { ...asset.ai!, params: { ...r.params, from: 0, to: 0 }, sourceAssetIds: [r.inputs!.video!] } });
     } else if (/^(clean|change)-voice$/.test(r.capability)) change(entry, asset.id, heardFrom(entry, r));
-    else change(entry, asset.id, { ...stand(kind), status: 'ready', ...(r.capability === 'voiceover' ? { hasTranscript: true } : {}), ...(/^remove-(video-)?background$/.test(r.capability) ? { hasAlpha: true, role: 'cutout' } : {}) });
-    if (r.capability === 'voiceover') { spoken.set(asset.id, r.prompt ?? ''); publish({ type: 'transcript', projectId: entry.project.id, assetId: asset.id }); }
+    else change(entry, asset.id, { ...stand(kind), ...(kind === 'image' && r.role === 'talking-head' ? { width: 720, height: 1280, files: { original: '/media/person.png', poster: '/media/person.poster.jpg' } } : {}), status: 'ready', ...(said === undefined ? {} : { hasAudio: true, hasTranscript: true }), ...(/^remove-(video-)?background$/.test(r.capability) ? { hasAlpha: true, role: 'cutout' } : {}) });
+    if (said !== undefined) { spoken.set(asset.id, said); publish({ type: 'transcript', projectId: entry.project.id, assetId: asset.id }); }
     move({ status: 'done', progress: 1, costUsd: quote.usd });
   })();
   return { job, asset };
@@ -329,6 +336,7 @@ const server = createServer((req, res) => {
     if (route === 'spend') return json({ ...spend, entries: Array.from({ length: 12 }, (_, i) => ({ id: `e${i}`, at: Date.now() - i * 5e6, projectId: 'prj_edit', provider: (['fal', 'anthropic', 'elevenlabs'] as const)[i % 3], modelId: ['fal/kling-v4', 'claude-opus-5-6', 'elevenlabs/eleven_v4'][i % 3], purpose: ['text-to-video', 'copilot', 'voiceover'][i % 3], usd: [1.18, 0.06, 0.03][i % 3], exact: i % 3 !== 0 })) });
     if (route === 'ai/models') return json(MODELS);
     if (route === 'ai/voices') return json([['v1', 'Sarah', 'warm American woman, 30s'], ['v2', 'George', 'calm British man, 50s'], ['v3', 'Mina', 'bright Korean-American woman, 20s'], ['v4', 'Dom', 'dry New York man, 40s']].map(([id, name, about]) => ({ id, provider: 'elevenlabs', name, about, labels: {}, previewUrl: '/media/voice.mp3' })));
+    if (route === 'ai/avatars') return json([['a1', 'Nadia', 'Woman, 30s, in a kitchen'], ['a2', 'Tom', 'Man, 40s, at a desk'], ['a3', 'Ruth', 'Woman, 60s, in a garden']].map(([id, name, about]): core.Presenter => ({ id: id!, name: name!, about: about!, orientation: 'portrait', voiceId: null, previewUrl: '/media/person.poster.jpg' })));
     if (route === 'ai/estimate') return json(priceOf(JSON.parse(body)));
     if (route === 'ai/generate') { const r = JSON.parse(body) as core.GenerateRequest; return json(await generate(projects.get(r.projectId)!, r)); }
     if (route === 'ai/claude') return void claude(req, res, JSON.parse(body));

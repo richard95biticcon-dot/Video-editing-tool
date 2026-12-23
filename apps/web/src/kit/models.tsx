@@ -1,6 +1,6 @@
 import type { Capability, ModelInfo, ModelParam, Presenter, ProviderId, Voice } from '@cutroom/core';
 import { KeyRound, Pause, Play, Search, Sparkles } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { create } from 'zustand';
 import { estimate, make, modelsFor, useModels, type Made, type MakeOptions, type MakeRequest } from '../ai/generate';
 import { api, type ApiFailure } from '../lib/api';
@@ -237,28 +237,30 @@ export function useEstimate(request: MakeRequest | MakeRequest[] | null): Quote 
   return quote;
 }
 
-/** Starts a generation. Shows what it will cost, and pressing it is the go-ahead for that price. */
-export function MakeButton({ request, prepare, onMade, children, disabled, why, ...rest }: Omit<ButtonProps, 'onClick' | 'busy' | 'icon'> & Pick<MakeOptions, 'prepare'> & { request: MakeRequest | null; onMade?: (made: Made) => void; why?: string | undefined }) {
-  const quote = useEstimate(request);
+/** The main button of everything that costs money: it shows the price, and hands it on as what whoever pressed it has agreed to. */
+export function PricedButton({ requests, start, children, disabled, why, ...rest }: Omit<ButtonProps, 'onClick' | 'busy' | 'icon'> & { requests: MakeRequest[] | null; start: (agreed: Pick<MakeOptions, 'approvedUsd'>) => Promise<unknown>; why?: string | undefined }) {
+  const quote = useEstimate(requests);
   const [busy, setBusy] = useState(false);
-  const known = useMemo(() => (request ? modelsFor(request.capability).some((m) => m.available) : true), [request, quote]);
-  const latest = useRef(onMade);
-  latest.current = onMade;
   const press = () => {
-    if (!request) return;
     setBusy(true);
-    make(request, { ...(typeof quote.usd === 'number' ? { approvedUsd: quote.usd } : {}), ...(prepare ? { prepare } : {}) })
-      .then((made) => made && latest.current?.(made))
-      .catch(showError)
-      .finally(() => setBusy(false));
+    start(typeof quote.usd === 'number' ? { approvedUsd: quote.usd } : {}).catch(showError).finally(() => setBusy(false));
   };
+  // Without a key for it, the way to one is shown elsewhere.
+  const known = requests?.every(({ capability }) => modelsFor(capability).some((m) => m.available));
   const reason = why ?? (quote.error && known ? quote.error.message : undefined);
   const button = (
-    <Button variant="ai" {...rest} icon={<Sparkles size={14} />} busy={busy} disabled={disabled || !request || !!why} onClick={press}>
+    <Button variant="ai" {...rest} icon={<Sparkles size={14} />} busy={busy} disabled={disabled || !requests || !!why} onClick={press}>
       {children}
       {quote.usd !== undefined && <span className={css.price}>{quote.usd === null ? 'price unknown' : quote.usd === 0 ? 'free' : money(quote.usd)}</span>}
     </Button>
   );
   const tip = reason ?? quote.explain;
   return tip ? <Tip label={tip}><span className={cx(css.tipWrap, rest.block && css.wide)}>{button}</span></Tip> : button;
+}
+
+/** Starts a generation. Shows what it will cost, and pressing it is the go-ahead for that price. */
+export function MakeButton({ request, prepare, quiet, onMade, ...rest }: Omit<ComponentProps<typeof PricedButton>, 'requests' | 'start'> & Pick<MakeOptions, 'prepare' | 'quiet'> & { request: MakeRequest | null; onMade?: (made: Made) => void }) {
+  const latest = useRef(onMade);
+  latest.current = onMade;
+  return <PricedButton {...rest} requests={request && [request]} start={(agreed) => make(request!, { ...agreed, ...(prepare ? { prepare } : {}), ...(quiet ? { quiet } : {}) }).then((made) => made && latest.current?.(made))} />;
 }

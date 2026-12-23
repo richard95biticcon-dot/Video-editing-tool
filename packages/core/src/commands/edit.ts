@@ -5,6 +5,7 @@ import { backgroundLevel, UNMEASURED } from '../ambience';
 import { isKeptClosed, openedBy, reorder, rippleFor } from '../closed';
 import { makeClip, makeSequence, makeTrack } from '../defaults';
 import { clipAtFrame } from '../evaluate';
+import { bringsVoice } from '../filmed';
 import { keepOnFilm } from '../follow';
 import { motionPreset } from '../motion';
 import { RAMPS } from '../properties';
@@ -267,9 +268,13 @@ export const editCommands = [
       // A failed job stays on its hook or beat, so that the card can say what went wrong and offer another try.
       if (made) for (const idea of [...ctx.project.ad.hooks, ...ctx.project.ad.scripts.flatMap((s) => s.beats)]) {
         if (idea.jobId !== jobId) continue;
+        const { rewritten } = idea;
         idea.jobId = null;
+        delete idea.rewritten;
+        const speaks = bringsVoice(made);
+        if (rewritten && (made.kind === 'audio' || speaks)) continue;
         if (made.kind === 'audio') idea.voAssetId = made.id;
-        else Object.assign(idea, { assetId: made.id, sourceIn: 0 });
+        else Object.assign(idea, { assetId: made.id, sourceIn: 0, ...(speaks ? { voAssetId: made.id, voPart: null, sourceOut: null, sourceNext: null } : {}) });
         filled++;
       }
       return { filled };

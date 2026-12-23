@@ -112,7 +112,7 @@ export async function withFrames<T>(path: string, ffmpeg: Ffmpeg, work: (png: st
     const { width, height } = moving;
     const { passthrough = [] } = (await ffmpeg.info()) ?? {};
     // Each picture has a size of its own. In the corner of one as large as the whole they all come out alike.
-    const pictures = ffmpeg.read(['-f', 'image2', ...fromUs('%05d.webp'), '-vf', `format=rgba,pad=${width}:${height}:0:0:color=black@0`, ...passthrough, '-f', 'rawvideo', '-pix_fmt', 'rgba', 'pipe:1'], { ...options, cwd: folder });
+    const pictures = ffmpeg.read([...fromUs('%05d.webp', 'image2'), '-vf', `format=rgba,pad=${width}:${height}:0:0:color=black@0`, ...passthrough, '-f', 'rawvideo', '-pix_fmt', 'rgba', 'pipe:1'], { ...options, cwd: folder });
     const png = join(folder, 'whole.png');
     await pipeline(together(moving, pieces(pictures, width * height * 4)), createWriteStream(png));
     return await work(png);

@@ -10,7 +10,7 @@ import { perProject } from '../../state/perProject';
 import { fetchTranscript, getProject, run, useProjectStore, type RunOptions } from '../../state/project';
 import { fitAngles, premiseFor, proofFor, type AngleFit } from './craft/angles';
 import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraft } from './craft/hooks';
-import { fillPictures, type Wanted } from './craft/match';
+import { fillPictures } from './craft/match';
 import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, secondsFor, timeBeats, writeScript } from './craft/script';
 import { beatTimes } from './craft/timing';
 import { cardOfBeat, cardOfHook, follow, isMaking, type Card as StoryCard } from './media/card';
@@ -298,18 +298,11 @@ export function fitTimes(script: AdScript, total: number): void {
 // ---------------------------------------------------------------------------------------------------------------------
 // Pictures
 
-interface OpenCard extends Wanted {
-  id: string;
-}
-
-/** The cards that have no picture yet: the beats of a script and the hooks of the test. */
-export function openCards(ad: AdWorkspace, script: AdScript | null): OpenCard[] {
-  const beats = (script?.beats ?? []).filter((b, i) => !b.assetId && !isMaking(b) && b.source !== 'text' && !(i === 0 && pickedHooks(ad).length));
-  const hooks = pickedHooks(ad).filter((h) => !h.assetId && !isMaking(h));
-  return [
-    ...hooks.map((h): OpenCard => ({ id: h.id, role: 'hook', visual: h.visual, vo: h.verbal, shotId: h.shotId, seconds: 3 })),
-    ...beats.map((b): OpenCard => ({ id: b.id, role: b.role, visual: b.visual, vo: b.vo, shotId: b.shotId, seconds: b.seconds })),
-  ];
+/** The cards that have no picture yet: the hooks of the test and the beats of a script. */
+export function openCards(ad: AdWorkspace, script: AdScript | null): StoryCard[] {
+  const hooks = pickedHooks(ad);
+  const beats = (script?.beats ?? []).slice(hooks.length ? 1 : 0).filter((b) => b.source !== 'text');
+  return [...hooks.map((h) => cardOfHook(ad, h)), ...(script ? beats.map((b) => cardOfBeat(script, b)) : [])].filter((c) => !c.assetId && !isMaking(c));
 }
 
 /** Words said in the footage are half of what is known about it. */
@@ -364,7 +357,7 @@ async function makeForCards(title: string, cards: StoryCard[], request: (card: S
   try {
     const made = await makeMany(title, cards.map(request), { quiet: true });
     made?.forEach((result, i) => {
-      if (result.status === 'fulfilled') follow(cards[i]!.id, result.value, as(cards[i]!));
+      if (result.status === 'fulfilled') follow(cards[i]!, result.value, as(cards[i]!));
     });
     const failed = made?.find((r) => r.status === 'rejected');
     if (failed) showError(failed.reason);
@@ -381,9 +374,7 @@ export function makeVoices(model: ModelInfo): Promise<void> {
 /** AI pictures for whatever is still without one and says what should be seen. */
 export function makePictures(): Promise<void> {
   const { ad, assets } = getProject();
-  const script = openScript(ad, useOpen.getState().scriptId);
-  const open = new Set(openCards(ad, script).filter((c) => c.visual.trim()).map((c) => c.id));
-  const cards = [...pickedHooks(ad).map((h) => cardOfHook(ad, h)), ...(script?.beats ?? []).map((b) => cardOfBeat(script!, b))].filter((c) => open.has(c.id));
+  const cards = openCards(ad, openScript(ad, useOpen.getState().scriptId)).filter((c) => c.visual.trim());
   return makeForCards('Pictures', cards, (c) => pictureRequest({ name: `${c.name}: ${c.visual}`, visual: c.visual, shotId: c.shotId, aspect: '9:16' }, ad, factsFor(ad), assets), () => 'ai-image');
 }
 

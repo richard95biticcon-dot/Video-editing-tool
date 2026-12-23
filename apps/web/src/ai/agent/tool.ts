@@ -1,7 +1,8 @@
+import { unmarked } from '@cutroom/core';
 import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
 import type { RunOptions } from '../../state/project';
-import type { PriceLine } from '../generate';
+import type { Approve } from '../generate';
 
 /** What a tool gives back. The text and pictures go to Claude; the rest lets the chat point at what was touched. */
 export interface Answer {
@@ -33,7 +34,9 @@ export interface Hands {
   /** The same for helpers that run edits themselves. */
   how: RunOptions;
   /** Asks about a price inside the chat. */
-  approve: (title: string, lines: PriceLine[]) => Promise<boolean>;
+  approve: Approve;
+  /** Only in the chat: asks whether addresses may be opened that nobody has named, see addresses.ts. */
+  mayOpen?: (addresses: string[]) => Promise<boolean>;
   /** Shows a plan inside the chat and waits. `wish` is what the person wrote instead of agreeing. */
   propose: (plan: Plan) => Promise<{ yes: boolean; wish?: string }>;
   /** Only in the chat: what the person typed in it, and a way to ask whether the brand should remember something. */
@@ -65,7 +68,7 @@ export const planFirst = (): ApiFailure => new ApiFailure('plan_first', 'Not don
 export const id = z.string().min(1);
 
 export const short = (text: string, max = 48): string => {
-  const line = text.replace(/\s+/g, ' ').trim();
+  const line = unmarked(text.replace(/\s+/g, ' ').trim());
   return line.length > max ? `${line.slice(0, max - 1).trimEnd()}…` : line;
 };
 

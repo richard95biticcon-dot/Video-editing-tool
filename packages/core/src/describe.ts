@@ -18,7 +18,18 @@ import { sentences, timelineWords } from './transcripts';
 import type { Asset, Clip, Feedback, Project, Sequence, TranscriptWord } from './types';
 
 const num = (n: number, digits = 2) => String(Math.round(n * 10 ** digits) / 10 ** digits);
-const quote = (text: string, max = 80) => `"${text.replace(/\s+/g, ' ').trim().slice(0, max)}${text.trim().length > max ? '…' : ''}"`;
+/**
+ * The app sets marks such as <timeline> around what it tells the AI. A project can come from a stranger, so nothing in it may look like one: its names
+ * would then speak as the app, or as the person.
+ */
+export const unmarked = (text: string): string => text.replace(/<(?=[/!?]?[a-z_])/gi, '‹');
+/** What somebody wrote, on one line and in quotation marks that nothing in it can end. */
+export function quote(text: string, max = 80): string {
+  const line = text.replace(/\s+/g, ' ').trim();
+  return `"${unmarked(line.slice(0, max)).replace(/["\\]/g, '\\$&')}${line.length > max ? '…' : ''}"`;
+}
+/** Lines of ours. Whatever stands in them unquoted, such as the name of an effect, stays on its line. */
+const told = (lines: readonly string[]): string => lines.map((line) => unmarked(line.replace(/\s*[\r\n\u2028\u2029]+\s*/g, ' '))).join('\n');
 /** Nothing at all when there is nothing to say. */
 const prefixed = (lead: string, text: string) => text && lead + text;
 
@@ -170,10 +181,10 @@ export function describeSequence(project: Project, seq: Sequence, opts: { captio
     const flags = [track.role, track.locked && 'LOCKED', track.aiLocked && 'PROTECTED FROM AI', track.muted && 'muted', track.hidden && 'hidden', track.solo && 'solo', track.volume ? `${num(track.volume, 1)}dB` : '', track.duck.enabled && 'ducks under speech', track.target && 'receives'].filter(Boolean);
     if (track.role === 'captions' && !opts.captions) {
       const text = track.clips.filter(inside).map((c) => c.name).join(' | ');
-      lines.push(`${track.id} "${track.name}" (${flags.join(', ')}${track.captionStyle ? `, style ${track.captionStyle.preset}, y ${num(track.captionStyle.y)}${track.captionStyle.speakerColors ? ', in speaker colours' : ''}` : ''}): ${track.clips.length ? `${track.clips.length} captions: ${quote(text, 300)}` : 'empty'}`);
+      lines.push(`${track.id} ${quote(track.name)} (${flags.join(', ')}${track.captionStyle ? `, style ${track.captionStyle.preset}, y ${num(track.captionStyle.y)}${track.captionStyle.speakerColors ? ', in speaker colours' : ''}` : ''}): ${track.clips.length ? `${track.clips.length} captions: ${quote(text, 300)}` : 'empty'}`);
       continue;
     }
-    lines.push(`${track.id} "${track.name}" (${[track.kind, ...flags.filter((f) => f !== track.kind)].join(', ')})${track.clips.length ? '' : ': empty'}`);
+    lines.push(`${track.id} ${quote(track.name)} (${[track.kind, ...flags.filter((f) => f !== track.kind)].join(', ')})${track.clips.length ? '' : ': empty'}`);
     let cursor = 0;
     let left = 0;
     for (const clip of track.clips) {
@@ -197,7 +208,7 @@ export function describeSequence(project: Project, seq: Sequence, opts: { captio
   if (styles.length) lines.push(`title styles of the project: ${styles.map((s) => `${s.id} ${quote(s.name, 80)} (${s.style.font}, followed by ${followersOf(project, s.id).length})`).join('; ')}`);
   const { bleep } = project;
   if (bleep?.words.length) lines.push(`bleep: ${bleep.on ? `on (${bleep.sound})` : 'off'}, ${bleepedOnce(project).length} words`);
-  return lines.join('\n');
+  return told(lines);
 }
 
 /**
@@ -269,7 +280,7 @@ export function describeAsset(asset: Asset): string {
   const facts = [asset.kind, asset.font ? `family ${quote(asset.font.family, 80)}` : '', asset.role, asset.label ? `${asset.label} label` : '', asset.duration ? `${num(asset.duration)}s` : '', size, asset.kind === 'video' && !asset.hasAudio ? 'no sound' : '', asset.hasAlpha ? 'transparent' : '', asset.loops ? 'goes round, so a clip of it can be any length' : '', asset.mime === 'image/psd' ? 'Photoshop file' : '', asset.layer ? `layer of ${asset.layer.fileId}` : '', asset.still ? 'reference still' : '', asset.hasTranscript ? 'transcript' : '', asset.faces ? 'faces located' : '', asset.inset ? `small camera picture at x ${num(asset.inset.x)}, y ${num(asset.inset.y)}, ${num(asset.inset.width)} wide, ${num(asset.inset.height)} high` : '', asset.bpm ? `${Math.round(asset.bpm)}bpm` : '', asset.repeats ? 'ready for fit_music' : '', isMadeByAi(asset) ? 'AI made' : asset.ai ? 'repaired' : '', asset.status !== 'ready' ? asset.status.toUpperCase() : ''];
   const parts = asset.subclips ?? [];
   const named = parts.slice(0, 12).map((s) => `${s.id} ${quote(s.name, 50)} ${num(s.in)}-${num(s.out)}`);
-  return `${asset.id} ${quote(asset.name, 60)} (${facts.filter(Boolean).join(', ')})${asset.tags.length ? ` tags: ${asset.tags.join(', ')}` : ''}${asset.description ? ` - ${asset.description.slice(0, 300)}` : ''}${named.length ? ` subclips: ${named.join('; ')}${parts.length > named.length ? `; and ${parts.length - named.length} more` : ''}` : ''}`;
+  return told([`${asset.id} ${quote(asset.name, 60)} (${facts.filter(Boolean).join(', ')})${asset.tags.length ? ` tags: ${asset.tags.join(', ')}` : ''}${asset.description ? ` - ${asset.description.slice(0, 300)}` : ''}${named.length ? ` subclips: ${named.join('; ')}${parts.length > named.length ? `; and ${parts.length - named.length} more` : ''}` : ''}`]);
 }
 
 export function describeLibrary(project: Project, filter: { role?: string; kind?: string; label?: string; query?: string; limit?: number } = {}): string {

@@ -103,10 +103,13 @@ export function oriented(from: string, to: string, orientation: number): string 
 // ---------------------------------------------------------------------------------------------------------------------
 // Files that no program here can write
 
+/** The most memory this program has held at once, in megabytes. */
+export const mostMemory = (): number => process.resourceUsage().maxRSS / 1024;
+
 export const u8 = (...n: number[]) => Buffer.from(n);
 export const u16 = (...n: number[]) => Buffer.concat(n.map((v) => u8(v >> 8, v & 255)));
 export const u32 = (...n: number[]) => Buffer.concat(n.map((v) => u16(v >>> 16, v & 0xffff)));
-const box = (type: string, ...body: Buffer[]) => Buffer.concat([u32(8 + body.reduce((n, b) => n + b.length, 0)), Buffer.from(type, 'latin1'), ...body]);
+export const box = (type: string, ...body: Buffer[]) => Buffer.concat([u32(8 + body.reduce((n, b) => n + b.length, 0)), Buffer.from(type, 'latin1'), ...body]);
 
 export interface PhoneShape {
   cols: number;

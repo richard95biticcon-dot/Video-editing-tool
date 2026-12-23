@@ -146,7 +146,7 @@ describe('the price', () => {
     const agreed = await agreeOnDub(dub, approve);
     expect(approve.mock.calls).toEqual([['Make it in German', [
       { name: `2 lines in German, ${told.id}`, usd: 0.02, explain: 'by the letter' }, { name: `${mouths} mouths to match, ${mouth.id}`, usd: expect.closeTo(0.4 * mouths), explain: 'by the second' },
-    ]]]);
+    ], 0]]);
     expect([agreed!.voices.approvedUsd, agreed!.mouths.approvedUsd]).toEqual([0.02, expect.closeTo(0.4 * mouths)]);
     approve.mockResolvedValue(false);
     expect(await agreeOnDub(dub, approve)).toBeNull();

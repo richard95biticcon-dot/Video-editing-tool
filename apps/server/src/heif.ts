@@ -28,9 +28,13 @@ interface Box {
 
 /** The colours of a phone screen, which show more than BT.709. */
 export const P3 = 'smpte432';
-const MAX_META = 32e6;
+const MAX_META = 8e6;
 const MAX_TILES = 4096;
 const MAX_PICTURE = 400e6;
+/** A few bytes can announce a list of any length, and a thousand entries can point at the same long stretch. A photo has some hundred entries in all of its lists. */
+const MAX_ENTRIES = 200_000;
+/** How a photo is put together takes a dozen bytes. */
+const MAX_PLAN = 64;
 const START = Buffer.from([0, 0, 0, 1]);
 const damaged = (): ServerError => new ServerError('unsupported', 'This photo is damaged.', 'Copy it from the phone again, or export it as JPEG.', 415);
 
@@ -60,7 +64,7 @@ function boxes(bytes: Buffer): Box[] {
     const type = r.bytesOf(4).toString('latin1');
     if (size === 1) size = r.number(8);
     const end = size ? from + size : bytes.length;
-    if (end < r.at) throw damaged();
+    if (end < r.at || found.length > MAX_ENTRIES) throw damaged();
     found.push({ type, body: r.bytesOf(end - r.at) });
   }
   return found;
@@ -102,6 +106,7 @@ class Items {
   private readonly properties = new Map<number, Box[]>();
   private readonly places = new Map<number, { inData: boolean; extents: [at: number, length: number][] }>();
   private readonly data: Buffer;
+  private room = MAX_ENTRIES;
   /** Whether anything in the file describes transparency. */
   readonly clear: boolean;
 
@@ -123,11 +128,19 @@ class Items {
   partsOf = (id: number): number[] => this.tiles.get(id) ?? [];
   about = (id: number): Box[] => this.properties.get(id) ?? [];
 
-  async bytes(id: number): Promise<Buffer> {
+  /** What an item takes, known before any of it is read. */
+  sizeOf = (id: number): number => this.places.get(id)?.extents.reduce((sum, [, length]) => sum + length, 0) ?? 0;
+
+  async bytes(id: number, most = MAX_PICTURE): Promise<Buffer> {
     const place = this.places.get(id);
-    if (!place?.extents.length) throw damaged();
+    if (!place?.extents.length || this.sizeOf(id) > most) throw damaged();
     const parts = await Promise.all(place.extents.map(([at, length]) => (place.inData ? new Reader(this.data.subarray(at)).bytesOf(length) : read(this.file, at, length))));
     return Buffer.concat(parts);
+  }
+
+  private entries(count: number): number {
+    if ((this.room -= count) < 0) throw damaged();
+    return count;
   }
 
   private readTypes(b: Buffer): void {
@@ -147,7 +160,7 @@ class Items {
       if (type !== 'dimg') continue;
       const r = new Reader(body);
       const from = r.number(width);
-      this.tiles.set(from, Array.from({ length: r.number(2) }, () => r.number(width)));
+      this.tiles.set(from, Array.from({ length: this.entries(r.number(2)) }, () => r.number(width)));
     }
   }
 
@@ -155,7 +168,7 @@ class Items {
     for (const table of tables) {
       const r = new Reader(table.subarray(4));
       const large = table[3]! & 1;
-      for (let count = r.number(4); count > 0; count--) {
+      for (let count = this.entries(r.number(4)); count > 0; count--) {
         const id = r.number(table[0] ? 4 : 2);
         const mine = Array.from({ length: r.number(1) }, () => (large ? r.number(2) & 0x7fff : r.number(1) & 0x7f));
         this.properties.set(id, mine.flatMap((index) => list[index - 1] ?? []));
@@ -169,12 +182,12 @@ class Items {
     const [a, c] = [r.number(1), r.number(1)];
     const [offset, length, base, index] = [a >> 4, a & 15, c >> 4, version ? c & 15 : 0];
     const width = version < 2 ? 2 : 4;
-    for (let count = r.number(width); count > 0; count--) {
+    for (let count = this.entries(r.number(width)); count > 0; count--) {
       const id = r.number(width);
       const method = version ? r.number(2) & 15 : 0;
       r.number(2);
       const start = r.number(base);
-      const extents = Array.from({ length: r.number(2) }, (): [number, number] => {
+      const extents = Array.from({ length: this.entries(r.number(2)) }, (): [number, number] => {
         r.number(index);
         return [start + r.number(offset), r.number(length)];
       });
@@ -195,7 +208,7 @@ async function examine(items: Items): Promise<Read> {
   let shown = size(mine);
   let grid = { cols: 1, rows: 1 };
   if (isGrid) {
-    const r = new Reader(await items.bytes(primary));
+    const r = new Reader(await items.bytes(primary, MAX_PLAN));
     r.number(1);
     const width = r.number(1) & 1 ? 4 : 2;
     grid = { rows: r.number(1) + 1, cols: r.number(1) + 1 };
@@ -258,9 +271,9 @@ export async function withTiles<T>(path: string, work: (stream: string) => Promi
     const settings = parts.map((id) => inside(items.about(id), 'hvcC'));
     // They share one set of settings. Files in which they do not are not made by phones.
     if (!settings[0] || settings.some((s) => !s?.equals(settings[0]!))) throw damaged();
+    if (parts.reduce((sum, id) => sum + items.sizeOf(id), 0) > MAX_PICTURE) throw damaged();
     const pictures: Buffer[] = [];
     for (const id of parts) pictures.push(await items.bytes(id));
-    if (pictures.reduce((sum, p) => sum + p.length, 0) > MAX_PICTURE) throw damaged();
     const stream = join(folder, 'tiles.hevc');
     await writeFile(stream, Buffer.concat([...setup(settings[0]), ...pictures.flatMap((p) => units(p, (settings[0]![21]! & 3) + 1))]));
     return await work(stream);

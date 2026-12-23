@@ -69,14 +69,17 @@ export function priceNews(who: string, title: string, lines: readonly Pick<Price
   return { kind: 'answer', title: `${who} waits for your answer.`, body: `${title}. ${price}`, tag: 'answer' };
 }
 
-const open = (items: readonly Item[]) => items.findLast((item) => (item.type === 'price' || item.type === 'plan') && item.answer === 'open');
+const ASKS = { address: 'It wants to open an address you have not named.', consent: 'It wants to know whether somebody agreed to be shown.', plan: 'It has a plan and wants to know whether it may begin.' };
+
+type Question = Extract<Item, { type: 'price' | keyof typeof ASKS }>;
+const open = (items: readonly Item[]) => items.findLast((item): item is Question => (item.type === 'price' || item.type in ASKS) && (item as Question).answer === 'open');
 
 /** What the copilot has to say to whoever is elsewhere: a question it waits with, or that it is done after more than a moment. */
 export function copilotNews(before: { items: readonly Item[]; busy: boolean }, now: { items: readonly Item[]; busy: boolean }, waited: number): News | null {
   const question = open(now.items);
   if (question && question.id !== open(before.items)?.id) {
     if (question.type === 'price') return priceNews('The copilot', question.title, question.lines);
-    return { kind: 'answer', title: 'The copilot waits for your answer.', body: 'It has a plan and wants to know whether it may begin.', tag: 'answer' };
+    return { kind: 'answer', title: 'The copilot waits for your answer.', body: ASKS[question.type], tag: 'answer' };
   }
   if (!before.busy || now.busy || waited < LONG) return null;
   const last = now.items.findLast((item) => item.type === 'text' || item.type === 'trouble' || item.type === 'pause');

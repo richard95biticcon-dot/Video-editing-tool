@@ -3,8 +3,9 @@ import { CLIENT_HEADER } from '@cutroom/core';
 import type { IncomingMessage } from 'node:http';
 import { ServerError } from './contracts';
 
-/** While developing, Vite serves the page and passes requests on with its own address. */
+/** Under "npm run dev" Vite serves the page and passes requests on with its own address. At any other time that port belongs to nobody, and whoever stands there is a stranger. */
 export const DEV_PORT = 5173;
+export const ownPorts = (port: number, dev = false): number[] => (dev ? [port, DEV_PORT] : [port]);
 const NAMES = ['localhost', '127.0.0.1', '[::1]'];
 
 /** For programs on this computer, which show a token. A web page can never pass: browsers always say where a request comes from. */
@@ -13,11 +14,20 @@ export function checkProgram({ headers }: Pick<IncomingMessage, 'headers'>, port
   if (!known || headers.origin || headers['sec-fetch-site']) throw new ServerError('forbidden', 'This address is not for web pages.', undefined, 403);
 }
 
+/** An address as the routes read it, so that no other spelling of one gets past. */
+function pathOf(url: string): string {
+  try {
+    return decodeURIComponent(url.replace(/[?#].*$/s, ''));
+  } catch {
+    return '/api';
+  }
+}
+
 /** Throws unless the request comes from the app itself. */
-export function checkSender({ method = 'GET', url = '/', headers }: Pick<IncomingMessage, 'method' | 'url' | 'headers'>, port: number, isUpgrade = false): void {
-  const hosts = NAMES.flatMap((name) => [`${name}:${port}`, `${name}:${DEV_PORT}`]);
+export function checkSender({ method = 'GET', url = '/', headers }: Pick<IncomingMessage, 'method' | 'url' | 'headers'>, ports: number[], isUpgrade = false): void {
+  const hosts = NAMES.flatMap((name) => ports.map((port) => `${name}:${port}`));
   const refuse = (what: string) => {
-    throw new ServerError('forbidden', what, `Open Cutroom at http://localhost:${port}.`, 403);
+    throw new ServerError('forbidden', what, `Open Cutroom at http://localhost:${ports[0]}.`, 403);
   };
   // A foreign site can point its own name at this computer, but the browser still says which name it used.
   if (!hosts.includes(headers.host?.toLowerCase() ?? '')) refuse('Cutroom only answers under its own address.');
@@ -27,7 +37,7 @@ export function checkSender({ method = 'GET', url = '/', headers }: Pick<Incomin
   if (changes && !isUpgrade && !headers[CLIENT_HEADER]) refuse('Only the Cutroom page itself may do this.');
   // Links to the app may come from anywhere. Its data is only for the app.
   const site = headers['sec-fetch-site'];
-  if (site && site !== 'same-origin' && site !== 'none' && /^\/(api|media)(\/|$)/.test(url)) refuse('Only the Cutroom page itself may do this.');
+  if (site && site !== 'same-origin' && site !== 'none' && /^\/(api|media)(\/|$)/.test(pathOf(url))) refuse('Only the Cutroom page itself may do this.');
 }
 
 export const COMMON_HEADERS = {

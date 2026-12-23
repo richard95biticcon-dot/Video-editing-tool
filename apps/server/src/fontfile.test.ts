@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { fontFacts } from './fontfile';
+import { mostMemory } from './testing';
 
 const packages = dirname(dirname(dirname(createRequire(import.meta.url).resolve('@fontsource/anton/package.json'))));
 const file = (path: string) => readFileSync(join(packages, path));
@@ -50,6 +51,16 @@ describe('font files', () => {
   it('takes the designer\'s family name over the one for old programs, in English, without characters that break a style', () => {
     expect(fontFacts(plain([[1, 'Brand Grotesk Halbfett', 0x407], [1, 'Brand Grotesk SemiBold'], [16, 'Brand "Grotesk"']], 600, false))).toEqual({ family: 'Brand Grotesk', weight: 600, italic: false });
     expect(fontFacts(plain([[1, 'Schrift', 0x407], [1, 'Type']], 1, true))).toEqual({ family: 'Type', weight: 100, italic: true });
+  });
+
+  it('reads one name, however many point at the same long text', () => {
+    const bytes = plain([[1, 'Brand '.repeat(5000)], ...Array.from({ length: 5000 }, (): [number, string] => [1, ''])], 400, false);
+    const table = bytes.indexOf(Buffer.from('Brand', 'utf16le').swap16()) - 5001 * 12;
+    // All of them now say that they are as long as the first, and begin where it does.
+    for (let i = 1; i <= 5000; i++) bytes.copy(bytes, table + i * 12 + 8, table + 8, table + 12);
+    const before = mostMemory();
+    expect(fontFacts(bytes).family).toBe('Brand '.repeat(14).slice(0, 80).trim());
+    expect(mostMemory() - before).toBeLessThan(150);
   });
 
   it('refuses a broken file with words that help', () => {

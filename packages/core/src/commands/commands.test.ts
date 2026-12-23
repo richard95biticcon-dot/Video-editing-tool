@@ -708,6 +708,45 @@ describe('media made for a hook or a beat', () => {
     expect(e.project.ad.hooks[1]).toMatchObject({ assetId: null, jobId: 'job_b' });
     expect(e.project.ad.scripts[0]!.beats[0]).toMatchObject({ assetId: null, voAssetId: 'ast_voice', jobId: null });
   });
+
+  it('takes the voice of a presenter along with the picture, because only that one fits the lips', () => {
+    const e = new Editor();
+    const ai = (capability: string) => ({ provider: 'heygen', model: 'heygen/avatar-6', capability, prompt: '' });
+    for (const [id, capability] of [['ast_anna', 'avatar'], ['ast_steam', 'text-to-video']] as const) e.run('add_assets', { assets: [makeAsset({ id, name: `${id}.mp4`, kind: 'video', duration: 3.4, width: 1080, height: 1920, fps: 30, hasAudio: true, ai: ai(capability) })] });
+    const { scriptId } = e.run<{ scriptId: string }>('add_script', { title: 'S', structureId: 'custom', beats: [{ role: 'hook', vo: 'It never sticks.', seconds: 9 }, { role: 'demo', vo: 'Look at this.', seconds: 3 }] });
+    const [first, second] = e.project.ad.scripts[0]!.beats;
+    // The voice they were given to speak with was a part of a longer recording.
+    e.run('set_beat', { scriptId, beatId: first!.id, voAssetId: 'ast_voice', voPart: { assetId: 'ast_voice', start: 1, end: 3 }, jobId: 'job_a' });
+    e.run('set_beat', { scriptId, beatId: second!.id, voAssetId: 'ast_voice', jobId: 'job_b' });
+    e.run('resolve_job', { jobId: 'job_a', assetId: 'ast_anna' });
+    e.run('resolve_job', { jobId: 'job_b', assetId: 'ast_steam' });
+    expect(e.project.ad.scripts[0]!.beats).toMatchObject([{ assetId: 'ast_anna', voAssetId: 'ast_anna', voPart: null }, { assetId: 'ast_steam', voAssetId: 'ast_voice' }]);
+
+    // In the ad the film runs at its own speed for as long as it is, although the beat was planned longer.
+    e.run('build_ads', { scriptIds: [scriptId], hookIds: [], aspects: ['9:16'] });
+    const shot = Object.values(e.project.sequences).flatMap((s) => s.tracks).flatMap((t) => t.clips).filter((c) => c.assetId === 'ast_anna');
+    expect(shot).toMatchObject([{ duration: 102, speed: 1, audio: { muted: false } }]);
+  });
+
+  it('does not take a voice for words that were changed in the meantime', () => {
+    const e = new Editor();
+    const { scriptId } = e.run<{ scriptId: string }>('add_script', { title: 'S', structureId: 'custom', beats: [{ role: 'hook', vo: 'It never sticks.', seconds: 3 }] });
+    const beatId = e.project.ad.scripts[0]!.beats[0]!.id;
+    const beat = () => e.project.ad.scripts[0]!.beats[0]!;
+    const set = (fields: object) => e.run('set_beat', { scriptId, beatId, ...fields });
+    set({ jobId: 'job_a' });
+    set({ vo: 'Nothing sticks.' });
+    e.run('resolve_job', { jobId: 'job_a', assetId: 'ast_voice' });
+    expect(beat()).toMatchObject({ voAssetId: null, jobId: null });
+    expect(beat()).not.toHaveProperty('rewritten');
+    // A picture fits the new words as well, and the next voice says them.
+    set({ jobId: 'job_b' });
+    set({ vo: 'Not even eggs.' });
+    e.run('resolve_job', { jobId: 'job_b', assetId: 'ast_still' });
+    set({ vo: 'Not even an egg.', jobId: 'job_c' });
+    e.run('resolve_job', { jobId: 'job_c', assetId: 'ast_voice' });
+    expect(beat()).toMatchObject({ assetId: 'ast_still', voAssetId: 'ast_voice', jobId: null });
+  });
 });
 
 describe('only part of a video', () => {

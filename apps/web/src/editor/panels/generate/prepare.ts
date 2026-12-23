@@ -2,6 +2,7 @@
 import type { Asset, Capability, GenerateRequest, ModelInfo, Project } from '@cutroom/core';
 import type { MakeRequest } from '../../../ai/generate';
 import { lengthFor, ROLES, type Params } from '../../../ai/outcome';
+import { unasked } from '../../../casting/consent';
 import type { JobKind, Slot } from './jobs';
 
 export type Inputs = Partial<Record<Exclude<Slot, 'references'>, string>> & { references?: string[] };
@@ -83,11 +84,9 @@ export function prepare(job: JobKind, model: ModelInfo, { prompt, inputs, values
   if ((model.needsPrompt || (model.script && !given.audio)) && !words) return { request: null, missing: model.capability === 'voiceover' || model.script ? 'Write what should be said first' : 'Describe it first' };
   const source = assets[given.image ?? given.video ?? given.audio ?? ''];
   const role = ROLES[model.capability];
-  return {
-    missing: null,
-    request: {
-      capability: model.capability, modelId: model.id, name: nameFor(job, words, source), params: settingsFor(model, values, fitting),
-      ...(words ? { prompt: words } : {}), ...(Object.keys(given).length ? { inputs: given } : {}), ...(role ? { role } : {}),
-    },
+  const request: MakeRequest = {
+    capability: model.capability, modelId: model.id, name: nameFor(job, words, source), params: settingsFor(model, values, fitting),
+    ...(words ? { prompt: words } : {}), ...(Object.keys(given).length ? { inputs: given } : {}), ...(role ? { role } : {}),
   };
+  return unasked([request], assets).length ? { request: null, missing: 'They have to agree first' } : { request, missing: null };
 }

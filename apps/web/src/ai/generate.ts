@@ -5,6 +5,7 @@
 import { clicksIn, clicksText, goingIn, picturesClicked, suitedFor, type Asset, type Capability, type Click, type Estimate, type EstimateRequest, type ModelInfo } from '@cutroom/core';
 import { useMemo } from 'react';
 import { create } from 'zustand';
+import { unasked } from '../casting/consent';
 import { api, ApiFailure } from '../lib/api';
 import { cutOutFlat, cutOutObject, mattePerson, matteThing, transcribeHere, type CutPoint, type WhisperSize } from '../local';
 import { jobDone, setJobs, useApp } from '../state/app';
@@ -114,8 +115,29 @@ export function askPrice(title: string, lines: PriceLine[], signal?: AbortSignal
   });
 }
 
-/** Whether this much may be spent without asking. A price nobody knows is always asked about. */
-export const freely = (usd: number | null): boolean => usd === 0 || (usd !== null && usd <= (useApp.getState().settings?.askAbove ?? 0));
+/** Asks about a price in another way than with the dialog. `before`: what was already spent without a question. */
+export interface Approve {
+  (title: string, lines: PriceLine[], before?: number): Promise<boolean>;
+  /** What an assistant has made without asking since it last got a yes. Small things add up, so they count together. */
+  tab?: { usd: number };
+  /** Asks whether whoever is in a picture agreed to be shown with AI, and notes a yes. Without it, only the switch in the app says so. */
+  mayShow?: (picture: Asset) => Promise<boolean>;
+}
+
+/** Whether something may be made for this: agreed on beforehand, small enough to go without asking, or agreed on now. A price nobody knows is always asked about. */
+export async function mayCost(title: string, lines: PriceLine[], { approvedUsd, signal, approve }: Pick<MakeOptions, 'approvedUsd' | 'signal' | 'approve'> = {}): Promise<boolean> {
+  const total = lines.some((line) => line.usd === null) ? null : lines.reduce((sum, line) => sum + line.usd!, 0);
+  if (total === 0 || (total !== null && approvedUsd !== undefined && total <= approvedUsd * 1.05 + 0.005)) return true;
+  const tab = approve?.tab ?? { usd: 0 };
+  if (total !== null && tab.usd + total <= (useApp.getState().settings?.askAbove ?? 0)) {
+    tab.usd += total;
+    return true;
+  }
+  const yes = await (approve ? approve(title, lines, tab.usd) : askPrice(title, lines, signal));
+  signal?.throwIfAborted();
+  if (yes) tab.usd = 0;
+  return yes;
+}
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Making
@@ -127,7 +149,7 @@ export interface MakeOptions {
   /** The result is put to use right away, or whoever started this says so when it is ready. "also failures": and shows what went wrong as well. */
   quiet?: boolean | 'also failures';
   /** Asks in another way than with the dialog. The copilot asks inside the chat. */
-  approve?: (title: string, lines: PriceLine[]) => Promise<boolean>;
+  approve?: Approve;
   /** Makes what the request still needs, see its `later`. Called once the price is agreed, so that a no leaves nothing behind. */
   prepare?: (request: MakeRequest) => Promise<MakeRequest>;
 }
@@ -154,17 +176,22 @@ export async function priceAll(requests: MakeRequest[]): Promise<{ quotes: Estim
   return { quotes, total: quotes.some((q) => q.usd === null) ? null : quotes.reduce((sum, q) => sum + q.usd!, 0) };
 }
 
-/** Prices everything and gets one yes or no for the total. Null when the person said no. */
-async function agree(title: string, requests: MakeRequest[], { approvedUsd, signal, approve }: MakeOptions): Promise<Estimate[] | null> {
-  const { quotes, total } = await priceAll(requests);
-  signal?.throwIfAborted();
-  const agreed = approvedUsd !== undefined && total !== null && total <= approvedUsd * 1.05 + 0.005;
-  if (agreed || freely(total)) return quotes;
+/** Prices everything and gets one yes or no for the total. Null when the person said no. Throws when it would show somebody who has not agreed. */
+export async function agree(title: string, requests: MakeRequest[], options: MakeOptions): Promise<Estimate[] | null> {
+  for (const somebody of unasked(requests, getProject().assets)) {
+    if (await options.approve?.mayShow?.(somebody)) continue;
+    options.signal?.throwIfAborted();
+    throw new ApiFailure('consent', `"${somebody.name}" shows somebody who exists, and nobody has said that they agreed.`, 'Once they have, switch on "This is me, or an adult who agreed" in the details of the picture. Or take somebody who is made up.', 403);
+  }
+  const { quotes } = await priceAll(requests);
+  options.signal?.throwIfAborted();
   const lines = quotes.map((q, i) => ({ name: `${titleOf(requests[i]!)}, ${q.model.name}`, usd: q.usd, explain: q.explain }));
-  const yes = await (approve ? approve(title, lines) : askPrice(title, lines, signal));
-  signal?.throwIfAborted();
-  return yes ? quotes : null;
+  return (await mayCost(title, lines, options)) ? quotes : null;
 }
+
+/** For what was agreed on in one go and starts in steps. Whoever said yes to a price that nobody knows is not asked about it again; one that grew in the meantime is a new question. */
+export const asAgreed = (quotes: readonly Estimate[], { approvedUsd: _, ...options }: MakeOptions = {}): MakeOptions =>
+  quotes.some((q) => q.usd === null) ? { ...options, approve: async () => true } : { ...options, approvedUsd: quotes.reduce((sum, q) => sum + q.usd!, 0) };
 
 /** Starts one generation. Null when the person said no to the price. Throws when it cannot start. */
 export async function make(request: MakeRequest, options: MakeOptions = {}): Promise<Made | null> {

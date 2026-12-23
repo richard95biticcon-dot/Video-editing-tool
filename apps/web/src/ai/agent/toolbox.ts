@@ -4,9 +4,10 @@ import { closest, commandDef, commandTools, type CommandGroup, type OfferedTool,
 import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
 import { getProject } from '../../state/project';
-import { material } from '../claude';
+import { material, plainly } from '../claude';
 import { ambienceTools } from './ambience';
 import { aroundTools } from './around';
+import { castingTools } from './casting';
 import { checkingTools } from './checking';
 import { cleaningTools } from './cleaning';
 import { comparingTools } from './comparing';
@@ -34,7 +35,7 @@ import { stillTools } from './stills';
 import { tidyingTools } from './tidying';
 import { planFirst, short, type Answer, type CopilotTool, type Hands } from './tool';
 
-const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...cleaningTools, ...onwardTools, ...ambienceTools, ...likeTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools, ...foreignTools].map((t) => [t.name, t]));
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...castingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...cleaningTools, ...onwardTools, ...ambienceTools, ...likeTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools, ...foreignTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
 
 /**
@@ -121,7 +122,7 @@ export async function call(name: string, input: unknown, hands: Hands): Promise<
     const checked = own.input.safeParse(input ?? {});
     if (!checked.success) throw new ApiFailure('invalid', checked.error.issues.slice(0, 6).map((i) => `${i.path.join('.') || 'input'}: ${i.message}`).join('; '), 'Fix those fields and call it again.', 422);
     const answer = await own.run(checked.data, hands);
-    return typeof answer === 'string' ? { text: answer } : answer;
+    return typeof answer === 'string' ? { text: plainly(answer) } : { ...answer, text: plainly(answer.text) };
   }
   const def = commandDef(name);
   if (!def?.ai) throw new ApiFailure('not_found', `There is no tool "${name}".`, `Closest: ${closest(name, [...OWN.keys(), ...EDITS.map((t) => t.name)]).join(', ')}. Search for the one you need.`, 404);
@@ -129,5 +130,5 @@ export async function call(name: string, input: unknown, hands: Hands): Promise<
   const answer = output === undefined ? 'Done.' : JSON.stringify(output);
   const result = def.quotes ? material(def.quotes, answer) : answer;
   const touched = [...new Set(`${result} ${JSON.stringify(input)}`.match(CLIP_ID) ?? [])];
-  return { text: [result, ...notes.map((note) => `Note: ${note}`)].join('\n'), clipIds: touched };
+  return { text: plainly([result, ...notes.map((note) => `Note: ${note}`)].join('\n')), clipIds: touched };
 }

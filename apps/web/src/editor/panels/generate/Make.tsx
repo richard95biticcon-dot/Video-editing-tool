@@ -1,10 +1,14 @@
 import { exactFps, speakingSeconds, type Asset, type ModelInfo } from '@cutroom/core';
 import { CornerUpLeft, Sparkles } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { fittingSettings, videoSeconds } from '../../../ai/fitting';
 import { bestFor, needsClick, secondsSent, useModels } from '../../../ai/generate';
 import type { Params } from '../../../ai/outcome';
 import { writePrompt } from '../../../ai/prompts';
+import { peopleShown } from '../../../casting/consent';
+import { openCasting } from '../../../casting/open';
+import { asPerson } from '../../../casting/mark';
+import { Agreement } from '../../../casting/People';
 import { AssetRow, AssetSlot, ModelSelect, ModelSettings, NeedsKey, useEstimate, useModel } from '../../../kit';
 import { clock, money } from '../../../lib/format';
 import { hasKey, openSettings, showError, useApp } from '../../../state/app';
@@ -105,10 +109,12 @@ function Slots({ job, form, assets, model }: { job: JobKind; form: Form; assets:
     const { [slot]: _old, ...rest } = form.inputs;
     setForm(job.id, { inputs: value === null ? rest : { ...rest, [slot]: value } });
   };
+  const people = model ? peopleShown({ capability: model.capability, inputs: files }, assets) : [];
+  const answers = (slot: Slot) => people.filter(({ id }) => [files[slot]].flat().includes(id)).map((a) => <Agreement key={a.id} asset={a} />);
   return SLOTS.map((slot) => {
     const info = job.slots?.[slot];
     if (!info || !taken.has(slot)) return null;
-    const { label, kinds, hint, role, sound } = info;
+    const { label, kinds, hint, role, sound, cast } = info;
     const optional = !both && model && !model.inputs.required.includes(slot);
     const shared = { label, kinds, ...(role ? { role } : {}), ...(sound ? { fits: (a: Asset) => a.hasAudio } : {}), hint: [hint, optional && 'optional'].filter(Boolean).join(', ') };
     if (slot === 'references') {
@@ -116,10 +122,21 @@ function Slots({ job, form, assets, model }: { job: JobKind; form: Form; assets:
         <div key={slot} className={css.references}>
           <span>{label}</span>
           <AssetRow {...shared} value={files.references ?? []} max={model?.inputs.maxReferences ?? 10} onChange={(ids) => set(slot, ids)} />
+          {answers(slot)}
         </div>
       );
     }
-    return <AssetSlot key={slot} {...shared} value={files[slot] ?? null} onChange={(id) => set(slot, id)} />;
+    const choose = (id: string | null) => {
+      if (cast && id) asPerson(id);
+      set(slot, id);
+    };
+    return (
+      <Fragment key={slot}>
+        <AssetSlot {...shared} value={files[slot] ?? null} onChange={choose} />
+        {answers(slot)}
+        {cast && !files[slot] && <Button size="sm" variant="aiSoft" className={css.cast} icon={<Sparkles size={13} />} onClick={() => void openCasting().then((made) => made && choose(made.id))}>Make somebody up</Button>}
+      </Fragment>
+    );
   });
 }
 

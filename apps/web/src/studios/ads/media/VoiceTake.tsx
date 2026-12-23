@@ -42,7 +42,7 @@ export function VoiceTake({ card }: { card: Card }) {
       <TakeList card={card} as="voice" />
       {!model ? <NeedsKey capability="voiceover">A made voice needs a key.</NeedsKey> : (
         <div className={css.actions}>
-          <MakeButton request={request} why={words ? undefined : 'Write the spoken line first'} onMade={(made) => follow(card.id, made, 'voice')}>{isFilmed(card) ? 'Lay a made voice over it' : asset ? 'Another take' : 'Make the voice'}</MakeButton>
+          <MakeButton request={request} why={words ? undefined : 'Write the spoken line first'} onMade={(made) => follow(card, made, 'voice')}>{isFilmed(card) ? 'Lay a made voice over it' : asset ? 'Another take' : 'Make the voice'}</MakeButton>
         </div>
       )}
       <div className={css.actions}>

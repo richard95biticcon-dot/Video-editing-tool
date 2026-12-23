@@ -3,11 +3,11 @@ import type { AdWorkspace, Asset, BrandKit, ModelInfo } from '@cutroom/core';
 import { getShot } from '@cutroom/core/marketing';
 import { fittingSettings } from '../../../ai/fitting';
 import type { MakeRequest } from '../../../ai/generate';
+import { KEEP_PRODUCT } from '../../../casting/request';
 import type { Facts } from '../craft/facts';
 import { lower } from '../craft/wording';
 
-/** Models change a product when they are not told not to. */
-const KEEP = 'The product is the one in the reference picture. Keep its shape, proportions, colour, material and any writing on it exactly as they are there.';
+const KEEP = `The product is the one in the reference picture. ${KEEP_PRODUCT}`;
 const PHONE = 'One frame of a vertical video filmed on a phone in a real home or workplace: natural light, true colours, small imperfections, nothing staged. No text, captions, logos or watermarks in the picture. Keep the upper third calm, because text goes there.';
 
 const bare = (text: string): string => text.trim().replace(/[.\s]+$/, '');

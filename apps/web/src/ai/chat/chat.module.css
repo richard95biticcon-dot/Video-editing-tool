@@ -320,6 +320,23 @@
   gap: 6px;
   margin-top: 2px;
 }
+.who {
+  display: flex;
+  gap: 10px;
+  color: var(--text-2);
+}
+.face {
+  flex: none;
+  width: 48px;
+  height: 64px;
+  border-radius: var(--radius);
+}
+.addresses {
+  min-width: 0;
+  max-height: 160px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
 .lines {
   max-height: 240px;
   overflow-y: auto;
@@ -370,6 +387,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.settled:has(.addresses) > span {
+  flex: none;
 }
 .settled > b {
   font-weight: 550;

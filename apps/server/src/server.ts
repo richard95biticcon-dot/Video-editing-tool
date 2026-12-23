@@ -11,7 +11,7 @@ import { createAi } from './ai';
 import { openBrowser } from './browser';
 import { ServerError, type Config, type SafeFetch } from './contracts';
 import { notFound, toApiError, toServerError } from './errors';
-import { COMMON_HEADERS, DEV_PORT, checkProgram, checkSender, pagePolicy } from './guard';
+import { COMMON_HEADERS, DEV_PORT, checkProgram, checkSender, ownPorts, pagePolicy } from './guard';
 import { Desk } from './outside/desk';
 import { callOutside } from './outside/tools';
 import { apiRoutes, fileRoutes } from './routes';
@@ -82,7 +82,7 @@ export async function startServer(config: Config, options: Replaceable & { findP
 
 function createApp(services: MediaServices, ai: Hono, desk: Desk, openPage: typeof openBrowser, port: () => number): Hono<{ Bindings: HttpBindings }> {
   const app = new Hono<{ Bindings: HttpBindings }>();
-  const room = { desk, projects: services.projects, clients: services.clients, openBrowser: openPage, url: () => addressOf(services.config.webDir ? port() : DEV_PORT) };
+  const room = { desk, projects: services.projects, clients: services.clients, openBrowser: openPage, url: () => addressOf(services.config.webDir && !services.config.dev ? port() : DEV_PORT) };
   // Before the rules for the page: programs have their own.
   app.post('/outside/call', bodyLimit({ maxSize: MAX_CALL }), async (c) => {
     checkProgram(c.env.incoming, port());
@@ -91,7 +91,7 @@ function createApp(services: MediaServices, ai: Hono, desk: Desk, openPage: type
     return c.json(await callOutside(room, client, name, input, c.req.raw.signal));
   });
   app.use(async (c, next) => {
-    checkSender(c.env.incoming, port());
+    checkSender(c.env.incoming, ownPorts(port(), services.config.dev));
     await next();
   });
   app.use(async (c, next) => {

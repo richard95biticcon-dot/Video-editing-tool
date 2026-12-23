@@ -11,6 +11,8 @@ export interface SlotInfo {
   role?: AssetRole;
   /** Only files that can be heard. */
   sound?: true;
+  /** Somebody can be made up for it. */
+  cast?: true;
 }
 
 export interface JobKind {
@@ -55,7 +57,7 @@ export const GROUPS: { id: string; label: string; jobs: JobKind[] }[] = [
       },
       {
         id: 'presenter', label: 'Presenter', does: ['avatar'], places: true,
-        slots: { image: { ...photo, label: 'Photo of the person', hint: 'One face, looking at the camera' }, audio: { label: 'What they say', hint: 'A voiceover or a recording', kinds: ['audio', 'video'], role: 'voiceover', sound: true } },
+        slots: { image: { ...photo, label: 'Picture of the person', hint: 'One adult, looking at the camera', role: 'talking-head', cast: true }, audio: { label: 'What they say', hint: 'A voiceover or a recording', kinds: ['audio', 'video'], role: 'voiceover', sound: true } },
         prompt: { label: 'How they act', example: 'Leans in, raises an eyebrow, smiles at the end.', rows: 3 },
       },
     ],

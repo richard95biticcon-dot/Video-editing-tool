@@ -11,7 +11,7 @@ import { useApp } from '../state/app';
 import { fetchTranscript, getProject, getSequence, run, runTogether, useProjectStore, type RunOptions } from '../state/project';
 import { whenUsable } from '../state/uploads';
 import { fittingSettings } from './fitting';
-import { freely, makeMany, priceAll, type MakeOptions, type MakeRequest, type PriceLine } from './generate';
+import { makeMany, mayCost, priceAll, type MakeOptions, type MakeRequest, type PriceLine } from './generate';
 import { mouthsUnder, type Mouth } from './mouths';
 import type { Params } from './outcome';
 import { lastVoiceOf, mouthRequest, reserveMouth, voiceFor, voiceRequest, type VoiceChoice } from './repair';
@@ -281,8 +281,7 @@ export async function agreeOnDub(dub: Dub, approve: NonNullable<MakeOptions['app
   const [orders, lips] = [unspoken(dub).map((o) => o.request), dub.mouths ? mouthsFor(dub, dub.mouths) : []];
   const [voices, mouths] = await Promise.all([price(`${plural(orders.length, 'line')} in ${language}`, forThePrice(orders)), price(`${plural(lips.length, 'mouth')} to match`, lips)]);
   const lines = [voices, mouths].filter((line) => line !== null);
-  const total = lines.some((line) => line.usd === null) ? null : lines.reduce((sum, line) => sum + line.usd!, 0);
-  if (!freely(total) && !(await approve(`Make it in ${language}`, lines))) return null;
+  if (!(await mayCost(`Make it in ${language}`, lines, { approve }))) return null;
   // Whoever said yes to a price that nobody knows is not asked about it again. One that grew in the meantime is a new question.
   const go = (line: PriceLine | null): MakeOptions => (line?.usd === null ? { approve: async () => true } : { approve, approvedUsd: line?.usd ?? 0 });
   return { voices: go(voices), mouths: go(mouths) };

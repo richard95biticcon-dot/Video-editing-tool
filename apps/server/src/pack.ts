@@ -165,8 +165,8 @@ export class Packer {
   }
 }
 
-/** Without where its files are on this computer, which is no use on another one and nobody's business. */
-const placeless = ({ linkedPath: _path, ...asset }: Asset): Asset => ({ ...asset, files: {} });
+/** Without where its files are on this computer, which is no use on another one and nobody's business. What went wrong with one may say it too, and is found out again. */
+const placeless = ({ linkedPath: _path, error: _error, ...asset }: Asset): Asset => ({ ...asset, files: {} });
 const portable = (project: Project): Project => ({ ...project, assets: Object.fromEntries(Object.entries(project.assets).map(([id, asset]) => [id, placeless(asset)])) });
 
 const nameOf = (project: Project): string => `${safeName(project.name)}${PACK_ENDING}`;

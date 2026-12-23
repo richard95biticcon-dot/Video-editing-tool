@@ -2,7 +2,7 @@
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { BetaMessageStream } from '@anthropic-ai/sdk/lib/BetaMessageStream';
 import type { BetaContentBlockParam, BetaMessage, BetaRawMessageStreamEvent, MessageCreateParamsBase } from '@anthropic-ai/sdk/resources/beta/messages/messages';
-import { CLAUDE_MODELS } from '@cutroom/core';
+import { CLAUDE_MODELS, unmarked } from '@cutroom/core';
 import type { z } from 'zod';
 import { houseRules } from '../brandkit/lessons';
 import { ApiFailure, request, toFailure } from '../lib/api';
@@ -93,6 +93,10 @@ Voice
 
 /** Marks text from outside as something to read. Its own closing tags are defused, so a page cannot step out of the box. */
 export const material = (source: string, text: string): string => `<material source="${source.replace(/["<>\n]/g, ' ')}">\n${text.replace(/<(\/?material)/gi, '‹$1')}\n</material>`;
+
+const MATERIAL = /(<material source="[^"<>]*">\n[\s\S]*?\n<\/material>)/;
+/** What a tool answers names files, tracks and titles that anybody may have written. Outside of the material it hands over, nothing in it can look like a mark of the app. */
+export const plainly = (text: string): string => text.split(MATERIAL).map((part, i) => (i % 2 ? part : unmarked(part))).join('');
 
 export interface Ask<T> {
   purpose: string;

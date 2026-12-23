@@ -1,6 +1,6 @@
 /** Tools that look things up: the timeline, single clips, the library, what was said, the studios and the marketing library. */
 import {
-  LABEL_COLORS, correctedWords, describeAsset, describeClip, describeLibrary, describeProduct, describeSequence, describeSpoken, describeTranscript, exactFps, findClip, timelineWords,
+  LABEL_COLORS, correctedWords, describeAsset, describeClip, describeLibrary, describeProduct, describeSequence, describeSpoken, describeTranscript, exactFps, findClip, quote, timelineWords,
   type ClipCandidate, type Project,
 } from '@cutroom/core';
 import {
@@ -119,7 +119,7 @@ export const readingTools = [
     title: () => 'Reading the timeline',
     run({ sequenceId, captions, from, to }) {
       const project = getProject();
-      const seq = sequenceId ? (project.sequences[sequenceId] ?? nothing(`There is no sequence "${sequenceId}".`, `Sequences: ${Object.values(project.sequences).map((s) => `${s.id} (${s.name})`).join(', ')}.`)) : getSequence();
+      const seq = sequenceId ? (project.sequences[sequenceId] ?? nothing(`There is no sequence "${sequenceId}".`, `Sequences: ${Object.values(project.sequences).map((s) => `${s.id} (${quote(s.name)})`).join(', ')}.`)) : getSequence();
       const text = describeSequence(project, seq, { captions, ...(from === undefined ? {} : { from }), ...(to === undefined ? {} : { to }) });
       return text.length <= LONGEST ? text : `${text.slice(0, text.lastIndexOf('\n', LONGEST))}\n… cut off here. Read the rest in stretches, with from and to.`;
     },
@@ -224,7 +224,7 @@ export function describeSelection(selection: string[]): string {
   const s = (frame: number) => (frame / exactFps(seq.fps)).toFixed(2);
   const lines = selection.slice(0, 12).flatMap((clipId) => {
     const found = findClip(seq, clipId);
-    return found ? [`${clipId} (${found.clip.kind} "${short(found.clip.name, 40)}" on ${found.track.name}, ${s(found.clip.start)}-${s(found.clip.start + found.clip.duration)})`] : [];
+    return found ? [`${clipId} (${found.clip.kind} ${quote(found.clip.name, 40)} on ${quote(found.track.name, 40)}, ${s(found.clip.start)}-${s(found.clip.start + found.clip.duration)})`] : [];
   });
   return lines.join(', ') + (selection.length > 12 ? `, and ${selection.length - 12} more` : '');
 }

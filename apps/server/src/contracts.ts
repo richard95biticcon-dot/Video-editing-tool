@@ -23,8 +23,10 @@ export interface Config {
   port: number;
   /** Everything the app stores lives under this folder. */
   dataDir: string;
-  /** Built web app, or null in development. */
+  /** Built web app, or null when there is none yet. */
   webDir: string | null;
+  /** Started by "npm run dev", so the page may come from Vite. */
+  dev?: boolean;
   ffmpeg: string;
   ffprobe: string;
   version: string;

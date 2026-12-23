@@ -92,6 +92,13 @@ describe('a request', () => {
     expect((await read('fal/bria-video-cutout', { inputs: { video: 'clip' }, params: { from: 5, to: 500 } })).ask.length).toBe(15);
   });
 
+  it('has a ready-made presenter say only that part of a recording, or the words themselves', async () => {
+    const say = async (request: Partial<EstimateRequest>) => quote((await read('heygen/presenter', { ...request, params: { avatarId: 'look_abigail_kitchen', ...request.params } })).ask).usd;
+    expect(await say({ inputs: { audio: 'voice' }, params: { from: 3, to: 9 } })).toBeCloseTo((6 / 60) * 3);
+    expect(await say({ inputs: { audio: 'voice' } })).toBeCloseTo((12 / 60) * 3);
+    expect(await say({ prompt: 'It never sticks, not even eggs.' })).toBeGreaterThan(0);
+  });
+
   it.each<[string, object, number]>([
     // Every second that has begun, up to the end of the last picture.
     ['fal/ray-3.2-reframe', { from: 0, to: 4 }, 4 * 0.12],

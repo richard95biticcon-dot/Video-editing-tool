@@ -23,7 +23,7 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 | Inspector | `apps/web/src/editor/inspector` | Lip sync, clean voice, restyle and sharpen with a real result |
 | Media, text, elements, effects, transitions, audio, script and captions panels, brand kit | `apps/web/src/editor/panels`, `brandkit` | The microphone |
 | Clips studio | `apps/web/src/studios/clips` | A real conversation of an hour. An hour of test picture with 8,665 words went well, see below |
-| Ads studio | `apps/web/src/studios/ads` | AI presenters and AI video in the storyboard. AI pictures for the cards are always 9:16 |
+| Ads studio | `apps/web/src/studios/ads` | AI video in the storyboard with a real service. AI pictures for the cards are always 9:16 |
 | Copilot, generating, the price question | `apps/web/src/ai` | The real Claude. It was tried with scripted replies. The first message of a conversation costs about 12 cents, later ones much less |
 | Other assistants (MCP): Claude Code or the Claude app work in the open project | `scripts/mcp.mjs`, `apps/server/src/outside`, `apps/web/src/ai/agent/outside.ts` | Claude Code connects. A whole conversation with it, and the Claude app, were not tried |
 | Settings, export window, check before export | `apps/web/src/settings`, `export`, `review` | Opening the exported timeline in Premiere or Resolve |
@@ -84,6 +84,8 @@ Described in `docs/briefs/fifth-round.md`.
 | V. Speaking to the copilot instead of typing | `web/src/ai/chat/voice.ts` | Finished, with a pretend microphone and a pretend model. Not tried: the speech model on short commands, Safari and Firefox. Its keys can clash on a Mac and can be changed in Settings |
 | V. The same words in another voice; a recording taken apart into voice, music and effects. What comes back late is measured and put in step | `web/src/ai/newSound.ts`, `core/src/{align,sameSound}.ts`, `core/src/commands/parts.ts` | Finished, with pretend services. Fields as in Q |
 | V. Cutting anything out of a video by clicking on it, correcting it with more clicks, and putting words behind it | `web/src/local/{thing,outline,fit,portrait}.ts`, `web/src/ai/{cutOut,behind}.ts`, `web/src/editor/inspector/{CutOut,Points}.tsx` | Finished, with the real model. On four made-up films whose outlines are known, 1 to 6 % of the thing were wrong on average. No real footage of a hand with a product was tried |
+| W. Somebody in front of the camera, made up or from a photo, who holds, uses or wears the product: compared with the real product, put right, and then saying the lines of the ad. Nobody who exists is shown without having agreed | `web/src/casting`, `web/src/studios/ads/media/{PresenterShot,speaking,card}.ts*`, `web/src/ai/agent/casting.ts`, `core/src/filmed.ts` | Finished, with pretend services: a person, three spoken lines, the ad and its exported file. Not known: how well real models keep a label and draw hands, and what they refuse |
+| W. A review of the server and the copilot against hostile files, pages and names. Ten findings, each fixed and with a test: names that posed as messages of the app, small sums that added up without a question, addresses nobody had named, playlists and huge tables inside media files, addresses in another spelling, and what the developer mode handed out | `server/src/{guard,ffmpeg,fontfile,heif,remover,pack}.ts`, `web/src/ai/{generate,claude}.ts`, `web/src/ai/agent/{addresses,showing,reading}.ts`, `core/src/describe.ts` | Finished. Whether the real Claude would obey a text hidden in a file was not tried; the prices and the questions hold either way |
 
 ## Next, in this order
 
@@ -97,7 +99,7 @@ Described in `docs/briefs/fifth-round.md`.
 ## Last full check, 23 December 2026
 
 On Linux, without a graphics card and without real keys:
-- All 4282 tests, the types, and every test in the browser pass. The rest of this list is of 22 December.
+- All 4333 tests, the types, and every test in the browser pass. The rest of this list is of 22 December.
 - Clips: a talk of 4:51 became three clips, exported as 1080x1920 H.264 at -14 LUFS.
 - Ads: six files became five ads of 33 seconds with the person kept in the picture. One was exported and checked.
 - With pretend services: keys, reading a product page, five voices, five pictures with the price asked first, three ads, a copilot message.
@@ -139,6 +141,7 @@ On Linux, without a graphics card and without real keys:
 - A voice can be copied with ElevenLabs only. New shots last two or three seconds at least, so a shorter bad stretch plays them faster.
 - Taking the old voices away for another language also takes music away that was recorded with them. Timelines inside of others stay as they are.
 - Takes are found by their words, one line at a time, and need a transcript.
+- Cutting to the music leaves cuts inside of speech where they are.
 - Notes on an older export do not follow later cuts. Mail programs on phones run no scripts: the page can be watched there, not written on.
 - The project file holds the list of steps, with what the copilot was asked.
 
@@ -165,6 +168,9 @@ On Linux, without a graphics card and without real keys:
 - A recording of more than six minutes cannot be taken apart in one go. Of parts that came back too short nothing goes on the timeline; they are in the library.
 - Telling speakers apart by itself needs ElevenLabs. Without it the names are set by hand.
 - Without a key, the parts of an ad that is copied are told by English words only.
+- The question whether somebody agreed is asked for pictures: photos used for presenters, and those filed as a person when something new is made from them. New
+  words for filmed people (lip sync, another language) are not asked about.
+- What has to go from a video, and whom a mask model should follow, is clicked in the first picture of the clip.
 
 ## Trying it without keys
 

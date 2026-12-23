@@ -2,6 +2,7 @@ import { exactFps, timecode, type Asset, type AssetRole, type Feed, type MediaRi
 import { ArrowUpRight, Sparkles, TriangleAlert } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { CAPABILITY_NAMES } from '../../../ai/generate';
+import { Agreement } from '../../../casting/People';
 import { Thumb } from '../../../kit';
 import { ago, bytes, clock, money, plural } from '../../../lib/format';
 import { showError } from '../../../state/app';
@@ -211,6 +212,7 @@ function DetailsDialog({ ids }: { ids: string[] }) {
           )}
           <Toggle label="Favourite" checked={assets.every((a) => a.favorite)} onChange={(favorite) => run('set_asset', { assetIds, favorite })} />
           <Toggle label="Shows a person made with AI" about="Several platforms and laws want ads to say so. Checked before you export." checked={assets.every((a) => a.syntheticPerson)} onChange={(syntheticPerson) => run('set_asset', { assetIds, syntheticPerson })} />
+          {single && maySpeak(single) && <Agreement asset={single} />}
           <Rights assets={assets} />
           {single && <Uses asset={single} />}
         </div>
@@ -249,6 +251,9 @@ function Facts({ asset }: { asset: Asset }) {
     </>
   );
 }
+
+/** Pictures in which somebody could be seen who is then made to say or do something. */
+const maySpeak = ({ kind, role }: Asset): boolean => kind === 'image' && !['product', 'logo', 'cutout'].includes(role ?? '');
 
 type RightsField = keyof MediaRights;
 const RIGHTS: { key: RightsField; label: string; placeholder: string; max: number }[] = [
