@@ -12,7 +12,39 @@ const wordsIn = (xml = ''): string => elements(xml.replace(/<((?:\w+:)?)rPh\b[\s
 const columnOf = (place: string): number => [.../^[A-Z]*/.exec(place)![0]].reduce((sum, letter) => sum * 26 + letter.charCodeAt(0) - 64, 0) - 1;
 const lettersOf = (column: number): string => (column < 26 ? '' : lettersOf(Math.floor(column / 26) - 1)) + String.fromCharCode(65 + (column % 26));
 
-type Shown = 'number' | 'share' | 'date';
+/** A number with its currency or unit, such as "€19.50" or "24 ml". */
+interface Amount {
+  before: string;
+  after: string;
+  /** Digits behind the point: always, and at most. */
+  least: number;
+  most: number;
+  groups: boolean;
+}
+type Shown = 'number' | 'share' | 'date' | Amount;
+
+/** Null when a format says nothing but how many digits there are. Those show as they are kept, so that nothing is lost. */
+function amountIn(code: string): Amount | null {
+  // Other formats for large numbers are left alone.
+  if (/\[[<>=]/.test(code)) return null;
+  const positive = /^(?:"[^"]*"|\\.|\[[^\]]*\]|[^;])*/s.exec(code)![0];
+  let [before, digits, after] = ['', '', ''];
+  for (const { groups } of positive.matchAll(/"(?<quoted>[^"]*)"|\\(?<single>.)|\[\$(?<money>[^\]-]*)[^\]]*\]|(?<unseen>\[[^\]]*\]|[_*].)|(?<places>[0#?][0#?.,]*)|(?<sign>.)/gsu)) {
+    const { quoted, single, money, unseen, places, sign } = groups!;
+    if (unseen) continue;
+    if (places) {
+      if (digits || /,(?:\.|$)/.test(places)) return null;
+      digits = places;
+    } else if (digits) after += quoted ?? single ?? money ?? sign;
+    else before += quoted ?? single ?? money ?? sign;
+  }
+  const behind = digits.split('.')[1] ?? '';
+  return digits && /[\p{L}\p{Sc}]/u.test(before + after) ? { before: before.trimStart(), after: after.trimEnd(), least: behind.replace(/[^0]/g, '').length, most: behind.length, groups: digits.includes(',') } : null;
+}
+
+/** Amounts in formats that every program knows and that a file does not have to spell out. */
+const KNOWN: Record<number, string> = { 5: '$#,##0', 6: '$#,##0', 7: '$#,##0.00', 8: '$#,##0.00', 42: '$#,##0', 44: '$#,##0.00' };
+
 /** How each style shows its numbers. The numbers below 164 are formats that every program knows. */
 function stylesIn(xml: string): Shown[] {
   const own = new Map(elements(xml, 'numFmt').map(({ attrs }) => [Number(attribute(attrs, 'numFmtId')), attribute(attrs, 'formatCode') ?? '']));
@@ -20,7 +52,8 @@ function stylesIn(xml: string): Shown[] {
     const id = Number(attribute(attrs, 'numFmtId') ?? 0);
     const code = (own.get(id) ?? '').replace(/"[^"]*"|\\.|\[[^\]]*\]|general/gi, '');
     if (id === 9 || id === 10 || code.includes('%')) return 'share';
-    return (id >= 14 && id <= 22) || (id >= 27 && id <= 36) || (id >= 45 && id <= 47) || (id >= 50 && id <= 58) || /[ydhs]|mm/i.test(code) ? 'date' : 'number';
+    if ((id >= 14 && id <= 22) || (id >= 27 && id <= 36) || (id >= 45 && id <= 47) || (id >= 50 && id <= 58) || /[ydhs]|mm/i.test(code)) return 'date';
+    return amountIn(own.get(id) ?? KNOWN[id] ?? '') ?? 'number';
   });
 }
 
@@ -36,6 +69,11 @@ function numberShown(text: string, shown: Shown, from1904: boolean): string {
     const [day, time] = new Date(Math.round(((from1904 ? 24_107 : 25_569) * -1 + value) * DAY / 1000) * 1000).toISOString().split('T') as [string, string];
     // Below one it is only a time.
     return value < 1 && value > 0 ? time.slice(0, 5) : time.startsWith('00:00:00') ? day : `${day} ${time.slice(0, 5)}`;
+  }
+  if (typeof shown === 'object') {
+    // Commas and points as the person's own Excel has them.
+    const digits = new Intl.NumberFormat(undefined, { minimumFractionDigits: shown.least, maximumFractionDigits: shown.most, useGrouping: shown.groups, numberingSystem: 'latn' }).format(Math.abs(value));
+    return `${value < 0 ? '-' : ''}${shown.before}${digits}${shown.after}`;
   }
   // The number of an account is longer than what a number here can hold.
   return /^-?\d+$/.test(text) ? text : tidy(value);

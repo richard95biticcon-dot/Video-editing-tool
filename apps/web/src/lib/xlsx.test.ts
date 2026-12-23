@@ -25,7 +25,26 @@ const SAMPLE = {
 
 describe('an Excel file', () => {
   it('is read as people see it: texts in pieces, shares, dates and amounts', async () => {
-    expect((await book(SAMPLE)).rows).toEqual([['Ad name', 'Spent', 'Rate', 'Start'], ['H1 9:16 & more', '1234.5', '1.23%', '2026-12-01 10:30']]);
+    expect((await book(SAMPLE)).rows).toEqual([['Ad name', 'Spent', 'Rate', 'Start'], ['H1 9:16 & more', '1,234.50 days', '1.23%', '2026-12-01 10:30']]);
+  });
+
+  it('shows a price with its currency, as Excel does, and a plain number as it is kept', async () => {
+    const shown = async (code: string, value: string) => {
+      const [id, own] = /^\d+$/.test(code) ? [code, ''] : ['170', `<numFmt numFmtId="170" formatCode="${code.replaceAll('"', '&quot;')}"/>`];
+      const styles = `<styleSheet><numFmts>${own}</numFmts><cellXfs><xf numFmtId="${id}"/></cellXfs></styleSheet>`;
+      return (await book({ ...SAMPLE, 'xl/styles.xml': styles, 'xl/worksheets/sheet1.xml': sheet(`<row r="1"><c r="A1" s="0"><v>${value}</v></c></row>`) })).rows[0]![0];
+    };
+    expect(await shown('"€"#,##0.00', '19.5')).toBe('€19.50');
+    expect(await shown('#,##0.00\\ "€"', '1299')).toBe('1,299.00 €');
+    expect(await shown('[$€-2]\\ #,##0.00', '39')).toBe('€ 39.00');
+    expect(await shown('[$£-809]#,##0;[Red]-[$£-809]#,##0', '-39')).toBe('-£39');
+    expect(await shown('_("$"* #,##0.00_);_("$"* \\(#,##0.00\\);_("$"* "-"??_);_(@_)', '59')).toBe('$59.00');
+    expect(await shown('44', '59')).toBe('$59.00');
+    expect(await shown('0" ml"', '500')).toBe('500 ml');
+    // Nothing is rounded away where the format says no more than how many digits there are.
+    expect(await shown('0.00', '2.345678')).toBe('2.345678');
+    expect(await shown('4', '1234.567')).toBe('1234.567');
+    expect(await shown('[>=1000]#,##0," k";0', '1500')).toBe('1500');
   });
 
   it('shows the numbers of an account to the last digit, and what is true or missing', async () => {
@@ -49,7 +68,7 @@ describe('an Excel file', () => {
   });
 
   it('gives a table the way a CSV file does', async () => {
-    expect(await readTextFile(new Blob([await zip(SAMPLE)]))).toBe('Ad name,Spent,Rate,Start\r\nH1 9:16 & more,1234.5,1.23%,2026-12-01 10:30');
+    expect(await readTextFile(new Blob([await zip(SAMPLE)]))).toBe('Ad name,Spent,Rate,Start\r\nH1 9:16 & more,"1,234.50 days",1.23%,2026-12-01 10:30');
   });
 
   it('says what to do with one that is broken, and with other archives', async () => {
@@ -68,7 +87,7 @@ describe('filling one', () => {
 
   it('copies a row with everything that is not named, so that a date stays a date', async () => {
     const { rows } = await filled(1, new Map([[0, 'H2 "warm" <b>\nnew'], [1, '']]), new Map([[0, 'H3']]));
-    expect(rows).toEqual([['Ad name', 'Spent', 'Rate', 'Start'], ['H2 "warm" <b>\nnew', '', '1.23%', '2026-12-01 10:30'], ['H3', '1234.5', '1.23%', '2026-12-01 10:30']]);
+    expect(rows).toEqual([['Ad name', 'Spent', 'Rate', 'Start'], ['H2 "warm" <b>\nnew', '', '1.23%', '2026-12-01 10:30'], ['H3', '1,234.50 days', '1.23%', '2026-12-01 10:30']]);
   });
 
   it('starts below the names of the columns when there is no row to copy', async () => {

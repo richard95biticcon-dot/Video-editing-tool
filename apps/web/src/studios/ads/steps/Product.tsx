@@ -321,7 +321,8 @@ function Proof({ product, worth }: { product: Product; worth: Worth }) {
     found();
     add(wanted);
   });
-  const missing = PROOF.filter((k) => !proof.some((p) => p.kind === k.value));
+  // One guarantee is enough, but no shop has a single review.
+  const missing = PROOF.filter((k) => k.value === 'testimonial' || !proof.some((p) => p.kind === k.value));
   return (
     <Section title="Proof" about="An ad can only claim what is here. Say where each one comes from, so you can show it when a platform asks.">
       {proof.length > 0 && (
@@ -341,7 +342,7 @@ function Proof({ product, worth }: { product: Product; worth: Worth }) {
       )}
       <div className={css.addProof}>
         {missing.slice(0, 3).map((k) => <Button key={k.value} size="sm" icon={<Plus size={13} />} onClick={() => add(k.value)}>{k.label}{worth(k.value) > 0 && <em>+{worth(k.value)} hooks</em>}</Button>)}
-        <Menu trigger={<Button size="sm" variant="ghost" icon={<Plus size={13} />}>{missing.length === PROOF.length ? 'Other proof' : 'More proof'}</Button>} entries={PROOF.map((k) => ({ label: k.label, run: () => add(k.value) }))} />
+        <Menu trigger={<Button size="sm" variant="ghost" icon={<Plus size={13} />}>{proof.length ? 'More proof' : 'Other proof'}</Button>} entries={PROOF.map((k) => ({ label: k.label, run: () => add(k.value) }))} />
       </div>
     </Section>
   );

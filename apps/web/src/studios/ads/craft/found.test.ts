@@ -29,6 +29,12 @@ it('says what a fact would replace', () => {
   expect(alreadyThere(emptyProduct(), price)).toEqual({ same: false, replaces: null });
 });
 
+it('does not offer once more what a longer line says already', () => {
+  const [weight] = facts.filter((f) => f.field === 'features');
+  expect(alreadyThere({ ...emptyProduct(), benefits: ['Only 1.4 kg, so one hand is enough'] }, weight!).same).toBe(true);
+  expect(alreadyThere({ ...emptyProduct(), features: ['11.4 kg'] }, weight!).same).toBe(false);
+});
+
 it('finds quoted words, and notices invented ones', () => {
   expect(isIn('my eggs slide right off', page.reviews.join(' '))).toBe(true);
   expect(isIn('Eggs slide off right', page.reviews.join(' '))).toBe(true);

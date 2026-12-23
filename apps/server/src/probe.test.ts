@@ -127,6 +127,8 @@ describe('pictures', () => {
 
   it.runIf(readsDrawings)('reads drawings', async () => {
     expect(await look(write('logo.svg', '<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" width="300" height="100"><rect width="150" height="100" fill="red"/></svg>'))).toMatchObject({ kind: 'image', ext: 'svg', mime: 'image/svg+xml', playable: false, video: { width: 300, height: 100 } });
+    expect(await look(write('bare.svg', '<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0,0 420,120"><rect width="150" height="100" fill="red"/></svg>'))).toMatchObject({ video: { width: 1000, height: 286 } });
+    expect(await look(write('odd.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 x"><rect width="150" height="100" fill="red"/></svg>'))).toMatchObject({ video: { width: 100, height: 100 } });
   });
 });
 

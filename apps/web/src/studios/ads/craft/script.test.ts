@@ -64,9 +64,12 @@ describe('the ad made of photos and a voice', () => {
     expect(lengthOf(MUCH.app)).toBeCloseTo(20, 0);
   });
   it('argues what its angle argues', () => {
-    const about = (patternId: string) => spoken(write(SAYS_WHAT_IT_CAN, MUCH.candle, { patternId, seconds: 30 }));
-    expect(about('craft-and-care')).toContain('Somebody in Leeds poured this by hand.');
+    const about = (patternId: string, openings: string[] = []) => spoken(write(SAYS_WHAT_IT_CAN, MUCH.candle, { patternId, openings, seconds: 30 }));
+    const byHand = 'Somebody in Leeds poured this by hand.';
+    expect(about('craft-and-care')).toContain(byHand);
     expect(about('cost-math')).toContain("It burns for 50 hours. That's 56p an hour.");
+    // The ad with that opening would say it twice.
+    expect(about('craft-and-care', [byHand])).not.toContain(byHand);
   });
   it('names the product even when the opening leaves little time', () => {
     expect(spoken(write(SAYS_WHAT_IT_CAN, MUCH.pan, { seconds: 15 }))).toContain('This is the Halden pan.');

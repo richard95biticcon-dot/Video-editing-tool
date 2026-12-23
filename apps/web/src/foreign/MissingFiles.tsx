@@ -69,7 +69,7 @@ export function MissingFiles() {
     >
       <div className={css.window}>
         {!rows.length && <Empty title="No file is missing.">Everything that the project uses is where it should be.</Empty>}
-        {rows.length > 0 && <Files rows={rows} onChoose={(key, assetId) => setChosen({ ...chosen, [key]: assetId })} />}
+        {rows.length > 0 && <Files found rows={rows} onChoose={(key, assetId) => setChosen({ ...chosen, [key]: assetId })} />}
         {missing.length > 0 && <Finder wanted={missing} finding={finding} />}
         {busy && missing.length === 0 && <p role="status" className={css.quiet}>{busy}</p>}
       </div>

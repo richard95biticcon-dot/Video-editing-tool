@@ -1,0 +1,54 @@
+/** The look of a shop as a brand kit: the name, the colours and the typefaces its page uses, in the terms the kit has. */
+import { contrast, type BrandKit, type FontFamily, type ProductPage } from '@cutroom/core';
+
+export interface ShopBrand {
+  kit: Partial<Pick<BrandKit, 'name' | 'website' | 'colors' | 'headingFont' | 'bodyFont'>>;
+  /** What the shop writes its titles in, when that is not here and something close takes its place. */
+  instead: string | null;
+}
+
+/** What comes closest to a typeface that is not here. Of the elegant ones here none can be read in small letters. */
+const CLOSEST: [RegExp, heading: string, body: string][] = [
+  [/mono|courier|consolas|menlo/i, 'JetBrains Mono', 'JetBrains Mono'],
+  [/didot|bodoni|playfair/i, 'Playfair Display', 'Inter'],
+  [/(?<!sans[- ]?)serif|georgia|garamond|times|caslon|baskerville|merriweather|lora/i, 'DM Serif Display', 'Inter'],
+  [/futura|gotham|avenir|proxima|circular|gilroy|gothic/i, 'Montserrat', 'Montserrat'],
+  [/cursive|script|hand/i, 'Caveat', 'Inter'],
+  [/./, 'Inter', 'Inter'],
+];
+
+const plain = (name: string): string => ` ${name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
+const firstOf = (stack: string): string => (stack.split(',')[0] ?? '').trim().replace(/^["']|["']$/g, '');
+
+function typeface(stack: string, use: 1 | 2, here: readonly FontFamily[]): { family: string; same: boolean } {
+  const first = plain(firstOf(stack));
+  const same = here.find((f) => first.includes(plain(f.family)));
+  return same ? { family: same.family, same: true } : { family: CLOSEST.find(([names]) => names.test(stack))![use], same: false };
+}
+
+/** Null when the page says nothing that a brand kit could use. */
+export function brandOfShop({ url, brand, look = {} }: Pick<ProductPage, 'url' | 'brand' | 'look'>, here: readonly FontFamily[]): ShopBrand | null {
+  const { text, ground = '#ffffff', accent, headingFont, bodyFont } = look;
+  const readable = !!text && contrast(text, ground) >= 4.5;
+  const heading = headingFont ? typeface(headingFont, 1, here) : null;
+  const kit: ShopBrand['kit'] = {
+    ...(brand.trim() ? { name: brand.trim() } : {}),
+    // A shop without a coloured button sets them in the colour of its text.
+    ...(readable && (accent || look.ground) ? { colors: [text, ground, accent ?? text] } : {}),
+    ...(heading ? { headingFont: heading.family } : {}),
+    ...(bodyFont ? { bodyFont: typeface(bodyFont, 2, here).family } : {}),
+  };
+  if (!Object.keys(kit).length) return null;
+  const host = URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, '') : '';
+  return { kit: { ...kit, ...(host ? { website: host } : {}) }, instead: heading && !heading.same ? firstOf(headingFont!) : null };
+}
+
+/** What of it is new to a kit. A name and an address that somebody typed stay. */
+export function newToKit({ name, website, ...kit }: ShopBrand['kit'], now: BrandKit): ShopBrand['kit'] {
+  return {
+    ...(name && !now.name.trim() ? { name } : {}), ...(website && !now.website.trim() ? { website } : {}),
+    ...(kit.colors && kit.colors.some((color, i) => color !== now.colors[i]) ? { colors: kit.colors } : {}),
+    ...(kit.headingFont && kit.headingFont !== now.headingFont ? { headingFont: kit.headingFont } : {}),
+    ...(kit.bodyFont && kit.bodyFont !== now.bodyFont ? { bodyFont: kit.bodyFont } : {}),
+  };
+}

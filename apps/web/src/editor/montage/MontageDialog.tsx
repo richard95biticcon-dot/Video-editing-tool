@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ensureRhythm, unknownIn } from '../../ai/rhythm';
 import { AssetSlot } from '../../kit';
 import { plural } from '../../lib/format';
-import { toast } from '../../state/app';
+import { showError, toast } from '../../state/app';
 import { getProject, getSequence, run, select, undo, useProject, useSequence } from '../../state/project';
 import { seek } from '../../state/transport';
 import { Button, Dialog, NumberField, Row, Segmented, Select, Spinner, Toggle } from '../../ui';
@@ -89,13 +89,15 @@ function MontageDialog(asked: Asked) {
   const add = (more: readonly string[]) => setShots((s) => ({ ...s, given: [...new Set([...s.given, ...more])], own: [...new Set([...s.own, ...more])] }));
   const remove = (id: string) => setShots((s) => ({ ...s, given: s.given.filter((x) => x !== id), own: s.own.filter((x) => x !== id) }));
   const make = () => {
-    const done = run('cut_to_music', input);
-    if (!done) return;
-    const { cuts, start, end } = done.output;
-    close();
-    select([]);
-    seek(Math.round(start * exactFps(getSequence().fps)));
-    toast(`${plural(cuts.length, 'shot')} on the beat, ${(end - start).toFixed(1)} s.`, { tone: 'ok', life: 12_000, detail: 'They are clips like all others: swap them, slip them, move their cuts.', action: { label: 'Undo', run: undo } });
+    try {
+      const { output: { cuts, start, end }, notes } = run('cut_to_music', input, { strict: true });
+      close();
+      select([]);
+      seek(Math.round(start * exactFps(getSequence().fps)));
+      toast(`${plural(cuts.length, 'shot')} on the beat, ${(end - start).toFixed(1)} s.`, { tone: 'ok', life: 12_000, detail: notes.join(' ') || 'They are clips like all others: swap them, slip them, move their cuts.', action: { label: 'Undo', run: undo } });
+    } catch (error) {
+      showError(error);
+    }
   };
 
   const missing = !ids.length ? 'Choose films or photos first.' : !song ? 'Choose a song first.' : null;

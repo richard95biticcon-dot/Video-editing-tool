@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { findCamera } from '../../ai/inset';
 import { AreaPicker } from '../../kit';
 import { showError } from '../../state/app';
-import { endLive, getSequence, liveEdit, useProject, useSequence } from '../../state/project';
+import { endLive, getSequence, liveEdit, run, useProject, useSequence } from '../../state/project';
 import { currentFrame } from '../../state/transport';
 import { Button } from '../../ui';
 import { layOutClips, lookOf, PARTS, SECTION, type Part as Shown } from '../cameraScreen';
@@ -42,6 +42,11 @@ export function CameraScreenSection({ clips }: { clips: Clip[] }) {
     setBusy(true);
     findCamera(asset.id).then((found) => setMissed(!found), (error: Error) => error.name === 'AbortError' || showError(error)).finally(() => setBusy(false));
   };
+  const takeOff = () => {
+    setByHand(false);
+    setMissed(true);
+    if (asset.inset) run('set_asset', { assetIds: [asset.id], inset: null });
+  };
   // The piece of the screen that is cut out can be dragged to what matters.
   const base = bothParts(getSequence(), findClip(getSequence(), clip.id)!).base.clip;
   const cut = look && part !== 'camera' && look.screen === 'fill' ? { what: 'the piece of the screen that is shown', area: pieceShown(base), onMove: (area: Area) => put({ focus: middleOf(area) }, true) } : undefined;
@@ -52,6 +57,7 @@ export function CameraScreenSection({ clips }: { clips: Clip[] }) {
         <Part words="mark box camera">
           <AreaPicker asset={asset} at={at} what="the camera picture" value={asset.inset ?? CORNER} onChange={mark} onDone={endLive} other={cut} />
           <p className={css.note}>{cut ? 'The white box is the camera. Drag the dashed one to what matters on the screen.' : 'The box belongs around the camera picture, inside its border.'}</p>
+          {!look && <div className={css.actions}><Button size="sm" variant="ghost" title="Takes the box off this recording" onClick={takeOff}>There is none</Button></div>}
         </Part>
       ) : (
         <Part words="mark box find camera">

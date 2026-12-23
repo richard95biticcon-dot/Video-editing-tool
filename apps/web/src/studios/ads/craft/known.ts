@@ -32,7 +32,7 @@ export function asLines(typed: string): string {
 // ---------------------------------------------------------------------------------------------------------------------
 // What it is like
 
-const SENSED = /^(?:it |they )?(smell|taste|feel|sound)s?\s+(?:of|like)\s+(.+)$/i;
+const SENSED = /^(?:it |they )?(smell|taste|feel|sound)s?\s+(of|like)\s+(.+)$/i;
 const NOTES = /^(?:(?:top )?(?:notes?|hints?) of|(?:scent|fragrance|aroma)s?\s*(?::|of|is))\s*(.+)$/i;
 const FLAVOUR = /^(?:flavou?r|taste)s?\s*(?::|of|is)\s*(.+)$/i;
 
@@ -47,16 +47,18 @@ export interface Sense {
 /** What somebody smells, tastes or feels, in the order it was typed. */
 export function senseIn(typed: string): Sense | null {
   const text = bare(typed);
-  const [, verb, rest] = SENSED.exec(text) ?? [];
+  const [, verb, link = 'of', rest] = SENSED.exec(text) ?? [];
   const list = rest ?? NOTES.exec(text)?.[1] ?? FLAVOUR.exec(text)?.[1];
   if (!list) return null;
   const sense = (verb?.toLowerCase() ?? (FLAVOUR.test(text) ? 'taste' : 'smell')) as Sense['verb'];
-  const parts = list.split(/\s*[,;]\s*|\s+(?:and|then)\s+/i).map((p) => p.replace(/^(?:and|then)\s+/i, '').trim()).filter(Boolean);
-  if (parts.length < 2 || parts.length > 5 || parts.some((p) => countWords(p) > 7)) return { verb: sense, lines: `It ${sense}s ${/\blike\b/i.test(text) ? 'like' : 'of'} ${list}.`, run: list };
-  const ordered = /\bthen\b/i.test(list);
+  // "Fig, cedar and a little smoke, like the morning after a bonfire": the last one is no further note, it says what all of them are together.
+  const [, notes = list, like] = /^(.+?),\s*(like\s.+)$/i.exec(list) ?? [];
+  const parts = notes.split(/\s*[,;]\s*|\s+(?:and|then)\s+/i).map((p) => p.replace(/^(?:and|then)\s+/i, '').trim()).filter(Boolean);
+  if (parts.length < 2 || parts.length > 5 || parts.some((p) => countWords(p) > 7)) return { verb: sense, lines: `It ${sense}s ${link.toLowerCase()} ${list}.`, run: list };
+  const ordered = /\bthen\b/i.test(notes);
   return {
     verb: sense,
-    lines: parts.map((p, i) => (ordered && i ? `Then ${p}.` : `${upper(p)}.`)).join(' '),
+    lines: [...parts.map((p, i) => (ordered && i ? `Then ${p}.` : `${upper(p)}.`)), ...(like && countWords(like) <= 9 ? [`${upper(like)}.`] : [])].join(' '),
     run: ordered ? parts.map((p, i) => (i ? `then ${p}` : p)).join(', ') : listed(parts),
   };
 }

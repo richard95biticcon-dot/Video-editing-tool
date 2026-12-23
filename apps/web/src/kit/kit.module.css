@@ -27,6 +27,9 @@
 .checker {
   background: repeating-conic-gradient(var(--bg-3) 0 25%, var(--bg-2) 0 50%) 0 0 / 12px 12px;
 }
+.checker[data-light] {
+  background-image: repeating-conic-gradient(var(--text) 0 25%, color-mix(in srgb, var(--text) 85%, var(--text-3)) 0 50%);
+}
 .thumb > .wave {
   color: var(--ok);
   opacity: 0.75;

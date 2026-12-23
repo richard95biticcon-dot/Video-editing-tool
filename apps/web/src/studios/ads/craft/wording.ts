@@ -155,7 +155,9 @@ export function asOutcome(typed: string): string | null {
   if (PRONOUN.test(head) || /^(?:too|so|very|really|made|works?|half|not|never|no|hand(?:-?\w+)?)$/i.test(head) || PARTICIPLE.test(head) || /ly$/i.test(head) || /ing$/i.test(head)) return null;
   if (verbOf(head) && !/s$/.test(head)) return `a way to ${text}`;
   const clause = clauseOf(text);
-  if (clause) return `${clause.subject} that ${clause.written}${clause.rest ? ` ${clause.rest}` : ''}`;
+  // "My whole flat" is one flat. Most other things may be ones nobody counts, such as skin.
+  const one = /^whole$/i.test(head) ? 'a ' : /^entire$/i.test(head) ? 'an ' : '';
+  if (clause) return `${one}${clause.subject} that ${clause.written}${clause.rest ? ` ${clause.rest}` : ''}`;
   if (/^(?:a|an|the|more|less|fewer|one|better)$/i.test(head) || /\s(?:that|without|with|in|for)\s/.test(text)) return text;
   const words = text.split(' ');
   // Without an article, only a plural stands alone: "clear mornings" does, "stainless handle" and "oven safe" do not.

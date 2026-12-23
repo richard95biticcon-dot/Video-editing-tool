@@ -1,7 +1,8 @@
 /** Reading a product page, a brief, or text pasted from one, and showing what it says before anything is used. */
-import type { Asset, ProductPage } from '@cutroom/core';
+import { emptyBrand, fontsOf, type Asset, type ProductPage } from '@cutroom/core';
 import { create } from 'zustand';
 import { refuses, teach } from '../../brandkit/lessons';
+import { brandOfShop, newToKit, type ShopBrand } from '../../brandkit/shop';
 import { giveToCopilot, picturesOf, wordsOf } from '../../documents/store';
 import { api, type ApiFailure } from '../../lib/api';
 import type { Written } from '../../lib/docs';
@@ -12,7 +13,7 @@ import { getProject, importAssets, run, runTogether, undo } from '../../state/pr
 import { importFiles } from '../../state/uploads';
 import { readBrief, type FoundRule } from './craft/brief';
 import { alreadyThere, factsFrom, SINGLE, withFacts, type Answers, type FoundFact, type FoundPeople } from './craft/found';
-import { asLink, readPage } from './craft/page';
+import { asLink, quotesIn, readPage } from './craft/page';
 import { sortFiles } from './craft/sort';
 import { sameLine } from './craft/wording';
 import { doing, getAd } from './state';
@@ -33,11 +34,13 @@ interface Reading {
   facts: FoundFact[];
   people: FoundPeople[];
   rules: FoundRule[];
+  /** How the shop looks, as far as the brand kit does not have it yet. */
+  shop: (ShopBrand & { on: boolean }) | null;
   pictures: Picture[];
   /** Why the page could not be read. */
   failed: string | null;
 }
-const nothing: Reading = { open: false, page: null, called: '', facts: [], people: [], rules: [], pictures: [], failed: null };
+const nothing: Reading = { open: false, page: null, called: '', facts: [], people: [], rules: [], shop: null, pictures: [], failed: null };
 export const useReading = create<Reading>(() => nothing);
 export function closeReading(): void {
   for (const { file, url } of useReading.getState().pictures) if (file) URL.revokeObjectURL(url);
@@ -48,11 +51,19 @@ perProject(useReading);
 /** More pictures than this in an ad's library are other products and banners. */
 const PICKED_FIRST = 4;
 
+/** Colours that somebody chose stand until they say otherwise. Those of an empty kit are nobody's. */
+function shopOf(page: ProductPage): Reading['shop'] {
+  const { assets, brand } = getProject();
+  const found = brandOfShop(page, fontsOf(assets));
+  const kit = found && newToKit(found.kit, brand);
+  return kit && Object.keys(kit).length ? { ...found, kit, on: String(brand.colors) === String(emptyBrand().colors) } : null;
+}
+
 function show(page: ProductPage, over: Partial<Reading> = {}): void {
   const { product } = getAd();
   const facts = (over.facts ?? factsFrom(readPage(page))).filter((f) => !alreadyThere(product, f).same);
   useReading.setState({
-    ...nothing, open: true, page,
+    ...nothing, open: true, page, shop: shopOf(page),
     pictures: page.images.slice(0, 40).map((url, i) => ({ url, on: i < PICKED_FIRST })),
     ...over,
     // What the person has typed stands until they say otherwise.
@@ -80,7 +91,13 @@ export async function readLink(typed: string): Promise<void> {
 export function readText(text: string, over: Partial<Reading> = {}): void {
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
   const { product } = getAd();
-  show({ url: product.url, title: product.name || (lines[0] ?? ''), description: lines.find((l) => l.split(' ').length > 8) ?? '', brand: '', price: /[$€£]\s?\d[\d.,]*/.exec(text)?.[0] ?? '', images: [], rating: /\d[.,]\d\s*(?:\/|out of|stars?|★)?.{0,20}?\(?[\d.,]+\s*(?:reviews|ratings)\)?/i.exec(text)?.[0] ?? '', reviews: lines.filter((l) => /^["“]/.test(l)), text: lines.join('\n').slice(0, 20_000) }, over);
+  const pounds = /\b(\d+(?:\.\d\d)?) (?:pounds|quid)\b/i.exec(text)?.[1];
+  show({
+    // The first line of a note goes on after the name: "Fig & Cedar, 220 g, 28 pounds."
+    url: product.url, title: product.name || (lines[0] ?? '').split(/,\s|\.\s|\s[|–—]\s/)[0]!, description: lines.find((l) => l.split(' ').length > 8 && !/["“]/.test(l)) ?? '', brand: '',
+    price: /[$€£]\s?\d[\d.,]*/.exec(text)?.[0] ?? (product.price || (pounds ? `£${pounds}` : '')), images: [],
+    rating: /\d[.,]\d\s*(?:\/|out of|stars?|★)?.{0,20}?\(?[\d.,]+\s*(?:reviews|ratings)\)?/i.exec(text)?.[0] ?? '', ...quotesIn(lines.join('\n')), text: lines.join('\n').slice(0, 20_000),
+  }, over);
 }
 
 /** Rules that hold already are not asked about again, and a tone that somebody wrote stands until they say otherwise. */
@@ -138,20 +155,29 @@ export const readWithClaude = (): Promise<boolean> => doing('product', 'Claude i
 
 export const setFact = (id: string, patch: Partial<FoundFact>): void => useReading.setState((s) => ({ facts: s.facts.map((f) => (f.id === id ? { ...f, ...patch } : f)) }));
 export const setRule = (id: string, patch: Partial<FoundRule>): void => useReading.setState((s) => ({ rules: s.rules.map((r) => (r.id === id ? { ...r, ...patch } : r)) }));
+export const toggleShop = (): void => useReading.setState(({ shop }) => ({ shop: shop && { ...shop, on: !shop.on } }));
 export const setPeople = (at: number, on: boolean): void => useReading.setState((s) => ({ people: s.people.map((p, i) => (i === at ? { ...p, on } : p)) }));
 export const togglePicture = (url: string): void => useReading.setState((s) => ({ pictures: s.pictures.map((p) => (p.url === url ? { ...p, on: !p.on } : p)) }));
 
+/** A new project is called after its kind and its day, "Ads 23 Dec". Ten of those in a list tell nobody anything. */
+function isUnnamed(): boolean {
+  const { name, createdAt } = getProject();
+  return name === `Ads ${new Date(createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`;
+}
+
 /** Puts everything that was agreed to into the product, then fetches the pictures. */
 export async function takeFound(answers: Answers): Promise<void> {
-  const { page, facts, people, pictures, rules } = useReading.getState();
+  const { page, facts, people, pictures, rules, shop } = useReading.getState();
   const next = { ...withFacts(getAd().product, facts, people, answers), ...(page?.url ? { url: page.url } : {}) };
   const agreed = (about: FoundRule['about']) => rules.filter((r) => r.on && r.about === about && r.text.trim()).map((r) => r.text.trim());
   const used = facts.filter((f) => f.on).length + people.filter((p) => p.on).length + rules.filter((r) => r.on).length;
   const [tone] = agreed('tone');
   const avoid = agreed('avoid');
+  const kit = { ...(shop?.on ? shop.kit : {}), ...(tone ? { tone } : {}), ...(avoid.length ? { avoid: [...getProject().brand.avoid, ...avoid] } : {}) };
   runTogether('Take over what was read', (o) => {
+    if (next.name && isUnnamed()) run('rename_project', { name: next.name }, o);
     if (Object.keys(next).length) run('set_product', next, o);
-    if (tone || avoid.length) run('set_brand', { ...(tone ? { tone } : {}), ...(avoid.length ? { avoid: [...getProject().brand.avoid, ...avoid] } : {}) }, o);
+    if (Object.keys(kit).length) run('set_brand', kit, o);
   });
   for (const rule of agreed('rule')) if (!refuses(rule)) await teach(rule).catch(showError);
   const wanted = pictures.filter((p) => p.on);

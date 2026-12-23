@@ -151,7 +151,9 @@ describe('shots onto the beat of a song', () => {
     expect(() => e.run('cut_to_music', { shots: shots('ast_voice'), songId: 'song' })).toThrow('"voice.mp3" cannot be seen.');
     expect(() => e.run('cut_to_music', { shots: shots('tiny'), songId: 'song' })).toThrow('None of these shots lasts for a single beat.');
     e.run('cut_to_music', { shots: shots('a', 'tiny'), songId: 'song' });
-    expect(e.lastNotes.join(' ')).toContain('"tiny.mp4" found no place');
+    expect(e.lastNotes.join(' ')).toContain('"tiny.mp4" is shorter than a beat and stayed out.');
+    e.run('cut_to_music', { shots: shots('a', 'b', 'c', 'a', 'b', 'c'), songId: 'song', seconds: 6, pace: 'fast', replace: true });
+    expect(e.lastNotes.join(' ')).toMatch(/^\d shots found no place in \d\.\d s\. A longer cut makes room for more\.$/);
   });
 
   it('lets the music go on that was cut off with the pictures, when more pictures follow', () => {

@@ -21,6 +21,20 @@ async function head(path: string, length = HEAD): Promise<Buffer> {
 /** Photoshop has a second format for very large files (PSB). It begins like the usual one, and ffmpeg does not know it. */
 export const isLargeDesign = async (path: string): Promise<boolean> => (await head(path, 6)).toString('latin1') === '8BPS\0\x02';
 
+/**
+ * The shape of a drawing that names no size and only says which part of its plane it shows, as most logos do. ffmpeg takes
+ * such a one for a square, and a wide logo would come with a lot of nothing above and below it.
+ */
+export async function drawnShape(path: string): Promise<{ width: number; height: number } | null> {
+  const [tag = ''] = /<svg\b[^>]{0,5000}/i.exec((await head(path, 1 << 16)).toString('utf8')) ?? [];
+  const sized = (side: string) => new RegExp(`\\s${side}\\s*=\\s*["']\\s*[\\d.]{1,20}\\s*(?:px|pt|pc|mm|cm|in)?\\s*["']`).test(tag);
+  if (sized('width') && sized('height')) return null;
+  const [, , width = 0, height = 0] = (/\sviewBox\s*=\s*["']([^"']{1,200})["']/.exec(tag)?.[1] ?? '').trim().split(/[\s,]+/).map(Number);
+  if (!(width > 0 && height > 0 && Number.isFinite(width / height))) return null;
+  const scale = 1000 / Math.max(width, height);
+  return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
+}
+
 /** What a camera writes into its pictures. */
 export interface Exif {
   /** 1 = as it is, 2..8 = mirrored or rotated, 5 and up swap width and height. */

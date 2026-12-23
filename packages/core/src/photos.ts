@@ -14,6 +14,22 @@ function looksOf({ kind, faces, tones }: Pick<Asset, 'kind' | 'faces' | 'tones'>
   return found.length ? found.map(({ x, y, w, h }) => ({ x: x - w / 2, y: y - h / 2, width: w, height: h })) : thing ? [thing] : [];
 }
 
+/** So far apart are the colours of two parts at most, on average and out of 255, when one file is only a smaller copy of the other. */
+const SAME = 3;
+
+/** Whether two files are the same photo, such as the small one from a shop's page and the large one it was made from. */
+export function samePicture(one: Pick<Asset, 'width' | 'height' | 'tones'>, other: Pick<Asset, 'width' | 'height' | 'tones'>): boolean {
+  const [a, b] = [one.tones?.colors, other.tones?.colors];
+  if (!a || a.length !== b?.length || !(Math.abs(Math.log((one.width * other.height) / (one.height * other.width))) < 0.02)) return false;
+  const most = (SAME * a.length) / 2;
+  let apart = 0;
+  for (let i = 0; i < a.length && apart <= most; i += 2) {
+    const [x, y] = [a.slice(i, i + 2), b.slice(i, i + 2)];
+    if (x !== y) apart += x === '--' || y === '--' ? 255 : Math.abs(parseInt(x, 16) - parseInt(y, 16));
+  }
+  return apart <= most;
+}
+
 const CAMERA = ['push-in', 'pan-right', 'pull-out', 'pan-left'];
 /** Enlarged more than this, a photo from a web page looks out of focus. */
 const LARGEST = 2.5;

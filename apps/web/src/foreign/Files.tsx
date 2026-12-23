@@ -24,11 +24,12 @@ const KINDS = { video: Film, audio: AudioLines, image: Image, lut: Image, font: 
 const MARKS = { here: Check, there: HardDrive, nowhere: CircleAlert } as const;
 const FEW = 6;
 
-export function Files({ rows, onChoose }: { rows: FileRow[]; onChoose: (key: string, assetId: string | null) => void }) {
+/** `found`: what was found is shown as well, as far as there is room. */
+export function Files({ rows, found = false, onChoose }: { rows: FileRow[]; found?: boolean; onChoose: (key: string, assetId: string | null) => void }) {
   const [all, setAll] = useState(false);
   const order = (row: FileRow): number => (row.fresh ? 0 : row.where === 'nowhere' ? 1 : row.doubt ? 2 : 3);
   const sorted = [...rows].sort((a, b) => order(a) - order(b));
-  const urgent = sorted.filter((row) => order(row) < 3);
+  const urgent = sorted.filter((row) => found || order(row) < 3);
   const shown = all ? sorted : urgent.slice(0, FEW);
   return (
     <>

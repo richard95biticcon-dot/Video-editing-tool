@@ -330,9 +330,11 @@ function chooseLines(structure: AdStructure, facts: Facts, asks: readonly Ending
   const rated = (role: BeatRole, lines: readonly Line[], extra = 0): Option[] => {
     const [best, step] = (free || role === 'cta' ? WORTH[role] : null) ?? PLANNED;
     const says = (vo: string, i: number) => (!free || !named || role !== 'turn' ? best - i * step : vo === named ? ONLY_NAMED : lower(vo).includes(lower(facts.product)) ? best - i * step : UNNAMED);
+    // Every opening of the test stands before these lines. One that says the argument itself would have the ad say it twice.
+    const first = lines.findIndex(({ vo }) => !repeats(vo, others, []));
     return lines.map(({ vo, overlay }, i) => ({
       vo, overlay, seconds: secondsFor(vo, pace),
-      worth: says(vo, i) + (i ? 0 : extra) - (hasBlank(vo) ? OPEN : 0) - (figures.some((f) => names(vo, f) && names(opening, f)) ? NAMED : 0) - (repeats(vo, others, []) ? HEARD : 0),
+      worth: says(vo, i) + (i === first ? extra : 0) - (hasBlank(vo) ? OPEN : 0) - (figures.some((f) => names(vo, f) && names(opening, f)) ? NAMED : 0) - (repeats(vo, others, []) ? HEARD : 0),
     }));
   };
   const places = structure.beats.map(({ role }, i): Place => {

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { groundUnder, hides, lineWidth, overlap, roughBox, sizeInRoom, titleSize, upright } from './boxes';
+import { groundUnder, hides, lineWidth, overlap, roughBox, sizeInRoom, titleSize, upright, wordsFit } from './boxes';
 import { Editor } from './commands/testing';
 import { DEFAULT_TEXT_STYLE } from './textStyles';
 
@@ -75,4 +75,21 @@ it('tells what hides the things below it from what one can look past', () => {
   expect(hidden(e.run('add_text', { text: 'On a label', at: 0, style: { box: { mode: 'block', color: '#111111' } } }).clipId)).toBe(true);
   expect(hidden(e.run('add_card', { template: 'number', at: 0, fields: { background: '#00000000' } }).clipId)).toBe(false);
   expect(hidden(e.run('add_card', { template: 'comment', at: 0, fields: { text: 'Hello' } }).clipId)).toBe(true);
+});
+
+it('gives a word that grows the width it needs, before it is cut in two', () => {
+  const e = new Editor();
+  e.run('set_sequence', { aspect: '16:9' });
+  const { clipId } = e.run('add_text', { text: 'HALDEN', at: 0, preset: 'headline' });
+  const { width } = e.clip(clipId).text!;
+  expect(wordsFit(e.clip(clipId).text!, e.seq)).toBe(true);
+  e.run('set_text', { clipIds: [clipId], style: { size: 400, weight: 900 } });
+  expect(e.clip(clipId).text!.width).toBeGreaterThan(width);
+  expect(wordsFit(e.clip(clipId).text!, e.seq)).toBe(true);
+  // It never gets wider than the frame, and a width that somebody asked for holds.
+  e.run('set_text', { clipIds: [clipId], style: { size: 700 } });
+  expect(e.clip(clipId).text!.width).toBe(1);
+  e.run('set_text', { clipIds: [clipId], width: 0.4 });
+  expect(e.clip(clipId).text!.width).toBe(0.4);
+  expect(e.clip(e.run('add_text', { text: 'HALDEN', at: 4, style: { size: 400, weight: 900 } }).clipId).text!.width).toBeGreaterThan(width);
 });

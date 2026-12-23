@@ -5,7 +5,7 @@ import { fromUs, fromUser, type Ffmpeg } from './ffmpeg';
 import { clockOfFilm, clockOfPhoto, type Clock } from './filmed';
 import { P3, readPhoto, withTiles, type Photo } from './heif';
 import { openLayers } from './layers';
-import { isLargeDesign, readOrientation, type Still } from './still';
+import { drawnShape, isLargeDesign, readOrientation, type Still } from './still';
 import { movingFacts } from './webp';
 
 /** P3 only for stills: browsers know what to do with it in a video. */
@@ -226,6 +226,7 @@ async function describe(ffmpeg: Ffmpeg, path: string, s: Stream, still: Still | 
   if (s.width * s.height > MAX_PIXELS) throw unsupported(`This picture is too large (${s.width} x ${s.height}).`, 'Make it at most 16000 pixels wide and high.');
   const avif = still?.format === 'avif' ? await readPhoto(path) : null;
   if (avif && avif.width * avif.height > 1.1 * s.width * s.height) throw unsupported('This picture is stored in tiles, and ffmpeg can only read one of them.', 'Export it as JPEG or PNG.');
+  const own = avif ?? (still?.format === 'svg' ? await drawnShape(path) : null);
   const shape = ratio(s.sample_aspect_ratio) || 1;
   const squarePixels = Math.abs(shape - 1) < 0.001 || Boolean(still);
   const upright = [squarePixels ? s.width : Math.round(s.width * shape), s.height] as const;
@@ -235,7 +236,7 @@ async function describe(ffmpeg: Ffmpeg, path: string, s: Stream, still: Still | 
   const hdr: Hdr | null = s.color_transfer === 'arib-std-b67' ? 'hlg' : s.color_transfer === 'smpte2084' ? 'pq' : s.color_primaries === 'bt2020' && /^bt/.test(s.color_transfer ?? 'bt') ? 'wide' : null;
   const [, tick = '1/90000'] = /^(1\/\d{1,7})$/.exec(s.time_base ?? '') ?? [];
   return {
-    index: s.index, codec: s.codec_name!, pixels, width: avif?.width ?? (turned ? upright[1] : upright[0]), height: avif?.height ?? (turned ? upright[0] : upright[1]),
+    index: s.index, codec: s.codec_name!, pixels, width: own?.width ?? (turned ? upright[1] : upright[0]), height: own?.height ?? (turned ? upright[0] : upright[1]),
     timeBase: tick.replace('/', ':'),
     interlaced: ['tt', 'bb', 'tb', 'bt'].includes(s.field_order ?? ''), squarePixels, hdr,
     colour: /rgb|bgr|gbr|pal8|xyz|^gray|^mono|^ya/.test(pixels) ? null : colourTags(s),

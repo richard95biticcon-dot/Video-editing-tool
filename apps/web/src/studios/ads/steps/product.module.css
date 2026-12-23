@@ -673,6 +673,21 @@ p.failed {
   line-height: 1.45;
   color: var(--text-3);
 }
+.look {
+  padding: 4px 0;
+  line-height: 1.45;
+}
+.look i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: 0 4px -2px 0;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+}
+.look i:last-of-type {
+  margin-right: 9px;
+}
 .fact > em {
   flex: none;
   margin-top: 6px;

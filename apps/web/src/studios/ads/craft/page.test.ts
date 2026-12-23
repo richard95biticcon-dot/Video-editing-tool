@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { asLink, claims, readPage, rivalsIn } from './page';
+import { asLink, claims, quotesIn, readPage, rivalsIn } from './page';
 
 const page = {
   url: 'https://www.halden.example/pan', title: 'Halden 26 cm carbon steel pan | Halden', brand: 'Halden', price: '$79.00', images: [], rating: '4.8 (2,140 reviews)',
@@ -23,6 +23,33 @@ it('sorts what a shop page says', () => {
     ],
     pains: ['scrubbing'], desires: ['eggs that slide right off after a week'],
   });
+});
+
+it('reads the page of a small shop: the scent under its heading, the price for several, and who said what', () => {
+  const candle = readPage({
+    url: 'https://amberandoak.example/fig', title: 'Fig & Cedar candle', brand: 'Amber & Oak', price: '£28.00', images: [], rating: '', description: '',
+    reviews: ['My whole flat smells like a cabin.', 'I bought it for the jar and stayed for the smell.'], reviewers: { 'My whole flat smells like a cabin.': 'Priya' },
+    headings: ['What it smells like', 'What is in it', 'What people say', 'Good to know'],
+    text: ['Fig & Cedar', '£28 or three for £72. Free UK shipping over £40.', 'What it smells like', 'Fig leaf first, then cedar, and a little smoke at the end, like the morning after a bonfire.', 'What is in it', 'Soy wax, no paraffin', 'Burns for 50 hours', 'What people say',
+      'My whole flat smells like a cabin.Priya', 'I bought it for the jar and stayed for the smell. Ellen', 'Good to know', 'Sent within two working days. If it arrives broken, we send another one. Returns within 30 days.'].join('\n'),
+  });
+  expect(candle).toMatchObject({
+    price: '£28', offer: 'Three for £72',
+    benefits: ['Smells of fig leaf first, then cedar, and a little smoke at the end, like the morning after a bonfire'],
+    features: ['Soy wax, no paraffin', 'Burns for 50 hours', 'Sent within two working days', 'Free UK shipping over £40'],
+  });
+  expect(candle.proof).toEqual([
+    { kind: 'guarantee', text: 'If it arrives broken, we send another one', source: 'amberandoak.example' }, { kind: 'guarantee', text: 'Returns within 30 days', source: 'amberandoak.example' },
+    { kind: 'testimonial', text: 'My whole flat smells like a cabin.', source: 'Review by Priya on amberandoak.example' }, { kind: 'testimonial', text: 'I bought it for the jar and stayed for the smell.', source: 'Review on amberandoak.example' },
+  ]);
+});
+
+it('reads a note that somebody typed for themselves', () => {
+  const text = 'Fig & Cedar, 220 g, 28 pounds. Three for 72. Free UK shipping over 40. Soy wax, cotton wick, burns 50 hours.\nReviews: "My whole flat smells like a cabin" (Priya), "Third order. That says it" (Tom)';
+  const quotes = quotesIn(text);
+  expect(quotes).toEqual({ reviews: ['My whole flat smells like a cabin', 'Third order. That says it'], reviewers: { 'My whole flat smells like a cabin': 'Priya', 'Third order. That says it': 'Tom' } });
+  expect(readPage({ url: '', title: 'Fig & Cedar', brand: '', price: '£28', images: [], rating: '', description: '', ...quotes, text })).toMatchObject({ offer: 'Three for 72', benefits: [], features: ['Soy wax, cotton wick, burns 50 hours', 'Free UK shipping over 40'], proof: [{ text: 'My whole flat smells like a cabin' }, { text: 'Third order. That says it' }] });
+  expect(quotesIn('“Best pan ever” — Ana B., Leeds\n"No name here at all"\nHe said "hello there" once. The button says "Shop now" (Blue).')).toEqual({ reviews: ['Best pan ever', '"No name here at all"'], reviewers: { 'Best pan ever': 'Ana B.' } });
 });
 
 it('copes with a page that says nothing', () => {

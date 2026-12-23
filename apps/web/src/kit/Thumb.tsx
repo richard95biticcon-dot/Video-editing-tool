@@ -1,4 +1,4 @@
-import { endingOf, type Asset } from '@cutroom/core';
+import { endingOf, showsOn, type Asset } from '@cutroom/core';
 import { CircleAlert, FileText, FileType, Palette, Unplug, Volume2 } from 'lucide-react';
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { clock, cx } from '../lib/format';
@@ -16,12 +16,13 @@ export interface ThumbProps {
   at?: number;
   /** Length in the corner. */
   badge?: boolean;
+  /** Left out: a see-through picture is shown whole, because it is mostly a logo or a thing cut out. Others fill the box. */
   fit?: 'cover' | 'contain';
   children?: ReactNode;
 }
 
 /** Any piece of media as a small picture: a frame, a waveform, or what is wrong with it. Fills the box it is put in. */
-export function Thumb({ asset, className, scrub = true, at, badge = true, fit = 'cover', children }: ThumbProps) {
+export function Thumb({ asset, className, scrub = true, at, badge = true, fit = asset?.kind === 'image' && asset.hasAlpha ? 'contain' : 'cover', children }: ThumbProps) {
   const [time, setTime] = useState<number | null>(null);
   const shown = time ?? at ?? null;
   const isVideo = asset?.kind === 'video';
@@ -32,7 +33,7 @@ export function Thumb({ asset, className, scrub = true, at, badge = true, fit = 
   };
   const poster = asset && (asset.files.poster ?? (asset.kind === 'image' ? asset.files.original : undefined));
   return (
-    <span className={cx(css.thumb, asset?.hasAlpha && css.checker, className)} data-fit={fit} onPointerMove={move} onPointerLeave={() => setTime(null)}>
+    <span className={cx(css.thumb, asset?.hasAlpha && css.checker, className)} data-fit={fit} data-light={(asset && isDark(asset)) || undefined} onPointerMove={move} onPointerLeave={() => setTime(null)}>
       {!asset ? null : asset.kind === 'audio' ? <Wave asset={asset} /> : asset.kind === 'lut' ? <Palette /> : asset.kind === 'font' ? <FileType /> : asset.kind === 'document' ? <Paper asset={asset} named={badge} /> : poster ? <img src={poster} alt="" draggable={false} loading="lazy" /> : null}
       {asset && isVideo && shown !== null && <Frame asset={asset} time={shown} fit={fit} />}
       {asset && !(poster && at !== undefined && isBusy(asset)) && <State asset={asset} />}
@@ -42,6 +43,9 @@ export function Thumb({ asset, className, scrub = true, at, badge = true, fit = 
     </span>
   );
 }
+
+/** The squares behind a see-through picture are dark, as everything here is. A dark logo cannot be seen on them. */
+const isDark = ({ hasAlpha, tones }: Asset): boolean => Boolean(hasAlpha && tones && showsOn(tones, '#1b1c20') < 0.5);
 
 /** What kind of document it is says more than a picture of its first page, which is as grey as every other. */
 const Paper = ({ asset, named }: { asset: Asset; named: boolean }) => <span className={css.document}><FileText />{named && <small>{endingOf(asset).toUpperCase()}</small>}</span>;

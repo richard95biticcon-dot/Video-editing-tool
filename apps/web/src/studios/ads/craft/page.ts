@@ -38,8 +38,8 @@ export function asLink(typed: string): string | null {
 }
 
 const GUARANTEE = /\b(?:returns?|refunds?|money.back|guarantee[ds]?|warranty|free trial|risk.free|send it back|\d+ (?:nights?|days?) to try|arrives? (?:broken|damaged))\b/i;
-/** "£28 or three for £72" holds an offer: "Three for £72". */
-const SEVERAL = /\b(?:\d{1,2}|two|three|four|five|six|ten) for (?:only |just )?[$€£]\s?\d+(?:[.,]\d{2})?(?!\d)/i;
+/** "£28 or three for £72" holds an offer: "Three for £72". In a note it is often "three for 72". */
+const SEVERAL = /\b(?:\d{1,2}|two|three|four|five|six|ten) for (?:only |just )?[$€£]?\s?\d+(?:[.,]\d{2})?(?!\d|\s?(?:seconds?|minutes?|hours?|days?|nights?|weeks?|months?|years?|people|persons?)\b)/i;
 const SENT = /\b(?:sent|ships?|shipped|dispatched|delivered|delivery|posted)\b.*\b(?:days?|hours?|tomorrow)\b/i;
 const OFFER = /\b(?:\d+\s?% off|save (?:[$€£]\s?)?\d+|half price|buy \w+,? get \w+|free (?:\w+ )?(?:shipping|delivery) (?:on|over|with|until|this)|use code \w+|code [A-Z0-9]{4,}|today only|ends (?:on )?\w+|black friday|while (?:stocks?|supplies) last)\b/i;
 const NOISE = /\b(?:cookies?|privacy|terms|sign (?:in|up)|log ?in|newsletter|subscribe|add to (?:cart|bag|basket)|checkout|quantity|copyright|all rights|skip to|menu|search|facebook|instagram|tiktok|javascript|sold out|in stock|sku|share|write a review|read more|view all|customer service|wishlist)\b/i;
@@ -88,15 +88,28 @@ function claimsOf(sentence: string): string[] {
 /** "4.8 out of 5, 2,140 reviews" is proof, which is read from the rating. It is not something the product does. */
 const RATING = /\d\s*(?:\/\s*5\b|out of 5\b|stars?\b)|\d\s*(?:reviews?|ratings?)\b/i;
 
+/** "Fig & Cedar, 220 g, 28 pounds" is the price once more, and nothing the product has. */
+function saysPrice(claim: string, price: string): boolean {
+  const amount = /\d+/.exec(price)?.[0];
+  return !!amount && new RegExp(`[$€£]\\s?${amount}(?!\\d)|(?<![\\d.,])${amount}(?:[.,]00)?\\s?(?:[$€£]|(?:pounds|quid|euros?|dollars)\\b)`, 'i').test(claim);
+}
+
+/** Reviews the way people write them down: "My flat smells like a cabin" (Priya), or with the name after a dash. */
+export function quotesIn(text: string): Pick<ProductPage, 'reviews'> & { reviewers: Record<string, string> } {
+  const signed = [...text.matchAll(/["“]([^"“”\n]{8,300})["”][ \t]*(?:\([ \t]*|[–—~,-][ \t]*)(\p{Lu}[\p{L}.'’]*(?: \p{Lu}[\p{L}.'’]*)?)/gu)].map(([, said, by]) => [said!.trim(), by!] as const).filter(([said]) => countWords(said) > 2);
+  const bare = text.split('\n').map((l) => l.trim()).filter((l) => /^["“]/.test(l) && !signed.some(([said]) => l.includes(said)));
+  return { reviews: [...signed.map(([said]) => said), ...bare], reviewers: Object.fromEntries(signed) };
+}
+
 /** Headings that ask what it smells or tastes like. The line under them is the answer, and often the best one on the page. */
 const SENSE = /\b(smell|taste)s?\s+like\b|^(?:the )?(scent|fragrance|flavou?r)$/i;
 
-/** The text without its headings, and what stands under one about the scent or the taste as a claim of its own. */
-function underHeadings({ text, headings = [] }: ProductPage): { text: string; sensed: string[] } {
-  const known = new Set(headings.map(sameLine));
+/** The text without its headings and reviews, and what stands under a heading about the scent or the taste as a claim of its own. */
+function underHeadings({ text, headings = [], reviews, reviewers = {} }: ProductPage): { text: string; sensed: string[] } {
+  const known = new Set([...headings, ...Object.values(reviewers)].map(sameLine));
   const [kept, sensed]: [string[], string[]] = [[], []];
   let asked: string | null = null;
-  for (const line of text.split('\n')) {
+  for (const line of reviews.filter(Boolean).reduce((rest, review) => rest.replaceAll(review, '\n'), text).split('\n')) {
     if (known.has(sameLine(line))) {
       const [found, verb] = SENSE.exec(line.trim()) ?? [];
       asked = found ? (/taste|flavou?r/i.test(verb ?? found) ? 'Tastes' : 'Smells') : null;
@@ -113,19 +126,19 @@ export function readPage(page: ProductPage): Found {
   const name = page.title.split(/\s[|–—]\s/)[0]!.trim();
   const reviews = page.reviews.map((r) => r.replace(/\s+/g, ' ').trim()).filter((r) => r && countWords(r) <= 60);
   const { text, sensed } = underHeadings(page);
-  const all = claims(`${text}\n${page.description}`).filter((c) => overlap(c, name) < 0.99 && !reviews.some((r) => ` ${sameLine(r)} `.includes(` ${sameLine(c)} `)) && sameLine(c) !== sameLine(name));
+  const all = claims(`${text}\n${page.description}`).filter((c) => overlap(c, name) < 0.99 && !reviews.some((r) => sameLine(r) === sameLine(c)) && ![name, page.description].some((t) => sameLine(t) === sameLine(c)));
   const guarantee = all.filter((c) => GUARANTEE.test(c)).slice(0, 2);
   const isOffer = (c: string) => !guarantee.includes(c) && (SEVERAL.test(c) || OFFER.test(c));
   const [offer = '', ...others] = all.filter(isOffer).map((c) => upper(SEVERAL.exec(c)?.[0] ?? c));
-  const rest = all.filter((c) => !guarantee.includes(c) && !isOffer(c) && !/^[$€£]?\s?\d+(?:[.,]\d+)?\s?[$€£]?$/.test(c) && !RATING.test(c));
+  const price = asPrice(page.price) ?? page.price.trim();
+  const rest = all.filter((c) => !guarantee.includes(c) && !isOffer(c) && !/^[$€£]?\s?\d+(?:[.,]\d+)?\s?[$€£]?$/.test(c) && !RATING.test(c) && !saysPrice(c, price));
   const features = [...rest.filter((c) => MEASURE.test(c) || MADE.test(c) || SENT.test(c)), ...others].slice(0, 8);
   const benefits = [...new Set([...sensed, ...page.description.split(/(?<=[.!?])\s+/).flatMap(claimsOf), ...rest.filter((c) => !features.includes(c) && !claimsOf(c).length && countWords(c) <= 9)])].slice(0, 8);
   const rating = page.rating.trim();
   const [stars, count] = [/\d(?:[.,]\d)?/.exec(rating)?.[0], /(\d[\d.,]{1,}|\d+)\s*(?:reviews?|ratings?)/i.exec(rating)?.[1]];
   return {
     name, callIt: spokenName(name), brand: page.brand.trim(),
-    price: asPrice(page.price) ?? page.price.trim(),
-    offer,
+    price, offer,
     description: page.description.trim(),
     benefits, features,
     competitors: rivalsIn([page.description, page.text, ...reviews].join('. ')).slice(0, 4),

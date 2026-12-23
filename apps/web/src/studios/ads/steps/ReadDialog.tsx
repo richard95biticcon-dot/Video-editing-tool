@@ -1,15 +1,18 @@
+import { emptyBrand } from '@cutroom/core';
 import type { Awareness } from '@cutroom/core/marketing';
 import { Check, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ClaudeButton } from '../../../kit';
 import { cx, plural } from '../../../lib/format';
+import { useProjectStore } from '../../../state/project';
 import { Button, Dialog, Spinner, Tag, TextArea } from '../../../ui';
 import { examplesOf } from '../craft/examples';
 import { alreadyThere, type FactField, type FoundFact } from '../craft/found';
 import { hostOf } from '../craft/page';
 import { StageScale } from '../parts/Stage';
 import type { FoundRule } from '../craft/brief';
-import { closeReading, factsPrice, readWithClaude, setFact, setPeople, setRule, takeFound, togglePicture, useReading } from '../reading';
+import { upper } from '../craft/wording';
+import { closeReading, factsPrice, readWithClaude, setFact, setPeople, setRule, takeFound, togglePicture, toggleShop, useReading } from '../reading';
 import { useAd, useClaude, useDoing } from '../state';
 import css from './product.module.css';
 
@@ -29,7 +32,7 @@ const KINDS = { testimonial: 'Review', stat: 'Number', guarantee: 'Guarantee', a
 
 /** What was found on the page, for the person to say yes to. Nothing gets into the ads without passing here. */
 export function ReadDialog() {
-  const { open, page, called, facts, people, rules, pictures } = useReading();
+  const { open, page, called, facts, people, rules, shop, pictures } = useReading();
   const ad = useAd();
   const claude = useDoing((s) => s.product);
   const hasClaude = useClaude();
@@ -47,13 +50,13 @@ export function ReadDialog() {
     <Dialog
       open
       onClose={closeReading}
-      title={page.url ? `What ${hostOf(page.url)} says` : called ? `What ${/^\d+ documents$/.test(called) ? `the ${called} say` : `"${called}" says`}` : 'What the text says'}
+      title={called ? `What ${/^\d+ documents$/.test(called) ? `the ${called} say` : `"${called}" says`}` : page.url ? `What ${hostOf(page.url)} says` : 'What the text says'}
       about="Untick what is wrong or old. An ad may only say what is ticked here, so it is worth a minute."
       width={1040}
       footer={
         <>
           <Button variant="ghost" onClick={closeReading}>Cancel</Button>
-          <Button variant="primary" disabled={!chosen && !shots && !who.trim()} onClick={() => void takeFound({ who, bothers, awareness })}>
+          <Button variant="primary" disabled={!chosen && !shots && !shop?.on && !who.trim()} onClick={() => void takeFound({ who, bothers, awareness })}>
             Use {[chosen && plural(chosen, 'fact'), shots && plural(shots, 'picture')].filter(Boolean).join(' and ') || 'this'}
           </Button>
         </>
@@ -83,13 +86,13 @@ export function ReadDialog() {
               </button>
             </section>
           ))}
-          {rules.length > 0 && (
+          {(rules.length > 0 || shop) && (
             <section>
               <h3>For the brand kit</h3>
-              <ul>{rules.map((rule) => <RuleRow key={rule.id} rule={rule} />)}</ul>
+              <ul>{shop && <ShopRow shop={shop} />}{rules.map((rule) => <RuleRow key={rule.id} rule={rule} />)}</ul>
             </section>
           )}
-          {!facts.length && !people.length && !rules.length && !claude && <p className={css.note}>Nothing new was found in the text. {pictures.length ? 'The pictures can still be used.' : 'Type the facts in, or paste the text of the page.'}</p>}
+          {!facts.length && !people.length && !rules.length && !shop && !claude && <p className={css.note}>Nothing new was found in the text. {pictures.length ? 'The pictures can still be used.' : 'Type the facts in, or paste the text of the page.'}</p>}
         </div>
         <div className={css.more}>
           {asks && (
@@ -111,11 +114,30 @@ export function ReadDialog() {
                   </button>
                 ))}
               </div>
-            ) : <p className={css.note}>{page.url ? 'The page gave no pictures. Save one from it and drop it on the product page.' : 'There are none in it. Drop some on the product page afterwards.'}</p>}
+            ) : <p className={css.note}>{page.url && !called ? 'The page gave no pictures. Save one from it and drop it on the product page.' : 'There are none in it. Drop some on the product page afterwards.'}</p>}
           </section>
         </div>
       </div>
     </Dialog>
+  );
+}
+
+/** The shop's name, colours and typefaces, taken over together: half of a look is none. */
+function ShopRow({ shop: { kit, instead, on } }: { shop: NonNullable<ReturnType<typeof useReading.getState>['shop']> }) {
+  const colors = useProjectStore((s) => s.project?.brand.colors) ?? [];
+  const chosen = kit.colors && String(colors) !== String(emptyBrand().colors);
+  const what = [kit.name && `the name ${kit.name}`, kit.colors && 'the colours of the shop', kit.headingFont && `titles in ${kit.headingFont}${instead ? `, the closest there is here to ${instead}` : ''}`].filter(Boolean).join(', ');
+  return (
+    <li>
+      <div className={css.fact} data-off={!on || undefined}>
+        <button type="button" role="checkbox" aria-checked={on} aria-label="Use the look of the shop" onClick={toggleShop}>{on && <Check size={11} strokeWidth={3} />}</button>
+        <span className={css.look}>
+          <span>{kit.colors?.map((color, i) => <i key={i} style={{ background: color }} title={`${['Text', 'Background', 'Buttons'][i]}: ${color}`} />)}{upper(what || 'The address of the shop')}</span>
+          {chosen && <small>Would replace the colours that are set now</small>}
+        </span>
+        <em>Look</em>
+      </div>
+    </li>
   );
 }
 

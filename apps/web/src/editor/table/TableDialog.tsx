@@ -7,11 +7,12 @@ import { TakeTable, Thumb, useTableDrop } from '../../kit';
 import { list, plural } from '../../lib/format';
 import { readTable, type Table } from '../../lib/table';
 import { showError, toast } from '../../state/app';
-import { endLive, getProject, liveEdit, run, runTogether, useProject, type Edit } from '../../state/project';
+import { endLive, getProject, liveEdit, run, runEdits, runTogether, useProject, type Edit } from '../../state/project';
 import { importFromWeb, pickAndImport, reportImport } from '../../state/uploads';
 import { openExport } from '../../state/view';
 import { Button, Dialog, Field, IconButton, Input, Select, Spinner, TextArea } from '../../ui';
 import { bestFrame, columnsOf, fillRow, matchFields, missingPictures, rowNames, type Filled, type Match } from './rows';
+import { columnsSeen } from './seen';
 import css from './table.module.css';
 import { useStill, type Paper } from './useStill';
 
@@ -22,8 +23,10 @@ interface Open {
   file: string;
   /** Counts the tables: what was chosen for one says nothing about the next. */
   nth: number;
+  /** The row that the pattern shows, when its columns were put in from that. */
+  shows: number | null;
 }
-const useTable = create<Open>(() => ({ sequenceId: null, projectId: '', table: null, file: '', nth: 0 }));
+const useTable = create<Open>(() => ({ sequenceId: null, projectId: '', table: null, file: '', nth: 0, shows: null }));
 
 /** Asks for a table and fills this timeline from it. A table that was read stays until the project is closed. */
 export function openTable(sequenceId: string): void {
@@ -39,9 +42,25 @@ const close = () => useTable.setState({ sequenceId: null });
 
 function take(text: string, file: string): boolean {
   const table = readTable(text);
-  if (table.rows.length) useTable.setState(({ nth }) => ({ table, file, nth: nth + 1 }));
+  if (table.rows.length) useTable.setState(({ sequenceId, nth }) => ({ table, file, nth: nth + 1, shows: putColumns(getProject().sequences[sequenceId ?? ''], table) }));
   else toast(table.columns.length ? 'That is only one row.' : 'There is nothing in it.', { tone: 'error', detail: 'The first row names the columns, such as Name and Price. Every row below becomes one version.' });
   return table.rows.length > 0;
+}
+
+/** Puts the columns into a pattern that has none yet, where it shows what one of the rows says. Returns that row. */
+function putColumns(seq: Sequence | undefined, table: Table): number | null {
+  const project = getProject();
+  if (!seq || fieldsOf(seq, project).length) return null;
+  const lines = linesOf(project, seq);
+  const clips = picturesIn(project, seq);
+  const ids = [...new Set(clips.map((c) => c.assetId!))];
+  const seen = columnsSeen(lines, ids, table, project.assets);
+  if (!seen) return null;
+  const edits: Edit[] = [
+    ...lines.flatMap((line) => (seen.texts.has(line.id) ? [line.edit(seen.texts.get(line.id)!, line.own)] : [])),
+    ...[...seen.pictures].map(([id, column]): Edit => ({ name: 'set_column', input: { clipIds: clips.filter((c) => c.assetId === id).map((c) => c.id), column } })),
+  ];
+  return runEdits('Columns from the table', edits) ? seen.row : null;
 }
 
 export function TableHost() {
@@ -81,7 +100,7 @@ function Take({ seq }: { seq: Sequence }) {
 // What goes where, and what comes out
 
 function Fill({ seq, table }: { seq: Sequence; table: Table }) {
-  const file = useTable((s) => s.file);
+  const { file, shows } = useTable();
   // Trying every row takes a moment, so typing does not wait for it.
   const project = useDeferredValue(useProject((p) => p));
   const [byHand, setByHand] = useState<Record<string, string>>({});
@@ -150,6 +169,7 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
             <p><b>{file || 'Pasted cells'}</b><small>{plural(table.rows.length, 'row')}, {plural(table.columns.length, 'column')}</small></p>
             <Button size="sm" onClick={() => useTable.setState({ table: null, file: '' })}>Other table</Button>
           </div>
+          {shows !== null && fields.length > 0 && <p className={css.shows}>"{seq.name}" shows row {shows + 1}, so its columns are in place already. Change what is wrong.</p>}
           <Columns matches={matches} columns={table.columns} onChoose={(field, column) => setByHand({ ...byHand, [fieldKey(field)]: column })} />
           <Texts seq={seq} columns={table.columns} onLook={setLook} />
           <Pictures seq={seq} columns={table.columns} matches={matches} onLook={setLook} />
@@ -225,6 +245,9 @@ interface Line {
   edit: (text: string, own: string) => Edit;
 }
 
+/** Clips and pictures on scenes that another file can take the place of. */
+const picturesIn = ({ sequences, assets }: Pick<Project, 'sequences' | 'assets'>, seq: Sequence): Clip[] => clipsOf(seq).flatMap((c) => picturesOn({ sequences }, c)).filter((c) => c.assetId && assets[c.assetId]);
+
 const linesOf = (project: Project, seq: Sequence): Line[] => clipsOf(seq).flatMap((clip): Line[] => {
   if (clip.text) {
     const { text: own, pattern } = clip.text;
@@ -287,7 +310,7 @@ function TextLine({ line, on, columns, onOpen, onLook }: { line: Line; on: boole
 function Pictures({ seq, columns, matches, onLook }: { seq: Sequence; columns: string[]; matches: Match[]; onLook: (field: string | null) => void }) {
   const assets = useProject((p) => p.assets);
   const sequences = useProject((p) => p.sequences);
-  const clips = clipsOf(seq).flatMap((c) => picturesOn({ sequences }, c)).filter((c) => c.assetId && assets[c.assetId]);
+  const clips = picturesIn({ assets, sequences }, seq);
   const ids = [...new Set(clips.map((c) => c.assetId!))].sort((a, b) => Number(assets[b]!.kind === 'image') - Number(assets[a]!.kind === 'image'));
   if (!ids.length) return null;
   const options = [{ value: NONE, label: 'Stays the same' }, ...columns.map((c) => ({ value: c, label: c }))];

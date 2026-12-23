@@ -49,6 +49,10 @@ interface Colour {
   primaries: string;
   transfer: string;
 }
+
+/** Drawings have no pixels of their own, so they are drawn in the size that is wanted. */
+const drawn = ({ facts }: Source, { width, height }: Size): string[] => (facts.ext === 'svg' ? ['-width', String(width), '-height', String(height)] : []);
+
 const BT709: Colour = { matrix: 'bt709', primaries: 'bt709', transfer: 'bt709' };
 /** Names the scale filter uses for the same matrices. */
 const MATRIX: Record<string, string> = { bt709: 'bt709', smpte170m: 'smpte170m', bt470bg: 'bt470', bt2020nc: 'bt2020', bt2020c: 'bt2020', smpte240m: 'smpte240m', fcc: 'fcc' };
@@ -188,8 +192,9 @@ export class Converter {
     const still = facts.kind === 'image';
     // The very first frame is often black or blurred.
     const at = still ? 0 : Math.min(1, facts.duration * 0.1);
+    const size = longSide(v, POSTER_SIDE);
     for (const seek of at ? [at, 0] : [0]) {
-      await this.ffmpeg.run([...(still ? ['-noautorotate'] : []), ...this.input(source, seek), '-map', `0:${v.index}`, '-frames:v', '1', ...(await this.stillOutput(source, longSide(v, POSTER_SIDE), clear, 4)), out], { cwd: this.tables, ...options });
+      await this.ffmpeg.run([...(still ? ['-noautorotate'] : []), ...drawn(source, size), ...this.input(source, seek), '-map', `0:${v.index}`, '-frames:v', '1', ...(await this.stillOutput(source, size, clear, 4)), out], { cwd: this.tables, ...options });
       // Seeking past the last frame of a short or damaged file gives nothing at all.
       if (await this.ffmpeg.probe<{ streams?: unknown[] }>(['-show_streams', ...fromUs(out)]).then((p) => Boolean(p.streams?.length), () => false)) return;
     }
@@ -210,10 +215,10 @@ export class Converter {
     await this.ffmpeg.run([...fromUser(path), '-map', `0:${facts.cover}`, '-frames:v', '1', '-vf', `scale=w='min(iw,${POSTER_SIDE})':h='min(ih,${POSTER_SIDE})':force_original_aspect_ratio=decrease:out_color_matrix=bt601:out_range=pc,format=yuvj420p`, '-q:v', '4', '-f', 'image2', '-update', '1', out], options);
   }
 
-  /** A version of a picture that every browser can show. Drawings are drawn large, because they have no size of their own. */
+  /** A version of a picture that every browser can show. */
   async stillCopy(source: Source, size: Size, clear: boolean, out: string, options: RunOptions = {}): Promise<void> {
-    const drawing = source.facts.ext === 'svg' ? ['-width', String(size.width), '-height', String(size.height)] : source.facts.ext === 'exr' ? ['-apply_trc', 'iec61966_2_1'] : [];
-    await this.ffmpeg.run(['-noautorotate', ...drawing, ...this.input(source, 0), '-map', `0:${source.facts.video!.index}`, '-frames:v', '1', ...(await this.stillOutput(source, size, clear, 2)), out], { cwd: this.tables, limitMs: 120_000, ...options });
+    const light = source.facts.ext === 'exr' ? ['-apply_trc', 'iec61966_2_1'] : [];
+    await this.ffmpeg.run(['-noautorotate', ...light, ...drawn(source, size), ...this.input(source, 0), '-map', `0:${source.facts.video!.index}`, '-frames:v', '1', ...(await this.stillOutput(source, size, clear, 2)), out], { cwd: this.tables, limitMs: 120_000, ...options });
   }
 
   /** `clear` decides between PNG and JPEG. */

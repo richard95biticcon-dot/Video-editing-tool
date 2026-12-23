@@ -12,10 +12,10 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Group | Built | Partly | Not yet | Left out |
 | - | -: | -: | -: | -: |
 | [Media and ingest](#media-and-ingest) | 26 | 1 | 2 | 3 |
-| [Timeline editing](#timeline-editing) | 38 | 0 | 0 | 0 |
+| [Timeline editing](#timeline-editing) | 40 | 0 | 0 | 0 |
 | [Trimming](#trimming) | 17 | 0 | 0 | 0 |
 | [Speed and time](#speed-and-time) | 10 | 0 | 0 | 0 |
-| [Transform and layout](#transform-and-layout) | 18 | 0 | 0 | 0 |
+| [Transform and layout](#transform-and-layout) | 19 | 0 | 0 | 0 |
 | [Compositing, masks and keying](#compositing-masks-and-keying) | 15 | 0 | 0 | 3 |
 | [Color](#color) | 16 | 0 | 0 | 2 |
 | [Effects](#effects) | 14 | 2 | 0 | 1 |
@@ -28,14 +28,14 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Export and delivery](#export-and-delivery) | 17 | 2 | 2 | 1 |
 | [Project and workflow](#project-and-workflow) | 15 | 1 | 4 | 0 |
 | [Shortcuts](#shortcuts) | 9 | 0 | 0 | 0 |
-| **All 353** | **322** | **9** | **9** | **13** |
+| **All 356** | **325** | **9** | **9** | **13** |
 
 ## Media and ingest
 
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
 | File import | Bring in video, audio, images and documents by picker or drag and drop | Drop files anywhere, or Import | Attach files to a message, or name a path on this computer | must | Built |
-| Folder import | Whole folders arrive with their structure kept as bins | Drop or choose a folder; its folders are kept |  | must | Built |
+| Folder import | Whole folders arrive with their structure kept as bins | Drop or choose a folder; its folders are kept, and it opens by itself. A film that broke off while it was copied is named, with what to do |  | must | Built |
 | Wide codec support, including variable-frame-rate phone video | Accepts what phones, screen recorders and cameras produce | Automatic: awkward files get a smooth copy on arrival |  | must | Built |
 | Camera RAW and log | Decodes BRAW, ProRes RAW, ARRI and similar | iPhone and other HDR video is handled; camera RAW is not |  | could | Not yet |
 | Stills with transparency, SVG, layered files | Logos, cut-outs, packaging art | PNG, WebP, SVG, photos from an iPhone (HEIC). A Photoshop file gives its layers and groups as pictures that lie where they lay: right-click it, "Take the layers apart". Its effects and smart filters are named, not drawn | `get_layers`, `take_layers`, `place_layers` | must | Built |
@@ -72,7 +72,8 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
 | Multitrack timeline | Stack picture, text and sound | Any number of tracks | Same commands | must | Built |
-| Insert and overwrite | Push later clips along, or replace what is there | Drag modes, comma and period. Music, titles and layers that lie over the place go on in one piece | Same commands | must | Built |
+| Insert and overwrite | Push later clips along, or replace what is there | Drag modes, comma and period. Music, titles and layers that lie over the place go on in one piece. While dragging it says what would be lost | Same commands | must | Built |
+| Swap two shots | Change their places without losing one | Drag one between two others, "Swap places", Ctrl+Shift+Left and Right. On the beat every cut stays where it is | `swap_clips` | must | Built |
 | Replace, fit to fill, place on top, append | Named drop modes | Replace, overwrite, append. Fit to fill with `/` in the source viewer, by dropping with Ctrl+Alt, or from the menu of a gap | Same commands, `fit_to_fill` | should | Built |
 | Lift and extract | Remove a range, leaving or closing the gap | In and out points, then remove with or without closing the gap | `delete_ranges` | should | Built |
 | Split | Cut at the playhead | S, or the blade | `split_clip` | must | Built |
@@ -102,7 +103,8 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Multicam sync | Groups angles by sound or timecode | Select the recordings, right-click, Cut between these cameras: whoever speaks is shown. By sound, not by timecode | `cut_between_cameras` | should | Built |
 | Angle viewer, live switching | Cut between cameras while playing | Inspector, Cameras: what every camera filmed at this moment. Press one, also while it plays | `show_camera` | could | Built |
 | AI speaker switching | Cuts to whoever is talking | Select the recordings, right-click, Cut between these cameras | `cut_between_cameras` | should | Built |
-| Beat detection | Marks music beats for cutting | Beats show on music | `snap_cuts_to_beat` | should | Built |
+| Beat detection | Marks music beats for cutting | Found by themselves as soon as a song lies on the timeline: a dot for every beat, a larger one for every bar, and edges stick to them | `snap_cuts_to_beat` | should | Built |
+| Cut many shots to a song | Lays a folder onto the beat in one go | "Cut to music" from the menu of films or of a song, Cuts or the search. Shows the plan first: long shots where the song is quiet, short ones where it is full, the best seconds of every film, real slow motion, in the order of filming | `cut_to_music` | should | Built |
 | Grouping | Treat several clips as one | Group and ungroup, with a key | `link_clips` | should | Built |
 | Gap, black and flash-frame check | Finds accidental holes and slivers of 1 to 3 frames | Check before export. Ads and clips that the app builds have no gaps, and stay without them ("Without gaps") | `check_video` | must | Built |
 | Timeline compare | Shows what changed between two versions | Versions, "What changed": every difference in words, and "Take this back" for each | `compare_versions`, `take_back_changes` | should | Built |
@@ -136,9 +138,9 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
-| Constant speed | Faster or slower, with the sound that is linked to it | Inspector, Speed | `set_speed` | must | Built |
+| Constant speed | Faster or slower, with the sound that is linked to it | Inspector, Speed. It says how slow a film can go with real pictures (12.5% at 240 a second) and plays it so with one press | `set_speed` | must | Built |
 | Reverse | Plays backwards | Inspector, Speed | `set_speed` | should | Built |
-| Freeze frame | Holds one frame | Freeze frame | `freeze_frame` | should | Built |
+| Freeze frame | Holds one frame | Freeze frame. A slow zoom rests while it lasts | `freeze_frame` | should | Built |
 | Speed ramps | Speed changes inside a clip | Points on a speed line | `set_speed` with a ramp | should | Built |
 | Ramp presets | Named curves such as montage or hero | 14 curves as pictures, and a button that lays their moment on the picture under the playhead | `set_speed` | should | Built |
 | Rate stretch | Drag the edge to change speed | R, then drag an edge | `stretch_clip` | should | Built |
@@ -154,7 +156,8 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Position, scale, rotation, anchor | Basic framing | Handles in the picture, or numbers | `set_clip` | must | Built |
 | Crop | Trims picture edges | Inspector, Crop | `set_clip` | must | Built |
 | Aspect presets | 9:16, 4:5, 1:1, 16:9 | 9:16, 4:5, 1:1, 16:9, 2:3, or the shape of the first shot | Makes a version in every shape | must | Built |
-| Auto reframe | Follows the subject into a new shape | Follow people | `auto_reframe`, free in the browser | must | Built |
+| Auto reframe | Follows the subject into a new shape | Follow people; where no face is seen it goes with what moves, and it says which shots it could not help. Tried on drawn films only where nothing but movement leads it | `auto_reframe`, free in the browser | must | Built |
+| Show it whole on a blurred copy | Upright films in a wide video lose nothing | "Show them whole" for all of them, or "On blur" for one clip | `show_whole` | should | Built |
 | Active-speaker framing | Crops to whoever is talking; stacks when two talk | Cuts to whoever speaks, in the rest before a word; both share the frame while they talk at once or trade short lines, and captions stand on the line between them. Goes by who is who, by the mouths, and by the voices where the transcript tells them apart. Tried on drawn faces, not on a real conversation | Follow people, Clips studio; `auto_reframe`, `set_face` | must | Built |
 | Split, stack, picture-in-picture | Two or more pictures at once | Place clips by the nine-point grid. Split layouts in the Clips studio, where whoever the camera shows alone fills the frame. For a screen recording with a small camera picture in it: Inspector, Camera and screen shows the two apart, each large | `set_clip`, `camera_and_screen`, `find_camera_picture` | must | Built |
 | Screen plus face | Demo on top, presenter below | Inspector, Camera and screen; "Add as screen with camera" in the library; the framing "Screen" in Clips | `camera_and_screen`, `find_camera_picture` | should | Built |
@@ -163,7 +166,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Guides, alignment, canvas snapping | Line things up | Guides; edges snap in the picture |  | should | Built |
 | Keyframed motion | Animate any transform | The diamond next to a value | `set_keyframes` | must | Built |
 | Automatic punch-ins | Small zoom on emphasis | Punch in | `punch_ins` | must | Built |
-| Slow zoom on stills | Keeps product photos moving | Motion presets for stills | `set_motion` | should | Built |
+| Slow zoom on stills | Keeps product photos moving | Zooms, pans and tilts, which cross what lies outside the frame. The pieces of a cut clip go on with one move | `set_motion` | should | Built |
 | Stabilize | Removes shake | Inspector, Steady the shot, with strength. It says how much closer the picture comes | `steady_shot` | should | Built |
 | Lens correction | Straightens wide-angle bend | Effects, Repair, Straighten lens. One slider, no list of cameras | `add_effect` | could | Built |
 | Linked multi-format versions | One edit in four shapes; changes carry over | "Update the others" makes the other shapes again from the changed one, when asked. Those that somebody has worked on are named first | `update_versions` | should | Built |
@@ -190,7 +193,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Depth blur, rack focus | Fakes lens focus | Cinema finishing with little effect on clips or ads |  | - | Left out |
 | Relighting | Adds light after the shoot | Narrow use and heavy compute |  | - | Left out |
 | Node compositing, 3D scenes | Full visual-effects workspace | A different product; import finished shots with alpha |  | - | Left out |
-| Cut-out shadow, outline, glow | Makes a cut-out sit in the scene | Border, corners, shadow | `set_clip` | should | Built |
+| Cut-out shadow, outline, glow | Makes a cut-out sit in the scene | Border, corners, shadow, and "Line around a person or thing" in one step | `set_clip`, `line_around` | should | Built |
 | Screen or product replacement | Swaps what is on a phone screen or label | The same: what you choose lies on the screen, poster or label and goes with it, with its light and its edges. Fingers in front of it are covered. No filmed phone was tried yet | `lay_on_thing` | could | Built |
 
 ## Color
@@ -315,7 +318,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | De-reverb, de-ess | Reduces room echo and harsh S sounds | Inspector, Sound, Repair, in this browser. Harsh S sounds go; of the echo mostly what rings on after words. The paid voice service removes more | `set_audio` | should | Partly |
 | One-click studio voice | All the speech fixes at once | Inspector, Sound, Studio voice. Takes out steady noise only, and keeps loud and quiet passages in balance | `studio_voice` | should | Built |
 | Auto ducking | Music drops under speech | Music drops under speech, amount per track | `set_track` | must | Built |
-| Loudness normalization | Consistent playback level | -14 LUFS and -1 dBTP on export | Always | must | Built |
+| Loudness normalization | Consistent playback level | -14 LUFS on export, and peaks under -1 dBTP, also after AAC or MP3 has packed them | Always | must | Built |
 | Match levels between speakers | Two voices, one level | Level the volume of several clips | Asked for in words | should | Built |
 | Fix sound in one ear | Plays a one-sided voice in both ears, or splits two mics apart | Left, right or both | `set_audio` | must | Built |
 | Music library | Licensed tracks | Free built-in beds, music from the web that its makers let everybody use (Openverse, with licence and credit kept), or your own files. No paid catalogue. The search was never tried against the real service | Makes music; `search_stock` | should | Built |
@@ -406,7 +409,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
-| H.264 and HEVC | The standard files | H.264 and HEVC in MP4, VP9 in WebM |  | must | Built |
+| H.264 and HEVC | The standard files | H.264 and HEVC in MP4 at the level that phones and TV sets expect, VP9 in WebM |  | must | Built |
 | Platform presets | Right size and rate per app | Ten platforms |  | must | Built |
 | Resolution, frame rate, bitrate | Manual control | All by hand |  | must | Built |
 | Batch export | Many sequences at once | Several sequences in one go. One can be made next, and all that wait can be stopped together |  | must | Built |

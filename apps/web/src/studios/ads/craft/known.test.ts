@@ -15,7 +15,12 @@ describe('what it is like', () => {
     ['Tastes of hazelnut and dark chocolate', 'Hazelnut. Dark chocolate.'],
     ['Notes of bergamot, cedar', 'Bergamot. Cedar.'],
     ['Feels like a second skin', 'It feels like a second skin.'],
+    ['Smells of fig leaf first, then cedar, and a little smoke at the end, like the morning after a bonfire', 'Fig leaf first. Then cedar. Then a little smoke at the end. Like the morning after a bonfire.'],
+    ['Smells of pine, like Christmas', 'It smells of pine, like Christmas.'],
   ])('%s', (typed, said) => expect(senseIn(typed)!.lines).toBe(said));
+  it('runs through the notes alone in the middle of a sentence', () => {
+    expect(senseIn('Smells of fig leaf first, then cedar, and a little smoke, like the morning after a bonfire')!.run).toBe('fig leaf first, then cedar, then a little smoke');
+  });
   it.each(['Soy wax, no paraffin', 'Smells good', 'Burns for 50 hours'])('is not in "%s"', (typed) => expect(senseIn(typed)).toBeNull());
   it('gives nothing to close the eyes for when it smells of nothing', () => {
     expect(factsOf(product({ name: 'Oat hand cream', benefits: ['Smells of almost nothing'] })).known.senses).toEqual([]);

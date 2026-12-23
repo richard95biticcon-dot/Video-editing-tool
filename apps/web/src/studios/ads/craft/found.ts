@@ -47,6 +47,8 @@ export function alreadyThere(product: Product, fact: FoundFact): { same: boolean
     const now = product[fact.field as (typeof SINGLE)[number]];
     return { same: sameLine(now) === sameLine(fact.text), replaces: now.trim() && sameLine(now) !== sameLine(fact.text) ? now : null };
   }
+  // "No paraffin" says nothing new next to "Soy wax, no paraffin", in whichever of the two lists that stands.
+  if (fact.field === 'benefits' || fact.field === 'features') return { same: [...product.benefits, ...product.features].some((t) => ` ${sameLine(t)} `.includes(` ${sameLine(fact.text)} `)), replaces: null };
   const now = fact.field === 'proof' ? product.proof.map((p) => p.text) : (LISTS as readonly string[]).includes(fact.field) ? product[fact.field as (typeof LISTS)[number]] : product.audiences.flatMap((a) => a[fact.field as (typeof ABOUT_PEOPLE)[number]]);
   return { same: now.some((t) => sameLine(t) === sameLine(fact.text)), replaces: null };
 }

@@ -95,6 +95,21 @@ it('puts a photo on every card of a shop that has no film, and none twice in a r
   expect(shown(['a.jpg'], [{ ...row[0]!, role: 'problem' }])).toEqual([]);
 });
 
+it('takes the small photo from the page and the large one from the folder for the same one', () => {
+  const photo = (name: string, width: number, cell: string) => asset(name, { kind: 'image', role: 'product', duration: 0, width, height: width, tones: { colors: cell.repeat(64), busy: '' } });
+  const shop = { ...library(photo('fig.jpg', 960, 'b4682a'), photo('packshot.jpg', 2000, 'b4672a'), photo('table.jpg', 1200, '20180f')), ad: { product: { name: 'Fig & Cedar candle', imageAssetIds: ['fig.jpg', 'packshot.jpg', 'table.jpg'] } } };
+  const row = ['b0', 'b1', 'b2'].map((id, i) => ({ id, ...wanted({ role: 'benefit' }), beside: [`b${i - 1}`, `b${i + 1}`] }));
+  expect(fillPictures(row, shop, {}).map((f) => f.match.asset.id)).toEqual(['fig.jpg', 'table.jpg', 'fig.jpg']);
+});
+
+it('rather shows the product twice than another one out of the same shop, unless the line is about several', () => {
+  const closing = (vo: string, ...photos: string[]) => fillPictures([{ id: 'b', ...wanted({ role: 'benefit' }), beside: ['e'] }, { id: 'p', ...wanted({ role: 'proof' }) }, { id: 'e', ...wanted({ role: 'cta', shotId: 'offer-end-card', vo }), beside: ['b'] }], candle(...photos), {}).map((f) => f.match.asset.id);
+  expect(closing('Have a look. It\'s all on the page.', 'fig.jpg', 'all three scents.jpg', 'table.jpg')).not.toContain('all three scents.jpg');
+  expect(closing('Three for £72. Two to give, one to keep.', 'fig.jpg', 'all three scents.jpg', 'table.jpg')).toContain('all three scents.jpg');
+  // Where there is nothing else, it is still better than an empty card.
+  expect(closing('Have a look.', 'all three scents.jpg')).toHaveLength(3);
+});
+
 it('offers every picture of the product, what fits first', () => {
   const shop = candle('a.jpg', 'gift box.jpg', 'b.jpg');
   expect(choicesFor(wanted({ visual: 'A present under the tree' }), shop, {}).map((m) => [m.asset.id, m.reason])).toEqual([['gift box.jpg', 'Shows: gift'], ['a.jpg', 'Your product'], ['b.jpg', 'Your product']]);

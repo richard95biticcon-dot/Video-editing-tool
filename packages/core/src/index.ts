@@ -54,6 +54,7 @@ export { sizeFor as frameFor } from './commands/firstShot';
 export { cutOffShots } from './commands/whole';
 export { lineAt as seamAt, seams } from './seams';
 export { behindAt, behindWords, enoughFor, groundFor, inkFor, mostOf, ownGround, showsOn, type Behind, type Ink } from './legible';
+export { samePicture } from './photos';
 export * from './safe';
 export * from './transcripts';
 export { reactionsIn } from './reactions';

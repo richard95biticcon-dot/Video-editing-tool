@@ -82,13 +82,29 @@ export const montageCommands = [
       if (limit > ends + ctx.frames(HOLE)) ctx.note(`The music is over after ${((ends - start) / exactFps(ctx.fps)).toFixed(1)} s, so the cut gets no longer than that.`);
 
       if (left.length) {
-        const one = left.length === 1;
-        ctx.note(`${one ? `"${shots[left[0]!]!.asset.name}"` : `${left.length} shots`} found no place, because the music was over or ${one ? 'it is' : 'they are'} shorter than a beat. A faster pace makes room for more.`);
+        const pulses = pulsesOn(ctx.project, track, ctx.fps);
+        const beat = pulses.length > 1 ? (pulses.at(-1)!.at - pulses[0]!.at) / (pulses.length - 1) : 0;
+        const out = left.map((i) => shots[i]!);
+        const short = out.filter((shot) => isShort(shot, ctx.seconds(beat)));
+        const late = out.filter((shot) => !short.includes(shot));
+        const helps = [...(input.pace === 'fast' || input.beats ? [] : ['a faster pace']), limit >= ends ? 'longer music' : 'a longer cut'].join(' or ');
+        ctx.note([
+          late.length && `${called(late)} found no place ${limit >= ends ? 'before the music is over' : `in ${ctx.seconds(stop - start).toFixed(1)} s`}. ${helps[0]!.toUpperCase()}${helps.slice(1)} makes room for more.`,
+          short.length && `${called(short)} ${short.length > 1 ? 'are' : 'is'} shorter than a beat and stayed out.`,
+        ].filter(Boolean).join(' '));
       }
       return { cuts: made, trackId: track.id, start: ctx.seconds(start), end: ctx.seconds(stop), left: left.map((i) => shots[i]!.assetId) };
     },
   }),
 ];
+
+interface Seen {
+  asset: Asset;
+  from?: number | undefined;
+  to?: number | undefined;
+}
+const called = (shots: readonly Seen[]): string => (shots.length > 1 ? `${shots.length} shots` : `"${shots[0]!.asset.name}"`);
+const isShort = ({ asset, from = 0, to = asset.duration }: Seen, beat: number): boolean => asset.kind === 'video' && !asset.loops && Math.min(to, asset.duration) - from < beat;
 
 /** What a shot shows of a picture that is wider or taller than the frame: people or what moves in a film, and a photo from one side to the other. */
 function frameShot(ctx: CommandContext, clip: Clip, asset: Asset, other: boolean): void {

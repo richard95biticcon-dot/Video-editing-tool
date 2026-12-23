@@ -60,6 +60,12 @@ export function wordsFit(text: TextContent, canvas: Size): boolean {
   return word <= wrap;
 }
 
+/** How wide a title has to be for every word of it to go on a line as a whole: as it is, or wider, up to the whole frame. */
+export function widthForWords(text: TextContent, canvas: Size): number {
+  const { word, wrap } = broken(text, canvas, text.style.size * WIDER);
+  return word <= wrap ? text.width : Math.max(text.width, Math.min(1, (text.width * word) / wrap));
+}
+
 /** How large the letters of a title can be in the room it was given. Its own size when it was given none. */
 export function sizeInRoom(text: TextContent, canvas: Size): number {
   const { room, style } = text;

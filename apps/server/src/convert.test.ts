@@ -300,6 +300,18 @@ describe('small pictures', () => {
     expect(pixel(at('logo.png'), 800, 250)[3]).toBe(0);
   });
 
+  it.runIf(readsDrawings)('draws a logo that names no size in its own shape, without a square of nothing around it', async () => {
+    const svg = at('bare.svg');
+    writeFileSync(svg, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120"><rect width="420" height="120" fill="#ff0000"/></svg>');
+    const source = await open(svg);
+    expect(source).toMatchObject({ facts: { video: { width: 1000, height: 286 } } });
+    await convert.poster(source, true, at('bare.poster.png'));
+    const poster = await open(at('bare.poster.png'));
+    const { width, height } = poster.facts.video!;
+    expect(width / height).toBeCloseTo(3.5, 1);
+    expect(pixel(at('bare.poster.png'), Math.round(width / 2), 3)).toEqual([255, 0, 0, 255]);
+  });
+
   it('finds the cover of a song', async () => {
     const cover = make(at('cover.jpg'), '-f', 'lavfi', '-i', 'color=c=0x20c040:s=900x900', '-frames:v', '1', '-q:v', '2');
     const source = await open(make(at('song.mp3'), ...beep(0, 1), '-i', cover, '-map', '0', '-map', '1', '-c:v', 'copy', '-disposition:v', 'attached_pic', '-id3v2_version', '3'));

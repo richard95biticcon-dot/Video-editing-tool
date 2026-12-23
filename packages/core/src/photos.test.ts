@@ -3,7 +3,7 @@ import { overlap, titleSize, upright } from './boxes';
 import { makeAsset, makeClip } from './defaults';
 import type { Box, Size } from './layout';
 import { STILL } from './motion';
-import { photoFit, wordsOver, type WordRoom } from './photos';
+import { photoFit, samePicture, wordsOver, type WordRoom } from './photos';
 import { pictureOnCanvas, spotOnCanvas } from './picture';
 import { DEFAULT_TEXT_STYLE, mergeStyle } from './textStyles';
 import type { Asset, TextContent } from './types';
@@ -15,6 +15,16 @@ const table = makeAsset({ kind: 'image', name: 'table.jpg', width: 3000, height:
 const person = (y: number) => makeAsset({ kind: 'image', name: 'Priya.jpg', width: 3000, height: 2000, faces: { interval: 1, samples: [[{ x: 0.7, y, w: 0.12, h: 0.24 }]] } });
 const title: TextContent = { text: '4.9 out of 5, 212 reviews', width: 0.86, style: mergeStyle(DEFAULT_TEXT_STYLE, { font: 'Inter', size: 89, lineHeight: 1.05, box: { mode: 'none' } }) };
 const room: WordRoom = { left: 0.06, right: 0.94, top: 0.1, bottom: 0.72, wish: -0.24 };
+
+it('tells a smaller copy of a photo from another photo', () => {
+  const photo = (width: number, height: number, colors: string) => ({ width, height, tones: { colors, busy: '' } });
+  const large = photo(3000, 2000, 'b4682af6f1e6343f32------'.repeat(16));
+  expect(samePicture(large, photo(1200, 800, 'b5682bf5f1e6343e32------'.repeat(16)))).toBe(true);
+  expect(samePicture(large, photo(1200, 1200, large.tones.colors))).toBe(false);
+  expect(samePicture(large, photo(1200, 800, '2a68b4f6f1e6343f32------'.repeat(16)))).toBe(false);
+  expect(samePicture(large, photo(1200, 800, 'b4682af6f1e6343f32343f32'.repeat(16)))).toBe(false);
+  expect(samePicture({ ...large, tones: undefined }, { ...large, tones: undefined })).toBe(false);
+});
 
 function laid(asset: Asset, frame: Size, look = asset.tones?.main) {
   const { x, y } = photoFit(asset, frame, 0)!;

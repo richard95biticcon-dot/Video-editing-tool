@@ -38,6 +38,12 @@
   color: var(--text-3);
 }
 
+.shows {
+  margin: 0;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
 .part {
   display: grid;
   gap: 5px;

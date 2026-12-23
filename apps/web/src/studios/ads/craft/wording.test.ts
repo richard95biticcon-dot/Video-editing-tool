@@ -23,6 +23,7 @@ describe('asPain', () => {
 describe('asOutcome', () => {
   it.each([
     ['eggs slide right off', 'eggs that slide right off'],
+    ['My whole flat smells like a cabin', 'a whole flat that smells like a cabin'],
     ['Sleep through the night', 'a way to sleep through the night'],
     ['a pan for life', 'a pan for life'],
     ['calm mornings', 'calm mornings'],

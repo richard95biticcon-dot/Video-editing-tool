@@ -1,7 +1,7 @@
 /** Titles, shapes, colour cards, adjustment layers and captions. */
 import { z } from 'zod';
 import { swapper, unstarred } from '../accents';
-import { sizeInRoom } from '../boxes';
+import { sizeInRoom, widthForWords } from '../boxes';
 import { clearPlace, takenBy } from '../clearPlace';
 import { brandedCaptions, captionChoice, captionsFor, chooseCaptions, followBrand, pickedOut } from '../captionLook';
 import { CAPTION_PRESETS, captionFixes, captionPreset, goWithPicture, inkOn, pageWords, retimeWords, wordsText } from '../captions';
@@ -299,6 +299,7 @@ export const graphicsCommands = [
         text: { text: input.text, width: input.width ?? p.width, style: mergeStyle(mergeStyle(DEFAULT_TEXT_STYLE, p.style), input.style ?? {}), ...(input.follows ? { follows: input.follows } : {}) },
         ...(input.beat ? { beat: input.beat } : {}),
       });
+      if (input.width === undefined) clip.text!.width = widthForWords(clip.text!, ctx.seq);
       const { scale = 1, rotation = 0 } = p;
       Object.assign(clip.transform, { x: input.x ?? p.x ?? 0, y: input.y ?? keepSafe(p.y, textHeight(clip, ctx.seq), areaFor(ctx.project, ctx.seq)), scale, rotation });
       motions(ctx, clip, { in: input.in === undefined ? p.in : input.in, out: input.out === undefined ? p.out : input.out, loop: input.loop === undefined ? p.loop : input.loop });
@@ -332,6 +333,8 @@ export const graphicsCommands = [
         // A size that was asked for holds. Otherwise the words stay in the room they were given.
         if (input.style?.size !== undefined) delete clip.text.room;
         clip.text.style.size = sizeInRoom(clip.text, ctx.seq);
+        // Letters that grow take the room that a whole word needs, before one is cut in two.
+        if (input.width === undefined) clip.text.width = widthForWords(clip.text, ctx.seq);
         for (const key of ['size', 'tracking'] as const) if (input.style?.[key] !== undefined) delete clip.keyframes[`text.style.${key}`];
         if (input.readable ?? !!(input.preset && !namesColors(input.style))) beRead(ctx, { clip, track });
       }

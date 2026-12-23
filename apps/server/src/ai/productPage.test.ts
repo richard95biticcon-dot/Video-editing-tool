@@ -159,6 +159,20 @@ describe('other sources', () => {
     expect(found.images).toEqual(['https://static.soap.test/x/soap.jpg', 'https://static.soap.test/x/a,b/bar.webp', 'https://static.soap.test/x/bar.jpg']);
   });
 
+  it('reads what customers are quoted with on a page that small shops write by hand', async () => {
+    const found = await read(`<head><title>Fig candle</title><style>body{color:#343f32;background:#f6f1e6;font-family:Georgia,serif}.buy{background:#b4682a}</style></head><body>
+      <h1>Fig</h1><h2>What people say</h2><blockquote>Smells like a cabin.<cite>Priya</cite></blockquote><blockquote><p>“Third order.”</p><footer>— <cite>Tom, Leeds</cite></footer></blockquote><blockquote>Nobody signed this.</blockquote><h2>Good to know</h2><p>Sent in two days.</p>`);
+    expect(found.reviews).toEqual(['Smells like a cabin.', '“Third order.”', 'Nobody signed this.']);
+    expect(found.reviewers).toEqual({ 'Smells like a cabin.': 'Priya', '“Third order.”': 'Tom, Leeds' });
+    expect(found.headings).toEqual(['What people say', 'Good to know']);
+    expect(found.look).toEqual({ text: '#343f32', ground: '#f6f1e6', accent: '#b4682a', headingFont: 'Georgia,serif', bodyFont: 'Georgia,serif' });
+  });
+
+  it('takes the reviews that are written for search engines before those in the page', async () => {
+    const found = await read('<script type="application/ld+json">{"@type":"Product","name":"Mug","review":{"@type":"Review","author":{"@type":"Person","name":"Ann B."},"reviewBody":"Keeps tea hot."}}</script><blockquote>Our motto<cite>The founders</cite></blockquote>');
+    expect(found).toMatchObject({ reviews: ['Keeps tea hot.'], reviewers: { 'Keeps tea hot.': 'Ann B.' } });
+  });
+
   it('returns at most twelve pictures and leaves out drawings and thumbnails', async () => {
     const image = [...Array.from({ length: 20 }, (_, i) => ({ url: `/p${i}.jpg`, width: 500 + i })), { url: '/a.svg', width: 9000 }, { url: '/b.jpg', width: 90 }];
     const { images } = await read(`<script type="application/ld+json">${JSON.stringify({ '@type': 'Product', name: 'x', image })}</script>`);

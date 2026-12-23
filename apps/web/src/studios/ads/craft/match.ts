@@ -1,5 +1,5 @@
 /** Finds footage in the library for a beat or a hook, from everything known about a file: its name, tags, description, what was asked of the AI, and what is said in it. */
-import { bringsVoice, type Asset, type AssetRole, type BeatSource, type Product, type Project, type TranscriptWord, type Transcripts } from '@cutroom/core';
+import { bringsVoice, samePicture, type Asset, type AssetRole, type BeatSource, type Product, type Project, type TranscriptWord, type Transcripts } from '@cutroom/core';
 import { getShot, type BeatRole } from '@cutroom/core/marketing';
 import { keywords, sameLine } from './wording';
 
@@ -173,6 +173,12 @@ export interface Place extends Wanted {
 
 /** Twice in a row, the same photo looks like a mistake. */
 const IN_A_ROW = 30;
+/** The product itself, shown again and again, is better than something else out of the same shop. Only twice in a row is worse. */
+const OTHERS_TOO = 40;
+const SEVERAL = /(?:^|\P{L})(?:both|two|three|four|five|six|trio|duo|range|collection|bundle|scents|flavou?rs|colou?rs|sizes)(?!\p{L})/iu;
+const RANGE = new RegExp(`${SEVERAL.source}|(?:^|\\P{L})(?:all|family|group|set)(?!\\p{L})`, 'iu');
+/** "all three scents.jpg" shows the whole range. An upright ad shows only the middle of it, and that may be another product. */
+const showsOthers = ({ name }: Asset, { ad: { product } }: Library, { vo }: Wanted): boolean => RANGE.test(name) && !RANGE.test(product.name) && !SEVERAL.test(vo);
 
 /**
  * One picture for each place that has none, best matches first over all of them together, so the only close-up goes to the beat that needs it most. A
@@ -183,9 +189,14 @@ export function fillPictures(places: readonly Place[], project: Library, transcr
   const open = new Map(places.flatMap((p) => (p.assetId || p.settled ? [] : [[p.id, p] as const])));
   const shown = new Map(places.flatMap((p) => (p.assetId ? [[p.id, p.assetId] as const] : [])));
   const chosen: Filled[] = [];
-  const timesOf = (id: string) => [...shown.values()].filter((other) => other === id).length;
-  const worth = (w: Place, { score, asset: { id, kind, duration, hasAlpha } }: Match) =>
-    score - timesOf(id) * (kind === 'video' && duration > w.seconds * 2 ? 6 : 14) - (kind === 'image' && w.beside?.some((other) => shown.get(other) === id) ? IN_A_ROW : 0) - (hasAlpha && !score ? 1 : 0);
+  // The page of a shop and the folder of its owner often hold the same photo, once small and once large.
+  const alike = (id: string, other: string | undefined) => id === other || (!!project.assets[id] && !!project.assets[other ?? ''] && samePicture(project.assets[id], project.assets[other!]!));
+  const timesOf = (id: string) => [...shown.values()].filter((other) => alike(id, other)).length;
+  const worth = (w: Place, { score, asset }: Match) => {
+    const { id, kind, duration, hasAlpha } = asset;
+    const again = timesOf(id) * (kind === 'video' && duration > w.seconds * 2 ? 6 : 14);
+    return score - again - (kind === 'image' && w.beside?.some((other) => alike(id, shown.get(other))) ? IN_A_ROW : 0) - (hasAlpha && !score ? 1 : 0) - (kind === 'image' && showsOthers(asset, project, w) ? OTHERS_TOO : 0);
+  };
   const give = (w: Place, match: Match) => {
     const { asset } = match;
     const times = timesOf(asset.id);

@@ -63,7 +63,9 @@ function Pauses({ why }: { why: string | undefined }) {
     const done = run('tighten_speech', { maxPause, fillers, reactions }, how);
     if (!done?.output.removedSeconds) return false;
     if (smooth && jumpsNow(getProject().sequences[on]).length) run('smooth_jumps', {}, how);
-    toast(`${done.output.removedSeconds.toFixed(1)} seconds shorter.`, { tone: 'ai', life: 8000, detail: `${plural(done.output.pauses, 'pause')} and ${plural(done.output.fillers, 'filler word')} are gone.`, action: { label: 'Undo', run: undo } });
+    const { removedSeconds, pauses, fillers: said } = done.output;
+    const gone = [pauses && plural(pauses, 'pause'), said && plural(said, 'filler word')].filter(Boolean).join(' and ');
+    toast(`${removedSeconds.toFixed(1)} seconds shorter.`, { tone: 'ai', life: 8000, detail: `Gone: ${gone}.`, action: { label: 'Undo', run: undo } });
   };
   return (
     <QuickJob id="jobs.pauses" title="Cut out the pauses" words="silence filler um uh tighten speech jump cut" why={why} action="Cut them out" work={work} about={`Takes out dead air and filler words and closes the gaps. Music stays whole.${useUnheard()}`}>
