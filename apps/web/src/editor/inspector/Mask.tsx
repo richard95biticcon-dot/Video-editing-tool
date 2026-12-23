@@ -8,10 +8,11 @@ import { setView, useView } from '../../state/view';
 import { Button, IconButton } from '../../ui';
 import { fillWith, letGo, throughOf } from '../inside';
 import { maskNow, outlineEdits, startDrawing, useDrawing } from '../preview/drawing';
+import { useCorrections } from '../preview/mark';
 import { localFrame, useProperty } from '../properties';
 import { restingBox } from './clips';
 import { Actions, ChoiceRow, PairRow, SelectRow, SliderRow, ToggleRow, plain, resettable, type PairItem } from './fields';
-import { Looking, markAgain, tell } from './following';
+import { CorrectionsRow, Looking, markAgain, tell } from './following';
 import making from './making.module.css';
 import { Group, Part } from './section';
 import { useWork } from './work';
@@ -112,19 +113,22 @@ function MaskButtons({ clip }: { clip: Clip }) {
   // What was found before the playhead stays, so that a mask can be put right where it slipped.
   const go = () => start(async () => {
     const done = await follow(insideMask(clip.id, clip.start + localFrame(clip)), { for: 'mask', shape, grow: 1, goOn: follows }, follows ? { back: false, on: true } : BOTH);
-    if (done) tell('The mask goes along', done, markAgain(done, () => setView({ overlay: 'mask' }), 'Put it right there'));
+    if (done) tell('The mask goes along', done, markAgain(done, () => { useCorrections.setState({ onwards: true }); setView({ overlay: 'mask' }); }, 'Put it right there'));
   });
   return (
-    <Part words="track follow draw again">
-      <Actions>
-        {film && (
-          <Button size="sm" icon={<Crosshair size={13} />} title={follows ? 'Put the mask right where it slipped, then follow on from there' : 'Finds what is inside the mask in every other frame. Free, on this computer'} onClick={go}>
-            {follows ? 'Follow on from here' : 'Follow what is in it'}
-          </Button>
-        )}
-        {shape === 'path' && <Button size="sm" icon={<PenTool size={13} />} onClick={() => startDrawing(clip.id)}>Draw it again</Button>}
-      </Actions>
-    </Part>
+    <>
+      {follows && <CorrectionsRow />}
+      <Part words="track follow draw again">
+        <Actions>
+          {film && (
+            <Button size="sm" icon={<Crosshair size={13} />} title={follows ? 'Put the mask right where it slipped, then follow on from there' : 'Finds what is inside the mask in every other frame. Free, on this computer'} onClick={go}>
+              {follows ? 'Follow on from here' : 'Follow what is in it'}
+            </Button>
+          )}
+          {shape === 'path' && <Button size="sm" icon={<PenTool size={13} />} onClick={() => startDrawing(clip.id)}>Draw it again</Button>}
+        </Actions>
+      </Part>
+    </>
   );
 }
 

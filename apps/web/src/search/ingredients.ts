@@ -109,7 +109,7 @@ export function ingredients(): Entry[] {
     ...under('Elements', Shapes, [
       ...GRAPHICS.map(element('graphic card overlay')), ...MARKS.map(element('mark drawn by hand draw annotate')), element('draw')(ROUTE), ...SCENES.map(element('overlay')), ...COMBINATIONS.map(element('layout combination')), ...also(SHAPES.map(element('shape'))),
       ...stickerGroups(useElements.getState()).flatMap((g) => g.all).map((sticker): Row => ({ ...element('emoji')(sticker), label: `Sticker: ${sticker.name}`, run: () => void add(sticker) })),
-      ...signOffs(useElements.getState()).map((way): Row => ({ ...element('ending closing brand')(way), label: `Sign-off: ${way.name}`, run: () => void add(way) })),
+      ...signOffs(useElements.getState()).map((way): Row => ({ ...element('ending closing brand end screen card outro last')(way), label: `Sign-off: ${way.name}`, run: () => void add(way) })),
       { ...element('brand watermark')(LOGO), blocked: !getProject().brand.logoAssetId && 'Put your logo in the brand kit first.' },
       { id: 'element.adjustment', label: 'Adjustment layer', detail: 'A look or an effect on it changes everything below.', words: 'empty clip grade everything', icon: Layers, run: addAdjustment },
       { id: 'element.color', label: 'Colour card', detail: 'A full frame of one colour.', words: 'solid background black color matte', icon: Blend, run: () => addColor(getProject().brand.colors[0] ?? '#000000') },

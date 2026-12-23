@@ -54,6 +54,8 @@ export function Roles({ ids }: { ids: string[] }) {
         setRows((now) => ({ ...now, [id]: { role: said.role ?? now[id]?.role ?? null, why: said.description, sure: true, said } }));
         setAsking(++done);
       }, mine.signal);
+      const left = visible.length - done;
+      if (left > 0) toast(`Claude said nothing about ${done ? plural(left, 'file') : 'these files'}.`, { detail: 'They keep their guess. Say what they are yourself, or let Claude look once more.' });
     } catch (error) {
       if (!mine.signal.aborted) showError(error, 'Claude could not look at the files.');
     }

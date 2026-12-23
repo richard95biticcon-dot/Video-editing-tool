@@ -1,5 +1,6 @@
 import { makeAsset } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
+import type { Table } from '../../lib/table';
 import { columnsSeen } from './seen';
 
 const assets = Object.fromEntries(['front.jpg', 'kids.jpg', 'logo.png'].map((name) => [name, makeAsset({ id: name, kind: 'image', name, width: 800, height: 800 })]));
@@ -11,8 +12,8 @@ const table = {
   ],
 };
 const lines = (...texts: string[]) => texts.map((text, i) => ({ id: String(i), text }));
-const seen = (texts: string[], pictures: string[] = [], given = table) => {
-  const found = columnsSeen(lines(...texts), pictures, given, assets);
+const seen = (texts: string[], pictures: string[] = [], given: Table = table, product = '') => {
+  const found = columnsSeen(lines(...texts), pictures, given, assets, product);
   return found && { row: found.row, texts: Object.fromEntries(found.texts), pictures: Object.fromEntries(found.pictures) };
 };
 
@@ -28,11 +29,26 @@ describe('columns that a pattern shows already', () => {
   });
 
   it('are not guessed from half a word, half a number or a bare one', () => {
-    expect(seen(['24 reasons', 'Only €39.50', 'HALDEN 24', 'Haldens'])).toBeNull();
+    expect(seen(['24 reasons', 'HALDEN 24', 'Haldens'])).toBeNull();
+    // Not "{Price}.50". It has a price, though, and the table has a column of them.
+    expect(seen(['Only €39.50'])).toEqual({ row: null, texts: { 0: 'Only {Price}' }, pictures: {} });
     expect(seen(['Something else'], ['logo.png'])).toBeNull();
     // A price without its currency in the table, as a CSV has it.
     const bare = { ...table, rows: table.rows.map((r) => ({ ...r, Price: r.Price.slice(1) })) };
     expect(seen(['Only €39', '39 people'], [], bare)?.texts).toEqual({ 0: 'Only €{Price}' });
+  });
+
+  it('are found by their names when the table is about other things', () => {
+    const pattern = ['Fig candle', 'Only £28', 'Fig candle, £28', '60 in a batch'];
+    expect(seen(pattern, [], table, 'Fig candle')).toEqual({ row: null, texts: { 0: '{Product}', 1: 'Only {Price}', 2: '{Product}, {Price}' }, pictures: {} });
+    const shopify = { columns: ['Handle', 'Title', 'Variant Compare At Price', 'Variant Price'], rows: [{ Handle: 'a-b', Title: 'Rose', 'Variant Compare At Price': '40', 'Variant Price': '32' }, { Handle: 'c-d', Title: 'Sage', 'Variant Compare At Price': '', 'Variant Price': '18' }] };
+    expect(seen(pattern, [], shopify, 'Fig candle')?.texts).toEqual({ 0: '{Title}', 1: 'Only £{Variant Price}', 2: '{Title}, £{Variant Price}' });
+    // Which of two prices is the new one?
+    expect(seen(['Was £40', 'Now £28'], [], table)).toBeNull();
+  });
+
+  it('are the price too when the row of this product has another one, and that row is not made yet', () => {
+    expect(seen(['Halden 24', 'Only €45'], [], table, 'Halden 24')).toEqual({ row: null, texts: { 0: '{Product}', 1: 'Only {Price}' }, pictures: {} });
   });
 
   it('are every place where a value stands', () => {

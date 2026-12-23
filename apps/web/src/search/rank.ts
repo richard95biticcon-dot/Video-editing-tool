@@ -19,13 +19,15 @@ interface Reading {
   label: string;
   names: string[];
   words: string[];
+  /** The words as written, to find several of them that belong together. */
+  said: string;
   around: string[];
 }
 /** Read once: the same few hundred things are ranked again with every letter. */
 const known = new WeakMap<Findable, Reading>();
 function read(item: Findable): Reading {
   let reading = known.get(item);
-  if (!reading) known.set(item, (reading = { label: plain(item.label), names: split(item.label), words: split(item.words ?? ''), around: [...split(item.group), ...split(item.detail ?? '')] }));
+  if (!reading) known.set(item, (reading = { label: plain(item.label), names: split(item.label), words: split(item.words ?? ''), said: ` ${split(item.words ?? '').join(' ')} `, around: [...split(item.group), ...split(item.detail ?? '')] }));
   return reading;
 }
 
@@ -54,7 +56,7 @@ function points(word: string, { label, names, words, around }: Reading): number 
 
 /** Words that may be missing: "remove the background", "how do I split a clip", "circle something". */
 const SMALL: ReadonlySet<string> = new Set([
-  'a', 'add', 'an', 'and', 'at', 'can', 'do', 'for', 'get', 'how', 'i', 'in', 'is', 'it', 'make', 'me', 'more', 'my', 'of', 'on', 'please', 'put', 'some', 'something', 'the', 'this', 'to', 'want', 'with',
+  'a', 'add', 'an', 'and', 'as', 'at', 'can', 'change', 'do', 'for', 'get', 'how', 'i', 'in', 'is', 'it', 'little', 'make', 'me', 'more', 'my', 'of', 'on', 'please', 'put', 'some', 'something', 'the', 'this', 'to', 'too', 'very', 'want', 'with',
 ]);
 
 /** Null when one of the typed words is nowhere to be found. */
@@ -70,8 +72,13 @@ export function score(query: string, item: Findable): number | null {
   }
   if (!sum) return null;
   const all = plain(query).trim();
+  // "Add my logo" is about the logo.
+  const about = wanted.filter((word) => !SMALL.has(word)).join(' ');
+  const named = [all, about].map((text) => (!text ? 0 : reading.label === text ? 8 : reading.label.startsWith(text) ? 4 : 0));
+  // "Picture in picture" and "split screen" say more than their words do one by one.
+  const together = wanted.length > 1 && reading.said.includes(` ${wanted.join(' ')} `) ? 6 : 0;
   // An average, so that a second word narrows the list down instead of lifting whatever has many words.
-  return sum / wanted.length + (reading.label === all ? 8 : reading.label.startsWith(all) ? 4 : 0) - (item.blocked ? 3 : 0);
+  return sum / wanted.length + together + Math.max(...named) - (item.blocked ? 3 : 0);
 }
 
 /** The best first, and in the order of the list where they fit equally well. What was used lately counts for more. `recent` holds ids, the last one used first. */

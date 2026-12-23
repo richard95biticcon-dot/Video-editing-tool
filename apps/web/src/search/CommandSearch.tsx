@@ -12,7 +12,7 @@ import { getSequence } from '../state/project';
 import { currentFrame, seekSeconds } from '../state/transport';
 import { askCopilot } from '../state/view';
 import { Dialog } from '../ui';
-import { inEditor, on, type Entry } from './entries';
+import { apart, inEditor, on, type Entry } from './entries';
 import { functions } from './functions';
 import { ingredients, yours } from './ingredients';
 import { ranked } from './rank';
@@ -65,7 +65,7 @@ function Finder({ mode, onPick }: { mode: Mode; onPick: (entry: Entry) => void }
     if (!saved) loadShelf();
   }, []);
   // How things stand is read once: the list must not change under the pointer while the AI works behind it.
-  const all = useMemo(() => [...functions(mode), ...yours(saved ?? [], mode), ...inEditor(mode, ingredients()), ...things(mode)], [mode, saved]);
+  const all = useMemo(() => apart([...functions(mode), ...yours(saved ?? [], mode), ...inEditor(mode, ingredients()), ...things(mode)]), [mode, saved]);
   const typed = query.trim();
   const onLine = useMemo(() => (typed.length > 1 ? clips() : []), [typed.length > 1]);
   const { hits, cut } = useMemo(() => {

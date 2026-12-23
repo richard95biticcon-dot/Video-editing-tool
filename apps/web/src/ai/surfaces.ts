@@ -9,7 +9,7 @@ import { ApiFailure } from '../lib/api';
 import { followFlatThing, snapToEdges } from '../local';
 import { getProject, getSequence, run, runTogether, type Edit, type RunOptions } from '../state/project';
 import { runTask } from '../state/tasks';
-import { BOTH, footage, remind, watch, whereabouts, type Extra, type Followed } from './seeing';
+import { BOTH, footage, remind, shownDuring, watch, whereabouts, type Extra, type Followed } from './seeing';
 
 /** From the top left, clockwise, as fractions of the frame from its centre. */
 export type Corners = readonly [topLeft: FramePoint, topRight: FramePoint, bottomRight: FramePoint, bottomLeft: FramePoint];
@@ -138,7 +138,7 @@ export async function followSurface(clipId: string, frame: number, { ways = BOTH
   if (!ground || !corners) throw nothingThere();
   const { clip, asset } = footage(ground.clip.id);
   const mark: FlatSighting = { t: ground.t, at: ground.swap(ground.into(corners)) };
-  const seen = clip.kind === 'image' ? { runs: [[mark]], lost: [], unsure: [] } : await watch('Following something flat in', { clip, asset }, ways, signal, (part, way, work) => followFlatThing(asset, mark, part, way, work));
+  const seen = clip.kind === 'image' ? { runs: [[mark]], lost: [], unsure: [] } : await watch('Following something flat in', { clip, asset, part: shownDuring(clip, [lying(clipId).clip], frame) }, ways, signal, (part, way, work) => followFlatThing(asset, mark, part, way, work));
   const runs = seen.runs.map((path) => path.map(({ t, at }) => ({ t, at: ground.swap(at) })));
   const group: RunOptions = how ?? { group: `surface ${clipId} ${Date.now()}`, groupTitle: 'Follow a surface' };
   const done = run('follow_surface', { clipId: clip.id, onto: clipId, runs, goOn }, group)?.output;

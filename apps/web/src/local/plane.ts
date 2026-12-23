@@ -20,6 +20,20 @@ export function shareInside(quad: Quad, width: number, height: number): number {
   return inside / 100;
 }
 
+/** How wide it is seen, 0 for a line, and how many times farther away its farthest corner is than its nearest. */
+function seenFrom(quad: Quad): [open: number, lean: number] {
+  const area = Math.abs(quad.reduce((sum, [x, y], i) => sum + x * quad[(i + 1) % 4]![1] - quad[(i + 1) % 4]![0] * y, 0)) / 2;
+  const [, , , , , , g, h] = fromSquare(quad);
+  const far = [1, 1 + g, 1 + g + h, 1 + h];
+  return [area / (meanSide(quad) || 1) ** 2, Math.max(...far) / Math.min(...far)];
+}
+
+/** Whether something flat can look like that. Seen nearly from its edge nothing can lie on it, and no camera makes one end of it several times larger. What was marked so may stay so. */
+export function believable(quad: Quad, marked: Quad): boolean {
+  const [[open, lean], [openAtFirst, leanAtFirst]] = [seenFrom(quad), seenFrom(marked)];
+  return open > Math.min(0.12, 0.7 * openAtFirst) && lean < Math.max(3, 1.4 * leanAtFirst);
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // What it looks like
 
@@ -606,11 +620,11 @@ export class Plane {
   /** How well the places it was found at were rated so far. */
   private rating: number;
 
-  constructor(picture: Pyramid, quad: Quad) {
-    this.face = new Face(picture, quad);
-    this.lines = this.face.clear(picture, quad);
-    this.last = quad;
-    this.rating = this.onLines(picture, quad) + 0.25;
+  constructor(picture: Pyramid, private readonly marked: Quad) {
+    this.face = new Face(picture, marked);
+    this.lines = this.face.clear(picture, marked);
+    this.last = marked;
+    this.rating = this.onLines(picture, marked) + 0.25;
   }
 
   /** Whether there is anything on it or around it to recognise it by. */
@@ -633,7 +647,7 @@ export class Plane {
     const inside = shareInside(guess, width, height);
     const found = this.look(picture, guess, inside);
     const ratio = found ? meanSide(found.quad) / meanSide(this.last) : 0;
-    const sure = found !== null && found.share > ENOUGH && found.off < this.slack(inside) && ratio < JUMP && ratio > 1 / JUMP && shareInside(found.quad, width, height) > GONE;
+    const sure = found !== null && found.share > ENOUGH && found.off < this.slack(inside) && ratio < JUMP && ratio > 1 / JUMP && shareInside(found.quad, width, height) > GONE && believable(found.quad, this.marked);
     const quad = sure ? found.quad : guess;
     // What is out of sight slows down, or it would leave the picture on its own. What is leaving it goes on.
     const on = inside < 0.6 ? 1 : 0.8;

@@ -7,6 +7,7 @@ import { getSequence, undo, useSequence } from '../../state/project';
 import { cancelJob } from '../../state/tasks';
 import { seek } from '../../state/transport';
 import { Button, IconButton, Progress } from '../../ui';
+import { useCorrections } from '../preview/mark';
 import { ChoiceRow, plain } from './fields';
 import { active } from './remake';
 import { Part } from './section';
@@ -70,6 +71,16 @@ export function Follower({ name, from, to, onGoOn, end, onEnd }: { name: string;
       <IconButton size="sm" label={end} icon={<X size={13} />} onClick={onEnd} />
     </div>
   );
+}
+
+const CORRECTIONS = [
+  { value: 'all' as const, label: 'Everywhere', title: 'What you move is put right for the whole path' },
+  { value: 'on' as const, label: 'From here on', title: 'For something that slipped here. What comes before the playhead stays as it is' },
+];
+/** Where a change by hand counts, for something that goes along already. */
+export function CorrectionsRow() {
+  const onwards = useCorrections((s) => s.onwards);
+  return <ChoiceRow label="Corrections" words="correct drift slipped moved corner" options={CORRECTIONS} property={plain<'all' | 'on'>(onwards ? 'on' : 'all', (v) => useCorrections.setState({ onwards: v === 'on' }), () => {})} />;
 }
 
 export type Direction = 'both' | 'on' | 'back';

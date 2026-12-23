@@ -1,6 +1,6 @@
 /**
- * What the menus of a clip and of a track offer besides what has a key: other names for it, and what it takes. The menus
- * leave out what does not fit; the search still finds it, and says why it cannot be done.
+ * What the menus of a clip and of a track offer besides what has a key, which is in keys/catalog.ts: other names for it, and what it
+ * takes. The menus leave out what does not fit; the search still finds it, and says why it cannot be done.
  */
 export type Known = Readonly<Record<string, readonly [words: string, needs: string]>>;
 
@@ -26,10 +26,6 @@ export const CLIP_MENU: Known = {
   'Paste look: Sound': ['attributes volume equalizer eq fade studio voice same copy', COPIED],
   Replace: ['swap change exchange switch other another different file media footage shot take picture sound', 'Select one video, picture, sound or colour card first.'],
   'Swap places': ['exchange switch trade two shots positions order reorder rearrange', 'Select two clips of the same kind first.'],
-  Group: ['together join', 'Select two clips or more first.'],
-  Link: ['join sync picture and sound', 'Select two clips or more first.'],
-  Unlink: ['separate picture from sound', 'Select a clip that is linked to another one first.'],
-  Ungroup: ['separate', 'Select a clip of a group first.'],
   'Line up by sound': ['sync synchronise synchronize external microphone recorder second camera multicam', 'Select the clips of two recordings of the same event first.'],
   'Camera and screen: Show both apart': ['facecam webcam stream gaming tutorial split large', SCREEN],
   'Camera and screen: Only the camera': ['facecam webcam stream person', SCREEN],
@@ -45,12 +41,11 @@ export const CLIP_MENU: Known = {
   'Arrange what lies on this shot': ['logo title button place position layout overlap tidy order', 'Select a logo, a title or a button that lies over a clip first.'],
   'Make it readable': ['contrast legible colour color outline label box text title caption hard to read', 'Select a title or a caption first.'],
   'Put captions in the clear': ['subtitles position height place move faces mouth cover buttons safe zone', 'Select a caption first.'],
-  'Studio voice': ['enhance speech improve voice clean up noise hiss fan hum rumble echo reverb room sibilance even loudness podcast phone microphone denoise one click', 'Select a clip in which somebody speaks first.'],
+  'Studio voice': ['enhance speech improve voice clean up background noise hiss fan hum rumble echo reverb room sibilance even loudness podcast phone microphone denoise one click', 'Select a clip in which somebody speaks first.'],
   'Cut shots to it': ['beat beats montage rhythm sync song music video automatic auto cut reel', 'Select a piece of music first.'],
   'Cut it to fit the video': ['music end ending length shorter longer loop repeat fit song outro', 'Select a piece of music first.'],
   Loop: ['sound repeat endless begin again round and round seamless background draw out longer', 'Select a sound first.'],
   'Blend with the clip before': ['crossfade cross fade sound audio transition', 'Select a sound that touches the one before it first.'],
-  Nest: ['compound clip precompose nested sequence', 'Select clips with a picture first.'],
   'Open nested sequence': ['compound clip step inside', 'Select a nested sequence first.'],
   'Take it apart': ['unnest compound clip decompose ungroup expand flatten nested sequence', 'Select one nested sequence first.'],
   'Show in media library': ['reveal file bin find', 'Select one clip that comes from a file first.'],
@@ -63,7 +58,7 @@ export const CLIP_MENU: Known = {
   'Paint beyond the edges': ['outpaint extend expand uncrop widen wider fill the frame black bars reframe vertical landscape generative more of the scene', 'Select one video or picture first.'],
   'Take something out': ['remove object erase eraser inpaint person logo watermark sign cable microphone clean plate content aware fill', 'Select one video or picture first.'],
   'Background sound': ['ambience ambient atmosphere room tone soundscape noise foley nature rain wind street traffic sea crowd cafe loop audio for this picture', 'Select a video, a picture or a nested sequence first.'],
-  'Clean up this voice': ['noise wind traffic echo hum isolate denoise restore speech', 'Select a clip in which somebody speaks first.'],
+  'Clean up this voice': ['background noise wind traffic echo hum isolate denoise restore speech', 'Select a clip in which somebody speaks first.'],
   'Say it in another voice': ['voice changer conversion convert speech to speech swap speaker narrator anonymous disguise', 'Select a clip in which somebody speaks first.'],
   'Split voice, music and effects': ['separate stems take apart unmix isolate vocals instrumental karaoke remove music dialogue background speakers', 'Select a clip with sound first.'],
   'Say this line differently': ['translation dub correct change words again', 'Select a line on the voice track of a translated timeline first.'],

@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { describeClip } from '../describe';
 import { clipAtFrame, makeLayer } from '../evaluate';
-import { hiddenBetween, keysFor, sightingAt, spotPaths, type Sighting } from '../follow';
+import { hiddenBetween, isFollowed, keysFor, sightingAt, spotPaths, type Sighting } from '../follow';
 import { sampleKeyframes } from '../ease';
 import { croppedBox, clipSize, layerBox } from '../layout';
 import { applyMap, pictureOnCanvas, spotOnCanvas, type Spot } from '../picture';
+import { readProperty } from '../properties';
 import { packShake } from '../steady';
 import { sourceTimeAt } from '../timeline';
 import type { Clip } from '../types';
@@ -221,6 +222,26 @@ describe('moving a whole path', () => {
     // Before second 0.5 it is out of sight, and out of sight has no size to start from.
     expect(() => ed.run('shift_path', { clipId: id, path: `effects.${effectId}.width`, t: 0, v: 0.5 })).toThrow(/nothing to resize/);
     expect(() => ed.run('shift_path', { clipId: id, path: 'transform.x', t: 0, v: 0.5 })).toThrow(/is not animated/);
+  });
+});
+
+describe('something that slipped', () => {
+  it('is put right from a moment on, and what comes before stays as it was', () => {
+    const { ed, id } = start();
+    const upright = (t: number): Spot => ({ ...truth(t), turn: 0 });
+    ed.run('follow_with_mask', { clipId: id, runs: [film(0, 8, upright)], grow: 1 });
+    const at = (path: string, frame: number) => sampleKeyframes(ed.clip(id).keyframes[path], frame, readProperty(ed.clip(id), path)!);
+    const before = [0, 58, 59, 60, 61, 90].map((f) => at('mask.x', f));
+    ed.run('shift_path', { clipId: id, path: 'mask.x', t: 2, v: before[3]! + 0.1, onwards: true });
+    expect([0, 58, 59, 60, 61, 90].map((f) => at('mask.x', f))).toEqual(before.map((x, i) => expect.closeTo(i < 3 ? x : x + 0.1, 3)));
+    expect(isFollowed(ed.clip(id).keyframes['mask.x'])).toBe(true);
+    // Its rotation stood still until now, and only gets the two points that say when it changed.
+    expect(ed.clip(id).keyframes['mask.rotation']).toBeUndefined();
+    ed.run('shift_path', { clipId: id, path: 'mask.rotation', t: 2, v: 20, onwards: true });
+    expect([0, 59, 60, 90].map((f) => at('mask.rotation', f))).toEqual([0, 0, 20, 20]);
+    // Going on from there keeps what was right before.
+    ed.run('follow_with_mask', { clipId: id, runs: [film(4, 8, upright)], grow: 1, goOn: true });
+    expect([0, 58, 59].map((f) => at('mask.x', f))).toEqual(before.slice(0, 3).map((x) => expect.closeTo(x, 2)));
   });
 });
 

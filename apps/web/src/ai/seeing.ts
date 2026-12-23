@@ -3,7 +3,7 @@
  * without a key, and writes down what it found as ordinary edits. Buttons and the copilot both use this.
  */
 import {
-  ROOMY, allClips, appearances, clipEnd, clipSize, clipSource, clockTime, croppedBox, exactFps, findClip, hiddenBetween, layerBox, makeLayer, maskOnBox, mergeRanges, pictureOnCanvas, positionOfSourceTime, spotFromCanvas, spotOnCanvas,
+  ROOMY, allClips, appearances, clipEnd, clipSize, clipSource, clockTime, croppedBox, exactFps, findClip, hiddenBetween, layerBox, makeLayer, maskOnBox, mergeRanges, pictureOnCanvas, positionOfSourceTime, sourceTimeAt, spotFromCanvas, spotOnCanvas,
   takingTurns, unmeasured, type Appearance, type Asset, type Box, type Clip, type CommandInput, type Range, type Sighting, type Spot, type Track,
 } from '@cutroom/core';
 import { ApiFailure } from '../lib/api';
@@ -94,9 +94,18 @@ export function insideMask(clipId: string, frame: number): Marked {
 
 export const BOTH: Ways = { back: true, on: true };
 
+/** What a clip shows of its file while others are on screen, and at the moment something was marked. A sticker of four seconds needs no look at an hour of film. */
+export function shownDuring(clip: Clip, others: readonly Clip[], frame: number): Range {
+  const { fps } = getSequence();
+  const from = Math.max(clip.start, Math.min(frame, ...others.map((c) => c.start)));
+  const to = Math.min(clipEnd(clip), Math.max(frame + 1, ...others.map(clipEnd)));
+  const [a, b] = [from, to].map((f) => sourceTimeAt(clip, f - clip.start - 0.5, fps)) as [number, number];
+  return { start: Math.min(a, b), end: Math.max(a, b) };
+}
+
 /** Watches what a clip shows of its file. Before and after are meant as seen on the timeline, which is the other way round when it runs backwards. */
-export const watch = <T>(title: string, { clip, asset }: { clip: Clip; asset: Asset }, { back, on }: Ways, signal: AbortSignal | undefined, look: (part: Range, ways: Ways, work: Work) => Promise<T>): Promise<T> =>
-  runTask({ title: `${title} ${asset.name}`, kind: 'analyze', assetId: asset.id, ...(signal ? { signal } : {}) }, (work) => look(clipSource(clip, getSequence().fps), clip.reversed ? { back: on, on: back } : { back, on }, work)).done;
+export const watch = <T>(title: string, { clip, asset, part = clipSource(clip, getSequence().fps) }: { clip: Clip; asset: Asset; part?: Range | undefined }, { back, on }: Ways, signal: AbortSignal | undefined, look: (part: Range, ways: Ways, work: Work) => Promise<T>): Promise<T> =>
+  runTask({ title: `${title} ${asset.name}`, kind: 'analyze', assetId: asset.id, ...(signal ? { signal } : {}) }, (work) => look(part, clip.reversed ? { back: on, on: back } : { back, on }, work)).done;
 
 /** Where something was lost and where it may be something else, in seconds of the timeline, for whoever comes from the moment at which it was marked. */
 export function whereabouts(clip: Clip, marked: number, { lost, unsure }: { lost: readonly { t: number; why: 'left' | 'covered' | 'cut'; back?: number }[]; unsure: readonly Range[] }): Pick<Followed, 'lost' | 'unsure'> {
@@ -116,7 +125,7 @@ export async function follow({ clipId, frame, box }: Marked, use: Use, ways = BO
   const mark: Sighting = { t: layer.sourceTime, ...spotFromCanvas(pictureOnCanvas(layer, asset, seq), box) };
   const seen = clip.kind === 'image'
     ? { runs: [[mark]], lost: [], unsure: [] }
-    : await watch('Following something in', { clip, asset }, ways, signal, (part, way, work) => followThing(asset, mark, part, way, work));
+    : await watch('Following something in', { clip, asset, part: use.for === 'pin' ? shownDuring(clip, use.clipIds.flatMap((id) => findClip(seq, id)?.clip ?? []), frame) : undefined }, ways, signal, (part, way, work) => followThing(asset, mark, part, way, work));
   const { runs } = seen;
   // The clip may have been moved while the film was watched.
   const now = footage(clipId).clip;

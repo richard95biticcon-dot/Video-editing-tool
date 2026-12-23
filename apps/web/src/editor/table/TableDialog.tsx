@@ -47,14 +47,15 @@ function take(text: string, file: string): boolean {
   return table.rows.length > 0;
 }
 
-/** Puts the columns into a pattern that has none yet, where it shows what one of the rows says. Returns that row. */
+/** Puts the columns into a pattern that has none yet, where it shows what one of the rows says or what the columns are called. Returns the row that it shows. */
 function putColumns(seq: Sequence | undefined, table: Table): number | null {
   const project = getProject();
   if (!seq || fieldsOf(seq, project).length) return null;
   const lines = linesOf(project, seq);
   const clips = picturesIn(project, seq);
   const ids = [...new Set(clips.map((c) => c.assetId!))];
-  const seen = columnsSeen(lines, ids, table, project.assets);
+  const { callIt, name } = project.ad.product;
+  const seen = columnsSeen(lines, ids, table, project.assets, lines.some((l) => l.text.includes(name)) ? name : callIt);
   if (!seen) return null;
   const edits: Edit[] = [
     ...lines.flatMap((line) => (seen.texts.has(line.id) ? [line.edit(seen.texts.get(line.id)!, line.own)] : [])),

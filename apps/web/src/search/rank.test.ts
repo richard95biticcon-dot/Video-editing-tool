@@ -46,8 +46,15 @@ describe('finding', () => {
     expect(found('make it slow')).toEqual(['Stretch: drag an end to change the speed']);
     expect(ranked('circle something at the price', [item('Drawn circle', 'Elements', 'ring round price')])).toHaveLength(1);
     expect(ranked('fade in', [item('Fade: goes out'), item('Fade: comes in')]).map((i) => i.label)).toEqual(['Fade: comes in', 'Fade: goes out']);
+    expect(ranked('add my logo', [item('Over the film', 'Elements', 'logo at the end add'), item('Logo', 'Elements', 'watermark', { blocked: 'None yet.' })])[0]!.label).toBe('Logo');
     // Alone it does not bring up everything.
     expect(found('the')).toHaveLength(3);
+  });
+
+  it('takes words that belong together for more than their parts', () => {
+    const list = [item('Alt picks only the picture', 'Tools', 'select in'), item('Position and size', 'Inspector', 'scale frame pip picture in picture')];
+    expect(ranked('picture in picture', list)[0]!.label).toBe('Position and size');
+    expect(ranked('too loud', [item('Balance everything', 'Timeline', 'quiet loud')])).toHaveLength(1);
   });
 
   it('forgives left out letters, but only from the first letter of a word on', () => {

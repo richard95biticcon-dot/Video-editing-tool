@@ -1,13 +1,14 @@
 /**
  * Reading and changing one property of the selected clips, whatever it belongs to. An animated property gets a keyframe
- * at the playhead, a path that follows something moves as a whole, and a fixed one simply changes. The inspector, the
- * handles on the picture and the scopes all go through here.
+ * at the playhead, a path that follows something moves as a whole or from the playhead on, and a fixed one simply changes.
+ * The inspector, the handles on the picture and the scopes all go through here.
  */
-import { animatable, defaultClipAudio, exactFps, findClip, isFollowed, sampleKeyframes, type Clip, type CommandInput, type EaseName, type Sequence } from '@cutroom/core';
+import { animatable, defaultClipAudio, exactFps, findClip, goesAlong, isFollowed, sampleKeyframes, type Clip, type CommandInput, type EaseName, type Sequence } from '@cutroom/core';
 import { useMemo } from 'react';
 import { endLive, getSequence, liveEdit, runEdits, useProjectStore, useSequence, type Edit } from '../state/project';
 import { currentFrame, useTransport } from '../state/transport';
 import { meant, type Meant } from './pairs';
+import { useCorrections } from './preview/mark';
 
 type Value = number | string | boolean | null;
 
@@ -43,6 +44,7 @@ export const localFrame = (clip: Clip, at = currentFrame()): number => Math.min(
 /** The edits for one new value, minding which of the clips are animated. */
 export function propertyEdits(clipIds: string[], path: string, value: Value, seq: Sequence = getSequence()): Edit[] {
   const fps = exactFps(seq.fps);
+  const slipped = useCorrections.getState().onwards ? { onwards: true } : {};
   const fixed: string[] = [];
   const edits: Edit[] = [];
   for (const id of clipIds) {
@@ -52,8 +54,10 @@ export function propertyEdits(clipIds: string[], path: string, value: Value, seq
       const t = localFrame(clip);
       const here = clip.keyframes[path].find((k) => k.t === t);
       edits.push(isFollowed(clip.keyframes[path])
-        ? { name: 'shift_path', input: { clipId: id, path, t: t / fps, v: value } }
+        ? { name: 'shift_path', input: { clipId: id, path, t: t / fps, v: value, ...slipped } }
         : { name: 'set_keyframes', input: { clipId: id, path, mode: 'merge', keys: [{ t: t / fps, v: value, ease: here?.ease ?? 'inOut' }] } });
+    } else if (typeof value === 'number' && slipped.onwards && goesAlong(clip, path)) {
+      edits.push({ name: 'shift_path', input: { clipId: id, path, t: localFrame(clip) / fps, v: value, ...slipped } });
     } else fixed.push(id);
   }
   if (fixed.length) edits.push(setProperty(fixed, path, value));

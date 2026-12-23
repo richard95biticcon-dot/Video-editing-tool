@@ -2,7 +2,7 @@
 import { findClip, type Box } from '@cutroom/core';
 import { create } from 'zustand';
 import type { Marked } from '../../ai/seeing';
-import { getSequence } from '../../state/project';
+import { getSequence, useProjectStore } from '../../state/project';
 import { pauseOn } from '../../state/transport';
 import { setView } from '../../state/view';
 
@@ -32,5 +32,8 @@ export function startMark(clipId: string, { by = clipId, goOn, box }: { by?: str
 
 export const endMark = (): void => void setView({ overlay: 'transform' });
 
-/** For a clip that follows what it lies on: whether a corner that is moved is put right everywhere or only from that moment on. */
-export const useCorners = create<{ onwards: boolean }>(() => ({ onwards: false }));
+/** For what follows something: whether what is moved by hand is put right everywhere, or only from the playhead on. Meant for the clips that are selected now. */
+export const useCorrections = create<{ onwards: boolean }>(() => ({ onwards: false }));
+useProjectStore.subscribe((now, before) => {
+  if (now.selection !== before.selection && now.selection.join() !== before.selection.join()) useCorrections.setState({ onwards: false });
+});

@@ -2,6 +2,7 @@ import { fromSquare, inverted, project, type Pair, type Quad } from '@cutroom/co
 import { describe, expect, it } from 'vitest';
 import type { Frame } from './chase';
 import { sample, type Grey } from './flow';
+import { believable } from './plane';
 import { followFlat, type Flat } from './planeFilm';
 import { snapQuad } from './snap';
 import { frameOf, texture } from './testing';
@@ -99,6 +100,19 @@ describe('corners that were marked roughly', () => {
   });
 });
 
+describe('a shape that something flat can have', () => {
+  const sliver: Quad = [[173, 525], [270, 418], [238, 454], [201, 495]];
+  const leaning: Quad = [[100, 40], [300, 110], [300, 150], [100, 220]];
+
+  it('is no line, and has no end that is several times larger, unless it was marked like that', () => {
+    for (let i = 0; i < 60; i += 7) expect(believable(held(i), held(0))).toBe(true);
+    expect(believable(sliver, REST)).toBe(false);
+    expect(believable(leaning, REST)).toBe(false);
+    expect(believable(leaning, leaning)).toBe(true);
+    expect(believable(sliver, sliver)).toBe(true);
+  });
+});
+
 // Painting and searching whole films takes a while, and much longer when everything else is tested at the same time.
 describe('a flat thing in a film', { timeout: 120_000 }, () => {
   it('is followed by its edges alone when it shows nothing', async () => {
@@ -152,6 +166,15 @@ describe('a flat thing in a film', { timeout: 120_000 }, () => {
     expect(behind.runs).toHaveLength(2);
     expect(behind.lost[0]!.back! * 30).toBeGreaterThanOrEqual(23);
     expect(behind.lost[0]!.back! * 30).toBeLessThan(26);
+  });
+
+  it('is lost when it turns until only its edge is seen, whatever lies there then', async () => {
+    const turning = (i: number): Quad => REST.map(([x, y]) => [224 + (x - 224) * Math.max(0.01, 1 - i / 20), y]) as unknown as Quad;
+    const flat = await followFlat(film({ at: turning }, 40), REST);
+    expect(flat.lost).toMatchObject([{ why: 'covered' }]);
+    expect(flat.lost[0]!.t * 30).toBeGreaterThan(14);
+    expect(flat.lost[0]!.t * 30).toBeLessThan(21);
+    expect(worst({ ...flat, runs: flat.runs.slice(0, 1) }, turning)).toBeLessThan(4);
   });
 
   it('ends at a cut', async () => {

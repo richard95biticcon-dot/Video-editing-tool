@@ -7,6 +7,7 @@ import { ALONG, MASK, PLACE, ROOMY, SIZES, TOLERANCE, TURN, addStretch, alongMom
 import type { Size } from '../layout';
 import { animatable, readProperty, writeProperty } from '../properties';
 import { STEADY_ZOOM, fitSteady } from '../steady';
+import { clipEnd } from '../timeline';
 import type { Clip } from '../types';
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
@@ -111,25 +112,40 @@ export const seeingCommands = [
         // A word that trembles by a pixel is seen at once, so these lie closer than a blur has to.
         putKeys(clip, ALONG, keysFor(overlay(known, moments), [PLACE / 2, PLACE / 2, 0.004 * Math.max(0.05, target.transform.scale), TURN / 3]));
       }
-      return { clipIds: input.clipIds, ...span };
+      const along = input.clipIds.map((id) => ctx.clip(id).clip);
+      return { clipIds: input.clipIds, from: Math.max(span.from, ctx.seconds(Math.min(...along.map((c) => c.start)))), to: Math.min(span.to, ctx.seconds(Math.max(...along.map(clipEnd)))) };
     },
   }),
 
   command({
     name: 'shift_path', title: 'Move whole path', group: 'clip',
     description: 'Moves a whole animation so that a property has the value v at the time t (seconds from the start of the clip). All its other points go along: positions and angles by the same amount, sizes and scale by the same factor. Use it when something follows its target but sits too high or is too small. set_keyframes would only change one moment.',
-    input: z.object({ clipId: z.string(), path: z.string().describe('As in set_keyframes.'), t: z.number(), v: z.number() }),
-    run(ctx, { clipId, path, t, v }) {
+    input: z.object({
+      clipId: z.string(), path: z.string().describe('As in set_keyframes.'), t: z.number(), v: z.number(),
+      onwards: z.boolean().default(false).describe('Leaves everything before that moment as it is, for something that slipped there.'),
+    }),
+    run(ctx, { clipId, path, t, v, onwards }) {
       const { clip } = ctx.clip(clipId);
       const property = animatable(clip, path);
-      const keys = clip.keyframes[path];
-      if (!property || !keys?.length) throw new CommandError(`"${path}" is not animated on ${clip.id}.`, `Animated on it now: ${Object.keys(clip.keyframes).join(', ') || 'nothing'}.`);
-      const now = sampleKeyframes(keys, ctx.frames(t), 0);
+      const keys = clip.keyframes[path] ?? [];
+      if (!property || (!onwards && !keys.length)) throw new CommandError(`"${path}" is not animated on ${clip.id}.`, `Animated on it now: ${Object.keys(clip.keyframes).join(', ') || 'nothing'}.`);
+      const frame = ctx.frames(t);
+      const rest = readProperty(clip, path) ?? 0;
+      const now = sampleKeyframes(keys, frame, rest);
       const grows = /\.(scale|width|height)$/.test(path);
       if (grows && !now) throw new CommandError(`"${clip.name}" has nothing to resize at that moment.`, 'Choose a time at which it can be seen.');
       const moved = (old: number) => Math.min(property.max, Math.max(property.min, grows ? (old * v) / now : old + v - now));
-      writeProperty(clip, path, moved(readProperty(clip, path) ?? 0));
-      for (const key of keys) key.v = moved(key.v);
+      if (onwards && frame > 0) {
+        // It jumps between the frame before and this one. What stood still until now gets the two points that say so.
+        const more = !keys.length || keys.some((k) => k.seen) ? { seen: true as const } : {};
+        clip.keyframes[path] = [
+          ...keys.filter((k) => k.t < frame - 1), { t: frame - 1, v: sampleKeyframes(keys, frame - 1, rest), ease: 'hold', ...more },
+          { t: frame, v: moved(now), ease: keys.findLast((k) => k.t <= frame)?.ease ?? 'linear', ...more }, ...keys.filter((k) => k.t > frame).map((k) => ({ ...k, v: moved(k.v) })),
+        ];
+      } else {
+        writeProperty(clip, path, moved(rest));
+        for (const key of keys) key.v = moved(key.v);
+      }
       return { clipId, path };
     },
   }),

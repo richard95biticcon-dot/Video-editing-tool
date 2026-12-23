@@ -12,11 +12,11 @@ import { getProject, getSequence, liveEdit, run, runEdits, undo, useSequence } f
 import { runTask } from '../../state/tasks';
 import { currentFrame } from '../../state/transport';
 import { Button, Input } from '../../ui';
-import { endMark, startMark, useMark } from '../preview/mark';
+import { endMark, startMark, useCorrections, useMark } from '../preview/mark';
 import { localFrame } from '../properties';
 import { EraseDoor } from './doors';
 import { ChoiceRow, Line, SelectRow, SliderRow, ToggleRow, plain } from './fields';
-import { DirectionRow, Follower, Looking, markAgain, tell, waysOf, type Direction } from './following';
+import { CorrectionsRow, DirectionRow, Follower, Looking, markAgain, tell, waysOf, type Direction } from './following';
 import css from './inspector.module.css';
 import making from './making.module.css';
 import { Group, Part, Section, openSection } from './section';
@@ -184,6 +184,7 @@ function Pins({ clips, open = false }: { clips: Clip[]; open?: boolean }) {
   const [size, setSize] = useState(clips.every((c) => c.kind !== 'text'));
   const [turn, setTurn] = useState(false);
   const pinned = clips.filter((c) => ALONG.some((path) => isFollowed(c.keyframes[path])));
+  const onwards = useCorrections((s) => s.onwards);
 
   const begin = (goOn?: string) => {
     const [clip] = clips;
@@ -206,9 +207,10 @@ function Pins({ clips, open = false }: { clips: Clip[]; open?: boolean }) {
           <Follower name="Goes along" from={Math.min(...pinned.map((c) => c.start))} to={Math.max(...pinned.map(clipEnd))} onGoOn={() => begin('pin')} end="Let go. It stays where it is now" onEnd={letGo} />
         </Part>
       )}
+      {pinned.length > 0 && <CorrectionsRow />}
       <Marking
         by={by} clips={clips} more={pinned.length > 0} action="Follow it" begin={() => begin()} work={work}
-        about={pinned.length ? 'Moving it moves its whole path, so it stays with what it follows.' : 'Put it where it belongs, then draw a box around something in the video below. It goes along with that.'}
+        about={pinned.length ? (onwards ? 'Moving it moves only what comes after the playhead.' : 'Moving it moves its whole path, so it stays with what it follows.') : 'Put it where it belongs, then draw a box around something in the video below. It goes along with that.'}
       >
         <ToggleRow label="Grow with it" words="size scale" title="Gets larger when the thing comes closer" property={plain<boolean>(size, setSize, still)} />
         <ToggleRow label="Turn with it" words="rotate rotation" property={plain<boolean>(turn, setTurn, still)} />

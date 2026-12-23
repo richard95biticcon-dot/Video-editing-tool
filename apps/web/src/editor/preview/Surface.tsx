@@ -6,7 +6,7 @@ import { dragPointer } from '../../lib/pointer';
 import { showError } from '../../state/app';
 import { beginGesture, cancelGesture, endLive, finishGesture, getSequence, liveEdit, updateGestureMany } from '../../state/project';
 import { currentFrame, getPlayer, useTransport } from '../../state/transport';
-import { useCorners } from './mark';
+import { useCorrections } from './mark';
 import css from './preview.module.css';
 
 interface Room {
@@ -24,7 +24,7 @@ const moved = (corners: Corners, which: number | null, x: number, y: number): Co
 /** Moves one corner, or all of them. Shift makes it slow, for the last pixel. */
 export function dragCorners(e: ReactPointerEvent<HTMLElement>, clipId: string, corners: Corners, which: number | null, { width, height }: Room, more: { end?: () => void; click?: () => void } = {}): void {
   const frame = currentFrame();
-  const { onwards } = useCorners.getState();
+  const { onwards } = useCorrections.getState();
   let [x, y, last] = [0, 0, { x: e.clientX, y: e.clientY }];
   dragPointer(e, {
     start: beginGesture,
@@ -93,7 +93,7 @@ export function SurfaceCorners({ clip, track, width, height, fixed = false }: Ro
     hold(i);
     const seq = getSequence();
     const by = e.shiftKey ? 10 : 1;
-    liveEdit(`corner ${clip.id} ${i}`, cornerEdits(clip.id, moved(corners, i, (step[0] * by) / seq.width, (step[1] * by) / seq.height), frame, useCorners.getState().onwards));
+    liveEdit(`corner ${clip.id} ${i}`, cornerEdits(clip.id, moved(corners, i, (step[0] * by) / seq.width, (step[1] * by) / seq.height), frame, useCorrections.getState().onwards));
   };
 
   return (

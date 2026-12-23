@@ -81,7 +81,7 @@ export * from './picture';
 export * from './pieces';
 export * from './steady';
 export * from './equations';
-export { ALONG, CORNERS, ROOMY, hiddenBetween, isAsSeen, isFollowed, shapeSeen, spotPaths, type FlatSighting, type Run, type Sighting } from './follow';
+export { ALONG, CORNERS, ROOMY, hiddenBetween, isAsSeen, goesAlong, isFollowed, shapeSeen, spotPaths, type FlatSighting, type Run, type Sighting } from './follow';
 export * from './history';
 export * from './log';
 export { rejoin, reunite } from './reunite';

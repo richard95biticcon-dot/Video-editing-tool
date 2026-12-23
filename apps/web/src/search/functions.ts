@@ -113,14 +113,12 @@ const flat = (entries: MenuEntry[], path = ''): Choice[] => entries.flatMap((ent
 });
 type Choice = Extract<MenuEntry, { run: () => void }>;
 
-const sameName = (label: string): string => (label === 'Nest these clips' ? 'Nest' : label);
-
 /** What a menu offers now, and then what it leaves out here, with the reason. */
 function rowsOf(kind: 'clip' | 'track', offered: Choice[], known: Known, more: (entry: Choice) => Partial<Row>): Row[] {
-  const names = new Set(offered.map((e) => sameName(e.label)));
+  const names = new Set(offered.map((e) => e.label));
   return [
     ...offered.map((e): Row => ({
-      id: `${kind}.${sameName(e.label)}`, label: e.label, words: `${kind} ${known[sameName(e.label)]?.[0] ?? ''}`, blocked: e.disabled && (e.why ?? `Not for this ${kind}.`), ...(e.tone === 'ai' ? { ai: true } : {}), run: e.run, ...more(e),
+      id: `${kind}.${e.label}`, label: e.label, words: `${kind} ${known[e.label]?.[0] ?? ''}`, blocked: e.disabled && (e.why ?? `Not for this ${kind}.`), ...(e.tone === 'ai' ? { ai: true } : {}), run: e.run, ...more(e),
     })),
     ...Object.entries(known).filter(([label]) => !names.has(label)).map(([label, [words, needs]]): Row => ({ id: `${kind}.${label}`, label, words: `${kind} ${words}`, blocked: needs, run: () => {} })),
   ];
@@ -156,7 +154,7 @@ function trackEntries(): Entry[] {
 
 const TIMELINE_WORDS: [RegExp, string][] = [
   [/^New sequence/, 'create timeline vertical square wide landscape portrait'], [/^Copy into another shape/, 'duplicate resize aspect ratio reformat version'], [/^Duplicate/, 'copy sequence version'],
-  [/^Shorter/, 'cutdown cut down 30 15 6 seconds make it shorter'], [/^Put another/, 'nest nested compound combine join merge timelines intro outro end card insert sequence'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'csv spreadsheet batch data template variables fields'], [/^Update/, 'versions variants bring changes'], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change editor premiere resolve final cut came back'], [/^Delete/, 'remove sequence'],
+  [/^Shorter/, 'cutdown cut down 30 15 6 second seconds make it shorter shorten trim length'], [/^Put another/, 'nest nested compound combine join merge timelines intro outro end card insert sequence'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'excel csv spreadsheet price list catalogue products batch data template variables fields'], [/^Update/, 'versions variants bring changes'], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change'], [/^Delete/, 'remove sequence'],
 ];
 
 function timelineMenu(): Entry[] {
@@ -192,7 +190,7 @@ function timelineMenu(): Entry[] {
 // The AI
 
 const JOBS: [id: string, label: string, words: string][] = [
-  ['jobs.pauses', 'Cut out the pauses', 'silence remove delete filler words um uh tighten jump cut laughs laughter'], ['jobs.captions', 'Add captions, or write them again', 'subtitles transcribe automatic'], ['jobs.follow', 'Follow people', 'auto reframe track face crop pan'],
+  ['jobs.pauses', 'Cut out the pauses', 'silence silences remove delete filler words um ums uh uhs uhm ahs tighten jump cut laughs laughter dead air'], ['jobs.captions', 'Add captions, or write them again', 'subtitles transcribe automatic'], ['jobs.follow', 'Follow people', 'auto reframe track face crop pan'],
   ['jobs.punch', 'Punch in', 'zoom jump cuts talking head'], ['jobs.smooth', 'Smooth the jumps', 'morph cut smooth cut hide jump cuts talking head flow'], ['jobs.beat', 'Cut on the beat', 'music rhythm sync snap'],
 ];
 
@@ -257,7 +255,7 @@ const PAGES: [SettingsPage, string, string, LucideIcon][] = [
 ];
 
 const ADS = [
-  ['product', 'Product', 'offer page brief url'], ['angles', 'Angles', 'ideas'], ['hooks', 'Hooks', 'ideas variations openings first seconds'], ['script', 'Script', 'write words'], ['storyboard', 'Storyboard', 'shots plan scenes'], ['variants', 'Ads', 'versions variations test results posts'],
+  ['product', 'Product', 'offer page brief url website shop pdf word document read'], ['angles', 'Angles', 'ideas'], ['hooks', 'Hooks', 'ideas variations openings first seconds'], ['script', 'Script', 'write words'], ['storyboard', 'Storyboard', 'shots plan scenes'], ['variants', 'Ads', 'versions variations test results posts excel csv ad account report numbers'],
 ] as const;
 const CLIPS = [
   ['source', 'Recording', 'words transcribe'], ['moments', 'Moments', 'find best mark by hand yourself in out points'],
@@ -298,12 +296,12 @@ function places(mode: Mode): Entry[] {
       { id: 'go.home', label: 'All projects', words: 'home start open another project close new create duplicate delete template', icon: Home, run: () => go('/') },
     ]),
     ...under('Project', FolderInput, [
-      { id: 'project.import', label: 'Import files', words: 'upload add media footage open gif', icon: Import, run: bring(false) },
+      { id: 'project.import', label: 'Import files', words: 'upload add media footage open gif photo video picture song pdf word document brief script logo font', icon: Import, run: bring(false) },
       { id: 'project.folder', label: 'Import a folder', words: 'upload add media footage directory', icon: FolderInput, run: bring(true) },
       { id: 'project.link', label: 'Import from a link or a path', detail: 'Also a sharing link of Google Drive or Dropbox.', words: 'url web address download add media onedrive cloud shared', icon: Link, run: byLink },
       { id: 'project.transcript', label: 'Use a transcript you have', detail: 'An .srt or .vtt file from Descript, Riverside, Zoom and others. Names in it become the speakers.', words: 'import upload words text subtitles captions transcribe transcription speech teams otter', icon: FileText, blocked: !Object.values(getProject().assets).some((a) => a.hasAudio) && 'Import the recording first.', run: () => void pickAndImport({ accept: TRANSCRIPT_TYPES, wordsFor: recordingHere(mode) }).catch(reportImport) },
       { id: 'project.podcast', label: 'Bring in an episode of a podcast', detail: 'From its web page, its page on Apple Podcasts, or its feed.', words: 'rss feed itunes import link show recording download', icon: Podcast, run: byLink },
-      { id: 'project.foreign', label: 'Open a timeline from another program', detail: 'Premiere Pro, DaVinci Resolve, Final Cut Pro and others: XML, FCPXML, OpenTimelineIO or EDL.', words: 'import avid fcp otio project sequence conform interchange exchange', icon: FileInput, run: () => void pickAndImport({ accept: TIMELINE_TYPES }).catch(reportImport) },
+      { id: 'project.foreign', label: 'Open a timeline from another program', detail: 'Premiere Pro, DaVinci Resolve, Final Cut Pro and others: XML, FCPXML, OpenTimelineIO or EDL.', words: 'import premiere pro davinci resolve final cut avid fcp otio project sequence conform interchange exchange came back', icon: FileInput, run: () => void pickAndImport({ accept: TIMELINE_TYPES }).catch(reportImport) },
       { id: 'project.missing', label: 'Find missing files', detail: 'Show the folder they are in now. Cuts and effects stay.', words: 'offline lost relink reconnect moved media red disk drive footage', icon: FileSearch, blocked: !missingFiles().length && 'No file is missing.', run: findMissing },
       { id: 'project.doubles', label: 'Find doubles in the library', detail: 'Files that show or play the same.', words: 'duplicate copy twice same similar takes clean tidy up space media', icon: Copy, run: tidy('doubles') },
       { id: 'project.filmed', label: 'Put the library in the order it was filmed', detail: 'By day and time, whichever phone or camera it is from.', words: 'sort order files clips date taken recorded chronological chronology time timestamp trip travel holiday wedding event vlog day arrange media', icon: CalendarClock, run: () => on('edit', () => {
@@ -329,7 +327,7 @@ function places(mode: Mode): Entry[] {
       { id: 'clips.words', label: 'Correct a word in this clip', detail: 'What is said in it, as text. The captions of all clips follow.', words: 'wrong caption typo spelling misheard fix transcript subtitles cut a sentence out', icon: PenLine, blocked: !finishedClips(getProject()).includes(getSequence()) && NO_CLIP, run: () => on('clips', () => showTab('words')) },
       { id: 'clips.again', label: 'Make this clip again', detail: 'From its moment, in the style as it is now. It asks first when there is work of yours on it.', words: 'rebuild redo renew remake refresh update start end opening framing', icon: RefreshCw, blocked: !momentOf(getProject(), getSequence().id) && NO_CLIP, run: () => on('clips', () => askAgain(getSequence().id)) },
       { id: 'project.check', label: 'Check for problems before it goes out', detail: 'The export window lists them.', words: 'review platform rules policy compliance safe zones claims loudness mistakes warnings', icon: ListChecks, run: () => openExport() },
-      { id: 'project.onward', label: 'Go on in another editing program', detail: 'The timeline as a file for Premiere Pro, DaVinci Resolve, Final Cut Pro and others: XML, FCPXML, OpenTimelineIO or EDL.', words: 'export avid fcp otio sequence interchange exchange hand over handoff round trip conform finish', icon: FileOutput, run: () => { pickPreset('edit'); openExport(); } },
+      { id: 'project.onward', label: 'Go on in another editing program', detail: 'The timeline as a file for Premiere Pro, DaVinci Resolve, Final Cut Pro and others: XML, FCPXML, OpenTimelineIO or EDL.', words: 'export premiere pro davinci resolve final cut avid fcp otio sequence interchange exchange hand over handoff round trip conform finish', icon: FileOutput, run: () => { pickPreset('edit'); openExport(); } },
       ...exportRows(),
       { id: 'project.show', label: 'Show it to someone', detail: 'One file with finished videos in it. Notes and approvals come back.', words: 'client customer feedback review link approve approval sign off comments send share page html proof', icon: MessageSquareShare, run: () => openPage() },
       { id: 'project.account', label: 'Put the ads into your ad account', detail: 'Many at once: finished videos with their names and texts go into a sheet that your account takes in.', words: 'bulk import upload launch publish meta facebook instagram tiktok google ads manager sheet csv excel campaign ad set', icon: Megaphone, run: () => openAccountSheet() },

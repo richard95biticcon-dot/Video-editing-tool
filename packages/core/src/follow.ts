@@ -169,6 +169,9 @@ function calmed(moments: Moments, sigmas: readonly number[]): Moments {
 /** Position, scale and rotation. */
 export const ALONG = ['transform.x', 'transform.y', 'transform.scale', 'transform.rotation'] as const;
 
+/** Whether a property goes along with something, or belongs to a place or a mask that does and never had to change itself. */
+export const goesAlong = (clip: Clip, path: string): boolean => [MASK, ALONG].some((paths: readonly string[]) => paths.includes(path) && paths.some((p) => isFollowed(clip.keyframes[p])));
+
 /**
  * How another clip has to move to stay in the same place on the thing that was followed. It is taken to be in the right place
  * at `at`, a frame of the timeline. Null for the frames in which the thing is not seen.

@@ -11,11 +11,11 @@ import { getProject, getSequence, run, runEdits, select, useProject, useSequence
 import { currentFrame, seek, useTransport } from '../../state/transport';
 import { askCopilot } from '../../state/view';
 import { Button } from '../../ui';
-import { useCorners } from '../preview/mark';
+import { useCorrections } from '../preview/mark';
 import { localFrame, propertyEdits, useProperty } from '../properties';
 import { restingBox } from './clips';
 import { ChoiceRow, SelectRow, SliderRow, plain } from './fields';
-import { DirectionRow, Follower, Looking, markAgain, tell, waysOf, type Direction, type Offer } from './following';
+import { CorrectionsRow, DirectionRow, Follower, Looking, markAgain, tell, waysOf, type Direction, type Offer } from './following';
 import css from './inspector.module.css';
 import making from './making.module.css';
 import { Group, Part, openSection } from './section';
@@ -87,7 +87,6 @@ function Lying({ clip, frame }: { clip: Clip; frame: number }) {
   const ground = groundOf(clip.id, frame);
   const [direction, setDirection] = useState<Direction>('both');
   const [busy, start] = useWork(`surface ${clip.id}`);
-  const onwards = useCorners((s) => s.onwards);
   const blend = useProperty<string>([clip], 'blend');
   const { surface } = clip;
   const film = ground && assets[ground.clip.assetId ?? ''];
@@ -114,7 +113,7 @@ function Lying({ clip, frame }: { clip: Clip; frame: number }) {
     const group = { group: `surface ${clip.id} ${Date.now()}`, groupTitle: 'Follow a surface' };
     if (!followed) await snapCorners(clip.id, at, { run: group });
     const done = await followSurface(clip.id, at, { ways: waysOf(direction), goOn: followed }, { run: group });
-    if (done) tell('It stays on it', done, endThere(clip.id, done) ?? markAgain(done, () => useCorners.setState({ onwards: false }), 'Go there'));
+    if (done) tell('It stays on it', done, endThere(clip.id, done) ?? markAgain(done, () => useCorrections.setState({ onwards: false }), 'Go there'));
   });
   const shape = (surface && chosen(surface.aspect)?.value) ?? (!surface || isAsSeen(clip, seq) ? 'seen' : 'own');
   const choose = (value: string) => {
@@ -150,12 +149,7 @@ function Lying({ clip, frame }: { clip: Clip; frame: number }) {
           {busy ? <Looking assetIds={[film?.id]} /> : film && (
             <>
               {film.kind === 'video' && <DirectionRow direction={direction} onChange={setDirection} />}
-              {followed && (
-                <ChoiceRow
-                  label="Corrections" words="correct drift moved corner" options={[{ value: 'all', label: 'Everywhere', title: 'A corner you move is put right for the whole path' }, { value: 'on', label: 'From here on', title: 'What comes before stays as it is. Follow it again after that' }]}
-                  property={plain<string>(onwards ? 'on' : 'all', (v) => useCorners.setState({ onwards: v === 'on' }), () => {})}
-                />
-              )}
+              {followed && <CorrectionsRow />}
               <Part className={making.form}>
                 <div className={own.go}>
                   <Button variant="primary" icon={<Route size={14} />} onClick={follow}>{followed ? 'Follow it from here' : 'Follow it'}</Button>

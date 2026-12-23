@@ -13,7 +13,9 @@ const useFolds = create<{ open: Record<string, boolean> }>()(persist(() => ({ op
 /** Opens a part, and with `show` brings it into view. */
 export function openSection(id: string, show = false): void {
   useFolds.setState((s) => ({ open: { ...s.open, [id]: true } }));
-  if (show) requestAnimationFrame(() => document.querySelector(`[data-fold="${id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  // What has no title of its own lies at the top of its section: "color.match" in "color".
+  const place = () => [id, id.split('.')[0]!].map((name) => document.querySelector(`[data-fold="${name}"]`)).find(Boolean);
+  if (show) requestAnimationFrame(() => place()?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 
 /** `trail` holds the names of the parts around a control, so "shadow blur" finds the blur inside Shadow. */

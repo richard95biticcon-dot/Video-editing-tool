@@ -58,6 +58,21 @@ describe('following something', () => {
     expect(Math.abs(y + 0.2) * 1080).toBeLessThan(1.5);
   });
 
+  it('looks at the film only while the sticker is on screen, and at the moment it was marked', async () => {
+    const sticker = run('add_text', { text: 'Here', at: 3, duration: 1, in: null, out: null }, { strict: true })!.output as { clipId: string };
+    const pin = { for: 'pin' as const, clipIds: [sticker.clipId], size: false, turn: false };
+    looked.answer = seen([film(1, 2)]);
+    expect(await follow({ clipId: shot, frame: 100, box: boxAt(1.5) }, pin)).toMatchObject({ from: 3, to: 4 });
+    expect(looked.stretch).toEqual({ start: expect.closeTo(1, 9), end: expect.closeTo(2, 9) });
+    looked.answer = seen([film(0.5, 2)]);
+    expect(await follow({ clipId: shot, frame: 75, box: boxAt(0.5) }, pin)).toMatchObject({ from: 3, to: 4 });
+    expect(looked.stretch).toEqual({ start: expect.closeTo(0.5, 9), end: expect.closeTo(2, 9) });
+    // Backwards, the same second of the timeline lies elsewhere in the film.
+    run('set_speed', { clipId: shot, reversed: true }, { strict: true });
+    await follow({ clipId: shot, frame: 100, box: boxAt(1.5) }, pin);
+    expect(looked.stretch).toEqual({ start: expect.closeTo(1, 9), end: expect.closeTo(2, 9) });
+  });
+
   it('turns the ways round in a clip that runs backwards, and says on the timeline where it was lost', async () => {
     run('set_speed', { clipId: shot, reversed: true }, { strict: true });
     looked.answer = seen([film(1, 3)], { lost: [{ t: 1, why: 'covered' }] });
