@@ -10,24 +10,27 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 import type { Page, SearchHit } from '@guild/shared';
-import type {
-  BookmarkState,
-  CompleteLessonResult,
-  ContinueLearning,
-  LearningPath,
-  LessonDetail,
-  LessonLevel,
-  LessonNote,
-  LessonProgress,
-  LessonSearchHit,
-  LibraryOverview,
-  MyLearningStats,
-  PublicLearningStats,
-  QuizResult,
-  Recommendation,
-  SavedBookmark,
-  SavedNote,
-  TrackDetail,
+import {
+  type BookmarkState,
+  type CompleteLessonResult,
+  type ContinueLearning,
+  LEARNING_REALTIME,
+  type LearningPath,
+  type LearningProgressMessage,
+  type LearningSavedMessage,
+  type LessonDetail,
+  type LessonLevel,
+  type LessonNote,
+  type LessonProgress,
+  type LessonSearchHit,
+  type LibraryOverview,
+  type MyLearningStats,
+  type PublicLearningStats,
+  type QuizResult,
+  type Recommendation,
+  type SavedBookmark,
+  type SavedNote,
+  type TrackDetail,
 } from '@guild/shared/learning';
 import { api, type ApiError } from '@/lib/api.ts';
 import { useRealtime, useRealtimeReconnect } from '@/lib/realtime.ts';
@@ -201,15 +204,81 @@ const withProgress = (detail: LessonDetail, progress: LessonProgress): LessonDet
   lesson: { ...detail.lesson, state: progress.state, quizPassed: progress.quizPassed },
 });
 
+// --- realtime --------------------------------------------------------------------------------------------------
+
+/**
+ * The server announces a change on every open stream of the member, the tab that made the change included.
+ * That tab has already updated its cache from the response, so the announcement of its own write is let pass:
+ * one per write, expected from the moment the request leaves until a little after it returns (the announcement
+ * and the response travel on different connections and arrive in either order). Not every write is announced
+ * (a second completion is not), which is why an expectation expires.
+ */
+type OwnWrite = LearningProgressMessage['state'] | 'bookmark' | 'note';
+
+/** Long enough for an announcement that trails its response; short, because one that never comes must not hide a real change. */
+const ECHO_WAIT_MS = 3000;
+/** Per cache (one per signed-in app): "<kind>:<lesson id>" -> the writes whose announcement has not arrived yet. */
+const expectedEchoes = new WeakMap<QueryClient, Map<string, { until: number }[]>>();
+/** A message is judged once, however many mounted screens are listening. */
+const judged = new WeakMap<object, boolean>();
+
+function ownWrite<T>(client: QueryClient, kind: OwnWrite, lessonId: string, request: () => Promise<T>): Promise<T> {
+  const expected = expectedEchoes.get(client) ?? new Map<string, { until: number }[]>();
+  expectedEchoes.set(client, expected);
+  const key = `${kind}:${lessonId}`;
+  const expectation = { until: Number.POSITIVE_INFINITY };
+  expected.set(key, [...(expected.get(key) ?? []), expectation]);
+  return request().finally(() => {
+    expectation.until = Date.now() + ECHO_WAIT_MS;
+  });
+}
+
+function isOwnEcho(client: QueryClient, kind: OwnWrite, lessonId: string, message: object): boolean {
+  const known = judged.get(message);
+  if (known !== undefined) return known;
+  const expected = expectedEchoes.get(client);
+  const key = `${kind}:${lessonId}`;
+  const waiting = (expected?.get(key) ?? []).filter((expectation) => expectation.until > Date.now());
+  const own = waiting.shift() !== undefined;
+  if (waiting.length > 0) expected?.set(key, waiting);
+  else expected?.delete(key);
+  judged.set(message, own);
+  return own;
+}
+
 /**
  * Keeps learning data fresh when it changes somewhere else: another tab or device (the server pushes
  * `learning.*`), or anything that happened while the realtime stream was down.
+ *
+ * Each message refreshes only what it changed. In particular a lesson that is open is downloaded again only when
+ * something on that lesson changed elsewhere, never for the member's own writes in this tab.
  */
 export function useLearningSync(): void {
   const client = useQueryClient();
-  const refresh = () => void client.invalidateQueries({ queryKey: learningKeys.all });
-  useRealtime('learning.*', refresh);
-  useRealtimeReconnect(refresh);
+
+  useRealtime<LearningProgressMessage>(LEARNING_REALTIME.progress, (data, message) => {
+    if (isOwnEcho(client, data.state, data.lessonId, message)) return;
+    void client.invalidateQueries({ queryKey: learningKeys.lesson(data.lessonId) });
+    invalidateProgress(client, data.trackId);
+  });
+
+  useRealtime<LearningSavedMessage>(LEARNING_REALTIME.saved, (data, message) => {
+    if (isOwnEcho(client, data.note === undefined ? 'bookmark' : 'note', data.lessonId, message)) return;
+    if (data.note === undefined) {
+      const { bookmarked } = data;
+      patchLesson(client, data.lessonId, (detail) => ({ ...detail, bookmarked }));
+      void client.invalidateQueries({ queryKey: learningKeys.bookmarks });
+    } else {
+      // The text of a note does not travel on the stream: a lesson that is open fetches it.
+      if (data.note) void client.invalidateQueries({ queryKey: learningKeys.lesson(data.lessonId) });
+      else patchLesson(client, data.lessonId, (detail) => ({ ...detail, note: null }));
+      void client.invalidateQueries({ queryKey: learningKeys.notes });
+    }
+    void client.invalidateQueries({ queryKey: learningKeys.stats });
+  });
+
+  // Anything may have been missed while the stream was down.
+  useRealtimeReconnect(() => void client.invalidateQueries({ queryKey: learningKeys.all }));
 }
 
 // --- mutations -------------------------------------------------------------------------------------------------
@@ -230,7 +299,7 @@ export function useStartLesson() {
 export function useCompleteLesson() {
   const client = useQueryClient();
   return useMutation<CompleteLessonResult, ApiError, { lessonId: string; trackId: string }>({
-    mutationFn: ({ lessonId }) => api.post<CompleteLessonResult>(lessonUrl(lessonId, 'complete')),
+    mutationFn: ({ lessonId }) => ownWrite(client, 'completed', lessonId, () => api.post<CompleteLessonResult>(lessonUrl(lessonId, 'complete'))),
     onSuccess: (result, { lessonId, trackId }) => {
       patchLesson(client, lessonId, (detail) => withProgress(detail, result.progress));
       invalidateProgress(client, trackId);
@@ -241,7 +310,7 @@ export function useCompleteLesson() {
 export function useSubmitQuiz() {
   const client = useQueryClient();
   return useMutation<QuizResult, ApiError, { lessonId: string; trackId: string; answers: number[] }>({
-    mutationFn: ({ lessonId, answers }) => api.post<QuizResult>(lessonUrl(lessonId, 'quiz'), { answers }),
+    mutationFn: ({ lessonId, answers }) => ownWrite(client, 'quiz-passed', lessonId, () => api.post<QuizResult>(lessonUrl(lessonId, 'quiz'), { answers })),
     onSuccess: (result, { lessonId, trackId }) => {
       patchLesson(client, lessonId, (detail) => ({ ...withProgress(detail, result.progress), lastQuiz: result }));
       invalidateProgress(client, trackId);
@@ -253,7 +322,9 @@ export function useSetBookmark() {
   const client = useQueryClient();
   return useMutation<BookmarkState, ApiError, { lessonId: string; bookmarked: boolean }, { previous: boolean | undefined }>({
     mutationFn: ({ lessonId, bookmarked }) =>
-      bookmarked ? api.put<BookmarkState>(lessonUrl(lessonId, 'bookmark')) : api.delete<BookmarkState>(lessonUrl(lessonId, 'bookmark')),
+      ownWrite(client, 'bookmark', lessonId, () =>
+        bookmarked ? api.put<BookmarkState>(lessonUrl(lessonId, 'bookmark')) : api.delete<BookmarkState>(lessonUrl(lessonId, 'bookmark')),
+      ),
     // Optimistic: the icon flips at once and flips back if the server refuses.
     onMutate: ({ lessonId, bookmarked }) => {
       const previous = client.getQueryData<LessonDetail>(learningKeys.lesson(lessonId))?.bookmarked;
@@ -279,7 +350,7 @@ export function useSetBookmark() {
 export function useSaveNote() {
   const client = useQueryClient();
   return useMutation<LessonNote, ApiError, { lessonId: string; body: string }>({
-    mutationFn: ({ lessonId, body }) => api.put<LessonNote>(lessonUrl(lessonId, 'note'), { body }),
+    mutationFn: ({ lessonId, body }) => ownWrite(client, 'note', lessonId, () => api.put<LessonNote>(lessonUrl(lessonId, 'note'), { body })),
     onSuccess: (note) => {
       patchLesson(client, note.lessonId, (detail) => ({ ...detail, note }));
       void client.invalidateQueries({ queryKey: learningKeys.notes });
@@ -291,7 +362,7 @@ export function useSaveNote() {
 export function useDeleteNote() {
   const client = useQueryClient();
   return useMutation<unknown, ApiError, { lessonId: string }>({
-    mutationFn: ({ lessonId }) => api.delete<unknown>(lessonUrl(lessonId, 'note')),
+    mutationFn: ({ lessonId }) => ownWrite(client, 'note', lessonId, () => api.delete<unknown>(lessonUrl(lessonId, 'note'))),
     onSuccess: (_result, { lessonId }) => {
       patchLesson(client, lessonId, (detail) => ({ ...detail, note: null }));
       void client.invalidateQueries({ queryKey: learningKeys.notes });

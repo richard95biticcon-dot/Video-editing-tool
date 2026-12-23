@@ -119,7 +119,7 @@ export function MemberActionDialogs({ action, onClose }: { action: MemberAction 
         open={action?.kind === 'reinstate'}
         onClose={onClose}
         title={member ? `Reinstate ${member.name}?` : ''}
-        description="They can sign in again and get back everything their plan includes."
+        description="They can sign in again and get back everything their plan includes. A card subscription that was stopped from renewing while they were suspended is not switched back on."
         confirmLabel="Reinstate"
         onConfirm={async () => {
           if (member) await run(() => api.post(`${path}/reinstate`), `${member.name} can sign in again`);
@@ -141,7 +141,7 @@ export function MemberActionDialogs({ action, onClose }: { action: MemberAction 
         open={action?.kind === 'suspend'}
         onClose={busy ? () => undefined : onClose}
         title={member ? `Suspend ${member.name}?` : ''}
-        description="They are signed out at once and cannot sign in until an admin reinstates them. Nothing they made is deleted."
+        description="They are signed out at once and cannot sign in until an admin reinstates them. Nothing they made is deleted. If they pay by card, their subscription is told within a minute or so to stop renewing: it ends with the period they already paid for, and the audit log says so. A refund, if one is due, is made in Stripe."
         size="sm"
         footer={
           <>

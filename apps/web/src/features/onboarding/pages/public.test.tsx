@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { BRAND, PLANS } from '@guild/shared';
 import { storage } from '@/lib/storage.ts';
-import { fail, makeConfig, makeUser, mockApi, ok, renderApp } from '@/test/utils.tsx';
+import { fail, makeConfig, makeUser, mockApi, ok, renderApp, requestsTo } from '@/test/utils.tsx';
 import { CATALOG } from '../test/fixtures.tsx';
 import GuidelinesPage from './GuidelinesPage.tsx';
 import LandingPage from './LandingPage.tsx';
@@ -74,6 +74,30 @@ describe('the landing page', () => {
     expect(document.querySelectorAll('h1')).toHaveLength(1);
   });
 
+  it('describes the community, the events and the notifications as they work, with plan details taken from PLANS', async () => {
+    mockVisitor({ 'GET /api/config': ok(makeConfig({ features: { ai: true, billing: true }, supportEmail: 'help@guild.example' })) });
+    renderApp(<LandingPage />, { path: '/' });
+    await screen.findByRole('heading', { level: 1 });
+
+    // Not every space comes with Pro (one is for Elite), and events are not Pro-only: each says who it is open to.
+    expect(screen.queryByText(/all member spaces and direct messages come\s+with Pro/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Included with Pro/)).not.toBeInTheDocument();
+    expect(screen.getByText(/The team can reserve a space for\s+Pro or Elite members, and starting a direct conversation needs\s+Pro; everyone can reply/)).toBeInTheDocument();
+    expect(screen.getByText(/Each event says which plans it is open\s+to/)).toBeInTheDocument();
+    // All four tools, by their real names, and the way to use them without Pro.
+    expect(screen.getByText(/Pro adds dedicated tools \(\s*Offer Grader, Hook Lab, Copy Critique and .+\); with your own API key they work on any plan/)).toBeInTheDocument();
+
+    const answerTo = (question: string) => screen.getByText(question).closest('details') as HTMLElement;
+    expect(within(answerTo('Is it really free to start?')).getAllByRole('listitem').map((item) => item.textContent)).toEqual(PLANS[0]?.features);
+    expect(within(answerTo('What do I get when I upgrade?')).getAllByRole('listitem').map((item) => item.textContent)).toEqual(
+      PLANS.filter((plan) => plan.tier !== 'free').flatMap((plan) => plan.features),
+    );
+    expect(within(answerTo('Will it email me or send notifications?')).getByText(/No email, and no push notifications/)).toBeInTheDocument();
+    const account = answerTo('What if I forget my password, or want to leave?');
+    expect(within(account).getByText(/a one-time link that an admin of the community issues/)).toBeInTheDocument();
+    expect(await within(account).findByRole('link', { name: 'help@guild.example' })).toHaveAttribute('href', 'mailto:help@guild.example');
+  });
+
   it('remembers a paid plan chosen before signing up', async () => {
     mockVisitor();
     renderApp(<LandingPage />, { path: '/', routes: [{ path: '/register', element: <p>sign-up page</p> }] });
@@ -136,20 +160,30 @@ describe('/pricing', () => {
     expect(screen.getAllByRole('heading', { level: 2 }).slice(0, 3).map((heading) => heading.textContent)).toEqual(PLANS.map((plan) => plan.name));
     expect(screen.getByText('$49')).toBeInTheDocument();
     expect(screen.getByText('$149')).toBeInTheDocument();
+    // Every feature line is PLANS' own wording: on the cards, and again in the answers about the paid plans.
     for (const plan of PLANS) for (const feature of plan.features) expect(screen.getAllByText(feature).length).toBeGreaterThan(0);
+    for (const plan of PLANS.filter((candidate) => candidate.tier !== 'free')) {
+      const answer = screen.getByText(`What does ${plan.name} include?`).closest('details') as HTMLElement;
+      expect(within(answer).getAllByRole('listitem').map((item) => item.textContent)).toEqual(plan.features);
+    }
 
     await userEvent.click(screen.getByRole('radio', { name: 'Pay yearly, save 20%' }));
     expect(screen.getByText('$39')).toBeInTheDocument();
     expect(screen.getByText('$119')).toBeInTheDocument();
     expect(screen.getByText('$468 billed once a year, 20% less than paying monthly.')).toBeInTheDocument();
 
-    const table = screen.getByRole('table', { name: 'What each plan includes' });
+    // The comparison states the rules the server enforces, not promises: nothing that no plan delivers is listed.
+    const table = screen.getByRole('table', { name: 'What each plan opens' });
     const row = (name: string) => within(within(table).getByRole('row', { name: new RegExp(`^${name}`) })).getAllByRole('cell').map((cell) => cell.textContent);
     expect(row('Lessons in every track')).toEqual(['Module 1', 'All', 'All']);
-    expect(row('Coach credits every month')).toEqual(['25', '600', '3,000']);
-    expect(row('Connect your own AI key')).toEqual(['Included', 'Included', 'Included']);
-    expect(row('Live events and workshops')).toEqual(['Not included', 'Included', 'Included']);
-    expect(row('Early access to new tracks')).toEqual(['Not included', 'Not included', 'Included']);
+    expect(row('AI coach credits every month')).toEqual(['25', '600', '3,000']);
+    expect(row('AI coach on your own API key')).toEqual(['Yes', 'Yes', 'Yes']);
+    expect(row('AI tools')).toEqual(['Own key only', 'Included', 'Included']);
+    expect(row('Direct messages')).toEqual(['Reply only', 'Start and reply', 'Start and reply']);
+    expect(row('Open community spaces and live events')).toEqual(['Yes', 'Yes', 'Yes']);
+    expect(row('Spaces and events the team reserves for a plan')).toEqual(['None', 'Pro', 'Pro and Elite']);
+    expect(within(table).getAllByRole('row')).toHaveLength(8);
+    for (const gone of [/Early access/, /Priority feedback/, /roundtables/]) expect(within(table).queryByText(gone)).not.toBeInTheDocument();
 
     expect(screen.getByRole('link', { name: 'Start on Explorer' })).toHaveAttribute('href', '/register');
     expect(screen.queryByText('Card payments are not switched on here yet')).not.toBeInTheDocument();
@@ -221,19 +255,60 @@ describe('guidelines and legal pages', () => {
     expect(screen.getAllByRole('link', { name: BRAND.supportEmail })[0]).toHaveAttribute('href', `mailto:${BRAND.supportEmail}`);
   });
 
-  it.each([
-    ['Terms of Service', <TermsPage key="terms" />, 'Plans, payment and renewal'],
-    ['Privacy Policy', <PrivacyPage key="privacy" />, 'Who it is shared with'],
-  ])('labels the %s as a template and tells the operator what to supply', async (name, page, section) => {
-    mockVisitor();
-    renderApp(page, { path: '/legal' });
+  const LEGAL = [
+    ['Terms of Service', <TermsPage key="terms" />, 'terms'],
+    ['Privacy Policy', <PrivacyPage key="privacy" />, 'privacy'],
+  ] as const;
+
+  it.each(LEGAL)('shows the %s the operator published', async (name, page, doc) => {
+    const fetchMock = mockVisitor({
+      [`GET /api/legal/${doc}`]: ok({
+        markdown: `# ${name} of Example Ltd\n\nThese are **our** words.\n\n## Refunds\n\nWithin 14 days.\n\n\`\`\`\n# not a heading\n\`\`\``,
+        updatedAt: '2026-11-03T09:00:00.000Z',
+      }),
+    });
+    renderApp(page, { path: `/${doc}` });
 
     expect(await screen.findByRole('heading', { level: 1, name })).toBeInTheDocument();
-    expect(screen.getByText(`This is a template, not the final ${name}`)).toBeInTheDocument();
-    expect(screen.getByText(/Nothing on this page is a legal term/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'What must be supplied before launch' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: section })).toBeInTheDocument();
-    expect(screen.getAllByText('To be written').length).toBeGreaterThan(5);
-    expect(screen.getAllByText('You need to supply').length).toBeGreaterThan(5);
+    expect(await screen.findByText('Within 14 days.')).toBeInTheDocument();
+    expect(screen.getByText('our').tagName).toBe('STRONG');
+    // The page owns the one <h1>: the document's headings sit below it.
+    expect(document.querySelectorAll('h1')).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 2, name: `${name} of Example Ltd` })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Refunds' })).toBeInTheDocument();
+    expect(screen.getByText(/# not a heading/)).toBeInTheDocument();
+    expect(screen.getByText(/Last updated Nov 3, 2026/)).toBeInTheDocument();
+    expect(requestsTo(fetchMock, `GET /api/legal/${doc}`)).toHaveLength(1);
+    // Nothing of the old operator checklist is shown to the public.
+    for (const gone of [/template/i, /To be written/, /You need to supply/, /For the operator/, /brand\.ts/]) expect(screen.queryByText(gone)).not.toBeInTheDocument();
+  });
+
+  it.each(LEGAL)('says only that the %s is not published yet when the operator has none', async (name, page, doc) => {
+    mockVisitor({
+      'GET /api/config': ok(makeConfig({ supportEmail: 'help@guild.example' })),
+      [`GET /api/legal/${doc}`]: fail(404, 'not_found', 'This document has not been published'),
+    });
+    renderApp(page, { path: `/${doc}` });
+
+    expect(await screen.findByRole('heading', { level: 1, name })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Not published yet' })).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`The operator of this community has not published its ${name} yet`))).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'help@guild.example' })).toHaveAttribute('href', 'mailto:help@guild.example');
+    for (const gone of [/template/i, /To be written/, /You need to supply/, /What must be supplied before launch/, /lawyer/]) {
+      expect(screen.queryByText(gone)).not.toBeInTheDocument();
+    }
+    expect(document.querySelectorAll('h1')).toHaveLength(1);
+  });
+
+  it('offers a retry when a legal document cannot be loaded', async () => {
+    let answer = fail(500, 'internal', 'Something went wrong');
+    mockVisitor({ 'GET /api/legal/terms': () => answer.clone() });
+    renderApp(<TermsPage />, { path: '/terms' });
+
+    expect(await screen.findByText('The Terms of Service could not load', undefined, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.queryByText('Not published yet')).not.toBeInTheDocument();
+    answer = ok({ markdown: 'Now it is here.', updatedAt: '2026-11-03T09:00:00.000Z' });
+    await userEvent.click(screen.getByRole('button', { name: /Try again|Retry/ }));
+    expect(await screen.findByText('Now it is here.')).toBeInTheDocument();
   });
 });

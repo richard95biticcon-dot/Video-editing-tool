@@ -9,7 +9,7 @@ export interface DesktopBridge {
   mode?: 'standalone' | 'hosted';
   /** The server the app is connected to (hosted mode), e.g. "https://guild.example.com". */
   serverUrl?: string;
-  /** Opens the shell's connection window (use this computer, or connect to a hosted community). */
+  /** Opens the shell's connection window. Absent when the app was built for one community: there is nothing to change. */
   openConnectionSettings?: () => void;
 }
 

@@ -68,7 +68,7 @@ const SECTIONS: ReadonlyArray<AdminSection> = [
   {
     id: 'settings',
     label: 'Settings',
-    description: 'Who can join, and announcements to every member.',
+    description: 'Who can join, announcements, your support address and legal documents, and how the server is set up.',
     icon: SlidersHorizontal,
     minRole: 'admin',
     component: lazy(() => import('./sections/SettingsSection.tsx')),

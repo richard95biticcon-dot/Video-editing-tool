@@ -71,6 +71,61 @@ describe('AuthProvider', () => {
     expect(await screen.findByText('status: anonymous')).toBeInTheDocument();
   });
 
+  it('does not let the surviving cookie sign anyone back in after an offline sign-out', async () => {
+    // The device is offline: the sign-out request never reaches the server, so the httpOnly cookie stays valid.
+    let online = false;
+    const fetchMock = mockApi({
+      'GET /api/auth/me': ok(makeUser()),
+      'POST /api/auth/logout': () => (online ? ok({}) : Promise.reject(new TypeError('Failed to fetch'))),
+    });
+    const first = renderApp(<Probe />);
+    await screen.findByText('status: authenticated');
+    await userEvent.click(screen.getByRole('button', { name: 'Sign out' }));
+    await screen.findByText('status: anonymous');
+    first.unmount();
+
+    // The app is opened again, still offline: nobody is signed in, and the server was not asked who is.
+    const asked = requestsTo(fetchMock, 'GET /api/auth/me').length;
+    const second = renderApp(<Probe />);
+    expect(await screen.findByText('status: anonymous')).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'GET /api/auth/me')).toHaveLength(asked);
+    second.unmount();
+
+    // Online again: the sign-out is delivered before anything else, and only then is the session trusted.
+    online = true;
+    fetchMock.mockClear();
+    renderApp(<Probe />);
+    await waitFor(() => expect(requestsTo(fetchMock, 'GET /api/auth/me')).toHaveLength(1));
+    const order = fetchMock.mock.calls.map(([input, init]) => `${init?.method ?? 'GET'} ${new URL(String(input), 'http://localhost').pathname}`);
+    expect(order.slice(0, 2)).toEqual(['POST /api/auth/logout', 'GET /api/auth/me']);
+    expect(localStorage.getItem('guild.auth.pendingSignOut')).toBeNull();
+  });
+
+  it('ends the bearer session of a native shell that signed out offline, once it is online', async () => {
+    window.Capacitor = { isNativePlatform: () => true };
+    const { setAuthToken } = await import('./api.ts');
+    setAuthToken('device-token-1234567890');
+    let online = false;
+    const fetchMock = mockApi({
+      'GET /api/auth/me': ({ headers }) => (headers.get('Authorization') ? ok(makeUser()) : SIGNED_OUT),
+      'POST /api/auth/logout': () => (online ? ok({}) : Promise.reject(new TypeError('Failed to fetch'))),
+    });
+    const first = renderApp(<Probe />);
+    await screen.findByText('status: authenticated');
+    await userEvent.click(screen.getByRole('button', { name: 'Sign out' }));
+    await screen.findByText('status: anonymous');
+    expect(getAuthToken()).toBeNull();
+    first.unmount();
+
+    online = true;
+    fetchMock.mockClear();
+    renderApp(<Probe />);
+    await waitFor(() => expect(requestsTo(fetchMock, 'GET /api/auth/me')).toHaveLength(1));
+    // The token left the device at sign-out, yet the server is still told which session to end.
+    expect(requestsTo(fetchMock, 'POST /api/auth/logout')[0]?.headers.get('Authorization')).toBe('Bearer device-token-1234567890');
+    expect(await screen.findByText('status: anonymous')).toBeInTheDocument();
+  });
+
   it('drops the member when any request reports that the session ended', async () => {
     const { api } = await import('./api.ts');
     mockApi({ 'GET /api/auth/me': ok(makeUser()), 'GET /api/community/posts': SIGNED_OUT });

@@ -12,7 +12,7 @@ import {
   ListChecks,
   NotebookPen,
 } from 'lucide-react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { BRAND, planFor } from '@guild/shared';
 import { type CompleteLessonResult, type LessonDetail, type LessonSummary, lessonIdOf, lessonPath, quizPassMark, trackPath } from '@guild/shared/learning';
 import { SlotBoundary } from '@/app/shell/SlotBoundary.tsx';
@@ -536,6 +536,8 @@ export default function LessonPage() {
       </>
     );
   }
+  // A link made before the lesson was renamed: the server answered with the lesson as it is now. Move to its address.
+  if (lesson.data.lesson.id !== lessonId) return <Navigate to={lessonPath(lesson.data.lesson.id)} replace />;
   // Keyed by lesson: quiz answers, the note editor and reading progress all start fresh on the next lesson.
   return <LessonView key={lesson.data.lesson.id} detail={lesson.data} />;
 }

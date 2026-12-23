@@ -177,8 +177,10 @@ export function registerToolRoutes(app: App, ctx: Ctx, service: AiService, optio
 
         // The API billed these tokens whatever the reply turned out to be worth.
         const settlement = service.settle({ user: me, feature: toolId, label: tool.name, connection, budget, result, durationMs: performance.now() - started });
+        // A failed attempt was billed all the same: the failure says what it cost, in words and in its details.
+        const cost = settlement.charged > 0 ? ` The attempt used ${settlement.charged} AI ${settlement.charged === 1 ? 'credit' : 'credits'}.` : '';
         const charged = (reason: AiErrorDetails['reason'], message: string): AppError =>
-          new AppError('ai_error', message, { reason, connection: connection.kind, charged: settlement.charged, balance: settlement.balance } satisfies AiErrorDetails);
+          new AppError('ai_error', `${message}${cost}`, { reason, connection: connection.kind, charged: settlement.charged, balance: settlement.balance } satisfies AiErrorDetails);
 
         // Check stop_reason before trusting the content: only a normal end carries a complete result.
         if (result.cancelled) return;

@@ -7,6 +7,7 @@ import {
   type AiToolId,
   type AiToolRun,
   type AiToolRunResult,
+  type ToolStreamEvent,
   AI_TOOLS_TIER,
   AI_TOOL_SCHEMAS,
   COPY_FORMATS,
@@ -16,7 +17,7 @@ import {
   aiTool,
   isAiToolId,
 } from '@guild/shared/ai';
-import { api, errorMessage, fieldErrors, isApiError } from '@/lib/api.ts';
+import { ApiError, api, errorMessage, fieldErrors, isApiError } from '@/lib/api.ts';
 import { useAuth, useMe } from '@/lib/auth.tsx';
 import { useCatalog } from '@/lib/config.ts';
 import { useDocumentTitle } from '@/lib/title.ts';
@@ -43,7 +44,7 @@ import {
   preloadMarkdown,
   useToast,
 } from '@/ui';
-import { aiKeys, refreshAiAccount, useAiStatus, useLessonOptions, useToolRuns } from '../api.ts';
+import { aiKeys, balanceAfterFailure, refreshAiAccount, useAiStatus, useLessonOptions, useToolRuns } from '../api.ts';
 import { AiNotice, standingProblem } from '../components/AiNotice.tsx';
 import { CreditMeter } from '../components/CreditMeter.tsx';
 import { ToolResult } from '../components/ToolResult.tsx';
@@ -271,7 +272,13 @@ function Tool({ toolId }: { toolId: AiToolId }) {
     const abort = new AbortController();
     controller.current = abort;
     try {
-      const result = await api.post<AiToolRunResult>(`/ai/tools/${toolId}/run`, parsed.data, { signal: abort.signal });
+      // The answer is a stream that stays open while the model works; the result is its last event.
+      let result: AiToolRunResult | null = null;
+      const events = api.stream<ToolStreamEvent['data']>(`/ai/tools/${toolId}/run`, { body: parsed.data, signal: abort.signal });
+      for await (const event of events as AsyncGenerator<ToolStreamEvent>) {
+        if (event.event === 'done') result = event.data;
+      }
+      if (!result) throw new ApiError('network', 'The connection dropped before the result was ready. Please run it again.');
       setShown(result.run);
       if (result.connection === 'platform') patchUser({ aiCredits: result.credits.balance });
       queryClient.setQueryData<Page<AiToolRun>>(aiKeys.toolRuns(toolId), (current) => (current ? { ...current, items: [result.run, ...current.items].slice(0, 10) } : current));
@@ -282,7 +289,9 @@ function Tool({ toolId }: { toolId: AiToolId }) {
       const fields = fieldErrors(error);
       if (isApiError(error, 'bad_request') && Object.keys(fields).length > 0) setErrors(fields);
       else setFailure(error);
-      // A failed run may still have cost credits: bring the balance up to date.
+      // A failed run may still have cost credits: show what is left at once, then bring the rest up to date.
+      const balance = balanceAfterFailure(error);
+      if (balance !== null) patchUser({ aiCredits: balance });
       refreshAiAccount(queryClient);
     } finally {
       if (controller.current === abort) controller.current = null;

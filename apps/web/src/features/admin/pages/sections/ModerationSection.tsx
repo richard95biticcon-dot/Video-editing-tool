@@ -168,9 +168,13 @@ function ReportTarget({ report, isAdmin }: { report: Report; isAdmin: boolean })
         <p className="truncate text-caption text-muted">@{member.handle}</p>
       </div>
       {member.status === 'suspended' ? <Badge tone="danger">Suspended</Badge> : null}
-      <Link to={isAdmin ? `/admin/members/${member.id}` : `/u/${member.handle}`} className="touch-target inline-flex min-h-9 items-center text-sm font-semibold text-brand-text hover:underline">
-        {isAdmin ? 'Open member' : 'View profile'}
-      </Link>
+      {member.status === 'deleted' ? <Badge tone="neutral">Account closed</Badge> : null}
+      {/* A closed account has no profile page; only the admin record is left. */}
+      {member.status === 'deleted' && !isAdmin ? null : (
+        <Link to={isAdmin ? `/admin/members/${member.id}` : `/u/${member.handle}`} className="touch-target inline-flex min-h-9 items-center text-sm font-semibold text-brand-text hover:underline">
+          {isAdmin ? 'Open member' : 'View profile'}
+        </Link>
+      )}
     </div>
   );
 }

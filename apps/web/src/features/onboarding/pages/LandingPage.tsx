@@ -2,16 +2,23 @@ import type { ReactNode } from 'react';
 import { ArrowDown, ArrowRight, BookOpenCheck, CalendarDays, Flame, KeyRound, LibraryBig, MessagesSquare, Sparkles, UsersRound, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BRAND, FREE_MODULES, PLANS, planFor, type Catalog, type PublicConfig } from '@guild/shared';
+import { AI_TOOLS, AI_TOOLS_TIER } from '@guild/shared/ai';
+import { START_CONVERSATION_TIER } from '@guild/shared/messaging';
 import { RedirectIfAuthenticated } from '@/lib/auth.tsx';
 import { useCatalog, useConfig } from '@/lib/config.ts';
 import { Alert, Button, Card, EmptyState, ErrorState, Skeleton, SkeletonGroup, formatNumber, pluralize } from '@/ui';
-import { Faq, type FaqItem } from '../components/Faq.tsx';
+import { Faq, PlanFeatures, type FaqItem } from '../components/Faq.tsx';
 import { PlanCards } from '../components/PlanCards.tsx';
 import { PublicSection, TEXT_LINK } from '../components/PublicPage.tsx';
 import { groupByCategory, libraryFacts, type LibraryFacts } from '../lib/catalog.ts';
+import { useSupportEmail } from '../lib/hooks.ts';
 import { ACTION_STEP_MINUTES, LESSON_PARTS } from '../lib/lesson.ts';
 
 const freePlan = planFor('free');
+const paidPlans = PLANS.filter((plan) => plan.tier !== 'free');
+
+/** "a, b and c" */
+const listOf = (items: ReadonlyArray<string>): string => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : (items[0] ?? ''));
 
 // ---------------------------------------------------------------------------
 // Hero
@@ -306,8 +313,7 @@ function Feature({ icon: Icon, title, children }: { icon: LucideIcon; title: str
 }
 
 function Coach({ config }: { config: PublicConfig | undefined }) {
-  const credits = PLANS.map((plan) => `${formatNumber(plan.monthlyAiCredits)} on ${plan.name}`);
-  const creditsLine = credits.length > 1 ? `${credits.slice(0, -1).join(', ')} and ${credits.at(-1)}` : (credits[0] ?? '');
+  const creditsLine = listOf(PLANS.map((plan) => `${formatNumber(plan.monthlyAiCredits)} on ${plan.name}`));
   return (
     <PublicSection
       id="coach"
@@ -321,8 +327,8 @@ function Coach({ config }: { config: PublicConfig | undefined }) {
             The coach opens next to any lesson. Ask it to explain a step, give another example, or show how the idea applies to a business like yours.
           </Feature>
           <Feature icon={Sparkles} title="Have your draft critiqued">
-            Paste a headline, an offer or an email and get specific notes on what to change. Pro adds dedicated tools: an offer grader, a hook lab and a copy
-            critique.
+            Paste a headline, an offer or an email and get specific notes on what to change. {planFor(AI_TOOLS_TIER).name} adds dedicated tools (
+            {listOf(AI_TOOLS.map((tool) => tool.name))}); with your own API key they work on any plan.
           </Feature>
           <Feature icon={UsersRound} title="Advice about your business, not a generic one">
             Tell the coach what you sell, to whom, and what you are aiming for. That profile is optional, private to you, and yours to change or clear at any
@@ -373,14 +379,16 @@ function Community() {
     >
       <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
         <Feature icon={MessagesSquare} title="A feed and spaces by topic">
-          Share what you shipped, ask for a teardown, compare notes. The feed and open spaces are on every plan; all member spaces and direct messages come
-          with Pro.
+          Share what you shipped, ask for a teardown, compare notes. The feed and the open spaces are on every plan. The team can reserve a space for{' '}
+          {listOf(paidPlans.map((plan) => plan.name)).replace(' and ', ' or ')} members, and starting a direct conversation needs{' '}
+          {planFor(START_CONVERSATION_TIER).name}; everyone can reply.
         </Feature>
         <Feature icon={BookOpenCheck} title="A discussion under every lesson">
           Questions, examples and results stay next to the idea they belong to, so the next reader learns from them too.
         </Feature>
         <Feature icon={CalendarDays} title="Live events and workshops">
-          Scheduled sessions and workshops you can join live, on the calendar inside the app. Included with Pro.
+          Sessions the team schedules, listed in the app with the link to join and a file for your own calendar. Each event says which plans it is open
+          to.
         </Feature>
         <Feature icon={Flame} title="Progress you can see">
           Experience points, daily streaks, badges and a leaderboard. One lesson a day adds up quickly.
@@ -421,7 +429,7 @@ function Plans({ config }: { config: PublicConfig | undefined }) {
   );
 }
 
-function faqItems(facts: LibraryFacts | null): FaqItem[] {
+function faqItems(facts: LibraryFacts | null, supportEmail: string): FaqItem[] {
   const length = facts && facts.averageMinutes > 0 ? `about ${facts.averageMinutes} minutes` : 'a few minutes';
   return [
     {
@@ -436,10 +444,10 @@ function faqItems(facts: LibraryFacts | null): FaqItem[] {
     {
       question: 'Is it really free to start?',
       answer: (
-        <p>
-          Yes. The {freePlan.name} plan costs nothing and needs no card. It opens module {FREE_MODULES} of every track, the community feed and open spaces,
-          progress tracking, and {formatNumber(freePlan.monthlyAiCredits)} AI coach credits every month. You can stay on it as long as you like.
-        </p>
+        <>
+          <p>Yes. The {freePlan.name} plan costs nothing, needs no card, and you can stay on it as long as you like. It includes:</p>
+          <PlanFeatures plan={freePlan} />
+        </>
       ),
     },
     {
@@ -497,12 +505,38 @@ function faqItems(facts: LibraryFacts | null): FaqItem[] {
       ),
     },
     {
-      question: 'What do I get when I upgrade?',
+      question: 'Will it email me or send notifications?',
       answer: (
         <p>
-          {planFor('pro').name} opens every lesson in every track, all member spaces, direct messages, live events and the AI tools, with{' '}
-          {formatNumber(planFor('pro').monthlyAiCredits)} coach credits a month. <Link to="/pricing">The pricing page</Link> compares the plans line by line.
+          No email, and no push notifications. Replies, mentions, event reminders and news from the team appear inside the app, on the bell. If you allow it,
+          your browser or the desktop app can also show a system notification while {BRAND.name} is open in the background. Nothing reaches you while it is
+          closed, so put an event you care about in your own calendar: an event you can attend offers a calendar file.
         </p>
+      ),
+    },
+    {
+      question: 'What if I forget my password, or want to leave?',
+      answer: (
+        <p>
+          {BRAND.name} does not send email, so a forgotten password is reset with a one-time link that an admin of the community issues: write to{' '}
+          <a href={`mailto:${supportEmail}`}>{supportEmail}</a> and ask for one. You can close your account yourself, at any time, under Settings, Account.
+        </p>
+      ),
+    },
+    {
+      question: 'What do I get when I upgrade?',
+      answer: (
+        <>
+          {paidPlans.map((plan) => (
+            <div key={plan.tier} className="mt-3 first:mt-0">
+              <p>{plan.name} includes:</p>
+              <PlanFeatures plan={plan} />
+            </div>
+          ))}
+          <p className="mt-3">
+            <Link to="/pricing">The pricing page</Link> compares the plans side by side.
+          </p>
+        </>
       ),
     },
   ];
@@ -547,6 +581,7 @@ export default function LandingPage() {
   const config = useConfig();
   const catalog = useCatalog();
   const facts = catalog.data ? libraryFacts(catalog.data) : null;
+  const supportEmail = useSupportEmail();
 
   return (
     <RedirectIfAuthenticated>
@@ -575,7 +610,7 @@ export default function LandingPage() {
       <Plans config={config.data} />
 
       <PublicSection id="questions" band eyebrow="Questions" title="Before you join">
-        <Faq items={faqItems(facts)} />
+        <Faq items={faqItems(facts, supportEmail)} />
       </PublicSection>
 
       <div className="pt-14 sm:pt-20">

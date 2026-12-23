@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import type { AiConnectionKind, CoachChatInput, CoachDoneEvent, CoachMessage, CoachMessageStatus, CoachStartEvent, CoachStreamEvent } from '@guild/shared/ai';
 import { ApiError, api } from '@/lib/api.ts';
 import { useAuth } from '@/lib/auth.tsx';
-import { aiKeys, refreshAiAccount } from './api.ts';
+import { aiKeys, balanceAfterFailure, refreshAiAccount } from './api.ts';
 
 /**
  * Coach replies in flight.
@@ -210,6 +210,9 @@ export function useCoachTurn(slot: string): CoachTurnApi {
       return;
     }
     if (phase === 'error') {
+      // A reply that failed after the model had run was still charged, and says what is left.
+      const balance = balanceAfterFailure(turn.error);
+      if (balance !== null) patchUser({ aiCredits: balance });
       refresh();
       return;
     }

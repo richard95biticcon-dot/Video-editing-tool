@@ -17,9 +17,12 @@ import type {
   CreditLedgerEntry,
   OfferGraderOutput,
 } from '@guild/shared/ai';
+import { AI_CREDITS_RULE } from '@guild/shared/ai';
+import { ApiError } from '@/lib/api.ts';
 import { RequireAuth } from '@/lib/auth.tsx';
 import { eventStream, fail, makeConfig, makeUser, mockApi, ok, renderApp, requestsTo } from '@/test/utils.tsx';
 import LessonCoach from './LessonCoach.tsx';
+import { aiProblemOf, balanceAfterFailure } from './api.ts';
 import { coachStore, threadMessages, type LiveTurn } from './coachStore.ts';
 import AiSettingsPage from './pages/AiSettingsPage.tsx';
 import CoachConversationPage from './pages/CoachConversationPage.tsx';
@@ -45,6 +48,9 @@ const makeStatus = (overrides: Partial<AiStatus> = {}): AiStatus => ({
   tier: 'pro',
   ...overrides,
 });
+
+/** The status as the server answers it for a balance: the mocks below move it when a request is charged. */
+const statusWith = (balance: number, overrides: Partial<AiStatus> = {}): AiStatus => makeStatus({ credits: { balance, monthlyAllowance: 600, nextTopUpAt: '2027-01-01T00:00:00.000Z' }, ...overrides });
 
 const conversation = (overrides: Partial<CoachConversation> = {}): CoachConversation => ({
   id: 'c1',
@@ -124,13 +130,15 @@ describe('the coach', () => {
   it('streams a reply, gives the new conversation its own page and updates the balance', async () => {
     const user = userEvent.setup();
     let stored: CoachMessage[] = [userMessage];
+    let balance = 600;
     const fetchMock = mockApi({
       'GET /api/auth/me': ok(makeUser({ tier: 'pro', aiCredits: 600 })),
-      'GET /api/ai/status': ok(makeStatus()),
+      'GET /api/ai/status': () => ok(statusWith(balance)),
       'GET /api/ai/conversations': ok(emptyPage<CoachConversation>()),
       'GET /api/ai/conversations/c1': () => ok<CoachConversationDetail>({ conversation: conversation(), messages: stored }),
       'POST /api/ai/chat': () => {
         stored = [userMessage, reply];
+        balance = 598;
         return eventStream([sse('start', startEvent), sse('delta', { text: 'Lead with ' }), sse('delta', { text: 'the result.' }), sse('done', doneEvent)]);
       },
     });
@@ -226,6 +234,89 @@ describe('the coach', () => {
     expect(await screen.findByText('Your API key was rejected')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Your API key was rejected\. Open AI settings/ })).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Message the coach' })).toBeDisabled();
+  });
+
+  it('does not blame the member when the key of the community was rejected', async () => {
+    const user = userEvent.setup();
+    const rejected = {
+      code: 'ai_not_configured',
+      message: 'The AI connection of this community was rejected by Anthropic. An admin needs to update the API key.',
+      details: { reason: 'invalid_key', connection: 'platform' },
+    };
+    mockApi({
+      'GET /api/auth/me': ok(makeUser({ tier: 'pro', aiCredits: 600 })),
+      'GET /api/ai/status': ok(statusWith(600)),
+      'GET /api/ai/conversations': ok(emptyPage<CoachConversation>()),
+      'POST /api/ai/chat': () => eventStream([sse('start', startEvent), sse('error', rejected)]),
+    });
+    renderApp(authed(<CoachPage />), { path: '/coach', route: '/coach', routes: coachRoutes });
+    const box = await screen.findByRole('textbox', { name: 'Message the coach' });
+    await waitFor(() => expect(box).toBeEnabled());
+    await user.type(box, 'How do I write a better headline?{Enter}');
+
+    // The member never connected a key: nothing here may say that theirs was rejected.
+    expect(await screen.findByText("The community's AI connection is not working")).toBeInTheDocument();
+    expect(screen.getByText(/An admin needs to update the API key\. Until then, the coach works with your own Anthropic API key\./)).toBeInTheDocument();
+    expect(screen.queryByText('Your API key was rejected')).not.toBeInTheDocument();
+    expect(screen.queryByText(/the key you connected/)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Connect your own key' })).toHaveAttribute('href', '/settings/ai');
+  });
+
+  it('sorts failures by who can do something about them', () => {
+    const notConfigured = (details: unknown): ApiError => new ApiError('ai_not_configured', 'x', { status: 503, details });
+    expect(aiProblemOf(notConfigured({ reason: 'invalid_key', connection: 'own' }))).toBe('invalid_key');
+    expect(aiProblemOf(notConfigured({ reason: 'invalid_key', connection: 'platform' }))).toBe('community_key_rejected');
+    expect(aiProblemOf(notConfigured({ reason: 'not_connected', connection: null }))).toBe('not_set_up');
+    // Credits set aside for another request that is still running: wait, do not send the member to buy more.
+    expect(aiProblemOf(new ApiError('conflict', 'x', { status: 409, details: { balance: 25, reserved: 25, required: 3 } }))).toBe('busy');
+    expect(aiProblemOf(new ApiError('insufficient_credits', 'x', { status: 402 }))).toBe('out_of_credits');
+
+    expect(balanceAfterFailure(new ApiError('ai_error', 'x', { details: { reason: 'refused', connection: 'platform', charged: 2, balance: 598 } }))).toBe(598);
+    expect(balanceAfterFailure(new ApiError('ai_error', 'x', { details: { reason: 'refused', connection: 'own', charged: 0, balance: 12 } }))).toBeNull();
+    expect(balanceAfterFailure(new ApiError('ai_error', 'x', { details: { reason: 'provider', connection: 'platform' } }))).toBeNull();
+    expect(balanceAfterFailure(new Error('x'))).toBeNull();
+  });
+
+  it('trusts the balance the status just reported over an older one, so a missed top-up does not block the coach', async () => {
+    // The month turned: the member was at 0, and asking for the status topped them up. The realtime event
+    // that would have told the page was sent before the page was listening.
+    mockApi({
+      'GET /api/auth/me': ok(makeUser({ tier: 'pro', aiCredits: 0 })),
+      'GET /api/ai/status': ok(statusWith(600)),
+      'GET /api/ai/conversations': ok(emptyPage<CoachConversation>()),
+    });
+    renderApp(authed(<CoachPage />), { path: '/coach', route: '/coach' });
+    const box = await screen.findByRole('textbox', { name: 'Message the coach' });
+    expect((await screen.findAllByRole('link', { name: /600 AI credits left of 600/ })).length).toBeGreaterThan(0);
+    expect(screen.queryByText('You are out of AI credits')).not.toBeInTheDocument();
+    expect(box).toBeEnabled();
+  });
+
+  it('shows what an empty reply cost and takes it off the balance', async () => {
+    const user = userEvent.setup();
+    let balance = 600;
+    mockApi({
+      'GET /api/auth/me': ok(makeUser({ tier: 'pro', aiCredits: 600 })),
+      'GET /api/ai/status': () => ok(statusWith(balance)),
+      'GET /api/ai/conversations': ok(emptyPage<CoachConversation>()),
+      'POST /api/ai/chat': () => {
+        balance = 598;
+        return eventStream([
+          sse('start', startEvent),
+          sse('error', {
+            code: 'ai_error',
+            message: 'The coach came back with an empty reply. The attempt used 2 AI credits. Please try again.',
+            details: { reason: 'provider', connection: 'platform', charged: 2, balance: 598 },
+          }),
+        ]);
+      },
+    });
+    renderApp(authed(<CoachPage />), { path: '/coach', route: '/coach', routes: coachRoutes });
+    const box = await screen.findByRole('textbox', { name: 'Message the coach' });
+    await waitFor(() => expect(box).toBeEnabled());
+    await user.type(box, 'Hello?{Enter}');
+    expect(await screen.findByText('The coach came back with an empty reply. The attempt used 2 AI credits. Please try again.')).toBeInTheDocument();
+    expect((await screen.findAllByRole('link', { name: /598 AI credits left of 600/ })).length).toBeGreaterThan(0);
   });
 
   it('puts the message back when the server refuses it, with the reason', async () => {
@@ -372,11 +463,14 @@ describe('AI settings', () => {
 
   it('shows the balance, how credits work, usage and history', async () => {
     const user = userEvent.setup();
-    mockApi({ ...baseRoutes, 'GET /api/auth/me': ok(makeUser({ tier: 'pro', aiCredits: 593 })), 'GET /api/ai/status': ok(makeStatus()) });
+    mockApi({ ...baseRoutes, 'GET /api/auth/me': ok(makeUser({ tier: 'pro', aiCredits: 593 })), 'GET /api/ai/status': ok(statusWith(593)) });
     renderApp(authed(<AiSettingsPage />), { path: '/settings/ai' });
 
     expect(await screen.findByText('593')).toBeInTheDocument();
-    expect(screen.getByText(/tops the balance up to 600 credits at the start of every month/)).toBeInTheDocument();
+    expect(screen.getByText(/Your Pro plan includes 600 credits a month\. Next top-up:/)).toBeInTheDocument();
+    // When credits come back is said in the one sentence every screen shares.
+    expect(screen.getByText((text) => text.includes(AI_CREDITS_RULE))).toBeInTheDocument();
+    expect(AI_CREDITS_RULE).toMatch(/start of every calendar month \(UTC\).*higher plan.*not been given yet that month/);
     expect(screen.getByText('How credits and keys work')).toBeInTheDocument();
     expect(screen.getByText(/One credit is one US cent/)).toBeInTheDocument();
     // The settings frame owns the page heading: this page adds none.
@@ -517,11 +611,16 @@ describe('tools', () => {
   it('runs the offer grader and renders the result as an interface', async () => {
     const user = userEvent.setup();
     const result: AiToolRunResult<'offer-grader'> = { run: offerRun, usage: { inputTokens: 2000, outputTokens: 1000, cacheReadTokens: 0, cacheWriteTokens: 0 }, credits: { charged: 3, balance: 597 }, connection: 'platform', model: 'claude-opus-5-6' };
+    let balance = 600;
     const fetchMock = mockApi({
       'GET /api/auth/me': ok(makeUser({ tier: 'pro', aiCredits: 600 })),
-      'GET /api/ai/status': ok(makeStatus()),
+      'GET /api/ai/status': () => ok(statusWith(balance)),
       'GET /api/ai/tools/offer-grader/runs': ok(emptyPage<AiToolRun>()),
-      'POST /api/ai/tools/offer-grader/run': ok(result, { status: 201 }),
+      // A run answers as a stream: a start event, keep-alive comments while the model works, then the result.
+      'POST /api/ai/tools/offer-grader/run': () => {
+        balance = 597;
+        return eventStream([sse('start', { toolId: 'offer-grader', connection: 'platform', model: 'claude-opus-5-6' }), ': ping\n\n', ': ping\n\n', sse('done', result)]);
+      },
     });
     renderApp(authed(<ToolPage />), { path: '/tools/offer-grader', route: '/tools/:toolId' });
 
@@ -550,13 +649,24 @@ describe('tools', () => {
     expect(await screen.findByRole('link', { name: /597 AI credits left/ })).toBeInTheDocument();
   });
 
-  it('shows a failed run with the reason', async () => {
+  it('shows a failed run with the reason and what the attempt cost', async () => {
     const user = userEvent.setup();
+    let balance = 600;
     mockApi({
-      'GET /api/auth/me': ok(makeUser({ tier: 'pro', business: { businessName: '', industry: '', audience: 'Home brewers', offer: offerRun.input.offer, stage: '', goals: '' } })),
-      'GET /api/ai/status': ok(makeStatus()),
+      'GET /api/auth/me': ok(makeUser({ tier: 'pro', aiCredits: 600, business: { businessName: '', industry: '', audience: 'Home brewers', offer: offerRun.input.offer, stage: '', goals: '' } })),
+      'GET /api/ai/status': () => ok(statusWith(balance)),
       'GET /api/ai/tools/offer-grader/runs': ok<Page<AiToolRun>>({ items: [{ ...offerRun, demo: true }], nextCursor: null }),
-      'POST /api/ai/tools/offer-grader/run': fail(502, 'ai_error', 'The AI model declined this request. Rephrase it and try again.', { reason: 'refused', connection: 'platform' }),
+      'POST /api/ai/tools/offer-grader/run': () => {
+        balance = 598;
+        return eventStream([
+          sse('start', { toolId: 'offer-grader', connection: 'platform', model: 'claude-opus-5-6' }),
+          sse('error', {
+            code: 'ai_error',
+            message: 'The AI model declined this request. Rephrase it and try again. The attempt used 2 AI credits.',
+            details: { reason: 'refused', connection: 'platform', charged: 2, balance: 598 },
+          }),
+        ]);
+      },
     });
     renderApp(authed(<ToolPage />), { path: '/tools/offer-grader', route: '/tools/:toolId' });
 
@@ -564,12 +674,27 @@ describe('tools', () => {
     expect(await screen.findByLabelText(/Your offer/)).toHaveValue(offerRun.input.offer);
     expect(screen.getByLabelText(/Who it is for/)).toHaveValue('Home brewers');
     await user.click(screen.getByRole('button', { name: 'Grade my offer' }));
-    expect(await screen.findByText('The AI model declined this request. Rephrase it and try again.')).toBeInTheDocument();
+    expect(await screen.findByText('The AI model declined this request. Rephrase it and try again. The attempt used 2 AI credits.')).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /598 AI credits left/ })).toBeInTheDocument();
 
     // An earlier (demo) result can be opened from the list.
     await user.click(await screen.findByRole('button', { name: /A monthly coffee subscription/ }));
     expect(await screen.findByText('Clear, but nothing shows it works.')).toBeInTheDocument();
     expect(screen.getByText('Demo')).toBeInTheDocument();
+  });
+
+  it('says so when the connection drops before the result arrives', async () => {
+    const user = userEvent.setup();
+    mockApi({
+      'GET /api/auth/me': ok(makeUser({ tier: 'pro', aiCredits: 600, business: { businessName: '', industry: '', audience: '', offer: offerRun.input.offer, stage: '', goals: '' } })),
+      'GET /api/ai/status': ok(statusWith(600)),
+      'GET /api/ai/tools/offer-grader/runs': ok(emptyPage<AiToolRun>()),
+      'POST /api/ai/tools/offer-grader/run': () => eventStream([sse('start', { toolId: 'offer-grader', connection: 'platform', model: 'claude-opus-5-6' }), ': ping\n\n']),
+    });
+    renderApp(authed(<ToolPage />), { path: '/tools/offer-grader', route: '/tools/:toolId' });
+    await user.click(await screen.findByRole('button', { name: 'Grade my offer' }));
+    expect(await screen.findByText('The connection dropped before the result was ready. Please run it again.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Grade my offer' })).toBeEnabled();
   });
 
   it('handles an unknown tool', async () => {

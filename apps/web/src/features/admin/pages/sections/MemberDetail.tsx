@@ -36,6 +36,7 @@ import {
   useToast,
 } from '@/ui';
 import { adminKeys, invalidateMember, useMember, useMemberMembership } from '../../api.ts';
+import { AccountAccessCard, ClosingExplained } from '../../components/AccountAccessCard.tsx';
 import { RoleBadge, StatusBadge, TierBadge } from '../../components/Badges.tsx';
 import { MemberActionDialogs, type MemberAction } from '../../components/MemberActions.tsx';
 import { ROLE_LABELS, humanize } from '../../labels.ts';
@@ -85,7 +86,8 @@ interface GrantForm {
   note: string;
 }
 
-function MembershipCard({ member }: { member: AdminMemberDetail }) {
+/** `closed` is an account its owner closed: the record is shown, nothing can be granted to it any more. */
+function MembershipCard({ member, closed }: { member: AdminMemberDetail; closed: boolean }) {
   const queryClient = useQueryClient();
   const toast = useToast();
   const membership = useMemberMembership(member.id);
@@ -152,9 +154,11 @@ function MembershipCard({ member }: { member: AdminMemberDetail }) {
         description="What the member's plan rests on. Time-limited grants end by themselves."
         className="flex-col sm:flex-row"
         action={
-          <Button size="sm" variant="secondary" icon={Gift} onClick={openGrant}>
-            Grant a plan
-          </Button>
+          closed ? undefined : (
+            <Button size="sm" variant="secondary" icon={Gift} onClick={openGrant}>
+              Grant a plan
+            </Button>
+          )
         }
       />
       {membership.isPending ? (
@@ -204,7 +208,7 @@ function MembershipCard({ member }: { member: AdminMemberDetail }) {
                     </p>
                     {grant.note ? <p className="mt-0.5 text-caption text-muted">“{grant.note}”</p> : null}
                   </div>
-                  {grant.active ? (
+                  {grant.active && !closed ? (
                     <Button size="sm" variant="ghost" onClick={() => setRevoking(grant.id)}>
                       Revoke
                     </Button>
@@ -336,6 +340,8 @@ export default function MemberDetail({ id }: { id: string }) {
 
   const data = member.data;
   const self = data.id === me.id;
+  // An account its owner closed: an anonymised record that can be read but not changed.
+  const closed = data.status === 'deleted';
   const business = Object.entries(data.business).filter(([, value]) => value !== '');
 
   return (
@@ -346,9 +352,7 @@ export default function MemberDetail({ id }: { id: string }) {
           <Avatar name={data.name} src={data.avatarUrl} seed={data.id} size="lg" decorative />
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-heading text-fg">{data.name}</h2>
-            <p className="truncate text-sm text-muted">
-              @{data.handle} · {data.email}
-            </p>
+            <p className="truncate text-sm text-muted">{closed ? 'The name, handle and email address were erased' : `@${data.handle} · ${data.email}`}</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               <TierBadge tier={data.tier} />
               <RoleBadge role={data.role} />
@@ -358,57 +362,65 @@ export default function MemberDetail({ id }: { id: string }) {
           </div>
         </div>
         {data.headline ? <p className="mt-4 text-[0.9375rem] text-fg">{data.headline}</p> : null}
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          <Button to={`/u/${data.handle}`} variant="secondary" size="sm" icon={UserRound}>
-            View profile
-          </Button>
-          <DropdownMenu
-            trigger={
-              <Button variant="secondary" size="sm" iconRight={ChevronDown}>
-                Change plan
-              </Button>
-            }
-          >
-            <DropdownMenuRadioGroup<Tier> label="Plan, with no end date" value={data.tier} onValueChange={(tier) => tier !== data.tier && setAction({ kind: 'tier', member: data, tier })}>
-              {PLANS.map((plan) => (
-                <DropdownMenuRadioItem key={plan.tier} value={plan.tier}>
-                  {plan.name}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenu>
-          {self ? null : (
+        {closed ? (
+          <Alert tone="neutral" title="The owner closed this account" className="mt-5">
+            <p>It is kept only as a record. Nothing about it can be changed, and it cannot be reopened.</p>
+            <ClosingExplained />
+          </Alert>
+        ) : (
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <Button to={`/u/${data.handle}`} variant="secondary" size="sm" icon={UserRound}>
+              View profile
+            </Button>
             <DropdownMenu
               trigger={
                 <Button variant="secondary" size="sm" iconRight={ChevronDown}>
-                  Change role
+                  Change plan
                 </Button>
               }
             >
-              <DropdownMenuRadioGroup<Role> label="Role" value={data.role} onValueChange={(role) => role !== data.role && setAction({ kind: 'role', member: data, role })}>
-                {ROLES.map((role) => (
-                  <DropdownMenuRadioItem key={role} value={role}>
-                    {ROLE_LABELS[role]}
+              <DropdownMenuRadioGroup<Tier> label="Plan, with no end date" value={data.tier} onValueChange={(tier) => tier !== data.tier && setAction({ kind: 'tier', member: data, tier })}>
+                {PLANS.map((plan) => (
+                  <DropdownMenuRadioItem key={plan.tier} value={plan.tier}>
+                    {plan.name}
                   </DropdownMenuRadioItem>
                 ))}
               </DropdownMenuRadioGroup>
             </DropdownMenu>
-          )}
-          {self ? null : data.status === 'active' ? (
-            <Button variant="secondary" size="sm" icon={ShieldBan} onClick={() => setAction({ kind: 'suspend', member: data })}>
-              Suspend
-            </Button>
-          ) : (
-            <Button size="sm" icon={ShieldCheck} onClick={() => setAction({ kind: 'reinstate', member: data })}>
-              Reinstate
-            </Button>
-          )}
-        </div>
+            {self ? null : (
+              <DropdownMenu
+                trigger={
+                  <Button variant="secondary" size="sm" iconRight={ChevronDown}>
+                    Change role
+                  </Button>
+                }
+              >
+                <DropdownMenuRadioGroup<Role> label="Role" value={data.role} onValueChange={(role) => role !== data.role && setAction({ kind: 'role', member: data, role })}>
+                  {ROLES.map((role) => (
+                    <DropdownMenuRadioItem key={role} value={role}>
+                      {ROLE_LABELS[role]}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenu>
+            )}
+            {self ? null : data.status === 'active' ? (
+              <Button variant="secondary" size="sm" icon={ShieldBan} onClick={() => setAction({ kind: 'suspend', member: data })}>
+                Suspend
+              </Button>
+            ) : (
+              <Button size="sm" icon={ShieldCheck} onClick={() => setAction({ kind: 'reinstate', member: data })}>
+                Reinstate
+              </Button>
+            )}
+          </div>
+        )}
         {self ? <p className="mt-3 text-caption text-muted">You cannot change your own role or suspend yourself. Another admin can.</p> : null}
       </Card>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2 lg:items-start">
-        <MembershipCard member={data} />
+        <MembershipCard member={data} closed={closed} />
+        {closed ? null : <AccountAccessCard member={data} />}
 
         <Card padding="lg">
           <CardHeader title="Account" />
@@ -423,9 +435,11 @@ export default function MemberDetail({ id }: { id: string }) {
             <Fact label="AI credits">
               <span className="inline-flex items-center gap-2">
                 {formatNumber(data.aiCredits)}
-                <Button variant="link" size="sm" onClick={() => setAction({ kind: 'credits', member: data })}>
-                  Change
-                </Button>
+                {closed ? null : (
+                  <Button variant="link" size="sm" onClick={() => setAction({ kind: 'credits', member: data })}>
+                    Change
+                  </Button>
+                )}
               </span>
             </Fact>
             <Fact label="Reports about them">

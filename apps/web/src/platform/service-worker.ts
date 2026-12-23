@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type { QueryClient } from '@tanstack/react-query';
 import { queryClient as appQueryClient, queryKeys } from '@/lib/query.ts';
-import { CACHE_PREFIX, type WorkerCommand, isWorkerNotice } from './sw/rules.ts';
+import { API_CACHE_RULES, CACHE_PREFIX, type WorkerCommand, isWorkerNotice } from './sw/rules.ts';
 
 /**
  * The page's side of the service worker (/sw.js, built from src/platform/sw).
@@ -13,6 +13,9 @@ import { CACHE_PREFIX, type WorkerCommand, isWorkerNotice } from './sw/rules.ts'
  *   update that nobody accepted is applied at the next start, and the server is asked for a new version every
  *   hour and whenever the app comes back to the foreground, so no installation stays on an old build.
  * - Tells the worker who is signed in, so lessons kept for offline reading never outlive the member's session.
+ *   The worker is told even when it does not control this page (after a hard reload the page talks to the
+ *   network directly, so the worker would otherwise miss a sign-out made there).
+ * - Lets the reads the worker can answer run while the browser reports "offline" (allowOfflineReads).
  * - Refetches a query when the worker reports that the copy it answered with has changed on the server.
  */
 
@@ -136,6 +139,22 @@ export async function checkForUpdate(): Promise<'ready' | 'current' | 'unavailab
   });
 }
 
+/**
+ * Lets lesson and library queries run without a connection.
+ *
+ * TanStack Query's default network mode pauses a query while the browser reports "offline" and never calls its
+ * query function, so the request would not reach the worker and a lesson kept for offline reading would sit
+ * behind a loading skeleton for as long as the device is offline. The queries the worker can answer
+ * (API_CACHE_RULES) are therefore "offlineFirst": the request is made once, the worker answers it from what it
+ * has stored, and only the retries of a request it could not answer wait for the connection.
+ * Everything else keeps the default and waits, as before.
+ */
+export function allowOfflineReads(client: QueryClient = appQueryClient): void {
+  for (const root of new Set(API_CACHE_RULES.map((rule) => rule.queryRoot))) {
+    client.setQueryDefaults([root], { networkMode: 'offlineFirst' });
+  }
+}
+
 export function serviceWorkerSupported(): boolean {
   return typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof window !== 'undefined' && window.isSecureContext !== false;
 }
@@ -152,13 +171,20 @@ export async function startServiceWorker(options: StartOptions = {}): Promise<vo
   const container = options.container ?? navigator.serviceWorker;
   const client = options.queryClient ?? appQueryClient;
   if (options.reload) reloadPage = options.reload;
+  allowOfflineReads(client);
   let controlled = container.controller !== null;
   setState({ supported: true, offlineReady: controlled });
 
   // --- who is signed in -----------------------------------------------------------------------------
   let knownUser: string | null | undefined;
+  /** Set once registration has answered: the way to the worker from a page it does not control. */
+  let registered: ServiceWorkerRegistration | null = null;
   const tellUser = (): void => {
-    if (knownUser !== undefined) send(container.controller, { type: 'guild:user', userId: knownUser });
+    if (knownUser === undefined) return;
+    // After a hard reload nothing controls the page for the rest of its life, and its requests (a sign-out
+    // included) go past the worker. The active worker still owns what was stored for the previous member, so
+    // it is told directly.
+    send(container.controller ?? registered?.active, { type: 'guild:user', userId: knownUser });
   };
   const readUser = (): void => {
     const me = client.getQueryState<{ id: string } | null>(queryKeys.me);
@@ -201,6 +227,10 @@ export async function startServiceWorker(options: StartOptions = {}): Promise<vo
     return;
   }
   registration = active;
+  registered = active;
+  // Whatever became known about the session while registration was in flight could not be sent from an
+  // uncontrolled page until now.
+  if (!container.controller) tellUser();
 
   const watch = (worker: ServiceWorker | null): void => {
     if (!worker) return;

@@ -112,6 +112,34 @@ describe('HTTP server', () => {
     expect(server.ctx.realtime.connectionCount()).toBe(0);
   });
 
+  it('keeps idle connections open longer than a proxy in front does', async () => {
+    // Node's default is 5 seconds; proxies reuse upstream connections for a minute or more.
+    const server = await start();
+    const http = server.server as unknown as { keepAliveTimeout: number; headersTimeout: number };
+    expect(http.keepAliveTimeout).toBe(75_000);
+    expect(http.headersTimeout).toBeGreaterThan(http.keepAliveTimeout);
+    await server.stop();
+
+    const tuned = await start({ keepAliveTimeoutMs: 120_000 });
+    const tunedHttp = tuned.server as unknown as { keepAliveTimeout: number; headersTimeout: number };
+    expect(tunedHttp.keepAliveTimeout).toBe(120_000);
+    expect(tunedHttp.headersTimeout).toBe(121_000);
+  });
+
+  it('warns at start-up when an https address is served without TRUST_PROXY', async () => {
+    const lines: string[] = [];
+    const production = { env: 'production' as const, publicUrl: 'https://guild.example.com', adminEmail: 'owner@example.com', logLevel: 'warn' as const, logSink: (_level: string, line: string) => void lines.push(line) };
+
+    const misconfigured = await start(production);
+    expect(lines.filter((line) => line.includes('TRUST_PROXY'))).toHaveLength(1);
+    expect(lines.join('\n')).toMatch(/share one sign-in and sign-up rate limit/);
+    await misconfigured.stop();
+
+    lines.length = 0;
+    await start({ ...production, trustProxy: 1 });
+    expect(lines.filter((line) => line.includes('TRUST_PROXY'))).toEqual([]);
+  });
+
   it('reports a port that is already in use with a clear message', async () => {
     const first = await start();
     await expect(

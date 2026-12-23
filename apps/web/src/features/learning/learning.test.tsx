@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { BRAND, type SearchHit } from '@guild/shared';
@@ -15,6 +15,7 @@ import type {
   TrackDetail,
   TrackSummary,
 } from '@guild/shared/learning';
+import { realtime } from '@/lib/realtime.ts';
 import { fail, makeUser, mockApi, ok, renderApp, requestsTo, type MockRoute } from '@/test/utils.tsx';
 import { splitSections } from './lesson/sections.ts';
 import LessonPage from './pages/LessonPage.tsx';
@@ -546,6 +547,69 @@ describe('LessonPage', () => {
     note.blur();
     await user.keyboard('?');
     expect(await screen.findByRole('dialog', { name: 'Keyboard shortcuts' })).toBeInTheDocument();
+  });
+
+  it('does not download the lesson again when the server echoes the member’s own changes', async () => {
+    const lessonId = 'offers/offer-statement-basics';
+    const fetchMock = mockLesson(makeDetail({ progress: STARTED }), {
+      [`PUT ${LESSON_URL}/bookmark`]: ok({ lessonId, bookmarked: true }),
+      [`PUT ${LESSON_URL}/note`]: ({ body }) => ok({ lessonId, body: (body as { body: string }).body, createdAt: '2026-12-20T10:00:00.000Z', updatedAt: '2026-12-20T10:00:00.000Z' }),
+      [`POST ${LESSON_URL}/complete`]: ok({
+        progress: { ...STARTED, state: 'completed', completedAt: '2026-12-20T10:05:00.000Z' },
+        firstTime: true,
+        trackCompleted: false,
+        trackProgress: { lessons: 40, completed: 1, started: 0, percent: 3, completedAt: null },
+        next: null,
+      }),
+    });
+    const downloads = (): number => requestsTo(fetchMock, `GET ${LESSON_URL}`).length;
+    const push = (type: string, data: unknown) => act(() => realtime.dispatch({ type, data }));
+    /** Lets a refetch that was triggered get as far as the network before requests are counted. */
+    const settle = () => act(() => new Promise<void>((resolve) => setTimeout(resolve, 20)));
+    const user = userEvent.setup();
+    renderLesson();
+
+    // The member saves a note, bookmarks and completes; the server tells every stream of theirs, this tab included.
+    await user.type(await screen.findByRole('textbox', { name: /Your private note/ }), 'Lead with the outcome.');
+    await user.click(screen.getByRole('button', { name: 'Save note' }));
+    await within(screen.getByRole('region', { name: 'Your note' })).findByText(/^Saved/);
+    push('learning.saved', { lessonId, note: true });
+    await user.click(screen.getByRole('button', { name: 'Bookmark' }));
+    await waitFor(() => expect(requestsTo(fetchMock, `PUT ${LESSON_URL}/bookmark`)).toHaveLength(1));
+    push('learning.saved', { lessonId, bookmarked: true });
+    await user.click(screen.getByRole('button', { name: 'Mark complete' }));
+    await screen.findByRole('region', { name: 'Lesson complete' });
+    push('learning.progress', { lessonId, trackId: 'offers', state: 'completed', trackCompleted: false });
+    await settle();
+    expect(downloads()).toBe(1);
+
+    // Changes made in another tab still arrive. A bookmark and progress elsewhere in the track need no download...
+    push('learning.saved', { lessonId, bookmarked: false });
+    expect(await screen.findByRole('button', { name: 'Bookmark' })).toHaveAttribute('aria-pressed', 'false');
+    push('learning.progress', { lessonId: 'offers/find-the-weakest-lever', trackId: 'offers', state: 'completed' });
+    push('learning.saved', { lessonId: 'offers/find-the-weakest-lever', note: true });
+    await settle();
+    expect(downloads()).toBe(1);
+    // ...a note written elsewhere on this lesson, or progress on it, does.
+    push('learning.saved', { lessonId, note: true });
+    await waitFor(() => expect(downloads()).toBe(2));
+    push('learning.progress', { lessonId, trackId: 'offers', state: 'quiz-passed' });
+    await waitFor(() => expect(downloads()).toBe(3));
+  });
+
+  it('follows a link made before the lesson was renamed to the address it has now', async () => {
+    const renamed = makeDetail();
+    renamed.lesson = { ...renamed.lesson, id: 'offers/write-your-offer-statement', slug: 'write-your-offer-statement' };
+    mockApi({
+      'GET /api/auth/me': ok(makeUser()),
+      [`GET ${LESSON_URL}`]: ok(renamed),
+      'GET /api/learning/lessons/offers/write-your-offer-statement': ok(renamed),
+      'POST /api/learning/lessons/offers/write-your-offer-statement/start': ok(STARTED),
+    });
+    const { router } = renderLesson();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Write a One-Sentence Offer Statement' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/learn/offers/write-your-offer-statement');
+    expect(screen.getByTestId('discussion-slot')).toHaveTextContent('offers/write-your-offer-statement|');
   });
 
   it('sells a locked lesson with what it covers, and never asks for its body or quiz', async () => {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, CreditCard, Sparkles, Ticket } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BRAND, FREE_MODULES, PLANS, type Plan, tierRank } from '@guild/shared';
+import { AI_CREDITS_RULE } from '@guild/shared/ai';
 import { type BillingAvailability, type BillingInterval, type Membership, PAID_TIERS, isPaidTier } from '@guild/shared/billing';
 import { errorMessage } from '@/lib/api.ts';
 import { useMe } from '@/lib/auth.tsx';
@@ -348,10 +349,10 @@ export default function UpgradePage() {
               you paid for, then your account moves to {planName('free')}.
             </li>
             <li>
-              <strong className="font-semibold">AI credits refill at the start of every month.</strong> {PLANS.filter((plan) => plan.priceMonthly > 0)
+              <strong className="font-semibold">AI credits come with every plan.</strong> {PLANS.filter((plan) => plan.priceMonthly > 0)
                 .map((plan) => `${plan.name} includes ${formatNumber(plan.monthlyAiCredits)}`)
                 .join(', ')}{' '}
-              a month. Connecting your own AI key removes the limit on any plan.
+              a month. {AI_CREDITS_RULE} Connecting your own AI key removes the limit on any plan.
             </li>
             <li>
               <strong className="font-semibold">Changing plans only changes what you can open.</strong> An upgrade, a downgrade or a cancellation never

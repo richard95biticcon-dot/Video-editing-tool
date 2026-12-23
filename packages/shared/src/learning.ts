@@ -26,6 +26,9 @@ import type { SearchHit, Tier } from './core.ts';
  *
  * Every endpoint needs a signed-in member. Access to a lesson's body and quiz is decided only by
  * `canAccessLesson` (plans.ts): a locked lesson still returns its title, summary, objectives and credits.
+ *
+ * Realtime messages pushed to every open stream of the member, so their other tabs and devices follow:
+ * "learning.progress" (LearningProgressMessage) and "learning.saved" (LearningSavedMessage).
  */
 
 // ---------------------------------------------------------------------------
@@ -58,6 +61,27 @@ export const quizPassMark = (total: number): number => Math.min(QUIZ_PASS_SCORE,
 export const lessonIdOf = (trackId: string, slug: string): string => `${trackId}/${slug}`;
 export const lessonPath = (lessonId: string): string => `/learn/${lessonId}`;
 export const trackPath = (trackId: string): string => `/learn/${trackId}`;
+
+// ---------------------------------------------------------------------------
+// Realtime
+// ---------------------------------------------------------------------------
+
+export const LEARNING_REALTIME = { progress: 'learning.progress', saved: 'learning.saved' } as const;
+
+/** The member completed a lesson for the first time, completed a track, or passed a quiz for the first time. */
+export interface LearningProgressMessage {
+  lessonId: string;
+  trackId: string;
+  state: 'completed' | 'quiz-passed';
+  /** with "completed": this lesson also completed the track */
+  trackCompleted?: boolean;
+}
+
+/** The member's bookmark on a lesson, or their note on it, changed. Exactly one of the two is present. */
+export type LearningSavedMessage =
+  | { lessonId: string; bookmarked: boolean; note?: undefined }
+  /** `note` is false when the note was deleted; a saved note is fetched, it does not travel on the stream */
+  | { lessonId: string; note: boolean; bookmarked?: undefined };
 
 // ---------------------------------------------------------------------------
 // Renamed lessons

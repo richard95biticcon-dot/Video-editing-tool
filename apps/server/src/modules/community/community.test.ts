@@ -986,6 +986,54 @@ describe('space post counts', () => {
   });
 });
 
+describe('upgrading an existing community', () => {
+  it('backfills post counts and rankings, leaving out members who are already suspended', async () => {
+    // The community as it was before the stored counts: the first two migrations, and rows written the old way.
+    const before = createTestApp({ modules: [{ name: 'community', migrations: community.migrations.slice(0, 2), register: () => undefined }] });
+    const ada = await before.signUp();
+    const spammer = await before.signUp();
+    const { db } = before.ctx;
+    const wins = db.get<{ id: string }>("SELECT id FROM community_spaces WHERE slug = 'wins'")?.id ?? '';
+    const now = new Date().toISOString();
+    const insertPost = (id: string, userId: string, comments: number, score: number) =>
+      db.run(
+        `INSERT INTO community_posts (id, space_id, user_id, title, body, comment_count, reaction_count, score, last_activity_at, created_at)
+         VALUES (?, ?, ?, 'An older post', 'Written before the upgrade.', ?, 1, ?, ?, ?)`,
+        id,
+        wins,
+        userId,
+        comments,
+        score,
+        now,
+        now,
+      );
+    insertPost('post-a', ada.id, 2, 5);
+    insertPost('post-b', spammer.id, 0, 0);
+    db.run("INSERT INTO community_comments (id, post_id, user_id, body, created_at) VALUES ('c1', 'post-a', ?, 'Real', ?)", ada.id, now);
+    db.run("INSERT INTO community_comments (id, post_id, user_id, body, created_at) VALUES ('c2', 'post-a', ?, 'Spam', ?)", spammer.id, now);
+    db.run("INSERT INTO community_reactions (target_type, target_id, user_id, reaction, post_id, created_at) VALUES ('post', 'post-a', ?, 'like', 'post-a', ?)", spammer.id, now);
+    spammer.update({ status: 'suspended' });
+
+    // The same database, opened by the current module (the first app owns the files and deletes them at the end).
+    await t.close();
+    t = createTestApp({ modules: [community], dataDir: before.dataDir });
+    try {
+      expect(t.ctx.db.all('SELECT slug, post_count FROM community_spaces WHERE post_count > 0')).toEqual([{ slug: 'wins', post_count: 1 }]);
+      expect(t.ctx.db.get('SELECT score FROM community_posts WHERE id = ?', 'post-a')).toEqual({ score: 2 });
+      expect(t.ctx.db.all('SELECT user_id FROM community_hidden_members')).toEqual([{ user_id: spammer.id }]);
+
+      // The member is known as hidden, so reinstating them counts their writing back in.
+      t.ctx.users.update(spammer.id, { status: 'active' });
+      t.ctx.bus.emit('admin.action', { actorId: null, action: 'admin.member_reinstated', targetType: 'user', targetId: spammer.id, summary: 'Reinstated' });
+      expect(t.ctx.db.all('SELECT slug, post_count FROM community_spaces WHERE post_count > 0')).toEqual([{ slug: 'wins', post_count: 2 }]);
+      expect(t.ctx.db.get('SELECT score FROM community_posts WHERE id = ?', 'post-a')).toEqual({ score: 5 });
+    } finally {
+      await t.close();
+      await before.close();
+    }
+  });
+});
+
 describe('member directory and profiles', () => {
   it('searches, filters, sorts and paginates the directory', async () => {
     const ada = await t.signUp({ name: 'Ada Lovelace', handle: 'ada_l' });

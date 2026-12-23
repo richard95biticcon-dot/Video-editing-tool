@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
+import type { Plan } from '@guild/shared';
 
 export interface FaqItem {
   question: string;
@@ -23,5 +24,16 @@ export function Faq({ items }: { items: ReadonlyArray<FaqItem> }) {
         </details>
       ))}
     </div>
+  );
+}
+
+/** A plan's feature list inside an answer, word for word from PLANS, so an answer can never drift from the plan cards. */
+export function PlanFeatures({ plan }: { plan: Plan }) {
+  return (
+    <ul className="mt-3 flex list-disc flex-col gap-1 pl-5">
+      {plan.features.map((feature) => (
+        <li key={feature}>{feature}</li>
+      ))}
+    </ul>
   );
 }

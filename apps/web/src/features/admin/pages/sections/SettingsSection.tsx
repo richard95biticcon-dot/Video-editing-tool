@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Megaphone, Send } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { BRAND, PLANS, planFor, type Tier } from '@guild/shared';
 import {
   ANNOUNCEMENT_BODY_MAX,
@@ -37,6 +38,8 @@ import {
   useToast,
 } from '@/ui';
 import { adminKeys, flatten, useAnnouncements, usePlatformSettings } from '../../api.ts';
+import { PricesCard } from '../../components/PricesCard.tsx';
+import { SiteSettingsCards } from '../../components/SiteSettingsCards.tsx';
 import { REGISTRATION_LABELS } from '../../labels.ts';
 
 const REGISTRATION_OPTIONS: { value: RegistrationModeName; label: string; description: string }[] = [
@@ -240,7 +243,7 @@ function AnnouncementHistory() {
 
 function ServerCard({ settings }: { settings: PlatformSettings }) {
   const { server, features } = settings;
-  const rows: { label: string; value: string; note?: string }[] = [
+  const rows: { label: string; value: string; note?: ReactNode }[] = [
     { label: 'Version', value: server.version },
     { label: 'Environment', value: server.standalone ? `${server.environment}, single-user install` : server.environment },
     {
@@ -257,12 +260,25 @@ function ServerCard({ settings }: { settings: PlatformSettings }) {
     {
       label: 'Platform AI connection',
       value: features.ai ? 'Connected' : 'Not connected',
-      note: features.ai ? undefined : 'Without it, members can still connect their own AI key.',
+      // The key is connected in the app, not in this console: say where, so nobody goes looking in the environment.
+      note: (
+        <>
+          {features.ai
+            ? 'The API key, the model and credit grants are managed in the “Community connection” card under your own Settings, AI.'
+            : 'Members can still connect their own AI key. To give every member AI credits, connect the community’s API key in the “Community connection” card under your own Settings, AI.'}{' '}
+          <Link to="/settings/ai" className="font-semibold text-brand-text underline underline-offset-2">
+            {features.ai ? 'Open AI settings' : 'Connect an API key'}
+          </Link>
+        </>
+      ),
     },
   ];
   return (
     <Card padding="lg">
-      <CardHeader title="This server" description={`How this installation of ${BRAND.name} is configured. These values come from the server's environment.`} />
+      <CardHeader
+        title="This server"
+        description={`How this installation of ${BRAND.name} is configured. The address, the owner email and card payments come from the server's environment; the AI connection is set in the app.`}
+      />
       <dl className="divide-y divide-line">
         {rows.map((row) => (
           <div key={row.label} className="py-2.5">
@@ -299,8 +315,14 @@ export default function SettingsSection() {
         <h3 className="mt-6 mb-3 text-subheading text-fg">Sent announcements</h3>
         <AnnouncementHistory />
       </Section>
+      <Section title="Site" description="What visitors and members are told about your community: where to ask for help, and your legal documents.">
+        <SiteSettingsCards />
+      </Section>
       <Section title="Installation">
-        <ServerCard settings={settings.data} />
+        <div className="grid gap-4">
+          <ServerCard settings={settings.data} />
+          <PricesCard />
+        </div>
       </Section>
     </div>
   );

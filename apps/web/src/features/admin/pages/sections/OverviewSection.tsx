@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { PLANS, TIERS } from '@guild/shared';
+import { PLANS, TIERS, type PublicConfig } from '@guild/shared';
 import { OVERVIEW_RANGES, type AdminOverview, type OverviewRange } from '@guild/shared/admin';
-import { Badge, Card, CardHeader, ErrorState, ProgressBar, Section, SegmentedControl, Skeleton, SkeletonGroup, formatNumber, formatPercent, pluralize } from '@/ui';
+import { useConfig } from '@/lib/config.ts';
+import { Alert, Badge, Card, CardHeader, ErrorState, ProgressBar, Section, SegmentedControl, Skeleton, SkeletonGroup, formatNumber, formatPercent, pluralize } from '@/ui';
 import { useOverview } from '../../api.ts';
 import { SignupChart } from '../../components/SignupChart.tsx';
 import { REGISTRATION_LABELS, humanize } from '../../labels.ts';
@@ -47,6 +48,28 @@ function comparison(totals: AdminOverview['signupTotals'], days: OverviewRange):
   return `${formatPercent(change)} ${current > previous ? 'more' : 'fewer'} than in the ${days} days before (${formatNumber(previous)}).`;
 }
 
+/**
+ * What still stands between this installation and real members, from the public configuration and the
+ * overview. Empty when there is nothing left to do.
+ */
+function launchChecks(config: PublicConfig | undefined, overview: AdminOverview): string[] {
+  const checks: string[] = [];
+  if (!config) return checks;
+  const selling = overview.platform.features.billing;
+  if (config.supportEmail.endsWith('@example.com')) {
+    checks.push(`Members are told to write to ${config.supportEmail} for help, a placeholder that reaches nobody. Set your support address.`);
+  }
+  const missing = [config.legal.terms ? null : 'Terms', config.legal.privacy ? null : 'Privacy policy'].filter((name): name is string => name !== null);
+  if (missing.length > 0) {
+    checks.push(
+      `${missing.join(' and ')} ${missing.length === 1 ? 'is' : 'are'} not published${selling ? ', and card payments are switched on. Publish before you take payments' : ''}.`,
+    );
+  }
+  if (config.publicUrl === null) checks.push('The server does not know its public address (PUBLIC_URL), so links that members copy may not open for others.');
+  if ((overview.stats.billing?.pricesNeedingAttention ?? 0) > 0) checks.push('A Stripe price differs from the pricing page or cannot be sold. See “Prices” in the settings.');
+  return checks;
+}
+
 function OverviewSkeleton() {
   return (
     <SkeletonGroup label="Loading the overview">
@@ -69,6 +92,7 @@ function OverviewSkeleton() {
 export default function OverviewSection() {
   const [days, setDays] = useState<OverviewRange>(30);
   const overview = useOverview(days);
+  const config = useConfig();
 
   if (overview.isPending) return <OverviewSkeleton />;
   if (overview.isError) return <ErrorState error={overview.error} onRetry={() => void overview.refetch()} />;
@@ -77,9 +101,28 @@ export default function OverviewSection() {
   const paid = members.byTier.pro + members.byTier.elite;
   // The headline tiles already show the member counts; the remaining groups are each module's own counters.
   const groups = Object.entries(stats).filter(([name, counters]) => name !== 'members' && Object.keys(counters).length > 0);
+  const checks = launchChecks(config.data, overview.data);
 
   return (
     <>
+      {checks.length > 0 ? (
+        <Alert
+          tone="warning"
+          title="Before you open the doors"
+          className="mb-4"
+          actions={
+            <Link to="/admin/settings" className="touch-target inline-flex min-h-9 items-center gap-1 text-sm font-semibold underline underline-offset-2">
+              Open settings <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          }
+        >
+          <ul className="grid list-disc gap-1.5 pl-5">
+            {checks.map((check) => (
+              <li key={check}>{check}</li>
+            ))}
+          </ul>
+        </Alert>
+      ) : null}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Members" value={formatNumber(members.total)} hint={`${formatNumber(members.online)} online now`} to="/admin/members" />
         <StatTile label="Active in the last 7 days" value={formatNumber(members.activeLast7Days)} hint={members.total > 0 ? `${formatPercent(members.activeLast7Days / members.total)} of all members` : undefined} />
@@ -124,7 +167,7 @@ export default function OverviewSection() {
               );
             })}
           </div>
-          <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-4 text-sm">
+          <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4 text-sm sm:grid-cols-4">
             <div>
               <dt className="text-muted">Finished setup</dt>
               <dd className="font-semibold text-fg tabular-nums">{formatNumber(members.onboarded)}</dd>
@@ -132,6 +175,10 @@ export default function OverviewSection() {
             <div>
               <dt className="text-muted">Suspended</dt>
               <dd className="font-semibold text-fg tabular-nums">{formatNumber(members.suspended)}</dd>
+            </div>
+            <div>
+              <dt className="text-muted">Closed by members</dt>
+              <dd className="font-semibold text-fg tabular-nums">{formatNumber(members.closed)}</dd>
             </div>
             <div>
               <dt className="text-muted">Team</dt>
@@ -153,9 +200,16 @@ export default function OverviewSection() {
               <span className="text-muted">Card payments</span>
               <Badge tone={platform.features.billing ? 'success' : 'neutral'}>{platform.features.billing ? 'Switched on' : 'Not set up'}</Badge>
             </li>
-            <li className="flex items-center justify-between gap-3 py-2.5">
+            <li className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5">
               <span className="text-muted">Platform AI connection</span>
-              <Badge tone={platform.features.ai ? 'success' : 'neutral'}>{platform.features.ai ? 'Connected' : 'Not connected'}</Badge>
+              <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                {platform.features.ai ? null : (
+                  <Link to="/settings/ai" className="touch-target inline-flex min-h-9 items-center font-semibold text-brand-text hover:underline">
+                    Connect an API key
+                  </Link>
+                )}
+                <Badge tone={platform.features.ai ? 'success' : 'neutral'}>{platform.features.ai ? 'Connected' : 'Not connected'}</Badge>
+              </span>
             </li>
             <li className="flex items-center justify-between gap-3 py-2.5">
               <span className="text-muted">Lesson files with problems</span>

@@ -6,6 +6,7 @@ import { MEMBER_SORTS, MEMBER_STATUSES, type AdminMember, type MemberListQuery, 
 import { useMe } from '@/lib/auth.tsx';
 import {
   Avatar,
+  Button,
   DropdownMenu,
   DropdownMenuItem,
   DropdownMenuRadioGroup,
@@ -108,7 +109,11 @@ function MemberList() {
         const self = member.id === me.id;
         // A closed account cannot be changed: the only thing left to do is look at it.
         if (member.status === 'deleted') {
-          return <IconButton icon={Eye} label="Open the closed account" to={`/admin/members/${member.id}`} />;
+          return (
+            <Button to={`/admin/members/${member.id}`} variant="ghost" size="sm" icon={Eye}>
+              Open
+            </Button>
+          );
         }
         return (
           <DropdownMenu trigger={<IconButton icon={Ellipsis} label={`Actions for ${member.name}`} />} align="end" minWidth={14}>

@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react';
 import { useInfiniteQuery, useQuery, useQueryClient, type InfiniteData, type QueryClient, type UseInfiniteQueryResult, type UseQueryResult } from '@tanstack/react-query';
 import type { Page } from '@guild/shared';
 import type {
@@ -13,6 +14,7 @@ import type {
   CreditLedgerEntry,
 } from '@guild/shared/ai';
 import { api, isApiError, type ApiError } from '@/lib/api.ts';
+import { useAuth } from '@/lib/auth.tsx';
 import { useRealtime, useRealtimeReconnect } from '@/lib/realtime.ts';
 
 /** Query keys of the AI feature. Everything starts with "ai". */
@@ -30,16 +32,35 @@ export const aiKeys = {
   lessons: (trackId: string) => ['ai', 'lessons', trackId] as const,
 };
 
-/** Which connection the member's next request uses, their credits and whether the tools are open to them. */
+/**
+ * Which connection the member's next request uses, their credits and whether the tools are open to them.
+ *
+ * The balance every screen shows lives on the signed-in member. A status response carries the balance as the
+ * server has it at that moment (asking for the status is also what applies the monthly top-up), so each
+ * response is written through to the member. Without that, a top-up whose realtime event was missed would
+ * leave the coach saying "out of credits" next to a full balance.
+ */
 export function useAiStatus(): UseQueryResult<AiStatus, ApiError> {
   const queryClient = useQueryClient();
+  const { user, patchUser } = useAuth();
   // The balance and the plan live on the member: when they change, the status changed too.
   useRealtime('me.updated', () => void queryClient.invalidateQueries({ queryKey: aiKeys.status }));
   useRealtimeReconnect(() => void queryClient.invalidateQueries({ queryKey: aiKeys.status }));
-  return useQuery<AiStatus, ApiError>({
+  const query = useQuery<AiStatus, ApiError>({
     queryKey: aiKeys.status,
     queryFn: ({ signal }) => api.get<AiStatus>('/ai/status', { signal }),
   });
+
+  const known = useRef<number | null>(null);
+  known.current = user?.aiCredits ?? null;
+  const balance = query.data?.credits.balance;
+  const receivedAt = query.dataUpdatedAt;
+  // Before the browser paints, so no screen shows "out of credits" for a moment next to a balance that is full.
+  useLayoutEffect(() => {
+    // Only when a response arrives: a cached status must never overwrite a newer balance.
+    if (balance !== undefined && known.current !== null && known.current !== balance) patchUser({ aiCredits: balance });
+  }, [balance, receivedAt, patchUser]);
+  return query;
 }
 
 export function useConversations(lessonId?: string, options: { enabled?: boolean } = {}): UseInfiniteQueryResult<InfiniteData<Page<CoachConversation>>, ApiError> {
@@ -107,15 +128,29 @@ export function refreshAiAccount(queryClient: QueryClient): void {
   void queryClient.invalidateQueries({ queryKey: ['ai', 'usage'] });
 }
 
-/** What kind of AI problem an error is, so every screen shows the same state for it. */
-export type AiProblem = 'not_set_up' | 'invalid_key' | 'out_of_credits' | 'upgrade' | 'busy' | 'other';
+/**
+ * What kind of AI problem an error is, so every screen shows the same state for it.
+ * "invalid_key" is the member's own key; "community_key_rejected" is the community's, which only an admin can fix.
+ */
+export type AiProblem = 'not_set_up' | 'invalid_key' | 'community_key_rejected' | 'out_of_credits' | 'upgrade' | 'busy' | 'other';
 
 export function aiProblemOf(error: unknown): AiProblem {
   if (isApiError(error, 'insufficient_credits')) return 'out_of_credits';
   if (isApiError(error, 'upgrade_required')) return 'upgrade';
-  if (isApiError(error, 'rate_limited')) return 'busy';
+  // A reply already under way in this conversation, or credits set aside for another request still running.
+  if (isApiError(error, 'rate_limited') || isApiError(error, 'conflict')) return 'busy';
   if (isApiError(error, 'ai_not_configured')) {
-    return (error.details as Partial<AiErrorDetails> | undefined)?.reason === 'invalid_key' ? 'invalid_key' : 'not_set_up';
+    const details = error.details as Partial<AiErrorDetails> | undefined;
+    if (details?.reason !== 'invalid_key') return 'not_set_up';
+    // Whose key was rejected decides who can do something about it.
+    return details.connection === 'own' ? 'invalid_key' : 'community_key_rejected';
   }
   return 'other';
+}
+
+/** The balance a failure reports when the failed attempt was still charged; null when it says nothing about it. */
+export function balanceAfterFailure(error: unknown): number | null {
+  if (!isApiError(error)) return null;
+  const details = error.details as Partial<AiErrorDetails> | undefined;
+  return details?.connection === 'platform' && typeof details.balance === 'number' ? details.balance : null;
 }

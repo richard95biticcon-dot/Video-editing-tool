@@ -7,8 +7,10 @@
 //
 //   manifest      served, complete, and every icon it names exists with the stated size
 //   offline       the service worker takes control on the first visit; with the network cut, a reload still
-//                 opens the app, the member is still signed in, and a lesson that was opened is still readable
-//   privacy       nothing but lesson and library reads is stored; signing out empties the store
+//                 opens the app, the member is still signed in, and a lesson that was opened is still readable;
+//                 the same lesson also opens when the connection drops while the app is open (no reload)
+//   privacy       nothing but lesson and library reads is stored; signing out empties the store, also on a
+//                 hard-reloaded page, which the worker does not control
 //   updates       (with --web-dist) after a new build, the "new version" prompt appears and applying it reloads
 //                 the page under the new worker
 import assert from 'node:assert/strict';
@@ -28,6 +30,16 @@ if (screenshots) mkdirSync(screenshots, { recursive: true });
 
 const pass = (message) => console.log(`  ok  ${message}`);
 const step = (name) => console.log(`\n# ${name}`);
+
+/** Goes to another page of the app the way a link does: inside the running app, without loading a document. */
+const navigateInApp = (page, path) =>
+  page.evaluate((target) => {
+    window.history.pushState(null, '', target);
+    window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
+  }, path);
+
+const storedApiReads = (page) =>
+  page.evaluate(async () => ((await caches.has('guild-api-v1')) ? (await (await caches.open('guild-api-v1')).keys()).length : 0));
 
 /** Width and height of a PNG, from its header. */
 function pngSize(buffer) {
@@ -120,6 +132,20 @@ try {
   pass('offline navigation to another page of the app works');
   await context.setOffline(false);
 
+  // The connection drops while the app is open. The browser then reports "offline" to the page, and a query
+  // that may only run online would never be sent at all, so the worker could not answer it. Start from a page
+  // that has never loaded the lesson in this document.
+  await page.goto(`${base}/home`);
+  await page.getByRole('heading', { level: 1 }).first().waitFor();
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await context.setOffline(true);
+  await page.waitForFunction(() => navigator.onLine === false);
+  await navigateInApp(page, lessonPath);
+  await page.getByRole('heading', { level: 1, name: title }).waitFor({ timeout: 20_000 });
+  pass(`the connection drops while the app is open: "${title}" still opens, without a reload`);
+  await shot('3-lesson-after-going-offline');
+  await context.setOffline(false);
+
   // ------------------------------------------------------------------------------------------------------
   step('What is stored');
   const stored = await page.evaluate(async () => {
@@ -138,6 +164,28 @@ try {
   await page.evaluate(() => fetch('/api/auth/logout', { method: 'POST', headers: { 'X-Guild-Client': 'web' } }));
   await page.waitForFunction(async () => !(await caches.has('guild-api-v1')) || (await (await caches.open('guild-api-v1')).keys()).length === 0);
   pass('signing out empties the stored lesson data');
+
+  // A hard reload (Ctrl/Cmd+Shift+R) leaves the page outside the worker's control for the rest of its life:
+  // its requests, a sign-out included, go past the worker. What was kept for the member must go all the same.
+  const signedIn = await context.request.post(`${base}/api/auth/login`, {
+    headers: { 'X-Guild-Client': 'web' },
+    data: { email, password: 'correct-horse-battery-staple' },
+  });
+  assert.equal(signedIn.status(), 200, `signing in again: ${await signedIn.text()}`);
+  await page.goto(base + lessonPath);
+  await page.getByRole('heading', { level: 1, name: title }).waitFor();
+  await page.waitForFunction(async () => (await caches.has('guild-api-v1')) && (await (await caches.open('guild-api-v1')).keys()).some((request) => request.url.includes('/api/learning/')));
+  const devtools = await context.newCDPSession(page);
+  await Promise.all([page.waitForEvent('load'), devtools.send('Page.reload', { ignoreCache: true })]);
+  await page.getByRole('heading', { level: 1, name: title }).waitFor();
+  assert.equal(await page.evaluate(() => navigator.serviceWorker.controller), null, 'a hard-reloaded page is not controlled by the worker');
+  assert.ok((await storedApiReads(page)) > 0, 'the lesson data of the member is still stored at this point');
+  await navigateInApp(page, '/settings/account');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.waitForURL(/\/login/);
+  await page.waitForFunction(async () => !(await caches.has('guild-api-v1')) || (await (await caches.open('guild-api-v1')).keys()).length === 0);
+  assert.equal(await page.evaluate(() => navigator.serviceWorker.controller), null, 'the sign-out happened on the uncontrolled page');
+  pass('signing out on a hard-reloaded page, which the worker does not control, empties the stored lesson data too');
 
   // ------------------------------------------------------------------------------------------------------
   if (webDist) {
@@ -162,7 +210,7 @@ try {
       await prompt.waitFor({ timeout: 20_000 });
       await prompt.getByText(/A new version of .* is ready/).waitFor();
       pass('a new build is announced: "A new version is ready"');
-      await shot('3-update-prompt');
+      await shot('4-update-prompt');
 
       const reloaded = page.waitForEvent('load');
       await prompt.getByRole('button', { name: 'Update now' }).click();

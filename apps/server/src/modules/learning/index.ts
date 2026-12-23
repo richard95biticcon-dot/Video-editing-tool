@@ -2,7 +2,10 @@ import { type Page, canAccessLesson, requiredTierForLesson } from '@guild/shared
 import {
   type BookmarkState,
   type CompleteLessonResult,
+  LEARNING_REALTIME,
   type LearningPath,
+  type LearningProgressMessage,
+  type LearningSavedMessage,
   type LessonDetail,
   type LessonSearchHit,
   LESSON_LEVEL_LABELS,
@@ -74,6 +77,9 @@ export default defineModule({
     const store = createStore(ctx.db);
     const search = createSearchIndex(ctx);
 
+    /** Former lesson id -> current id, for the renames the loaded library declares. */
+    let currentIdOf = new Map<string, string>();
+
     /**
      * Brings what is stored per lesson in line with the library that was just loaded:
      *   1. a lesson that was renamed keeps its members' progress, notes and bookmarks (renames.ts);
@@ -84,6 +90,7 @@ export default defineModule({
      */
     const keepProgress = (): void => {
       const { renames, problems } = lessonRenames(content.tracks);
+      currentIdOf = new Map(renames.map((rename) => [rename.formerId, rename.lessonId]));
       for (const problem of problems) log.warn('A lesson rename in the curriculum was ignored', { problem });
       const followed = followLessonRenames(ctx.db, renames, nowIso());
       if (followed.renames > 0) log.info('Renamed lessons kept their progress, notes and bookmarks', { ...followed });
@@ -121,11 +128,15 @@ export default defineModule({
 
     const interestsOf = (user: User): Set<string> => new Set(user.settings.interests);
 
-    /** The published lesson a request names, or a 404 that says whether it is merely not written yet. */
+    /**
+     * The published lesson a request names, or a 404 that says whether it is merely not written yet. A link that
+     * was made before a lesson was renamed still opens it: the answer carries the lesson's current id.
+     */
     const lessonOf = (c: AppContext): LoadedLesson => {
       const trackId = c.req.param('trackId') ?? '';
       const slug = c.req.param('slug') ?? '';
-      const lesson = content.getLesson(lessonIdOf(trackId, slug));
+      const lessonId = lessonIdOf(trackId, slug);
+      const lesson = content.getLesson(lessonId) ?? content.getLesson(currentIdOf.get(lessonId) ?? '');
       if (lesson) return lesson;
       const planned = content.getTrack(trackId)?.planned.some((entry) => entry.slug === slug) ?? false;
       throw AppError.notFound(planned ? 'This lesson is not published yet' : 'Lesson not found');
@@ -137,6 +148,10 @@ export default defineModule({
       if (!canAccessLesson(authUser(c).tier, lesson)) throw AppError.upgradeRequired(requiredTierForLesson(lesson));
       return lesson;
     };
+
+    // Every open stream of the member hears about a change, so their other tabs and devices follow it.
+    const announceProgress = (userId: string, data: LearningProgressMessage): void => realtime.publish(userId, { type: LEARNING_REALTIME.progress, data });
+    const announceSaved = (userId: string, data: LearningSavedMessage): void => realtime.publish(userId, { type: LEARNING_REALTIME.saved, data });
 
     const writes = ctx.rateLimit({ name: 'learning.progress', limit: 120, windowMs: 60_000 });
     const quizzes = ctx.rateLimit({
@@ -250,9 +265,7 @@ export default defineModule({
       // Everything is committed: announce it. Repeats are announced too, marked as such, so nothing is awarded twice.
       bus.emit('lesson.completed', { userId: me.id, lessonId: lesson.id, trackId: lesson.track, firstTime });
       if (trackCompleted) bus.emit('track.completed', { userId: me.id, trackId: lesson.track });
-      if (firstTime || trackCompleted) {
-        realtime.publish(me.id, { type: 'learning.progress', data: { lessonId: lesson.id, trackId: lesson.track, state: 'completed', trackCompleted } });
-      }
+      if (firstTime || trackCompleted) announceProgress(me.id, { lessonId: lesson.id, trackId: lesson.track, state: 'completed', trackCompleted });
 
       const position = lessons.findIndex((entry) => entry.id === lesson.id);
       const next = position >= 0 ? lessons[position + 1] : undefined;
@@ -297,7 +310,7 @@ export default defineModule({
           total: graded.total,
           firstTime: firstPass,
         });
-        if (firstPass) realtime.publish(me.id, { type: 'learning.progress', data: { lessonId: lesson.id, trackId: lesson.track, state: 'quiz-passed' } });
+        if (firstPass) announceProgress(me.id, { lessonId: lesson.id, trackId: lesson.track, state: 'quiz-passed' });
       }
       return ok(c, toQuizResult(me, lesson, answers, row, firstPass));
     });
@@ -309,7 +322,7 @@ export default defineModule({
       // A locked lesson can be saved for later: the bookmark shows only what the lesson page already shows.
       const lesson = lessonOf(c);
       if (store.bookmarks.add(me.id, lesson.id, nowIso())) {
-        realtime.publish(me.id, { type: 'learning.saved', data: { lessonId: lesson.id, bookmarked: true } });
+        announceSaved(me.id, { lessonId: lesson.id, bookmarked: true });
       }
       const body: BookmarkState = { lessonId: lesson.id, bookmarked: true };
       return ok(c, body);
@@ -320,7 +333,7 @@ export default defineModule({
       // By id, not by lookup: a bookmark on a lesson that has left the library must still be removable.
       const lessonId = lessonIdOf(c.req.param('trackId'), c.req.param('slug'));
       if (store.bookmarks.remove(me.id, lessonId)) {
-        realtime.publish(me.id, { type: 'learning.saved', data: { lessonId, bookmarked: false } });
+        announceSaved(me.id, { lessonId, bookmarked: false });
       }
       const body: BookmarkState = { lessonId, bookmarked: false };
       return ok(c, body);
@@ -353,7 +366,7 @@ export default defineModule({
       const lesson = openLessonOf(c);
       const input = await parseBody(c, SaveNoteSchema);
       const note = toNote(store.notes.save(me.id, lesson.id, input.body, nowIso()));
-      realtime.publish(me.id, { type: 'learning.saved', data: { lessonId: lesson.id, note: true } });
+      announceSaved(me.id, { lessonId: lesson.id, note: true });
       return ok(c, note);
     });
 
@@ -361,7 +374,7 @@ export default defineModule({
       const me = authUser(c);
       const lessonId = lessonIdOf(c.req.param('trackId'), c.req.param('slug'));
       if (store.notes.remove(me.id, lessonId)) {
-        realtime.publish(me.id, { type: 'learning.saved', data: { lessonId, note: false } });
+        announceSaved(me.id, { lessonId, note: false });
       }
       return ok(c, {});
     });

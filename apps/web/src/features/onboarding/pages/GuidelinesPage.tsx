@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { BRAND } from '@guild/shared';
 import { Card, Prose } from '@/ui';
-import { PublicHeader } from '../components/PublicPage.tsx';
+import { PublicHeader, SupportEmailLink } from '../components/PublicPage.tsx';
 
 const SHORT_VERSION: ReadonlyArray<string> = [
   'Be useful before you are visible.',
@@ -160,12 +160,12 @@ const GUIDELINES: ReadonlyArray<Guideline> = [
       <>
         <p>
           Moderators are members of the team. They act on what they see and on what is reported to them. Depending on how serious and how repeated a problem
-          is, they may leave a note, edit or remove a post, restrict what an account can do, or suspend it. A serious breach, such as harassment, fraud or
+          is, they may warn a member, remove or lock a post, remove a comment, or suspend the account. A serious breach, such as harassment, fraud or
           sharing someone's private information, can lead to suspension without a warning first.
         </p>
         <p>
           If you see something that breaks these guidelines, do not answer it in the thread. Use the report option where there is one, or write to{' '}
-          <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a> with a link. If you think a moderator got a decision about you wrong, reply to the
+          <SupportEmailLink /> with a link. If you think a moderator got a decision about you wrong, reply to the
           same address and ask for it to be looked at again.
         </p>
       </>

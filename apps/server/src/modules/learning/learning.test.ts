@@ -840,7 +840,8 @@ describe('a renamed lesson', () => {
     expect(lines.some((line) => line.includes('Renamed lessons kept their progress, notes and bookmarks') && line.includes('"progress":2'))).toBe(true);
     expect(lines.some((line) => line.includes('no longer in the library'))).toBe(false);
 
-    expect((await ada.get(api(OLD))).status).toBe(404);
+    // A link made before the rename still opens the lesson, under the id it has now.
+    expect((await ada.get<LessonDetail>(api(OLD))).data.lesson.id).toBe(NEW);
     const detail = (await ada.get<LessonDetail>(api(NEW))).data;
     expect(detail.lesson).toMatchObject({ id: NEW, state: 'completed', quizPassed: true });
     expect(detail.lastQuiz).toMatchObject({ score: 3, passed: true, attempts: 1 });

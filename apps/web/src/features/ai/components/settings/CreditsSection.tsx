@@ -1,6 +1,6 @@
 import { Coins, KeyRound, PlugZap } from 'lucide-react';
 import { BRAND, planFor } from '@guild/shared';
-import { type AiStatus, type CreditLedgerEntry, aiModel } from '@guild/shared/ai';
+import { type AiStatus, type CreditLedgerEntry, AI_CREDITS_RULE, aiModel } from '@guild/shared/ai';
 import { useMe } from '@/lib/auth.tsx';
 import { Badge, Button, Card, ErrorState, LoadMore, ProgressBar, Section, Skeleton, SkeletonGroup, cn, formatDate, formatDateTime, formatNumber } from '@/ui';
 import { useCreditLedger } from '../../api.ts';
@@ -54,7 +54,7 @@ export function CreditsSection({ status }: { status: AiStatus }) {
           tone="gold"
         />
         <p className="text-[0.9375rem] text-muted">
-          Your {plan.name} plan tops the balance up to {formatNumber(monthlyAllowance)} credits at the start of every month. Next top-up: {formatDate(nextTopUpAt)}.
+          Your {plan.name} plan includes {formatNumber(monthlyAllowance)} credits a month. Next top-up: {formatDate(nextTopUpAt)}.
         </p>
         <AiNotice status={status} />
         {me.tier === 'elite' ? null : (
@@ -79,7 +79,7 @@ export function CreditsSection({ status }: { status: AiStatus }) {
           <div>
             <dt className="font-semibold">When credits arrive</dt>
             <dd className="text-muted">
-              At the start of each month your balance is raised back to your plan's allowance. Credits you did not use are not added on top. If you change plan, the new allowance applies at once.
+              {AI_CREDITS_RULE} Credits you did not use are not added on top, and moving to a lower plan takes none away.
             </dd>
           </div>
           <div>
@@ -92,6 +92,13 @@ export function CreditsSection({ status }: { status: AiStatus }) {
           <div>
             <dt className="font-semibold">If you run out</dt>
             <dd className="text-muted">Nothing is charged beyond your balance. A reply that would not fit is refused before it starts, and a long reply may be cut short to stay within what you have.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold">While a reply is being written</dt>
+            <dd className="text-muted">
+              The most the reply can cost is set aside until it is finished, then you are charged what it really cost. With a low balance, a second request may have to wait for the first. If you stop a reply, you pay for your question and for an estimate of what the
+              model had produced by then, including the thinking it did before writing.
+            </dd>
           </div>
         </dl>
       </Card>

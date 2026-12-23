@@ -1,3 +1,4 @@
+import { QueryObserver, onlineManager } from '@tanstack/react-query';
 import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -21,6 +22,7 @@ class FakeWorker extends EventTarget {
 class FakeRegistration extends EventTarget {
   installing: FakeWorker | null = null;
   waiting: FakeWorker | null = null;
+  active: FakeWorker | null = null;
   update = vi.fn(async () => undefined);
   unregister = vi.fn(async () => true);
 }
@@ -221,6 +223,76 @@ describe('talking to the worker', () => {
     expect(worker.postMessage).not.toHaveBeenCalled();
     container.takeOver(worker);
     expect(worker.postMessage).toHaveBeenCalledWith({ type: 'guild:user', userId: 'grace' });
+  });
+
+  it('tells the active worker about a sign-out and the next sign-in on a page it does not control (after a hard reload)', async () => {
+    const client = createQueryClient();
+    // A hard reload: the registration and its active worker exist, but nothing controls the page, ever.
+    const worker = new FakeWorker('activated');
+    container.registration.active = worker;
+    client.setQueryData(queryKeys.me, makeUser({ id: 'ada' }));
+    await sw.startServiceWorker({ container: asContainer(container), queryClient: client, reload });
+    expect(container.controller).toBeNull();
+    expect(worker.postMessage).toHaveBeenLastCalledWith({ type: 'guild:user', userId: 'ada' });
+
+    // Ada signs out here; the request went past the worker, so this message is the only way it learns of it.
+    client.setQueryData(queryKeys.me, null);
+    expect(worker.postMessage).toHaveBeenLastCalledWith({ type: 'guild:user', userId: null });
+
+    client.setQueryData(queryKeys.me, makeUser({ id: 'grace' }));
+    expect(worker.postMessage).toHaveBeenLastCalledWith({ type: 'guild:user', userId: 'grace' });
+    expect(worker.postMessage).toHaveBeenCalledTimes(3);
+  });
+
+  it('catches up with an uncontrolled page whose session became known while registration was in flight', async () => {
+    const client = createQueryClient();
+    const worker = new FakeWorker('activated');
+    container.registration.active = worker;
+    let finish: (registration: FakeRegistration) => void = () => undefined;
+    container.register.mockImplementationOnce(() => new Promise<FakeRegistration>((resolve) => (finish = resolve)));
+    const started = sw.startServiceWorker({ container: asContainer(container), queryClient: client, reload });
+    client.setQueryData(queryKeys.me, null);
+    expect(worker.postMessage).not.toHaveBeenCalled();
+
+    finish(container.registration);
+    await started;
+    expect(worker.postMessage).toHaveBeenCalledWith({ type: 'guild:user', userId: null });
+  });
+
+  it('prefers the controlling worker and does not repeat itself once registered', async () => {
+    const client = createQueryClient();
+    const controller = new FakeWorker('activated');
+    container.controller = controller;
+    container.registration.active = controller;
+    client.setQueryData(queryKeys.me, makeUser({ id: 'ada' }));
+    await sw.startServiceWorker({ container: asContainer(container), queryClient: client, reload });
+    expect(controller.postMessage).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets lesson and library queries run while the browser reports offline, so they reach the worker', async () => {
+    const client = createQueryClient();
+    await sw.startServiceWorker({ container: asContainer(container), queryClient: client, reload });
+    client.mount();
+    try {
+      window.dispatchEvent(new Event('offline'));
+      expect(onlineManager.isOnline()).toBe(false);
+
+      const lesson = vi.fn(async () => ({ title: 'kept for offline reading' }));
+      const feed = vi.fn(async () => []);
+      const kept = new QueryObserver(client, { queryKey: ['learning', 'lesson', 'offers/the-grand-slam-offer'], queryFn: lesson });
+      const live = new QueryObserver(client, { queryKey: ['community', 'feed'], queryFn: feed });
+      kept.subscribe(() => undefined);
+      live.subscribe(() => undefined);
+
+      await waitFor(() => expect(kept.getCurrentResult().data).toEqual({ title: 'kept for offline reading' }));
+      // What the worker never stores still waits for the connection.
+      expect(live.getCurrentResult()).toMatchObject({ status: 'pending', fetchStatus: 'paused' });
+      expect(feed).not.toHaveBeenCalled();
+    } finally {
+      client.clear();
+      client.unmount();
+      onlineManager.setOnline(true);
+    }
   });
 
   it('refetches the queries whose stored answer turned out to be out of date', async () => {

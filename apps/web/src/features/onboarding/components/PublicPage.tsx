@@ -1,8 +1,19 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn.ts';
+import { useSupportEmail } from '../lib/hooks.ts';
 
 /** The link style used in running text on the public pages. */
 export const TEXT_LINK = 'font-semibold text-brand-text underline decoration-brand-text/40 underline-offset-4 hover:decoration-current';
+
+/** The address members write to for help, as a mail link: the one the operator set for this community. */
+export function SupportEmailLink({ className }: { className?: string }) {
+  const email = useSupportEmail();
+  return (
+    <a className={className} href={`mailto:${email}`}>
+      {email}
+    </a>
+  );
+}
 
 export interface PublicHeaderProps {
   eyebrow: string;

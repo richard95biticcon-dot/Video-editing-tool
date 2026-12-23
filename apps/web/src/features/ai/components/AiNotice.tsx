@@ -59,6 +59,21 @@ export function AiNotice({ error, status, onRetry, onDismiss, className }: AiNot
     );
   }
 
+  if (problem === 'community_key_rejected') {
+    const admin = me.role === 'admin';
+    return (
+      <Alert
+        tone="danger"
+        title="The community's AI connection is not working"
+        className={className}
+        onDismiss={onDismiss}
+        actions={settings(admin ? 'Update the API key' : 'Connect your own key')}
+      >
+        {errorMessage(error)} {admin ? 'You can replace it in AI settings.' : 'Until then, the coach works with your own Anthropic API key.'}
+      </Alert>
+    );
+  }
+
   if (problem === 'out_of_credits') {
     const plan = planFor(me.tier);
     const topUp = status ? ` Your balance goes back up to ${formatNumber(plan.monthlyAiCredits)} on ${formatDate(status.credits.nextTopUpAt)}.` : '';

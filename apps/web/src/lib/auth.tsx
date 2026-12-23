@@ -17,9 +17,10 @@ import { PageLoader } from '@/ui/Spinner.tsx';
 import { UpgradePrompt } from '@/ui/UpgradePrompt.tsx';
 import { EmptyState } from '@/ui/EmptyState.tsx';
 import { ShieldAlert } from 'lucide-react';
-import { ApiError, api, onUnauthorized, setAuthToken, usesBearerAuth } from './api.ts';
+import { ApiError, api, getAuthToken, onUnauthorized, setAuthToken, usesBearerAuth } from './api.ts';
 import { queryKeys } from './query.ts';
 import { realtime } from './realtime.ts';
+import { storage } from './storage.ts';
 
 /**
  * Authentication.
@@ -52,7 +53,41 @@ export interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+/**
+ * A sign-out the server has not heard about yet.
+ *
+ * Signing out has to work without a connection, but in a browser the session is an httpOnly cookie that
+ * this code cannot remove: if the request fails, the cookie would sign the next person in as soon as the
+ * device is online again. So the intent is written down before the request and erased only when the server
+ * confirmed it. While it is written down nobody is signed in on this device, whatever cookie is still there,
+ * and the request is sent again before the server is asked who is signed in.
+ */
+const PENDING_SIGN_OUT_KEY = 'auth.pendingSignOut';
+
+interface PendingSignOut {
+  /** the bearer token of the session to end (native shells); null when the session is the cookie */
+  token: string | null;
+}
+
+const endSession = (token: string | null): Promise<unknown> =>
+  api.post<unknown>('/auth/logout', undefined, token ? { headers: { Authorization: `Bearer ${token}` } } : undefined);
+
+/** Sends a sign-out that is still owed to the server. Resolves to false while it could not be delivered. */
+export async function finishPendingSignOut(): Promise<boolean> {
+  const pending = storage.get<PendingSignOut | null>(PENDING_SIGN_OUT_KEY, null);
+  if (!pending) return true;
+  try {
+    await endSession(pending.token);
+  } catch {
+    return false;
+  }
+  storage.remove(PENDING_SIGN_OUT_KEY);
+  return true;
+}
+
 async function fetchMe(signal?: AbortSignal): Promise<Me | null> {
+  // Until the server has ended the session this device signed out of, its cookie proves nothing.
+  if (!(await finishPendingSignOut())) return null;
   try {
     return await api.get<Me>('/auth/me', { signal });
   } catch (error) {
@@ -115,6 +150,8 @@ export function AuthProvider({ children, connectRealtime = true }: AuthProviderP
   const establish = useCallback(
     (result: AuthResult): Me => {
       if (usesBearerAuth()) setAuthToken(result.token);
+      // The server just started a new session and replaced the cookie: nothing is owed for the old one.
+      storage.remove(PENDING_SIGN_OUT_KEY);
       signedOutRef.current = false;
       queryClient.setQueryData<Me | null>(queryKeys.me, result.user);
       return result.user;
@@ -123,22 +160,28 @@ export function AuthProvider({ children, connectRealtime = true }: AuthProviderP
   );
 
   const login = useCallback(
-    async (input: LoginInput) => establish(await api.post<AuthResult>('/auth/login', input)),
+    async (input: LoginInput) => {
+      // End the session of whoever signed out here while offline before starting the next one.
+      await finishPendingSignOut();
+      return establish(await api.post<AuthResult>('/auth/login', input));
+    },
     [establish],
   );
 
   const register = useCallback(
-    async (input: RegisterInput) => establish(await api.post<AuthResult>('/auth/register', input)),
+    async (input: RegisterInput) => {
+      await finishPendingSignOut();
+      return establish(await api.post<AuthResult>('/auth/register', input));
+    },
     [establish],
   );
 
   const logout = useCallback(async () => {
     signedOutRef.current = true;
-    try {
-      await api.post<unknown>('/auth/logout');
-    } catch {
-      // Signing out must always work locally, even offline: the server session expires on its own.
-    }
+    // Signing out always works on this device, even offline. Whether the server heard is another matter:
+    // the intent is recorded first and erased only when the server confirmed it (see PENDING_SIGN_OUT_KEY).
+    storage.set<PendingSignOut>(PENDING_SIGN_OUT_KEY, { token: usesBearerAuth() ? getAuthToken() : null });
+    await finishPendingSignOut();
     setAuthToken(null);
     await queryClient.cancelQueries();
     queryClient.setQueryData<Me | null>(queryKeys.me, null);
