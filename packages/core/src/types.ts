@@ -1389,6 +1389,8 @@ export interface ClipRecipe extends CaptionChoice {
   punchIns: boolean;
   /** Jumps that no punch-in covers get a smooth cut. */
   smoothJumps?: boolean;
+  /** How fast the finished clip plays: 1.1 is a tenth faster than it was recorded. Absent means 1. */
+  pace?: number;
   progressBar: boolean;
   minSeconds: number;
   maxSeconds: number;

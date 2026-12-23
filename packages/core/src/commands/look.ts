@@ -154,7 +154,7 @@ export const lookCommands = [
         const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
         if (!(clip.kind === 'sequence' || asset?.hasAudio)) throw new CommandError(`${id} (${clip.name}) has no sound.`);
         patch(clip.audio, v);
-        if (v.deNoise && asset && !asset.voice) ctx.note(`Nobody has listened to "${asset.name}" yet, so its noise stays until analyze_media has measured it ("voice").`);
+        if (v.deNoise && asset && !asset.voice) ctx.note(`Nobody has listened to "${asset.name}" yet, so its noise stays until ${ctx.actor === 'ai' ? 'analyze_media has measured it ("voice")' : 'it is measured'}.`);
         if (fadeIn !== undefined) clip.audio.fadeIn = Math.min(clip.duration, ctx.frames(fadeIn));
         if (fadeOut !== undefined) clip.audio.fadeOut = Math.min(clip.duration - clip.audio.fadeIn, ctx.frames(fadeOut));
         dropAnimation(ctx, clip, [...(v.volume !== undefined ? ['audio.volume'] : []), ...(v.pan !== undefined ? ['audio.pan'] : [])]);

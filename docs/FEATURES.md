@@ -134,7 +134,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
-| Constant speed | Faster or slower | Inspector, Speed | `set_speed` | must | Built |
+| Constant speed | Faster or slower, with the sound that is linked to it | Inspector, Speed | `set_speed` | must | Built |
 | Reverse | Plays backwards | Inspector, Speed | `set_speed` | should | Built |
 | Freeze frame | Holds one frame | Freeze frame | `freeze_frame` | should | Built |
 | Speed ramps | Speed changes inside a clip | Points on a speed line | `set_speed` with a ramp | should | Built |
@@ -143,7 +143,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Smooth slow motion | Invents in-between frames | Inspector, Speed, Smooth: follows what moves, or fades. Free, on this computer; the clip shows it when it is there | `repair_picture` | could | Built |
 | Keep pitch | Voices stay natural when retimed | On by default |  | must | Built |
 | Fit to duration | Retimes a clip to fill a slot | Type the length you want | `stretch_clip` | should | Built |
-| Gentle speech speed-up | About 1.03x to 1.12x on talking heads | Type 105 % | Suggested by the copilot | should | Built |
+| Pace of a whole video | Talk 3 to 12 % faster without sounding hurried: shots, voices, titles, captions and cuts together, while music keeps its speed | Inspector with nothing selected, Pace; Clips studio, Style, Pace | `set_pace` | should | Built |
 
 ## Transform and layout
 

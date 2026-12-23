@@ -1,5 +1,5 @@
 /** How fast clips play: one speed, or a ramp. */
-import { RAMPS, clipEnd, exactFps, findClip, namedRamp, positionOfSourceTime, rampMoment, sourceSpan, sourceTimeAt, withPartners, type Clip, type CommandInput, type SpeedPoint } from '@cutroom/core';
+import { RAMPS, clipEnd, exactFps, findClip, namedRamp, positionOfSourceTime, rampMoment, sourceSpan, sourceTimeAt, type Clip, type CommandInput, type SpeedPoint } from '@cutroom/core';
 import { ArrowRightToLine, Crosshair, Snowflake } from 'lucide-react';
 import { useState } from 'react';
 import { endLive, getSequence, liveEdit, run, runEdits, useSequence, type Edit } from '../../state/project';
@@ -19,16 +19,16 @@ const PRESETS = [0.25, 0.5, 1, 1.5, 2, 4];
 const LEVELS = [8, 4, 2, 1, 0.5, 0.25];
 const GAP = 0.02;
 
-/** The edits for these clips and for the sound or picture they are linked to, which would drift apart otherwise. */
-function speedEdits(clips: Clip[], change: Change | ((clip: Clip) => Change)): Edit[] {
-  const seq = getSequence();
-  return [...withPartners(seq, clips.map((c) => c.id), false)].map((id) => findClip(seq, id)!.clip).filter(hasSpeed).map((clip) => ({ name: 'set_speed', input: { clipId: clip.id, ...(typeof change === 'function' ? change(clip) : change) } }));
+/** The edits for these clips. Sound and picture that are linked change together, so one of them is enough. */
+function speedEdits(clips: Clip[], change: Change): Edit[] {
+  const done = new Set<string>();
+  return clips.filter((clip) => hasSpeed(clip) && !(clip.linkId && (done.has(clip.linkId) || !done.add(clip.linkId)))).map((clip) => ({ name: 'set_speed', input: { clipId: clip.id, ...change } }));
 }
 
 const percent = (speed: number): string => `${Math.round(speed * 100)}%`;
 
 export function SpeedSection({ clips, open }: { clips: Clip[]; open?: boolean }) {
-  const [ripple, setRipple] = useState<'track' | 'none'>('track');
+  const [ripple, setRipple] = useState<'all' | 'none'>('all');
   const [first] = clips;
   const clip = first!;
   const same = <T,>(read: (c: Clip) => T): T | null => (clips.every((c) => read(c) === read(clip)) ? read(clip) : null);
@@ -57,7 +57,7 @@ export function SpeedSection({ clips, open }: { clips: Clip[]; open?: boolean })
         <Segmented className={css.wide} label="Pitch" value={same((c) => String(c.preservePitch))} options={[{ value: 'true', label: 'Keep' }, { value: 'false', label: 'Follow', title: 'Gets higher when faster and deeper when slower' }]} onChange={(v) => now('Pitch', { preservePitch: v === 'true' })} />
       </Line>
       <Line label="Later clips" words="ripple gap move" title="What clips after this one do when its length changes">
-        <Segmented className={css.wide} label="Later clips" value={ripple} options={[{ value: 'track', label: 'Move along' }, { value: 'none', label: 'Stay' }]} onChange={setRipple} />
+        <Segmented className={css.wide} label="Later clips" value={ripple} options={[{ value: 'all', label: 'Move along', title: 'Everything behind it, with titles, captions and sound' }, { value: 'none', label: 'Stay' }]} onChange={setRipple} />
       </Line>
       <Ramp clips={clips} ripple={ripple} />
       <Freeze clip={clip} />
@@ -66,7 +66,7 @@ export function SpeedSection({ clips, open }: { clips: Clip[]; open?: boolean })
 }
 
 /** The same footage in another length. */
-function Length({ clip, ripple }: { clip: Clip; ripple: 'track' | 'none' }) {
+function Length({ clip, ripple }: { clip: Clip; ripple: 'all' | 'none' }) {
   const fps = useSequence((s) => exactFps(s.fps));
   const gap = useSequence((seq) => {
     const track = findClip(seq, clip.id)?.track;
@@ -91,7 +91,7 @@ function Length({ clip, ripple }: { clip: Clip; ripple: 'track' | 'none' }) {
 const LEVEL: SpeedPoint[] = [{ t: 0, speed: 1 }, { t: 1, speed: 1 }];
 const drawing = (points: readonly SpeedPoint[]) => <svg className={css.mini} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden><path d={curvePath((x) => speedToY(rampAt(points, x)))} /></svg>;
 
-function Ramp({ clips, ripple }: { clips: Clip[]; ripple: 'track' | 'none' }) {
+function Ramp({ clips, ripple }: { clips: Clip[]; ripple: 'all' | 'none' }) {
   const [keep, setKeep] = useState<'content' | 'duration'>('duration');
   const { ramp, duration } = clips[0]!;
   const fps = useSequence((s) => exactFps(s.fps));
@@ -143,7 +143,7 @@ function LayMoment({ clip, title, change }: { clip: Clip; title: string; change:
     const { fps } = getSequence();
     const frame = currentFrame();
     const picture = sourceTimeAt(clip, frame - clip.start, fps);
-    if (!runEdits('Move the ramp', speedEdits([clip], (c) => ({ ...change, ramp: clip.ramp!, ...(isOn(c, frame) && { moment: frame / exactFps(fps) }) })))) return;
+    if (!runEdits('Move the ramp', speedEdits([clip], { ...change, ramp: clip.ramp!, moment: frame / exactFps(fps) }))) return;
     seek(Math.round(positionOfSourceTime(findClip(getSequence(), clip.id)!.clip, picture, fps)));
   };
   return (

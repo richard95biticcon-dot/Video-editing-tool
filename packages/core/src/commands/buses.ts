@@ -87,7 +87,7 @@ export const busCommands = [
       if (v.deNoise) {
         const heard = new Set(tracks.flatMap((t) => t.clips.flatMap((c) => ctx.project.assets[c.assetId ?? ''] ?? [])).filter((a) => a.hasAudio && !a.voice));
         const names = [...heard].map((a) => `"${a.name}"`);
-        if (names.length) ctx.note(`Nobody has listened to ${names.slice(0, 3).join(', ')}${names.length > 3 ? ` and ${names.length - 3} more` : ''} yet, so the noise there stays until analyze_media has measured it ("voice").`);
+        if (names.length) ctx.note(`Nobody has listened to ${names.slice(0, 3).join(', ')}${names.length > 3 ? ` and ${names.length - 3} more` : ''} yet, so the noise there stays until ${ctx.actor === 'ai' ? 'analyze_media has measured it ("voice")' : 'it is measured'}.`);
       }
       return { groupId, tracks: tracks.map((t) => t.name) };
     },

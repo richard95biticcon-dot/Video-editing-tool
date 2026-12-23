@@ -799,6 +799,23 @@ describe('studio housekeeping', () => {
     expect(cuts({ punchIns: false, smoothJumps: false })).toEqual([null, null]);
   });
 
+  it('plays a clip at the pace of the recipe, with its captions on their words', () => {
+    const words = 'We tried it for a month and nobody wanted to go back to the old way.'.split(' ').map((text, i) => ({ text, start: 10 + i * 0.5, end: 10.4 + i * 0.5 }));
+    const e = new Editor({ transcripts: { ast_wide: { assetId: 'ast_wide', language: 'en', provider: 'test', words } } });
+    const { candidates } = e.run<{ candidates: { id: string }[] }>('add_candidates', { assetId: 'ast_wide', candidates: [{ start: 10, end: 17.4, title: 'Month', headline: 'One month in' }] });
+    const build = (pace: number) => {
+      e.run('set_clip_settings', { recipe: { pace, captions: true, removeSilences: false } });
+      return e.run<{ sequences: { seconds: number }[] }>('build_clips', { candidateIds: [candidates[0]!.id] }).sequences[0]!.seconds;
+    };
+    const usual = build(1);
+    expect(build(1.25)).toBeCloseTo(usual / 1.25, 1);
+    expect(e.track('main').clips.every((c) => c.speed === 1.25 && c.preservePitch)).toBe(true);
+    const [shot] = e.track('main').clips;
+    const page = e.track('captions').clips.find((c) => c.caption!.words.some((w) => w.text === 'nobody'))!;
+    const nobody = page.caption!.words.find((w) => w.text === 'nobody')!;
+    expect(page.start / 30 + nobody.start).toBeCloseTo((13.5 - shot!.sourceIn) / 1.25, 1);
+  });
+
   it('keeps the text of a post per platform', () => {
     const e = new Editor();
     e.run('set_sequence', { posts: { tiktok: { text: 'one' }, youtube: { title: 'T', text: 'two' } } });

@@ -282,8 +282,9 @@ describe('what changed', () => {
     const then = e.seq;
     e.run('move_clips', { clipIds: [ids[0]], by: 5, mode: 'insert' });
     const { differences } = compare(then, e.seq, e.project);
-    expect(differences.map((d) => d.kind)).toEqual(['moved']);
-    back(e, then);
+    // The line that went on into the next shot ends where that one's own begins now.
+    expect(differences.map((d) => [d.kind, d.what])).toEqual([['moved', 'wide.mp4'], ['trimmed', 'Caption "line 2"']]);
+    e.run('take_back', { from: then, ids: differences.map((d) => d.id) });
     expect(seen(e.seq)).toEqual(seen(then));
   });
 

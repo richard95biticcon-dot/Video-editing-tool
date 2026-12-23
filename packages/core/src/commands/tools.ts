@@ -1,53 +1,16 @@
-/** Timeline tools: footage in another length, an edge brought to a time, a file fitted into a place, named parts of files, and what receives an edit. */
+/** Timeline tools: an edge brought to a time, a file fitted into a place, named parts of files, and what receives an edit. */
 import { z } from 'zod';
-import { mainTrack, rippleFor } from '../closed';
+import { mainTrack } from '../closed';
 import { numbered } from '../defaults';
 import { exactFps } from '../time';
-import { clipEnd, closeGap, fitExtras, handles, sortTrack, sourceSpan, trimHead, trimTail, withPartners, type ClipLocation } from '../timeline';
+import { clipEnd, handles, trimHead, trimTail, withPartners } from '../timeline';
 import type { Clip, Track } from '../types';
 import { command, CommandError, type CommandContext } from './define';
 import { clipFromAsset, laneFor, putClip, receiver, sourceRange } from './edit';
-import { at, ripple, trackRole } from './schemas';
+import { at, trackRole } from './schemas';
 
 const MIN_SPEED = 0.05;
 const MAX_SPEED = 20;
-
-const speedsOf = (clip: Clip): number[] => (clip.kind === 'video' || clip.kind === 'audio' || clip.kind === 'sequence' ? (clip.ramp?.length ? clip.ramp.map((p) => p.speed) : [clip.speed]).filter(Boolean) : []);
-
-/** Shows exactly the same material over other frames: speed and animation stretch with the clip. */
-function stretch(clip: Clip, start: number, duration: number, fps: number): void {
-  const by = duration / clip.duration;
-  if (speedsOf(clip).length) {
-    if (clip.ramp?.length) clip.ramp = clip.ramp.map((p) => ({ ...p, speed: p.speed / by }));
-    else clip.speed = (sourceSpan(clip, fps) * exactFps(fps)) / duration;
-  }
-  for (const [path, keys] of Object.entries(clip.keyframes)) {
-    const moved = keys.map((key) => ({ ...key, t: Math.round(key.t * by) }));
-    // Squeezed together, two keys can land on one frame. The later one says where the movement ends.
-    clip.keyframes[path] = moved.filter((key, i) => moved[i + 1]?.t !== key.t);
-  }
-  clip.start = start;
-  clip.duration = duration;
-  fitExtras(clip);
-}
-
-/** How much longer (above 1) or shorter the clips may get around a fixed frame before one meets its neighbour, a speed limit or nothing. */
-function stretchRoom(clips: readonly ClipLocation[], anchor: number, free: boolean): { least: number; most: number } {
-  const own = new Set(clips.map((c) => c.clip.id));
-  let least = Math.max(...clips.map((c) => 1 / c.clip.duration));
-  let most = Infinity;
-  for (const { clip, track, index } of clips) {
-    for (const speed of speedsOf(clip)) {
-      least = Math.max(least, speed / MAX_SPEED);
-      most = Math.min(most, speed / MIN_SPEED);
-    }
-    const before = track.clips.slice(0, index).findLast((c) => !own.has(c.id));
-    if (clip.start < anchor) most = Math.min(most, (anchor - (before ? clipEnd(before) : 0)) / (anchor - clip.start));
-    const after = free ? undefined : track.clips.slice(index + 1).find((c) => !own.has(c.id));
-    if (after && clipEnd(clip) > anchor) most = Math.min(most, (after.start - anchor) / (clipEnd(clip) - anchor));
-  }
-  return { least, most };
-}
 
 /** The clips that meet at a frame, on one track. */
 interface Cut {
@@ -70,56 +33,6 @@ function cutRoom(ctx: CommandContext, { track, left, right }: Cut, frame: number
 }
 
 export const toolCommands = [
-  command({
-    name: 'stretch_clip', title: 'Rate stretch', group: 'edit',
-    description: 'Shows the same footage in another length: moves one edge (start or end, timeline seconds) or sets the length (seconds), and the speed changes to match. Linked sound goes along. Use it to make a shot last exactly as long as a spoken line or a beat. To show more or less of the footage use trim_clip, for a given speed or a ramp set_speed.',
-    input: z.object({
-      clipId: z.string(),
-      start: at.optional().describe('New left edge; the right one stays.'),
-      end: at.optional().describe('New right edge; the left one stays.'),
-      seconds: z.number().min(0.03).optional().describe('New length; the left edge stays.'),
-      ripple: ripple.default('none'),
-    }),
-    run(ctx, input) {
-      if ([input.start, input.end, input.seconds].filter((v) => v !== undefined).length !== 1) throw new CommandError('Say how long the clip should be in one way.', 'Give start, end or seconds.');
-      const { clip } = ctx.clip(input.clipId);
-      if (clip.kind === 'caption') throw new CommandError('A caption lasts as long as its words are spoken.', 'Change its length with trim_clip.');
-      const clips = [...withPartners(ctx.seq, [input.clipId], false)].map((id) => ctx.clip(id));
-      const mode = rippleFor(ctx.seq, clips.map((c) => c.track), input.ripple);
-      const oldEnd = clipEnd(clip);
-      const wanted = input.seconds !== undefined ? ctx.frames(input.seconds) : input.end !== undefined ? ctx.frames(input.end) - clip.start : oldEnd - ctx.frames(input.start!);
-      // When later clips follow, the clip keeps its place, as it does for a trim.
-      const anchor = input.start !== undefined && mode === 'none' ? oldEnd : clip.start;
-      const { least, most } = stretchRoom(clips, anchor, mode !== 'none');
-      if (wanted < 1 && input.seconds === undefined) throw new CommandError('That would leave nothing of the clip.', `It runs ${ctx.seconds(clip.start)}s to ${ctx.seconds(oldEnd)}s.`);
-      const length = Math.max(Math.ceil(clip.duration * least - 1e-6), Math.min(Math.floor(clip.duration * most + 1e-6), Math.max(1, wanted)));
-      const by = length / clip.duration;
-      const place = (frame: number) => anchor + Math.round((frame - anchor) * by);
-
-      const grown = new Map<Track, { from: number; frames: number }>();
-      for (const { clip: own, track } of clips) {
-        const [start, end] = [place(own.start), place(clipEnd(own))];
-        const last = grown.get(track);
-        if (!last || clipEnd(own) > last.from) grown.set(track, { from: clipEnd(own), frames: end - clipEnd(own) });
-        stretch(own, start, Math.max(1, end - start), ctx.fps);
-      }
-      if (mode !== 'none') {
-        const ids = new Set(clips.map((c) => c.clip.id));
-        for (const track of mode === 'all' ? ctx.editableTracks() : grown.keys()) {
-          const { from, frames } = grown.get(track) ?? { from: oldEnd, frames: length - (oldEnd - clip.start) };
-          const later = track.clips.filter((c) => c.start >= from && !ids.has(c.id));
-          if (frames > 0) for (const c of later) c.start += frames;
-          else if (later.length) closeGap([track], later[0]!.start, -frames);
-        }
-      }
-      for (const { track } of clips) sortTrack(track);
-      const slowest = Math.min(...clips.flatMap((c) => speedsOf(c.clip)));
-      if (length > wanted) ctx.note(`Stopped at ${MAX_SPEED}x speed.`);
-      else if (length < wanted) ctx.note(slowest < MIN_SPEED * 1.05 ? `Stopped at ${MIN_SPEED}x speed.` : 'Stopped at the neighbouring clip.');
-      return { ...ctx.describe(input.clipId), speed: Math.round((clip.ramp?.length ? sourceSpan(clip, ctx.fps) / (clip.duration / exactFps(ctx.fps)) : clip.speed) * 1000) / 1000 };
-    },
-  }),
-
   command({
     name: 'extend_edit', title: 'Extend edit', group: 'edit',
     description: 'Brings the nearest edge of a clip to a time. Where two clips meet, the cut between them moves there: one gets longer, the other shorter, and nothing else moves. A free edge is trimmed or extended. Linked sound that is cut at the same place goes along. Use it to put a cut on a beat or on the end of a word.',

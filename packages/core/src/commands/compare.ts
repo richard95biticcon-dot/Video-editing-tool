@@ -94,10 +94,21 @@ class Back {
     if (typeof difference.back === 'string') throw new CommandError(`${difference.what} cannot be taken back alone. ${difference.back}`);
     for (const step of difference.back) this.step(step);
     for (const id of this.placed) {
-      const clip = findClip(this.ctx.seq, id)?.clip;
-      if (clip) this.ctx.places.set(id, clip.start);
+      const found = findClip(this.ctx.seq, id);
+      if (!found) continue;
+      if (found.clip.caption) this.whole(found);
+      this.ctx.places.set(id, found.clip.start);
     }
     return true;
+  }
+
+  /** A caption that is back where it was lasts as long as it did, to the frame. A few of them more or less are in no list of differences. */
+  private whole({ clip, track }: { clip: Clip; track: Track }): void {
+    const was = allClips(this.then).find((old) => old.clip.caption && this.found.became.get(old.clip.id)?.join() === clip.id)?.clip;
+    if (!was || was.start !== clip.start || wordsText(was.caption!.words) !== wordsText(clip.caption!.words) || Math.abs(was.duration - clip.duration) > exactFps(this.ctx.fps) / 4) return;
+    if (!isFree({ ...track, clips: track.clips.filter((c) => c.id !== clip.id) }, was.start, clipEnd(was))) return;
+    clip.duration = was.duration;
+    clip.caption!.words = clone(was.caption!.words);
   }
 
   private step(step: Remedy): void {
@@ -133,7 +144,7 @@ class Back {
     const before = plain(ctx.seq);
     work(main);
     const places = this.places(before);
-    goAlong(ctx.seq, before, (track) => ctx.canEdit(track), places);
+    goAlong(ctx.seq, before, (track) => ctx.canEdit(track), { places, captions: true });
     for (const id of places.keys()) this.placed.add(id);
     this.tails(before);
     this.heal(before);

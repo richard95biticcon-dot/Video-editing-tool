@@ -53,7 +53,7 @@ export function StyleStep() {
 
 function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidate; moments: ClipCandidate[] }) {
   const recipe = useProject((p) => p.clip.recipe);
-  const { aspect, layout, both = true, captions, headline, removeSilences, silenceSeconds, removeFillers, punchIns, smoothJumps = false, progressBar } = recipe;
+  const { aspect, layout, both = true, captions, headline, removeSilences, silenceSeconds, removeFillers, punchIns, smoothJumps = false, progressBar, pace = 1 } = recipe;
   const words = useMemo(() => moment.hookLine.split(/\s+/).filter(Boolean).slice(0, 10), [moment.hookLine]);
   const onlySound = asset.kind === 'audio';
   const choose = (next: ClipRecipe['layout']) => {
@@ -103,6 +103,12 @@ function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidat
       <Part title="Cut out filler words" on={removeFillers} onToggle={(value) => set({ removeFillers: value })} about="Um, uh, er, and the like." />
       {!onlySound && <Part title="Punch in on strong lines" on={punchIns} onToggle={(value) => set({ punchIns: value })} about="Small zooms from sentence to sentence, so a single camera feels like two." />}
       {!onlySound && <Part title="Smooth the jumps" on={smoothJumps} onToggle={(value) => set({ smoothJumps: value })} about="Where something was cut out and no zoom covers it, whoever talks glides across." />}
+      <Part title="Pace" about={pace === 1 ? 'As fast as it was recorded. Talk can run 3 to 12% faster without sounding hurried.' : `${Math.round(Math.abs(pace - 1) * 100)}% ${pace > 1 ? 'faster' : 'slower'} than it was recorded. Voices keep their pitch.`}>
+        <div className={css.slider}>
+          <span>Speed</span>
+          <SliderNumber label="Pace" min={0.8} max={1.5} step={0.05} digits={2} unit="×" value={pace} onChange={(value) => liveEdit('pace', [{ name: 'set_clip_settings', input: { recipe: { pace: value } } }])} onDone={endLive} />
+        </div>
+      </Part>
       <Part title="Progress bar" on={progressBar} onToggle={(value) => set({ progressBar: value })} about="A thin line along the bottom that fills up." />
     </section>
   );

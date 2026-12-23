@@ -1,5 +1,5 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
-import { audibleClips, clipEnd, findClip, mainTrack, openRemarks, sequenceDuration } from '@cutroom/core';
+import { audibleClips, clipEnd, findClip, mainTrack, openRemarks, sequenceDuration, tempoOf } from '@cutroom/core';
 import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, ChartColumn, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, Keyboard, KeyRound, Layers, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, Scissors, Settings2, Sparkles, Tags, Users, Video, type LucideIcon } from 'lucide-react';
 import { speakToCopilot } from '../ai/chat/voice';
 import { openBrandKit } from '../brandkit';
@@ -158,6 +158,10 @@ function timelineMenu(): Entry[] {
     { id: 'track.video', label: 'Add a video track', words: 'layer new', icon: Layers, run: () => void run('add_track', { kind: 'video' }) },
     { id: 'track.audio', label: 'Add an audio track', words: 'layer new sound', icon: Layers, run: () => void run('add_track', { kind: 'audio' }) },
     { id: 'timeline.balance', label: 'Balance everything', detail: 'Voices equally loud, music under speech, effects below the voice.', words: 'sound audio mix mixer loudness volume levels normalise normalize lufs ducking', icon: Gauge, run: balanceNow },
+    { id: 'timeline.pace', label: 'Pace of the whole video', detail: 'Everything a little faster or slower: shots, voices, titles, captions and cuts.', words: 'speed up slow down faster slower tempo 1.1x 1.2x all clips playback rate', icon: Gauge, blocked: tempoOf(getSequence()) === null && 'Put footage or a voice on the timeline first.', run: () => {
+      select([]);
+      showSetting('seq.pace');
+    } },
     { id: 'timeline.music', label: 'End the music with the video', detail: 'Cuts it where two places sound alike, so that its own ending comes last.', words: 'song length shorter longer fit loop repeat remix ending outro', icon: Music, blocked: !lastMusic(getProject().assets, getSequence()) && 'Put music on the timeline first.', run: () => void cutToFit() },
     { id: 'timeline.numbers', label: 'Numbers somebody says, as graphics', detail: 'Found in what is said here. Each goes to its moment.', words: 'chart graph statistics stats data figures count up percent spoken speech transcript infographic', icon: ChartColumn, blocked: !audibleClips(getProject(), getSequence()).length && 'Nobody speaks on this timeline.', run: showSaid },
     { id: 'timeline.cover', label: 'Choose a cover', detail: 'Moments that would work, with words on top. The export writes it beside the video.', words: 'thumbnail poster preview picture still title frame youtube reels shorts tiktok profile grid', icon: ImageUp, blocked: !sequenceDuration(getSequence()) && 'The timeline is still empty.', run: openCover },

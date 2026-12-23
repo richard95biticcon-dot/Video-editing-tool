@@ -56,9 +56,12 @@ describe('captions', () => {
     expect(film.track('captions').captionStyle!.y).toBe(shared);
   });
 
-  it('notices that a cut has left them behind', () => {
+  it('notices that they are beside the words, which a cut does not do to them any more', () => {
     const film = Film.finished();
     film.run('delete_clips', { clipIds: [film.track('main').clips[0]!.id], ripple: 'track' });
+    expect(film.found('captions-late')).toEqual([]);
+    // Dragged by hand, or cut in a version of the app that left them where they were.
+    film.run('move_clips', { clipIds: film.track('captions').clips.map((c) => c.id), by: 1.5 });
     expect(film.found('captions-late')).toMatchObject([{ severity: 'problem' }]);
     expect(film.fix('captions-late')).toEqual([]);
   });

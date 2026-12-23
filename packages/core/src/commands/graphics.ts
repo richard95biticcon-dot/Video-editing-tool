@@ -150,17 +150,19 @@ function layPages<W extends TranscriptWord>(ctx: CommandContext, track: Track, w
   return ids;
 }
 
+export type SpokenWord = TranscriptWord & Partial<Pick<TimelineWord, 'assetId' | 'index'>>;
+
+/** A spoken word on a caption that starts at so many seconds. */
+export const captionWord = ({ text, start, end, assetId, index, confidence }: SpokenWord, origin: number): CaptionWord => ({
+  text: text.trim(), start: start - origin, end: end - origin,
+  ...(assetId ? { ref: `${assetId}:${index}` } : {}), ...(confidence !== undefined && confidence < UNSURE ? { unsure: true } : {}),
+});
+
 /** Lays spoken words out as captions. None of them goes on after the frame `until`. */
-export function layCaptions(ctx: CommandContext, track: Track, words: (TranscriptWord & Partial<Pick<TimelineWord, 'assetId' | 'index'>>)[], maxWords: number, until = Infinity): string[] {
+export function layCaptions(ctx: CommandContext, track: Track, words: SpokenWord[], maxWords: number, until = Infinity): string[] {
   const dress = dresser(ctx.project, ctx.transcripts);
   return layPages(ctx, track, words, maxWords, until, (page, origin) => {
-    const caption: CaptionContent = {
-      words: page.map((w) => ({
-        text: w.text.trim(), start: w.start - origin, end: w.end - origin,
-        ...(w.assetId ? { ref: `${w.assetId}:${w.index}` } : {}), ...(w.confidence !== undefined && w.confidence < UNSURE ? { unsure: true } : {}),
-      })),
-      style: {},
-    };
+    const caption: CaptionContent = { words: page.map((w) => captionWord(w, origin)), style: {} };
     dress(caption);
     return caption;
   });

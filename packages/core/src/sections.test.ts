@@ -60,10 +60,10 @@ describe('sections', () => {
     const e = film();
     expect(after(e, () => e.run('move_clips', { clipIds: [...e.shots, e.title], by: 1 }))).toEqual([]);
     expect(spans(now(e))).toEqual(['30-90', '90-135', '135-165']);
-    // Without its beginning, only the first shot is another picture. The last one has just come closer.
+    // Without its beginning, only the first shot is another picture. The others have just come closer, with the title over the cut.
     const early = after(e, () => e.run('trim_clip', { clipId: e.shots[0], startBy: 0.5, ripple: 'all' }));
-    expect(early).toHaveLength(2);
-    expect(early).not.toContain(spans(now(e)).at(-1));
+    expect(early).toEqual(['30-75']);
+    expect(spans(now(e))).toEqual(['30-75', '75-120', '120-150']);
   });
 
   it('of a long shot stay as well, where it still looks the same', () => {

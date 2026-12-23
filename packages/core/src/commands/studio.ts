@@ -287,6 +287,7 @@ export const studioCommands = [
         camera: z.object(cameraLook).partial().describe('For the layout "screen".'), captionPreset: captionPresetId,
         captions: z.boolean(), headline: z.boolean(), removeSilences: z.boolean(), silenceSeconds: z.number().min(0.2).max(3), removeFillers: z.boolean(), punchIns: z.boolean(),
         smoothJumps: z.boolean().describe('Smooth cuts where something was cut out and no punch-in covers it.'), progressBar: z.boolean(),
+        pace: z.number().min(0.8).max(1.5).describe('How fast the finished clip plays. 1.1 is a tenth faster than it was recorded, with voices at their own pitch.'),
         minSeconds: z.number().min(3).max(600), maxSeconds: z.number().min(5).max(900),
         backdropAssetId: z.string().nullable().describe('For recordings that are only sound: an image to show, such as the cover of the podcast.'),
         backdropColor: hex.nullable().describe('For the same: the colour behind the words. null is the background of the brand.'),

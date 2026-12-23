@@ -13,7 +13,7 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 
 | Part | Where | Not tried, or known to be missing |
 | - | - | - |
-| Project document, 190 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
+| Project document, 191 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
 | Marketing library: 79 hooks, 24 angles, 18 structures, 49 shots, 25 calls to action, 17 placements, 65 rules | `packages/core/src/marketing` | Rules and placements are of December 2026 and age |
 | Picture engine, decoding, sound, playback, export | `packages/engine` | Only tried with software graphics, where an export runs at 3 to 11 frames a second. A real graphics card should be far quicker, but nobody has measured it |
 | Media server: files, folders, smooth copies, projects, tasks, exports | `apps/server/src` | macOS and Windows |
@@ -119,7 +119,8 @@ On Linux, without a graphics card and without real keys:
 - The free transcription listens to a whole file, also when the clip uses a part of it. Cutting out and finding people look at the part that is needed.
 - Cutting out by click takes about 40 seconds here for every second of film, without a graphics card. What passes quickly in front of the thing leaves pieces for some
   pictures. A click in one of them puts that one right, not always those beside it.
-- `set_speed` leaves linked sound alone.
+- Captions belong to the clip that speaks them. Where two voices speak at once, or a cut goes through the middle of a word, a caption can come a little early or
+  late. Beat markers stay where the music has them when the pace of a video changes.
 - The camera picture of a stream is found by its straight edges. A round one, and one without a border in a game, needs the free face model, or two drags.
 - The script panel reads the timeline, not single library files.
 - Playing backwards and faster than four times is silent.

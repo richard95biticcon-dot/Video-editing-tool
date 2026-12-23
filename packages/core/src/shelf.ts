@@ -136,7 +136,8 @@ export function pieceOf(project: Project, seq: Sequence, clipIds: Iterable<strin
   return { from, sequences };
 }
 
-const heardIn = (ref: string): string => ref.slice(0, ref.lastIndexOf(':'));
+/** The file a caption's word was heard in. */
+export const heardIn = (ref: string): string => ref.slice(0, ref.lastIndexOf(':'));
 
 /** The media something needs: files it names by id, and the files of the fonts it names. It looks everywhere, so that a new kind of clip needs no change here. */
 export function mediaIn(content: unknown, assets: Readonly<Record<string, Asset>>): string[] {

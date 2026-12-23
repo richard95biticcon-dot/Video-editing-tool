@@ -121,7 +121,7 @@ describe('laying it on a picture', () => {
     e.run('add_clip', { assetId: 'ast_tall', at: 24 });
     const picture = sourceTimeAt(e.clip(clipId), 2 * FPS, FPS);
     e.run('set_speed', { clipId, ramp: 'open', moment: 4, ripple: 'none' });
-    expect(e.lastNotes).toContain('Cut short by the next clip. Use ripple "track" to push it along.');
+    expect(e.lastNotes).toContain('Cut short by the next clip. Use ripple "all" to push it along.');
     expect(shown(e.clip(clipId))).toBeCloseTo(picture, 1);
   });
 });

@@ -86,7 +86,7 @@ export const CAPTION_ANIMATIONS: { id: CaptionAnimation; name: string }[] = [
   { id: 'single', name: 'One word at a time' },
 ];
 
-const ENDS_SENTENCE = /[.!?…]["”’)]*$/;
+export const ENDS_SENTENCE = /[.!?…]["”’)]*$/;
 const ENDS_CLAUSE = /[,;:–—]["”’)]*$/;
 /** Leaving one of these hanging at the end of a caption makes it read badly. */
 const WEAK_ENDING = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'for', 'and', 'or', 'but', 'is', 'my', 'your', 'our', 'i', "i'm", 'with', 'that']);

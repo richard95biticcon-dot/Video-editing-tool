@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { canReplace, soundsOf, spareTake } from '../alternates';
 import { backgroundLevel, UNMEASURED } from '../ambience';
-import { isKeptClosed, openedBy, reorder, rippleFor } from '../closed';
+import { follow, isKeptClosed, mainTrack, openedBy, reorder } from '../closed';
 import { makeClip, makeSequence, makeTrack } from '../defaults';
 import { clipAtFrame } from '../evaluate';
 import { bringsVoice } from '../filmed';
@@ -161,21 +161,6 @@ function endWithPicture(ctx: CommandContext, clip: Clip): void {
   ctx.note('It was shortened to end with the video. Drag its end to make it longer, or cut it to fit so that its own ending comes last.');
 }
 
-/** Lays the moment a speed ramp is made for on the picture that was at this second of the timeline before. Says how many seconds of the file are missing, when it gets no nearer. */
-function layMoment(ctx: CommandContext, clip: Clip, before: Clip, second: number, lengthOf: (clip: Clip) => number): number {
-  if (!clip.ramp) throw new CommandError('This clip has no speed ramp whose moment could be moved.', 'Choose one with "ramp" first.');
-  if (rampMoment(clip.ramp) === null) throw new CommandError('This ramp runs straight from one end of the clip to the other, so there is no moment in it to move.', 'Give it a point in between, or choose a preset.');
-  const frame = ctx.frames(second) - before.start;
-  if (frame < 0 || frame >= before.duration) throw new CommandError(`${second}s is not inside that clip.`, `It runs ${ctx.seconds(before.start)}s to ${ctx.seconds(clipEnd(before))}s.`);
-  const picture = sourceTimeAt(before, frame, ctx.fps);
-  const seen = (ramp: SpeedPoint[]): number => {
-    const duration = lengthOf({ ...clip, ramp });
-    return sourceTimeAt({ ...clip, ramp, duration }, rampMoment(ramp)! * duration - 0.5, ctx.fps);
-  };
-  clip.ramp = rampOnto(clip.ramp, picture, clip.reversed, seen);
-  return Math.abs(seen(clip.ramp) - picture);
-}
-
 export const editCommands = [
   command({
     name: 'add_clip', title: 'Add clip', group: 'edit',
@@ -310,19 +295,18 @@ export const editCommands = [
       const headWanted = input.start === undefined ? ctx.frames(input.startBy ?? 0) : ctx.frames(input.start) - main.clip.start;
       const tailWanted = input.end === undefined ? ctx.frames(input.endBy ?? 0) : ctx.frames(input.end) - clipEnd(main.clip);
       const partners = [...withPartners(ctx.seq, [input.clipId], false)].map((id) => ctx.clip(id));
-      const mode = rippleFor(ctx.seq, partners.map((p) => p.track), input.ripple);
+      const mode = ctx.following(partners.map((p) => p.track), input.ripple);
+      // Over the main track a clip belongs to its moment. Only in a row of clips does it keep its place when its head goes.
+      const stands = mode === 'none' || (mode === 'row' && !main.track.clips.some((c) => clipEnd(c) === main.clip.start));
       let head = headWanted;
       let tail = tailWanted;
       for (const { clip, track, index } of partners) {
         const room = handles(clip, clip.assetId ? ctx.project.assets[clip.assetId] : undefined, ctx.fps);
         head = Math.max(head, -room.head);
         tail = Math.min(tail, room.tail);
-        if (mode === 'none') {
-          const previous = track.clips[index - 1];
-          const next = track.clips[index + 1];
-          head = Math.max(head, (previous ? clipEnd(previous) : 0) - clip.start);
-          if (next) tail = Math.min(tail, next.start - clipEnd(clip));
-        }
+        const [previous, next] = [track.clips[index - 1], track.clips[index + 1]];
+        if (stands) head = Math.max(head, (previous ? clipEnd(previous) : 0) - clip.start);
+        if (mode === 'none' && next) tail = Math.min(tail, next.start - clipEnd(clip));
       }
       if (main.clip.duration - head + tail < 1) throw new CommandError('That would leave nothing of the clip.', `It runs ${ctx.seconds(main.clip.start)}s to ${ctx.seconds(clipEnd(main.clip))}s. Use delete_clips to remove it.`);
       const swallowed = partners.find(({ clip }) => clip.duration - head + tail < 1);
@@ -330,25 +314,20 @@ export const editCommands = [
       if (head !== headWanted || tail !== tailWanted) ctx.note('Stopped at the end of the available media or at the neighbouring clip.');
 
       const oldEnd = clipEnd(main.clip);
-      const growth = tail - head;
-      const shift = (track: Track, from: number) => {
-        if (growth > 0) for (const clip of track.clips) { if (clip.start >= from) clip.start += growth; }
-        else if (growth < 0) closeGap([track], from, -growth);
-      };
+      const growth = tail - (stands ? 0 : head);
+      const others = mode === 'all' ? ctx.editableTracks() : mode === 'along' ? ctx.musicTracks() : [];
       for (const track of ctx.editableTracks()) {
         // Right to left, and measured from each clip's own end: linked sound often ends earlier or later than its picture.
         const own = partners.filter((p) => p.track.id === track.id).sort((x, y) => y.clip.start - x.clip.start);
         for (const { clip } of own) {
           const end = clipEnd(clip);
-          if (mode !== 'none' && growth > 0) shift(track, end);
+          if (mode !== 'none' && growth > 0) follow(track, end, growth, mode === 'row');
           trimHead(clip, head, ctx.fps);
           trimTail(clip, tail, ctx.fps);
-          if (mode !== 'none') {
-            clip.start -= head;
-            if (growth < 0) shift(track, end);
-          }
+          if (!stands) clip.start -= head;
+          if (mode !== 'none' && growth < 0) follow(track, end, growth, mode === 'row');
         }
-        if (!own.length && mode === 'all') shift(track, oldEnd);
+        if (!own.length && others.includes(track)) follow(track, oldEnd, growth);
         sortTrack(track);
       }
       return ctx.describe(input.clipId);
@@ -498,9 +477,12 @@ export const editCommands = [
       const ids = withPartners(ctx.seq, input.clipIds);
       const doomed = [...ids].map((id) => ctx.clip(id)).map(({ clip, track }) => ({ id: clip.id, start: clip.start, end: clipEnd(clip), track }));
       for (const d of doomed) removeClip(d.track, d.id);
-      const mode = rippleFor(ctx.seq, doomed.map((d) => d.track), input.ripple);
-      if (mode === 'track') {
-        for (const d of doomed.sort((a, b) => b.start - a.start)) closeGap([d.track], d.end, d.end - d.start);
+      const mode = ctx.following(doomed.map((d) => d.track), input.ripple);
+      const main = mainTrack(ctx.seq);
+      if (mode === 'track' || mode === 'row') {
+        for (const d of doomed.sort((a, b) => b.start - a.start)) follow(d.track, d.end, d.start - d.end, mode === 'row');
+      } else if (mode === 'along') {
+        for (const d of doomed.filter((d) => d.track.id === main!.id).sort((a, b) => b.start - a.start)) for (const track of [main!, ...ctx.musicTracks()]) follow(track, d.end, d.start - d.end);
       } else if (mode === 'all') {
         // Merge what was removed into time ranges first, so a picture and its sound close one gap, not two.
         const ranges: [number, number][] = [];
@@ -614,66 +596,6 @@ export const editCommands = [
         if (inOther) for (const word of wordsOver(ctx.seq, clip, ctx.fps)) if (word.ref) word.ref = inOther(word.ref) ?? word.ref;
       }
       return { replaced: input.clipIds };
-    },
-  }),
-
-  command({
-    name: 'set_speed', title: 'Change speed', group: 'edit',
-    description: 'Changes playback speed, reverses, or applies a speed ramp. keep "content" plays the same footage in more or less time; keep "duration" fills the same slot with more or less footage.',
-    input: z.object({
-      clipId: z.string(),
-      speed: z.number().min(0.05).max(20).optional(),
-      ramp: z.union([z.enum(RAMPS.map((r) => r.id) as [string, ...string[]]), z.array(z.object({ t: z.number().min(0).max(1), speed: z.number().min(0.05).max(20) })).min(2).max(24), z.null()]).optional().describe(`Custom points, null to remove the ramp, or a preset. ${RAMPS.map((r) => `${r.id}: ${r.about}`).join(' ')}`),
-      moment: z.number().min(0).optional().describe('Second on the timeline, inside the clip. The moment a ramp is made for, such as the slow part of hero, is laid on the picture that is there now: a flip, a pour, a smile. Look at the footage first to find it. Without "ramp" it moves the ramp the clip has.'),
-      reversed: z.boolean().optional(),
-      preservePitch: z.boolean().optional(),
-      keep: z.enum(['content', 'duration']).default('content'),
-      ripple: ripple.default('track'),
-    }),
-    run(ctx, input) {
-      const { clip, track, index } = ctx.clip(input.clipId);
-      if (clip.kind !== 'video' && clip.kind !== 'audio' && clip.kind !== 'sequence') throw new CommandError(`A ${clip.kind} clip has no speed.`, 'Change its length with trim_clip.');
-      const oldSpan = sourceSpan(clip, ctx.fps);
-      const oldEnd = clipEnd(clip);
-      const before = clone(clip);
-      if (input.reversed !== undefined) clip.reversed = input.reversed;
-      if (input.preservePitch !== undefined) clip.preservePitch = input.preservePitch;
-      if (input.speed !== undefined) {
-        clip.speed = clampSpeed(input.speed);
-        delete clip.ramp;
-      }
-      if (input.ramp === null) delete clip.ramp;
-      else if (input.ramp !== undefined) clip.ramp = typeof input.ramp === 'string' ? clone(RAMPS.find((r) => r.id === input.ramp)!.points) : [...input.ramp].sort((a, b) => a.t - b.t);
-      if (input.speed === undefined && input.ramp === undefined && input.moment === undefined) {
-        keepOnFilm(ctx, clip, before);
-        return ctx.describe(clip.id);
-      }
-
-      const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
-      const next = track.clips[index + 1];
-      const mode = rippleFor(ctx.seq, [track], input.ripple);
-      const room = mode === 'none' && next ? next.start - clip.start : Infinity;
-      const lengthOf = (c: Clip): number => {
-        const perFrame = consumed(c, c.duration, ctx.fps) / c.duration;
-        const wanted = input.keep === 'content' ? Math.max(1, Math.round(oldSpan / perFrame)) : c.duration;
-        return asset?.duration ? Math.min(wanted, Math.max(1, Math.floor((secondsIn(asset, c) - c.sourceIn) / perFrame + 1e-3))) : wanted;
-      };
-      const missed = input.moment === undefined ? 0 : layMoment(ctx, clip, before, input.moment, (c) => Math.min(room, lengthOf(c)));
-      if (missed > 0.1) ctx.note(`The moment of the ramp lies ${missed.toFixed(1)} s of footage away from that picture. ${input.keep === 'duration' ? 'Keep the footage instead of the length to get there.' : 'Nearer is not possible here.'}`);
-      let duration = lengthOf(clip);
-      if (duration > room) {
-        duration = room;
-        ctx.note('Cut short by the next clip. Use ripple "track" to push it along.');
-      }
-      const change = duration - clip.duration;
-      if (mode !== 'none' && change) {
-        const tracks = mode === 'all' ? ctx.editableTracks() : [track];
-        if (change > 0) for (const t of tracks) for (const c of t.clips) if (c.start >= oldEnd) c.start += change;
-        clip.duration = duration;
-        if (change < 0) closeGap(tracks, oldEnd, -change);
-      } else clip.duration = duration;
-      keepOnFilm(ctx, clip, before);
-      return ctx.describe(clip.id);
     },
   }),
 

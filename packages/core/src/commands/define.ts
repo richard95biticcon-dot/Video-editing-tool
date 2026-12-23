@@ -1,4 +1,5 @@
 import type { z } from 'zod';
+import { rippleFor, type Following } from '../closed';
 import { makeTrack, numbered } from '../defaults';
 import { fontsOf } from '../fonts';
 import { type IdPrefix } from '../ids';
@@ -74,6 +75,8 @@ export class CommandContext {
   readonly notes: string[] = [];
   /** By id, the first frame of clips that stay there when the main track is closed up after the edit. The others go along with their footage. */
   readonly places = new Map<string, number>();
+  /** Sequences of which the edit changed the main track in length. Everything else in them goes along with its footage after the edit. */
+  readonly along = new Set<string>();
 
   constructor(
     readonly project: Project,
@@ -143,6 +146,18 @@ export class CommandContext {
 
   canEdit(track: Track): boolean {
     return !track.locked && !(this.actor === 'ai' && track.aiLocked);
+  }
+
+  /** What follows when clips on these tracks get longer, shorter or go. "along" is done after the edit, for all tracks but the main one and those edited. */
+  following(tracks: readonly Track[], wanted: 'none' | 'track' | 'all'): Following {
+    const mode = rippleFor(this.seq, tracks, wanted);
+    if (mode === 'along') this.along.add(this.seq.id);
+    return mode;
+  }
+
+  /** The tracks with music, which belongs to no shot: it follows as far as there is room. On a main track without gaps it stays. */
+  musicTracks(): Track[] {
+    return this.seq.closedUp ? [] : this.editableTracks().filter((t) => t.role === 'music');
   }
 
   /** Tracks that ripple together. */

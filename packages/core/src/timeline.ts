@@ -5,6 +5,7 @@
  *  - positions are whole frames
  */
 import { busOf } from './buses';
+import { wordsText } from './captions';
 import { makeTransition } from './transitions';
 import { exactFps, secondsToFrames } from './time';
 import { clone } from './util';
@@ -150,6 +151,23 @@ export function positionOfSourceTime(clip: Clip, seconds: number, fps: number): 
   }
   return clip.start + lo;
 }
+
+/** How fast a clip plays at a point of its length, from 0 to 1. */
+export const paceAt = (clip: Pick<Clip, 'speed' | 'ramp'>, t: number): number => (clip.ramp?.length ? speedAt(clip.ramp, t) : clip.speed);
+
+/** Frames until a clip has played so many seconds of its file. Before its beginning and behind its end it goes on at the pace it has there. */
+export function framesFor(clip: Clip, seconds: number, fps: number): number {
+  const span = sourceSpan(clip, fps);
+  if (seconds <= 0) return (seconds / paceAt(clip, 0)) * exactFps(fps);
+  if (seconds >= span) return clip.duration + ((seconds - span) / paceAt(clip, 1)) * exactFps(fps);
+  return positionOfSourceTime({ ...clip, start: 0, sourceIn: 0, reversed: false }, seconds, fps);
+}
+
+/** The second of its file a clip has reached after so many frames, which can lie outside it. */
+export const secondAt = (clip: Clip, frames: number, fps: number): number => (clip.reversed ? clip.sourceIn + sourceSpan(clip, fps) - consumed(clip, frames, fps) : clip.sourceIn + consumed(clip, frames, fps));
+
+/** The other way round. */
+export const framesTo = (clip: Clip, second: number, fps: number): number => framesFor(clip, clip.reversed ? clip.sourceIn + sourceSpan(clip, fps) - second : second - clip.sourceIn, fps);
 
 /** The timeline frame at which a clip shows a given source time, or null when it is trimmed away. */
 export function frameOfSourceTime(clip: Clip, seconds: number, fps: number): number | null {
@@ -336,6 +354,17 @@ function firstAfter(track: Track, frame: number): number {
   return lo;
 }
 
+/** Takes the words out of a caption that are said in a range. What somebody wrote stays whole: its words have no real times. */
+function dropWords(clip: Clip, start: number, end: number, fps: number): void {
+  const { words } = clip.caption!;
+  if (!words.some((w) => w.ref)) return;
+  const rate = exactFps(fps);
+  clip.caption!.words = words.filter((w) => {
+    const middle = clip.start + ((w.start + w.end) / 2) * rate;
+    return middle < start || middle >= end;
+  });
+}
+
 /**
  * Empties a range on one track, trimming or splitting whatever crosses it. This is what "overwrite" means. `keep` names clips that are on their way
  * to a new place and may lie over others for now; without them only the clips inside the range are looked at, because an hour of captions has thousands.
@@ -347,13 +376,23 @@ export function clearRange(track: Track, start: number, end: number, fps: number
   else for (let i = firstAfter(track, start); i < track.clips.length && track.clips[i]!.start < end; i++) touched.push(track.clips[i]!);
   for (const clip of touched) {
     if (keep?.has(clip.id) || clipEnd(clip) <= start || clip.start >= end) continue;
-    if (clip.start >= start && clipEnd(clip) <= end) removeClip(track, clip.id);
-    else if (clip.start < start && clipEnd(clip) > end) {
-      const right = splitClip(track, clip, end, fps, newId)!;
+    if (clip.start >= start && clipEnd(clip) <= end) {
+      removeClip(track, clip.id);
+      continue;
+    }
+    if (clip.caption) dropWords(clip, start, end, fps);
+    let right: Clip | null = null;
+    if (clip.start < start && clipEnd(clip) > end) {
+      right = splitClip(track, clip, end, fps, newId)!;
       trimTail(clip, start - clipEnd(clip), fps);
       delete right.transitionIn;
     } else if (clip.start < start) trimTail(clip, start - clipEnd(clip), fps);
     else trimHead(clip, end - clip.start, fps);
+    for (const part of [clip, right]) {
+      if (!part?.caption) continue;
+      if (part.caption.words.length) part.name = wordsText(part.caption.words);
+      else removeClip(track, part.id);
+    }
   }
   if (keep) sortTrack(track);
 }

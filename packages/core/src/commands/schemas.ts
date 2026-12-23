@@ -13,7 +13,7 @@ export const hex = z.string().regex(/^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/, 'Use #
 export const clipIds = z.array(z.string()).min(1).describe('Clip ids.');
 export const ripple = z
   .enum(['none', 'track', 'all'])
-  .describe('What happens to later clips: "none" leaves them, "track" shifts this track, "all" shifts every unlocked track so sync is kept.');
+  .describe('What happens to later clips. "all" keeps everything in step: the main track closes up or makes room, and what lies over it goes along with its footage. "track" shifts only this track, "none" nothing.');
 export const beat = z.enum(['hook', 'problem', 'agitate', 'turn', 'mechanism', 'demo', 'benefit', 'proof', 'objection', 'comparison', 'story', 'offer', 'cta']).describe('Story beat this clip serves.');
 export const trackRole = z.enum(['main', 'broll', 'overlay', 'captions', 'voice', 'music', 'sfx']);
 export const fit = z.enum(['cover', 'contain', 'stretch', 'none']).describe('cover fills the frame and crops; contain shows everything.');

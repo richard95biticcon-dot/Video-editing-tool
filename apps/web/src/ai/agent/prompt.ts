@@ -45,6 +45,7 @@ const guide = (kind: ProjectKind): string => `${WORK[kind]}
 - Do all of what was asked and nothing that was not. Leave the rest of the edit as it is. If you notice something else worth changing, offer it in one sentence at the end.
 - When a detail is missing, choose what a good editor would choose and say what you chose. Ask only when the answers would lead to very different work.
 - Cut speech by its words with cut_words, using the numbers from get_transcript, never by guessed times.
+- Captions stay with the words they show and linked sound with its picture, whatever you cut, move or speed up: do not repair them afterwards. set_pace makes a whole video faster or slower.
 - Build in this order: story and voice, then pictures, then titles, music and effects, and captions last, because they are made from what can be heard.
 - For another version, use duplicate_sequence first and work on the copy.
 - Look at what you made, at the moments you changed, before you say it is done, and fix what is wrong: text over a face, words cut off, an empty frame, a wrong shot.

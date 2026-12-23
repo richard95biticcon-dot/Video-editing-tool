@@ -1,5 +1,5 @@
 /** The open sequence, for when nothing is selected: its frame and sound, its markers and versions, and jobs for all of it. */
-import { ASPECTS, clipEnd, exactFps, placementsFor, sequenceDuration, targetPlatforms, versionsOf, type CommandInput, type Marker, type Project, type Sequence } from '@cutroom/core';
+import { ASPECTS, clipEnd, exactFps, placementsFor, sequenceDuration, targetPlatforms, tempoOf, versionsOf, type CommandInput, type Marker, type Project, type Sequence } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
 import { Clapperboard, Copy, Flag, Grid2x2Check, MoreHorizontal, Trash2, X } from 'lucide-react';
 import { useMemo } from 'react';
@@ -39,6 +39,7 @@ export function SequencePanel() {
       <LiveCameras />
       <LikeSection seq={seq} />
       <FrameSection seq={seq} />
+      <PaceSection seq={seq} />
       <SoundSection seq={seq} />
       <CoverSection seq={seq} />
       <RangeSection seq={seq} />
@@ -113,6 +114,22 @@ function FrameSection({ seq }: { seq: Sequence }) {
         <IconButton size="sm" label={safeZones ? 'Hide the safe zone in the picture' : 'Show the safe zone in the picture'} icon={<Grid2x2Check size={14} />} on={safeZones} onClick={() => setView({ safeZones: !safeZones })} />
       </SelectRow>
       <Part words="shape size"><p className={css.note}>Everything keeps its place in the frame when the shape changes. Footage that fills the frame is cropped again.</p></Part>
+    </Section>
+  );
+}
+
+const PACES = [1, 1.1, 1.2, 1.3, 1.5];
+
+/** The whole video faster or slower. Voices keep their pitch, music its speed. */
+function PaceSection({ seq }: { seq: Sequence }) {
+  const pace = tempoOf(seq);
+  if (pace === null) return null;
+  const length = clock(sequenceDuration(seq) / exactFps(seq.fps));
+  const property = plain<number>(pace, (to) => liveEdit('pace', [{ name: 'set_pace', input: { to } }]));
+  return (
+    <Section id="seq.pace" title="Pace" words="speed faster slower tempo whole video" about="Everything together: shots, voices, titles, captions and cuts. Music keeps its own speed and ends with the video" summary={`${Math.round(pace * 100) / 100}×`} changed={Math.abs(pace - 1) > 1e-3} onReset={() => run('set_pace', { to: 1 })}>
+      <ChoiceRow label="Pace" words="faster speed up talk" options={PACES.map((p) => ({ value: String(p), label: `${p}×` }))} property={plain<string>(PACES.map(String).find((p) => Math.abs(Number(p) - pace) < 1e-3) ?? null, (value) => run('set_pace', { to: Number(value) }), settled)} />
+      <SliderRow label="Exactly" words="faster slower speed" title={`The video is ${length} long now`} neutral={1} min={0.7} max={1.6} limits={[0.4, 3]} step={0.01} digits={2} unit="×" property={property} />
     </Section>
   );
 }

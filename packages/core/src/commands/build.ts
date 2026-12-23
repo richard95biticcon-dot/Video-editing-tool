@@ -26,6 +26,7 @@ import { lookCommands } from './look';
 import { inTwoParts, pieceCommands } from './pieces';
 import { smartCommands } from './smart';
 import { DIMMED, placeSound } from './soundPicture';
+import { speedCommands } from './speed';
 import { structureCommands } from './structure';
 
 const pick = <T extends { name: string }>(list: readonly T[], name: string): T => {
@@ -35,7 +36,7 @@ const pick = <T extends { name: string }>(list: readonly T[], name: string): T =
 };
 // The builders speak in commands, which keeps them honest: they can do nothing a person could not do by hand.
 const run = (ctx: CommandContext, name: string, input: Record<string, unknown>): Record<string, unknown> => {
-  const def = pick([...editCommands, ...graphicsCommands, ...cardCommands, ...lookCommands, ...pieceCommands, ...smartCommands, ...framingCommands, ...structureCommands] as unknown as { name: string }[], name);
+  const def = pick([...editCommands, ...speedCommands, ...graphicsCommands, ...cardCommands, ...lookCommands, ...pieceCommands, ...smartCommands, ...framingCommands, ...structureCommands] as unknown as { name: string }[], name);
   const notes = ctx.notes.length;
   const result = invoke(ctx, def as never, input as never) as Record<string, unknown>;
   // What a single step has to say, such as which track it took, means nothing to somebody who asked for a whole ad.
@@ -240,7 +241,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
   if (opts.captions && (spoken.size || unspoken.length)) styleCaptions(ctx, captionTrack(ctx), ad);
   if (opts.captions && spoken.size) {
     if ([...spoken].some((id) => ctx.transcripts[id]?.words.length)) run(ctx, 'add_captions', { trackIds: seq.tracks.filter((t) => t.role === 'voice' || t.clips.some((c) => c.audio.compress && spoken.has(c.assetId ?? ''))).map((t) => t.id) });
-    else ctx.note('No word timings for the voiceover yet, so captions were left out. Transcribe it and run add_captions.');
+    else ctx.note(`Nobody has listened to the voiceover yet, so there are no captions. ${ctx.actor === 'ai' ? 'Transcribe it and run add_captions' : 'Have it written down in the Captions panel, then add them'}.`);
   }
   // What nobody has spoken yet is shown at speaking pace, so that an ad can be read and timed before a cent was spent on voices.
   const written = opts.captions ? unspoken.flatMap((line) => captionPages(line, look.maxWords)) : [];
@@ -363,7 +364,7 @@ export const buildCommands = [
         if (heard && (recipe.removeSilences || recipe.removeFillers)) run(ctx, 'tighten_speech', { maxPause: recipe.removeSilences ? recipe.silenceSeconds : null, fillers: recipe.removeFillers && Boolean(ctx.transcripts[asset.id]) });
         const inParts = layout === 'split' || layout === 'screen';
         if (recipe.punchIns && !inParts && asset.hasAudio && asset.kind === 'video') run(ctx, 'punch_ins', { splitSentences: Boolean(ctx.transcripts[asset.id]), strength: layout === 'follow' || layout === 'fill' ? 0.8 : 0.5 });
-        const seconds = sequenceDuration(seq) / exactFps(seq.fps);
+        let seconds = sequenceDuration(seq) / exactFps(seq.fps);
         const headline = recipe.headline && candidate.headline.trim() ? clipOf(ctx, run(ctx, 'add_text', { text: candidate.headline, at: 0, duration: onlySound ? seconds : Math.min(seconds, 4), preset: 'native', y: keepSafe(-0.29, 0.1, safeArea(seq, targetPlatforms(ctx.project))), style: { size: 62 }, beat: 'hook' })) : null;
         // After the headline, because it says when there is no room for two people.
         if (layout === 'follow' && asset.kind === 'video') {
@@ -383,6 +384,11 @@ export const buildCommands = [
             run(ctx, 'add_captions', {});
             seatCaptions(ctx.project, seq);
           } else ctx.note(`"${candidate.title}": no transcript, so no captions.`);
+        }
+        // Behind everything else, so that zooms, captions and cuts all keep their places in what is said.
+        if (recipe.pace && Math.abs(recipe.pace - 1) > 1e-3) {
+          run(ctx, 'set_pace', { by: recipe.pace });
+          seconds = sequenceDuration(seq) / exactFps(seq.fps);
         }
         candidate.status = 'made';
         candidate.sequenceId = seq.id;

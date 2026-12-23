@@ -403,7 +403,7 @@ class Comparer {
     const [left, earlier] = [new Set(both.flatMap(({ was }) => idsOf(was))), new Map(both.map(({ was, is }) => [is[0]!.clip.id, was[0]!.clip.id]))];
     const story = this.nowMain.clips.map((c) => ({ ...c, id: earlier.get(c.id) ?? c.id }));
     const seq = { ...this.then, tracks: this.then.tracks.map((t) => ({ ...t, clips: t === this.thenMain ? story : t.clips.filter((c) => left.has(c.id)).map((c) => ({ ...c })) })) };
-    goAlong(seq, this.then, () => true);
+    goAlong(seq, this.then, () => true, { captions: true });
     return new Map(allClips(seq).map(({ clip }) => [clip.id, clip.start]));
   }
 
