@@ -87,7 +87,7 @@ She pulls the 1,200 people who joined the sample four months ago. 60 bought; 1,1
 | --- | --- | --- | --- | --- |
 | Opened 3 or more emails | 52 of 60 = 87% | 798 of 1,140 = 70% | 1.2 | Drop: weak signal, and opens are unreliably recorded |
 | Finished sample lesson 2 | 45 of 60 = 75% | 228 of 1,140 = 20% | 3.8 | **Keep** |
-| Replied to the "show me your first wash" email | 15 of 60 = 25% | 23 of 1,140 = 2% | 12.5 | Strong signal, but fails reach |
+| Replied to the "show me your first wash" email | 15 of 60 = 25% | 23 of 1,140 = 2% | 12.4 | Strong signal, but fails reach |
 
 Finishing lesson 2 passes all three checks, and she records it herself in the course platform. It becomes the nurture-stage number. The reply is kept as a flag for personal follow-up, not as the stage metric.
 

@@ -25,7 +25,7 @@ Not all of your delivery is expertise. Some of it is judgment only you can suppl
 
 Two respected ideas pull in opposite directions here.
 
-Gerald Weinberg, in *The Secrets of Consulting*, offers the Law of Raspberry Jam: the more widely you spread something, the thinner the layer. A consultant who reaches a thousand people through a book has less effect on each of them than on one client served in person. Reach and depth trade against each other.
+Gerald Weinberg, in *The Secrets of Consulting*, offers the Law of Raspberry Jam: the more widely you spread something, the thinner the layer. Applied to a consultant's reach, a message that goes to a thousand people through a book has less effect on each of them than work with one client in person. Reach and depth trade against each other.
 
 Michael Gerber, in *The E-Myth Revisited*, argues that a business dependent on its owner doing the technical work is a job, not a business. His answer is to document how the work is done so that others can produce a consistent result by following the system.
 

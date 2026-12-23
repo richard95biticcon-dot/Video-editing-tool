@@ -19,13 +19,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Most interview projects do not fail in the interview. They fail a week earlier, when nobody replies or the wrong people do. Recruiting is a small funnel with four stages, and each stage has its own fix. Treat it like any other funnel and ten good conversations stop being a matter of luck.
+Most interview projects do not fail in the interview. They fail a week earlier, when nobody replies or the wrong people do. Recruiting is a small funnel with four stages, and each stage has its own fix.
 
 ## The Baseline
 
-In *The Four Steps to the Epiphany*, Steve Blank built customer development on a plain observation: the facts a company needs are not inside the company. Founders and their teams reason their way to confident conclusions about buyers they have not spoken to, and the cure is to go and speak to them directly, in person, rather than delegating it or inferring it from reports. The idea is usually summarized as getting out of the building.
+In *The Four Steps to the Epiphany*, Steve Blank built customer development on a plain observation: the facts a company needs are not inside the company. Founders and their teams reason their way to confident conclusions about buyers they have not spoken to, and the cure is to go and speak to them directly, in person, rather than delegating it or inferring it from reports.
 
-The principle is sound and widely accepted. What it does not provide is the mechanics. It tells you to go and talk to customers; it does not tell you which ones, what to write to them, what to offer for their time, or what to do when twelve invitations produce one reply.
+The principle is sound and widely accepted. What it does not provide is the mechanics. It does not say which customers, what to write to them, or what to offer for their time.
 
 ## The Upgrade
 
@@ -41,7 +41,7 @@ People describe themselves generously. Someone who says they are "responsible fo
 | Are you interested in X? | "When did you last do X?" (this month, in the last 6 months, longer ago, never) |
 | Do you struggle with X? | "What do you use today to handle X?" (open text) |
 
-Keep it to three to five questions. Include one short open-text question: a thoughtful sentence is the best sign of a real, articulate participant, and a one-word or generic answer is a reason to pass.
+Keep it to three to five questions. Include one short open-text question; a one-word or generic answer is a reason to pass.
 
 ### 2. Three outreach scripts
 
@@ -120,7 +120,6 @@ The second batch of 40 produces 14 replies. Four screen out: three were on Docke
 - **Asking screener questions with an obvious right answer.** Yes-or-no questions teach people what to say. Use lists and time windows.
 - **Sending one large blast.** You lose the chance to learn from the first replies. Batch it.
 - **Hiding who you are in a community.** Undisclosed research posts damage trust and often break the rules. State your affiliation in the first line.
-- **Calling it a quick chat and running 50 minutes.** State the length, keep to it, and ask permission before going over.
 
 ## Action Step
 

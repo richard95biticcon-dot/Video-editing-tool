@@ -27,7 +27,7 @@ In *Competing Against Luck*, Clayton Christensen and his co-authors argue that p
 
 **Progress**, because the customer is moving from one state toward a better one, not acquiring an object. **Circumstance**, because the same person wants different things at different moments. What you need from lunch on a day packed with meetings is not what you need from lunch on a first date.
 
-They add that every job has three sides. The **functional** side is the practical task. The **emotional** side is how the person wants to feel, or stop feeling. The **social** side is how they want to be seen by others. Marketers who describe only the functional side end up competing on features and price.
+They add that every job has three sides. The **functional** side is the practical task. The **emotional** side is how the person wants to feel, or stop feeling. The **social** side is how they want to be seen by others.
 
 ## The Upgrade
 
@@ -57,7 +57,7 @@ Most first drafts fail at least one of these. Run them in order.
 
 Test 3 is the strictest and the most useful. If the statement is true without you, then people are already getting the job done some other way, and that other way is your real competition.
 
-One scoring rule: a statement must pass all three. Two out of three is a rewrite, not a pass.
+A statement must pass all three; two out of three is a rewrite.
 
 ## How to Apply It
 
@@ -98,7 +98,6 @@ The two remaining interviewees were single people training for endurance events 
 - **Writing a demographic in place of a circumstance.** "When I am a working parent" describes a person, not a moment. Name the event.
 - **Stopping at the functional side.** "So that I save time" is nearly always a placeholder. Ask what the saved time, money or effort is for.
 - **Inventing the emotional side.** If no customer said or showed it, do not write it. Leave the clause short until you have evidence.
-- **Forcing one statement to cover everyone.** A sentence that fits all customers usually helps with none. Split by circumstance.
 
 ## Action Step
 

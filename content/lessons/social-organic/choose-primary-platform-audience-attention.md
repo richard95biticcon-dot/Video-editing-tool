@@ -24,7 +24,7 @@ A small account grows on one platform at a time. The platform to pick is the one
 
 Rand Fishkin built SparkToro around a plain observation: marketers tend to choose channels from assumption. They go where other marketers are, or where the newest tactic is being discussed. His alternative is audience research. Find out what your audience already follows, reads, watches and listens to — he calls these their sources of influence — and show up there.
 
-The point is humbling in a useful way. Your buyers already have habits. You are not going to move them to a new app. You can only find the places their attention already goes and earn a share of it.
+Your buyers already have habits. You will not move them to a new app. You can only find where their attention already goes and earn a share of it.
 
 ## The Upgrade
 
@@ -102,7 +102,6 @@ Their commitment: three posts a week and 15 minutes of daily commenting on local
 - **Choosing the platform you enjoy scrolling.** Your habits are not your buyers' habits. Score from their answers.
 - **Counting sign-ups as presence.** Almost everyone has an account somewhere. Look for recent activity around your topic.
 - **Starting on three platforms to hedge.** Splitting the same hours three ways gives each platform too little to learn from. Park two.
-- **Judging at week three.** Early posts teach you the format. Hold the review for day 90 and use the written criteria.
 - **Ignoring time cost because the audience score is high.** A cadence you cannot keep scores zero in practice. Lower the cost with templates or choose the next platform.
 
 ## Action Step

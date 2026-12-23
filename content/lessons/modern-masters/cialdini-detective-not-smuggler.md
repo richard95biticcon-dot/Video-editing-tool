@@ -11,7 +11,7 @@ objectives:
   - "Check each persuasion cue against three questions and record the evidence behind it"
   - "Use refund and complaint rates as the long-run test of honest persuasion"
 builds_on:
-  - "Robert Cialdini — Influence and his teaching on ethical influence: the detective who uncovers a principle that genuinely exists versus the smuggler who imports one that does not"
+  - "Robert Cialdini — his talks and training on ethical influence, building on Influence: the detective who uncovers a principle that genuinely exists versus the smuggler who imports one that does not"
 tags: ["cialdini", "ethics", "persuasion", "compliance", "launch-checklist"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ The same sentence can be honest persuasion in one campaign and manipulation in a
 
 ## The Baseline
 
-Robert Cialdini has long separated two ways of using his principles. The **detective** of influence examines the situation and finds a principle that is already, truthfully there: a real expert, real demand, a real limit. Their job is to bring it to the buyer's attention. The **smuggler** imports a principle that does not belong to the situation: an invented deadline, a borrowed credential, popularity that does not exist. (He also describes a third type, the bungler, who has genuine influence available and fails to use it.)
+In his talks and training, Robert Cialdini has long separated two ways of using his principles. The **detective** of influence examines the situation and finds a principle that is already, truthfully there: a real expert, real demand, a real limit. Their job is to bring it to the buyer's attention. The **smuggler** imports a principle that does not belong to the situation: an invented deadline, a borrowed credential, popularity that does not exist. (He also describes a third type, the bungler, who has genuine influence available and fails to use it.)
 
 His argument for the detective approach is practical as well as moral. The shortcuts described in *Influence* exist because they usually guide people to good decisions. A smuggled cue exploits the shortcut while removing the reason it works, so the buyer decides badly, finds out, and stops trusting the source. The gain is short and the cost is long.
 

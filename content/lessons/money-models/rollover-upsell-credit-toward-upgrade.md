@@ -11,7 +11,7 @@ objectives:
   - "Apply a rollover credit to upgrades, refund requests and returning customers"
   - "Measure upgrade rate inside the window and net cash per upgrader"
 builds_on:
-  - "Alex Hormozi — $100M Money Models: the rollover upsell, crediting an earlier purchase toward a larger offer"
+  - "Alex Hormozi — $100M Money Models: the rollover upsell, crediting an earlier purchase toward a larger offer for upgrading, upset and returning customers"
 tags: ["upsells", "rollover-credit", "upgrade-path", "refunds", "win-back", "gross-profit"]
 updated: "2026-12"
 ---
@@ -22,9 +22,9 @@ Money a customer has already spent with you can work as a down payment on someth
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi describes the rollover upsell as taking some or all of what a customer paid for an earlier purchase and applying it toward a bigger offer. The buyer hears that their earlier money still counts. The seller gets a larger sale from a proven buyer.
+In *$100M Money Models*, Alex Hormozi describes the rollover upsell as taking some or all of what a customer paid for an earlier purchase and applying it toward a bigger offer. The buyer hears that their earlier money still counts. The seller gets a larger sale from a proven buyer. He applies it well beyond the ordinary upgrade: to upset customers, as a way to keep them, and to past customers, as a reason to come back.
 
-What it needs added is a set of limits, and a wider view of who should be offered it.
+What it needs added is a set of limits, and a clear line that keeps each of those uses fair.
 
 ## The Upgrade
 

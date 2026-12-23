@@ -23,7 +23,7 @@ Most people who buy because of a creator never touch the tracked link. They watc
 
 ## The Baseline
 
-In *The Long and the Short of It*, Les Binet and Peter Field analysed advertising effectiveness cases and drew a distinction that reshaped how marketers think about measurement. **Sales activation** prompts people who are already close to buying; its effect is quick, easy to attribute and fades fast. **Brand building** changes how many people know and prefer you; its effect accumulates slowly and lasts. Because short-term response metrics capture the first and mostly miss the second, a team that judges everything by immediate tracked response will steadily favour activation and underinvest in what creates future demand.
+In *The Long and the Short of It*, Les Binet and Peter Field analysed advertising effectiveness cases and drew a distinction that many marketers now rely on when they think about measurement. **Sales activation** prompts people who are already close to buying; its effect is quick, easy to attribute and fades fast. **Brand building** changes how many people know and prefer you; its effect accumulates slowly and lasts. Because short-term response metrics capture the first and mostly miss the second, a team that judges everything by immediate tracked response will steadily favour activation and underinvest in what creates future demand.
 
 Their work concerned advertising broadly. Creator campaigns sit awkwardly across both modes, which is why they are so often misjudged.
 

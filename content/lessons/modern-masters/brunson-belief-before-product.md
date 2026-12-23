@@ -23,7 +23,7 @@ A buyer who does not believe your kind of solution can work for them will not be
 
 ## The Baseline
 
-In *Expert Secrets*, Russell Brunson argues that most objections are symptoms of one missing belief. He calls it the **Big Domino**: the single thing that, once a buyer accepts it, makes the smaller objections fall without being answered one by one. In his version the belief links three things: the buyer's desire, the approach you teach or sell (he calls it the vehicle), and the claim that this vehicle is the way to get there.
+In *Expert Secrets*, Russell Brunson argues that most objections are symptoms of one missing belief. He calls it the **Big Domino**: the single thing that, once a buyer accepts it, makes the smaller objections fall without being answered one by one. In his version the belief links three things: the new opportunity you are presenting, the result the buyer wants most, and your specific way of delivering it (he calls it the vehicle) as the route to that result.
 
 He then names three kinds of false belief that stand in front of that domino:
 

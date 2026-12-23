@@ -101,7 +101,6 @@ One opening line, one three-sentence block, a list that is a real sequence, one 
 - **Turning an argument into bullets.** Bullets strip out "because" and "so". Use a list for steps or parallel items only.
 - **Formatting in the desktop composer and never checking a phone.** A tidy three-line paragraph on a wide screen can be an eight-line wall on a narrow one.
 - **Using symbols to add energy.** If a line needs an arrow to feel important, rewrite the line.
-- **Padding with blank lines to make a post look longer.** Readers scroll more for less. Let length follow content.
 
 ## Action Step
 

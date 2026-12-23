@@ -48,7 +48,7 @@ Do what a skeptical buyer would do and record what you find.
 - [ ] Community threads that mention you have been read, and fair complaints fixed at the source
 - [ ] Every customer is invited to review, not only the happy ones
 
-That last item is an honesty line. Asking only satisfied customers, rewarding positive reviews or writing your own misleads buyers and breaks the rules of most review platforms.
+That last item is an honesty line. Asking only satisfied customers, rewarding positive reviews or writing your own misleads buyers and breaks the rules of many review platforms.
 
 ### 2. A post-purchase stage
 

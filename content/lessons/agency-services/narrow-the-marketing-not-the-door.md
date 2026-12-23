@@ -47,7 +47,7 @@ Revenue at risk = revenue from Out clients who found you through your own market
 Share at risk   = revenue at risk / total revenue of the twenty
 ```
 
-For most small firms this share is far smaller than the gut says, because generalist marketing rarely produces much in the first place.
+This share is often smaller than the gut says, because the gut counts every off-niche client, including the ones who arrived by referral. Your own table gives you the real figure.
 
 ### Tool 2: the staged rule
 

@@ -23,7 +23,7 @@ Story emails fail for two reasons: the writer runs out of stories, or the story 
 
 ## The Baseline
 
-In *DotCom Secrets*, Russell Brunson describes what he calls Seinfeld emails, named after the sitcom famously pitched as a show about nothing. After a new subscriber finishes the welcome sequence, he recommends regular emails built on everyday happenings: something that occurred at home, on a trip, in the office. The email entertains first, then ties back to something the sender sells. His reasoning is that people stay subscribed to a personality they enjoy, and that an entertaining email gets read where a lecture does not.
+In *DotCom Secrets*, Russell Brunson describes what he calls Seinfeld emails, named after the sitcom often described as a show about nothing. The style has much in common with the daily emails Ben Settle teaches, which Brunson has named as an influence. After a new subscriber finishes the welcome sequence, he recommends regular emails built on everyday happenings: something that occurred at home, on a trip, in the office. The email entertains first, then ties back to something the sender sells. His reasoning is that people stay subscribed to a personality they enjoy, and that an entertaining email gets read where a lecture does not.
 
 The format is sound. It also has two predictable breaking points.
 

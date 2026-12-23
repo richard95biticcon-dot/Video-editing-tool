@@ -22,9 +22,9 @@ A weak ad is rarely weak everywhere. One third of it is failing and dragging the
 
 ## The Baseline
 
-Russell Brunson teaches, in *DotCom Secrets* and again in *Traffic Secrets*, that every piece of marketing is built from three parts. The **hook** grabs attention. The **story** builds a connection and raises the perceived value of what comes next. The **offer** is what the person gets and what they must do to get it. His practical claim is the useful one: when an ad, a page or an email is not working, the cause is always one of those three, so that is where you look.
+Russell Brunson teaches, in *Traffic Secrets* and in the updated edition of *DotCom Secrets*, that every piece of marketing is built from three parts. The **hook** grabs attention. The **story** builds a connection and raises the perceived value of what comes next. The **offer** is what the person gets and what they must do to get it. His practical claim is the useful one: when an ad, a page or an email is not working, the cause is always one of those three, so that is where you look.
 
-It is a good habit of mind. It stops you from blaming the audience, the algorithm or the budget before you have examined the message.
+It is a good habit: it stops you blaming the audience or the budget before you have examined the message.
 
 ## The Upgrade
 
@@ -39,7 +39,7 @@ Brunson tells you the fault sits in one of three places. He does not tell you ho
 | Offer (in the ad) | Did the stayers want it? | Click-through rate | Link clicks divided by impressions |
 | Offer (after the click) | Did the clickers take it? | Conversion rate | Purchases or leads divided by landing page visits |
 
-Metric names differ by platform. What matters is the ratio, and that the hold rate is measured to the second your offer starts, not to an arbitrary point.
+Metric names differ by platform; the ratios are what matter. Measure hold rate to the second your offer starts.
 
 There is no universal good number. Your yardstick is **your own account median**: the middle value of each metric across your last ten or more ads aimed at similar audiences. Mark each of the weak ad's four numbers as *above*, *near* or *below* that median.
 
@@ -57,7 +57,7 @@ There is no universal good number. Your yardstick is **your own account median**
                                                         You need a new angle, not an edit.
 ```
 
-The thresholds in step 0 are a working floor, not a statistical rule. Raise them if your account spends more.
+The thresholds in step 0 are a working floor, not a statistical rule.
 
 Work top down, because each stage only sees the people the previous one let through. A story cannot be judged while the hook is failing: too few people, and the wrong ones, are reaching it.
 
@@ -97,7 +97,7 @@ The founder marks the timeline. Seconds 0-3: a hand dropping a dead fern into a 
 | Click-through | 1.1% | 0.6% | Below |
 | Conversion on page | 3.0% | 3.2% | Near |
 
-The tree stops at step 2. The hook works. The click-through is low too, but most viewers never reach the offer, so that number cannot be trusted yet.
+The tree stops at step 2. The hook works. Click-through is low too, but few viewers reach the offer, so that number cannot be trusted yet.
 
 The belief question exposes the problem: sixteen seconds about growers do not make a serial plant-killer believe *this* plant will survive. The founder replaces the middle with a customer moment, a phone video of the same plant in a dim hallway at week one and week twelve, with the caption "watered eleven times, total." Hook and offer stay untouched. Prediction written down: hold rate rises toward the median, click-through follows.
 
@@ -105,9 +105,8 @@ The belief question exposes the problem: sixteen seconds about growers do not ma
 
 - **Rewriting the hook by default.** Check its number first. If stop rate is at or above median, leave it alone.
 - **Changing two parts at once.** You will not know which change helped. One part per version.
-- **Judging against someone else's benchmark.** Audiences, prices and formats differ. Use your own median.
+- **Judging against someone else's benchmark.** Use your own median.
 - **Reading a downstream number while an upstream one is broken.** Fix in order; re-read the later metrics after.
-- **Treating a long hold as proof of a good story.** People can watch something entertaining and believe nothing new. Ask the belief question.
 
 ## Action Step
 

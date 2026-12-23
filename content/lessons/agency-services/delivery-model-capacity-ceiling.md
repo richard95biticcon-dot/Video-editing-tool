@@ -100,7 +100,7 @@ She leads with the DWY program and caps it at 20 clients, which uses 70 hours an
 
 ## Common Mistakes
 
-- **Counting only scoped hours.** Communication and revisions often equal the production time. Measure them.
+- **Counting only scoped hours.** Communication and revisions can rival the production time. Measure them.
 - **Choosing by revenue at ceiling alone.** DIY usually looks best on paper. Reaching that many buyers needs an audience you may not yet have.
 - **Designing for your best client.** The motivated exception will succeed in any model. The typical client decides your completion rate.
 - **Selling to the ceiling.** With no slack, a single overrun affects every client. Cap below it.

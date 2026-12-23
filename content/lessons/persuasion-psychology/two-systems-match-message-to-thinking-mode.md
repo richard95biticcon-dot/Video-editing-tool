@@ -27,8 +27,6 @@ In *Thinking, Fast and Slow*, Daniel Kahneman describes two ways the mind works.
 
 Two details matter for marketers. First, System 2 is lazy. Effortful thinking is costly, so people avoid it unless something demands it. Second, System 2 usually accepts what System 1 proposes. The quick impression arrives first, and careful reasoning often ends up defending it instead of testing it.
 
-The usual takeaway is "make it simple and emotional, because System 1 is in charge." That is half right, and the half that is wrong costs sales.
-
 ## The Upgrade
 
 **The blind spot: the systems are not customer types.** Marketers talk about "System 1 buyers" and "analytical buyers" as if they were segments. They are modes, and every buyer uses both, often within one purchase. If you write only for the glance, the careful reader finds nothing to check and leaves. If you write only for the careful reader, nobody gets far enough to become one.

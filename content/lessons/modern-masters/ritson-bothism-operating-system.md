@@ -25,7 +25,7 @@ The eight thinkers in this track disagree with each other, and each is right som
 
 Ritson coined **bothism** for his view that marketing's loudest arguments are false choices. Long-term brand or short-term sales, mass reach or targeting, meaningful difference or simple recognisability: in each case, he argues, competent marketers do both.
 
-On the long-versus-short question he leans on Les Binet and Peter Field, whose analysis of advertising effectiveness cases in *The Long and the Short of It* argued that brand building and sales activation work in different ways over different timescales and that most brands need a balance of the two. They also found that the right balance varies by context.
+On the long-versus-short question he leans on Les Binet and Peter Field, whose analysis of advertising effectiveness cases in *The Long and the Short of It* argued that brand building and sales activation work in different ways over different timescales and that most brands need a balance of the two. Their later work reported that the right balance varies by context.
 
 Bothism is a stance against dogma. It does not, by itself, tell you how much of each.
 

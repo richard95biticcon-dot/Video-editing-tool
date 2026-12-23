@@ -83,7 +83,7 @@ Fill the last two columns from your CRM or order system. The ranking frequently 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harrow and Finch Kitchens designs and installs kitchen remodels within about 60 kilometres of its showroom. One lead campaign runs with broad targeting across the surrounding region. Cost per lead is $52 against a $55 target, so Question 1 passes. The age breakdown still bothers the marketing manager:
+*Hypothetical business; numbers are illustrative.* Harrow and Finch Kitchens designs and installs kitchen remodels within about 60 kilometres of its showroom. One lead campaign runs with broad targeting across the surrounding region. Cost per lead is $54 against a $55 target, so Question 1 passes. The age breakdown still bothers the marketing manager:
 
 | Age group | Leads | Platform cost per lead |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ The tempting move is to exclude 55 and over. Before touching it, the manager pul
 
 The costlier segment is the better one. There is no business reason to cut it, and excluding it would push the same budget into dearer results among the younger group. It stays.
 
-The region breakdown tells a different story. One outlying county has produced 22 leads at a low cost per lead, and none can be served because it is beyond the installation crews' range. The system cannot know that; to it, a form fill is a form fill. This passes Question 2. The manager excludes the county and compares three weeks before with three weeks after: cost per lead for the campaign rises from $52 to $56, while cost per booked consultation falls from about $213 to about $196. The override stays, because the outcome that matters improved even though the platform number got worse.
+The region breakdown tells a different story. One outlying county has produced 22 leads at a low cost per lead, and none can be served because it is beyond the installation crews' range. The system cannot know that; to it, a form fill is a form fill. This passes Question 2. The manager excludes the county and compares three weeks before with three weeks after: cost per lead for the campaign rises from $54 to $58, while cost per booked consultation falls from about $222 to about $200. The override stays, because the outcome that matters improved even though the platform number got worse.
 
 ## Common Mistakes
 
@@ -107,7 +107,6 @@ The region breakdown tells a different story. One outlying county has produced 2
 - **Judging an override by the breakdown that prompted it.** The remaining segments will always look tidier. Only the campaign total tells you whether you gained.
 - **Stacking several exclusions at once.** Make one change at a time so the before-and-after comparison means something.
 - **Trusting cheap segments without checking quality.** A low cost per lead from a segment that never buys is the most expensive result in the account.
-- **Leaving overrides in place forever.** Markets and delivery change. Re-check each exclusion against outcome data a few times a year.
 
 ## Action Step
 

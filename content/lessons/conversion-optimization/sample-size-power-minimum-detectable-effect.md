@@ -35,7 +35,7 @@ Two consequences matter more than the formula. Halving the MDE roughly quadruple
 
 ## The Upgrade
 
-The book's authors work with products that see enormous traffic, where the question is how precisely to measure. For a smaller site the question is harsher: can this test finish at all? Planning tools answer with a number of visitors and leave the decision to you. The worksheet below turns that number into a decision.
+The book's authors write from experience with products that see enormous traffic, where the question is how precisely to measure. For a smaller site the question is harsher: can this test finish at all? Planning tools answer with a number of visitors and leave the decision to you. The worksheet below turns that number into a decision.
 
 ### The pre-test worksheet
 
@@ -102,7 +102,7 @@ Fill in the seven-line worksheet for the next test on your list using last month
 
 ## Quiz
 
-### Q1. A page converts at 2 percent and gets 1,500 eligible visitors a week. The worksheet says a 10 percent relative lift needs 26 weeks. What is the sound response?
+### Q1. A page converts at 2 percent and gets 1,500 eligible visitors a week. The worksheet says a 10 percent relative lift needs about two years. What is the sound response?
 - [ ] Launch it and stop whenever the result looks clear
 - [ ] Raise the MDE to 60 percent on the same small copy tweak so the sheet passes
 - [x] Redesign: test a bolder research-backed change, move to a busier step, or use a non-test method

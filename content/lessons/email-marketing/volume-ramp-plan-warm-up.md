@@ -18,17 +18,17 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Mailbox providers trust what they have seen before. A domain with no history, or a familiar one that abruptly sends ten times its usual volume, looks the way a hijacked account or a spammer looks, and gets filtered until proven otherwise. A ramp gives providers a run of good evidence at rising volume. The best ramps are driven by results, not dates.
+Mailbox providers trust what they have seen before. A domain with no history, or a familiar one that abruptly sends ten times its usual volume, looks the way a hijacked account or a spammer looks, and gets filtered until proven otherwise. A ramp gives providers a run of good evidence at rising volume.
 
 ## The Baseline
 
-Warm-up is standard advice from email platforms and deliverability specialists, with no single originator. When you begin sending from a new domain or a dedicated IP address, you start with a small daily volume and raise it over several weeks. Each send that draws clicks and few complaints adds to a reputation that did not exist before. Most platforms publish a suggested schedule, usually a table of days and volumes.
+Warm-up is standard advice from email platforms and deliverability specialists, with no single originator. When you begin sending from a new domain or a dedicated IP address, you start with a small daily volume and raise it over several weeks. Each send that draws clicks and few complaints adds to a reputation that did not exist before.
 
 Two clarifications. If you send through a platform's shared IP addresses, the platform maintains the IP reputation, but the reputation of your **domain** is still yours to build. And reputation is kept separately by each mailbox provider, so the ramp really happens provider by provider.
 
 ## The Upgrade
 
-A calendar is a guess made before any data exists. It advances you on day six even when day five went badly, and it holds you back when everything is clean. The upgrade is a written plan in which signals decide each move, plus coverage for the sender the standard advice forgets.
+A calendar advances you on day six even when day five went badly, and holds you back when everything is clean. The upgrade is a written plan in which signals decide each move, plus coverage for the sender the standard advice forgets.
 
 ### Who needs a ramp
 
@@ -103,14 +103,13 @@ The marketing manager, Tobias, counts back from the announcement date. The list 
 
 Each step carries real content: cast news, a backstage piece, a members' booking reminder. The amber at step 4 is traced to addresses from an old box-office import, which are suppressed.
 
-By announcement week the last clean step is 24,000, half the audience. So the announcement goes out over two days: members and recent buyers on day one, as their priority booking already promised, and everyone else on day two with the same public on-sale date. A fixed calendar would have pushed through step 4 and sent the full announcement in one burst.
+By announcement week the last clean step is 24,000, half the audience. So the announcement goes out over two days: members and recent buyers on day one, as their priority booking already promised, and everyone else on day two with the same public on-sale date.
 
 ## Common Mistakes
 
 - **Following the calendar past a bad step.** Dates do not build reputation; results do. Let the rule decide.
 - **Starting with the whole list in small random slices.** Random slices include your coldest addresses. Start with the most engaged.
 - **Warming up with filler.** Low-interest emails earn weak signals. Send mail people want.
-- **Switching off the old platform on day one.** You lose your fallback. Move volume across gradually.
 - **Forgetting the occasional big send.** A tenfold jump on an established domain needs a pre-ramp too.
 
 ## Action Step

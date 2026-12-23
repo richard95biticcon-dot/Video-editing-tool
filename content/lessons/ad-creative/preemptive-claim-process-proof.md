@@ -73,8 +73,8 @@ Say what you do. Never say or imply that competitors do not, unless you hold evi
 
 ## How to Apply It
 
-1. **Schedule one process walk** of 45-60 minutes and take the checklist with you. Film every answer.
-2. **List every fact** you collected, one line each. Expect ten to twenty.
+1. **Schedule one process walk** of 45-60 minutes with the checklist. Film every answer.
+2. **List every fact** you collected, one line each.
 3. **Apply the four tests** and mark pass or fail in four columns. Keep the facts that pass all four.
 4. **Pick one fact** and write the claim as a plain description of what you do, in under fifteen words.
 5. **Choose the distinctive visual** that will appear in every execution.
@@ -99,8 +99,7 @@ The first draft of the voiceover said "most movers just throw it on the truck". 
 
 ## Common Mistakes
 
-- **Choosing the step you are proudest of.** Pride is not the test. Pick the step that answers a fear buyers already express.
-- **Describing the process in a talking-head video.** If the step is filmable, film the step. Words about it are weaker than seeing it.
+- **Choosing the step you are proudest of.** Pick the step that answers a fear buyers already express.
 - **Claiming something that happens on most jobs.** A preemptive claim becomes a broken promise the first time a customer does not get it. Use only what is always true.
 - **Hinting that rivals cut corners.** State your own practice and stop there.
 

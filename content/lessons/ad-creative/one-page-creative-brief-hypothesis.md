@@ -25,9 +25,9 @@ A brief decides two things before anyone picks up a camera: whether the maker un
 
 In *Truth, Lies and Advertising*, Jon Steel, an account planner, argues that a creative brief is itself an advertisement. Its audience is the creative team. Its job is to get them interested in one clear idea about the consumer and the product, in the same way a finished ad has to get the public interested.
 
-Several things follow from that view. A brief should be short, because nobody is inspired by a document they have to wade through. It should be written in plain human language, not research jargon. It should carry one idea and leave the rest out, because a team handed five messages will make an ad that lands none. And the planner should care whether the brief persuades, not only whether it is complete.
+Several things follow. A brief should be short and written in plain human language, not research jargon. It should carry one idea and leave the rest out, because a team handed five messages will make an ad that lands none.
 
-Steel was describing agency work on large brand campaigns, where a brief opens weeks of development and the idea must last for years.
+Steel was describing agency work on large brand campaigns, where a brief opens a long development process and the idea may be expected to run for a long time.
 
 ## The Upgrade
 
@@ -84,7 +84,7 @@ Before a brief goes out, ask:
 5. **List must-not-say items**: unsupported claims, competitor names, anything your platform or regulator restricts.
 6. **Write the hypothesis and both next actions.**
 7. **Run the three-check gate**, then send.
-8. **After the test, write one sentence under the brief**: confirmed, rejected or unclear, and why.
+8. **After the test, write the verdict under the brief**: confirmed, rejected or unclear, and why.
 
 ## Worked Example
 
@@ -119,7 +119,6 @@ Suppose the ad stops more viewers than "Hotel Bed" but converts worse. The note 
 - **Writing a script and calling it a brief.** Creators reading your lines sound like actors. Give the promise, the proof and the limits, and let them find the words.
 - **Stacking promises.** Comfort, cooling and price in one ad means none is proven. Split them into three briefs.
 - **A hypothesis with no rival.** If no comparison ad is named, any result can be called a success.
-- **Leaving out must-not-say.** The maker cannot know which claims you cannot support. Tell them.
 - **Filing the brief and never returning.** The one-line verdict afterwards is where the learning is stored.
 
 ## Action Step

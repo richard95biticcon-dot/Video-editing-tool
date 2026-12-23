@@ -31,7 +31,7 @@ In *$100M Leads*, Hormozi judges advertising with a comparison between two figur
 
 His guideline is that lifetime gross profit should be at least three times acquisition cost, and he treats a ratio below that as a signal to fix the business before scaling the advertising.
 
-The second idea is **client-financed acquisition**. A healthy ratio is not enough if the profit arrives over three years and the ad bill arrives this month. So he pushes to collect enough gross profit from a new customer in roughly the first 30 days to cover the cost of acquiring and serving them. When that happens, each customer funds the next and cash stops being the limit on growth.
+The second idea is **client-financed acquisition**. A healthy ratio is not enough if the profit arrives over three years and the ad bill arrives this month. So he pushes to collect enough from a new customer in roughly the first 30 days to more than cover the cost of acquiring and serving them. When that happens, each customer funds the next and cash stops being the limit on growth.
 
 ## The Upgrade
 

@@ -23,11 +23,11 @@ How often you ask for a sale is a setting, and most senders set it by feel: they
 
 ## The Baseline
 
-In *$100M Leads*, Alex Hormozi treats free content as a deposit and an offer as a withdrawal. His guidance is to give far more often than you ask, so that goodwill builds faster than you spend it, and he points to give-heavy media as the model to copy.
+In *$100M Leads*, Alex Hormozi discusses the ratio of giving to asking: free content builds goodwill with an audience, and an offer spends some of it. His guidance is to give more often than you ask, so that goodwill builds faster than you spend it, and he points to established media, which carry far more content than advertising, as a reference point.
 
 He also separates two ways to make the ask. An **integrated offer** sits inside a piece of content: the email teaches something and mentions the product in a line or a P.S. An **intermittent offer** gets its own piece: several pure-value emails, then one email that only sells. Integrated asks are gentle and constant. Intermittent asks are rare and loud.
 
-A second school disagrees. Ben Settle, known for daily email, teaches that every email should carry an offer, with the entertainment and the teaching wrapped around it. His students sell every day and keep their readers.
+A second school disagrees. Ben Settle, known for daily email, teaches that every email should carry an offer, with the entertainment and the teaching wrapped around it. His position is that selling daily need not cost you readers, provided each email is worth reading for its own sake.
 
 ## The Upgrade
 

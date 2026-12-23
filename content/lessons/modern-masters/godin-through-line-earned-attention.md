@@ -36,7 +36,7 @@ The sequence is logical. If you cannot interrupt, you need permission. People on
 
 ## The Upgrade
 
-Godin teaches this as a philosophy, on purpose. The weakness is that a philosophy lets you answer with words that feel right and commit you to nothing. "Busy professionals who value quality" passes as an answer to who it is for. It should not.
+Godin teaches this as a philosophy more than a procedure. The weakness is that a philosophy lets you answer with words that feel right and commit you to nothing. "Busy professionals who value quality" passes as an answer to who it is for. It should not.
 
 The fix is a five-line brief with one rule: **every line must name something a stranger could observe or count.** A person, a behavior, an asset with a number, a sentence someone would say, a place where people meet.
 

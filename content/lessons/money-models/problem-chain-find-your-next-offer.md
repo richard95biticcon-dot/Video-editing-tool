@@ -11,7 +11,7 @@ objectives:
   - "Score each next problem by how often it appears and how urgent it is"
   - "Turn the top-scoring problems into upsell and continuity candidates with evidence attached"
 builds_on:
-  - "Alex Hormozi — $100M Offers and $100M Money Models: solving one problem reveals the next, and the next problem is the natural upsell"
+  - "Alex Hormozi — $100M Money Models: solving one problem reveals the next, and the next problem is the natural upsell"
   - "Clayton Christensen and Bob Moesta — jobs to be done: interviewing customers about what they actually did"
 tags: ["problem-chain", "customer-interviews", "jobs-to-be-done", "upsells", "continuity", "offer-research"]
 updated: "2026-12"
@@ -23,7 +23,7 @@ Your best next offer already exists as a problem in your customers' lives. They 
 
 ## The Baseline
 
-Alex Hormozi makes the observation in *$100M Offers* and builds on it in *$100M Money Models*: every problem you solve for a customer uncovers another. Someone who buys a gym membership now needs to know what to eat. Someone who gets more leads now needs to close them. Each solution moves the customer forward and puts a new obstacle in front of them.
+Alex Hormozi makes the observation in *$100M Money Models*, where it underpins his upsell offers: every problem you solve for a customer uncovers another. To illustrate, someone who buys a gym membership now needs to know what to eat, and someone who gets more leads now needs to close them. Each solution moves the customer forward and puts a new obstacle in front of them.
 
 For offer design this is good news. The thing to sell next is the solution to the problem your first sale brought into view. Because the customer already feels that problem, the upsell arrives as help rather than as a pitch.
 

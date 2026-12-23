@@ -23,7 +23,9 @@ An affiliate dashboard shows who got the last click, not who caused the sale. So
 
 ## The Baseline
 
-In *Performance Partnerships*, Robert Glazer recounts how the affiliate channel earned a poor reputation. Because most programs credit the last tracked click, the easiest way to earn was never to create demand but to insert a click just before a purchase that was already going to happen. Coupon pages ranking for a brand's own name, software that fires a click during checkout, and ads bought on the merchant's trademark all fit that pattern. His argument is that the model itself is sound when a brand pays for real outcomes, knows its partners and manages them actively, rather than paying whoever claims the sale.
+In *Performance Partnerships*, Robert Glazer recounts how the affiliate channel earned a poor reputation: a history of low-value tactics that claimed credit for sales the merchant would have made anyway. His argument is that the model itself is sound when a brand pays for real outcomes, knows its partners and manages them actively, rather than paying whoever claims the sale.
+
+The mechanics are widely recognised among program managers. Because most programs credit the last tracked click, the easiest way to earn is not to create demand but to insert a click just before a purchase that was already going to happen. Coupon pages ranking for a brand's own name, software that fires a click during checkout, and ads bought on the merchant's trademark all fit that pattern.
 
 The principle is right. What it needs is a procedure a program owner can run on a Tuesday afternoon.
 

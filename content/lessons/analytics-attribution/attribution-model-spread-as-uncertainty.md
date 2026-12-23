@@ -32,7 +32,7 @@ Analytics tools assign credit for a conversion using rules applied to the tracke
 | Time decay | More credit the closer a touch is to the sale | Recent touches matter more |
 | Position-based | Most credit to first and last, the rest shared | Opening and closing matter most |
 
-Teams usually pick one, defend it, and argue about whether another would be fairer. Which models your tool offers will change over time; some tools have retired several of these from their standard reports. The rules are simple enough to rebuild in a spreadsheet from an export of conversion paths.
+Teams usually pick one, defend it, and argue about whether another would be fairer. Tools add and retire models over time, but the rules are simple enough to rebuild in a spreadsheet from exported conversion paths.
 
 ## The Upgrade
 
@@ -64,7 +64,7 @@ The spread is a floor on your uncertainty, not the whole of it. All three models
 4. **Add low, high, spread and three ranks** for each channel.
 5. **Convert low and high into your steering metric** for paid channels and mark each one: above, below or straddling break-even.
 6. **Sort the flagged channels by spend.** The flagged channel with the most money behind it is your next experiment.
-7. **Write the range into your report.** Replace a single figure with the low and high, so readers see the uncertainty every time.
+7. **Report the range.** Show the low and high in place of a single figure.
 
 ## Worked Example
 
@@ -94,7 +94,6 @@ Organic and direct shift by one rank each, but neither has a budget line, so the
 - **Shopping for the model that flatters your channel.** If you choose the rule after seeing the results, you are choosing the answer. Report the range instead.
 - **Averaging the three models into one number.** The average hides exactly what the exercise exists to show. Keep the low and the high.
 - **Reading agreement as proof.** A narrow spread means the credit rule does not matter for that channel. Incrementality still needs a test.
-- **Comparing models across different windows or periods.** Lock the data set first, or the differences you see are data differences.
 - **Flagging everything and testing nothing.** Rank the flagged channels by spend and run one experiment at a time.
 
 ## Action Step

@@ -22,7 +22,7 @@ Your sales report tells you who bought. It says nothing about the larger group w
 
 ## The Baseline
 
-In *Ask*, Ryan Levesque describes a set of surveys that run through a sales process. One of them goes to people who went through the offer and did not buy. He calls it the "Do You Hate Me?" survey, after its deliberately disarming tone: it drops the selling, admits the reader did not buy, and asks what held them back. Nothing is offered in exchange. The candor earns the reply, and the replies reveal objections the sales material missed.
+In *Ask*, Ryan Levesque describes a set of surveys that run through a sales process. One of them goes to people who went through the offer and did not buy. He calls it the "Do You Hate Me?" survey, after the disarming question it leads with: it drops the selling, acknowledges the reader did not buy, and asks what held them back. The candor is what earns the reply, and the replies reveal objections the sales material missed.
 
 The idea is sound. As usually copied, it has three weak points: it goes to everyone who did not buy, including people who never read a word; it relies on typed answers, which few people give; and the answers end up in a folder.
 

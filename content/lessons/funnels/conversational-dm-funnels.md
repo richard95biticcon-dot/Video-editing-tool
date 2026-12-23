@@ -70,7 +70,7 @@ Disclosure costs little and protects the thing a DM funnel runs on, which is the
 
 ### The four counts
 
-Platform analytics for messages are thin and change often. Count the stages yourself, weekly:
+Platform analytics for messages are often thin, and they change. Count the stages yourself, weekly:
 
 ```text
 Started   = threads where the person replied to the opener
@@ -107,7 +107,7 @@ Over the next four weeks: 205 comments, 118 started, 47 qualified, 41 offered, 1
 
 ## Common Mistakes
 
-- **Automating the whole thread.** People notice, and they stop replying. Automate delivery and sorting; put a person on fit and offer.
+- **Automating the whole thread.** People tend to notice, and many stop replying. Automate delivery and sorting; put a person on fit and offer.
 - **Gating the promised item behind questions.** Deliver first, then ask.
 - **Pretending the bot is you.** Disclose automated replies in plain words.
 - **Offering two or three options in one message.** One next step per message, the same as one job per page.

@@ -11,7 +11,7 @@ objectives:
   - "Compute a surplus ratio and the break-even value below which your slots will not fill"
   - "Decide from the ratio whether to increase marketing, hold steady or tighten qualification"
 builds_on:
-  - "David C. Baker — The Business of Expertise: a well-positioned firm has more opportunity than capacity, which is what lets it say no"
+  - "David C. Baker — The Business of Expertise and his wider positioning advice: a well-positioned firm has more opportunity than capacity, which is what lets it say no"
 tags: ["pipeline-math", "capacity", "win-rate", "surplus-ratio", "client-acquisition"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Most service firms set marketing targets by ambition ("more leads") when the rea
 
 ## The Baseline
 
-In *The Business of Expertise*, David C. Baker makes the case that the purpose of strong positioning is to create an excess of opportunity over capacity. When more suitable prospects want to work with you than you can take, you can decline poor fits, hold your price and walk away from bad terms. When opportunity roughly equals capacity, every prospect has leverage over you, and you say yes to things you should refuse.
+In *The Business of Expertise* and his wider advice to expert firms, David C. Baker makes the case that a well-positioned firm should attract more suitable opportunity than it has capacity to serve, and that this surplus is where its power to say no comes from. When more suitable prospects want to work with you than you can take, you can decline poor fits, hold your price and walk away from bad terms. When opportunity roughly equals capacity, every prospect has leverage over you, and you say yes to things you should refuse.
 
 It is a clear principle, and it explains why confident-sounding advice about saying no fails for firms with a thin pipeline. What it leaves open is the quantity: how much opportunity is "more", and how much activity produces it.
 

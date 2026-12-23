@@ -11,7 +11,7 @@ objectives:
   - "Set a threshold for each measure based on how long you could survive losing that source"
   - "Choose the right mitigation for a breach: recruit against the gap, move buyers to your own list, or spread across types"
 builds_on:
-  - "Dan Kennedy — the No B.S. series: one is the most dangerous number in business, whether one customer, one traffic source or one channel"
+  - "Dan Kennedy — a recurring warning in his teaching: one is the worst number in business, whether one customer, one traffic source or one channel"
 tags: ["concentration-risk", "partner-portfolio", "risk-management", "quarterly-audit", "affiliate-program"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ A partner program that produces a third of your sales through one person is not 
 
 ## The Baseline
 
-Dan Kennedy has repeated one warning across his *No B.S.* books and teaching: one is the most dangerous number in a business. One big customer, one source of leads, one way of delivering. His reasoning is about fragility. Anything you have only one of can be removed by a single event outside your control, and the owner usually discovers the dependence on the day it fails.
+Dan Kennedy, the direct-response marketer behind the *No B.S.* series of business books, is known for one recurring warning: one is the worst number in a business. One big customer, one source of leads, one way of delivering. The reasoning is about fragility. Anything you have only one of can be removed by a single event outside your control, and the owner usually discovers the dependence on the day it fails.
 
 The advice that follows is to build several sources for everything that matters, even when one of them is working well and the others look less efficient.
 

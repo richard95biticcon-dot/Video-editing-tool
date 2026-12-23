@@ -18,11 +18,11 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Customers forgive a company for removing something they relied on far more readily than they forgive finding out late, by accident, or through a euphemism. The decision itself costs you some goodwill; the way you communicate it decides how much. Clear notice, a real reason and visible help keep the loss small.
+Customers forgive a company for removing something they relied on far more readily than they forgive finding out late, by accident, or through a euphemism. The decision costs some goodwill; how you communicate it decides how much.
 
 ## The Baseline
 
-Retiring a feature, forcing a migration or changing a plan is a normal part of running a product. The accepted way to handle it is an end-of-life communication plan built on three commitments:
+Retiring a feature, forcing a migration or changing a plan is a normal part of running a product. The accepted way to handle it is a communication plan built on three commitments:
 
 - **Notice:** tell customers well before the change takes effect, so they can prepare.
 - **Reasons:** explain why it is happening.
@@ -77,11 +77,11 @@ Stop messaging anyone who has completed the migration.
 
 ### What to track
 
-Measure three things **for the affected group, compared with unaffected customers** over the same period:
+Measure three things **for the affected group, compared with unaffected customers**:
 
-- **Migration completion:** share of affected customers who have taken the required step, by tier, at each touch.
+- **Migration completion:** share who have taken the required step, by tier, at each touch.
 - **Support volume:** contacts about the change. A spike after a touch means that message was unclear — fix it before the next one.
-- **Churn:** cancellations and downgrades in the affected group against the unaffected baseline.
+- **Churn:** cancellations and downgrades against the unaffected baseline.
 
 ## How to Apply It
 
@@ -96,7 +96,7 @@ Measure three things **for the affected group, compared with unaffected customer
 
 *Hypothetical business; numbers are illustrative.* Castharbor hosts podcasts for independent shows. It is retiring its built-in website builder because 4% of customers use it and it consumes a large share of engineering upkeep. The retirement date is five months away.
 
-Usage data sorts the 720 affected accounts: 60 heavy (the builder site is their show's main web address), 240 moderate (a site exists but gets little traffic), 420 light (a site was created and never published).
+Usage data sorts the 720 affected accounts: 60 heavy (the site is their show's main web address), 240 moderate (published, little traffic), 420 light (never published).
 
 Touch one, to the moderate tier:
 
@@ -109,7 +109,7 @@ Who is affected: You have a published site at yourshow.castharbor.example.
 By when: Sites stay live until 30 June. After that the address will
   redirect to your show's listening page.
 What you need to do:
-  1. Choose where your site will live (our guide compares three options).
+  1. Choose where your site will live.
   2. Use Export Site to download your pages and images.
   3. Tell us your new address and we will redirect the old one for 12 months.
 What we will do: Free export, the 12-month redirect, and a migration call
@@ -119,17 +119,16 @@ Why: Very few shows use the builder, and maintaining it has been taking
 time away from hosting and analytics, which every customer uses.
 ```
 
-The 60 heavy accounts each hear from a named support lead a week earlier, with an offer to do the export for them. The light tier sees a line in the release notes.
+The 60 heavy accounts each hear from a named support lead a week earlier, with an offer to do the export for them.
 
-After touch one, 35% of moderate accounts have exported, and a third of support contacts ask whether episodes will be deleted. The reminder is revised to state in its second line that episodes and feeds are untouched.
+After touch one, 35% of moderate accounts have exported, and a third of support contacts ask whether episodes will be deleted. The reminder now says in its second line that episodes are untouched.
 
 ## Common Mistakes
 
 - **Opening with three paragraphs of context.** Lead with what changes, for whom and by when.
 - **Calling a removal "an exciting update".** Name it plainly and give the real reason.
 - **One identical email to all.** Segment by impact; the heavy tier hears from a person first.
-- **Letting support find out from customers.** Brief internal teams before the first touch.
-- **Declaring it done on the retirement date.** Check churn and support in the affected group 30 days later.
+- **Declaring it done on the retirement date.** Check churn and support 30 days later.
 
 ## Action Step
 

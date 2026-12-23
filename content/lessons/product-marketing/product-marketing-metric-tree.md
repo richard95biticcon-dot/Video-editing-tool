@@ -49,7 +49,7 @@ Ask two questions of each measure:
 1. Does it come directly from something product marketing produces or runs?
 2. Could it move within a quarter if only your work changed?
 
-Two yeses: label it **own**. Anything else: label it **influence**, and name who else moves it. Playback score passes easily. Competitive win rate usually fails question 2, because seller skill and pricing also move it, so most teams should label it influence, even though it sits on the lower level. The label is not modesty. It is what makes the rest of your report believable.
+Two yeses: label it **own**. Anything else: label it **influence**, and name who else moves it. Playback score passes easily. Competitive win rate usually fails question 2, because seller skill and pricing also move it, so most teams should label it influence, even though it sits on the lower level.
 
 ### Rule 3: Cap the list at four
 
@@ -92,7 +92,7 @@ When a measure misses, the tree tells you where to look. Owned measure flat: you
 3. **Run the ownership test** on what remains and label each number own or influence.
 4. **Choose four**, with at least two labelled own. Draw a line from each to the shared result it feeds.
 5. **Record the starting value** and how it is measured, so the method cannot quietly change mid-quarter.
-6. **Agree the tree** with the heads of sales and product before the quarter starts. Disagreement now is cheap.
+6. **Agree the tree** with the heads of sales and product before the quarter starts.
 7. **Fill in the one-page report** at quarter end, including the decisions section, even when the numbers are bad.
 
 ## Worked Example
@@ -113,7 +113,6 @@ At quarter end, playback is 4 of 5 and pitch use is 15 of 20, but competitive wi
 - **Reporting "influenced revenue" as the headline.** It invites an argument you will lose. Show shared results on a separate line marked as not claimed.
 - **Counting what you shipped.** Twelve assets is effort. Replace each count with the behaviour the asset was meant to change.
 - **Changing the measure when it looks bad.** Fix the definition at the start of the quarter and keep it until the review.
-- **Choosing only safe numbers.** A tree where every target is hit is a tree nobody learns from. Keep one measure you are unsure about.
 - **Leaving out the decisions.** If the report could be read without anyone doing anything differently, it is not finished.
 
 ## Action Step

@@ -66,13 +66,13 @@ reserve is real.
 **3. The account-or-offer diagnosis.** When payback is too slow, ask what CPA would be required to reach the
 next tier up. Then compare it with the best CPA this account has sustained for a month.
 
-- Required CPA is **within about 20%** of your best sustained CPA: it is an account problem. Work on creative,
+- Required CPA is **within about 10%** of your best sustained CPA: it is an account problem. Work on creative,
   signal and structure.
 - Required CPA is **further away than that**: no bid or budget setting will get you there. Raise day-zero gross
   profit through the offer: a paid setup or starter product, prepayment for a longer term, an add-on at
   checkout, a higher price, or a faster first follow-on sale.
 
-The 20% line is a working threshold, not a law. The point is to stop asking the ad account for a result that
+The 10% line is a working threshold, not a law. The point is to stop asking the ad account for a result that
 belongs to the offer.
 
 ## How to Apply It
@@ -102,8 +102,8 @@ Daily spend ceiling = 27,000 / (60 x 0.6) = $750
 
 They are spending $450 a day beyond what their cash supports. Spend comes down to $750.
 
-Next, the diagnosis. The 30-day tier needs a CPA of $144. The best the account has held for a month is $170, so
-the gap is beyond what creative work is likely to close. It is an offer problem.
+Next, the diagnosis. The 30-day tier needs a CPA of $144. The best the account has held for a month is $170, about
+15% away, so the gap is beyond what creative work is likely to close. It is an offer problem.
 
 The fix: a $95 starter project kit offered at signup, carrying $72 of gross profit. Half of new members take it,
 adding an average of $36 on day zero. Now day-zero gross profit is $108 and the day-30 total is $180, equal to

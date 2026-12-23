@@ -33,7 +33,7 @@ Trust = (Credibility + Reliability + Intimacy) / Self-orientation
 - **Intimacy** concerns safety: does the other person feel able to raise something sensitive with you?
 - **Self-orientation** concerns focus: is your attention on the client or on yourself?
 
-The first three add together. Self-orientation divides all of them, so a highly credible advisor who seems mainly interested in their own gain is still trusted very little. The authors also observe that professionals tend to over-invest in credibility, the component they find most comfortable.
+The first three add together. Self-orientation divides all of them, so a highly credible advisor who seems mainly interested in their own gain is still trusted very little. The authors also observe that professionals tend to concentrate on credibility and reliability, the components they find most comfortable, and to neglect intimacy.
 
 ## The Upgrade
 

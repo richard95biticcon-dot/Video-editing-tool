@@ -33,7 +33,7 @@ The usual response is a welcome email with a login, a link to the full resource 
 
 BJ Fogg's Behavior Model says a behavior occurs when three things are present at the same moment: enough **motivation**, enough **ability** (the action is easy), and a **prompt** to do it now. When a behavior does not happen, one of the three is missing.
 
-For a new affiliate, motivation peaks in the minutes after the approval email. Ability is lowest then, because everything is unfamiliar. So the fix is to make the first action tiny and put the prompt inside the approval message itself:
+For a new affiliate, motivation is usually at its highest just after the approval email. Ability is lowest then, because everything is unfamiliar. So the fix is to make the first action tiny and put the prompt inside the approval message itself:
 
 > Share your link in one place where you already talk to your audience. Ten minutes, no new content required.
 

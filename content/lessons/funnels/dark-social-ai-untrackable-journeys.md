@@ -28,7 +28,7 @@ His point was that the public social networks, where sharing is visible and coun
 
 ## The Upgrade
 
-**The dark portion has grown.** Private communities, group chats and workplace messaging carry a great deal of buying talk. AI assistants add a new kind of invisible step: a buyer asks for options, reads a summary that mentions you, and later types your name into a browser. Sometimes there is a referrer; often there is none, and the conversation itself is never visible to you.
+**The dark portion has more places to hide than it did in 2012.** Private communities, group chats and workplace messaging carry a great deal of buying talk. AI assistants add a new kind of invisible step: a buyer asks for options, reads a summary that mentions you, and later types your name into a browser. Sometimes there is a referrer; often there is none, and the conversation itself is never visible to you.
 
 **The usual response is a complaint about measurement.** Teams try to recover the lost data with more tracking parameters. That treats an architecture problem as a reporting problem. If the journey is invisible, design for it.
 
@@ -68,7 +68,7 @@ Read the gap with a decision rule:
 - **Tracking shows it far more than buyers name:** the channel is probably catching demand created elsewhere. Do not scale it on tracked numbers alone.
 - **Both agree:** trust the tracked number.
 
-Self-reports are imperfect. People remember the most recent or most vivid touch. Treat them as a second witness beside tracking.
+Self-reports are imperfect. People tend to remember the most recent or most vivid touch. Treat them as a second witness beside tracking.
 
 ## How to Apply It
 

@@ -22,7 +22,7 @@ A page that offers forty things to click is asking the visitor to choose your go
 
 ## The Baseline
 
-Oli Gardner of Unbounce gave this problem a number. The **attention ratio** is the count of things a visitor can do on a page set against the count of things you want them to do. A typical home page, with navigation, footer links, social icons and promotions, might be 40 to 1 or worse. A campaign landing page, he argued, should aim for 1 to 1: one goal, one action, no navigation, nothing else to click.
+Oli Gardner of Unbounce gave this problem a number. The **attention ratio** is the count of things a visitor can do on a page set against the count of things you want them to do. A home page, with navigation, footer links, social icons and promotions, can easily offer dozens of actions for every one you care about. A campaign landing page, he argued, should aim for 1 to 1: one goal, one action, no navigation, nothing else to click. He did allow exceptions, such as several links that all lead to the same goal.
 
 The reasoning is sound. Campaign traffic arrives with one intention, and every extra link is a chance to wander off and never come back.
 

@@ -27,7 +27,7 @@ Cohort analysis groups customers by when they were acquired, usually the month o
 
 In *The Lean Startup*, Eric Ries argues for cohorts over cumulative totals. A running total of customers or revenue rises as long as you keep acquiring people, so it looks healthy even when each new group is behaving worse than the last. Cohorts remove that cover: every group is judged on its own behaviour, so you can see whether the changes you made produced better customers.
 
-That is the right starting point. What the usual explanation leaves out is how to read the grid once you have it. Most people scan it for red cells and pick whichever explanation comes to mind first.
+What the usual explanation leaves out is how to read the grid once you have it. Most people scan for red cells and pick the first explanation that comes to mind.
 
 ## The Upgrade
 
@@ -41,7 +41,7 @@ Set the table up with one row per cohort and one column per month of age (month 
 | **Along a row** | Cohort | How does one group mature? | The natural decay curve of your product |
 | **Along a diagonal** | Calendar month | Did something hit every cohort at once? | Stockout, price change, holiday, a big email, a tracking break |
 
-The diagonal is the one people miss. A cohort acquired in May reaches month 4 in September; the June cohort reaches month 3 in September; July reaches month 2. Those cells sit on a line running from bottom-left to top-right, and they share a calendar month.
+The diagonal is the one people miss. A May cohort reaches month 4 in September, June reaches month 3 and July reaches month 2. Those cells sit on a line running from bottom-left to top-right, and they share a calendar month.
 
 ### The decision rule
 
@@ -53,7 +53,7 @@ When a cell looks wrong, check in this order:
 
 ### Then split the cohort by where it came from
 
-A quality change tells you something differed, not what. Rebuild the same table with rows defined by **acquisition channel** and again by **first product bought** instead of by month. An acquisition month is only a container; the channel and the first product are usually the real causes. This cut is where the table starts paying for itself, because it shows which sources bring customers who stay, not just which bring them cheaply.
+A quality change tells you something differed, not what. Rebuild the same table with rows defined by **acquisition channel** and again by **first product bought** instead of by month. The month is only a container; channel and first product are usually the real causes. This cut shows which sources bring customers who stay, not just which bring them cheaply.
 
 One honesty rule: put the cohort size beside every row. A cohort of 40 customers will swing several points from chance alone, so treat small rows as hints.
 
@@ -65,11 +65,10 @@ One honesty rule: put the cohort size beside every row. A cohort of 40 customers
 4. **Build the grid**: for each cohort and age, the share of the cohort's customers who ordered in that month. Add cohort size as the first column.
 5. **Read diagonals, then rows, then columns**, using the decision rule above. Write one sentence per finding and label it "calendar", "maturity" or "quality".
 6. **For any quality finding, re-cut that cohort** by channel and by first product, and compare each slice at the same age.
-7. **Carry the result into spending decisions.** A channel whose customers repeat at a third of the usual rate deserves a lower acquisition cost ceiling.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Burrow & Bark sells joint-support chews for dogs online. Each pouch lasts about a month. The owner sees weak repeat numbers and suspects the product has a retention problem.
+*Hypothetical business; numbers are illustrative.* Burrow & Bark sells joint-support chews for dogs online. Each pouch lasts about a month. The owner suspects a retention problem.
 
 Share of each cohort ordering again, by month of age (data through October):
 
@@ -94,19 +93,19 @@ The cohort was also twice the usual size. Splitting it by channel explains both 
 | Paid social "free toy with first pouch" promotion | 500 | 10% |
 | All other channels | 320 | 31% |
 
-The usual channels performed as they always do. The promotion brought 500 buyers, most of whom wanted the toy. The owner's conclusion changes from "we have a retention problem" to "one stockout and one promotion that bought low-repeat customers", and the promotion gets judged on its month-3 repeat rate before it runs again.
+The usual channels performed as always, and the promotion brought 500 buyers who mostly wanted the toy. The owner's conclusion changes from "we have a retention problem" to "one stockout and one promotion that bought low-repeat customers", and the promotion gets judged on its month-3 repeat rate before it runs again.
 
 ## Common Mistakes
 
 - **Reading every red cell as a customer problem.** Check the diagonal before anything else; a shared calendar month explains more dips than customer quality does.
 - **Comparing cohorts at different ages.** A six-month-old cohort always looks more valuable than a two-month-old one. Compare down a column only.
-- **Judging the newest cohort on an incomplete month.** If October is half over, the last diagonal is half-filled. Leave it out or mark it provisional.
+- **Judging on an incomplete month.** A half-finished month leaves the last diagonal half-filled. Mark it provisional.
 - **Stopping at acquisition month.** The month rarely caused anything. Re-cut by channel and first product to find what did.
 - **Hiding cohort size.** A dramatic percentage from a tiny cohort is noise. Show the count and discount small rows.
 
 ## Action Step
 
-Export the last six months of orders and build the grid for the share of each cohort that reordered in months 1 to 5. Circle the three weakest cells, then write beside each one whether it sits on a shared diagonal, recovers along its row, or stands alone in its column. Keep the sheet; it is your starting table for every later cohort question.
+Export the last six months of orders and build the grid for the share of each cohort that reordered in months 1 to 5. Circle the three weakest cells, then write beside each one whether it sits on a shared diagonal, recovers along its row, or stands alone in its column.
 
 ## Quiz
 

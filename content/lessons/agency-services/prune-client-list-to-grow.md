@@ -62,7 +62,7 @@ Before ending anything, check the surplus ratio from *Count Your Pipeline Backwa
 
 ### Safeguard 2: a concentration ceiling
 
-Set a maximum share of revenue any one client may hold. Many firms choose somewhere around a quarter to a third; pick a figure whose loss you could survive. A client above the ceiling is a risk however high they score. The response is not to shrink them but to direct new capacity elsewhere until the share falls.
+Set a maximum share of revenue any one client may hold. There is no universal figure; pick one whose loss you could survive, and write it down. A client above the ceiling is a risk however high they score. The response is not to shrink them but to direct new capacity elsewhere until the share falls.
 
 ### The transition script
 

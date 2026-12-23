@@ -28,13 +28,13 @@ In *Trustworthy Online Controlled Experiments*, Ron Kohavi, Diane Tang and Ya Xu
 
 **Simpson's paradox.** When the two versions hold different proportions of a high-converting group and a low-converting group, the combined result can point the opposite way from every individual group. It appears in tests when the allocation was changed partway through or differs between segments.
 
-**Multiple comparisons.** Each segment comparison has its own chance of showing a difference through noise alone. With a five percent false-positive threshold and twenty independent segments where nothing real is happening, the chance that at least one looks significant is roughly two in three. Look at enough slices and one will always "win".
+**Multiple comparisons.** Each segment comparison has its own chance of showing a difference through noise alone. With a five percent false-positive threshold and twenty independent segments where nothing real is happening, the chance that at least one looks significant is roughly two in three.
 
 ## The Upgrade
 
-The book explains the dangers. What a small team needs is a set of rules it can follow on a Tuesday afternoon with a results screen open. Here are four, plus a table.
+The book explains the dangers. A small team needs rules it can follow with a results screen open. Here are four, plus a table.
 
-**Rule 1: Three named segments, written before launch.** Add a line to the test plan listing at most three segments, each with a reason the effect might differ there. "Device, because the variation moves the gallery above the price and the phone layout changes most" is a reason. "Let us see what turns up" is not. Only these three count as analysis.
+**Rule 1: Three named segments, written before launch.** Add a line to the test plan listing at most three segments, each with a reason the effect might differ there. "Device, because the variation moves the gallery above the price and the phone layout changes most" is a reason. Only these three count as analysis.
 
 **Rule 2: A stricter bar for the three.** You are now making three extra comparisons. The simplest correction is to divide your significance threshold by the number of segments: with the usual 0.05 and three segments, a segment difference needs to clear about 0.017.
 
@@ -64,7 +64,7 @@ Mark a row **thin** when either arm falls below a minimum number of conversions 
 
 *Hypothetical business; numbers are illustrative.* Fernhill Outdoor sells camping gear online. It tests a product page that moves the photo gallery above the price, planned as a 50/50 split. The pre-named segments are device, new versus returning, and paid versus unpaid traffic.
 
-The combined result looks like a clear loss: control converts at 4.0 percent (400 orders from 10,000 visitors), the variation at 3.02 percent (302 from 10,000). The whole-test split is a perfect 50/50. The team is ready to bin the variation until the device table is filled in.
+The combined result looks like a clear loss: control converts at 4.0 percent (400 orders from 10,000 visitors), the variation at 3.02 percent (302 from 10,000). The whole-test split is a perfect 50/50. Then the device table is filled in.
 
 | Segment | Control visitors | Control orders | Rate | Variation visitors | Variation orders | Rate | Split OK? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -83,7 +83,6 @@ During the review someone spots that visitors from one email campaign ordered fa
 - **Trusting a 50/50 total.** The whole-test split can be perfect while segments are badly lopsided. Check each row.
 - **Quoting rates without counts.** "Up 40 percent on tablet" means little if tablet produced 11 orders. Keep the counts in every report.
 - **Shipping to a segment on a lead.** Personalising for a group based on a pattern nobody predicted builds on noise. Run the follow-up first.
-- **Naming ten segments "in advance".** Pre-registration does not cancel the arithmetic. Three, each with a mechanism.
 
 ## Action Step
 

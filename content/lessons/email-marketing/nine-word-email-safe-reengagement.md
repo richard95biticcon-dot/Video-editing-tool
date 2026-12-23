@@ -28,7 +28,7 @@ It works for three reasons. It reads like personal mail. It can be answered in a
 
 ## The Upgrade
 
-The original was designed for a list of leads and a salesperson ready to answer. Used on a large dormant email list, it breaks in four places. Each has a fix.
+The original was designed for a list of leads and a salesperson ready to answer. Used on a large dormant email list, it breaks in four places.
 
 ### 1. The question does not fit every business
 
@@ -75,7 +75,7 @@ An unanswered reply is worse than no campaign. Write the scripts first.
 
 ### 4. Silence is left unresolved
 
-Seven days after the question, non-responders get one **last notice**: a plain statement that you will stop emailing them on a named date unless they click a single link to stay. Then keep the promise. The deadline is real, so stating it is honest.
+Seven days after the question, non-responders get one **last notice**: a plain statement that you will stop emailing them on a named date unless they click a single link to stay. Then keep the promise.
 
 Two limits apply. Send only to people who opted in to hear from you, and keep the unsubscribe link and sender details that marketing emails must legally carry; the rules differ by country. And send from an address a person reads, since the email implies someone is listening.
 
@@ -88,7 +88,6 @@ Two limits apply. Send only to people who opted in to hear from you, and keep th
 5. **Send batch one** on a day when you can answer replies within a few hours.
 6. **Check at 24 hours**, apply the stop rules, continue.
 7. **Send the last notice** on day seven of each batch, and suppress on the stated date.
-8. **Record four numbers:** replies, clicks to stay, removals, and sales that began as a reply.
 
 ## Worked Example
 
@@ -98,11 +97,10 @@ The owner, Marguerite, picks the lapsed-buyer pattern. Subject: the first name. 
 
 She sets the age cutoff at three years, which removes 1,100 addresses unsent, and sorts the remaining 5,300. Batches are 800 a day. Batches one to four run clean and bring 212 replies. Many say yes and ask about the new undated format, which the first script anticipated; 61 orders follow from those conversations. Batch five, reaching people silent for over two years, produces hard bounces at more than double the amber level. The stop rule applies: she pauses, sees that the bounces cluster in addresses from an old checkout form, and suppresses the last 1,300 unsent.
 
-The last notice goes to non-responders in batches one to five. Another 380 click to stay. Everyone else is suppressed on the stated date. Of 6,400 dormant addresses, roughly 650 are active again and the rest no longer weigh on every send.
+The last notice goes to non-responders in batches one to five. Another 380 click to stay. Everyone else is suppressed on the stated date.
 
 ## Common Mistakes
 
-- **Dressing it up.** A logo, a banner or a discount turns a personal question into a campaign. Keep it bare.
 - **Asking about yourself.** "Do you still want our emails?" is weaker than a question about their situation. Ask about what they are trying to do.
 - **Sending from a no-reply address.** The whole method depends on replies. Use a monitored inbox.
 - **Mailing the oldest addresses first or all together.** Start recent, batch, and obey the stop rules.

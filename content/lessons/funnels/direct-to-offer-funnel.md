@@ -22,7 +22,7 @@ Sometimes the best first step is the sale itself. When a product is simple, chea
 
 ## The Baseline
 
-The direct sales funnel is the oldest shape online and nobody owns it: an ad, post or search result leads to a product page or sales page, which leads to a checkout, which leads to a confirmation page. Three or four steps, one decision.
+The direct sales funnel is one of the oldest shapes online and nobody owns it: an ad, post or search result leads to a product page or sales page, which leads to a checkout, which leads to a confirmation page. Three or four steps, one decision.
 
 Against it stands a piece of advice repeated so often it sounds like a law: always capture the email first, because most visitors will not buy today and you will want to follow up. The reasoning is sound for many offers. A lead costs money to attract, and a visitor who leaves without a trace is gone.
 

@@ -25,7 +25,7 @@ Your customers are not equally hungry. A handful would pay many times your curre
 
 In *80/20 Sales and Marketing*, Perry Marshall argues that the 80/20 pattern is not a one-off split. It repeats inside itself: within the top fifth of your customers there is another top fifth, and so on. Plot willingness to spend and you get a steep curve rather than a bell. He calls it the power curve.
 
-The practical conclusion is that a business with one price is leaving the right-hand end of the curve unserved. If a meaningful number of people bought at one price, some fraction of them would buy something far more expensive, provided it exists and is worth it.
+The practical conclusion is that a business with one price is leaving the top end of the curve unserved. If a meaningful number of people bought at one price, some fraction of them would buy something far more expensive, provided it exists and is worth it.
 
 ## The Upgrade
 

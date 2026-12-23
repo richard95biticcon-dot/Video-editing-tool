@@ -24,7 +24,7 @@ What customers say they will do and what they do are different kinds of informat
 
 In 1977 the psychologists Richard Nisbett and Timothy Wilson published a review paper, *Telling More Than We Can Know*, that pulled together experiments in which something demonstrably influenced what people did, and the people were then asked why they had acted as they did. Often they did not mention the real influence, and sometimes they denied it mattered. What they offered instead was a sensible-sounding explanation, delivered with confidence.
 
-The authors' argument was that people frequently have little direct access to the mental processes behind their choices. When asked for reasons, they tend to reach for a plausible theory about why someone would act that way, and report it as if it were memory. The uncomfortable part is that the explanation feels true from the inside.
+The authors' argument was that people frequently have little direct access to the mental processes behind their choices. Asked for reasons, they tend to reach for a plausible theory about why someone would act that way, and it feels true from the inside.
 
 For a marketer, this means two familiar questions are weaker than they look: "why did you buy?" invites a theory, and "would you buy?" invites a forecast from someone with no special ability to forecast themselves.
 

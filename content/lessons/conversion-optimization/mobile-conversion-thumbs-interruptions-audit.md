@@ -63,7 +63,7 @@ Run it on the gap step, holding a real phone in one hand.
 | **Input types** | Does each field bring up the right keyboard and accept autofill? | Letter keyboard for numbers; address typed by hand |
 | **Resume** | If you leave for thirty seconds and return, is your progress still there? | The page reloads and the cart or form is empty |
 
-For tap targets, the major mobile platforms' design guidelines recommend a minimum of roughly a fingertip's width, in the range of 44 to 48 points, with spacing between targets. Treat that as a floor.
+For tap targets, the major mobile platforms' design guidelines have long recommended a minimum of roughly a fingertip's width, in the range of 44 to 48 points, with spacing between targets. Check the current guidance and treat it as a floor.
 
 The resume check matters because phone sessions are broken by messages, calls and app switching. Test it: begin the step, switch to another app, lock the phone, come back.
 

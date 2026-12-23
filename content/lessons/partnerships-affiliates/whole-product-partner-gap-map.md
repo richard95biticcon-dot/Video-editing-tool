@@ -22,7 +22,7 @@ A buyer does not want your product. They want the result, and the result usually
 
 ## The Baseline
 
-In *Crossing the Chasm*, Geoffrey Moore separates the product you ship from the **whole product**: everything the customer needs in order to get the reason they bought. He builds on an older idea from Theodore Levitt, who described the distance between the generic product and what the customer expects to receive.
+In *Crossing the Chasm*, Geoffrey Moore separates the product you ship from the **whole product**: everything the customer needs in order to get the reason they bought. He builds on an older idea from Theodore Levitt, who distinguished the generic product a company ships from the expected, augmented and potential product that surround it.
 
 Moore's argument is about who tolerates the distance. Early enthusiasts will assemble the missing parts themselves. Mainstream, pragmatic buyers will not. They want a complete answer to one problem, and they buy from whoever looks safest at providing it. Since no young company can build the whole thing, Moore's prescription is to pick a narrow target customer, define the whole product for that customer, and recruit **partners and allies** to supply whatever the core product lacks.
 

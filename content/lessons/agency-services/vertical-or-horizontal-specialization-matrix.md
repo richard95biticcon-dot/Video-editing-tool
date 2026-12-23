@@ -22,7 +22,7 @@ There are two basic ways to narrow an expertise firm: serve one industry, or sol
 
 ## The Baseline
 
-In *The Business of Expertise*, David C. Baker describes two directions for positioning. A **vertical** position is defined by the industry you serve: a firm for regional credit unions, or for orthopedic practices. A **horizontal** position is defined by a problem, a discipline or a type of audience that cuts across industries: a firm that fixes onboarding, or one that markets to retirees whatever the product.
+In *The Business of Expertise*, David C. Baker describes two directions for positioning. A **vertical** position is defined by the industry you serve: a firm for regional credit unions, or for orthopedic practices. A **horizontal** position is defined by something that cuts across industries, in his terms a discipline or a type of audience: a firm that does only annual reports, or one that markets to retirees whatever the product. This lesson also treats a focus on one specific problem, such as fixing onboarding, as horizontal.
 
 Each direction trades one advantage for another. Vertical prospects are easy to find, because industries have associations, events, publications and lists, and they share a vocabulary you can learn. The cost is less variety, plus exposure when that one industry has a bad year. Horizontal work offers more variety and spreads industry risk, but the prospects are scattered and harder to identify, since nobody keeps a directory of companies with a particular problem. Baker is clear that either can work and that the two can be combined.
 

@@ -24,7 +24,7 @@ A niche can fail in two opposite ways: too few buyers to keep you busy, or so ma
 
 David C. Baker, in *The Business of Expertise*, proposes testing a positioning with two counts. First, the number of prospects: organizations that fit the description and could plausibly hire you. Too few and the firm starves or becomes dependent on a handful of clients. Too many and you have not really narrowed. Second, the number of direct competitors: firms claiming the same focus. Zero competitors is a warning that there may be no market. A crowd means the position does not set you apart.
 
-He offers rule-of-thumb ranges for both counts, with the prospect range running from the low thousands upward and the competitor range from around ten to a couple of hundred. Check the book for his exact figures and reasoning. The principle is what matters here: enough prospects, and some competitors but not too many.
+He offers rule-of-thumb ranges for both counts, with the prospect range in the thousands and the competitor range from around ten to a couple of hundred. Check the book for his exact figures and reasoning. The principle is what matters here: enough prospects, and some competitors but not too many.
 
 ## The Upgrade
 

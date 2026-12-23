@@ -26,7 +26,7 @@ In *Call to Action*, Bryan and Jeffrey Eisenberg describe point-of-action assura
 
 ## The Upgrade
 
-Two things are missing from the original. It does not give you a way to find every risky action, and it does not warn you that a reassurance can do harm.
+The idea as it is usually applied leaves two things open: a way to find every risky action, and a warning that a reassurance can do harm.
 
 **The blind spot.** An assurance names a danger in order to dismiss it. If the visitor was already thinking about that danger, naming it helps. If they were not, you have just introduced it. A note about spam beside a field can make a calm visitor think about spam for the first time. So the rule is: **assure only the fears your research shows.** A fear qualifies when visitors have voiced it in polls, chats, calls or reviews, or when field-level data shows people abandoning at that specific input.
 

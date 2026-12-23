@@ -45,7 +45,7 @@ If the first payment is below this, every plan buyer puts you out of pocket on d
 Maximum instalments = number of delivery periods
 ```
 
-Once the service is finished, the buyer has no remaining reason to keep paying except goodwill. Payments scheduled after delivery are the ones most likely to fail.
+Once the service is finished, the buyer has no remaining reason to keep paying except goodwill. Payments scheduled after delivery tend to be the hardest to collect.
 
 ### Rule 3: Show the difference in plain sight
 

@@ -91,7 +91,6 @@ Three of five pass, so the rule says stay in learning mode. The misses share a c
 
 - **Setting the criteria after the quarter ends.** You will draw the target around the arrow. Date-stamp the gate before the window opens.
 - **Counting founder-assisted deals.** If the founder joined the final call, the deal measures the founder. Exclude it.
-- **Treating total revenue as proof.** One large out-of-segment deal can make the number look fine while the motion is still unknown. Count deals that fit, not money.
 - **Scaling everything on a pass.** A pass earns the next step, not the full hiring plan. Re-run the gate at each step.
 - **Assuming a proven motion travels.** A new segment or country resets the curve. Give it its own gate and a small team.
 

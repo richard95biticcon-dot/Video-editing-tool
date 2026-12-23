@@ -12,7 +12,7 @@ objectives:
   - "Audit a page or sequence and remove influence cues that belong to the wrong step"
 builds_on:
   - "Robert Cialdini — Influence: people decide with mental shortcuts, described as principles of influence"
-  - "Robert Cialdini — Pre-Suasion: the unity principle and grouping the principles by the purpose they serve"
+  - "Robert Cialdini — Pre-Suasion: the unity principle, and the grouping of principles by purpose that he credits to his colleague Gregory Neidert"
 tags: ["cialdini", "influence", "persuasion", "conversion", "page-audit"]
 updated: "2026-12"
 ---
@@ -35,7 +35,7 @@ In *Influence*, Robert Cialdini argues that people cannot analyse every decision
 
 The point most summaries skip is that these are *shortcuts*, not tricks. They work because, most of the time, they lead to a good decision: experts usually are right, and popular options usually are safe.
 
-Cialdini also organised the principles by purpose. Reciprocity, liking and unity help **build a relationship**. Social proof and authority help **reduce uncertainty**. Consistency and scarcity help **motivate action**. Different stages of an influence attempt call for different groups.
+Cialdini also presents the principles grouped by purpose, an arrangement he credits to his colleague Gregory Neidert. Reciprocity, liking and unity help **build a relationship**. Social proof and authority help **reduce uncertainty**. Consistency and scarcity help **motivate action**. Different stages of an influence attempt call for different groups.
 
 ## The Upgrade
 

@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-When growth stalls, the reflex is to go and get more leads. That is the right move about a third of the time. Your business is really three units in a row, and more leads only multiply whatever the second and third units already produce, good or bad.
+When growth stalls, the reflex is to go and get more leads. That is only sometimes the right move. Your business is really three units in a row, and more leads only multiply whatever the second and third units already produce, good or bad.
 
 ## The Baseline
 

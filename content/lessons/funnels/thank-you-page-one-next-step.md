@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The page after an opt-in has the most attentive audience in your funnel and usually the least thought behind it. It can do exactly one job well. Which job depends on who just arrived, so the right thank-you page for one traffic source is the wrong one for another.
+The page after an opt-in has one of the most attentive audiences in your funnel and often the least thought behind it. It can do exactly one job well. Which job depends on who just arrived, so the right thank-you page for one traffic source is the wrong one for another.
 
 ## The Baseline
 

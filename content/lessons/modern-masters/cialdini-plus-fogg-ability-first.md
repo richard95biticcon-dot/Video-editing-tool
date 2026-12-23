@@ -12,7 +12,7 @@ objectives:
   - "Apply a friction-first rule that decides when adding a persuasion cue is justified"
 builds_on:
   - "Robert Cialdini — Influence: principles that increase a person's willingness to say yes"
-  - "BJ Fogg — the Fogg Behavior Model: a behavior happens when motivation, ability and a prompt come together at the same moment"
+  - "BJ Fogg — the Fogg Behavior Model and Tiny Habits: a behavior happens when motivation, ability and a prompt come together, and is troubleshot prompt first, motivation last"
 tags: ["cialdini", "fogg-behavior-model", "friction", "conversion", "diagnostics"]
 updated: "2026-12"
 ---
@@ -23,7 +23,7 @@ Persuasion raises how much someone wants to act. It does nothing for a person wh
 
 ## The Baseline
 
-Robert Cialdini's *Influence* is a book about willingness. Reciprocity, social proof, authority and the rest each make a person more inclined to say yes to a request. The request itself, and how hard it is to carry out, sit outside the book's scope.
+Robert Cialdini's *Influence* is a book about willingness. Reciprocity, social proof, authority and the rest each make a person more inclined to say yes to a request. How easy the request is to carry out, and whether anyone is prompted at a moment they can act, are not the book's main subject.
 
 BJ Fogg's Behavior Model covers that missing ground. In his model, a behavior occurs only when three things are present at once:
 
@@ -31,7 +31,7 @@ BJ Fogg's Behavior Model covers that missing ground. In his model, a behavior oc
 - **Ability** — it is easy enough for them to do right now.
 - **Prompt** — something tells them to do it now.
 
-Motivation and ability trade off. When an action is very easy, little motivation is needed; when it is hard, only highly motivated people get through. Without a prompt, nothing happens regardless. Fogg also observes that motivation is the least dependable of the three to change, which is why he advises making the behavior easier first.
+Motivation and ability trade off. When an action is very easy, little motivation is needed; when it is hard, only highly motivated people get through. Without a prompt, nothing happens regardless. Fogg also observes that motivation is the least dependable of the three to change, which is why he advises troubleshooting in a set order: check the prompt first, then make the behavior easier, and work on motivation last.
 
 ## The Upgrade
 
@@ -39,7 +39,7 @@ Put the two together and a blind spot in how marketers use Cialdini appears. Whe
 
 ### The decision order
 
-Diagnose in this sequence and stop at the first failure.
+The sequence is Fogg's own troubleshooting order. What this lesson adds is the marketing evidence to look for at each stage and a rule for when a persuasion cue is allowed. Diagnose in this sequence and stop at the first failure.
 
 | Order | Question | Evidence to look for | Fix |
 | --- | --- | --- | --- |

@@ -58,7 +58,7 @@ Notes on the lines:
 - **B, probability.** Ask the buyer too: "How confident are you that you would reach that figure?" Use the lower of their answer and yours.
 - **C, contribution.** Results need the client's staff, budget and follow-through. Ask what else has to happen for the number to come true. If your work is one of three necessary things, claim about a third.
 - **E, horizon.** Counting more than two years of benefit invites argument. Keep it short.
-- **F, the fraction.** Ten to twenty percent is a working convention, not a law. The test is that the buyer keeps a clear multiple of the fee even on your discounted figure.
+- **F, the fraction.** Ten to twenty percent is this worksheet's starting assumption, not a law or an industry benchmark; adjust it from your own deals. The test is that the buyer keeps a clear multiple of the fee even on your discounted figure.
 
 ### The fallback rule
 

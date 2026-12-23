@@ -32,7 +32,7 @@ He then describes the stages a mind goes through:
 4. **The idea arrives**, often when you are not trying.
 5. **Shape it** in the cold light of day, exposing it to criticism until it fits the practical need.
 
-Young is firm that the stages cannot be skipped and that most people skip the first two.
+Young is firm that the stages must be taken in order, and he observes that the first, gathering, is the one most often neglected.
 
 ## The Upgrade
 
@@ -104,7 +104,7 @@ None of the three existed on Monday, and the first came from pairing a review ph
 
 ## Common Mistakes
 
-- **Judging during the Tuesday session.** Criticism halves the output. Write the bad ones down and move on.
+- **Judging during the Tuesday session.** Criticism chokes the output. Write the bad ones down and move on.
 - **Skipping Monday.** Combining the same material gives the same concepts. New input is what makes new combinations possible.
 - **Letting the model choose.** It will favour the fluent and familiar. A person selects, with a rubric.
 - **Changing only the hook type and calling it thirty concepts.** Make sure the rough list spans all the angles and formats.

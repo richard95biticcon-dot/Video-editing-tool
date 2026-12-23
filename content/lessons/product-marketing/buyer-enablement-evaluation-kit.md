@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Much of a purchase decision is now made in places you never see: a group chat, a review site, a question typed into an AI assistant. By the time someone books a call, the shortlist often exists and your price has been guessed. Your job is to make sure that what people find while researching alone is complete, consistent and true, because a gap gets filled by a competitor, a stale review or a confident wrong summary.
+Much of a purchase decision is now made in places you never see: a group chat, a review site, a question typed into an AI assistant. Your job is to make sure that what people find while researching alone is complete, consistent and true, because a gap gets filled by a competitor, a stale review or a confident wrong summary.
 
 ## The Baseline
 
@@ -44,7 +44,7 @@ Six public items, each answering a question a buying group must settle before it
 | Implementation outline | What does getting started take from us? | It lists steps, typical duration, and the work the customer must do |
 | Business case template | How do I justify this internally? | An editable document with the buyer's own inputs, assumptions shown, no pre-filled savings |
 
-If you cannot publish exact prices, publish the logic: what the price scales with, what is included, and a starting point or typical range. The comparison page earns trust in proportion to what it concedes. A page on which you win every row reads as advertising and gets discounted accordingly.
+If you cannot publish exact prices, publish the logic: what the price scales with, what is included, and a starting point or typical range. The comparison page earns trust in proportion to what it concedes.
 
 ### Tool 2: The consistency audit
 
@@ -65,11 +65,11 @@ Website | Docs and help centre | Review-site profiles | Marketplace listings
 Mark: MATCH / OUTDATED / CONFLICT / MISSING, with owner and fix date.
 ```
 
-The last column is a spot check, not a ranking tactic. Ask an assistant what your product does, what it costs and who it suits, and note where the answer is wrong. You cannot edit the assistant; you can find and fix the public page that fed it. Nobody outside those companies can promise how assistants choose sources, so do the durable thing: state each fact plainly, in text, the same way everywhere.
+Ask an assistant what your product does, what it costs and who it suits, and note where the answer is wrong. You cannot edit the assistant; you can find and fix the public page that fed it. Nobody outside those companies can promise how assistants choose sources, so do the durable thing: state each fact plainly, in text, the same way everywhere.
 
 ### The measure
 
-Log the first three questions buyers ask on each first call for a month. If most are still "what does it cost" and "do you work with X", the kit has holes. As it fills in, opening questions should shift toward the buyer's specific situation.
+Log the first three questions buyers ask on each first call for a month. If most are still "what does it cost" and "do you work with X", the kit has holes.
 
 ## How to Apply It
 
@@ -97,7 +97,6 @@ Fixes over three weeks: a pricing page explaining per-learner pricing with a sta
 - **A comparison page that never concedes.** Name where the rival fits better. It also filters out customers who would have churned.
 - **Pre-filled savings in the business case.** A champion who presents your inflated figure loses credibility. Give blank inputs and visible assumptions.
 - **Fixing the website and forgetting profiles.** Old third-party listings keep circulating. Audit them on the same schedule.
-- **Writing for machines instead of people.** Stuffing pages with phrases helps nobody. Clear, consistent, factual text serves both readers.
 
 ## Action Step
 

@@ -22,7 +22,7 @@ Before a visitor weighs your offer, they have already made a faster judgment: is
 
 ## The Baseline
 
-BJ Fogg and the Stanford Persuasive Technology Lab studied what makes people believe a website and published the results as the Stanford Guidelines for Web Credibility. The guidelines advise, in summary: make it easy to verify the accuracy of what you say; show that a real organization stands behind the site; highlight expertise; show that honest, trustworthy people are involved; make contact easy; give the site a professional design suited to its purpose; make it easy to use and useful; keep content updated; go easy on promotional material; and avoid errors of every kind, however small.
+BJ Fogg and the Stanford Persuasive Technology Lab studied what makes people believe a website and published the results as the Stanford Guidelines for Web Credibility. The ten guidelines advise, in summary: let visitors check your claims for themselves; make it plain that a real organization is behind the site; put your expertise on display; show the honest, trustworthy people involved; make contacting you simple; use a professional design that suits the site's purpose; make the site useful and easy to use; keep content fresh; hold back on promotional material; and remove errors of every kind, even minor ones.
 
 A central observation in Fogg's work is that people lean heavily on what is easy to notice. Look and feel, typos and broken elements shape belief out of proportion to their logical importance, because noticing them takes no effort and checking a company's claims does.
 

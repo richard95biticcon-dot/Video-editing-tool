@@ -19,19 +19,17 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The lift a winning test reports is, on average, bigger than the lift you will get after shipping. This is not bad luck or poor implementation. It follows from how winners are chosen. Once you know why, you can report wins in a way that survives contact with next quarter's numbers.
+The lift a winning test reports is, on average, bigger than the lift you will get after shipping. That follows from how winners are chosen, not from bad luck or poor implementation. Once you know why, you can report wins in a way that survives next quarter's numbers.
 
 ## The Baseline
 
 Two bodies of work explain the shrinkage.
 
-**Type M error.** Statisticians Andrew Gelman and John Carlin describe the magnitude error: when you only pay attention to results that cross a significance threshold, the ones that cross are disproportionately those where noise happened to push the estimate upward. A true effect of two percent will sometimes measure as six and sometimes as minus two; only the six gets declared a winner. The filter itself inflates the figure, and the inflation is worst when the test had little power, which describes most tests on small sites.
+**Type M error.** Statisticians Andrew Gelman and John Carlin describe the magnitude error: when you only pay attention to results that cross a significance threshold, the ones that cross are disproportionately those where noise happened to push the estimate upward. A true effect of two percent will sometimes measure as six and sometimes as minus two; only the six gets declared a winner. The filter inflates the figure, most of all when the test had little power.
 
 **Novelty and primacy.** In *Trustworthy Online Controlled Experiments*, Kohavi, Tang and Xu describe effects that change with time. A novelty effect is a temporary boost because returning visitors notice and try something new. A primacy effect is the reverse: a temporary dip while people used to the old version adjust. They recommend long-term holdbacks, where a small group stays on the old version after launch, to measure what a change is worth once the dust settles.
 
 ## The Upgrade
-
-Knowing that wins shrink is not a procedure. The following reporting rule and verification rule are.
 
 ### The win report
 
@@ -48,7 +46,7 @@ Verification:         none / holdback / re-run, by (date)
 
 Three rules sit behind it.
 
-**Forecast from the cautious end.** Budgets, hiring and targets use the planning figure. The observed lift is recorded as the middle of the range, never as the promise. If the cautious end is close to zero, the honest statement is "probably positive, size unknown".
+**Forecast from the cautious end.** Budgets, hiring and targets use the planning figure. The observed lift is recorded as the middle of the range, never as the promise.
 
 **Never add lifts together.** Three wins of 12, 8 and 10 percent are not a 30 percent improvement. Each is individually inflated, changes at different steps multiply rather than add, and two changes that answer the same hesitation overlap. Report each win on its own. The only cumulative figure worth quoting is the business metric itself, compared over matched periods.
 
@@ -96,15 +94,13 @@ The head of growth wants to tell the sales team to expect 144 more trials a mont
 
 Tallyroom ships to 90 percent of visitors and keeps 10 percent on the old page. After six weeks the holdback has 6,000 visitors and 180 trials (3.0 percent); the new page has 54,000 visitors and 1,728 trials (3.2 percent). That is a relative lift of roughly 7 percent, with an interval from about minus 9 to plus 22 percent.
 
-The honest reading: the change did not collapse, the best current estimate is about half the original figure, and the holdback is too small to pin it down further. The weekly lift was flat and new visitors showed a similar difference, so novelty is not the explanation; ordinary magnitude error is. The page stays. The hire is postponed until trial volume itself, compared over matched months, shows the need.
+The honest reading: the change did not collapse, the best current estimate is about half the original figure, and the holdback is too small to pin it down further. The weekly lift was flat and new visitors showed a similar difference, so novelty is not the explanation; ordinary magnitude error is. The page stays; the hire waits until trial volume over matched months shows the need.
 
 ## Common Mistakes
 
 - **Announcing the point estimate.** A single number gets remembered as a commitment. Send the range and the planning figure.
 - **Summing a quarter of wins into one headline.** Report the change in the business metric over matched periods and list the tests as likely contributors.
 - **Expecting a small holdback to confirm the size.** It can show survival or collapse. For a sharper estimate, use a larger holdback or a re-run.
-- **Blaming the developers when the lift fades.** Check the weekly trend and the interval first; shrinkage is the expected outcome.
-- **Verifying everything.** Holdbacks cost conversions and attention. Reserve them for wins that drive a decision.
 
 ## Action Step
 

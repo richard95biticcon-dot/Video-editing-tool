@@ -32,6 +32,8 @@ She breaks positioning into connected components:
 - **Best-fit customers** — the characteristics of buyers who care most about that value.
 - **Market category** — the frame you choose so that the value is obvious to those buyers.
 
+She adds an optional sixth, **relevant trends**, to be layered on only when a trend truly connects to the product.
+
 She also points out that weak positioning shows itself in recognisable ways: prospects who misunderstand what you are, comparisons with the wrong rivals, drawn-out sales conversations, customers who leave quickly, and steady pressure on price. Her point is that these are positioning symptoms, though teams usually treat them as sales or messaging problems.
 
 ## The Upgrade

@@ -24,7 +24,7 @@ Every extra idea in an email takes attention away from the one you most wanted r
 
 In *Great Leads*, Michael Masterson and John Forde describe the Rule of One. A strong piece of copy is built around one good idea, stirs one core emotion, tells one story and asks for one response. Their argument is that a single idea, developed fully, is more persuasive than several ideas touched lightly, because the reader finishes with one clear thought and one clear thing to do. Copy that tries to cover everything leaves the reader with nothing in particular.
 
-The rule was written with long sales letters in mind, where a writer has pages to fill and the temptation is to pile up arguments.
+The book applies the rule to the openings of long sales letters, where a writer has pages to fill and the temptation is to pile up arguments.
 
 ## The Upgrade
 

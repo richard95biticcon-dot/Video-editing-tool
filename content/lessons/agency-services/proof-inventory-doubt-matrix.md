@@ -22,9 +22,9 @@ A service firm rarely has too little proof. It has proof pointed at the wrong do
 
 ## The Baseline
 
-Gary Bencivenga, one of the most respected direct-response copywriters, built his approach on a simple observation. Prospects generally already want the outcome being sold. What they are short of is belief that this seller will deliver it. His conclusion was that adding proof to a claim does more than making the claim bigger, and that a modest claim that is fully proven beats an impressive one that is not.
+Gary Bencivenga, one of the most respected direct-response copywriters, built his approach on a simple observation. Prospects generally already want the outcome being sold. What they are short of is belief that this seller will deliver it. His conclusion was that adding proof to a claim does more than making the claim bigger. The practical reading: a modest claim that is fully proven tends to beat an impressive one that is not.
 
-He was writing about advertising for products, where the doubt is mostly one question: does it work? Hiring expertise raises more doubts than that, and they are different in kind.
+He was writing about direct-response advertising, where the doubt is mostly one question: does it work? Hiring expertise raises more doubts than that, and they are different in kind.
 
 ## The Upgrade
 

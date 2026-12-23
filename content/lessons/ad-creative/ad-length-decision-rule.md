@@ -23,13 +23,13 @@ Length is not a style choice. It is the amount of time needed to carry the belie
 
 ## The Baseline
 
-David Ogilvy argued in *Ogilvy on Advertising* that, in his direct-response experience, long copy sold more than short. His reasoning: the people who read an advertisement are the people interested in the product, and interested people want information. Cutting facts to make the ad look less demanding removes exactly what the likely buyer came for. He added a condition that often gets dropped when the point is repeated: the long copy has to be good, specific and factual, or nobody stays for it.
+David Ogilvy argued in *Ogilvy on Advertising* that, in his direct-response experience, long copy sold more than short. Two reasons run through his case: long, factual copy signals that the advertiser has something important to say, and a reader who is interested in the product wants the facts before buying. He added a condition that often gets dropped when the point is repeated: the long copy has to be good, specific and factual, or nobody stays for it.
 
-The principle underneath is durable. Buyers will give you time in proportion to their interest, and the more they must spend or change, the more they want to know first.
+The durable principle: buyers give you time in proportion to their interest and to what the purchase asks of them.
 
 ## The Upgrade
 
-Ogilvy's readers had already selected themselves. A person turned the page, saw the headline, and chose to read. A feed viewer has chosen nothing. The ad arrives uninvited, and the decision to stay is made in the first moments. So his finding still holds for the viewer who becomes interested, but it says nothing about how to treat the one who has not yet.
+Ogilvy's readers had already selected themselves. A person turned the page, saw the headline, and chose to read. A feed viewer has chosen nothing. His finding holds for the viewer who becomes interested; it says nothing about the one who has not yet.
 
 Three additions make it usable now.
 
@@ -60,7 +60,7 @@ A long ad must contain a complete short ad in its opening. By roughly second ten
 
 Test it by cutting the video at second ten. If the remaining clip would make sense as an ad on its own, the long version is front-loaded. If it ends mid-setup, you have built a long ad that only works for the few who wait.
 
-This serves both viewers: the one who leaves early still got the message, and the one who stays gets Ogilvy's information.
+The early leaver still gets the message; the one who stays gets Ogilvy's information.
 
 ### 3. The right measure
 
@@ -70,8 +70,6 @@ You usually cannot see buyers' watch depth directly, so use two proxies:
 
 - **Reach-the-offer rate:** of those who watched the first three seconds, the share still watching when the offer begins. Compare it between versions, not against other advertisers.
 - **A length split:** run the long cut and a short cut of the same concept to the same audience, and compare cost per purchase or per qualified lead, not watch time.
-
-If the long cut has a worse average watch percentage but a lower cost per purchase, the long cut is doing its job.
 
 ## How to Apply It
 
@@ -102,7 +100,7 @@ If the long cut has a worse average watch percentage but a lower cost per purcha
 75-90s  "Get the site checklist and price list by email." (ask)
 ```
 
-The ask is small because nobody buys a sauna from a feed. Cut at second ten, the clip still says who it is for, the promise, one proof and the brand.
+The ask is small because nobody buys a sauna from a feed.
 
 **Scoring for people who downloaded the checklist:** price 2, awareness 0, mechanism 0, because they have read it. Total 2: a 20-second ad showing the current delivery lead time and a booking link for a call.
 
@@ -111,10 +109,8 @@ Against the montage, the 90-second cut holds a far smaller share of viewers to t
 ## Common Mistakes
 
 - **Choosing length by what the platform seems to favour.** Start from the beliefs required; adapt to the placement second.
-- **Padding to reach a band.** Length comes from proofs. If you have two proofs, make the shorter ad.
 - **Saving the best proof for the end.** Lead with it. Most viewers will not arrive at the end.
 - **Judging the long cut by completion rate.** Compare cost per purchase between cuts of the same concept.
-- **One length for cold and warm audiences.** Rescore awareness for each and expect different answers.
 
 ## Action Step
 

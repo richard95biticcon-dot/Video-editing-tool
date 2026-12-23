@@ -11,7 +11,7 @@ objectives:
   - "Run a 30-minute partner review that ends with the next quarter's plan already agreed"
   - "Calculate evergreen placement share and act when a partnership still depends on one-off pushes"
 builds_on:
-  - "Alex Hormozi — $100M Leads: getting an affiliate to advertise once is not enough; you must keep giving them reasons to keep advertising"
+  - "Alex Hormozi — $100M Leads: the affiliate process does not end with getting a partner to advertise once; its last step is keeping them advertising"
   - "Robert Axelrod — The Evolution of Cooperation: cooperation holds when both sides expect to deal with each other again"
 tags: ["partner-management", "quarterly-planning", "evergreen-placements", "partner-retention", "always-on"]
 updated: "2026-12"
@@ -23,9 +23,9 @@ Most partnerships do not end in a falling-out. They end in silence after a promo
 
 ## The Baseline
 
-In *$100M Leads*, Alex Hormozi treats affiliates as one of the ways to get other people to bring you leads, and he is blunt about the maintenance involved. Persuading a partner to promote you once is the easy part. They have their own business, their own offers and other companies asking for their attention, so promotion fades unless you keep supplying reasons to continue: fresh things to promote, ongoing rewards and regular contact.
+In *$100M Leads*, Alex Hormozi treats affiliates as one of the ways to get other people to bring you leads, and his process for building an affiliate base does not end when a partner signs up or promotes you for the first time. Its last step is keeping them advertising. The reason is easy to see: a partner has their own business, their own offers and other companies asking for their attention, so promotion fades unless they keep having reasons to continue.
 
-The practical reading is that affiliate management is a recurring job. If you stop giving partners something new, they stop sending.
+The practical reading is that affiliate management is a recurring job. In everyday program practice those reasons are fresh things to promote, ongoing rewards and regular contact. If you stop supplying them, partners stop sending.
 
 ## The Upgrade
 

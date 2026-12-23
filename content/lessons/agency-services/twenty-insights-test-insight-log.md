@@ -24,7 +24,7 @@ Declaring a niche takes an afternoon. Knowing things about that niche that clien
 
 David C. Baker argues in *The Business of Expertise* that expertise is pattern matching. You become an expert by seeing similar situations again and again until you recognize what is happening faster than the client can, and can say what usually comes next. That is his case for narrow positioning: a generalist rarely sees the same situation twice, so the patterns never form.
 
-He offers a blunt check. Sit down and write twenty insights about your area of focus. If they come readily, the expertise is real. If you run dry after six, the positioning is ahead of the knowledge behind it, and either the focus is too broad or you have not yet seen enough of it.
+He offers a blunt check. Sit down and write twenty insights about your area of focus. If they come readily, the expertise is real. If you run dry well short of twenty, the natural reading is that the positioning is ahead of the knowledge behind it: either the focus is too broad or you have not yet seen enough of it.
 
 ## The Upgrade
 

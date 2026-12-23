@@ -23,7 +23,7 @@ An upgrade offer lands when the customer can already feel the limit of what they
 
 ## The Baseline
 
-David Skok's writing on software-as-a-service metrics made **expansion revenue** a standard idea: the extra recurring revenue you earn from customers you already have, through more seats, higher tiers or add-ons. When expansion from existing accounts is larger than the revenue lost to cancellations and downgrades, you reach what he calls negative churn. The customer base grows in value even before a single new customer arrives.
+David Skok's writing on software-as-a-service metrics helped make **expansion revenue** a standard idea: the extra recurring revenue you earn from customers you already have, through more seats, higher tiers or add-ons. When expansion from existing accounts is larger than the revenue lost to cancellations and downgrades, you reach what he describes as negative churn. The customer base grows in value even before a single new customer arrives.
 
 Software companies put this to work with **land and expand**: start an account with a small purchase that is easy to say yes to, then grow it as usage spreads.
 

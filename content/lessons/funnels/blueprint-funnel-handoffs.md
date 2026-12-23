@@ -22,7 +22,7 @@ Pages and emails rarely lose a lead outright. The gaps between them do: the form
 
 ## The Baseline
 
-G. Lynn Shostack introduced service blueprinting in the Harvard Business Review in 1984. Her argument was that a service is a process, and that it should be designed deliberately instead of being left to form by habit. A blueprint lays out the steps the customer goes through in sequence and, beneath them, the work that makes each step possible. A **line of visibility** separates what the customer can see from what happens out of sight.
+G. Lynn Shostack set out service blueprinting in the Harvard Business Review in 1984. Her argument was that a service is a process, and that it should be designed deliberately instead of being left to form by habit. A blueprint lays out the steps the customer goes through in sequence and, beneath them, the work that makes each step possible. A **line of visibility** separates what the customer can see from what happens out of sight.
 
 Two things follow. Each step can be examined for where it is likely to fail, and each step can be given a time standard so that delays are designed out. Later service designers added more rows and lines, but the central move is hers: put the visible and the hidden on the same page.
 
@@ -97,7 +97,7 @@ The proposal handoff turns out to be two handoffs hiding as one. The engineer's 
 - **Naming a team as the owner.** Shared responsibility is nobody's. Write one role and one cover.
 - **Buying a tool before assigning an owner.** Automation delivers alerts; it does not make anyone responsible for them.
 - **Tracking only the average wait.** Check the worst case every month and find out what happened to it.
-- **Stopping the map at the sale.** The handoff from sales to delivery is where a new customer first doubts the purchase. Include it.
+- **Stopping the map at the sale.** The handoff from sales to delivery is often where a new customer first doubts the purchase. Include it.
 - **Setting limits nobody can meet.** A two-hour limit ignored daily is worse than a one-day limit kept. Start achievable and tighten.
 
 ## Action Step

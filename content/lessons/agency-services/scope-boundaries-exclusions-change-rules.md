@@ -28,7 +28,7 @@ It works because it moves the argument to the start. With a signed description o
 
 ## The Upgrade
 
-Most statements of work describe only what is included, and most change-order clauses are never used, because raising one feels like picking a fight. Three additions make the practice hold.
+Many statements of work describe only what is included, and many change-order clauses go unused, because raising one feels like picking a fight. Three additions make the practice hold.
 
 ### 1. The three-column scope
 

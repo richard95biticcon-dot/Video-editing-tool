@@ -25,9 +25,9 @@ Someone who is halfway through your form has already decided to convert. If they
 
 Luke Wroblewski's *Web Form Design* and his later writing on inline validation set out the standards most good forms follow:
 
-- **Labels above their fields.** A label directly over its input keeps the question and the answer in one line of sight and still fits on a narrow screen. Placeholder text inside the field is not a substitute, because it vanishes the moment someone starts typing.
+- **Labels above their fields.** Wroblewski treats label placement as a trade-off, with top-aligned labels the choice when quick completion matters. A label directly over its input keeps the question and the answer in one line of sight and still fits on a narrow screen. Placeholder text inside the field is not a substitute, because it vanishes the moment someone starts typing.
 - **Inline validation.** Check each answer as the visitor goes and confirm or correct it there, instead of saving every complaint for after they press submit.
-- **Feedback next to the field it concerns.** A red banner at the top of the page forces people to hunt for the problem.
+- **Feedback next to the field it concerns.** A red banner at the top of the page, with nothing marking the field itself, forces people to hunt for the problem.
 - **Timing matters.** Validate when the visitor has finished a field and moved on, not on the first keystroke; telling someone their email is invalid after one letter is an interruption, not help.
 
 ## The Upgrade

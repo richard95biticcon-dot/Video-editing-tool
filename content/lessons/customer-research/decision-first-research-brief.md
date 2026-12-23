@@ -24,7 +24,7 @@ Research is worth doing only when a decision is waiting on it. Before you book a
 
 In *Just Enough Research*, Erika Hall argues against treating research as a ritual: a phase you go through because serious teams are supposed to, which produces a report nobody acts on. Her alternative is modest and practical. Research is disciplined curiosity pointed at a specific question, and the question comes from something the organization actually has to decide. The size of the effort should match the size of the risk, which is why "just enough" is in the title.
 
-She also separates the big question you are trying to settle from the questions you put to participants. "Should we build this?" is a research question. It is never an interview question. Getting that distinction clear at the start is what keeps a study small.
+She also separates the big question you are trying to settle from the questions you put to participants. "Should we build this?" is a research question, never an interview question.
 
 ## The Upgrade
 
@@ -51,8 +51,6 @@ Imagine the study is finished. Write the two or three most plausible results nex
 - **Different results lead to different actions:** run the study.
 - **Every result leads to the same action:** skip it and act now.
 - **You cannot say what you would do with any result:** the decision is not defined yet. Fix line 1 first.
-
-Skipping is a legitimate outcome. A cancelled study saves the hours and saves you from inventing a use for the findings.
 
 ### The metric
 
@@ -97,7 +95,6 @@ Dara drops the membership and builds a four-week project course with a finished 
 - **Leaving the bet blank to seem open-minded.** You have a leaning anyway. Unwritten, it quietly shapes how you read the results.
 - **A threshold no result could miss.** "We would switch if customers hated it" will never trigger. Set a bar that could plausibly go either way.
 - **Picking the method first.** "Let's do a survey" comes before knowing what needs to be seen. Fill in line 3, then choose.
-- **No deadline.** Open-ended research expands to fill the time, and the decision gets made by default.
 
 ## Action Step
 

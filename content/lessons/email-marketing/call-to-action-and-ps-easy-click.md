@@ -38,7 +38,7 @@ Applied to email, each element has a concrete form. Motivation is built by the b
 | 4 | Reply option | Ability | A lower-effort route for readers who are interested and not ready |
 | 5 | P.S. restates | Prompt | The offer, the step and any real deadline, in two lines |
 
-**Placement.** Put the first prompt directly after the strongest moment in the email: the proof, the result, the line that makes the reader think "I want that". Put the second at the end. The P.S. is the third. Many readers jump from the opening to the bottom of a message, so the P.S. should make sense to someone who read nothing else.
+**Placement.** Put the first prompt directly after the strongest moment in the email: the proof, the result, the line that makes the reader think "I want that". Put the second at the end. The P.S. is the third. Readers who skim often jump from the opening to the bottom of a message, so the P.S. should make sense to someone who read nothing else.
 
 **Link text.** "Click here" and "Learn more" tell the reader nothing about cost. Compare:
 
@@ -54,7 +54,7 @@ Not sure it fits? Reply with one line about what you want to make,
 and I will tell you honestly whether this is the right class.
 ```
 
-Only offer this if you will answer. Replies are also a positive engagement signal to mailbox providers.
+Only offer this if you will answer. Replies are also widely regarded as a positive engagement signal to mailbox providers.
 
 **Honesty limits.** State the real effort: do not call a twenty-minute application "quick". Put a deadline in the P.S. only if it exists and will be enforced.
 

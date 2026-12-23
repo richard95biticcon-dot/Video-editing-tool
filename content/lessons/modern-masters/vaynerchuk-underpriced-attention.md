@@ -22,7 +22,7 @@ Every marketing channel sells you the same raw material: a stretch of a person's
 
 ## The Baseline
 
-Across his books, from *Crush It!* to *Day Trading Attention*, Vaynerchuk makes the same argument in new settings. Attention moves. People shift their time from one medium to another faster than advertisers shift their budgets, so for a while the new place is cheap relative to the old one. He built his family's wine retail business by leaning into online channels early, and he has repeated the move on each social platform since.
+Across his books, from *Crush It!* to *Day Trading Attention*, Vaynerchuk makes the same argument in new settings. Attention moves. People shift their time from one medium to another faster than advertisers shift their budgets, so for a while the new place is cheap relative to the old one. He grew his family's wine retail business by leaning into online channels early, and he has repeated the move on one new social platform after another since.
 
 Three ideas hold the worldview together:
 

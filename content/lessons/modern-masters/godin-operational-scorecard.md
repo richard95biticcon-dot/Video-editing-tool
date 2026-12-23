@@ -26,7 +26,7 @@ A principle you cannot count becomes a principle you only claim. Godin's three b
 
 Seth Godin's books teach a way of seeing rather than a procedure. *Permission Marketing* says to earn the privilege of delivering messages people want. *Purple Cow* says to make something worth talking about. *Tribes* says to connect people who share an idea and lead them somewhere.
 
-He leaves out step-by-step methods and metrics on purpose. His view is that marketers reach for tactics and dashboards too early, and that the hard part is the choice of whom to serve and what change to make. That is a defensible position. It is also the source of the most common criticism of his work: readers finish inspired, agree with every page, and on Monday morning do not know what to do differently or how to tell whether it is working.
+For the most part they leave out step-by-step methods and metrics. His emphasis is that tactics come second, and that the hard part is the choice of whom to serve and what change to make. That is a defensible position. It is also the source of the most common criticism of his work: readers finish inspired, agree with every page, and on Monday morning do not know what to do differently or how to tell whether it is working.
 
 ## The Upgrade
 

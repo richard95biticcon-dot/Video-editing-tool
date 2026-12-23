@@ -36,9 +36,8 @@ often summarized as about 60% brand to 40% activation.
 
 ## The Upgrade
 
-That split is an average across mostly larger, established advertisers. It is not a setting for a business
-spending a few thousand a month, where conversion campaigns still have plenty of ready buyers to find. Their
-insight is still right. What you need is a rule for *when* it starts to apply to you, and how to act on it
+That split is an average across mostly larger, established advertisers, not a setting for a business
+spending a few thousand a month. Their insight is still right. What you need is a rule for *when* it starts to apply to you, and how to act on it
 inside an ad account.
 
 **The trigger.** Fund reach when at least two of these three are true:
@@ -49,7 +48,7 @@ inside an ad account.
 | First-time reach is shrinking while frequency climbs at steady spend | Reach and frequency reports, month over month | You are paying to show ads to people who have already seen them |
 | Branded search and direct visits stayed flat while ad spend grew | Search and site analytics | Spend is collecting existing demand, not adding to it |
 
-One signal alone usually has another explanation, such as tired creative. Two together point to the pool.
+One signal alone usually has another explanation, such as tired creative.
 
 **The share.** Use a stepped rule instead of a fixed split:
 
@@ -66,8 +65,7 @@ incrementality test behind you.
 
 **The campaign type.** Use campaigns optimized for reach or completed video views, aimed at broad audiences
 with recent buyers and recent site visitors excluded, and a frequency limit. The creative shows the product in
-use and makes the brand easy to recognize later. It carries no discount or deadline, because its job is to be
-remembered, not to convert today.
+use and makes the brand easy to recognize later. It carries no discount or deadline.
 
 **The scoreboard.** Never grade this spend on its own platform CPA. Grade the whole business each quarter:
 
@@ -103,8 +101,7 @@ Two of three signals are present, so the trigger is met. Lumen records its basel
 month, 31,000 direct visits, new customers at 62% of orders, and a blended acquisition cost of $58.
 
 It moves $9,000 a month into a video-view campaign showing the home try-on process, excluding anyone who
-visited the site in the past 90 days. The campaign's own reported CPA is terrible, as expected, and the team
-agrees not to look at it.
+visited the site in the past 90 days.
 
 At the quarter review, branded search is up 21% on the prior year, direct visits are up 12%, new-customer share
 is 66%, and blended acquisition cost is $59. A product review in a national newspaper landed mid-quarter, so the

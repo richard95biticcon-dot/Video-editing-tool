@@ -22,7 +22,7 @@ A subscriber who never responds is not a free extra. Each unanswered email tells
 
 ## The Baseline
 
-The sunset policy is long-standing deliverability practice with no single originator. The classic form is one rule: if a subscriber has not opened or clicked in a set period, often somewhere between three and twelve months, stop mailing them. The reasoning is sound. Providers weigh engagement, abandoned addresses can be converted into spam traps, and most platforms charge by list size. A smaller list of people who respond beats a larger one that drags.
+The sunset policy is long-standing deliverability practice with no single originator. The classic form is one rule: if a subscriber has not opened or clicked in a set period, often somewhere between three and twelve months, stop mailing them. Providers weigh engagement, abandoned addresses can be converted into spam traps, and most platforms charge by list size.
 
 ## The Upgrade
 
@@ -102,14 +102,13 @@ Courses are bought about every 100 days by repeat students, so T = 150 days. Seg
 
 Over 17,000 people count as engaged under the old rule only because their mail app loads images.
 
-The marketing lead moves Cooling to two emails a month: the monthly practice plan and new course announcements. Dormant receives a three-email series; about 700 respond and return to Active, and the rest are suppressed. Weekly volume falls from 126,000 emails to about 53,000. Over the next eight weeks, revenue per delivered email roughly doubles while total email revenue is within two percent of the earlier period. Both checks pass, so the policy stays, with a review every quarter.
+The marketing lead moves Cooling to two emails a month: the monthly practice plan and new course announcements. Dormant receives a three-email series; about 700 respond and return to Active, and the rest are suppressed. Weekly volume falls from 126,000 emails to about 53,000. Over the next eight weeks, revenue per delivered email roughly doubles while total email revenue is within two percent of the earlier period. Both checks pass, so the policy stays.
 
 ## Common Mistakes
 
 - **Defining activity by opens.** Use clicks, replies, purchases and visits; use opens only to confirm total silence.
 - **Sunsetting buyers who never click.** Some customers read, then buy directly. Include purchases in the last real action.
 - **Using a borrowed window.** Ninety days suits a weekly-purchase shop and fails a business with a yearly cycle. Derive T from your own gap.
-- **Removing without a final attempt.** A short, honest series recovers some people and gives the rest a clear exit.
 - **Checking only the rate.** Revenue per email rises whenever you cut volume. Total revenue tells you if you cut the wrong people.
 
 ## Action Step

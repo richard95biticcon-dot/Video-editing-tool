@@ -22,7 +22,7 @@ The affiliates who sell best are rarely the ones with the biggest audiences. The
 
 ## The Baseline
 
-Pat Flynn built Smart Passive Income around a rule for affiliates: promote only products you have personally used and would recommend without the commission. His reasoning is that an audience's trust is what makes any recommendation work, and one careless promotion spends trust that took years to earn.
+Pat Flynn of Smart Passive Income teaches a rule for affiliates: promote only products you have personally used and trust. His reasoning is that an audience's trust is what makes any recommendation work, and one careless promotion spends trust that took years to earn.
 
 That is advice to the affiliate. Program owners usually ignore its implication. They open a public signup form, wait, and approve whoever applies, which fills the program with strangers who have never touched the product.
 

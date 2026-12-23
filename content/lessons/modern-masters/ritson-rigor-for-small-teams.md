@@ -55,7 +55,7 @@ Split the ten execution weeks by effort:
 - **About 80 percent to the core plan**: the tactics that serve the stated objective directly.
 - **About 20 percent to experiments**: small tests that also serve the objective but try an unproven route.
 
-The experiment half borrows from Sean Ellis's growth-testing approach in *Hacking Growth*. Keep a backlog of ideas and rank each with his **ICE** score — Impact, Confidence and Ease, each rated 1 to 10 and averaged. Run the top-ranked ideas one or two at a time, each with a written hypothesis, a single metric and an end date.
+The experiment share borrows from Sean Ellis's growth-testing approach in *Hacking Growth*. Keep a backlog of ideas and rank each with his **ICE** score — Impact, Confidence and Ease, each rated 1 to 10 and averaged. Run the top-ranked ideas one or two at a time, each with a written hypothesis, a single metric and an end date.
 
 Two guardrails stop the experiment share from becoming the tactification Ritson warns about:
 

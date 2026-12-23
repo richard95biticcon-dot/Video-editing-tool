@@ -22,13 +22,13 @@ Your funnel has by-products. Every customer who gets a result also generates pro
 
 ## The Baseline
 
-Brian Halligan, co-founder of HubSpot, argued that the funnel is a misleading picture because it treats the customer as the end product: people fall out of the bottom and the model has nothing more to say about them. He proposed the **flywheel** instead, a wheel with customers at the centre and three phases around it: **attract, engage and delight**.
+Brian Halligan, co-founder of HubSpot, argued that the funnel is a misleading picture because it treats the customer as the end product: people fall out of the bottom and the model has nothing more to say about them. He proposed a **flywheel** model instead, a wheel with customers at the centre and three phases around it: **attract, engage and delight**.
 
 Two ideas make the model useful. First, delighted customers are a source of energy. Their recommendations and repeat purchases help attract the next customers, so the wheel stores momentum. Second, the wheel's speed depends on how much force you apply and how much friction slows it. Poor handoffs, slow service and broken promises are friction, and removing them matters as much as pushing harder.
 
 ## The Upgrade
 
-As a picture, the flywheel is convincing. As a plan, it is missing the part an engineer would ask for first: which output connects to which input, and what moves it there. "Delight customers and they will tell others" leaves the telling to chance.
+As a picture, the flywheel is convincing. As a plan, it is missing the part an engineer would ask for first: which output connects to which input, and what moves it there. Trusting that delighted customers will tell others leaves the telling to chance.
 
 The upgrade is a **wiring diagram**. The after stage of any funnel produces five kinds of output. Each can be routed to a specific earlier step, but only if a request or trigger collects it.
 

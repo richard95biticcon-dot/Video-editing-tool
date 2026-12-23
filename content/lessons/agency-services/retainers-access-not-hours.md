@@ -34,8 +34,10 @@ Weiss's definition is clean, but most firms' recurring work does not fit it. An 
 | Model | What the client buys | Fits when | Fails when |
 | --- | --- | --- | --- |
 | **Advisory access** (Weiss) | Your judgment, on call | The client has people who can execute and needs a senior second opinion | The client expects you to do the work |
-| **Subscription** (the model Baker and Dunn argue for in *Time's Up!*) | A defined, recurring set of services for a flat periodic price | The same outputs are needed every period and can be specified in advance | Needs change month to month |
+| **Subscription** (a narrow, output-based version of the idea Baker and Dunn argue for in *Time's Up!*) | A defined, recurring set of services for a flat periodic price | The same outputs are needed every period and can be specified in advance | Needs change month to month |
 | **Reserved capacity** | A guaranteed share of your team's attention, with priority | Work is real and steady in volume but unpredictable in type | It is quietly treated as a bank of hours that rolls over |
+
+A note on fairness to the source: Baker and Dunn's own subscription model is broader than this row. They argue for pricing the ongoing client relationship as a whole instead of a list of services. The output-based subscription here is the form most agencies actually run.
 
 Reserved capacity is the only one of the three that is openly about time. That is acceptable if you are honest about it and it expires each period. Unused capacity that carries forward becomes a debt you owe during your busiest month.
 

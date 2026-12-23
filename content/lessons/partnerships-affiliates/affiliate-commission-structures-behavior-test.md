@@ -11,7 +11,8 @@ objectives:
   - "Simulate payouts at three affiliate volumes before committing to a structure"
   - "Apply the rules of paying on kept revenue and protecting rates for active affiliates"
 builds_on:
-  - "Alex Hormozi — $100M Leads: affiliate payout options, including one-time, ongoing and performance-based rewards"
+  - "Alex Hormozi — $100M Leads: set the affiliate payout from what you want affiliates to do and what you can afford per customer, with tiers for performance"
+  - "Common affiliate-program practice: flat, percentage, recurring and tiered commissions"
   - "Steven Kerr — On the Folly of Rewarding A, While Hoping for B: people do what is rewarded, not what is hoped for"
 tags: ["affiliate-commissions", "incentive-design", "recurring-commission", "tiered-commission", "payout-simulation"]
 updated: "2026-12"
@@ -23,7 +24,7 @@ A commission is an instruction. Whatever you pay for, affiliates will produce mo
 
 ## The Baseline
 
-In *$100M Leads*, Alex Hormozi lays out the main ways to pay affiliates: a payment once when a customer is brought in, payments that continue while the customer keeps paying, and rewards that step up as an affiliate performs better. His guidance is to make the payout attractive enough that promoting you is clearly worth the affiliate's effort, and to use the form of payment as a lever.
+In *$100M Leads*, Alex Hormozi treats the affiliate payout as something you design. Decide what you want affiliates to do, work out the most you can afford to spend to win a customer, and set a reward inside that limit that makes promoting you clearly worth their effort. He also describes tiered payouts, in which affiliates who perform better earn more. Around that advice sits the standard menu of affiliate practice: a flat amount per sale, a percentage of the sale, a recurring share while the customer keeps paying, and rates that step up with volume.
 
 That gives you the menu. It does not tell you which dish poisons your particular business.
 

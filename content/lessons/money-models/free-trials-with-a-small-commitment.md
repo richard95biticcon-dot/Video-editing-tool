@@ -25,11 +25,11 @@ Every trial has two prices: what the prospect gives to get it, and what you spen
 
 In *Scientific Advertising*, Claude Hopkins made a strong case for sampling and an equally strong case for restraint. Let people try the product, he argued, because experience sells better than argument. But do not scatter samples at everyone. Give them to people who are interested enough to ask, since a sample that costs the recipient nothing in effort tends to be valued at nothing. And judge the whole exercise by what it costs to win a customer, not by how many samples went out.
 
-Software later rebuilt the same choice in a new form. A trial can be open to anyone with an email address, or it can require a payment method first. The open version produces more trial starts; the gated version produces fewer starts and a higher share who pay. Which is better depends on numbers most teams never put side by side.
+Software later rebuilt the same choice in a new form. A trial can be open to anyone with an email address, or it can require a payment method first. The open version typically produces more trial starts; the gated version typically produces fewer starts and a higher share who pay. Which is better depends on numbers most teams never put side by side.
 
 ## The Upgrade
 
-Hopkins wrote about mailed samples. Today the "sample" may be a software trial, a free audit, a first class or a strategy session, and the request is not limited to "ask for it". The upgrade is a ladder of possible requests and a rule for choosing among them.
+Hopkins wrote about physical product samples. Today the "sample" may be a software trial, a free audit, a first class or a strategy session, and the request is not limited to "ask for it". The upgrade is a ladder of possible requests and a rule for choosing among them.
 
 ### The commitment ladder
 

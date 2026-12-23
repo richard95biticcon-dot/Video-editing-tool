@@ -104,7 +104,6 @@ None of the three is reported as a winning A/B test, because none was one.
 ## Common Mistakes
 
 - **Counting visitors instead of conversions.** A busy page with few conversions still cannot conclude a test. Use M.
-- **Running the test anyway "to see".** An underpowered test produces a story, not evidence. Take the branch the tree gives you.
 - **Picking an upstream metric because it is big.** Clicks that do not lead to sales reward clickbait. Verify the link first.
 - **Calling a Branch D change a win.** Record it as Judged or Observed, and say so when you present it.
 - **Testing a timid change in Branch B.** If you cannot argue for a 30% effect, the change belongs in Branch D or the bin.

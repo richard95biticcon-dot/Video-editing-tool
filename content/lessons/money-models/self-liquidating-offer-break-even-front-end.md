@@ -12,7 +12,7 @@ objectives:
   - "Redesign a front end that sells well but does not lead to the core offer"
 builds_on:
   - "Established direct-response practice: the self-liquidating offer"
-  - "Russell Brunson — DotCom Secrets: break-even funnels that acquire customers at no net cost"
+  - "Russell Brunson — DotCom Secrets: front-end funnels built to break even, so customers are acquired at no net cost"
 tags: ["self-liquidating-offer", "front-end-offer", "ascension-rate", "ad-spend", "money-models"]
 updated: "2026-12"
 ---
@@ -25,7 +25,7 @@ A self-liquidating offer is a small sale whose profit pays for the advertising t
 
 Direct-response marketers have long used a low-priced first purchase to cover the cost of advertising. The offer is called self-liquidating because the ad spend is liquidated, meaning paid off, by the sales it generates. A stranger becomes a customer, and the business is no poorer for having found them.
 
-Russell Brunson describes the same aim in *DotCom Secrets* as a break-even funnel: a front-end product, usually with one or two add-on offers at checkout, built so that the average order covers the cost of the traffic. Every customer acquired that way is, in his framing, acquired for free, and the profit comes from what they buy later.
+Russell Brunson describes the same aim in *DotCom Secrets*: a front-end funnel built to break even, with a low-priced product and usually an add-on offer or two, so that the average order covers the cost of the traffic. Every customer acquired that way is, in his framing, acquired for free, and the profit comes from what they buy later.
 
 The appeal is obvious. If the front end pays for itself, your ad budget is limited by demand, not by savings.
 

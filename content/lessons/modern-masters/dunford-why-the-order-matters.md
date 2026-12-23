@@ -12,7 +12,7 @@ objectives:
   - "Mark every link as evidenced or hypothesis and plan a test for the hypotheses"
 builds_on:
   - "April Dunford — Obviously Awesome: the sequence of positioning components, starting from competitive alternatives"
-  - "Bob Moesta — Demand-Side Sales 101: switch interviews and the forces behind a purchase"
+  - "Bob Moesta — Jobs to Be Done interviewing and Demand-Side Sales 101: switch interviews and the four forces behind a purchase"
 tags: ["positioning", "april-dunford", "switch-interviews", "customer-research", "jobs-to-be-done"]
 updated: "2026-12"
 ---
@@ -39,7 +39,7 @@ She recommends doing the work as a cross-functional team exercise, drawing on wh
 
 The workshop format has a weakness. The people in the room are articulate, senior and wrong in consistent ways. They overrate the features they built and name the competitors they personally fear. The loudest belief becomes link one, and four more links are stacked on it.
 
-Bob Moesta's switch interview, described in *Demand-Side Sales 101*, covers that gap. You interview recent buyers about the story of their purchase, not their opinions of your product: what was happening when they first thought about changing, what they looked at, what nearly stopped them, and what they stopped using. Moesta describes four forces at work in any switch: the **push** of the current situation, the **pull** of the new solution, **anxiety** about the new thing, and the **habit** of the old one.
+The switch interview, from Bob Moesta's Jobs to Be Done work and the basis of his book *Demand-Side Sales 101*, covers that gap. You interview recent buyers about the story of their purchase, not their opinions of your product: what was happening when they first thought about changing, what they looked at, what nearly stopped them, and what they stopped using. Moesta describes four forces at work in any switch: the **push** of the current situation, the **pull** of the new solution, **anxiety** about the new thing, and the **habit** of the old one.
 
 Those answers map directly onto Dunford's links.
 

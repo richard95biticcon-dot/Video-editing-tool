@@ -25,7 +25,7 @@ A creator does not lend you reach. They lend you what they stand for, and their 
 
 The anthropologist Grant McCracken explained endorsement as a transfer of meaning. A well-known person accumulates meanings from everything the public has watched them do: patient craftsman, frugal parent, reckless adventurer. When that person endorses a product, some of those meanings move onto the product, and when a buyer takes the product home, the meanings move again, onto the buyer. On this view the endorser is not a megaphone. They are a source of meaning, and the wrong source transfers the wrong thing.
 
-David Ogilvy raised the opposite danger in *Ogilvy on Advertising*. He had turned against celebrity testimonials because, in his experience, audiences tended to remember the famous face and forget what it was selling. A personality strong enough to get attention can keep all of it.
+David Ogilvy raised the opposite danger in *Ogilvy on Advertising*. He rated celebrity testimonials below average at changing which brand people prefer: viewers assume the star has been paid, and they tend to remember the famous face and forget what it was selling. A personality strong enough to get attention can keep all of it.
 
 Put together: the endorser must carry meanings your product needs, and the product must be visible enough inside the endorsement to receive them.
 

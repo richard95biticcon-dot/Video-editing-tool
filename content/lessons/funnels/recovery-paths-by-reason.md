@@ -99,7 +99,7 @@ Next month the founder watches whether the question share of abandonments falls,
 
 - **Sending three versions of the same reminder.** Send one, and make it ask why.
 - **Leading with a discount.** It treats every obstacle as price and trains people to wait. Keep price help for those who say price.
-- **Asking the reason in a long survey.** One tap or one word. Anything longer goes unanswered.
+- **Asking the reason in a long survey.** One tap or one word. Anything longer tends to go unanswered.
 - **Fixing the reason only in the email.** If one reason dominates, fix the page where it arises.
 - **Scolding no-shows.** Assume a reasonable cause, offer an easier format, and stop after two messages.
 

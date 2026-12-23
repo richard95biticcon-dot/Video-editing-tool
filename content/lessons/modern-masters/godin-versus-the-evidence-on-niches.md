@@ -11,7 +11,8 @@ objectives:
   - "Fill in a three-signal worksheet from your own cost, awareness and new-customer numbers"
   - "Apply a stage rule to decide whether to deepen, hold or broaden over the next quarter"
 builds_on:
-  - "Seth Godin — Tribes and This Is Marketing: serve the smallest viable audience deeply"
+  - "Seth Godin — This Is Marketing: serve the smallest viable audience deeply"
+  - "Seth Godin — Tribes: a committed group connected by a shared idea matters more than a crowd"
   - "Byron Sharp — How Brands Grow: brands grow mainly by gaining more buyers, most of them light buyers"
 tags: ["seth-godin", "byron-sharp", "niche-strategy", "reach", "growth-stage"]
 updated: "2026-12"
@@ -23,7 +24,7 @@ updated: "2026-12"
 
 ## The Baseline
 
-**Seth Godin's position.** In *Tribes* and *This Is Marketing*, Godin advises choosing the smallest viable audience: the smallest group of people who, if served well, could sustain your work. Trying to please everyone produces something average that nobody mentions. Serve a specific few so well that they miss you if you are gone and tell others like them.
+**Seth Godin's position.** In *This Is Marketing*, Godin advises choosing the smallest viable audience (the book also calls it the smallest viable market): the smallest group of people who, if served well, could sustain your work. It extends the argument of *Tribes* that a committed, connected group matters more than a crowd. Trying to please everyone produces something average that nobody mentions. Serve a specific few so well that they miss you if you are gone and tell others like them.
 
 **Byron Sharp's position.** In *How Brands Grow*, Sharp presents evidence, drawn largely from purchase data on established brands, that brands get bigger mainly by increasing penetration, meaning the number of people who buy at all in a period. Most of any brand's customers are light buyers who purchase rarely. Loyalty differs less between competing brands than marketers assume, and it tends to follow from size rather than create it. His conclusion is that tightly targeting a devoted few leaves most available growth untouched.
 

@@ -31,7 +31,7 @@ A buyer who doubts you responds to shared risk more than to another claim.
 
 ## The Upgrade
 
-Risk reversal was worked out mostly for products and programs, where the seller controls what is delivered. A service firm's result is co-produced. The agency generates the lead; the client's team answers the phone, or does not. Promise the final outcome and you have insured the client against their own performance.
+Risk reversal is simplest for products and programs, where the seller controls what is delivered. A service firm's result is co-produced. The agency generates the lead; the client's team answers the phone, or does not. Promise the final outcome and you have insured the client against their own performance.
 
 ### The three-question control test
 

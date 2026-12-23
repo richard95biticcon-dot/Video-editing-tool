@@ -25,7 +25,7 @@ A profile visit is the moment a stranger decides whether to follow you, and that
 
 Justin Welsh teaches, in his LinkedIn Operating System course, that most people build their profile as a resume: a job title, a list of past roles, a summary about themselves. His alternative is to build it as a landing page, the kind of page a business writes to get one type of visitor to take one action. The headline states who you help and what they get. The banner reinforces it. The featured area points to one next step. Everything on the page is written for the reader you want, not as a record of your career.
 
-The idea holds up because of how people arrive. Almost nobody visits a profile cold. They come from a post or a comment, mildly curious, asking one question: is there more of this, and is it for me?
+It holds up because almost nobody visits a profile cold. They come from a post or a comment asking one question: is there more of this, and is it for me?
 
 ## The Upgrade
 
@@ -97,7 +97,6 @@ She leaves the grid alone for now. Retest: four of five strangers say some versi
 - **Giving testers more time.** A minute of reading flatters the profile. Real visitors glance; keep it to five seconds.
 - **Reviewing on desktop.** Most visitors see the phone layout, where banners crop and bios truncate. Check there.
 - **Rewriting everything at once and never measuring.** Without a before number, you only have an opinion. Record the ratio first.
-- **Chasing a perfect 12.** A clear bio and a strong pin beat a polished banner. Fix what blocks understanding, then stop.
 
 ## Action Step
 

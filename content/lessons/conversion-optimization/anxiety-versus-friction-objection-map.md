@@ -25,11 +25,11 @@ A visitor who wants what you sell can still stall for two different reasons: the
 
 Flint McGlaughlin's MECLABS heuristic treats resistance as two separate things. **Friction** is resistance that comes from the length or difficulty of a process: too many fields, too many steps, a confusing layout. **Anxiety** is concern set off by something in the process: a request for a card number, an unfamiliar brand, an unclear commitment. In his teaching, friction is reduced by taking effort away, while anxiety is relieved by an answer aimed at the specific concern.
 
-Karl Blanks and Ben Jesson, in *Making Websites Win*, come at it from the research side. Their method is to gather every objection real visitors have, from every source available, and make sure the page counters each one. A page loses, in their view, mostly because of what it fails to say.
+Karl Blanks and Ben Jesson, in *Making Websites Win*, come at it from the research side. Their method is to gather every objection real visitors have, from every source available, and make sure the page counters each one. The premise is that an objection the page leaves unanswered stays in the visitor's head and costs the sale.
 
 ## The Upgrade
 
-Each idea has a gap the other fills. McGlaughlin gives you the two categories but no inventory of what belongs in them. Blanks and Jesson give you the inventory but do not sort it, so every objection tends to get the same treatment: more copy. Join them and you get an **objection map**.
+Each idea covers a gap in the other. The heuristic gives you the two categories but not a list of what your own visitors would put in them. The objection inventory gives you the list, but used without the friction and anxiety split, every item tends to get the same treatment: more copy. Join them and you get an **objection map**.
 
 The map is a table with one row per voiced objection:
 

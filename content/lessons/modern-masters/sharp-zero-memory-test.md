@@ -12,7 +12,7 @@ objectives:
   - "Rewrite the opening of an ad, an email and a product page so each one passes the test"
 builds_on:
   - "Byron Sharp — How Brands Grow: mental and physical availability, and the need for clear branding"
-  - "Jenni Romaniuk — Building Distinctive Brand Assets: distinctive assets and category entry points"
+  - "Jenni Romaniuk — Building Distinctive Brand Assets, and her separate work on category entry points"
 tags: ["byron-sharp", "distinctive-assets", "mental-availability", "creative-review", "branding"]
 updated: "2026-12"
 ---

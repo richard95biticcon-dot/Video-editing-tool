@@ -25,7 +25,7 @@ You cannot reliably tell in advance which creator will move your buyers, and siz
 
 In *The Tipping Point*, Malcolm Gladwell argued that ideas and products spread because of a small number of unusual people. He called this the **Law of the Few** and described three types: Connectors, who know an extraordinary number of people; Mavens, who collect knowledge and love to share it; and Salesmen, who are unusually persuasive. Reach those few, the argument runs, and they carry the message to everyone else.
 
-The idea has shaped creator marketing ever since. It is the logic behind spending most of a budget on one large name: find the person with the most connections and the rest follows.
+The idea is often invoked in creator marketing. A simplified reading of it, narrower than Gladwell's own three types, is the logic behind spending most of a budget on one large name: find the person with the most connections and the rest follows.
 
 ## The Upgrade
 

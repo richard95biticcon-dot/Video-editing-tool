@@ -63,7 +63,7 @@ by [date]. If that doesn't happen, [amount] will be charged on [date].
 Reply here if something has come up.
 ```
 
-The fee itself should be no more than the normal price of the period the customer received. A larger figure is a punishment, not a price.
+The fee itself should be no more than the normal price of the period the customer received. A larger figure is a punishment, not a price. Rules on trial charges and stored cards differ by country; this is education, not legal advice.
 
 ### Three numbers and one tripwire
 

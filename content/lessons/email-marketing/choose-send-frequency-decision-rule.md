@@ -22,7 +22,7 @@ There is no correct sending frequency, only one your material can support and yo
 
 ## The Baseline
 
-Ben Settle is the best-known advocate of emailing a list every day. His argument runs against the common fear that frequent email annoys people. In his view, the problem is boring email, not frequent email. If each message entertains or teaches something while it sells, a style often called infotainment, then showing up daily builds familiarity the way a daily column or radio host does. People who dislike it leave, and those who stay become more attached and buy more often. Each email carries an offer, so every send is a chance to sell.
+Ben Settle is one of the best-known advocates of emailing a list every day. His argument runs against the common fear that frequent email annoys people. In his view, the problem is boring email, not frequent email. If each message entertains or teaches something while it sells, a style often called infotainment, then showing up daily builds familiarity the way a daily column or radio host does. On this view, people who dislike it leave, and those who stay become more attached and more likely to buy. Each email carries an offer, so every send is a chance to sell.
 
 For the right sender this works. A daily writer also gets better faster, simply through repetition.
 

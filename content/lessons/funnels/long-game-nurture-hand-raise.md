@@ -22,7 +22,7 @@ A lead who does not buy in the first fortnight has usually not said no. They hav
 
 ## The Baseline
 
-Dean Jackson's before-unit thinking starts from an observation about timing. Of the people who enquire about something, only some are ready to act straight away. A good share of the rest will buy from somebody eventually, on a timeline that can run to many months. Most businesses chase the first group hard for a week or two and then stop, which hands the later buyers to whichever competitor happens to be in front of them when the moment comes.
+Dean Jackson divides a business into a before unit, a during unit and an after unit; the before unit is everything that finds prospects and brings them to a first purchase. Within it he makes an observation about timing. Of the people who enquire about something, only some are ready to act straight away. A good share of the rest will buy from somebody eventually, on a timeline that can run to many months. Most businesses chase the first group hard for a week or two and then stop, which hands the later buyers to whichever competitor happens to be in front of them when the moment comes.
 
 His answer is patient and simple. Keep sending useful, educational communication so you stay welcome, and keep making light invitations so that taking the next step is always available. He is also known for very short re-engagement emails that ask a single direct question and nothing more.
 
@@ -44,7 +44,7 @@ A hand-raise is not a "book a call" button. That is a commitment. The hand-raise
 
 ### 2. A scheduled check-in
 
-Every so often, send a message with no content at all: one or two lines, in plain text, asking where they stand. Set the interval at roughly **a quarter of your typical time from enquiry to purchase**, and no more often than every 60 days. For a six-month buying cycle that is about every six weeks, rounded up to 60 days.
+Every so often, send a message with no content at all: one or two lines, in plain text, asking where they stand. This is Jackson's short question email put on a calendar. Set the interval at roughly **a quarter of your typical time from enquiry to purchase**, and no more often than every 60 days. For a six-month buying cycle that is about every six weeks, rounded up to 60 days.
 
 ```text
 Subject: Still thinking about [the project]?

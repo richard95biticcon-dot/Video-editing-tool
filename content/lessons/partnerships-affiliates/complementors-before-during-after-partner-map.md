@@ -26,7 +26,7 @@ In *Co-opetition*, Adam Brandenburger and Barry Nalebuff draw a business's surro
 
 Their definition is customer-centred. A player is your **complementor** if customers value your product more when they also have that player's product. A competitor is the reverse: customers value yours less when they have the other one.
 
-Two things follow. First, the same company can be a competitor in one respect and a complementor in another, which is why the authors merged the two words in their title. Second, strategy is not only about fighting for a share of the existing pie. Working with complementors can make the pie bigger for both of you.
+Two things follow. First, the same company can be a competitor in one respect and a complementor in another, which is what the blended word in their title captures (a term they credit to Novell founder Ray Noorda). Second, strategy is not only about fighting for a share of the existing pie. Working with complementors can make the pie bigger for both of you.
 
 ## The Upgrade
 

@@ -25,7 +25,7 @@ A sales email fails in one of two ways: the reader does not feel the problem, or
 
 In *The Ultimate Sales Letter*, Dan Kennedy presents problem-agitate-solve as one of the most dependable structures in sales writing. You state the reader's problem in plain terms. You agitate it, which means spelling out what it costs in money, time, stress or embarrassment so the reader feels it and does not just nod. Then you present your product as the solution.
 
-It works because people act more readily to escape a pain they feel than to gain a benefit they can postpone.
+The reasoning behind it is that people act more readily to escape a pain they feel than to gain a benefit they can postpone.
 
 ## The Upgrade
 

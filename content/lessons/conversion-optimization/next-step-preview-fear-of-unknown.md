@@ -22,7 +22,7 @@ updated: "2026-12"
 
 ## The Baseline
 
-The first of Jakob Nielsen's ten usability heuristics is visibility of system status: a design should keep people informed about what is going on, through appropriate feedback within a reasonable time. Its familiar applications are progress indicators, loading states, confirmation messages and a cart that shows what is in it. The underlying point is that people act with more confidence, and make fewer errors, when the system's state is never a mystery.
+The first of Jakob Nielsen's ten usability heuristics is visibility of system status. People should always be able to tell what the system is doing, because it gives them timely feedback on their actions. Its familiar applications are progress indicators, loading states, confirmation messages and a cart that shows what is in it. The underlying point is that people act with more confidence, and make fewer errors, when the system's state is never a mystery.
 
 As usually applied, the heuristic covers the present and the immediate past: what is happening, and what just happened as a result of your action.
 

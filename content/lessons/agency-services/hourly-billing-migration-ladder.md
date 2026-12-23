@@ -33,7 +33,7 @@ Their alternative is to agree a price before the work begins, based on what the 
 
 ## The Upgrade
 
-The case is sound, but taken as an instruction to value price everything on Monday it fails. You cannot quote a fixed price for work whose scope you cannot predict, and you cannot anchor a fee to value nobody can measure. Firms that try often swallow a large overrun on the first project and retreat to hourly for good.
+The case is sound, but taken as an instruction to value price everything on Monday it fails. You cannot quote a fixed price for work whose scope you cannot predict, and you cannot anchor a fee to value nobody can measure. A firm that tries can swallow a large overrun on the first project and retreat to hourly for good.
 
 Treat it as a ladder instead.
 

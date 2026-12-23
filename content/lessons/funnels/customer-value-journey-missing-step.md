@@ -93,7 +93,7 @@ His audit for last month:
 | Advocate | *(blank)* | *(blank)* | 0 |
 | Promote | *(blank)* | *(blank)* | 0 |
 
-There are ten blanks. Imran's instinct was Aware, yet Aware is the fullest row on the page. The volume point is Engage: 1,900 people used the calculator. The earliest blank after it is the Engage trigger. The calculator shows a result and then offers nothing.
+There are nine blanks. Imran's instinct was Aware, yet Aware is the fullest row on the page. The volume point is Engage: 1,900 people used the calculator. The earliest blank after it is the Engage trigger. The calculator shows a result and then offers nothing.
 
 The smallest fix: after the result appears, an invitation to "email me this breakdown plus a weekly route template", with the opt-in as the count. That turns Engage into Subscribe for people who are already there. The Excite blank is next in line, because 48 trials producing 13 paid plans with no idea what happened in between is the following break.
 

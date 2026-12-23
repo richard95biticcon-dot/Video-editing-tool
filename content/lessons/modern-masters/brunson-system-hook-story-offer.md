@@ -31,7 +31,7 @@ Russell Brunson's three best-known books each cover one part of a single machine
 
 Hook, story, offer is his shorthand for what happens at every step of that machine. The **hook** stops the right person. The **story** builds enough interest and belief that they want what comes next. The **offer** is the specific thing you ask them to take, with its price and terms.
 
-His diagnostic advice is simple: when results are poor, do not blame the platform or the audience first. Look at the hook, the story and the offer, because one of them is the problem.
+His diagnostic advice is simple: when results are poor, look at the hook, the story and the offer, because in his view one of them is the problem.
 
 ## The Upgrade
 

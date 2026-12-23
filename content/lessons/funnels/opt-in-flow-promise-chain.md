@@ -22,7 +22,7 @@ An opt-in is a promise, and a lead only becomes useful when that promise is kept
 
 ## The Baseline
 
-In *DotCom Secrets*, Russell Brunson describes the lead squeeze funnel as the simplest funnel there is: a focused page whose only job is to collect a contact in exchange for something specific, followed by a thank-you page. The opt-in page has no menu and no side offers. The visitor either takes the trade or leaves.
+In *DotCom Secrets*, Russell Brunson describes the lead squeeze funnel, one of the simplest funnels there is: a focused page whose only job is to collect a contact in exchange for something specific, followed by a thank-you page. The opt-in page has no menu and no side offers. The visitor either takes the trade or leaves.
 
 The model is sound, and its discipline is worth keeping: one page, one ask. Its usual measure is the opt-in rate, the share of visitors who submit the form.
 

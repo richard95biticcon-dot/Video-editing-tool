@@ -22,11 +22,11 @@ A point of view is an argument about your clients' world that some sensible peop
 
 ## The Baseline
 
-In *The Challenger Sale*, Matthew Dixon and Brent Adamson report on research into the behavior of business-to-business sales reps and argue that the strongest performers do more than build relationships or respond to stated needs. They teach. They bring the buyer an insight about the buyer's own business, usually a cost or risk the buyer had underestimated, and that insight reframes the problem before any product is discussed.
+In *The Challenger Sale*, Matthew Dixon and Brent Adamson report on research into the behavior of business-to-business sales reps and argue that the strongest performers do more than build relationships or respond to stated needs. They teach. They bring the buyer an insight about the buyer's own business, often a cost, risk or missed opportunity the buyer had underestimated, and that insight reframes the problem before any product is discussed.
 
-The insight has two jobs: it must be new to the buyer, and it must lead toward something the seller does better than alternatives.
+Two of the requirements they set for that insight matter most here: it must be new to the buyer, and it must lead toward something the seller does better than alternatives.
 
-The limit for an expertise firm is where the teaching happens. The book places it in a sales conversation run by a rep, backed by a marketing team that manufactures the insight. A small agency or solo consultant has no such machine, and prospects usually form their view of the problem from what they read before any call.
+The limit for an expertise firm is where the teaching happens. The book places it in a sales conversation run by a rep, backed by an organization, marketing included, that develops the insight for the rep to deliver. A small agency or solo consultant has no such machine, and prospects usually form their view of the problem from what they read before any call.
 
 ## The Upgrade
 

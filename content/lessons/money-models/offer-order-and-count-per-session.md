@@ -35,7 +35,7 @@ Sugarman tells you the door is open. He does not tell you how many times you can
 
 ### Rule 1: Order by relevance, not by price
 
-Common practice arranges offers from most to least expensive. Rank them instead by one question: **does this make the thing they just bought work better or sooner?** The offer with the strongest yes goes first, whatever it costs. Relevance is what consistency actually responds to; the buyer is being consistent with a goal, not with spending.
+A common approach arranges offers from most to least expensive. Rank them instead by one question: **does this make the thing they just bought work better or sooner?** The offer with the strongest yes goes first, whatever it costs. Relevance is what consistency actually responds to; the buyer is being consistent with a goal, not with spending.
 
 | Relevance | Test | Place |
 | --- | --- | --- |

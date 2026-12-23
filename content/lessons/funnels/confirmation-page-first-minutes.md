@@ -26,7 +26,7 @@ In *Never Lose a Customer Again*, Joey Coleman lays out the customer relationshi
 
 Coleman's point is that this doubt is normal and predictable, and that the seller's job is to counter it by affirming the decision right away. Most sellers do the opposite. The marketing that was warm and frequent before the purchase is replaced by a receipt and silence until delivery.
 
-His framework spans the whole relationship. It does not tell you what to put on one specific page.
+His framework spans the whole relationship and many kinds of communication. It is not a template for one specific page.
 
 ## The Upgrade
 
@@ -54,7 +54,7 @@ BLOCK 4 - FIRST ACTION       "What do I do?"
 
 Notes on getting each one right:
 
-- **Reassure with substance.** "Great choice!" is noise. A reason sounds like: every unit is tested for a full day before it ships. If you offer a guarantee or return window, restate it here; reminding people they can undo the decision makes them less anxious to do so.
+- **Reassure with substance.** "Great choice!" is noise. A reason sounds like: every unit is tested for a full day before it ships. If you offer a guarantee or return window, restate it here; a clear way out is part of what makes the choice feel safe.
 - **Expectations must be ones you will meet.** A date you miss is worse than no date. Give a range you hit nearly every time.
 - **The first action must be real.** It should help them get the result: a measurement, a preference, a setup step, a short preparation. An invented chore is busywork and people sense it. And it is not an upsell; a pitch in this slot spends the trust the page is trying to build.
 

@@ -25,7 +25,7 @@ Looking at a running test does no damage. Acting on the look does. If you allow 
 
 Evan Miller's essay *How Not to Run an A/B Test* laid the problem out for practitioners. A standard significance test assumes you decided the sample size beforehand and looked once, at the end. The promised 5 percent false positive rate holds only under that assumption. Check after every batch of visitors and stop the first time the figure dips below the threshold, and the real rate of false winners climbs well above what you set, rising with every extra look. His advice: fix the sample in advance and do not stop early.
 
-The idea that a test *can* be watched safely is older. During the 1940s the statistician Abraham Wald developed sequential analysis, a family of methods built for checking data as it arrives. They work because the boundary for declaring a result is designed around repeated looks: it demands much stronger evidence early and relaxes as data accumulates. Monitoring is legitimate when the method was designed for it and a mistake when it was not.
+The idea that a test *can* be watched safely is older. During the 1940s the statistician Abraham Wald developed sequential analysis, a family of methods built for checking data as it arrives. They work because the boundary for declaring a result is designed around repeated looks. In many of the versions built into testing tools today, that boundary demands much stronger evidence at early looks than a single-look test would. Monitoring is legitimate when the method was designed for it and a mistake when it was not.
 
 ## The Upgrade
 

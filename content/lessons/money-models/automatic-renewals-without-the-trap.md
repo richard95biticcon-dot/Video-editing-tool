@@ -11,7 +11,7 @@ objectives:
   - "Audit a checkout, reminder sequence and cancellation path against a five-point consent standard"
   - "Track dispute rate, first-cycle refund requests and surprise-charge complaints, and act on them"
 builds_on:
-  - "Dan Kennedy and the information-marketing tradition — forced continuity"
+  - "Established direct-response and information-marketing practice: forced continuity, a recurring membership that starts automatically with a purchase or trial"
   - "Richard Thaler and Cass Sunstein — Nudge: the power of defaults"
 tags: ["money-models", "continuity", "auto-renewal", "consent", "trust", "compliance"]
 updated: "2026-12"
@@ -23,7 +23,7 @@ A recurring charge that begins automatically is one of the most profitable struc
 
 ## The Baseline
 
-Dan Kennedy and the information marketers around him popularized **forced continuity**: a membership or subscription that starts automatically alongside a purchase or a trial. The buyer gets a period included, and billing begins when it ends unless they cancel. Far more people end up as members than if you asked them to join separately.
+Direct-response and information marketers popularized a structure known in that trade as **forced continuity**: a membership or subscription that starts automatically alongside a purchase or a trial. There is no single originator. The buyer gets a period included, and billing begins when it ends unless they cancel. More people typically end up as members than if you asked them to join separately.
 
 Richard Thaler and Cass Sunstein explain why in *Nudge*. People tend to stay with whatever option is preset, because changing it takes attention and effort. A default is powerful precisely because many people never revisit it.
 

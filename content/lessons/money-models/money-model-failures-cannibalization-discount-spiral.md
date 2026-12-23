@@ -92,7 +92,7 @@ All three offers survive. Each is in a different place.
 - **Crediting an offer with its own sales.** Those sales may have been taken from a better offer. Compare totals against a holdout.
 - **Measuring per buyer.** A cheaper option changes how many people buy. Divide by everyone who reached the offer.
 - **Setting thresholds after the results.** You will find a reason to keep the offer. Write the numbers down first.
-- **Removing an offer that only needed moving.** Position causes most of these failures. Try the cheaper fix first.
+- **Removing an offer that only needed moving.** Position is often the whole problem. Try the cheaper fix first.
 - **Treating a rising downsell share as a sales success.** It is a warning that your standard price is becoming optional.
 
 ## Action Step

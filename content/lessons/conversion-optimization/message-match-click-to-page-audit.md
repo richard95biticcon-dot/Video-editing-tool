@@ -12,7 +12,7 @@ objectives:
   - "Read engagement and conversion per source message instead of for the page as a whole"
 builds_on:
   - "Oli Gardner (Unbounce) — message match between the ad and the landing page headline"
-  - "Bryan and Jeffrey Eisenberg — Call to Action: keeping the scent from click to page"
+  - "Bryan and Jeffrey Eisenberg — their writing on persuasive websites: keeping the scent trail from click to page"
   - "Peter Pirolli and Stuart Card — information foraging theory"
 tags: ["message-match", "landing-pages", "information-scent", "paid-traffic", "page-audit"]
 updated: "2026-12"

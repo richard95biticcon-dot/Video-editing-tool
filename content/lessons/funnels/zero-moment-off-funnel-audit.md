@@ -61,7 +61,7 @@ A warning actively turns buyers away. An absence only fails to help. Fix one pat
 
 You do not control these places, so patches work on the sources, never on the appearance.
 
-- **Reviews:** ask every customer at the same point after delivery, not only the happy ones. Selectively inviting pleased customers, paying for reviews or writing your own is deceptive, and it breaks the rules of most platforms and the consumer law of many countries. Rules differ by country, so check yours.
+- **Reviews:** ask every customer at the same point after delivery, not only the happy ones. Selectively inviting pleased customers, paying for reviews or writing your own is deceptive. These practices break the rules of major review platforms, and fake or undisclosed paid reviews are against consumer law in many countries. Rules differ by country, so check yours.
 - **AI assistants:** you cannot edit an answer. You can make the facts they draw on clear and consistent: one plain description of what you do, who for, where and at what price, repeated the same way on your site and profiles. Results vary between assistants and change over time, so recheck instead of assuming.
 - **Communities:** reply once, as yourself, with facts and an offer to resolve the problem. Never post as a customer.
 
@@ -118,7 +118,7 @@ Set a 15-minute timer. In a private window on your phone, run checks 1, 2 and 4 
 **Why:** You cannot edit the answer, but you can make the source facts clear and consistent. Results still vary, which is why the recheck matters.
 
 ### Q3. A business owner wants more reviews and plans to send the request only to customers who rated their experience highly in a private survey. What is the problem?
-- [x] It filters out critics to mislead future buyers, and it breaks many platform rules and some countries' laws
+- [x] It filters out critics to mislead future buyers, breaks many platforms' rules and may breach consumer law in some countries
 - [ ] It will produce too many reviews at once
 - [ ] Private surveys are less accurate than public reviews
 - [ ] Nothing, as long as the reviews themselves are genuine

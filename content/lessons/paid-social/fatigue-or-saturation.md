@@ -50,7 +50,7 @@ You need four readings, each compared week by week over the last four to six wee
 
 ### The tie-breaker
 
-When fatigue and saturation are hard to tell apart, look at how your newest ads performed in their first week. If a fresh concept opens with roughly the CTR that past launches opened with, the audience still has people left to persuade and the older ads are simply fatigued. If fresh concepts now open weaker than earlier launches did, the audience has run short of people who have not already decided. That is Ephron's point showing up in your numbers: you are buying fourth and fifth exposures, not first ones.
+When fatigue and saturation are hard to tell apart, look at how your newest ads performed in their first week. If a fresh concept opens with roughly the CTR that past launches opened with, the audience still has people left to persuade and the older ads are simply fatigued. If fresh concepts now open weaker than earlier launches did, the audience has run short of people who have not already decided.
 
 ### What saturation responses look like
 
@@ -91,7 +91,6 @@ The response has three parts. The radius is extended to twelve kilometres along 
 - **Judging frequency by a universal threshold.** There is no safe number that holds for every business. Watch the trend, and watch it alongside new reach.
 - **Reading frequency at ad level only.** A person can see five different ads of yours once each. Campaign or account level frequency shows the real repetition.
 - **Calling a seasonal price rise fatigue.** If CTR and conversion rate are steady, the ads are doing their job in a costlier market.
-- **Widening reach into places you cannot serve.** Expansion must still respect where you can actually deliver.
 
 ## Action Step
 

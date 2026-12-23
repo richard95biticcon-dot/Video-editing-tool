@@ -49,7 +49,7 @@ Switch to PXL the first time two people argue about whether an idea's potential 
 
 ### The detectability column
 
-Neither framework asks whether the page has enough traffic for the idea's effect to show. An idea can score top marks for evidence and still sit on a page where a realistic lift would take half a year to measure. Add one column, answered yes or no:
+Both frameworks give credit for traffic, but neither asks whether the page has enough of it for this particular idea's effect to show. An idea can score top marks for evidence and still sit on a page where a realistic lift would take half a year to measure. Add one column, answered yes or no:
 
 > At this page's weekly volume, can a test detect the effect this change could plausibly produce within our maximum test length?
 

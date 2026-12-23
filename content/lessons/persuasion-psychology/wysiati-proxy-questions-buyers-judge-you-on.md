@@ -27,8 +27,6 @@ Daniel Kahneman uses the phrase **What You See Is All There Is** for a habit of 
 
 The companion idea, developed by Kahneman with Shane Frederick, is **attribute substitution**. Faced with a hard question, people often answer an easier, related one without noticing the swap. "Is this accountant competent?" is hard. "Did this accountant seem organized on the call?" is easy. The easy answer gets handed back as if it were the answer to the hard one.
 
-Put together: buyers judge you on very little, they feel sure about it, and they rarely notice that they answered a different question.
-
 ## The Upgrade
 
 Knowing that buyers substitute is interesting. Knowing *which* substitutes they use for your business is useful. The proxy-question worksheet turns the two ideas into an audit.
@@ -44,7 +42,6 @@ Knowing that buyers substitute is interesting. Knowing *which* substitutes they 
 - Is there a real, named person I can picture?
 - Did they ask me good questions, or just pitch?
 - Did they turn up when they said they would?
-- Are the details consistent between the ad, the page and the invoice?
 
 **Step C. Score each proxy on two scales, 1 to 5.**
 
@@ -66,7 +63,7 @@ Pick the top three by multiplying the two scores, and fix those.
 
 ### The line
 
-Strengthen proxies that are true signals of quality. Never manufacture ones that are not. Replying within an hour because you run an organized shop is a true signal. A stock photo of a "team" that does not exist, an invented office address or an auto-reply signed with a fake person's name are manufactured. They exploit the substitution instead of informing it, and the story collapses the moment the buyer learns the truth.
+Strengthen proxies that are true signals of quality. Never manufacture ones that are not. Replying within an hour because you run an organized shop is a true signal. A stock photo of a "team" that does not exist, an invented office address or an auto-reply signed with a fake person's name are manufactured.
 
 A useful check on honesty: **would improving this proxy require you to actually get better at something?** If yes, it is honest. If you could max it out while your work got worse, treat it with suspicion.
 

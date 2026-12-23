@@ -22,7 +22,7 @@ A conversation between your prospect and one of your clients, with you out of th
 
 ## The Baseline
 
-In *Influence*, Robert Cialdini describes social proof: when people are unsure what to do, they look at what others have done and treat that as evidence of the right choice. He identifies two conditions that strengthen the effect. One is **uncertainty**, since the less sure someone is, the more they rely on others. The other is **similarity**, since people give most weight to the behaviour of those they see as like themselves.
+In *Influence*, Robert Cialdini describes social proof: when people are unsure what to do, they look at what others have done and treat that as evidence of the right choice. Among the conditions he identifies as strengthening the effect, two matter here. One is **uncertainty**, since the less sure someone is, the more they rely on others. The other is **similarity**, since people give most weight to the behaviour of those they see as like themselves.
 
 Hiring an expertise firm meets both conditions. The buyer cannot inspect the work before paying, and the peer they would trust most is someone who held the same job, faced the same problem and made the same decision.
 

@@ -63,7 +63,7 @@ Keep the claim honest. A named process says how you work. It does not guarantee 
 ## How to Apply It
 
 1. **Write down what you did**, in order, on your last three engagements. Use plain verbs, not your marketing language.
-2. **Mark every point where a choice was made** that changed what happened next. These are your candidate steps; most firms find three to six.
+2. **Mark every point where a choice was made** that changed what happened next. These are your candidate steps; somewhere between three and six is a workable number.
 3. **Run the honesty test** on each. Merge activity-only steps and add missing artifacts.
 4. **Rename each step** after its decision using your niche's vocabulary.
 5. **Add the anxiety** each step removes, drawn from real things prospects have said to you.

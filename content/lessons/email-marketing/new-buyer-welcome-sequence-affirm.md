@@ -18,13 +18,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The hour after a purchase is when doubt is strongest and when most businesses go quiet, sending only a receipt. A short sequence that tells the buyer they chose well, walks them to one small success, and then asks how it went does more for retention than any later campaign. Until that first success happens, selling them something else works against you.
+The period right after a purchase is when second thoughts tend to set in, and it is when many businesses go quiet, sending only a receipt. A short sequence that tells the buyer they chose well, walks them to one small success, and then asks how it went can do more for retention than a later win-back campaign. Until that first success happens, selling them something else works against you.
 
 ## The Baseline
 
 In *Never Lose a Customer Again*, Joey Coleman argues that the first 100 days decide whether a customer stays, and he maps the customer's experience into eight phases. Two matter here. **Affirm** begins the moment the sale is made: excitement gives way to second thoughts, and the business needs to counter buyer's remorse by reinforcing the decision. **Activate** is the first real experience of the product or service, the point where the promise made during the sale starts to be kept.
 
-Coleman's central observation is that companies pour energy into winning the customer and then hand them to an automated receipt. The emotional low arrives exactly when attention from the seller disappears.
+Coleman's central observation is that companies pour energy into winning the customer and far less into what the customer experiences after the sale. The emotional low arrives just as attention from the seller drops away.
 
 ## The Upgrade
 
@@ -99,7 +99,7 @@ Buyers are held out of promotions until they click "Yes, done", reply, or 14 day
 
 ## Common Mistakes
 
-- **Letting the receipt be the welcome.** Send a separate, human email; receipts are filed unread.
+- **Letting the receipt be the welcome.** Send a separate, human email; a receipt gets checked for the amount and filed.
 - **Sending setup instructions before the product arrives.** Trigger email 2 on availability.
 - **A first step that is really the whole product.** Shrink it until it fits in ten minutes.
 - **Holding buyers with no time cap.** People who never click would never hear from you again. Set the cap.

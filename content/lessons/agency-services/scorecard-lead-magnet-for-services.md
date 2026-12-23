@@ -22,7 +22,7 @@ A downloadable guide tells a prospect about your subject. A scorecard tells them
 
 ## The Baseline
 
-In *Scorecard Marketing*, Daniel Priestley sets out a lead generation method built on an online assessment. A landing page invites the prospect to measure themselves; a set of questions covers the areas where you help; the prospect receives a score with tailored feedback; and you receive structured data about their situation, so the follow-up conversation starts from their answers instead of from a cold introduction. His argument is that people will give more information to get a personal result than they will for a generic download, and that the answers tell you who is worth contacting.
+In *Scorecard Marketing*, Daniel Priestley sets out a lead generation method built on an online assessment. He describes it in four parts: a landing page that invites the prospect to measure themselves; a questionnaire covering the areas where you help; a results page that gives a score with tailored feedback; and promotion that brings the right people to the landing page. Along the way you receive structured data about each person's situation, so the follow-up conversation starts from their answers instead of from a cold introduction. His argument is that people will give more information to get a personal result than they will for a generic download, and that the answers tell you who is worth contacting.
 
 ## The Upgrade
 

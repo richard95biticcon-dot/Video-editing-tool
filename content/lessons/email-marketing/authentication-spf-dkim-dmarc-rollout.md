@@ -18,11 +18,11 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Anyone can type your domain into the From line of an email. Authentication is how a mailbox provider checks that a message claiming to be from you really is. Without it your mail is treated with suspicion; with it set up carelessly, your own invoices and password resets can be the ones that get rejected. So the skill is not knowing the acronyms. It is sequencing the rollout.
+Anyone can type your domain into the From line of an email. Authentication is how a mailbox provider checks that a message claiming to be from you really is. Without it your mail is treated with suspicion; with it set up carelessly, your own invoices and password resets can be the ones that get rejected. The skill is sequencing the rollout.
 
 ## The Baseline
 
-In 2024 Google and Yahoo began enforcing requirements for bulk senders. In outline: authenticate your mail with SPF and DKIM, publish a DMARC record, make the visible From domain match the authenticated one, let people unsubscribe from marketing mail in one click, and keep spam complaints under the threshold each provider publishes. Other providers have moved the same way. The thresholds and definitions get revised, so read the current published guidance; the direction is stable.
+In 2024 Google and Yahoo began enforcing requirements for bulk senders. In outline: authenticate your mail with SPF and DKIM, publish a DMARC record, make the visible From domain match the authenticated one, let people unsubscribe from marketing mail in one click, and keep spam complaints under the threshold each provider publishes. Thresholds and definitions get revised, so read the current published guidance; the direction is stable.
 
 The three standards, in plain terms:
 
@@ -86,12 +86,12 @@ Monday. I will decide when we advance, using the attached rule.
 ## How to Apply It
 
 1. **Check where you stand.** Send a campaign to your own mailbox and view the message headers; look for the SPF, DKIM and DMARC results and whether the domains match your From address.
-2. **Run the inventory** with one person from each team. Expect to find more senders than you guessed.
-3. **Choose the subdomains** and tell your platform support what you are doing; most have a guided setup.
+2. **Run the inventory** with one person from each team.
+3. **Choose the subdomains** and set them up in each platform.
 4. **Publish DMARC at `none`** and collect two weeks of reports before judging anything.
 5. **Fix failures one service at a time**, ticking the inventory columns as each passes.
 6. **Advance by the rule**, and write the date of each step in the inventory.
-7. **Add a standing check:** no new tool may send as the domain until it is in the inventory and signing correctly.
+7. **Add a standing check:** no new tool sends as the domain until it is in the inventory.
 
 ## Worked Example
 
@@ -99,16 +99,15 @@ Monday. I will decide when we advance, using the attached rule.
 
 The inventory turns up six senders, not the two she expected: the newsletter platform, the product itself (payslip notices), the helpdesk, the sales team's outreach tool, the billing system and staff mailboxes. Monitoring begins. After two weeks the report summary shows the newsletter and staff mail passing, but the billing system and helpdesk failing alignment: both sign with their vendor's domain, not Tallyhouse's.
 
-Had the policy gone straight to reject, customer invoices would have been refused. Instead the contractor turns on custom DKIM in both tools, the newsletter moves to a `news` subdomain, and payslip notices and invoices to a `mail` subdomain. The reports also show a small unknown source, which turns out to be a spoofing attempt, exactly what enforcement is for.
+Had the policy gone straight to reject, customer invoices would have been refused. Instead the contractor turns on custom DKIM in both tools, the newsletter moves to a `news` subdomain, and payslip notices and invoices to a `mail` subdomain.
 
-Ines applies the advance rule: 14 clean days, then quarantine at 25 percent, 14 more, quarantine in full, then reject. A step is held once, when the sales tool is replaced mid-rollout and the new one fails for four days. The whole move takes about three months, and no customer email is lost.
+Ines applies the advance rule: 14 clean days, then quarantine at 25 percent, 14 more, quarantine in full, then reject. The whole move takes about three months, and no customer email is lost.
 
 ## Common Mistakes
 
 - **Jumping straight to reject.** It blocks forgotten legitimate senders. Monitor first and advance by the rule.
 - **Stopping at `none` forever.** Monitoring alone tells receivers nothing about what to do with forgeries. Set a date for enforcement.
 - **Piling services into one SPF record.** SPF allows a limited number of DNS lookups and breaks past it. Rely on aligned DKIM per service and use subdomains.
-- **Treating it as a one-time project.** Every new tool is a new sender. Keep the inventory alive.
 - **Expecting authentication to fix unwanted mail.** It proves identity, not welcome. Complaints still decide placement.
 
 ## Action Step

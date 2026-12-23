@@ -39,7 +39,7 @@ The strength of the framework is coverage. Analytics shows where, surveys and us
 
 ## The Upgrade
 
-ResearchXL was designed for a specialist who can spend weeks on one site. If you are the whole marketing team, the full version never gets started. Two additions make it finishable and keep it honest.
+Run in full, ResearchXL suits a specialist who can spend weeks on one site. If you are the whole marketing team, the full version never gets started. Two additions make it finishable and keep it honest.
 
 ### 1. A one-week sprint with a hard time box
 

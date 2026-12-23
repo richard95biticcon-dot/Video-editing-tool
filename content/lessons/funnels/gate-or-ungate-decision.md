@@ -30,7 +30,7 @@ The gated download became the standard way to apply this online. Offer a guide, 
 
 Two things have weakened that standard move.
 
-First, information is no longer scarce. A prospect can ask an AI assistant to explain the topic of your gated guide and get a usable summary in seconds. A form in front of explanation now looks like an obstacle, and many people fill it with an address they never read.
+First, information is no longer scarce. A prospect can ask an AI assistant to explain the topic of your gated guide and get a usable summary in seconds. A form in front of explanation now looks like an obstacle, and it invites a throwaway address nobody reads.
 
 Second, a form submission is not the kind of permission Godin described. Someone who trades an email for a PDF has agreed to receive the PDF. Whether they anticipate your next message depends on what the trade felt like.
 

@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A signed payment plan is a promise, and your bank account only counts the part that is kept. Most missed instalments are not refusals to pay. They are expired cards, empty accounts on the wrong day of the month, and customers who forgot a charge was coming. Those are design problems, and they are far cheaper to fix before the sale closes than to chase afterward.
+A signed payment plan is a promise, and your bank account only counts the part that is kept. Many missed instalments are not refusals to pay. They are expired cards, empty accounts on the wrong day of the month, and customers who forgot a charge was coming. Those are design problems, and they are far cheaper to fix before the sale closes than to chase afterward.
 
 ## The Baseline
 
@@ -39,7 +39,7 @@ Do not complete an instalment sale until all five are true.
 | 1 | **Autopay authorized** in writing, with the amount and dates of every charge listed | Removes the monthly decision to pay, and the customer has seen the full schedule |
 | 2 | **Backup payment method** on file | A second card or account catches expiries and limits without a phone call |
 | 3 | **Payment date chosen by the customer** | A charge the day after payday clears; one the day before often does not |
-| 4 | **Reminder before every charge**, with amount, date and how to change the method | Prevents surprise, which is the root of most disputes |
+| 4 | **Reminder before every charge**, with amount, date and how to change the method | Prevents surprise, a common root of disputes |
 | 5 | **Missed-payment rules in plain words, agreed at sign-up** | Nobody learns the consequences for the first time while already behind |
 
 For item 5, write it the way you would say it:

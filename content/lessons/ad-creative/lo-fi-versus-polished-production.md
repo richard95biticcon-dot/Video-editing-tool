@@ -28,7 +28,7 @@ The principle underneath is about expectation: people decide how sceptical to be
 
 ## The Upgrade
 
-In a social feed, the "editorial" is a person holding a phone. So the camouflage that once meant columns and a serif headline now means handheld framing, natural light and plain speech. That explains why rough ads often beat expensive ones in feeds. It also gets over-applied into a belief that polish always hurts. It does not. Polish is itself evidence when the buyer needs to know the product is premium or the company is solid.
+In a social feed, the "editorial" is a person holding a phone. So the camouflage that once meant columns and a serif headline now means handheld framing, natural light and plain speech. That is a plausible reason rough ads so often hold their own against expensive ones in feeds. It also gets over-applied into a belief that polish always hurts. It does not. Polish is itself evidence when the buyer needs to know the product is premium or the company is solid.
 
 ### The three-question score
 

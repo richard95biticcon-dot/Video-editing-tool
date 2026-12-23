@@ -19,13 +19,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Buyers assume ads leave out the bad part. An ad that states the bad part plainly breaks that assumption, and whatever it says next is heard with less suspicion. This only works with the right flaw, admitted in the right order. Choose badly and you have paid to advertise a reason not to buy.
+Buyers assume ads leave out the bad part. An ad that states it plainly is heard with less suspicion afterwards. This only works with the right flaw, admitted in the right order. Choose badly and you have paid to advertise a reason not to buy.
 
 ## The Baseline
 
 Under Bill Bernbach, the agency Doyle Dane Bernbach produced the best-known examples of candour in advertising. Its Volkswagen work around 1960 presented a small, plain car to an American market that prized size and styling. Think Small made the size the headline. Lemon showed a car under that single word, and the copy explained that an inspector had rejected it over a minor blemish, turning an apparent admission into evidence of strict quality control. For Avis, the agency built the We Try Harder campaign on the fact that the company was second in car rental, arguing that a company in second place has to work harder for each customer.
 
-In each case the shortcoming is the centre of the ad, not a footnote, and it leads straight to a reason to choose the product.
+In each case the shortcoming is the centre of the ad and leads straight to a reason to choose the product.
 
 ## The Upgrade
 
@@ -33,7 +33,7 @@ Bernbach's examples show that candour can work. They do not tell you which flaw 
 
 In the 1960s, Elliot Aronson and colleagues had people listen to a recording of someone answering difficult quiz questions. In some versions the person then clumsily spilled coffee. When the speaker had come across as highly capable, the blunder made listeners like them more. When the speaker had come across as mediocre, the same blunder made listeners like them less. This is known as the **pratfall effect**.
 
-The experiment was about liking a person, not buying a product, so treat it as a guide and not a law. But it matches what the classic ads did: Volkswagen's flaws sat beside visible evidence of engineering care. A weakness helps only when competence is already established. That gives a rule, an order and a template.
+The experiment was about liking a person, not buying a product, so treat it as a guide and not a law. But it fits the classic ads, where the flaw sat beside visible evidence of care: a weakness helps only when competence is already established. That gives a rule, an order and a template.
 
 ### The three-part flaw rule
 
@@ -45,7 +45,7 @@ A flaw is safe to confess only if it passes all three tests.
 | **Minor to the main job** | Can the buyer still fully get the result they are hiring the product for? | It touches safety, reliability or the core outcome |
 | **Tied to a strength** | Is the flaw the direct cost of something the buyer wants? | The flaw is just a flaw, with no benefit it makes possible |
 
-A flaw that touches safety or a term buyers are entitled to know is not creative material at all. Disclose it clearly wherever it is required; do not turn it into a charm offensive.
+A flaw that touches safety or a term buyers are entitled to know is not creative material at all. Disclose it clearly wherever it is required.
 
 ### The order: competence, then confession
 
@@ -67,15 +67,15 @@ The last block matters. An honest flaw also turns away buyers who would have bee
 ## How to Apply It
 
 1. **List five to eight real weaknesses.** Take them from negative reviews, lost-deal notes and comparison questions, in customers' words.
-2. **Run each through the three tests** and mark pass or fail. Most will fail the third test. Keep only flaws that pass all three.
-3. **Pick the one buyers already suspect.** Confessing something they have noticed earns more credit than raising a problem they had not thought of.
-4. **Choose your competence proof** and make sure it is about the main job, not a side feature.
-5. **Fill in the template** and read it aloud. Remove softeners such as "some might say" or "arguably".
+2. **Run each through the three tests** and mark pass or fail. Keep only flaws that pass all three.
+3. **Pick the one buyers already suspect.** That earns more credit than raising a problem they had not thought of.
+4. **Choose your competence proof** about the main job, not a side feature.
+5. **Fill in the template** and read it aloud. Remove softeners such as "arguably".
 6. **Test it against your current best ad** and compare cost per sale, then refunds or cancellations over the following month.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallybird is appointment-scheduling software for small dental clinics at $79 a month. Larger rivals sell complete practice-management suites. Tallybird's demo requests are steady, but many prospects ask on the call whether it handles billing and leave when they hear the answer.
+*Hypothetical business; numbers are illustrative.* Tallybird is appointment-scheduling software for small dental clinics at $79 a month. Rivals sell complete practice-management suites. Many prospects ask on the call whether it handles billing and leave when they hear the answer.
 
 The founder lists the weaknesses customers raise:
 
@@ -83,10 +83,9 @@ The founder lists the weaknesses customers raise:
 | --- | --- | --- | --- | --- |
 | No billing or insurance claims | Yes | Yes, for clinics that keep their billing tool | Yes: doing one thing is why setup takes an afternoon | Use |
 | Reminder texts sometimes arrive late | Yes | No: reminders are the main job | No | Fix it, do not advertise it |
-| Plain-looking interface | Yes | Yes | Weak | Hold |
 | Small support team | Yes | Partly | No | Do not use |
 
-The second row is the instructive one. It is true, but it damages the very thing clinics buy the product for, so confessing it would only confirm a reason to avoid Tallybird.
+The second row is true, but it damages the very thing clinics buy the product for, so confessing it would only confirm a reason to avoid Tallybird.
 
 The filled template, for a 25-second video:
 
@@ -102,8 +101,7 @@ Demo volume from the new ad is a little lower than from the control. The share o
 - **Confessing a fake flaw.** "We are too obsessed with quality" reads as a boast and costs you belief. Use a limitation a critic would recognise.
 - **Leading with the weakness.** Without prior proof of competence, the flaw is all the viewer knows. Put evidence first.
 - **Admitting a flaw in the main job.** Slow delivery is not charming for a courier. Fix it instead.
-- **Leaving the flaw unconnected.** A weakness with no "which is why" is just bad news. Tie it to the strength it pays for.
-- **Judging only by cost per lead.** The ad filters people out on purpose. Measure sales and refunds, not just volume.
+- **Judging only by cost per lead.** The ad filters people out on purpose. Measure sales and refunds.
 
 ## Action Step
 

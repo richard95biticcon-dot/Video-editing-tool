@@ -33,7 +33,7 @@ He sets this inside a larger idea of a movement, built on three things: a leader
 
 ## The Upgrade
 
-Eugene Schwartz supplied the missing rule decades earlier. In *Breakthrough Advertising* he described **market sophistication**: how many similar promises a market has already heard. In a fresh market a plain claim works. As competitors pile in, claims get bigger until nobody believes them; then explaining a mechanism (how the thing works) restores belief; and in the most jaded markets, mechanisms are doubted too and the advertising has to connect with who the buyer is.
+Eugene Schwartz supplied the missing rule decades earlier. In *Breakthrough Advertising* he described **market sophistication**: how many similar promises a market has already heard. In a fresh market a plain claim works. As competitors pile in, claims get bigger until nobody believes them; then explaining a mechanism (how the thing works) restores belief, until rival mechanisms pile up in turn; and in the most jaded markets, mechanisms are doubted too and the advertising has to connect with who the buyer is.
 
 Combine the two and newness becomes a choice with conditions.
 

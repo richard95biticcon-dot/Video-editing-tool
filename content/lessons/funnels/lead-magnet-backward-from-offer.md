@@ -22,7 +22,7 @@ Inside a funnel, a lead magnet is a step with a job: to send people into the nex
 
 ## The Baseline
 
-In *$100M Leads*, Alex Hormozi treats the lead magnet as a complete solution to a narrow problem. It should be valuable enough that people would pay for it, and it should work. His key design point is that solving one problem properly exposes another: once the narrow problem is handled, the person can see the larger one, and that larger problem is what the core offer addresses. He describes several forms a magnet can take, such as revealing a problem the person did not know they had, giving a sample or trial, or delivering one step of a longer process.
+In *$100M Leads*, Alex Hormozi treats the lead magnet as a complete solution to a narrow problem. It should be genuinely good in its own right, not a teaser, and it should work. His key design point is that solving one problem properly exposes another: once the narrow problem is handled, the person can see the larger one, and that larger problem is what the core offer addresses. He describes several forms a magnet can take, such as revealing a problem the person did not know they had, giving a sample or trial, or delivering one step of a longer process.
 
 This is the right starting principle. Generosity and a visible next problem are what separate a magnet from a brochure.
 

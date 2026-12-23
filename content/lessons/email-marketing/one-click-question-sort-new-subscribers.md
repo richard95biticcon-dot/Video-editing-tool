@@ -23,7 +23,7 @@ New subscribers arrive for different reasons, and the cheapest moment to learn t
 
 ## The Baseline
 
-A common welcome-email practice is the reply prompt: ask what the person is struggling with right now and invite them to hit reply. It has real strengths. Replies give you subscribers' own words, they start conversations, and a reply is a positive signal to mailbox providers.
+A common welcome-email practice is the reply prompt: ask what the person is struggling with right now and invite them to hit reply. It has real strengths. Replies give you subscribers' own words, they start conversations, and replies are widely regarded as a positive signal to mailbox providers.
 
 Its limits show up quickly. Only a small share of people write back, because writing takes effort. The answers arrive as free text that someone must read and sort by hand. And in most setups the reply changes nothing about the emails that follow, so the person who answered gets the same sequence as everyone else.
 

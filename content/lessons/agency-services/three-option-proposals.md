@@ -23,7 +23,7 @@ A proposal with one price invites a yes-or-no decision, and the easiest way for 
 
 ## The Baseline
 
-Alan Weiss teaches consultants to always offer a **choice of yeses**. Instead of a single take-it-or-leave-it engagement, present several ways to meet the objectives, each delivering more value than the last. Buyers then compare your options with one another, and many move up when they see what the next level adds.
+Alan Weiss teaches consultants to always offer a **choice of yeses**. Instead of a single take-it-or-leave-it engagement, present several ways to meet the objectives, each delivering more value than the last. His argument is that buyers then compare your options with one another instead of with a competitor or with doing nothing, and that some move up when they see what the next level adds.
 
 Blair Enns makes a related case in *Pricing Creativity*: put options in front of the client and present the most expensive one first. The first number a person hears becomes the reference point for the rest, an effect psychologists call anchoring, so starting high makes the middle look moderate instead of making the top look extravagant.
 

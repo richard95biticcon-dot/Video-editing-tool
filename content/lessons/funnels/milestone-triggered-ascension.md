@@ -26,7 +26,7 @@ Ryan Deiss's Customer Value Journey, taught through DigitalMarketer, sets out th
 
 The ordering is the lesson. A first purchase is a test the customer is running on you. Until it has produced something, they have no evidence that buying more is wise, and asking them to is premature.
 
-The model does not say how a funnel is supposed to know that Excite has happened.
+The model sets the order. It leaves open how a funnel is supposed to know that Excite has happened.
 
 ## The Upgrade
 

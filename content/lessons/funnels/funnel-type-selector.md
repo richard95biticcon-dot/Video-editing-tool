@@ -22,7 +22,7 @@ A funnel type is not a style choice. It is the answer to one question: how much 
 
 ## The Baseline
 
-In *DotCom Secrets*, Russell Brunson arranges a business's offers on a **value ladder**: low-priced or free offers at the front, higher-priced ones further up. His point about funnels follows from that. Each rung needs a different kind of funnel. At the front, lead funnels trade something useful for contact details. In the middle, presentation funnels, such as a long sales page, a video sales letter or a webinar, do the explaining a mid-priced offer needs. At the back, application funnels put a person on a call before a high-priced offer is made.
+In *DotCom Secrets*, Russell Brunson arranges a business's offers on a **value ladder**: low-priced or free offers at the front, higher-priced ones further up. His point about funnels follows from that. Each rung needs a different kind of funnel. At the front, lead funnels trade something useful for contact details. Next come what he calls unboxing funnels, which offer a low-priced first product such as a book. Further up, presentation funnels, such as a video sales letter or a webinar, do the explaining a higher-priced offer needs. At the back, application funnels put a person on a call before the most expensive offer is made.
 
 Funnel length should rise with the size of the commitment. Nobody needs a 60-minute presentation to buy a $15 item, and almost nobody buys a $15,000 service from a single page.
 

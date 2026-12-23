@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A test result is two claims stacked on top of each other: the experiment ran correctly, and the variation performed differently. Almost everyone checks only the second. If the first is false, the lift figure is not a weak answer; it is no answer, and it usually errs in the flattering direction. So you audit the machinery first, and you do it before you know who is ahead.
+A test result is two claims stacked on top of each other: the experiment ran correctly, and the variation performed differently. Almost everyone checks only the second. If the first is false, the lift figure is not a weak answer; it is no answer, and a flattering wrong answer is the kind least likely to be questioned. So you audit the machinery first, and you do it before you know who is ahead.
 
 ## The Baseline
 
@@ -50,7 +50,7 @@ score = 2 x (difference between one version and expected)^2 / expected
 Fail the check if score is above 10.83
 ```
 
-That is a chi-squared test with a strict threshold, roughly a one-in-a-thousand chance of seeing that imbalance by luck. The strictness is deliberate: you want an alarm that rarely cries wolf, so that when it sounds, you stop.
+That is a chi-squared test with a strict threshold, roughly a one-in-a-thousand chance of seeing that imbalance by luck.
 
 **The causes older guidance does not cover.** Line 5 exists because current sites lose visitors in new ways:
 
@@ -68,7 +68,6 @@ That is a chi-squared test with a strict threshold, roughly a one-in-a-thousand 
 4. **Give the checklist to someone who has not seen the result**, or export visitor counts only.
 5. **Calculate the split score.** Above 10.83, stop: diagnose, fix, and run again. Do not salvage the data.
 6. **Open the result only after six passes**, then apply the surprise rule.
-7. **Record the checklist** with the test, whether it passed or failed.
 
 ## Worked Example
 
@@ -88,7 +87,6 @@ The developer moves the tag ahead of the panel script. The re-run passes all six
 - **Reading the lift first and checking validity afterwards.** Hide the outcome until the checklist is done.
 - **Excusing a mismatch because the result is positive.** A failed split invalidates wins and losses alike. Fix and re-run.
 - **Trying to correct the data.** Dropping "bad" days or re-weighting after the fact adds a second error. Start again.
-- **Treating one odd A/A result as proof of a fault.** Chance produces some. Repeat it and look for a pattern.
 - **Trusting only the tool's numbers.** Reconcile conversions with your order or lead system every time.
 
 ## Action Step

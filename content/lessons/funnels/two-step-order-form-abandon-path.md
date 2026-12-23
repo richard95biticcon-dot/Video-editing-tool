@@ -26,7 +26,7 @@ In *DotCom Secrets*, Russell Brunson describes the two-step order form as part o
 
 The split is taught as doing two things. First, the opening step looks small, and a person who has completed it tends to finish what they started. Second, the details from step one are saved the moment the visitor moves on, so a person who drops out at the payment step can still be followed up.
 
-Most teaching dwells on the first benefit. The second is mentioned and then left to a default abandoned-cart email.
+The second benefit is the easier one to underuse: the details are saved, and the follow-up is left to a default abandoned-cart email.
 
 ## The Upgrade
 

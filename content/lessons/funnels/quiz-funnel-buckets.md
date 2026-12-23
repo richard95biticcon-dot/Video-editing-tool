@@ -48,7 +48,7 @@ Go through the draft and mark each question with what it does:
 - **Tailors:** its answer changes specific content on the result page or in the follow-up, such as a tip chosen for that answer. Keep.
 - **Neither:** cut it, however interesting the answers would be.
 
-Most quizzes survive this at five to seven questions. Assigning a bucket should take two or three of them; if it takes ten, the buckets are not distinct enough.
+As a working guide, expect to end up with around five to seven questions. Assigning a bucket should take two or three of them; if it takes ten, the buckets are not distinct enough.
 
 ### Why quizzes matter more now
 
@@ -124,7 +124,7 @@ Draw the bucket table with three rows. For each row write the situation, the nex
 
 **Why:** A question stays only if it sorts or tailors; one that does neither costs completions and produces data nobody acts on.
 
-### Q3. Ninety percent of people who complete your quiz land in one of four buckets. What does that most likely indicate?
+### Q3. Ninety percent of people who complete your quiz land in the same one of its four buckets. What does that most likely indicate?
 - [x] The sorting questions are too blunt to separate real differences in situation
 - [ ] The quiz is working, because most people share one need
 - [ ] The completion rate is too high

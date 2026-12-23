@@ -117,4 +117,4 @@ Take your last 20 cancellations and write the stated reason next to each. Sort t
 - [x] No, because obstruction keeps payments, not customers, and turns into disputes, complaints and lost trust
 - [ ] No, because phone calls cost too much to staff
 
-**Why:** The lesson's standard is that cancelling stays one clear step. Retention produced by obstruction is not a saved customer, and rules in many places restrict it.
+**Why:** The lesson's standard is that cancelling stays one clear step. Retention produced by obstruction is not a saved customer, and consumer rules in some countries restrict it.

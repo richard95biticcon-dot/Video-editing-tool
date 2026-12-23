@@ -22,9 +22,9 @@ A test is only as useful as the question it answers. "Will the green version bea
 
 ## The Baseline
 
-In *Scientific Advertising*, Claude Hopkins argued that advertising questions should be settled by measurement rather than debate. His method was the keyed coupon: run two versions of an ad, count the replies each produced, and let the count overrule the opinions in the room. Almost any question, he held, could be answered cheaply and finally by a small test before real money was spent.
+In *Scientific Advertising*, Claude Hopkins argued that advertising questions should be settled by measurement rather than debate. His method was the keyed coupon: run two versions of an ad, count the replies each produced, and let the count overrule the opinions in the room. He held that a small trial campaign could settle nearly any such question at little cost, before real money was committed.
 
-That principle is the root of every A/B test run today. It is also incomplete in one way. Hopkins cared about which version pulled more replies. He was comparing finished ads, and the output was a verdict: this one, not that one.
+That principle is a direct ancestor of the A/B test. Hopkins went on to draw general rules from many such results, but a single keyed test, as he describes it, compares finished ads and its output is a verdict: this one, not that one. Nothing in the method asks you to say beforehand why one should win.
 
 ## The Upgrade
 

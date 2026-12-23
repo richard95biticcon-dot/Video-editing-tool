@@ -25,7 +25,7 @@ Earned and paid access are not rival philosophies. They are two prices for the s
 
 In *Traffic Secrets*, Russell Brunson takes Chet Holmes's Dream 100 (a focused list of the people and outlets that already hold your ideal buyers' attention) and describes two routes to those audiences. You can **work your way in**: build a relationship until the owner chooses to feature or promote you. Or you can **buy your way in**: pay for a sponsorship, a dedicated send or another placement in front of the same people.
 
-He presents them as complements. Earned access tends to carry more trust and costs no media budget, but you do not control the timing. Paid access is available on a schedule you choose. Most businesses, he argues, should be doing both across their list.
+He presents them as complements. Earned access tends to carry more trust and costs no media budget, but you do not control the timing. Paid access is available on a schedule you choose. His advice is to use both across your list.
 
 ## The Upgrade
 

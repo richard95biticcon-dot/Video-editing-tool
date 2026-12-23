@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A new subscriber will never be more willing to read you than in the minutes after signing up. Most welcome emails spend that moment on a thank-you and a company history. Give the email four jobs instead, keep it under 200 words, and judge it by whether people click, because a first click is the earliest sign that a subscriber will become a reader.
+A new subscriber is rarely more willing to read you than in the minutes after signing up. Most welcome emails spend that moment on a thank-you and a company history. Give the email four jobs instead, keep it under 200 words, and judge it by whether people click, because a first click is the earliest sign that a subscriber will become a reader.
 
 ## The Baseline
 

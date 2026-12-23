@@ -11,7 +11,8 @@ objectives:
   - "Choose the size of the ask using a commitment-match rule based on visitor readiness"
   - "Evaluate a call to action on both button clicks and completion of the following step"
 builds_on:
-  - "Joanna Wiebe (Copyhackers) — conversion copywriting for buttons: the call to action completes the sentence 'I want to'"
+  - "Joanna Wiebe (Copyhackers) — conversion copywriting for buttons: write a call to value that completes the sentence 'I want to'"
+  - "Michael Aagaard — the 'I want to' completion test for button copy, which Copyhackers credits to him"
 tags: ["call-to-action", "button-copy", "microcopy", "commitment", "click-through-rate"]
 updated: "2026-12"
 ---
@@ -22,9 +23,9 @@ A button is a small contract: the words say what the visitor will get, and the c
 
 ## The Baseline
 
-Joanna Wiebe of Copyhackers teaches a simple test for button copy. Imagine the visitor saying "I want to" and then reading your button aloud. If the sentence makes sense and names something they would want, the copy works. "I want to submit" fails. "I want to see my savings estimate" passes.
+Joanna Wiebe of Copyhackers teaches a simple test for button copy, one that Copyhackers credits to the conversion copywriter Michael Aagaard. Imagine the visitor saying "I want to" and then reading your button aloud. If the sentence makes sense and names something they would want, the copy works. "I want to submit" fails. "I want to see my savings estimate" passes.
 
-The principle: a call to action should describe the value the visitor receives, not the mechanical thing they are doing. That puts the outcome on the button at the exact moment they decide.
+The principle, which Wiebe describes as writing a call to value instead of a call to action: the button should describe the value the visitor receives, not the mechanical thing they are doing. That puts the outcome on the button at the exact moment they decide.
 
 ## The Upgrade
 

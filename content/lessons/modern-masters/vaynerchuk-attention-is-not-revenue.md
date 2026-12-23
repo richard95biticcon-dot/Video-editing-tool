@@ -28,7 +28,7 @@ In *Crushing It!* and in the content model he has shared publicly, Gary Vaynerch
 - **Patience.** Expect the payoff over years. He is critical of people who quit after a few months.
 - **Attention first.** Audience growth and engagement are the early evidence that the rest will follow.
 
-In fairness, he also stresses self-awareness: choosing formats that suit how you naturally communicate, and he tells people to keep going at a pace that fits the long horizon. The strongest version of his view is not "post until you collapse".
+In fairness, he also stresses self-awareness: choosing formats that suit how you naturally communicate, and his emphasis on patience over years only works at a pace you can keep up. The strongest version of his view is not "post until you collapse".
 
 ## The Upgrade
 

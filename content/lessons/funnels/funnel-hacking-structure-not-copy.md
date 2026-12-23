@@ -22,7 +22,7 @@ A competitor's funnel shows you what they chose to build. It does not show you w
 
 ## The Baseline
 
-Russell Brunson popularized funnel hacking in *DotCom Secrets*. The practice is to go through a competitor's funnel as a customer would: click the ad, opt in, read the emails, look at each offer in the order it is presented, and note how the pieces fit together. His argument is practical. Someone in your market has already spent money working out a sequence of steps, so study that sequence before you design from a blank page.
+Russell Brunson popularized funnel hacking in *DotCom Secrets*. The practice is to go through a competitor's funnel as a customer would: click the ad, opt in, read the emails, look at each offer in the order it is presented, and note how the pieces fit together. His argument is practical. Someone in your market has already spent money working out a sequence of steps, so study that sequence before you design from a blank page. He is explicit that the aim is to model how a funnel works, not to copy it.
 
 The valuable part is the attention to structure: how many steps there are, what each asks for, what price appears where, and what follows a yes or a no.
 
@@ -32,7 +32,7 @@ Two blind spots turn careless funnel hacking into expensive imitation.
 
 **Blind spot 1: you cannot see their numbers.** A funnel that has run for a year looks like a winner. It might be. It might also lose money on the front end and be paid for by a back-end product, a sales team, investor funding or a brand built elsewhere. Long life is weak evidence, and what suits their audience may not suit yours.
 
-**Blind spot 2: the copy is not yours to take.** Lifting a competitor's wording, images or page design is an ethical problem and can be a legal one, with rules that differ by country. It is also poor marketing. Buyers who compare options see two businesses saying the same thing, and copy written for another company's customers and proof will not match yours.
+**Blind spot 2: modelling slides into copying.** Brunson draws that line himself, and under deadline it is the first thing to go. Lifting a competitor's wording, images or page design is an ethical problem and can be a legal one, with rules that differ by country. It is also poor marketing. Buyers who compare options see two businesses saying the same thing, and copy written for another company's customers and proof will not match yours.
 
 The fix is a teardown sheet that forces three separations: what you saw from what you assume, structure from wording, and their market from yours.
 

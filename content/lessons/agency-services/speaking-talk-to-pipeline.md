@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A talk is the only marketing format where a room of prospects gives you 30 uninterrupted minutes of attention. Most experts choose the event with the best name, collect compliments and go home with no conversations. Applause measures how the talk felt. Booked conversations measure whether it worked.
+A talk is one of the few marketing formats where a room of prospects gives you 30 uninterrupted minutes of attention. Most experts choose the event with the best name, collect compliments and go home with no conversations. Applause measures how the talk felt. Booked conversations measure whether it worked.
 
 ## The Baseline
 

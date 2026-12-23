@@ -11,7 +11,7 @@ objectives:
   - "Build a reduced version that keeps the core result and includes a rollover credit toward the full offer"
   - "Calculate the cannibalization rate and compare it with the break-even rate for your margins"
 builds_on:
-  - "Alex Hormozi — $100M Money Models: feature downsells, lowering the price by removing something such as the guarantee, a service component or the level of access"
+  - "Alex Hormozi — $100M Money Models: feature downsells, lowering the price by taking something out of the offer, such as the guarantee, instead of discounting the same thing"
 tags: ["downsells", "offer-design", "cannibalization", "tiering", "gross-profit"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ A lower price is only believable when the buyer can see what they gave up to get
 
 ## The Baseline
 
-Among the downsells in *$100M Money Models*, Alex Hormozi describes the feature downsell: when a buyer declines, you offer a version with something removed at a correspondingly lower price. His examples of what can come out include the guarantee, a service component, and the degree of access to people. Because the buyer watches a real piece leave the offer, the original price stays intact, and the missing piece often looks more valuable once it is gone, which sends some buyers back to the full version.
+Among the downsells in *$100M Money Models*, Alex Hormozi describes the feature downsell: when a buyer declines, you offer a version with something removed at a correspondingly lower price. The guarantee is one thing he suggests taking out, and the same logic extends to any real part of the offer, such as a service component or the level of personal access. Because the buyer watches a real piece leave the offer, the original price stays intact, and the missing piece often looks more valuable once it is gone, which sends some buyers back to the full version.
 
 ## The Upgrade
 

@@ -59,7 +59,7 @@ The difference I noticed first was ______.
 Who I would not recommend it to: ______.
 ```
 
-The blanks can only be filled from experience, which is what makes each version different. The last blank matters: a recommendation that names who should skip the product is far more believable.
+The blanks can only be filled from experience, which is what makes each version different. The last blank matters: a recommendation that names who should skip the product tends to be more believable.
 
 Every piece a partner publishes still needs a clear disclosure of the commercial relationship. Put a suggested disclosure line at the top of the kit. Disclosure rules differ by country, so check what applies to you and your partners.
 

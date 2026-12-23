@@ -22,7 +22,7 @@ A single metric tells you an ad is weak. The pattern across several metrics tell
 
 ## The Baseline
 
-John Caples spent his career writing mail-order advertising and collected what he learned in *Tested Advertising Methods*. His central position is that argument about which ad is better is a waste of time when you can count. Run two versions under comparable conditions, key each so that replies can be traced to it, and let the returns decide.
+John Caples spent his career writing and testing mail-order and other direct-response advertising and collected what he learned in *Tested Advertising Methods*. His central position is that argument about which ad is better is a waste of time when you can count. Run two versions under comparable conditions, key each so that replies can be traced to it, and let the returns decide.
 
 He was equally clear about humility. Experienced people guess wrong about which ad will win, so their opinions should not overrule the count. And he tested one thing at a time, most famously headlines, so that a difference in response could be tied to a cause.
 
@@ -108,7 +108,6 @@ How to structure the test itself belongs to the paid-social track.
 - **Editing everything at once.** If the new version changes hook, body and offer, you cannot tell which change helped.
 - **Trusting tiny samples.** Apply the gates before you look at the rates, not after you have a favourite.
 - **Crowning winners on platform-reported purchases alone.** Confirm against blended revenue and spend.
-- **Polishing an ad that is low across the board.** That pattern calls for a new concept.
 
 ## Action Step
 

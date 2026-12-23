@@ -23,7 +23,7 @@ Structure is the order in which an ad releases information. The right order depe
 
 ## The Baseline
 
-In *The Ultimate Sales Letter*, Dan Kennedy popularized a three-step formula for building a sales message. State the **problem** the reader has. **Agitate** it: make the reader feel what it costs them, so that the problem moves from a background irritation to something they want gone. Then present your product as the **solution**. Kennedy valued it because it is dependable. A writer with no better idea can always start from a painful problem and arrive at a sale, and the emotional middle step is what stops the solution from landing on an indifferent reader.
+In *The Ultimate Sales Letter*, Dan Kennedy popularized a three-step formula for building a sales message. State the **problem** the reader has. **Agitate** it: make the reader feel what it costs them, so that the problem moves from a background irritation to something they want gone. Then present your product as the **solution**. It is dependable: a writer can always start from a painful problem and arrive at a sale, and the emotional middle step stops the solution landing on an indifferent reader.
 
 The formula is sound. It was also designed for a letter, read by someone who had opened the envelope and had pages of patience.
 
@@ -95,7 +95,7 @@ The health-scare passage is gone. It predicted consequences the company could no
 
 **Group two, people who visited the site:** "Knows the product; unsure their own picky dog will eat it." That is the testimonial row. The outline opens with a customer holding a notoriously fussy terrier, states her doubt in her own words, shows the bowl being licked clean, and ends with the same trial box.
 
-Same product, same week, two skeletons, and neither spends a second on what its viewer already knows.
+Neither outline spends a second on what its viewer already knows.
 
 ## Common Mistakes
 
@@ -103,7 +103,6 @@ Same product, same week, two skeletons, and neither spends a second on what its 
 - **Agitating with consequences you cannot stand behind.** Show the lived moment and stop there.
 - **Picking comparison without a fair difference.** If the gap is marginal, demonstrate your result instead.
 - **Opening offer-first to strangers.** A discount on an unknown product is noise. Save it for people who already want the thing.
-- **Treating the skeleton as the idea.** Structure orders the beats; the angle still decides what they say.
 
 ## Action Step
 

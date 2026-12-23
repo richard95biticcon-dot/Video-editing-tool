@@ -25,11 +25,11 @@ A click is a small act of trust: the viewer leaves what they were doing to go so
 
 In *$100M Leads*, Alex Hormozi treats the call to action as a required part of any advertisement. His point is blunt: once an ad has someone's interest, it must tell them exactly what to do next, in simple and direct terms, because an interested person with no instruction does nothing. He pairs the instruction with a reason to act now rather than later, typically a real limit on quantity or time, since "later" usually means never.
 
-Both halves are right. Vague endings such as "learn more" leave interested people with no instruction at all, and an ask with no reason attached gets postponed.
+Both halves are right: a vague ending gives no instruction, and an ask with no reason gets postponed.
 
 ## The Upgrade
 
-The baseline covers what to do and why now. Most ads stop there and leave out a third thing: **what happens after the click.** The viewer is left to guess whether they will land on a checkout, a form, a quiz or a twenty-minute video, and people who have to guess either stay put or click and leave.
+The baseline covers what to do and why now. Most ads leave out a third thing: **what happens after the click.** Viewers who must guess whether they will land on a checkout, a form or a long video either stay put or click and leave.
 
 ### 1. The three-part ending
 
@@ -39,9 +39,7 @@ NOW:   a true reason to act today (or none, if there is none)
 NEXT:  what they will see, how long it takes, what it costs or commits them to
 ```
 
-Example: "Tap to take the placement check. It is ten questions, takes about four minutes, and you get your level on screen. No card needed."
-
-If you have no honest reason for "now", leave that line out. A made-up deadline or a countdown that resets is fake urgency, and it costs you the trust the rest of the ad built. A real reason can be modest: an intake date, a batch size, a seasonal cut-off.
+If you have no honest reason for "now", leave that line out. A made-up deadline or a countdown that resets is fake urgency, and it costs you the trust the rest of the ad built.
 
 ### 2. The call-to-action ladder
 
@@ -55,11 +53,11 @@ The ask must fit how much the viewer is ready to commit. Asking for too much los
 | 4 | Book a call or a visit | Considered purchase, warm viewer | Length, who they speak to, whether it is a sales call |
 | 5 | Start a trial or buy | Knows the product, low risk or low price | Price, what is included, how to cancel or return |
 
-Pick the highest rung the viewer will realistically take. When in doubt, test the rung you chose against the one below it and compare cost per eventual customer, not cost per click.
+Pick the highest rung the viewer will realistically take. When in doubt, test it against the rung below and compare cost per customer, not cost per click.
 
 ### 3. Message match
 
-Message match is a long-standing conversion-optimization practice: the page a person lands on should immediately confirm they are in the right place by repeating what the ad promised. Applied to the ending, it becomes a concrete rule: **the ad's last line and the page's first screen must agree on four things.**
+Message match is a long-standing conversion-optimization practice: the landing page should immediately confirm the visitor is in the right place by repeating what the ad promised. For the ending, that becomes a rule: **the ad's last line and the page's first screen must agree on four things.**
 
 | Check | Ad ending | Page, first screen |
 | --- | --- | --- |
@@ -70,7 +68,7 @@ Message match is a long-standing conversion-optimization practice: the page a pe
 
 ### 4. The symptom
 
-A mismatch has a recognisable signature: **click-through at or above your normal level, with on-page conversion clearly below it.** People wanted what the ad described and did not find it. Before you rewrite the page or the offer, lay the ad's final frame beside the page's first screen and run the four checks. If all four pass, the problem lies elsewhere, such as price, page speed or a hook that attracted the wrong crowd.
+A mismatch has a recognisable signature: **click-through at or above your normal level, with on-page conversion clearly below it.** People wanted what the ad described and did not find it. Before you rewrite the page or the offer, lay the ad's final frame beside the page's first screen and run the four checks. If all four pass, look elsewhere: price, page speed or the hook.
 
 ## How to Apply It
 
@@ -80,7 +78,7 @@ A mismatch has a recognisable signature: **click-through at or above your normal
 4. **Write NEXT** with a number in it: minutes, questions, price or days.
 5. **Put the ending on screen and in the voiceover**, since many people watch without sound.
 6. **Screenshot the ad's final frame and the page's first screen** side by side and tick the four match checks. Fix the page or the ad until all four agree.
-7. **Watch the two numbers together** for a week: click-through and on-page conversion.
+7. **Watch click-through and on-page conversion together** for a week.
 
 ## Worked Example
 
@@ -88,7 +86,7 @@ A mismatch has a recognisable signature: **click-through at or above your normal
 
 Click-through is 1.8 percent against an account norm of about 1.2. Of those who land, 0.5 percent enrol; other campaigns manage around 2 percent. Strong clicks, weak page: the signature of a mismatch.
 
-The side-by-side confirms it. The ad promises speaking; the page opens on a grid of eight course levels with prices and asks the visitor to choose one. A beginner who was pictured ordering paella is now being asked to self-assess and pay.
+The side-by-side confirms it. The ad promises speaking; the page opens on a grid of eight course levels with prices and asks the visitor to choose one.
 
 **Rung chosen:** 2, a placement check, because cold viewers do not know their level.
 
@@ -101,19 +99,18 @@ NEXT:  "Ten questions, about four minutes. You see your level and the
         group times that fit it. No card needed."
 ```
 
-The group size and start date are real; the school caps classes at eight.
+The start date and the cap of eight are real.
 
-**Page changes:** the headline becomes "Free placement check: find your Spanish level in four minutes", the first button reads "Start the check", and the same learner from the ad appears beside it. The level grid moves to the results screen, where it now shows only the visitor's level.
+**Page changes:** the headline becomes "Free placement check: find your Spanish level in four minutes", the first button reads "Start the check", and the same learner from the ad appears beside it. The level grid moves to the results screen.
 
 All four checks pass. The team expects click-through to dip slightly, since the ending now tells people it is a quiz, and tracks whether enrolments per click rise by more than clicks fall.
 
 ## Common Mistakes
 
 - **Ending on "learn more" alone.** Say what they will learn and how long it takes.
-- **Two asks in one ending.** "Follow us and shop the sale" splits attention. One action.
+- **Two asks in one ending.** One action.
 - **Inventing urgency.** Use a real limit or none. Never a deadline that quietly resets.
 - **Hiding the commitment.** If the click leads to a sales call or requires a card, say so in the ad. You lose some clicks and keep the right ones.
-- **Sending every ad to the home page.** The destination should be the page that matches this ad's ending.
 
 ## Action Step
 

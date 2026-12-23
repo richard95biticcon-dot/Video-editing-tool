@@ -44,7 +44,7 @@ The three words are easy to agree with and hard to use on a Tuesday when a send 
 
 A stream scoring 5-6 is healthy. A 3-4 needs work on its lowest test. A 0-2 should be paused or rebuilt, because it is spending permission the other streams earned.
 
-**2. Pair each test with a signal, because filters now vote too.** Godin's original describes a relationship between sender and reader. Today a third party sits between them. Mailbox providers watch how people respond to your mail and use that to decide whether the next email lands in the inbox, a promotions tab or spam. Permission can be withdrawn by software before a single person unsubscribes. So each test gets a number to watch:
+**2. Pair each test with a signal, because filters now vote too.** Godin's original describes a relationship between sender and reader. Today a third party sits between them. Mailbox providers watch how people respond to your mail and use that, among other signals, to decide whether the next email reaches the inbox or the spam folder. Permission can be withdrawn by software before a single person unsubscribes. So each test gets a number to watch:
 
 | Test | Signal to watch | When it drops |
 | --- | --- | --- |

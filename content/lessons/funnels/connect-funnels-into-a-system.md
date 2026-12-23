@@ -28,7 +28,7 @@ He pairs each rung with its own funnel, because the selling job changes as you c
 
 ## The Upgrade
 
-The ladder shows the rungs. It does not show the wiring between funnels, and in practice the wiring is missing. Funnels get built one at a time, months apart, sometimes by different people or agencies, and each one is finished when its own checkout works. Nobody owns the gaps.
+The ladder shows the rungs. The wiring between the funnels is left to whoever builds them, and in practice it is often missing. Funnels get built one at a time, months apart, sometimes by different people or agencies, and each one is finished when its own checkout works. Nobody owns the gaps.
 
 The fix is a **system map** plus an **orphan check**.
 

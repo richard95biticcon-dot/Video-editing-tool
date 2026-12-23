@@ -32,7 +32,7 @@ Maister's purpose was operational. Each type calls for a different ratio of seni
 
 ## The Upgrade
 
-Maister wrote about how to run each kind of practice. He did not lay out how to market one. The same logic extends naturally: if the three types are bought for different reasons, each needs its own message, proof, channel and fee logic.
+Maister's focus was how to run each kind of practice. He noted the basic appeal each type makes to clients, but did not build a marketing plan around it. The same logic extends naturally: if the three types are bought for different reasons, each needs its own message, proof, channel and fee logic.
 
 ### The marketing map
 

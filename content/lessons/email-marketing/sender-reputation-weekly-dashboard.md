@@ -35,7 +35,7 @@ The established advice follows: mail people who asked, remove bad addresses, and
 
 ## The Upgrade
 
-The principle is correct and almost impossible to act on, because you cannot see your reputation directly. What you can see are four numbers in your own platform. Turn them into a dashboard with triggers, then add a tree that tells you where to look.
+You cannot see your reputation directly. You can see four numbers in your own platform. Turn them into a dashboard with triggers, then add a tree that tells you where to look.
 
 ### The four signals
 
@@ -88,8 +88,7 @@ These multipliers are a starting point, not a standard. One override applies: if
 2. **Fill in eight past sends** and calculate medians, amber and red levels. Write the levels at the top of the sheet.
 3. **Pick a fixed day.** Update the sheet after your main weekly send has had 48 hours to collect clicks and complaints.
 4. **Colour each cell.** One amber: note it and watch. Two ambers in the same signal on consecutive weeks, or any red: run the tree before the next send.
-5. **Log the cause and the fix** in a notes column, so that the next drop can be compared with this one.
-6. **Recalculate medians each quarter**, leaving out any weeks marked red.
+5. **Log the cause and the fix** in a notes column.
 
 ## Worked Example
 
@@ -99,14 +98,13 @@ In week 11 the overall click rate reads 2.7 percent, which looks like an ordinar
 
 The owner runs the tree. Question 1: yes, one provider. Question 2: no sending changes. Question 3: hard bounces were 0.7 percent, also red. So it is a list problem. The notes column shows that two weeks earlier, 900 addresses from a trade-fair giveaway were imported, typed up from paper forms.
 
-The fix targets the cause. The fair contacts are pulled out of the main list and paused, bounced addresses are removed, and for two weeks only subscribers who clicked or bought in the last 90 days receive the Thursday email. By week 14 the Microsoft click rate is back near 2.9 percent. The newsletter content never changed, which is the point: rewriting subject lines would have cost three weeks and fixed nothing.
+The fix targets the cause. The fair contacts are pulled out of the main list and paused, bounced addresses are removed, and for two weeks only subscribers who clicked or bought in the last 90 days receive the Thursday email. By week 14 the Microsoft click rate is back near 2.9 percent. Rewriting subject lines would have fixed nothing.
 
 ## Common Mistakes
 
 - **Watching only the overall click rate.** A collapse at one provider hides inside the average. Always split by provider.
 - **Using opens as the engagement signal.** Machine-generated opens keep the number high while real attention falls. Use clicks.
 - **Borrowing someone else's benchmark.** A daily sender and a monthly one have different normal levels. Set triggers from your own medians.
-- **Changing three things at once after a drop.** You will not know which fix worked. Run the tree, make the one change it points to, and wait two sends.
 - **Treating unsubscribes as damage.** An unsubscribe is a clean exit. Hiding the link pushes people to the spam button, which costs far more.
 
 ## Action Step

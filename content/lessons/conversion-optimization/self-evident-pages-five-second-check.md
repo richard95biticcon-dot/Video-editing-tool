@@ -59,7 +59,7 @@ The principle is easy to agree with and hard to apply, because "self-evident" is
 
 ### The phone correction
 
-Krug's examples come from desktop pages, where headline, supporting line and button usually share one view. On a phone they often do not. A tall image, a sticky header, a cookie notice and the browser's own bars can leave room for a headline and nothing else. So run the check with a **screenshot taken on a real phone**, with the notices and bars included, exactly as a first-time visitor sees it. If the action is not in that screenshot, question three will fail no matter how good the button is.
+Most of Krug's examples are desktop pages, where headline, supporting line and button usually share one view; the book's later edition adds a chapter on mobile. On a phone they often do not. A tall image, a sticky header, a cookie notice and the browser's own bars can leave room for a headline and nothing else. So run the check with a **screenshot taken on a real phone**, with the notices and bars included, exactly as a first-time visitor sees it. If the action is not in that screenshot, question three will fail no matter how good the button is.
 
 ### What the check cannot tell you
 

@@ -31,11 +31,13 @@ In *DotCom Secrets*, Russell Brunson sorts traffic by temperature:
 
 His point is that the same offer page cannot serve all three. What a person sees just before the offer sets the frame for how they read it, so each temperature needs a different **pre-frame bridge**: the content between the click and the pitch. Hot traffic needs almost none. Warm traffic needs an introduction that borrows the endorser's trust. Cold traffic needs the most, because nothing you claim is yet believed.
 
+Brunson draws on Eugene Schwartz here and treats temperature and awareness as rising together: in his description cold traffic knows little beyond its own problem, while hot traffic already knows you and what you sell.
+
 ## The Upgrade
 
-Temperature measures the relationship. It says nothing about what the person understands. A subscriber who has opened your emails for a year, as hot as traffic gets, may have no idea they have the problem your new product solves. A total stranger typing an exact product category into a search box is ice cold and ready to compare prices.
+One scale for both works on average and fails in the cases that cost you money. Temperature measures the relationship. Taken alone, it says nothing about what the person understands. A subscriber who has opened your emails for a year, as hot as traffic gets, may have no idea they have the problem your new product solves. A total stranger typing an exact product category into a search box is ice cold and ready to compare prices.
 
-Eugene Schwartz covered the missing axis in *Breakthrough Advertising*, where he describes how aware a prospect is, from knowing nothing about the problem through to knowing your product well. Compressed to three levels for this grid:
+So score awareness as a second axis. In *Breakthrough Advertising*, Eugene Schwartz describes how aware a prospect is, from knowing nothing about the problem through to knowing your product well. Compressed to three levels for this grid:
 
 - **Problem-unaware:** they do not know they have the problem, or think it is normal.
 - **Problem- or solution-aware:** they feel the problem and may know kinds of solutions, but not yours.

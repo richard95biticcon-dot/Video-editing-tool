@@ -22,13 +22,13 @@ Nobody reads a subject line alone. In the inbox a reader sees three fields at a 
 
 ## The Baseline
 
-John Caples spent decades running mail-order advertisements where every response could be counted, and he wrote up what he learned in *Tested Advertising Methods*. His conclusion about headlines is the starting point for most subject-line advice. Headlines that work do one of three things:
+John Caples spent decades writing and testing direct-response advertisements, where replies and orders could be counted, and he wrote up what he learned in *Tested Advertising Methods*. His conclusion about headlines is the starting point for most subject-line advice. Headlines that work do one of three things:
 
 - **Self-interest:** they offer the reader something they want.
 - **News:** they announce something new.
 - **Curiosity:** they make the reader want to find out more.
 
-Caples ranked them. Self-interest is the strongest, news comes second, and curiosity on its own is the riskiest, because a headline that only teases can attract the wrong readers or nobody at all. His practical advice was to combine curiosity with a benefit rather than rely on it alone.
+Caples ranked them. Self-interest is the strongest, news comes second, and curiosity comes third. On its own, in his experience, it is seldom enough to pull a response. His practical advice was to combine curiosity with a benefit rather than rely on it alone.
 
 ## The Upgrade
 

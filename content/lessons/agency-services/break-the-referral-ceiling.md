@@ -22,13 +22,13 @@ Referrals are the best clients you will get and the worst plan you can have. The
 
 ## The Baseline
 
-Alan Weiss, in *Million Dollar Consulting*, describes **market gravity**: instead of chasing buyers, a consultant builds a set of activities that pull buyers in. He pictures it as a wheel with many spokes, among them publishing, speaking, referrals, networking, teaching, newsletters and trade association involvement, and he advises working several at once so that no single source carries the practice.
+Alan Weiss, in *Million Dollar Consulting*, describes **market gravity**: instead of chasing buyers, a consultant builds a set of activities that pull buyers in. He pictures it as a wheel with many spokes, among them publishing, speaking, referrals, networking, teaching, newsletters and trade association involvement, and he advises keeping several working at once instead of relying on one.
 
 The reasoning is sound. Pull beats push for expertise, because a buyer who comes to you has already granted you some authority. And diversity protects you when one source dries up.
 
 ## The Upgrade
 
-The wheel was drawn for a consultant with a full week to give to marketing. A small firm with delivery commitments that tries eight spokes does each one badly for three weeks and returns to waiting for the phone. The upgrade is a sequence: measure the dependence, add exactly one spoke, and prove it before adding another.
+The wheel shows what is possible; it does not tell a firm with little marketing time where to start. A small firm with delivery commitments that tries eight spokes does each one badly for three weeks and returns to waiting for the phone. The upgrade is a sequence: measure the dependence, add exactly one spoke, and prove it before adding another.
 
 ### Step one: two numbers from your last twenty clients
 

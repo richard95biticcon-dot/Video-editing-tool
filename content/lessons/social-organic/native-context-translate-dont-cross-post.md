@@ -98,7 +98,6 @@ It reaches 2,400 people and earns 110 responses: 4.6 percent. The founder repeat
 - **Changing only the length.** A trimmed LinkedIn post is still a LinkedIn post. Change the opening, format and ending.
 - **Translating everything.** Some ideas fail the job check. Leave them on the platform where they belong.
 - **Carrying the ask over unchanged.** A closing line that works on LinkedIn can be dead text in an Instagram caption. Use the last row of the checklist.
-- **Letting the idea drift.** If the translated post makes a different claim, you have written a new post and the comparison tells you nothing.
 - **Judging by raw likes.** Platforms differ in audience size. Compare rates per impression, within the same platform.
 
 ## Action Step

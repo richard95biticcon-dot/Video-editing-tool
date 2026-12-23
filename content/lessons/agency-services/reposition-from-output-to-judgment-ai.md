@@ -22,7 +22,7 @@ If a client can produce an acceptable version of your deliverable with an AI too
 
 ## The Baseline
 
-In *Flawless Consulting*, Peter Block describes three roles a consultant can take. In the **expert** role, the client hands over a problem and the consultant decides how to solve it. In the **pair-of-hands** role, the client has already decided what is needed and the consultant carries it out. In the **collaborative** role, the two work on the problem jointly, combining the consultant's specialist knowledge with the client's knowledge of the organization.
+In *Flawless Consulting*, Peter Block describes three roles a consultant can take, a distinction he credits to Edgar Schein. In the **expert** role, the client hands over a problem and the consultant decides how to solve it. In the **pair-of-hands** role, the client has already decided what is needed and the consultant carries it out. In the **collaborative** role, the two work on the problem jointly, combining the consultant's specialist knowledge with the client's knowledge of the organization.
 
 Block's observation is that the pair-of-hands role gives the consultant the least influence, because the client controls the diagnosis and the plan.
 
@@ -56,7 +56,7 @@ If all three answers are no, plan to retire the line.
 
 ### 3. The disclosure statement
 
-Tell clients plainly where AI is used. Buyers assume it anyway, and saying so lets you point to what the humans are responsible for.
+Tell clients plainly where AI is used. Many buyers already assume it, and saying so lets you point to what the humans are responsible for.
 
 ```text
 How we use AI in your work

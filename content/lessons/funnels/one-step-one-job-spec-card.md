@@ -28,7 +28,7 @@ Kennedy's reasoning is that confused people do nothing. An advert that looks han
 
 ## The Upgrade
 
-Kennedy's rules were written with a single piece in mind: one letter, one advert, one postcard. A funnel is a chain of pieces, and chains fail in two ways a single piece cannot.
+Kennedy applies these rules piece by piece: to each letter, each advert, each postcard. A funnel is a chain of pieces, and chains fail in two ways a single piece cannot.
 
 **The step does two jobs.** A page asks the visitor to book a call *and* join the newsletter *and* follow on social. Each request is reasonable alone. Together they hand the visitor a decision about which to pick, and the easiest choice, usually the least valuable one, wins.
 

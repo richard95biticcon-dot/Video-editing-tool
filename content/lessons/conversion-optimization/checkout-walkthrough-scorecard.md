@@ -25,9 +25,9 @@ A shopper in your checkout has chosen the product and accepted the price. What s
 
 Two sources anchor this topic.
 
-The **Baymard Institute** has run checkout usability studies and shopper surveys for many years. The reasons for abandonment it reports recur from study to study: extra costs such as shipping, tax and fees appearing late; being made to create an account; a checkout that is long or complicated; not being able to see the total up front; errors and crashes; doubts about handing over card details; and too few ways to pay. Its work also points out that many checkouts ask for far more form fields than the purchase requires.
+The **Baymard Institute** has run checkout usability studies and shopper surveys for many years. The reasons for abandonment it reports recur from study to study: extra costs such as shipping, tax and fees; being made to create an account; a checkout that is long or complicated; not being able to see the total up front; errors and crashes; doubts about handing over card details; and too few ways to pay. Its work also points out that many checkouts ask for far more form fields than the purchase requires.
 
-**Jared Spool's** article *The $300 Million Button* describes a retailer whose checkout opened with a login form. Usability testing showed that first-time buyers resented being asked to register just to pay, and returning customers often could not remember which email or password they had used. Replacing the registration demand with a way to continue without an account, and offering account creation afterwards, removed the block.
+**Jared Spool's** article *The $300 Million Button* describes a retailer whose checkout opened with a login form. Usability testing showed that first-time buyers resented being asked to register just to pay, and returning customers often could not remember which email or password they had used. Replacing the registration demand with a way to continue without an account, and making account creation optional, removed the block.
 
 ## The Upgrade
 

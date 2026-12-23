@@ -24,7 +24,7 @@ Joint ventures seldom fall apart over the idea. They fall apart three months in,
 
 In *Getting to Yes*, Roger Fisher and William Ury describe principled negotiation. Its central move is to separate **positions** from **interests**. A position is the demand someone states: "I want half." An interest is the reason behind it: cash to cover a cost, protection from a risk, a wish to look good to their own customers.
 
-Positions collide head-on, so bargaining over them becomes a tug of war that ends in a grudging midpoint. Interests are different. Two parties usually hold several, they rank them differently, and many do not conflict at all. That makes room for the book's second move: invent options that serve both sides before deciding anything. Fisher and Ury also advise settling disputes with objective criteria rather than willpower.
+Positions collide head-on, so bargaining over them becomes a tug of war that ends in a grudging midpoint. Interests are different. Two parties usually hold several, they rank them differently, and many do not conflict at all. That makes room for another of the book's principles: invent options that serve both sides before deciding anything. Fisher and Ury also advise settling disputes with objective criteria rather than willpower.
 
 ## The Upgrade
 

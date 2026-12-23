@@ -58,7 +58,7 @@ Score a script one point per yes.
 
 7. A distinctive asset is visible or audible in the first three seconds and again at the offer.
 
-Pass mark: all three Keep items, at least two Add items, and the Anchor. Music with a melody and real dialogue are bonus features; use them where the placement plays sound.
+Pass mark: all three Keep items, at least two Add items, and the Anchor.
 
 ### The measurement window
 
@@ -99,7 +99,6 @@ Cost per trial is 6 percent worse, inside the tolerance. The team keeps the ad r
 - **Cutting the offer to make room for the story.** The scene replaces the feature list, never the offer or the call to action.
 - **Saving the brand for the end card.** Viewers who leave at second four get an anonymous feeling. Put the asset inside the opening scene.
 - **Judging the rework at seven days.** You will measure only the half that was already good. Set the twelve-week readout before launch.
-- **Mistaking sentiment for emotion.** Slow piano over stock footage is not a character in a place. Show a person something happens to.
 - **Changing assets every campaign.** A cue becomes distinctive through repetition. Pick one and keep it for a year.
 
 ## Action Step

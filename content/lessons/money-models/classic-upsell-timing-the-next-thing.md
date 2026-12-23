@@ -23,7 +23,7 @@ An upsell is accepted when the buyer can already feel the problem it solves. Off
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi describes the classic upsell as offering the thing a customer needs in order to get full use of what they have just bought. The first purchase solves one problem and exposes the next one, and the upsell is the answer to that next one. A person who buys a tent now needs something to sleep on.
+In *$100M Money Models*, Alex Hormozi describes the classic upsell as offering the thing a customer needs in order to get full use of what they have just bought. The first purchase solves one problem and exposes the next one, and the upsell is the answer to that next one. To illustrate: a person who buys a tent now needs something to sleep on.
 
 Retail has worked this way for a long time under the name suggestive selling: the person at the counter names one relevant addition while your wallet is still open.
 

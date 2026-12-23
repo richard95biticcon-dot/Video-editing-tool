@@ -11,7 +11,7 @@ objectives:
   - "Identify the constraint in an offer sequence by estimating the gain from fixing each slot"
   - "Apply the repair order: offer rate first, then take rate, then the offer itself, and price last"
 builds_on:
-  - "Eliyahu Goldratt — The Goal: the theory of constraints, a system improves only when its constraint improves"
+  - "Eliyahu Goldratt and Jeff Cox — The Goal: the theory of constraints, a system improves only when its constraint improves"
 tags: ["money-models", "scorecard", "offer-rate", "take-rate", "theory-of-constraints", "cash-flow"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Most weak money models are not short of offers. They are short of customers who 
 
 ## The Baseline
 
-In his business novel *The Goal*, Eliyahu Goldratt set out what became the theory of constraints. Any system that produces something has one step that limits its output more than the others. Improve that step and the whole system produces more. Improve any other step and you have spent effort for no gain, because the limit has not moved. His method is to find the constraint, get everything you can from it as it stands, and only then invest in expanding it. Once it is no longer the limit, you look for the new one.
+In the business novel *The Goal*, written with Jeff Cox, Eliyahu Goldratt set out what became the theory of constraints. Any system that produces something has one step that limits its output more than the others. Improve that step and the whole system produces more. Improve any other step and you have spent effort for no gain, because the limit has not moved. His method is to find the constraint, get everything you can from it as it stands, and only then invest in expanding it. Once it is no longer the limit, you look for the new one.
 
 Goldratt wrote about factories. The logic applies to any chain of dependent steps, which is what an offer sequence is.
 

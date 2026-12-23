@@ -35,7 +35,7 @@ The research also examined how behavioural biases, such as social proof and auth
 
 The model explains why your funnel leaks in the middle. It does not say what to put where. The loop-exit checklist does.
 
-Across most categories, evaluating buyers leave to answer one of four questions:
+The research describes the loop; it does not list the questions. As a working grouping of our own, the questions that pull evaluating buyers away fall into four kinds:
 
 | Loop question | Where they go to answer it | The asset that answers it in your funnel |
 | --- | --- | --- |

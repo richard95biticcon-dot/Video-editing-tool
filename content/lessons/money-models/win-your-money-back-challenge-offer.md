@@ -22,7 +22,7 @@ A win-your-money-back offer charges the customer up front and returns the money 
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi describes this as one of his attraction offers. The customer pays for a fixed-length program. If they do what the program asks, they earn the fee back, and he generally prefers to return it as credit toward whatever they buy next instead of as cash.
+In *$100M Money Models*, Alex Hormozi describes this as one of his attraction offers. The customer pays for a fixed-length program with stated criteria, which in his version can be actions, results or both. If they meet them, they earn the fee back, and he generally prefers to return it as credit toward whatever they buy next instead of as cash.
 
 The logic has three parts. Payment up front gives you cash before you deliver. Money at stake raises effort, so more customers do the work and get the result. And a customer holding a credit, with a fresh result, has a strong reason to stay.
 

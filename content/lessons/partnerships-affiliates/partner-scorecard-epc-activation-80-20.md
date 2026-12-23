@@ -23,7 +23,7 @@ Partner results are never evenly spread, so partner management should not be eit
 
 ## The Baseline
 
-In *80/20 Sales and Marketing*, Perry Marshall builds on Pareto's observation that a small share of causes produces a large share of results. He adds two points that matter here. First, the distribution is a power law, not a quirk: it shows up in customers, products, salespeople and partners alike. Second, it is fractal. Take the top 20 percent, and the same imbalance appears inside it, so a handful of partners at the very top can outweigh everyone else combined.
+In *80/20 Sales and Marketing*, Perry Marshall builds on the 80/20 principle, which grew out of Vilfredo Pareto's observation of how unevenly wealth was distributed: a small share of causes produces a large share of results. He adds two points that matter here. First, the distribution is a power law, not a quirk: it shows up in customers, products, salespeople and partners alike. Second, it is fractal. Take the top 20 percent, and the same imbalance appears inside it, so a handful of partners at the very top can outweigh everyone else combined.
 
 Most program owners nod at this and then keep sending the same newsletter to all partners. The observation changes nothing until it changes your calendar.
 

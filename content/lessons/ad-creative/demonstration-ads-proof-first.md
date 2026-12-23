@@ -22,9 +22,9 @@ A claim asks the viewer to trust you. A demonstration lets them trust their own 
 
 ## The Baseline
 
-In *Ogilvy on Advertising*, David Ogilvy lists the kinds of television commercial that, in his experience and the research available to him, persuaded better than average. Demonstrations are on that list: commercials that show how well the product performs. His reasoning is practical. Viewers are sceptical of what advertisers say and far less sceptical of what they watch a product do. He also encouraged making the demonstration interesting to watch in its own right rather than a dry laboratory exercise.
+In *Ogilvy on Advertising*, David Ogilvy lists the kinds of television commercial that, in his experience and the research available to him, persuaded better than average. Demonstrations are on that list: commercials that show how well the product performs. The logic behind the format is practical: viewers are sceptical of what advertisers say and far less sceptical of what they watch a product do.
 
-In the commercials he was describing, the demonstration usually sat in the middle: a set-up, the test, then the brand and the sell.
+Those commercials ran inside programmes, to viewers who were already seated and watching, so a demonstration could afford a set-up before the test and its result.
 
 ## The Upgrade
 
@@ -41,7 +41,7 @@ That only works if the demonstration is built for it. Score yours on four points
 | **3. Repeatable by the buyer** | Ordinary conditions the buyer could recreate at home or at work | Special equipment, ideal lighting, a trained operator |
 | **4. Nothing rigged** | Real product, real conditions, any edit disclosed | Substitutes, hidden help, cuts that hide failures |
 
-All four must pass. A demo that fails point 1 is not a hook. A demo that fails point 4 should not be made.
+All four must pass. A demo that fails point 1 is not a hook; one that fails point 4 should not be made.
 
 ### Where the line is on rigging
 
@@ -96,7 +96,6 @@ The ad opens on the click at second zero. From second eight the founder explains
 
 - **Narrating the demo instead of showing it.** If the voiceover carries the proof, redesign the test so the picture does.
 - **Demonstrating a claim nobody doubts.** Test the promise your buyers question, not the one that films nicely.
-- **Stacking three tests into one ad.** One claim, one test. Make a second ad for the second claim.
 - **Using ideal conditions.** Film where and how the buyer would use it, including the mess.
 - **Hiding the limits.** State what the demo does not prove. It costs little and protects belief in the part it does.
 

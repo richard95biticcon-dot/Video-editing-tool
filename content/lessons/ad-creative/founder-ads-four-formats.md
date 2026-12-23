@@ -24,11 +24,11 @@ The founder is the one presenter a competitor cannot hire. But "put the founder 
 
 In *DotCom Secrets*, Russell Brunson describes the **Attractive Character**: the person an audience follows, as opposed to a faceless company. The character has a backstory the audience can relate to, speaks in stories drawn from their own life, admits flaws, and takes clear positions that some people will disagree with. Brunson's point is that people form a relationship with a person far more readily than with a logo, and that relationship carries the selling.
 
-He developed the idea mainly for email sequences, webinars and long-form content, where the audience has already opted in and meets the character over many touches.
+He presents the idea mainly in the context of communicating with a list, such as email sequences, where the audience has already opted in and meets the character over many touches.
 
 ## The Upgrade
 
-A paid ad gets one touch with a stranger. There is no room for a backstory arc, and a founder who opens with their life story loses the viewer before the product appears. The adaptation is to take **one** element of the character per ad and give it one job.
+A paid ad gets one touch with a stranger. There is no room for a backstory arc, and a founder who opens with their life story loses the viewer before the product appears. The adaptation is to take **one** aspect of the character per ad and give it one job.
 
 ### The four formats
 
@@ -37,7 +37,7 @@ A paid ad gets one touch with a stranger. There is no room for a backstory arc, 
 | **Why I built this** | Backstory | Viewers know the problem but not you | The moment the problem hit the founder personally |
 | **Answering the top objection** | A clear point of view | Viewers know you and hesitate | The objection, stated bluntly in the buyer's words |
 | **Behind the scenes** | Flaws and candour | Your claim is about quality or care | The founder in the workplace, mid-task |
-| **The direct offer** | Authority to make a promise | Warm audiences, a real deal or launch | What is on offer and until when |
+| **The direct offer** | The person standing behind the promise (our addition, not one of Brunson's elements) | Warm audiences, a real deal or launch | What is on offer and until when |
 
 **Decision rule:** ask what is stopping the sale. If they do not know you exist, use *why I built this*. If they doubt one thing, use the *objection* format. If they doubt the quality, go *behind the scenes*. If they are simply waiting, make the *direct offer*. A direct offer to cold viewers is the most common mismatch: the founder is asking a favour from people who have no reason to grant it yet.
 

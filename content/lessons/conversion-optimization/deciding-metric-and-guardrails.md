@@ -45,7 +45,7 @@ Revenue per visitor needs more sample than order rate for the same relative lift
 
 **The ladder rule:** run the sample-size calculation for each rung, starting at the top, and decide on the deepest rung that fits inside your maximum test length. Record the rungs above it as supporting evidence only. If only rung 4 fits, do not test: a click-only verdict is not worth a test slot, so make the change bolder or use another method.
 
-When you decide on rung 3, add a condition: the rung below must not move the wrong way. More carts with fewer orders is a loss.
+When you decide on rung 3, add a condition: the next deeper rung, rung 2, must not move the wrong way. More carts with fewer orders is a loss.
 
 ### Two standing guardrails
 

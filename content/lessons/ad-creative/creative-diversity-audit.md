@@ -43,12 +43,12 @@ Give every live ad one value on each of four dimensions:
 | **Format** | What kind of ad is it? | Creator testimonial, demo, static, founder, comparison |
 | **Presenter** | Who or what carries it? | Founder, customer, expert, product only |
 
-Situation and angle are the **message** coordinates. Format and presenter are the **execution** coordinates. Angle, Concept, Format, Hook: The Four Layers That Tell You What You Are Really Testing defines these terms; here you use them as map references.
+Situation and angle are the **message** coordinates. Format and presenter are the **execution** coordinates.
 
 ### The near-duplicate rule
 
 - Two ads that match on **all four** coordinates are **versions**. Count them as one.
-- Two ads that match on **both message coordinates** are **near-duplicates**, even when format or presenter differs. They can lift results, but they speak to the same person for the same reason.
+- Two ads that match on **both message coordinates** are **near-duplicates**, even when format or presenter differs.
 - An ad is a **distinct concept** only when its situation or its angle is not already in the account.
 
 Your real diversity number is the count of distinct situation-and-angle pairs that are receiving meaningful delivery, not the count of ads.
@@ -62,7 +62,7 @@ Draw situations as rows and angles as columns. Mark each cell that has a live ad
 1. **Spend concentration.** The share of the last 30 days' spend taken by your top three ads, read alongside how many distinct concepts received at least 5 percent each. High concentration on one message pair is not a fault in itself, but it means your results rest on one kind of buyer.
 2. **New-customer share by concept.** Of the orders you can tie to a concept, what proportion came from first-time customers? Use your own order data and a post-purchase question about what brought them in, because platform attribution alone sees only part of the picture. A new concept that earns orders at a similar cost but from the same returning buyers has added volume, not reach.
 
-One honest limit: the platform still decides delivery. A distinct concept that gets no spend after a fair run has told you something too. Either the cell is weak or the execution was.
+The platform still decides delivery. A distinct concept that gets no spend after a fair run means the cell is weak or the execution was.
 
 ## How to Apply It
 
@@ -98,7 +98,6 @@ After 30 days the small-flat concept holds 14 percent of spend, and 81 percent o
 - **Counting ads instead of message pairs.** Report distinct concepts with delivery; that is the number that describes reach.
 - **Treating a new creator as a new concept.** A different face saying the same thing to the same person is a near-duplicate. Change the situation or the angle first.
 - **Filling every empty cell.** Some cells are empty because nobody lives there. Require research evidence and a provable claim before briefing.
-- **Coding from the brief.** Code what the finished ad shows in its opening seconds, not what the brief intended.
 - **Judging a new concept only on cost per purchase.** Add new-customer share, or you will keep rewarding ads that re-sell to people you already had.
 
 ## Action Step

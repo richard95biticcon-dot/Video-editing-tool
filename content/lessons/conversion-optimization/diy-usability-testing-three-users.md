@@ -23,9 +23,9 @@ Analytics tells you that forty percent of people leave on step two. It cannot te
 
 ## The Baseline
 
-Steve Krug's *Rocket Surgery Made Easy* strips usability testing down to something a non-specialist can run. Set aside one morning on a regular schedule. Bring in three people, one at a time. Give each a few tasks, ask them to think aloud, and stay quiet. Have colleagues observe, then meet straight afterwards and agree on the most serious problems to fix before the next round. He argues for recruiting loosely rather than hunting for perfect matches, and for making the smallest change that removes a problem instead of redesigning.
+Steve Krug's *Rocket Surgery Made Easy* strips usability testing down to something a non-specialist can run. Set aside one morning on a regular schedule. Bring in three people, one at a time. Give each a few tasks, ask them to think aloud, and stay quiet. Have colleagues observe, then meet straight afterwards and agree on the most serious problems to fix before the next round. He favours the smallest change that removes a problem over a redesign.
 
-The reasoning behind small numbers comes from Jakob Nielsen and Thomas Landauer, whose research modelled how problems surface as users are added. The first few participants reveal a large share of the problems, and each additional one mostly repeats what you have already seen. Several small rounds with fixes in between therefore beat one large study.
+The best-known research behind small numbers comes from Jakob Nielsen and Thomas Landauer, who modelled how problems surface as users are added. The first few participants reveal a large share of the problems, and each additional one mostly repeats what you have already seen. Several small rounds with fixes in between therefore beat one large study.
 
 ## The Upgrade
 
@@ -41,8 +41,6 @@ GOAL:      Using this site, [the outcome they want, in everyday words].
 CONSTRAINT: [One real-world detail they must respect: budget, date, person].
 STOP WHEN: [An observable end state, one click before any real commitment].
 ```
-
-The constraint matters. It forces the participant to use the parts of the page where decisions are made, such as options, prices and dates.
 
 ### 2. A severity score
 
@@ -114,7 +112,6 @@ One participant also said the clinic should lead with its low prices. Catalina r
 - **Helping when they struggle.** The struggle is the data. Wait, then ask what they are thinking.
 - **Ranking by memorability.** Use the severity score, calculated the same day.
 - **Treating stated preferences as results.** "I like this one better" is not evidence of what converts.
-- **Testing once.** One round finds the first layer of problems. Fix, then run another round on the repaired path.
 
 ## Action Step
 

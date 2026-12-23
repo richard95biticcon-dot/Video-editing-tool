@@ -99,7 +99,6 @@ The fix: a pilot mode that runs reminders for ten chosen patients and shows a pr
 - **Averaging the five scores.** An average of 3.4 hides the 1 that stops everyone. Act on the minimum.
 - **Promoting a low-compatibility feature harder.** More reach sends more users into the same friction. Fix the fit, then announce.
 - **Blending segments.** Admins and end users can score the same feature very differently. One sheet per segment.
-- **Treating the score as permanent.** Rescore after each intervention; the lowest attribute moves.
 
 ## Action Step
 

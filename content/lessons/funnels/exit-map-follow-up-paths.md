@@ -24,7 +24,7 @@ A funnel drawing shows the path people take when they say yes at every step. Mos
 
 Dan Kennedy's direct-response teaching, set out in *No B.S. Direct Marketing*, treats follow-up as a rule rather than an option. A single mailing, ad or sales conversation is not a campaign. People are busy, distracted and undecided on the day your message arrives, so the marketer who contacts them again, in sequence, collects sales that the one-shot marketer paid to generate and then abandoned.
 
-Its limit is that it tells you *to* follow up, not *whom*, *about what*, or *when to stop*. In practice that produces one generic sequence that everybody on the list receives, whether they never opened the first email or were turned away at the door.
+Taken on its own, the rule tells you *to* follow up; *whom*, *about what* and *when to stop* are left for you to work out. In practice that often produces one generic sequence that everybody on the list receives, whether they never opened the first email or were turned away at the door.
 
 ## The Upgrade
 

@@ -65,7 +65,7 @@ That last clause is the honest limit of the rule. If you have fifteen customers,
 | --- | --- | --- | --- | --- |
 | Customers | 1,100 customers | 100 new buyers from ads | About $2,200 in ad spend at her recent $22 per new customer | Spend first, with repeat orders spread over the year |
 | Transaction | $35.20 an order | A second bag offered in the cart at $14, taken on roughly 23 percent of orders | An afternoon of setup and $2 off a bag | Same day |
-| Frequency | 3.3 orders a year | About 5 percent of customers moving to a monthly subscription | A 10 percent subscriber discount and one email sequence | 30 to 60 |
+| Frequency | 3.3 orders a year | About 3 percent of customers moving to a monthly subscription | A 10 percent subscriber discount and one email sequence | 30 to 60 |
 
 Each lift is worth the same $9,600. The costs are not close. New customers need $2,200 paid up front. The cart offer needs no cash, only a small discount on bags that would not otherwise have sold, and it pays from the first order. The subscription costs a discount and takes a month or two to show up.
 
