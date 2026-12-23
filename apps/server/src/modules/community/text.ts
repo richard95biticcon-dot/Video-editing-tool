@@ -8,8 +8,13 @@ export function excerptOf(markdown: string, max = EXCERPT_LENGTH): string {
     .replace(/(^|\n)(```|~~~)[^\n]*\n[\s\S]*?(\n\2[^\n]*|$)/g, ' ')
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>\n]+>/g, ' ')
-    .replace(/^\s{0,3}(#{1,6}|>+|[-*+]|\d+[.)])\s+/gm, '')
+    .replace(/<\/?[a-zA-Z][^>\n]*>/g, ' ')
+    // table separator rows, then the cell borders of the remaining rows
+    .replace(/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/gm, ' ')
+    .replace(/\|/g, ' ')
+    // quote markers (also on otherwise empty lines), heading and list markers, task boxes
+    .replace(/^(\s{0,3}>)+\s?/gm, '')
+    .replace(/^\s{0,3}(#{1,6}|[-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?/gm, '')
     .replace(/^\s*([-*_])(\s*\1){2,}\s*$/gm, ' ')
     .replace(/[*_~`]+/g, '')
     .replace(/\s+/g, ' ')

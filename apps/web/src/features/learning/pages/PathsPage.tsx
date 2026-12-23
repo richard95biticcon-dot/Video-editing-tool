@@ -171,7 +171,7 @@ export default function PathsPage() {
           />
         </Card>
       ) : (
-        <div className="grid gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 gap-5 lg:gap-6">
           {paths.data.map((path) => (
             <PathCard key={path.id} path={path} open={isOpen(path)} onToggle={() => setToggled((current) => ({ ...current, [path.id]: !isOpen(path) }))} />
           ))}

@@ -5,7 +5,7 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 // A relative import (not '@guild/shared') so Vite bundles it into the config instead of asking Node to load TypeScript.
 import { BRAND } from '../../packages/shared/src/brand.ts';
-import { serviceWorker } from './src/platform/build/sw-plugin.ts';
+import { serviceWorker } from './src/platform/tooling/sw-plugin.ts';
 
 const API_TARGET = process.env.GUILD_API_TARGET ?? 'http://localhost:8787';
 

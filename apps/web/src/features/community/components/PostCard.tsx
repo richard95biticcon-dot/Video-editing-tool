@@ -57,11 +57,11 @@ export function PostCard({ post, hideSpace = false, className }: PostCardProps) 
         <div className="mb-1.5 flex flex-wrap items-center gap-1.5 empty:hidden">
           <KindBadge kind={post.kind} />
         </div>
-        <h3 id={`post-${post.id}-title`} className="text-heading text-fg">
+        <h2 id={`post-${post.id}-title`} className="text-heading text-fg">
           <Link to={href} className="rounded-sm hover:underline">
             {post.title}
           </Link>
-        </h3>
+        </h2>
         {post.excerpt ? <p className="mt-1.5 line-clamp-3 text-body text-muted">{post.excerpt}</p> : null}
         {post.lesson ? (
           <Link

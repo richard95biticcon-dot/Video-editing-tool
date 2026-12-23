@@ -78,7 +78,8 @@ function harness(overrides: Partial<WorkerConfig> = {}) {
     fetch?: (event: WorkerFetchEvent) => void;
     message?: (event: WorkerMessageEvent) => void;
   } = {};
-  const windows: (WorkerClient & { postMessage: ReturnType<typeof vi.fn> })[] = [{ postMessage: vi.fn() }];
+  const newWindow = () => ({ postMessage: vi.fn<WorkerClient['postMessage']>() });
+  const windows = [newWindow()];
   const clock = { now: 1_000_000 };
   /** path (with query) -> what the network answers; a missing path is a network failure. */
   const routes = new Map<string, () => Response | Promise<Response>>();
@@ -145,7 +146,7 @@ function harness(overrides: Partial<WorkerConfig> = {}) {
     await Promise.all(pending);
   };
 
-  return { scope, caches, windows, clock, routes, requests, lifecycle, dispatch, message };
+  return { scope, caches, windows, newWindow, clock, routes, requests, lifecycle, dispatch, message };
 }
 
 function serveBuild(h: ReturnType<typeof harness>): void {
@@ -517,7 +518,7 @@ describe('commands from the page', () => {
 
   it('takes over at start-up only when no other tab is open', async () => {
     const h = harness();
-    h.windows.push({ postMessage: vi.fn() });
+    h.windows.push(h.newWindow());
     await h.message({ type: 'guild:activate-if-only-client' });
     expect(h.scope.skipWaiting).not.toHaveBeenCalled();
     h.windows.pop();

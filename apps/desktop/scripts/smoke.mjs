@@ -18,6 +18,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -63,6 +64,18 @@ async function windowAt(app, pattern) {
   }
 }
 
+/** A loopback port nothing listens on: bound once to learn a free number, then released. */
+function closedPort() {
+  return new Promise((done, fail) => {
+    const probe = createServer();
+    probe.once('error', fail);
+    probe.listen(0, '127.0.0.1', () => {
+      const { port } = probe.address();
+      probe.close(() => done(port));
+    });
+  });
+}
+
 function step(name) {
   console.log(`\n# ${name}`);
 }
@@ -87,7 +100,7 @@ try {
   await connect.getByRole('button', { name: 'Continue' }).click();
   await connect.getByText('Use an https:// address.').waitFor();
   pass('a plain-http public address is refused');
-  await connect.getByLabel('Community address').fill('127.0.0.1:9');
+  await connect.getByLabel('Community address').fill(`127.0.0.1:${await closedPort()}`);
   await connect.getByRole('button', { name: 'Continue' }).click();
   await connect.getByText('Could not reach that address.').waitFor();
   pass('an address nobody answers at is refused');
@@ -205,14 +218,13 @@ try {
   assert.equal((await first.evaluate(() => globalThis.__opened)).length, 2, 'file: links are refused outright');
   pass('file: URLs are refused');
 
-  const camera = await main.evaluate(() =>
-    navigator.mediaDevices.getUserMedia({ video: true }).then(
-      () => 'granted',
-      (error) => error.name,
-    ),
+  const location = await main.evaluate(
+    () => new Promise((done) => navigator.geolocation.getCurrentPosition(() => done('granted'), (error) => done(error.code), { timeout: 5000 })),
   );
-  assert.notEqual(camera, 'granted');
-  pass(`camera access is refused (${camera})`);
+  assert.equal(location, 1, 'geolocation answers PERMISSION_DENIED');
+  const notifications = await main.evaluate(() => Notification.requestPermission());
+  assert.equal(notifications, 'denied');
+  pass('permission requests (location, notifications) are refused');
 
   // Menu > Go navigates without a reload.
   await main.evaluate(() => (window.__sameDocument = true));
@@ -261,14 +273,17 @@ try {
   assert.equal(await settingsWindow.getByLabel('Community address').inputValue(), hostedUrl);
   pass('the connection window opens from the app with the current choice selected');
   await shot(settingsWindow, '6-connection-settings');
-  await settingsWindow.getByRole('button', { name: 'Cancel' }).click();
+  // The click closes the window, so the click itself may be reported as interrupted.
+  await Promise.all([settingsWindow.waitForEvent('close'), settingsWindow.getByRole('button', { name: 'Cancel' }).click().catch(() => undefined)]);
+  assert.match(remote.url(), new RegExp(`^${hostedUrl}/`), 'cancelling changes nothing');
   await hosted.close();
   open.pop();
 
-  const unreachable = await launch(profile(), '--server-url=http://127.0.0.1:9');
+  const nobody = `127.0.0.1:${await closedPort()}`;
+  const unreachable = await launch(profile(), `--server-url=http://${nobody}`);
   open.push(unreachable);
   const errorPage = await windowAt(unreachable, /^app:\/\/shell\/error\.html/);
-  await errorPage.getByRole('heading', { level: 1, name: 'Cannot reach 127.0.0.1:9' }).waitFor();
+  await errorPage.getByRole('heading', { level: 1, name: `Cannot reach ${nobody}` }).waitFor();
   await errorPage.getByRole('button', { name: 'Try again' }).waitFor();
   pass('an unreachable community shows the "cannot connect" screen');
   await shot(errorPage, '7-cannot-connect');

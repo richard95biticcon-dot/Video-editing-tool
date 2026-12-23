@@ -438,13 +438,23 @@ export default function WelcomePage() {
   const facts = catalog.data ? libraryFacts(catalog.data) : null;
   const isLast = step === LAST_STEP;
 
+  // "Skip" on a phone, where the row also holds Back and Continue; the full wording everywhere else and for screen readers.
+  const skipStep = (
+    <Button variant="ghost" className="px-3.5 sm:px-5" onClick={() => goTo(step + 1)} disabled={saving} aria-label="Skip this step">
+      <span aria-hidden="true" className="sm:hidden">
+        Skip
+      </span>
+      <span aria-hidden="true" className="hidden sm:inline">
+        Skip this step
+      </span>
+    </Button>
+  );
+
   const stepActions = (
     <>
       {step > 0 ? <IconButton icon={ArrowLeft} label="Back" variant="secondary" size="lg" onClick={() => goTo(step - 1)} disabled={saving} /> : null}
       <span className="flex-1" />
-      <Button variant="ghost" onClick={() => goTo(step + 1)} disabled={saving}>
-        Skip this step
-      </Button>
+      {skipStep}
       <Button type="submit" loading={saving} iconRight={ArrowRight}>
         Continue
       </Button>
@@ -551,12 +561,12 @@ export default function WelcomePage() {
         actions={
           <>
             <IconButton icon={ArrowLeft} label="Back" variant="secondary" size="lg" onClick={() => goTo(step - 1)} disabled={saving} />
-            <span className="min-w-0 flex-1 truncate pl-1 text-caption text-muted" role="status">
-              {answers.interests.length > 0 ? `${answers.interests.length} picked` : ''}
-            </span>
-            <Button variant="ghost" onClick={() => goTo(step + 1)} disabled={saving}>
-              Skip this step
-            </Button>
+            {/* Its own line above the buttons on a phone; between Back and Skip from the `sm` breakpoint up. */}
+            <p className="order-first basis-full text-caption text-muted sm:order-none sm:flex-1 sm:basis-auto sm:pl-1" role="status">
+              {answers.interests.length > 0 ? `${answers.interests.length} picked` : 'Nothing picked yet'}
+            </p>
+            <span className="flex-1 sm:hidden" />
+            {skipStep}
             <Button type="submit" loading={saving} iconRight={ArrowRight}>
               Continue
             </Button>
@@ -660,7 +670,9 @@ export default function WelcomePage() {
   return (
     <div className="flex min-h-dvh flex-col pt-(--safe-top)">
       <header className="page-container flex h-(--shell-topbar-h) items-center justify-between gap-4">
-        <Logo />
+        {/* The mark alone on a phone: the name and the skip button do not fit side by side at 360px. */}
+        <Logo markOnly className="sm:hidden" />
+        <Logo className="hidden sm:inline-flex" />
         {isLast ? null : (
           <Button variant="ghost" size="sm" loading={leaving === '/home'} disabled={saving} onClick={leave}>
             {user.onboarded ? 'Back to my dashboard' : 'Skip to my dashboard'}

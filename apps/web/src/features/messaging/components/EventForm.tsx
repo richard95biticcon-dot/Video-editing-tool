@@ -171,7 +171,7 @@ export function EventForm({ event, submitLabel, onSubmit, cancelTo }: EventFormP
           hint="Markdown works: **bold**, lists, links. Say who it is for and what people will leave with."
           labelAction={
             <SegmentedControl<'write' | 'preview'>
-              label="Description view"
+              label="Write or preview"
               size="sm"
               value={mode}
               onValueChange={setMode}

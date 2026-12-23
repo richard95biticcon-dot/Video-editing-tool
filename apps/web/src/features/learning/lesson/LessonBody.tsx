@@ -149,7 +149,7 @@ export function ReaderHeading({ id, number, className, children }: { id: string;
 export function LessonBody({ sections }: { sections: LessonSection[] }) {
   const titled = sections.filter((section) => section.title !== '');
   return (
-    <div className="grid gap-12 sm:gap-14">
+    <div className="grid grid-cols-1 gap-12 sm:gap-14">
       {sections.map((section) => {
         if (section.title === '') {
           return (

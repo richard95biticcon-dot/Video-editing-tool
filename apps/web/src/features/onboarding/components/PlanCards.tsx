@@ -48,9 +48,12 @@ export function planAction(plan: Plan, user: Me | null, config: PublicConfig | u
 function Price({ plan, period }: { plan: Plan; period: BillingPeriod }) {
   if (plan.priceMonthly === 0) {
     return (
-      <p className="mt-5 flex items-baseline gap-2">
-        <span className="font-display text-5xl font-semibold tracking-tight">Free</span>
-      </p>
+      <>
+        <p className="mt-5 flex items-baseline gap-2">
+          <span className="font-display text-5xl font-semibold tracking-tight">Free</span>
+        </p>
+        <p className="mt-1 min-h-5 text-caption text-muted">For as long as you like. No card needed.</p>
+      </>
     );
   }
   const yearly = period === 'yearly';

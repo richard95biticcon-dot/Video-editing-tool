@@ -535,7 +535,12 @@ describe('realtime', () => {
     advanceDays(1);
     await completeLesson(ada, FIXTURE.lessons[0], false);
     await completeLesson(ada, FIXTURE.lessons[2]);
-    expect((await inbox.next('gamification.goal.reached').catch(() => null))).toBeNull();
+    const types: string[] = [];
+    for (let message = await inbox.next(); ; message = await inbox.next()) {
+      types.push(message.type);
+      if (message.type === 'xp.awarded') break;
+    }
+    expect(types).not.toContain('gamification.goal.reached');
     await inbox.close();
   });
 });

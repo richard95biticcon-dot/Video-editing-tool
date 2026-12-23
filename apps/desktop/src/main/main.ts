@@ -32,8 +32,10 @@ const appDir = join(distDir, '..');
 // One name for the window title, the menus, the dock and the user data folder.
 app.setName(BRAND.name);
 if (!app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', join(app.getPath('appData'), BRAND.name));
-// Every renderer is sandboxed, whatever a window asks for.
-app.enableSandbox();
+// Every renderer is sandboxed, whatever a window asks for. (Skipped only when Chromium's OS sandbox was switched
+// off on the command line, as it must be when running as root in a container: the two cannot be combined.
+// The windows still get sandboxed preloads and no Node.)
+if (!app.commandLine.hasSwitch('no-sandbox')) app.enableSandbox();
 if (process.env.GUILD_DESKTOP_DISABLE_GPU === '1') app.disableHardwareAcceleration();
 registerAppScheme();
 
@@ -109,6 +111,9 @@ async function loadProduct(path = '/home'): Promise<void> {
   if (!window || !connection) return;
   let target: string;
   if (connection.mode === 'standalone') {
+    // Loading the library takes a moment on the first request of a session: show the window with a
+    // "starting" screen first instead of nothing.
+    if (!localServer) await window.loadURL(`${SHELL_ORIGIN}/starting.html`).catch(() => undefined);
     try {
       await ensureLocalServer();
     } catch (error) {

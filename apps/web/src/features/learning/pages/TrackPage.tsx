@@ -207,7 +207,7 @@ function TrackView({ track }: { track: TrackDetail }) {
         }
       />
 
-      <div className="grid gap-5 lg:grid-cols-3 lg:gap-6">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
         <Card className="lg:col-span-2" as="section" aria-label="About this track">
           {track.overview ? <p className="max-w-[68ch] text-[1.0625rem] leading-relaxed text-fg">{track.overview}</p> : <p className="text-body text-muted">{track.scope}</p>}
           {track.outcomes.length > 0 ? (
@@ -317,7 +317,7 @@ function TrackView({ track }: { track: TrackDetail }) {
                 </button>
               </Card>
             ) : (
-              <ol className="grid gap-3">
+              <ol className="grid grid-cols-1 gap-3">
                 {visibleModules.map((module) => (
                   <ModulePanel
                     key={module.number}
@@ -357,7 +357,7 @@ export default function TrackPage() {
   const { trackId } = useParams();
   const track = useTrack(trackId);
   useLearningSync();
-  useDocumentTitle(track.data?.title);
+  useDocumentTitle(track.data?.title ?? (track.isError ? 'Track' : undefined));
 
   if (track.isPending) return <TrackSkeleton />;
   if (track.isError) {

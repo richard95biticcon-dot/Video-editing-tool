@@ -14,6 +14,9 @@ export interface TrackPickerProps {
 const LINK_BUTTON =
   'touch-target shrink-0 rounded-sm text-caption font-semibold text-brand-text underline decoration-brand-text/40 underline-offset-4 hover:decoration-current disabled:opacity-50';
 
+/** A long track title wraps onto a second line on a narrow screen instead of being cut off. */
+const CHIP = 'h-auto min-h-9 rounded-[1.125rem] py-1.5 text-left whitespace-normal [&>span]:whitespace-normal';
+
 /**
  * Interests: every track of the library as a toggle, grouped by category. Each group is a fieldset,
  * each track a real toggle button, so the whole picker works with Tab, Space and a screen reader.
@@ -49,10 +52,8 @@ export function TrackPicker({ catalog, value, onChange, disabled = false }: Trac
           <fieldset key={group.category.id} className="min-w-0" disabled={disabled}>
             <legend className="float-left mb-2.5 flex w-full items-baseline justify-between gap-3">
               <span className="min-w-0">
-                <span className="text-subheading text-fg">{group.category.title}</span>
-                <span className="ml-2 text-caption text-muted">
-                  {count > 0 ? `${count} of ${ids.length} picked` : pluralize(ids.length, 'track')}
-                </span>
+                <span className="block text-subheading text-fg">{group.category.title}</span>
+                <span className="block text-caption text-muted">{count > 0 ? `${count} of ${ids.length} picked` : pluralize(ids.length, 'track')}</span>
               </span>
               <button
                 type="button"
@@ -65,7 +66,7 @@ export function TrackPicker({ catalog, value, onChange, disabled = false }: Trac
             </legend>
             <div className="clear-both flex flex-wrap gap-2">
               {group.tracks.map((track) => (
-                <Tag key={track.id} selected={selected.has(track.id)} onSelectedChange={(on) => setTracks([track.id], on)} disabled={disabled}>
+                <Tag key={track.id} selected={selected.has(track.id)} onSelectedChange={(on) => setTracks([track.id], on)} disabled={disabled} className={CHIP}>
                   {track.title}
                 </Tag>
               ))}

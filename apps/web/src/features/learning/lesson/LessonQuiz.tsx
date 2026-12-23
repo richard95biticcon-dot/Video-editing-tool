@@ -33,7 +33,7 @@ function Question({ index, total, question, selected, result, onSelect }: Questi
         </span>
         <span className="mt-1.5 block text-[1.0625rem] leading-snug font-semibold text-fg">{question.question}</span>
       </legend>
-      <div className="grid gap-2">
+      <div className="grid grid-cols-1 gap-2">
         {question.options.map((option, optionIndex) => {
           const chosen = selected === optionIndex;
           const isAnswer = result?.answer === optionIndex;
@@ -164,7 +164,7 @@ export function LessonQuiz({ lessonId, trackId, questions, lastResult }: LessonQ
         </div>
       ) : null}
 
-      <div ref={first} className="grid gap-8">
+      <div ref={first} className="grid grid-cols-1 gap-8">
         {questions.map((question, index) => (
           <Question
             key={index}

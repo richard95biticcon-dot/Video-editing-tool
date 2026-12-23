@@ -130,22 +130,27 @@ export function queryTerms(query: string): string[] {
   return [...new Set(query.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu) ?? [])];
 }
 
-/** Text with the words of the search query marked. */
+/**
+ * Text with the words of the search query marked. A word is marked when it starts with a query term, whole:
+ * the index matches "headlines" for "headline", and half a highlighted word reads like a typo.
+ */
 export function Highlight({ text, terms }: { text: string; terms: string[] }) {
   if (terms.length === 0) return <>{text}</>;
-  const pattern = new RegExp(`(${terms.map(escapeRegExp).join('|')})`, 'giu');
-  const wanted = new Set(terms);
-  return (
-    <>
-      {text.split(pattern).map((part, index) =>
-        wanted.has(part.toLowerCase()) ? (
-          <mark key={index} className="rounded-xs bg-accent-soft px-0.5 text-inherit">
-            {part}
-          </mark>
-        ) : (
-          part
-        ),
-      )}
-    </>
-  );
+  // Group 1 is whatever precedes the word (so no lookbehind is needed), group 2 the word to mark.
+  const pattern = new RegExp(`(^|[^\\p{L}\\p{N}])((?:${terms.map(escapeRegExp).join('|')})[\\p{L}\\p{N}]*)`, 'giu');
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  for (const match of text.matchAll(pattern)) {
+    const start = match.index + (match[1]?.length ?? 0);
+    const word = match[2] ?? '';
+    if (start > cursor) parts.push(text.slice(cursor, start));
+    parts.push(
+      <mark key={start} className="rounded-xs bg-accent-soft text-inherit">
+        {word}
+      </mark>,
+    );
+    cursor = start + word.length;
+  }
+  if (cursor < text.length) parts.push(text.slice(cursor));
+  return <>{parts}</>;
 }

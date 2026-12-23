@@ -216,9 +216,10 @@ function CategoryGrid({ catalog }: { catalog: Catalog }) {
     );
   }
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    // Columns rather than a grid: categories differ a lot in length, and columns pack them without gaps.
+    <ul className="gap-4 sm:columns-2 lg:columns-3">
       {groups.map((group) => (
-        <Card as="li" key={group.category.id}>
+        <Card as="li" key={group.category.id} className="mb-4 break-inside-avoid">
           <h3 className="text-heading">{group.category.title}</h3>
           <p className="mt-1 text-caption text-muted">
             {pluralize(group.tracks.length, 'track')}
@@ -228,7 +229,8 @@ function CategoryGrid({ catalog }: { catalog: Catalog }) {
             {group.tracks.map((track) => (
               <li key={track.id} className="text-sm text-fg">
                 <span className="font-semibold">{track.title}</span>
-                <span className="block text-caption text-muted">{track.tagline}</span>
+                {/* Phones get the titles only: 48 taglines make a very long scroll on a small screen. */}
+                <span className="hidden text-caption text-muted sm:block">{track.tagline}</span>
               </li>
             ))}
           </ul>

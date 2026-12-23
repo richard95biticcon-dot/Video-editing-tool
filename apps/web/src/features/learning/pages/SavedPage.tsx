@@ -176,7 +176,7 @@ function NoteList() {
 
   return (
     <>
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         {items.map((note) => (
           <NoteCard key={note.lessonId} note={note} onDelete={() => setDeleting(note)} />
         ))}

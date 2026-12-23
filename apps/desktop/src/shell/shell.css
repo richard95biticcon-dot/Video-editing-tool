@@ -218,3 +218,27 @@ fieldset {
 [hidden] {
   display: none !important;
 }
+
+/* The moment between launch and the product: the local server is loading the library. */
+.starting {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.starting .mark {
+  animation: breathe 1.6s ease-in-out infinite;
+}
+.starting .lead {
+  margin: 0;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .starting .mark {
+    animation: none;
+  }
+}

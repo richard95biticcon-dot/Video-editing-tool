@@ -153,7 +153,11 @@ function NeighbourLink({ lesson, direction }: { lesson: LessonSummary | null; di
         {next ? <ArrowRight className="size-3.5" aria-hidden="true" /> : null}
       </span>
       <span className="text-[0.9375rem] leading-snug font-semibold text-fg group-hover:text-brand-text">{lesson.title}</span>
-      {lesson.locked ? <PlanLockBadge tier={lesson.requiredTier} /> : null}
+      {lesson.locked ? (
+        <span className="mt-0.5 block">
+          <PlanLockBadge tier={lesson.requiredTier} />
+        </span>
+      ) : null}
     </Link>
   );
 }
@@ -161,7 +165,7 @@ function NeighbourLink({ lesson, direction }: { lesson: LessonSummary | null; di
 function LessonNeighbours({ previous, next }: { previous: LessonSummary | null; next: LessonSummary | null }) {
   if (!previous && !next) return null;
   return (
-    <nav aria-label="Lessons before and after" className="grid gap-3 sm:grid-cols-2">
+    <nav aria-label="Lessons before and after" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <NeighbourLink lesson={previous} direction="previous" />
       <NeighbourLink lesson={next} direction="next" />
     </nav>
@@ -416,7 +420,7 @@ function LessonView({ detail }: { detail: LessonDetail }) {
           ) : null}
 
           {locked ? (
-            <div className="mt-8 grid gap-6">
+            <div className="mt-8 grid grid-cols-1 gap-6">
               <UpgradePrompt tier={lesson.requiredTier} feature="This lesson" className="mx-0 max-w-none" />
               <p className="text-body text-muted">
                 The first module of every track is free.{' '}
@@ -442,7 +446,7 @@ function LessonView({ detail }: { detail: LessonDetail }) {
                 <LessonBody sections={sections} />
               </article>
 
-              <div className="mt-12 grid gap-10 sm:mt-14">
+              <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-14">
                 <BuildsOn buildsOn={lesson.buildsOn} />
 
                 {detail.quiz && detail.quiz.length > 0 ? (
@@ -508,7 +512,7 @@ export default function LessonPage() {
   const lessonId = trackId && lessonSlug ? lessonIdOf(trackId, lessonSlug) : undefined;
   const lesson = useLesson(lessonId);
   useLearningSync();
-  useDocumentTitle(lesson.data?.lesson.title);
+  useDocumentTitle(lesson.data?.lesson.title ?? (lesson.isError ? 'Lesson' : undefined));
 
   if (lesson.isPending) return <LessonSkeleton />;
   if (lesson.isError) {

@@ -63,7 +63,7 @@ export default function LessonCoach({ lessonId, lessonTitle }: { lessonId: strin
 
   return (
     <Card as="section" aria-label="Ask the coach about this lesson" className="flex flex-col gap-4">
-      <CardHeader title="Ask the coach" description={`The coach has read “${lessonTitle}” and answers with your business in mind.`} action={<CreditMeter />} />
+      <CardHeader className="mb-0" title="Ask the coach" description={`The coach has read “${lessonTitle}” and answers with your business in mind.`} action={<CreditMeter />} />
 
       {loading ? (
         <SkeletonGroup label="Loading the coach" className="flex flex-col gap-3">

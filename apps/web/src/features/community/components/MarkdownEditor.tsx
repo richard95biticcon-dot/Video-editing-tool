@@ -117,6 +117,12 @@ export function MarkdownEditor({
     }
   };
 
+  // The suggestions sit in the flow under the box, so no scrolling container can clip them: bring them into view.
+  const list = useRef<HTMLUListElement | null>(null);
+  useEffect(() => {
+    if (open) list.current?.scrollIntoView({ block: 'nearest' });
+  }, [open]);
+
   const remaining = maxLength - value.length;
   const nearLimit = remaining <= Math.max(50, Math.round(maxLength * 0.1));
 
@@ -148,7 +154,7 @@ export function MarkdownEditor({
         </span>
       }
     >
-      <div className="relative">
+      <div>
         <Textarea
           ref={inner}
           value={value}
@@ -177,10 +183,11 @@ export function MarkdownEditor({
         ) : null}
         {open ? (
           <ul
+            ref={list}
             id={listId}
             role="listbox"
             aria-label="Members to mention"
-            className="absolute inset-x-0 top-full z-20 mt-1 max-h-60 overflow-y-auto rounded-lg border border-line bg-raised p-1 shadow-lg"
+            className="mt-1 max-h-60 animate-fade-in overflow-y-auto rounded-lg border border-line bg-raised p-1 shadow-md"
           >
             {options.map((member, index) => (
               <li

@@ -289,14 +289,9 @@ export const EVENT_MAX_CAPACITY = 100_000;
 /** An event cannot run longer than this. */
 export const EVENT_MAX_DURATION_MS = 14 * 24 * 60 * 60 * 1000;
 
-const isHttpUrl = (value: string): boolean => {
-  try {
-    const { protocol } = new URL(value);
-    return protocol === 'https:' || protocol === 'http:';
-  } catch {
-    return false;
-  }
-};
+/** An http(s) address with a real host and no whitespace. (This package is compiled without DOM or Node typings, so there is no URL class.) */
+const HTTP_URL_RE = /^https?:\/\/(?:localhost|[^\s/?#:@]+\.[^\s/?#:@]+)(?::\d{1,5})?(?:[/?#]\S*)?$/i;
+const isHttpUrl = (value: string): boolean => HTTP_URL_RE.test(value);
 
 const EventTitleSchema = z
   .string()

@@ -88,15 +88,15 @@ function ProfileHeader({ profile }: { profile: MemberProfile }) {
                 {profile.followsYou ? <Badge size="sm" className="ml-2 align-middle">Follows you</Badge> : null}
               </p>
             </div>
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex items-center gap-2 sm:shrink-0">
               {profile.isMe ? (
                 <Button to="/settings/profile" variant="secondary" icon={Settings}>
                   Edit profile
                 </Button>
               ) : (
                 <>
-                  <FollowButton member={user} following={profile.isFollowing} className="flex-1 sm:flex-none" />
-                  <Button to={`/messages?to=${encodeURIComponent(user.handle)}`} variant="secondary" icon={Mail} className="flex-1 sm:flex-none">
+                  <FollowButton member={user} following={profile.isFollowing} className="min-w-0 flex-1 shrink px-3 sm:flex-none sm:px-5" />
+                  <Button to={`/messages?to=${encodeURIComponent(user.handle)}`} variant="secondary" icon={Mail} className="min-w-0 flex-1 shrink px-3 sm:flex-none sm:px-5">
                     Message
                   </Button>
                   <DropdownMenu trigger={<IconButton icon={Ellipsis} label={`More actions for ${user.name}`} variant="secondary" />} align="end">

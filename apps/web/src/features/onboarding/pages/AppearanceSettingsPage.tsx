@@ -1,6 +1,4 @@
-import { SlotBoundary } from '@/app/shell/SlotBoundary.tsx';
 import { useTheme, type ThemePreference } from '@/lib/theme.tsx';
-import InstallPrompt from '@/platform/InstallPrompt.tsx';
 import { RadioGroup, type RadioOption } from '@/ui';
 import { SettingsCard } from '../components/SettingsCard.tsx';
 
@@ -10,7 +8,7 @@ const THEMES: ReadonlyArray<RadioOption<ThemePreference>> = [
   { value: 'dark', label: 'Dark', description: 'Easier on the eyes in a dim room.' },
 ];
 
-/** /settings/appearance — the theme, and (where the platform offers it) installing the app on this device. */
+/** /settings/appearance — the theme. The choice applies at once and is synced to the account by the app shell. */
 export default function AppearanceSettingsPage() {
   const { preference, resolved, setPreference } = useTheme();
   return (
@@ -24,10 +22,6 @@ export default function AppearanceSettingsPage() {
           {preference === 'system' ? `Your device is set to ${resolved}, so you are seeing the ${resolved} theme.` : `You are seeing the ${resolved} theme.`}
         </p>
       </SettingsCard>
-
-      <SlotBoundary>
-        <InstallPrompt />
-      </SlotBoundary>
     </div>
   );
 }

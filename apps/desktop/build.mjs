@@ -3,7 +3,7 @@
 //   dist/main.mjs              the main process (ES module, runs in Electron's Node)
 //   dist/preload.cjs           preload of the product window          (sandboxed preloads must be CommonJS)
 //   dist/connect-preload.cjs   preload of the connection window
-//   dist/shell/                the shell's own pages: connect.html, error.html, their scripts and styles
+//   dist/shell/                the shell's own pages: connect.html, error.html, starting.html, scripts and styles
 //   dist/icon.png              window icon (Windows, Linux)
 //
 // Only the shell is built here. The product itself (apps/server/dist/server.mjs, apps/web/dist) is built by
@@ -59,8 +59,8 @@ await Promise.all([
   }),
 ]);
 
-for (const file of ['connect.html', 'error.html', 'shell.css']) cpSync(join(root, 'src', 'shell', file), join(dist, 'shell', file));
-cpSync(join(root, 'build', 'icons', '128x128.png'), join(dist, 'shell', 'icon.png'));
-cpSync(join(root, 'build', 'icons', '256x256.png'), join(dist, 'icon.png'));
+for (const file of ['connect.html', 'error.html', 'starting.html', 'shell.css']) cpSync(join(root, 'src', 'shell', file), join(dist, 'shell', file));
+cpSync(join(root, 'resources', 'icons', '128x128.png'), join(dist, 'shell', 'icon.png'));
+cpSync(join(root, 'resources', 'icons', '256x256.png'), join(dist, 'icon.png'));
 
 console.log('Built the desktop shell into dist/');

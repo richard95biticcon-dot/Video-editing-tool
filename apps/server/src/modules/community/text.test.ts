@@ -29,6 +29,13 @@ describe('excerptOf', () => {
     expect(excerptOf('short')).toBe('short');
     expect(excerptOf('```\nonly code\n```')).toBe('');
   });
+
+  it('reads tables, task lists and quotes as plain sentences', () => {
+    const table = ['Two ways:', '', '| | Fixed scope | Fixed outcome |', '| --- | :---: | ---: |', '| Price | Lower | Higher |'].join('\n');
+    expect(excerptOf(table)).toBe('Two ways: Fixed scope Fixed outcome Price Lower Higher');
+    expect(excerptOf('- [x] Record the interview\n- [ ] Turn it into a post\n* plain item')).toBe('Record the interview Turn it into a post plain item');
+    expect(excerptOf('> **A:** Learn to climb.\n>\n> **B:** Finish a route.\n\nWhich one?')).toBe('A: Learn to climb. B: Finish a route. Which one?');
+  });
 });
 
 describe('slugify, likePattern and ftsQuery', () => {

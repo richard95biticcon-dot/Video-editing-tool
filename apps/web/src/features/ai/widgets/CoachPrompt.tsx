@@ -33,7 +33,7 @@ export default function CoachPrompt() {
 
   return (
     <Card className="flex flex-col gap-4">
-      <CardHeader title="Ask the coach" description="A second opinion on an offer, a headline or a plan." action={<CreditMeter />} />
+      <CardHeader className="mb-0" title="Ask the coach" description="A second opinion on an offer, a headline or a plan." action={<CreditMeter />} />
       {status.isPending ? (
         <SkeletonGroup label="Loading the coach">
           <Skeleton className="h-11 rounded-lg" />
