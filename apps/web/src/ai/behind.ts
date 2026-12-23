@@ -1,23 +1,42 @@
 /** Words behind the person: what lies below a title is cut out for just as long as the title needs it, and laid in front of the words. */
-import { cutOutsBelow, findClip, stillToCut, type Asset, type Capability, type Project, type Range, type Sequence } from '@cutroom/core';
+import { clicksText, cutOutsBelow, exactFps, findClip, picturesBelow, secondsToFrames, stillToCut, type Asset, type Capability, type Project, type Range, type Sequence } from '@cutroom/core';
 import { create } from 'zustand';
 import { ApiFailure } from '../lib/api';
 import { clock } from '../lib/format';
 import { getProject, getSequence, run, type RunOptions, type RunResult } from '../state/project';
-import { makeMany, modelsFor, pickModel, type MakeOptions, type MakeRequest } from './generate';
+import { clicksOn, clicksWithin, type ClickInFrame } from './cutOut';
+import { byClick, makeMany, modelsFor, pickModel, type MakeOptions, type MakeRequest } from './generate';
 
 /** The kinds of media that can lie below a title, and what cuts something out of them. */
 const WAYS = { video: 'remove-video-background', image: 'remove-background' } as const satisfies Partial<Record<Asset['kind'], Capability>>;
 export type CutWay = (typeof WAYS)[keyof typeof WAYS];
 
-/** Which model does it, for films and for pictures. Left out: the one that comes first everywhere else. */
-export type CutWith = Partial<Record<CutWay, { modelId?: string; params?: MakeRequest['params'] }>>;
+/** Which model does it, for films and for pictures, and what was clicked on, by file. Left out: the model that comes first everywhere else. */
+export type CutWith = Partial<Record<CutWay, { modelId?: string; params?: MakeRequest['params'] }>> & { clicked?: Record<string, string> };
 
 /** One model, for the kind of media it is made for. */
 export function withModel(modelId?: string, params?: MakeRequest['params']): CutWith {
   const all = Object.values(WAYS);
   const fits = all.filter((way) => modelsFor(way).some((m) => m.id === modelId));
   return Object.fromEntries((fits.length ? fits : all).map((way) => [way, { ...(modelId ? { modelId } : {}), ...(params ? { params } : {}) }]));
+}
+
+/** What lies below a title where somebody clicked, by file. */
+export function clicksBelow(titleId: string, clicks: readonly ClickInFrame[]): Record<string, string> {
+  const seq = getSequence();
+  const title = findClip(seq, titleId);
+  const below = title ? picturesBelow(getProject(), seq, title) : [];
+  const under = (at: number) => below.find((b) => b.start <= secondsToFrames(at, seq.fps) && b.end > secondsToFrames(at, seq.fps))?.clip;
+  const missed = clicks.find(({ at }) => !under(at)?.assetId);
+  if (missed) {
+    const seconds = (frame: number) => (frame / exactFps(seq.fps)).toFixed(1);
+    throw new ApiFailure('invalid', `No picture lies below that title at ${missed.at} s.`, below.length ? `Give a moment from ${below.map((b) => `${seconds(b.start)} to ${seconds(b.end)} s`).join(' or ')}.` : 'Lay the title over a clip first.', 422);
+  }
+  const clicked: Record<string, string> = {};
+  for (const clip of new Set(clicks.map(({ at }) => under(at)!))) {
+    clicked[clip.assetId!] = [clicked[clip.assetId!], clicksText(clicksOn(clip.id, clicks.filter(({ at }) => under(at) === clip)))].filter(Boolean).join(' | ');
+  }
+  return clicked;
 }
 
 export interface ToCut {
@@ -30,9 +49,9 @@ export interface ToCut {
 function requestFor(of: Asset, range: Range | null, how: CutWith): MakeRequest {
   const capability = of.kind === 'image' ? WAYS.image : WAYS.video;
   const { modelId, params } = how[capability] ?? {};
-  const model = pickModel(capability, modelId);
-  // A service gets only this part to work on. The free way has the whole file at hand, and is told to leave the rest alone.
-  const part = range && { from: range.start, to: range.end, ...(model.inBrowser ? { part: true } : {}) };
+  const points = clicksText(clicksWithin(how.clicked?.[of.id] ?? '', range));
+  const model = pickModel(capability, modelId ?? (points ? byClick(of.kind) : undefined));
+  const part = { ...(range ? { from: range.start, to: range.end } : {}), ...(points ? { points } : {}) };
   return {
     capability, modelId: model.id, role: 'cutout', binId: of.binId, inputs: of.kind === 'image' ? { image: of.id } : { video: of.id }, params: { ...params, ...part },
     name: `${of.name.replace(/\.[^.]+$/, '')} cutout${range ? ` ${clock(range.start)} to ${clock(range.end)}` : ''}`,

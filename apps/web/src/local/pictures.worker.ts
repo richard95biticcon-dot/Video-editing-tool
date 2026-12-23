@@ -2,7 +2,7 @@
 import { Refusal, serve, type Tell } from './calls';
 import { cutFlat, decide, problemWith, study, type FlatOptions, type Problem, type Study } from './flat';
 import type { CutPoint } from './index';
-import { cutObject, type Mask } from './object';
+import { coverOf, cutObject, type Mask } from './object';
 import { shrink, studyFactor, type Picture } from './pixels';
 import { drawStroke, type Stroke } from './strokes';
 
@@ -71,6 +71,9 @@ const jobs = {
     const found = studied(current(), tell);
     return { tolerance: found.tolerance, problem: problemWith(found, decide(found)) };
   },
+
+  /** What lies under the clicks: a picture that covers everything else. */
+  select: async (tell: Tell, points: readonly CutPoint[]): Promise<ImageBitmap> => tell.give(await coverOf(await maskOf(current(), points, tell))),
 
   preview: async (tell: Tell, how: How): Promise<ImageBitmap> => {
     const at = current();

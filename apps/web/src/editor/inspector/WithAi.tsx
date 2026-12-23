@@ -5,11 +5,11 @@ import { useMemo, useState, type ComponentType, type KeyboardEvent } from 'react
 import { followPeople } from '../../ai/actions';
 import { CHANGES, SUFFIX } from '../../ai/beyond';
 import { CAPABILITY_NAMES, useModels, type Made, type MakeRequest } from '../../ai/generate';
+import { clickedOut } from '../../ai/cutOut';
 import { clipsHeardWith, clipsOf, stretchOf, voiceClip } from '../../ai/newSound';
 import { hears, isInSound } from '../../ai/outcome';
 import { AssetSlot, MakeButton, NeedsKey, priceTag, useModel } from '../../kit';
 import { ago, list, money } from '../../lib/format';
-import { openCutOut } from '../../local/cutout';
 import { useApp } from '../../state/app';
 import { useProject, useSequence } from '../../state/project';
 import { askCopilot, openGenerate } from '../../state/view';
@@ -18,6 +18,7 @@ import { Button, Dialog, IconButton, Input, Toggle } from '../../ui';
 import { BackgroundSound } from './Background';
 import { BadSeconds } from './BadSeconds';
 import { KIND_NAMES, assetOf, isMedia } from './clips';
+import { CutOut } from './CutOut';
 import { ChoiceRow, SliderRow, ToggleRow, plain } from './fields';
 import { MakeForm, Making, type Words } from './MakeForm';
 import css from './making.module.css';
@@ -53,8 +54,8 @@ const PARTS: Words = {
 
 const TASKS: Task[] = [
   {
-    id: 'cutout', title: 'Cut out the background', short: 'cutting out', words: 'remove background transparent cutout matte', action: 'Cut it out', suffix: 'cut out', role: 'cutout',
-    about: 'What stands in front stays, the rest becomes see-through. Put a colour, a blur or another clip behind it.',
+    id: 'cutout', title: 'Cut out the background', short: 'cutting out', words: 'remove background transparent cutout matte rotoscope roto magic mask object select product pet person click', action: 'Cut it out', suffix: 'cut out', role: 'cutout',
+    about: 'What you want stays, the rest becomes see-through. Put a colour, a blur or another clip behind it.',
     does: { image: 'remove-background', video: 'remove-video-background' },
   },
   {
@@ -140,17 +141,18 @@ export interface TaskProps {
   asset: Asset;
 }
 /** Those that need more than words. */
-const OWN: Partial<Record<string, ComponentType<TaskProps>>> = { stretch: BadSeconds, wider: Wider, erase: TakeOut };
+const OWN: Partial<Record<string, ComponentType<TaskProps>>> = { cutout: CutOut, stretch: BadSeconds, wider: Wider, erase: TakeOut };
 
 const sentence = (text: string): string => text[0]!.toUpperCase() + text.slice(1);
 
 export function AiSection({ clips }: { clips: Clip[] }) {
   const clip = clips.length === 1 ? clips[0]! : null;
   const asset = useProject((p) => (clip ? assetOf(p, clip) : undefined));
+  const correctable = useProject((p) => !!asset && !!clickedOut(asset, p.assets));
   const models = useApp((s) => s.models);
   const fitting = asset?.status === 'ready' ? TASKS.flatMap((task) => {
     const able = task.does[asset.kind];
-    const pointless = task.id === 'cutout' ? asset.hasAlpha : able && hears(able) && !isInSound(able, asset);
+    const pointless = task.id === 'cutout' ? asset.hasAlpha && !correctable : able && hears(able) && !isInSound(able, asset);
     const capability = pointless ? undefined : able;
     const known = capability ? (models ?? []).filter((m) => m.capability === capability) : [];
     return known.length ? [{ task, capability: capability!, ready: known.some((m) => m.available) }] : [];
@@ -260,11 +262,6 @@ function TaskGroup({ task, capability, clip, asset }: TaskProps) {
             </>
           )}
         </MakeForm>
-        {capability === 'remove-background' && (
-          <div className={css.ideas}>
-            <button type="button" title="Free, on this computer" onClick={() => void openCutOut(asset.id).then((made) => made && swapIn(clip.id, asset, made))}>Choose what stays by hand</button>
-          </div>
-        )}
       </Part>
     </Group>
   );

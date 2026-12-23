@@ -17,8 +17,8 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 | Marketing library: 79 hooks, 24 angles, 18 structures, 49 shots, 25 calls to action, 17 placements, 65 rules | `packages/core/src/marketing` | Rules and placements are of December 2026 and age |
 | Picture engine, decoding, sound, playback, export | `packages/engine` | Only tried with software graphics, where an export runs at 3 to 11 frames a second. A real graphics card should be far quicker, but nobody has measured it |
 | Media server: files, folders, smooth copies, projects, tasks, exports | `apps/server/src` | macOS and Windows |
-| Keys, prices, limits, 89 models (79 of six services, 10 free ones on this computer), the Claude proxy, built-in sounds, music and scratch voice | `apps/server/src/ai` | Every real service. Requests follow the documentation and pass against strict stand-ins |
-| Free models in the browser: words, people, faces, plain backgrounds, cut out by click | `apps/web/src/local` | Words (Whisper) ran here with the smallest model on 47 seconds of real speech; the app downloads the next size up. People cut-outs have soft edges and fail on a white backdrop |
+| Keys, prices, limits, 90 models (79 of six services, 11 free ones on this computer), the Claude proxy, built-in sounds, music and scratch voice | `apps/server/src/ai` | Every real service. Requests follow the documentation and pass against strict stand-ins |
+| Free models in the browser: words, people, faces, plain backgrounds, anything somebody clicks on | `apps/web/src/local` | Words (Whisper) ran here with the smallest model on 47 seconds of real speech; the app downloads the next size up. People cut-outs have soft edges and fail on a white backdrop |
 | Timeline, preview, shortcuts, menus | `apps/web/src/editor` | |
 | Inspector | `apps/web/src/editor/inspector` | Lip sync, clean voice, restyle and sharpen with a real result |
 | Media, text, elements, effects, transitions, audio, script and captions panels, brand kit | `apps/web/src/editor/panels`, `brandkit` | The microphone |
@@ -80,10 +80,10 @@ Described in `docs/briefs/fifth-round.md`.
 | S. Exports that carry on after a reload, a crash or a stopped server, and in a hidden tab; the list of finished files; heavy sections drawn ahead | `web/src/{export,films}`, `server/src/{exporter,awake,remover}.ts`, `core/src/sections.ts` | Finished. Interrupted exports were compared with undisturbed ones: a master copy is the same byte for byte. That a Mac stays awake meanwhile was not tried on one |
 | T. Groups in the mixer; timelines from and for Premiere, Resolve and Final Cut; what was changed in one that comes back; missing files | `core/src/buses.ts`, `core/src/timelines`, `core/src/commands/timelines.ts`, `web/src/foreign` | Finished. No file that one of these programs wrote was at hand, and none of ours was opened in them |
 | U. Colours that a look leaves alone, times of single caption words, going over captions with Claude, system messages when an assistant waits | `core/src/{kept,strong}.ts`, `engine/src/gl/grade.ts`, `web/src/editor/inspector/{Kept,WordTimes}.tsx`, `web/src/editor/panels/captions/GoOver.tsx`, `web/src/notify` | Finished, with a pretend Claude |
-
 | V. Framing that switches between whoever speaks and both people, with captions that go to the right half | `core/src/{floor,seams,reframe}.ts` | Finished, tried with drawn faces only |
 | V. Speaking to the copilot instead of typing | `web/src/ai/chat/voice.ts` | Finished, with a pretend microphone and a pretend model. Not tried: the speech model on short commands, Safari and Firefox. Its keys can clash on a Mac and can be changed in Settings |
 | V. The same words in another voice; a recording taken apart into voice, music and effects. What comes back late is measured and put in step | `web/src/ai/newSound.ts`, `core/src/{align,sameSound}.ts`, `core/src/commands/parts.ts` | Finished, with pretend services. Fields as in Q |
+| V. Cutting anything out of a video by clicking on it, correcting it with more clicks, and putting words behind it | `web/src/local/{thing,outline,fit,portrait}.ts`, `web/src/ai/{cutOut,behind}.ts`, `web/src/editor/inspector/{CutOut,Points}.tsx` | Finished, with the real model. On four made-up films whose outlines are known, 1 to 6 % of the thing were wrong on average. No real footage of a hand with a product was tried |
 
 ## Next, in this order
 
@@ -97,7 +97,7 @@ Described in `docs/briefs/fifth-round.md`.
 ## Last full check, 23 December 2026
 
 On Linux, without a graphics card and without real keys:
-- All 4252 tests, the types, and every test in the browser pass. The rest of this list is of 22 December.
+- All 4282 tests, the types, and every test in the browser pass. The rest of this list is of 22 December.
 - Clips: a talk of 4:51 became three clips, exported as 1080x1920 H.264 at -14 LUFS.
 - Ads: six files became five ads of 33 seconds with the person kept in the picture. One was exported and checked.
 - With pretend services: keys, reading a product page, five voices, five pictures with the price asked first, three ads, a copilot message.
@@ -114,7 +114,9 @@ On Linux, without a graphics card and without real keys:
 - Undo takes a recorded voice off the timeline; the file stays in the library. A picture or voice that arrives on an empty ad card is outside undo.
 - Changing a script does not change ads that were built from it. "Build it again" does.
 - A result of the AI goes into its clip only while the page stays open. Otherwise it is in the library.
-- Free models in the browser look at a whole file, also when the clip uses a part of it. Finding people is the exception: it looks at the chosen moments.
+- The free transcription listens to a whole file, also when the clip uses a part of it. Cutting out and finding people look at the part that is needed.
+- Cutting out by click takes about 40 seconds here for every second of film, without a graphics card. What passes quickly in front of the thing leaves pieces for some
+  pictures. A click in one of them puts that one right, not always those beside it.
 - `set_speed` leaves linked sound alone.
 - The camera picture of a stream is found by its straight edges. A round one, and one without a border in a game, needs the free face model, or two drags.
 - The script panel reads the timeline, not single library files.

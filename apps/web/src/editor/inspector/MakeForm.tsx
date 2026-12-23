@@ -1,16 +1,16 @@
 /** The form behind everything the AI can make for a clip: the words, the model, its settings and the price. */
-import { clicksIn, type Asset, type Capability, type Job, type ModelInfo } from '@cutroom/core';
+import type { Asset, Capability, Job, ModelInfo } from '@cutroom/core';
 import { useMemo, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
 import { fittingSettings } from '../../ai/fitting';
-import type { Made, MakeOptions, MakeRequest } from '../../ai/generate';
+import { takesClicks, type Made, type MakeOptions, type MakeRequest } from '../../ai/generate';
 import { MakeButton, ModelSelect, ModelSettings, NeedsKey, useModel, type Settings } from '../../kit';
 import { showError } from '../../state/app';
 import { perProject } from '../../state/perProject';
 import { cancelJob } from '../../state/tasks';
 import { Button, Progress, Row, TextArea } from '../../ui';
 import css from './making.module.css';
-import { Points } from './Points';
+import { hasClicks, Points, type Shown } from './Points';
 import { follow, useStartedJob } from './remake';
 
 /** Which part of a recording to use follows from the clip, points are clicked on the picture, and a seed is for another day. */
@@ -52,8 +52,12 @@ interface MakeFormProps {
   seconds?: number;
   /** The picture it works on, for models that have to be shown what to keep. */
   picture?: Asset;
+  /** The clip in which a film is shown, to click on what it shows at the playhead. */
+  shown?: Shown;
   /** Second of the film whose picture is clicked on to show what should go. */
   goesAt?: number;
+  /** What was clicked on before. */
+  points?: string | undefined;
   /** Adds what it works on and what it is called. */
   complete: (request: MakeRequest) => MakeRequest;
   /** What is still to do before it can start. */
@@ -72,11 +76,11 @@ interface MakeFormProps {
   children?: ReactNode;
 }
 
-export function MakeForm({ id, target, capability, words: wanted, start, fitting, seconds, picture, goesAt, complete, missing, fits, omit = [], prepare, note, action, onMade, children }: MakeFormProps) {
+export function MakeForm({ id, target, capability, words: wanted, start, fitting, seconds, picture, shown: place, goesAt, points: before = '', complete, missing, fits, omit = [], prepare, note, action, onMade, children }: MakeFormProps) {
   const draft = useDrafts((s) => s[id]) ?? { ...EMPTY, ...start };
   const change = (patch: Partial<Draft>) => useDrafts.setState({ [id]: { ...draft, ...patch } });
   const model = useModel(capability, draft.modelId, fits);
-  const [points, setPoints] = useState('');
+  const [points, setPoints] = useState(before);
   const key = `${target} ${id}`;
   const job = useStartedJob(key);
   const base = useMemo(() => (model ? { ...fittingSettings(model, seconds), ...fitting?.(model) } : {}), [model, seconds, fitting]);
@@ -86,8 +90,8 @@ export function MakeForm({ id, target, capability, words: wanted, start, fitting
   const prompt = words ? draft.prompt.trim() : '';
   const known = Object.fromEntries(Object.entries(draft.values).filter(([name]) => model.params.some((p) => p.key === name)));
   const shown: Settings = { ...base, ...known };
-  const pointing = picture && model.params.some((p) => p.key === 'points');
-  const why = missing ?? (words && model.needsPrompt && !prompt ? 'Write what it should be first' : pointing && !clicksIn(points).some((c) => c.meant) ? 'Click on the picture first' : undefined);
+  const pointing = picture && takesClicks(model);
+  const why = missing ?? (words && model.needsPrompt && !prompt ? 'Write what it should be first' : pointing && !hasClicks(points) ? 'Click on the picture first' : undefined);
   const request = why ? null : complete({ capability, modelId: model.id, params: { ...shown, ...(pointing ? { points } : {}) }, ...(prompt ? { prompt } : {}) });
   const told = request && note?.(request);
   return (
@@ -100,7 +104,7 @@ export function MakeForm({ id, target, capability, words: wanted, start, fitting
       )}
       {children}
       <Row label="Model"><ModelSelect capability={capability} value={model.id} onChange={(modelId) => change({ modelId, values: {} })} fits={fits} /></Row>
-      {pointing && <Points asset={picture} value={points} onChange={setPoints} at={goesAt} />}
+      {pointing && !job && <Points asset={picture} value={points} onChange={setPoints} shown={place} goesAt={goesAt} look={model.inBrowser} />}
       <ModelSettings model={model} values={shown} omit={[...NOT_SHOWN, ...omit]} onChange={(next) => change({ values: Object.fromEntries(Object.entries(next).filter(([name, value]) => name in known || value !== base[name])) })} />
       {told && <p className={css.why}>{told}</p>}
       {job ? <Making job={job} /> : (

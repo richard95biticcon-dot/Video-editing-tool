@@ -230,12 +230,12 @@ export class Converter {
     return ['-vf', [...start, ...rgb, 'scale=out_color_matrix=bt601:out_range=pc', quality > 2 ? 'format=yuvj420p' : 'format=yuvj444p'].join(','), '-c:v', 'mjpeg', '-q:v', String(quality), '-f', 'image2', '-update', '1'];
   }
 
-  /** Small pictures in one image: tile n shows the frame at n x interval. Made from the small copy, which is quick to read. */
-  async thumbs(proxy: string, facts: Facts, out: string, options: RunOptions = {}): Promise<ThumbSheet> {
+  /** Small pictures in one image: tile n shows the frame at n x interval. Made from the small copy, which is quick to read. With its transparency they are a PNG. */
+  async thumbs(proxy: string, facts: Facts, out: string, options: RunOptions = {}, matte?: string): Promise<ThumbSheet> {
     // With tiles this far apart the key frame before is close enough, and reading only those is many times faster.
     // Not in recordings of a screen, where fifteen frames can be a whole minute.
     const quick = !facts.live && cells(facts).interval >= (4 * KEY_EVERY) / facts.fps ? ['-skip_frame', 'nokey'] : [];
-    return this.sheet(['-copyts', ...quick, ...fromUs(proxy)], facts, out, options);
+    return this.sheet(['-copyts', ...quick, ...fromUs(proxy)], facts, out, options, matte ? [...quick, ...fromUs(matte)] : undefined);
   }
 
   /**
@@ -248,16 +248,16 @@ export class Converter {
     return this.sheet(['-skip_frame', 'nokey', ...fromUser(path, facts.demuxer), '-map', `0:${v.index}`], facts, out, options);
   }
 
-  private async sheet(input: string[], facts: Facts, out: string, options: RunOptions): Promise<ThumbSheet> {
+  private async sheet(input: string[], facts: Facts, out: string, options: RunOptions, matte?: string[]): Promise<ThumbSheet> {
     const { colour } = facts.video!;
     const sheet = cells(facts);
     const matrix = colour && COMMON.has(colour.matrix) ? MATRIX[colour.matrix] : 'bt709';
     // The last picture is repeated for tiles after it, which would stay black.
-    await this.ffmpeg.run([
-      ...input, '-an', '-frames:v', '1',
-      '-vf', `fps=fps=${sheet.count}/${facts.duration.toFixed(6)}:round=up:start_time=0,tpad=stop=${sheet.count}:stop_mode=clone,scale=${sheet.width}:${sheet.height}:flags=area:in_color_matrix=${matrix}:out_color_matrix=bt601:out_range=pc,format=yuvj420p,setsar=1,tile=${sheet.cols}x${sheet.rows}:nb_frames=${sheet.count}`,
-      '-q:v', '5', '-f', 'image2', '-update', '1', out,
-    ], options);
+    const tiles = (how: string) => `fps=fps=${sheet.count}/${facts.duration.toFixed(6)}:round=up:start_time=0,tpad=stop=${sheet.count}:stop_mode=clone,scale=${sheet.width}:${sheet.height}:flags=area:${how},setsar=1,tile=${sheet.cols}x${sheet.rows}:nb_frames=${sheet.count}`;
+    const picture = matte
+      ? [...matte, '-filter_complex', `[0:v]${tiles(`in_color_matrix=${matrix},format=rgb24`)}[c];[1:v]${tiles('in_range=tv:out_range=pc,format=gray')}[m];[c][m]alphamerge,format=rgba`, '-c:v', 'png']
+      : ['-vf', tiles(`in_color_matrix=${matrix}:out_color_matrix=bt601:out_range=pc,format=yuvj420p`), '-q:v', '5'];
+    await this.ffmpeg.run([...input, ...picture, '-an', '-frames:v', '1', '-f', 'image2', '-update', '1', out], options);
     return sheet;
   }
 

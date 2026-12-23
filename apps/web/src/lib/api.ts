@@ -182,8 +182,8 @@ export const api = {
   transcript: (projectId: string, assetId: string) => call<Transcript>('GET', `${p(projectId)}/assets/${assetId}/transcript`),
   saveTranscript: (projectId: string, assetId: string, transcript: Transcript) => call<{ asset: Asset }>('PUT', `${p(projectId)}/assets/${assetId}/transcript`, transcript),
   retryAsset: (projectId: string, assetId: string) => call<{ asset: Asset }>('POST', `${p(projectId)}/assets/${assetId}/retry`, {}),
-  /** `part`: the only seconds of the video in which something is cut out. */
-  cutout: (projectId: string, assetId: string, matte: Blob, name: string, options: UploadOptions = {}, part?: { from: number; to: number }) => upload(`${p(projectId)}/assets/${assetId}/cutout${query({ name, ...part })}`, matte, options),
+  /** `from` and `to`: the only seconds of the video in which something is cut out. `points`: what was clicked on. */
+  cutout: (projectId: string, assetId: string, matte: Blob, name: string, made: { model: string; from?: number; to?: number; points?: string }, options: UploadOptions = {}) => upload(`${p(projectId)}/assets/${assetId}/cutout${query({ name, ...made })}`, matte, options),
   layers: (projectId: string, assetId: string, signal?: AbortSignal) => call<LayersOfFile>('GET', `${p(projectId)}/assets/${assetId}/layers`, undefined, signal ? { signal } : {}),
   /** A small picture of one layer or group, for lists. */
   layerPicture: (projectId: string, assetId: string, layer: number) => `${p(projectId)}/assets/${assetId}/layers/${layer}`,

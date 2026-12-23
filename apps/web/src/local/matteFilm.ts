@@ -1,6 +1,6 @@
 /** Writes what stays of a film as a grey film of the same size, frame for frame: white stays, black goes. */
 import type { Range } from '@cutroom/core';
-import { BufferTarget, Mp4OutputFormat, Output, QUALITY_HIGH, VideoSample, VideoSampleSink, VideoSampleSource } from 'mediabunny';
+import { BufferTarget, EncodedPacketSink, Mp4OutputFormat, Output, QUALITY_HIGH, VideoSample, VideoSampleSink, VideoSampleSource } from 'mediabunny';
 import { Refusal } from './calls';
 import { applyLines, linesOf } from './matte';
 import { openFilm, type Film } from './video';
@@ -42,6 +42,15 @@ export class MatteFilm {
       if (shown !== packetCount) return new MatteFilm(copy, shown, small, r);
     }
     return new MatteFilm(film, packetCount, small, r);
+  }
+
+  /** The times of all frames of a part, in their order. */
+  async times({ start, end }: Range): Promise<number[]> {
+    const all: number[] = [];
+    for await (const { timestamp } of new EncodedPacketSink(this.film.track).packets(undefined, undefined, { metadataOnly: true })) all.push(timestamp);
+    all.sort((a, b) => a - b);
+    const first = Math.max(0, all.findLastIndex((t) => t <= start));
+    return all.slice(first).filter((t) => t < end);
   }
 
   /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clicksIn, goingIn, offLength, suitedFor, withoutOrder } from './asking';
+import { clicksIn, clicksText, goingIn, offLength, picturesClicked, suitedFor, withoutOrder } from './asking';
 
 describe('how long a recording may be', () => {
   it('counts a hair too much as exact', () => {
@@ -30,6 +30,16 @@ describe('places that were clicked on', () => {
     expect(clicksIn('0.5,0.4; -0.1,0.9')).toEqual([{ x: 0.5, y: 0.4, meant: true }, { x: 0.1, y: 0.9, meant: false }]);
     expect(clicksIn('')).toEqual([]);
     expect(clicksIn('here; 0.2')).toEqual([]);
+  });
+
+  it('may lie in several pictures of a film, each with its second', () => {
+    const text = '1.5: 0.5,0.4; -0.1,0.9 | 4: 0.6,0.5';
+    expect(picturesClicked(text)).toEqual([{ at: 1.5, clicks: [{ x: 0.5, y: 0.4, meant: true }, { x: 0.1, y: 0.9, meant: false }] }, { at: 4, clicks: [{ x: 0.6, y: 0.5, meant: true }] }]);
+    expect(clicksText(picturesClicked(text))).toBe(text);
+    expect(clicksIn(text)).toHaveLength(3);
+    expect(picturesClicked('0.5,0.4')).toEqual([{ at: null, clicks: [{ x: 0.5, y: 0.4, meant: true }] }]);
+    expect(clicksText([{ at: 100 / 30, clicks: [{ x: 1 / 3, y: 0, meant: false }] }, { at: 5, clicks: [] }])).toBe('3.3333: -0.333,0');
+    expect(picturesClicked('soon: 0.5,0.4 | 2: | |-3: 0.1,0.1')).toEqual([]);
   });
 });
 

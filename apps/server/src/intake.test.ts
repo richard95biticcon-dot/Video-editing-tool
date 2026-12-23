@@ -325,6 +325,9 @@ describe('a cut-out', () => {
     const folder = (name: string) => services.paths.asset(projectId, cut!.id, name);
     expect(await times(folder('matte.mp4'))).toEqual(await times(folder('proxy.mp4')));
     expect([pixel(folder('poster.png'), 20, 60)[3], pixel(folder('poster.png'), 140, 60)[3]]).toEqual([0, 255]);
+    // Every one of its small pictures is see-through as well.
+    expect(cut!.thumbs).toEqual((await asset(source!.id)).thumbs);
+    expect([20, 140, 180, 300].map((x) => pixel(folder('thumbs.png'), x, 60)[3])).toEqual([0, 255, 0, 255]);
     // The source can go without taking the cut-out along.
     await services.library.remove(projectId, source!.id);
     expect(levels(folder('proxy.mp4'))).toHaveLength(45);
@@ -340,6 +343,8 @@ describe('a cut-out', () => {
     expect(cut).toMatchObject({ name: 'One moment', hasAlpha: true, duration: source!.duration, ai: { params: part, sourceAssetIds: [source!.id] } });
     const poster = services.paths.asset(projectId, cut!.id, 'poster.png');
     expect([pixel(poster, 20, 60)[3], pixel(poster, 140, 60)[3]]).toEqual([0, 255]);
+    // Three small pictures at 0, 0.5 and 1 second: only the one in the middle shows something.
+    expect([140, 300, 460].map((x) => pixel(services.paths.asset(projectId, cut!.id, 'thumbs.png'), x, 60)[3])).toEqual([0, 255, 0]);
     await expect(services.intake.cutout(projectId, source!.id, createReadStream(matte('long.mp4', 60)), undefined, part)).rejects.toThrow(/60 frames, but the video has 45/);
   });
 

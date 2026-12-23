@@ -63,7 +63,7 @@ export class Palette {
 export const FAR = [7, 7, 5, 5, 3.5, 3.5, 2.5, 2.5, 1.8, 1.8, 1.5, 1.5];
 export const NEAR = [2.5, 2.5, 1.8, 1.8, 1.5, 1.5];
 /** So many places are looked at, which is plenty for four numbers. */
-const PLACES = 20_000;
+const PLACES = 8_000;
 
 const limit = (v: number, most: number): number => Math.max(-most, Math.min(most, v));
 

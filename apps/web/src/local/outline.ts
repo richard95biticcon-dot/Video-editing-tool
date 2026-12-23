@@ -18,7 +18,7 @@ export interface Area {
 export interface Outline {
   /** What was looked at. */
   area: Area;
-  /** Which of its sides are those of the picture, where nobody knows how the thing goes on: left, top, right, bottom. */
+  /** Which of its sides are those of the picture and touch the thing, so that nobody knows how it goes on there: left, top, right, bottom. */
   open: readonly [boolean, boolean, boolean, boolean];
   /** Where the thing was in that picture. */
   place: Place;
@@ -70,9 +70,13 @@ export function depthOf(data: ArrayLike<number>, width: number, height: number):
   return out.map((v, i) => (inside[i] ? Math.min(longest, v) - 0.5 : 0.5 - Math.min(longest, into[i]!)));
 }
 
-export function outlineOf({ width, height, data }: Mask, area: Area, open: Outline['open'], place: Place): Outline {
+/** `sides` are those of the area where the picture ends. */
+export function outlineOf({ width, height, data }: Mask, area: Area, sides: Outline['open'], place: Place): Outline {
   const size = area.width / width;
-  return { area, open, place, columns: width, rows: height, depth: depthOf(data, width, height).map((v) => v * size) };
+  const along = (start: number, step: number, length: number) => Array.from({ length }, (_, i) => data[start + i * step]!).some((v) => v >= 0.5);
+  const touched = [along(0, width, height), along(0, 1, width), along(width - 1, width, height), along((height - 1) * width, 1, width)];
+  const [left, top, right, bottom] = sides.map((side, i) => side && touched[i]!) as [boolean, boolean, boolean, boolean];
+  return { area, open: [left, top, right, bottom], place, columns: width, rows: height, depth: depthOf(data, width, height).map((v) => v * size) };
 }
 
 /** Which sides of an area are those of the picture. */

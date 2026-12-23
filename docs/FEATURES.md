@@ -16,7 +16,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Trimming](#trimming) | 17 | 0 | 0 | 0 |
 | [Speed and time](#speed-and-time) | 10 | 0 | 0 | 0 |
 | [Transform and layout](#transform-and-layout) | 18 | 0 | 0 | 0 |
-| [Compositing, masks and keying](#compositing-masks-and-keying) | 14 | 1 | 0 | 3 |
+| [Compositing, masks and keying](#compositing-masks-and-keying) | 15 | 0 | 0 | 3 |
 | [Color](#color) | 16 | 0 | 0 | 2 |
 | [Effects](#effects) | 13 | 2 | 0 | 1 |
 | [Transitions](#transitions) | 8 | 0 | 0 | 0 |
@@ -176,8 +176,8 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Shape masks with feather | Show part of a picture | Inspector, Mask | `set_clip` | should | Built |
 | Pen mask | Hand-drawn mask | Inspector, Mask: corners and curves on the picture. It can move over time and follow something | `draw_mask` | could | Built |
 | Mask tracking | The mask follows the subject | Inspector, Follow something, then Show only this | `follow_thing` | should | Built |
-| AI object mask | Click a subject to cut it out | Pictures: click the thing to keep | Free in the browser | should | Partly |
-| Video background removal | No green screen needed | Cut out people, free in the browser, or a paid model for more | `remove_background` | should | Built |
+| AI object mask | Click a subject to cut it out | Click on it in any picture of a clip; more clicks correct it later. Free, in the browser | `remove_background` with clicks | should | Built |
+| Video background removal | No green screen needed | People by themselves and anything else with a click, free in the browser, or a paid model | `remove_background` | should | Built |
 | Product image background removal | Clean cut-out from a photo | Same; plain backdrops need no model | `remove_background` | must | Built |
 | Chroma key | Green screen | Inspector, Green screen | `set_clip` | should | Built |
 | Track matte, luma matte | One layer masks another | Inspector, "Inside the layer above": a clip is only seen inside a title, a shape, a cut-out, or where something is bright or dark. Video inside of letters | `show_inside`, `fill_letters` | could | Built |

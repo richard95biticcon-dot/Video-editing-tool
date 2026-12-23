@@ -12,7 +12,7 @@ import { rampMoment, rampOnto } from '../ramps';
 import { settleTimed } from '../repair';
 import { carryWords, wordsOver } from '../sameSound';
 import {
-  clampSpeed, clearRange, clipEnd, closeGap, consumed, extractRanges, freeTrack, handles, insertClip, isFree,
+  clampSpeed, clearRange, clipEnd, closeGap, consumed, extractRanges, filledPart, freeTrack, handles, insertClip, isFree,
   momentIn, openGap, removeClip, roundOf, secondsIn, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimHead, trimTail, withPartners,
 } from '../timeline';
 import { soundRole } from '../sounds';
@@ -92,8 +92,9 @@ const rounds = ({ duration }: Asset): number => duration * Math.max(1, Math.ceil
 export function sourceRange(ctx: CommandContext, asset: Asset, input: { from?: number | undefined; to?: number | undefined; duration?: number | undefined }): { from: number; seconds: number } {
   if (asset.kind === 'image') return { from: 0, seconds: input.duration ?? 3 };
   if (!asset.duration) throw new CommandError(`"${asset.name}" has no known length yet.`, asset.status === 'processing' ? 'It is still importing; try again in a moment.' : 'The file may be damaged. Try importing it again.');
-  const from = Math.min(input.from ?? 0, Math.max(0, asset.duration - 1 / exactFps(ctx.fps)));
-  const wanted = input.to !== undefined ? input.to - from : (input.duration ?? (asset.loops ? rounds(asset) : asset.duration - from));
+  const part = filledPart(asset);
+  const from = Math.min(input.from ?? part.start, Math.max(0, asset.duration - 1 / exactFps(ctx.fps)));
+  const wanted = input.to !== undefined ? input.to - from : (input.duration ?? (asset.loops ? rounds(asset) : (from < part.end ? part.end : asset.duration) - from));
   if (wanted <= 0) throw new CommandError('The clip would have no length.', `"${asset.name}" is ${asset.duration.toFixed(2)}s long; "to" must be after "from".`);
   const seconds = Math.min(wanted, secondsIn(asset) - from);
   if (seconds < wanted - 0.05) ctx.note(`Shortened to ${seconds.toFixed(2)}s, all that "${asset.name}" has after ${from.toFixed(2)}s.`);

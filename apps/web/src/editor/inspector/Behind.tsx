@@ -1,10 +1,11 @@
 /** Words behind the person: how the selected title stands, and what it takes to put it there. */
-import { findClip, picturesBelow, type Clip, type Project, type Sequence } from '@cutroom/core';
+import { clicksText, clipSource, exactFps, findClip, picturesBelow, picturesClicked, type Clip, type Project, type Sequence } from '@cutroom/core';
 import { Sparkles } from 'lucide-react';
-import { useMemo } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { create } from 'zustand';
 import { cutsFor, useCuttingFor, type CutWay, type CutWith, type ToCut } from '../../ai/behind';
-import { ModelSelect, ModelSettings, useEstimate, useModel, type Settings } from '../../kit';
+import { takesClicks } from '../../ai/generate';
+import { ModelSelect, ModelSettings, useEstimate, type Settings } from '../../kit';
 import { clock, money } from '../../lib/format';
 import { openCutOut } from '../../local/cutout';
 import { useApp } from '../../state/app';
@@ -13,15 +14,16 @@ import { Button, Row } from '../../ui';
 import { comeForward, goBehind, standOf } from '../behind';
 import { Making } from './MakeForm';
 import css from './making.module.css';
+import { hasClicks, Points, type Shown } from './Points';
 import { Group, Part } from './section';
 
 const ABOUT = 'The person or the product below this title is cut out for as long as the title shows, and lies in front of the words.';
 const RIGHT = 'What was cut out lies in front of the words, and goes along when you move or trim the title or the picture.';
 /** Follow from the title, or are clicked on the picture in a window of their own. */
-const NOT_SHOWN = ['from', 'to', 'part', 'seed', 'points'];
+const NOT_SHOWN = ['from', 'to', 'seed', 'points'];
 
 /** Kept while the app is open, so that the next title can get the same treatment. */
-const useHow = create<CutWith>(() => ({}));
+const useHow = create<Omit<CutWith, 'clicked'>>(() => ({}));
 
 export function BehindGroup({ clip }: { clip: Clip }) {
   const project = useProject((p) => p);
@@ -55,18 +57,47 @@ function obstacle(project: Project, seq: Sequence, clip: Clip): string | undefin
 
 function PutThere({ clip, project, seq, action }: { clip: Clip; project: Project; seq: Sequence; action: string }) {
   const chosen = useHow();
+  const [clicked, setClicked] = useState<Record<string, string>>({});
   const models = useApp((s) => s.models);
   const why = obstacle(project, seq, clip);
   // A model whose key was taken away since is not used.
-  const how = useMemo((): CutWith => Object.fromEntries(Object.entries(chosen).filter(([, { modelId }]) => models?.some((m) => m.id === modelId && m.available))), [chosen, models]);
-  const cuts = useMemo(() => (models && !why ? cutsFor(project, seq, clip.id, how) : []), [project, seq, clip.id, how, models, why]);
+  const used = Object.entries(chosen).filter(([, how]) => models?.some((m) => m.id === how.modelId && m.available));
+  const key = JSON.stringify(used);
+  const how = useMemo((): CutWith => ({ ...Object.fromEntries(used), clicked }), [key, clicked]);
+  const cuts = useMemo(() => (models && !why ? cutsFor(project, seq, clip.id, how) : []), [project, seq, clip.id, models, why, how]);
+  const ways = [...new Set(cuts.map((c) => c.request.capability as CutWay))].map((way) => ({ way, own: cuts.filter((c) => c.request.capability === way) }));
+  const modelOf = (cut: ToCut) => models?.find((m) => m.id === cut.request.modelId);
+  const pointing = (cut: ToCut) => !!modelOf(cut) && takesClicks(modelOf(cut)!);
+  const blind = cuts.some((cut) => pointing(cut) && !hasClicks(String(cut.request.params?.points ?? '')));
   const { usd, explain, error } = useEstimate(cuts.map((c) => c.request));
-  const ways = [...new Set(cuts.map((c) => c.request.capability as CutWay))];
   const photo = cuts.find((c) => c.of.kind === 'image');
-  const reason = why ?? error?.message;
+  const reason = why ?? error?.message ?? (blind ? 'Click on the picture first' : undefined);
+  const place = ({ of, range }: ToCut): Shown => {
+    const below = picturesBelow(project, seq, findClip(seq, clip.id)!).map((b) => b.clip).filter((c) => c.assetId === of.id);
+    const inside = (c: Clip) => {
+      const { start, end } = clipSource(c, exactFps(seq.fps));
+      return !range || (start < range.end && end > range.start);
+    };
+    return { clips: below.filter(inside), part: range ?? undefined };
+  };
+  // The same file can lie below the title with two parts of it.
+  const elsewhere = ({ of, range }: ToCut) => picturesClicked(clicked[of.id] ?? '').filter(({ at }) => range && at !== null && (at < range.start || at > range.end));
   return (
     <>
-      {ways.map((way) => <Way key={way} way={way} chosen={how[way] ?? {}} />)}
+      {ways.map(({ way, own }) => (
+        <Fragment key={way}>
+          <Way way={way} modelId={own[0]!.request.modelId!} params={(how[way]?.params ?? {}) as Settings} />
+          {own.filter(pointing).map((cut) => (
+            <Fragment key={`${cut.of.id} ${cut.range?.start}`}>
+              {own.length > 1 && <p className={css.why}>{cut.of.name}</p>}
+              <Points
+                asset={cut.of} value={String(cut.request.params?.points ?? '')} onChange={(next) => setClicked({ ...clicked, [cut.of.id]: [clicksText(elsewhere(cut)), next].filter(Boolean).join(' | ') })}
+                shown={cut.of.kind === 'video' ? place(cut) : undefined} look={modelOf(cut)?.inBrowser}
+              />
+            </Fragment>
+          ))}
+        </Fragment>
+      ))}
       <Button {...(cuts.length ? { variant: 'ai', icon: <Sparkles size={14} /> } : { variant: 'primary' })} block disabled={!!reason} title={explain || undefined} onClick={() => void goBehind(clip.id, how, typeof usd === 'number' ? { approvedUsd: usd } : {})}>
         {action}{cuts.length > 0 && usd !== undefined && <span className={css.price}>{usd === null ? 'price unknown' : usd === 0 ? 'free' : money(usd)}</span>}
       </Button>
@@ -86,13 +117,12 @@ function sentence(cuts: ToCut[]): string {
   return `Cuts out ${parts.join(' and ')}${cuts.length > 2 ? ` and ${cuts.length - 2} more` : ''}.`;
 }
 
-function Way({ way, chosen }: { way: CutWay; chosen: NonNullable<CutWith[CutWay]> }) {
-  const model = useModel(way, chosen.modelId ?? null);
-  if (!model) return null;
+function Way({ way, modelId, params }: { way: CutWay; modelId: string; params: Settings }) {
+  const model = useApp((s) => s.models?.find((m) => m.id === modelId));
   return (
     <>
-      <Row label="Model"><ModelSelect capability={way} value={model.id} onChange={(modelId) => useHow.setState({ [way]: { modelId } })} /></Row>
-      <ModelSettings model={model} values={(chosen.params ?? {}) as Settings} omit={NOT_SHOWN} onChange={(params) => useHow.setState({ [way]: { modelId: model.id, params } })} />
+      <Row label="Model"><ModelSelect capability={way} value={modelId} onChange={(next) => useHow.setState({ [way]: { modelId: next } })} /></Row>
+      {model && <ModelSettings model={model} values={params} omit={NOT_SHOWN} onChange={(next) => useHow.setState({ [way]: { modelId, params: Object.fromEntries(Object.entries(next).filter(([name]) => !NOT_SHOWN.includes(name))) } })} />}
     </>
   );
 }

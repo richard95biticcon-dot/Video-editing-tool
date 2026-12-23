@@ -38,7 +38,7 @@ function Group({ title, about, children }: { title: string; about?: string; chil
 }
 
 const FREE: Partial<Record<Capability, string>> = {
-  transcribe: 'transcripts', voiceover: 'a computer voice', music: 'background music', 'sound-effect': 'sound effects', 'remove-background': 'cutting out products', 'remove-video-background': 'cutting out people',
+  transcribe: 'transcripts', voiceover: 'a computer voice', music: 'background music', 'sound-effect': 'sound effects', 'remove-background': 'cutting out products', 'remove-video-background': 'cutting anything out of a video',
 };
 
 /** What can be done before the first key. */

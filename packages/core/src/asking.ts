@@ -27,14 +27,32 @@ export interface Click {
   meant: boolean;
 }
 
-/** Reads "0.5,0.4; -0.1,0.9". */
-export function clicksIn(text: string): Click[] {
-  return text.split(';').flatMap((part) => {
-    const meant = !part.trim().startsWith('-');
-    const [x, y] = part.replace('-', '').split(',').map(Number);
-    return x !== undefined && y !== undefined && Number.isFinite(x) && Number.isFinite(y) ? [{ x, y, meant }] : [];
+/** What was clicked on in one picture. Of a film that is the one at this second, and null says that none was named. */
+export interface ClickedPicture {
+  at: number | null;
+  clicks: Click[];
+}
+
+const place = (text: string): Click[] => {
+  const meant = !text.trim().startsWith('-');
+  const [x, y] = text.replace('-', '').split(',').map(Number);
+  return x !== undefined && y !== undefined && Number.isFinite(x) && Number.isFinite(y) ? [{ x, y, meant }] : [];
+};
+
+/** Reads "0.5,0.4; -0.1,0.9", and for several pictures of a film "1.5: 0.5,0.4 | 4: 0.6,0.5; -0.1,0.9". */
+export function picturesClicked(text: string): ClickedPicture[] {
+  return text.split('|').flatMap((part) => {
+    const [second, places] = part.includes(':') ? [part.slice(0, part.indexOf(':')), part.slice(part.indexOf(':') + 1)] : [null, part];
+    const [at, clicks] = [second === null ? null : Number(second), places.split(';').flatMap(place)];
+    return clicks.length && (at === null || at >= 0) ? [{ at, clicks }] : [];
   });
 }
+export const clicksIn = (text: string): Click[] => picturesClicked(text).flatMap(({ clicks }) => clicks);
+
+const short = (value: number, digits: number): string => String(Number(value.toFixed(digits)));
+/** The same written down. */
+export const clicksText = (pictures: readonly ClickedPicture[]): string =>
+  pictures.filter(({ clicks }) => clicks.length).map(({ at, clicks }) => `${at === null ? '' : `${short(at, 4)}: `}${clicks.map(({ x, y, meant }) => `${meant ? '' : '-'}${short(x, 3)},${short(y, 3)}`).join('; ')}`).join(' | ');
 
 /** "Remove the cup." is only the cup, for what has its own words around it. */
 export const withoutOrder = (words: string): string => words.trim().replace(/^(please\s+)?(remove|erase|delete|take out|take away|get rid of)\s+/i, '').replace(/[.!\s]+$/, '');

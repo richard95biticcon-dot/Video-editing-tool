@@ -71,6 +71,7 @@ function WithModel({ job, form, assets, capability }: { job: JobKind; form: Form
         <div className={css.form}>
           <Slots job={job} form={form} assets={assets} model={model ?? models[0] ?? null} />
           {job.prompt && !(model && wordless(model)) && !(model?.script && model.capability === 'avatar' && form.inputs.audio) && <Words job={job} form={form} model={model} onStart={start} />}
+          {job.tip && <p className={css.hint}>{job.tip}</p>}
         </div>
         <Section title="Model">
           {model ? <Choices job={job} form={form} model={model} models={models} /> : <NeedsKey capability={capability} />}

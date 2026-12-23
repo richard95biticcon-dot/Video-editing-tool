@@ -8,6 +8,7 @@ import { getProject, getSequence, importAssets, settleJob, useProjectStore } fro
 import { importFromWeb, PodcastFound, whenUsable } from '../../state/uploads';
 import { ensureFaces, ensureTranscripts, measure, remakeClip, removeBackground, splitSound, spokenAssets } from '../actions';
 import { changeClip, type Change } from '../beyond';
+import { cutOutClip } from '../cutOut';
 import { material } from '../claude';
 import { expectedSeconds, fittingSettings } from '../fitting';
 import { canMake, CAPABILITY_NAMES, makeMany, modelsFor, pickModel, secondsSent, type MakeRequest } from '../generate';
@@ -22,6 +23,13 @@ const capability = z.enum(CAPABILITIES);
 const oneThing = z.enum(CAPABILITIES.filter((c) => c !== 'split-sound') as [Capability, ...Capability[]]);
 const role = z.enum(['product', 'cutout', 'logo', 'talking-head', 'broll', 'testimonial', 'screen-recording', 'voiceover', 'music', 'sfx', 'reference']);
 const params = z.record(z.string(), z.union([z.string(), z.number(), z.boolean()]));
+/** Something shown in the frame as it stands on the timeline. */
+export const clicks = z.array(z.object({
+  at: z.number().min(0).describe('Seconds on the timeline.'),
+  x: z.number().min(-0.5).max(0.5).describe('Fraction of the frame, from its centre.'),
+  y: z.number().min(-0.5).max(0.5).describe('Downwards.'),
+  keep: z.boolean().default(true).describe('False for something that should go.'),
+})).min(1).max(40);
 
 export const failure = (error: unknown): string => {
   if ((error as Error).name === 'AbortError') throw error;
@@ -251,18 +259,28 @@ export const makingTools = [
   tool({
     name: 'remove_background',
     changes: true,
-    description: 'Cuts a person, product or object out of a picture or video. With clipId the clip on the timeline shows the cut-out version; with assetId the cut-out is only added to the library. The original is kept. For a flat green or blue screen that is already on the timeline, set_clip with `key` is quicker.',
-    input: z.object({ clipId: id.optional(), assetId: id.optional(), modelId: z.string().optional(), params: params.optional() }),
+    description:
+      'Cuts a person, product or object out of a picture or video. With clipId only what the clip shows is cut out, and the clip shows the result; with assetId the cut-out of the whole file is only added to the library. The original is kept. ' +
+      'Without clicks people are kept, or what stands in front. For one particular thing in a clip, such as a product, a pet or a hand, look at a frame in which all of it can be seen and give clicks on it: free, on this computer, but slow, about a minute or more for every second of a video. ' +
+      'Look at several frames of the result. Where something is missing or too much, call it again for the same clip with clicks at that moment: what was clicked on before still counts. For a flat green or blue screen that is already on the timeline, set_clip with `key` is quicker.',
+    input: z.object({
+      clipId: id.optional(), assetId: id.optional(), modelId: z.string().optional(), params: params.optional(),
+      clicks: clicks.optional().describe('Only with clipId. In the middle of the thing. At every moment you name at least one on what should stay.'),
+      everywhere: z.boolean().optional().describe('With clipId: every clip of the open timeline that shows the same recording, with one cut-out.'),
+    }),
     title: () => 'Removing a background',
-    async run({ clipId, assetId, modelId, params }, { signal, approve, edit }) {
+    async run({ clipId, assetId, modelId, params, clicks = [], everywhere }, { signal, approve, how }) {
       const extra = { ...(modelId ? { modelId } : {}), ...(params ? { params } : {}) };
-      const clip = clipId ? getSequence().tracks.flatMap((t) => t.clips).find((c) => c.id === clipId) : undefined;
-      const target = assetId ?? clip?.assetId;
-      if (!target) throw new ApiFailure('invalid', 'Name a clip or a media file with a picture.', undefined, 422);
-      const made = await removeBackground(target, extra, { signal, approve });
-      if (!made) return REFUSED;
-      if (clip) edit('keep_take', { assetId: made.id, clipIds: [clip.id] });
-      return { text: `Done: ${made.id} "${made.name}"${clip ? `, now shown by ${clip.id}` : ''}.`, ...(clip ? { clipIds: [clip.id] } : {}) };
+      if (clipId) {
+        const done = await cutOutClip(clipId, extra, clicks, { signal, approve, run: how, ...(everywhere ? { everywhere } : {}) });
+        if (!done) return REFUSED;
+        const { made, clipIds } = done;
+        return { text: `Done: ${made.id} "${made.name}", ${clipIds.length ? `now shown by ${clipIds.join(', ')}. Look at a few frames of it.` : 'in the library. The clip was changed in the meantime and does not show it.'}`, clipIds };
+      }
+      if (!assetId) throw new ApiFailure('invalid', 'Name a clip or a media file with a picture.', undefined, 422);
+      if (clicks.length) throw new ApiFailure('invalid', 'Clicks need a clip on the timeline.', 'Add the file to the timeline and give the id of its clip in clipId.', 422);
+      const made = await removeBackground(assetId, extra, { signal, approve });
+      return made ? { text: `Done: ${made.id} "${made.name}".` } : REFUSED;
     },
   }),
 

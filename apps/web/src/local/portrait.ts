@@ -94,6 +94,9 @@ export function strangeIn(now: Portrait, earlier: readonly Portrait[], own: Uint
   return Uint8Array.from({ length: DOTS }, (_, i) => (all.every((d) => d[i]! > OTHER) ? 1 : 0));
 }
 
+/** The dots with several strange ones close by: whatever is seen there may go on beside the thing. */
+export const nearStrange = (dots: Uint8Array): Uint8Array => Uint8Array.from(boxMean(Float32Array.from(dots), SIDE, SIDE, 3), (v) => (v > 0.1 ? 1 : 0));
+
 /** How much the second of two earlier portraits has to say about every dot: `share` where both show the same as now, and more the better it fits than the first. */
 export function leanOf(now: Portrait, first: Portrait, second: Portrait, own: Uint8Array, share: number): Float32Array {
   const [a, b] = [differences(now, first, own), differences(now, second, own)];

@@ -71,6 +71,17 @@ const stem = (name: string): string => tidyName(name).slice(0, -extname(tidyName
 const only = (assets: Asset[], bins: Bin[] = []): ImportResult => ({ assets, bins, skipped: [] });
 const skip = (name: string, reason: string): ImportResult => ({ assets: [], bins: [], skipped: [{ name, reason }] });
 
+/** Seconds of a film. */
+interface Part {
+  from: number;
+  to: number;
+}
+/** What made a cut-out in the browser, and what somebody clicked on for it. */
+interface MadeBy {
+  model?: string | undefined;
+  points?: string | undefined;
+}
+
 export class Intake {
   /** Bins made for folders. Several files of one folder arrive before the browser has saved the first bin. */
   private readonly made = new Map<string, Map<string, Bin>>();
@@ -183,7 +194,7 @@ export class Intake {
    * Makes a see-through copy of a video from a matte the browser worked out. The picture itself is shared, not copied. With only a part of it
    * cut out, the matte has one empty picture for everything before that part and one for the rest.
    */
-  async cutout(projectId: string, assetId: string, body: Readable, name?: string, part?: { from: number; to: number }): Promise<ImportResult> {
+  async cutout(projectId: string, assetId: string, body: Readable, name?: string, part?: Part, by?: MadeBy): Promise<ImportResult> {
     const source = await this.library.find(projectId, assetId);
     const { facts, asset } = source;
     if (!facts?.video || facts.kind !== 'video' || !source.files.proxy) throw new ServerError('conflict', `"${asset.name}" is not ready for this yet.`, 'Wait until its import has finished.', 409);
@@ -195,7 +206,7 @@ export class Intake {
       const [made, wanted] = await Promise.all([measure(this.convert.ffmpeg, temp), this.media.file(projectId, assetId, 'proxy').then((path) => measure(this.convert.ffmpeg, path))]);
       if (part ? !made.frames || made.frames > wanted.frames + 2 : made.frames !== wanted.frames) throw new ServerError('invalid', `The cut-out has ${made.frames} frames, but the video has ${wanted.frames}.`, 'Run the background removal again.', 422);
       if (part && Math.abs(made.duration - wanted.duration) > 1) throw new ServerError('invalid', `The cut-out is ${made.duration.toFixed(1)} seconds long, but the video ${wanted.duration.toFixed(1)}.`, 'Run the background removal again.', 422);
-      return only([await this.addCutout(projectId, source, temp, name, part)]);
+      return only([await this.addCutout(projectId, source, temp, name, part, by)]);
     } finally {
       await rm(temp, { force: true });
     }
@@ -203,22 +214,26 @@ export class Intake {
 
   // -------------------------------------------------------------------------------------------------------------------
 
-  private async addCutout(projectId: string, source: AssetRecord, matte: string, name?: string, part?: { from: number; to: number }): Promise<Asset> {
+  private async addCutout(projectId: string, source: AssetRecord, matte: string, name?: string, part?: Part, { model = 'background removal in the browser', points }: MadeBy = {}): Promise<Asset> {
     const id = makeId('ast');
     const [from, to] = [this.library.folder(projectId, source.asset.id), this.library.folder(projectId, id)];
     await mkdir(to, { recursive: true });
-    const { poster: _poster, matte: _matte, ...shared } = source.files;
+    const { poster: _poster, matte: _matte, thumbs: _thumbs, ...shared } = source.files;
     for (const [file, stored] of Object.entries(shared)) if (file !== 'original' || !source.linked) await linkOrCopy(join(from, stored), join(to, stored));
     await moveInto(matte, join(to, 'matte.mp4'));
     const { asset } = source;
-    const files = { ...shared, matte: 'matte.mp4', poster: 'poster.png' };
-    await this.convert.cutoutPoster(join(to, shared.proxy!), join(to, 'matte.mp4'), part ? (part.from + part.to) / 2 : Math.min(1, asset.duration * 0.1), asset, join(to, 'poster.png'));
+    const files = { ...shared, matte: 'matte.mp4', poster: 'poster.png', thumbs: 'thumbs.png' };
+    const [proxy, clear] = [join(to, shared.proxy!), join(to, 'matte.mp4')];
+    const [thumbs] = await Promise.all([
+      this.convert.thumbs(proxy, source.facts!, join(to, 'thumbs.png'), {}, clear),
+      this.convert.cutoutPoster(proxy, clear, part ? (part.from + part.to) / 2 : Math.min(1, asset.duration * 0.1), asset, join(to, 'poster.png')),
+    ]);
     const { description: _description, hasTranscript: _hasTranscript, ...facts } = asset;
     return this.library.add(projectId, {
       ...source, files, clear: true, edition: 0,
       asset: {
-        ...facts, id, name: tidyName(name || `${asset.name.replace(/\.[^.]+$/, '')} cut-out`), createdAt: Date.now(), hasAlpha: true, role: 'cutout', status: 'ready',
-        ai: { provider: 'local', model: 'background removal in the browser', capability: 'remove-video-background', ...(part ? { params: part } : {}), sourceAssetIds: [asset.id] },
+        ...facts, id, name: tidyName(name || `${asset.name.replace(/\.[^.]+$/, '')} cut-out`), createdAt: Date.now(), hasAlpha: true, role: 'cutout', status: 'ready', thumbs,
+        ai: { provider: 'local', model, capability: 'remove-video-background', ...(part || points ? { params: { ...part, ...(points ? { points } : {}) } } : {}), sourceAssetIds: [asset.id] },
       },
     });
   }

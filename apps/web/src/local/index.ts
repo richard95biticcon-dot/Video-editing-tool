@@ -1,8 +1,9 @@
 /** Models that run in this browser: free, private, no key. Each one downloads its model the first time it is used. */
 import type { Appearance, Asset, FaceBox, FaceTrack, FlatSighting, Range, ShakeTrack, Sighting, Transcript } from '@cutroom/core';
 import { ApiFailure } from '../lib/api';
+import { clock } from '../lib/format';
 import type { Work } from '../state/tasks';
-import { faces, filmOf, matte, once, pictures, seeing, speech, stillOf } from './run';
+import { faces, filmOf, matte, once, pictures, seeing, speech, stillOf, things } from './run';
 import type { Followed } from './reading';
 import type { Snapped } from './snap';
 
@@ -57,6 +58,61 @@ export async function mattePerson(asset: Asset, work: Work, part?: Range): Promi
   return once(matte(), work, ({ call }) => call('matte', [full, proxy, part], work.progress));
 }
 
+const cutsOf = ({ scenes }: Asset): readonly number[] => scenes ?? [];
+
+/** Where somebody clicked, and in a video in the picture at which second. */
+export interface Clicks {
+  at: number;
+  points: readonly CutPoint[];
+}
+
+/** The same for whatever was clicked on. In a long or difficult recording that can be in several of its pictures: each counts up to halfway to the next one. */
+export async function matteThing(asset: Asset, clicks: readonly Clicks[], work: Work, part: Range = { start: 0, end: asset.duration }): Promise<Blob> {
+  if (!clicks.length) throw new ApiFailure('no_points', 'Nothing was marked to be cut out.', 'Click on what should stay.', 0);
+  for (const { at, points } of clicks) {
+    if (at < part.start - 0.05 || at > part.end + 0.05) throw new ApiFailure('not_there', `There is a click in the picture at ${clock(at)}, but only ${clock(part.start)} to ${clock(part.end)} of the recording is cut out.`, 'Name the second of the recording, not that of the timeline.', 0);
+    if (!points.some(({ keep }) => keep)) throw new ApiFailure('no_points', `In the picture at ${clock(at)} there are only clicks on what should go.`, 'Click there on what should stay as well.', 0);
+  }
+  return once(things(), work, ({ call }) => call('matte', [filmOf(asset), clicks, part, cutsOf(asset)], work.progress));
+}
+
+export interface Selecting {
+  /** What would stay after these clicks, as a picture that covers the rest. Null when it was asked about others in the meantime. */
+  look: (clicks: Clicks, told: (message: string) => void) => Promise<ImageBitmap | null>;
+  /** Frees the memory. */
+  end: () => void;
+}
+
+/** Shows what somebody clicks on, before anything is cut out. */
+export function selecting(asset: Asset): Selecting {
+  const { ask, end } = asset.kind === 'image' ? inPicture(asset) : inFilm(asset);
+  let before: Promise<unknown> = Promise.resolve();
+  let newest = 0;
+  return {
+    end,
+    look: (clicks, told) => {
+      const mine = ++newest;
+      const found = before.then(() => (mine === newest ? ask(clicks, (_, message) => message && told(message)) : null));
+      before = found.catch(() => {});
+      return found;
+    },
+  };
+}
+
+type Ask = (clicks: Clicks, told: (share: number | null, message?: string) => void) => Promise<ImageBitmap>;
+
+function inFilm(asset: Asset): { ask: Ask; end: () => void } {
+  const { call, end } = things();
+  return { end, ask: ({ at, points }, told) => call('select', [filmOf(asset), at, points], told) };
+}
+
+function inPicture(asset: Asset): { ask: Ask; end: () => void } {
+  const { call, end } = pictures();
+  const opened = call('open', [stillOf(asset)]);
+  opened.catch(() => {});
+  return { end, ask: ({ points }, told) => opened.then(() => call('select', [points], told)) };
+}
+
 /** Where faces are and how much each mouth moves, for reframing that follows whoever speaks. In a video only these parts are looked at. */
 export async function findFaces(asset: Asset, work: Work, parts: Range[]): Promise<FaceTrack> {
   if (asset.kind === 'image') return once(faces(), work, ({ call }) => call('still', [stillOf(asset)], work.progress));
@@ -64,7 +120,6 @@ export async function findFaces(asset: Asset, work: Work, parts: Range[]): Promi
   return once(faces(), work, ({ call }) => call('film', [proxy ?? full, asset.duration, asset.scenes ?? [], parts], work.progress));
 }
 
-const cutsOf = ({ scenes }: Asset): readonly number[] => scenes ?? [];
 
 /** Where something is in every frame of a stretch, from the moment it was marked back to the start and on to the end. */
 export const followThing = (asset: Asset, mark: Sighting, stretch: Range, ways: { back: boolean; on: boolean }, work: Work): Promise<Followed> =>

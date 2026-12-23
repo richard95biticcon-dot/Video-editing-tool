@@ -33,6 +33,8 @@ export interface JobKind {
   shelved?: true;
   /** What the result is called, after the name of the file it was made from. */
   suffix?: string;
+  /** Where else something like it is done better. */
+  tip?: string;
 }
 
 const photo: Pick<SlotInfo, 'kinds'> = { kinds: ['image'] };
@@ -96,7 +98,11 @@ export const GROUPS: { id: string; label: string; jobs: JobKind[] }[] = [
   },
   {
     id: 'improve', label: 'Improve', jobs: [
-      { id: 'cut-out', label: 'Cut out', does: ['remove-background', 'remove-video-background'], places: false, suffix: 'cut out', slots: { image: { label: 'Picture or video', hint: 'Its background is taken away', kinds: ['image', 'video'] } } },
+      {
+        id: 'cut-out', label: 'Cut out', does: ['remove-background', 'remove-video-background'], places: false, suffix: 'cut out',
+        slots: { image: { label: 'Picture or video', hint: 'Its background is taken away', kinds: ['image', 'video'] } },
+        tip: 'To keep one particular thing, such as a product or a pet, put the clip on the timeline and select it. Under "Cut out the background" on the right you can click on what stays.',
+      },
       { id: 'sharpen', label: 'Sharpen', does: ['upscale-image', 'upscale-video'], places: false, suffix: 'sharper', slots: { image: { label: 'Picture or video', hint: 'Small, soft or noisy ones', kinds: ['image', 'video'] } } },
       {
         id: 'change', label: 'Change', does: ['edit-video'], places: false, suffix: 'changed', slots: { video: { label: 'Video to change', hint: 'Short ones cost less', kinds: ['video'] } },

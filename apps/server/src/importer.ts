@@ -310,8 +310,10 @@ export class Importer implements MediaCare {
       const rough = steps.includes('proxy') && !clear ? this.roughThumbs(run, source) : undefined;
       await attempt('proxy', () => this.proxy(run, source, clear));
       await rough;
-      await attempt('thumbs', () => this.thumbs(run, source));
+      if (!clear) await attempt('thumbs', () => this.thumbs(run, source, false));
       await Promise.all([attempt('mezzanine', () => this.mezzanine(run, source, clear)), attempt('matte', () => this.matte(run, source))]);
+      // The small pictures of a see-through film show only what can be seen of it, so they come after its transparency.
+      if (clear) await attempt('thumbs', () => this.thumbs(run, source, !!record.files.matte));
     };
     await Promise.all([picture(), attempt('sound', () => this.sound(run, source))]);
     const asset = await this.library.change(projectId, assetId, settle);
@@ -416,12 +418,13 @@ export class Importer implements MediaCare {
     }
   }
 
-  private async thumbs(run: Run, source: Source): Promise<(r: AssetRecord) => void> {
+  private async thumbs(run: Run, source: Source, clear: boolean): Promise<(r: AssetRecord) => void> {
     const folder = this.library.folder(run.projectId, run.assetId);
-    const sheet = await this.make(run, 'thumbs', 'thumbs.jpg', 0, (out, options) => this.convert.thumbs(join(folder, 'proxy.mp4'), source.facts, out, options));
+    const name = clear ? 'thumbs.png' : 'thumbs.jpg';
+    const sheet = await this.make(run, 'thumbs', name, 0, (out, options) => this.convert.thumbs(join(folder, 'proxy.mp4'), source.facts, out, options, clear ? join(folder, 'matte.mp4') : undefined));
     await rm(join(folder, ROUGH), { force: true });
     return (r) => {
-      r.files.thumbs = 'thumbs.jpg';
+      r.files.thumbs = name;
       r.asset.thumbs = sheet;
     };
   }

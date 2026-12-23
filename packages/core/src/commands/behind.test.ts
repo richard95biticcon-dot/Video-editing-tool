@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { cutOut, cutOutOf, picturesBelow, standing, stillToCut } from '../behind';
+import { cutOut, cutOutOf, picturesBelow, standing, stillToCut, withSpare } from '../behind';
 import { makeAsset } from '../defaults';
 import { describeClip, describeSequence } from '../describe';
 import { makeLayer } from '../evaluate';
 import { redo, undo } from '../history';
-import { clipEnd, findClip } from '../timeline';
+import { clipEnd, filledPart, findClip, handles } from '../timeline';
 import type { Asset, Clip, Track } from '../types';
 import { clone } from '../util';
 import { Editor } from './testing';
@@ -459,6 +459,43 @@ describe('a cut-out', () => {
   it('is nothing else that is see-through', () => {
     expect(cutOutOf(makeAsset({ id: 'x', kind: 'video', name: 'x', hasAlpha: true }), { film })).toBeNull();
     expect(cutOutOf({ ...made(4), hasAlpha: false }, { film })).toBeNull();
+  });
+});
+
+describe('a film that is empty beyond the part that was cut out of it', () => {
+  const part = makeAsset({ id: 'part', kind: 'video', name: 'mug, cut out', duration: 60, width: 1920, height: 1080, fps: 30, hasAlpha: true, ai: { provider: 'local', model: 'local/thing-matte', capability: 'remove-video-background', params: { from: 21, to: 27 }, sourceAssetIds: ['ast_wide'] } });
+  const open = () => {
+    const e = new Editor();
+    e.project = { ...e.project, assets: { ...e.project.assets, part } };
+    return e;
+  };
+
+  it('becomes a clip of that part, and is trimmed no further', () => {
+    const e = open();
+    const { clipId } = e.run('add_clip', { assetId: 'part', at: 0 });
+    expect(e.clip(clipId)).toMatchObject({ sourceIn: 21, duration: 6 * FPS });
+    expect(handles(e.clip(clipId), part, FPS)).toEqual({ head: 0, tail: 0 });
+    e.run('trim_clip', { clipId, end: 4 });
+    expect(handles(e.clip(clipId), part, FPS)).toEqual({ head: 0, tail: 2 * FPS });
+  });
+
+  it('still takes the place of the recording at any second of it', () => {
+    const e = open();
+    const { clipId } = e.run('add_clip', { assetId: 'ast_wide', at: 0, from: 22, to: 26 });
+    e.run('keep_take', { assetId: 'part', clipIds: [clipId] });
+    expect(e.clip(clipId)).toMatchObject({ assetId: 'part', sourceIn: 22, duration: 4 * FPS });
+  });
+
+  it('gets a little more on both sides than the clip needs', () => {
+    const wide = { fps: 30, duration: 60 };
+    expect(withSpare({ start: 22, end: 26 }, wide)).toEqual({ start: 21.5, end: 26.5 });
+    expect(withSpare({ start: 0.2, end: 59.8 }, wide)).toEqual({ start: 0, end: 60 });
+  });
+
+  it('is what a browser made, while a service sends a film of the part alone', () => {
+    expect(filledPart(part)).toEqual({ start: 21, end: 27 });
+    expect(filledPart({ duration: 6, ai: { ...part.ai!, provider: 'fal' } })).toEqual({ start: 0, end: 6 });
+    expect(filledPart({ duration: 60, ai: undefined })).toEqual({ start: 0, end: 60 });
   });
 });
 

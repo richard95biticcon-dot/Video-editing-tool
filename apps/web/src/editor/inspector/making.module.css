@@ -44,6 +44,53 @@
   width: 100%;
   height: 100%;
 }
+.points > .cover {
+  position: absolute;
+  inset: 0;
+  opacity: 0.78;
+  animation: var(--fade) 0.15s;
+}
+/* What was cut out before shines through the darkened picture it came from. */
+.points[data-dim] > canvas:first-child {
+  filter: brightness(0.25);
+}
+.points > .now {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: lighten;
+}
+.pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.pictures > span {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--text-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.pictures > span[data-on] {
+  background: var(--bg-3);
+  color: var(--text);
+}
+.pictures button {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 0 3px 0 8px;
+}
+.pictures button + button {
+  padding: 0 7px 0 3px;
+  color: var(--text-3);
+}
+.pictures button:hover {
+  color: var(--text);
+}
 .points > i {
   position: absolute;
   width: 11px;

@@ -2,11 +2,11 @@
  * The one way to make media with AI, for buttons, studios and the copilot alike: pick a model, say what it costs, ask when
  * that is more than the person allows without asking, then start it. Free models that run in this browser go the same way.
  */
-import { clicksIn, goingIn, suitedFor, type Asset, type Capability, type Estimate, type EstimateRequest, type ModelInfo } from '@cutroom/core';
+import { clicksIn, clicksText, goingIn, picturesClicked, suitedFor, type Asset, type Capability, type Click, type Estimate, type EstimateRequest, type ModelInfo } from '@cutroom/core';
 import { useMemo } from 'react';
 import { create } from 'zustand';
 import { api, ApiFailure } from '../lib/api';
-import { cutOutFlat, cutOutObject, mattePerson, transcribeHere, type CutPoint, type WhisperSize } from '../local';
+import { cutOutFlat, cutOutObject, mattePerson, matteThing, transcribeHere, type CutPoint, type WhisperSize } from '../local';
 import { jobDone, setJobs, useApp } from '../state/app';
 import { fetchTranscript, getProject, importAssets, run } from '../state/project';
 import { expectNumber, ownFailures, quietJobs, runTask, type Work } from '../state/tasks';
@@ -48,6 +48,10 @@ export const canMake = (capability: Capability): boolean => modelsFor(capability
 
 /** Has to be shown in the picture what is meant, so it is only for forms that show one. */
 export const needsClick = ({ params }: Pick<ModelInfo, 'params'>): boolean => params.some((p) => p.key === 'points' && !p.default);
+/** Whether it can be shown that way at all. */
+export const takesClicks = ({ params }: Pick<ModelInfo, 'params'>): boolean => params.some((p) => p.key === 'points');
+/** What cuts out the thing somebody clicked on, here and for nothing. */
+export const byClick = (kind: Asset['kind']): string => (kind === 'image' ? 'local/magic-cut' : 'local/thing-matte');
 
 /** The first of these that can run from words alone and takes a recording of so many seconds. */
 export const bestFor = (models: readonly ModelInfo[], seconds: number): ModelInfo | undefined => suitedFor(models.filter((m) => m.available && !needsClick(m)), seconds);
@@ -209,7 +213,8 @@ export async function makeAndWait(request: MakeRequest, options: MakeOptions = {
 }
 
 /** "0.5,0.4; -0.1,0.9": points to keep, and with a minus in front, points to leave out. */
-export const parsePoints = (text: string): CutPoint[] => clicksIn(text).map(({ x, y, meant }) => ({ x, y, keep: meant }));
+const asPoint = ({ x, y, meant }: Click): CutPoint => ({ x, y, keep: meant });
+export const parsePoints = (text: string): CutPoint[] => clicksIn(text).map(asPoint);
 
 function source(request: MakeRequest): Asset {
   const { image, video, audio } = request.inputs ?? {};
@@ -240,11 +245,15 @@ function makeHere(modelId: string, request: MakeRequest, title: string, signal?:
         return keepPicture(await cutOutFlat(asset, params.tolerance === undefined ? {} : { tolerance: Number(params.tolerance) }, tools));
       case 'local/magic-cut':
         return keepPicture(await cutOutObject(asset, parsePoints(String(params.points ?? '0.5,0.5')), tools));
-      case 'local/person-matte': {
-        // The file is as long as the whole video either way, so only who asks for it gets one that is empty outside a part.
-        const part = params.part === true ? { from: Number(params.from) || 0, to: Number(params.to) || asset.duration } : undefined;
-        const matte = await mattePerson(asset, tools, part && { start: part.from, end: part.to });
-        const result = await api.cutout(getProject().id, asset.id, matte, request.name ?? `${asset.name.replace(/\.[^.]+$/, '')} cutout`, { signal: tools.signal }, part);
+      case 'local/person-matte':
+      case 'local/thing-matte': {
+        // The file is as long as the whole video either way. With a part asked for it is empty beyond that.
+        const part = params.to ? { from: Number(params.from) || 0, to: Math.min(asset.duration, Number(params.to)) } : undefined;
+        const range = part && { start: part.from, end: part.to };
+        const pictures = picturesClicked(String(params.points ?? '')).map((p) => ({ ...p, at: p.at ?? part?.from ?? 0 }));
+        const matte = modelId === 'local/person-matte' ? await mattePerson(asset, tools, range) : await matteThing(asset, pictures.map(({ at, clicks }) => ({ at, points: clicks.map(asPoint) })), tools, range);
+        const made = { model: modelId, ...part, ...(pictures.length ? { points: clicksText(pictures) } : {}) };
+        const result = await api.cutout(getProject().id, asset.id, matte, request.name ?? `${asset.name.replace(/\.[^.]+$/, '')} cutout`, made, { signal: tools.signal });
         importAssets(result.assets, result.bins);
         return whenUsable(result.assets[0]!.id, tools.signal);
       }

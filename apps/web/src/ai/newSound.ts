@@ -18,6 +18,8 @@ export interface Stretch {
 export const stretchOf = (clips: readonly Clip[], fps: number): Stretch => ({ from: Math.min(...clips.map((c) => c.sourceIn)), to: Math.max(...clips.map((c) => c.sourceIn + sourceSpan(c, fps))) });
 
 const plays = (clip: Clip, assetId: string): boolean => clip.assetId === assetId && clip.enabled && (clip.kind === 'audio' || clip.kind === 'video');
+/** Every clip that shows a film. */
+export const filmsOf = (seq: Sequence, assetId: string): Clip[] => allClips(seq).flatMap(({ clip }) => (clip.kind === 'video' && clip.assetId === assetId ? [clip] : []));
 /** Every clip in which a file is heard. A picture whose sound was taken off it is muted, and that sound is here in its place. */
 export const clipsHeardWith = (seq: Sequence, assetId: string): Clip[] => allClips(seq).flatMap(({ clip }) => (plays(clip, assetId) && !clip.audio.muted ? [clip] : []));
 /** Every clip of a recording, wherever its sound lies by now and whatever became of that. Pictures stand for the sounds that belong to them. */
@@ -28,11 +30,11 @@ export function clipsOf(seq: Sequence, assets: Project['assets'], assetId: strin
   return [...films, ...own.filter((c) => c.kind === 'audio' && !c.audio.muted && !(c.linkId && linked.has(c.linkId)))];
 }
 
-/** What a new sound is for: one clip, or whatever plays this stretch of the recording once it is there. More cuts may have been made until then. */
+/** What something new is for: one clip, or whatever plays this stretch of the recording once it is there. More cuts may have been made until then. */
 export type For = { clipId: string } | (Stretch & { fps: number });
 
 const EDGE = 0.05;
-const clipsFor = (where: For, find: () => Clip[]): string[] => ('clipId' in where ? [where.clipId] : find().flatMap((clip) => {
+export const clipsFor = (where: For, find: () => Clip[]): string[] => ('clipId' in where ? [where.clipId] : find().flatMap((clip) => {
   const { from, to } = stretchOf([clip], where.fps);
   return from >= where.from - EDGE && to <= where.to + EDGE ? [clip.id] : [];
 }));

@@ -178,6 +178,12 @@ export function roundOf({ loops, duration }: Pick<Asset, 'duration' | 'loops'>, 
   return { round: duration - shared, blend: shared };
 }
 
+/** The seconds of a file in which there is something. What was cut out in the browser for one clip is as long as the whole recording, and empty beyond that part. */
+export function filledPart({ duration, ai }: Pick<Asset, 'duration' | 'ai'>): { start: number; end: number } {
+  const { from, to } = ai?.provider === 'local' && ai.capability === 'remove-video-background' ? (ai.params ?? {}) : {};
+  return { start: Number(from) || 0, end: Math.min(duration, Number(to) || duration) };
+}
+
 /** Seconds a clip can take from a file. One that goes round never runs out. */
 export const secondsIn = (asset: Pick<Asset, 'duration' | 'loops'>, clip?: Pick<Clip, 'loop'>): number => (asset.loops || clip?.loop !== undefined ? Infinity : asset.duration);
 
@@ -193,13 +199,14 @@ export function everyRound(clip: Clip, asset: Asset, moments: readonly number[],
 }
 
 /** How far a clip can be extended at each end before it runs out of media, in frames. Stills, titles and what goes round are unlimited. */
-export function handles(clip: Clip, asset: Pick<Asset, 'kind' | 'duration' | 'loops'> | undefined, fps: number): { head: number; tail: number } {
+export function handles(clip: Clip, asset: Pick<Asset, 'kind' | 'duration' | 'loops' | 'ai'> | undefined, fps: number): { head: number; tail: number } {
   if (!asset || asset.kind === 'image' || !asset.duration || roundOf(asset, clip) || (clip.kind !== 'video' && clip.kind !== 'audio')) return { head: Infinity, tail: Infinity };
   const rate = exactFps(fps);
   const startSpeed = clip.ramp?.length ? speedAt(clip.ramp, 0) : clip.speed;
   const endSpeed = clip.ramp?.length ? speedAt(clip.ramp, 1) : clip.speed;
-  const before = clip.sourceIn;
-  const after = Math.max(0, asset.duration - (clip.sourceIn + sourceSpan(clip, fps)));
+  const { start, end } = filledPart(asset);
+  const before = Math.max(0, clip.sourceIn - start);
+  const after = Math.max(0, end - (clip.sourceIn + sourceSpan(clip, fps)));
   const frames = (seconds: number, speed: number) => (speed ? Math.floor((seconds / speed) * rate + 1e-3) : Infinity);
   return clip.reversed
     ? { head: frames(after, startSpeed), tail: frames(before, endSpeed) }

@@ -118,14 +118,11 @@ export const refusal = () => new Refusal('This part of the video has no frames.'
 
 /** Follows something from a moment on to the end and back to the start, as far as asked, and puts the two together in the order of time. */
 export async function bothWays<Seen extends { t: number }>(
-  tell: Tell, reader: Reader, t: number, { start, end }: Range, ways: { back: boolean; on: boolean }, work: (frames: AsyncIterable<Shown>) => Promise<Followed<Seen>>, seen: (t: number) => void = () => {},
+  tell: Tell, reader: Reader, t: number, { start, end }: Range, ways: { back: boolean; on: boolean }, work: (frames: AsyncIterable<Shown>) => Promise<Followed<Seen>>,
 ): Promise<Followed<Seen>> {
   const spans = [ways.on ? end - t : 0, ways.back ? t - start : 0].map((s) => Math.max(0, s));
   const total = spans[0]! + spans[1]! || 1;
-  const told = (before: number) => (now: number) => {
-    seen(now);
-    tell.progress(Math.min(1, (before + Math.abs(now - t)) / total), 'Following it');
-  };
+  const told = (before: number) => (now: number) => tell.progress(Math.min(1, (before + Math.abs(now - t)) / total), 'Following it');
   const on = await work(shown(reader.forwards(t, ways.on ? end : t + 1e-6), reader, told(0)));
   const first = on.runs[0]?.[0];
   if (!first) throw refusal();

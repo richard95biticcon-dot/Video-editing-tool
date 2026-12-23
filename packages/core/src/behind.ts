@@ -15,7 +15,7 @@ import type { Range } from './transcripts';
 import type { Asset, Clip, CutOut, Project, Sequence, Track } from './types';
 import { clone } from './util';
 
-/** Seconds that are cut out before and after what a title needs, so that it can still be moved a little. */
+/** Seconds that are cut out before and after what is needed, so that a clip or a title can still be moved a little. */
 export const SPARE = 0.5;
 /** Up to this many seconds that nobody sees are cut out along, because one file is cheaper than two. */
 const JOIN = 1.5;
@@ -252,8 +252,7 @@ export function stillToCut(project: Project, seq: Sequence, title: Title, cuts: 
       needs.set(asset.id, null);
       continue;
     }
-    const { start, end } = sourceOf(partOf(below, seq.fps), seq.fps);
-    const range = { start: onFrame(Math.max(0, start - SPARE), asset), end: Math.min(asset.duration || Infinity, Math.max(end, start + 1 / exactFps(asset.fps || seq.fps)) + SPARE) };
+    const range = withSpare(sourceOf(partOf(below, seq.fps), seq.fps), asset);
     const near = out.find((o) => o.assetId === asset.id && o.range && range.start <= o.range.end + JOIN && range.end >= o.range.start - JOIN)?.range;
     if (near) Object.assign(near, { start: Math.min(near.start, range.start), end: Math.max(near.end, range.end) });
     else out.push({ assetId: asset.id, range });
@@ -263,6 +262,10 @@ export function stillToCut(project: Project, seq: Sequence, title: Title, cuts: 
 
 /** Where cutting a part out of a film should start: on a frame, or the see-through copy would be one beside its picture. */
 export const onFrame = (seconds: number, { fps }: Pick<Asset, 'fps'>): number => Math.floor((Math.floor(seconds * exactFps(fps || 30) + 1e-3) / exactFps(fps || 30)) * 1000) / 1000;
+
+/** A part of a film with a little more on both sides, so that a clip of what is cut out of it can still be moved and faded. */
+export const withSpare = ({ start, end }: Range, asset: Pick<Asset, 'fps' | 'duration'>): Range =>
+  ({ start: onFrame(Math.max(0, start - SPARE), asset), end: Math.min(asset.duration || Infinity, Math.max(end, start + 1 / exactFps(asset.fps || 30)) + SPARE) });
 
 /** What a see-through file shows of the file it was cut out of. A film is cut out as a whole, or from one second to another. */
 export function cutOut(asset: Asset, source: Asset, { from = 0, to = source.duration }: { from?: number; to?: number } = {}): CutOut {

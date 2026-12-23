@@ -7,9 +7,9 @@ import { coverPicture } from '../../editor/cover/picture';
 import { keepCover } from '../../editor/cover/save';
 import { ApiFailure, mediaUrl } from '../../lib/api';
 import { getProject, getSequence } from '../../state/project';
-import { putBehind, withModel } from '../behind';
+import { clicksBelow, putBehind, withModel } from '../behind';
 import { grid } from './looking';
-import { failure, REFUSED } from './making';
+import { clicks, failure, REFUSED } from './making';
 import { id, tool } from './tool';
 
 const params = z.record(z.string(), z.union([z.string(), z.number(), z.boolean()]));
@@ -22,15 +22,16 @@ export const finishingTools = [
     name: 'put_text_behind',
     changes: true,
     description:
-      'Puts a title behind the person or the product in the picture below it: that is cut out for exactly the time of the title and laid in front of the words, in the same place with the same colour, and follows both from then on. Free with local/person-matte, which knows people only; the person is asked first when a model costs money. For big words behind a speaker or a product. Place the title so that the body covers part of the letters and they can still be read, never the whole of a word. Also use it when a title that stood behind somebody is said to be in front for some of its time. set_text_behind with behind=false brings the words to the front again.',
+      'Puts a title behind the person or the product in the picture below it: that is cut out for exactly the time of the title and laid in front of the words, in the same place with the same colour, and follows both from then on. Free with local/person-matte, which knows people only; for a product, a pet or anything else look at a frame and give clicks on it, which is free as well but slower; the person is asked first when a model costs money. For big words behind a speaker or a product. Place the title so that the body covers part of the letters and they can still be read, never the whole of a word. Also use it when a title that stood behind somebody is said to be in front for some of its time. set_text_behind with behind=false brings the words to the front again.',
     input: z.object({
       clipId: id.describe('The title, over the clip it should go into.'),
       modelId: z.string().optional().describe('From get_models for remove-video-background, or remove-background when a still picture lies below. Left out: the first choice here.'),
       params: params.optional().describe('Settings of that model.'),
+      clicks: clicks.optional().describe('On what should stand in front of the words. In every clip below the title at least one, at a moment at which all of it can be seen.'),
     }),
     title: () => 'Putting the words behind the picture',
-    async run({ clipId, modelId, params }, { signal, approve, how }) {
-      const done = await putBehind(clipId, withModel(modelId, params), { signal, approve, run: how });
+    async run({ clipId, modelId, params, clicks }, { signal, approve, how }) {
+      const done = await putBehind(clipId, { ...withModel(modelId, params), ...(clicks ? { clicked: clicksBelow(clipId, clicks) } : {}) }, { signal, approve, run: how });
       if (!done) return REFUSED;
       const { output: { inFront, missing }, made, failed } = done;
       return {

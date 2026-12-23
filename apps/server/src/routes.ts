@@ -113,9 +113,9 @@ export function apiRoutes({ projects, clients, packer, media, intake, layers, im
   app.put(`${one}/transcript`, async (c) => c.json({ asset: await media.setTranscript(...ids(c), await read(c, transcriptShape)) }));
   app.post(`${one}/retry`, async (c) => c.json({ asset: await importer.retry(...ids(c)) }));
   app.post(`${one}/cutout`, async (c) => {
-    const { name, from, to } = c.req.query();
+    const { name, from, to, ...made } = c.req.query();
     const part = to === undefined ? undefined : z.object({ from: z.coerce.number().min(0), to: z.coerce.number() }).refine((p) => p.to > p.from).parse({ from, to });
-    return c.json(await heard(c.env.incoming, intake.cutout(...ids(c), c.env.incoming, name, part)));
+    return c.json(await heard(c.env.incoming, intake.cutout(...ids(c), c.env.incoming, name, part, z.object({ model: z.string().max(100).optional(), points: z.string().max(4000).optional() }).parse(made))));
   });
   app.get(`${one}/layers`, async (c) => c.json(await layers.list(...ids(c))));
   app.get(`${one}/layers/:layer`, async (c) => {

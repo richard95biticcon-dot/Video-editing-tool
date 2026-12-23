@@ -10,6 +10,13 @@ export interface Mask {
   data: Float32Array;
 }
 
+/** Black over everything but what a mask holds, to lay over the picture. */
+export function coverOf({ width, height, data }: Mask): Promise<ImageBitmap> {
+  const cover = new ImageData(width, height);
+  data.forEach((v, i) => (cover.data[i * 4 + 3] = Math.round((1 - v) * 255)));
+  return createImageBitmap(cover);
+}
+
 /** Bilinear, with the centres of both grids lined up. */
 export function resize({ width: w, height: h, data }: Mask, width: number, height: number): Float32Array {
   if (w === width && h === height) return data;

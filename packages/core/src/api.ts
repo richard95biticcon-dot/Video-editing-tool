@@ -217,6 +217,7 @@ export interface ShelfUse {
 // POST   /api/projects/:id/assets/:assetId/cutout?name=   raw mp4 body   a grayscale H.264 matte made in the browser, same
 //        size, length and frame times as the picture -> ImportResult: a new asset with the same picture, now see-through.
 //        &from=&to= (seconds): only this part was cut out, and one empty frame stands for all before it, one for the rest
+//        &model=&points=: what made it, and where somebody clicked, so that it can be made again
 // GET    /api/projects/:id/assets/:assetId/layers -> LayersOfFile        what a Photoshop file is made of
 // GET    /api/projects/:id/assets/:assetId/layers/:layer                 a small PNG of one layer or group, for lists
 // POST   /api/projects/:id/assets/:assetId/layers/:layer -> ImportResult one layer or group as a PNG of its own, in a folder named after the file

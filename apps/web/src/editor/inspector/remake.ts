@@ -2,7 +2,7 @@
 import { allClips, exactFps, findClip, type Asset, type Clip, type Job } from '@cutroom/core';
 import { create } from 'zustand';
 import type { Made } from '../../ai/generate';
-import { giveParts, giveSound, type For } from '../../ai/newSound';
+import { clipsFor, filmsOf, giveParts, giveSound, type For } from '../../ai/newSound';
 import { list } from '../../lib/format';
 import { showError, toast, useApp } from '../../state/app';
 import { getSequence, run, runTogether, select, settleJob, undo, useProjectStore, type RunOptions } from '../../state/project';
@@ -49,6 +49,17 @@ export function swapIn(clipId: string, before: Asset, result: Asset, whole = fal
   if (!given) return inLibrary(result);
   if (given === 'kept') return void toast(`"${result.name}" is ready.`, { tone: 'ai', life: 9000, detail: 'You chose another take of this clip in the meantime, so it stays with the clip as one more.', action: { label: 'Show it', run: () => void (whole ? chooseWhole : chooseTake)(clipId, result.id) } });
   toast(`"${result.name}" is in the clip now.`, { tone: 'ai', life: 9000, detail: `${whole ? 'It fills the frame, and all of what was there is seen. ' : ''}What was there before stays with the clip as another take.`, action: putBack([clipId], before, result) });
+}
+
+/** The same for every clip that shows this part of a recording by now. */
+export function swapEverywhere(where: For, before: Asset, result: Asset): void {
+  if ('clipId' in where) return swapIn(where.clipId, before, result);
+  const given: string[] = [];
+  runTogether('Cut out the background', (one) => {
+    for (const id of clipsFor(where, () => filmsOf(getSequence(), before.id))) if (giveVersion(id, before.id, result.id, one) === 'shown') given.push(id);
+  });
+  if (!given.length) return inLibrary(result);
+  toast(`"${result.name}" is in ${given.length === 1 ? 'the clip' : `${given.length} clips`} now.`, { tone: 'ai', life: 9000, detail: 'What was there before stays with each of them as another take.', action: putBack(given, before, result) });
 }
 
 const VOICES = { 'clean-voice': ['Clean up the voice', 'The clean voice is in.'], 'change-voice': ['Say it in another voice', 'The other voice is in.'] } as const;
