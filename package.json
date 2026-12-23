@@ -22,7 +22,9 @@
     "seed": "npm run seed -w @guild/server",
     "e2e": "playwright test",
     "content:validate": "node scripts/validate-curriculum.mjs && node scripts/validate-lessons.mjs --quiet",
-    "content:stats": "node scripts/content-stats.mjs"
+    "content:stats": "node scripts/content-stats.mjs",
+    "content:dupes": "node scripts/content-dupes.mjs",
+    "content:sync": "node scripts/sync-curriculum-baselines.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
