@@ -41,7 +41,7 @@ An objective is proximate only if you can answer yes to all three:
 2. **Means:** Do we already have, or have budget approved for, the main things needed to do it?
 3. **Feedback:** Will we know within 90 days whether we are on track?
 
-Two yeses means shorten the distance or the scope until you get three.
+Anything short of three yeses means shorten the distance or the scope until you get three.
 
 ### 2. The ladder
 
@@ -70,7 +70,7 @@ Write the ambition at the top. Then work downward, asking each time: *what would
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Dockhand sells inventory software to independent breweries. It has 60 paying customers scattered across the country and a two-person marketing team. The founder's stated goal is 1,000 customers in three years.
+*Hypothetical business; numbers are illustrative.* Dockhand sells a fermentation-monitoring service, tank sensors plus a monthly subscription, to independent breweries. It has 60 paying customers scattered across the country and a two-person marketing team. The founder's stated goal is 1,000 customers in three years.
 
 Tested as written, that goal fails all three questions: no precedent, no means, and no way to tell in 90 days. So the team builds a ladder.
 

@@ -53,7 +53,7 @@ Bernays pointed at group leaders and authorities in general. A small business ne
 | 1 | Customers | Very high | Strong with similar buyers, weak beyond them |
 | 2 | Independent practitioners (consultants, installers, clinicians, trainers who recommend tools) | High | Strong inside the niche |
 | 3 | Niche writers (newsletters, specialist blogs, community hosts) | Medium | Strong with a small, attentive audience |
-| 4 | Trade media | Medium to low | Strong across the industry |
+| 4 | Trade media (publications for people who work in one industry) | Medium to low | Strong across the industry |
 | 5 | National media | Low | Broad, but thin for specialist buying decisions |
 
 **The climbing rule:** work on the lowest rung where you do not yet have at least three named, public, verifiable voices. Each rung is the evidence the next one asks for. A trade editor wants customers who will talk; a national reporter checks what the trade press has said.
@@ -70,17 +70,17 @@ Bernays pointed at group leaders and authorities in general. A small business ne
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Hearthwise installs heat pumps and insulation in older houses across one county. The owner, Dara, wants a feature in the regional newspaper's property section.
+*Hypothetical business; details are illustrative.* Stepfree Homes fits level-access showers, ramps and stairlifts in older houses across one county. The owner, Dara, wants a feature in the regional newspaper's homes section.
 
 Her ladder count: rung 1, two customer reviews, both anonymous initials. Rung 2, none. Rung 3, none. Rungs 4 and 5, none. The climbing rule sends her to rung 1, not to the newspaper.
 
-Over six weeks she asks eight past customers whether they would share their before-and-after energy bills under their own names. Four agree. She publishes each with the house age, the work done, and the customer's own words, unedited apart from spelling.
+Over six weeks she asks eight past customers whether they would describe the work and what it cost under their own names. Four agree. She publishes each with the house age, the work done, the price, and the customer's own words, unedited apart from spelling.
 
-Then rung 2. Two independent energy assessors in the county regularly advise homeowners. Dara invites them to inspect any finished Hearthwise job and say what they find, good or bad. One accepts and later refers to the visit in a talk to a homeowners' group.
+Then rung 2. Two independent occupational therapists in the county regularly advise families on home adaptations. Dara invites them to inspect any finished Stepfree job and say what they find, good or bad. One accepts and later refers to the visit in a talk to a carers' group.
 
-The transparency test arises once. Dara considers offering the assessor a fee per referral. Would homeowners feel deceived if they knew? Yes, unless told. She decides against the fee entirely, because the assessor's value is that he is unpaid.
+The transparency test arises once. Dara considers offering the therapist a fee per referral. Would families feel deceived if they knew? Yes, unless told. She decides against the fee entirely, because the therapist's value is that she is unpaid.
 
-When she finally contacts the property writer, the email offers four named households with bills and an assessor willing to comment independently. The writer can check everything without relying on Dara's word.
+Dara has not written to the homes editor yet. Rung 2 holds one voice and rung 3 none, so the climbing rule keeps her there: her next requests go to the second therapist and a hospital discharge coordinator, then to the organiser of a county carers' newsletter. When she does reach the newspaper, her email will offer named households with prices and practitioners willing to comment independently, so the writer can check everything without relying on Dara's word.
 
 ## Common Mistakes
 
@@ -97,8 +97,8 @@ Draw five rows labelled with the rungs. In each, write the names of real people 
 ## Quiz
 
 ### Q1. A skincare brand plans to pay a dermatologist to post about its cleanser, with no mention of the payment so the post looks spontaneous. How does the transparency test rule?
-- [ ] Fine, because the dermatologist genuinely likes the product
-- [x] Not as planned; the audience would feel deceived, so disclose the payment clearly or do not do it
+- [ ] Fine, because the dermatologist genuinely likes the product and says nothing untrue
+- [x] Not as planned: disclose the payment clearly or do not do it
 - [ ] Fine, as long as the payment is small
 - [ ] Fine, because experts are always trusted
 
@@ -106,9 +106,9 @@ Draw five rows labelled with the rungs. In each, write the names of real people 
 
 ### Q2. A bookkeeping firm has one anonymous testimonial and no other outside voices. Where should it work first?
 - [ ] National business media, for maximum reach
-- [ ] Trade media, because it is the most credible
+- [ ] Trade media, because an industry title is the most credible voice
 - [ ] Niche newsletters, because they are quick to reply
-- [x] Customers, until it has at least three named, public, specific voices
+- [x] Customers, until at least three are named and public
 
 **Why:** The climbing rule says to work on the lowest rung with fewer than three verifiable voices. Higher rungs will ask for that evidence.
 

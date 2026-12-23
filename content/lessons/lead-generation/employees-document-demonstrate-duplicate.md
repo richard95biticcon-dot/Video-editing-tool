@@ -83,7 +83,7 @@ When outputs fall below range, check in this order.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Caldwell Systems provides managed IT support to accountancy practices. The founder, Dana, books discovery calls by sending 30 direct messages a day to practice managers, offering a free 15-point security check. She averages 9 booked calls per 100 messages.
+*Hypothetical business; numbers are illustrative.* Caldwell Archive stores and securely shreds client records for accountancy practices. The founder, Dana, books discovery calls by sending 30 direct messages a day to practice managers, offering a free 15-point records check. She averages 9 booked calls per 100 messages.
 
 She suspects some of that comes from her 12 years in the sector, so she runs the stranger test: for two weeks the messages go from the company account to practices in a region where nobody knows her, word for word from the checklist. Result: 5 booked calls per 100 messages. That is 56 percent of her normal rate, which falls in the middle band.
 
@@ -105,7 +105,7 @@ Pull your last 20 leads from the routine you want to delegate. Mark each one K i
 ## Quiz
 
 ### Q1. Your stranger test produces 25 percent of your usual leads per hundred inputs. What is the right response?
-- [ ] Hire quickly and expect the new person to close the gap with enthusiasm
+- [ ] Hire quickly and expect the new person to close the gap with enthusiasm and a fresh approach to the wording
 - [ ] Lower the daily quota so the numbers look better
 - [x] Hold off hiring for this routine and rebuild it around something transferable
 - [ ] Ignore the test, since two weeks is too short to mean anything
@@ -115,7 +115,7 @@ Pull your last 20 leads from the routine you want to delegate. Mark each one K i
 ### Q2. A new hire in week 6 is hitting full daily quota. A review of ten samples shows every checklist step was followed, yet outputs sit at half the expected range. What do you do first?
 - [ ] Extend their training with more demonstrations
 - [ ] Raise their daily quota by half
-- [ ] Replace them with a more experienced person
+- [ ] Replace them with a more experienced person who has run this kind of outreach before
 - [x] Run the routine yourself for a week exactly as written to strangers and compare
 
 **Why:** Inputs and adherence are both fine, so the remaining suspect is the playbook. Testing it yourself shows whether the document, not the person, is failing.

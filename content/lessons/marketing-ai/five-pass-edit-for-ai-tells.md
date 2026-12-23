@@ -46,9 +46,9 @@ One caution. People wrote all five patterns long before language models existed,
 
 Run them in this order. Each pass has one question, and you do not fix anything belonging to a later pass.
 
-1. **Truth.** Is every checkable statement correct and supported? Cut or verify. (The claim ledger from *Stop AI From Inventing Facts* is the method.)
+1. **Truth.** Is every checkable statement correct and supported? Cut or verify. (The claim ledger from "Stop AI From Inventing Facts: Supply the Evidence, Then Check Every Claim" is the method.)
 2. **Structure.** Does each section earn its place, and is the order the one your argument needs? Delete, merge and reorder whole sections. Remove hedged openers and tidy endings here, since they are structural.
-3. **Specificity.** Is each remaining general sentence replaced by a real particular or removed? (See *The Specificity Pass*.)
+3. **Specificity.** Is each remaining general sentence replaced by a real particular or removed? (See "The Specificity Pass: Replace Every Generality in an AI Draft or Cut It".)
 4. **Voice.** Does it sound like you? Fix reflexive threes, denied framings and rhythm, and check against your voice file.
 5. **Cut.** Remove every word, sentence and qualifier the piece survives without. This is Orwell's third rule, applied last.
 
@@ -70,19 +70,19 @@ A simple check that the order is working: log words deleted in each pass. Most o
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Brackenridge provides contract cleaning for medical and dental practices. Its marketing lead, Tobias, has a 620-word AI-assisted case study about a four-site dental group.
+*Hypothetical business; numbers are illustrative.* Brackenridge provides contract cleaning for day nurseries and primary schools. Its marketing lead, Tobias, has a 620-word AI-assisted case study about a four-site nursery group.
 
 **Pass 1, truth.** The draft says complaints fell by half. The client's records show 14 complaints in the quarter before the contract and 6 in the quarter after. He replaces the phrase with the two figures. A sentence about meeting "all regulatory standards" has no source he can point to, so it goes. Words deleted: 45.
 
-**Pass 2, structure.** An opening paragraph about hygiene mattering in healthcare tells a practice manager nothing new. A closing paragraph repeats the results. Both go, and the section on staff handover moves ahead of the results because it explains them. Words deleted: 140.
+**Pass 2, structure.** An opening paragraph about hygiene mattering in childcare tells a nursery manager nothing new. A closing paragraph repeats the results. Both go, and the section on staff handover moves ahead of the results because it explains them. Words deleted: 140.
 
-**Pass 3, specificity.** "A tailored cleaning schedule" becomes the actual arrangement: surgeries cleaned after the last appointment, with a named supervisor signing a checklist at each site. Words deleted: 30, added: 25.
+**Pass 3, specificity.** "A tailored cleaning schedule" becomes the actual arrangement: rooms cleaned after the last pickup, with a named supervisor signing a checklist at each site. Words deleted: 30, added: 25.
 
-**Pass 4, voice.** "Reliable, thorough and professional" has one supported item, reliability, which the complaint figures already show. The trio is removed. Three paragraphs in a row end on a short punchy line; he keeps one.
+**Pass 4, voice.** "Reliable, thorough and professional" has one supported item, reliability, which the complaint figures already show. The trio is removed. Three paragraphs in a row end on a short punchy line; he keeps one. Words deleted: 20.
 
 **Pass 5, cut.** Qualifiers and repeated phrases come out. Words deleted: 35.
 
-The final piece is about 390 words. Of roughly 250 words deleted, 215 went in the first three passes.
+The final piece is 375 words. Of the 270 words deleted, 215 went in the first three passes.
 
 ## Common Mistakes
 
@@ -100,7 +100,7 @@ Take one AI-assisted draft of 300 words or more and run passes 1 and 2 only. Rec
 
 ### Q1. You have 30 minutes to edit a draft and notice clumsy phrasing in the second paragraph on your first read. What do you do first?
 - [ ] Fix the phrasing while you remember it
-- [ ] Run the pattern checklist across the whole draft
+- [ ] Run the pattern checklist across the whole draft to see how widespread the problem is
 - [ ] Cut the word count by a fifth, then reassess
 - [x] Verify the factual claims, since a failed claim may remove that paragraph
 
@@ -108,7 +108,7 @@ Take one AI-assisted draft of 300 words or more and run passes 1 and 2 only. Rec
 
 ### Q2. A sentence in the draft reads "Our service is fast, flexible and affordable," and your evidence supports only the speed. What is the right edit?
 - [x] Keep the supported item and state it as its own sentence with the evidence
-- [ ] Find two stronger adjectives to complete the list
+- [ ] Find two stronger adjectives so that the list of three is more convincing than before
 - [ ] Leave it, because lists of three are persuasive
 - [ ] Add "we believe" in front of the sentence
 

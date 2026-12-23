@@ -80,15 +80,15 @@ Listings go wrong at moments of change. For each, follow the same order: **maste
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Forno Tavolo is a neighbourhood pizzeria that moved four streets over eighteen months ago. The owner updated the main search engine profile at the time and assumed that covered it. Then a delivery driver for a supplier, and later two separate customers, mentioned that their car's navigation took them to the old address, now a phone shop.
+*Hypothetical business; details are illustrative.* Lantern Yoga is a neighbourhood yoga studio that moved four streets over eighteen months ago. The owner updated the main search engine profile at the time and assumed that covered it. Then a courier, and later two separate new students, mentioned that their car's navigation took them to the old address, now a phone shop.
 
 The manager fills in the master record, then searches. Findings:
 
 - Tier one: the main profile is correct. A second map app still shows the old address. The same old address appears in the navigation of the manager's own car.
-- Tier two: the two restaurant review and reservation sites that locals use show the right address, but one lists a phone number from a call-tracking trial that ended a year ago. Calls to it go nowhere.
+- Tier two: the two class-booking and review sites that local students use show the right address, but one lists a phone number from a call-tracking trial that ended a year ago. Calls to it go nowhere.
 - Tier three: eleven general directories with a mix of old and new details.
 
-She claims the second map app's listing and corrects it, then submits a correction to the map data provider behind the car navigation. She replaces the dead tracking number on the review site with the main line. Of the eleven directories, she fixes the one that appears on the first page for the restaurant's name and leaves the other ten.
+She claims the second map app's listing and corrects it, then submits a correction to the map data provider behind the car navigation. She replaces the dead tracking number on the review site with the main line. Of the eleven directories, she fixes the one that appears on the first page for the studio's name and leaves the other ten.
 
 ## Common Mistakes
 
@@ -121,7 +121,7 @@ Fill in the master record now. Then search your business phone number, in quotat
 
 ### Q3. A roofing company wants to know which directory produces calls, so it plans to put a different tracking number on each of twelve listings. What is the problem?
 - [x] Twelve different numbers create conflicting records for the same business
-- [ ] Tracking numbers are forbidden on all listings
+- [ ] Tracking numbers are forbidden on every listing, including the primary map profile
 - [ ] Directories never produce any calls
 - [ ] Customers refuse to dial unfamiliar numbers
 

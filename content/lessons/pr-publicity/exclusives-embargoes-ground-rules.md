@@ -93,9 +93,9 @@ Nothing is off the record until the reporter says yes **before** you speak. Not 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Copperline Home Energy installs home batteries in one region. It has signed a deal with a regional credit union to offer battery financing with no deposit, the first such arrangement in its area, launching on 9 June.
+*Hypothetical business; details are illustrative.* Copperline Marine repairs and re-engines small fishing and charter boats in one region. It has signed a deal with a regional credit union to offer engine-replacement financing with no deposit, the first such arrangement in its area, launching on 9 June.
 
-The founder, Ana, scores the story as strong for local and trade readers. She counts true-fit outlets: one regional business journal that her buyers and partners read, and two national energy trade sites of similar standing. No single one is clearly best. The matrix says embargo.
+The founder, Ana, scores the story as strong for local and trade readers. She counts true-fit outlets: one regional business journal that her buyers and partners read, and two national marine trade sites of similar standing. No single one is clearly best. The matrix says embargo.
 
 She sends the embargo script to three named reporters with the date, 07:00 local time. Two confirm in writing and receive the fact sheet, the credit union's approved quote and two customer contacts.
 
@@ -119,12 +119,12 @@ Take the next announcement in your story bank. Write down its newsworthiness sco
 - [ ] An embargo sent to every outlet on your list
 - [ ] A wide pitch to everyone on the same morning
 - [ ] An off-the-record briefing to the trade publication
-- [x] An exclusive offered to that publication with a clear deadline
+- [x] An exclusive for that publication, with a deadline
 
 **Why:** With strong news and a single clearly best outlet, being first is worth the most to that outlet and gets you the deepest coverage. The deadline protects you if they pass.
 
 ### Q2. Halfway through an interview you say something you regret and add, "that last part is off the record." What is the accurate position?
-- [x] It is on the record unless the reporter chooses to do you a favour, because no agreement was made before you spoke
+- [x] It is on the record unless the reporter chooses to do you a favour
 - [ ] It is off the record, because you said the words clearly
 - [ ] It is automatically on background
 - [ ] It is off the record as long as you follow up by email within a day

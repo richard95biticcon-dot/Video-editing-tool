@@ -98,8 +98,8 @@ Take the last five customer-facing pieces you produced with AI help. For each, s
 ## Quiz
 
 ### Q1. Your AI-drafted FAQ answer about delivery times is clear, accurate and identical in style to every competitor's. What should you do?
-- [ ] Rewrite it in a more distinctive voice before publishing
-- [x] Check the facts and publish it, because it is plumbing and average is the right standard
+- [ ] Rewrite it in a more distinctive voice before publishing, so that it passes the swap test
+- [x] Check the facts and publish it; for plumbing, average is the right standard
 - [ ] Run it through the model again asking for something more original
 - [ ] Remove the FAQ, since swappable content harms the brand
 
@@ -107,7 +107,7 @@ Take the last five customer-facing pieces you produced with AI help. For each, s
 
 ### Q2. A homepage headline fails the swap test. Which fix addresses the cause?
 - [ ] Ask the model to make it punchier and more confident
-- [ ] Generate thirty more headlines from the same prompt and pick the best
+- [ ] Generate thirty more headlines from the same prompt and pick the one that sounds least like a competitor
 - [ ] Add your brand name to the start of the headline
 - [x] Give the model a true fact or position only your business holds and rebuild the headline around it
 

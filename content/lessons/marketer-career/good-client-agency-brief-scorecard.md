@@ -93,11 +93,11 @@ None of these proves bad faith. Agencies report what clients have rewarded, so a
 
 *Hypothetical business; numbers are illustrative.* Fernhill Windows installs replacement windows and doors and pays an agency $4,000 a month to run paid social and search. Monthly reports show rising impressions and 180 "conversions." The sales team says the phone is no busier.
 
-The marketing manager, Tomas, restarts the relationship with the four controls. The brief sets the objective as 60 booked home surveys a month from paid channels by the end of the quarter, at $150 or less each, recorded in Fernhill's booking system. The message line reads: installed in one day by our own fitters. Proof: fitter profiles and timed installation footage. He names himself approver; the owner and the sales manager send comments to him by Wednesday each week.
+The marketing manager, Gareth, restarts the relationship with the four controls. The brief sets the objective as 60 booked home surveys a month from paid channels by the end of the quarter, at $150 or less each, recorded in Fernhill's booking system. The message line reads: installed in one day by our own fitters. Proof: fitter profiles and timed installation footage. He names himself approver; the owner and the sales manager send comments to him by Wednesday each week.
 
-The first report in the new format is uncomfortable. Of 180 platform conversions, 41 became booked surveys; many of the rest were brochure downloads, and a fifth of the search conversions came from people typing the company name. At the quarterly review Tomas scores results 2, proactivity 3 and reporting honesty 4, since the agency rebuilt the report without resistance. The agency scores Fernhill 2 on speed of feedback: creative sat unapproved for two weeks under the old process.
+The first report in the new format is uncomfortable. Of 180 platform conversions, 41 became booked surveys; many of the rest were brochure downloads, and a fifth of the search conversions came from people typing the company name. At the quarterly review Gareth scores results 2, proactivity 3 and reporting honesty 4, since the agency rebuilt the report without resistance. The agency scores Fernhill 2 on speed of feedback: creative sat unapproved for two weeks under the old process.
 
-Both sides leave with one change each. The agency shifts budget toward survey-booking campaigns; Tomas commits to 48-hour approvals. The exit floor is set at 40 booked surveys a month for two quarters running.
+Both sides leave with one change each. The agency shifts budget toward survey-booking campaigns; Gareth commits to 48-hour approvals. The exit floor is set at 40 booked surveys a month for two quarters running.
 
 ## Common Mistakes
 
@@ -114,7 +114,7 @@ Open your most recent agency report, or a supplier report of any kind. Go throug
 
 ### Q1. Your agency's report leads with a 300 percent increase in engagement. What is the most useful first response?
 - [ ] Congratulate them and renew the contract
-- [ ] Assume they are hiding poor results and start looking for a replacement
+- [ ] Assume they are hiding poor results and quietly start looking for a replacement agency
 - [ ] Ask for more engagement metrics to see the full picture
 - [x] Ask for the underlying numbers and what happened to the measure named in the brief
 
@@ -122,7 +122,7 @@ Open your most recent agency report, or a supplier report of any kind. Go throug
 
 ### Q2. Three executives each send the agency separate, conflicting feedback on a campaign. Which control addresses this?
 - [ ] The quarterly scorecard
-- [x] One named approver who consolidates comments into a single response
+- [x] One named approver
 - [ ] Exit criteria agreed on day one
 - [ ] A longer brief
 

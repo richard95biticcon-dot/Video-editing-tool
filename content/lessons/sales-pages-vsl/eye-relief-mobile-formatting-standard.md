@@ -75,7 +75,7 @@ Device: your own phone, on mobile data, held in one hand.
 
 ## Worked Example
 
-Hypothetical business: **Saltmarsh Patterns**, which sells a $185 online course in drafting your own sewing patterns. The 3,800-word sales page was written and approved on a laptop. Figures are illustrative.
+Hypothetical business: **Fernhill Patterns**, which sells a $185 online course in drafting your own sewing patterns. The 3,800-word sales page was written and approved on a laptop. Figures are illustrative.
 
 First audit on the owner's phone:
 
@@ -106,10 +106,10 @@ Take out your phone, switch off wifi, and run the two-minute audit on your main 
 ## Quiz
 
 ### Q1. Your audit finds 8 walls of text, 2 mis-taps on the order button and 1 moment where you wanted to buy but could not see a button. What do you fix first?
-- [ ] The walls of text, because there are more of them
-- [x] The mis-taps and the missing button, because they stop a reader who is already willing
+- [ ] The walls of text, because there are four times as many of them
+- [x] The mis-taps and the missing button, because they block a willing reader
 - [ ] The headline, because it is seen first
-- [ ] Nothing until a second person has run the audit
+- [ ] Nothing yet; one person's audit is not reliable until a second person has repeated it on another phone
 
 **Why:** The rule puts M, J and L faults ahead of readability faults, since they block people who have already decided to act.
 
@@ -117,7 +117,7 @@ Take out your phone, switch off wifi, and run the two-minute audit on your main 
 - [x] No, because the standard is judged by rendered height on the device
 - [ ] Yes, because two sentences counts as short
 - [ ] Yes, if the font is 16 px
-- [ ] Only if there is a subhead directly above it
+- [ ] Only if there is a subhead directly above it to give the eye a break before the paragraph
 
 **Why:** Halbert's short paragraph was about how the page looks; on a narrow column that is measured by height, not sentence count.
 
@@ -125,6 +125,6 @@ Take out your phone, switch off wifi, and run the two-minute audit on your main 
 - [ ] Agree, since more buttons always mean more sales
 - [ ] Refuse, since persistent buttons are a dark pattern
 - [ ] Agree, but make the bar cover a third of the screen so it is noticed
-- [x] Show it only after the offer section has come into view, and make sure it never covers the text
+- [x] Show it only once the offer has come into view, and never over the text
 
 **Why:** The bar exists to save a persuaded reader from hunting for the action; before the offer it is clutter, and an honest slim bar that hides nothing is not deceptive.

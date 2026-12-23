@@ -106,7 +106,7 @@ Recall the most serious complaint or incident your business faced in the past tw
 ### Q1. A social post falsely claims your bakery was closed by health inspectors. It was not, and you have this week's inspection report. Which response fits?
 - [ ] A full four-part apology to reassure customers
 - [ ] An explanation of how difficult inspections are for small businesses
-- [x] A plain correction with the inspection evidence and concern for customers who were worried
+- [x] A plain correction with the inspection report attached
 - [ ] Compensation vouchers for anyone who saw the post
 
 **Why:** A false rumor is a victim-cluster event with low attributed responsibility. Correcting it with evidence fits; apologizing would suggest the claim is true.

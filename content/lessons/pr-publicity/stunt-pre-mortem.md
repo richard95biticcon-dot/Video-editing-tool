@@ -58,7 +58,7 @@ For the two or three most likely criticisms, draft a response of two sentences: 
 
 ### The scoring rule
 
-Rate each failure scenario 1-3 for likelihood and 1-3 for damage, and multiply. **6 or above:** redesign to remove it, or it becomes a kill criterion. **3-4:** prepare a response line. **1-2:** note and move on. Any safety scenario with damage of 3 is redesigned regardless of likelihood.
+Rate each failure scenario 1-3 for likelihood and 1-3 for damage, and multiply. **6 or above:** redesign to remove it, or it becomes a kill criterion. **3-4:** prepare a response line, or a fallback plan where the failure is silence and there is no criticism to answer. **1-2:** note and move on. Any safety scenario with damage of 3 is redesigned regardless of likelihood.
 
 ## How to Apply It
 
@@ -82,7 +82,7 @@ The five-person team runs the session. Highlights from the list:
 | Gust tips a desk or parasol onto a passer-by | Safety | 2 x 3 = 6 | Redesign: low benches, no parasols, weighted signs |
 | Signs name real employers; one objects to use of its name | Legal | 2 x 3 = 6 | Redesign: no company names or logos |
 | No park permit; wardens clear it during the photo | Legal | 3 x 3 = 9 | Kill criterion |
-| Rain, twelve people, no picture | Ignored | 2 x 2 = 4 | Wet-weather date; response not needed |
+| Rain, twelve people, no picture | Ignored | 2 x 2 = 4 | Fallback plan: a wet-weather date |
 | Reads as mocking people whose jobs cannot be remote | Offense | 2 x 2 = 4 | Response line; soften sign wording |
 
 Nobody lists a hypocrisy scenario. The red-team reader, a friend of the operations lead who works shifts in a hospital pharmacy, replies in one line: "Do your own staff get to work wherever they like?" They do not. Loomworks community managers must be on site five days a week. The team scores it 3 x 3.

@@ -35,7 +35,7 @@ Today the person making your next asset might be a part-time assistant, a freela
 
 | Tier | What goes here | Rule |
 | --- | --- | --- |
-| **Fixed** | The handful of distinctive assets that buyers demonstrably link to you, as tested in The Fame and Uniqueness Grid: Measure Which Assets Really Signal You | Never altered, by anyone, for any channel. Changes go through a formal decision, not a design choice |
+| **Fixed** | The handful of distinctive assets that buyers demonstrably link to you, as tested in *The Fame and Uniqueness Grid: Measure Which Assets Really Signal You* | Never altered, by anyone, for any channel. Changes go through a formal decision, not a design choice |
 | **Flexible** | Elements that must adapt to work: layout, crop, length, secondary colors, tone by context | May vary inside limits you write down as numbers or examples |
 | **Free** | Everything else: topic, format, humor, music, guest, trend | Maker's choice. No approval needed |
 
@@ -133,7 +133,7 @@ Write three headings on a page: Fixed, Flexible, Free. In 15 minutes, place ever
 **Why:** A score of 13 or fewer means the rules or tools are not usable, so the fix is to the system and not to individuals.
 
 ### Q3. An AI image tool keeps producing headers with a slightly wrong version of your logo. Which change follows the lesson?
-- [x] Have it generate images with space reserved, then add the real logo from the master file
+- [x] Generate with space reserved, then add the real logo afterwards
 - [ ] Describe the logo in more detail in the prompt until it matches
 - [ ] Accept the variation, since buyers will not notice
 - [ ] Move the logo to the flexible tier so the variations are allowed

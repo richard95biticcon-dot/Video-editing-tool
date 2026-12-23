@@ -79,14 +79,14 @@ A dip that matches none of these is probably not a loop problem. Check the claim
 | # | The loop | Opens | Pays off | Open for | As promised? |
 | --- | --- | --- | --- | --- | --- |
 | 1 | What are the 40 phrases that cover most restaurant talk? | 0:20 | 3:10 | 2:50 | Yes, ten shown on screen and the grouping explained |
-| 2 | Why did three years of app streaks not get me through one dinner? | 1:05 | 5:40 | 4:35 | Yes |
+| 2 | Why did three years of app streaks not get me through one dinner? | 3:45 | 5:40 | 1:55 | Yes |
 | 3 | What is the "waiter drill"? | 3:20 | 8:50 | 5:30 | Yes, demonstrated |
 | 4 | What mistake makes locals switch to English? | 6:00 | none | — | No |
-| 5 | What happened at the dinner in Bologna? | 1:30 | 11:20 | 9:50 | Yes, but after the offer |
+| 5 | What happened at the dinner in Bologna? | 4:10 | 11:20 | 7:10 | Yes, but after the offer |
 
-Rule check: loops 1, 2 and 5 are open together at 1:30, which is at the limit of three, and when loop 3 opens loop 1 has already closed, so the count holds. Loop 4 has no payoff. Loop 5 closes after the offer starts, breaking rule 2.
+Rule check: three loops are open together from 4:10 (loops 2, 3 and 5) and again from 6:00 (loops 3, 4 and 5), which is at the limit of three and never over it, so the count holds. Loop 4 has no payoff. Loop 5 closes after the offer starts, breaking rule 2.
 
-The retention graph shows a sharp step down just after 3:10 and a slow slide between 6:00 and 8:50. At 3:10, loop 1 pays off; loop 3 does not open until ten seconds later, and those ten seconds are a recap. That is a closure exit. The slide after 6:00 sits in a stretch with nearly three minutes and no payoff: a drought.
+The retention graph shows a sharp step down just after 3:10 and a slow slide between 6:00 and 8:50. At 3:10, loop 1 pays off and nothing else is open; loop 3 does not open until ten seconds later, and those ten seconds are a recap. That is a closure exit. The slide after 6:00 sits in a stretch with nearly three minutes and no payoff: a drought.
 
 Renata makes three changes. She opens the waiter drill at 3:00, before the phrases are fully revealed. She records the answer to loop 4 (replying in English when you miss a word, instead of asking for a repeat in Italian) and places it at 7:15, which breaks the drought. She moves the end of the Bologna story to 9:20, just before the offer.
 
@@ -105,7 +105,7 @@ Open your script, highlight every line that promises something later, and build 
 ## Quiz
 
 ### Q1. Retention drops sharply at 4:00, exactly where you reveal the answer to your main opening question. No other loop is open at that point. What is the best fix?
-- [ ] Delay the answer until after the offer
+- [ ] Delay the answer until after the offer, so viewers have a reason to stay
 - [ ] Remove the answer so the question stays open
 - [x] Open the next loop shortly before the answer lands
 - [ ] Add background music at that moment
@@ -123,7 +123,7 @@ Open your script, highlight every line that promises something later, and build 
 ### Q3. A script has six loops open at the eight-minute mark. What is the most likely effect?
 - [ ] Viewers are six times more likely to finish
 - [ ] The offer will feel more valuable
-- [ ] Nothing, as long as all six are eventually paid
-- [x] Viewers lose track of them, so most of the loops stop holding attention
+- [ ] Nothing, as long as all six are eventually paid before the offer
+- [x] Viewers lose track, so most loops stop holding attention
 
 **Why:** Loops work only while the viewer remembers the open question; too many at once dilutes all of them, which is why the ledger caps the number.

@@ -84,7 +84,7 @@ Through the gates:
 - **Simplify:** the form notification is changed to include every answer, so step 5 is dropped for most leads.
 - **Standardize:** the designers agree one quote layout and one wording for the covering message.
 
-The list shrinks from nine steps to five. The team runs it by hand for ten requests. Eight follow the list exactly; two needed a site visit before quoting, so a branch is written in: "If the room is not a standard rectangle, book a site visit first." Average time to quote for those ten is two days.
+The list shrinks from nine steps to seven. The team runs it by hand for ten requests. Eight follow the list exactly; two needed a site visit before quoting, so a branch is written in: "If the room is not a standard rectangle, book a site visit first." Average time to quote for those ten is two days.
 
 Only now do they look at gate 4. Two steps are rule-based: assigning the request to a designer in rotation and sending a reminder if a quote has not gone out within 48 hours. Those two get automated using a tool they already pay for. The software purchase is cancelled.
 
@@ -102,7 +102,7 @@ Choose one follow-up process and write down every step from your most recent rea
 ## Quiz
 
 ### Q1. A manager must sign off on every discount request before a quote goes out, and has approved every one for a year. Which gate deals with this step?
-- [x] Eliminate, because removing it would lose nothing and save the waiting time
+- [x] Eliminate, because removing it would lose nothing
 - [ ] Automate, by building an approval notification
 - [ ] Standardize, by writing down the approval rules
 - [ ] Simplify, by letting the manager approve from a phone

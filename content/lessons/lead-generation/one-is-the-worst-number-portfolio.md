@@ -110,7 +110,7 @@ Question 5 is the output. Every drill should end with a task on your calendar.
 4. Week one: email every past couple and every coordinator she knows.
 5. Preparation: export the contact details of every past inquiry into her own list this week. At present they live only inside the directory's inbox.
 
-Two quarters later the directory still brings 13 inquiries a month, coordinators bring 9, and concentration is under 55 percent.
+Two quarters later the directory still brings 13 inquiries a month, coordinators bring 9 and past couples 2. Concentration is 13 / 24, or 54 percent: down from 79, still above her 50 percent line, so the coordinator work continues.
 
 ## Common Mistakes
 
@@ -129,7 +129,7 @@ List your lead sources and write beside each the number of qualified leads it pr
 ### Q1. A consultant gets 85 percent of her qualified leads from posting on one social platform. Results swing from 2 leads one month to 15 the next, and she has no written routine. What should she do?
 - [ ] Start paid ads immediately to reduce the dependence
 - [ ] Split her time evenly across three new channels
-- [ ] Nothing, because 85 percent is acceptable for a platform she posts on herself
+- [ ] Nothing, because 85 percent is acceptable for a platform she posts on herself and could keep posting on indefinitely
 - [x] Go deeper on the platform until the routine is written down and results are steady, then revisit
 
 **Why:** Concentration is over the threshold, but the source is not yet repeatable. Adding a second source now would give her two unreliable ones.
@@ -145,7 +145,7 @@ List your lead sources and write beside each the number of qualified leads it pr
 ### Q3. Which outcome shows a stop-tomorrow drill was done properly?
 - [x] A scheduled task, such as exporting contacts held only inside a platform
 - [ ] A decision to leave the top source before it fails
-- [ ] A written estimate of leads lost, kept in a folder
+- [ ] A written estimate of leads lost and days until revenue feels it, kept in a folder
 - [ ] A new source launched for every risk identified
 
 **Why:** The drill exists to produce one preparation task per source. An estimate with no action leaves you exactly as exposed as before.

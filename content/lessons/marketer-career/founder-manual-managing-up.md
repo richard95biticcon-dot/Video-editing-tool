@@ -109,17 +109,17 @@ Copy the founder manual template and fill in every line for your current boss or
 
 ### Q1. Your manual says the founder will not yet delegate the homepage headline. You have a new headline you believe is stronger. What is the best move?
 - [ ] Publish it and show the results afterwards
-- [x] Send two or three rough options early, with your recommendation and your reasoning
-- [ ] Drop the idea, since the headline is not yours to change
+- [x] Send two or three rough options early, with your recommendation
+- [ ] Drop the idea, since the headline is not yours to change and raising it risks friction
 - [ ] Polish one final version completely before showing it
 
 **Why:** Work inside a no-delegate zone should reach the founder early and in draft, so they shape it instead of rejecting finished work. Shipping without asking breaks trust, and dropping it wastes a good idea.
 
 ### Q2. On Monday the founder proposes a new campaign while you have three priorities in progress. Which reply follows the backlog script?
 - [ ] Explain why the idea will probably not work
-- [ ] Agree and start on it alongside everything else
+- [ ] Agree and start on it alongside everything else, trusting the three priorities to absorb one more
 - [ ] Promise to look into it when things are quieter
-- [x] Show the ranked list, ask where the idea belongs, and say what would move out to make room
+- [x] Show the ranked list, ask where the idea belongs, and say what would move out
 
 **Why:** The script neither accepts nor rejects the idea. It makes the trade-off visible and leaves the ranking decision with the person who owns the priorities.
 

@@ -111,7 +111,7 @@ Pick one asset type and pull your three best performers by a single metric. Unde
 ## Quiz
 
 ### Q1. A model given five example posts returns a new post that repeats two full phrases from them. What is the most likely cause?
-- [ ] The prompt needed more adjectives describing the tone
+- [ ] The prompt needed more adjectives describing the tone you wanted
 - [ ] Five examples is too many for a model to handle
 - [x] The examples are too similar to each other or to the new topic
 - [ ] The model ignored the examples
@@ -120,9 +120,9 @@ Pick one asset type and pull your three best performers by a single metric. Unde
 
 ### Q2. Why build the example set from your own work instead of a classic swipe file of competitors' ads?
 - [ ] Competitors' ads are usually lower quality
-- [ ] Models cannot read ads from other companies
+- [ ] Models are unable to learn anything useful from ads written by other companies
 - [ ] Your own work is always more persuasive
-- [x] It keeps the output in your voice and avoids imitating or reproducing someone else's copy
+- [x] It keeps the output in your voice and avoids reproducing someone else's copy
 
 **Why:** Examples pull the output toward their source. Your own proven work pulls toward your voice and removes the copying risk.
 

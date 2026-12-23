@@ -25,8 +25,6 @@ The moment after someone pays is not the end of persuasion. It is the point wher
 
 Joey Coleman, in *Never Lose a Customer Again*, calls this stretch the **Affirm** phase. The excitement of buying fades fast, and what replaces it is buyer's remorse: the worry that the money was wasted, the choice was wrong, or the promise will not be kept. Coleman's observation is that most companies do little to counter this emotional low. What typically arrives is the coldest communication a business owns: a receipt, a login, a contract copy, or nothing. His instruction is to reinforce the decision straight away so the customer feels they chose well.
 
-
-
 ## The Upgrade
 
 Leon Festinger's theory of **cognitive dissonance** explains the mechanics. Dissonance is the discomfort of holding two thoughts that clash. After a purchase the clash is: "I am careful with money" against "I just spent a lot on something I cannot yet judge."
@@ -87,7 +85,7 @@ use in the next ten minutes: [the thing, or how to get it].
 That alone should [specific small benefit]. The rest builds from here.
 ```
 
-Two honesty lines: the proof in message 1 must be real and typical enough to be fair, and nothing in these messages should make a refund harder to find. Reassurance that hides the exit is a dark pattern, not onboarding.
+Two honesty lines: the proof in message 1 must be real and typical enough to be fair, and nothing in these messages should make a refund harder to find. Reassurance that hides the exit is a dark pattern (a design that steers people against their own interest), not onboarding.
 
 ### The measurement
 
@@ -136,7 +134,7 @@ Open a blank document and fill in Script 2 for your own product: your name and r
 
 ### Q1. A new customer's welcome email reads: "Welcome to the family! We're so excited. Our team will reach out soon." What is its main weakness?
 - [ ] It is too short to feel premium
-- [x] It gives no evidence the decision was sound and no named person or date
+- [x] It offers no proof, no named person and no date
 - [ ] It arrives too quickly after payment
 - [ ] It should include a discount on a second product
 
@@ -152,7 +150,7 @@ Open a blank document and fill in Script 2 for your own product: your name and r
 
 ### Q3. Which of these is the best "small win" for a customer who has just bought a bookkeeping service?
 - [x] A one-page list of the five expenses clients in their trade most often forget to claim, usable today
-- [ ] A preview video of the client portal they will get access to next week
+- [ ] A preview video touring every feature of the client portal they will get access to next week
 - [ ] A long intake questionnaire about their finances
 - [ ] A coupon for a friend
 

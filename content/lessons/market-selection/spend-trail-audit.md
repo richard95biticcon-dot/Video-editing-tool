@@ -65,7 +65,7 @@ A trail in one source only is a clue. A trail in three with repeat purchases is 
 - **Freelancers:** a handful of bookkeepers who specialise in event businesses, but nobody offering pricing help for florists as a service.
 - **Job postings:** nothing relevant. These are mostly one-to-three-person studios that do not hire for this.
 
-**Score:** three of five sources show spending, two with repeat spending. **Price ladder:** $15 to $900.
+**Score:** three of five sources show spending, one of them (communities and courses) with clear repeat spending: monthly memberships and a fourth cohort. **Price ladder:** $15 to $900.
 
 Her verdict: florists do pay to fix pricing, mostly for education and templates, and the gap named in reviews (labour and delivery costs) is specific. The empty job board and thin freelancer source tell her something useful too: this is a market of small owner-operators, so an offer priced like agency work would sit far above anything they currently buy. She plans a toolkit in the low hundreds, inside the ladder, and treats the coaches' long-running ads as a clue about messaging rather than evidence she will profit.
 

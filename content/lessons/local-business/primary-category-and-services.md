@@ -67,9 +67,9 @@ Some businesses earn from different services at different times of year. If your
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Comfort is a five-person firm that installs and repairs both furnaces and air conditioners. Since it opened, its primary category has been a general "contractor" label, chosen because the owner started out doing renovation work.
+*Hypothetical business; numbers are illustrative.* Fairmont Comfort is a five-person firm that installs and repairs both furnaces and air conditioners. Since it opened, its primary category has been a general "contractor" label, chosen because the owner started out doing renovation work.
 
-The owner checks the top three results for "furnace repair" and "air conditioning repair" from two neighbourhoods. All six listings use a heating or an air conditioning category as primary. None uses a general contractor label.
+The owner checks the top three results for "furnace repair" and "air conditioning repair". All six listings use a heating or an air conditioning category as primary. None uses a general contractor label.
 
 The revenue table for the last 12 months:
 
@@ -99,7 +99,7 @@ Open your profile and write down your primary category. Then search your single 
 ## Quiz
 
 ### Q1. A beauty salon earns 60% of revenue from hair, 25% from nails and 15% from brow treatments. The owner wants to grow brows and is fully booked for hair on Saturdays only. Which primary category follows the decision rule?
-- [ ] The brow category, because that is the growth goal
+- [ ] The brow category, because that is where the owner wants growth to come from
 - [ ] A general beauty category, to cover everything
 - [ ] The nail category, because it is less competitive
 - [x] The hair category, with brows added as a supported secondary

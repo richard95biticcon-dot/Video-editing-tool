@@ -110,9 +110,9 @@ Write the exact wording of your self-reported source question, add it as a requi
 ## Quiz
 
 ### Q1. Your analytics shows that 70 percent of closed deals included a contact who viewed content. How should that appear in a report to finance?
-- [ ] As the revenue content generated
+- [ ] As the revenue content generated, since every one of those deals involved it
 - [ ] As proof that tracking is working well
-- [x] As the upper bound of content's contribution, alongside a lower bound from self-reported source
+- [x] As the upper bound of content's contribution
 - [ ] Not at all, because it is biased
 
 **Why:** Touch data overstates because serious buyers read things anyway. It is useful as a ceiling, not as the answer.

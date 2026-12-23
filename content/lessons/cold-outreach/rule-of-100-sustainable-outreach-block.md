@@ -31,7 +31,7 @@ Together: a fixed daily quantity, done in a protected slot. That combination sti
 
 ## The Upgrade
 
-The risk is in taking 100 a day literally on channels that watch your behaviour. Email providers judge senders by signals such as bounces, spam complaints and whether recipients engage. Social platforms limit accounts that send many unsolicited requests or messages. A new mailbox or profile that jumps to 100 cold contacts a day looks exactly like the thing those systems exist to stop. The phone is more forgiving on volume, though calling rules still apply and differ by country.
+The risk is in taking 100 a day literally on channels that watch your behaviour. Email providers judge senders by signals such as bounces (messages returned as undeliverable), spam complaints and whether recipients engage. Social platforms limit accounts that send many unsolicited requests or messages. A new mailbox or profile that jumps to 100 cold contacts a day looks exactly like the thing those systems exist to stop. The phone is more forgiving on volume, though calling rules still apply and differ by country.
 
 So keep the daily discipline and change what the 100 is made of.
 
@@ -94,7 +94,7 @@ She sets up the block instead: 9:00 to 10:30, when partners at small firms tend 
 
 **Week 4:** she adds 150 contacts from a purchased list without checking them. Six emails bounce in two days. She cuts email back to 10 a day, removes the unchecked contacts, and holds for two weeks while calls and LinkedIn carry the count.
 
-**Week 8:** around 95 actions a day, of which about 30 are new first touches and the rest follow-ups and calls. The scoreboard shows 14 to 16 conversations a week. She reached roughly 100 daily actions, and did it with accounts that are still in good standing.
+**Week 8:** around 95 actions a day, of which about 30 are new first touches (16 emails after the reset and re-ramp, the rest on LinkedIn, where the quality cap sets the number) and the rest follow-ups and calls. The scoreboard shows 18 to 20 conversations a week, about 4 for every 100 actions, the same ratio as week 1. She reached roughly 100 daily actions, and did it with accounts that are still in good standing.
 
 ## Common Mistakes
 

@@ -118,7 +118,7 @@ Calculate your contribution margin for your main product or service. Then fill i
 
 ### Q3. Eleven of your 200 customers are at risk, all in one segment. What is the strongest first response?
 - [ ] A 15 percent cut for all 200 customers
-- [x] A targeted offer to those eleven, traded for a longer commitment
+- [x] A targeted offer to those eleven, for a longer term
 - [ ] A public statement criticizing the competitor
 - [ ] Removing features from the main product to lower its cost
 

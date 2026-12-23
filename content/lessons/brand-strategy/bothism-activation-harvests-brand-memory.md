@@ -115,7 +115,7 @@ Open your current brand creative and your highest-traffic landing page side by s
 ## Quiz
 
 ### Q1. Over three quarters, visits from brand-name search and direct traffic have grown as a share of the total, but conversion from paid activation has not moved. What should you do first?
-- [x] Run the continuity check on the activation ads, landing page and emails
+- [x] Run the continuity check on the activation pieces
 - [ ] Cut the brand budget because it is not producing sales
 - [ ] Increase the discount in activation ads
 - [ ] Replace the entry point with a new one

@@ -121,9 +121,9 @@ Add an accepted-or-rejected column, a reason-code column and a source column to 
 
 ### Q1. Over two consecutive weeks, four and then five leads from one ad campaign are rejected as R2, wanted the free thing only. What does the recurrence rule call for?
 - [ ] Pause all lead generation until quality improves
-- [ ] Change the ad, the form and the follow-up emails together
+- [ ] Change the ad, the form and the follow-up emails together, so the problem is attacked from every side at once
 - [ ] Wait another month to gather more data
-- [x] Make one change aimed at the cause, such as a magnet topic closer to the paid problem, then recheck in two weeks
+- [x] Make one change aimed at the magnet topic, then recheck that code in two weeks
 
 **Why:** The trigger has fired, and R2 points to the magnet topic. A single targeted change keeps the result readable.
 
@@ -139,6 +139,6 @@ Add an accepted-or-rejected column, a reason-code column and a source column to 
 - [ ] She is right; the loop needs two departments
 - [ ] She should hire a salesperson first
 - [x] She plays both roles: code each lead after the call and review the counts herself each week
-- [ ] She should rely on her memory of recent calls
+- [ ] She should rely on her memory of recent calls, which is detailed enough at her volume of leads
 
 **Why:** The loop depends on consistent codes and a regular look at the pattern, not on headcount. Memory favors the most recent or most vivid call.

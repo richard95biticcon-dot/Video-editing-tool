@@ -80,7 +80,7 @@ Four noes means it is a complaint. Handle it through customer service, well and 
 
 ## Worked Example
 
-*Hypothetical business; the numbers are illustrative.* Saltmarsh Kitchen delivers 900 prepared meals a week from one commercial kitchen with eleven staff.
+*Hypothetical business; the numbers are illustrative.* Tidewell Meals delivers 900 prepared meals a week from one commercial kitchen with eleven staff.
 
 The owner and head chef score their risks:
 
@@ -92,7 +92,7 @@ The owner and head chef score their risks:
 | Failed hygiene inspection made public | 1 | 3 | 3 |
 | Staff member's offensive post going viral | 1 | 2 | 2 |
 
-The allergen statement is drafted in advance: "At [time] on [date] we became aware that our [dish] delivered on [date] may contain [allergen], which is not listed on the label. We have stopped all deliveries of that dish and are contacting every customer who received it. If you have a [allergen] allergy, do not eat it; we will refund and collect it. We will share more by [time] on our website. Questions: Dana Okafor, [direct line]."
+The allergen statement is drafted in advance: "At [time] on [date] we became aware that our [dish] delivered on [date] may contain [allergen], which is not listed on the label. We have stopped all deliveries of that dish and are contacting every customer who received it. If you have a [allergen] allergy, do not eat it; we will refund and collect it. We will share more by [time] on our website. Questions: Renata Voss, [direct line]."
 
 Three months later, one customer posts that a curry arrived lukewarm. Threshold test: no safety report, trading unaffected, no outside inquiry, one complaint. It stays a complaint: refund, apology, a check on that van. The following month, three unconnected customers report warm meals on the same morning. Two rows turn yes. The plan is triggered and the filled-in van statement reaches the affected route within forty minutes.
 

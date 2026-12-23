@@ -90,7 +90,7 @@ A result only goes in step 1 if it is real and you say how typical it is. An exc
 
 Anything longer gets in the way.
 
-**Offer two: a $480 course on no-dig beds, sold with a video to cold ad traffic.** Price 1, familiarity 2, belief shift 2, because most beginners assume soil must be dug over each spring. Total 5, and the override applies anyway. Story-led.
+**Offer two: a $480 course on no-dig beds, sold with a video to cold ad traffic (strangers who have never heard of the business).** Price 1, familiarity 2, belief shift 2, because most beginners assume soil must be dug over each spring. Total 5, and the override applies anyway. Story-led.
 
 The audience has seen plenty of gardening transformations, and they watch on phones. Both answers are yes, so proof-first:
 
@@ -118,23 +118,23 @@ Score your current main offer on the three inputs and write the total and the sc
 
 ### Q1. A $25 template pack is being sold to strangers, and buying it only makes sense once they accept that their current planning habit is the cause of their problem. Which script fits?
 - [ ] Who, What, Why, How, because the price is low
-- [x] A story-led script, because the belief shift is 2 and the override applies
 - [ ] No script; a price and a button are enough
-- [ ] Who, What, Why, How with extra bonuses added
+- [ ] Who, What, Why, How, with extra bonuses added to make up for selling to strangers
+- [x] A story-led script, because the belief shift is 2 and the override applies
 
 **Why:** The buyer must see the problem differently before the offer makes sense. The override sends any belief shift of 2 to a story-led script regardless of price.
 
 ### Q2. Your offer scores 4 and the market is full of near-identical founder stories. You have no result a viewer could verify. What should you do?
+- [x] Use the full story script and collect a checkable result
 - [ ] Use proof-first anyway and describe a result in general terms
 - [ ] Switch to Who, What, Why, How
 - [ ] Write a longer backstory to make up for the missing proof
-- [x] Use the full story script for now and collect a checkable result before moving to proof-first
 
 **Why:** Proof-first depends on a verifiable opening result. Without one, an honest full story is the right script while you gather evidence.
 
 ### Q3. In the proof-first variant, what is the test for whether a piece of backstory stays in?
-- [x] It explains why the method works the way it does
 - [ ] It makes the founder more likeable
+- [x] It explains why the method works the way it does
 - [ ] It runs to at least two minutes
 - [ ] It mentions how hard things were before
 

@@ -87,8 +87,8 @@ customers still paying full price after the incentive has ended, not by how many
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettle & Crop sells a coffee subscription at $28 a box,
-shipped monthly. The founder sees that 48 percent of subscribers are gone within six months and is planning a
+*Hypothetical business; numbers are illustrative.* Dawnroast sells a coffee subscription at $28 a box,
+shipped monthly. The founder sees that 49 percent of subscribers are gone within six months and is planning a
 loyalty gift at month three. Before spending on it, she maps the 1,200 customers who started in the first half
 of last year.
 
@@ -99,12 +99,12 @@ of last year.
 | Organic search, full price | 310 | 9% | 12% | 11% | 68% |
 | Referral, full price | 190 | 5% | 8% | 9% | 78% |
 
-Three different problems appear. The half-price row loses most of its people after one box: they bought a cheap
+Three different problems appear. The half-price row loses 41 percent of its people after one box: they bought a cheap
 bag of coffee, not a subscription. The grinder row holds in month one and collapses in months two and three,
 which is exactly when the grinder offer's two-box minimum ends. The full-price rows lose customers slowly and
 evenly, and that pattern points to variety and changing tastes.
 
-Full-price entrants lose 27 percent in six months. Incentive-led entrants lose 64 percent. The blended 48
+Full-price entrants lose 28 percent in six months. Incentive-led entrants lose 64 percent. The blended 49
 percent describes neither group, and a month-three gift would have been aimed at a problem that mostly does not
 exist. Instead she rewrites the paid social ad to sell the subscription with a smaller first-box discount, and
 judges the next cohort from that channel by its share still active at month three.
@@ -148,7 +148,7 @@ customers to read. That list is the left-hand column of your map.
 ### Q3. A route with 14 starting customers shows 50 percent churn in month one. What should you do?
 - [ ] Stop using that route immediately
 - [ ] Rebuild onboarding for those customers
-- [x] Mark it as too small to read, or merge it with a similar route
+- [x] Mark it too small to read, or merge it
 - [ ] Report it as your worst-performing channel
 
 **Why:** Seven customers is too few to separate a pattern from chance. Small rows should be combined or set aside until there is enough data.

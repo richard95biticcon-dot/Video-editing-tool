@@ -141,7 +141,7 @@ Fill in the four-row asset inventory for your business, with at least two entrie
 **Why:** Many outlets cover events from supplied material if it arrives the same day with names and facts. The release plan exists precisely because attendance is unlikely.
 
 ### Q3. Why does the press briefing name one fifteen-minute photo opportunity?
-- [x] A photographer with limited time needs to know exactly when the picture will exist
+- [x] A photographer needs to know when the picture will exist
 - [ ] It keeps journalists away from the rest of the event
 - [ ] Shorter events are cheaper to insure
 - [ ] It creates artificial scarcity that makes the event seem exclusive

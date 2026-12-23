@@ -115,7 +115,7 @@ Reread the last ten "why I bought" answers you have, from emails, call notes or 
 ## Quiz
 
 ### Q1. One path has low activation, but its activated customers retain as well as those on your other paths. What should you do?
-- [ ] Stop marketing to customers with that job
+- [ ] Stop marketing to customers with that job until the product improves
 - [x] Repair the onboarding route to that path's first win
 - [ ] Merge the path into your most popular one
 - [ ] Lower the price for customers on that path
@@ -131,7 +131,7 @@ Reread the last ten "why I bought" answers you have, from emails, call notes or 
 **Why:** It asks for the outcome the customer wants first, in plain words, as a single choice. The others capture demographics, features or attribution, none of which is the job.
 
 ### Q3. After a year, "something else" answers show a clear fourth job, chosen more often than your weakest existing path. What is the best move?
-- [x] Replace the weakest path with the new job, keeping the total at three
+- [x] Replace the weakest path with the new job
 - [ ] Add a fourth path alongside the existing three
 - [ ] Ignore it, because the paths were already decided
 - [ ] Add a follow-up question to split the fourth job into sub-types

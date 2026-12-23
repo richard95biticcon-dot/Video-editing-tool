@@ -81,7 +81,7 @@ A rising complaint count in the first months is usually good news. It means staf
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbor Lane Cleaners is a dry cleaner with five staff and a typical order of about $32. The owner handled every complaint personally, which meant customers were told to come back when she was in.
+*Hypothetical business; numbers are illustrative.* Kingfisher Cleaners is a dry cleaner with five staff and a typical order of about $32. The owner handled every complaint personally, which meant customers were told to come back when she was in.
 
 She sets the counter budget at $40 per complaint and $120 for the shift lead. The menu: re-clean free with priority, refund the item, credit the next order, or home delivery of the corrected item.
 
@@ -120,10 +120,10 @@ Write your recovery rule on a single card: the two spending limits, the remedy m
 
 **Why:** A single no-strings invitation respects the customer's choice. Compensation or remedies linked to a review breach platform rules and, in many places, consumer-protection rules.
 
-### Q3. The month's log shows 9 complaints about late delivery costing $90 in total and 3 about damaged goods costing $400. How should you choose the root cause to fix?
-- [ ] Fix both at once to save time
-- [ ] Always choose the category with the most entries
-- [ ] Ignore the log until there are more data
-- [x] Weigh frequency against recovery cost, then commit to one cause with an owner and a date
+### Q3. The month's log shows 9 complaints about late delivery costing $90 in total and 3 about damaged goods costing $400. Which root cause does the tally rule select?
+- [ ] Both at once, to save time
+- [ ] Late delivery, because the most frequent category always comes first
+- [ ] Neither, until the log holds more data
+- [x] Damaged goods, because its total recovery cost is higher
 
-**Why:** When the most frequent and the most costly categories differ, you make a judgment between them, but the discipline is to pick one and finish it before starting another.
+**Why:** When the most frequent category and the most costly one differ, the rule goes to the higher total recovery cost, and you finish one cause before starting another.

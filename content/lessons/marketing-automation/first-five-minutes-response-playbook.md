@@ -57,7 +57,7 @@ Wrong number, or email suits you better? Reply to this message
 and it goes straight to [Owner first name].
 ```
 
-**The honesty line:** an automated message never pretends to be a person typing. No fake typing indicators, no "Hi, it is Dana, I just saw your form" sent by a workflow, no artificial delay added to look human. Say it is automatic and name the real person who will follow.
+**The honesty line:** an automated message never pretends to be a person typing. No fake typing indicators, no "Hi, it is Sam, I just saw your form" sent by a workflow, no artificial delay added to look human. Say it is automatic and name the real person who will follow.
 
 ### Layer 2: an alert you can act on from a lock screen
 
@@ -82,27 +82,27 @@ If the first call does not connect: leave a short voicemail, send a text or emai
 
 1. **List your inquiry entry points** and the channel each uses.
 2. **Write the confirmation** for each channel from the template, with a time promise your team already meets for at least nine leads in ten.
-3. **Build the owner alert** as a push notification or text carrying the five context fields. Send a test and try to act on it without unlocking a laptop.
+3. **Build the owner alert** as a push notification or text carrying the six context fields. Send a test and try to act on it without unlocking a laptop.
 4. **Add the booking link** to the confirmation and to the missed-call message.
 5. **Automate the second attempt:** when a call is logged as "no answer" on a new lead, create a task due 30 minutes later.
 6. **Track two figures weekly:** the share of new leads with a human attempt inside five minutes, and the share that received a second attempt after a missed first one.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Clearspan Cleaning sells contract office cleaning to businesses in one city. Quote requests arrive through a website form and are handled by Imogen, the sales coordinator. Until now they got a "Thank you for your enquiry" email and waited for her to check the inbox.
+*Hypothetical business; numbers are illustrative.* Clearspan Signs designs and installs shopfront signage for businesses in one city. Quote requests arrive through a website form and are handled by Imogen, the sales coordinator. Until now they got a "Thank you for your enquiry" email and waited for her to check the inbox.
 
 The rebuild:
 
-- **Layer 1:** the confirmation states that Imogen will call within 15 minutes on weekdays between 8am and 6pm, and includes a link to book a site walk-through.
-- **Layer 2:** a text to Imogen's phone showing the contact, the building size they selected, and the message they wrote, such as "current cleaner keeps missing the kitchen".
-- **Layer 3:** the same walk-through link goes out by text if her call is not answered.
+- **Layer 1:** the confirmation states that Imogen will call within 15 minutes on weekdays between 8am and 6pm, and includes a link to book a site measure.
+- **Layer 2:** a text to Imogen's phone showing the contact, the sign type they selected, and the message they wrote, such as "opening in three weeks and the fascia is still blank".
+- **Layer 3:** the same site-measure link goes out by text if her call is not answered.
 - **Layer 4:** logging "no answer" creates a call task 30 minutes later.
 
-In the first four weeks, 46 quote requests arrive in working hours. Imogen attempts 39 inside five minutes. Of 17 first calls that go unanswered, 15 get the second attempt and 6 of the 17 book a walk-through from the link without speaking to her first. The seven slow ones all arrived while she was on a site visit, which becomes the next problem to solve: a backup owner.
+In the first four weeks, 46 quote requests arrive in working hours. Imogen attempts 39 inside five minutes. Of 17 first calls that go unanswered, 15 get the second attempt and 6 of the 17 book a site measure from the link without speaking to her first. The seven slow ones all arrived while she was on a site visit, which becomes the next problem to solve: a backup owner.
 
 ## Common Mistakes
 
-- **Promising "as soon as possible".** Give a time window you already hit.
+- **Leaving the time out of the confirmation.** "We will be in touch" sets no expectation. Give a window you already hit.
 - **Dressing the autoreply as a personal note.** Label it automatic and name the real person who follows.
 - **Sending an alert with no context.** "New lead in CRM" forces a login. Put the phone number and the request in the alert.
 - **Stopping after one attempt.** Let the system create the second task.
@@ -122,7 +122,7 @@ Submit your own inquiry form right now with your mobile number. Save the confirm
 **Why:** An automated message must not pose as a person typing. Labelling it and naming the real follow-up keeps trust and still sets a clear expectation.
 
 ### Q2. A team replaces the immediate phone call with a confirmation that only offers a booking link. What is the main risk?
-- [x] Leads who were ready to talk now are pushed to a later slot, when interest has cooled
+- [x] Leads ready to talk now are pushed to a later slot
 - [ ] Booking links cannot be tracked in a CRM
 - [ ] The confirmation will arrive too quickly
 - [ ] Leads will book too many calls for the team to handle

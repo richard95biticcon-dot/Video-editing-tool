@@ -126,7 +126,7 @@ In 15 minutes, open your last five enquiry emails or call notes and write down t
 
 ### Q2. A consultant finds that most prospects have no budget set aside and are not comparing him with anyone; they are unsure the problem is worth solving at all. What does the decision rule say?
 - [x] It is a market problem, so changing the comparison unit will not help
-- [ ] It is an offer problem, so he should add a guarantee
+- [ ] It is an offer problem, so he should add a guarantee and a delivery date to stand out
 - [ ] It is a positioning problem, so he should raise his price
 - [ ] It is a pricing problem, so he should offer a payment plan
 
@@ -134,8 +134,8 @@ In 15 minutes, open your last five enquiry emails or call notes and write down t
 
 ### Q3. A prospect asks an agency that now sells fixed-result packages, "How many hours is that?" What is the best response?
 - [ ] Decline to answer, because hours are no longer relevant
-- [x] Give an honest typical figure, then explain that the price covers the result and the date, not the time
-- [ ] Convert the package back into an hourly rate so they can compare
+- [x] Give an honest typical figure, then explain that the price covers the result
+- [ ] Convert the package back into an hourly rate so they can compare it with other agencies
 - [ ] Inflate the hour estimate so the package looks like a bargain
 
 **Why:** Answering truthfully keeps trust, and returning to the result keeps the conversation on the unit the offer is built around. Inflating the figure would be deceptive.

@@ -80,7 +80,7 @@ Part of its matrix:
 | Finding | Trade title | Regional outlets | Consumer money newsletter | Offer |
 | --- | --- | --- | --- | --- |
 | 38% of surveyed homes under-insulated | Scale of the retrofit backlog | Not used | Not used | E — leading trade title |
-| Share by region (six figures) | Not used | Each region's figure and rank | Not used | M, then F |
+| Share by region (one figure per region) | Not used | Each region's figure and rank | Not used | F — regional outlets, week 6 |
 | Homes built in the 1990s fare worse than older ones | Why newer stock is overlooked | Not used | The decade your house was built matters | E — newsletter |
 | Homeowners who had already paid for a top-up, still under level | Quality of past work | Not used | What to check before paying | F — op-ed, week 8 |
 
@@ -114,7 +114,7 @@ Take a study you have run or plan to run. Draw a grid with your four strongest f
 - [ ] Lead the regional pitch with it because it is the most newsworthy
 - [ ] Publish it with a small footnote
 - [ ] Merge it into the national figure without comment
-- [x] Leave it out of the pitch and state that the data for that region was too thin to report
+- [x] Leave it out and say the data for that region was too thin
 
 **Why:** A cut that cannot bear scrutiny puts the whole study at risk. Excluding it openly protects the findings that are sound.
 

@@ -128,14 +128,14 @@ Recall the last prospect who agreed you were the better option and still stayed 
 ### Q2. An audit of your offer shows seven elements under pull, one under push and none under anxiety or habit. What does the design rule tell you to do?
 - [ ] Add more pull elements until the offer is irresistible
 - [ ] Remove the push element to simplify the message
-- [ ] Leave the offer and train the sales team to handle concerns
+- [ ] Leave the offer as it is and train the sales team to handle those concerns on calls
 - [x] Add elements to anxiety and habit until each has at least two
 
 **Why:** The blocking forces are unaddressed, which is where interested buyers stall. The rule sets a minimum of two elements for each blocking force.
 
 ### Q3. You find a switching cost you cannot remove, shrink or pay for: the buyer must end a contract with a supplier who is also a friend. What is the right handling?
 - [x] Raise it plainly before purchase and let the buyer weigh it
-- [ ] Avoid mentioning it so it does not derail the sale
+- [ ] Avoid mentioning it, since it sits outside your offer and might derail the sale
 - [ ] Tell the buyer the friend will not mind
 - [ ] Add a countdown timer to move the decision along
 

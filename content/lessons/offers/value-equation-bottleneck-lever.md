@@ -127,7 +127,7 @@ In 15 minutes: write your buyer's real alternative at the top of a page, score y
 ## Quiz
 
 ### Q1. You score your offer lowest on time delay, but 11 of 16 tagged objections are about whether it will work for the buyer's particular situation. Which lever do you fix first?
-- [ ] Time delay, because your own scoring is more systematic
+- [ ] Time delay, because your own scoring was done systematically and objections are only anecdotes
 - [ ] Both together, to be safe
 - [x] Likelihood, because objections are evidence from outside and outrank your own estimate
 - [ ] Dream outcome, because a bigger promise overcomes both
@@ -144,7 +144,7 @@ In 15 minutes: write your buyer's real alternative at the top of a page, score y
 
 ### Q3. A bookkeeping app team wants to score its effort lever. Which comparison gives a useful score?
 - [ ] Against how much effort the app required a year ago
-- [ ] Against the team's ideal vision of a fully automated product
+- [ ] Against the team's ideal vision of a fully automated product that needs no input at all
 - [ ] Against the most expensive enterprise accounting suite
 - [x] Against the spreadsheet most of its target customers currently use
 

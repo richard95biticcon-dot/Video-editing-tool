@@ -75,7 +75,7 @@ So run a **nudge test**. Split the next group of new customers by coin flip or b
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Reformer is a Pilates studio with a $149 monthly membership. The owner compares 20 members who have stayed over a year with 20 who cancelled within four months.
+*Hypothetical business; numbers are illustrative.* Slipcast is a pottery studio with a $135 monthly membership covering classes and open-studio time. The owner compares 20 members who have stayed over a year with 20 who cancelled within four months.
 
 | First-30-day behavior | Stayed | Left | Gap |
 | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ Open a blank sheet. Write the names of 10 customers who stayed and 10 who left, 
 **Why:** An activation point has to distinguish stayers from leavers. A behavior nearly everyone does has almost no gap, however common it is.
 
 ### Q2. Your nudge gets many more new customers to the candidate activation point, but 90-day retention is the same in both groups. What is the best reading?
-- [x] The behavior marks committed customers without causing them to stay, so test the next candidate
+- [x] The behavior is a marker, not a cause, so test the next candidate
 - [ ] The nudge failed and should be made more forceful
 - [ ] Retention cannot be influenced in the first 90 days
 - [ ] The activation point is confirmed because more people reached it

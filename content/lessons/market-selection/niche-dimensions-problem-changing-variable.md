@@ -36,7 +36,7 @@ Most people only ever narrow by industry. There are at least six options.
 
 | Dimension | What it specifies | Example |
 | --- | --- | --- |
-| Industry | The field they work in | Dental practices |
+| Industry | The field they work in | Small law firms |
 | Role | Who feels the problem and buys | Practice manager |
 | Stage | Size or maturity | 5 to 20 staff, no in-house IT |
 | Situation | A lasting condition they operate under | Several locations sharing one system |
@@ -70,20 +70,20 @@ To check your answer, swap the dimension's value for a different one and look at
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Latchkey Security sells phishing-awareness training to "small businesses" at $20 per employee per year. Sales are slow and every prospect compares it with cheaper generic courses. The two founders test each dimension.
+*Hypothetical business; all numbers are illustrative.* Gatepost Security sells phishing-awareness training to "small businesses" at $20 per employee per year. Sales are slow and every prospect compares it with cheaper generic courses. The two founders test each dimension.
 
 | Dimension | Candidate | Problem | Language | Budget | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| Industry | Dental practices | Yes: patient records and health-privacy duties | Yes: front desk, recall lists, lab invoices | Yes: owners already pay for compliance | Keep |
-| Role | Practice manager | No | Yes: speaks in staff rotas, not security terms | Yes: recommends, owner signs | Keep |
+| Industry | Small law firms | Yes: client files and confidentiality duties | Yes: matter files, court deadlines, client-account transfers | Yes: partners already pay for compliance | Keep |
+| Role | Practice manager | No | Yes: speaks in staff rotas, not security terms | Yes: recommends, a partner signs | Keep |
 | Stage | 5 to 20 staff | Yes: nobody owns IT | No | Yes: a flat package suits them | Keep |
 | Situation | Uses an outside IT provider | No | No | No | Drop |
 | Trigger | Could not complete a cyber-insurance renewal form | Yes: needs proof of training by a date | Yes: quotes the form's wording | Yes: deadline creates urgency | Keep |
 | Worldview | Believes staff are the weakest link | No | No | No | Drop |
 
-The swap test confirms the drops. Whether a practice has an outside IT provider or not, the training, the page and the price stay identical. Swapping dental for accounting, though, would change the scenarios in every module.
+The swap test confirms the drops. Whether a firm has an outside IT provider or not, the training, the page and the price stay identical. Swapping law for accounting, though, would change the scenarios in every module.
 
-The niche becomes: **practice managers at dental practices with 5 to 20 staff that need proof of staff security training for an insurance renewal.** The founders rebuild the product as a fixed annual package at $2,400: dental-specific phishing scenarios, a signed completion record for the insurer, and a 30-minute session for the front desk. It is no longer compared with generic per-seat courses, because nothing generic produces the insurer's paperwork.
+The niche becomes: **practice managers at law firms with 5 to 20 staff that need proof of staff security training for an insurance renewal.** The founders rebuild the product as a fixed annual package at $2,400: law-firm phishing scenarios, a signed completion record for the insurer, and a 30-minute session for reception and accounts staff. It is no longer compared with generic per-seat courses, because nothing generic produces the insurer's paperwork.
 
 ## Common Mistakes
 

@@ -88,11 +88,11 @@ It names the original agreement, describes the change without blame, and hands t
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Tomas, a paid search consultant, is approached by Northgate Mechanical, a commercial heating and cooling installer. The marketing coordinator's request: "We need someone to run our search ads."
+*Hypothetical business; details are illustrative.* Emeka, a paid search consultant, is approached by Northgate Mechanical, a commercial heating and cooling installer. The marketing coordinator's request: "We need someone to run our search ads."
 
-Tomas runs the script. On **result**, the owner joins the call and says the real goal is more maintenance contracts from property managers, not more emergency call-outs. On **obligations**, it emerges that nobody records which enquiries become contracts; Tomas asks for a weekly export from the office manager and gets it agreed. On **decision rights**, the coordinator can approve ad copy but only the owner can change budget. On **success**, they settle on qualified maintenance enquiries per month against the last quarter's average, reviewed after 90 days. On **change**, the owner agrees to the pause-and-trade rule.
+Emeka runs the script. On **result**, the owner joins the call and says the real goal is more maintenance contracts from property managers, not more emergency call-outs. On **obligations**, it emerges that nobody records which enquiries become contracts; Emeka asks for a weekly export from the office manager and gets it agreed. On **decision rights**, the coordinator can approve ad copy but only the owner can change budget. On **success**, they settle on qualified maintenance enquiries per month against the last quarter's average, reviewed after 90 days. On **change**, the owner agrees to the pause-and-trade rule.
 
-Seven weeks in, the coordinator starts sending daily requests: a trade show flyer, a social post, new brochure copy. Search results have dropped off the agenda. Two signs. Tomas uses the line. The owner decides the flyer goes to a designer, the brochure waits, and the weekly review returns.
+Seven weeks in, the coordinator starts sending daily requests: a trade show flyer, a social post, new brochure copy. Search results have dropped off the agenda. Two signs. Emeka uses the line. The owner decides the flyer goes to a designer, the brochure waits, and the weekly review returns.
 
 ## Common Mistakes
 
@@ -110,7 +110,7 @@ Pick one current or upcoming engagement. Write the five headings and fill in wha
 
 ### Q1. A new client says, "We already know we need a weekly newsletter. Can you write it?" What is the best first response?
 - [ ] Agree and ask for the brand guidelines
-- [ ] Explain that newsletters are outdated and propose a different channel
+- [ ] Explain that newsletters are a crowded format and propose a different channel instead
 - [x] Ask what result the newsletter is meant to produce and how they would measure it
 - [ ] Decline, because the client has already chosen the solution
 
@@ -125,9 +125,9 @@ Pick one current or upcoming engagement. Write the five headings and fill in wha
 **Why:** Client obligations are part of the agreement. Stating the need now lets you either secure it or redesign the work around reality.
 
 ### Q3. Three months in, your recommendations are thanked and ignored, and task requests have doubled. Which action fits the lesson?
-- [ ] Work faster to clear the task list and earn back influence
+- [ ] Work faster to clear the task list, so that you earn back the influence to advise
 - [ ] Stop sending recommendations, since they are not wanted
 - [ ] Raise your rate to reflect the extra volume
-- [x] Name the original agreement, describe the shift, and ask the client which role they want
+- [x] Name the original agreement, describe the shift, and ask which role they want
 
 **Why:** Two warning signs are present. Re-contracting puts the choice back in front of the client instead of letting the role change by default.

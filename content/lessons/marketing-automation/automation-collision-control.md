@@ -91,13 +91,13 @@ Rerun it whenever an automation changes.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northbank Roasters sells coffee subscriptions to consumers and wholesale beans to cafes. It runs 14 automations across three tools.
+*Hypothetical business; numbers are illustrative.* Wick & Vale sells candle subscriptions to consumers and wholesale cases to gift shops. It runs 14 automations across three tools.
 
-A cafe owner named Priya is negotiating a wholesale account. In one week she receives a consumer welcome series, a "20 percent off your first bag" text, a newsletter, and an abandoned-cart email. Her sales rep had quoted full wholesale pricing the same day. She asks which price is real.
+A gift-shop owner named Priya is negotiating a wholesale account. In one week she receives a consumer welcome series, a "20 percent off your first box" text, a newsletter, and an abandoned-cart email. Her sales rep had quoted full wholesale pricing the same day. She asks which price is real.
 
 The operations lead classifies all 14 automations: three P1, one P2, six P3, four P4. She adds `open_deal` and `open_support_issue` fields set from the CRM and help desk, builds the exclusion segment, and sets the weighted cap at 5.
 
-The first collision test produces 11 messages to the test contact in seven days, with a weighted load of 15. Two of them are promotions sent during an open deal, and one is a delayed flash offer arriving two days after it expired. After the fixes, the rerun produces 4 messages: an order receipt, a delivery notice, one onboarding email and the sales rep's follow-up. The flash offer is now marked "skip".
+The first collision test produces 11 messages to the test contact in seven days. Eight are P3 or P4, five emails and three texts, for a weighted load of 11 against the cap of 5. Two of them are promotions sent during an open deal, and one is a delayed flash offer arriving two days after it expired. After the fixes, the rerun produces 4 messages: an order receipt, a delivery notice, one onboarding email and the sales rep's follow-up. The flash offer is now marked "skip".
 
 ## Common Mistakes
 
@@ -124,13 +124,13 @@ Pick one real customer who bought in the last 30 days and pull every automated m
 - [x] The `open_support_issue` state in the global exclusion segment
 - [ ] The weekly frequency cap
 - [ ] A longer delay at the start of the win-back flow
-- [ ] A manual check by the support agent
+- [ ] A manual check by the support agent, who removes the contact from marketing flows when opening the ticket
 
 **Why:** The contact may be well under the cap, so the cap will not help. State-based suppression silences selling messages while an issue is unresolved, without relying on anyone's memory.
 
 ### Q3. After adding suppression, a segment of long-standing customers stops receiving any lifecycle email. What is the most likely cause to check first?
 - [ ] The weighted cap is too high
-- [ ] The priority classes are in the wrong order
+- [ ] The priority classes are in the wrong order, so promotions now outrank lifecycle messages
 - [x] A state flag such as `open_deal` was set and never cleared
 - [ ] The collision test contact was deleted
 

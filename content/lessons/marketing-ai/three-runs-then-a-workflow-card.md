@@ -69,7 +69,7 @@ The test of a finished card is the **handover test**: a colleague who has never 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Ropeworks is a group of three indoor climbing gyms. Each Monday the marketing lead, Dana, turns the previous week's member feedback forms into a short email telling members what was raised and what the gyms did about it. She has been doing it with an AI model from memory, and when she was away the email went out with a promise the gym manager had never agreed to.
+*Hypothetical business; details are illustrative.* Loomhouse runs three coworking spaces. Each Monday the marketing lead, Dana, turns the previous week's member feedback forms into a short email telling members what was raised and what each site did about it. She has been doing it with an AI model from memory, and when she was away the email went out with a promise the site manager had never agreed to.
 
 Dana runs the task by hand for three weeks and keeps notes. All three weeks she pasted the form export, attached the voice file and removed members' names first. All three weeks she checked that each action in the email appeared in the managers' action list. Once, she rewrote a line about a billing complaint; she records that as an edge case.
 
@@ -77,13 +77,13 @@ Her card:
 
 - **Trigger:** Monday, after the feedback export is available.
 - **Inputs:** the week's feedback export with names removed; the managers' action list.
-- **Context files:** voice file; gym facts sheet (opening hours, locations).
+- **Context files:** voice file; site facts sheet (opening hours, addresses).
 - **Prompt:** the third-run prompt with placeholders for both inputs.
-- **Checks:** every action stated appears in the managers' list; no member is identifiable; billing or injury comments are left out and passed to the manager; under 250 words.
-- **Destination:** email tool as a draft; gym managers are told it is ready.
+- **Checks:** every action stated appears in the managers' list; no member is identifiable; billing or security complaints are left out and passed to the manager; under 250 words.
+- **Destination:** email tool as a draft; site managers are told it is ready.
 - **Owner:** Dana. **Version:** v1.0.
 
-A coordinator runs it the next Monday and asks one question: where does the action list live? Dana adds the location to the card. Two weeks later she edits the prompt to group feedback by gym, reruns the three saved weeks, sees no check fail and logs v1.1.
+A coordinator runs it the next Monday and asks one question: where does the action list live? Dana adds the location to the card. Two weeks later she edits the prompt to group feedback by site, reruns the three saved weeks, sees no check fail and logs v1.1.
 
 ## Common Mistakes
 
@@ -95,7 +95,7 @@ A coordinator runs it the next Monday and asks one question: where does the acti
 
 ## Action Step
 
-Choose one AI task you have done at least three times. Copy the eight-line card template into a document and fill in every line from memory in 15 minutes. Mark each line you could not complete with confidence. Those gaps are the notes to take on your next manual run.
+Choose one AI task you have done at least three times. Copy the card template into a document and fill in every line from memory in 15 minutes. Mark each line you could not complete with confidence. Those gaps are the notes to take on your next manual run.
 
 ## Quiz
 
@@ -108,7 +108,7 @@ Choose one AI task you have done at least three times. Copy the eight-line card 
 **Why:** One run cannot separate the steps that mattered from luck. Three runs on different inputs show which steps are stable enough to standardize.
 
 ### Q2. A colleague runs your card and the output is fine, but they had to message you twice to find the right export and the latest voice file. What does this tell you?
-- [x] The card failed the handover test and the inputs and context file lines need fixing
+- [x] The card failed the handover test
 - [ ] The colleague needs more training on the tools
 - [ ] The prompt needs to be rewritten
 - [ ] Nothing, because the output passed the checks

@@ -74,21 +74,21 @@ Five people is enough to expose a confusing screen. It is a qualitative filter, 
 
 ## Worked Example
 
-Hypothetical business: **Kestrel Spanish**, a 10-week online program teaching conversational Spanish to hospital nurses, priced at $640. All figures are illustrative.
+Hypothetical business: **Kestrel Talks**, a 10-week online program teaching academic researchers to give conference talks, priced at $640. All figures are illustrative.
 
-The original first screen showed the headline "Language is connection", a stock photo of a city skyline, a navigation bar with six links and a button reading "Enroll today".
+The original first screen showed the headline "Words change the world", a stock photo of a city skyline, a navigation bar with six links and a button reading "Enroll today".
 
-Five-second results from five testers: for question 1, three said "people who want to travel" and two said "not sure". For question 2, four said "learn a language". Nobody recalled proof. For question 4, four said "probably leave" or "look at the menu".
+Five-second results from five testers: for question 1, three said "people who want to be writers" and two said "not sure". For question 2, four said "communicate better". Nobody recalled proof. For question 4, four said "probably leave" or "look at the menu".
 
 The rebuilt screen:
 
-- **Who and promise (headline):** "For nurses: hold a full patient intake conversation in Spanish in 10 weeks"
-- **Proof token:** "Built with three working charge nurses and used by 410 nursing staff since 2024"
-- **Visual:** a 90-second clip of a student running a practice intake
-- **Next step:** a button reading "Watch a practice intake", with a line under it: "or scroll to see the week-by-week plan"
+- **Who and promise (headline):** "For researchers: give a 15-minute conference talk without reading your slides, in 10 weeks"
+- **Proof token:** "Taken by 410 researchers from 30 universities since 2024"
+- **Visual:** a 90-second clip of a student opening a practice talk
+- **Next step:** a button reading "Watch a practice talk", with a line under it: "or scroll to see the week-by-week plan"
 - **Removed:** the navigation bar and the enrol button
 
-Second round, five new testers: five said "nurses", four gave a version of "talk to Spanish-speaking patients", three mentioned the 410 figure, and four said they would watch the clip. That passes.
+Second round, five new testers: five said "researchers" or "academics", four gave a version of "give a talk without reading it", three mentioned the 410 figure, and four said they would watch the clip. That passes.
 
 ## Common Mistakes
 
@@ -105,25 +105,25 @@ Screenshot your page's first screen on your phone. Send it to one person who has
 ## Quiz
 
 ### Q1. A page sells a $1,200 coaching program to cold traffic. Its first screen has a clear headline, a testimonial line and a large "Buy now for $1,200" button. What is the best change?
-- [ ] Make the button larger so it is seen within five seconds
-- [x] Replace the button with a cue to the next real step, such as watching the video or reading on
+- [x] Replace the button with a cue to watch the video or read on
+- [ ] Make the button larger and brighter so every visitor sees it within five seconds
 - [ ] Add two more buttons so readers have a choice
 - [ ] Move the headline below the button
 
 **Why:** On a long page the first screen earns the scroll or the play; asking a cold reader to buy before the argument asks for a decision they cannot yet make.
 
 ### Q2. In your five-second test, three of five people say the page is for "small business owners" when it is for dental practice managers. What does this tell you?
-- [ ] The testers were the wrong people and the result can be ignored
+- [ ] The testers were not dental practice managers, so the result can be ignored
 - [ ] The page needs more proof near the top
+- [x] The screen signals a broader audience than you intend, so the headline must name the reader
 - [ ] Five people is too few to learn anything
-- [x] The screen is communicating a broader audience than you intend, and the headline needs to name the reader
 
 **Why:** When two or more testers share the same wrong answer, that answer is what the screen actually says, so the fix is in the wording, not the sample.
 
 ### Q3. Which of these is the strongest proof token for a first screen?
-- [x] "Used by 2,300 bakery owners since 2022", where you can verify the count
 - [ ] "The world's best bakery software"
 - [ ] A grid of fourteen customer logos and six review badges
-- [ ] A 300-word case study
+- [ ] A 300-word case study of one bakery, with before-and-after figures and a photo of the owner
+- [x] "Used by 2,300 bakery owners since 2022", where you can verify the count
 
 **Why:** A proof token is one small, checkable fact a stranger can take in at a glance; superlatives are not proof and clusters or long stories cannot be absorbed in five seconds.

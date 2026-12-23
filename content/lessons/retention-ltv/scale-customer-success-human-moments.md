@@ -74,19 +74,19 @@ If retention or effort worsens in a tier after you automate, restore a human to 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chairside sells appointment-scheduling software to dental clinics. Three customer success managers look after 900 clinics. They spend most of their week answering the same setup questions, and renewals for larger groups get whatever time is left.
+*Hypothetical business; numbers are illustrative.* Binmark sells inventory software to independent retailers. Three customer success managers look after 900 shops. They spend most of their week answering the same setup questions, and renewals for larger groups get whatever time is left.
 
-| Tier | Clinics | Annual gross profit each | Budget at 10% | Coverage |
+| Tier | Shops | Annual gross profit each | Budget at 10% | Coverage |
 | --- | --- | --- | --- | --- |
-| Groups with five or more locations | 40 | $12,000 | $1,200 | High-touch |
-| Clinics with two to four dentists | 260 | $3,000 | $300 | Low-touch |
-| Single-dentist clinics | 600 | $900 | $90 | Tech-touch |
+| Chains with five or more shops | 40 | $12,000 | $1,200 | High-touch |
+| Shops with two to four tills | 260 | $3,000 | $300 | Low-touch |
+| Single-till shops | 600 | $900 | $90 | Tech-touch |
 
-At a loaded cost of $50 an hour, single-dentist clinics get under two hours of human time a year. The team spends it on the four moments: a short personal welcome video from a named manager, a personal note when the clinic's first week of online bookings comes in, a call when booking volume drops for three weeks, and a human reply to every cancellation request.
+At a loaded cost of $50 an hour, single-till shops get under two hours of human time a year. The team spends it on the four moments: a short personal welcome video from a named manager, a personal note when the shop's first full stock count is logged, a call when stock updates stop for three weeks, and a human reply to every cancellation request.
 
 An AI assistant trained on the help center takes setup and how-to questions for all tiers. It introduces itself as automated and shows a "talk to a person" option in every conversation.
 
-Before launch, the team records twelve-month retention and average effort rating by tier. Two quarters later, group and mid-tier retention are steady and effort ratings have improved, as answers now arrive in seconds. In the single-dentist tier, effort ratings dipped. Reading escalated conversations shows the assistant handles calendar-sync problems badly, so those are routed straight to a person and the rating is checked again the following quarter.
+Before launch, the team records twelve-month retention and average effort rating by tier. Two quarters later, chain and mid-tier retention are steady and effort ratings have improved, as answers now arrive in seconds. In the single-till tier, effort ratings dipped. Reading escalated conversations shows the assistant handles barcode-scanner problems badly, so those are routed straight to a person and the rating is checked again the following quarter.
 
 ## Common Mistakes
 
@@ -105,7 +105,7 @@ List the ten most common reasons you are in contact with customers. Mark each H 
 ### Q1. A membership software company wants to cut support costs and proposes having its AI assistant process all cancellation requests for its smallest customers. What is the better design?
 - [ ] Let the assistant handle cancellations, since small customers are low value
 - [ ] Remove the cancellation option from the assistant so customers must email
-- [x] Keep cancellation as a human moment, with a person easy to reach and reading every stated reason
+- [x] Keep cancellation a human moment, with a person easy to reach
 - [ ] Offer every cancelling customer an automatic discount
 
 **Why:** Exit is one of the four protected moments in every tier. The format can be light, but a person stays involved, and the route to cancel stays straightforward.

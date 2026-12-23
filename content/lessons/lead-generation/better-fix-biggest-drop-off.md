@@ -69,7 +69,7 @@ The one-variable, once-a-week rhythm is Hormozi's. The minimum-sample and low-vo
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyroom sells scheduling software to dental practices. Its ads lead to a no-show cost calculator; people who finish it are offered a demo.
+*Hypothetical business; numbers are illustrative.* Tallyroom sells stock-ordering software to independent pharmacies. Its ads lead to an expired-stock cost calculator; people who finish it are offered a demo.
 
 | Step | Entered | Completed | Rate now | Own median | Recoverable |
 | --- | --- | --- | --- | --- | --- |
@@ -102,13 +102,13 @@ Write your lead-flow steps down the left side of a page and fill in last month's
 ### Q1. Your landing page converts at 22 percent against its usual 23. Your follow-up email gets a reply from 9 percent of leads against a usual 20. Ad click rate is 0.9 percent against a usual 1.0. Where do you test first?
 - [ ] The ads, because 0.9 percent is the lowest rate in the flow
 - [x] The follow-up email, because it has fallen furthest below its own normal
-- [ ] The landing page, because it handles the most valuable traffic
+- [ ] The landing page, because it handles the most valuable traffic and a one-point drop there costs the most
 - [ ] All three, to recover the losses faster
 
 **Why:** The email step is at less than half its own median, so restoring it recovers the most qualified leads. The ad rate is low in absolute terms but close to normal for that step.
 
 ### Q2. After five days, version B of your form has 9 completions and version A has 5. What do you do?
-- [ ] Switch to version B, since it has nearly double the completions
+- [ ] Switch to version B now, since it has nearly double the completions and every day of waiting costs leads
 - [ ] Stop the test and try a third version
 - [ ] Add a second change to version B to widen the gap
 - [x] Keep the test running until it meets the minimum sample, or record no call

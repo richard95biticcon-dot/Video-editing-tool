@@ -121,7 +121,7 @@ Draw a table with the five hats down the side. Next to each, write the name of t
 ### Q3. A marketing manager is named as content owner but has about one hour a week for it. The team plans four pieces a month and briefs keep arriving late or not at all. What does the lesson say to do?
 - [ ] Hire a second freelance writer so more drafts are in progress
 - [ ] Ask the experts to write their own briefs
-- [x] Publish fewer pieces, or remove other duties, until the owner hat has real hours
-- [ ] Keep the plan and give the owner title to someone more senior
+- [x] Publish fewer pieces until the owner hat has real hours
+- [ ] Keep the plan as it is and give the owner title to someone more senior in the business
 
 **Why:** A hat is only assigned if hours stand behind it. When the owner has too little time, the publishing rate is cut before the owner is, because without briefs and priorities the other hats have nothing to work from.

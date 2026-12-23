@@ -65,7 +65,7 @@ Rules on unsolicited contact differ by channel and by country, so check what app
 3. **Score reachability** from the lookup. Roughly: found and active for 16 or more of 20 is a 5, for 12 to 15 a 4, for 8 to 11 a 3, fewer is a 2 or 1.
 4. **Score openness** by asking customers what lands in each of their inboxes.
 5. **Score your skill,** then calculate the total for every channel that passed the gate.
-6. **Write down the lead, the support and the review date.** Build your sequence only after this.
+6. **Write down the lead, the support and the review date.** Build your sequence, the planned series of touches each prospect will get, only after this.
 
 ## Worked Example
 

@@ -71,7 +71,7 @@ When a statistic or quotation cannot be verified, the tempting move is to blur i
 
 So the rule has no middle option. An unverifiable number or quote is removed. If the paragraph collapses without it, the paragraph was standing on nothing, and you rewrite it around something you can prove.
 
-**The measure:** every row of the ledger reads Supplied or Verified before publishing. Zero untraced claims, not few.
+**The measure:** every claim still in the draft reads Supplied or Verified in the ledger before publishing. Zero untraced claims, not few.
 
 ## How to Apply It
 
@@ -110,7 +110,7 @@ Take one AI-assisted draft you have not yet published. List every number, name, 
 ## Quiz
 
 ### Q1. Your draft includes an impressive industry statistic you cannot trace to any source, and the paragraph depends on it. What does the hard line require?
-- [ ] Rewrite it as "research suggests" so no exact figure is stated
+- [ ] Rewrite it as "research suggests" so that no exact figure is stated in the piece
 - [ ] Keep it, but add "approximately" in front of the number
 - [x] Delete it and rebuild the paragraph around a claim you can prove
 - [ ] Ask the model to confirm the figure and keep it if it does
@@ -120,7 +120,7 @@ Take one AI-assisted draft you have not yet published. List every number, name, 
 ### Q2. Which prompt instruction does the most to reduce invented facts in a first draft?
 - [ ] Tell the model to be accurate and double-check its work
 - [x] Restrict it to a supplied fact sheet and have it mark missing facts with a placeholder
-- [ ] Ask it to include a citation after every claim
+- [ ] Ask it to include a citation with a link after every claim, so each one can be traced later
 - [ ] Ask for a shorter draft so there are fewer claims
 
 **Why:** Supplying the facts changes where they come from, and the placeholder gives the model a legitimate alternative to filling gaps; requested citations can themselves be invented.

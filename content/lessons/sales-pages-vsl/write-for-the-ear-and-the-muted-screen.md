@@ -127,8 +127,8 @@ Take the first 200 words of your script and read them aloud with a pen in hand. 
 **Why:** It breaks the one-idea, breath, number and reference checks; a listener cannot re-read it.
 
 ### Q2. A coaching offer is bought mainly because clients trust the coach's judgment. Which base visual style fits?
-- [ ] Text slides, because they are cheapest
-- [x] Talking head, with inserts where other proof is needed
+- [ ] Text slides, because they are cheapest and fastest to change
+- [x] Talking head, with inserts for other proof
 - [ ] Screen recording throughout
 - [ ] Animated stock footage with music
 
@@ -137,7 +137,7 @@ Take the first 200 words of your script and read them aloud with a pen in hand. 
 ### Q3. A muted viewer can state your promise and proof but not your price. What does that tell you?
 - [ ] Muted viewers do not buy, so nothing needs to change
 - [ ] The video is too long
-- [x] The offer is carried only by the voice and needs to be put on screen
+- [x] The offer lives only in the voice and must go on screen
 - [ ] Captions should be removed to force viewers to turn the sound on
 
 **Why:** The muted pass shows which parts of the argument exist only in audio; the offer and price must be visible as text.

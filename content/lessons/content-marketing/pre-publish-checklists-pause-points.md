@@ -119,9 +119,9 @@ Write down the last three content errors you remember, whether or not readers sa
 **Why:** The removal rule has an exception for errors that are rare but costly. A missing disclosure can mislead readers and breach rules, so the item stays without a catch record.
 
 ### Q3. Which item belongs on a checklist as written?
-- [x] Read every price and date aloud against the source document
+- [x] Read every price and date aloud against the source
 - [ ] Make sure the piece is interesting
 - [ ] Check quality
-- [ ] Ensure the tone feels right for the brand
+- [ ] Make sure the tone feels right for the brand and for this audience
 
 **Why:** A checklist item must be a specific action that can be confirmed as done. The other three are judgments that belong in the editing stage.

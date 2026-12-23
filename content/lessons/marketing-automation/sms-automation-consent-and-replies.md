@@ -99,7 +99,7 @@ The owner, Imani, audits against the four rules. Consent: no SMS field exists; n
 Her changes:
 
 - The booking form gets a checkbox: "Text me reminders about my appointments." A second optional box covers offers.
-- Existing customers are set to scope "reminders only", after she checks that this is acceptable under the rules that apply to her; the promotion list is rebuilt from people who tick the offers box.
+- Existing contacts are marked "not asked". An email and the next booking invite them to tick the reminders box; the promotion list is rebuilt only from people who tick the offers box.
 - Quiet hours are set to 9 a.m. to 7 p.m. local time.
 - The reminder now reads: "Paws & Polish: Biscuit's groom is tomorrow, 2 to 3 pm arrival. Reply C to confirm or tell us if you need to change it. Reply STOP to opt out."
 - Replies go to the office coordinator with a 20-minute target; the groomer on the road is the backup.
@@ -120,7 +120,7 @@ Text your own business number from your personal phone with a simple question, t
 ## Quiz
 
 ### Q1. A customer ticked "text me appointment reminders" last year. Marketing wants to add her to a weekly offers text. What is the right call?
-- [ ] Add her, because she has already consented to SMS
+- [ ] Add her, because she has already given SMS consent and the offers come from the same business number
 - [ ] Add her and include STOP instructions
 - [x] Leave her out until she agrees to offers, because her consent scope covers reminders only
 - [ ] Send one offer to see whether she objects
@@ -137,7 +137,7 @@ Text your own business number from your personal phone with a simple question, t
 
 ### Q3. Which sign most clearly shows your SMS automation is not ready to run?
 - [x] Replies land in an inbox that no named person is responsible for answering
-- [ ] The opt-out rate was slightly higher this month than last
+- [ ] The opt-out rate for the appointment reminder was slightly higher this month than it was last month
 - [ ] Only a third of contacts have granted SMS consent
 - [ ] Some messages are held overnight by quiet hours
 

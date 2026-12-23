@@ -92,13 +92,15 @@ orders per version], and we will not stop early on a good-looking day.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Porto sells a $480 self-paced Portuguese course for families relocating to Portugal. The page receives about 700 visitors and 14 orders a week. The marketer, Dara, has a backlog of eleven test ideas, most of them headline variants and a new button label.
+*Hypothetical business; numbers are illustrative.* Porto Landing sells a $480 self-paced relocation course for families moving to Portugal, covering visas, schools, housing and tax registration. The page receives about 700 visitors and 14 orders a week. The marketer, Dara, has a backlog of eleven test ideas, most of them headline variants and a new button label.
 
 Her arithmetic: 14 orders × 8 weeks ÷ 2 = 56 orders per version. Smallest detectable lift ≈ 4 ÷ √56 ≈ 53%. Only rungs 1 and 2 are open. A headline tweak likely to move things by 10% would need about 1,600 orders per version, which is more than four years of sales.
 
-Her leak data shows that visitors from an expat forum partnership scroll past the first screen far less often than email subscribers do. That is rung 1. The partner's article promises help with the residency interview, while the page opens on general fluency.
+Her leak data shows that visitors from an expat forum partnership scroll past the first screen far less often than email subscribers do. That is rung 1. The partner's article promises help with the visa appointment, while the page opens on the move as a whole.
 
-Her hypothesis: because forum visitors start engaging at roughly half the rate of email visitors, a dedicated opening about passing the residency interview will raise purchases from that source by at least half. She will run it until each version has 56 orders or eight weeks pass, whichever comes first. The other ten ideas go into a single future whole-page challenger rather than ten unreadable tests.
+The test will run on forum traffic alone, so she redoes the sum for that segment. Forum visitors bring about 8 of the 14 weekly orders: 8 × 8 ÷ 2 = 32 orders per version, and 4 ÷ √32 ≈ 71%. That is a high bar, but the change is aimed at an engagement gap of two to one.
+
+Her hypothesis: because forum visitors start engaging at roughly half the rate of email visitors, a dedicated opening about preparing for the visa appointment will raise purchases from that source by at least 70%. She will run it for the full eight weeks and will not stop early. The other ten ideas go into a single future whole-page challenger rather than ten unreadable tests.
 
 ## Common Mistakes
 
@@ -132,7 +134,7 @@ Look up your orders for the last eight weeks and compute your smallest detectabl
 
 ### Q3. Three weeks into a planned eight-week test, the challenger is well ahead. What is the right move?
 - [x] Keep running to the stop condition written in the hypothesis
-- [ ] Declare the winner and move on to the next test
+- [ ] Declare the winner now and use the saved weeks for the next test
 - [ ] Send all traffic to the challenger but keep recording
 - [ ] Restart the test with a larger difference
 

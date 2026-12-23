@@ -76,16 +76,16 @@ A point of voice is not a fixed unit. Distinctive, well-branded, emotionally eng
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ironbark Fitness runs four gyms in a metro area with five competing chains. The owner wants to grow from 12 to 15 percent of memberships in a year.
+*Hypothetical business; numbers are illustrative.* Ironbark Swim School teaches children's swimming lessons at four pools in a metro area with five competing chains. The owner wants to grow from 12 to 15 percent of enrollments in a year.
 
-- **Market share:** about 6,000 members of an estimated 50,000 across the set: 12 percent.
+- **Market share:** about 6,000 enrolled children of an estimated 50,000 across the set: 12 percent.
 - **Spend share:** Ironbark spends $15,000 a month. Counting competitors' active ads, bus shelters and radio spots and pricing them at Ironbark's rates suggests about $250,000 a month in total: 6 percent.
 - **Share of search:** 9 percent of brand-name searches across the six chains.
 - **Share of mentions:** 120 of roughly 1,500 local posts, creator tags and new reviews: 8 percent.
 
 The range is 6 to 9 percent against a 12 percent share. ESOV is between minus 3 and minus 6. The whole range is below SOM, so the target is unsupported. The sanity check agrees: three points in a year would imply around 60 points of ESOV on the average relationship, far beyond any budget Ironbark could raise.
 
-The owner chooses option 2. Three of the four gyms are in the northern suburbs, where Ironbark holds an estimated 18 percent of members and competitors spend about $80,000 a month. Concentrating the $15,000 there gives a spend share near 19 percent. The new plan: hold share across the metro, aim for a modest gain in the north, and retest in six months.
+The owner chooses option 2. Three of the four pools are in the northern suburbs, where Ironbark holds an estimated 18 percent of enrollments and total spend counted the same way, Ironbark's own included, would be about $60,000 a month. Concentrating the $15,000 there gives a spend share of 25 percent, above its share in that arena. Search and mentions still have to be re-estimated for the north before the range can be called clear. The new plan: accept flat share in the rest of the metro, aim for a modest gain in the north, and retest in six months.
 
 ## Common Mistakes
 
@@ -110,16 +110,16 @@ List your competitor set and pull one proxy today: brand-name search volumes for
 **Why:** When the range includes your market share, the honest reading is roughly balanced. Averaging hides the uncertainty.
 
 ### Q2. A small brand has 4 percent market share, a spend share near 2 percent and a plan to double share in a year. Which response fits this lesson best?
-- [ ] Keep the target and rely on better creative
+- [ ] Keep the target and rely on better creative to close the whole gap
 - [ ] Drop all brand spend and put the money into activation
-- [ ] Wait until exact competitor spend data is available
-- [x] Narrow to a segment or region where the same budget gives a voice above its share there
+- [ ] Wait until exact competitor spend data is available before deciding anything
+- [x] Narrow the arena until the same budget gives voice above share
 
 **Why:** With voice below share, growth across the whole market is implausible. Shrinking the arena is the affordable way to create positive ESOV.
 
 ### Q3. Your spend share is 5 percent but your share of search is 15 percent, close to your market share. What is the most reasonable interpretation?
-- [x] Past fame is carrying you, and with voice this low you should expect search and share to drift down
-- [ ] Search proves you can cut spend further
+- [x] Past fame is carrying you; expect search and share to drift down
+- [ ] Search share this healthy proves you can cut spend further without losing ground
 - [ ] The spend estimate must be wrong, so discard it
 - [ ] You have positive ESOV of 10 points
 

@@ -80,7 +80,7 @@ A caution on data: use postcodes in aggregate, keep the list inside the business
 | Mill Hill | 8 min | $71,000 | 54% | 4,100 | $17 |
 | Eastfield | 11 min | $52,000 | 71% | 6,500 | $8 |
 | Northgate | 19 min | $24,000 | 78% | 5,800 | $4 |
-| Ten others | 15-35 min | $67,000 | 100% | n/a | under $3 |
+| Ten others | 20-35 min | $67,000 | 100% | n/a | under $3 |
 
 The core ring is 11 minutes. Three postcodes produce 71 percent of revenue. Eastfield stands out: inside the ring, the most households, and about a quarter of Riverside's revenue per household. That is the first label: spend here first. Riverside is already strong, so it gets a referral card rather than ads. Northgate is outside the ring yet shows a cluster; a look at the invoices reveals most are e-bike services from commuters who pass the shop on the cycle route to the station. That is a reason, so it earns one small test aimed at that route, not a blanket campaign.
 
@@ -95,11 +95,11 @@ The citywide ad radius is cut to the 11-minute ring, and the saved budget goes t
 
 ## Action Step
 
-Pull your last 50 customers. Tally them by postcode on one sheet of paper, write the travel time beside each postcode, and circle the postcodes that together hold about 35 of the 50. You now have a rough first ring; write the travel time at its edge at the top of the page.
+Pull your last 50 customers. Tally them by postcode on one sheet of paper, write the travel time beside each postcode, and then, starting from the shortest travel time, circle postcodes until the circled ones hold about 35 of the 50. You now have a rough first ring; write the travel time at its edge at the top of the page.
 
 ## Quiz
 
-### Q1. A postcode eight minutes away has many households but your revenue per household there is a third of your best postcode. What does the decision rule say?
+### Q1. A postcode eight minutes away, inside your core ring, has many households but your revenue per household there is a third of your best postcode. What does the decision rule say?
 - [ ] Leave it; low sales means low interest
 - [x] Prioritize it, because the trip is already acceptable and most homes have not bought yet
 - [ ] Send referral cards only
@@ -117,7 +117,7 @@ Pull your last 50 customers. Tally them by postcode on one sheet of paper, write
 
 ### Q3. You find six good customers in a postcode 25 minutes away, well outside your ring. What is the best next move?
 - [x] Find out what they have in common before deciding whether to spend there
-- [ ] Extend your ad radius to 25 minutes in every direction
+- [ ] Extend your ad radius to 25 minutes in every direction so those customers keep seeing you
 - [ ] Ignore them as noise
 - [ ] Open a second location there
 

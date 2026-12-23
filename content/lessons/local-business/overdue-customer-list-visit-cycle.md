@@ -76,17 +76,17 @@ If Tier A calls bring back several times the share that Tier C broadcasts do, wi
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Wag & Lather is a two-table dog grooming salon with 620 customers who have visited in the past two years. The owner used to send a "we miss you" email to anyone absent for 12 weeks.
+*Hypothetical business; numbers are illustrative.* Corner Chair Barbers is a three-chair barbershop with 620 customers who have visited in the past two years. The owner used to send a "we miss you" email to anyone absent for 12 weeks.
 
-Two customers show why that rule fails. Mrs. Okafor's poodle came every 5 weeks for a year, and it has been 9 weeks: a ratio of 1.8, overdue, yet the 12-week rule has not noticed her. Mr. Bell's labrador comes about every 20 weeks for a de-shed, and it has been 14 weeks: a ratio of 0.7, on schedule, yet he has already received a "we miss you" email that made no sense to him.
+Two customers show why that rule fails. Mr. Okafor had a cut every 5 weeks for a year, and it has been 9 weeks: a ratio of 1.8, overdue, yet the 12-week rule has not noticed him. Mr. Bell comes about every 20 weeks, once his hair has fully grown out, and it has been 14 weeks: a ratio of 0.7, on schedule, yet he has already received a "we miss you" email that made no sense to him.
 
 Running the ratio across the file flags 96 customers at 1.5 or above. Eleven are removed (opted out or moved). Of the remaining 85, 71 sit between 1.5 and 3 and 14 are past 3. Sorted by 12-month spend:
 
-- **Tier A, 14 customers:** the groomer who knows each dog phones them over three quiet afternoons.
-- **Tier B, 28 customers:** a personally sent message naming the dog and its usual groom.
+- **Tier A, 14 customers:** the barber who usually cuts their hair phones them over three quiet afternoons.
+- **Tier B, 28 customers:** a personally sent message naming their barber and usual cut.
 - **Tier C, 43 customers** (29 lower-spend plus the 14 past ratio 3): one email to those who agreed to email.
 
-After 30 days: Tier A, 8 of 14 rebooked (57%). Tier B, 9 of 28 (32%). Tier C, 4 of 43 (9%). The calls also turn up two dogs that had died and one owner unhappy about a rushed groom, none of which an email would have revealed. The owner widens Tier A to the top quarter next month and adds "pet has passed away" as a reason to remove someone from every future list.
+After 30 days: Tier A, 8 of 14 rebooked (57%). Tier B, 9 of 28 (32%). Tier C, 4 of 43 (9%). The calls also turn up two customers who now have their hair cut at home for health reasons and one unhappy about a rushed cut, none of which an email would have revealed. The owner widens Tier A to the top quarter next month and adds "can no longer visit" as a reason to remove someone from every future list.
 
 ## Common Mistakes
 
@@ -120,7 +120,7 @@ Pick the 20 customers who spent the most with you in the past year. For each, wr
 
 ### Q3. A new customer has visited twice, eleven weeks apart, and was last in nine weeks ago. How should you treat them?
 - [ ] Mark them overdue, because nine weeks is a long time
-- [ ] Use eleven weeks as a reliable personal interval
+- [ ] Use eleven weeks as a reliable personal interval and flag them once they pass sixteen and a half weeks
 - [ ] Leave them out of the file until they visit again
 - [x] Apply the typical interval for the service they bought until a third visit gives a real pattern
 

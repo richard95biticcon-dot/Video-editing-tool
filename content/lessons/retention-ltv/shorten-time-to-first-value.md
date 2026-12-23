@@ -83,7 +83,7 @@ Do not respond to a low reach rate by adding reminders first.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* RotaPilot is staff scheduling software for independent cafes at $49 a month. The main outcome is a weekly rota that staff can see and swap shifts on without texting the owner.
+*Hypothetical business; numbers are illustrative.* RotaPilot is staff scheduling software for independent garden centers at $49 a month. The main outcome is a weekly rota that staff can see and swap shifts on without texting the owner.
 
 Current onboarding has nine steps before a rota exists, including connecting payroll, setting wage rates, inviting all staff by email and waiting for them to accept. Median time to a published rota is 9 days, and 12 of the last 40 sign-ups (30 percent) got there within seven days.
 
@@ -120,8 +120,8 @@ Write your first-win sentence using the template. Then list every step between p
 
 ### Q1. An accounting firm proposes this first win for new clients: "Client is fully set up in our portal with all documents uploaded." Which test does it most clearly fail?
 - [ ] On the path, because the portal is unrelated to accounting
-- [ ] None; it is a good first win
-- [x] Visible, because it is a milestone the firm values rather than a result the client would say they received
+- [ ] None; a complete portal with every document uploaded is a good first win
+- [x] Visible, because setup is the firm's milestone, not the client's result
 - [ ] It fails only because it should include a welcome gift
 
 **Why:** Being set up is the firm's progress marker. The client has done work and received nothing they would describe as a benefit, and uploading all documents is unlikely to fit one sitting either.
@@ -135,7 +135,7 @@ Write your first-win sentence using the template. Then list every step between p
 **Why:** The rule removes obstacles before adding pushes. If a default or a small sample can produce the first win, the full import is not needed now.
 
 ### Q3. Why report median time to first value instead of the average?
-- [x] A few very slow customers pull an average up and hide what the typical customer experiences
+- [x] A few very slow customers distort an average
 - [ ] The median is always lower, which looks better in reports
 - [ ] Averages cannot be calculated for time
 - [ ] The median includes customers who never reached the win

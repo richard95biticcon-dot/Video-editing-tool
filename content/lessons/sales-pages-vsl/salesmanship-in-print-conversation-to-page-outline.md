@@ -59,7 +59,7 @@ In a conversation some questions never get asked, because the situation answers 
 
 ## How to Apply It
 
-1. **Pick the conversation.** Choose a recent sale to a typical buyer, not your easiest fan. If you record calls, get the transcript, and only record with the other person's knowledge; recording rules differ by country and state. If you have no recording, reconstruct it from memory and your notes within a day of the next call.
+1. **Pick the conversation.** Choose a recent sale to a typical buyer, not your easiest fan. If you record calls, get the transcript, and only record with the other person's knowledge; recording rules differ by country and state. If you have no recording, write the conversation down from memory and your notes, or take notes on your next sales call and write it up the same day.
 2. **Mark Q, A and S.** Copy each buyer question word for word. Next to it, write what you said that settled it. Note where the shift happened.
 3. **Write each Q as a working subhead.** Keep the buyer's wording even if it is clumsy.
 4. **Attach the A to each Q in two or three bullet points,** including any proof you used: a number, a customer story, a demonstration.
@@ -111,14 +111,14 @@ Take your most recent sale. In 15 minutes, write down from the recording or from
 ### Q1. You are outlining a page from a call. The buyer asked about the refund policy in the first minute, before asking anything else, then spent ten minutes on whether the product would work for her. Two other calls show refund questions arriving near the end. Where does the refund section go?
 - [ ] First, because the markup rule says to keep the order of the conversation you chose
 - [ ] Nowhere; refund terms belong only on the checkout page
-- [x] After the case that it works, because the pattern across conversations outranks one buyer's order
+- [x] After the case that it works, because the pattern across calls outranks one buyer
 - [ ] In the headline, since it clearly matters to buyers
 
 **Why:** One conversation gives the first draft of the order; the check against two more corrects one-off quirks. Most buyers ask about risk after they believe the thing could work.
 
 ### Q2. A consultant's calls always close, and buyers never ask the price because she states it in her booking email. Her page built from call transcripts has no price on it. What has gone wrong?
-- [x] A silent question was answered by the situation, so it never showed up in the transcript and never reached the page
-- [ ] Nothing; if buyers do not ask, the page does not need it
+- [x] The situation answered a silent question, so it never reached the transcript
+- [ ] Nothing; the transcripts show what buyers care about, and if they never ask, the page does not need it
 - [ ] She chose the wrong call to mark up
 - [ ] The price should be replaced by a longer biography section
 

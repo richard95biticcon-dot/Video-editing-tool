@@ -91,17 +91,17 @@ Agreed by (marketing / finance or owner):
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ironbridge Climbing runs four indoor climbing gyms in one metro area. It is about to launch a year-long video and outdoor campaign built on the entry point "something active to do with friends on a weeknight". The owner has previously pulled campaigns after a month because trial-pass redemptions did not jump.
+*Hypothetical business; numbers are illustrative.* Chalkline Climbing runs four indoor climbing gyms in one metro area. It is about to launch a year-long video and outdoor campaign built on the entry point "something active to do with friends on a weeknight". The owner has previously pulled campaigns after a month because trial-pass redemptions did not jump.
 
 The plan, signed before launch:
 
 - **Target rung:** Brand Builder.
-- **Weeks, by week six:** reach at least 60 percent of adults aged 18 to 40 in the metro area according to platform and outdoor estimates; at least seven of ten people shown the ad with the logo covered name Ironbridge. If missed: rework branding in the opening seconds or shift placements. The idea stays.
+- **Weeks, by week six:** reach at least 60 percent of adults aged 18 to 40 in the metro area according to platform and outdoor estimates; at least seven of ten category buyers shown the ad once name Chalkline unprompted. If missed: rework branding in the opening seconds or shift placements. The idea stays.
 - **Quarters, by months six and nine:** mental penetration among local adults who do any paid fitness activity up from 22 percent to 30; share of search against five local fitness brands up from 12 percent to 15. If missed on both readings: change the creative approach or test a second entry point.
 - **Year, by month twelve:** membership sales in non-promotion weeks up on the previous year; fewer joining-fee waivers needed to hit monthly targets. If missed while memory metrics rose: review pricing, class capacity and the sign-up flow.
 - **Not used:** trial-pass redemptions attributed to the ad by last click.
 
-At week six, reach is on plan but only four of ten people name the brand. Under the agreement this is an execution failure. The team moves the orange hold logo into the first two seconds and reruns the check. Nobody proposes cancelling, because the page already says what a miss at this stage means.
+At week six, reach is on plan but only four of ten people name the brand. Under the agreement this is an execution failure. The team moves the teal hold logo into the first two seconds and reruns the check. Nobody proposes cancelling, because the page already says what a miss at this stage means.
 
 ## Common Mistakes
 
@@ -121,7 +121,7 @@ Copy the template and fill it in for one piece of brand work you plan to run or 
 - [ ] Cancelling the campaign because it is not working
 - [ ] Waiting a year to see whether base sales rise
 - [ ] Replacing the entry point with a new one
-- [x] Fixing the branding within the execution while keeping the idea
+- [x] Fixing the branding and keeping the idea
 
 **Why:** A weeks-row failure is an execution problem. Attribution can be repaired without discarding the idea, and the later rows depend on it.
 

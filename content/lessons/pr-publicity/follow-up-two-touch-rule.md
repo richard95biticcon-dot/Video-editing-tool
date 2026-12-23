@@ -91,14 +91,14 @@ The last two columns are what make a "not now" recoverable.
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Saltmarsh Dental Lab makes crowns and bridges for 40 independent dental practices. Its owner, Tomasz, pitches a dental trade editor on a story: small practices are moving lab work back to local labs after delays with overseas suppliers. He holds back two items.
+*Hypothetical business; details are illustrative.* Saltmarsh Dental Lab makes crowns and bridges for 40 independent dental practices. Its owner, Henrik, pitches a dental trade editor on a story: small practices are moving lab work back to local labs after delays with overseas suppliers. He holds back two items.
 
 - **Day 0:** pitch sent, citing his order volumes over the past year.
 - **Day 4:** no reply. Touch one: a practice manager at a five-chair clinic has agreed to be interviewed about why she switched. That is new.
 - **Day 11:** still nothing. Touch two: the trade association has announced a session on supply delays at its spring conference, which is a fresh peg. He adds the release sentence, naming the following Wednesday.
 - **Day 13:** the editor replies. She is planning a supply-chain feature for the conference issue and wants to revisit it six weeks before then.
 
-That is a "not now" with a clear trigger. Tomasz asks what would help most by then; she says turnaround times compared across a full year. His sheet reads: *Outcome: not now. Trigger: conference issue; wants 12-month turnaround comparison. Next date: 14 February.*
+That is a "not now" with a clear trigger. Henrik asks what would help most by then; she says turnaround times compared across a full year. His sheet reads: *Outcome: not now. Trigger: conference issue; wants 12-month turnaround comparison. Next date: 14 February.*
 
 ## Common Mistakes
 
@@ -116,14 +116,14 @@ Open your sent folder and find every pitch from the last 60 days that got no cov
 ### Q1. Five days after your pitch you have heard nothing, and you have no new data, peg or interviewee. What does the two-touch rule say to do?
 - [ ] Send a brief reminder so the pitch returns to the top of the inbox
 - [ ] Phone the newsroom, since email is clearly not working
-- [x] Hold the follow-up until you have something new, or move to releasing the story
+- [x] Wait until you have something new, or release the story
 - [ ] Resend the original pitch with a new subject line
 
 **Why:** Each touch must contain something that was not available before. A reminder with nothing new spends goodwill without giving the reporter a new reason to say yes.
 
 ### Q2. An editor replies: "Interesting, but we just ran something similar. Maybe later in the year." What is the best next move?
-- [x] Ask what would make it timely, then log that trigger with a reminder date
-- [ ] Thank her and remove her from your list, since she declined
+- [x] Ask what would make it timely and log the trigger with a date
+- [ ] Thank her and remove her from your list, since she has declined the story
 - [ ] Send the pitch again next week with a stronger headline
 - [ ] Immediately send her three other story ideas
 

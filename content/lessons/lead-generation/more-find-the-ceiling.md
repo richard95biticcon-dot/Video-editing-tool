@@ -75,7 +75,7 @@ Raise inputs one step at a time, by a fixed amount you choose in advance. After 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harrow & Pine Kitchens designs and fits kitchens. Its paid ads offer a free layout planner, and qualified leads book a home consultation. The owner has worked out a ceiling of $220 per qualified lead.
+*Hypothetical business; numbers are illustrative.* Harrow & Pine designs and fits built-in wardrobes. Its paid ads offer a free layout planner, and qualified leads book a home consultation. The owner has worked out a ceiling of $220 per qualified lead.
 
 **Capacity map.** The office manager answers new leads within two hours and has plenty of room. The single designer can run 10 consultations a week, about 40 a month. That is the smallest headroom. Tripwire: next open consultation more than seven days out. Response: open four Saturday slots with a freelance designer.
 
@@ -116,7 +116,7 @@ Draw the capacity map for your best lead source: three or four rows, with load n
 
 ### Q2. During a step-up, your next available sales call moves from three days out to eleven. Marginal cost per qualified lead is still under the ceiling. What is the right move?
 - [x] Hold the current level and run the response you planned for that tripwire before stepping up again
-- [ ] Take the next step, because the cost numbers are fine
+- [ ] Take the next step as planned, because the cost numbers are fine and a full calendar is a good problem to have
 - [ ] Cut inputs to the starting level
 - [ ] Loosen the qualified-lead definition so more leads skip the call
 

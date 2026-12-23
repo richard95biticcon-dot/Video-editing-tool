@@ -108,7 +108,7 @@ Take your five most recent pieces. For each, write its intent label, the ask it 
 
 ### Q2. After adding a monthly promotional email, your action rate is below your average and unsubscribes are clearly above normal. What is the right move?
 - [ ] Send the promotion twice a month to make up the shortfall
-- [ ] Keep going unchanged for another quarter to gather data
+- [ ] Keep going unchanged for another quarter so there is more data to judge it on
 - [ ] Switch the promotion to a bigger ask with a deadline
 - [x] Drop back a rung and pause standalone promotions for a month
 

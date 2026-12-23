@@ -105,8 +105,8 @@ Open your ad account's location settings and write down the area currently targe
 
 ### Q1. Your search ads cost $40 per call this month, down from $55. Booked jobs from ads fell from 20 to 14 on the same spend. What should you conclude?
 - [ ] The account improved, because calls became cheaper
-- [ ] The landing page needs a new headline
-- [x] The account got worse; cost per booked job rose, so check which calls are being added and whether they are answered
+- [ ] The landing page needs a new headline, because cheaper calls prove the ad itself is working
+- [x] The account got worse: cost per booked job rose, so check which calls were added
 - [ ] Nothing, because the two numbers cancel out
 
 **Why:** The same spend bought fewer booked jobs. Cheaper calls that do not book usually point to wrong-area traffic, unanswered hours or poor lead quality.

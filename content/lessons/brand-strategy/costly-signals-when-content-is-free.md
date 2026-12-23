@@ -112,7 +112,7 @@ Write down the five things on your website or profile that are meant to make a s
 **Why:** It is costly for a weak firm, exposes money and a person's reputation, and has terms a buyer can read; the others are cheap, safe and unverifiable.
 
 ### Q2. A founder suggests renting a prestigious address and listing it as headquarters, though nobody works there. How should that be judged?
-- [ ] A sensible costly signal, since rent is real money
+- [ ] A sensible costly signal, since the rent is real money being spent
 - [x] A manufactured signal that breaks the honesty rule
 - [ ] Acceptable if competitors do the same
 - [ ] Strong on checkability

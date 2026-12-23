@@ -113,14 +113,14 @@ Take your five most recent stalled deals. For each, write the hesitation in the 
 ### Q2. You already offer a full refund, yet qualified buyers keep saying they need to "be sure before taking it to the team." What does the diagnostic suggest?
 - [ ] Extend the refund window from 30 to 90 days
 - [ ] The buyers cannot afford the offer
-- [ ] Remove the guarantee because it signals low confidence
-- [x] Social risk dominates, so offer a small, low-visibility first step with an easy exit
+- [ ] Remove the guarantee, because offering one at all signals low confidence
+- [x] Social risk dominates; offer a small, private first step
 
 **Why:** The buyer is worried about being seen to make a bad call. More financial protection does not touch that; a private pilot and a quiet exit do.
 
 ### Q3. Your scores come out as performance 3, financial 3, time 1, social 0, psychological 1. What is the sound next move?
-- [x] Lead with a pilot or milestone payments and keep a clear refund as the second remedy
-- [ ] Add a remedy for all five risks so nothing is left uncovered
+- [x] Lead with a pilot or milestone payments, backed by a clear refund
+- [ ] Add a remedy for each of the five risks so that nothing at all is left uncovered
 - [ ] Ignore the scores and test a lower price
 - [ ] Offer only a quiet way out, since it covers every risk
 

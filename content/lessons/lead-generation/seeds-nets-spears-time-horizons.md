@@ -77,12 +77,12 @@ Rule 6 is where most plans fail. Compounding sources get cancelled at week six f
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Dockhand sells berth-scheduling software to marinas at $250 a month. The two founders have five months of cash and 20 hours a week between them for lead generation.
+*Hypothetical business; numbers are illustrative.* Dockhand inspects and services fire-safety equipment for marinas on a $250-a-month contract. The two founders have five months of cash and 20 hours a week between them for lead generation.
 
 **Last quarter's sources:**
 
-- Cold email and calls to marina managers (spear, fast): 16 hours a week, 9 demos a month.
-- Referrals from current customers (seed, compounding): no time given, 1 demo a month.
+- Cold email and calls to marina managers (spear, fast): 16 hours a week, 9 site surveys a month.
+- Referrals from current customers (seed, compounding): no time given, 1 site survey a month.
 - Nothing else.
 
 Every hour went to the fast source; the compounding one got no deliberate effort. Rule 2 is technically met and practically ignored. The list of marinas in their region is also finite, so the spear will slow down.
@@ -91,11 +91,11 @@ Every hour went to the fast source; the compounding one got no deliberate effort
 
 | Source | Type | Weekly hours | Judged on |
 | --- | --- | --- | --- |
-| Cold outreach | Spear, fast | 14 | Demos booked, monthly |
-| Customer referrals | Seed, compounding | 2 | Referral asks made after each go-live; introductions at day 90 |
+| Cold outreach | Spear, fast | 14 | Site surveys booked, monthly |
+| Customer referrals | Seed, compounding | 2 | Referral asks made after each first service visit; introductions at day 90 |
 | Marina trade association partnership | Seed and net, compounding | 4 | One co-hosted webinar held and members reached by day 90 |
 
-**Day 90.** Outreach is down to 7 demos a month as the best-fit names thin out. Referral asks produced 4 introductions. The association webinar drew 38 marina managers and 5 demo requests. Leads from compounding sources are still fewer than from outreach, but the leading signs are there, so the founders hold the split for another quarter instead of cancelling.
+**Day 90.** Outreach is down to 7 site surveys a month as the best-fit names thin out. Referral asks produced 4 introductions. The association webinar drew 38 marina managers and 5 survey requests. Leads from compounding sources are still fewer than from outreach, but the leading signs are there, so the founders hold the split for another quarter instead of cancelling.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Draw three columns headed Source, Fast and Compounding. List your current lead s
 ## Quiz
 
 ### Q1. An agency gets all its leads from paid ads and cold outreach, and both work. Cash is healthy. What does the mix rule say?
-- [ ] Nothing needs to change while both sources are profitable
+- [ ] Nothing needs to change while both sources are profitable; add a third only if one of them stops working
 - [x] Add a compounding source, since everything stops the moment spending or effort stops
 - [ ] Replace cold outreach with paid ads to simplify
 - [ ] Move all effort into content for the next quarter

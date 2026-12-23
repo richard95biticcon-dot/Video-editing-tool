@@ -73,7 +73,7 @@ The pre-mortem, a technique from psychologist Gary Klein, asks you to assume the
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Training runs workplace first-aid courses for employers. Search ads bring about 10 qualified leads a week at $60 each, through a first-aid needs checklist for site managers. Its ceiling is $110 per qualified lead. Raising search spend further now costs more than the ceiling, and the landing page has been through a round of tests.
+*Hypothetical business; numbers are illustrative.* Highmoor Training runs workplace first-aid courses for employers. Search ads bring about 10 qualified leads a week at $60 each, through a first-aid needs checklist for site managers. Its ceiling is $110 per qualified lead. Raising search spend further now costs more than the ceiling, and the landing page has been through a round of tests.
 
 The marketing lead wants to start a podcast. The expansion order says to look lower first, and there is a lower rung with reach: a professional networking platform where site managers and HR leads can be targeted by job title. That is a new platform, the same activity (paid ads) and the same checklist.
 
@@ -102,7 +102,7 @@ Fill in the test card for the expansion you are most tempted by. If you cannot w
 
 ### Q1. Your short-form video on one platform produces steady qualified leads and has been scaled and improved. Which expansion fits the order best?
 - [ ] Launch a cold email program to a purchased list
-- [ ] Create a new lead magnet and advertise it on a platform you have never used
+- [ ] Create a new lead magnet and advertise it on a platform you have never used, to reach a completely fresh audience
 - [ ] Start a weekly long-form show on a different platform
 - [x] Use the same videos and magnet in another format or position on the platform you already use
 

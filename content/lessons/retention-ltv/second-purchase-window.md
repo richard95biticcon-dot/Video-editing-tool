@@ -72,25 +72,25 @@ The order matters. A customer who never got a good result from order one has no 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettle Row sells loose-leaf tea online. Its only post-purchase email is a 10% coupon sent on day 7.
+*Hypothetical business; numbers are illustrative.* Saffron Lane sells spice blends online. Its only post-purchase email is a 10% coupon sent on day 7.
 
-The owner pulls the 640 customers whose first order was between six and twelve months ago. Of these, 192 bought again: a 30% repeat rate. Among repeaters the median gap is 38 days, with the middle half falling between day 24 and day 61. The day-7 coupon lands while most people still have a nearly full pouch.
+The owner pulls the 640 customers whose first order was between six and twelve months ago. Of these, 192 bought again: a 30% repeat rate. Among repeaters the median gap is 38 days, with the middle half falling between day 24 and day 61. The day-7 coupon lands while most people still have a nearly full jar.
 
 By first product:
 
 | First purchase | Buyers | Repeated | Repeat rate |
 | --- | --- | --- | --- |
-| Six-tea sampler tin | 220 | 90 | 41% |
-| Single 100g pouch | 300 | 66 | 22% |
-| Teaware gift set | 120 | 36 | 30% |
+| Six-blend sampler tin | 220 | 90 | 41% |
+| Single 100g jar | 300 | 66 | 22% |
+| Spice-rack gift set | 120 | 36 | 30% |
 
 The sampler looks like a gateway, which makes sense: it lets people find a favorite.
 
 The new sequence, counted from delivery:
 
-- **Day 2:** a brewing card for the exact teas ordered, with water temperature and steeping time, since bitter over-steeped tea is the most common complaint.
-- **Day 12:** one question, "How is it tasting: too weak, too bitter, or just right?" Each answer leads to a short fix, or to a prompt asking which tea was their favorite.
-- **Day 32:** a full pouch of the tea they named, or the most common second purchase for their first item if they did not answer.
+- **Day 2:** a cooking card for the exact blends ordered, with how much to use and when to add it, since dishes that come out too hot are the most common complaint.
+- **Day 12:** one question, "How is it tasting: too mild, too hot, or just right?" Each answer leads to a short fix, or to a prompt asking which blend was their favorite.
+- **Day 32:** a full jar of the blend they named, or the most common second purchase for their first item if they did not answer.
 
 The day-7 coupon is removed. A modest offer goes only to buyers who reach day 61 without ordering. The sampler moves to the top of the homepage for new visitors, and the owner sets a reminder to compare that cohort's 61-day repeat rate with the 30% starting point.
 
@@ -117,7 +117,7 @@ Export your last twelve months of orders. For 30 customers who bought at least t
 **Why:** The coupon arrives long before buyers are ready. Messages timed to the measured window, with help before the offer, meet buyers when they are deciding.
 
 ### Q2. Buyers whose first order is a starter kit repeat at twice the rate of other buyers. What should you do first?
-- [x] Feature the kit to new customers and check whether the new cohort's repeat rate holds
+- [x] Feature the kit to new customers and track that cohort's repeat rate
 - [ ] Discontinue the products with lower repeat rates
 - [ ] Conclude that the kit causes loyalty and move the whole ad budget to it
 - [ ] Raise the kit's price, since its buyers are the most loyal

@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A book is the most expensive credibility asset most experts will ever make, and it pays back only under particular conditions. Before you commit a year of evenings, check whether those conditions hold for you. For many businesses a twenty-page report earns more authority for a tenth of the effort.
+A book is the most expensive credibility asset most experts will ever make, and it pays back only under particular conditions. Before you commit a year of evenings, check whether those conditions hold for you. For many businesses a twenty-page report earns more authority for a fraction of the effort.
 
 ## The Baseline
 
@@ -43,8 +43,8 @@ Score each criterion 0 (no), 1 (partly) or 2 (clearly yes).
 
 **Decision rule:**
 
-- **7-8, with no zero:** write the book.
-- **5-6, or any single zero:** make the smaller asset that fits your gap (below), and revisit in a year.
+- **7-8:** write the book. A zero on any criterion makes this band unreachable, which is intended: one missing condition rules the book out.
+- **5-6:** make the smaller asset that fits your gap (below), and revisit in a year.
 - **4 or less:** no long-form asset now. Put the time into pitching, the subject of the earlier modules.
 
 ### The cheaper alternatives
@@ -82,9 +82,9 @@ She scores herself:
 - **Durable thesis: 2.** Most small breweries underprice wholesale because they copy competitors instead of costing each format. True for as long as she has worked.
 - **Own method or data: 1.** She has a costing worksheet and 30 client engagements, but has never compiled the results.
 - **Long-form buyers: 0.** She asks five clients. None has read a business book in the past year. All five read one trade newsletter and attend the same annual conference.
-- **Authority-led economics: 2.** A single engagement is worth far more than her time on a report.
+- **Authority-led economics: 2.** One new brewery engagement would repay months of writing time, and she does not need book sales.
 
-Total 5, with a zero. The rule says no book. Her gap is evidence, and her buyers' attention sits with a newsletter and a conference. She commits to a twenty-page report compiling anonymized margins from her 30 engagements, offers the newsletter an exclusive finding, and submits a conference talk built on it. She declines the ninety-day offer; a book produced that fast from her thin compiled material would fail her own padding test.
+Total 5. The rule says a smaller asset, not a book, and the zero shows where the book would have failed. Her gap is evidence, and her buyers' attention sits with a newsletter and a conference. She commits to a twenty-page report compiling anonymized margins from her 30 engagements, offers the newsletter an exclusive finding, and submits a conference talk built on it. She declines the ninety-day offer; a book produced that fast from her thin compiled material would fail her own padding test.
 
 ## Common Mistakes
 

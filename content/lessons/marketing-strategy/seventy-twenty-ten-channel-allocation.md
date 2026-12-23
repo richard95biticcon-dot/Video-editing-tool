@@ -86,7 +86,7 @@ A young business has no 70 to protect, so applying the ratio literally puts most
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marrow & Oat sells fresh dog food by subscription and spends $30,000 a month. Its target cost per new subscriber is $60. The marketing lead believes the budget is "about 70/20/10."
+*Hypothetical business; numbers are illustrative.* Halyard Shave sells razor blades and shaving supplies by subscription and spends $30,000 a month. Its target cost per new subscriber is $60. The marketing lead believes the budget is "about 70/20/10."
 
 Classifying each line says otherwise:
 
@@ -95,12 +95,12 @@ Classifying each line says otherwise:
 | Paid social | $17,000 | $52 per subscriber for four quarters, confirmed in billing data | Proven |
 | Search ads | $6,000 | $48 for four quarters | Proven |
 | Referral rewards | $3,000 | $35 at small scale for five months | Emerging |
-| Vet clinic sampling | $2,500 | Running for eight months with no target or end date | Unclassified |
-| Podcast sponsorship | $1,500 | Started last month with a threshold of $75 by week ten | Experimental |
+| Barber shop sampling | $2,500 | Running for eight months with no target or end date | Unclassified |
+| Podcast sponsorship | $1,500 | Started last month with a threshold of $60 by week ten | Experimental |
 
 The real split is 77 percent proven, 10 percent emerging, 5 percent experimental and 8 percent unclassified. Two decisions follow.
 
-Vet sampling becomes a real experiment: 12 clinics, 10 weeks, unique sign-up codes, a threshold of $70 per subscriber. Referral rewards get a graduation test: raise spend to $6,000 a month and hold $60 or better for three months while total new subscribers rise.
+Barber sampling becomes a real experiment: 12 barber shops, 10 weeks, unique sign-up codes, a threshold of $60 per subscriber. Referral rewards get a graduation test: raise spend to $6,000 a month and hold $60 or better for three months while total new subscribers rise.
 
 To fund the referral increase, $3,000 comes from paid social, the largest proven line. The new plan is $20,000 proven, $6,000 emerging and $4,000 experimental, with the last amount ring-fenced until quarter end.
 
@@ -119,7 +119,7 @@ List your channels with last month's spend. Next to each, write P, E, X or U (un
 ## Quiz
 
 ### Q1. A channel has run for nine months at $2,000 a month. The team feels it helps, but there is no target and no end date. Where does it belong?
-- [ ] Proven, because it has run for a long time
+- [ ] Proven, because nine months of continuous spend is a long enough track record
 - [ ] Emerging, because the team believes in it
 - [ ] Experimental, because the spend is small
 - [x] Unclassified until it is given a hypothesis, threshold and end date
@@ -130,7 +130,7 @@ List your channels with last month's spend. Next to each, write P, E, X or U (un
 - [x] It has not graduated, because the business's own count did not rise with the spend
 - [ ] It has graduated, since cost held while spend doubled
 - [ ] The billing system must be wrong
-- [ ] It should move straight to the 70 bucket to test it at full scale
+- [ ] It should move straight to the 70 bucket, so that the claim can be tested properly at full scale
 
 **Why:** Platforms can take credit for customers who would have arrived anyway. Graduation requires that total new customers rise, not only reported ones.
 

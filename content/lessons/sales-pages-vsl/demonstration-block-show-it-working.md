@@ -88,7 +88,7 @@ Read it carefully. People who engage were probably more interested to begin with
 
 ## Worked Example
 
-Plate Margin is a hypothetical 240 course and template set that teaches independent restaurant owners to cost their menus. Figures are illustrative.
+Plate Margin is a hypothetical $240 course and template set that teaches independent restaurant owners to cost their menus. Figures are illustrative.
 
 **Central claim:** "You can find the true cost of any dish in under five minutes, and most owners discover at least one dish selling at a loss."
 
@@ -126,7 +126,7 @@ Write your central claim in one sentence, and beneath it the answer to "what wou
 ### Q1. A proposal-writing service claims its proposals are far clearer than what clients write themselves. Which demonstration fits best?
 - [ ] A screen recording of the team's project management tool
 - [ ] A calculator estimating hours saved
-- [x] A client's original proposal page beside the rewritten version, shown with permission
+- [x] A client's original page beside the rewrite, with permission
 - [ ] A video of the founder describing the process
 
 **Why:** The claim concerns the quality of the finished output, so a before-and-after artifact lets the visitor judge it with their own eyes.
@@ -134,7 +134,7 @@ Write your central claim in one sentence, and beneath it the answer to "what wou
 ### Q2. Sixty percent of visitors watch your demonstration video, yet they buy at the same rate as those who skip it. What is the most reasonable next step?
 - [ ] Move the video higher so more people watch it
 - [ ] Make the video longer and cover more features
-- [ ] Conclude that demonstrations do not work for your market
+- [ ] Conclude that demonstrations do not work for your market and replace the video with more testimonials
 - [x] Re-check which claim buyers actually doubt and aim the demonstration at that one
 
 **Why:** High engagement with no difference in purchase rate suggests the demonstration proves something nobody doubted. Placement is not the problem.

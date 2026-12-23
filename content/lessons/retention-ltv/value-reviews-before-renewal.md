@@ -36,7 +36,7 @@ In practice the review drifts toward the supplier. The slides cover usage statis
 | **Gaps** | Where did we or you fall short, and why? | About a third |
 | **Next steps** | What will each of us do before the next review? | About a third |
 
-Results come from the customer's goal, not your activity. "We sent 46 reports" is activity. "Tenant complaints about the grounds fell from eleven a month to three" is a result. If you wrote a plan at the start, as in The One-Page Success Plan, the outcome line is already there.
+Results come from the customer's goal, not your activity. "We sent 46 reports" is activity. "Resident complaints about the stairwells fell from eleven a month to three" is a result. If you wrote a plan at the start, as in The One-Page Success Plan, the outcome line is already there.
 
 Name the gaps yourself, before the customer does. A supplier who points to their own shortfall is believed when they report a success. Roadmap news earns a place only under next steps, and only when it closes a gap the customer cares about.
 
@@ -45,7 +45,7 @@ Name the gaps yourself, before the customer does. A supplier who points to their
 Low-price and self-serve customers still need the evidence. Send a recap that fits on one phone screen:
 
 ```text
-Subject: Your last 90 days with [Company], in four numbers
+Subject: Your last 90 days with [Company]: what you got
 
 You set out to: [their goal, from signup or the plan]
 
@@ -85,17 +85,17 @@ Track renewal rate for accounts that had a review and accounts that did not. Rea
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Grounds maintains the landscaping at office parks and apartment complexes on annual contracts averaging $38,000. Its old review was a walk-round with a brochure about new irrigation services.
+*Hypothetical business; numbers are illustrative.* Harbourside Cleaning cleans the shared areas of office parks and apartment complexes on annual contracts averaging $38,000. Its old review was a walk-round with a brochure about new carpet-care services.
 
-Owner Marisol applies the lead-time rule to a 60-unit apartment client whose contract renews on 1 October. Notice period 60 days, about 30 days to fix a likely gap, 30 days for the fix to show: the review must happen by early June. She books 4 June.
+Owner Marisol applies the lead-time rule to a 60-unit apartment client whose contract renews on 1 October. Notice period 60 days, about 30 days to fix a likely gap, 30 days for the fix to show: the review must happen about 120 days ahead, by 3 June. She books 2 June.
 
-**Results:** the property manager's stated goal was fewer resident complaints and no failed safety inspections. Complaints about the grounds fell from eleven a month to three, and both inspections passed.
+**Results:** the property manager's stated goal was fewer resident complaints and no failed building inspections. Complaints about the stairwells and lobby fell from eleven a month to three, and both inspections passed.
 
-**Gaps:** two missed visits in April after a crew change (ours); the gate code was changed twice without notice, costing a visit each time (yours); the dead hedge by the entrance is still there because the replacement quote was never approved.
+**Gaps:** two missed visits in April after a crew change (ours); the door code was changed twice without notice, costing a visit each time (yours); the worn entrance matting is still there because the replacement quote was never approved.
 
-**Next steps:** Fernhill names one crew lead for the site by 15 June. The manager adds Fernhill to the gate-code notification list. The hedge quote is approved in the meeting.
+**Next steps:** Harbourside names one crew lead for the site by 15 June. The manager adds Harbourside to the door-code notification list. The matting quote is approved in the meeting.
 
-When the owners' association discusses contracts in July, the manager has a one-page record of results and a problem already fixed. Fernhill also sends the one-screen recap to its 40 small residential-block clients, who never get a visit from Marisol. Over the year, 23 of 26 reviewed commercial accounts renew, against 9 of 14 not yet reviewed. Marisol treats the difference as encouraging, not proven, because she booked her friendliest clients first.
+When the owners' association discusses contracts in July, the manager has a one-page record of results and a problem already fixed. Harbourside also sends the one-screen recap to its 40 small residential-block clients, who never get a visit from Marisol. Over the year, 23 of 26 reviewed commercial accounts renew, against 9 of 14 not yet reviewed. Marisol treats the difference as encouraging, not proven, because she booked her friendliest clients first.
 
 ## Common Mistakes
 
@@ -112,8 +112,8 @@ Take your next three renewals. For each, apply the lead-time rule and write the 
 ## Quiz
 
 ### Q1. A customer's annual contract renews in five weeks and no review has been held. Which approach is most sensible?
-- [ ] Skip the review, since it is too late to matter
-- [x] Hold a short review now, be honest about gaps, agree one fix you can show quickly, and schedule the next cycle properly
+- [ ] Skip the review, since five weeks is too late for it to change the customer's decision
+- [x] Hold a short, honest review now and agree one fix you can show quickly
 - [ ] Send the product roadmap to show how much is coming
 - [ ] Offer a discount before they have a chance to raise concerns
 

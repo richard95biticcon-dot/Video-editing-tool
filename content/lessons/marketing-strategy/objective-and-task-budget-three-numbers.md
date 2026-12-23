@@ -75,7 +75,7 @@ To make the rule usable, give each objective two figures when you cost it: the *
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Physio runs three physiotherapy clinics with forecast revenue of $1.8 million. Last year's marketing spend was $80,000, set by adding a little to the year before.
+*Hypothetical business; numbers are illustrative.* Castlegate Physio runs three physiotherapy clinics with forecast revenue of $1.8 million. Last year's marketing spend was $80,000, set by adding a little to the year before.
 
 The practice manager costs three ranked objectives:
 
@@ -88,7 +88,7 @@ The practice manager costs three ranked objectives:
 
 **Number 1:** $135,000. **Number 2:** 7.5 percent of revenue, against roughly 4.5 percent in recent years. The explanation is one sentence: a new service launch has been added to a clinic ramp-up. **Number 3:** the owner's cap is $100,000.
 
-Trimming every line by a quarter would leave all three objectives below their floors. Applying the rule instead: foundations, objective 1 and objective 2 total $91,000 and are funded in full. Objective 3 does not fit. Its floor is $35,000 and only $9,000 remains, so it is deferred. It is re-scoped as a single-clinic pilot costed at $8,000 for the second half of the year, with a full launch to follow once the newest clinic holds 100 new patients a month for a quarter.
+Trimming every line by the 26 percent needed to reach the cap would leave all three objectives below their floors. Applying the rule instead: foundations, objective 1 and objective 2 total $91,000 and are funded in full. Objective 3 does not fit. Its floor is $35,000 and only $9,000 remains, so it is deferred. It is re-scoped as a single-clinic pilot costed at $8,000 for the second half of the year, with a full launch to follow once the newest clinic holds 100 new patients a month for a quarter.
 
 The final budget is $99,000, with two objectives funded to succeed and one small test.
 
@@ -108,7 +108,7 @@ Take your top objective for the next quarter. On one page, list every task it ne
 
 ### Q1. Your task total is $150,000 and the affordable cap is $110,000 across four ranked objectives. What does the method tell you to do?
 - [ ] Reduce every line by about 27 percent so all four objectives continue
-- [ ] Ask for the full $150,000 because objective-and-task is the most logical method
+- [ ] Ask for the full $150,000, because objective-and-task is the most logical of the four budgeting methods
 - [x] Fund objectives from the top at full cost and defer or re-scope the one that no longer fits
 - [ ] Switch to a percentage-of-sales budget for this year
 
@@ -124,7 +124,7 @@ Take your top objective for the next quarter. On one page, list every task it ne
 
 ### Q3. An objective has a full cost of $40,000 and a floor of $30,000. After higher priorities are funded, $18,000 remains. What is the best decision?
 - [ ] Run it at $18,000 and hope efficiency closes the gap
-- [ ] Take $12,000 from the top objective so both run near their floors
+- [ ] Take $12,000 from the top objective so that both objectives can run close to their floors
 - [ ] Spend the $18,000 on general awareness instead
 - [x] Defer it or redesign it as a smaller-scope version that $18,000 can fund properly
 

@@ -70,19 +70,19 @@ The map itself:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rota Harbor sells staff-scheduling software to dental clinics at $149 a month. Its sales page has a twelve-question FAQ and a middling trial sign-up rate. The founder reviews 40 demo calls.
+*Hypothetical business; numbers are illustrative.* Rotaleaf sells staff-scheduling software to children's day nurseries at $149 a month. Its sales page has a twelve-question FAQ and a middling trial sign-up rate. The founder reviews 40 demo calls.
 
 | Objection | Freq. | Kill rate | Score | Trigger section |
 | --- | --- | --- | --- | --- |
-| "Our front desk will keep using the paper diary" | 0.45 | 0.70 | 0.32 | Mechanism |
+| "Our room leaders will keep using the paper rota" | 0.45 | 0.70 | 0.32 | Mechanism |
 | "We tried software before and moving the data was a nightmare" | 0.30 | 0.80 | 0.24 | Offer (setup) |
-| "Does it handle part-time hygienists across two sites?" | 0.25 | 0.60 | 0.15 | Demonstration |
+| "Does it handle part-time staff across two sites?" | 0.25 | 0.60 | 0.15 | Demonstration |
 | "It's more than we pay now" | 0.50 | 0.20 | 0.10 | Price |
 | "What if we want to leave?" | 0.15 | 0.50 | 0.08 | Guarantee |
 
 Price is the most frequent objection and ranks fourth. The founder had been planning a discount. The map says staff adoption is the real obstacle.
 
-Changes made: directly under the mechanism section, a short block headed with the diary objection, the answer (the weekly view is laid out like a paper diary page, and staff swap shifts from their phones), and a 40-second screen recording of a receptionist making a swap. In the offer section, the data-migration doubt gets a named step: "We import your current rota for you in the first week," with a clinic manager's two-sentence account of how it went. Price gets a single line comparing the fee with one hour a week of a practice manager's time. Seven practical questions remain in the FAQ.
+Changes made: directly under the mechanism section, a short block headed with the paper-rota objection, the answer (the weekly view is laid out like the paper rota sheet, and staff swap shifts from their phones), and a 40-second screen recording of a room leader making a swap. In the offer section, the data-migration doubt gets a named step: "We import your current rota for you in the first week," with a nursery manager's two-sentence account of how it went. Price gets a single line comparing the fee with one hour a week of a nursery manager's time. Seven practical questions remain in the FAQ.
 
 ## Common Mistakes
 
@@ -109,15 +109,15 @@ Open your last ten sales conversations or lost-deal notes. Write each objection 
 ### Q2. Readers doubt your claim that setup takes one afternoon. Where does the resolution belong?
 - [x] Immediately after the setup claim, with evidence on the same screen
 - [ ] In the FAQ under a question about setup time
-- [ ] In the guarantee, as a promise to refund if setup is slow
+- [ ] In the guarantee, as a promise to refund the buyer if setup takes longer
 - [ ] In the headline, so it is seen first
 
 **Why:** The doubt forms at the setup claim, so that is where it must be answered; otherwise the reader discounts everything that follows.
 
 ### Q3. You have rewritten the page to resolve your top objection, yet it keeps coming up just as often on calls with people who read the page. What is the most sensible conclusion?
-- [ ] Buyers do not read sales pages, so the map is pointless
+- [ ] Buyers do not read sales pages closely, so the map is pointless
 - [ ] The objection should be removed from the page entirely
 - [ ] The price is too high
-- [x] The resolution is in the wrong place or lacks convincing proof, and needs reworking
+- [x] The resolution is misplaced or its proof is not convincing
 
 **Why:** A resolved objection should fade from conversations. If it does not, the answer is either not where the doubt forms or not backed by evidence the reader accepts.

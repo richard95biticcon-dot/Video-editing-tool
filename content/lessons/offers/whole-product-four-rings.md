@@ -109,7 +109,7 @@ Take 15 minutes to list every component of your main offer down the left of a pa
 ## Quiz
 
 ### Q1. An online course lists its augmentations as: 40 video lessons, downloadable worksheets and a glossary. Free alternatives cover the same material. What does the audit conclude?
-- [ ] The course has a strong augmented ring because it includes three extras
+- [ ] The course has a strong augmented ring because it includes three extras beyond the core lessons
 - [x] All three belong in the expected ring, so the augmented ring is effectively empty
 - [ ] The items are potential product and should be removed
 - [ ] The course should add ten more videos to pull ahead
@@ -118,7 +118,7 @@ Take 15 minutes to list every component of your main offer down the left of a pa
 
 ### Q2. A commercial laundry service asks new clients why they signed up. Nobody mentions its dedicated account manager any more, though clients complain loudly if one is unavailable. Two competitors now include one. What should the service do?
 - [ ] Remove the account manager to cut costs, since nobody values it
-- [ ] Make the account manager the headline of the next campaign
+- [ ] Make the account manager the headline of the next campaign, since clients plainly care when one is missing
 - [ ] Charge extra for the account manager as a premium add-on
 - [x] Keep providing it, stop leading with it, and promote a new item from the potential ring
 

@@ -79,7 +79,7 @@ Today's sort will be out of date. Repeat the audit twice a year. Watch especiall
 
 ## Worked Example
 
-*Hypothetical person and business; numbers are illustrative.* Tavita is the sole marketer at Halyard Solar, which installs rooftop solar for warehouses and small factories. She logs a 40-hour week.
+*Hypothetical person and business; numbers are illustrative.* Tavita is the sole marketer at Halyard Lighting, which installs LED lighting upgrades in warehouses and small factories. She logs a 40-hour week.
 
 - **Delegate (22 hours):** drafting blog posts and social captions, resizing content for channels, formatting the monthly report, writing first-pass email sequences.
 - **Do with AI (11 hours):** competitor research, proposal sections for the sales team, analysing lead sources.
@@ -106,7 +106,7 @@ List everything you did yesterday, with rough hours. Mark each D, W or O for del
 ## Quiz
 
 ### Q1. A content marketer's audit shows 60 percent of her hours in the delegate column. Her manager is happy and her title is secure. What should she conclude?
-- [ ] Nothing needs to change while her manager is satisfied
+- [ ] Nothing needs to change while her manager is satisfied and her title is secure, since those are the real tests
 - [x] Her role is at risk already, and she should move hours toward the reinvestment areas now
 - [ ] She should avoid AI tools so the tasks stay hers
 - [ ] She should produce more of the same work to prove her worth
@@ -122,7 +122,7 @@ List everything you did yesterday, with rough hours. Mark each D, W or O for del
 **Why:** At least half of freed time should go to customer contact, diagnosis, taste or accountability. More column-one volume does not reduce exposure.
 
 ### Q3. Two tasks look similar: summarising customer reviews, and deciding which review theme should lead the next campaign. How should you sort them?
-- [ ] Both in delegate, since they use the same data
+- [ ] Both in delegate, since they draw on the same data and a tool that handles one will handle the other
 - [ ] Both in own, since customer insight is involved
 - [x] Test each separately; similar-looking tasks can fall on opposite sides of the frontier
 - [ ] Wait for an industry guide that classifies them

@@ -63,21 +63,21 @@ Before stage 1, read your employment contract for clauses on outside work, confl
 1. **Mark each gate pass or fail** using only evidence you could show a skeptical friend: invoices, names, a bank balance, a prospect's message.
 2. **Calculate your monthly cost floor**: what you need to live on, plus taxes and the benefits your employer currently covers.
 3. **Set your runway number** in months and write the date you set it. Do not revise it downward later.
-4. **Pick the lowest failing gate** and design one 30-day action that produces evidence for it.
+4. **Pick the lowest-numbered failing gate** and design one 30-day action that produces evidence for it.
 5. **Fill in the three stage conditions** and the return condition, then give a copy to someone who will hold you to them.
 
 ## Worked Example
 
-*Hypothetical person; numbers are illustrative.* Imani runs lifecycle email at an outdoor gear retailer and wants to go solo, building retention email programs for independent bike shops.
+*Hypothetical person; numbers are illustrative.* Farah runs lifecycle email (messages timed to where each customer is, such as welcome and win-back) at a cosmetics retailer and wants to go solo, building retention email programs for independent garden centres.
 
 Her gates today:
 
-- **Paid proof: pass.** Three shops have paid her for win-back and service-reminder sequences; one rebooked.
-- **Lead source: fail.** All three came from one friend who owns a shop. That is luck, not a source.
+- **Paid proof: pass.** Three centres have paid her for win-back and seasonal-reminder sequences; one rebooked.
+- **Lead source: fail.** All three came from one friend who owns a garden centre. That is luck, not a source.
 - **Runway: fail.** She decides she needs six months of costs at $3,800 a month, so $22,800. She has $9,000.
-- **No-education skill: pass.** Shop owners tell her, unprompted, that customers buy a bike and never return for servicing.
+- **No-education skill: pass.** Owners tell her, unprompted, that customers come in once in spring and are not seen again all year.
 
-She does not resign. Her contract permits outside work for non-competitors, so she stays in stage 1 and works on gate 2: she offers a free 30-minute email review to members of a regional bike dealers' association, in exchange for nothing but the conversation. Two months later she has two new clients from that association and a second introduction path.
+She does not resign. Her contract permits outside work for non-competitors, so she stays in stage 1 and works on gate 2: she offers a free 30-minute email review to members of a regional garden retailers' association, in exchange for nothing but the conversation. Two months later she has two new clients from that association and a second introduction path.
 
 Her written conditions: move to a four-day week when side income reaches $2,000 a month for three consecutive months; go full-time when savings hit $22,800 and booked work covers 60 percent of costs; start an in-house search if savings drop below three months.
 
@@ -91,7 +91,7 @@ Her written conditions: move to a four-day week when side income reaches $2,000 
 
 ## Action Step
 
-Draw the four gates as a four-row table. Next to each, write pass or fail and the single piece of evidence behind your answer. Then write one sentence for the lowest failing gate: what you will do in the next 30 days to turn it into a pass.
+Draw the four gates as a four-row table. Next to each, write pass or fail and the single piece of evidence behind your answer. Then write one sentence for the lowest-numbered failing gate: what you will do in the next 30 days to turn it into a pass.
 
 ## Quiz
 
@@ -104,7 +104,7 @@ Draw the four gates as a four-row table. Next to each, write pass or fail and th
 **Why:** The gates run on evidence that is hard to fake. Stated intent becomes a lead source only once it has produced paid work at least once.
 
 ### Q2. You pass paid proof and runway, but every prospect needs a long explanation before they see why your service matters. What is the sensible move?
-- [ ] Resign anyway and plan to educate the market full-time
+- [ ] Resign anyway and plan to educate the market full-time, since you have the runway for it
 - [x] Stay in an earlier stage and reframe the service around a problem buyers already name
 - [ ] Double the runway figure and ignore the gate
 - [ ] Lower your prices until the explanation is no longer needed
@@ -113,7 +113,7 @@ Draw the four gates as a four-row table. Next to each, write pass or fail and th
 
 ### Q3. Eight months into full-time freelancing, your savings cross the return threshold you wrote down. What does the plan say to do?
 - [x] Begin an in-house search now, while you still have runway to choose well
-- [ ] Rewrite the threshold to a lower number and give it three more months
+- [ ] Rewrite the threshold to a lower number and give the business three more months
 - [ ] Take any client at any rate to avoid going back
 - [ ] Wait until savings are gone, since returning earlier would be quitting
 

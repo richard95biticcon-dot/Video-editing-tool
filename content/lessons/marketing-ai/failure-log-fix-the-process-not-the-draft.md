@@ -79,14 +79,14 @@ If the log is full of fixes and neither number moves, your fixes are aimed at th
 1. **Create the log** as a shared sheet with the six fields. Keep it one click from where you edit.
 2. **Log while editing, not after.** Ten seconds per row. Memory rewrites defects into vague impressions.
 3. **Time your edits** for one week to set a baseline for both metrics.
-4. **Categorise by asking in order:** was the fact supplied? Was the instruction unambiguous? Do the examples show this quirk? Was the input sound? Only if all four are yes is it a model limit.
+4. **Categorise by asking in order:** was the fact supplied? Was the instruction unambiguous? Are the examples free of this quirk? Was the input sound? Only if all four are yes is it a model limit.
 5. **At the third strike, change the system** and record the fix and the new version number.
 6. **Verify the fix** by rerunning the inputs that triggered the defect, plus your golden set if you have one.
 7. **Hold a 20-minute monthly review:** top category, both metrics, one decision.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marlow and Finch, an estate agency with three branches, uses an AI workflow to turn each valuer's notes into a property listing. Agnieszka, the marketing coordinator, edits about 30 listings a week and averages 11 minutes each. Roughly one in five goes out untouched.
+*Hypothetical business; numbers are illustrative.* Aldergate Homes, an estate agency with three branches, uses an AI workflow to turn each valuer's notes into a property listing. Agnieszka, the marketing coordinator, edits about 30 listings a week and averages 11 minutes each. Roughly one in five goes out untouched.
 
 After three weeks of logging she has 64 rows. The count by category:
 

@@ -98,7 +98,7 @@ Take the last AI-assisted piece that needed heavy rework. Draw the four-row tabl
 ## Quiz
 
 ### Q1. A chained workflow produces a case study containing a customer result that appears in none of the source documents. Where do you look first?
-- [x] At the earliest gate that should have stopped it, starting with whether the research list contained that fact
+- [x] At the earliest gate that should have stopped it
 - [ ] At the wording of the draft prompt
 - [ ] At the critique step, since it runs last
 - [ ] At the model, to see whether a different one would do better
@@ -109,7 +109,7 @@ Take the last AI-assisted piece that needed heavy rework. Draw the four-row tabl
 - [ ] A four-step chain with gates
 - [ ] An agent that decides its own steps
 - [ ] A chain with a human checkpoint after each headline
-- [x] A single prompt, because the job has one stage and you can judge the output at a glance
+- [x] A single prompt, judged at a glance
 
 **Why:** The guidance is to use the simplest design that works. A one-stage job that is cheap to judge and cheap to redo does not need a chain.
 

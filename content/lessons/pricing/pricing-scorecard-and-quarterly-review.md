@@ -132,7 +132,7 @@ Create the scorecard as a six-row table. For each row write where the data lives
 ### Q3. The review finds no trigger has fired. What goes in the decision log?
 - [ ] Nothing, because no decision was made
 - [ ] A small price increase, so the review produces a change
-- [x] A dated entry to hold, with the evidence and the next check date
+- [x] A dated entry to hold, with evidence and a check date
 - [ ] New, tighter triggers so that something fires next time
 
 **Why:** Holding is a decision; logging it with its evidence keeps the record complete and prevents re-arguing it next quarter.

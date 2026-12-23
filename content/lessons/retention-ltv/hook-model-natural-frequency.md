@@ -34,7 +34,7 @@ Eyal also offers the Manipulation Matrix, two questions for the maker: would I u
 
 ## The Upgrade
 
-The model's famous examples are products people open many times a day. Most businesses do not sell one of those. An invoicing tool, a dentist, a quarterly box and a tax service all solve problems that occur on a slower clock. Teams who copy the daily playbook anyway add streaks, digests and badges, and train customers to ignore them. Three additions fix this.
+The model's famous examples are products people open many times a day. Most businesses do not sell one of those. An invoicing tool, a dentist, a quarterly box and a tax service all solve problems that occur on a slower clock. Teams who copy the daily playbook anyway add streaks, digests and badges, and train customers to ignore them. The fix starts before any loop is drawn.
 
 ### 1. Run the natural-frequency check first
 
@@ -81,16 +81,16 @@ A customer past 1.5 times the interval is late. Past 2 times, treat them as drif
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerleaf is a tool that helps freelancers set money aside for tax. The team sent a daily "check your balance" notification and watched daily actives stay near 4%. They read that as failure.
+*Hypothetical business; numbers are illustrative.* Wattwise is an app that helps households understand their energy bills. The team sent a daily "check your usage" notification and watched daily actives stay near 4%. They read that as failure.
 
-The frequency check tells a different story. Among 20 long-term customers, the median gap between sessions is 31 days, clustering just after clients pay invoices. Cadence line: *the problem occurs monthly, signalled by income arriving.*
+The frequency check tells a different story. Among 20 long-term customers, the median gap between sessions is 31 days, clustering just after the monthly bill arrives. Cadence line: *the problem occurs monthly, signalled by the bill arriving.*
 
 The redesigned loop:
 
-- **Trigger:** a message when new income is detected, saying how much arrived and that a set-aside figure is ready.
-- **Action:** one tap to confirm the suggested amount.
-- **Reward:** an updated "covered so far" figure for the coming tax payment. It changes every month because income does.
-- **Investment:** the customer tags one expense category, which sharpens next month's estimate.
+- **Trigger:** a message when a new bill is detected, saying how much it was and that a breakdown is ready.
+- **Action:** one tap to open the breakdown.
+- **Reward:** a "compared with the same month last year" figure. It changes every month because usage does.
+- **Investment:** the customer tags one appliance they own, which sharpens next month's breakdown.
 
 The daily notification is removed. With a 31-day interval, on-cadence means used within 46 days. On the first count, 58 of 100 active customers qualify. One cycle later it is 71, and the 14 customers past 62 days get a personal check-in.
 
@@ -120,7 +120,7 @@ List the last five use or purchase dates for ten of your best retained customers
 - [ ] On cadence, because they have not cancelled
 - [ ] Late, so wait for the next automated trigger
 - [ ] Lost, so remove them from all messages
-- [x] Drifting, because they are past twice the natural interval, so reach out personally
+- [x] Drifting, so reach out personally
 
 **Why:** With a roughly 30-day interval, 45 days marks late and 60 days marks drifting. Past twice the interval, the loop has stopped working for this customer and a person should step in.
 

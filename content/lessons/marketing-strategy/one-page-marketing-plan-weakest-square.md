@@ -30,7 +30,7 @@ Allan Dib's book *The 1-Page Marketing Plan* lays out a canvas of nine squares i
 | During | Lead | 4. Lead capture, 5. Lead nurture, 6. Sales conversion |
 | After | Customer | 7. Deliver a world-class experience, 8. Increase lifetime value, 9. Stimulate referrals |
 
-The strength of the canvas is completeness and brevity. It forces a small business owner to think past advertising to follow-up, delivery and repeat business, and it fits on a single sheet, so it actually gets written. For owners who would never produce a long formal plan, a finished page beats an unfinished document.
+The strength of the canvas is completeness and brevity. It forces a small business owner to think past advertising to follow-up, delivery and repeat business, and it fits on a single sheet, so it actually gets written. A **lead** is someone who has shown interest and given you a way to contact them; **nurture** is the follow-up between that first contact and a sale; **lifetime value** is everything a customer spends with you over the whole relationship. For owners who would never produce a long formal plan, a finished page beats an unfinished document.
 
 ## The Upgrade
 
@@ -67,7 +67,7 @@ Write the evidence in the square next to the score. No evidence, no 2.
 ### Fix three: the weakest-square rule
 
 1. **The lowest score is the candidate.**
-2. **On a tie, choose the square nearest the sale** and work outward: 6, then 5 and 7, then 4 and 8, then 3 and 9. Fixing conversion and delivery first means you stop paying to pour prospects into a leak.
+2. **On a tie, choose the square nearest the sale** and work outward: 6, then 5 and 7, then 4 and 8, then 3 and 9. Within a pair, take the lower-numbered square first. Fixing conversion and delivery first means you stop paying to pour prospects into a leak.
 3. **One override.** If square 1 or 2 scores 0, fix that first. Nothing downstream can be judged when you do not know who it is for or what you are saying to them.
 
 Then compare the chosen square with the challenge box. If they disagree, rewrite the challenge; you now have evidence it lacked. That square receives this quarter's discretionary money and hours. The other eight are maintained, not improved.
@@ -85,7 +85,7 @@ Then compare the chosen square with the challenge box. If they disagree, rewrite
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernway Gardens designs and builds residential gardens, with projects averaging $18,000. The owner drafts the page on a Sunday evening.
+*Hypothetical business; numbers are illustrative.* Mossgate Gardens designs and builds residential gardens, with projects averaging $18,000. The owner drafts the page on a Sunday evening.
 
 Header, first draft: *Challenge:* not enough leads. *Objective:* signed projects from 2 to 3 a month by September. *Money:* $1,500 a month and six hours a week.
 

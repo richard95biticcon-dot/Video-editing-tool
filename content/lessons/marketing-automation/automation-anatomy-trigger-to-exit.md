@@ -127,7 +127,7 @@ Open the automation that sends the most messages in your account. Copy the spec 
 - [ ] A longer delay between steps
 - [x] A goal event that removes people as soon as the account is connected
 - [ ] A second channel for the reminders
-- [ ] A stricter re-entry rule
+- [ ] A stricter re-entry rule, so nobody can go through the reminder flow more than once
 
 **Why:** The behavior being prompted has already happened. A goal tied to that event exits the person immediately; delays, channels and re-entry do not address it.
 
@@ -141,7 +141,7 @@ Open the automation that sends the most messages in your account. Copy the spec 
 
 ### Q3. Your goal rate is low even though the trigger is clearly a strong signal. Following the model, what do you examine next?
 - [x] Whether the step you ask for is easy enough: the landing page, the number of fields, the number of taps
-- [ ] Whether to add three more reminder messages
+- [ ] Whether to add three more reminder messages, since people who showed a strong signal only need more prompts to act
 - [ ] Whether to remove the suppression list so more people enter
 - [ ] Whether to switch the owner
 

@@ -45,7 +45,7 @@ Schwartz's advice has been followed so thoroughly that it has created its own pr
    artifact, a measurement the reader could check.
 ```
 
-Part 2 is where most drafts go wrong. The cause must be something the reader can confirm from their own experience ("you could recognize words but froze when you had to produce them"). If they cannot confirm it, it is just another claim.
+Part 2 is where most drafts go wrong. The cause must be something the reader can confirm from their own experience ("you could play the pieces you had memorized but stalled on any new page"). If they cannot confirm it, it is just another claim.
 
 Part 4 is the update. Do not write "our method is proven." Show one instance of the mechanism doing its work, small enough to take in on one screen.
 
@@ -75,17 +75,17 @@ Explain earlier failures only with causes you can support. Do not invent a hidde
 
 ## Worked Example
 
-Mesa Hablada is a hypothetical online Spanish programme for adults who want to hold a conversation. The details are illustrative.
+Quiet Hands is a hypothetical online programme that teaches adult piano learners to read music at sight. The details are illustrative.
 
-**Tried:** vocabulary apps, a grammar workbook, watching series with subtitles.
+**Tried:** follow-along video tutorials, an app that lights up the next key, memorizing one piece at a time.
 
-**Why it fell short:** all three train recognition. You see a word and pick its meaning. A conversation demands production: pulling the word out with nothing in front of you, in about two seconds. A long app streak and a frozen tongue are consistent with each other.
+**Why it fell short:** all three train copying. You repeat one piece until your hands remember it. Reading demands something else: turning notes you have never seen into movement, while keeping time. Three polished pieces and a blank stare at a new page are consistent with each other.
 
-**Different here:** every session is built on timed recall out loud. A tutor asks a question; you answer from memory before seeing any text. Because you practise retrieving under mild time pressure, retrieval gets faster, and faster retrieval is what a conversation feels like from the inside.
+**Different here:** every session is built on short, easy pieces you have never seen, played once, slowly, without stopping, and never repeated. Because you decode fresh notation every day, the common note patterns start to register at a glance, and recognizing patterns at a glance is what reading at sight consists of.
 
-**Evidence:** the page shows two 20-second audio clips of the same hypothetical learner answering the same five questions in week 1 and week 6, with the pause before each answer marked in seconds underneath. It also invites the reader to try it now: cover the screen and say, aloud, how they would order a coffee and ask for the bill.
+**Evidence:** the page shows two short clips of the same hypothetical learner playing an unseen eight-bar piece of the same difficulty in week 1 and week 8, with each hesitation marked on the score underneath. It also invites the reader to try it now: four printed bars, a slow count, one attempt with no restarts.
 
-In the skeptic test, a neighbour who speaks no Spanish said: "Apps teach you to recognize words, this makes you say them from memory against the clock." That is a pass, and she never used the programme's method name.
+In the skeptic test, a neighbour who plays no instrument said: "Videos teach you to copy one song. This makes you read something new every day until the patterns stick." That is a pass, and she never used the programme's method name.
 
 ## Common Mistakes
 
@@ -103,23 +103,23 @@ Write the single sentence "Because we do X, Y happens, which produces Z" for you
 
 ### Q1. A skincare brand's page says its serum uses the "DermaLock Triple-Phase System" and then moves to testimonials. What is the main weakness?
 - [ ] The name is too long to remember
-- [x] The reader is given a label but no account of what happens and why it differs from what they tried
-- [ ] Testimonials should come before the mechanism
+- [ ] Testimonials should always come before the mechanism, so the name arrives already trusted
+- [x] The reader gets a label, with no account of what happens or why
 - [ ] Mechanism sections do not suit physical products
 
 **Why:** A coined name is cheap to produce and explains nothing. The section must show cause and effect and why earlier attempts stalled.
 
 ### Q2. In the skeptic test, your reader says: "It works because of the Momentum Method." What should you conclude?
+- [x] Fail: they can repeat the label but not explain it
 - [ ] Pass, because they remembered the name
 - [ ] Pass, as long as they sounded confident
 - [ ] The tester was the wrong kind of person
-- [x] Fail: they can repeat the label but cannot explain the mechanism in their own words
 
 **Why:** The pass mark is an explanation without the coined name. Repeating a label shows the section named something without explaining it.
 
 ### Q3. Which piece of evidence best supports a mechanism of "we fix invoicing delays by sending the invoice the moment the job is marked complete"?
-- [x] A timestamped example showing a job closed at 4:10pm and its invoice sent at 4:11pm
 - [ ] A five-star review saying the team is friendly
+- [x] A timestamped example showing a job closed at 4:10pm and its invoice sent at 4:11pm
 - [ ] A statement that the system is trusted by many businesses
 - [ ] A photo of the founder at a desk
 

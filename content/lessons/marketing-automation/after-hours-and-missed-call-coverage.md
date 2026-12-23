@@ -89,7 +89,7 @@ Sort overnight inquiries by intent, not by arrival time:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Heating & Air repairs and installs heating systems. The office is staffed 8am to 5pm on weekdays; four technicians are in the field.
+*Hypothetical business; numbers are illustrative.* Emberfield Heating & Air repairs and installs heating systems. The office is staffed 8am to 5pm on weekdays; four technicians are in the field.
 
 Their matrix before any changes:
 
@@ -138,7 +138,7 @@ Draw the coverage matrix for your business on one sheet: your channels across th
 **Why:** Coverage gaps are not only nights and weekends. Any block where nobody answers needs its own row and its own automatic reply or backup.
 
 ### Q3. At 8am the queue holds: a general pricing question from 6pm, a self-booked visit from 9pm, and a missed call at 7:15am with no booking. Which comes first?
-- [x] The missed call, because a caller with no booking is the highest-intent, least-served inquiry
+- [x] The missed call, because nothing is confirmed
 - [ ] The pricing question, because it has waited longest
 - [ ] The self-booked visit, because it is closest to revenue
 - [ ] All three in the order they arrived

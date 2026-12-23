@@ -101,7 +101,7 @@ All four segments:
 
 Small offices, the source of most enquiries, score well on ability to win but poorly on margin and rivalry. Schools look appealing, yet Marlow has no proof, no route into procurement and no daytime crews, and two of its scores were capped at 2 for lack of evidence.
 
-Of a $80,000 budget, about $56,000 moves to clinics, $20,000 keeps office clients and referrals warm, and $4,000 covers responding to inbound school and gym requests.
+Of an $80,000 budget, about $56,000 moves to clinics, $20,000 keeps office clients and referrals warm, and $4,000 covers responding to inbound school and gym requests.
 
 ## Common Mistakes
 
@@ -113,7 +113,7 @@ Of a $80,000 budget, about $56,000 moves to clinics, $20,000 keeps office client
 
 ## Action Step
 
-Pick your two largest segments. Score both on the eight factors with a line of evidence for each, capping unsupported scores at 2. Calculate the two axis scores, classify each segment, and write next to it the share of last year's marketing spend it received.
+Pick your largest segment. Score it on the eight factors with a line of evidence for each, capping unsupported scores at 2. Calculate the two axis scores, classify the segment, and write next to it the share of last year's marketing spend it received.
 
 ## Quiz
 

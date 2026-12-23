@@ -81,9 +81,9 @@ Each quarter, count the **repeat causes**: log entries whose cause tag and failu
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernwood Climbing runs three indoor climbing gyms. Its four-person marketing team plans a January campaign: a two-week intro pass at $29, promoted through paid social and local partnerships, with a target of 600 passes and 150 conversions to membership.
+*Hypothetical business; numbers are illustrative.* Wheelhouse Pottery runs three pottery studios. Its four-person marketing team plans a January campaign: a two-week intro pass at $29, promoted through paid social and local partnerships, with a target of 600 passes and 150 conversions to membership.
 
-In the pre-mortem, the team's coordinator writes something she had not said aloud: intro classes cap at eight people, so 600 passes cannot all be booked. It gets the most votes. Safeguard: operations adds six classes per gym; tripwire: any gym with class bookings above 85 percent a week out. Two other risks make the top three: the ad targets experienced climbers by mistake, and nobody follows up when a pass expires.
+In the pre-mortem, the team's coordinator writes something she had not said aloud: intro classes cap at eight people, so 600 passes cannot all be booked. It gets the most votes. Safeguard: operations adds six classes per studio; tripwire: any studio with class bookings above 85 percent a week out. Two other risks make the top three: the ad targets experienced potters by mistake, and nobody follows up when a pass expires.
 
 Results: 640 passes sold, 96 memberships. In the retro, the manager opens with his own miss: he approved the expiry email two days late. The timeline shows the class safeguard worked. The gap sits elsewhere. Expiry emails went out on day 15, after the pass ended, and a third of pass holders visited only once. The follow-up risk was predicted, but its safeguard had no tripwire. Cause tag: execution. A second row, tagged offer, notes that a pass with no booked second visit encourages a single trial.
 
@@ -105,14 +105,14 @@ Create the learning log with the six columns above. Fill in one row from your mo
 
 ### Q1. Your pre-mortems keep producing mild risks such as "results might be a bit low", while retros reveal serious problems nobody raised. What should you change first?
 - [ ] Stop running pre-mortems, since they are not predicting anything
-- [x] State the failure as a fact, use silent individual writing, and model candor by naming a real doubt of your own
-- [ ] Ask the team to try harder to think of risks during open discussion
+- [x] State the failure as a fact, use silent writing, and go first with a real doubt of your own
+- [ ] Ask the team to try harder to think of serious risks during open discussion, and praise the best one
 - [ ] Have the manager write the risk list alone to save time
 
 **Why:** Polite pre-mortems signal that people do not feel safe voicing real doubts. The failure framing, silent writing and a leader who goes first address the cause.
 
 ### Q2. A retro finds that a discount code was sent to the wrong segment by a team member who skipped a check. In a blameless review, what is the right question?
-- [ ] Who should be held accountable in front of the team?
+- [ ] Who should be held accountable in front of the team, so that everyone sees the standard expected?
 - [ ] How do we make sure this person never runs segmentation again?
 - [ ] Can we leave this out of the log to protect them?
 - [x] What made the check easy to skip, and what in the launch checklist should change?

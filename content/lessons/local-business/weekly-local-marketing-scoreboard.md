@@ -114,8 +114,8 @@ Draw the eight-row table on one sheet. Fill in last week's figure for every numb
 **Why:** One week sits inside normal variation. Compare with the average and look at the detail before committing the week's single fix to it.
 
 ### Q3. What is the real test that your playbook is finished?
-- [x] Someone else produces the scoreboard and runs the meeting without needing to ask you anything
-- [ ] It covers all eight numbers in writing
+- [x] Someone else compiles the scoreboard and runs the meeting without asking you anything
+- [ ] It covers all eight numbers in writing, each with its definition, source and named owner
 - [ ] It is longer than twenty pages
 - [ ] The owner has read it through twice
 

@@ -68,17 +68,17 @@ A text-back replies to someone who has just contacted you. It is not permission 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ridgeway Auto Care is a four-bay repair shop with two service advisers. The owner believes the phones are handled well because the advisers are rarely idle.
+*Hypothetical business; numbers are illustrative.* Brookside Tool Hire is an equipment hire depot with two counter staff. The owner believes the phones are handled well because the counter staff are rarely idle.
 
-Two weeks of call logs show 412 inbound calls in open hours, 301 answered: an answer rate of 73 percent. The grid shows where the 111 missed calls sit. From 8 to 9 a.m., when customers are dropping cars off, the rate is 52 percent. From noon to 1 p.m., when both advisers eat at the same time, it is 48 percent. Every other hour is above 85 percent.
+Two weeks of call logs show 412 inbound calls in open hours, 301 answered: an answer rate of 73 percent. The grid shows where the 111 missed calls sit. From 8 to 9 a.m., when tradespeople are collecting equipment, the rate is 52 percent. From noon to 1 p.m., when both counter staff eat at the same time, it is 48 percent. Every other hour is above 85 percent.
 
-Of the 111 missed calls, 44 came from numbers that did not get through later that day. The owner does not know how many would have booked, but 44 unanswered enquiries in a fortnight is more than the shop's paid ads produced in the same period.
+Of the 111 missed calls, 44 came from numbers that did not get through later that day. The owner does not know how many would have booked, but 44 unanswered enquiries in a fortnight is more than the depot's paid ads produced in the same period.
 
-The fixes cost almost nothing. Lunches are staggered. From 8 to 9, one adviser handles the counter and the other is phone-first. Calls unanswered after four rings roll to the workshop foreman's handset. Missed calls trigger this text:
+The fixes cost almost nothing. Lunches are staggered. From 8 to 9, one person handles the counter and the other is phone-first. Calls unanswered after four rings roll to the yard supervisor's handset. Missed calls trigger this text:
 
 ```text
-Hi, it's Ridgeway Auto Care. Sorry we missed your call. Reply here with
-what the car needs, or we will ring you back within 10 minutes.
+Hi, it's Brookside Tool Hire. Sorry we missed your call. Reply here with
+what you need to hire, or we will ring you back within 10 minutes.
 ```
 
 A month later the grid shows 91 percent overall, with the opening hour at 84 percent, still the weakest cell and the next one to work on.

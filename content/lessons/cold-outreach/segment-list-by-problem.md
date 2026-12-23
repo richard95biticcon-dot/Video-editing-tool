@@ -118,7 +118,7 @@ Take 30 accounts from your current list. Write one problem your offer solves at 
 - [ ] Send the message, since a majority nodded
 - [x] Add a second condition or split the segment, then test again
 - [ ] Abandon the problem and choose a different industry
-- [ ] Research each of the firms individually before sending
+- [ ] Research each of the firms individually before sending, to make up for the loose marker
 
 **Why:** Five to seven nods means the marker is too loose to carry one message. Look at why the non-nodders differ and tighten the definition before writing.
 
@@ -132,7 +132,7 @@ Take 30 accounts from your current list. Write one problem your offer solves at 
 
 ### Q3. After segmenting, 60 percent of your list shows none of your markers. What is the best handling of those accounts?
 - [x] Set them aside and contact them only if they later show a marker
-- [ ] Send them a general message that covers all three problems
+- [ ] Send them a general message that covers all three problems, so no account goes unused
 - [ ] Delete them permanently as bad fits
 - [ ] Assign them to whichever segment is smallest
 

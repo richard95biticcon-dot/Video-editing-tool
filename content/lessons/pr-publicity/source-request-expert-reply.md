@@ -144,8 +144,8 @@ Write your signature block and one practice reply. Take a question customers ask
 **Why:** It is a specific finding from the sender's own records, which no other respondent or text generator could supply.
 
 ### Q3. After 20 replies you have no placements. What is the first change to make?
-- [x] Tighten triage so you answer only requests that fit you exactly and where you have a first-hand case
-- [ ] Double the number of requests you answer each week
+- [x] Tighten triage: answer only exact fits where you have a first-hand case
+- [ ] Double the number of requests you answer each week so the odds improve
 - [ ] Make each reply longer and more detailed
 - [ ] Follow up with every reporter until they respond
 

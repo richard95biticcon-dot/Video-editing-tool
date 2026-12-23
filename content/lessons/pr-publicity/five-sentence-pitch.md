@@ -93,19 +93,19 @@ Hi Dana,
 
 Your piece on courier van costs ended by asking what drivers can
 switch to, and I have 14 months of data on one answer. Independent
-couriers in the harbour district are replacing vans with rented
+couriers around the docks are replacing vans with rented
 electric cargo bikes for short city-centre routes. The timing matters
-because the city's new loading-bay restrictions start on 1 March.
+because the city's new loading-bay restrictions start on 7 April.
 I can share anonymised cost logs from 62 riders (January last year
 to this February) and introduce two couriers who made the switch
 and one who went back to a van. Would the cost logs be useful?
 
-Priya Nandal, founder, Portside Cargo, 555-0142
+Leila Nandal, founder, Portside Cargo, 555-0142
 ```
 
 The unique detail is the courier who went back to a van. A template would never volunteer a counter-example, and it tells the reporter the source is not only selling.
 
-Priya sends 20 versions of this angle, each with its own first sentence. Four reporters reply: two ask for the logs, one says it belongs with a transport colleague and names him, one declines. That pattern says the angle works, so she keeps it and adds the named colleague to her list.
+Leila sends 20 versions of this angle, each with its own first sentence. Four reporters reply: two ask for the logs, one says it belongs with a transport colleague and names him, one declines. That pattern says the angle works, so she keeps it and adds the named colleague to her list.
 
 ## Common Mistakes
 
@@ -122,7 +122,7 @@ Choose one reporter from your media list and one story from your story bank. In 
 
 ### Q1. You sent 20 individually written pitches to reporters who clearly cover your topic and received no replies at all. What should you change first?
 - [ ] Buy a larger media database and send to 200 more people
-- [x] The angle: rewrite the headline sentence and the reason it matters now
+- [x] The angle: rewrite the headline sentence and the why-now
 - [ ] The length: expand the email so the story has more supporting context
 - [ ] The sender: have the pitch come from a PR agency address
 

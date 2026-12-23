@@ -115,23 +115,23 @@ Write down the three advantages you would name if a prospect asked why you will 
 ### Q1. An agency says its advantage is producing client campaigns in half the time by using AI tools throughout. How does the copy test score it?
 - [ ] An anchor, because speed lowers cost
 - [ ] Not an advantage, because speed has no benefit
-- [ ] An anchor, provided the agency keeps its prompts secret
+- [ ] An anchor, provided the agency keeps its prompts and workflows secret from its rivals
 - [x] Not an anchor: the benefit may be real, but a rival can match it within weeks
 
 **Why:** The speed has a benefit but a barrier of 0, since the tools are available to everyone. Benefit multiplied by zero is zero.
 
-### Q2. A software company has 60,000 newsletter subscribers gained through a giveaway. Open rates are very low and it cannot link the list to any sales. What is the right reading?
+### Q2. A software company has 60,000 newsletter subscribers collected over six years. Open rates are very low and it cannot link the list to any sales. What is the right reading?
 - [x] High barrier but unproven benefit, so the priority is to make the list valuable or stop counting it
 - [ ] A clear anchor, since a list of that size takes years to build
-- [ ] Zero barrier, because anyone can run a giveaway
+- [ ] Zero barrier, because anyone can start a newsletter
 - [ ] It should be deleted immediately
 
 **Why:** An advantage needs both parts. A list that produces no measurable effect scores low on benefit, whatever it cost to assemble.
 
 ### Q3. Under the deposit rule, which paid campaign is acceptable?
-- [ ] One that drives clicks to a product page and reports return on ad spend
+- [ ] One that drives clicks to a product page and reports its return on ad spend every week
 - [ ] One that maximises impressions at the lowest cost
-- [x] One that sells the product and also adds buyers, with consent, to a list you will keep serving
+- [x] One that sells the product and adds consenting buyers to a list you keep serving
 - [ ] One that reuses a competitor's best-performing format
 
 **Why:** The rule requires rented spend to leave something behind in an owned asset. The first two options stop producing value the moment spending stops.

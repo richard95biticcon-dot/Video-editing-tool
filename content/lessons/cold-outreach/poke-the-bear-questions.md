@@ -128,15 +128,15 @@ Write down one gap a real customer had before working with you. Draft a single q
 ### Q2. A prospect replies, "We test restores every month, thanks." What is the best response?
 - [ ] Ask whether they are sure the tests are thorough enough
 - [x] Acknowledge that it is a solid practice and close the loop politely
-- [ ] Send a case study about firms that thought they were covered
+- [ ] Send a case study about firms that thought they were covered until a restore failed
 - [ ] Ask the same question a different way next week
 
 **Why:** A neutral question means accepting either answer. Pushing back shows it was a disguised pitch and costs you credibility with someone who may need you later.
 
 ### Q3. Why add a proof line to the question?
-- [x] It shows why you are raising this with them, so the question reads as informed instead of random
+- [x] It shows why you are asking, so the question reads as informed, not random
 - [ ] It lets you fit the full pitch into the same email
 - [ ] It makes the email long enough to look serious
-- [ ] It pressures the prospect by showing that others have failed
+- [ ] It puts pressure on the prospect by showing that other firms like theirs have failed
 
 **Why:** A stranger's question needs a reason to exist. One true line about what you have seen gives it legitimacy without turning the message into a pitch.

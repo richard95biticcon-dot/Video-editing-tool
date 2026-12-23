@@ -28,7 +28,7 @@ In practice, though, the outreach is usually improvised. Someone notices a quiet
 
 ## The Upgrade
 
-Three additions turn a good intention into a rule: deadlines taken from your own data, an escalation ladder with scripts, and a measure of whether the effort pays.
+To make the good intention a rule, add deadlines taken from your own data, an escalation ladder with scripts, and a measure of whether the effort pays.
 
 ### 1. Tune the deadlines to your normal start time
 
@@ -87,17 +87,17 @@ Rescued customers will often retain a little worse than self-starters. That is f
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Porch sells packs of ten online Spanish lessons for $320. The first action is booking lesson one. Among buyers who do start, three quarters book within two days, and refunds are available for 14 days. The owner sets T1 at day 2, T2 at day 5 and T3 at day 9.
+*Hypothetical business; numbers are illustrative.* Wrenhouse sells prepaid packs of ten hours of handyman time for $650. The first action is booking the first visit. Among buyers who do start, three quarters book within two days, and refunds are available for 14 days. The owner sets T1 at day 2, T2 at day 5 and T3 at day 9.
 
 Over one quarter, 200 people buy a pack:
 
 | Stage | Stalled customers | Rescued |
 | --- | --- | --- |
 | T1 automated nudge | 46 | 21 |
-| T2 message from the learner coordinator | 25 | 9 |
+| T2 message from the booking coordinator | 25 | 9 |
 | T3 call (10 reached of 16) | 16 | 6 |
 
-Thirty-six of 46 stalled buyers booked a first lesson. Most T2 replies were "B": learners did not know which tutor to choose, so the coordinator now suggests one by name in that message.
+Thirty-six of 46 stalled buyers booked a first visit. Most T2 replies were "B": buyers did not know which job to start with, so the coordinator now suggests booking the smallest job on their list first in that message.
 
 Later behavior tells the rest. Among self-starters, 48 percent bought a second pack. Among those rescued by the nudge or the message, 13 of 30 did, about 43 percent. Among the six rescued by a call, two did.
 
@@ -134,8 +134,8 @@ Write down your first action and your best estimate of T1, T2 and T3. Then adapt
 **Why:** T2 escalates the help: a real person, a question about the obstacle and an effortless way to answer. The others add guilt or repeat what already failed.
 
 ### Q3. Your calls rescue 12 stalled customers in a quarter and take 10 hours, but only 1 of the 12 renews. What is the sensible conclusion?
-- [x] The call tier is rescuing starts that do not turn into retained customers, so rework or drop it
-- [ ] The calls are a success because 12 customers started
+- [x] The call tier is not producing retained customers, so rework or drop it
+- [ ] The calls are a success, because 12 customers started who otherwise might not have
 - [ ] Make more calls to raise the number rescued
 - [ ] Stop all three tiers, since outreach does not work
 

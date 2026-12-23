@@ -123,17 +123,17 @@ Write down the alternative your best-fit buyer uses today. List five emotional o
 **Why:** Selection is by gap. Buyers already get fun from the alternative, so matching it changes nothing, while the anxiety gap is open.
 
 ### Q2. An accountancy firm's website promises "peace of mind". Under the build rule, what makes that line legitimate?
-- [x] A named component, such as a monthly one-page position summary the client receives on a set date
+- [x] A named component, such as a one-page monthly summary sent on a set date
 - [ ] A larger font and a customer photo next to it
 - [ ] Repeating it in the headline and the footer
-- [ ] A statement that the firm cares deeply about its clients
+- [ ] A signed statement from the partners that the firm cares deeply about every client
 
 **Why:** An element counts only when a component produces it and the buyer can point to the artefact. Emphasis and sincerity are still claims.
 
 ### Q3. A gym chose "belonging" as a top element, but the planned member meet-ups were cancelled for lack of staff. What should happen now?
 - [ ] Keep the wording, because members may feel belonging anyway
 - [ ] Move the wording lower on the page where fewer people read it
-- [ ] Replace it with "community-driven", which is harder to disprove
+- [ ] Replace it with a looser phrase such as "community-driven", which is harder to disprove
 - [x] Remove belonging from the promise until a deliverable component is in place
 
 **Why:** The removal rule: an element with no component behind it comes out of the promise, because it has become a claim the offer does not keep.

@@ -110,7 +110,7 @@ Paste the interview prompt into your AI tool with the next substantial task on y
 ## Quiz
 
 ### Q1. During an interview the model asks about your customers' main objection and you are not sure. What is the best answer?
-- [ ] Give your best guess stated as fact so the brief is complete
+- [ ] Give your best guess stated as fact, so the brief is complete and the interview can move on quickly
 - [x] Say you do not know, so it is recorded as an open assumption you can resolve or accept
 - [ ] Skip the question and ask the model to choose
 - [ ] End the interview and start drafting
@@ -120,7 +120,7 @@ Paste the interview prompt into your AI tool with the next substantial task on y
 ### Q2. Why does the prompt tell the model to order questions by how much the answer would change the output?
 - [ ] Models cannot handle questions in any other order
 - [ ] It makes the interview feel more professional
-- [ ] Format questions are harder to answer than audience questions
+- [ ] Format questions are harder to answer than audience questions, so they come last
 - [x] With a cap on questions, the most consequential gaps must be closed first
 
 **Why:** Eight questions is a budget. Ranking by impact ensures it is spent on things like audience and goal before details that barely alter the draft.

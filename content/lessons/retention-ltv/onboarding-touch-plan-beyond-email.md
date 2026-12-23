@@ -76,7 +76,8 @@ For the next two or three months, give the high-effort touches to every second n
 ```text
 Retention lift = 90-day retention (with touch) - 90-day retention (without)
 Extra customers kept per 100 = lift x 100
-Worth it if: extra customers kept x gross profit each > touch cost x 100
+Worth it if: extra customers kept x first-year gross profit each
+             > touch cost per customer x 100
 ```
 
 With small numbers this is directional, not proof. A gap of one or two customers in groups of twenty can be chance; keep the comparison running until the groups are larger before deciding to scale up or stop.
@@ -120,7 +121,7 @@ Sketch the matrix and tick every touch you send today. Circle your two highest-d
 - [ ] Send a larger gift box at signing
 - [ ] Add two more automated emails at signing
 - [ ] Keep the gift and add a second identical gift at week three
-- [x] Move the high-effort touch to the silent phase, such as a short personal video showing work in progress
+- [x] Move the high-effort touch to the silent design phase
 
 **Why:** The two-moment rule puts costly touches where doubt is highest. Signing is a high point; the silent wait is where clients question the decision.
 
@@ -133,7 +134,7 @@ Sketch the matrix and tick every touch you send today. Circle your two highest-d
 **Why:** The budget is $400 x 5 percent = $20, and staff time counts as cost. The rule is to remove a touch rather than spread thin, low-quality ones everywhere.
 
 ### Q3. After one month, 9 of 10 customers who received a personal video are still active, against 8 of 10 who did not. How should you read this?
-- [x] As a direction worth continuing to test, since a one-customer gap in groups of ten could easily be chance
+- [x] As a direction worth testing further; a one-customer gap could be chance
 - [ ] As proof the video raises retention by ten points
 - [ ] As proof the video does not work, since the gap is small
 - [ ] As a reason to send the video only to customers who seem likely to stay

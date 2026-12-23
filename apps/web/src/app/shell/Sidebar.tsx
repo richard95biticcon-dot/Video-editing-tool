@@ -61,7 +61,7 @@ export function Sidebar() {
         ))}
       </nav>
       {nextPlan ? (
-        <div className="shrink-0 p-3">
+        <div className="shrink-0 border-t border-line p-3">
           <Link
             to="/upgrade"
             className="group block rounded-xl bg-inverse p-4 text-on-inverse transition-transform duration-(--duration-base) ease-standard hover:-translate-y-0.5"

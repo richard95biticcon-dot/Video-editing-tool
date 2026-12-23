@@ -103,16 +103,16 @@ Write down your regular customers' usual gap between purchases, how many purchas
 ### Q1. A cafe reports that loyalty members visit twice as often as non-members and concludes the program doubles visits. What is wrong with that conclusion?
 - [ ] Nothing; the comparison is exactly the right one
 - [ ] The sample must be too small to say anything
-- [ ] Members should have been compared on spend instead of visits
-- [x] Frequent customers are the ones who join, so the gap may exist with or without the program
+- [ ] Members should have been compared on total monthly spend instead of on visit counts
+- [x] Frequent customers are the ones who join, so the gap may predate the program
 
 **Why:** Membership is self-selected by the keenest buyers. Only a random holdout of similar customers shows what the program itself adds.
 
 ### Q2. Customers of a pet supply shop reorder about every six weeks. Which reward is most likely to bring the next purchase forward?
 - [ ] A discount applied immediately to today's order
-- [x] A credit earned today that can be used on an order placed within the next five weeks
+- [x] A credit earned today, usable on an order placed within five weeks
 - [ ] A free gift after twenty orders
-- [ ] Points that never expire and can be redeemed for anything
+- [ ] Points that never expire and can be redeemed for anything in the shop at any time
 
 **Why:** A reward redeemable on a future order, in a window slightly shorter than the normal gap, gives a reason to return sooner. An instant discount or a distant goal does not move the next purchase.
 

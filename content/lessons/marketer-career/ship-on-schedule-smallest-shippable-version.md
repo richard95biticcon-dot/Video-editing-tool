@@ -29,7 +29,7 @@ Godin also makes a practical point about timing. Arguments, new ideas and change
 
 ## The Upgrade
 
-"Ship it" is good advice that is hard to follow on a Tuesday afternoon with a half-finished landing page and three people offering opinions. Here is the same idea as a system with four parts.
+"Ship it" is good advice that is hard to follow on a busy afternoon with a half-finished landing page and three people offering opinions. Here is the same idea as a system with four parts.
 
 ### Part 1: Date before draft
 
@@ -86,7 +86,7 @@ If the date arrives and one of these is unchecked, you move the date. That is th
 
 This example is hypothetical and the numbers are illustrative.
 
-Tomas is a marketing manager at Caskline, which sells inventory software to craft breweries. For nine weeks he has been working on a "customer stories hub": six case studies, a video, a new page template. Nothing is live. Each review adds a request.
+Viktor is a marketing manager at Caskline, which sells inventory software to craft breweries. For nine weeks he has been working on a "customer stories hub": six case studies, a video, a new page template. Nothing is live. Each review adds a request.
 
 He restarts with a card:
 
@@ -99,9 +99,9 @@ ONE METRIC:     Demo requests from people who clicked that link
 NOT IN THIS VERSION: video, the other five stories, the new page template
 ```
 
-He sends the card to the founder and the head of sales with a two-day window. The founder wants the video; Tomas adds it to version two.
+He sends the card to the founder and the head of sales with a two-day window. The founder wants the video; Viktor adds it to version two.
 
-The day before shipping, the never-rush check catches something. The "under an hour" figure came from a call, and nobody had confirmed it or asked permission to publish it. Tomas emails the brewery's owner, gets written approval and a corrected figure, and still ships on Thursday.
+The day before shipping, the never-rush check catches something. The "under an hour" figure came from a call, and nobody had confirmed it or asked permission to publish it. Viktor emails the brewery's owner, gets written approval and a corrected figure, and still ships on Thursday.
 
 His log after two months shows five pieces shipped, with a median of nine days from idea to live.
 
@@ -120,7 +120,7 @@ In 15 minutes: choose one stalled piece of work, write its SSV card with a ship 
 ## Quiz
 
 ### Q1. Two days before the ship date, a colleague suggests adding a second audience segment with its own version of the page. What should you do?
-- [ ] Add it, because a broader launch will gather more data
+- [ ] Add it, because a broader launch will gather more data and two days is enough time
 - [x] Put it on the version-two list and ship the current version on the date
 - [ ] Delay the launch by a week to do both properly
 - [ ] Cancel the launch until everyone agrees on scope
@@ -137,7 +137,7 @@ In 15 minutes: choose one stalled piece of work, write its SSV card with a ship 
 
 ### Q3. Your ship log shows you missed your date on three of the last six pieces. What does the system tell you to change?
 - [x] Make the next smallest shippable version about half the size
-- [ ] Give yourself longer deadlines from now on
+- [ ] Give yourself longer deadlines from now on, so the scope has room to fit
 - [ ] Stop setting dates, since they are not working
 - [ ] Work longer hours in the final days
 

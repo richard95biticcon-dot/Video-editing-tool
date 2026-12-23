@@ -118,10 +118,12 @@ describe('Dialog', () => {
   it('locks page scroll while open and restores it afterwards, also with nested dialogs', async () => {
     function Nested() {
       const [outer, setOuter] = useState(true);
-      const [inner, setInner] = useState(true);
+      const [inner, setInner] = useState(false);
       return (
         <Dialog open={outer} onClose={() => setOuter(false)} title="Outer">
-          <button type="button">Outer control</button>
+          <button type="button" onClick={() => setInner(true)}>
+            Open inner
+          </button>
           <Dialog open={inner} onClose={() => setInner(false)} title="Inner">
             <button type="button">Inner control</button>
           </Dialog>
@@ -131,6 +133,8 @@ describe('Dialog', () => {
     document.documentElement.style.overflow = 'auto';
     render(<Nested />);
     expect(document.documentElement.style.overflow).toBe('hidden');
+    await userEvent.click(screen.getByRole('button', { name: 'Open inner' }));
+    expect(screen.getByRole('button', { name: 'Inner control' })).toHaveFocus();
 
     // Escape closes only the top dialog, and the page stays locked for the one underneath.
     await userEvent.keyboard('{Escape}');
@@ -138,7 +142,8 @@ describe('Dialog', () => {
     expect(screen.getByRole('dialog', { name: 'Outer' })).toBeInTheDocument();
     expect(document.documentElement.style.overflow).toBe('hidden');
 
-    screen.getByRole('button', { name: 'Outer control' }).focus();
+    // Focus went back to the control that opened the inner dialog.
+    expect(screen.getByRole('button', { name: 'Open inner' })).toHaveFocus();
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(document.documentElement.style.overflow).toBe('auto');

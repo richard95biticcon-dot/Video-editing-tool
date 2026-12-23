@@ -78,7 +78,7 @@ Each month, record what share of customers who entered "slipping" bought again b
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Dog Grooming has 400 dogs on its books. Its only retention tactic is an automatic "We miss you, 15% off" text to any owner who has not booked in 60 days.
+*Hypothetical business; numbers are illustrative.* Wagtail Dog Grooming has 400 dogs on its books. Its only retention tactic is an automatic "We miss you, 15% off" text to any owner who has not booked in 60 days.
 
 Two dogs show the problem. Both were last in 58 days ago.
 
@@ -87,7 +87,7 @@ Two dogs show the problem. Both were last in 58 days ago.
 | Biscuit, a poodle | 35, 33, 37 | 35 | 58 / 35 = 1.66 | Slipping |
 | Moose, a labrador | 90, 84, 96 | 90 | 58 / 90 = 0.64 | On rhythm |
 
-In two days both owners will get the same discount. Biscuit's owner should have heard from the salon three weeks ago. Moose's owner is a month away from booking anyway, and will now do so at 15% off.
+In two days both owners will get the same discount. Biscuit's owner should have heard from the salon about two weeks ago, when the ratio passed 1.2. Moose's owner is a month away from booking anyway, and will now do so at 15% off.
 
 The owner runs the ratio across all customers. Last month the 60-day text went to 140 owners, and 85 of them had a ratio under 1.2. Most of the discount budget was going to people who were on schedule.
 
@@ -118,7 +118,7 @@ Pick ten customers who have each bought at least three times. For each, write do
 - [ ] Active, because 50 days is well inside the 90-day limit
 - [ ] A first-timer, because the system has not flagged them
 - [ ] On rhythm, because they buy more often than average
-- [x] Overdue, because they have waited two and a half times their usual gap
+- [x] Overdue, at two and a half times their usual gap
 
 **Why:** The ratio is 50 divided by 20, or 2.5. Measured against their own rhythm this customer is far overdue even though a fixed 90-day rule sees nothing wrong.
 

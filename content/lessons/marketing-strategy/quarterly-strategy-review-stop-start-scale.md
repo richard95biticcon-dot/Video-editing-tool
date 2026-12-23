@@ -81,7 +81,7 @@ Owners submit a one-page pre-read per initiative two days ahead, with the two gr
 *Hypothetical business; numbers are illustrative.* Saltmarsh Skincare sells direct to consumers online with an annual marketing budget of $300,000. It holds back $36,000 as a reserve, releasing $9,000 each quarter. The second-quarter review covers four initiatives.
 
 - **Creator partnerships** ($18,000 planned and spent). Twelve creators were briefed and all posted on schedule. New-customer orders from their codes were 40 percent above expectation. Executed, worked: **scale**.
-- **Sampling inserts in a subscription box** ($12,000). Delivered exactly as planned to 20,000 recipients; redemptions were a fifth of the forecast, and a follow-up survey showed the box's audience skews far younger than Saltmarsh's buyers. Executed, did not work: **stop**. The remaining $8,000 commitment is cancelled.
+- **Sampling inserts in a subscription box** ($12,000 this quarter, with a further $8,000 booked for the next). Delivered exactly as planned to 20,000 recipients; redemptions were a fifth of the forecast, and a follow-up survey showed the box's audience skews far younger than Saltmarsh's buyers. Executed, did not work: **stop**. The $8,000 booking for next quarter is cancelled.
 - **Replenishment email flow** ($6,000 of staff and tool cost). Only two of six planned emails were built, because the product-data feed was delayed. Repeat rate is flat. Not executed, did not work: **continue**, with all six live by the end of July and a first strike recorded.
 - **Search ads on ingredient terms** ($15,000). Launched five weeks ago against an agreed eight-week fair test. **Continue**, no debate.
 
@@ -102,7 +102,7 @@ List your five largest current initiatives. For each, write one line answering "
 ## Quiz
 
 ### Q1. A webinar series was planned as eight sessions with paid promotion. Three sessions ran, unpromoted, and generated almost no leads. What does the grid say?
-- [ ] Stop it; the strategy behind it has been disproved
+- [ ] Stop it; three sessions with almost no leads show that the strategy behind it has been disproved
 - [ ] Scale it; it needs more budget to work
 - [x] Continue with an execution fix and a deadline; the idea has not been tested yet
 - [ ] Reclassify it as a brand activity
@@ -120,7 +120,7 @@ List your five largest current initiatives. For each, write one line answering "
 ### Q3. The review issues two stop verdicts that free $14,000. The quarter's reserve release is $6,000. What must happen before the meeting ends?
 - [ ] The $20,000 is returned to finance as a saving
 - [ ] It is split equally across all continuing initiatives
-- [ ] The decision is deferred to next month's budget meeting
+- [ ] The decision is deferred to next month's budget meeting, once finance has confirmed the figures
 - [x] It is assigned to scale verdicts first and then to at most one new start
 
 **Why:** Reallocation in the room is what makes the verdicts real. Money goes to proven initiatives first, with a single new bet if funds remain.

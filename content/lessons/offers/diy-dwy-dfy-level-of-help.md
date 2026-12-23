@@ -116,13 +116,13 @@ Write your offer's steps as a numbered list. Beside each, note who does it today
 ### Q2. A done-for-you version takes you 20 hours per customer and you have 80 delivery hours a month. At the price buyers will pay, four customers do not cover your costs. What does the capacity check tell you to do?
 - [x] Raise the price, narrow the scope, or move to a hybrid that needs fewer hours
 - [ ] Sell it anyway and work out delivery later
-- [ ] Take on eight customers and work faster
+- [ ] Take on eight customers anyway and find a way to finish each one in half the usual time
 - [ ] Drop the offer entirely and sell only information
 
 **Why:** The check shows the level is not viable at that price and scope, so one of those three variables has to change. A hybrid often keeps most of the value with far fewer hours.
 
 ### Q3. You sell a self-paced course whose content an AI assistant could now explain reasonably well. Which change best protects its value?
-- [ ] Adding ten more video modules
+- [ ] Adding ten more video modules that go deeper than an AI answer would
 - [ ] Renaming it a masterclass
 - [ ] Removing the price from the page
 - [x] Including a personal review of each buyer's finished work

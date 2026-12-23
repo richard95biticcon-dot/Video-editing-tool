@@ -97,16 +97,16 @@ Read the log every month, and act on it:
 
 *Hypothetical business; details and numbers are illustrative.* Voltline installs home electric-vehicle chargers and has a marketing team of two: Ines, who owns the desk, and a part-time coordinator. The managing director, Rob, is the approver.
 
-At 10:05 one Wednesday, an alert shows that the government has announced the home charger grant will close to new applicants in eight weeks. Ines starts the clock.
+At 10:05 one Wednesday, an alert shows that the government has announced the home charger grant will end in eight weeks, and that only applications approved by that date will be paid. Ines starts the clock.
 
-- **10:05-10:20, triage.** Standing: yes, Voltline files grant applications weekly. Speed: yes. Information: the announcement gives the closing date but not how long applications take. Go.
+- **10:05-10:20, triage.** Standing: yes, Voltline files grant applications weekly. Speed: yes. Information: the announcement gives the end date but not how long approval takes. Go.
 - **10:20-11:00, draft.** From the bank she takes the position that grants should follow the property and a dated fact: across 96 applications last year, the median time from submission to approval was 19 days. Her new point is that anyone wanting the grant realistically needs to apply within about five weeks. That inference is not in the bank.
 - **11:00-11:20, approval.** Rob replies in 20 minutes and asks her to add "based on our own applications" to the five-week line.
 - **11:20-11:50, send.** Four reporters get individual emails: two motoring writers, a consumer-money journalist and a trade editor.
 
 Minutes to pitch: 105. Two reporters reply; one uses the timing point.
 
-Three months later the log holds eleven entries. Seven took more than 120 minutes, and in six of those approval took over an hour because Rob was on site visits. The angles were fine: on-time pitches got replies. The fix follows from the data: Ines and Rob move six more positions into the bank and name the operations lead as backup approver.
+Three months later the log holds eleven entries. Seven took more than 120 minutes, and in six of those approval took over an hour: Rob was on site visits, and Ines had waited for him instead of cutting to the bank-only version at 30 minutes. The angles were fine: on-time pitches got replies. The fix follows from the data: Ines and Rob move six more positions into the bank, name the operations lead as backup approver, and agree that the 30-minute cut happens without exception.
 
 ## Common Mistakes
 
@@ -122,8 +122,8 @@ Start your quote bank. In 15 minutes, write five standing positions of one or tw
 ## Quiz
 
 ### Q1. Your log shows most responses take over three hours, and the approval column averages 95 minutes. What should you change first?
-- [ ] Add more keyword alerts so you spot stories sooner
-- [x] Get more positions and facts pre-approved in the quote bank and name a backup approver
+- [ ] Add more keyword alerts and sources so you spot stories sooner in the day
+- [x] Pre-approve more material in the quote bank and name a backup approver
 - [ ] Pitch more reporters per story
 - [ ] Stop logging no-go decisions to save time
 
@@ -138,8 +138,8 @@ Start your quote bank. In 15 minutes, write five standing positions of one or tw
 **Why:** The limit keeps the response moving without letting an unreviewed claim out. Silence releases only what was approved in advance.
 
 ### Q3. Over a quarter you pitched within two hours on nine of ten stories and got one reply. What is the most sensible conclusion?
-- [x] Speed is working; the angles or the choice of reporters need attention
-- [ ] The two-hour target should be cut to one hour
+- [x] Speed is working; the angles or reporter choices need attention
+- [ ] The two-hour target is too generous and should be cut to one hour
 - [ ] The approval step is too slow
 - [ ] Reactive PR does not work in your industry
 

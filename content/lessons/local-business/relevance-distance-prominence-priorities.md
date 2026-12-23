@@ -79,13 +79,13 @@ PROMINENCE
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Spoke and Sprocket is a bicycle repair shop on the east side of a mid-sized town. The owner searches "bike repair" at the counter, sees the shop in first place, and assumes the map is handled.
+*Hypothetical business; numbers are illustrative.* Hem & Stitch is a clothing alterations shop on the east side of a mid-sized town. The owner searches "clothing alterations" at the counter, sees the shop in first place, and assumes the map is handled.
 
-The grid says otherwise. For "bike repair" the shop is 1st at its own door, 2nd to the east, 3rd to the south, 6th to the north and 9th to the west. For "e-bike service", a growing part of the workshop's income, it does not appear at any of the five points.
+The grid says otherwise. For "clothing alterations" the shop is 1st at its own door, 2nd to the east, 3rd to the south, 6th to the north and 9th to the west. For "wedding dress alterations", a growing part of the shop's income, it does not appear at any of the five points.
 
-Two different problems. The first is partly distance: the western point is beside a rival shop, and the owner decides not to fight for it. The north is worth fighting for, so the owner scores the three shops above. Relevance is level. On prominence, all three have more recent reviews, and Spoke and Sprocket's latest is five months old.
+Two different problems. The first is partly distance: the western point is beside a rival shop, and the owner decides not to fight for it. The north is worth fighting for, so the owner scores the three shops above. Relevance is level. On prominence, all three have more recent reviews, and Hem & Stitch's latest is five months old.
 
-The second problem is pure relevance. The profile lists no e-bike service at all, and the website mentions it in one line on the homepage. That is fixed first: the service is added to the profile and given its own page. Then the shop begins asking every workshop customer for a review at pickup.
+The second problem is pure relevance. The profile lists no bridal service at all, and the website mentions it in one line on the homepage. That is fixed first: the service is added to the profile and given its own page. Then the shop begins asking every customer for a review at the final fitting.
 
 ## Common Mistakes
 
@@ -111,7 +111,7 @@ Sketch your trade area on paper and mark five points. For your single most valua
 ### Q2. Your grid shows 2nd place at four points and 8th at the western edge, where a competitor's shop stands. Relevance and prominence scores are level with theirs. What is the sensible decision?
 - [ ] Add the western suburb's name to your business name
 - [ ] Rent a mailbox address in the west
-- [ ] Double your review requests until you overtake them
+- [ ] Double your review requests and keep going until you overtake them at that point
 - [x] Accept that point as theirs and put effort where a gap can be closed
 
 **Why:** When the only difference is distance, there is nothing legitimate to move. Name stuffing and fake addresses break platform rules, and effort is better spent on gaps you can close.

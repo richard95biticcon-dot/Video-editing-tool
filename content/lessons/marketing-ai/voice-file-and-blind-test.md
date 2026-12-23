@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A model cannot follow "warm but professional". It can follow five passages of your real writing with notes on what makes them yours, plus rules it can check a sentence against. Then you stop guessing whether it worked: you put mixed samples in front of a reader and count how often they can tell the difference.
+Adjectives such as "warm but professional" give a model nothing to copy. Five passages of your real writing, with notes on what makes them yours and rules it can check a sentence against, do. Then you stop guessing whether it worked: you put mixed samples in front of a reader and count how often they can tell the difference.
 
 ## The Baseline
 
@@ -60,6 +60,7 @@ Collect ten pieces of similar length and type: five written by a human in the vo
 
 | Sorter gets right | Reading |
 | --- | --- |
+| 0-3 of 10 | The sorter can tell the two groups apart but has them reversed. Read the underlined lines, as for 7-8. |
 | 4-6 of 10 | Close to guessing. The file is working for this content type. |
 | 7-8 of 10 | Something is giving it away. Read the underlined lines. |
 | 9-10 of 10 | The file is not carrying the voice. Rebuild the passages and contrasts. |
@@ -109,7 +110,7 @@ Find three passages you wrote without AI in three different situations. Under ea
 
 ### Q1. Your sorter correctly labels 9 of 10 pieces and underlines a different kind of line each time. What is the best next move?
 - [ ] Add one rule for each underlined line and retest
-- [ ] Switch sorters, because this one is unusually sharp
+- [ ] Switch sorters, because this one is unusually sharp and the score is not typical
 - [x] Rebuild the core of the file, starting with the passages and contrasts
 - [ ] Accept the result, since readers rarely look that closely
 
@@ -117,8 +118,8 @@ Find three passages you wrote without AI in three different situations. Under ea
 
 ### Q2. Why should the five passages come from different situations?
 - [ ] So the file reaches a full page
-- [x] So the model can tell what stays constant from what shifts with the situation
-- [ ] Because models ignore examples that are similar
+- [x] So the model can separate the constant voice from the shifting tone
+- [ ] Because models ignore any examples that look too similar to one another
 - [ ] To give the sorter more variety in the blind test
 
 **Why:** Variation across situations shows the stable voice underneath changing tone, and stops the model from copying one format.

@@ -12,7 +12,6 @@ export default function LessonDiscussion(_props: { lessonId: string; lessonTitle
         icon={MessagesSquare}
         title="No discussion yet"
         description="Questions and notes about this lesson appear here."
-        
       />
     </Card>
   );

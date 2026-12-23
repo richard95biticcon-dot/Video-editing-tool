@@ -144,7 +144,7 @@ Those marked names are your first calls.
 ### Q1. A long-standing customer scores you 9 but their usage has halved over two months. What should you do?
 - [ ] Nothing; a 9 is a promoter
 - [ ] Ask them for a referral while they are happy
-- [x] Contact them personally to find out what has changed
+- [x] Contact them to ask what has changed
 - [ ] Send the survey again to confirm the score
 
 **Why:** Stated happiness is checked against behavior. A high score with falling usage is the polite-drifter cell, and the behavior is the stronger signal.

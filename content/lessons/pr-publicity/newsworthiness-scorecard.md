@@ -77,7 +77,7 @@ Find the lowest factor, pick the lever that raises it, and score again. Never ra
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Pedalroot makes children's bicycles and sells them through independent shops. The idea: "Pedalroot launches a new range of lightweight bikes." Target outlet: a regional daily newspaper.
+*Hypothetical business; numbers are illustrative.* Littlestride makes children's school shoes and sells them through independent shoe shops. The idea: "Littlestride launches a new range of wide-fit school shoes." Target outlet: a regional daily newspaper.
 
 | Factor | Score | Reason |
 | --- | --- | --- |
@@ -86,14 +86,14 @@ Find the lowest factor, pick the lever that raises it, and score again. Never ra
 | Proximity | 2 | The factory is in the region |
 | Prominence | 0 | Unknown company |
 | Tension | 0 | None |
-| Novelty | 1 | Lighter, but bikes launch constantly |
+| Novelty | 1 | A wider fit, but shoe ranges launch constantly |
 | Human interest | 0 | No person |
 
 Total 3, with impact at zero. Drop it, or rebuild it.
 
-The team rebuilds. **Data:** Pedalroot has run free bike-check days at 14 local primary schools and recorded that, of 310 bikes inspected, 127 were the wrong size for the child riding them. **Timing:** schools return in three weeks and several run cycle-to-school schemes. **Person:** the mechanic who ran every check day, a former school caretaker, will be photographed and interviewed.
+The team rebuilds. **Data:** Littlestride has run free foot-measuring days at 14 local primary schools and recorded that, of 310 children measured, 127 were wearing shoes of the wrong size. **Timing:** schools return in three weeks and parents are buying school shoes now. **Person:** the fitter who ran every measuring day, a former school caretaker, will be photographed and interviewed.
 
-New idea: "Four in ten bikes checked at local primary schools were the wrong size, says the mechanic who inspected them, ahead of the new term."
+New idea: "Four in ten children measured at local primary schools were wearing the wrong shoe size, says the fitter who measured them, ahead of the new term."
 
 Re-scored: timeliness 2, impact 2, proximity 2, prominence 0, tension 1, novelty 2, human interest 2. Total 11. Pitch it. The new range now appears as a line of context, not the story.
 
@@ -114,7 +114,7 @@ Take the announcement you most want covered. Write it as one plain sentence, nam
 ### Q1. Your idea scores 12 for a trade magazine, but impact on its readers is 0. What do you do?
 - [ ] Pitch it, because 12 is above the threshold
 - [ ] Pitch it to a larger outlet instead
-- [x] Hold it and rebuild until readers are affected, because the override applies
+- [x] Hold it and rebuild; the override applies
 - [ ] Add a stronger headline and pitch it
 
 **Why:** The override says zero reader impact means no pitch at any total. The fix is to change the substance so readers have a stake.
@@ -128,9 +128,9 @@ Take the announcement you most want covered. Write it as one plain sentence, nam
 **Why:** Only timing, data or the person at the center can raise a score. New data lifts novelty and impact; adjectives and volume change nothing.
 
 ### Q3. The same story scores 11 for a local paper and 4 for a national business title. What does that tell you?
-- [x] Newsworthiness depends on the outlet's readers, so pitch the local paper and rebuild before going national
+- [x] Pitch the local paper and rebuild before going national
 - [ ] The scorecard is unreliable
 - [ ] The story is strong enough for both
-- [ ] National titles are biased against small companies
+- [ ] National titles are biased against small companies, so do not pitch them
 
 **Why:** Proximity, impact and prominence are judged from the reader's position. A different reader produces a different, equally valid score.

@@ -94,7 +94,7 @@ Readers know they are struggling but have read plenty of generic management advi
 | --- | --- | --- | --- | --- | --- |
 | 1 | "do something else first" | Secret | Mechanism | Names the expectations reset: a 40-minute session agreeing what the team stops asking the manager to do | Paid |
 | 2 | "settle in fastest" | Promise | Proof | Two student accounts, but neither mentions speed | Weak |
-| 3 | "why delegating more backfires" | Question | Nowhere | — | Unpaid |
+| 3 | "told to delegate more" (implies: what is wrong with delegating first?) | Question | Nowhere | — | Unpaid |
 
 Fixes: the proof section gained a student account describing her first calm week by week five. Row 3 was paid with a short paragraph in the problem section rather than cut, because the question was doing real work in the lead.
 

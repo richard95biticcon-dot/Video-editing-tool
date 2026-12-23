@@ -115,7 +115,7 @@ Pick the niche you are leaning toward and write down, from memory, what three pe
 
 ### Q2. A niche scores 5 on depth with about 600 buyers. Every neighbouring group would need a substantially different product. What should you conclude?
 - [ ] Enter it; depth is all that matters
-- [x] It fails the widening-path check, so look for a well with a connected neighbour or accept it as a deliberately small business
+- [x] It fails the widening-path check: find a well with a connected neighbour, or accept a small business
 - [ ] Broaden the niche until depth falls to 3
 - [ ] Skip the depth test next time and rely on breadth
 

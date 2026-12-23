@@ -70,7 +70,7 @@ Depth is an asset until the ground under it moves. Score your specialty once a y
 
 ## Worked Example
 
-*Hypothetical person and business; numbers are illustrative.* Imani has spent six years running paid social for Cairn & Kettle, an online camping-cookware retailer. She is the person everyone asks about one ad platform's campaign settings.
+*Hypothetical person and business; numbers are illustrative.* Imani has spent six years running paid social for Cairn & Ember, an online camping-cookware retailer. She is the person everyone asks about one ad platform's campaign settings.
 
 Her evidence: three strong results, all in paid social creative testing. Demand check: of twenty senior posts, fourteen ask for creative strategy across channels, and only five ask for platform operation as the main skill. She is in Commit, but committed to the wrong layer.
 
@@ -98,13 +98,13 @@ Draw the three-row stage table on a page. Under it, write your three best result
 - [ ] Commit, because SEO demand is visible in job posts
 - [ ] Move to the Widen stage and study finance
 - [x] Stay in Sample, because results and breadth do not yet point clearly at SEO
-- [ ] Avoid specializing permanently, because range always beats depth
+- [ ] Turn it down and avoid specializing permanently, because range always beats depth
 
 **Why:** Commit requires results and demand to agree. Demand alone, with one channel and one business model sampled, means the sampling period is not finished.
 
 ### Q2. Your specialty scores one narrowing point: tools now do most of the execution. Demand is still growing and it spans several platforms. What is the right adjustment?
-- [x] Shift about ten points of your budget toward exploring the judgment layer above the execution
-- [ ] Abandon the specialty and return to a full sampling year
+- [x] Shift about ten points of your budget toward the judgment layer above the execution
+- [ ] Abandon the specialty and return to a full sampling year, since execution was where its value sat
 - [ ] Change nothing until a second signal appears
 - [ ] Double the time spent mastering the tools
 

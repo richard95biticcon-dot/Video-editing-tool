@@ -113,10 +113,10 @@ Write the purpose line for one event you could host in the next six weeks, filli
 ## Quiz
 
 ### Q1. Which of these is a purpose in the sense this lesson uses, as opposed to a category?
-- [ ] A customer appreciation evening for everyone who loves the shop
+- [ ] A customer appreciation evening for everyone who loves the shop, with drinks, music and a thank-you from the owner
 - [ ] Our annual open day with refreshments
 - [ ] A product launch night
-- [x] An evening to help new parents in the area fit and check a car seat before the baby arrives, not aimed at grandparents or resellers
+- [x] An evening to help expectant parents nearby fit and check a car seat, not aimed at resellers
 
 **Why:** It names a specific group, a specific thing they will do and who is left out, so it determines the guest list and format. The others describe a type of event.
 

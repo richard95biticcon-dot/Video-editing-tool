@@ -87,7 +87,7 @@ Criteria:
 - **Standard:** addresses the specific point the reviewer raised.
 - **Standard:** under 80 words, with the clinic phone number.
 
-The baseline run passes 14 of 20. Two failures are critical: the draft thanks a reviewer for coming in for a root canal. She rewrites the prompt to forbid restating treatment. The rerun passes 17 of 20, with all critical criteria clean, but one previously passing reply is now so cautious it ignores the reviewer's point. She fixes the instruction, reruns all 20, gets 19, and ships.
+The baseline run passes 14 of 20. Two of the failures are critical: in both, the draft thanks the reviewer for coming in for a named treatment. She rewrites the prompt to forbid restating treatment. The rerun passes 17 of 20, with all critical criteria clean, but one previously passing reply is now so cautious it ignores the reviewer's point. She fixes the instruction, reruns all 20, gets 19, and ships.
 
 Only then does stage 2 begin: for a month, two reply styles that both cleared the set are alternated, and she compares how many reviewers update their rating.
 
@@ -121,10 +121,10 @@ Choose one AI workflow. Paste 10 random real inputs from the last month into a s
 
 **Why:** The golden set decides what is safe to ship. Which version wins is a stage 2 question answered by market results.
 
-### Q3. Which of these is a usable pass criterion?
-- [x] The reply quotes no price that is absent from the supplied price list
-- [ ] The reply feels on brand
-- [ ] The reply is high quality
-- [ ] The reply would impress the founder
+### Q3. A new prompt version lifts the pass rate from 17 to 19 of 20, but one of the two failing cases breaks a critical criterion. What do you do?
+- [x] Hold it back, fix the cause and rerun all 20
+- [ ] Ship it, because the pass rate is higher than the current version
+- [ ] Ship it and log the failing case for the next revision
+- [ ] Drop that case from the set, since it is an unusual input
 
-**Why:** A criterion must be a yes or no check that two people would apply identically. The others depend on unstated personal judgment.
+**Why:** The ship rule requires every critical criterion to pass on all 20 cases. A higher overall pass rate does not offset a critical failure, and removing the case hides it.

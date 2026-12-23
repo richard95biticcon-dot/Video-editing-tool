@@ -84,13 +84,13 @@ Overrides:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Hollis Payroll sells payroll software to independent restaurants. It has about 3,200 customers and a marketing budget of $400,000 a year. Two products are in development.
+*Hypothetical business; numbers are illustrative.* Hollis Booking sells appointment software to independent hair salons. It has about 3,200 customers and a marketing budget of $400,000 a year. Two products are in development.
 
-**Product A: tip pooling and distribution.** Restaurant owners asked what they would expect say "the same thing, for tips." Fit 2. It serves the same owners in the same weekly pay-run moment: shared entry points 2. A bug would be a payroll bug, which is already the parent's risk: safety 2. No spare budget: 2. Total 8. It launches as **Hollis Tips**, a descriptor and nothing more.
+**Product A: staff shift scheduling.** Salon owners asked what they would expect say "the same calendar, for staff." Fit 2. It serves the same owners in the same moment, planning the week ahead: shared entry points 2. A bug would be a calendar bug, which is already the parent's risk: safety 2. No spare budget: 2. Total 8. It launches as **Hollis Rota**, a descriptor and nothing more.
 
-**Product B: a consumer app that lets restaurant workers draw earned wages early.** Owners are unsure why a payroll vendor would offer their staff money: fit 1. The buyers are workers, not owners, in a short-of-cash moment the brand has no link to: 0. Fee complaints or regulatory attention on wage-advance products could make owners question the payroll product they trust: safety 0. Budget is partly available: 1. Total 2, which reads as a new brand, and the safety override forbids anything closer than endorsed.
+**Product B: a consumer app that lets salon clients pay for treatments in installments.** Owners are unsure why a booking vendor would lend their clients money: fit 1. The buyers are clients, not owners, in a short-of-cash moment the brand has no link to: 0. Fee complaints or regulatory attention on consumer credit could make owners question the booking product they trust: safety 0. A standalone consumer brand is priced at well over the entire current budget, so there is no money for one: 2. Total 3, which reads as an endorsed brand, the closest position the safety override allows.
 
-The team prices a standalone consumer brand at well over the entire current budget. They choose a new name with a small "paid through Hollis Payroll" line shown only inside the employer's setup screens, distribute it through existing restaurant customers instead of consumer advertising, and agree to review after 12 months.
+The team chooses a new name with a small "runs on Hollis Booking" endorsement shown only inside the salon's setup screens, where the owners who trust the parent will see it. They distribute the app through existing salon customers instead of consumer advertising, and agree to review after 12 months.
 
 ## Common Mistakes
 

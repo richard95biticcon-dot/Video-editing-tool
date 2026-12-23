@@ -82,7 +82,7 @@ Submission rate will drop when you add questions. That is expected. The test is 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Alder and Stone designs and builds kitchen remodels. One designer handles all consultations and can run 8 a week. The website form asks for name, email and phone, and brings in about 22 requests a week from $1,100 of weekly ad spend.
+*Hypothetical business; numbers are illustrative.* Alder and Stone designs and builds loft conversions. One designer handles all consultations and can run 8 a week. The website form asks for name, email and phone, and brings in about 22 requests a week from $1,100 of weekly ad spend.
 
 Load ratio: 22 / 8 = 2.75. Capacity is the constraint by a wide margin. Consultations are booked three weeks out, and around 6 of every 22 requests turn out to be qualified.
 
@@ -99,10 +99,10 @@ Owners with a start date inside twelve months and a range at or above the minimu
 | Submissions per week | 22 | 13 |
 | Consultations booked | 8 (queue of 14) | 7 |
 | Qualified leads per week | 6 | 5.5 |
-| Designer hours on leads | 16 | 14 |
-| Cost per qualified lead at $60 an hour | about $343 | about $353 |
+| Designer hours on leads | 20 (16 in consultations, 4 rescheduling the queue) | 14 |
+| Cost per qualified lead at $60 an hour | about $383 | about $353 |
 
-On cost alone it is nearly a tie. But the wait for a consultation fell from three weeks to four days, and consultation slots stopped going to people who could not hire them. With a queue gone, they can now raise ad spend, which was pointless before. The friction did not create leads; it cleared the constraint.
+Cost per qualified lead fell about 8 percent while qualified leads roughly held, so by the rule the test is won. The larger gain does not show in that number: the wait for a consultation fell from three weeks to four days, and consultation slots stopped going to people who could not hire them. With the queue gone, they can now raise ad spend, which was pointless before. The friction did not create leads; it cleared the constraint.
 
 ## Common Mistakes
 
@@ -119,7 +119,7 @@ Compute your load ratio: count new leads from the last four weeks, divide by fou
 ## Quiz
 
 ### Q1. A solo consultant gets 5 enquiries a week and has time for 12 discovery calls. A peer advises adding qualifying questions to the form. What should she do?
-- [ ] Add three questions to improve lead quality
+- [ ] Add three qualifying questions now, so lead quality is already high by the time volume grows
 - [x] Keep the form short or shorten it, and qualify during the calls she has time for
 - [ ] Add a budget field only
 - [ ] Remove the form and publish her phone number instead
@@ -129,7 +129,7 @@ Compute your load ratio: count new leads from the last four weeks, divide by fou
 ### Q2. After adding two questions, submissions fall 40 percent, qualified leads fall 5 percent and follow-up hours fall by a third. How do you read the test?
 - [ ] A failure, because submissions dropped
 - [ ] Inconclusive until submissions recover
-- [ ] A failure, because any loss of qualified leads is unacceptable
+- [ ] A failure, because any loss of qualified leads is unacceptable however many hours are saved
 - [x] A likely win: qualified leads held while the cost to produce each one fell
 
 **Why:** Submission rate is the wrong scoreboard. Cost per qualified lead improved because hours fell far more than qualified leads did.

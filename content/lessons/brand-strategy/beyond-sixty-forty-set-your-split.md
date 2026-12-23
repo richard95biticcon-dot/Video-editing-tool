@@ -74,7 +74,7 @@ The step limit matters: activation pays this quarter's bills.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Solar installs home solar systems in one region. It is six years old, sells through in-home consultations, prices above local competitors and spends $20,000 a month. An audit shows 15 percent brand, 85 percent activation, nearly all of it lead-generation ads to people requesting quotes.
+*Hypothetical business; numbers are illustrative.* Calder Solar installs home solar systems in one region. It is six years old, sells through in-home consultations, prices above local competitors and spends $20,000 a month. An audit shows 15 percent brand, 85 percent activation, nearly all of it lead-generation ads to people requesting quotes.
 
 Adjustments from 60:
 
@@ -86,7 +86,7 @@ Adjustments from 60:
 
 Target: **75 percent brand**, which is also the ceiling. The owner does not jump there. Leads from activation fill the installers' diaries, so the plan moves 10 points a quarter: 25 percent brand next quarter ($5,000 a month), funded by cutting the lead sources with the worst cost per signed contract.
 
-Base sales are defined as contracts from referrals, direct enquiries and brand-name search. That figure has averaged nine contracts a month. In six months the owner will compare it with nine. If it has not moved, the review rule still points toward brand, and the next 10-point step goes ahead. If it has risen and the sales team cannot return calls within a day, the step pauses.
+Base sales are defined as contracts from referrals, direct enquiries and brand-name search. That figure has averaged nine contracts a month. In six months the owner will compare it with nine. If it is flat at that first review, the rule says hold, which here means staying on the planned path; flat again at the second review would call for the move toward brand the plan is already making. If it has risen and the sales team cannot return calls within a day, the next step pauses.
 
 ## Common Mistakes
 
@@ -119,8 +119,8 @@ On one page, write: your current split, the table rows that apply to you with th
 **Why:** The rule is tied to base sales over six months. Blended monthly return falls when more money goes to slow-acting work, which is expected.
 
 ### Q3. A freelance designer has eight marketing hours a week and no ad budget. How does this lesson apply?
-- [x] Split the hours by function, giving the brand share to content for strangers in the category with no ask
-- [ ] It does not apply without media spend
+- [x] Split the eight hours by function, as you would split money
+- [ ] It does not apply until there is media spend to divide between the two jobs
 - [ ] Spend all eight hours on outreach until an ad budget exists
 - [ ] Count any post on social media as brand time
 

@@ -70,7 +70,7 @@ The last line matters most. If you cannot say what the lower rung would lose, us
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow sells houseplants online and wants to cut the number of customers who write in after three weeks saying their plant is dying. The owner's first instinct is an AI-written care email for each of 6,000 customers, mentioning their name, town and local weather.
+*Hypothetical business; numbers are illustrative.* Greenledge sells houseplants online and wants to cut the number of customers who write in after three weeks saying their plant is dying. The owner's first instinct is an AI-written care email for each of 6,000 customers, mentioning their name, town and local weather.
 
 She runs the rule on four differences.
 

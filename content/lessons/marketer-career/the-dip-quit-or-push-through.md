@@ -84,7 +84,7 @@ How you leave becomes part of your reputation. Three duties:
 
 *Hypothetical person and business; numbers are illustrative.* Sunniva left an agency eighteen months ago to freelance as a retention marketer for independent fitness studios. Income is below her old salary and she lies awake wondering whether to take a job.
 
-Her indicators over six months. Learning rate: rising. She built her first win-back sequence tied to class attendance data and got it wrong twice in new ways. Career capital: rising. Two documented results, one showing lapsed members returning at a studio called Northgate Climb. Market demand: flat. Studio owners like the work but most have budgets for one small project, and enquiries are steady at about two a month.
+Her indicators over six months. Learning rate: rising. She built her first win-back sequence tied to class attendance data and got it wrong twice in new ways. Career capital: rising. Two documented results, one showing lapsed members returning at a studio called Stillpoint Yoga. Market demand: flat. Studio owners like the work but most have budgets for one small project, and enquiries are steady at about two a month.
 
 Two rising, one flat: a dip, with a specific obstacle. The skill is real; the buyer is too small. Her change is to offer the same work to small studio chains with five or more locations.
 
@@ -110,7 +110,7 @@ Pick the job, niche or specialty you have doubted most this year. Rate the three
 - [ ] A dip, because demand is steady
 - [ ] Neither, because the pay is good
 - [x] A dead end, because learning and career capital have been flat
-- [ ] A dip, because three years is too soon to judge
+- [ ] A dip, because three years is too soon to judge a role that pays this well
 
 **Why:** Flat learning and flat capital across repeated reviews mark a dead end regardless of pay. Comfort hides it.
 
@@ -124,7 +124,7 @@ Pick the job, niche or specialty you have doubted most this year. Rate the three
 
 ### Q3. Your learning rate and career capital are both rising, but demand for your specialty is clearly falling. What is the best response?
 - [x] Keep building the skill and look for a different market or application for it
-- [ ] Push through, because rising learning proves it is a dip
+- [ ] Push through unchanged, because rising learning and capital prove it is a dip that will pay off
 - [ ] Abandon the skill entirely and start over
 - [ ] Wait for demand to recover before deciding anything
 

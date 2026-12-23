@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Any single measure of demand can mislead you, and each one misleads in a different direction. Require three measures that come from different behaviour (what people look up, what they talk about, what they pay for) and believe a market only when they agree. When they disagree, the pattern of disagreement is itself the finding.
+Any single measure of demand can mislead you, and each one misleads in a different direction. Require three measures that come from different behaviour (what people look up, what they talk about, what they pay for) and believe a market outright only when they agree. When they disagree, the pattern of disagreement is itself the finding.
 
 ## The Baseline
 
@@ -34,7 +34,7 @@ Search data has two blind spots that have grown wider.
 
 **Much discovery never reaches a search engine.** People ask a community, watch short videos, or put the question to an AI assistant. None of that appears in keyword volume. A market can be busy and almost invisible in search.
 
-The fix is the **three-signal rule**: a market passes only when three independent signals agree.
+The fix is the **three-signal rule**: check three independent signals, pass a market outright only when all three agree, and when they disagree let the pattern decide.
 
 | Signal | The behaviour | Where to read it | Its own weakness |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Conflict pattern (if any): ______________________
 Decision: Pass / Investigate / Fail
 ```
 
-Rate a signal **Strong** only if you could show the evidence to a sceptic: a steady or rising trend, the same question asked by at least ten different people, or at least three paid offerings with signs of buyers.
+Rate a signal **Strong** only if you could show the evidence to a sceptic: meaningful volume on a steady or rising trend, the same question asked by at least ten different people, or at least three paid offerings with signs of buyers.
 
 ### When the signals disagree
 

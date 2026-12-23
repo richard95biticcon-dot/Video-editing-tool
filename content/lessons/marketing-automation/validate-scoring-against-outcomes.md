@@ -101,7 +101,7 @@ These cut-offs are rules of thumb, not statistical guarantees.
 
 It rises, then falls at the top. The signal test explains why. "Requested a sample kit": 11 wins from 70 leads, about 16 percent, against 9 from 330 without it, under 3 percent. Strong lift. "Downloaded the packaging design guide", worth 25 points: 5 wins from 110, against 15 from 290. Both are near 5 percent, so no lift at all. Most of the 75-plus band got there through the guide and repeat downloads; many were design students and freelancers.
 
-The analyst removes the guide's points and reruns the table. The top band shrinks to 22 leads, so she merges it with the one below: 112 leads, 11 won, about 10 percent, against 9 of 288 below the threshold, about 3 percent. With 20 wins in total, she labels the finding directional, keeps the threshold at 50, and schedules a recheck on the next two quarters of leads before touching any weights.
+The analyst removes the guide's points and reruns the table. The top band shrinks to 22 leads, so she merges it with the one below: 112 leads, 11 won, about 10 percent, against 9 of 288 below the threshold, about 3 percent. With only 20 wins in total, right at the cut-off, she labels the finding directional, keeps the threshold at 50, and schedules a recheck on the next two quarters of leads before touching any weights.
 
 ## Common Mistakes
 
@@ -119,7 +119,7 @@ Export last year's leads with score and outcome. Split them into two groups only
 
 ### Q1. Your band table shows 4%, 5%, 4% and 5% conversion from lowest to highest band, each with over 100 leads. What should you conclude?
 - [ ] The threshold should be raised to the top band
-- [ ] The model works because the top band is not the lowest
+- [ ] The model works, because the top band converts at 5% against 4% in the bottom band, a quarter better
 - [ ] More points should be added to every signal
 - [x] The score is not predicting outcomes and needs rebuilding from signals that show lift
 

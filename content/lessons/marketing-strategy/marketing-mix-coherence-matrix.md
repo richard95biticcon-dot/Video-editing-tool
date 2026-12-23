@@ -106,7 +106,6 @@ Resolution:
 
 The count becomes five reinforcing, four neutral and one conflict with an end date.
 
-
 ## Common Mistakes
 
 - **Reviewing elements one at a time.** Good individual scores prove nothing about fit. Rate the pairs.
@@ -129,8 +128,8 @@ Write your reference line and the five elements in one sentence each. List the t
 **Why:** Ratings are made against the reference line; discounting undermines a premium position but is consistent with a low-price one.
 
 ### Q2. Your premium price supports your position, but an exclusive retail contract places you in a store your target never visits. Neither can change for a year. What does the method say?
-- [ ] Add a new campaign to drive the target to that store
-- [x] Revisit the target and position, because a conflict neither side can resolve means the stated strategy is not the one in operation
+- [ ] Add a new campaign that spends the year driving the target segment to that store
+- [x] Revisit the target and position; the stated strategy is not the one in operation
 - [ ] Rate the pair as neutral and move on
 - [ ] Cut the price to match the store's shoppers
 
@@ -138,7 +137,7 @@ Write your reference line and the five elements in one sentence each. List the t
 
 ### Q3. A team proposes a flash-sale partnership while one -1 remains unresolved. What happens under the gate?
 - [x] It waits until the existing conflict is resolved, and is then rated against all five elements
-- [ ] It is approved if its forecast return is high enough
+- [ ] It is approved if its forecast return is high enough to outweigh the cost of the open conflict
 - [ ] It is approved as long as it does not involve price
 - [ ] It is rejected permanently
 

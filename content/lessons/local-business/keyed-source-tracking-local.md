@@ -81,14 +81,14 @@ Working rule: while the untraced share is above about one in four, fix the track
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Millbrook Tyre and Auto gets customers three ways: calls, drive-ins and a handful of online bookings. The owner spends on search ads, a door-drop flyer and a banner at the football club, and has no idea which one works.
+*Hypothetical business; numbers are illustrative.* Millbrook Mower Repair services lawnmowers and garden machinery. Customers arrive three ways: calls, walk-ins carrying a machine and a handful of online bookings. The owner spends on search ads, a door-drop flyer and a banner at the cricket club, and has no idea which one works.
 
 The key register is set up in an afternoon:
 
 - **Search ads:** their own tracking number, used only in the ads and on the ad landing page.
-- **Flyer:** code DOOR20 for a free tyre and brake check, plus a QR code to a tagged booking link.
+- **Flyer:** code DOOR20 for a free blade and belt check, plus a QR code to a tagged booking link.
 - **Business profile:** a tagged website link; the phone number stays the main line.
-- **Football club banner:** code CLUB.
+- **Cricket club banner:** code CLUB.
 - **Everyone:** the intake question, added as a required field on the job card.
 
 Week four's log:
@@ -129,7 +129,7 @@ Write a key register for your business: list every source currently running, and
 
 ### Q2. This month's log shows 38 percent of new customers untraced. The owner wants to cut the flyer because it shows few traced customers. What should happen first?
 - [ ] Cut the flyer, since traced results are all that count
-- [ ] Split the untraced customers evenly across all sources
+- [ ] Split the untraced customers evenly across all sources so that every row of the log adds up
 - [ ] Stop logging until results look clearer
 - [x] Fix the tracking, starting with the intake question, before deciding anything from the log
 

@@ -120,7 +120,7 @@ Open a blank sheet, add the nine column headings, and enter your five highest-vo
 
 ### Q2. During a handoff test, the reader cannot say what removes a contact from a sequence early. What is the right response?
 - [x] Check the automation for its exit conditions, fix any gap, and rewrite the row
-- [ ] Give the reader access to the tool so they can work it out next time
+- [ ] Give the reader access to the tool so they can look up the exit logic themselves next time
 - [ ] Add a longer step-by-step description of every email
 - [ ] Accept it, since only the builder needs to know the exit logic
 

@@ -119,8 +119,8 @@ For one offer, fill in four numbers: margin per sale, cost per claim, current mo
 **Why:** Gain is 6 x $300 = $1,800. A claim returns the whole $500 while the delivery cost stays spent, so 1,800 / 500 = 3.6 claims.
 
 ### Q2. Three weeks into a pilot of a 90-day guarantee, sales are up sharply and nobody has claimed. What should you conclude?
-- [ ] The guarantee is profitable, so roll it out everywhere
-- [x] Nothing yet about claims; keep the pilot contained until the claim window has closed
+- [ ] The guarantee is clearly profitable, so roll it out to every segment now
+- [x] Nothing yet about claims; wait for the claim window to close
 - [ ] Claims will be zero, so strengthen the guarantee
 - [ ] The pilot segment was too small to be useful
 
@@ -130,6 +130,6 @@ For one offer, fill in four numbers: margin per sale, cost per claim, current mo
 - [ ] Cancel the guarantee for everyone
 - [ ] Add a restocking fee to discourage claims
 - [ ] Shorten the claim window from 60 to 14 days
-- [x] Fix or stop that source, then recalculate the claim rate without it
+- [x] Fix or stop that source, then recalculate
 
 **Why:** One source produces four times its share of claims, which signals a mismatch between what that partner promises and what you deliver. Removing the cluster addresses the cause and keeps the guarantee for buyers it works for.

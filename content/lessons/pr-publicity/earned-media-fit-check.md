@@ -50,14 +50,14 @@ Answer yes or no.
 
 | Failed question | Use instead |
 | --- | --- |
-| It is a demand gap | Paid ads or outbound to people already looking |
-| No story yet | Owned content, or build the story first (see *Seven Places Your Business Is Hiding News*) |
+| It is a demand gap | Paid ads, or direct outreach to likely buyers |
+| No story yet | Owned content, or build the story first (see *Seven Places Your Business Is Hiding News: Build a 90-Day Story Bank*) |
 | You cannot wait | Paid, email to your list, or direct sales |
 | Nobody can be quoted | Customer reviews and case studies until a spokesperson is ready |
 
 ### Tool 2: the job picker
 
-Pick one job. Each has one leading indicator a small team can count without analytics software.
+Pick one job. Each has one leading indicator: an early number that moves before revenue does and shows whether the job is getting done. A small team can count each of these without analytics software.
 
 | PR job | Leading indicator |
 | --- | --- |
@@ -81,20 +81,20 @@ One job means one target outlet type, one message and one number. Two jobs split
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Pawlog makes appointment software for independent veterinary clinics. The founder wants "press" because a competitor was in a national business title.
+*Hypothetical business; numbers are illustrative.* Wrenchlog makes job-booking software for independent car repair garages. The founder wants "press" because a competitor was in a national business title.
 
-Her problem sentence: "We run about 30 demos a month, and half of the clinic owners who go quiet say they have never heard of us."
+Her problem sentence: "We run about 30 demos a month, and half of the garage owners who go quiet say they had never heard of us before the demo."
 
 The fit check:
 
 1. Credibility gap? **Yes.** Demos are happening; trust is the stall.
-2. Real story? **Yes.** Pawlog holds anonymised booking data from 220 clinics showing which appointment slots are most often missed.
+2. Real story? **Yes.** Wrenchlog holds anonymised booking data from 220 garages showing which service slots customers most often miss.
 3. Can wait? **Yes.** Cash covers the year.
 4. Reachable and quotable? **No.** The founder travels constantly and her co-founder dislikes interviews.
 
-Three yeses, so she fixes number four first: the head of customer success, a former veterinary nurse, becomes the named spokesperson, with a shared press inbox answered the same day.
+Three yeses, so she fixes number four first: the head of customer success, a former workshop manager, becomes the named spokesperson, with a shared press inbox answered the same day.
 
-Job: **sales credibility**. That rules out the national business title, because clinic owners read veterinary trade publications. Indicator: share of demos in which coverage is mentioned or sent. Baseline: 0 of 30. The sales sheet gets a new yes/no column. Target for the quarter is one trade article built on the missed-appointment data, with the rep sending it before every second call.
+Job: **sales credibility**. That rules out the national business title, because garage owners read motor trade publications, the magazines and sites written for people who work in that industry. Indicator: share of demos in which coverage is mentioned or sent. Baseline: 0 of 30. The sales sheet gets a new yes/no column. Target for the quarter is one trade article built on the missed-booking data, with the rep sending it before every second call.
 
 ## Common Mistakes
 
@@ -111,9 +111,9 @@ Take a sheet of paper. Write your problem sentence with its number, answer the f
 ## Quiz
 
 ### Q1. A new online shop has a product people like once they try it, but almost no site visitors, and it needs sales within three weeks to pay a supplier. What does the fit check say?
-- [ ] Pitch national media, because reach is the problem
+- [ ] Pitch national media, because reach is the problem and national titles have the most of it
 - [ ] Pitch trade media, because it is faster than national
-- [x] Earned media is the wrong tool right now; use paid or direct channels and re-check later
+- [x] Use paid or direct channels now and re-run the check later
 - [ ] Hire a PR agency so the pitching gets done faster
 
 **Why:** This is a demand gap with no time to wait, so it fails questions one and three. No amount of pitching skill changes the timeline of earned media.
@@ -122,7 +122,7 @@ Take a sheet of paper. Write your problem sentence with its number, answer the f
 - [x] The share of sales conversations in which coverage is mentioned or sent
 - [ ] Total number of articles published
 - [ ] Social media followers gained in the quarter
-- [ ] The combined readership of every outlet that covered it
+- [ ] The combined monthly readership of every outlet that covered the firm this quarter
 
 **Why:** The indicator has to sit inside the job. Article counts and readership describe output, not whether prospects trust the firm more.
 

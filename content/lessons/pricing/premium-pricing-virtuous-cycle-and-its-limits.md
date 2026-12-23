@@ -99,8 +99,8 @@ Take your main offer and score the four conditions in the table, writing one pie
 ## Quiz
 
 ### Q1. A consultant scores proof 2, delivery capacity 2, market that can pay 2 and visible differentiation 0. What does the decision rule say?
-- [ ] Raise now, because the total is 6
-- [x] Fix differentiation first, because any zero blocks the increase
+- [ ] Raise now, because the total reaches the threshold of 6
+- [x] Fix differentiation first; a zero blocks it
 - [ ] Raise by half the planned amount
 - [ ] Lower the price until buyers stop comparing
 

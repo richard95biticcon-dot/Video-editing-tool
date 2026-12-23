@@ -32,7 +32,7 @@ Tagging guides usually stop at "add hidden fields". Three problems appear only o
 
 ### Problem 1: The second visit erases the first
 
-Someone finds you through a podcast interview, then returns two weeks later by clicking a retargeting ad and fills in another form. With a single source field, the record now says "paid social" and the podcast vanishes. Keep two sets of fields:
+Someone finds you through a podcast interview, then returns two weeks later by clicking a retargeting ad (an ad shown to people who have already visited your site) and fills in another form. With a single source field, the record now says "paid social" and the podcast vanishes. Keep two sets of fields:
 
 | Field set | Rule | Answers |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ A friend's recommendation, a podcast, a screenshot in a group chat, a link opene
 How did you hear about us?
 ```
 
-Use free text, not a dropdown. Dropdowns invite people to pick whatever is listed first, and they hide answers you did not think of. Store the raw answer in a **Self-reported source** field, and once a month sort the answers into a small picklist field (for example: referral, podcast, search, social, event, other).
+Use free text, not a dropdown. Dropdowns invite people to pick whatever is listed first, and they hide answers you did not think of. Store the raw answer in a **Self-reported source** field, and once a month sort the answers into a small picklist field, meaning one with a fixed list of options (for example: referral, podcast, search, social, event, other).
 
 Self-reported answers and tracked sources will often disagree. Keep both.
 
@@ -64,6 +64,8 @@ medium   = one of a fixed list:  cpc, paid-social, email, organic-social, referr
 campaign = yyyy-mm_offer_audience:  2026-11_free-audit_dentists
 No UTMs present: write "none-captured". Never leave it blank.
 ```
+
+Here `cpc` (cost per click) is the usual label for paid search ads.
 
 ### The context fields
 
@@ -123,7 +125,7 @@ Submit your own main form from a link ending in `?utm_source=test&utm_medium=ema
 - [ ] Delete the self-reported answer, since tracked data is objective
 - [ ] Overwrite the tracked source with "referral"
 - [ ] Ask the contact to confirm which one is correct
-- [x] Keep both, since each captures a different real part of how the person arrived
+- [x] Keep both, since each records a real part of the story
 
 **Why:** The colleague created the interest and the ad was the final click. The fields are designed to hold both because tracking alone misses word of mouth.
 

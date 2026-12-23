@@ -118,7 +118,7 @@ Write your current market at the top of a page and label which core desire it se
 
 **Why:** Needing "or" to describe what buyers want means the first condition fails. A single offer could not fit all of them.
 
-### Q3. A freelancer sells contract-review templates to small agencies. Which business-buyer desire should lead the offer?
+### Q3. A freelancer sells contract templates to small agencies. Most buyers say they bought after a client dispute left an invoice unpaid. Which business-buyer desire should lead the offer?
 - [ ] More revenue, because every business wants growth
 - [ ] Lower cost, because templates are cheaper than lawyers
 - [ ] All three equally, to appeal to the widest range of agencies

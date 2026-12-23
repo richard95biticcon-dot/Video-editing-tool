@@ -116,15 +116,15 @@ Write the events of your customer's year down the left side of a page. Mark each
 
 ### Q2. A consultancy ends each project by emailing the final invoice with no other message. Which change best applies the lesson?
 - [ ] Add a discount code for future work to the invoice
-- [ ] Delay the invoice so the project ends on the last meeting
+- [ ] Delay the invoice by a month so the project appears to end on the final meeting
 - [ ] Send the invoice from a senior partner's address
-- [x] Send a short close-out with the results achieved, credit to the client's team and the next step, with the invoice attached
+- [x] Send a close-out note with results, credit to the client's team and the next step, invoice attached
 
 **Why:** The ending weighs heavily in memory, so it should look back, recognize and point forward. A discount or a different sender leaves the ending administrative.
 
 ### Q3. Which milestone moment combines at least two of the four elements honestly?
-- [x] Showing a client their before-and-after figures at the six-month mark and naming the change their own work produced
-- [ ] Sending every customer the same congratulations email on a fixed date
+- [x] Showing a client their before-and-after figures and naming the change their own work produced
+- [ ] Sending every customer the same congratulations email on a fixed date, whatever they have achieved
 - [ ] Awarding a badge for a milestone the customer has not reached
 - [ ] Mailing a branded pen with the second invoice
 

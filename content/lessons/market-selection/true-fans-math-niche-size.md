@@ -54,7 +54,7 @@ For an $80,000 goal, with an assumed 1 percent fan rate and 10 percent capture r
 | $400 | 200 | 20,000 | 200,000 |
 | $1,000 | 80 | 8,000 | 80,000 |
 
-Two cautions keep the table honest. First, the fan rate is not constant across rows: fewer people will pay $1,000 than $100, so lower the fan rate as you move down and recalculate. Second, a higher row is not automatically the safer row, because a niche that cannot supply 80,000 people cannot supply any of them.
+Two cautions keep the table honest. First, the fan rate is not constant across rows: fewer people will pay $1,000 than $100, so lower the fan rate as you move down and recalculate. Second, the bottom row is not automatically safe: plenty of niches hold fewer than 80,000 people, so you still have to count yours.
 
 ### The platform discount
 
@@ -81,7 +81,7 @@ Kelly's model depends on a direct relationship. A follower on a platform you do 
 - **Tier A, membership only ($180 a year):** 60,000 / 180 = 334 fans. Owned audience: 334 / 0.013 = about 25,700. At a 10 percent capture rate, the niche must hold about 257,000 committed fingerstyle ukulele learners.
 - **Tier B, membership plus quarterly small-group workshops ($600 a year):** 100 fans. She halves the fan rate to 0.65 percent for the higher price. Owned audience: about 15,400. Niche needed: about 154,000.
 
-Her rough count of the niche, taken from the sizes of the main forums, groups and tablature sites with overlap removed, is between 120,000 and 200,000. Tier A fails the pessimistic case. Tier B is borderline but possible.
+Her rough count of the niche, taken from the sizes of the main forums, groups and tablature sites with overlap removed, is between 160,000 and 220,000. Tier A fails even on her high count. Tier B clears her low count, on a fan rate she has already halved as a caution.
 
 The bigger finding is her owned share: 2,400 of 43,400, under 6 percent. She decides to keep the niche, build Tier B, and spend the next quarter moving followers to her list with a free weekly arrangement delivered only by email.
 
@@ -119,6 +119,6 @@ Fill in one row of the fan-math table for your own goal: profit per fan, fans ne
 - [ ] The niche is viable at either price
 - [ ] The niche is not viable at any price
 - [ ] Choose the $100 tier because more people can afford it
-- [x] Only the high tier can work, and only if you can deliver a result worth that price and the fan rate holds up
+- [x] Only the high tier fits, provided the offer is worth that price
 
 **Why:** The low tier needs far more people than exist. The high tier fits the count, but it rests on an offer that justifies the price and on a fan rate adjusted for it.

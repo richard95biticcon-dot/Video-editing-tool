@@ -69,7 +69,7 @@ Weekly check: open leads with no owner = 0
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallybridge sells payroll software to companies with 10 to 500 staff. Amara handles companies with over 100 employees. Ben and Chloe share the rest; Chloe works three days a week. Dev, the operations lead, is the catch-all.
+*Hypothetical business; numbers are illustrative.* Quillbridge sells expense-management software to companies with 10 to 500 staff. Amara handles companies with over 100 employees. Ben and Chloe share the rest; Chloe works three days a week. Dev, the operations lead, is the catch-all.
 
 Their spec: existing owner, then existing account by email domain, then "employees over 100 goes to Amara", then round robin between Ben (weight 5) and Chloe (weight 3), then Dev. The timer is 30 working minutes.
 
@@ -113,7 +113,7 @@ Open your CRM and build one saved view: open leads created in the last 90 days w
 **Why:** Assigning them by hand treats the symptom. A final catch-all guarantees an owner, and fixing the field stops the rule from failing on empty values.
 
 ### Q3. Two reps share a round robin equally. One works two days a week, and her leads regularly wait until she is back. What should change?
-- [x] Weight the round robin by available hours and skip anyone marked out of office
+- [x] Weight the round robin by hours and skip absences
 - [ ] Remove her from routing altogether
 - [ ] Lengthen the reassignment timer so her leads are not moved
 - [ ] Send all leads to the full-time rep and let him share them out

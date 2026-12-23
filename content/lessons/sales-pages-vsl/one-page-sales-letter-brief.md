@@ -25,7 +25,7 @@ Most weak sales pages were weak before the first sentence was typed: the writer 
 
 Dan Kennedy's system in *The Ultimate Sales Letter* does not begin with a headline. Its first steps are to get inside the customer's mind, meaning their worries, wants and daily situation, and then to get inside the offer: its features, benefits and facts. Facing the offer's flaws openly comes next. Writing comes later.
 
-Stefan Georgi's RMBC method puts the work in a similar order: Research, Mechanism, Brief, Copy. Copy is the last of four letters. By the time you draft, you should be assembling material you already hold.
+Stefan Georgi's RMBC method puts the work in a similar order: Research, Mechanism, Brief, Copy. The mechanism is the explanation of how the product gets its result. Copy is the last of four letters. By the time you draft, you should be assembling material you already hold.
 
 ## The Upgrade
 
@@ -67,7 +67,7 @@ SALES LETTER BRIEF                                   Date:
    category, promises delivery cannot keep.
 ```
 
-Field 2 uses the awareness stages from Eugene Schwartz's *Breakthrough Advertising*; a later lesson, "Start Where the Reader Is: Let Awareness Decide Your First Section", shows how the stage sets your opening. Field 3 gets its own lesson next.
+Field 2 uses the awareness stages from Eugene Schwartz's *Breakthrough Advertising*, which run from a reader who does not yet see the problem to one who knows your product and only needs the deal; a later lesson, "Start Where the Reader Is: Let Awareness Decide Your First Section", shows how the stage sets your opening. Field 3 gets its own lesson next.
 
 ### The stop rule
 
@@ -127,8 +127,8 @@ Copy the nine-field template into a document and spend 15 minutes filling it in 
 ## Quiz
 
 ### Q1. A freelancer's brief has a clear offer, a sharp one belief, seven proof items of three kinds, and five objections she wrote from experience without checking any source. What should she do?
-- [ ] Start drafting; the proof inventory is strong enough to carry it
-- [x] Trace the objections to real buyer words before drafting, replacing any she cannot source
+- [x] Trace each objection to real buyer words before drafting
+- [ ] Start drafting; seven proof items of three kinds are strong enough to carry the page
 - [ ] Add more proof until there are ten items
 - [ ] Ask an AI tool to generate more likely objections
 
@@ -137,14 +137,14 @@ Copy the nine-field template into a document and spend 15 minutes filling it in 
 ### Q2. An AI-generated draft includes the line "9 out of 10 clients see results in two weeks." Nothing like it appears in the brief. What is the correct handling?
 - [ ] Keep it, since it is typical of the category
 - [ ] Soften it to "most clients see fast results"
-- [ ] Move it lower on the page where fewer people will notice it
 - [x] Remove it unless your own records can support a specific, true version
+- [ ] Move it lower on the page where fewer people will notice it
 
 **Why:** Any claim not found in the brief's offer, proof or objection fields came from nowhere. Softening an unsupported claim still leaves it unsupported.
 
 ### Q3. Field 8 of a brief reads: "Buy the course or book a discovery call." What does this tell you?
+- [ ] The brief is complete, because offering two routes lets each buyer choose the one that suits them
 - [x] The page is trying to do two jobs and should be split or given one primary action
-- [ ] The brief is complete, because the buyer has a choice
 - [ ] The price is too high
 - [ ] The awareness stage must be wrong
 

@@ -65,7 +65,7 @@ For each bullet, imagine an interviewer asking five things: How was that measure
 
 ## Worked Example
 
-A hypothetical marketer, Tomas, spent two years at Lingua Loft, an invented online language school for adults. The figures are illustrative.
+A hypothetical marketer, Jonas, spent two years at Lingua Loft, an invented online language school for adults. The figures are illustrative.
 
 **Before:**
 
@@ -86,9 +86,9 @@ A hypothetical marketer, Tomas, spent two years at Lingua Loft, an invented onli
 - Set up the first shared content calendar, adopted by all six tutors who write lessons
 ```
 
-Look at what each line is doing. The first is an outcome with a baseline, a time frame, a precise role verb and an honest note on what else was held constant. The second names the collaboration and reports a leading indicator, bookings, without dressing it as revenue. The third and fourth had no result number, so Tomas used scope and adoption from the ladder.
+Look at what each line is doing. The first is an outcome with a baseline, a time frame, a precise role verb and an honest note on what else was held constant. The second names the collaboration and reports a leading indicator, bookings, without dressing it as revenue. The third and fourth had no result number, so Jonas used scope and adoption from the ladder.
 
-One line did not survive. Tomas first wrote "Grew Instagram followers 300%". In the check he admitted the starting point was 400 followers and a tutor's video caused most of the jump. He cut it.
+One line did not survive. Jonas first wrote "Grew Instagram followers 300%". In the check he admitted the starting point was 400 followers and a tutor's video caused most of the jump. He cut it.
 
 ## Common Mistakes
 
@@ -113,15 +113,15 @@ Take the three weakest bullets from your most recent role. In 15 minutes, rewrit
 **Why:** The click-through line claims only what the ads can be shown to have changed, with a baseline and time frame. The sales lift is tangled up with the price cut and would not survive a follow-up question.
 
 ### Q2. You ran the company newsletter for a year but nobody tracked its effect on sales. What should you write?
-- [ ] An estimate of the revenue it probably influenced
+- [ ] An estimate of the revenue it probably influenced, labelled as approximate
 - [ ] Nothing, because an unmeasured activity does not belong on a resume
 - [ ] "Responsible for the company newsletter"
-- [x] A scope or adoption line, such as the list size, send frequency and who relied on it
+- [x] A scope or adoption line: list size, send frequency, who relied on it
 
 **Why:** The fallback ladder gives honest evidence when no outcome number exists. An invented estimate fails the credibility check, and a bare duty says nothing about quality.
 
 ### Q3. A bullet reads: "Increased webinar registrations from 120 to 310 per event in four months." How should a reader classify the metric, and does the bullet need changing?
-- [x] It is a leading indicator, and it is fine as written because it does not pretend to be revenue
+- [x] It is a leading indicator, and it is fine as written
 - [ ] It is an outcome, so it should move to the top of the resume
 - [ ] It is a leading indicator, so it should be removed
 - [ ] It is an outcome only if the word "revenue" is added

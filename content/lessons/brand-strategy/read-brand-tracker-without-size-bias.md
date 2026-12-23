@@ -90,13 +90,13 @@ Questions to cut next wave:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marrow Creek is a regional sparkling-drink brand in a tracker of five brands, 400 category buyers per wave. Its consideration score is 19 percent against the leader's 66, and the board reads this as a crisis.
+*Hypothetical business; numbers are illustrative.* Marrow Creek is a regional yogurt brand in a tracker of five brands, 400 category buyers per wave. Its consideration score is 19 percent against the leader's 66, and the board reads this as a crisis.
 
 The marketer plots the five brands. Marrow Creek's penetration is 8 percent, the leader's is 40, and the trend line gives an expected consideration of 18 for a brand of Marrow Creek's size. The deviation is plus one, well inside a margin of error of roughly five points. Nothing is wrong with consideration that more buyers would not fix.
 
 The attribute grid is more useful. Marrow Creek averages 12 percent across all attributes, the grid averages 20, and "made with real fruit" averages 30 across brands. Expected: 12 times 30 divided by 20, which is 18. Actual: 27. That nine-point surplus also appeared last wave, so it is a real strength and goes on pack fronts and in ads.
 
-The user split finds the weakness. Among non-users, 4 percent link Marrow Creek to "something nicer to drink with dinner", against 9 percent for a rival of similar size. That gap becomes next quarter's creative priority. Eleven generic attributes showed no deviation in two waves and are cut, shortening the survey.
+The user split finds the weakness. Among non-users, 4 percent link Marrow Creek to "something lighter for dessert", against 9 percent for a rival of similar size, in this wave and the last. That gap becomes next quarter's creative priority. Eleven generic attributes showed no deviation in two waves and are cut, shortening the survey.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Take your most recent tracker or brand survey. For one measure, list each brand'
 
 ## Quiz
 
-### Q1. Your brand's "trusted" score rose from 22 to 26 percent. Penetration in the sample rose from 10 to 13 percent, and the score is flat among both users and non-users. What happened?
+### Q1. Your brand's "trusted" score rose from 22 to 25 percent. Penetration in the sample rose from 10 to 16 percent, and the score is flat among both users and non-users. What happened?
 - [ ] The trust campaign worked and should be scaled
 - [x] More respondents are customers, so the total rose without any change in perception
 - [ ] Non-users have started to trust the brand more
@@ -129,7 +129,7 @@ Take your most recent tracker or brand survey. For one measure, list each brand'
 **Why:** A one-point deviation is noise. The gap to the leader reflects brand size, not a specific weakness.
 
 ### Q3. Which tracker question most deserves to stay in the survey?
-- [x] One where the team has agreed in advance what a deviation would lead them to change
+- [x] One with a decision agreed in advance for any deviation
 - [ ] One that has been asked every year since the tracker began
 - [ ] One on which the brand scores higher than its nearest competitor
 - [ ] One with the largest raw difference between the biggest and smallest brand

@@ -77,17 +77,17 @@ Set them beside gestures logged and money spent. This is not proof of cause, sin
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Biscuit & Brush is a dog grooming salon with four staff and around 90 appointments a week. The owner sets a budget of $40 a week with an $8 cap per gesture and a floor of five gestures.
+*Hypothetical business; numbers are illustrative.* Mirror Finish is a car valeting studio with four staff and around 90 bookings a week. The owner sets a budget of $40 a week with an $8 cap per gesture and a floor of five gestures.
 
 Three entries from the first month:
 
-- **Occasion.** A customer mentions at drop-off that the dog was adopted a year ago that week. The groomer ties on a bandana from the drawer and tucks in a card reading "Happy adoption day, Pepper." Cost: $3.
-- **Hard day.** An owner arrives flustered; the dog was sick in the car. A staff member cleans the travel crate while the dog is groomed and says nothing until pick-up. Cost: nothing but ten minutes.
-- **Passion.** A regular mentions that his terrier will be in a village fun dog show on Saturday. The groomer books five extra minutes for a tidy-up of the face and writes "Good luck Saturday" on the receipt. Next visit, the first question is how the show went.
+- **Occasion.** A customer mentions at drop-off that the car will carry his daughter to her wedding on Saturday. The valeter ties white ribbon from the drawer to the door handles and leaves a card on the dashboard reading "Congratulations to the bride." Cost: $3.
+- **Hard day.** A parent arrives flustered; a child was sick in the back seat on the way. A staff member washes the child seat cover while the car is valeted and says nothing until pick-up. Cost: nothing but ten minutes.
+- **Passion.** A regular mentions that he is taking his old convertible to a village classic car show on Saturday. The valeter books five extra minutes to polish the chrome and writes "Good luck Saturday" on the receipt. Next visit, the first question is how the show went.
 
 The month's log holds 23 gestures at a total of $61, well under the $160 available. The owner reads this as a sign that staff are still hesitant about spending and says so at the next meeting.
 
-The monthly count: reviews naming a groomer go from two in the previous month to seven, and new customers naming a referrer at intake go from four to nine. The owner treats one month as an early signal and keeps the budget through the busy pre-holiday weeks.
+The monthly count: reviews naming a team member go from two in the previous month to seven, and new customers naming a referrer at intake go from four to nine. The owner treats one month as an early signal and keeps the budget through the busy pre-holiday weeks.
 
 ## Common Mistakes
 
@@ -113,7 +113,7 @@ Write the three triggers on a card for the staff area. Under each, write one ges
 ### Q2. A nervous first-time client mentions she has a job interview straight after her appointment. Which response fits the system?
 - [x] Finish five minutes early if possible and hand her a card wishing her luck
 - [ ] Give her the standard loyalty leaflet and a discount code
-- [ ] Find her professional profile online and mention her career history
+- [ ] Find her professional profile online and mention her career history to build rapport
 - [ ] Offer a free add-on if she leaves a five-star review afterwards
 
 **Why:** She has revealed an occasion and a hard day, so the right gesture removes pressure and shows she was heard. Researching her online is intrusive, and tying a gift to a review breaks the line.

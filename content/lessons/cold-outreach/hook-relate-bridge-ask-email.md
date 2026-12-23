@@ -110,7 +110,7 @@ Worth me sending over how the overnight schedule works?
 Dara
 ```
 
-Hook 15 words, relate 20, bridge 27 (two over; she accepts it because the second sentence is her only specific), ask 11. The first 12 words are about Marcus's depot. One ask, answerable with "sure". Score: 9, losing a point only if Dara cannot stand behind the claim about nearby depots. She can, so it goes out.
+Hook 15 words, relate 18, bridge 25 (right on the limit, and the second sentence stays because it is her only specific), ask 9: 67 in all. The first 12 words are about Marcus's depot. One ask, answerable with "sure". Score: 10, provided the line about two nearby depots is true. It is, so the email goes out.
 
 ## Common Mistakes
 

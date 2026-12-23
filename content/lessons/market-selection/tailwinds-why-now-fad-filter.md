@@ -86,7 +86,7 @@ Under those conditions the last capable supplier often enjoys loyal customers an
 
 **Option 2: home car-charger installation.** Signals: rising enquiries, housebuilders asking for quotes, two wholesalers adding product lines. Causes: in this illustration, the regional building code will require charger-ready wiring in new homes from next year (S, regulation), and more households own a plug-in car each year, a behaviour unlikely to reverse (S). Attention is modest. Verdict: passes. Why now: "Charger-ready wiring becomes compulsory in new builds next year, which was not the case before." Tripwire: any delay to the code.
 
-**Option 3: servicing old electric storage heaters.** The market shrinks every year as homes switch systems. Yet thousands of units remain in local rental housing, landlords must keep them working, and two of the three local firms that serviced them have stopped. Halden needs no new equipment for the work. All four conditions hold, with perhaps eight years of demand left. Verdict: serve it as a steady side line.
+**Option 3: servicing old electric storage heaters.** The market shrinks every year as homes switch systems. Yet thousands of units remain in local rental housing, landlords must keep them working, and two of the three local firms that serviced them have stopped. Halden needs no new equipment for the work. All four conditions hold, with perhaps eight years of demand left, after which the crew moves fully to charger work. Verdict: serve it as a steady side line.
 
 ## Common Mistakes
 

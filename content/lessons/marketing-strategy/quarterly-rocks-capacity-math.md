@@ -71,9 +71,9 @@ Then estimate each candidate Rock in person-weeks, rank them, and draw a line wh
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbor & Pine makes solid-wood furniture and sells it online and through a showroom. Its marketing team is three people. One annual objective is to grow repeat purchases; another is to raise showroom appointments booked online.
+*Hypothetical business; numbers are illustrative.* Quayside Furniture makes solid-wood furniture and sells it online and through a showroom. Its marketing team is three people. One annual objective is to grow repeat purchases; another is to raise showroom appointments booked online.
 
-**Capacity.** Three people for 13 weeks is 39 person-weeks. Leave and holidays remove 4, leaving 35. The recurring-work audit finds 21 hours a week each on product listings, email sends, social posting, reporting and photo-shoot coordination, which is a little over half of a 40-hour week: about 18 person-weeks. That leaves 17. A 20 percent buffer takes roughly 3. **Rock capacity: 14 person-weeks.**
+**Capacity.** Three people for 13 weeks is 39 person-weeks. Leave and holidays remove 4, leaving 35. The recurring-work audit finds 21 hours a week each on product listings, email sends, social posting, reporting and photo-shoot coordination, which is a little over half of a 40-hour week. Applied to the 35 person-weeks actually worked, that is about 18 person-weeks. That leaves 17. A 20 percent buffer takes roughly 3. **Rock capacity: 14 person-weeks.**
 
 **Candidates.** The team had seven:
 
@@ -117,14 +117,14 @@ Open last week's calendar and task list. Write down every recurring marketing ta
 
 ### Q2. A Rock is described by its owner as 90 percent complete on the last day of the quarter. How is it scored?
 - [ ] As 0.9 of a Rock
-- [ ] As done, since the remaining work is minor
+- [ ] As done, since the remaining work is minor and will be finished within days
 - [ ] It is removed from the count
 - [x] As not done, and the remaining work is re-planned
 
 **Why:** Binary scoring is what makes the completion rate meaningful. Nearly finished work has delivered nothing yet and often hides the hardest part.
 
 ### Q3. A team lead proposes a Rock to rebuild the brand guidelines. No annual objective mentions brand consistency. What should happen?
-- [ ] Accept it because it is clearly valuable
+- [ ] Accept it, because consistent brand guidelines are clearly valuable to every campaign
 - [ ] Accept it if someone volunteers to own it
 - [x] Leave it off the list unless it can be tied to an annual objective
 - [ ] Split it into two smaller Rocks

@@ -105,7 +105,7 @@ Write down every way someone can become a lead in your business. Beside each, wr
 ## Quiz
 
 ### Q1. A contact has downloaded four guides and attended two webinars but never requested contact. Which lane are they in?
-- [ ] Fast lane, because six actions show serious interest
+- [ ] Fast lane, because six separate actions add up to serious buying interest that sales should act on
 - [x] Nurture lane, because none of those actions is a request for a sales interaction
 - [ ] Neither lane, because they should be suppressed
 - [ ] Fast lane, as long as their company is a good fit
@@ -121,7 +121,7 @@ Write down every way someone can become a lead in your business. Beside each, wr
 **Why:** A meaningful split should show clearly different conversion. Similar rates mean the field is not separating people who asked from people who did not.
 
 ### Q3. A strong-fit nurture lead visits the pricing and quote pages in one week without submitting anything. What should happen?
-- [ ] Set Declared intent and start the full call cadence
+- [ ] Set Declared intent and start the full call cadence, because two high-intent pages in one week amount to a request
 - [ ] Do nothing until they fill in a form
 - [x] Trigger a short, personal note offering help, without setting the Declared intent field
 - [ ] Move them to the suppress list for browsing without converting

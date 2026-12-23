@@ -56,7 +56,7 @@ Low performance alone is not on either list. It tells you something is wrong, no
 ### Three verdicts
 
 - **No question answered yes: keep.** Spend the energy on reach instead.
-- **Only question 4 is yes, or the execution is stale but 1 to 3 are clean: refresh.** New story, new scenes, new formats; same idea, same assets, same tagline.
+- **Only question 4 is yes, or the execution is stale while 1, 2, 3 and 5 are clean: refresh.** New story, new scenes, new formats; same idea, same assets, same tagline.
 - **Question 1, 2, 3 or 5 is yes with evidence: replace**, and only the element that failed.
 
 ### The refresh rule
@@ -69,7 +69,7 @@ ASSETS     colors, character, tagline, sound, layout   -> hold
 EXECUTION  this script, this scene, this edit          -> change freely
 ```
 
-A refresh changes the bottom layer only. If a proposal labelled a refresh alters either of the top two, it is a replacement and must go through the gate.
+A refresh changes the bottom layer only. If a proposal labelled a refresh alters either of the top two, it is a replacement and must go through the gate. When the asset itself is what fails a format, such as a logo that cannot be read small, redrawing it is a change to the asset; *Refresh Without Resetting: A Rebrand Protocol That Protects Hard-Won Memory* shows how to do that without losing recognition.
 
 ## How to Apply It
 
@@ -92,10 +92,10 @@ Both reasons are on the does-not-count list, so the team runs the gate.
 - **Question 1.** Last year a debranded test showed the heron alone to 60 cider buyers and 33 named Tidewater. The team repeats it: 35 of 60. Not falling.
 - **Question 2.** Four people named a rival. Small and stable.
 - **Question 3.** No legal issue.
-- **Question 4.** Yes. The heron is drawn in fine line work that turns to grey mush as a small profile image and on a shop thumbnail.
+- **Question 4.** Yes, for the ads and not the heron. The orchard films are wide and slow and carry the line only in a closing voiceover. Cropped for a vertical feed with the sound off, the heron is a speck and the line is never seen.
 - **Question 5.** No.
 
-Verdict: **refresh**. The heron is redrawn with a bolder outline and the same silhouette, pose and grey. The tagline stays. The orchard ads get new scenes shot vertically. The rival's rebrand, if anything, leaves Tidewater as the only illustrated bird on the shelf.
+Verdict: **refresh**. The heron, its grey and the tagline stay exactly as they are. The orchard ads get new scenes shot vertically, with the heron filling the frame in the opening seconds and the line written on screen. The rival's rebrand, if anything, leaves Tidewater as the only illustrated bird on the shelf.
 
 The decision is logged with the two test readings and a note to repeat the test in twelve months.
 
@@ -122,7 +122,7 @@ Pick the one campaign or asset your team has most recently talked about changing
 **Why:** Internal dislike is on the does-not-count list, and an unknown on recognition means test first rather than assume either way.
 
 ### Q2. Buyers shown your debranded pack color name your largest competitor more often than they name you. Which verdict fits?
-- [x] Replace that element, because it is confused with a competitor
+- [x] Replace the color and nothing else
 - [ ] Refresh the execution and keep the color
 - [ ] Keep it, because the color has been used for years
 - [ ] Replace the whole identity so everything is new together

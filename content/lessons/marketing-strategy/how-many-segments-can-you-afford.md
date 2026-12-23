@@ -99,11 +99,11 @@ The head of marketing costs an MVP for bike shops:
 
 Shared costs (website, tools, customer newsletter, brand work) take $30,000 and 30 of the team's 70 productive weekly hours.
 
-- Segments by budget: $90,000 / $48,000 = 1.87, so **1**.
-- Segments by hours: 40 / 14 = 2.85, so **2**.
+- Segments by budget: $90,000 / $48,000 = about 1.9, so **1**.
+- Segments by hours: 40 / 14 = about 2.9, so **2**.
 - Affordable: **1**.
 
-The founder's three-way split would have given each segment $30,000, about 62% of the minimum. That means no trade show, or no supplier templates, in every segment.
+The founder's three-way split would have given each segment $30,000, under two-thirds of the minimum. That means no trade show, or no supplier templates, in every segment.
 
 The sequencing rule they write: *fund garden centres when bike shops reach 40 paying customers with acquisition cost paid back in under 12 months for two consecutive quarters, and the bike-shop program can run on $20,000 a year. Review in four quarters; if payback is still above 18 months, revisit whether bike shops was the right first segment.*
 

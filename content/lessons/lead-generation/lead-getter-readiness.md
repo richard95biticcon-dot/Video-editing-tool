@@ -75,9 +75,9 @@ If you cannot name the constraint, you most likely have a channel that does not 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Gardens designs and builds residential gardens, with an average project worth $14,000. The owner, Priya, gets most enquiries from a free 30-minute planting plan she offers in local homeowner groups. She wants to hire an agency to "do the marketing".
+*Hypothetical business; numbers are illustrative.* Quarry Lane Driveways lays residential driveways and patios, with an average project worth $14,000. The owner, Halima, gets most enquiries from a free 30-minute layout sketch she offers in local homeowner groups. She wants to hire an agency to "do the marketing".
 
-She runs the gate. Playbook: a half-page note, last updated in spring. Fail. Conversion numbers: she has tracked ten weeks. Roughly 40 group replies a week yield 6 planting-plan requests and 1.5 signed projects. Pass. Lead definition: homeowner, garden over 60 square metres, budget stated above $8,000, wants work started within six months. Pass.
+She runs the gate. Playbook: a half-page note, last updated in spring. Fail. Conversion numbers: she has tracked ten weeks. Roughly 40 group replies a week yield 6 sketch requests and 1.5 signed projects. Pass. Lead definition: homeowner, area over 60 square metres, chose a budget range above $8,000, wants work started within six months. Pass.
 
 Two of three, so she does not hire yet. She spends two weeks recording her replies and turning them into a step-by-step document with her five most-used responses.
 
@@ -98,7 +98,7 @@ Write three headings: Playbook, Numbers, Lead Definition. Under each, note where
 
 ### Q1. Your cold email routine has a written playbook and a clear lead definition, but you have only tracked results for the last two weeks, which were strong. What should you do next?
 - [ ] Hire an outreach employee now while results are strong
-- [ ] Brief an agency, because they will bring their own numbers
+- [ ] Brief an agency now, because they will bring their own benchmark numbers and can fill the gap in your data
 - [x] Keep running it yourself and logging results until you have about eight consecutive weeks of data
 - [ ] Recruit affiliates, since they are only paid on results
 
@@ -108,7 +108,7 @@ Write three headings: Playbook, Numbers, Lead Definition. Under each, note where
 - [ ] An employee, to send the invitations faster
 - [x] Affiliates, who can put the webinar in front of audiences the founder cannot reach
 - [ ] An agency, to redesign the webinar slides
-- [ ] Customers, because referrals always convert best
+- [ ] Customers, because referred leads always convert best and the webinar is already popular with attendees
 
 **Why:** The limit described is reach: the existing audience is used up. Affiliates bring their own audiences; more hands or more skill would not add new people.
 

@@ -84,7 +84,7 @@ Last year the money went into two bursts: $11,000 in spring and $10,000 in autum
 
 The owner applies the floor rule. The widest relevant audience is homeowners in the four towns, roughly 60,000 people. The platform estimate suggests reaching them once a week costs about $700, or $36,400 a year. Too much.
 
-Instead of cutting weeks, the owner cuts area: the two towns where most jobs already come from, about 30,000 homeowners, at $350 a week. That is $18,200 for 52 weeks. One simple ad, the orange kestrel logo on a van outside a finished roof, runs all year.
+Instead of cutting weeks, the owner cuts area: the two towns where most jobs already come from, about 30,000 homeowners, at $350 a week. That is $18,200 for 52 weeks. One simple ad, the red kestrel logo on a van outside a finished roof, runs all year.
 
 Of the remaining $5,800, $3,000 adds weight in the six weeks after the usual storm periods, and $2,800 pays for yard signs left at every completed job. Retargeting is dropped. A twice-yearly gutter-check email holds the past-buyer floor.
 
@@ -115,7 +115,7 @@ Sketch a 52-box grid on paper. Shade every week in the past twelve months when a
 ### Q2. Your floor costs twice your budget. Which adjustment keeps the principle intact?
 - [ ] Run the full audience for 26 weeks
 - [x] Halve the geography or audience and keep all 52 weeks
-- [ ] Keep the full audience and reach them once a fortnight in alternating bursts
+- [ ] Keep the full audience and move the money into retargeting so it stretches further
 - [ ] Drop paid media and rely on posts to existing followers
 
 **Why:** The rule is to shrink the area or audience, never the number of weeks, because buyers enter the market in every week.

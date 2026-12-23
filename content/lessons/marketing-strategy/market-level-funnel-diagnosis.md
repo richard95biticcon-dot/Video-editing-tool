@@ -78,20 +78,20 @@ Visit, add to cart and checkout rates describe people who already arrived. That 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rotawise sells staff-scheduling software to independent restaurants. The team believes its problem is closing, because only a handful of trials convert each month, and plans to rebuild the pricing page. First they survey 80 restaurant managers through a hospitality newsletter. The main competitor is Plateplan.
+*Hypothetical business; numbers are illustrative.* Baywise sells job-scheduling software to independent car repair garages. The team believes its problem is closing, because only a handful of trials convert each month, and plans to rebuild the pricing page. First they survey 80 garage owners through a motor-trade newsletter. The main competitor is Torqbook.
 
-| Stage | Rotawise | Ratio | Plateplan | Ratio | Rotawise relative |
+| Stage | Baywise | Ratio | Torqbook | Ratio | Baywise relative |
 | --- | --- | --- | --- | --- | --- |
 | Aware | 48 | 60% of 80 | 64 | 80% of 80 | 0.75 |
 | Consider | 12 | 25% of aware | 40 | 63% of aware | 0.40 |
 | Prefer | 8 | 67% of considerers | 20 | 50% of considerers | 1.33 |
 | Purchase | 6 | 75% of preferrers | 12 | 60% of preferrers | 1.25 |
 
-The smallest number is purchase, at 6. But Rotawise converts preference to purchase better than Plateplan does. The pricing page is not the problem. The gap is consideration: three in four managers who know Rotawise would not shortlist it, a ratio well under half of Plateplan's.
+The smallest number is purchase, at 6. But Baywise converts preference to purchase better than Torqbook does. The pricing page is not the problem. Awareness trails a little (0.75), but the far larger gap is consideration: three in four owners who know Baywise would not shortlist it, a ratio well under half of Torqbook's.
 
-The proxy agrees. Sales notes show few inbound enquiries mention comparing Rotawise with anything; people who arrive have mostly decided already. Follow-up calls with five aware non-considerers reveal a belief that Rotawise is built for chains.
+The proxy agrees. Sales notes show few inbound enquiries mention comparing Baywise with anything; people who arrive have mostly decided already. Follow-up calls with five aware non-considerers reveal a belief that Baywise is built for dealership groups.
 
-The objective becomes: raise consideration among aware independent-restaurant managers from 25% to 40% in twelve months, measured by repeating the survey. The pricing-page rebuild is shelved.
+The objective becomes: raise consideration among aware independent-garage owners from 25% to 40% in twelve months, measured by repeating the survey. The pricing-page rebuild is shelved.
 
 ## Common Mistakes
 

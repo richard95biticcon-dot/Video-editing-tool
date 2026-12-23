@@ -94,7 +94,7 @@ Rule 2 reflects a common pattern: someone hears about you from a person, searche
 | Posts in parent groups | $37.50 | $68 | 20% | 21 | $180 |
 | School counselor referrals | $39 | $46 | 50% | 6 | $450 |
 
-On cost per lead, search ads win. On every column that involves a customer, they come last. After costs, ads return $2,700 on $2,700 spent, while counselor referrals return $5,750 on $550.
+On cost per lead, search ads win. On cost per qualified lead, lead-to-customer rate and gross profit per lead, they come last. Net of total cost, ads leave $2,700 of gross profit on $2,700 spent, while counselor referrals leave $5,750 on $550.
 
 The reconciliation mattered too. The ad platform reported 8 enrollments. Two of those parents wrote that a school counselor had recommended Summit Prep and they then searched for it, so under rule 2 both moved to the counselor row.
 
@@ -115,10 +115,10 @@ Add a required free-text field, "How did you hear about us?", to your main lead 
 ## Quiz
 
 ### Q1. Source A has a $12 cost per lead and a 2 percent lead-to-customer rate. Source B has a $45 cost per lead and a 20 percent rate. Gross profit per customer is $1,000 for both. Which deserves more budget?
-- [ ] Source A, because its leads cost about a quarter as much
+- [ ] Source A, because its leads cost about a quarter as much, so the same budget buys nearly four times as many
 - [ ] Neither can be compared without knowing click costs
 - [ ] Source A, because volume matters more than rate
-- [x] Source B, because it earns $200 gross profit per lead against $45 while A earns $20 against $12
+- [x] Source B, because each of its leads earns $200 in gross profit against $20 for A
 
 **Why:** Gross profit per lead minus cost per lead is $155 for B and $8 for A. The cheaper lead is the worse purchase.
 
@@ -131,7 +131,7 @@ Add a required free-text field, "How did you hear about us?", to your main lead 
 **Why:** The reconciliation rule credits a specific self-reported source as the origin when it conflicts with the platform. The ad caught demand that the referral created.
 
 ### Q3. It is the 8th of the month. Last month's content leads show a 3 percent lead-to-customer rate, and your content leads normally take about 25 days to buy. What should you conclude?
-- [ ] Content has stopped working and the hours should be moved
+- [ ] Content has stopped working, and its hours should move to a faster-closing source
 - [ ] The rate is final because the month has closed
 - [x] Nothing yet; the cohort has not had its normal time to close
 - [ ] Content leads should be scored on cost per lead only

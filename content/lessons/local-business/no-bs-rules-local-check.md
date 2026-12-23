@@ -84,7 +84,7 @@ Tracking will never be complete: some people see the flyer, search your name and
 | --- | --- | --- |
 | Offer | Fail: describes the business | "Two large pizzas and a garlic bread for $32, collected" |
 | Reason now | Fail | "Tuesday to Thursday until 28 March, while our second oven is on trial" (true) |
-| Instructions | Fail: number only | "Call or text ORDER to this number between 4 and 9 pm and say the code" |
+| Instructions | Fail: number only | "Call this number between 4 and 9 pm, Tuesday to Thursday, and say the code on this flyer" |
 | Tracking | Fail | Code MAPLE for Maple Street drops, ELM for Elm Road; tally sheet by the till |
 | Follow-up | Fail | Receipt invites customers to join the text list for one message a month; the April message is written |
 | Local identity | Fail: 1 of 4 | Same red and cream as the awning, a photo of Rosa at the oven, "next to the post office on Station Road" |
@@ -104,7 +104,7 @@ Take the last thing you sent out, whether flyer, post or ad, and score it on the
 ## Quiz
 
 ### Q1. A gym's poster has a strong free-week offer, a real end date, a QR code unique to that poster and a follow-up text ready. It uses a new logo color and a stock model because "it looked fresher." How does it score?
-- [ ] Pass on everything; identity is a by-product
+- [ ] Pass on all six, because identity builds as a by-product of response
 - [ ] Fail on tracking
 - [x] Pass on the five response checks, fail on local identity
 - [ ] Fail on the offer

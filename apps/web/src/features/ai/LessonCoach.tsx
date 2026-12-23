@@ -12,7 +12,6 @@ export default function LessonCoach(_props: { lessonId: string; lessonTitle: str
         icon={Sparkles}
         title="The coach is getting ready"
         description="Soon you can ask questions about this lesson right here."
-        
       />
     </Card>
   );

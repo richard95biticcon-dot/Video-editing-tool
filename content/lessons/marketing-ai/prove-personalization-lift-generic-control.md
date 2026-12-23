@@ -95,7 +95,7 @@ It looks like a clear win. But reading the personalized emails, the team notices
 | --- | --- | --- |
 | Revenue per recipient | $4.57 | $4.42 |
 
-Gross lift: $0.15 × 9,600 = $1,440. Net lift: $100. The split-control difference this cycle is $0.11, close to the gap itself.
+Gross lift: $0.15 × 9,600 = $1,440. Net lift: $100. The split-control difference this cycle is $0.17, larger than the gap itself.
 
 The rule requires positive net lift above noise for two cycles running. Cycle 2 does not qualify. The school steps down a rung: three segment versions by learner level, which need no per-person QA and cut the cost to about $400 a cycle, and it tests those against the same control. Most of the original gain turned out to be a better message, and that message now goes to everyone.
 
@@ -115,7 +115,7 @@ For one personalized program you run or plan, write its cost line for a single c
 
 ### Q1. A personalized campaign earns $3.20 per recipient against $3.00 for the generic control, across 5,000 personalized recipients. The program costs $1,400 per cycle. What is the correct reading?
 - [ ] A win, because personalized revenue per recipient is higher
-- [x] A net loss of $400 for the cycle, which counts against continuing
+- [x] A net loss of $400 for the cycle
 - [ ] A net gain of $1,000
 - [ ] Inconclusive until open rates are compared
 

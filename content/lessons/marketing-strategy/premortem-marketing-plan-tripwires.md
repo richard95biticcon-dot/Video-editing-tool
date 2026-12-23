@@ -89,7 +89,7 @@ The vote selects three.
 | --- | --- | --- | --- | --- |
 | Dependence on one ad platform | Share of qualified leads from that platform | Above 70% for two consecutive months | Marketing lead | Move $4,000 a month into the customer referral scheme and local search until the share is under 60% |
 | Crews cannot keep up | Weeks from signed contract to installation date | Longer than 7 weeks for three weeks running | Operations manager | Pause lead ads in the two busiest districts and switch those pages to a waitlist |
-| Tracking signal degrades | Gap between leads the platform reports and leads in the CRM | Wider than 25% in any month | Marketing analyst | Freeze campaign changes, report from CRM only, and repair the conversion feed before optimising again |
+| Tracking signal degrades | Gap between leads the platform reports and leads in the CRM | Wider than 25% for two consecutive months | Marketing analyst | Freeze campaign changes, report from CRM only, and repair the conversion feed before optimising again |
 
 One cheap fix goes straight into the plan: the referral scheme launches in January instead of June, so the first response is ready to receive money. In April the contract-to-install lag reaches eight weeks. The operations manager pauses the two districts that week. Nobody argues, because the decision was made in December.
 
@@ -108,7 +108,7 @@ Take your current plan and work alone for fifteen minutes. Write the failure sen
 ## Quiz
 
 ### Q1. During the collection round, a senior manager starts explaining why one of the listed risks is unrealistic. What should the facilitator do?
-- [ ] Let the debate run, since challenge improves the list
+- [ ] Let the debate run, since a senior challenge will improve the quality of the list
 - [ ] Remove the risk to keep the session moving
 - [x] Park the objection and keep collecting; ranking happens later by vote
 - [ ] Ask the person who raised it to defend it with data
@@ -119,13 +119,13 @@ Take your current plan and work alone for fifteen minutes. Write the failure sen
 - [x] It is a lagging measure, so the wire trips only after the damage is done
 - [ ] Twenty percent is too strict a threshold
 - [ ] Revenue is not something marketing can influence
-- [ ] It lacks a named competitor
+- [ ] It should be checked weekly instead of quarterly
 
 **Why:** A tripwire needs an indicator that moves before the outcome, such as the share of sales coming through that marketplace or its fee as a percentage of order value.
 
 ### Q3. A tripwire's threshold is crossed for the stated duration. The owner thinks the agreed response might be premature. What does the method expect?
 - [ ] Wait another month to gather more data
-- [ ] Call a meeting to decide what to do
+- [ ] Call a meeting of everyone involved to decide whether the response still makes sense
 - [ ] Raise the threshold so it is no longer crossed
 - [x] Carry out the agreed response and report it, raising any doubts for the next review
 

@@ -99,7 +99,7 @@ Controls wear out as audiences see them repeatedly and competitors copy them. Wh
 | RPV after refunds | $4.20 | $4.42 |
 | Finished module one | 71% | 48% |
 
-On the day traffic stopped, the challenger looked like a 30% improvement. After the window, it is ahead by a few cents per visitor, and both guardrails are breached. Refund notes repeat one theme: buyers expected a one-click process and found a course that takes several weeks of practice.
+On the day traffic stopped, the challenger looked like a 30% improvement. After the window, it is ahead by 22 cents per visitor, about 5%, and both guardrails are breached. Refund notes repeat one theme: buyers expected a one-click process and found a course that takes several weeks of practice.
 
 Verdict: not a winner. The owner, Mirela, does not discard the finding, though. The record notes that speed is a stronger appeal than consistency for this audience. Her next challenger keeps the speed angle but states the honest version: a repeatable workflow that brings editing time down over your first five weddings, with the practice requirement stated beside the price.
 

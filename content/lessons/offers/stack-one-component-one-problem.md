@@ -113,7 +113,7 @@ Take the single most important component of your offer and write it out in the f
 
 ### Q2. A component is something customers need to get started, but you cannot name any problem a buyer would say it solves. Under the fail rule, what happens to it?
 - [ ] It gets its own line with a longer description
-- [ ] It is cut from delivery entirely
+- [ ] It is cut from delivery entirely, because a component with no named problem has no value
 - [ ] It leads the stack, since everyone uses it
 - [x] It is included without being advertised, or merged into a line it supports
 

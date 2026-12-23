@@ -113,7 +113,7 @@ List what your customers receive in their first 14 days. Mark each item against 
 ### Q1. A coaching program wants a first win. Which candidate best meets the specification?
 - [ ] A welcome video from the founder on day one
 - [x] A reviewed and rewritten version of the client's sales page delivered by day four
-- [ ] A 40-page diagnostic report with scores in twelve categories
+- [ ] A 40-page diagnostic report, sent on day two, scoring the client's marketing in twelve categories
 - [ ] A surprise gift box that arrives in the first week
 
 **Why:** The rewritten page is fast, the client can see it without explanation, and it is part of the outcome they bought. The others are an activity, something needing interpretation, and something unrelated.
@@ -128,7 +128,7 @@ List what your customers receive in their first 14 days. Mark each item against 
 
 ### Q3. Why put the first win in the offer itself instead of leaving it as an onboarding detail?
 - [x] Stating it before purchase reduces the perceived wait at the moment the buyer is deciding
-- [ ] It lets you raise the price automatically
+- [ ] A named first win counts as an extra component, so it lets you raise the price by its stated value
 - [ ] Onboarding steps cannot be measured
 - [ ] It replaces the need for a guarantee
 

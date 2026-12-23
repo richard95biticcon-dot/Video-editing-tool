@@ -116,7 +116,7 @@ Filter your CRM for leads closed as lost in the last six months where the notes 
 **Why:** A return to a high-intent page means the timing may have changed early. The date is an estimate; behavior is better evidence.
 
 ### Q3. Two quarters in, your recycled-to-opportunity rate is close to zero. What do you check first?
-- [x] Whether revisit tasks are being completed and the triggers are firing at all
+- [x] Whether revisit tasks get done and the triggers fire
 - [ ] Whether to stop recycling and mark everything lost again
 - [ ] Whether the nurture emails need a new design
 - [ ] Whether to shorten every revisit date to one week

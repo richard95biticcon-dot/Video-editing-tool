@@ -115,8 +115,8 @@ Write down every task you did yesterday. Mark each J or P. Circle the one P task
 ### Q1. Lena is the only person who can pull the weekly performance report, and her manager says the team "couldn't cope without her". What should she do?
 - [ ] Keep it exclusive, since it protects her position
 - [ ] Ask for a raise based on being irreplaceable
-- [ ] Stop producing the report so the team learns to manage
-- [x] Document the pull and hand it off, keeping the interpretation of what the numbers mean
+- [ ] Stop producing the report for a month so the team learns to manage without her
+- [x] Document the pull, hand it off, and keep the interpretation
 
 **Why:** Pulling the report is procedure; interpreting it is judgment. Handing off the first removes a bottleneck while keeping the part that makes her valuable.
 
@@ -129,9 +129,9 @@ Write down every task you did yesterday. Mark each J or P. Circle the one P task
 **Why:** Two competent people could reasonably decide differently about pausing; the other three would be done the same way by anyone with good notes.
 
 ### Q3. A marketer runs the week-off test. Nothing would stop while she is away, and nobody thinks decisions would be any worse. What does this indicate?
-- [x] Her work is currently all procedure, so she should take on a harder unowned problem
+- [x] She needs a harder unowned problem, because only procedure was there
 - [ ] She has reached the ideal position
-- [ ] She should take back some tasks so the team depends on her
+- [ ] She should take back some of the tasks she handed off, so the team depends on her again
 - [ ] The test does not apply to her role
 
 **Why:** Passing the first half but not the second means she is replaceable in the way Godin warns about; she needs work where her judgment visibly matters.

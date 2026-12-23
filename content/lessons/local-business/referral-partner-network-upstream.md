@@ -96,7 +96,7 @@ After one quarter the scorecard reads:
 | Letting agent B | 2 | 0 | 0 | Ask once |
 | Mortgage broker | 0 | 0 | 0 | One more quarter, then drop |
 
-The conveyancer row is the warning: five received and one sent is a debt that needs paying.
+The conveyancer row is the warning: five received and one sent is a debt that needs paying. The mortgage broker row is the owner's own miss: step 6 says send first, and nothing was sent.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Draw the eight-week timeline on a sheet of paper. From memory and your last few 
 ## Quiz
 
 ### Q1. A kitchen installer wants referral partners. Which is the strongest tier-one target on an upstream map?
-- [ ] A decorator who paints kitchens after the units are fitted
+- [ ] A decorator who paints kitchens after the units are fitted and often hears what clients thought of the installer
 - [x] An architectural designer who draws extension plans months before any kitchen is ordered
 - [ ] A rival installer who is sometimes fully booked
 - [ ] A popular local restaurant with a large mailing list
@@ -130,7 +130,7 @@ Draw the eight-week timeline on a sheet of paper. From memory and your last few 
 ### Q3. Which give-first asset is a partner most likely to hand to their own clients?
 - [x] A one-page guide answering a question their clients ask them, with the partner's logo on top
 - [ ] Your price list with a discount code printed on it
-- [ ] A glossy brochure about your company history and awards
+- [ ] A glossy brochure about your company history and awards, with a space for the partner's stamp on the back
 - [ ] A stack of your business cards for their reception desk
 
 **Why:** Partners pass on things that make them more useful to their clients. Material that is mainly about you asks them to advertise for free.

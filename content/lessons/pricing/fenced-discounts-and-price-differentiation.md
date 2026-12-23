@@ -123,7 +123,7 @@ Write down one group of buyers who regularly say no at your current price and on
 **Why:** Gain is 150 x $20 = $3,000 and loss is 50 x $30 = $1,500. Some leakage is acceptable when new-buyer margin clearly outweighs it.
 
 ### Q3. A language school wants to attract budget-limited learners without cutting its evening course price. Evening classes are full; mid-morning rooms sit empty. Which fenced offer is soundest?
-- [x] A lower-priced mid-morning course, with the reason stated publicly
+- [x] A cheaper mid-morning course, with the reason stated publicly
 - [ ] A discount on evening classes for anyone who asks
 - [ ] A secret lower price for visitors arriving from a comparison site
 - [ ] A lower evening price for the first 50 sign-ups each term

@@ -89,7 +89,7 @@ Before signing anything, she writes the contract.
 - **Early stop:** no bookings at all after the first three placements.
 - **Decider:** the operations director.
 
-In week five, three placements have produced four bookings. The founder, uneasy about $4,500 spent, wants to pull out. The operations director checks the contract: the early-stop floor has not been hit and the fair test is half complete, so the bet continues.
+In week five, three placements have produced eleven bookings. The founder, uneasy about $4,500 spent, wants to pull out. The operations director checks the contract: the early-stop floor has not been hit and the fair test is half complete, so the bet continues.
 
 On 15 March the count is 52 enrolments for $9,000, or $173 each. Fair test met, state between target and limit: halve. One creator produced 31 of the 52, so Bitwise keeps that partnership, drops the rest, and writes a new contract for the next season with a $150 target.
 
@@ -124,8 +124,8 @@ Choose the newest or least proven item in your budget. Copy the contract templat
 **Why:** Money already spent is a sunk cost and has no bearing on future returns. The fair test was met, so the pre-agreed verdict applies.
 
 ### Q3. Why does the contract include an early-stop floor as well as a dated limit?
-- [x] To end a test whose results are so poor that spending the remaining budget would add cost without changing the verdict
-- [ ] To let the owner quit whenever the bet feels uncomfortable
+- [x] To end a test so poor that spending the rest would not change the verdict
+- [ ] To let the owner quit whenever the bet starts to feel uncomfortable or hard to defend
 - [ ] To replace the need for a minimum fair test
 - [ ] To guarantee that every channel is stopped within a month
 

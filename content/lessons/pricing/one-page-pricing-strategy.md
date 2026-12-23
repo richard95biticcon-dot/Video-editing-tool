@@ -151,11 +151,11 @@ Set a 15-minute timer and write lines 1, 5 and 7 only: your single goal with a t
 
 ### Q2. Which discount line passes the specificity check?
 - [ ] Discounts are offered at our discretion to valued customers
-- [x] Up to 10 percent, only for annual prepayment, approved by the owner
+- [x] Up to 10 percent, only for annual prepayment
 - [ ] We avoid discounting wherever possible
 - [ ] Discounts should reflect the strategic importance of the deal
 
-**Why:** It states the reason, the depth and the approver, so it would settle a real request; the others leave every case open to argument.
+**Why:** It states the reason and the depth, so it would settle a real request; the others leave every case open to argument.
 
 ### Q3. During the one-hour draft you do not know what your second segment will pay. What should you do?
 - [ ] Leave the page unfinished until you have run a survey

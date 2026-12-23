@@ -56,7 +56,7 @@ Check-in points: Dates and what you will show at each one.
 2. **The work will not deliver the outcome for the audience named in the brief.**
 3. **A costly, hard-to-reverse mistake is about to go live** and there is no time for the owner to fix it.
 
-"I would have written it differently" is not a fourth reason. If none applies, you may ask questions and offer a view, and the owner decides. When one does apply, name which reason, hand the problem back if time allows.
+"I would have written it differently" is not a fourth reason. If none applies, you may ask questions and offer a view, and the owner decides. When one does apply, name which reason and hand the problem back if time allows.
 
 ## How to Apply It
 
@@ -69,15 +69,15 @@ Check-in points: Dates and what you will show at each one.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ridgeway Outfitters sells outdoor gear online. Priya, promoted to marketing manager two months ago, still rewrites most emails on Sunday nights. She has three handoffs this week.
+*Hypothetical business; numbers are illustrative.* Ridgeway Paper sells notebooks and planners online. Leilani, promoted to marketing manager two months ago, still rewrites most emails on Sunday nights. She has three handoffs this week.
 
-- **Weekly newsletter**, to Tomas, an email specialist who has sent it for two years. Proven, cheap mistake: results only. Priya stops previewing it.
-- **Twelve tent product descriptions**, to Dana, a coordinator who has never written one. None, cheap mistake (editable in minutes): plan review, then a look before publishing.
-- **An automated win-back sequence with a 15 percent code for 18,000 lapsed customers**, also to Tomas. He has built automations with help but never one carrying a discount. Some experience, costly mistake: an error in the segment could send the code to recent full-price buyers.
+- **Weekly newsletter**, to Marek, an email specialist who has sent it for two years. Proven, cheap mistake: results only. Leilani stops previewing it.
+- **Twelve planner product descriptions**, to Dana, a coordinator who has never written one. None, cheap mistake (editable in minutes): plan review, then a look before publishing.
+- **An automated win-back sequence with a 15 percent code for 18,000 lapsed customers**, also to Marek. He has built automations with help but never one carrying a discount. Some experience, costly mistake: an error in the segment could send the code to recent full-price buyers.
 
-Same person, two different rhythms. For the win-back, the brief says the outcome is reactivating lapsed buyers, target 400 orders in 30 days; the constraint is one code per customer, excluded for anyone who bought in the last 180 days; Tomas decides copy, timing and subject lines alone and checks the segment logic and the discount rule with Priya. Check-ins: plan on Tuesday, pre-launch on Friday.
+Same person, two different rhythms. For the win-back, the brief says the outcome is reactivating lapsed buyers, target 400 orders in 30 days; the constraint is one code per customer, excluded for anyone who bought in the last 180 days; Marek decides copy, timing and subject lines alone and checks the segment logic and the discount rule with Leilani. Check-ins: plan on Tuesday, pre-launch on Friday.
 
-On Friday Priya dislikes the playful subject line. No reason applies, so she says so once and leaves it. She also finds the exclusion set to 90 days rather than 180. That is reason one. She names it, Tomas fixes it in ten minutes, and the sequence launches. Next time he builds a discount flow, he moves to the proven row.
+On Friday Leilani dislikes the playful subject line. No reason applies, so she says so once and leaves it. She also finds the exclusion set to 90 days rather than 180. That is reason one. She names it, Marek fixes it in ten minutes, and the sequence launches. Next time he builds a discount flow, he moves to the proven row.
 
 ## Common Mistakes
 
@@ -93,9 +93,9 @@ Pick the one task you are most tempted to do yourself this week. Rate it on the 
 ## Quiz
 
 ### Q1. Your most senior content marketer is running the company's first paid webinar with a partner brand, something she has never done. How should you supervise?
-- [ ] Results only, because she is senior and has earned autonomy
+- [ ] Results only, because she is senior, has earned autonomy and would read closer reviews as distrust
 - [ ] Take the project back, since the stakes are too high to delegate
-- [x] Closely, with reviews at plan and pre-launch, because her experience with this task is low and a mistake is costly
+- [x] Closely, with reviews at plan and pre-launch: the task is new to her and a mistake is costly
 - [ ] One midpoint check, the same rhythm you use for her blog posts
 
 **Why:** Task-relevant maturity is specific to the task. Seniority elsewhere does not change the fact that this is a first attempt at something public and hard to undo.
@@ -104,7 +104,7 @@ Pick the one task you are most tempted to do yourself this week. Rate it on the 
 - [x] Share your view as a question or suggestion and let the owner decide
 - [ ] Rewrite the headline before it goes live
 - [ ] Add a second approval round for all headlines from now on
-- [ ] Say nothing at all, because managers should not comment on taste
+- [ ] Say nothing at all, because managers should never comment on matters of taste
 
 **Why:** None of the three step-in reasons applies, so the decision stays with the owner. You may still offer a view; you may not overrule on preference.
 

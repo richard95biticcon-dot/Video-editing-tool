@@ -111,6 +111,8 @@ She rewrites the close of the video and the section beneath it: a 40-minute fee 
 
 Next month: 1,000 visitors, 22 applications, 18 attended (82 percent), 13 qualified (72 percent). Applications fell by nearly two thirds. Qualified calls rose from 0.8 to 1.3 per 100 visitors, and calls held dropped from 27 to 18.
 
+One reading remains. At 22 applications a month, about 5.5 a week against 10 slots, load is now 0.55, under the 0.7 line. Strict screening has overshot. Her next single change is to remove questions one at a time, keeping the stated minimum, until load approaches 1.
+
 ## Common Mistakes
 
 - **Selling the programme and adding an apply button.** The reader's actual decision, the call, goes unsold. Give it its own block.
@@ -125,8 +127,8 @@ Fill in the four-part call-offer block for your own offer. Then compute last mon
 
 ### Q1. Your application page gets plenty of bookings, but fewer than half of the people turn up. What is the most likely fault?
 - [ ] The programme is priced too high
-- [x] The page never sold the call itself, so booking carried little commitment
-- [ ] The form has too many questions
+- [x] The page never sold the call itself
+- [ ] The form asks too many questions before the booking step
 - [ ] The video is too short
 
 **Why:** Many bookings with a low show rate means people booked without valuing the call. Explain what happens on it and what they leave with, and repeat that in the reminder.
@@ -134,8 +136,8 @@ Fill in the four-part call-offer block for your own offer. Then compute last mon
 ### Q2. A coach has 12 call slots a week and receives 5 applications a week, nearly all good fits, from a ten-question form. What should she change?
 - [ ] Add a stated minimum revenue to screen harder
 - [ ] Remove the price range from the page
-- [ ] Nothing; a high qualified rate means the page is finished
-- [x] Remove questions to loosen screening until applications approach her call capacity
+- [ ] Nothing; a high qualified rate means the page and form are finished
+- [x] Remove questions until applications approach her call capacity
 
 **Why:** Load is about 0.4, well under capacity. Screening is stricter than needed and is costing her fit applicants who abandon the form.
 

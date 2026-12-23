@@ -22,7 +22,7 @@ A marketer who knows a little about everything cannot be trusted with anything h
 
 ## The Baseline
 
-The T-shaped professional is a hiring idea that predates him but was popularized by Tim Brown of IDEO. The horizontal bar is the ability to collaborate across disciplines; the vertical bar is real expertise in one. Rand Fishkin and others applied it to marketing: a broad working knowledge of the discipline — search, paid media, email, content, analytics, conversion and so on — with one or two areas where you go far deeper than a generalist.
+The T-shaped professional is a hiring idea popularized by Tim Brown of IDEO, though the term is older than his use of it. The horizontal bar is the ability to collaborate across disciplines; the vertical bar is real expertise in one. Rand Fishkin and others applied it to marketing: a broad working knowledge of the discipline — search, paid media, email, content, analytics, conversion and so on — with one or two areas where you go far deeper than a generalist.
 
 The model explains why both extremes struggle. The pure generalist briefs well but cannot execute at a level that wins. The pure specialist executes well but optimizes their own channel when the real problem sits in the offer or the audience.
 
@@ -53,7 +53,7 @@ Use four levels, and claim a level only if you can name work at that level.
 | 2 | Practitioner | You shipped it unaided and can report the result |
 | 3 | Expert | You diagnosed and fixed a problem others could not, more than once, with results you can show |
 
-No named work, drop a level. Reading and courses get you ready for level 1; they do not grant it.
+No named work at a level, keep dropping until you reach a level you can back up. Reading and courses get you ready for level 1; they do not grant it.
 
 ### 3. The depth decision rule
 
@@ -78,7 +78,7 @@ Multiplying matters. A skill with heavy demand that is mostly production (5 x 3 
 
 *Hypothetical person and business; numbers are illustrative.* Tomas is the only marketer at Ridgeback Outfitters, an online store selling trail-running gear. He does a bit of everything and wants to know where to specialize.
 
-His map, after applying the evidence rule: email 2 (he built and runs the welcome and abandoned-cart flows), paid social 2 (manages the account, can report return on spend), content 2, search 1, conversion 1 (he briefed a product-page test once), unit economics 0 — he does not know contribution margin per order.
+His map, after applying the evidence rule: email 2 (he built and runs the welcome and abandoned-cart flows), paid social 2 (manages the account, can report return on spend), content 2, search 1, conversion 1 (he briefed a product-page test once), unit economics 0 — he does not know contribution margin per order (what is left from an order after the costs of making and delivering it).
 
 The foundation gap comes first: he books an hour with the owner to learn the margin numbers, because every channel decision depends on them.
 
@@ -111,7 +111,7 @@ List thirteen areas: five foundation and eight breadth. Give each a level from 0
 ### Q1. A marketer rates herself level 2 in search because she completed two courses and follows the topic closely, but she has never shipped search work. Under the evidence rule, what is her level?
 - [x] Level 0, until she has work to name at level 1 or above
 - [ ] Level 2, because courses demonstrate knowledge
-- [ ] Level 1, because she can discuss the topic
+- [ ] Level 1, because two courses make her able to discuss the topic with specialists
 - [ ] Level 3, if the courses were advanced
 
 **Why:** Every level above 0 requires named work. Courses prepare you for level 1 but do not grant it.
@@ -126,7 +126,7 @@ List thirteen areas: five foundation and eight breadth. Give each a level from 0
 
 ### Q3. A paid media specialist at level 3 keeps improving click costs, yet sales stay flat. Which layer of the map most likely explains it?
 - [ ] Depth: he needs a second channel specialty
-- [ ] Breadth: he should learn more channels to level 1
+- [ ] Breadth: he should bring several more channels up to level 1 to spread the risk
 - [x] Foundation: weak grasp of offer, customer or unit economics
 - [ ] None: the map does not apply to specialists
 

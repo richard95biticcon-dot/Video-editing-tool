@@ -34,7 +34,7 @@ The checklist below turns the Ries sequence into a routine: publicity creates th
 
 | # | Where | What to do |
 | --- | --- | --- |
-| 1 | **Record** | Save the link, date, author and a dated screenshot or PDF for your own files. |
+| 1 | **Record** | Save the link, date, author and a dated screenshot or PDF for your own files |
 | 2 | **Reporter** | Send a two-line thank-you. Ask for nothing, except correcting a factual error if there is one |
 | 3 | **Team** | Brief everyone who talks to customers: the link, the one line to mention, and what the piece does not say |
 | 4 | **Sales deck** | Add one slide or line: the outlet, the date, an accurate short quote |
@@ -66,7 +66,7 @@ With small volumes, treat the result as a direction, not a verdict. If the line 
 
 ## How to Apply It
 
-1. **Save the checklist as a template** with an owner and a due date beside each row, all within seven days of publication.
+1. **Save the checklist as a template** with an owner and a due date beside each row: rows 1 to 9 within seven days of publication, row 10 within two weeks.
 2. **On publication day, do rows 1 to 3**: record, thank, brief the team.
 3. **Read the outlet's reuse terms** before touching rows 4 to 9, and choose wording that passes the honest-use rules.
 4. **Complete rows 4 to 8** by the end of the week, using one approved press line everywhere.

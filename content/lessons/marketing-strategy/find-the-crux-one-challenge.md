@@ -26,7 +26,7 @@ In *The Crux*, Richard Rumelt borrows a term from rock climbing, where the crux 
 
 His definition has two halves, and both are required. The crux must be **important**, meaning that solving it would make a real difference. It must also be **addressable**, meaning you have a credible way to make progress with the resources and skills available. A vital problem you cannot move is not a crux. A movable problem that hardly matters is not one either.
 
-Rumelt presents this largely as a matter of judgment, and the structured process he describes for reaching it is a facilitated workshop for a senior leadership group. A small marketing team needs something quicker for a Tuesday morning.
+Rumelt presents this largely as a matter of judgment, and the structured process he describes for reaching it is a facilitated workshop for a senior leadership group. A small marketing team needs something quicker.
 
 ## The Upgrade
 
@@ -78,13 +78,13 @@ A second check: the crux should be a cause. "Revenue is flat" is the gap restate
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow sells indoor plants online. The gap: annual revenue is $840,000 and needs to reach $1.1 million by next December to cover a new warehouse lease. The two-person marketing team scores its problems:
+*Hypothetical business; numbers are illustrative.* Glasswater sells home aquarium kits and supplies online. The gap: annual revenue is $840,000 and needs to reach $1.1 million by next December to cover a new warehouse lease. The two-person marketing team scores its problems:
 
 | Candidate problem | Importance | Evidence | Addressability | Product |
 | --- | --- | --- | --- | --- |
-| 71% of customers never place a second order | 5 | A second order from one in five of them would close most of the gap | 4 | 20 |
+| 71% of customers never place a second order | 5 | About 8,500 one-time buyers at a $50 average order; a second order from half of them is worth roughly $213,000 of the $260,000 gap | 4 | 20 |
 | Paid social cost per new customer rose from $19 to $31 | 4 | Largest acquisition channel | 2 | 8 |
-| Little organic search traffic | 3 | Competitors rank for care guides | 3 | 9 |
+| Little organic search traffic | 3 | Competitors rank for tank setup guides | 3 | 9 |
 | No presence in physical retail | 4 | Large untapped channel | 1 | 4 |
 | Website looks dated | 2 | Conversion rate is steady year on year | 4 | 8 |
 
@@ -94,7 +94,7 @@ Rising ad costs feel like the emergency, but the team cannot control auction pri
 Our gap: revenue is $840,000 and needs to be $1.1 million by December.
 The crux: first-time buyers have no reason or prompt to buy again.
 Evidence: 71% never reorder; nothing is sent after the delivery
-confirmation; support tickets show plants dying in month two.
+confirmation; support tickets show tanks abandoned in month two.
 Why this and not the others: ad costs matter but are outside our control,
 and every new customer is worth more once repeat rate rises.
 Therefore we will not: redesign the website, launch a wholesale program,

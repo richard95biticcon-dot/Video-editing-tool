@@ -71,34 +71,34 @@ A block passes when you can finish this sentence without the word "and": **"Afte
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Steady Lead sells a $149 six-week online course for owners of dogs that lunge and bark on walks. Visitors read a fair way down, but few buy.
+*Hypothetical business; details are illustrative.* Loose Wash sells a $149 six-week online watercolor course for adult beginners whose paintings keep turning muddy. Visitors read a fair way down, but few buy.
 
-She numbers the paragraphs. The sequence comes out as: 1, 5, 5, 3, 7, 8, 11, 6, 5, 11.
+The teacher, Priya, numbers the paragraphs. The sequence comes out as: 1, 5, 5, 3, 7, 8, 11, 6, 5, 11.
 
 The audit finds all three faults.
 
-- **Missing:** blocks 2, 4, 9, 10 and 12. The biggest gap is block 4. Nothing explains why her approach works for a dog that has already failed a group class, which is the first thing these owners want to know.
-- **Duplicated:** credibility appears three times.
-- **Misplaced:** credibility comes before the problem, so the reader hears about the trainer before learning whether the page is about their dog. The main proof arrives after the buy button.
+- **Missing:** blocks 2, 4, 9, 10 and 12. The biggest gap is block 4. Nothing explains why her approach works for someone who has already copied video tutorials stroke by stroke and still ended up with mud, which is the first thing these students want to know.
+- **Duplicated:** credibility appears three times. The call to action also appears twice, but the second is the same button repeated at the end, which is harmless.
+- **Misplaced:** credibility comes before the problem, so the reader hears about the teacher before learning whether the page is about their paintings. The main proof arrives after the buy button.
 
 Her rebuilt outline:
 
 ```text
-1  Headline: calm walks for dogs that react to other dogs
-2  Opening: the walk you plan at 6 a.m. to avoid everyone
-3  Problem: why avoidance makes the next walk harder
-4  Mechanism: working under the dog's reaction distance, step by step
+1  Headline: clean, bright watercolors for beginners whose paintings turn muddy
+2  Opening: the sheet you gave up on when the colors went gray
+3  Problem: why adding more paint to rescue a patch makes it worse
+4  Mechanism: judging how wet the paper is before each layer, step by step
 5  Credibility: one short paragraph, placed here
-6  Proof: three owner stories, each naming the dog's starting point
-7  Offer: six modules, weekly video review, distance tracker
-8  Price: $149, compared with a block of private sessions
+6  Proof: three student stories, each showing a first painting and a week-six one
+7  Offer: six modules, weekly photo review, drying-time chart
+8  Price: $149, compared with a term of in-person classes
 9  Guarantee: 30 days, with how to claim it
-10 Reason to act: video review places are limited to 40 a month (a real cap)
+10 Reason to act: photo review places are limited to 40 a month (a real cap)
 11 Call to action: enroll, then what arrives in your inbox
-12 FAQ: puppies, big dogs, dogs that react to people
+12 FAQ: cheap paper, no drawing experience, painting from photos
 ```
 
-The page now answers twelve questions instead of seven, in the order an owner asks them.
+The page now answers twelve questions instead of seven, in the order a student asks them.
 
 ## Common Mistakes
 
@@ -114,25 +114,25 @@ Take one sales page you have written, or a competitor's if you have none. Number
 ## Quiz
 
 ### Q1. A draft's paragraph sequence reads 1, 2, 3, 7, 8, 11. The page gets clicks from ads but almost no sales. What is the most likely structural fault?
-- [ ] The headline is too short to hold attention
-- [ ] The offer and price are in the wrong order
 - [x] The page goes from problem to offer with no mechanism, credibility or proof
+- [ ] The headline is too short to hold attention
+- [ ] The offer and the price sit next to each other, so the reader sees the cost before the value has sunk in
 - [ ] The call to action appears only once
 
 **Why:** Blocks 4, 5 and 6 are missing, so the reader reaches the offer still asking why it would work and whether it has worked for anyone like them.
 
 ### Q2. You find testimonials next to three separate claims and also in a main section before the offer. How should the audit treat this?
-- [x] Leave it; proof is the one block that may repeat beside claims, as long as a main proof section exists
 - [ ] Merge all testimonials into one section at the bottom
-- [ ] Delete the main section because it duplicates the others
+- [ ] Delete the main section, because the three testimonials beside claims already do its job
+- [x] Leave it; proof may repeat beside claims when a main section exists
 - [ ] Move all proof above the headline
 
 **Why:** The duplicate rule exists to catch a block doing its job twice. Evidence placed beside the specific claim it supports is doing a different job each time.
 
 ### Q3. A founder insists on putting the 60-day guarantee in the second paragraph because it is the strongest part of the offer. What is the best response?
 - [ ] Agree, because strong elements should always come first
+- [x] Keep it after the price, where the reader is actually asking what happens if it does not work
 - [ ] Remove the guarantee, since it draws attention to risk
 - [ ] Put it in the FAQ so it does not interrupt the page
-- [x] Keep it after the price, where the reader is actually asking what happens if it does not work
 
 **Why:** A block works when it answers the question the reader has at that moment. Risk only matters once someone is weighing a purchase.

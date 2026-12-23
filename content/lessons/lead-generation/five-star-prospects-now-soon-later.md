@@ -23,7 +23,7 @@ Most leads are not bad. They are early. If your only two categories are "book a 
 
 ## The Baseline
 
-Dean Jackson describes the lead worth your personal attention as a **five-star prospect**. The five stars, in my words:
+Dean Jackson describes the lead worth your personal attention as a **five-star prospect**. The five stars, paraphrased:
 
 1. They are willing to engage in a dialogue with you.
 2. They are friendly and cooperative when they do.
@@ -42,8 +42,8 @@ The five stars are usually used as a yes-or-no filter: five-star or not. That le
 | Bucket | Stars present | Meaning | Next action | Review date |
 | --- | --- | --- | --- | --- |
 | **Now** | All five, with a date inside your normal sales cycle | Ready for a sales conversation | Personal reply the same day; offer a call or proposal | 3 days |
-| **Soon** | Stars 1 and 2, plus either what or when, but not both | Engaged and forming a decision | One helpful question or resource aimed at the missing star | 14 days |
-| **Later** | Star 1 at most, or a stated date far in the future | Interested, not deciding | Regular useful content with a light invitation to reply | 90 days |
+| **Soon** | Stars 1 and 2, plus at least one of the last three, but not all of them | Engaged and forming a decision | One helpful question or resource aimed at the missing star | 14 days |
+| **Later** | Star 1 or 2 missing, none of the last three, or a stated date far in the future | Interested, not deciding | Regular useful content with a light invitation to reply | 90 days |
 
 Two rules keep it honest:
 
@@ -85,15 +85,15 @@ Calculate it by lead source. This number tells you what your patient follow-up i
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lantern Language Studio teaches evening Spanish courses for adults, with intakes every eight weeks. Its free placement quiz brings in about 60 leads a month. The coordinator used to email everyone the timetable twice and then stop.
+*Hypothetical business; numbers are illustrative.* Lantern Code School teaches evening beginner programming courses for adults, with intakes every eight weeks. Its free skills quiz brings in about 60 leads a month. The coordinator used to email everyone the timetable twice and then stop.
 
 She triages one month's 60 leads:
 
-- **Now, 9 leads.** Each replied to the quiz result, named a goal such as a relocation, and asked about the next intake. She answers each personally the same day with the right level and an enrollment link.
+- **Now, 9 leads.** Each replied to the quiz result, named a goal such as a career change, and asked about the next intake. She answers each personally the same day with the right level and an enrollment link.
 - **Soon, 17 leads.** They replied and were friendly, but had no timeframe. Each gets one question: "Are you hoping to start with the next intake, or thinking about later in the year?" Eight answer; five move to Now.
-- **Later, 34 leads.** No reply, or a date such as "maybe next summer". They receive a weekly five-minute practice email that ends by inviting them to reply with a question. Review date: 90 days, timed just before an intake.
+- **Later, 34 leads.** No reply, or a date such as "maybe next summer". They receive a weekly five-minute coding exercise by email that ends by inviting them to reply with a question. Review date: 90 days, timed just before an intake.
 
-Six months on she checks the 34 Later leads. Six have enrolled, a Later conversion of about 18 percent. Split by source, 5 of the 6 came from a partnership with a local travel bookshop and 1 from social ads. Previously all 34 would have received two emails and silence.
+Six months on she checks the 34 Later leads. Six have enrolled, a Later conversion of about 18 percent. Split by source, 5 of the 6 came from a partnership with a local co-working space and 1 from social ads. Previously all 34 would have received two emails and silence.
 
 ## Common Mistakes
 
@@ -111,14 +111,14 @@ Take your 15 most recent leads. For each, mark which of the five stars you have 
 
 ### Q1. A lead replies warmly, says she wants help choosing a payroll system, but gives no timeframe. Which bucket and action fit?
 - [ ] Now: send a proposal today
-- [ ] Later: add to the newsletter and review in 90 days
+- [ ] Later: add her to the regular newsletter and look again in 90 days
 - [x] Soon: ask one question about timing and review in 14 days
 - [ ] Unscored: wait until she writes again
 
 **Why:** She has dialogue, cooperation, a clear want and a wish for help, but "when" is missing. One timing question resolves it.
 
 ### Q2. A source produces almost no Now leads, but its Later leads convert at a strong rate within six months. What is the sound decision?
-- [ ] Cut it, because it does not produce ready buyers
+- [ ] Cut it, because a source that does not produce ready buyers is using follow-up time for nothing
 - [x] Keep it and value it on six-month results, since its payoff arrives through follow-up
 - [ ] Move its leads straight to Now to speed them up
 - [ ] Stop following up with its Later leads to save time

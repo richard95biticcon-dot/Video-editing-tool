@@ -122,7 +122,7 @@ DISRUPT: "Usually it's because of the fees or a bad hire that left
 ASK:     "Was it one of those for you, or something else?"
 ```
 
-Over the next month she attempts it 22 times. Eight become real conversations, a turnaround rate of 36 percent, and several owners describe exactly what went wrong last time, which shapes her offer. Her "not interested" line manages 2 from 15, so she rewrites that one alone. Three people give her a firm second no, and one asks not to be called again; she marks all four and moves on.
+Over the next month she attempts it 22 times. Eight become real conversations, a turnaround rate of 36 percent, and several owners describe exactly what went wrong last time, which shapes her offer. Her "not interested" line manages 2 from 15, so she rewrites that one alone. The other fourteen attempts on the top line end in a second no, one of them a request not to be called again; she marks each outcome and moves on.
 
 ## Common Mistakes
 

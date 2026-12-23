@@ -78,7 +78,7 @@ Buying customers you cannot serve wastes money and produces bad reviews. Using t
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Wag and Lather is a two-table dog grooming salon. A full groom is $65; groomer commission, supplies and card fees come to $35, leaving a **$30 gross margin**.
+*Hypothetical business; numbers are illustrative.* Arch & Tint is a two-chair brow and lash studio. A brow shape and tint is $65; technician commission, supplies and card fees come to $35, leaving a **$30 gross margin**.
 
 The owner pulls the 100 customers who first visited in the spring of last year. Over the following 12 months they made 320 further visits, an average of 3.2 each, even though 31 never came back. In the first 90 days the average was 0.8 repeat visits.
 
@@ -88,13 +88,13 @@ The owner pulls the 100 customers who first visited in the spring of last year. 
 - **Cash cap:** $30 + (0.8 × $30) = $54
 - **Working cap:** $54
 
-Her social ad has produced 12 new customers for $540, or $45 each: under the cap, so it stays. A pay-per-lead placement has delivered nine leads at $14 each with no bookings. Her normal rate is four in ten, so her stop number is eight. She stops the placement at $126 spent and listens to the call recordings before deciding whether to try again.
+Her social ad has produced 12 new customers for $540, or $45 each: under the cap, so it stays. A pay-per-lead placement has delivered eight leads at $14 each with no bookings. Her normal rate is four in ten, so her stop number is eight. She stops the placement at $112 spent and listens to the call recordings before deciding whether to try again.
 
-In December both tables are 90 percent booked for two weeks. The pause rule switches the social ad off until bookings fall below 70 percent in January.
+In December both chairs are 90 percent booked for two weeks. The pause rule switches the social ad off until bookings fall below 70 percent in January.
 
 ## Common Mistakes
 
-- **Using revenue instead of margin.** A $65 groom does not give you $65 to spend. Subtract the costs of delivering it.
+- **Using revenue instead of margin.** A $65 appointment does not give you $65 to spend. Subtract the costs of delivering it.
 - **Leaving out the customers who never returned.** Averaging only regulars inflates the figure. Count everyone in the group.
 - **Borrowing a lifetime value from an article or a larger business.** Your records are the only valid source.
 - **Ignoring cash.** A customer who repays in month nine cannot cover next month's rent. Let the cash cap overrule the value cap.

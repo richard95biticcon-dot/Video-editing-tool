@@ -52,7 +52,7 @@ Notes on the lines that go wrong most often:
 
 ### Placement
 
-Put the block in two places: **directly beside or under the price**, where the risk is first felt, and **in short form at the final button** as one line that links back to the wording ("Covered by the 21-Day Calm Walk Guarantee"). A dedicated section far from the price makes the buyer feel the risk first and the reassurance later.
+Put the block in two places: **directly beside or under the price**, where the risk is first felt, and **in short form at the final button** as one line that links back to the wording ("Covered by the [guarantee name]"). A dedicated section far from the price makes the buyer feel the risk first and the reassurance later.
 
 ### The measure
 
@@ -88,8 +88,9 @@ The 21-Day Calm Walk Guarantee
 Period:    21 days from the day you get access.
 Qualifies: Do the first six sessions (about 15 minutes each).
            If walks are not noticeably calmer, you qualify.
-Claim:     Reply to your receipt email with the word "refund". No form, no call. Money back to your card
-           within 5 working days. Keep the downloads.
+Claim:     Reply to your receipt email with the word "refund".
+           No form, no call. Money back to your card within
+           5 working days. Keep the downloads.
 Reason:    The first six sessions are where most owners see the
            change. If you have done them and it has not happened,
            this is not the right method for your dog, and we

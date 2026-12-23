@@ -75,15 +75,15 @@ Total the tags. If the real split is more than ten points from the intended one,
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fennick & Rowe sells made-to-measure curtains online and spends $20,000 a month on marketing. The founder has read about 60/40 and worries the company is doing it wrong.
+*Hypothetical business; numbers are illustrative.* Fennick & Rowe sells made-to-order garden sheds and summerhouses online and spends $20,000 a month on marketing. The founder has read about 60/40 and worries the company is doing it wrong.
 
-**Worksheet.** People buy curtains when they move or renovate, so interest is occasional and the decision takes weeks: that leans long-term. The company appears for only some of the searches that matter, which leans short-term. Few people know the name. Cash runway is about five months, which leans strongly short-term.
+**Worksheet.** People buy a garden building when they move or take on a garden project, so interest is occasional and the decision takes weeks: that leans long-term. The company appears for only some of the searches that matter, which leans short-term. Few people know the name. Cash runway is about five months, which leans strongly short-term.
 
 **Floor.** The business needs $150,000 of new-customer revenue a month to cover its costs. Over the past year, search ads, shopping listings and abandoned-quote emails have returned about $12 of revenue per dollar. The floor is $150,000 / 12 = $12,500 a month.
 
-**Intended split.** Activation gets $13,000 (65 percent). Long-term work gets $7,000 (35 percent): home-renovation creator partnerships and video aimed at people who have recently moved, with no discount attached.
+**Intended split.** Activation gets $13,000 (65 percent). Long-term work gets $7,000 (35 percent): gardening creator partnerships and video aimed at people who have recently moved, with no discount attached.
 
-**Quarter-end tag and total.** The real split is 12 percent long-term and 88 percent short-term. Two things caused it. The "brand" video had been shown mainly to past site visitors with a discount code added, so it is tagged S. And $2,000 a month had been pulled into shopping ads during a slow fortnight.
+**Quarter-end tag and total.** The real split is 12 percent long-term and 88 percent short-term. Two things caused it. The "brand" video, $2,600 a month, had been shown mainly to past site visitors with a discount code added, so it is tagged S. And $2,000 a month had been pulled into shopping ads after a slow fortnight and never returned. That left $2,400 of genuine long-term spend.
 
 The founder restores the $7,000, removes the code from the video and changes its audience to recent movers who have never visited the site. Branded search volume becomes the slow indicator, reviewed quarterly rather than weekly.
 
@@ -112,15 +112,15 @@ Export last month's marketing spend. Mark each line L, S or half-and-half using 
 ### Q2. A sponsored creator video promotes a 48-hour discount to people who abandoned a cart. How should it be tagged?
 - [ ] Long-term, because creators build brands
 - [ ] Long-term, because video is emotional
-- [ ] Left untagged, since it does not fit either group
+- [ ] Left untagged, since a creator video carrying a discount does not fit cleanly into either of the two groups
 - [x] Short-term, because it targets people with buying intent and asks for an immediate response
 
 **Why:** The tag follows the audience and the ask, not the format. Warm audience plus deadline offer is activation.
 
 ### Q3. Your intended split is 40 percent long-term, but the quarter-end total shows 22 percent. What should you do?
-- [x] Either move money back toward the intended split or consciously revise the intention and record the reason
+- [x] Move money back toward the intended split, or revise the intention and record why
 - [ ] Nothing, as long as sales were acceptable this quarter
 - [ ] Stop tagging, since the categories are clearly unreliable
-- [ ] Move all remaining long-term money into activation to be consistent
+- [ ] Move all remaining long-term money into activation, so that the plan matches what happened
 
 **Why:** A gap of more than ten points means spending has drifted. The check exists to force a deliberate decision rather than letting short-term pressure set strategy by default.

@@ -124,8 +124,8 @@ Set a timer for 15 minutes. List your follow-up touches from inquiry to first we
 **Why:** If automated touches are going out, the missing touches are the ones still relying on a person to remember, which means they need an event-based reminder.
 
 ### Q3. A customer writes in upset about a serious service failure. Which handling fits the rule?
-- [x] An automated note confirming receipt and a reply time, followed by a personally written response guided by a short brief
-- [ ] A fully automated apology sequence, because complaints are frequent
+- [x] An automatic receipt with a reply time, then a personally written reply
+- [ ] A fully automated apology sequence, because complaints come up often enough to justify building one
 - [ ] A fixed template sent word for word so every customer is treated the same
 - [ ] No acknowledgment until a manager has time to write properly
 

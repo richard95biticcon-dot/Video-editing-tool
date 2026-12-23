@@ -50,7 +50,7 @@ A fair limit: this evidence is strongest in established, repeat-purchase categor
 
 Two axes hide risk. A "market development" move might also need a new channel and a new skill. Score each option one point for every yes:
 
-1. **New customers** — buyers you do not sell to today?
+1. **New customers** — a type of buyer you do not sell to today? (More of the kind you already serve scores 0.)
 2. **New product** — something you have not made or delivered before?
 3. **New channel** — a route to market or medium you have not operated?
 4. **New capability** — a skill, system or licence you do not have in-house?
@@ -105,8 +105,8 @@ Draw the matrix on one sheet and write a single option in each box for the next 
 ## Quiz
 
 ### Q1. A skincare brand plans to grow 30 percent entirely by persuading current customers to replace products twice as often. What should the loyalty-only check prompt?
-- [ ] Approval, since existing customers are cheaper to reach than new ones
-- [x] A rewrite, because the whole target depends on loyalty rising well beyond what brands of its size usually achieve
+- [ ] Approval, since existing customers are cheaper and easier to reach than new ones
+- [x] A rewrite, because the whole target depends on existing buyers spending more
 - [ ] A switch to diversification, which carries less risk
 - [ ] A larger discount for repeat orders
 

@@ -45,7 +45,7 @@ Put all six on one page at an obvious address, linked from the site footer as "P
 
 ### The pass-fail test
 
-Ask one question of the finished page: **could they file tonight without us?**
+Ask one question of the finished page: **could they file tonight without us?** To file is to submit a finished story to an editor.
 
 Hand the page to someone outside the business and give them ten minutes to write 100 words about you containing a description, two facts, a quote and a picture credit. If they have to ask you anything, the page fails, and the question they asked tells you what to add.
 
@@ -110,17 +110,17 @@ Write your one-sentence description and five dated fact-sheet lines in a plain d
 
 ### Q1. Your tester writes the 100 words without help but says they were unsure whether they were allowed to use the founder photo. What is the result?
 - [ ] Pass, because the paragraph was completed
-- [x] Fail, because the usage terms are missing or unclear and need to be stated beside the image
+- [x] Fail, because the image usage terms are unclear
 - [ ] Pass, provided you email the tester the permission
 - [ ] Fail, so the photo should be removed
 
 **Why:** The test is whether someone could file without contacting you. Doubt about image rights is exactly the kind of friction that sends a reporter elsewhere, and a line of usage terms removes it.
 
 ### Q2. Your team has grown from 8 to 14 people. Which update order follows the lesson?
-- [ ] Update social profiles first because more people see them
+- [ ] Update social profiles first because far more people see them than the press page
 - [ ] Wait for the quarterly review
 - [ ] Update only the bios, since the fact sheet is dated anyway
-- [x] Change the press page first, with a new "as of" date, then bring other profiles into line
+- [x] Change the press page first, then bring other profiles into line
 
 **Why:** The press page is the master copy. Updating it first means there is always one correct, dated source for people and machines to rely on.
 

@@ -151,7 +151,7 @@ will give them as thanks. Then list the eight most recent former customers you w
 ### Q3. Who is the best choice to run exit interviews for a five-person agency?
 - [ ] The account manager, because they know the client best
 - [ ] Whoever delivered the work, so they hear the criticism directly
-- [x] A team member or outside interviewer who had no part in the account
+- [x] Someone, inside or outside, who had no part in the account
 - [ ] Nobody; send a survey so answers stay anonymous
 
 **Why:** Customers adjust their answers for people they have a relationship with. A neutral interviewer gets a fuller timeline, and a survey cannot follow up on the scene.

@@ -54,6 +54,8 @@ Where they buy:  [change]
 Communication:   [change]
 ```
 
+"The mix" is the marketing mix: the product or service, its price, where it is sold and how you communicate it. A target segment is the group of buyers you choose to concentrate on.
+
 Each line has a rule. The diagnosis needs a cause and evidence, or it is a complaint. The policy needs a "will not", or it rules nothing out. Each action must pass the **because test**: you can finish the sentence "we are doing this because the policy says..." If you cannot, the action belongs to a different strategy.
 
 Positioning itself gets its own track; here you only need the one reason to be chosen.
@@ -87,7 +89,7 @@ Score it: count the paragraphs with no flag and divide by the total. Under half 
 
 Slide 1: "Be the region's most trusted mechanical partner" (F; any rival could say it). Slide 2: "Grow revenue 25%" (G). Slide 3: "Increase brand awareness" (G and F). Slides 4 to 7: new website, monthly newsletter, trade show stand, social posts (O; four priorities, no link). Slide 8: budget (clean). Nowhere does the plan say why growth has stalled, so C applies to the plan as a whole. Clean share: one of eight.
 
-Then the kernel. Reviewing last year's 34 lost bids, the owner finds 22 were one-off repair jobs won by a cheaper firm, while 9 of 11 maintenance contract bids were won.
+Then the kernel. Reviewing last year's bids, the owner finds that 22 of the 34 lost bids were one-off repair jobs taken by a cheaper firm, while 9 of the 11 maintenance contract bids were won.
 
 - **Diagnosis:** Among property managers of mid-sized office buildings, we lose emergency repairs on price to firms with lower overheads, and those jobs consume most of our sales time. We win maintenance contracts when we get to bid, but we are invited to few.
 - **Guiding policy:** Concentrate on property managers with five or more buildings and be chosen for preventing breakdowns under one fixed annual contract. We will not chase one-off repair quotes from non-contract customers.

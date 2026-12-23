@@ -125,7 +125,7 @@ For your next personalized send, write three things on one page: the six edge-ca
 **Why:** One invented detail in 50 suggests many more across the full list. The fallback exists so that a blocked send does not become a forced one.
 
 ### Q2. After tightening the prompt to fix tone problems, what should the next check cover?
-- [ ] Only the messages that had tone problems
+- [ ] Only the messages that had tone problems, since nothing else was changed
 - [x] A freshly drawn sample scored against the full defect list
 - [ ] The first five records in the list
 - [ ] Nothing more, since the change was small
@@ -133,7 +133,7 @@ For your next personalized send, write three things on one page: the six edge-ca
 **Why:** A prompt change affects every output and can introduce new defects elsewhere, so the whole check is repeated on new records.
 
 ### Q3. A record has no value in the field the personalized opening depends on. What is the right handling?
-- [x] Route that recipient to the generic message through the record-level fallback
+- [x] Send that recipient the generic message instead
 - [ ] Let the model write an opening from the recipient's name and email domain
 - [ ] Insert a default such as "your company" and keep the generated sentence
 - [ ] Skip the recipient entirely

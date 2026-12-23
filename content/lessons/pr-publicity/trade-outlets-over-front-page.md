@@ -30,7 +30,7 @@ It is good advice, and it stops one step short. "Go niche" does not tell you whi
 
 ### Widen what counts as trade press
 
-For most buyers the trade magazine is now one source among several. Add these to your candidate list:
+Trade press means publications written for people who work in one industry. For most buyers the trade magazine is now one source among several. Add these to your candidate list:
 
 - **Niche newsletters** written by one person for a defined profession.
 - **Independent analysts** who publish comparisons or market notes buyers consult before purchasing.
@@ -104,9 +104,9 @@ Message five customers today with one line: "Quick question for my own research:
 ## Quiz
 
 ### Q1. An industry podcast-and-newsletter brand scores 3 for reachability, 3 for pickup, 2 for trust and 1 for buyer share. Which tier is it?
-- [ ] Tier 1, because the total is 9
+- [ ] Tier 1, because the total is 9 and that clears the threshold
 - [ ] Tier 2, because it is not famous
-- [x] Tier 3, because buyer share fails the gate despite the total
+- [x] Tier 3, because buyer share fails the gate
 - [ ] Remove it from the list
 
 **Why:** Tier 1 requires both a total of 9 or more and a buyer share of at least 2. High pickup with low buyer share is the definition of Tier 3: useful occasionally, not a main target.
@@ -115,7 +115,7 @@ Message five customers today with one line: "Quick question for my own research:
 - [ ] Send the story to all 18 outlets on the same morning
 - [ ] Spend all four hours crafting a pitch for the most famous outlet on the list
 - [ ] Wait until a Tier 3 reporter asks for sources
-- [x] Spend most of it on individual pitches to Tier 1, then adapt the story for Tier 2
+- [x] Spend most of it on individual Tier 1 pitches, then adapt for Tier 2
 
 **Why:** The effort rule gives Tier 1 about 60 percent of your hours and first access to your best material, with Tier 2 receiving tailored versions afterwards.
 

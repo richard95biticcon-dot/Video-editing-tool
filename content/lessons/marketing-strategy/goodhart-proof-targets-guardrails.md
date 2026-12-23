@@ -91,7 +91,7 @@ Each route would show up in the same place. Over the past year, 9 percent of lea
 - **Guardrail:** lead-to-sale rate at or above 8 percent, measured on each month's leads after 60 days.
 - **Trigger:** two consecutive months below 8 percent while leads rise.
 
-By month three, leads reach 430. The guardrail reads 6.5 percent, then 6 percent. The trigger fires. The review finds that 120 of the monthly leads come from a shared-lead marketplace and close at under 2 percent, while tying up the sales team's time. At 300 leads and 9 percent the business signed 27 installations a month; at 430 leads and 6 percent it signs about 26.
+By month two, leads have reached 430. Once the 60 days have passed, the guardrail reads 6.5 percent for month one's leads and 6 percent for month two's. The trigger fires. The review finds that 120 of the monthly leads come from a shared-lead marketplace and close at under 2 percent, while tying up the sales team's time. At 300 leads and 9 percent the business signed 27 installations a month; at 430 leads and 6 percent it signs about 26.
 
 The decision: drop the marketplace, and redefine the target as leads from homeowners in the service area who have confirmed ownership. The agency's fee is now tied to that number with the guardrail attached.
 

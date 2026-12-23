@@ -109,7 +109,7 @@ Pick one asset type and write the Accurate and Specific rows of the rubric with 
 **Why:** A wide gap means the criterion is ambiguous. Reconciling and tightening the anchor reduces future noise; averaging or deferring hides it.
 
 ### Q2. A draft scores 2 on four criteria and 0 on Accurate, for a total of 8 out of 10. What happens?
-- [x] It is rejected, because a 0 on a gated criterion overrides the total
+- [x] It is rejected: Accurate is a gated criterion
 - [ ] It passes, because it reached the threshold
 - [ ] It passes if the reviewer likes it overall
 - [ ] It is sent to the AI judge for a final decision

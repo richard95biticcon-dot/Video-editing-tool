@@ -84,21 +84,21 @@ There is no fourth option called "prove yourself first and fix it later". Levera
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Halden Vet Group runs 14 veterinary clinics. Its chief executive offers Mariam the new role of vice president of marketing and describes the goal as growing new-client revenue by 25 percent in a year.
+*Hypothetical business; numbers are illustrative.* Halden Self Storage runs 14 storage sites. Its chief executive offers Mariam the new role of vice president of marketing and describes the goal as growing new-customer revenue by 25 percent in a year.
 
 Mariam lists the five levers for that outcome and asks around about each.
 
 | Lever | Who decides today | Score |
 | --- | --- | --- |
 | Advertising and local search budget | Marketing | 2 |
-| Website and online booking | Marketing, with IT | 2 |
-| Prices for first visits and wellness plans | Each clinic director | 0 |
-| Phone handling and appointment availability | Operations | 0 |
-| Which services are promoted | Marketing proposes, medical director approves | 1 |
+| Website and online reservations | Marketing, with IT | 2 |
+| Move-in prices and first-month offers | Each site manager | 0 |
+| Phone handling and unit availability | Operations | 0 |
+| Which unit sizes and extras are promoted | Marketing proposes, commercial director approves | 1 |
 
-Coverage is 5 out of 10, or 50 percent: a mismatch. The two zeros are the dangerous ones. She learns that roughly one new-client call in four ends without a booking, so more advertising would feed a leak she cannot touch.
+Coverage is 5 out of 10, or 50 percent: a mismatch. The two zeros are the dangerous ones. She learns that roughly one new-customer call in four ends without a reservation, so more advertising would feed a leak she cannot touch.
 
-She brings the page to the chief executive with two options. Either the role gains a group-wide new-client offer that clinics must honor and a shared weekly booking target with operations, or the outcome becomes new-client appointment requests, which her levers do control. The chief executive agrees to the offer and the shared target but keeps general pricing with the directors. Coverage rises to 7 out of 10. Mariam accepts, with the table attached to her offer letter and a review of it set for month six.
+She brings the page to the chief executive with two options. Either the role gains a group-wide move-in offer that sites must honor and a shared weekly reservation target with operations, or the outcome becomes new-customer reservation requests, which her levers do control. The chief executive agrees to the offer and the shared target but keeps general pricing with the site managers. Coverage rises to 7 out of 10. Mariam accepts, with the table attached to her offer letter and a review of it set for month six.
 
 ## Common Mistakes
 
@@ -118,13 +118,13 @@ Take your current role, or one you are considering. Write its single most import
 - [ ] 80 percent; accept and start
 - [ ] 30 percent; decline immediately without discussion
 - [x] 50 percent; negotiate specific authority or a narrower outcome before accepting
-- [ ] It cannot be scored until you have worked there for a quarter
+- [ ] It cannot be scored until you have worked there for a quarter and seen who really decides
 
 **Why:** Two levers at 2, one at 1 and two at 0 give 5 out of 10. That is a mismatch to negotiate while you still have leverage, not after joining.
 
 ### Q2. The chief executive says pricing will never sit with marketing but still wants you accountable for total revenue. Which response best fits the lesson?
-- [ ] Accept anyway and plan to earn pricing authority through strong results
-- [x] Propose changing the outcome to one your levers can move, such as qualified pipeline, or a formal seat in pricing decisions
+- [ ] Accept anyway and plan to earn pricing authority later through a year of strong results
+- [x] Propose an outcome your levers can move, or a formal seat in pricing decisions
 - [ ] Ask for a more senior title to compensate
 - [ ] Agree, and privately lower your own expectations
 

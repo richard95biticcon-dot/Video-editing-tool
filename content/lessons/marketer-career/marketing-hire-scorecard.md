@@ -76,18 +76,18 @@ Then ask a marketer you trust: with these resources, is this outcome plausible? 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Fleet sells maintenance-scheduling software to companies running 5 to 30 vans. It has nine employees and gets about 40 demo requests a month, nearly all from the founder's posts and referrals. A few search ads were tried and abandoned.
+*Hypothetical business; numbers are illustrative.* Kestrel Fleet sends mobile mechanics to service vans at the depots of companies running 5 to 30 vehicles. It has nine employees and gets about 40 quote requests a month, nearly all from the founder's posts and referrals. A few search ads were tried and abandoned.
 
 The founder's first draft asked for SEO, paid social, events, PR, video editing and CRM administration. No channel is proven, so the stage rule says **generalist**, and the scorecard becomes:
 
-- **Mission:** Find one repeatable source of qualified demos from small fleet operators that does not depend on the founder's network.
+- **Mission:** Find one repeatable source of qualified quote requests from small fleet operators that does not depend on the founder's network.
 - **Outcome 1:** By month 4, four channel tests completed, each capped at $2,000, with a written result and a recommendation.
-- **Outcome 2:** By month 9, one channel produces 25 qualified demos a month at under $180 per demo, measured in the CRM.
-- **Outcome 3:** By month 12, demos from that channel start trials at 30 percent or better, the rate founder-sourced demos achieve today.
+- **Outcome 2:** By month 9, one channel produces 25 qualified quote requests a month at under $180 each, measured in the CRM.
+- **Outcome 3:** By month 12, quotes from that channel become service contracts at 30 percent or better, the rate founder-sourced quotes achieve today.
 - **Not this role:** events, PR, brand redesign.
 - **Competencies:** designs small tests, writes clearly, comfortable with numbers, interviews customers, finishes things.
 
-The check exposes three problems. The planned budget of $1,500 a month cannot fund four $2,000 tests in four months, so it is raised to $4,000. The CRM does not record where a demo came from, so fixing that becomes a task before the start date. And the founder approves every page personally, so the hire is given the right to publish test pages inside the budget cap without sign-off.
+The check exposes three problems. The planned budget of $1,500 a month cannot fund four $2,000 tests in four months, so it is raised to $4,500, which also covers 25 quote requests at $180 once a channel is found. The CRM does not record where a quote request came from, so fixing that becomes a task before the start date. And the founder approves every page personally, so the hire is given the right to publish test pages inside the budget cap without sign-off.
 
 ## Common Mistakes
 
@@ -104,7 +104,7 @@ Take the marketing role you are hiring for, or your own current role. In fifteen
 ## Quiz
 
 ### Q1. A startup with no reliable source of customers wants to hire its first marketer and is choosing between a paid search expert and a broad marketer who has run small tests in several channels. What does the stage rule say?
-- [ ] Hire the paid search expert, because depth always beats breadth
+- [ ] Hire the paid search expert, because depth in one channel always beats breadth across several
 - [x] Hire the broad marketer, because the job is still to discover which channel works
 - [ ] Hire neither and use an agency for everything
 - [ ] Hire both so every option is covered
@@ -121,7 +121,7 @@ Take the marketing role you are hiring for, or your own current role. In fifteen
 
 ### Q3. Your scorecard asks for 50 qualified leads a month from paid channels, but the role has a $500 monthly budget and no access to change the landing page. What should you do before posting?
 - [x] Change the outcome or the resources until the two can both be true
-- [ ] Post it and see whether a strong candidate can make it work
+- [ ] Post it anyway and see whether a strong enough candidate can make the numbers work
 - [ ] Add more competencies so you attract a more senior person
 - [ ] Remove the number so the outcome is less risky
 

@@ -107,7 +107,7 @@ Choose one inbox or form whose messages you sort by hand. Write the closed list 
 ## Quiz
 
 ### Q1. An AI step classifies inbound messages, and the next step branches on the result. What most reduces the risk of a wrong branch?
-- [ ] Asking the model to explain its reasoning at length
+- [ ] Asking the model to explain its reasoning at length and storing the explanation beside the result
 - [x] Restricting output to a closed list, validating it, and routing anything else to a person
 - [ ] Running the step twice and using the longer answer
 - [ ] Sending the result to the customer for confirmation
@@ -126,6 +126,6 @@ Choose one inbox or form whose messages you sort by hand. Write the closed list 
 - [x] Add a simple keyword rule ahead of the AI step that sends likely breakdowns to the urgent queue
 - [ ] Accept the error rate because it is small overall
 - [ ] Remove the AI step and return to fully manual sorting
-- [ ] Ask the model for a confidence score and trust anything above 90
+- [ ] Ask the model for a confidence score with each label and act only on those it rates above 90 percent
 
 **Why:** A deterministic rule cheaply covers the costliest error type, while self-reported confidence is not a reliable probability.

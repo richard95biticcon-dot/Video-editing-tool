@@ -104,7 +104,7 @@ Pick three tasks on this week's list. For each, write the mode the three questio
 **Why:** Both modes rely on your ability to tell good output from bad; if you cannot, a fluent wrong answer will pass unnoticed.
 
 ### Q2. You must produce alt text for sixty product photos to a fixed house style. What is the best approach?
-- [x] Centaur: write the acceptance criteria, hand over the batch, and check the results against them
+- [x] Centaur: write acceptance criteria, hand over the batch, check against them
 - [ ] Cyborg: discuss each image with the model in turn
 - [ ] Neither: alt text must always be written by a person
 - [ ] Cyborg first to explore styles, since no criteria can be written in advance
@@ -112,7 +112,7 @@ Pick three tasks on this week's list. For each, write the mode the three questio
 **Why:** The finished result can be described beforehand and checked quickly, which is exactly the condition for a clean handoff.
 
 ### Q3. Midway through a back-and-forth session, the model's direction looks excellent and is quite different from what you had in mind. What should you do first?
-- [ ] Accept it, because the model has seen more examples than you have
+- [ ] Accept it, because the model has seen far more examples of this kind of work than you have and is probably right
 - [ ] Discard it, because your original idea should always win
 - [x] Re-read the answer you wrote before the session and decide whether you have a reason for the change
 - [ ] Start a new session and ask a different model to choose

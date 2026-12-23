@@ -76,7 +76,7 @@ Group outlets into tiers (for example national, trade, niche newsletters, local)
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Corran Solar installs rooftop solar for warehouse owners. Last quarter's report said "14 pieces of coverage." This quarter the marketing lead uses the log.
+*Hypothetical business; numbers are illustrative.* Corran Solar installs rooftop solar for warehouse owners. Its quarterly report used to be one line: "14 pieces of coverage." This is the marketing lead's second quarter keeping the log.
 
 | Tier | Pieces | Avg. score | Signals confirmed |
 | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ Group outlets into tiers (for example national, trade, niche newsletters, local)
 
 The regional pieces looked best: long profiles with photos and quotes. Yet no enquiry form named them, branded search stayed flat, and no sales call mentioned them. The two newsletter items were short, but each was followed by a rise in branded search and by enquiries that wrote the newsletter's name in the form. Five of the quarter's nine warehouse enquiries cited the newsletter or the trade magazine.
 
-It was the second flat quarter for regional press. The drop rule applies: its pitching hours move to the newsletter and trade tiers, and the audience-fit scores for regional pieces are revised down from 2 to 1, since their readers are mostly not warehouse owners.
+Last quarter's log showed the same pattern, so this is the second flat quarter for regional press. The drop rule applies: its pitching hours move to the newsletter and trade tiers, and the audience-fit scores for regional pieces are revised down from 2 to 1, since their readers are mostly not warehouse owners.
 
 ## Common Mistakes
 
@@ -120,7 +120,7 @@ Take your last three pieces of coverage and score each on the five factors. Then
 **Why:** One signal with a competing cause is not confirmation. Triangulation works by requiring agreement among independent signals.
 
 ### Q3. A tier of outlets averages a quality score of 8 for two quarters, with no movement in any of the five signals. What does the quarterly rule say?
-- [x] Move its pitching time to the tier with the most confirmed signals per piece and re-examine the audience-fit scores
+- [x] Move its pitching time to a tier that is confirming signals
 - [ ] Keep pitching, because high scores prove the coverage is working
 - [ ] Stop measuring signals for that tier
 - [ ] Double the effort there, since results must be about to arrive

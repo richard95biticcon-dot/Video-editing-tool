@@ -39,7 +39,7 @@ Write the next step so a colleague could do it if the owner were away:
 ```
 [Verb] + [who] + [about what] + [date]
 Weak:   "Follow up"
-Strong: "Call Priya Nair to confirm guest numbers for the June dinner — Thu 14th"
+Strong: "Call Maria Lopez to confirm guest numbers for the June dinner — Thu 14th"
 ```
 
 "Wait for their reply" is not a next step. "Check for reply and call if none — Tue 9th" is.
@@ -121,7 +121,7 @@ Create the three-condition exceptions view in your CRM, or filter your spreadshe
 
 ### Q2. A rep completes the "Send proposal" task. The deal has not changed stage and now has no open tasks. What should the system do?
 - [ ] Nothing until the stage changes
-- [x] Prompt the owner to set the next dated step before leaving the record
+- [x] Prompt the owner to set the next dated step
 - [ ] Reassign the deal to a manager
 - [ ] Move the deal to the next stage automatically
 

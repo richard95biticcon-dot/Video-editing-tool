@@ -87,15 +87,15 @@ AI drafting tools make it easy to answer every review in seconds, and the result
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Elm Street Dental is a four-chair practice with 212 reviews. About a third have replies, and most of those read the same: a thank-you and a hope to see the patient again soon.
+*Hypothetical business; details are illustrative.* Elm Street Eyecare is a two-optometrist practice with 212 reviews. About a third have replies, and most of those read the same: a thank-you and a hope to see the patient again soon.
 
 The practice manager, Dana, becomes reply owner and checks at 8:30 each morning. Three reviews arrive in her first week.
 
-A five-star review mentions a nervous child who was put at ease by a hygienist. Dana replies by thanking the parent, saying the team keeps the first appointment of the afternoon for anxious children, and noting that it can be requested when booking. The reader with a nervous child now knows what to ask for.
+A five-star review mentions a nervous child who was put at ease during a first eye test. Dana replies by thanking the parent, saying the team keeps the first appointment of the afternoon for anxious children, and noting that it can be requested when booking. The reader with a nervous child now knows what to ask for.
 
 A two-star review says the reviewer waited 50 minutes past their appointment time. That is a fair complaint. The reply says that a long wait with no explanation is not acceptable, that the front desk now texts patients when the schedule runs more than 15 minutes behind, and gives Dana's direct line.
 
-A one-star review claims the practice billed for treatment that was never done. Dana cannot discuss a patient's record in public, or even confirm the person is a patient. Her reply says the practice gives every patient a written estimate before treatment and reviews any billing question line by line, and asks the reviewer to call her directly. No clinical detail, no argument.
+A one-star review claims the practice charged for lens coatings that were never supplied. Dana cannot discuss a patient's record in public, or even confirm the person is a patient. Her reply says the practice gives every patient an itemised quote before anything is ordered and reviews any billing question line by line, and asks the reviewer to call her directly. No clinical detail, no argument.
 
 After two months the share answered is 100 percent for new reviews, and the median reply time for critical ones is under a day.
 
@@ -113,9 +113,9 @@ Pick your three most recent unanswered reviews. Label each with one of the four 
 ## Quiz
 
 ### Q1. A reviewer complains, accurately, that their order was ready two days late. Which reply serves the next reader best?
-- [ ] A detailed explanation of the supplier problems that caused the delay
+- [ ] A detailed, apologetic explanation of the supplier and staffing problems behind the delay
 - [ ] A polite thank-you for the feedback with no further comment
-- [x] An acknowledgement of the specific delay, the change you made to prevent it, and a named contact
+- [x] An acknowledgement of the delay, the change you made, and a named contact
 - [ ] A reminder that most of your customers are satisfied
 
 **Why:** A fair complaint calls for ownership, a visible fix and a direct route to resolution. Excuses, vagueness and defensiveness all tell future readers how their own problem would be handled.

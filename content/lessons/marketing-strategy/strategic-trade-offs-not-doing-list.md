@@ -60,7 +60,7 @@ OWNER / REVIEW:   [who checks, and on what date]
 
 A good re-entry condition is about your readiness in the core, or about evidence from the excluded area, and is stated as a number: "when the core segment reaches 200 paying accounts", "when five inbound requests from this segment arrive in one quarter without any marketing to it".
 
-Cover three categories, with at least two items in each: **segments** you will not target, **channels** you will not run, and **offers** you will not make.
+Cover three categories, with at least two items in each: **segments** (groups of customers) you will not target, **channels** you will not run, and **offers** you will not make.
 
 ### Step three: the exception rule
 
@@ -87,8 +87,8 @@ Part of the resulting list:
 | Not doing | What it costs us | Re-entry when | Owner |
 | --- | --- | --- | --- |
 | Single-site restaurants | About 30 inbound enquiries a month | Self-serve onboarding takes under one hour with no staff time | Product lead, reviewed quarterly |
-| Hotels and bars | Two large deals currently in the pipeline | Core segment passes 400 customers and annual churn is under 8% | CEO, reviewed each January |
-| Trade show stands | Presence at the two main industry events | Demo-to-close rate from event leads at a trial stand matches that of referrals | Marketer, after one pilot |
+| Hotels and bars | Two large deals currently in the pipeline | Core segment passes 400 customers and fewer than 8% of them cancel in a year | CEO, reviewed each January |
+| Trade show stands | Presence at the two main industry events | At one trial stand, enquiries from the event turn into customers at the same rate as referrals do | Marketer, after one pilot |
 | Custom integrations per client | Roughly one lost deal a month | Three customers request the same integration | Head of sales, monthly |
 
 A month later, sales brings a 60-room hotel willing to sign. The exception rule applies: 140 customers is not 400. The deal is declined and logged.

@@ -70,13 +70,13 @@ list it at the end under "Gaps" instead of filling it in.
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Fieldnote sells scheduling software to landscaping companies. Its marketer, Dara, needs a blog article on whether landscapers should charge for estimates.
+*Hypothetical business; details are illustrative.* Fieldnote is a small consultancy that coaches owners of landscaping companies. Its marketer, Rosalind, needs a blog article on whether landscapers should charge for estimates.
 
 Her first instinct is to ask the model for the article. She writes the note instead:
 
 - **Claim:** Charge a small estimate fee and credit it to the job, because it filters out people who were never going to hire you.
 - **Reader:** An owner with two or three crews who spends evenings driving to free estimates and wins about one in four.
-- **Evidence:** Three customer interviews in which owners introduced a credited fee; their own before-and-after counts of estimates per booked job; one owner who tried it and reversed it in a small town.
+- **Evidence:** Three client interviews in which owners introduced a credited fee; their own before-and-after counts of estimates per booked job; one owner who tried it and reversed it in a small town.
 - **Disagreement:** The usual advice says free estimates are the cost of doing business. That treats the owner's evenings as free.
 - **Ask:** Trial the fee for 30 days on one service line and compare estimates per booked job.
 
@@ -102,7 +102,7 @@ Pick the next piece you plan to draft with AI. Before opening the tool, set a te
 - [ ] Add the point to the note so the two documents agree
 - [x] Treat it as a claim to verify, and keep it only if you can supply real evidence
 - [ ] Delete it, because nothing outside the note is allowed
-- [ ] Keep it, because the model has read more on the topic than you have
+- [ ] Keep it, because the model has read far more on the topic than you have and the point is strong
 
 **Why:** The draft is judged by the note, so an addition has to earn its place with evidence; automatically accepting or rejecting it skips the judgment.
 
@@ -118,6 +118,6 @@ Pick the next piece you plan to draft with AI. Before opening the tool, set a te
 - [x] You are not ready to draft; get the evidence or change the claim first
 - [ ] The model should be asked to find supporting statistics
 - [ ] The note format does not suit this piece
-- [ ] You should generate a draft to see which evidence it suggests
+- [ ] You should generate a draft first and see which evidence it suggests you look for
 
 **Why:** An empty line exposes a gap in research or decision-making, and generating over it invites invented support and an anchored writer.

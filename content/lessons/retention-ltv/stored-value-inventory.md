@@ -110,7 +110,7 @@ Choose one customer who has been with you more than a year. Fill in the six-cate
 
 ### Q1. A coaching business keeps detailed session notes and progress records for each client but never shares them. What is the most useful next move?
 - [ ] Keep them private so clients cannot take them to another coach
-- [x] Send clients a periodic summary of progress and results drawn from those records
+- [x] Send clients a periodic summary drawn from those records
 - [ ] Mention the records only if a client says they want to cancel
 - [ ] Stop keeping records, since clients are unaware of them
 
@@ -120,12 +120,12 @@ Choose one customer who has been with you more than a year. Fill in the six-cate
 - [ ] It passes both, because the data is still technically available
 - [ ] It passes the exit test but fails the thank-you test
 - [ ] It is fine as long as the product itself is valuable
-- [x] It fails the exit test and is a trap, so the export should be fixed before the value is promoted
+- [x] It fails the exit test, so fix the export before promoting the value
 
 **Why:** The exit test asks whether customers can easily take a usable copy. A slow, awkward process is an obstacle the company built, not value it created.
 
 ### Q3. Which item belongs in a stored-value inventory?
-- [x] A printer's saved artwork files and paper specifications for a repeat client
+- [x] A printer's saved artwork files and paper specifications
 - [ ] A twelve-month minimum contract term
 - [ ] A fee charged for closing an account
 - [ ] A loyalty discount that is withdrawn if the customer asks for their data

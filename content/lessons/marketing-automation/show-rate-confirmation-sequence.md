@@ -95,7 +95,7 @@ Group bookings into bands (0 to 1 day, 2 to 4, 5 to 9, 10 or more) and compare. 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Alder & Oak designs and fits kitchens. Homeowners book a 30-minute video design consultation with one of two designers. Over 60 days, 80 consultations were booked and 56 took place: a 70 percent show rate. The owner's plan was a third reminder.
+*Hypothetical business; numbers are illustrative.* Alder & Wren is an architecture practice that designs home extensions. Homeowners book a 30-minute video consultation with one of two architects. Over 60 days, 80 consultations were booked and 56 took place: a 70 percent show rate. The owner's plan was a third reminder.
 
 The tables say otherwise:
 
@@ -112,7 +112,7 @@ The tables say otherwise:
 | Search ads | 32 | 24 | 75% |
 | Social ads | 28 | 14 | 50% |
 
-Three changes follow. The calendar is capped at seven days ahead and each designer opens two extra slots in the next 48 hours. The confirmation asks: "Which part of your current kitchen annoys you most?" And the social ad booking page gains one question about the planned start date.
+Three changes follow. The calendar is capped at seven days ahead and each architect opens two extra slots in the next 48 hours. The confirmation asks: "Which room do you most want to change?" And the social ad booking page gains one question about the planned start date.
 
 For the next 60 days the owner watches the same two tables, plus one new comparison: do people who answered the question show more often than those who did not?
 

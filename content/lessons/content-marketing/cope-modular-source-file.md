@@ -111,7 +111,7 @@ Take your strongest published piece and create a document with the seven block l
 
 ### Q2. You ask an AI tool to turn your report into three social posts and one comes back with a persuasive figure that is not in your source file. What should you do?
 - [ ] Keep it if it sounds consistent with your other numbers
-- [x] Remove it, and rerun the task with only the chosen blocks and an instruction to add no facts
+- [x] Remove it and rerun the task with only the chosen blocks
 - [ ] Add the figure to the source file so the file and the post agree
 - [ ] Stop using AI tools for reformatting altogether
 

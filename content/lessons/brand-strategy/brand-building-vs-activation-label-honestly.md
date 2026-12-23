@@ -83,7 +83,7 @@ Two rules keep the audit honest:
 | Demo-day flyers and local posters with a date | $2,000 | B A A | $600 | $1,400 |
 | **Total** | **$12,000** | | **$4,400** | **$7,600** |
 
-The true split is 37 percent brand, 63 percent activation, not 59/41. Three items caused the gap: the retargeting video, the reels and the podcast read were all filed as brand because of their format. Nothing here says 37 is wrong. It says the owner was making decisions with a number that was 22 points off.
+The true split is 37 percent brand, 63 percent activation, not 59/41. Three items had been filed as brand because of their format: the retargeting video, the reels and most of the podcast read, $3,300 between them. The flyers, filed as activation, gave $600 back. Nothing here says 37 is wrong. It says the owner was making decisions with a number that was 22 points off.
 
 ## Common Mistakes
 

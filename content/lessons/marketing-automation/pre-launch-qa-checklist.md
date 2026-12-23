@@ -89,11 +89,11 @@ The rollback line is the important one. Writing it forces you to keep the previo
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Larkfield Solar installs home solar panels. The marketer rebuilds the quote follow-up: an email at once, a text after one day if there is consent, and a call task for the consultant on day three. It branches on homeowner or renter and on SMS consent.
+*Hypothetical business; numbers are illustrative.* Brackenridge Windows fits replacement windows and doors. The marketer rebuilds the quote follow-up: an email at once, a text after one day if there is consent, and a call task for the consultant on day three. It branches on homeowner or renter and on SMS consent.
 
 Four test contacts cover the branches, plus one with no first name. The checklist finds three faults. The no-name contact gets "Hi ," in the text (check 2). The day-one text is set to a fixed delay of 24 hours, so a quote requested at 11 p.m. produces an 11 p.m. text (check 5). And a test contact who books a consultation after the first email still receives the text asking them to book (check 6). She adds a fallback greeting, a send window of 9 a.m. to 7 p.m. local time, and an exit on "consultation booked", then reruns all eight.
 
-The rollout goes to quote requests from one of three forms. After 30 completions she reads five timelines and finds renters replying, confused, to a message about roof surveys. The branch logic was correct; the copy was not. She fixes the wording, widens to all forms, and logs the change with a rollback: reactivate the cloned previous version and pause the new one.
+The rollout goes to quote requests from one of three forms. After 30 completions she reads five timelines and finds renters replying, confused, to a message about booking a measuring visit. The branch logic was correct; the copy was not. She fixes the wording, widens to all forms, and logs the change with a rollback: reactivate the cloned previous version and pause the new one.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Pick the next automation you plan to launch or edit. Create its test contacts, o
 ### Q1. You change only the wait time between two emails in a live nurture sequence. What does this lesson say to do?
 - [ ] Nothing further; timing edits are too small to matter
 - [x] Run the checklist on a clone, then log the change with a rollback
-- [ ] Rebuild the automation from scratch so it is clean
+- [ ] Rebuild the automation from scratch so no leftover settings interfere with the new timing
 - [ ] Pause the whole account while the change settles
 
 **Why:** Timing affects quiet hours and exits, so even a small edit goes through the checks and the change log, done on a clone so the old version survives.
@@ -126,7 +126,7 @@ Pick the next automation you plan to launch or edit. Create its test contacts, o
 **Why:** Staging limits the damage from faults that only real data reveals, and reading real timelines finds problems such as wrong copy for a segment.
 
 ### Q3. Which test contact is most likely to expose a merge-field problem?
-- [ ] A complete record for a long-standing customer
+- [ ] A complete record for a long-standing customer with years of purchase history
 - [ ] A contact in a different time zone
 - [x] A record with the first name and company left empty
 - [ ] A contact who has unsubscribed

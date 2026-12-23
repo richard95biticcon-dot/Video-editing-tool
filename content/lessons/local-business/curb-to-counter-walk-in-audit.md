@@ -56,7 +56,7 @@ Count **groups**, not heads: a couple who buy one item are one buying unit. Use 
 
 ### The test rule
 
-Count for a full week, make one change, then count a comparable week. Avoid comparing a rainy week with a sunny one, or a holiday week with a normal one. A week is a small sample, so treat a modest shift as a hint and a large, repeated shift as evidence.
+Count for a full week, make one change (or one set of changes to the same part of the route), then count a comparable week. Avoid comparing a rainy week with a sunny one, or a holiday week with a normal one. A week is a small sample, so treat a modest shift as a hint and a large, repeated shift as evidence.
 
 ## How to Apply It
 
@@ -70,20 +70,21 @@ Count for a full week, make one change, then count a comparable week. Avoid comp
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Cadence Cycles sells and repairs bikes on a busy through-road. The owner asks a neighbour who has never been inside to do the walk-through.
+*Hypothetical business; numbers are illustrative.* Mainspring sells and repairs watches and clocks on a busy through-road. The owner asks a neighbour who has never been inside to do the walk-through.
 
 The fails:
 
 - **Point 2:** the fascia shows the name only. Nothing says repairs, which produce most of the shop's profit.
-- **Point 4:** tinted glass and a row of display bikes make the shop look closed from the pavement.
+- **Point 4:** tinted glass and a tall display cabinet across the window make the shop look closed from the pavement.
 - **Point 5:** the repair price list hangs just inside the door, where nobody stops to read it.
-- **Point 7:** the workshop counter is at the back, hidden by a clothing rail. The neighbour could not tell where to take a bike with a puncture.
+- **Point 7:** the repair counter is at the back, hidden by a rack of watch straps. The neighbour could not tell where to take a watch with a dead battery.
 
 In the baseline week, 310 groups come through the door and the till records 84 transactions: 27 percent.
 
-The owner starts with the entrance, the earliest cheap fix. The display bikes move away from the glass, an illuminated open sign goes in the window, and a board on the pavement reads "Repairs while you wait. Punctures from $12." Two weeks later, after a comparable dry week, 338 groups enter and 96 buy: 28 percent. Entries rose; conversion barely moved.
+The owner starts with the entrance, the earliest cheap fix. The cabinet moves away from the glass, an illuminated open sign goes in the window, and a board on the pavement reads "Repairs while you wait. Batteries from $12." Two weeks later, after a comparable dry week, 338 groups enter and 96 buy: 28 percent. Entries rose; conversion barely moved.
 
-So the next change targets the inside. The price list moves to the workshop counter, the clothing rail shifts to open a clear line from door to counter, and staff agree to greet everyone before they reach the first display. The following comparable week: 331 groups, 109 transactions, 33 percent.
+So the next change targets the inside. The price list moves to the repair counter, the strap rack shifts to open a clear line from door to counter, and staff agree to greet everyone before they reach the first display. The following comparable week: 331 groups, 109 transactions, 33 percent.
+
 ## Common Mistakes
 
 - **Auditing from the inside out.** Starting at the counter skips the points where people are lost first. Begin on the road.
@@ -110,7 +111,7 @@ Stand across the road from your premises with your phone. Take one photo from ea
 - [ ] On the inside of the entrance door at eye level
 - [x] At the reception desk, where visitors stop and face staff
 - [ ] On the floor mat immediately inside the entrance
-- [ ] On a stand in the first two steps of the lobby
+- [ ] On a freestanding sign placed in the first two steps of the lobby
 
 **Why:** People in the first steps inside are still adjusting and overlook what is placed there. Messages work where visitors have slowed down and are paying attention.
 

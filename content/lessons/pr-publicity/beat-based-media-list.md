@@ -76,7 +76,7 @@ Every entry carries a verification date. Each quarter, check each name: still at
 
 ## How to Apply It
 
-1. **Start from your tiered outlets.** For each top-tier outlet, find the one or two bylines on stories closest to your subject. Add relevant freelancers, who often write for several outlets at once.
+1. **Start from your tiered outlets.** For each top-tier outlet, find the one or two bylines, meaning the writers named on the stories closest to your subject. Add relevant freelancers, who often write for several outlets at once.
 2. **Read three pieces per person** and complete the template. Skip anyone who fails the rule.
 3. **Record the contact route they have stated publicly**: a bio line, a contributor page, a pinned post. Use that route and no other. Do not guess at personal addresses or message private accounts.
 4. **Group the list by beat**, not by outlet, so that a story idea maps to names at a glance.
@@ -147,7 +147,7 @@ Pick one writer you would most like to cover your business. Read three of their 
 **Why:** The cap forces a comparison, which is what keeps every entry relevant. An overflow list is a bulk list by another name.
 
 ### Q3. Two writers cover the same beat. One builds stories on data, the other on personal profiles. You have a customer story and a small dataset. What does the template tell you to do?
-- [ ] Send both writers the same pitch containing everything
+- [ ] Send both writers the same pitch containing everything you have
 - [ ] Pitch only the one at the larger outlet
 - [x] Offer each the element that matches the angle they favor
 - [ ] Hold both until you have a bigger announcement

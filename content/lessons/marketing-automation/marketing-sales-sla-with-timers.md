@@ -28,7 +28,7 @@ The strength of the idea is reciprocity. Marketing cannot dump unqualified names
 
 ## The Upgrade
 
-Most SLAs are agreed in a meeting, saved as a slide and ignored by the third week. Nobody decided to break them; nothing noticed when they broke. The fix is to give each promise four parts.
+Most SLAs are agreed in a meeting, saved as a slide and ignored by the third week. Nobody decided to break them; nothing noticed when they broke. The fix is to write each promise as plumbing: two timestamps and three timed steps.
 
 ### The promise-to-plumbing template
 
@@ -67,20 +67,20 @@ Add a required `Disposition` field the owner must set within the SLA window: **A
 1. **List each promise in your current agreement** and rewrite it in the template. Expect two to four.
 2. **Create the fields:** `Handoff time`, `First response time`, `Disposition`, `Rejection reason`, `SLA breached`.
 3. **Build the start trigger:** when a lead meets your qualified definition and gets an owner, stamp `Handoff time` and send the owner a notification with the lead's source and request.
-4. **Build the stop trigger:** the first logged outreach stamps `First response time`.
+4. **Build the stop trigger:** setting `Disposition`, or the first logged outreach if that comes sooner, stamps `First response time`.
 5. **Build the three timed branches** (warning, breach, reassignment) that check whether the stop stamp is still empty.
 6. **Test with a dummy lead** and let it breach on purpose. Confirm each alert arrives and the reassignment happens.
 7. **Send the scorecard automatically** to both team leads every Monday.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lumen Language Institute sells evening language courses to adults. Marketing passes enquiries to three admissions advisors. The written agreement says advisors respond "promptly" and make "several" attempts.
+*Hypothetical business; numbers are illustrative.* Fernbank Mortgages arranges home loans for first-time buyers. Marketing passes enquiries to three advisors. The written agreement says advisors respond "promptly" and make "several" attempts.
 
 The operations lead rewrites it. Promise one: an advisor dispositions each enquiry within 2 business hours. Promise two: accepted enquiries get 5 attempts over 8 business days. Promise three: marketing delivers 120 qualified enquiries a month with a rejection rate under 15 percent.
 
-The build: a warning message to the advisor at 90 minutes, a breach alert to the advisor and the admissions manager at 2 hours, and reassignment to the next advisor in the rotation at 3 hours.
+The build: a warning message to the advisor at 90 minutes, a breach alert to the advisor and the team manager at 2 hours, and reassignment to the next advisor in the rotation at 3 hours.
 
-In the first four weeks, 131 enquiries arrive. 88 percent are dispositioned on time, and 11 are reassigned, nine of them on one advisor's teaching days, which leads to a schedule change in the rotation. On the marketing side, 27 enquiries are rejected, a rate of 21 percent, above the promise. Nineteen carry the reason "wrong fit" and trace to one campaign attracting people who want children's classes. Marketing adds an age-group question to that form. Both findings came from fields, not from a tense meeting.
+In the first four weeks, 131 enquiries arrive. 88 percent are dispositioned on time, and 11 are reassigned, nine of them on the days one advisor is out at client appointments, which leads to a schedule change in the rotation. On the marketing side, 27 enquiries are rejected, a rate of 21 percent, above the promise. Nineteen carry the reason "wrong fit" and trace to one campaign attracting landlords who want buy-to-let loans, which the firm does not arrange. Marketing adds a question to that form about how the property will be used. Both findings came from fields, not from a tense meeting.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ Take one promise from your handoff agreement, or write one if none exists. Fill 
 
 ### Q2. A lead submitted at 7 pm on Saturday shows as breached on Monday morning, and advisors say the system is unfair. What should you change?
 - [ ] Remove reassignment so nobody is penalized
-- [x] Run the timer on business hours so the clock starts when the team is next available
+- [x] Run the timer on business hours only
 - [ ] Extend the limit to 48 hours for every lead
 - [ ] Exclude weekend leads from all reporting
 

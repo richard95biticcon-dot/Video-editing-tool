@@ -82,7 +82,7 @@ Positive reply rate matters most, because a misleading subject can raise replies
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Greenway Grounds maintains the landscaping around office parks. Its sales lead, Bettina, is emailing 120 property managers whose sites have large car parks, ahead of winter. Her offer is a gritting and snow-clearing contract with a fixed response time.
+*Hypothetical business; numbers are illustrative.* Frostgate Site Services grits and clears snow from car parks at office parks. Its sales lead, Bettina, is emailing 120 property managers whose sites have large car parks, ahead of winter. Her offer is a seasonal contract with a fixed response time.
 
 Her first subject is "Partnership opportunity". It names nothing the reader cares about and fails on specificity. A colleague suggests adding a reply prefix to lift opens. She rejects it under the honesty line.
 
@@ -99,7 +99,7 @@ She sends A to 60 managers and B to 60. Her tool reports higher opens for B. Rep
 
 - **Writing the subject first.** You end up with a headline the body must live up to. Label the finished email instead.
 - **Vague openers such as "Quick question" or "Touching base".** They could come from anyone about anything. Name the topic.
-- **Putting the pitch in the subject.** "Save on landscaping costs" announces an advert. Name their situation, not your benefit.
+- **Putting the pitch in the subject.** "Save on winter maintenance" announces an advert. Name their situation, not your benefit.
 - **Trusting open rates.** They are distorted by privacy features and filters. Decide on replies.
 - **Changing subject and body together in a test.** You will not know which change caused the result. Vary one thing.
 

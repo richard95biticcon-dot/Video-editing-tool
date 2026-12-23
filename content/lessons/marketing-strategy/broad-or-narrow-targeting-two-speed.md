@@ -77,7 +77,7 @@ Narrow in this order: first by geography, then by channel or context, and only l
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Harrow and Finch is an independent optician with three shops in neighbouring towns, inside a metro area of 900,000 adults. Its customers typically replace glasses every two to three years, so the cycle is long. The annual marketing budget is $90,000, of which $45,000 is set aside for long-term work.
+*Hypothetical business; all figures are illustrative.* Larkfield Eyecare is an independent optician with three shops in neighbouring towns, inside a metro area of 900,000 adults. Its customers typically replace glasses every two to three years, so the cycle is long. The annual marketing budget is $90,000, of which $45,000 is set aside for long-term work.
 
 The agency proposes a metro-wide campaign aimed at "style-conscious women aged 35 to 54". That is narrow by person and broad by geography: the reverse of the rule.
 

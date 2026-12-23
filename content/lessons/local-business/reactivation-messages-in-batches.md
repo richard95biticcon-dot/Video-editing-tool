@@ -65,13 +65,13 @@ For the first send, assume a booking rate of 10% and send a small pilot. After t
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Garage is a three-bay independent auto repair shop. Its overdue list holds 240 customers whose last oil service or inspection is well past their usual interval. The owner's first thought is to text all 240 on Monday morning.
+*Hypothetical business; numbers are illustrative.* Northgate Vets is a three-vet small-animal practice. Its overdue list holds 240 clients whose pet's annual booster or health check is well past its usual interval. The owner's first thought is to text all 240 on Monday morning.
 
-The front desk counts the calendar instead: 18 open service slots over the next 10 days. Using the 10% starting assumption, 18 / 0.10 would suggest 180 messages, but with no measured rate that is a gamble, so they pilot with 40 of the highest-value customers. The consent filter shows 26 of those agreed to texts and 14 to email only.
+The front desk counts the calendar instead: 18 open appointment slots over the next 10 days. Using the 10% starting assumption, 18 / 0.10 would suggest 180 messages, but with no measured rate that is a gamble, so they pilot with 40 of the highest-value customers. The consent filter shows 26 of those agreed to texts and 14 to email only.
 
-Most get the "due" variant: "Hi Dana, it's Marcus at Northgate Garage. The Corolla is due for its oil service around now. Want me to find you a time this week or next?" Marcus keeps his phone beside him for the afternoon.
+Most get the "due" variant: "Hi Leila, it's Marcus at Northgate Vets. Biscuit is due for her annual booster around now. Want me to find you a time this week or next?" Marcus keeps his phone beside him for the afternoon.
 
-The pilot brings 11 replies and 7 bookings, a booking rate of 17.5%. Eleven slots remain, so the next batch is 11 / 0.175, about 63 customers, sent on Thursday. Five days after the pilot, the non-responders receive touch two on their other agreed channel where one exists: "Hi Dana, Marcus again. Still happy to fit the Corolla in if useful." Touch three is a call from Marcus to the ten highest spenders who stayed silent; the rest get one closing line saying the garage will not chase further and how to reach it.
+The pilot brings 11 replies and 7 bookings, a booking rate of 17.5%. Eleven slots remain, so the next batch is 11 / 0.175, about 63 customers, sent on Thursday. Five days after the pilot, the non-responders receive touch two on their other agreed channel where one exists: "Hi Leila, Marcus again. Still happy to fit Biscuit in if useful." Touch three is a call from Marcus to the ten highest spenders who stayed silent; the rest get one closing line saying the practice will not chase further and how to reach it.
 
 Had all 240 gone out at once at that rate, roughly 42 people would have wanted a slot when 18 existed, and the first experience after a long absence would have been a three-week wait.
 
@@ -79,12 +79,12 @@ Had all 240 gone out at once at that rate, roughly 42 people would have wanted a
 
 - **Adding a discount by reflex.** Many lapsed customers return for a timely reason alone. Test the plain message first and keep price cuts for those who name price as the obstacle.
 - **Sending when nobody can reply.** A question that goes unanswered for a day reads as automated. Send when the desk is staffed.
-- **Texting everyone who has a mobile number on file.** A number given for a repair pickup is not agreement to marketing texts.
+- **Texting everyone who has a mobile number on file.** A number given for an appointment reminder is not agreement to marketing texts.
 - **Treating silence as a reason for a fourth and fifth touch.** Three is the limit; persistence past it costs opt-outs and goodwill.
 
 ## Action Step
 
-Count your genuinely open slots for the next 10 days. Divide by 0.10, then halve the result for a cautious pilot. Write the "due" variant for your business, pick that many names from the top of your overdue list who have agreed to the channel, and schedule the send for a time you will be free to answer.
+Count your genuinely open slots for the next 10 days. Divide by 0.10, then take about a quarter of the result as a cautious pilot. Write the "due" variant for your business, pick that many names from the top of your overdue list who have agreed to the channel, and schedule the send for a time you will be free to answer.
 
 ## Quiz
 

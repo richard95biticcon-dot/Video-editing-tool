@@ -93,7 +93,7 @@ Paste your lead magnet's title and bullet points into an AI assistant as a reque
 - [ ] Extend the plan to 90 days and add more exercises
 - [ ] Add a professionally designed cover and a video introduction
 - [x] Have the lead submit a short movement video and return a plan adjusted to what the coach sees
-- [ ] Put the same plan behind a longer form to raise its perceived value
+- [ ] Put the same plan behind a longer form with more questions, to raise its perceived value and filter out casual leads
 
 **Why:** The adjusted plan rests on a personal diagnosis by a qualified person, which the assistant cannot supply. The other options keep the same generic value.
 
@@ -107,7 +107,7 @@ Paste your lead magnet's title and bullet points into an AI assistant as a reque
 
 ### Q3. A magnet scores 1 on all four sources and narrowly passes the assistant test. What does the decision rule say?
 - [x] Redesign it so one source reaches a 2, because nothing in it is yet the core of the value
-- [ ] Leave it alone, because a total of 4 is a strong score
+- [ ] Leave it alone, because a total of 4 out of 8 with every source present is a balanced, healthy score
 - [ ] Add a fifth source to raise the total
 - [ ] Retire it and stop using lead magnets
 

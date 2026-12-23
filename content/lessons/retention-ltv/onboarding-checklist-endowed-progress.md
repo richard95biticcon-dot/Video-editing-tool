@@ -47,7 +47,7 @@ The original study gave bonus stamps. In onboarding you do not need to grant any
 - **Not allowed:** padding the list with non-actions such as "Welcome email received" so the bar looks fuller. A bar that starts at a percentage tied to nothing. A deadline with no real consequence behind it.
 - **Test:** if a customer asked what a tick was for, could you point to something they did?
 
-If a date matters, give the true reason. "Rate this bag by Friday so we can adjust the next one before it ships" is a real deadline.
+If a date matters, give the true reason. "Rate this order by Friday so we can adjust the next one before it ships" is a real deadline.
 
 ### The verification check
 
@@ -72,22 +72,22 @@ Comparing people who finished with people who did not is not enough; finishers w
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettle & Crow Coffee sends a $24 bag of beans every two weeks. Earlier analysis showed that subscribers who rate their first bag within 21 days stay much longer, because the second bag is then matched to their taste. That rating is the activation event.
+*Hypothetical business; numbers are illustrative.* Kettle & Crow Tea sends a $24 pouch of loose-leaf tea every two weeks. Earlier analysis showed that subscribers who rate their first pouch within 21 days stay much longer, because later pouches are then matched to their taste. That rating is the activation event.
 
-The old welcome email listed nine things to do, from following social accounts to reading a brew guide. The new checklist appears on the confirmation page, in the first email and on a card in the box:
+The old welcome email listed nine things to do, from following social accounts to reading a long steeping guide. The new checklist appears on the confirmation page, in the first email and on a card in the box:
 
 ```text
 Your first great cup: 2 of 4 done
 
 [x] Subscription started
-[x] Taste profile saved (medium roast, filter, no fruit notes)
-[ ] Brew your first bag with the recipe on this card
-[ ] Rate the bag so we can tune your next one
+[x] Taste profile saved (black tea, no milk, nothing smoky)
+[ ] Brew your first pouch with the timings on this card
+[ ] Rate the pouch so we can tune your next one
 ```
 
-Both ticked steps are real: the customer paid and answered the taste questions at checkout. Step three is confirmed when they scan the code on the recipe card. Step four is the activation event. Social follows and the long brew guide move to a later email.
+Both ticked steps are real: the customer paid and answered the taste questions at checkout. Step three is confirmed when they scan the code on the timings card. Step four is the activation event. Social follows and the long steeping guide move to a later email.
 
-The owner compares the three months before launch with the three months after. Subscribers rating their first bag within 21 days go from 38 percent to 55 percent. Subscribers still active at the fourth shipment go from 61 percent to 68 percent. Both moved, so the checklist stays. Because the two periods fall in different seasons, the owner keeps tracking for another quarter before calling it settled.
+The owner compares the three months before launch with the three months after. Subscribers rating their first pouch within 21 days go from 38 percent to 55 percent. Subscribers still active at the fourth shipment go from 61 percent to 68 percent. Both moved, so the checklist stays. Because the two periods fall in different seasons, the owner keeps tracking for another quarter before calling it settled.
 
 ## Common Mistakes
 
@@ -104,9 +104,9 @@ Write your activation event on the last line of a page. Above it, write at most 
 ## Quiz
 
 ### Q1. A colleague suggests starting the onboarding progress bar at 30 percent for every new customer because it will look encouraging. What is the right response?
-- [x] Start it at the share that reflects steps the customer has really completed, such as paying and creating an account
+- [x] Start it at the share of steps the customer has really completed
 - [ ] Agree, because a head start always raises completion
-- [ ] Start it at zero, because any head start is manipulative
+- [ ] Start it at zero, because any head start, even an earned one, is manipulative
 - [ ] Remove the progress bar and send more reminder emails
 
 **Why:** A head start works and is honest when it reflects real completed steps. An arbitrary number is invented progress, and a zero start throws away credit the customer has earned.
@@ -114,10 +114,10 @@ Write your activation event on the last line of a page. Above it, write at most 
 ### Q2. After launching a checklist, completion climbs sharply but retention at 90 days does not change. What should you examine first?
 - [ ] Whether the checklist needs more steps to hold attention
 - [ ] Whether the celebration message at the end is exciting enough
-- [x] Whether the final step is truly the activation event and whether steps can be ticked without being done
+- [x] Whether the final step is truly the activation event
 - [ ] Whether to add a discount for finishing the list
 
-**Why:** Ticks without retention means the list is being completed without the value arriving. The likely causes are a wrong final step or ticks that do not require the action.
+**Why:** Ticks without retention means the list is being completed without the value arriving. Start with the final step; after that, check whether any step can be ticked without being done.
 
 ### Q3. Which checklist best follows the design rules for a language-tutoring subscription whose activation point is completing a second lesson?
 - [ ] Ten steps covering every feature, ending with inviting a friend

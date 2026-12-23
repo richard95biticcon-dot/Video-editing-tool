@@ -83,11 +83,11 @@ Look at your scores over the last month. Rising: raise the difficulty (a harder 
 
 This example is hypothetical and the numbers are illustrative.
 
-Dalia is the only marketer at Marlowe Veterinary Group, three clinics in one city. She wants to get better at email, but the clinics send one newsletter a month, which gives her twelve reps a year.
+Hye-jin is the only marketer at Marlowe Veterinary Group, three clinics in one city. She wants to get better at email, but the clinics send one newsletter a month, which gives her twelve reps a year.
 
-She narrows "email" to **subject lines**. Her quota: five reps a week, where one rep is writing ten subject lines for a real upcoming email and choosing her best two.
+She narrows "email" to **subject lines**. Her quota: five reps a week, where one rep is writing ten subject lines for one topic the clinics have emailed about, or soon will, and choosing her best two.
 
-Feedback: the newsletter list has about 6,000 pet owners, so twice a month she sends her two picks to a split of the list and logs which earned more opens. That is too rare on its own, so on the other weeks she uses proven comparison: she writes lines for a topic first, then compares them with subject lines from a pet-supply retailer's emails that have recurred in her inbox for over a year.
+Feedback: the newsletter list has about 6,000 pet owners, so for each monthly newsletter she sends her two picks to a split of the list and logs which earned more opens. That is too rare on its own, so in the other weeks she uses proven comparison: she writes lines for a topic first, then compares them with subject lines from a pet-supply retailer's emails that have recurred in her inbox for over a year.
 
 By week four her log shows a pattern. Her losing lines usually describe the clinic ("Our new dental suite is open") and her winners describe the pet ("Is your cat hiding tooth pain?"). Her correction column says the same thing seven times. She adds "about the animal, not about us" to her rubric and moves to a harder sub-skill: the first sentence of the email.
 
@@ -108,9 +108,9 @@ Take 15 minutes. Pick one sub-skill, write a rubric of four criteria for it, and
 ## Quiz
 
 ### Q1. You want to improve at writing creative briefs, but your company only starts a new campaign every two months. What is the best practice setup?
-- [ ] Wait for each campaign and reflect carefully on how it performed
+- [ ] Wait for each campaign, then write a careful reflection on how the brief shaped its performance
 - [ ] Read two books on briefing and summarize them
-- [x] Write a short brief each week for a real or past product and have a stronger strategist score it against a rubric
+- [x] Write a short brief each week and have a stronger strategist score it against a rubric
 - [ ] Write one very long, detailed brief per quarter
 
 **Why:** Weekly reps with a scored critique create many attempts and fast feedback, which campaign outcomes every two months cannot provide.
@@ -124,7 +124,7 @@ Take 15 minutes. Pick one sub-skill, write a rubric of four criteria for it, and
 **Why:** A flat trend usually means the skill is still too broad or the feedback too vague to guide a correction; more of the same reps will hold you at the plateau.
 
 ### Q3. A split test of two subject lines on 300 recipients shows version B with a few more opens. How should you use that result?
-- [ ] As proof that version B's style is better for all future emails
+- [ ] As proof that version B's style is the better choice for all future emails
 - [ ] Ignore it completely because the sample is small
 - [ ] Report it to leadership as a tested best practice
 - [x] Log it as one data point and look for a pattern across many reps

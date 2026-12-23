@@ -39,7 +39,7 @@ Both men are saying the same practical thing: most "marketing problems" are mark
 | **2. Repeating** | Do they buy more than once? | Subscriptions, refills, a second and third product bought after the first | One famous bestseller |
 | **3. Searching** | Are they actively looking for something better? | Recent questions, comparison threads, reviews that say what the current options lack | General interest in the topic |
 
-Score each sign **0** (found nothing), **1** (found one or two thin examples) or **2** (found at least five separate, recent examples). Then apply the rule:
+Score each sign **0** (found nothing), **1** (found fewer than five examples, or only thin ones) or **2** (found at least five separate, recent examples). Then apply the rule:
 
 - **5-6:** hungry. Move on to the offer.
 - **3-4:** peckish. Find out which sign is weak before you commit.
@@ -56,7 +56,7 @@ Use this check before you enter: **if your product fails for a buyer, can they a
 ## How to Apply It
 
 1. **Write the market as a person with a problem**, in one line: who they are and what they are trying to fix.
-2. **Set a 45-minute timer** and look only for spending evidence. List every paid thing they already use for this problem and what it costs.
+2. **Give yourself 20 minutes** and look only for spending evidence. List every paid thing they already use for this problem and what it costs.
 3. **Look for repetition.** For each paid thing, note whether it is bought once or again and again, and whether buyers of one tend to own several.
 4. **Look for searching.** Read recent threads, reviews and comment sections. Copy five sentences in which someone asks for something better or says what the current options get wrong.
 5. **Score each sign 0-2** and write the evidence next to the score. A score with no evidence is a 0.
@@ -64,15 +64,15 @@ Use this check before you enter: **if your product fails for a buyer, can they a
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Odalys is a dog trainer planning an online product under the name Second Leash. She has two ideas: party kits for dog birthdays, and a six-week programme for owners of reactive dogs, meaning dogs that lunge or bark at other dogs on walks.
+*Hypothetical business; all figures are illustrative.* Marisol is a maths tutor planning an online product under the name Second Sitting. She has two ideas: printable maths puzzle packs for family game nights, and a six-week programme for adults who have failed the numeracy test they must pass to start a training course.
 
-**Party kits.** Spending: she finds a few kits on craft marketplaces at around $25. Score 1. Repeating: at best once a year per dog. Score 0. Searching: plenty of cute photos, no one asking for a better option. Score 0. Total: 1.
+**Puzzle packs.** Spending: she finds three packs on printables marketplaces at around $8. Score 1. Repeating: nothing suggests a family buys a second pack. Score 0. Searching: plenty of cheerful photos, no one asking for a better option. Score 0. Total: 1.
 
-**Reactive dogs.** Spending: owners in the groups she reads mention private trainers at $90 a session, specialist harnesses, calming supplements and two paid courses. Score 2. Repeating: the same owners describe trying a second trainer and a third harness. Score 2. Searching: within an hour she copies seven recent posts asking what to try after the last method failed. Score 2. Total: 6.
+**Test retakers.** Spending: learners in the groups she reads mention private tutors at $45 a session, revision guides, a practice-paper subscription and two paid courses. Score 2. Repeating: the same learners describe hiring a second tutor and buying a third guide. Score 2. Searching: within an hour she copies seven recent posts asking what to try after failing again. Score 2. Total: 6.
 
-The loss check: these owners are stressed, and some are considering rehoming the dog. Odalys decides she will not promise a cured dog, will state which cases need a veterinary behaviourist instead, and will refund anyone who completes the first two weeks and sees no change.
+The loss check: these learners are anxious, and some are on their last permitted attempt. Marisol decides she will not promise a pass, will say plainly who needs one-to-one help instead of a group programme, and will refund anyone who completes the first two weeks and sees no improvement in their practice scores.
 
-She had been leaning toward party kits because they would be more fun to make. She builds the programme.
+She had been leaning toward puzzle packs because they would be more fun to make. She builds the programme.
 
 ## Common Mistakes
 

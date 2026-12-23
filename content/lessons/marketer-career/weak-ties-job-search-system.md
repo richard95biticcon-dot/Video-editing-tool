@@ -83,12 +83,12 @@ If there is no reply after about a week, send one short follow-up. After that, s
 
 ## Worked Example
 
-A hypothetical lifecycle marketer, Priya, has been laid off by Pantry Post, an invented meal-kit company. Her target: a retention or lifecycle role at a subscription consumer business, remote or in her city. The numbers are illustrative.
+A hypothetical lifecycle marketer, Priya, has been laid off by Sprout Parcel, an invented houseplant subscription company. Her target: a retention or lifecycle role at a subscription consumer business, remote or in her city. The numbers are illustrative.
 
-Her list includes a former agency account manager now at a pet-food subscription brand (relevance 3, warmth 2, score 6) and a close friend in construction (relevance 1, warmth 3, score 3). She starts with the account manager:
+Her list includes a former agency account manager now at a coffee subscription brand (relevance 3, warmth 2, score 6) and a close friend in construction (relevance 1, warmth 3, score 3). She starts with the account manager:
 
 ```text
-Hi Marcus - we worked together on the Pantry Post spring campaign in 2024.
+Hi Marcus - we worked together on the Sprout Parcel spring campaign in 2024.
 
 I signed up for your new trial box last month. The day-3 email lands before
 the box does, so the "how was your first delivery?" question arrives early.
@@ -120,8 +120,8 @@ In 15 minutes, write your one-sentence target and list the first ten weak ties w
 
 ### Q1. After three weeks you are holding four conversations a week but averaging 0.1 introductions per conversation. What is the best adjustment?
 - [ ] Send more messages each week to raise the volume
-- [ ] Switch to messaging close friends, who are more willing to help
-- [x] Tighten your target sentence and end each call by asking who else you should talk to
+- [ ] Switch to messaging close friends, who are more willing to help and quicker to reply
+- [x] Tighten your target sentence and ask each person who else to talk to
 - [ ] Add a second and third follow-up to people who have not replied
 
 **Why:** Conversations are happening, so outreach is fine. The stalled number is introductions, which usually means the target is too vague to forward or the question was never asked.
@@ -135,8 +135,8 @@ In 15 minutes, write your one-sentence target and list the first ten weak ties w
 **Why:** A give is specific to the receiver and useful to them at once. Flattery, your own portfolio and a request for their time all serve you.
 
 ### Q3. You sent a message eight days ago and one follow-up three days ago, with no reply. The person works at your first-choice company. What now?
-- [x] Stop, mark them as no reply, and look for another route into that company through your list
-- [ ] Send a third message explaining why the role matters so much to you
+- [x] Stop, mark them as no reply, and look for another route in through your list
+- [ ] Send a third, longer message explaining why this particular role matters so much to you
 - [ ] Phone their office so the request cannot be missed
 - [ ] Ask a mutual contact to tell them they should answer you
 

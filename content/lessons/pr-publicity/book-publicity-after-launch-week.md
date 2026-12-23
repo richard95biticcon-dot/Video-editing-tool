@@ -131,9 +131,9 @@ List your book's chapters, or the sections of your longest report if you have no
 **Why:** A manufactured rank presents a false signal of demand. It breaches the honesty rule, often the retailer's terms, and does lasting damage if exposed.
 
 ### Q3. Which result is the strongest evidence that the book is doing its job for an advisory business?
-- [ ] A high retailer rank on launch day
+- [ ] A high retailer rank on launch day, held through the first week of sales
 - [ ] A large number of advance copies sent
-- [x] A steady monthly count of enquiries and invitations that mention the book
+- [x] Monthly enquiries and invitations that mention the book
 - [ ] Many social posts showing the cover
 
 **Why:** The book exists to build authority that turns into conversations and work. Book-attributed enquiries and invitations measure that directly; rank and activity counts do not.

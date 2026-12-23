@@ -32,7 +32,7 @@ He presents them in that order, from the least of your own labour to the most. T
 
 ## The Upgrade
 
-That gets you started. Three things are left for you to work out: which method suits your business, how to prove a list is usable before you rely on it, and where the data came from, which now matters for inbox placement and for the law.
+That gets you started. Three things are left for you to work out: which method suits your business, how to prove a list is usable before you rely on it, and where the data came from, which now matters for inbox placement (whether your mail lands in the inbox or in spam) and for the law.
 
 ### 1. Choose by deal size and volume
 
@@ -97,7 +97,7 @@ The owner is about to pay a broker $1,800 for 20,000 "commercial property decisi
 
 - **Buying volume because it is cheap per record.** The cost is in sending to the wrong people, not in the price of the file. Size the list to what you can work properly.
 - **Trusting a vendor's accuracy claim.** Check 50 records yourself. It takes under an hour.
-- **Skipping verification on a "fresh" list.** Every source contains dead addresses, and bounces damage sender reputation. Verify every batch.
+- **Skipping verification on a "fresh" list.** Every source contains dead addresses, and bounces damage sender reputation, the standing mailbox providers give you. Verify every batch.
 - **Assuming purchased data is lawful to use.** Buying a list does not transfer any right to contact the people on it. Run the four questions, and see the lesson "Cold Outreach and the Law: A Pre-Send Checklist by Region and Channel".
 
 ## Action Step
@@ -107,7 +107,7 @@ Write your first-year gross profit per customer and your monthly contact need at
 ## Quiz
 
 ### Q1. A consultant sells a $25,000 engagement and needs about 60 new contacts a month. A tool offers 5,000 contacts for a low monthly fee. What should she do?
-- [ ] Buy the tool and email all 5,000 to find the interested few
+- [ ] Buy the tool and email all 5,000, since the low fee makes it cheap to find the interested few
 - [ ] Hire a broker to supply 5,000 better contacts
 - [ ] Avoid outbound, because 60 contacts is too few to matter
 - [x] Research the 60 by hand, since each account justifies the time
@@ -124,7 +124,7 @@ Write your first-year gross profit per customer and your monthly contact need at
 
 ### Q3. Your verified list includes 300 contacts in a country whose cold-contact rules you have not looked at. What should you do first?
 - [x] Hold those 300 until you have checked that country's requirements
-- [ ] Send, because verification confirmed the addresses are valid
+- [ ] Send, because the verification pass confirmed that every one of the addresses is valid
 - [ ] Send, because the data was bought from a reputable supplier
 - [ ] Move those contacts to phone outreach, which has no rules
 

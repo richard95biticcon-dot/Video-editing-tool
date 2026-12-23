@@ -76,7 +76,7 @@ Both are recorded on your own page, so they hold up when the ad platform cannot 
 1. List your traffic sources and the share of visits each one sends.
 2. For each, paste the ad, email or post text next to a screenshot of the page's first screen as it appears on a phone.
 3. Score the four elements. Write down the exact phrase that mismatches.
-4. Apply the own-opening rule to any source scoring 2 or below.
+4. Apply the own-opening rule to every miss. Fix any offer-terms miss first, even on a source that scores 3.
 5. Add source tags to every link and a first-scroll event to the page.
 6. After two weeks, or once each source has a few hundred visits, compare bounce and first-scroll rates by source and re-score the weakest.
 
@@ -112,24 +112,24 @@ Take your highest-volume traffic source. Put its ad or email text beside a phone
 
 ### Q1. Your page promises "Launch your online shop in a weekend". A new ad angle, "Stop losing sales to abandoned carts", is getting cheap clicks but bounces heavily. What should you do?
 - [ ] Pause the ad, since it does not fit the page
-- [ ] Add the phrase "abandoned carts" to the existing headline
-- [x] Give that ad its own opening about abandoned carts, then rejoin the shared page
+- [x] Give that ad its own opening, then rejoin the shared page
+- [ ] Add the phrase "abandoned carts" to the existing headline so the wording matches
 - [ ] Change the hero image to match the ad's colours
 
 **Why:** The ad promises a different outcome to a different reader, so the promise misses; the rule calls for a separate opening rather than a wording patch.
 
 ### Q2. An ad offers "First month free". The page headline matches the ad's promise and wording, but the free month is mentioned only in the FAQ. How urgent is the fix?
-- [x] Immediate, because a term that vanishes after the click reads as bait
 - [ ] Low, because three of four elements match
-- [ ] It depends on how much traffic the ad sends
+- [ ] It depends on how much traffic the ad sends compared with your other sources
 - [ ] Not needed, since the FAQ covers it
+- [x] Immediate, because a vanishing term reads as bait
 
 **Why:** Offer terms are an honesty issue as well as a conversion issue, so a miss is fixed at once regardless of volume.
 
 ### Q3. Your ad platform reports almost no conversions for a source, but your own analytics show that source has your highest first-scroll rate and lowest bounce rate. What is the most reasonable reading?
 - [ ] The opening is failing for that source
 - [ ] The source should be cut
-- [ ] First-scroll rate is unreliable
-- [x] The opening is working for that source, and the platform's view of conversions is probably incomplete
+- [x] The opening is working there; the platform's conversion count is probably incomplete
+- [ ] First-scroll rate is unreliable whenever it disagrees with the ad platform
 
 **Why:** Bounce and first-scroll are measured on your own page and speak directly to the opening; platform conversion counts can be missing for tracking reasons and need checking against your own order data.

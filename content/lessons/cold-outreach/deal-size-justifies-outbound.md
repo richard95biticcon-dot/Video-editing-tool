@@ -32,11 +32,11 @@ Janz wrote for software startups aiming at venture scale. The logic underneath a
 
 The animal chart tells you roughly where you sit. It does not tell a business that is not a software startup whether to start prospecting on Monday. Three changes make it usable.
 
-**Use gross profit, not revenue.** Janz could talk in revenue because software keeps most of each dollar. A service, product or trade business does not. Gross profit is what is left after the direct cost of delivering the work, and that is the money outbound has to be paid from.
+**Use gross profit, not revenue.** Janz could talk in revenue because software keeps most of each dollar. A service, product or trade business does not. Gross profit is what is left after the direct cost of delivering the work, and that is the money outbound has to be paid from. Gross margin is that profit as a percentage of revenue.
 
 **Price a held meeting.** A held meeting is a conversation that happened, as opposed to one that was booked and missed. It is the unit that outbound produces, so cost it honestly, with your own time included at a real hourly rate.
 
-**Compare two modes.** Full-touch outbound means individual research plus calls, emails and follow-ups written for that person. Light automated outbound means a message written once for a tightly defined segment and sent through a sequencing tool with little per-person work.
+**Compare two modes.** Full-touch outbound means individual research plus calls, emails and follow-ups written for that person. Light automated outbound means a message written once for a tightly defined segment and sent through a sequencing tool (software that sends a planned series of messages) with little per-person work.
 
 ### The outbound viability worksheet
 

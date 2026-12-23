@@ -96,13 +96,13 @@ Fix them in that order. Widening a network that few people hold helps few people
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tillbook sells payroll software to independent restaurants. Its marketer surveys 150 restaurant owners and managers on six entry points and seven brands.
+*Hypothetical business; numbers are illustrative.* Tillbook sells payroll software to small landscaping firms. Its marketer surveys 150 owners and office managers of those firms on six entry points and seven brands.
 
 All brands together collect 1,800 ticks. Tillbook collects 162, a mental market share of 9 percent. Forty-eight respondents tick Tillbook at least once: mental penetration of 32 percent. Network size is 162 divided by 48, about 3.4.
 
 The similar-sized rival has mental penetration of 45 percent and a network size of 2.4. So the people who know Tillbook know it for more situations than the rival's audience does, but far fewer people know it at all. The gap of 13 points is beyond the margin of error.
 
-By entry point, Tillbook takes 15 percent of ticks on "when a new hire starts mid-pay-period" and 4 percent on "when tip-reporting rules change". The team is tempted to make tip-reporting content. The rule says penetration comes first. Next quarter the budget moves from retargeting existing visitors to broad placements in restaurant trade newsletters and podcasts, with creative that leads with the new-hire moment. The tip-reporting gap is logged for the quarter after.
+By entry point, Tillbook takes 15 percent of ticks on "when a seasonal hire starts mid-pay-period" and 4 percent on "when overtime rules change". The team is tempted to make overtime-rules content. The rule says penetration comes first. Next quarter the budget moves from retargeting existing visitors to broad placements in landscaping trade newsletters and podcasts, with creative that leads with the seasonal-hire moment. The overtime-rules gap is logged for the quarter after.
 
 ## Common Mistakes
 
@@ -121,7 +121,7 @@ Write the screening question and the grid for your category: five entry points i
 ### Q1. Your mental penetration matches a similar-sized rival, but your network size is 1.3 against its 2.6. What should next quarter prioritize?
 - [ ] More reach to a broader audience
 - [ ] A new logo and color scheme
-- [x] Creative that connects the brand to additional entry points
+- [x] Creative built on additional entry points
 - [ ] Higher frequency against existing customers
 
 **Why:** Enough people have a link to the brand, but only one. Building further entry points gives those buyers more situations in which the brand comes to mind.

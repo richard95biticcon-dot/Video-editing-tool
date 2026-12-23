@@ -24,7 +24,7 @@ An announcement is what happened inside your company. A story is what changes fo
 
 In *Working Backwards*, former Amazon executives Colin Bryar and Bill Carr describe a planning habit the company adopted: before a team builds a product, it writes the press release that would announce it, together with a list of frequently asked questions. The document is short, written in plain language for the customer, and reviewed and rewritten many times.
 
-Its purpose is internal. A press release has to say who the customer is, what problem they have, and why this solves it better than what exists. Writing that first exposes weak ideas cheaply. If the release is dull or vague, the product probably is too, and the team finds out before spending months on it. The release is an internal document, and the authors note that most of the ideas written up this way never reach launch; it is a thinking tool.
+Its purpose is internal. A press release has to say who the customer is, what problem they have, and why this solves it better than what exists. Writing that first exposes weak ideas cheaply. If the release is dull or vague, the product probably is too, and the team finds out before spending months on it. The authors note that most of the ideas written up this way never reach launch; the release is a thinking tool, not a publicity document.
 
 ## The Upgrade
 
@@ -94,7 +94,7 @@ The operations manager looks at what the new plant actually makes possible. Its 
 
 That gives data, a deadline and a customer result, all real. The business must do two things to earn them: publish its metered figures for the pilot period, and get the hotel manager's written consent to be named.
 
-**Rebuilt headline:** "Seafront hotel cuts laundry water use by a third before March charges."
+**Rebuilt headline:** "Seafront hotel cuts laundry water by a third before March charges."
 
 **Opening paragraph:** "The 40-room Tidewater Hotel has reduced the water used to wash its linen by 34 per cent since January by moving to a recycling laundry in the harbour district, weeks before the city's new commercial water tariff begins."
 
@@ -115,7 +115,7 @@ Take your next planned announcement and complete the template for one outlet. St
 
 ### Q1. Your headline reads "Agency launches groundbreaking rebrand" and fails "so what". Under the substance rule, what is the right fix?
 - [ ] Replace "groundbreaking" with a more precise adjective
-- [x] Add something real, such as a named client result, and rebuild the headline around it
+- [x] Add something real, such as a named client result
 - [ ] Move the company name to the end of the headline
 - [ ] Send it to a smaller outlet that needs content
 
@@ -130,9 +130,9 @@ Take your next planned announcement and complete the template for one outlet. St
 **Why:** The four additions must be true. A fabricated deadline is fake urgency and damages trust with both readers and the editor.
 
 ### Q3. Why write the headline for one specific outlet instead of a general one?
-- [ ] Editors copy headlines from pitches word for word
+- [ ] Editors copy headlines from pitches word for word, so it must match their style
 - [ ] General headlines are always too long
-- [x] The three questions can only be answered for a particular reader, and each outlet has a different one
+- [x] The three questions can only be answered for a particular reader
 - [ ] It guarantees that outlet will publish the story
 
 **Why:** "So what" and "who cares" depend entirely on who is reading. Naming the outlet makes the test concrete; it promises nothing about publication.

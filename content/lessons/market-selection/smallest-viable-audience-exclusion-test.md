@@ -59,7 +59,7 @@ Viability floor        = buyers needed / (share of niche you can reach in a year
 
 Use your own history for the two shares if you have it. If you do not, pick cautious planning assumptions and write them down as assumptions. The lesson "Elephants, Deer or Rabbits: Match Your Price Point to a Market That Can Feed It" covers the price side in depth; here you only need the floor.
 
-**Decision rule:** keep narrowing while all three filters fail. Once they pass, compare the niche size with the floor. If the niche is below the floor, loosen exactly one dimension, the one that changes the offer least, and recheck all three filters.
+**Decision rule:** keep narrowing while any of the three filters fails. Once they pass, compare the niche size with the floor. If the niche is below the floor, loosen exactly one dimension, the one that changes the offer least, and recheck all three filters.
 
 ## How to Apply It
 

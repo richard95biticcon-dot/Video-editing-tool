@@ -72,7 +72,7 @@ Reading the activity histories, three actions keep appearing before the first ca
 
 Regraded, last month's ninety "qualified" leads fall out like this: 14 call now, 22 nurture, 19 research, 35 suppress. The research queue takes the marketing lead about ninety minutes. It turns up nine culinary students, six job seekers and four single-location cafes about to open a second site, which she upgrades to fit grade B by hand.
 
-Reps now receive 18 leads instead of 90 and can reach each one the same day.
+Reps now receive 18 leads instead of 90, the 14 call-now leads plus the four upgraded cafes, and can reach each one the same day.
 
 ## Common Mistakes
 
@@ -89,7 +89,7 @@ Open your CRM and list your last ten won deals in a spreadsheet with four column
 ## Quiz
 
 ### Q1. A lead from a company that matches every fit trait has done nothing but open one newsletter in the past month. What should happen?
-- [ ] Route to sales, because fit is what matters most
+- [ ] Route to sales now, because a perfect-fit company is worth a call whatever its recent activity
 - [ ] Suppress them until they request a demo
 - [x] Keep them in nurture and alert sales the moment a strong intent action occurs
 - [ ] Put them in the research queue
@@ -98,7 +98,7 @@ Open your CRM and list your last ten won deals in a spreadsheet with four column
 
 ### Q2. A trait appears in eighteen of your last twenty won deals and in seventeen of your last twenty lost leads. What do you do with it?
 - [x] Leave it off the fit list, because it does not separate buyers from non-buyers
-- [ ] Give it the highest weight, because almost every winner has it
+- [ ] Give it the highest weight on the fit list, because eighteen of twenty winners share it
 - [ ] Use it as an intent signal instead
 - [ ] Keep it but halve its points
 

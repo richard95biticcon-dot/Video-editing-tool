@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Ask a model what it thinks of your draft and it will tell you the draft is strong, then offer a few gentle suggestions. That response is a default, and it can be overridden. Give the model specific readers to be, require it to point at the exact line that fails, forbid it from rewriting, and you get criticism worth having. What you do with it remains your call.
+Praise followed by a few gentle suggestions is what a model returns when you ask what it thinks of your draft. That response is a default, and it can be overridden. Give the model specific readers to be, require it to point at the exact line that fails, forbid it from rewriting, and you get criticism worth having. What you do with it remains your call.
 
 ## The Baseline
 
@@ -95,7 +95,7 @@ The log does two jobs. It stops you accepting every note out of deference, which
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Fernhollow sells a small skincare range online. Its founder, Priyanka, has a launch email for a new night cream and thinks it is finished.
+*Hypothetical business; details are illustrative.* Lowmoor sells a small skincare range online. Its founder, Priyanka, has a launch email for a new night cream and thinks it is finished.
 
 She runs the prompt in a fresh session. Nine notes come back. Four of them:
 

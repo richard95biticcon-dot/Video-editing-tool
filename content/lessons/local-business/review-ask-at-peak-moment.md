@@ -84,7 +84,7 @@ straight to it."
 
 A card with the QR code sits on the handover counter. Each groomer makes a tally mark after asking.
 
-Week one: 60 dogs, 33 asks (ask rate 55 percent), 5 reviews, or about 8 per hundred customers. The tally shows Saturday asks collapse when the waiting area is full. The fix is small: the receptionist takes payment on Saturdays so the groomer has thirty free seconds at the reveal. By week four the ask rate is 85 percent and reviews run at 14 per hundred customers. One new review is a three-star about a late pick-up call. The owner replies and keeps asking everyone.
+Week one: 60 dogs, 33 asks (ask rate 55 percent), 5 reviews, or about 8 per hundred customers. The tally shows Saturday asks collapse when the waiting area is full. The fix is small: the receptionist takes payment on Saturdays so the groomer has thirty free seconds at the reveal. By week four the ask rate is 85 percent (51 asks from 60 dogs) and the week brings 8 reviews, about 13 per hundred customers. One new review is a three-star about a late pick-up call. The owner replies and keeps asking everyone.
 
 ## Common Mistakes
 
@@ -109,9 +109,9 @@ Write down the steps of your service and circle the peak. Then write your two-se
 
 ### Q2. Your tally shows an ask rate of 90 percent but only 3 reviews per hundred customers. What is the most likely problem?
 - [ ] Staff are forgetting to ask
-- [ ] Customers are unhappy with the service
+- [ ] Customers are unhappy with the service and are choosing to stay quiet
 - [ ] You need a larger incentive
-- [x] There is friction or weak wording between the ask and the review form
+- [x] Friction or weak wording between the ask and the review form
 
 **Why:** A high ask rate rules out the habit problem. When people are asked and do not follow through, look at the number of steps to the review form and at how the request is phrased.
 

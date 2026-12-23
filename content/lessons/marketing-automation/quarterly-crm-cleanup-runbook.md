@@ -89,7 +89,7 @@ This runbook covers CRM records. Removing unengaged email subscribers is a separ
 
 *Hypothetical business; numbers are illustrative.* Meridian Crew is a staffing agency placing warehouse workers with logistics companies. Its CRM holds 14,200 client contacts, and recruiters complain that the same operations manager appears three times with three owners.
 
-The ops coordinator exports contacts, companies and deals, and confirms 14,200 rows. Automations that notify owners on reassignment are paused.
+The ops coordinator exports contacts, companies and deals, and confirms the contact file holds 14,200 rows. Automations that notify owners on reassignment are paused.
 
 Matching on lowercased email finds 610 exact duplicate pairs, merged in bulk under the written rules. A further 140 likely matches are reviewed by hand; 95 are merged and 45 turn out to be different people at the same company. In one merge, the newer record said the contact came from a webinar, while the oldest showed a referral from an existing client. The rule keeps "referral."
 
@@ -112,7 +112,7 @@ Copy the survivorship template into a document and edit it for your CRM: replace
 ## Quiz
 
 ### Q1. Two duplicate contacts disagree: the older record says "Opted out of marketing: yes" and the newer says "no." What should the merged record show?
-- [ ] No, because the newer record is more current
+- [ ] No, because the newer record is more current and newer values win in a merge
 - [ ] Whatever the surviving record shows
 - [ ] Blank, so someone can check later
 - [x] Yes, because the most restrictive consent value wins
@@ -129,7 +129,7 @@ Copy the survivorship template into a document and edit it for your CRM: replace
 
 ### Q3. Why does "original source" come from the oldest record in a merge?
 - [x] Newer duplicates usually record a later touch, not how the person first found you
-- [ ] The oldest record always has the most accurate contact details
+- [ ] The oldest record has had the most time to be corrected, so its field values are the most accurate
 - [ ] CRMs cannot merge source fields
 - [ ] It makes the merge run faster
 

@@ -97,7 +97,7 @@ Draw the five-row edge-finder for your own business and fill in the norm and one
 
 ### Q1. An accountancy firm's candidate edge is "a more proactive, personal service." What is wrong with it as a product stunt?
 - [ ] Nothing; reporters value firms that care about clients
-- [x] It fails the first-line test: there is no number or comparison, only adjectives
+- [x] It fails the first-line test: adjectives only
 - [ ] It should be combined with four other edges to stand out
 - [ ] It is too extreme for a conservative industry
 

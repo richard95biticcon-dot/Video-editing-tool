@@ -81,11 +81,11 @@ Month | Brand A | Brand B | Brand C | Us | Our share | 3-mo avg | Related querie
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Burrow sells pet insurance online. Its marketer sets a competitor group of five insurers and pulls search interest for each name. Burrow appears to hold 46 percent, which is absurd for the smallest brand in the set. The word "burrow" is being searched by people curious about rabbits and owls.
+*Hypothetical business; numbers are illustrative.* Burrow sells renters insurance online. Its marketer sets a competitor group of five insurers and pulls search interest for each name. Burrow appears to hold 46 percent, which is absurd for the smallest brand in the set. The word "burrow" is being searched by people curious about rabbits and owls.
 
-She switches every brand to the same qualified pattern: name plus "pet insurance" and name plus "insurance". Burrow's share becomes 7 percent, and the three-month average has moved from 5 to 7 over a year in which the company began sponsoring a dog-training podcast network.
+She switches every brand to the same qualified pattern: name plus "renters insurance" and name plus "insurance". Burrow's share becomes 7 percent, and the three-month average has moved from 5 to 7 over a year in which the company began sponsoring a personal-finance podcast network.
 
-Then the other checks. In this category many buyers start on comparison sites, so she adds a column recording whether Burrow appears on the default view of the two largest ones. It appears on one. She also runs five fixed prompts through two AI assistants each month, such as asking for pet insurance options for an older dog; Burrow is named in two of ten answers.
+Then the other checks. In this category many buyers start on comparison sites, so she adds a column recording whether Burrow appears on the default view of the two largest ones. It appears on one. She also runs five fixed prompts through two AI assistants each month, such as asking for contents cover options for a shared apartment; Burrow is named in two of ten answers.
 
 In March the largest rival's share jumps eight points. Related queries are dominated by "claim denied". She annotates the month and leaves it out of the trend. The report to the founder says: search share is rising and clean, the comparison-site gap is the nearest fix, and the rival's jump was not a gain.
 
@@ -122,7 +122,7 @@ Create the tracking sheet with the columns above. Fill in your competitor set, t
 ### Q3. Your share of search jumps six points in one month with no campaign running. What do you check before reporting it?
 - [ ] Whether the competitor set should be made smaller
 - [ ] Whether the rolling average can be shortened to one month
-- [x] The related queries, for signs that the interest is driven by a problem
+- [x] The related queries, for signs of a problem
 - [ ] Whether raw search volume rose for the whole category
 
 **Why:** Bad news raises searches too. Related queries show whether the extra interest reflects demand or a complaint, outage or controversy.

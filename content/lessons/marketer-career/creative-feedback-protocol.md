@@ -63,15 +63,15 @@ Log two numbers per asset: **revision rounds** and **working days from approved 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyhand sells payroll software to independent restaurants. Its last three ads averaged four revision rounds and 23 working days from brief to live, mostly because the founder, the head of sales and a compliance adviser each sent notes separately.
+*Hypothetical business; numbers are illustrative.* Tallyhand sells under-sink water filters by subscription. Its last three ads averaged four revision rounds and 23 working days from brief to live, mostly because the founder, the head of sales and a regulatory adviser each sent notes separately.
 
-The new 30-second video is reviewed with the protocol. Ines, the designer who owns it, restates the brief: restaurant owners with 10 to 40 staff; single message, payroll done in ten minutes including tips; action, book a demo; constraint, no claims about tax accuracy without the approved wording.
+The new 30-second video is reviewed with the protocol. Yuki, the designer who owns it, restates the brief: renters in hard-water areas; single message, fits under any kitchen sink in ten minutes with no plumber; action, order the starter kit; constraint, no health claims without the approved wording.
 
-Silent reactions come first. Four of five reviewers write that they understood "payroll software" but none mentions tips. That is a must-change: the single message did not land. The adviser flags an on-screen line promising error-free filings. Also must-change.
+Silent reactions come first. Four of five reviewers write that they understood "water filter" but none mentions fitting it themselves. That is a must-change: the single message did not land. The adviser flags an on-screen line promising healthier water. Also must-change.
 
-The founder dislikes the handwritten font and the head of sales wants a faster cut. Neither ties to the brief, so both go in the owner column. Ines keeps the font and tightens the middle by three seconds because she agrees with the pacing note.
+The founder dislikes the handwritten font and the head of sales wants a faster cut. Neither ties to the brief, so both go in the owner column. Yuki keeps the font and tightens the middle by three seconds because she agrees with the pacing note.
 
-She gets one list: two M items, five O items. The revision moves tips into the first five seconds and replaces the filing claim. The video is live in nine working days after one round.
+She gets one list: two M items, five O items. The revision moves the ten-minute fitting into the first five seconds and replaces the health claim. The video is live in nine working days after one round.
 
 ## Common Mistakes
 
@@ -88,7 +88,7 @@ Take the last creative asset your team revised more than once. List every note i
 ## Quiz
 
 ### Q1. In a review, the chief executive says the ad's green background should be blue. The brief sets no color constraint and the brand guide allows both. How should the note be recorded?
-- [ ] Must change, because the chief executive is an approver
+- [ ] Must change, because the chief executive is an approver and an approver's notes bind
 - [ ] Discard it, because color notes are never valid
 - [ ] Must change, but only if two other reviewers agree
 - [x] Owner decides, because it cannot be tied to the brief or a constraint
@@ -97,7 +97,7 @@ Take the last creative asset your team revised more than once. List every note i
 
 ### Q2. Before discussion, most reviewers write that they are unsure what the email is asking them to do. Nobody dislikes the writing. What does this mean?
 - [ ] Nothing needs to change, since the notes are about confusion rather than quality
-- [x] It is a must-change, because the audience reaction shows the action in the brief did not land
+- [x] A must-change: the audience reaction shows the action in the brief did not land
 - [ ] It is a taste note, so the copywriter can decide
 - [ ] The reviewers should be replaced with people closer to the target audience
 

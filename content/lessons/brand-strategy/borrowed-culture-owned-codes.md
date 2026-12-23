@@ -88,7 +88,7 @@ A week after publication, show the piece to ten people from the target community
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fennrow Tools makes hand planes and chisels, each with an oxblood-red handle. The marketing lead wants to "do something with" a home-renovation trend that is everywhere in short video.
+*Hypothetical business; numbers are illustrative.* Fennrow Tools makes chisels, hand planes and carving knives, each with an oxblood-red handle. The marketing lead wants to "do something with" a home-renovation trend that is everywhere in short video.
 
 The filter says no: Fennrow has no history there and nothing to add. Green woodworking, the craft of carving spoons and bowls from fresh timber, passes. Carvers already post Fennrow knives unprompted, the company can fund a seasonal carving meet and supply seconds to beginners, and the owner commits two years and a named staff member.
 
@@ -101,7 +101,6 @@ In the attribution check, eight of ten carvers shown that video name Fennrow, mo
 - **Chasing the biggest trend.** Size is not standing. Use the filter.
 - **Branding by logo at the end.** Most viewers have left. Put the asset inside the action.
 - **A brief with ten requirements.** Two codes, then trust the maker.
-- **Removing criticism.** Communities notice, and honest reservations make the praise believable.
 - **Hiding the commercial relationship.** Disclose clearly. Rules differ by country and platform; when unsure, be more explicit.
 - **One-off sponsorships.** Repetition with the same partners builds the link; a single post rarely does.
 
@@ -128,7 +127,7 @@ Run the right-to-join filter on one community you have considered working with. 
 **Why:** Commitment is necessary but must be joined by either existing unpaid use or something of real value to give.
 
 ### Q3. A creator's draft meets both requirements but includes a fair criticism of your product. What should you do?
-- [x] Approve it; the brief gives them their honest opinion
+- [x] Approve it as it stands
 - [ ] Ask for the criticism to be cut
 - [ ] Withhold payment until it is softened
 - [ ] Add a scripted rebuttal

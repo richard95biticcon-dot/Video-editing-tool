@@ -87,11 +87,11 @@ Keep red-tier information out, such as customer personal data and credentials; s
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Solar installs rooftop solar for homeowners. Two people write its marketing, and each retypes the background differently. One draft promised that a system "pays for itself in five years", which the company cannot guarantee.
+*Hypothetical business; numbers are illustrative.* Emberfield Heating installs heat pumps for homeowners. Two people write its marketing, and each retypes the background differently. One draft promised that a system "pays for itself in five years", which the company cannot guarantee.
 
 They build the pack:
 
-- **Customer:** homeowners who just received a high winter electricity bill; their phrase is "I'm sick of not knowing what the bill will be"; top objections are roof suitability and how long they will stay in the house.
+- **Customer:** homeowners who just received a high winter heating bill; their phrase is "I'm sick of not knowing what the bill will be"; top objections are whether the house is suitable and how long they will stay in the house.
 - **Offer:** survey, design, installation and monitoring app; typical installed price $14,000 to $19,000; 10-year workmanship warranty; install six to eight weeks after survey.
 - **Proof:** 312 installations completed; three customer case summaries with written permission; installer certification. Each line names its source document.
 - **Voice:** three paragraphs from their best-performing emails; plain, no jargon, kilowatt-hours explained once.

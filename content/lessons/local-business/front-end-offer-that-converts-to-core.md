@@ -73,7 +73,7 @@ The owner replaces the discount with **First Song in 30 Days**: four weekly less
 
 First intake, with no conversion step: 40 enquirers hear the offer, 14 buy (35% take rate), and 5 continue to weekly lessons (36% conversion).
 
-Second intake adds a 15-minute review after lesson three, booked at sign-up. The teacher plays back a recording from lesson one beside one from lesson three, asks what the student wants to play by summer, and offers the weekly plan with their current slot held until the week-four performance. Of 15 buyers, 9 continue (60%). Ninety days later 7 of the 9 are still enrolled (78%).
+Second intake adds a 15-minute review after lesson three, booked at sign-up. The teacher plays back a recording from lesson one beside one from lesson three, asks what the student wants to play by summer, and offers the weekly plan with their current slot held until the week-four performance. This time 42 enquirers hear the offer and 15 buy (36% take rate). Of the 15, 9 continue (60%). Ninety days later 7 of the 9 are still enrolled (78%).
 
 The owner now knows where to work next: take rate is the lowest of the three, so the next test is the wording of the result, not the price.
 
@@ -100,17 +100,17 @@ Write your front-end offer on one sheet: the result in one sentence, the term, w
 **Why:** Take rate is healthy and conversion is the weak number, which points to a missing or late conversion step rather than a problem with price or length.
 
 ### Q2. Which front-end offer best fits the model for a local physiotherapy clinic?
-- [x] A three-week desk-worker program with an assessment, three sessions and a home plan aimed at sitting through a workday with less pain
-- [ ] Twenty percent off the first three months of the wellness membership
+- [x] A three-week desk-worker program: assessment, three sessions and a home plan for a less painful workday
+- [ ] Twenty percent off the first three months of the wellness membership, plus a free tote bag for sign-ups this month
 - [ ] A free open day with tours of the clinic
 - [ ] A ten-session pass that never expires
 
 **Why:** It names a specific result, has a fixed term and bundles what is needed, while the others are discounts, access or open-ended commitments.
 
 ### Q3. Take rate and conversion are both strong, but most converted customers cancel within two months. What is the most likely cause?
-- [ ] The review visit is scheduled too early in the program
+- [ ] The review visit is scheduled too early in the program for the buyer to have seen any progress
 - [ ] The front-end price is too high
 - [ ] The next-step offer is not written down
-- [x] The front end attracts buyers who wanted the short result but not the ongoing service
+- [x] The front end attracts buyers who wanted the short result, not the ongoing service
 
 **Why:** Weak 90-day retention after good conversion signals a mismatch between who the front end draws in and who the core service is for.

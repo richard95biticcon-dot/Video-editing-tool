@@ -73,7 +73,7 @@ Tools match records to decide whether to update or create. Pick one identifier a
 
 *Hypothetical business; details are illustrative.* Larkfield Roasters sells coffee to cafes on wholesale accounts and to households through an online store. It runs a CRM, a store platform and an email tool. After connecting all three, wholesale buyers started receiving consumer discount emails, and a rep's carefully entered cafe names were replaced by whatever the buyer typed at checkout.
 
-The marketer exports the field lists and finds 31 shared fields. Only 12 are used downstream, so 19 stop syncing. Part of the map:
+The marketer exports the field lists and finds 31 shared fields. Only 12 are used downstream, so 19 stop syncing. Part of the map as it stands after testing:
 
 | Field | Owner | Direction | Trigger | Conflict rule |
 | --- | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ The marketer exports the field lists and finds 31 shared fields. Only 12 are use
 
 The CRM contact ID becomes the matching key, stored as a custom field in the store and the email tool.
 
-Testing with one record named "Test Cafe" exposes two problems. An email entered with a capital letter creates a second contact, so matching is changed to lowercased email as the fallback. And the store sync blanks the CRM phone when checkout phone is empty, so that row's rule is corrected to fill only if blank. Only then is the sync enabled, first for 50 wholesale accounts.
+Testing with one record named "Test Cafe" exposes two problems. An email entered with a capital letter creates a second contact, so matching is changed to lowercased email as the fallback. And the store sync blanks the CRM phone when checkout phone is empty, so that row's rule is changed from most recent change wins to fill only if blank. Only then is the sync enabled, first for 50 wholesale accounts.
 
 ## Common Mistakes
 
@@ -103,7 +103,7 @@ Pick the two tools in your stack that exchange the most data. Write down five fi
 
 ### Q1. Your email tool and CRM both store "marketing opt-out," and they disagree for one contact. Which conflict rule should apply?
 - [ ] Most recent change wins
-- [ ] The CRM wins because it is the source of truth
+- [ ] The CRM's value wins in every system, because the CRM is the source of truth for contact data
 - [ ] Fill only if blank
 - [x] Most restrictive wins, so the contact is treated as opted out everywhere
 
@@ -113,7 +113,7 @@ Pick the two tools in your stack that exchange the most data. Write down five fi
 - [ ] Duplicate creation
 - [x] An update loop, where each system's update triggers the other
 - [ ] A silent overwrite
-- [ ] Normal behavior for a scheduled sync
+- [ ] Normal behavior for a scheduled sync, which rewrites every field each time it runs
 
 **Why:** Repeated updates without a human change mean each side treats the other's write as a new change. Making the field one-way from its owner ends the loop.
 

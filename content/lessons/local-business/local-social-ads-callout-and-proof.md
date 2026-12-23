@@ -35,7 +35,7 @@ A national advertiser can add interest and behavior filters and still have a hug
 ### The local ad template
 
 ```text
-CALLOUT  [Place name] + [who]: "Parents in Eastfield and Harbour Road..."
+CALLOUT  [Place name] + [who]: "[Who] in [neighborhood] and [street]..."
 PROOF    Something only a local would recognize: your frontage, the street,
          a staff member people have met, a named local customer (with consent)
 VALUE    The specific first-visit result and what it costs or that it is free
@@ -110,7 +110,7 @@ Stand outside your premises and film a 20-second video on your phone. Open by na
 ### Q2. A yoga studio's lead form gets plenty of fills, but most people do not answer when called two days later. Which fix addresses the cause?
 - [ ] Remove the phone number field
 - [ ] Switch from a video to a static image
-- [ ] Add six more questions to filter out weak leads
+- [ ] Add six more questions to the form so that only the most committed people complete it
 - [x] Add one qualifying question and text each lead two specific times within minutes
 
 **Why:** Easy forms produce low-commitment leads whose interest fades fast. One sorting question plus an immediate, specific reply converts the interest while it exists.

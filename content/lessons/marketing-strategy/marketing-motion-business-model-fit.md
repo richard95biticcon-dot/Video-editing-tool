@@ -90,7 +90,7 @@ Ask one question: **do buyers need the expensive part?** Look at whether people 
 
 The need test: 40 percent of new customers last quarter started paying without ever booking a demo. Solo groomers do not need the rep. So the motion changes: demos are removed from the default path, and the rep budget moves toward distributor partnerships and trial onboarding.
 
-One segment is different. Salons with several groomers stall in trial because they must migrate client records. For them the model changes instead: a $149 salon tier with assisted setup. Its AAC is $149 x 0.80 x 6 = $715, so a $500 sales-led cost now fits at 0.70. One rep stays, working salons only.
+One segment is different. Salons with several groomers stall in trial because they must migrate client records. For them the model changes instead: a $149 salon tier with assisted setup. Its AAC is $149 x 0.80 x 6 = $715, so a $500 sales-led cost gives a fit ratio of 0.70, right on the line between fits and fragile. One rep stays, working salons only.
 
 ## Common Mistakes
 
@@ -117,14 +117,14 @@ Take your largest acquisition motion. Write down last quarter's total cost for i
 - [x] Change the model so each customer carries more margin, for example a higher tier that includes setup
 - [ ] Remove the sales call and send everyone to self-serve checkout
 - [ ] Keep everything and train the reps to close faster
-- [ ] Extend the payback window until the ratio drops below 1.0
+- [ ] Extend the payback window, and keep extending it, until the fit ratio drops below 1.0 and the motion passes
 
 **Why:** The need test shows buyers require the expensive touch, so the revenue side must grow to pay for it. Stretching the payback window only hides a cash problem.
 
 ### Q3. Why does the fit check use a payback window rather than lifetime value alone?
 - [ ] Lifetime value cannot be calculated for small businesses
-- [ ] Payback windows are the same for every company, which makes comparison easy
+- [ ] Payback windows are the same for every company, which makes comparison between firms easy
 - [ ] Lifetime value overstates how much customers like the product
-- [x] A customer can be profitable over their lifetime and still drain your cash before the money comes back
+- [x] A customer can be profitable over a lifetime and still drain your cash first
 
 **Why:** Lifetime value says whether acquisition pays eventually; the payback window says whether you survive the wait. Small firms fail on the second.

@@ -88,13 +88,13 @@ If the attack lands, change the answer. If it does not, the best of it goes into
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Loft runs online one-to-one Spanish tutoring. Head of marketing Bronagh has 22 interviews with lapsed students and must advise whether to launch cheaper group classes.
+*Hypothetical business; numbers are illustrative.* Fretwise runs online one-to-one guitar lessons. Head of marketing Bronagh has 22 interviews with lapsed students and must advise whether to launch cheaper group classes.
 
 A plain summary request gives her five themes led by "price sensitivity" and "desire for flexibility". It reads as a case for group classes.
 
-The outliers and tensions prompt gives a different picture. Tension: nine students said lessons were too expensive, yet seven of those nine also said they stopped because they had nothing to practise between lessons and felt they were not progressing. Outlier: two students had joined a rival's group class and left within a month because they barely spoke.
+The outliers and tensions prompt gives a different picture. Tension: nine students said lessons were too expensive, yet seven of those nine also said they stopped because they had nothing to practise between lessons and felt they were not progressing. Outlier: two students had joined a rival's group class and left within a month because they barely got to play.
 
-Bronagh writes her own answer: do not launch group classes now; add structured between-lesson practice to the existing plans and test it on retention. The attack prompt returns the best counter-case, that four students named price as their sole reason and mentioned nothing about progress. That goes into the memo as written.
+Bronagh writes her own answer: do not launch group classes now; add structured between-lesson practice to the existing plans and test it on retention. The attack prompt returns the best counter-case, that two students named price as their sole reason and mentioned nothing about progress. That goes into the memo as written.
 
 Findings carry counts: 14 of 22 described stalled progress, 9 of 22 mentioned price, 7 gave both. Still unknown: whether practice material changes behavior, to be tested with 40 current students over six weeks. The founder reads the page in three minutes and approves the test.
 
@@ -122,14 +122,14 @@ Take the notes from your most recent round of research, even if it is only five 
 
 ### Q2. Why should you write the memo's top-line answer before asking the model what it concludes?
 - [ ] Models are not able to draw conclusions from notes
-- [x] Once you see the model's conclusion you tend to anchor on it, and nobody has actually made the judgment
+- [x] Once you see the model's conclusion you tend to anchor on it
 - [ ] It makes the memo shorter
-- [ ] The model needs your answer in order to count evidence
+- [ ] The model needs your answer in order to count the evidence for each finding correctly
 
 **Why:** The conclusion is the part someone must be accountable for. Writing it first keeps the judgment yours and gives the model something concrete to attack.
 
 ### Q3. The attack prompt surfaces five interviews that plainly contradict your answer, and you still believe the answer is right on balance. What do you do with them?
-- [ ] Leave them out so the recommendation is clear
+- [ ] Leave them out so the recommendation stays clear and easy to approve
 - [ ] Mention in a footnote that views varied
 - [ ] Rewrite the answer so it no longer takes a position
 - [x] State them with their count in the counter-evidence block

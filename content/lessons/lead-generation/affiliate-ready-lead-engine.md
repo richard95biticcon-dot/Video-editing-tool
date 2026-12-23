@@ -84,13 +84,13 @@ Start with five partners, not fifty, so fixes are cheap.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyrow sells rota-planning software to independent cafes at $60 a month. A customer stays about 20 months and gross margin is 80 percent, so gross profit per customer is roughly $60 × 20 × 0.8 = $960. The founder, Wen, wants hospitality consultants and coffee equipment suppliers as partners.
+*Hypothetical business; numbers are illustrative.* Larkfield Payroll runs payroll for independent childcare nurseries at $60 a month. A customer stays about 20 months and gross margin is 80 percent, so gross profit per customer is roughly $60 × 20 × 0.8 = $960. The founder, Wen, wants early-years consultants and nursery supply merchants as partners.
 
-Her proven magnet is a labour-cost calculator spreadsheet. On her own channels, about one in eight leads who meet her qualified definition (cafe owner or manager, 5 or more staff, currently scheduling by hand or spreadsheet) becomes a customer.
+Her proven magnet is a staffing-cost calculator spreadsheet. On her own channels, about one in eight leads who meet her qualified definition (nursery owner or manager, 5 or more staff, currently running payroll by hand or spreadsheet) becomes a customer.
 
 Value of a qualified lead: $960 × 0.125 = $120. With a target ratio of three, the ceiling is $40. She opens at $25 per qualified lead.
 
-The kit fits on one page: a post, an email and a two-line mention, the sentence "I may receive a fee if you become a Tallyrow customer or request the calculator through this link", and a note that the calculator suits cafes with five or more staff. Each partner gets a code, and the form asks who recommended the calculator.
+The kit fits on one page: a post, an email and a two-line mention, the sentence "I may receive a fee if you become a Larkfield customer or request the calculator through this link", and a note that the calculator suits nurseries with five or more staff. Each partner gets a code, and the form asks who recommended the calculator.
 
 She onboards six partners. At day 30, two have sent leads: activation of 33 percent. The four silent partners all opened the kit. She calls two of them and hears the same thing: the email read like an advert and they did not have time to rewrite it. She replaces it with a three-sentence personal note and offers to draft each partner's first message in their voice. In the next group of five, four send a lead within 30 days.
 
@@ -116,7 +116,7 @@ Calculate your payout ceiling: write down gross profit per customer, your qualif
 **Why:** A qualified lead is worth $2,000 × 0.10 = $200. Dividing by the target ratio of four gives a ceiling of $50.
 
 ### Q2. You onboarded ten affiliates. After 30 days, two have sent a lead. All ten opened the kit. What should you do first?
-- [ ] Recruit forty more affiliates to raise the total
+- [ ] Recruit forty more affiliates, so the same activation rate yields more active partners
 - [ ] Double the payout for everyone
 - [x] Ask the silent partners what stopped them and make the kit easier to use
 - [ ] Remove the disclosure line so the messages feel more natural

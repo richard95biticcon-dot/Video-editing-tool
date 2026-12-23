@@ -120,15 +120,15 @@ Search your inbox and chat history for question marks in messages from people wh
 
 ### Q2. Your tracking shows that "Is there a contract or can I cancel any time?" receives the largest share of FAQ opens. What should you do first?
 - [ ] Remove the question, since it draws attention to cancelling
-- [x] State the cancellation terms plainly in the offer section, because a practical fact is proving hard to find
+- [x] State the cancellation terms plainly in the offer section
 - [ ] Add three more testimonials to the top of the page
 - [ ] Move the question to the bottom of the FAQ
 
 **Why:** A heavily opened practical question means readers cannot find a fact they need. Put it where the offer is presented and keep it in the FAQ as well.
 
 ### Q3. You want to add a question to the FAQ that lets you explain your new feature, though no buyer has asked about it. What is the right call?
-- [x] Leave it out of the FAQ and present the feature in the body of the page
-- [ ] Add it at the top so more people see the feature
+- [x] Leave it out and present the feature in the body
+- [ ] Add it at the top of the FAQ so more people see the feature
 - [ ] Add it, but phrase it as if a customer had asked
 - [ ] Add it at the bottom where it does no harm
 

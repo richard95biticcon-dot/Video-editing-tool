@@ -71,7 +71,7 @@ Put the referral row on the same scorecard as your other sources (see "The Lead 
 ## How to Apply It
 
 1. **Fix your definition of active customer** and count how many you had on the first of last month.
-2. **Add a "how did you hear about us" field** to your enquiry form and intake conversation, with "a current customer (who?)" as an option.
+2. **Add a "how did you hear about us" question** to your enquiry form and intake conversation. Keep it free text, and when the answer is a current customer, record which one.
 3. **Count last month's referred leads** and calculate the rate. Mark it as an estimate if the data is patchy.
 4. **List the results customers get in their first 90 days** and pick the one that is most visible and most common. That is your ask moment.
 5. **Write the ask** in two or three sentences: name the result, then ask for one specific kind of person.
@@ -95,7 +95,7 @@ be glad to give them a free trial lesson. Just reply with their name or
 pass this message on.
 ```
 
-Every Friday he sends it to that week's badge earners. In November 22 asks go out and 13 enquiries name a current family, a rate of roughly 4 per hundred. He holds the routine for two more months before deciding on a formal program.
+Every Friday he sends it to that week's badge earners. In November 22 asks go out and 13 enquiries name a current family. Against 330 enrolled families at the start of the month, that is roughly 4 per hundred. He holds the routine for two more months before deciding on a formal program.
 
 ## Common Mistakes
 
@@ -111,7 +111,7 @@ Count your active customers at the start of last month and the new leads who nam
 ## Quiz
 
 ### Q1. Last year you had 150 active customers and 6 referred leads a month. This year you have 400 active customers and 10 referred leads a month. What has happened to your referral performance?
-- [ ] It has improved, because referred leads rose from 6 to 10
+- [ ] It has improved, because referred leads rose from 6 to 10 a month, a gain of about two-thirds
 - [ ] It is unchanged, because both numbers grew
 - [ ] It cannot be judged without knowing ad spend
 - [x] It has weakened, because the rate fell from 4 to 2.5 per hundred active customers
@@ -127,7 +127,7 @@ Count your active customers at the start of last month and the new leads who nam
 **Why:** Launch day is a specific, recorded event at which the client has just received the result they paid for. Signing comes before any result, and a mood is not schedulable.
 
 ### Q3. You have sent your ask on schedule for two months. The asks are going out, but referred leads per hundred customers have not moved. What does the attention rule point to?
-- [ ] Double the number of asks each customer receives
+- [ ] Double the number of asks each customer receives, since more asks should produce more referrals
 - [x] Examine the delivery or the timing of the ask, because asking is not the bottleneck
 - [ ] Stop recording the source of new leads
 - [ ] Conclude that referrals never work in your industry

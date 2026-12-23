@@ -119,7 +119,7 @@ Write down ten names and complete the first three lines of the log for the three
 
 ### Q2. After six months your log shows 40 gives and no inbound requests. What is the most likely diagnosis to check first?
 - [ ] Ten reporters is too few; expand to fifty
-- [x] The gives mostly feature your own company and are being read as pitches
+- [x] Your gives are mostly about your own company
 - [ ] One touch a month is too rare; move to weekly
 - [ ] Reporters do not respond to this approach, so return to mass pitching
 

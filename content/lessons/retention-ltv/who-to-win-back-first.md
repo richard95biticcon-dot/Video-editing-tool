@@ -135,7 +135,7 @@ List your 20 most recent lost customers. Fill in the four factors for each from 
 ### Q2. Forty former customers left because of slow delivery, and delivery is still slow. What belongs in your plan for them?
 - [ ] A larger discount to compensate for the delivery times
 - [ ] The standard automated win-back sequence
-- [x] A hold until delivery is fixed, then a message explaining what changed
+- [x] A hold until delivery is fixed, then news of the fix
 - [ ] Permanent removal from your records
 
 **Why:** Bringing people back to the problem that drove them away produces a second departure. Holding them keeps the option open for when the fix is real.

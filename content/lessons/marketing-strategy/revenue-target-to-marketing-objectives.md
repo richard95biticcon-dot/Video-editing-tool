@@ -73,7 +73,7 @@ Use a marginal cost above your historical average, because the next buyers are u
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Cycle Wear sells cycling apparel online. Last year: $1.2 million revenue from 8,000 buyers, each purchasing 1.5 times at an average of $100. The owner sets a target of $1.6 million and offers $20,000 of extra marketing budget.
+*Hypothetical business; numbers are illustrative.* Switchback Cycle Wear sells cycling apparel online. Last year: $1.2 million revenue from 8,000 buyers, each purchasing 1.5 times at an average of $100. The owner sets a target of $1.6 million and offers $20,000 of extra marketing budget.
 
 The marketing lead builds the tree. Retention has run at 40 percent, so about 3,200 of last year's buyers should return. She assumes a small lift in frequency to 1.6 from a new reorder reminder and in average value to $104 from bundles.
 

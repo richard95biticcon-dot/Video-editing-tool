@@ -122,7 +122,7 @@ For a product or service you plan to launch, or one you launched in the past yea
 - [ ] Penetrate, because four of five conditions point that way
 - [ ] Skim, because cash is short
 - [ ] Delay the launch until all five agree
-- [x] Do not penetrate; match the reference price and compete on differentiation
+- [x] Match the reference price; the cash veto applies
 
 **Why:** The cash veto overrides the count. Without reserves to fund low-margin growth, penetration cannot be sustained, and the other marks do not support skimming.
 

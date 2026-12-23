@@ -103,7 +103,7 @@ Send yourself the link to your most useful piece and open it on your phone. In 1
 **Why:** Direct visits to deep pages are a strong hint of private sharing, but the bucket is mixed, so it should be read as a trend and confirmed with copy actions and self-reported sources.
 
 ### Q2. A detailed buying guide gets praise from customers, yet is rarely passed on. It opens with a form asking for an email address. Which fix comes first?
-- [x] Put the core answer in front of the form and move the sign-up after it
+- [x] Put the core answer in front of the form
 - [ ] Add more share buttons above the form
 - [ ] Make the form longer to qualify readers better
 - [ ] Post the gated link more often on public social channels

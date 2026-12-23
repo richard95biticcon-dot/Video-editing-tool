@@ -84,13 +84,13 @@ Calendars fill up with named days and weeks. Skip every one where your standing 
 
 ## Worked Example
 
-*Hypothetical business; details and numbers are illustrative.* Larkfield Home Loans is a four-person independent mortgage broker. Its owner, Priyanka, lists 23 dated events and scores them. Nine survive, including the central bank's rate decisions, whose dates are published a year ahead, the annual government budget, and the spring home-buying season. A national "financial wellbeing week" scores 6 and is dropped.
+*Hypothetical business; details and numbers are illustrative.* Larkfield Home Loans is a four-person independent mortgage broker. Its owner, Noor, lists 23 dated events and scores them. Nine survive, including the central bank's rate decisions, whose dates are published a year ahead, the annual government budget, and the spring home-buying season. A national "financial wellbeing week" scores 6 and is dropped.
 
 For the next rate decision she drafts three versions: a rise, a cut and a hold. Each uses the same evidence from her own files: of 140 clients whose fixed terms end in the next six months, 86 have not yet started a renewal application. The cut version says waiting has paid off for some, and that borrowers should still compare lenders. The rise version gives the change in monthly payment on a typical loan in her area, with a bracket for the new rate. The hold version explains what an unchanged rate means for those 86 households.
 
 Two days before, she emails four reporters: two at regional dailies, one personal-finance newsletter writer and one trade editor. The decision is announced at noon. Her comment goes out at 12:11. Three months earlier she had also offered a monthly regional magazine a spring feature on first-time buyers with a client case study, because that title plans far ahead.
 
-Nothing here guarantees coverage. What Priyanka controls is being early, relevant and specific every time a scheduled date arrives.
+Nothing here guarantees coverage. What Noor controls is being early, relevant and specific every time a scheduled date arrives.
 
 ## Common Mistakes
 
@@ -107,7 +107,7 @@ Take 15 minutes to list ten dated events in your field over the next 12 months. 
 
 ### Q1. A regulator will announce on a published date whether a fee cap in your industry rises, falls or stays. What is the best preparation?
 - [ ] Wait for the announcement so your comment reflects the real result
-- [x] Draft and approve a comment for each possible outcome, leaving brackets for the figures
+- [x] Draft and approve a comment for each possible outcome
 - [ ] Draft only the outcome analysts expect, since it is the most likely
 - [ ] Send reporters your prediction a week early
 
@@ -116,15 +116,15 @@ Take 15 minutes to list ten dated events in your field over the next 12 months. 
 ### Q2. You want a monthly print magazine to run your story in its December issue. When should you approach it?
 - [ ] In the first week of December
 - [ ] Two days before the issue is published
-- [ ] Whenever a related news story breaks
-- [x] Well ahead, after checking the title's own planning deadlines, which may be months earlier
+- [ ] Whenever a related news story breaks, so the piece can ride the attention
+- [x] Well ahead, by the title's own deadline, which may be months earlier
 
 **Why:** Long-lead publications plan issues far in advance, so the approach has to be timed to their deadline rather than to the publication date.
 
 ### Q3. An awareness week about heart health is coming up. You sell accounting software. Your scores are standing 0, buyer interest 1, date certainty 3, new information 0. What do you do?
 - [x] Skip it; the total is 4 and you have no standing
 - [ ] Pitch it, because the date is certain
-- [ ] Pitch it with a wellness angle for accountants
+- [ ] Pitch it with a wellness angle written for accountants
 - [ ] Post about it on social media and send a release
 
 **Why:** A fixed date is not a reason to comment. With no standing and nothing to add, the event fails the threshold and the awareness-day rule.

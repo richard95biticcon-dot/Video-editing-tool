@@ -84,7 +84,7 @@ OUTPUT: [n] versions, each labelled, [format]. Copy only.
 
 *Hypothetical business; details are illustrative.* Tidewater Paddle Co. runs guided sea-kayak tours from a small harbour town. The owner's first prompt is: "Write an email promoting our sunset tour." The result opens with a line about unforgettable adventures and could belong to any tour operator on any coast.
 
-She applies the freelancer test. A freelancer would ask: promoting it to whom? What does it cost? Why now? How long should the email be? That is four missing parts. The rewrite:
+She applies the freelancer test. A freelancer would ask: promoting it to whom? What does it cost? Why now? How long should the email be? Each question is a guess the model had to make. The rewrite fills all six parts:
 
 - **Goal:** fill the remaining 14 seats on the four Friday sunset tours in September; the reader clicks through to the booking page.
 - **Reader:** past customers who did the daytime harbour tour this summer. They know the guides and the kit. They doubt it is worth repeating.

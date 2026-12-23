@@ -83,22 +83,22 @@ So do not compute margins from platform-reported conversions alone. Use two chec
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northlight Tutoring sells online maths tuition for teenagers. A new family is worth enough that the allowable cost per enrolment is $220. Monthly spend is $20,000 and the founder wants to add $3,000 to search ads, the channel with the best average.
+*Hypothetical business; numbers are illustrative.* Northlight Strength sells an online strength-training programme for people over 50. A new member is worth enough that the allowable cost per sign-up is $220. Monthly spend is $20,000 and the founder wants to add $3,000 to search ads, the channel with the best average.
 
-Over three months the team steps each channel in turn, counting enrolments in the billing system:
+Over three months the team steps each channel in turn, counting sign-ups in the billing system:
 
-| Channel | Step 1 spend / enrolments | Step 2 spend / enrolments | Average at step 1 | Marginal cost |
+| Channel | Step 1 spend / sign-ups | Step 2 spend / sign-ups | Average at step 1 | Marginal cost |
 | --- | --- | --- | --- | --- |
 | Non-brand search | $9,000 / 90 | $12,000 / 102 | $100 | $3,000 / 12 = $250 |
 | Paid social video | $6,000 / 40 | $8,000 / 52 | $150 | $2,000 / 12 = $167 |
-| Parent-newsletter sponsorships | $4,000 / 20 | $6,000 / 31 | $200 | $2,000 / 11 = $182 |
+| Retirement-newsletter sponsorships | $4,000 / 20 | $6,000 / 31 | $200 | $2,000 / 11 = $182 |
 | Branded search | $1,000 / 30 reported | $500 / 28 reported | $33 | See below |
 
 Search has the best average and the worst margin. At $250 it is past the $220 limit, so search goes back to $9,000. Of the $3,000 the founder meant to add there, $2,000 goes to paid social, the best margin, and $1,000 to sponsorships.
 
-Branded search looked unbeatable at $33. When its spend was halved, total enrolments in the billing system barely moved. Most families searching the company's name were going to enrol anyway. The team keeps $500 to defend against competitors bidding on the name, moves the other $500 to sponsorships, and stops counting those enrolments as won by the ads.
+Branded search looked unbeatable at $33. When its spend was halved, total sign-ups in the billing system barely moved. Most people searching the company's name were going to join anyway. The team keeps $500 to defend against competitors bidding on the name, moves the other $500 to sponsorships, and stops counting those sign-ups as won by the ads.
 
-**Blended check.** Baseline: $20,000 for 180 enrolments, or $111 each. The founder's plan, $23,000 with the increase in search, would have brought about 192, or $120 each. The month after the actual changes, $23,000 brings 199, or $116 each. The move stays, and social will be stepped again next quarter to see where its margin now sits.
+**Blended check.** Baseline: $20,000 for 180 sign-ups, or $111 each. The founder's plan, $23,000 with the increase in search, would have brought about 192, or $120 each. The month after the actual changes, $23,000 brings 199, or $116 each. The move stays, and social will be stepped again next quarter to see where its margin now sits.
 
 ## Common Mistakes
 
@@ -115,7 +115,7 @@ Pick your largest channel. Find two past periods of similar season when its spen
 ## Quiz
 
 ### Q1. Channel A has an average cost per customer of $80; its last spend increase produced extra customers at $300 each. Channel B averages $140 and its last increase cost $160 per extra customer. Your allowable cost is $200. Where should the next budget go?
-- [ ] Channel A, because its average is far lower
+- [ ] Channel A, because its average cost per customer is far lower than Channel B's
 - [x] Channel B, because its marginal cost is lower and within the allowable limit
 - [ ] Split evenly, because both are profitable on average
 - [ ] Neither, because both margins are above their averages
@@ -124,9 +124,9 @@ Pick your largest channel. Find two past periods of similar season when its spen
 
 ### Q2. You shift budget from paid social to retargeting. The retargeting dashboard reports many more conversions, but total new customers in your order system fall slightly. What is the most likely explanation?
 - [ ] The order system is undercounting
-- [ ] Retargeting needs more budget before it pays off
+- [ ] Retargeting needs a larger budget and more time before its real effect shows up
 - [ ] Paid social was never producing customers
-- [x] Retargeting is being credited for buyers who would have purchased anyway, while less new interest is being created
+- [x] Retargeting is being credited for buyers who would have purchased anyway
 
 **Why:** Capture channels sit near the sale and collect credit. When reported conversions rise but the blended count falls, credit moved and real demand shrank.
 

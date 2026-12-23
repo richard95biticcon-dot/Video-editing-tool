@@ -79,7 +79,7 @@ The line is this: make an existing cost visible. Never create a fear, exaggerate
 
 ## Worked Example
 
-Tallyfield is a hypothetical bookkeeping service for small trade contractors: electricians and plumbers with two to eight staff. All figures are illustrative.
+Tallyfield is hypothetical job-management software for small landscaping firms with two to eight staff. All figures are illustrative.
 
 Its page gets traffic from search ads on phrases about chasing unpaid invoices, so readers are problem-aware. Budget: about 12% of a 2,500-word page, so roughly 300 words.
 
@@ -96,8 +96,8 @@ Then the block:
 
 ```text
 Price it for yourself.
-Invoices sent late each month x average invoice x days late = cash you are lending out for free.
-Example: 6 invoices x 1,800 x 20 days late = 10,800 sitting in other people's accounts at any time.
+Invoices sent late each month x average invoice = money that reaches you late, every month.
+Example: 6 invoices x $1,800 = $10,800 a month arriving 20 days later than it could.
 Add your Sunday hours: 4 hours x 48 weeks = 192 hours a year.
 Put in your own numbers. If they are small, you do not need us.
 What this leaves out: the evening itself.
@@ -120,25 +120,25 @@ Open your current page and highlight the problem section. Count its words and wo
 ## Quiz
 
 ### Q1. Your page for a payroll tool gets most of its traffic from an email list of past trial users. The problem section is 600 words of a 2,000-word page. What should you do?
+- [x] Cut it to a recognition line or two
 - [ ] Keep it, because agitation is what creates the motive to buy
 - [ ] Add a cost block on top of the existing 600 words
-- [x] Cut it to a recognition line or two and spend the space on proof and the offer
 - [ ] Move the whole section below the price
 
 **Why:** Past trial users know the product and the problem. For them the section only needs to signal recognition, and anything longer reads as a lecture.
 
 ### Q2. Which sentence passes all three ethical checks for a page selling a backup service to small offices?
-- [x] Count the hours it took to rebuild your files the last time a laptop failed, and multiply by your hourly rate
-- [ ] Hackers are targeting businesses exactly like yours right now
+- [ ] Hackers are targeting small offices exactly like yours right now, and most owners never see it coming
 - [ ] One lost file could end your company overnight
 - [ ] Responsible owners do not leave their staff exposed like this
+- [x] Count the hours it took to rebuild your files the last time a laptop failed
 
 **Why:** It points to a cost that already exists and that the reader can verify from their own experience, without inflating a likelihood or using shame.
 
 ### Q3. A reader fills in your cost-of-staying block and gets a very small number. What does that tell you?
 - [ ] The example figures should be raised so the total looks bigger
+- [x] The block is working: that reader was never a good fit
 - [ ] The block should be removed because it loses sales
 - [ ] You need more emotional copy after the block to compensate
-- [x] The block is working: that reader is a poor fit, and the page was honest with them
 
 **Why:** A self-calculated cost is persuasive because it is true for the reader. Screening out people with little to gain protects trust and reduces refunds.

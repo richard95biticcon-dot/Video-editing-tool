@@ -24,7 +24,7 @@ Two people in the same company can quote different churn rates and both be right
 
 In his *SaaS Metrics 2.0* writing, David Skok separates two measures that are often blurred together. **Customer churn** is the share of customers you lose in a period. **Revenue churn** is the share of recurring revenue you lose in the same period, through cancellations and downgrades.
 
-They diverge whenever customers pay different amounts. Lose ten small accounts and customer churn looks alarming while revenue barely moves. Lose one large account and the reverse happens. Skok also shows that expansion from remaining customers can outweigh the revenue lost, which is a strong position, but one you can only see if the two numbers are tracked apart.
+They diverge whenever customers pay different amounts. Lose ten small accounts and customer churn looks alarming while revenue barely moves. Lose one large account and the reverse happens. Skok also shows that expansion (remaining customers spending more) can outweigh the revenue lost, which is a strong position, but one you can only see if the two numbers are tracked apart.
 
 ## The Upgrade
 
@@ -34,7 +34,7 @@ Skok wrote for subscription software, where a customer cancels and a system reco
 
 For customers who have ordered more than once, list the number of days between consecutive orders. Find the gap by which about nine in ten repeat orders have arrived. That gap is your **lapse threshold**. A customer whose last order is older than the threshold is lapsed, and counted as churned in the period they crossed it. If they order again later, count them as reactivated; do not go back and erase the loss.
 
-The threshold is a convention, not a fact about any one customer. Choose it from your data, write it down, and change it only deliberately. If you cannot calculate it yet, twice your median repurchase gap is a workable starting point.
+The threshold is a convention, not a fact about any one customer. Choose it from your data, write it down, and change it only deliberately. If you cannot calculate it yet, twice your median repurchase gap (the middle value when the gaps are sorted) is a workable starting point.
 
 ### Ready-made definitions
 
@@ -59,7 +59,7 @@ For non-contract businesses, use each customer's average spend per period over t
 
 ### Three reporting traps
 
-1. **Mixing cohorts.** Customers who joined during the period are not in the starting base. Leave their exits out of this period's rate and track new-customer churn on its own line.
+1. **Mixing cohorts.** A cohort is a group of customers who started in the same period. Customers who joined during the period are not in the starting base. Leave their exits out of this period's rate and track new-customer churn on its own line.
 2. **Counting pauses as losses.** A pause with an agreed return date is its own status. Count it as churn only if the date passes without a restart.
 3. **Dividing by the wrong base.** Dividing by the end-of-period count, or by everyone who has ever bought, produces a number that moves with growth instead of with retention.
 
@@ -79,7 +79,7 @@ For non-contract businesses, use each customer's average spend per period over t
 
 She exports a year of orders. The median gap between orders is 14 days, and nine in ten repeat orders arrive within 30 days. Her definition becomes: *a wholesale account has churned in the quarter when it passes 30 days without an order; the base is accounts with an order in the 30 days before the quarter began.*
 
-On 1 July, 120 accounts are active, averaging $96,000 of quarterly revenue between them. During the quarter:
+On 1 July, 120 accounts are active. Their average spend over the prior six months adds up to $96,000 a quarter. During the quarter:
 
 - 9 accounts cross the threshold. Customer churn: 9 / 120 = 7.5%.
 - Eight of them were small carts and kiosks. One was a three-site café group. Together they represented $13,400 of quarterly revenue.
@@ -96,7 +96,7 @@ On 1 July, 120 accounts are active, averaging $96,000 of quarterly revenue betwe
 - **Reporting one blended number.** Publish customer and revenue churn side by side; the difference is the insight.
 - **Netting expansion against losses without showing both.** Growth from a few accounts can hide a leak. Show the loss, then the expansion.
 - **Changing the definition when the number looks bad.** If you must change it, restate earlier periods the same way.
-- **Setting the threshold too tight.** A threshold at the median gap flags half your healthy customers. Use the nine-in-ten gap.
+- **Setting the threshold too tight.** A threshold at the median gap flags healthy customers on about half of their normal reorders. Use the nine-in-ten gap.
 
 ## Action Step
 
@@ -113,10 +113,10 @@ Write your churn definition in one sentence using this frame: "A customer has ch
 **Why:** The lapse threshold is the gap by which about nine in ten repeat orders have arrived. Using the typical gap would flag many healthy customers; a year would hide losses for too long.
 
 ### Q2. An agency started the quarter with 20 retainer clients and lost 1, its largest, worth 22% of retainer revenue. Which report is accurate?
-- [x] Customer churn 5%, revenue churn 22%, shown as two separate numbers
+- [x] Customer churn 5% and revenue churn 22%, side by side
 - [ ] Churn 5%, because only one client left
 - [ ] Churn 13.5%, the average of the two figures
-- [ ] Churn 0%, because two new clients replaced the revenue
+- [ ] Churn 0%, because two new clients signed in the quarter replaced the revenue
 
 **Why:** The two measures answer different questions and diverge when clients differ in size. Averaging them or netting off new clients hides what happened.
 

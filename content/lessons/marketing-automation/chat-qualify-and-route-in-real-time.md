@@ -86,11 +86,11 @@ Only show a wait time you actually measure.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallybook sells payroll software to companies with 10 to 200 employees. Visitors often closed its long decision-tree chat at the fourth question, so the marketing lead, Jonas, rebuilds it. The opening message reads: "Hi, I'm Tallybook's automated assistant. I can answer product questions or get you to our team. You can ask for a person at any time."
+*Hypothetical business; numbers are illustrative.* Tallybook sells expense-reporting software to companies with 10 to 200 employees. Visitors often closed its long decision-tree chat at the fourth question, so the marketing lead, Jonas, rebuilds it. The opening message reads: "Hi, I'm Tallybook's automated assistant. I can answer product questions or get you to our team. You can ask for a person at any time."
 
-The scripted qualifier asks three things, each with buttons: employee count (`employee_band`), current payroll method (`current_solution`), and when they want to switch (`switch_timeframe`). Routing rule: 50 or more employees and a timeframe within three months gets a live sales handoff during staffed hours; everyone else is offered a demo booking link and can keep asking questions.
+The scripted qualifier asks three things, each with buttons: employee count (`employee_band`), how they handle expenses today (`current_solution`), and when they want to switch (`switch_timeframe`). Routing rule: 50 or more employees and a timeframe within three months gets a live sales handoff during staffed hours; everyone else is offered a demo booking link and can keep asking questions.
 
-The AI agent answers from the help center. It must hand off any question about discounts, contract length, tax filing in a specific jurisdiction, or a payroll error on an existing account.
+The AI agent answers from the help center. It must hand off any question about discounts, contract length, the tax treatment of an expense in a specific jurisdiction, or a reimbursement error on an existing account.
 
 After six weeks, 420 visitors have sent at least one message and 63 have booked or completed a sales conversation, a chat-to-booked rate of 15 percent. Of 90 handoffs, 27 were abandoned, or 30 percent. Reading the transcripts, Jonas finds most abandoned handoffs happened around lunchtime, when one salesperson covered chat alone. He adds a second person to that hour and switches to the offline script whenever nobody has accepted a chat within three minutes.
 
@@ -109,7 +109,7 @@ Open your own site chat in a private browser window. Type a pricing-exception qu
 
 ### Q1. A visitor asks the chat whether you can waive the setup fee for a two-year commitment. Where should this go?
 - [ ] The scripted flow, with a button for "yes" or "no"
-- [ ] The AI agent, since it has the pricing page as a source
+- [ ] The AI agent, since it has the published pricing page as a source and can quote the standard fees from it
 - [x] A person, because a wrong answer is costly and the right answer depends on the deal
 - [ ] A form, so sales can reply by email later
 

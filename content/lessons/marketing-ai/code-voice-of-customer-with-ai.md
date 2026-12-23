@@ -100,13 +100,13 @@ Export 100 recent comments from one source. Read 20, write five codes with one-s
 ### Q1. The model's summary says "about 40 percent of reviewers mention slow delivery." What should you do with that figure?
 - [ ] Use it, since the model read every review
 - [x] Ignore it and count the coded rows in the spreadsheet yourself
-- [ ] Ask the model to double-check its arithmetic
+- [ ] Ask the model to double-check its arithmetic and use the figure if it holds
 - [ ] Round it down to be safe
 
 **Why:** Models can be unreliable at tallying long lists and often state proportions they did not compute. A count from the coded rows is the only figure you can defend.
 
 ### Q2. You set a threshold of 27 of 30 and the audit shows 24 matches, with most disagreements between two similar codes. What is the right response?
-- [ ] Accept it, because 80 percent is still a strong result
+- [ ] Accept it, because 80 percent agreement is still a strong result for this kind of work
 - [ ] Draw a new sample of 30 and hope it scores higher
 - [ ] Delete the two confusing codes from the report
 - [x] Sharpen the two definitions and recode the full set, then audit again

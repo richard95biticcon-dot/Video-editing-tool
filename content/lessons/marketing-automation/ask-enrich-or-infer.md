@@ -125,7 +125,7 @@ Take your main lead form and write the minimization sentence for every field on 
 **Why:** Timeline is intent that lives in the buyer's head. Providers cannot supply it and behavior only hints at it, so it earns one of your scarce asks.
 
 ### Q2. An enrichment tool reports a lead's company has 500 employees, but the lead wrote "12 people" on your booking form. What should the CRM hold?
-- [ ] 500, because the provider's data is professionally sourced
+- [ ] 500, because a professional data provider is more reliable than a number typed into a form
 - [ ] An average of the two values
 - [ ] Both values in the same field
 - [x] 12, flagged as declared and protected from being overwritten
@@ -134,7 +134,7 @@ Take your main lead form and write the minimization sentence for every field on 
 
 ### Q3. A colleague wants to add "favorite social network" to the signup form because it might be interesting later. How does the minimization test apply?
 - [ ] Add it, since more data is always better
-- [ ] Add it but make it optional
+- [ ] Add it but make it optional, so it costs nothing in completion and the data is there if needed
 - [x] Leave it out unless you can name the route, score or message it will drive
 - [ ] Buy it from an enrichment provider instead
 

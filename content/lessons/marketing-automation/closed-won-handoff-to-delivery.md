@@ -116,7 +116,7 @@ Message whoever delivers your product or service and ask: "What three things do 
 ### Q2. A new customer signs on Tuesday and hears nothing until the following Monday. According to the baseline idea, why is that gap costly?
 - [x] Doubt about the decision peaks just after purchase, and silence leaves it unanswered
 - [ ] Customers expect a discount if onboarding is delayed
-- [ ] The CRM cannot report on deals with no activity for a week
+- [ ] The CRM cannot report on deals with no activity for a week, so the new customer drops out of the numbers
 - [ ] Delivery teams work faster when customers are kept waiting
 
 **Why:** The period right after buying is when second thoughts are strongest. A same-day, personal confirmation of what happens next addresses the doubt before it grows.

@@ -116,7 +116,7 @@ Spend 15 minutes on the first half of a teardown. Choose one campaign you have s
 ### Q1. Which campaign is the strongest candidate for a teardown?
 - [ ] A visually striking ad that won an industry award last month
 - [ ] A launch video that many marketers praised on social media
-- [x] A plain-looking email sequence a company has reused, with small updates, for over a year
+- [x] A plain email sequence a company has reused for over a year
 - [ ] A brand-new campaign from the largest company in your market
 
 **Why:** Long and repeated use suggests the business keeps getting value from it, while awards, praise and company size say nothing about performance.
@@ -131,8 +131,8 @@ Spend 15 minutes on the first half of a teardown. Choose one campaign you have s
 
 ### Q3. You are adapting a teardown for a client. Which use is appropriate?
 - [ ] Reusing their headline with the client's product name swapped in
-- [ ] Repeating their results claim because the products are similar
+- [ ] Repeating their results claim, because the two products are similar enough
 - [ ] Matching their photography and visual style closely
-- [x] Using the same order of ideas and type of proof, written from scratch with the client's own evidence
+- [x] Using the same order of ideas and type of proof, written from scratch
 
 **Why:** Structure is fair to learn from, while wording, creative and claims belong to the original and may be untrue for a different product.

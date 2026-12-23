@@ -73,7 +73,9 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: API_TARGET,
-        changeOrigin: true,
+        // Keep the browser's Host header: the server accepts state-changing requests whose Origin matches the
+        // Host, so the dev server works on any port, not only the default one.
+        changeOrigin: false,
         // The realtime stream (GET /api/stream) and AI responses are server-sent events:
         // they must reach the browser chunk by chunk, so never let a proxy hop buffer or transform them.
         configure(proxy) {

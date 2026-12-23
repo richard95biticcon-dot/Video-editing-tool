@@ -124,15 +124,15 @@ Create a document titled Expectations File. Add the three most significant work 
 
 ### Q1. A marketer believes negotiation is one of her strengths. Her expectations file shows one supplier deal that went better than expected and two that went worse. What should section 3 say?
 - [ ] Negotiation is a strength, based on the win
-- [ ] Negotiation should be left out because the record is mixed
+- [ ] Negotiation should be left out of the section entirely because the record is mixed
 - [x] Negotiation shows up as a repeated shortfall, not an evidenced strength
 - [ ] The record is too small to write anything
 
 **Why:** A strength needs at least two entries where results beat expectations. Here the repeated pattern is the shortfall, which is exactly what the comparison exists to reveal.
 
 ### Q2. Your review shows a growing ledger and clear strengths, but your three best results all came from projects with high autonomy, and your current role has become heavily supervised. Which decision fits best?
-- [ ] Stay and deepen, because the ledger grew
-- [x] Change scope, by seeking the missing condition where you are before considering leaving
+- [ ] Stay and deepen, because a growing ledger outweighs any single missing condition
+- [x] Change scope, by seeking the missing condition where you are
 - [ ] Change path immediately
 - [ ] Postpone the decision until next year's review
 

@@ -64,9 +64,9 @@ Do not prompt. Write down the exact answer.
 
 **Decision rule:**
 
-- 7 or more correct: scale.
-- 4 to 6: fix the branding and retest before adding spend.
-- 3 or fewer, or two naming the same competitor: rebuild the opening.
+- 7 or more correct, and no more than one naming a competitor: scale.
+- 4 to 6 correct, or two naming different competitors: fix the branding and retest before adding spend.
+- 3 or fewer correct, or two or more naming the same competitor at any score: rebuild the opening.
 
 ## How to Apply It
 
@@ -96,7 +96,7 @@ The team has a 22-second vertical ad: a woman fumbles an order in a Madrid cafe,
 
 ## Common Mistakes
 
-- **Saving the brand for the reveal.** Open with it, then tell the story.
+- **Holding the brand back as a payoff.** Open with it, then tell the story.
 - **Counting an untested asset as branding.** If buyers have not learned it, it is decoration. Use the name until the asset is trained.
 - **Testing on people who know you.** They attribute everything correctly. Use category buyers who are strangers to the business.
 - **Branding only in audio.** Add the name or asset on screen and in the caption.
@@ -109,8 +109,8 @@ Open your highest-spend ad or most recent piece of content on a phone, sound off
 ## Quiz
 
 ### Q1. Your ten-person check returns five naming your brand and three naming the same competitor. What do you do?
-- [ ] Scale, because your brand was the most common answer
-- [x] Rebuild the opening, because two or more people named the same competitor
+- [ ] Scale, because your brand was still the single most common answer in the group
+- [x] Rebuild the opening, because three named the same competitor
 - [ ] Test another ten people and average the results
 - [ ] Add the logo to the final frame and launch
 

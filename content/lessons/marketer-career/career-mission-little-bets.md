@@ -83,7 +83,7 @@ It rarely arrives as a revelation. It looks like one direction getting a Double 
 
 ## Worked Example
 
-*Hypothetical person and business; details are illustrative.* Mateo leads patient marketing for Fernhollow Dental, a group of nine dental practices. After eight years he is good at local acquisition and unsure what comes next. His three bets for the quarter:
+*Hypothetical person and business; details are illustrative.* Mateo leads patient marketing for Brightwater Dental, a group of nine dental practices. After eight years he is good at local acquisition and unsure what comes next. His three bets for the quarter:
 
 - **Bet A.** Hunch: he may want to be known for measuring marketing in appointment-based businesses. Output: a written breakdown of how he tracks from first enquiry to attended appointment, with an anonymized template. Venue: a practice-management community he already reads. Signal: at least three operators from other groups ask to use the template.
 - **Bet B.** Hunch: training front-desk teams to convert enquiries. Output: a 40-minute workshop piloted at two practices. Signal: both practice managers ask for it to be repeated.
@@ -110,14 +110,14 @@ Write one complete bet card for the hunch you are most curious about. Then write
 ### Q1. A bet shipped on time. The named signal was that two agency owners would ask for a follow-up; instead a dozen friends and former colleagues congratulated you. What is the verdict?
 - [ ] Double, because the response was large
 - [x] Continue at most, since the response did not come from the people the card named
-- [ ] Stop, because any miss on the signal ends the direction
+- [ ] Stop, because any miss on the named signal ends the direction, however warm the response
 - [ ] No verdict, because the signal was badly chosen
 
 **Why:** Warm responses from friends are a weak version of the signal. The criteria call for one more bet in the direction with a changed venue or format, not a doubled commitment.
 
 ### Q2. You have a strong hunch and want to test it by spending six months building a full course. What does the portfolio approach say?
 - [ ] Proceed, because conviction is the best signal
-- [ ] Run it alongside four other bets to spread the risk
+- [ ] Run it alongside four other bets to spread the risk across several directions
 - [ ] Wait until a five-year plan confirms the direction
 - [x] Cut it to a version that ships in under a month with a named signal
 

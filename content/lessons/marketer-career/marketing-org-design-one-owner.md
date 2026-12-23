@@ -67,13 +67,13 @@ Each failure has a matching fix: name one owner, grant the missing authority or 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lumen Tutoring sells online tutoring. It started with one product, school-subject tutoring bought by parents, and last year added exam preparation bought by adults changing careers. The seven-person team is functional: head of marketing, two paid media specialists, two content writers, one email marketer and one designer.
+*Hypothetical business; numbers are illustrative.* Lumen Cover sells insurance online. It started with one product, pet insurance bought by pet owners, and last year added landlord insurance bought by people renting out one or two properties. The seven-person team is functional: head of marketing, two paid media specialists, two content writers, one email marketer and one designer.
 
-The head of marketing, Kofi, draws the map with four outcomes: new school families, new exam-prep students, renewal of school families into a second term, and referrals.
+The head of marketing, Kofi, draws the map with four outcomes: new pet policies, new landlord policies, renewal of pet policies at the first anniversary, and referrals.
 
-The diagnostic finds all three failures. **Renewal is an orphan:** the email marketer sends reminders, but customer support runs the calls and nobody holds the 62 percent renewal figure. **Exam prep has a hollow owner:** a content writer was told she "leads" it, yet she cannot move budget, and the paid specialists set their own priorities, which favor the larger school product. **The designer is stretched** across every request from everyone.
+The diagnostic finds all three failures. **Renewal is an orphan:** the email marketer sends reminders, but customer support runs the calls and nobody holds the 62 percent renewal figure. **Landlord cover has a hollow owner:** a content writer was told she "leads" it, yet she cannot move budget, and the paid specialists set their own priorities, which favor the larger pet product. **The designer is stretched** across every request from everyone.
 
-With two products and clearly different buyers, but only seven people, the rule points to hybrid. Kofi forms two pods. The school pod, one paid specialist and one writer, is owned by the senior paid specialist. The exam-prep pod, the other paid specialist and the second writer, is owned by that writer, who now controls a $9,000 monthly budget and the pod's work queue. The email marketer becomes the named owner of renewal and referrals, with support's renewal calls scheduled through her. Design becomes a shared service with a weekly intake and a priority order Kofi sets each Monday.
+With two products and clearly different buyers, but only seven people, the rule points to hybrid. Kofi forms two pods. The pet pod, one paid specialist and one writer, is owned by the senior paid specialist. The landlord pod, the other paid specialist and the second writer, is owned by that writer, who now controls a $9,000 monthly budget and the pod's work queue. The email marketer becomes the named owner of renewal and referrals, with support's renewal calls scheduled through her. Design becomes a shared service with a weekly intake and a priority order Kofi sets each Monday.
 
 ## Common Mistakes
 
@@ -89,7 +89,7 @@ Draw the five-column map for your current team or your main client's team. Fill 
 ## Quiz
 
 ### Q1. A company lists "customer retention" as owned by "the lifecycle and support teams together". How should you classify this on the map?
-- [ ] A healthy example of cross-team collaboration
+- [ ] A healthy example of cross-team collaboration that the other outcomes should copy
 - [x] An orphan outcome, because a team or pair of teams is not one accountable name
 - [ ] A hollow owner, because the teams lack budget
 - [ ] A stretched specialist problem
@@ -99,8 +99,8 @@ Draw the five-column map for your current team or your main client's team. Fill 
 ### Q2. A five-person marketing team sells one product to one audience. The founder wants to reorganize into three pods to look more modern. What is the best advice?
 - [ ] Create the pods and hire quickly to fill them
 - [ ] Create one pod per channel instead
-- [ ] Move to a hybrid with two pods and a shared designer
-- [x] Stay functional, with the marketing lead owning the outcomes, until there are distinct products or segments to organize around
+- [ ] Move to a hybrid with two pods and a shared designer, as a halfway step toward the full structure
+- [x] Stay functional until there are distinct products or segments to organize around
 
 **Why:** Pods pay off when buyers differ and each pod can be staffed. With one product and five people, splitting only thins the skills.
 

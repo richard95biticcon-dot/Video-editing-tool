@@ -102,7 +102,7 @@ Set a timer for 12 minutes and fill only the 10x column for your main offer, aim
 ## Quiz
 
 ### Q1. Your 10x column includes "fly to the client's office for a two-day workshop" and "send a one-page readiness check before work begins." Using the port-back rule, which do you bring back first?
-- [ ] The workshop, because it is the most impressive
+- [ ] The workshop, because it is the most impressive thing a premium buyer would expect
 - [ ] Neither, because 10x ideas do not fit a normal price
 - [x] The readiness check, because it raises belief at a cost you can carry
 - [ ] Both, and raise the price tenfold
@@ -119,7 +119,7 @@ Set a timer for 12 minutes and fill only the 10x column for your main offer, aim
 
 ### Q3. What is the main purpose of the one-tenth column?
 - [x] To find lower-cost ways of delivering the same result that you can use at your real price
-- [ ] To prepare a discount offer for price-sensitive buyers
+- [ ] To prepare a cheaper version of the offer for buyers who cannot afford your real price, sold alongside it
 - [ ] To decide which customers to stop serving
 - [ ] To prove that your current price is too high
 

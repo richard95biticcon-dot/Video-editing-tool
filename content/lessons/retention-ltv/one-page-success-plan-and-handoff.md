@@ -119,7 +119,7 @@ Pick the most recent customer you signed. In 15 minutes, answer the three handof
 ### Q1. Your first-milestone hit rate is 55%, and most misses are tagged "the plan was unrealistic." What should you change first?
 - [ ] Add more onboarding emails reminding customers of their tasks
 - [ ] Push the first milestone back to day 90 for everyone
-- [x] Review what is being promised during the sale and how milestone dates are set
+- [x] Review what the sale promises and how milestone dates are set
 - [ ] Stop tracking the first milestone and track the final outcome instead
 
 **Why:** That cause tag points upstream. If the dates or promises set in the sale cannot be met, reminders and later deadlines only hide the gap between selling and delivery.

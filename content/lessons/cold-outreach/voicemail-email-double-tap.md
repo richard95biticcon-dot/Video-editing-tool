@@ -100,20 +100,20 @@ Use the same email body for both groups and wait until each has at least fifty s
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Joel runs Quillfort IT, a managed IT support firm for law practices of 10 to 60 staff. He is working a segment of 120 practice managers at firms that list a single in-house IT person on their site.
+*Hypothetical business; numbers are illustrative.* Joel runs Fernhill Facilities, a building maintenance contractor for independent schools. He is working a segment of 120 bursars at schools that list a single caretaker on their staff page.
 
-His email subject: "IT cover when Sam is away" (using the IT person's first name where it is public, otherwise "IT cover during holidays").
+His email subject: "Site cover when Sam is away" (using the caretaker's first name where it is public, otherwise "Site cover during holidays").
 
-His voicemail, 44 words:
+His voicemail, 42 words:
 
 ```text
-"Anita, it's Joel from Quillfort IT. I'm calling about IT cover for
-the weeks your one IT person is off. I'm sending you a short email
-right now, subject line 'IT cover when Sam is away'. No need to call
-back, just reply there if it's relevant. Thanks, Anita."
+"Anita, it's Joel from Fernhill Facilities, calling about site cover
+when your caretaker is off. I'm sending a short email now, subject
+line 'Site cover when Sam is away'. No need to call back, just reply
+there if it's relevant. Thanks, Anita."
 ```
 
-The email follows two minutes later: the voicemail reference, one sentence on what happens to a fee-earner's day when the document system fails with nobody on site, one sentence noting that Quillfort provides holiday and sickness cover for eleven practices, and the question, "How do you handle those weeks at the moment?"
+The email follows two minutes later: the voicemail reference, one sentence on what happens to a school morning when the heating fails with nobody on site, one sentence noting that Fernhill provides holiday and sickness cover for eleven schools, and the question, "How do you handle those weeks at the moment?"
 
 He alternates the 120 names: 60 get the call, voicemail and email; 60 get the email alone. He reaches 9 of the first group live and has those conversations instead. Of the 51 who got the double tap, 7 reply. Of the 60 email-only, 3 reply. That is roughly 14 percent against 5 percent. The sample is small, so Joel treats it as encouraging, not proven, and repeats the split on his next segment before making it standard. He received one callback in total.
 
@@ -132,7 +132,7 @@ Take one email from your current sequence. Write the four-part voicemail that po
 ## Quiz
 
 ### Q1. Over a month you left 80 voicemails and received 2 callbacks. What does this lesson say that tells you?
-- [ ] Voicemail does not work for your market and should be dropped
+- [ ] Voicemail does not work for your market and should be dropped from the sequence altogether
 - [ ] Your voicemails are too short to be persuasive
 - [x] Very little; compare reply rates on emails sent with and without a voicemail
 - [ ] You should recite your phone number more slowly
@@ -140,9 +140,9 @@ Take one email from your current sequence. Write the four-part voicemail that po
 **Why:** Callbacks are the wrong measure for a pointer voicemail. The effect shows up, if at all, as extra replies to the paired email.
 
 ### Q2. Which voicemail best fits the double-tap script?
-- [x] "Lena, it's Mo from Harbour Payroll, calling about year-end corrections. I'm emailing you now, subject 'Year-end corrections'. Just reply there if it's useful."
+- [x] "Lena, it's Mo from Ridgeway Payroll, calling about year-end corrections. I'm emailing you now, subject 'Year-end corrections'. Just reply there if it's useful."
 - [ ] "Hi Lena, it's Mo. Give me a call back when you get this, it's important."
-- [ ] "Lena, Mo from Harbour Payroll. Let me tell you about our five main services, starting with..."
+- [ ] "Lena, Mo from Ridgeway Payroll. Let me tell you about our five main services, starting with..."
 - [ ] "Lena, I have something that could change your business. Call me on this number today."
 
 **Why:** It identifies the caller, gives a reason, names the exact subject line and asks only for an email reply. The others are vague, long or built to bait a callback.

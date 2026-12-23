@@ -70,9 +70,9 @@ A start is a visitor who loads the form. Page conversion (purchases divided by p
 
 *Hypothetical business; numbers are illustrative.* Morrow Roasters sells a coffee subscription from a long sales page: two 250 g bags every month for $28, first box half price, with a "love the first box or it's free" guarantee. The page button says "Start my subscription."
 
-The owner places a test order. The form is headed "Checkout," shows "Plan B-2 — $14.00," asks for eleven fields including phone and date of birth, adds $4.50 shipping on the final step, and mentions the $28 renewal only in the terms link. Of 100 people who load the form, 38 complete it.
+The owner places a test order. The form is headed "Checkout," shows "Plan B-2 — $14.00," asks for eleven fields including phone and date of birth, adds $4.50 shipping on the final step, and mentions the $28 renewal only in the terms link. The guarantee and any customer proof are nowhere on it. Of 100 people who load the form, 38 complete it.
 
-Score: one pass out of seven. The rebuild:
+Score: no passes out of seven. The rebuild:
 
 ```text
 Start my subscription
@@ -103,8 +103,8 @@ On your phone, tap your own buy button and screenshot the order form. Mark it ag
 
 ### Q1. Your sales page converts visitors to button clicks well, but only a quarter of people who load the order form finish it. Where should you work first?
 - [ ] Rewrite the sales page headline
-- [ ] Add more testimonials to the body of the page
-- [x] Audit the order form for surprises, missing reassurance and unnecessary fields
+- [ ] Add more testimonials and a demonstration to the body of the page
+- [x] Audit the order form for surprises and unused fields
 - [ ] Lower the price
 
 **Why:** Plenty of visitors are choosing to start the order, so the page is doing its job. A low starts-to-purchases rate points to the form itself.
@@ -118,8 +118,8 @@ On your phone, tap your own buy button and screenshot the order form. Mark it ag
 **Why:** Recurring terms must be plainly visible before payment. Hiding them may lift completions briefly but produces refunds and disputes, and may breach local rules.
 
 ### Q3. The page button reads "Get the toolkit" and the form it opens is headed "Secure checkout - Item 4471." What is the weakness?
-- [x] The wording does not match, so the buyer loses the thread of the offer at the moment of payment
-- [ ] The word secure makes buyers nervous
+- [x] The wording does not match, so the buyer loses the thread
+- [ ] The word secure makes buyers nervous, because it reminds them that fraud exists
 - [ ] Item numbers are not allowed on order forms
 - [ ] The button should have said checkout instead
 

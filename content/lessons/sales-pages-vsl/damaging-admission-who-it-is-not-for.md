@@ -101,8 +101,8 @@ Write down the three most common reasons people have been unhappy after buying f
 
 ### Q1. A new consultancy with no case studies yet opens its sales page by admitting it is slower than larger firms. What is the main problem?
 - [ ] Admissions should never mention speed
-- [x] The admission arrives before any evidence of competence, so it reads as a reason to leave
-- [ ] The admission is too short to be believed
+- [x] It comes before any evidence of competence
+- [ ] The admission is too short and too plain to be believed
 - [ ] Consultancies should not use sales pages
 
 **Why:** The placement rule is to prove capability first. Without that, a stated weakness has nothing to make it endearing or credible; it is simply a weakness.
@@ -116,8 +116,8 @@ Write down the three most common reasons people have been unhappy after buying f
 **Why:** It is real, it rules out a group the course serves badly, and it is the cost of the strength (fast progress through daily practice). The others are a disguised boast, a defect to fix, and a vague truism.
 
 ### Q3. After you add a not-for-you block, sales fall by a third and the refund rate does not change. What should you conclude?
-- [x] The admission is deterring buyers who would have been satisfied, or it sits too early on the page
-- [ ] The block is working exactly as intended
+- [x] It is deterring good-fit buyers, or it sits too early
+- [ ] The block is working as intended, since filtering always costs sales
 - [ ] Refund rate is not a useful measure
 - [ ] You should add a second admission
 

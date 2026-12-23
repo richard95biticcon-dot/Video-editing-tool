@@ -25,7 +25,7 @@ updated: "2026-12"
 
 **BANT** is a checklist that originated at IBM. A salesperson confirms four things before investing in a deal: the prospect has **budget**, the person has **authority** to buy, there is a real **need**, and there is a **timeline** for a decision.
 
-Perry Marshall, in *80/20 Sales and Marketing*, offers a sharper set he calls the five power disqualifiers. In my own words: can they pay, is the problem urgent and painful right now, do they accept the specific thing that makes you different, are they able to say yes, and does what you sell fit where they are already heading. His framing matters as much as the list. The job is to disqualify fast, so that your limited selling time goes to the small share of leads that produces most of the revenue.
+Perry Marshall, in *80/20 Sales and Marketing*, offers a sharper set he calls the five power disqualifiers. Paraphrased: can they pay, is the problem urgent and painful right now, do they accept the specific thing that makes you different, are they able to say yes, and does what you sell fit where they are already heading. His framing matters as much as the list. The job is to disqualify fast, so that your limited selling time goes to the small share of leads that produces most of the revenue.
 
 Both are sound. Both describe what to find out.
 
@@ -75,18 +75,18 @@ Then run the **two-sorter test**: two people independently mark the same 20 rece
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Commercial Cleaning serves offices and clinics in one metro area. Three people touch leads: the owner, an office manager and a part-time estimator. The estimator spends most of each week on site walk-throughs that go nowhere.
+*Hypothetical business; numbers are illustrative.* Bellfield Pest Control holds prevention contracts with offices and clinics in one metro area. Three people touch leads: the owner, an office manager and a part-time estimator. The estimator spends most of each week on site walk-throughs that go nowhere.
 
-They review past accounts. The best ones were multi-tenant offices and medical clinics above 5,000 square feet, unhappy with a current provider. The worst were tiny single-room offices and prospects collecting a third quote to pressure their existing cleaner.
+They review past accounts. The best ones were multi-tenant offices and medical clinics above 5,000 square feet, unhappy with their current contractor. The worst were tiny single-room offices and prospects collecting a third quote to pressure their existing contractor.
 
 Their definition:
 
 | Line | Rule | Evidence |
 | --- | --- | --- |
 | Fit | Office or clinic, 5,000 sq ft or larger, inside the service area | Form: square footage band and postcode |
-| Problem | Named a specific failure with current cleaning | Form: "What is not working today?" answered with a concrete issue |
+| Problem | Named a specific failure with current pest control | Form: "What is not working today?" answered with a concrete issue |
 | Ability | Enquirer manages the facility or signs the contract | Form: "Who else is involved in choosing a provider?" |
-| D1 | Wants a one-off clean only | Form: service frequency |
+| D1 | Wants a one-off treatment only | Form: service frequency |
 | D2 | Contract with current provider has more than six months left | Form: "When could a new provider start?" |
 
 The first two-sorter test produces 14 agreements out of 20. The disputes are all about "problem": one sorter accepted "just looking at options". They tighten the evidence to a named failure, retest and reach 19 of 20. Walk-throughs are now booked only for qualified leads; unknowns get one clarifying email, and long-contract leads go to a reminder list.
@@ -106,7 +106,7 @@ Copy the five-line template into a document. Fill in the three must-haves and tw
 ## Quiz
 
 ### Q1. Your definition says a qualified lead "has budget". Two teammates keep sorting the same leads differently. What is the best repair?
-- [ ] Add a form field asking for the exact budget
+- [ ] Add a required form field asking each lead for the exact budget they have approved for this purchase
 - [x] Replace the line with an observable proxy, such as company size or current spend on the alternative
 - [ ] Let the more experienced teammate make the final call each time
 - [ ] Remove the ability-to-buy criterion entirely
@@ -115,14 +115,14 @@ Copy the five-line template into a document. Fill in the three must-haves and tw
 
 ### Q2. A lead matches fit and problem, but the form does not show whether they can decide. How should the definition treat them?
 - [ ] As qualified, because two of three is a majority
-- [ ] As disqualified, because a must-have is missing
+- [ ] As disqualified, because a must-have is missing and all three are required before anyone follows up
 - [ ] As qualified only if they came from a paid source
 - [x] As unknown, with one specific question to ask before anything else happens
 
 **Why:** Missing evidence is different from negative evidence. The definition should name the single next question rather than force a premature verdict.
 
-### Q3. Where should your two disqualifiers come from?
-- [x] Patterns shared by past customers who churned, refunded or were unprofitable to serve
+### Q3. A design studio is drafting the two disqualifiers for its definition. Which source should it draw them from?
+- [x] Patterns shared by past clients who left early, asked for refunds or were unprofitable to serve
 - [ ] The opposite of each must-have
 - [ ] Whatever your largest competitor refuses to take on
 - [ ] Demographic traits of people you find hard to work with

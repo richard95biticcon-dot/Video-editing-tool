@@ -115,7 +115,7 @@ Open your order records and write down the dates and depth of every promotion in
 **Why:** A falling share with flat revenue shows buyers shifting the same purchases onto deal days. Fewer, more widely spaced promotions break the habit of waiting.
 
 ### Q3. A team member wants to run 20 percent off this weekend because the month is behind target. Under the policy, what should happen?
-- [x] It is declined unless it matches a permitted reason, or the named approver logs an exception
+- [x] It needs a permitted reason or a logged exception
 - [ ] It runs, because 20 percent is within the depth limit
 - [ ] It runs, but only for existing customers
 - [ ] It is replaced with a 40 percent offer to make sure the target is hit

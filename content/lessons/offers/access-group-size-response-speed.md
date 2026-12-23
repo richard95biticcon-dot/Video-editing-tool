@@ -130,7 +130,7 @@ Open your support inbox or chat and tag the last 30 requests S, D or R for speed
 **Why:** The need is speed. A text channel with a clear reply time and reusable answers meets it at far lower cost than scheduled calls, which arrive too late.
 
 ### Q2. Your support minutes per customer have doubled over three months while the completion rate has not moved. What is the most sensible reading?
-- [ ] Customers are more engaged, so add more access
+- [ ] Customers are more engaged than before, so the offer should add more access to keep the momentum going
 - [ ] The response-time promise is too slow
 - [ ] Access should be removed from the offer
 - [x] Access is compensating for something unclear in the product, which should be fixed at the source
@@ -139,7 +139,7 @@ Open your support inbox or chat and tag the last 30 requests S, D or R for speed
 
 ### Q3. Which sentence is the strongest access promise?
 - [x] "Post in the member channel on weekdays and a coach replies within four working hours."
-- [ ] "Get unlimited support whenever you need it."
+- [ ] "Get unlimited one-on-one support from our whole team whenever you need it, day or night."
 - [ ] "Our team is always here for you."
 - [ ] "Priority access to our experts."
 

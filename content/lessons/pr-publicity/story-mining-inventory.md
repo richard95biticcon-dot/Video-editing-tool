@@ -77,7 +77,7 @@ STORY BANK - Quarter starting: ________
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Gullwing Removals is a household moving company with six crews in a coastal town. The owner, the office manager and a crew leader run the session and produce fourteen ideas. Four of them:
+*Hypothetical business; all numbers are illustrative.* Gullwing Removals is a household moving company with six crews in a market town. The owner, the office manager and a crew leader run the session and produce fourteen ideas. Four of them:
 
 | Headline | Source | Score | Proof asset | Outlet type |
 | --- | --- | --- | --- | --- |
@@ -106,17 +106,17 @@ Set a timer for 15 minutes and work through sources 1 and 2 alone. For each, wri
 
 ### Q1. Your session produces a story scoring 12 out of 14, but the data behind it will take three weeks to compile. What do you do with it?
 - [ ] Pitch it this week while enthusiasm is high and send the data later
-- [x] Bank it with a named owner and a deadline for the data, and schedule the pitch after that deadline
+- [x] Bank it with a named owner and a deadline for the data
 - [ ] Drop it and pitch the lower-scoring story that is ready
 - [ ] Soften the claim so it no longer needs the data
 
 **Why:** A high score with no proof asset is not yet stock. Assigning an owner and a deadline keeps the strongest story alive without pitching something a reporter cannot verify.
 
 ### Q2. A founder insists the quarter's main story should be the company's tenth anniversary, which scores 3. What is the most useful response?
-- [x] Look for a second source to attach to it, such as a customer outcome or local impact, and rescore
+- [x] Attach a second source, such as a customer outcome, and rescore
 - [ ] Pitch it anyway because the founder is the spokesperson
 - [ ] Rewrite the pitch with more exciting adjectives
-- [ ] Send it to a national outlet where the audience is larger
+- [ ] Send it to a national outlet where the audience is larger and more varied
 
 **Why:** A milestone alone rarely interests anyone outside the company. Combining it with a stronger source changes the substance of the story, which wording and a bigger outlet cannot do.
 

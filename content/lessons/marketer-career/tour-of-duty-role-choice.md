@@ -130,14 +130,14 @@ Score your **current** role from 1 to 5 on the five factors and total it. Circle
 - [ ] Ownership, because it is her strength
 - [ ] Proof, because she has none
 - [x] Reps, because it is what her past roles gave her least of
-- [ ] None; all factors should always count equally
+- [ ] None; all five factors should always count equally, whatever her history
 
 **Why:** The decision rule weights the factor you are weakest in from past roles, and she has had ownership and proof but few cycles.
 
 ### Q2. In an interview you ask what you would be able to show in a portfolio afterwards, and the answer is "we can figure that out later." How should you score Proof?
 - [ ] 5, because the employer seems flexible
 - [ ] 4, pending confirmation
-- [ ] Leave it blank and exclude it from the total
+- [ ] Leave it blank and exclude it from the total until they decide
 - [x] 2 at most, because a vague answer is not evidence
 
 **Why:** The scorecard only works on specific answers; vagueness about proof often means confidentiality or shared credit will limit what you leave with.

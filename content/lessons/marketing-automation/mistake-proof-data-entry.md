@@ -68,14 +68,14 @@ Limit "critical fields" to five or six: the ones your routing, scoring and repor
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Oakline Kitchens designs and installs kitchen remodels. Leads arrive from a website form, showroom walk-ins typed in by staff, and phone calls. The owner cannot trust the report showing which source produces signed projects.
+*Hypothetical business; numbers are illustrative.* Marlow Floors supplies and fits wood flooring for homes. Leads arrive from a website form, showroom walk-ins typed in by staff, and phone calls. The owner cannot trust the report showing which source produces signed jobs.
 
 A sample of 100 records shows why. "Lead source" is free text with 23 variations, including "google," "Google ads," "web" and "online." Budget is blank on 61 records, and on 14 more it holds "not sure." Nine people appear twice, once from the form and once from a showroom visit.
 
 Three devices go in:
 
 - **Lead source** becomes a picklist of eight options plus "Other." The website form fills it automatically; staff choose it for walk-ins and calls.
-- **Budget range** stops being asked on the first form. It becomes a picklist required when a record moves to the "Design consultation held" stage, when the designer has just discussed it.
+- **Budget range** stops being asked on the first form. It becomes a picklist required when a record moves to the "Home measure completed" stage, when the estimator has just discussed it.
 - **Duplicate check** runs on the staff create screen, matching on phone and lowercased email, and shows the existing record.
 
 Baseline versus one month later, on new records only: completeness of critical fields goes from 48 percent to 86 percent, duplicates created fall from nine to one, and "Other" accounts for 6 percent of sources. The remaining gap is mostly phone leads logged in a hurry, which points to the next device: a shorter create screen for calls.
@@ -103,7 +103,7 @@ Open your 25 most recently created records. In a short list, tally every error y
 **Why:** Junk values show the field is required before the answer is known or the person is willing to give it. Moving the requirement to the right stage removes the cause instead of cleaning the result.
 
 ### Q2. A "lead source" picklist shows "Other" on 30 percent of new records. What does that tell you?
-- [ ] Staff are being careless and need retraining
+- [ ] Staff are picking "Other" to save time and need retraining on how to use the list properly
 - [ ] The picklist is working as intended
 - [ ] "Other" should be removed so people must choose
 - [x] The options do not match how leads really arrive, so the list needs revising
@@ -113,7 +113,7 @@ Open your 25 most recently created records. In a short list, tally every error y
 ### Q3. Your duplicate rate rose this month. According to the lesson, what should you do first?
 - [x] Find which entry point created the duplicates and add a check there
 - [ ] Run a full merge of the database
-- [ ] Ask the team to search before creating records
+- [ ] Ask the team to search for an existing record every time before they create a new one
 - [ ] Stop tracking the metric until the next cleanup
 
 **Why:** Merging treats the symptom and the duplicates return. Fixing the entry point that allowed them is inspection at the source, which is the heart of poka-yoke.

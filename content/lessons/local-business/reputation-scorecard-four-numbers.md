@@ -78,21 +78,21 @@ Aiming for a perfect score pushes owners toward the things that damage trust: as
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ridgeway Auto Care is an independent repair garage. The owner is proud of its 4.9 rating and cannot understand why two nearby garages seem busier.
+*Hypothetical business; numbers are illustrative.* Meadowbank Vets is an independent veterinary practice. The owner is proud of its 4.9 rating and cannot understand why two nearby practices seem busier.
 
 | Business | Rating | Count | Last 90 days | Replies (of newest 20) |
 | --- | --- | --- | --- | --- |
-| Ridgeway Auto Care | 4.9 | 38 | 1 | 2 |
+| Meadowbank Vets | 4.9 | 38 | 1 | 2 |
 | Competitor A | 4.6 | 310 | 24 | 19 |
 | Competitor B | 4.7 | 185 | 15 | 12 |
 | Competitor C | 4.4 | 96 | 6 | 0 |
 | Competitor median | 4.6 | 185 | 15 | 12 |
 
-Running the rule: Ridgeway's rating is above the median, so line 1 is false. Recency is 1 against a median of 15, well under half, so line 2 is true and the rule stops there. Count is also low, but it will follow once recency is fixed.
+Running the rule: Meadowbank's rating is above the median, so line 1 is false. Recency is 1 against a median of 15, well under half, so line 2 is true and the rule stops there. Count is also low, but it will follow once recency is fixed.
 
 A buyer sees a 4.9 built on 38 reviews, the latest several months old, with almost no replies. Next to it is a 4.6 built on 310, with reviews from this week and an owner answering nearly every one. The 4.6 looks like the safer choice.
 
-The owner's action: the service advisor asks every customer at vehicle handover, when the repair is explained and the keys are returned, using the method from Ask for Reviews at the Peak Moment. The same week, the owner replies to the newest 20 reviews. The target for next quarter's scorecard is 12 or more reviews in the last 90 days.
+The owner's action: the nurse asks every client at discharge, when the treatment has been explained and the pet is handed back, using the method from Ask for Reviews at the Peak Moment. The same week, the owner replies to the newest 20 reviews. The target for next quarter's scorecard is 12 or more reviews in the last 90 days.
 
 ## Common Mistakes
 
@@ -118,7 +118,7 @@ Draw the four-by-four grid on one page. Fill it in for your business and the thr
 
 ### Q2. Your rating is 4.1 against a competitor median of 4.6, and your critical reviews repeatedly mention jobs not finished on the promised day. What should you do first?
 - [x] Fix the promise-date problem before increasing review requests
-- [ ] Ask more customers for reviews to dilute the complaints
+- [ ] Ask many more customers for reviews so the complaints are diluted
 - [ ] Ask the unhappy reviewers to remove their reviews
 - [ ] Reply to every review with an apology and change nothing else
 

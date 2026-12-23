@@ -84,7 +84,7 @@ Because the text version lets people buy without watching, button clicks are div
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northlight Pricing is a $480 course that teaches wedding photographers to build and present packages. Its page uses the classic setup: no controls, autoplay, and a button that appears at 13:00 in an 18-minute video. Traffic is half cold ads, half the founder's email list.
+*Hypothetical business; numbers are illustrative.* Threefold Pricing is a $480 course that teaches independent personal trainers to build and present training packages. Its page uses the classic setup: no controls, autoplay, and a button that appears at 13:00 in an 18-minute video. Traffic is half cold ads, half the founder's email list.
 
 Out of 2,000 visitors, Kwame, the founder, counts 600 plays, 150 viewers reaching the offer, 45 button clicks and 12 purchases. Splitting by source changes the picture: the 1,000 list subscribers produce only 5 of those sales, and several have replied to emails asking where the link to buy is.
 

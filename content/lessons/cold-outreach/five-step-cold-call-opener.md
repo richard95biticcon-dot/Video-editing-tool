@@ -51,7 +51,7 @@ Answer three questions before each calling session, per segment.
 | Did you reach them on a mobile or direct line they do not normally give out? | Ask permission | Next question |
 | Is this a role that takes vendor calls all day (operations, procurement, office management)? | Go direct, they want speed | Ask permission |
 
-One line governs all three: **a strong reason earns directness; a weak reason needs permission.** If your only reason is "you match my list", acknowledge the interruption.
+The principle behind the first question: **a strong reason earns directness; a weak reason needs permission.** If your only reason is "you match my list", acknowledge the interruption. The third row is the one exception. People who field vendor calls all day would rather you skipped the preamble, so for them 3b becomes a plain statement of the segment's problem: "I'm calling because I work with [role]s on [problem]."
 
 ### The fill-in template
 
@@ -67,7 +67,7 @@ One line governs all three: **a strong reason earns directness; a weak reason ne
                or "Worth fifteen minutes on [day] to compare notes?"
 ```
 
-Use 3a or 3b, never both. Step 4 names a problem, not a product. Read it aloud against a clock: steps 1 to 4 should take about fifteen seconds at a normal pace. If it takes longer, cut words from step 4.
+Use 3a or 3b, never both. Step 4 names a problem, not a product. Read it aloud against a clock: steps 1 to 4 should take about fifteen seconds at a normal pace, which is somewhere under 40 words. If it takes longer, cut words from step 4.
 
 Only say true things. Do not imply you have met, do not invent a referral, and do not pretend the call is a survey.
 
@@ -88,12 +88,13 @@ Only say true things. Do not imply you have met, do not invent a referral, and d
 **Segment A: plumbing and heating firms advertising for more engineers.** There is a checkable reason (the job advert), so the rule says go direct.
 
 ```text
-"Marcus? It's Rowan from Milepost. I'm calling because I saw you're
-hiring two more heating engineers. I speak with a lot of ops managers
-who find that once they pass ten vans, nobody really knows who is
-nearest to an emergency job, so the customer waits and the overtime
-grows. Is that something you deal with at all?"
+"Gareth? It's Rowan from Milepost. I'm calling because I saw you're
+hiring two more heating engineers. A lot of ops managers tell me that
+past ten vans, nobody knows who is nearest to an emergency job, so
+customers wait. Is that something you deal with at all?"
 ```
+
+Steps 1 to 4 come to 38 words.
 
 **Segment B: electrical contractors with no trigger, reached on the owner's mobile.** No specific reason, private line: ask permission.
 
@@ -122,7 +123,7 @@ Pick your largest segment. Write its problem sentence, run the three-question ru
 ## Quiz
 
 ### Q1. You are calling a finance director on her personal mobile, and your only reason is that her company matches your target profile. Which opening fits the decision rule?
-- [ ] Go direct with a product summary, since directors are busy
+- [ ] Go direct with a short product summary, since directors are busy and value speed
 - [x] Identify yourself, acknowledge the cold call and ask for thirty seconds
 - [ ] Begin by asking how her week is going to build rapport
 - [ ] Say a colleague suggested you call, to earn attention
@@ -140,7 +141,7 @@ Pick your largest segment. Write its problem sentence, run the three-question ru
 ### Q3. Your log shows most prospects cutting in before you reach the problem sentence. What is the most useful fix?
 - [x] Shorten steps 1 to 3 so the problem arrives sooner
 - [ ] Speak faster to fit everything in
-- [ ] Add more detail about your company for credibility
+- [ ] Add more detail about your company up front to build credibility
 - [ ] Drop the ask so the call feels less like a sale
 
 **Why:** Early interruptions mean the opening is taking too long to reach the point. Trimming the lead-in gets the relevant part heard.

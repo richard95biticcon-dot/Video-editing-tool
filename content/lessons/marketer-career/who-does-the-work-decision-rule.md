@@ -75,19 +75,19 @@ Scores are not permanent. Volume grows, a skill becomes easier to hire, a channe
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Language School teaches evening classes for adults at three sites. Its marketing team is a manager and a coordinator. A full-service agency on $5,500 a month handles nearly everything.
+*Hypothetical business; numbers are illustrative.* Northgate Garden Centres sells plants and garden supplies at three sites. Its marketing team is a manager and a coordinator. A full-service agency on $5,500 a month handles nearly everything.
 
 | Job | Core | Constant | Scarce | Context | Rule says |
 | --- | --- | --- | --- | --- | --- |
-| Student interviews and message testing | 5 | 3 | 2 | 5 | In-house |
-| Short classroom videos, three a week | 3 | 5 | 2 | 5 | In-house |
+| Customer interviews and message testing | 5 | 3 | 2 | 5 | In-house |
+| Short shop-floor videos, three a week | 3 | 5 | 2 | 5 | In-house |
 | Search ad management | 3 | 4 | 4 | 2 | Freelancer |
-| Twice-yearly term campaign (design, print, outdoor, landing pages) | 3 | 1 | 3 | 2 | Agency |
-| Enrollment reporting | 4 | 4 | 3 | 4 | In-house |
+| Twice-yearly seasonal campaign (design, print, outdoor, landing pages) | 3 | 1 | 3 | 2 | Agency |
+| Sales reporting | 4 | 4 | 3 | 4 | In-house |
 
-The scores show a mismatch. The agency makes the videos by visiting once a month, and they look staged. Filming needs someone in classrooms every week who knows the teachers, so it moves to the coordinator. Reporting was written by the agency about its own work; the manager takes it over.
+The scores show a mismatch. The agency makes the videos by visiting once a month, and they look staged. Filming needs someone on the shop floor every week who knows the staff and the stock, so it moves to the coordinator. Reporting was written by the agency about its own work; the manager takes it over.
 
-Search ads score high on scarcity and low on context, with too little volume for a full-time role, and only one skill is involved: a freelance specialist on a monthly retainer. The term campaign is bursty and needs design, print buying and web build together, so the agency keeps it on a project fee.
+Search ads score high on scarcity and low on context, with a steady load that still would not fill a specialist's week, and only one skill is involved: a freelance specialist on a monthly retainer. The seasonal campaign is bursty and needs design, print buying and web build together, so the agency keeps it on a project fee.
 
 The audit also finds the ad account registered to the agency. Before changing anything else, the manager opens a company-owned account and has the agency work inside it.
 

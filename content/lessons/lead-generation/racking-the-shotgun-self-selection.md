@@ -74,7 +74,7 @@ Be open about what you can see. Saying "I noticed you used the calculator" is fi
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettle and Crate is a wholesale tea supplier selling to independent cafes. Its lead magnet is a one-page guide to pricing a tea menu. It adds about 150 cafe owners to its list each month, and the two founders have been phoning as many as they can reach, with little to show for it.
+*Hypothetical business; numbers are illustrative.* Crate and Leaf is a wholesale tea supplier selling to independent cafes. Its lead magnet is a one-page guide to pricing a tea menu. It adds about 150 cafe owners to its list each month, and the two founders have been phoning as many as they can reach, with little to show for it.
 
 They build a ladder:
 
@@ -90,7 +90,7 @@ After one month with 150 leads offered each step:
 | Rack 2 calculator | 18 | 12% |
 | Rack 3 sample box | 7 | about 5% |
 
-The founders stop calling the full list. Each of the 18 calculator users gets a personal note that day: "Saw you ran your numbers. If any tea came out under your target margin, tell me which and I will suggest a swap." Eleven reply. Calls go from 150 attempted to 18 worthwhile conversations, and the remaining leads stay on the regular newsletter.
+The founders stop calling the full list. Each of the 18 calculator users gets a personal note that day: "Saw you ran your numbers. If any tea came out under your target margin, tell me which and I will suggest a swap." Eleven reply. The founders go from 150 attempted calls to 18 personal notes and 11 real conversations, and the remaining leads stay on the regular newsletter.
 
 By source, cafe owners from a trade newsletter rack at Step 2 about twice as often as those from social posts, which tells the founders where to find more leads like them.
 
@@ -109,7 +109,7 @@ Write your Rack 1 question now: one sentence a new lead can answer in under ten 
 ## Quiz
 
 ### Q1. Your Rack 2 step is a free template. Ninety percent of new leads download it. What does that suggest?
-- [ ] The step is working perfectly as a qualifier
+- [ ] The step is working perfectly as a qualifier, because high uptake shows the template matches what leads want
 - [ ] Your leads are almost all ready to buy
 - [x] The step asks too little effort to separate the more interested leads from the rest
 - [ ] You should remove Rack 1
@@ -118,7 +118,7 @@ Write your Rack 1 question now: one sentence a new lead can answer in under ten 
 
 ### Q2. A lead replied to your Rack 1 question but did nothing else. Under the second-action rule, what happens next?
 - [x] They continue with normal emails and are offered Rack 2; no personal follow-up yet
-- [ ] A salesperson calls them within one business day
+- [ ] A salesperson calls them within one business day, because any reply at all is a sign of buying intent
 - [ ] They are removed from the list as low intent
 - [ ] They are sent Rack 3 immediately to speed things up
 

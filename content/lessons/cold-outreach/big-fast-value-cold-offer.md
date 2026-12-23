@@ -122,12 +122,12 @@ Write one line for each of the five rungs for your own business, with an honest 
 ## Quiz
 
 ### Q1. You sell a $300 one-time service and can spare three hours a week. Which cold offer fits best?
-- [ ] A custom two-hour sample for every prospect
-- [x] A specific insight in the email, with a short audit for those who reply
+- [ ] A custom two-hour sample of work for every prospect on the list
+- [x] A specific insight given in the email itself
 - [ ] A live team briefing for each company
 - [ ] No offer at all, just a request for a call
 
-**Why:** Deal size and capacity both point to the low rungs. An insight costs minutes and can earn the reply that justifies a slightly larger gift.
+**Why:** Deal size and capacity both point to the lowest rung. An insight costs minutes, so it stays affordable however many prospects reply.
 
 ### Q2. Which offer breaks the useful-without-a-purchase rule?
 - [ ] A one-page review of their checkout with three ranked fixes they can make themselves

@@ -78,15 +78,15 @@ Recovered slots = freed slots refilled / slots freed by cancellation or no-show
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Halo & Hue is a hair colour studio with three stylists. Over eight weeks it booked 480 appointments and had 58 no-shows, a rate of 12 percent. The split is revealing: returning clients miss about 6 percent; new clients booking a three-hour colour service miss 27 percent, 22 no-shows from 82 bookings.
+*Hypothetical business; numbers are illustrative.* Stillwater is a massage therapy studio with three therapists. Over eight weeks it booked 480 appointments and had 46 no-shows, a rate of about 10 percent. The split is revealing: returning clients missed 24 of 398 bookings, about 6 percent; new clients, who start with a 90-minute first session, missed 22 of 82, or 27 percent.
 
 The owner changes the confirmation to ask for a YES, moves the first reminder from the evening before to three days before, and adds a reschedule link.
 
-Then the deposit rule, applied only to new-client colour services. Margin per three-hour slot after product is about $110. If a $40 deposit cuts no-shows in that segment from 27 to 7 per 100 bookings, it saves 20 slots, or $2,200. To lose more than it gains, the deposit would have to put off more than 20 in every 100 new colour clients. The owner judges that unlikely for a service people plan in advance, and runs a six-week test with the terms shown on the booking page: $40, deducted from the bill, refundable up to 48 hours before.
+Then the deposit rule, applied only to new-client first sessions. Margin per 90-minute slot after supplies is about $110. If a $40 deposit cuts no-shows in that segment from 27 to 7 per 100 bookings, it saves 20 slots, or $2,200. To lose more than it gains, the deposit would have to put off more than 20 in every 100 new clients. The owner judges that unlikely for a service people plan in advance, and runs a six-week test with the terms shown on the booking page: $40, deducted from the bill, refundable up to 48 hours before.
 
 The waitlist starts with a question at booking and grows to 31 names.
 
-After six weeks: new-client colour bookings are 58, against roughly 61 expected from the earlier pace, with 4 no-shows. The overall no-show rate is 5 percent. Of 26 slots freed by cancellations, 17 were refilled from the waitlist. Bookings dipped slightly and kept appointments rose, so the deposit stays for that segment only.
+After six weeks: new-client first-session bookings are 58, against roughly 61 expected from the earlier pace, with 4 no-shows. The overall no-show rate is 5 percent. Of 26 slots freed by cancellations, 17 were refilled from the waitlist. Bookings dipped slightly and kept appointments rose, so the deposit stays for that segment only.
 
 ## Common Mistakes
 

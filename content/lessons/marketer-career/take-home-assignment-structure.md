@@ -57,7 +57,7 @@ Use AI tools if you would use them in the role, and say so in one sentence: what
 
 ### The pre-submission rubric
 
-Score each line 0, 1 or 2. Send at 8 or above.
+Score each line 0, 1 or 2. Send at 8 or above, with no line at 0.
 
 | Criterion | 2 points looks like |
 | --- | --- |
@@ -78,15 +78,15 @@ Score each line 0, 1 or 2. Send at 8 or above.
 
 ## Worked Example
 
-A hypothetical candidate, Leo, is interviewing at Fernhollow, an invented company selling booking software to physiotherapy clinics. The brief: "How would you grow trial sign-ups next quarter?" All details are illustrative.
+A hypothetical candidate, Leo, is interviewing at Fernhollow, an invented company selling booking software to driving schools. The brief: "How would you grow trial sign-ups next quarter?" All details are illustrative.
 
 **Diagnosis.** Leo starts a trial himself. The sign-up form has eleven fields and asks for a card. Review sites mention the product often and favorably. His diagnosis: the likelier constraint is conversion of existing visitors, not traffic. Marked [A]: he cannot see visitor numbers, and would check the form completion rate first.
 
 **Three moves.**
 
 1. Cut the trial form to four fields and test removing the card requirement.
-2. Put three clinic-owner reviews beside the form.
-3. Build a comparison page against the spreadsheet-and-phone method most small clinics use.
+2. Put three school-owner reviews beside the form.
+3. Build a comparison page against the spreadsheet-and-phone method most small schools use.
 
 **Not now:** a podcast, a paid social launch, a rebrand of the blog. Each sends more people into a form that leaks.
 
@@ -114,12 +114,12 @@ Take any company whose product you use. In 15 minutes, write a three-sentence di
 - [ ] Complete all of it, since effort shows commitment
 - [x] Reply proposing a time-boxed version, or ask whether the exercise is paid
 - [ ] Decline the process without explanation
-- [ ] Generate the whole document with an AI assistant to save time
+- [ ] Generate the whole document with an AI assistant to save time, then tidy the formatting
 
 **Why:** That scope is real consulting work. A polite counter-proposal protects your time and shows the scoping judgment the role itself requires.
 
 ### Q2. You cannot see the company's analytics. How should the diagnosis handle that?
-- [ ] Avoid a diagnosis and present several possible problems with equal weight
+- [ ] Avoid a single diagnosis and present several possible problems with equal weight instead
 - [ ] State your best guess confidently so the answer sounds decisive
 - [ ] Ask for full analytics access before doing any work
 - [x] Commit to one diagnosis, label the assumption, and name what you would check first

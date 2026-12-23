@@ -104,8 +104,8 @@ Write three lines: your 12-month reach budget, your rough annual cost to reach o
 **Why:** The rule protects continuity of reach by shrinking the arena. Thinning reach or picking only heavy buyers breaks either the memory-building or the penetration logic.
 
 ### Q2. A challenger defines its arena as one profession and then aims its ads only at the most enthusiastic members of that profession. What has gone wrong?
-- [x] It sacrificed buyers inside the arena, when the sacrifice should be everything outside it
-- [ ] It should not have chosen a profession as an arena
+- [x] It cut buyers inside the arena instead of everything outside it
+- [ ] It should not have chosen a profession as an arena in the first place
 - [ ] Enthusiasts are too expensive to reach
 - [ ] It has overcommitted
 

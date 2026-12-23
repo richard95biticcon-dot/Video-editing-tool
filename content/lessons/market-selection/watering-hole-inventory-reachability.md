@@ -58,7 +58,7 @@ Multiply the two for a score from 1 to 9. A watering hole **qualifies** at 6 or 
 ### The ten-watering-hole rule
 
 - **Ten or more named, at least three kinds, at least three qualifying:** the market is reachable. Proceed.
-- **Five to nine:** narrow the market definition and count again. A tighter group often gathers more visibly.
+- **Five to nine, or ten or more that fall short on kinds or qualifiers:** narrow the market definition and count again. A tighter group often gathers more visibly.
 - **Fewer than five, or everything depends on one platform:** the market is not reachable for you yet. Postpone it or choose another.
 
 Two honest limits. The rule measures reach for you, with your budget and relationships, so someone better connected may pass where you fail. And access means entering on the host's terms: follow community rules, ask moderators before promoting, and pay for sponsorship where that is the door.
@@ -89,7 +89,7 @@ Two honest limits. The rule measures reach for you, with your budget and relatio
 | Searches for label rules for bottled sauces | Search | 3 | 3 | 9 |
 | A large general food-business group | Community | 1 | 3 | 3 |
 
-The other six include two creators, a co-packer directory and three smaller events. Seven of the twelve qualify, across six kinds. Market B passes. Market A is larger and looks easier to describe, and she has no affordable way to stand in front of it.
+The other six are two creators, a co-packer directory and three smaller events. One creator and the directory also score 6 or more, so seven of the twelve qualify, and the list covers all seven kinds. Market B passes. Market A is larger and looks easier to describe, and she has no affordable way to stand in front of it.
 
 Her first three moves: a guide to label requirements written to answer those searches, one sponsored newsletter issue at 250 dollars, and a stall at the festival.
 

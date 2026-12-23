@@ -71,15 +71,15 @@ To set the limit, look at deals you won and find the typical number of days they
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Hallam Ridge Solar installs rooftop systems for warehouses and small factories. Its pipeline reads *New lead, Site visit done, Quote sent, Chasing, Won*. There are 38 deals in "Quote sent" worth a combined $1.9 million on paper, and the owner has stopped believing the total.
+*Hypothetical business; numbers are illustrative.* Hallam Ridge Flooring lays industrial resin floors in warehouses and small factories. Its pipeline reads *New lead, Site visit done, Quote sent, Chasing, Won*. There are 38 deals in "Quote sent" worth a combined $1.9 million on paper, and the owner has stopped believing the total.
 
 The rewritten stages:
 
 | Stage | Buyer evidence | Required fields | Age limit |
 | --- | --- | --- | --- |
-| Problem confirmed | Buyer shared 12 months of energy bills | Annual energy spend; Site address | 10 days |
-| Site assessed | Buyer hosted the survey and confirmed who signs off | Decision maker; Roof ownership (own / lease) | 14 days |
-| Quote reviewed | Buyer replied to the quote or booked a review call | Target decision date; Finance route (cash / loan / lease) | 21 days |
+| Problem confirmed | Buyer sent floor plans and photos of the damaged areas | Floor area; Site address | 10 days |
+| Site assessed | Buyer hosted the survey and confirmed who signs off | Decision maker; Building ownership (own / lease) | 14 days |
+| Quote reviewed | Buyer replied to the quote or booked a review call | Target decision date; Work window (weekend / shutdown / phased) | 21 days |
 | Terms agreed | Buyer accepted price and install window in writing | Agreed price; Install month | 14 days |
 
 Re-sorting is uncomfortable. Of the 38 "Quote sent" deals, only 11 have any reply from the buyer, so 11 go to Quote reviewed. Nine never had a confirmed decision maker and step back to Problem confirmed. The remaining 18 have had no buyer response for over two months and are closed with a reason or given a revisit date.
@@ -117,9 +117,9 @@ Write your current stages down the left side of a page. Next to each, complete t
 **Why:** Roughly double the typical won-deal time gives room for normal variation while still catching stalls. The limit triggers a human decision, never an automatic loss.
 
 ### Q3. After the redesign, the age-limit task fires far more often in one stage than in any other. What is the most useful conclusion?
-- [ ] The reps working that stage need to chase harder
+- [ ] The reps working that stage need to chase harder, and the task counts should go into their reviews
 - [ ] The age limit for that stage should be removed
 - [ ] Those deals should all be moved forward to clear the backlog
-- [x] Something in the process at that stage is failing to produce the buyer evidence, and that is worth investigating
+- [x] The process at that stage is failing to produce the buyer evidence
 
 **Why:** A concentration of stalls in one stage points to a process gap, such as the wrong person in the meeting, more than to individual effort.

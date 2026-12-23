@@ -70,15 +70,15 @@ Compare the row count and date range with what the source platform shows. A mism
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhouse is an online plant nursery. Marketing manager Keiko must decide whether to move $3,000 a month from paid search to paid social. Her sentence: we move the budget if social's cost per first order is at least 20 percent lower over the last 90 days.
+*Hypothetical business; numbers are illustrative.* Spokeline is an online bike-parts shop. Marketing manager Keiko must decide whether to move $3,000 a month from paid search to paid social. Her sentence: we move the budget if social's cost per first order is at least 20 percent lower over the last 90 days.
 
 She uploads an orders export and an ad-spend export. The model reports social at $18 per first order against $31 for search, with a tidy bar chart. That is a 42 percent gap.
 
 The integrity answers tell another story. The orders file holds 4,212 rows; the store dashboard shows 3,890 orders for the period. The model found 322 duplicate rows, created because orders with two discount codes were exported twice, and it had left them in. Blank source fields, 610 of them, were being counted as social because of how the model had read a column.
 
-Keiko recomputes by hand: she removes duplicates, filters to first orders tagged social, and divides spend by that count. Her figure is $27. Search comes to $30. A 10 percent gap does not meet the threshold, so the budget stays, and she fixes the export before the next review.
+Keiko recomputes by hand: she removes duplicates, filters to first orders tagged social, and divides spend by that count. Her figure is $27. Search, with its own duplicates removed, comes to $33. An 18 percent gap does not meet the threshold, so the budget stays, and she fixes the export before the next review.
 
-While exploring, the model had also noticed that orders containing a care guide were reordered more often. Keiko labels that exploratory and proposes a test: include the guide for half of new customers for eight weeks.
+While exploring, the model had also noticed that customers whose first order included a maintenance guide reordered more often. Keiko labels that exploratory and proposes a test: include the guide for half of new customers for eight weeks.
 
 ## Common Mistakes
 

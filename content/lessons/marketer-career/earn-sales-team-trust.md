@@ -104,7 +104,7 @@ Message your sales lead, or one rep you get on with, and ask for three recent ca
 ## Quiz
 
 ### Q1. After you and the sales lead agree a tighter lead definition, monthly lead volume drops by a quarter and your manager is worried. What should you show?
-- [ ] Website traffic, to prove that awareness is still growing
+- [ ] Website traffic and newsletter sign-ups, to prove that awareness is still growing despite the drop
 - [x] The share and the number of leads sales accepted, before and after the change
 - [ ] A plan to return to the old definition
 - [ ] The number of assets you produced that month
@@ -113,7 +113,7 @@ Message your sales lead, or one rep you get on with, and ask for three recent ca
 
 ### Q2. On a call you are listening to, the rep handles a pricing question poorly. What do you do?
 - [ ] Send the rep tips on handling price objections
-- [ ] Raise it with the sales lead so the rep can be coached
+- [ ] Raise it with the sales lead so the rep can be coached before the next pricing conversation
 - [ ] Stop listening to that rep's calls
 - [x] Record the buyer's exact pricing concern and thank the rep for the access
 

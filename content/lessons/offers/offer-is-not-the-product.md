@@ -119,15 +119,15 @@ Set a 15-minute timer. Draw the six-row table, write your current line for each 
 ### Q2. You fill in the six parts and three fail: outcome, proof and reason to act now. Which do you design first?
 - [x] Outcome, because the other parts depend on what result is being promised
 - [ ] Reason to act now, because urgency produces the fastest sales
-- [ ] Proof, because skeptical buyers need evidence before anything else
+- [ ] Proof, because skeptical buyers need to see evidence before they will consider anything else
 - [ ] All three at once, so the statement is complete sooner
 
 **Why:** Proof has to be proof of a specific result, and a reason to act has to relate to it, so an unclear outcome makes the other two impossible to design well.
 
 ### Q3. Your risk-reversal line reads: "We stand behind our work with total commitment to your satisfaction." Does it pass the gap test?
 - [ ] Yes, because it is short and sincere
-- [ ] Yes, as long as you really do care about customers
+- [ ] Yes, as long as you really do care about customers and would put things right
 - [ ] No, because guarantees belong on the parked list with price
-- [x] No, because a stranger could not check what you will actually do if the result does not arrive
+- [x] No, because a stranger could not check what you would actually do
 
 **Why:** A passing line names a trigger and a remedy someone could verify. A statement of attitude is not checkable, so the slot is still empty.

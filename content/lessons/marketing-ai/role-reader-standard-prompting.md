@@ -117,7 +117,7 @@ Open a prompt you reuse that begins with a persona. Rewrite it as three lines us
 
 ### Q2. You have a draft landing page and want to know where a sceptical buyer would lose interest. What is the best use of role assignment?
 - [ ] Ask the model, as the copywriter, to rate its own page out of ten
-- [ ] Ask the model to act as a conversion expert and rewrite the page
+- [ ] Ask the model to act as a conversion expert with a sceptical mindset and rewrite the page to remove its weak points
 - [ ] Tell the model to make the page more persuasive
 - [x] In a new conversation, give the model the reader description and ask where that reader stops and what they doubt
 
@@ -127,6 +127,6 @@ Open a prompt you reuse that begins with a persona. Rewrite it as three lines us
 - [ ] It is too short to be useful
 - [ ] It should name a famous writer to imitate
 - [x] Two reviewers could not check a draft against it and reliably agree
-- [ ] Standards belong in the role line, not on their own
+- [ ] Standards belong inside the role line and should not be given a line of their own
 
 **Why:** A standard works when it is observable. Vague quality words leave the model, and any human reviewer, guessing at what passes.

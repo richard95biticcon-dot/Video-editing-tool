@@ -30,7 +30,7 @@ Later versions swapped some of the words. You will usually see achievable, relev
 
 SMART is a test for the wording of one objective. It is silent on three things that decide whether a set of marketing objectives is any use.
 
-**1. It does not say who the objective is about.** "Increase awareness from 20 percent to 30 percent by December" passes SMART and is still unusable, because awareness among whom? Marketing objectives describe a target segment, and the same number means different work for different segments.
+**1. It does not say who the objective is about.** "Increase awareness from 20 percent to 30 percent by December" passes SMART and is still unusable, because awareness among whom? Marketing objectives describe a target segment (the specific group of buyers your strategy chose to go after), and the same number means different work for different segments.
 
 **2. It lets you write a target with no starting point.** "Reach 30 percent awareness" is measurable in principle. If nobody has measured it yet, the 30 is a guess and you will never know whether you moved it.
 
@@ -43,7 +43,7 @@ Among [target segment], move [stage or behavior]
 from [measured X] to [Y] by [date]. Owner: [name]. Source: [where X is measured].
 ```
 
-"Stage" means the point in the buying process you are trying to change: awareness, consideration, first purchase, repeat purchase, referral.
+"Stage" means the point in the buying process you are trying to change: awareness (they know you exist), consideration (they would shortlist you), first purchase, repeat purchase, referral.
 
 **The baseline rule.** No objective is accepted without a measured X and a named source. If X is unknown, the objective is parked and replaced with a measurement task that has its own deadline: "Measure X among this segment by 31 January." You set the target after you have the number.
 
@@ -71,17 +71,17 @@ A quick acceptance check for each objective:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbour Row Physio runs two physiotherapy clinics. The owner's plan lists eight goals, including "grow our social following", "be the go-to clinic for runners", "more reviews" and "increase bookings 20 percent".
+*Hypothetical business; numbers are illustrative.* Millbrook Vets runs two veterinary clinics. The owner's plan lists eight goals, including "grow our social following", "be the go-to clinic for cat owners", "more reviews" and "increase bookings 20 percent".
 
-Rewritten in the formula, only two have a baseline. The booking system shows 140 first appointments a month, and it shows that 46 percent of new patients book a second visit. Nobody knows how many local runners have heard of the clinic.
+Rewritten in the formula, only the goals the booking system can count have a baseline. It shows 140 first appointments a month, 18 of them for cats, and it shows that 46 percent of new clients book a second visit. Nobody knows how many local cat owners have heard of the clinic.
 
 The owner applies the rules. The working budget is $2,500 a month.
 
-- **Objective 1:** Among recreational runners within 8 km of either clinic, move first appointments from 18 a month to 30 a month by 30 June. Owner: clinic manager. Source: booking system, "reason for visit" field.
-- **Objective 2:** Among all new patients, move second-visit bookings from 46 percent to 60 percent by 30 June. Owner: lead physio. Source: booking system.
-- **Parked:** awareness among runners. Measurement task: survey members of three local running clubs by 15 February, asking which clinics they can name unprompted.
+- **Objective 1:** Among cat owners within 8 km of either clinic, move first appointments from 18 a month to 30 a month by 30 June. Owner: clinic manager. Source: booking system, "species" field.
+- **Objective 2:** Among all new clients, move second-visit bookings from 46 percent to 60 percent by 30 June. Owner: lead vet. Source: booking system.
+- **Parked:** awareness among cat owners. Measurement task: survey adopters from three local cat-rescue groups by 15 February, asking which clinics they can name unprompted.
 
-Social following and review count are dropped as objectives. They may still happen as tactics serving objective 1. The funding test gives objective 1 about $1,800 a month for running-club partnerships and local search ads, and objective 2 about $700 for a follow-up message sequence and printed treatment plans.
+Social following and review count are dropped as objectives. They may still happen as tactics serving objective 1. The funding test gives objective 1 about $1,800 a month for cat-rescue partnerships and local search ads, and objective 2 about $700 for a follow-up message sequence and printed care plans.
 
 ## Common Mistakes
 

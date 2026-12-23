@@ -120,8 +120,8 @@ Open your own product or service as a customer and cancel a test account, or wal
 
 ### Q2. Your flow reports that 30% of people who start cancelling accept an offer. What do you need to know before calling it a success?
 - [ ] How many screens the flow has
-- [x] How many of those customers are still active and paying 60 days later
-- [ ] Whether the offer button is larger than the cancel button
+- [x] How many of them are still active and paying 60 days later
+- [ ] Whether the offer button is larger than the cancel button on the screen
 - [ ] The average discount accepted
 
 **Why:** An accepted offer may only postpone the cancellation. The 60-day check separates durable saves from delays.

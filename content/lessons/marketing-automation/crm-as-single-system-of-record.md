@@ -83,11 +83,11 @@ As a working target, not an industry benchmark: aim for 90 percent or more. Belo
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Oakfield Joinery builds fitted kitchens. Three people handle enquiries: the owner, a designer and an office manager. Leads sit in a shared spreadsheet, quotes in the designer's email, and site-visit times in the owner's phone calendar.
+*Hypothetical business; numbers are illustrative.* Pennywell Travel plans tailor-made honeymoons and family trips. Three people handle enquiries: the owner, a trip designer and an office manager. Leads sit in a shared spreadsheet, quotes in the trip designer's email, and consultation-call times in the owner's phone calendar.
 
-The exit rule scores four out of five: three people edit the sheet, nobody can reconstruct a customer's history quickly, two rows for the same couple show different budgets, and quote follow-ups depend on the designer remembering.
+The exit rule scores four out of five: three people edit the sheet, nobody can reconstruct a customer's history quickly, two rows for the same couple show different budgets, and quote follow-ups depend on the trip designer remembering.
 
-Their table gives the CRM ownership of contacts, deal stage and quote value. The accounting tool owns deposits and invoices and pushes a "deposit paid" flag. The calendar owns visit times and writes each visit to the contact as an activity.
+Their table gives the CRM ownership of contacts, deal stage and quote value. The accounting tool owns deposits and invoices and pushes a "deposit paid" flag. The calendar owns consultation times and writes each call to the contact as an activity.
 
 They connect the enquiry form, both work inboxes and the calendar before the first team walkthrough.
 

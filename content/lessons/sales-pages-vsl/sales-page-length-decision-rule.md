@@ -5,7 +5,7 @@ track: "sales-pages-vsl"
 module: 1
 order: 2
 level: "beginner"
-summary: "Score five facts about your offer and buyer to get a target length for a page or VSL, then deliver that length in layers so ready buyers are not slowed down."
+summary: "Score five facts about your offer and buyer to get a target length for a page or sales video, then deliver that length in layers so ready buyers are not slowed down."
 objectives:
   - "Score an offer on five factors and convert the total into a target length range"
   - "Structure a page so the short version is complete and the long version stays available"
@@ -51,7 +51,7 @@ Add the scores for a total between 5 and 15.
 | 8-11 | About 1,000-2,500 words | About 8-15 minutes |
 | 12-15 | About 2,500-5,000 words | About 20-35 minutes |
 
-These ranges are working starting points, not industry benchmarks. Their job is to give you a defensible first target that your own page data then corrects.
+A VSL is a video sales letter: the same pitch delivered as a video. These ranges are working starting points, not industry benchmarks. Their job is to give you a defensible first target that your own page data then corrects.
 
 One override: if any single factor scores 3, do not go below the middle band, even if the total is low. A cheap product built on an unfamiliar idea still needs room to explain itself.
 
@@ -71,9 +71,9 @@ For video, Layer 1 is a written summary and button beside or under the player, s
 1. **Score the five factors** for one offer and one main traffic source. If you run both cold ads and a warm email list, score awareness for each; you may need two openings.
 2. **Read off the range** and apply the override for any factor scoring 3.
 3. **Write Layer 1 first.** Six elements, no more. Test it by asking: could someone who already wants this buy from here alone?
-4. **List what the doubtful buyer still needs.** Each high-scoring factor creates sections: high risk needs proof and a guarantee; a new idea needs a mechanism explanation; several deciders need material one person can forward to another.
+4. **List what the doubtful buyer still needs.** Each high-scoring factor creates sections: high risk needs proof and a guarantee; a new idea needs an explanation of how it works; several deciders need material one person can forward to another.
 5. **Draft to the top of the range, then cut** anything that does not answer a question a buyer would actually have. Aim to end inside the range, not at its ceiling.
-6. **Check the result after launch.** Look at where on the page purchases come from. If nearly all buyers click the first button, the lower layers may be longer than needed. If most buy from the last button and scroll depth is good, the length is doing work.
+6. **Check the result after launch.** Look at where on the page purchases come from. If nearly all buyers click the first button, the lower layers may be longer than needed. If most buy from the last button and scroll depth (how far down the page visitors get, as reported by your analytics tool) is good, the length is doing work.
 
 ## Worked Example
 
@@ -125,9 +125,9 @@ Score one live offer on the five factors and write the total and target range at
 **Why:** Purchase position and scroll depth show how much of the length is being used. Removing the early button would only punish ready buyers.
 
 ### Q3. A colleague says, "Make it short, people have no attention span." Which reply applies the lesson?
-- [x] "Let's score the offer, and whatever length we land on, make the first two screens enough to buy from."
+- [x] "Let's score the offer, and make the first two screens enough to buy from."
 - [ ] "Ogilvy said long copy sells, so we go long."
 - [ ] "Let's split the difference and aim for a medium page."
-- [ ] "Let's hide the long copy behind a form so only serious people see it."
+- [ ] "Let's hide the long copy behind a sign-up form so that only serious people ever see it."
 
 **Why:** The scorecard replaces the taste argument with reasons, and layering answers the attention concern without removing what doubtful buyers need.

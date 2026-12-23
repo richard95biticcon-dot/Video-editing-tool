@@ -106,7 +106,7 @@ three-month average. **Outcome:** whether email revenue is at or above the targe
 The back-test on the last 20 lost clients shows 13 would have been red or amber 60 days out. Looking at the
 seven misses, five had a new marketing manager who never joined a call, while the original contact kept replying.
 The founder tightens the relationship signal: a change of main contact is amber until the new person attends a
-call. The catch rate rises to 17 of 20. Among 20 retained clients, six are flagged, a level the team can handle.
+call. The catch rate rises to 18 of 20. Among 20 retained clients, six are flagged, a level the team can handle.
 
 The first live run shows four reds and seven ambers. One red is a client whose approvals fell from eight
 campaigns a month to three. The account lead calls within two days and learns that the client's product launch

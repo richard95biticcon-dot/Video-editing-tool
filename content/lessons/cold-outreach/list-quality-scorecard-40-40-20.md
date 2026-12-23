@@ -36,7 +36,7 @@ A direct mail list was a set of postal addresses. A modern outbound list can fai
 
 | Part | Question | Pass looks like |
 | --- | --- | --- |
-| **Fit** | Could this account buy and benefit? | Matches your must-have traits and trips no disqualifier |
+| **Fit** | Could this account buy and benefit? | Matches your must-have traits and trips no disqualifier (a trait that rules an account out) |
 | **Reachability** | Is this the person who owns the problem, on a channel you can use? | Right role, plus a working route: direct email, direct phone or an active profile |
 | **Accuracy** | Is the record still true? | Person still works there, title and company details are current |
 | **Timing** | Is there a visible reason to care now? | A recent change you can point to: a hire, a move, a launch, a new requirement |
@@ -101,7 +101,7 @@ Fit is the weakest part, so she repairs the filters: manufacturers only, with a 
 - **Sampling the top of the list.** Exports are often sorted by size or data completeness. Spread the sample across every part of the file.
 - **Scoring generously.** "They might need it" is a fail. If you would not bet a personal phone call on the record, mark it down.
 - **Fixing copy when the score says fix the list.** Below the threshold, a rewrite changes nothing. Do the repair.
-- **Treating a bigger list as a better one.** A 500-record list at 85 percent sendable beats a 1,400-record list at 48 percent and does less harm to your sending reputation.
+- **Treating a bigger list as a better one.** A 520-record list at 85 percent sendable wastes about 80 touches. A 1,400-record list at 48 percent wastes over 700, and each wasted send hurts your sending reputation, the standing mailbox providers give you as a sender.
 
 ## Action Step
 

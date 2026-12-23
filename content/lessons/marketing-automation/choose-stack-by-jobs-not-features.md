@@ -81,7 +81,7 @@ This rule is a judgment, not a law. Its purpose is to keep your stack within wha
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kiln & Ember runs two pottery studios selling classes and memberships. The owner and one studio manager share marketing; nobody has operations in their title.
+*Hypothetical business; numbers are illustrative.* Gritstone Climbing runs two indoor climbing gyms selling classes and memberships. The owner and one gym manager share marketing; nobody has operations in their title.
 
 Their weight-3 workflows: trial-class inquiry to booked class, class reminder and no-show follow-up, and trial attendee to membership offer. Seven others, such as birthday-party inquiries and lapsed-member outreach, are weighted 1 or 2.
 
@@ -89,7 +89,7 @@ They trial three options:
 
 | Option | Weighted score (max 60) | 3-year TCO | Score per 1,000 |
 | --- | --- | --- | --- |
-| All-in-one studio platform | 44 | 9,000 | 4.9 |
+| All-in-one gym platform | 44 | 9,000 | 4.9 |
 | Specialist CRM + email tool + booking tool | 52 | 16,500 | 3.2 |
 | Booking tool plus spreadsheets | 27 | 6,000 | 4.5 |
 
@@ -113,7 +113,7 @@ Open a blank document and write your ten workflows, one line each, in the form "
 
 ### Q1. A tool scores highest overall on your scorecard but scores 0 on a workflow you weighted 3. What should you do?
 - [ ] Choose it, because the total is what matters
-- [ ] Lower that workflow's weight so the totals make sense
+- [ ] Lower that workflow's weight to 1, since the tool's strength elsewhere suggests it matters less than you thought
 - [x] Reject it, or confirm a tested way to cover that workflow before reconsidering
 - [ ] Choose it and plan to handle that workflow by memory
 
@@ -122,7 +122,7 @@ Open a blank document and write your ten workflows, one line each, in the form "
 ### Q2. Two founders with no operations role are deciding between an all-in-one platform and three specialist tools that score slightly higher. Which choice fits the maintenance rule?
 - [x] The all-in-one, because nobody is assigned to own the integrations
 - [ ] The specialists, because raw workflow score should decide
-- [ ] The specialists, because connectors make integration effortless
+- [ ] The specialists, because off-the-shelf connectors mean the integrations need no ongoing attention
 - [ ] Neither, until they can afford an enterprise platform
 
 **Why:** Specialist tools add integrations that need an owner. Without one, the stack exceeds what the team can absorb, which is the constraint Martec's Law describes.

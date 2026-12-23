@@ -12,7 +12,6 @@ export default function BadgeShelf(_props: { userId: string }) {
         icon={Award}
         title="No badges yet"
         description="Badges earned for milestones appear here."
-        
       />
     </Card>
   );

@@ -69,25 +69,25 @@ Never round upward, never blur a number that was actually small into a range tha
 
 ## Worked Example
 
-A hypothetical marketer, Dana, worked at Harborview Animal Clinics, a made-up group of four veterinary practices. All figures are illustrative.
+A hypothetical marketer, Yusuf, worked at Fourways Auto Care, a made-up group of four car service garages. All figures are illustrative.
 
-**Headline:** Lifted annual check-up rebookings from an index of 100 to 127 in five months by fixing reminders instead of buying ads.
+**Headline:** Lifted annual service rebookings from an index of 100 to 127 in five months by fixing reminders instead of buying ads.
 
-**Situation.** Harborview wanted more appointments. About four in ten existing clients were not returning for their pet's yearly check-up.
+**Situation.** Fourways wanted more bookings. About four in ten existing customers were not returning for their car's yearly service.
 
-**Constraint.** No new software, a small monthly budget, and each of the four practice managers had to approve anything sent to their clients.
+**Constraint.** No new software, a small monthly budget, and each of the four garage managers had to approve anything sent to their customers.
 
-**Decision.** I had three options: local search ads for new clients, a referral offer, or reworking the reminder sequence for lapsed clients. I rejected ads because new clients would leak out the same way. I rejected referrals because we had no way to track them without new tools. I chose reminders: the list already existed and the cost was close to zero.
+**Decision.** I had three options: local search ads for new customers, a referral offer, or reworking the reminder sequence for lapsed customers. I rejected ads because new customers would leak out the same way. I rejected referrals because we had no way to track them without new tools. I chose reminders: the list already existed and the cost was close to zero.
 
 **My part.**
 
-- I pulled the lapsed-client list and segmented it by months overdue.
+- I pulled the lapsed-customer list and segmented it by months overdue.
 - I wrote the three-message sequence (text, email, postcard) and the front-desk call script.
 - I built the weekly rebooking report.
 
-The practice managers approved the wording and front-desk staff made the calls.
+The garage managers approved the wording and front-desk staff made the calls.
 
-**Result.** Rebookings among lapsed clients, indexed to 100 for the same five months a year earlier, reached 127. One practice changed its opening hours during the period, so I report three practices only.
+**Result.** Rebookings among lapsed customers, indexed to 100 for the same five months a year earlier, reached 127. One garage changed its opening hours during the period, so I report three garages only.
 
 **What I would change.** I launched all three messages at once, so I cannot say which one did the work. Next time I would stagger them.
 
@@ -110,7 +110,7 @@ Set a 15-minute timer. Pick one project and write only the **Decision** part: th
 ### Q1. You ran a campaign that produced a strong result, but your manager chose the strategy and you executed it. How should you write it up?
 - [ ] Describe the strategy as a joint decision so the case study still shows judgment
 - [ ] Leave the project out, since you did not make the main decision
-- [x] State that the manager set the strategy, then show a decision you did make inside the execution
+- [x] Credit the manager's strategy, then show a decision you made in execution
 - [ ] Focus on the result and avoid mentioning who decided what
 
 **Why:** The contribution rule asks for claims your old boss would confirm. Execution always contains real choices, and a narrow true decision is stronger than a borrowed large one.
@@ -125,7 +125,7 @@ Set a 15-minute timer. Pick one project and write only the **Decision** part: th
 
 ### Q3. A hiring manager will spend about 40 seconds on your case study. What should the top of the page contain?
 - [ ] A large image of the finished campaign
-- [ ] Background on the company and its market
+- [ ] Background on the company, its market and its competitors, so the result has context
 - [ ] The list of tools and channels you used
 - [x] A headline stating the result against its baseline and the choice that produced it
 

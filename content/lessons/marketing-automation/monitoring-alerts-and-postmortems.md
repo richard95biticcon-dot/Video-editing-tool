@@ -85,13 +85,13 @@ Track one number over time: **time to detect**, the gap between "started" and "d
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Language School sells evening courses to adults. Its trial-lesson form normally produces 6 to 14 requests on a weekday.
+*Hypothetical business; numbers are illustrative.* Cedar Lane Music School teaches evening instrument lessons to adults. Its trial-lesson form normally produces 6 to 14 requests on a weekday.
 
-On a Thursday the marketer adds a "preferred language" dropdown to the form. The integration to the CRM expects the old field layout and begins rejecting every submission. People still see the thank-you page. Failure notices go to a former contractor's address.
+On a Thursday the marketer adds a "preferred instrument" dropdown to the form. The integration to the CRM expects the old field layout and begins rejecting every submission. People still see the thank-you page. Failure notices go to a former contractor's address.
 
-Nobody notices until the following Wednesday, when an adviser remarks that trials seem slow. Four working days and, based on the form tool's own log, 41 requests are affected. The team recovers them from that log and calls each with an apology.
+Nobody notices until the following Wednesday, when a teacher remarks that trials seem slow. Four working days and, based on the form tool's own log, 41 requests are affected. The team recovers them from that log and calls each with an apology.
 
-The postmortem records detection as "an adviser's hunch" and time to detect as four working days. The cause chain ends at two gaps: no volume alert, and error notices going nowhere. They pick one change, a flatline alert after one working day at zero trial requests, with the admissions lead as owner. Moving the error notices becomes a separate ticket with its own date. The marketer who edited the form wrote the report herself, which is the point of leaving blame out.
+The postmortem records detection as "a teacher's hunch" and time to detect as four working days. The cause chain ends at two gaps: no volume alert, and error notices going nowhere. They pick one change, a flatline alert after one working day at zero trial requests, with the office manager as owner. Moving the error notices becomes a separate ticket with its own date. The marketer who edited the form wrote the report herself, which is the point of leaving blame out.
 
 ## Common Mistakes
 

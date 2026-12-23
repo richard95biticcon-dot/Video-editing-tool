@@ -70,13 +70,13 @@ One more rule for the stay-known share: it needs continuity. If you cannot fund 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Eyecare is an independent optician spending $1,200 a month on ads. The owner lists the spend: $1,050 on search ads and $150 on a school fete program. That is roughly 88 / 12.
+*Hypothetical business; numbers are illustrative.* Lowry Street Eyecare is an independent optician spending $1,200 a month on ads. The owner lists the spend: $1,050 on search ads and $150 on a school fete program. That is roughly 88 / 12.
 
 Glasses are a planned purchase: people notice their vision slipping, put it off, ask a friend, then book. The starting split is 50 / 50, so staying known is badly under-funded.
 
 The owner checks the signals. Search ads already show for nearly every relevant local search, and the last budget increase added clicks but no extra eye tests. Capture is saturated. The diary has open slots, so capacity is not the limit.
 
-The move: $300 comes out of search and goes into a monthly panel in the neighborhood newsletter and a small social campaign limited to the trade area, both featuring the same optometrist's face and the shop's green door. The split becomes about 62 / 38, to be held for a quarter. The intake form gains one question: had you heard of us before you searched? That answer, tracked quarterly, is how the new spending will be judged.
+The move: $240, a fifth of the budget, comes out of search and goes into a monthly panel in the neighborhood newsletter and a small social campaign limited to the trade area, both featuring the same optometrist's face and the shop's green door. The split becomes about 68 / 32, to be held for a quarter. The intake form gains one question: had you heard of us before you searched? That answer, tracked quarterly, is how the new spending will be judged.
 
 ## Common Mistakes
 
@@ -102,8 +102,8 @@ Take last month's ad and sponsorship spending and write each line on a sheet. Ma
 ### Q2. A café owner wants to judge a neighborhood newsletter ad by how many people booked online that week. What is wrong with that test?
 - [ ] Newsletter readers never buy coffee
 - [ ] Online bookings are always inaccurate
-- [ ] The test should run for two weeks, not one
-- [x] The ad reaches people before the need arises, so it should be judged on familiarity measures over a quarter
+- [ ] The test should run for two weeks instead of one, so that slower readers have time to book
+- [x] The ad reaches people before the need arises, so judge it on familiarity over a quarter
 
 **Why:** Stay-known media work by making the name come to mind later. Weekly response counts measure capture, which is a different job.
 

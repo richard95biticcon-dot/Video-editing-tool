@@ -70,7 +70,7 @@ Opinion is no longer scarce. Anyone can generate a confident, well-phrased take 
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Kestrel Fleet sells vehicle tracking to delivery firms running 10 to 60 vans. Its founder, Dana, wants to be the person trade reporters call about fleet costs. Her first draft is "Data is the future of logistics", which scores 0 on every part.
+*Hypothetical business; all numbers are illustrative.* Wayline Fleet sells vehicle tracking to delivery firms running 10 to 60 vans. Its founder, Dana, wants to be the person trade reporters call about fleet costs. Her first draft is "Data is the future of logistics", which scores 0 on every part.
 
 She lists what the industry repeats and checks each against her customer records.
 
@@ -80,7 +80,7 @@ She lists what the industry repeats and checks each against her customer records
 | "Electric vans are not always cheaper to run." | 1 | 0 | 1 | 2 |
 | "Most small fleets think speeding drivers are their fuel problem. Across our 140 customer fleets, engines left idling at loading bays burned more fuel than speeding did in nine out of ten. Managers should time their depot queues before they buy driver-scoring software." | 2 | 2 | 2 | 6 |
 
-The second statement fails on evidence: Kestrel does not track electric vans, so Dana would be repeating someone else's analysis. She drops it.
+The second statement fails on evidence: Wayline does not track electric vans, so Dana would be repeating someone else's analysis. She drops it.
 
 The third passes the guard. Dana already advises new customers to fix loading-bay scheduling first, even though it delays the sale of her driver-scoring add-on. She also notes the limit: the data covers her own customers, mostly urban parcel routes, not long-haul.
 

@@ -116,8 +116,8 @@ Export the subscriptions that ended last month and mark each one V (the customer
 ## Quiz
 
 ### Q1. Your recovery emails have a high open rate and good click-through on the update link, but few customers complete the update. Where should you look first?
-- [ ] The subject line
-- [x] The update page itself: how many steps, whether it requires a login, how it works on a phone
+- [ ] The subject line and preview text, since that is what customers see first
+- [x] The update page itself, especially on a phone
 - [ ] The retry schedule
 - [ ] The length of the grace period
 

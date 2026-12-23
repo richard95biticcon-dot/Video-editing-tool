@@ -87,7 +87,7 @@ Add a sixth line of your own: **what we learned this month**. On a monthly call,
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Aldergrove Heating installs heat pumps for homeowners. An installation brings about $3,000 in gross profit, and one in five qualified leads becomes a customer. The owner, Sofia, wants a customer to return at least three times its acquisition cost, so her ceiling is $3,000 × 0.20 ÷ 3 = $200 per qualified lead. Nobody on her team has run search ads.
+*Hypothetical business; numbers are illustrative.* Windrush Insulation fits loft and wall insulation for homeowners. An installation brings about $3,000 in gross profit, and one in five qualified leads becomes a customer. The owner, Sofia, wants a customer to return at least three times its acquisition cost, so her ceiling is $3,000 × 0.20 ÷ 3 = $200 per qualified lead. Nobody on her team has run search ads.
 
 Her brief defines qualified as: owns the home, located in one of four counties, has requested a survey, and wants installation within 12 months. Renters and commercial premises are disqualified. Two of three agencies accept her terms; the third insists on running campaigns in its own account and is dropped.
 
@@ -109,15 +109,15 @@ Copy the brief template and fill in every line for the channel you would hand to
 ## Quiz
 
 ### Q1. An agency reports 400 leads at $12 each. You have accepted 20 of them as qualified, and total spend including fees was $6,000. Your ceiling is $250 per qualified lead. How is the engagement performing?
-- [ ] Very well, because $12 a lead is far below the ceiling
-- [x] Above the ceiling, at $300 per qualified lead, but close enough to renegotiate if the trend is improving
+- [ ] Very well, because $12 a lead is far below the $250 ceiling and leaves room to scale the spend
+- [x] Above the ceiling at $300 per qualified lead, but inside the renegotiate band
 - [ ] It cannot be judged until the agency reports click-through rate
 - [ ] Well, because 400 leads is a large number
 
 **Why:** The measure is all-in spend divided by qualified leads: $6,000 ÷ 20 = $300. That is 20 percent over the ceiling, which falls in the renegotiate band.
 
 ### Q2. A strong agency offers a lower fee if it runs your campaigns inside its own ad account. What is the main cost of accepting?
-- [ ] The ads will reach fewer people
+- [ ] The ads will reach fewer people, because the agency's account is shared with its other clients
 - [ ] You will need to write the ads yourself
 - [ ] Your lead definition becomes invalid
 - [x] The campaign history and data stay with the agency when the contract ends

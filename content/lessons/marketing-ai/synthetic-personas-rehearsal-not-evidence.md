@@ -98,7 +98,7 @@ Take your current offer and one real customer transcript or review thread. Use t
 
 ### Q1. A colleague ran your new landing page past twenty AI personas and reports that sixteen "would sign up." How should that result be treated?
 - [ ] As early validation, to be confirmed later
-- [ ] As reliable if the personas were given detailed backgrounds
+- [ ] As reliable, provided the personas were given detailed and realistic backgrounds
 - [ ] As a reason to raise the price
 - [x] As no evidence of demand, because simulated answers are not behavior
 
@@ -115,7 +115,7 @@ Take your current offer and one real customer transcript or review thread. Use t
 ### Q3. A persona raised an objection that felt sharp, but none of your five real conversations brought it up or reacted to it. What do you do?
 - [ ] Rewrite the sales page to address it anyway
 - [x] Mark it not raised and keep it out of decisions until real evidence appears
-- [ ] Ask the persona to explain why real customers missed it
+- [ ] Ask the persona to explain why the real customers you spoke to might have missed it
 - [ ] Run more personas to see if it comes up again
 
 **Why:** Only confirmed hypotheses may shape a decision. An objection that exists only in simulation is still a guess, however convincing it sounds.

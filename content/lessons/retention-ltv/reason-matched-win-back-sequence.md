@@ -65,7 +65,7 @@ Your [account / preferences / history] are still saved. If you would
 like to try us again, reply to this message and [named person] will
 set it up.
 
-If not, no hard feelings, and thank you for telling us the truth.
+If not, that is completely fine, and thank you for telling us the truth.
 
 [Sender's real name and role]
 ```
@@ -140,7 +140,7 @@ Choose your largest leaving-reason group. Write one honest sentence stating what
 
 ### Q2. Your price-leaver sequence brings back 20 customers, but 14 cancel as soon as the introductory discount ends. What is the best response?
 - [ ] Make the discount larger so more people return
-- [x] Replace the temporary discount with a lasting lower-cost option that fits what they are willing to pay
+- [x] Replace the temporary discount with a lasting lower-cost option
 - [ ] Extend the discount indefinitely for anyone who threatens to leave
 - [ ] Stop contacting price leavers entirely
 

@@ -72,7 +72,7 @@ Once a month, count reasons as a share of all closed-out leads. The largest shar
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Facility Care sells contract cleaning to offices and clinics. Its CRM has one field, "Lead Stage", with eleven values including "Warm", "Hot", "Called twice" and "Dead". The owner sees that 46 percent of last quarter's leads are "Dead" and concludes the ad agency is sending junk.
+*Hypothetical business; numbers are illustrative.* Castlegate Waste sells commercial waste-collection contracts to shops and restaurants. Its CRM has one field, "Lead Stage", with eleven values including "Warm", "Hot", "Called twice" and "Dead". The owner sees that 46 percent of last quarter's leads are "Dead" and concludes the ad agency is sending junk.
 
 The office manager splits the field. Lifecycle stage keeps four values. Lead status gets the five above, and reason becomes required. After six weeks, 180 leads have been closed out:
 
@@ -86,7 +86,7 @@ The office manager splits the field. Lifecycle stage keeps four values. Lead sta
 
 The age-in-status report adds the detail: leads sit in New for a median of 26 hours before a first call, and most "No response" leads got two attempts.
 
-The agency was not the main problem. The fix goes to follow-up: a same-hour first call and a longer cadence. "Wrong fit" turns out to be mostly private homes, so the quote form gains a "Type of premises" question. The 31 "Bad timing" leads, mostly locked into an existing contract, get revisit dates instead of being forgotten.
+The agency was not the main problem. The fix goes to follow-up: a same-hour first call and a longer cadence. "Wrong fit" turns out to be mostly households wanting a one-off clearance, so the quote form gains a "Type of premises" question. The 31 "Bad timing" leads, mostly locked into an existing contract, get revisit dates instead of being forgotten.
 
 ## Common Mistakes
 

@@ -34,7 +34,7 @@ The explanation they offer is practical. Most people seeing an ad are not in the
 
 **For feeling,** Orlando Wood's *Lemon* is the most usable guide. Wood argues that advertising has drifted toward flat, abstract work full of on-screen words and voiceover, and that the work which holds broad attention has living things in it: characters you can read, a recognizable place, people talking to each other, humor, music with a tune, a scene that unfolds.
 
-**For attribution,** Jenni Romaniuk's work on branding execution is blunt: people do not work to find out who an ad is from. Her research favors bringing the brand in early and in both sound and picture, and her work on distinctive assets adds that it should arrive through cues people already recognize. Repeating it is sensible practice, though her evidence on repetition is more mixed. *Brand Early, Brand Often* covers those rules in full.
+**For attribution,** Jenni Romaniuk's work on branding execution is blunt: people do not work to find out who an ad is from. Her research favors bringing the brand in early and in both sound and picture, and her work on distinctive assets adds that it should arrive through cues people already recognize. Repeating it is sensible practice, though her evidence on repetition is more mixed. *Brand Early, Brand Often: Get Credit for the Attention You Pay For* covers those rules in full.
 
 Put the two together as a scoring sheet. One point per item.
 

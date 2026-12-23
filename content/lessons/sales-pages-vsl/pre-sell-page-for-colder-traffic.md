@@ -122,7 +122,7 @@ Pick your coldest traffic source and write down the awareness stage it arrives a
 ## Quiz
 
 ### Q1. Your control converts poorly on every traffic source, including your own email list. Should you build a pre-sell page?
-- [ ] Yes, because pre-sell pages lift conversion on all traffic
+- [ ] Yes, because a pre-sell page lifts conversion on every kind of traffic, warm or cold
 - [ ] Yes, but only for the email list
 - [x] No; the control itself needs work before you put anything in front of it
 - [ ] No, because pre-sell pages only work for physical products

@@ -31,7 +31,7 @@ Boorstin was describing a problem, not offering a method. He took an example fro
 
 Read Boorstin's complaint as a design brief. His objection is that a pseudo-event has an **ambiguous relation to reality**. So remove the ambiguity: build an event whose whole point is to make one true thing about your product visible. That is a **demonstration**. An event that borrows attention from something unrelated (a costume, a celebrity lookalike, a giant object) is a **distraction**.
 
-Score every concept 0, 1 or 2 on five items.
+Score every concept 0, 1 or 2 on five items. The table shows the two ends; give a 1 to anything that falls between them.
 
 | # | Item | 0 | 2 |
 | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ Write your product's most provable claim in one sentence with its conditions. Un
 ### Q1. A mattress brand plans to float a bed down a river with an actor asleep on it. The photo would be striking and timed for a national sleep awareness week. How should it score?
 - [ ] Pass, because one image, headline and timing all score 2
 - [ ] Pass, as long as the total reaches 8
-- [x] Fail, because floating says nothing true about how the mattress performs, and that item is a gate
+- [x] Fail: floating proves nothing about the mattress
 - [ ] Fail, because stunts on water are always too risky
 
 **Why:** The true-claim item is a gate. An event that does not show the product doing what it is sold to do is a distraction, however strong the picture and timing are.

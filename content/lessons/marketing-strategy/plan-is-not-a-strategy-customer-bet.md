@@ -82,7 +82,7 @@ Then check each kept line against it. A good bet that serves a different sentenc
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Physio is a three-therapist physiotherapy clinic. Its annual plan has seven lines.
+*Hypothetical business; numbers are illustrative.* Kingsmead Physio is a three-therapist physiotherapy clinic. Its annual plan has seven lines.
 
 | Activity | Customer bet | How we would see it | Verdict |
 | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ Then check each kept line against it. A good bet that serves a different sentenc
 | Search ads | People searching for sports injury help will book with us instead of a general clinic | cost not tracked | Rewrite |
 | Update listings | none | none | Maintenance, one hour a month |
 
-The three kept bets share a customer. The owner writes the statement: *We will win active adults aged 30 to 55 with running and gym injuries by offering an assessment within 48 hours and a written return-to-sport plan, so that they book with us instead of resting, searching for exercises online or joining a waiting list.*
+The three kept bets point at the same kind of customer. The owner writes the statement: *We will win active adults aged 30 to 55 with running and gym injuries by offering an assessment within 48 hours and a written return-to-sport plan, so that they book with us instead of resting, searching for exercises online or joining a waiting list.*
 
 Against that sentence, the search ads are rewritten to target injury terms with booking tracked by source. The website redesign shrinks to one new page for the 48-hour assessment. The thrice-weekly posts stop; the hours go to the GP visits.
 

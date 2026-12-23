@@ -26,7 +26,7 @@ Jeb Blount gives two rules in *Fanatical Prospecting* that explain the feast-and
 
 The **30-Day Rule** says the prospecting you do in any 30-day stretch pays off across roughly the following 90 days. Skip prospecting for a month because you are busy delivering, and the damage does not appear until later, when it looks like bad luck.
 
-The **Law of Replacement** says every opportunity that leaves your pipeline has to be replaced, and "leaves" includes the ones you win. If you close one deal in five and you win one, you have used up five opportunities, not one. Replace only the winner and the pipeline shrinks every time you succeed.
+The **Law of Replacement** says every opportunity that leaves your pipeline, the set of deals you are working on, has to be replaced, and "leaves" includes the ones you win. If you close one deal in five and you win one, you have used up five opportunities, not one. Replace only the winner and the pipeline shrinks every time you succeed.
 
 Blount's conclusion is that prospecting has to happen daily, and most of all when you feel too busy for it.
 
@@ -54,7 +54,7 @@ Line 4 is the 30-Day Rule fitted to you. A conversation started today lands as r
 
 ### The leading-indicator board
 
-Keep one row per week, on paper or in a spreadsheet:
+A leading indicator is a number that moves before revenue does. Conversations started is yours. Keep one row per week, on paper or in a spreadsheet:
 
 | Week | Target | Started | Running gap | Revenue lands around |
 | --- | --- | --- | --- | --- |
@@ -64,6 +64,7 @@ Keep one row per week, on paper or in a spreadsheet:
 ### The catch-up rule
 
 - **Gap of one week's target or less:** spread it over the next two weeks. Do not try to recover it in one day.
+- **Gap between one and two weeks' target:** spread it over the next four weeks.
 - **Gap of more than two weeks' target:** do not cram. Lower the forecast for the period one lead time ahead, tell whoever relies on it, and return to the normal weekly target.
 - **Either way:** catch-up may add prospects who pass your usual fit checks. It may not loosen who qualifies. A conversation with the wrong person fills the board and empties the close rate.
 
@@ -95,7 +96,7 @@ In week 3 she delivers four workshops and starts only 2 conversations. The board
 | 2 | 5 | 6 | +1 | Week 8 |
 | 3 | 5 | 2 | -2 | Week 9 |
 
-A gap of 2 is under one week's target, so she adds one conversation to each of weeks 4 and 5, aiming for 6 and 6. Had she ignored it for three more weeks, the gap would have passed 10 and the honest move would have been to cut the forecast for the weeks ahead, not to promise herself a heroic Friday.
+A gap of 2 is under one week's target, so she adds one conversation to each of weeks 4 and 5, aiming for 6 and 6. Had she carried on at 2 a week for three more weeks, the gap would have reached -11, more than two weeks' target, and the honest move would have been to cut the forecast for the weeks ahead, not to promise herself a heroic Friday.
 
 ## Common Mistakes
 
@@ -121,14 +122,14 @@ Find your four numbers and run the calculator. Then draw a thirteen-row board, w
 
 ### Q2. Your sales cycle is ten weeks. You skip prospecting for all of March to finish a big project. When should you expect the effect?
 - [ ] In March, as a drop in that month's revenue
-- [x] Around late May and June, as a thin stretch of new deals
+- [x] From about mid-May into early June, as a thin stretch of new deals
 - [ ] Never, as long as April is a strong prospecting month
 - [ ] Immediately, as a drop in close rate
 
 **Why:** Conversations land as revenue about one lead time later, so a blank month shows up roughly ten weeks on. A strong April fills a later period, not the hole.
 
 ### Q3. Your target is 6 conversations a week and your running gap has reached -15. What does the catch-up rule say?
-- [ ] Start 21 conversations next week to clear the gap
+- [ ] Start 21 conversations next week, the usual 6 plus the 15 missing, to clear the gap in one go
 - [ ] Count sent emails as conversations until the gap closes
 - [x] Lower the forecast for the period one lead time ahead and return to 6 a week
 - [ ] Widen your customer profile so conversations are easier to start

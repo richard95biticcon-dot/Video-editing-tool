@@ -80,7 +80,7 @@ The rule applies: her first sentence argues that the problem matters. She lists 
 
 **Ledger for "my kitchen bin smells and attracts fruit flies":** Urgency 3. She copies titles containing "desperate", "every summer" and "landlord inspection on Monday". Staying power 3. Reviews of bin deodorisers and fly traps repeatedly mention reordering. Scope 3. The complaint appears in renter groups, cleaning communities, parenting forums and the comments under home-organisation videos. Total: 9.
 
-The product is unchanged, and the sealed caddy really does stop smell and flies. Mirela rewrites the page to lead with that, moves the landfill story to the second screen, and adds a third market to investigate: balcony gardeners who already buy compost.
+The product is unchanged, and the sealed caddy really does stop smell and flies. Mirela rewrites the page to lead with that, moves the landfill story to the second screen, and notes a second group to run the ledger on later: balcony gardeners who already buy compost.
 
 ## Common Mistakes
 

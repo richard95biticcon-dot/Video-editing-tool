@@ -32,7 +32,7 @@ The research came from contact centers with large teams and specialist software.
 
 ### 1. The top-five tally
 
-Pull your last 100 contacts from every channel: email, chat, phone, social messages, questions put to staff in person. Give each one a reason in a few words and count. Rank reasons by volume, then flag any that needed more than one contact to resolve. Those five reasons are your audit.
+Pull your last 100 contacts from every channel: email, chat, phone, social messages, questions put to staff in person. Give each one a reason in a few words and count. Rank reasons by volume, then flag any that needed more than one contact to resolve. The top five reasons are your audit.
 
 ### 2. The decision order
 
@@ -73,25 +73,25 @@ In practice: the option to reach a person is visible from the first message, the
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Quillstack sells appointment-scheduling software to physiotherapy clinics. Two people handle support. Its last 100 contacts break down like this:
+*Hypothetical business; numbers are illustrative.* Lockhaven rents self-storage units at two sites. Two people handle customer contact. Its last 100 contacts break down like this:
 
 | Reason | Contacts | Needed more than one |
 | --- | --- | --- |
-| How do I add a new practitioner? | 24 | 9 |
+| How do I add someone to my access list? | 24 | 9 |
 | Why was I charged this amount? | 19 | 11 |
-| Reminder texts not arriving | 14 | 8 |
-| How do I export my appointment list? | 11 | 2 |
-| Cancel or change plan | 9 | 6 |
+| Gate code not working | 14 | 8 |
+| How do I get a copy of my rental agreement? | 11 | 2 |
+| Move out or change unit | 9 | 6 |
 
-**Add a practitioner:** the setting sits three menus deep. Remove: a button on the main staff page.
+**Access list:** the form sits three pages deep in the online account. Remove: a button on the account home page.
 
-**Charge queries:** the invoice shows one total. Billing changes when a clinic adds a practitioner, with no warning. Remove and pre-empt: itemized invoices, and a notice showing the new monthly amount at the moment a practitioner is added.
+**Charge queries:** the invoice shows one total. Billing changes when a customer adds contents cover or moves to a larger unit, with no warning. Remove and pre-empt: itemized invoices, and a notice showing the new monthly amount at the moment the change is made.
 
-**Reminder texts:** usually a mistyped number. Pre-empt: validate numbers on entry and show a delivery status beside each appointment.
+**Gate codes:** usually a code that has not been activated yet after move-in. Pre-empt: text the code with the time it becomes active, and show its status in the online account.
 
-**Export:** self-serve with a visible export button.
+**Rental agreement:** self-serve with a visible download button in the account.
 
-**Plan changes:** these previously required an email. Self-serve: change or cancel in account settings.
+**Moving out or changing unit:** these previously required an email. Self-serve: give notice or request a different unit in account settings.
 
 The chat assistant fails the AI rule: reaching a person takes four messages. It is changed to offer a person from the start and to pass along the conversation.
 
@@ -112,25 +112,25 @@ Open your support inbox and tally the last 30 contacts by reason on a sheet of p
 ## Quiz
 
 ### Q1. Your most common contact is customers asking where their order is. Which response follows the decision order best?
-- [ ] Add an FAQ page explaining typical delivery times
+- [ ] Add an FAQ page explaining typical delivery times for each region and carrier
 - [ ] Hire another support agent to answer faster
-- [x] Send tracking details and an expected date automatically at dispatch and when anything changes
+- [x] Send tracking and an expected date automatically at dispatch
 - [ ] Train the chat assistant to answer delivery questions
 
 **Why:** The cause cannot be removed, since customers will always want to know, so pre-empting is the first workable option. The other choices still leave the customer to go looking or to ask.
 
 ### Q2. Since launching an AI assistant, ticket volume has fallen 30% but repeat contacts and low effort ratings have risen. What is the most likely reading?
-- [x] The assistant is deflecting customers without resolving their issues, so effort has gone up
-- [ ] The assistant is working and customers simply dislike surveys
+- [x] The assistant is deflecting customers without resolving their issues
+- [ ] The assistant is working well, and customers simply dislike being sent surveys
 - [ ] Customers have fewer problems than before
 - [ ] The effort rating is unreliable and should be dropped
 
 **Why:** Fewer tickets alongside more repeat contacts means people are coming back about the same issue. That pattern points to a blocked or looping path, which breaks the AI chat rule.
 
 ### Q3. A reason sits in your top five and you have written a clear help article for it, yet volume has not dropped after 30 days. What next?
-- [ ] Rewrite the article with more detail
+- [ ] Rewrite the article with more detail and a screenshot for every step
 - [ ] Accept it as a cost of doing business
 - [ ] Remove the contact form so customers read the article
-- [x] Go back up the decision order and look for a way to remove the cause or pre-empt the question
+- [x] Go back up the decision order: remove the cause or pre-empt the question
 
 **Why:** Self-service is the third option and still demands effort from the customer. If it has not worked, the stronger options of removing or pre-empting deserve another look.

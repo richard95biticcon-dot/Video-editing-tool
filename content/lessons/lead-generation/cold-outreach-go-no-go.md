@@ -69,7 +69,7 @@ Low-priced consumer products, impulse purchases and any business whose buyers ca
 2. **Define the list** in one sentence a stranger could apply, then count how many names match.
 3. **Pull 100 names** at random from that list, not the 100 easiest.
 4. **Run the pilot** over two weeks: first contact plus two follow-ups. Log minutes spent and data costs.
-5. **Count conversations**, then apply your existing conversation-to-customer rate, cut by a third as a working allowance, since strangers usually close less often than referrals.
+5. **Count conversations**, then apply your existing conversation-to-customer rate, cut by about a quarter as a working allowance, since strangers usually close less often than referrals.
 6. **Fill in the formula** and read the decision table.
 7. **If it is a go**, set a weekly contact quota and a review date eight weeks out.
 
@@ -111,13 +111,13 @@ Write your gross profit per customer for the first 12 months at the top of a pag
 - [ ] Declare cold outreach a core channel and hire someone to run it
 - [ ] Drop it, because 5 conversations per 100 is a failure
 - [x] Run it as a short campaign and line up another source for when the list is exhausted
-- [ ] Contact the same 300 names every month until they respond
+- [ ] Keep the monthly quota and contact the same 300 names every month until enough of them respond
 
 **Why:** Margin and pilot pass, but the list covers only two months of quota. That makes it a campaign, not a lasting channel.
 
 ### Q2. A founder estimates outreach cost per customer using only data and software costs, because she does the prospecting herself. What is the problem?
 - [x] Her hours are the main cost, and leaving them out makes a weak channel look profitable
-- [ ] Software costs should never be included in the calculation
+- [ ] Software and data costs are overhead, so they should be left out of a per-customer calculation altogether
 - [ ] She should use revenue per customer instead of gross profit
 - [ ] Founder-run outreach always performs worse than hired outreach
 

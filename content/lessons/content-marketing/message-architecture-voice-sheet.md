@@ -121,7 +121,7 @@ Pick the goal you most want your content to convey. Find three sentences in your
 **Why:** The ranking exists to settle exactly this clash. The tie-break line applies it: the top priority shapes the main text, and the lower one is still served, in a secondary position.
 
 ### Q2. In a blind sample test, five of five colleagues identify your piece, and all say it was because of the hand-drawn diagrams described in the text. Your sheet does not mention diagrams. What should you do?
-- [x] Revise the sheet to capture what people recognise, since it does not yet describe your real distinguishing feature
+- [x] Revise the sheet to capture what people recognise
 - [ ] Record a pass and change nothing
 - [ ] Stop using diagrams so the voice can be tested fairly
 - [ ] Repeat the test with different colleagues until the reasons match the sheet

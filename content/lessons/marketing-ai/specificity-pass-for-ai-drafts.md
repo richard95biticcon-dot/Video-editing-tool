@@ -81,11 +81,11 @@ Record it before and after the pass. The number is a working gauge with no unive
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Alder & Stone fits kitchens in older terraced houses. The owner, Ines, wants a 300-word service page section.
+*Hypothetical business; numbers are illustrative.* Alder & Stone fits kitchens in older terraced houses. The owner, Hattie, wants a 300-word service page section.
 
 Her inventory includes: installs take 11 working days from demolition; worktops are templated on day 4 and fitted on day 9; a temporary sink and hob are set up in another room on day 1; one client found a capped gas pipe behind a chimney breast, which the fixed quote absorbed; the most common objection is living without a kitchen.
 
-The draft comes back at 310 words. Ines finds 9 general sentences, a rate of 2.9 per hundred words. Three of them:
+The draft comes back at 310 words. Hattie finds 9 general sentences, a rate of 2.9 per hundred words. Three of them:
 
 | Draft sentence | Mark | Result |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ The draft comes back at 310 words. Ines finds 9 general sentences, a rate of 2.9
 | "We minimise disruption to your daily life." | S | "On day 1 we set up a temporary sink and hob in another room, so you can cook throughout." |
 | "Our experienced team handles surprises with ease." | S | The capped gas pipe story, with the fact that the quote did not change. |
 
-A fourth sentence carries `[NEED: warranty length]`. Ines does not know it offhand. She checks the contract template, finds the term and adds it to both page and inventory. Had she not found it, the sentence would have gone.
+A fourth sentence carries `[NEED: warranty length]`. Hattie does not know it offhand. She checks the contract template, finds the term and adds it to both page and inventory. Had she not found it, the sentence would have gone.
 
 After the pass: 265 words, 1 general sentence left as a transition, a rate of 0.4. The section is shorter and every claim in it can be shown to a customer who asks.
 

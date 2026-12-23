@@ -118,23 +118,23 @@ Draw the six-row matrix for your main offer and main traffic source and mark eac
 ### Q1. A B2B software firm sells a $12,000 annual plan. Buyers are warm referrals who read at their desks and forward material to a finance lead, and pricing tiers are revised every few weeks. The product has a dashboard worth seeing. Which format fits best?
 - [ ] A 30-minute VSL with no text, to control the argument
 - [ ] Text only, with no video at all
-- [x] A text-led letter with a short clip showing the dashboard
 - [ ] Two separate pages with different prices for watchers and readers
+- [x] A text-led letter with a short clip showing the dashboard
 
 **Why:** Nearly every condition leans text, but the "must be seen working" condition outranks the count, so a short demonstration clip is added without moving the offer into video.
 
 ### Q2. Your hybrid page shows that few visitors press play, yet sales are steady and most buyers click the button below the written offer section. Where should your next improvement effort go?
-- [x] The written letter, because it is doing the selling
 - [ ] Autoplaying the video with sound to force views
+- [x] The written letter, because it is doing the selling
 - [ ] Removing the text so visitors must watch
 - [ ] A longer video with the price revealed only at the end
 
 **Why:** The play rate and button position show buyers are reading. Improve the part that is carrying the sale instead of forcing the other.
 
 ### Q3. A founder wants a video-only page with the player controls hidden so viewers cannot skip to the price. What is the strongest objection?
-- [ ] Hidden controls always reduce watch time
+- [x] Buyers cannot check the terms, non-watchers are lost and every offer change needs a re-cut
+- [ ] Hidden controls always reduce watch time, so fewer viewers will reach the price
 - [ ] Videos cannot hold attention on long arguments
 - [ ] Text-on-screen videos are out of date
-- [x] It removes the buyer's ability to check the terms and loses everyone who cannot watch, and any offer change needs a re-cut
 
 **Why:** The cost is buyer control, lost non-watchers and slow edits. Whether watch time rises or falls is uncertain; those three costs are not.

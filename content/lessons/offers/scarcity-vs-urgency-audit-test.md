@@ -113,7 +113,7 @@ Open your main sales page and copy every phrase that implies a limit into a list
 ### Q1. A course creator's page says "Only 50 spots" for a self-paced video course with no live element and no support. What does the audit conclude?
 - [ ] It passes, because 50 is a specific number
 - [ ] It passes as long as sales actually stop at 50
-- [x] It fails on source: nothing in delivery limits the course to 50 buyers
+- [x] It fails on source: nothing in delivery limits it to 50
 - [ ] It is urgency, not scarcity, so the test does not apply
 
 **Why:** The first audit question asks which real constraint produces the limit. A self-paced product with no capacity cost per buyer has none, so the number is arbitrary even if it is enforced.
@@ -128,8 +128,8 @@ Open your main sales page and copy every phrase that implies a limit into a list
 
 ### Q3. Your early-bird price was due to end on Friday. Sales were below target, so you are tempted to keep it running quietly through the weekend. What is the best course?
 - [ ] Keep it running; no one checks
-- [ ] Keep it running but remove the date from the page
+- [ ] Keep it running through the weekend but quietly remove the date from the page
 - [ ] Email only non-buyers a secret extension
-- [x] End it as stated and use the next real constraint for the next push
+- [x] End it as stated and build the next push on a real constraint
 
 **Why:** The consequence must happen for the claim to pass the audit. Letting the deadline slide teaches your audience that your dates are not real, which weakens every future deadline.

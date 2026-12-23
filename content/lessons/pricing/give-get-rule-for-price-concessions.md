@@ -116,8 +116,8 @@ Draw the three-column menu on one page. Write in four gives that would be worth 
 **Why:** A give has to be real and collected. Paying when the introduction happens keeps the trade honest and stops a promise from becoming a free discount.
 
 ### Q3. Your monthly log shows nine concessions, six with nothing received in return. What should you change first?
-- [ ] Raise list prices to make room for the discounts
-- [x] Require that any concession names its matching give from the menu before it is approved
+- [ ] Raise list prices across the board to make room for the untraded discounts
+- [x] Approve a concession only when it names a give from the menu
 - [ ] Stop logging small concessions to reduce admin
 - [ ] Ban all concessions outright
 

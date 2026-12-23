@@ -106,7 +106,7 @@ The headline total is gone. The $33 of real extras is stated modestly, and the o
 
 ## Action Step
 
-Open your current offer section and make a two-column list: every item, and "priced" or "outcome" according to the reference-price test. For the two items that fail, write the three-line layout with an outcome line and the objection in a customer's words. You will finish with two rewritten item blocks ready to paste in.
+Open your current offer section and make a two-column list: every item, and "priced" or "outcome" according to the reference-price test. For two items that fail (or your two weakest items, if every one passes), write the three-line layout with an outcome line and the objection in a customer's words. You will finish with two rewritten item blocks ready to paste in.
 
 ## Quiz
 
@@ -122,13 +122,13 @@ Open your current offer section and make a two-column list: every item, and "pri
 - [ ] Leave the third line blank for that item
 - [ ] Invent a likely objection so the layout stays consistent
 - [ ] Give it a higher stated value to compensate
-- [x] Cut it from the section or fold it into an item that does remove an objection
+- [x] Cut it, or fold it into an item that does remove one
 
 **Why:** An item with no objection behind it is padding, and padding makes the whole list harder to absorb and less credible.
 
 ### Q3. Buyers keep emailing to ask whether the starter kit is included, although it is described halfway up the page. What does this most likely point to?
 - [x] The recap box is missing or too far from the button
-- [ ] The starter kit needs a larger stated value
+- [ ] The starter kit needs a larger stated value so that it stands out in the list
 - [ ] The page is too short
 - [ ] The price should be shown earlier
 

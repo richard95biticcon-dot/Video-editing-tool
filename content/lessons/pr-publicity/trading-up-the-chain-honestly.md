@@ -74,15 +74,15 @@ My interest: I [own/work for] [company], which [did the work/sells the product].
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Oakhaven Retrofit insulates older terraced houses. Its story: fourteen neighbors on one street booked the work together and paid about a fifth less each than they would have alone, because scaffolding and crew time were shared.
+*Hypothetical business; numbers are illustrative.* Slatewell Roofing re-slates the roofs of older terraced houses. Its story: fourteen neighbors on one street booked the work together and paid about a fifth less each than they would have alone, because scaffolding and crew time were shared.
 
-**Thresholds set in advance:** rung 1 needs enquiries from at least five other streets within six weeks. Rung 2 needs one winter of before-and-after energy use from at least ten of the homes, plus one independent expert.
+**Thresholds set in advance:** rung 1 needs enquiries from at least five other streets within six weeks. Rung 2 needs invoices from at least ten of the homes set against the single-house quotes they were first given, plus one independent expert.
 
 **Rung 1.** The founder posts in the neighborhood group, opening with "I run the company that did this, so read it with that in mind," and explains how the street organized itself. A resident adds her own account unprompted. In four weeks, eight streets get in touch. Threshold met.
 
-**Rung 2.** Twelve households agree to share meter readings. Across the winter their heating use falls by roughly a quarter against the previous one, a figure the founder presents with the caveat that winters differ. A building-physics lecturer at the regional university reviews the readings, is unpaid, and agrees to be quoted, including on what the data cannot show. A trade magazine for builders and the regional daily both run the story.
+**Rung 2.** Twelve households agree to share their invoices and original quotes. Their average saving comes to 19 percent, a figure the founder presents with the caveat that it is one street and roofs differ. A chartered building surveyor with no commercial link to the firm inspects four of the roofs, is unpaid, and agrees to be quoted, including on what a visual inspection cannot show. A trade magazine for builders and the regional daily both run the story.
 
-**Rung 3.** The pitch to a national newspaper's housing writer leads with the street, cites the twelve-home data and the lecturer, mentions the earlier pieces as background, and states the founder's interest in the fifth line. The writer checks with two residents directly, which works because every detail is true.
+**Rung 3.** The pitch to a national newspaper's housing writer leads with the street, cites the twelve-home figures and the surveyor, mentions the earlier pieces as background, and states the founder's interest in the fifth line. The writer checks with two residents directly, which works because every detail is true.
 
 ## Common Mistakes
 
@@ -114,7 +114,7 @@ Take one true story from your business and draw the three-rung table. Name two o
 **Why:** Independence means no undisclosed tie to you. A voice willing to name the limits of your evidence is more credible to an editor, not less.
 
 ### Q3. What separates this approach from the version Holiday describes?
-- [x] The story is true, the source is named and the interest is disclosed at every rung
+- [x] It is true, named and disclosed at every rung
 - [ ] It starts with national outlets instead of small ones
 - [ ] It avoids small outlets because they are unreliable
 - [ ] It relies on anonymous tips to protect the brand

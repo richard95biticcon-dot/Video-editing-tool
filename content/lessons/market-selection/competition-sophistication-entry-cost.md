@@ -78,15 +78,15 @@ One limit to state plainly: a new mechanism has to be real. Renaming an ordinary
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Teodor is a dog trainer planning Loose Lead Lab, an online programme. His first idea is "online dog training for new owners". He audits ten visible competitors.
+*Hypothetical business; details are illustrative.* Teodor teaches Spanish and is planning Plain Verb, an online course. His first idea is "online Spanish for adult beginners". He audits ten visible competitors.
 
-Tags: one C, two C+, three M (named methods built around games or brain training), three M+ ("the force-free method, now in ten minutes a day") and one I. The highest tag with three or more is **M+: stage four**.
+Tags: one C, two C+, three M (named methods built around stories or timed review), three M+ ("the story method, now in ten minutes a day") and one I. The highest tag with three or more is **M+: stage four**.
 
-His row says entry needs a meaningfully better mechanism or a narrower segment. He has solid experience but no new method, and inventing a label for standard reward-based training would be dishonest.
+His row says entry needs a meaningfully better mechanism or a narrower segment. He has solid experience but no new method, and inventing a label for ordinary conversation practice and review would be dishonest.
 
-So he narrows to something he knows well: adopted adult dogs that lunge and bark on the lead. He audits again, looking only for promises aimed at that situation. Of ten, two address reactive dogs directly, both with plain claims; the others mention it in passing inside general programmes. Fewer than three specific promises: stage one to two conditions inside a proven category.
+So he narrows to a group he taught for years in evening classes: construction site supervisors who manage Spanish-speaking crews. He audits again, looking only for promises aimed at that situation. Of ten, two address workplace Spanish for site staff directly, both with plain claims; the others mention work in passing inside general courses. Fewer than three specific promises: stage one to two conditions inside a proven category.
 
-His entry approach changes accordingly. A direct claim for a specific owner ("calmer walks with your adopted reactive dog"), speed, and distribution through rescue organisations and adopter groups. He also notes the risk the table predicts for early stages: if this works, general programmes will follow, so his lead will last only as long as he keeps earning it.
+His entry approach changes accordingly. A direct claim for a specific learner ("the Spanish a site supervisor uses every day"), speed, and distribution through trade associations and contractor groups. He also notes the risk the table predicts for early stages: if this works, general courses will follow, so his lead will last only as long as he keeps earning it.
 
 ## Common Mistakes
 

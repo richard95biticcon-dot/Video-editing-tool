@@ -31,6 +31,5 @@ if (typeof Element.prototype.scrollIntoView !== 'function') {
   Element.prototype.scrollIntoView = () => undefined;
 }
 
-if (typeof window.scrollTo !== 'function' || /not implemented/i.test(String(window.scrollTo))) {
-  window.scrollTo = () => undefined;
-}
+// jsdom ships a scrollTo that only logs "not implemented"; the router's scroll restoration calls it on every navigation.
+window.scrollTo = () => undefined;

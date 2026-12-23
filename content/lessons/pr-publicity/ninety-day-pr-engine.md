@@ -83,23 +83,23 @@ In weeks 12-13, answer four questions in writing, using your coverage quality sc
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Pippin & Rye is a twelve-person company selling plant-based dog food by subscription. The marketing manager, Ines, has been quoted a monthly agency retainer and is unsure.
+*Hypothetical business; numbers are illustrative.* Tidemark Refill is a twelve-person company selling refillable household cleaning products by subscription. The marketing manager, Maren, has been quoted a monthly agency retainer and is unsure.
 
-She runs the two numbers. Story supply: the story bank has 9 ideas that pass the newsworthiness check, including two years of anonymized data on what customers' dogs eat. Hours: she can protect 5 a week. High supply, enough hours: do it yourself this quarter.
+She runs the two numbers. Story supply: the story bank has 9 ideas that pass the newsworthiness check, including two years of anonymized data on what subscribers reorder and how often. Hours: she can protect 5 a week. High supply, enough hours: do it yourself this quarter.
 
 Her one-page plan:
 
 | Slot | Item | Owner | When |
 | --- | --- | --- | --- |
-| Tentpole | "What 4,000 dogs actually eat": a report from subscription data, offered to a pet-trade title first | Ines, with the data analyst | Build weeks 3-6, pitch weeks 7-9 |
-| Month 1 | Founder opinion on pet food labelling for a veterinary newsletter | Founder | Week 4 |
-| Month 2 | Customer story: a rescue shelter's switch | Ines | Week 8 |
-| Month 3 | Local angle on the new production kitchen and four hires | Operations lead | Week 11 |
-| Reactive | Thursdays, 9:00-10:30 | Ines | Weekly |
+| Tentpole | "What 4,000 households actually refill": a report from subscription data, offered to a grocery-trade title first | Maren, with the data analyst | Build weeks 3-6, pitch weeks 7-9 |
+| Month 1 | Founder opinion on refill labelling for a retail-sustainability newsletter | Founder | Week 4 |
+| Month 2 | Customer story: a nursery school's switch | Maren | Week 8 |
+| Month 3 | Local angle on the new filling unit and four hires | Operations lead | Week 11 |
+| Reactive | Thursdays, 9:00-10:30 | Maren | Weekly |
 
-In week 6 the founder suggests a publicity stunt at a dog show. Under the capacity rule it goes on next quarter's list.
+In week 6 the founder suggests a publicity stunt at a home show. Under the capacity rule it goes on next quarter's list.
 
-At the review, the tentpole produced four pieces, two of them strong, and enquiry forms mentioned the report. The local story produced one piece and no signal. The founder's opinion piece slipped three weeks waiting for approval. Next quarter's change: a 48-hour approval limit, and the local slot is replaced by a second data cut from the report. Ines also notes that if a planned launch in a second country goes ahead, hours will fall below 4 and a freelancer becomes the right call.
+At the review, the tentpole produced four pieces, two of them strong, and enquiry forms mentioned the report. The local story produced one piece and no signal. The founder's opinion piece slipped three weeks waiting for approval. Next quarter's change: a 48-hour approval limit, and the local slot is replaced by a second data cut from the report. Maren also notes that if a planned launch in a second country goes ahead, hours will fall below 4 and a freelancer becomes the right call.
 
 ## Common Mistakes
 
@@ -126,7 +126,7 @@ Draw the 1-3-13 table for next quarter on one page. Fill in one tentpole, three 
 - [ ] Run both, since strong ideas are rare
 - [x] Put it on next quarter's list unless you remove something of equal size now
 - [ ] Abandon the current tentpole for the newer one
-- [ ] Cancel the weekly reactive block to make room
+- [ ] Cancel the weekly reactive block for the rest of the quarter so that both can be built
 
 **Why:** The capacity limit is what makes the plan finishable. Additions require an equal removal, and a half-built tentpole is rarely the thing to drop.
 

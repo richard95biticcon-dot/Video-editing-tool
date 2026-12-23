@@ -92,8 +92,8 @@ OPTIONS REJECTED: Keep search as it is (cost per enrolment has risen
 three quarters running). Cut search entirely (branded search terms
 still convert at $60 and stay untouched).
 
-COST: No new spend. Roughly 19 fewer search enrolments a month, which
-the webinars must replace.
+COST: No new spend. 6 tutor hours a month, and roughly 19 fewer search
+enrolments a month, which the webinars must replace.
 
 MAIN RISK: Two trials is a small sample. Capped by moving only the
 broad-term budget, for one quarter.
@@ -119,7 +119,7 @@ Pick one decision you are waiting on. Write parts 1, 2 and 7 only: the recommend
 ## Quiz
 
 ### Q1. Your memo opens with two paragraphs of market context before the recommendation. A colleague says the context is interesting. What should you do?
-- [ ] Keep the order, since context helps the reader understand
+- [ ] Keep the order, since a reader needs the market context before a recommendation can make sense to them
 - [ ] Add a summary at the end repeating the recommendation
 - [x] Move the recommendation and the ask to the top and keep only the context that supports a reason
 - [ ] Turn the context into bullet points to make it faster to read
@@ -128,8 +128,8 @@ Pick one decision you are waiting on. Write parts 1, 2 and 7 only: the recommend
 
 ### Q2. In the five-minute test, your reader asks whether you considered hiring a freelancer instead. What does that tell you?
 - [ ] The reader did not read carefully enough
-- [x] An obvious alternative is missing from the rejected options and should be added with the reason it loses
-- [ ] The recommendation should change to hiring a freelancer
+- [x] An obvious alternative is missing from the rejected options
+- [ ] The recommendation should change to hiring a freelancer, since the reader thought of it first
 - [ ] The memo needs a meeting to resolve the question
 
 **Why:** A question the approver is likely to ask belongs in the memo. Adding the alternative and why it was rejected removes a reason to delay the decision.

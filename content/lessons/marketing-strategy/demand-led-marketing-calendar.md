@@ -70,9 +70,9 @@ A flat month on the demand curve is not a gap to fill with a promotion. It is yo
 
 **Demand.** Three years of enrolments show the same shape: 24 percent of the year's sign-ups in September, 19 percent in January, 15 percent in March, and under 3 percent in each of July and December. Search interest for exam tutoring follows the same curve.
 
-**Triggers.** Parent interviews reveal three: the first school report of the year (mid-October), mock exam results (late January), and the publication of the exam timetable (March). Parents typically start looking within a week of each trigger and enrol two to three weeks later.
+**Triggers.** Parent interviews reveal four: the start of the school year (early September), the first school report of the year (mid-October), mock exam results (early January), and the publication of the exam timetable (early March). Parents typically start looking within a week of each trigger and enrol two to three weeks later.
 
-**Peaks and back-planning.** The January peak must be live when mock results arrive, in the last week of January. Greenfinch's real lead times are three weeks to produce parent guides and video, two weeks to recruit and schedule extra tutors, and one week to brief. Latest start: six weeks earlier, in mid-December. In previous years work began after the holidays, and the campaign went live as the enquiries were already tapering.
+**Peaks and back-planning.** The January peak must be live when mock results arrive, in the first full week of January. Greenfinch's real lead times are three weeks to produce parent guides and video, two weeks to recruit and schedule extra tutors, and one week to brief. Latest start: six weeks earlier, in late November. In previous years work began after the holidays, and the campaign went live as the enquiries were already tapering.
 
 **Quiet periods.** July is shaded quiet. Instead of the summer special, the team uses it to build the September campaign and collect results and parent comments from the students who just sat exams, with permission, for use in autumn.
 
@@ -101,7 +101,7 @@ Pull twelve months of orders or enquiries and write each month as a percentage o
 **Why:** Marketing has to be present during the decision window, which starts well before the purchases show up in sales data.
 
 ### Q2. Back-planning shows that the latest start date for a major campaign passed two weeks ago. What is the best response?
-- [ ] Run the full campaign and accept that it will launch late
+- [ ] Run the full campaign as designed and accept that it will go live after the decision window has opened
 - [ ] Move the peak to a later month when the team is free
 - [ ] Ask the team to compress every stage by half
 - [x] Cut the campaign down to what can be done well in the time left, or skip this peak
@@ -110,7 +110,7 @@ Pull twelve months of orders or enquiries and write each month as a percentage o
 
 ### Q3. Demand in your category is very low every August. How should August appear on the calendar?
 - [ ] As a discount month to lift sales
-- [ ] As a month identical to the others, to keep activity consistent
+- [ ] As a month planned exactly like the others, so that activity and reporting stay consistent all year
 - [x] As a scheduled quiet period used to build and review, with always-on activity still running
 - [ ] As a month with all marketing switched off
 

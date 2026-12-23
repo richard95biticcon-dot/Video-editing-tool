@@ -100,7 +100,7 @@ Pick one live brief. Write three selection criteria, then run only two batches, 
 **Why:** The pool is narrow, not small. More draws from the same prompt land in the same clusters, and a new tone changes wording rather than mechanism.
 
 ### Q2. Why should selection criteria be written before any ideas are generated?
-- [x] Otherwise you tend to shape the criteria around whichever idea you already like
+- [x] Otherwise you write them to fit a favourite
 - [ ] The model cannot generate ideas without them
 - [ ] Criteria written afterwards are always too strict
 - [ ] It makes the model produce more ideas per batch
@@ -111,6 +111,6 @@ Pick one live brief. Write three selection criteria, then run only two batches, 
 - [ ] As three concepts, because the wording and names differ
 - [ ] As zero concepts, because referral ideas are too common to count
 - [ ] As three concepts, because each would need its own design
-- [x] As one concept, because all three rest on the same mechanism of members bringing someone in
+- [x] As one concept, because the mechanism is the same
 
 **Why:** A concept is the underlying mechanism. Ideas that would lead to the same campaign count once, whatever they are called.

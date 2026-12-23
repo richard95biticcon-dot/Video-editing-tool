@@ -76,11 +76,11 @@ Please reply to confirm, or correct anything I have wrong.
 
 ## Worked Example
 
-A hypothetical marketer, Amara, is offered the first marketing manager role at Kestrel Solar, an invented residential solar installer. The salary is fair. The founder wants qualified leads to go from 60 a month to 150 within six months. Figures are illustrative.
+A hypothetical marketer, Amara, is offered the first marketing manager role at Bramwell Movers, an invented household removals company. The salary is fair. The founder wants qualified leads to go from 60 a month to 150 within six months. Figures are illustrative.
 
 Her checklist after the interviews: metric known, reporting line known (the founder), everything else unclear.
 
-On the call she learns the program budget is 2,000 a month, in the local currency, and the company currently pays about 90 per qualified lead through a lead-buying service. Her arithmetic: 90 extra leads at that cost would take roughly 8,100 a month. Even if she halved the cost per lead, the budget would cover about 44 extra leads, not 90. There is no designer, and the founder approves all ad copy.
+On the call she learns the program budget for new activity is 2,000 a month, in the local currency, and that the company currently pays about 90 per qualified lead through a lead-buying service. Her arithmetic: 90 extra leads at that cost would take roughly 8,100 a month. Even if she halved the cost per lead, the budget would cover about 44 extra leads, not 90. There is no designer, and the founder approves all ad copy.
 
 She lays out the sum and offers three options: a target of 100 leads in six months on the current budget; the 150 target with 6,000 a month and a freelance designer for ten hours a week; or 150 over twelve months with budget rising as cost per lead falls. She also asks for final say on ad copy within agreed brand rules.
 
@@ -101,19 +101,19 @@ Take 15 minutes with a role you hold or are pursuing. Copy the six-condition che
 
 ### Q1. A founder says, "We do not have a set budget; just bring me good ideas and I will approve them." How should you treat the budget condition?
 - [ ] As known, because good ideas will be funded
-- [ ] As irrelevant, since the role is mostly organic marketing
+- [ ] As irrelevant, since most of the role is organic marketing that needs no spend
 - [ ] As a sign of trust that needs no follow-up
-- [x] As unclear, and ask what was approved or refused in the past year and what range to plan within
+- [x] As unclear, and ask what was approved or refused in the past year
 
-**Why:** An unstated budget is an unknown resource against a stated target. Past approvals and a planning range turn a hope into something you can do arithmetic with.
+**Why:** An unstated budget is an unknown resource against a stated target. Past approvals turn a hope into something you can do arithmetic with.
 
 ### Q2. The target requires roughly four times the resources on offer. Which response best applies interest-based negotiation?
 - [ ] Ask for a higher salary to compensate for the risk
-- [x] Show the arithmetic and offer three options: lower target, more resources, or longer timeline
+- [x] Show the arithmetic and offer three ways to close the gap
 - [ ] Accept and plan to renegotiate after proving yourself
 - [ ] Tell the employer the target is unrealistic and wait for a revised offer
 
-**Why:** Both sides share an interest in the target being reachable. Showing the sum and offering several paths solves the shared problem; more salary leaves the job impossible.
+**Why:** Both sides share an interest in the target being reachable. Showing the sum and offering a lower target, more resources or a longer timeline solves the shared problem; more salary leaves the job impossible.
 
 ### Q3. The employer refuses all three adjustments and will not confirm anything in writing. Your alternative is a stable job you find a little dull. What does the walk-away rule say?
 - [x] Decline, because your BATNA is better than a role where target and resources cannot both be true

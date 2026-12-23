@@ -5,7 +5,7 @@ track: "marketing-ai"
 module: 5
 order: 4
 level: "intermediate"
-summary: "Build rough AI animatics to kill weak video concepts before a shoot, then apply a three-question rule for where synthetic media is acceptable in finished work."
+summary: "Build rough AI animatics to kill weak video concepts before a shoot, then apply the witness rule to decide where synthetic media is acceptable in finished work."
 objectives:
   - "Produce a rough animatic with generative video and voice and judge a concept on it before paying for production"
   - "Apply the witness rule to decide whether a finished shot needs the real person"
@@ -49,7 +49,7 @@ Ask one question of every shot and every line of audio: **is the viewer being as
 | Use in finished work | Synthetic acceptable? |
 | --- | --- |
 | Explainer narration, product walkthrough, diagrams in motion | Yes |
-| B-roll and atmosphere that depicts nothing false about the product | Yes |
+| B-roll (supporting footage cut in around the main action) and atmosphere that depicts nothing false about the product | Yes |
 | Translating or dubbing a real person, with their written consent and their approval of each version | Yes |
 | Customer testimonial or review | No: real customer, real words |
 | Results, before-and-after, demonstrations of the product working | No: real footage of the real thing |
@@ -101,7 +101,7 @@ Take the next video you plan to make. Write its shot list as six to ten lines, m
 ### Q1. A course creator wants an AI avatar of a satisfied student describing how the course changed her career, based on real survey comments. Is this acceptable?
 - [ ] Yes, because the comments are real
 - [ ] Yes, if the avatar looks clearly animated
-- [x] No, a testimonial needs the real customer delivering her own words
+- [x] No, a testimonial needs the real customer
 - [ ] No, because avatars may never appear in marketing
 
 **Why:** Viewers believe a testimonial because a specific person experienced the result. A synthetic stand-in fails the witness rule even when the underlying comments are genuine.

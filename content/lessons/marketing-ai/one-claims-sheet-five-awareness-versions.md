@@ -106,7 +106,7 @@ The owner runs the prompt for a set of five ads. The check finds three problems.
 
 | Version | Sentence | Mark |
 | --- | --- | --- |
-| Unaware | "That 3 p.m. slump is your chair's fault — and this ends it." | Stronger (a health claim excluded by C5) |
+| Unaware | "That 3 p.m. slump is your chair's fault — and this ends it." | Invented (a health claim, and C5 rules it out) |
 | Product aware | "Backed by a 10-year warranty." | Missing term (frame only; electronics 2 years) |
 | Most aware | "Free returns for 30 days." | Stronger (buyer pays shipping) |
 
@@ -131,7 +131,7 @@ Take one offer you are promoting now and fill in the five lines of the claims sh
 ### Q1. Your claims sheet says "most customers are set up within a week". The AI's problem-aware version says "be up and running in days". What is the right mark?
 - [ ] Match, because a week is made of days
 - [ ] Invented, because the sheet says nothing about setup
-- [x] Stronger, because it promises faster and to everyone
+- [x] Stronger, because it promises more than the sheet
 - [ ] Missing term, because no guarantee is mentioned
 
 **Why:** The version drops "most" and shortens the time, which enlarges the promise. Rewrite it to the sheet's scope.
@@ -148,6 +148,6 @@ Take one offer you are promoting now and fill in the five lines of the claims sh
 - [ ] The length of the guarantee
 - [ ] The number of reviews cited
 - [ ] Whether the return shipping cost is mentioned when returns are promised
-- [x] How much of the message is spent on the reader's situation before the product appears
+- [x] How much scene-setting comes before the product appears
 
 **Why:** Awareness level changes the way in and the amount of education. Promise, proof, price and terms stay fixed by the sheet.

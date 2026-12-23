@@ -81,7 +81,7 @@ The **add list** for the upside runs the other way. Rank additions by how quickl
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Saltmarsh Cycle Tours runs guided cycling holidays and spends $20,000 a month on marketing. Most bookings are made two to five months before travel.
+*Hypothetical business; numbers are illustrative.* Fellside Walking Tours runs guided walking holidays and spends $20,000 a month on marketing. Most bookings are made two to five months before travel.
 
 **Trigger metric:** bookings for departures in the next 120 days, compared with the same week last year, from the reservation system.
 
@@ -94,17 +94,17 @@ The **add list** for the upside runs the other way. Rank additions by how quickl
 | --- | --- | --- | --- | --- |
 | Short-form video test (not yet started) | $1,500 | 1 | 1 | 2 |
 | Paid social prospecting, top increment | $2,500 | 1 | 1 | 2 |
-| Travel-show stand (deposit not yet paid) | $1,000 | 1 | 2 | 3 |
 | Search ads on generic terms, weakest third | $1,500 | 1 | 1 | 2 |
+| Travel-show stand (deposit not yet paid) | $1,000 | 1 | 2 | 3 |
 | Search ads, remaining | $4,500 | 1 | 2 | 3 |
-| Cycling-magazine partnership (annual contract) | $3,000 | 3 | 2 | 5 |
+| Walking-magazine partnership (annual contract) | $3,000 | 3 | 2 | 5 |
 | Route guides and search content | $2,500 | 2 | 3 | 5 |
 | Email newsletter and past-guest program | $1,500 | 2 | 3 | 5 |
 | Freelance photographer and editor | $2,000 | 3 | 3 | 6 |
 
-The $5,000 downside saving comes from the three lines scoring 2: the unstarted video test, the top increment of social prospecting and the weakest third of search. They total $5,500, so $500 is handed back to the best-performing search campaigns. The travel-show stand survives because its lead time means dropping it would cost a full season. Content, email and the freelance team are untouched.
+The $5,000 downside saving comes from the three lines scoring 2: the unstarted video test, the top increment of social prospecting and the weakest third of search. They total $5,500, so $500 is handed back to the best-performing search campaigns. The travel-show stand and the remaining search ads, both scoring 3, are next in line only if a deeper cut is ever needed. Content, email and the freelance team are untouched.
 
-**Add list for the upside:** first $2,000 to the search campaigns with the best margin; then $1,500 to launch the video test early; then $500 toward a second past-guest referral mailing.
+**Add list for the upside:** first $2,000 to the search campaigns with the best margin; then $1,500 to pull forward the autumn-departures campaign; then $500 toward a second past-guest referral mailing.
 
 In March, bookings read 83, 84 and 82 percent. The managing director calls the downside on Monday and the changes are live by Thursday. Nobody argues about what to cut, because that argument was held in January.
 
@@ -123,7 +123,7 @@ List your five largest budget lines. Score each from 1 to 3 on reversibility and
 ## Quiz
 
 ### Q1. Revenue has fallen and you must cut a fifth of the budget this week. Which line should go first?
-- [ ] The weekly email to past customers, because it has no media cost to reverse
+- [ ] The weekly email to past customers, because it has no media cost and looks easy to restart
 - [ ] The retained content writer, because the saving is large
 - [x] An experiment that has not started and the least efficient slice of paid activation
 - [ ] An equal percentage from every line
@@ -139,8 +139,8 @@ List your five largest budget lines. Score each from 1 to 3 on reversibility and
 **Why:** It uses a leading metric, a clear threshold, a duration that filters noise and a named caller. The others are subjective, too late or too jumpy.
 
 ### Q3. Bookings are running 20 percent ahead of plan, but delivery staff are fully committed for the next three months. What should happen to the budget?
-- [x] Stay on the base budget, because the upside trigger requires capacity to serve the extra demand
-- [ ] Switch to the upside budget at once to capture momentum
+- [x] Stay on the base budget; the upside trigger requires capacity to serve the demand
+- [ ] Switch to the upside budget at once, to capture the momentum before competitors notice it
 - [ ] Switch to the downside budget to save money
 - [ ] Double activation spend while demand is strong
 

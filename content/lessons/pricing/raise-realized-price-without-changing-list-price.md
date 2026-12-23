@@ -135,7 +135,7 @@ fewest customers and write the one-line policy that would close it.
 ## Quiz
 
 ### Q1. Three accounts generate nearly all of your urgent weekend requests, which cost you overtime. Which lever comes first under the ranking rule?
-- [x] A stated rush fee, because only the customers causing the cost would pay it
+- [x] A stated fee for rush requests
 - [ ] Re-tiering all plans so the average price rises
 - [ ] Shortening payment terms for every customer
 - [ ] Raising the list price slightly for everyone

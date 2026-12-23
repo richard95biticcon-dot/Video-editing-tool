@@ -113,7 +113,7 @@ Choose your next flagship piece and draw a four-row table: owned, shared, earned
 ### Q2. Why does the shared stage come before the earned stage?
 - [ ] Social platforms always reach more people than press coverage
 - [ ] Earned media cannot happen unless a piece has gone viral
-- [x] Shared posts reveal which angle people respond to, which makes the pitch specific
+- [x] Shared posts show which angle to pitch
 - [ ] Journalists and hosts only read content they found on social platforms
 
 **Why:** The shared stage is a cheap test of angles. A pitch built on the angle that already drew a reaction is far stronger than a general announcement.

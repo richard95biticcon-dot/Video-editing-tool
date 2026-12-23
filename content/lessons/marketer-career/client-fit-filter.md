@@ -75,7 +75,7 @@ It gives a real reason, places the gap in the situation rather than in the perso
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rafael, a paid social freelancer, takes a call from Tidewater Paddle Co., a kayak tour operator planning a new luxury overnight trip. The founder is warm, decisive and has read his case studies.
+*Hypothetical business; numbers are illustrative.* Rafael, a paid social freelancer, takes a call from Loon Lake Paddle Co., a kayak tour operator planning a new luxury overnight trip. The founder is warm, decisive and has read his case studies.
 
 Working fit: 2, 2, 2, 2. Eight of eight. Under Port's rope alone, this is a yes.
 
@@ -84,9 +84,9 @@ Result fit:
 - **Offer already sells:** 0. The day tours sell well, but the overnight trip has had no bookings; it has not been tried on real customers.
 - **Decision-maker access:** 2. He is talking to her.
 - **Usable data:** 1. Bookings run through a third-party system; she can export them monthly.
-- **Budget matches goal:** 0. She wants 40 overnight bookings in the first season with $1,500 a month in ad spend, for a trip priced at $900.
+- **Budget matches goal:** 0. She wants 40 overnight bookings in the first month from $500 of ad spend, which is $12.50 a booking for an unproven $900 trip.
 
-Three of eight, with two zeros. It would also make Tidewater 45 percent of his income, above his 40 percent cap.
+Three of eight, with two zeros. It would also make Loon Lake 45 percent of his income, above his 40 percent cap.
 
 He does not send a flat no. He declines the retainer using the script and proposes a fixed three-week project instead: promote the overnight trip to past day-tour customers by email and learn whether anyone books. If past customers buy, the result-fit score changes and they talk again with evidence.
 
@@ -104,9 +104,9 @@ Copy the eight lines into a document and rewrite the four working-fit lines in y
 ## Quiz
 
 ### Q1. A prospect scores 8 of 8 on working fit. On result fit, their product has no paying customers yet and they want lead generation. What does the filter tell you to do?
-- [ ] Accept, because working fit is perfect and results will follow
+- [ ] Accept, because working fit is perfect and results usually follow a good relationship
 - [ ] Accept at a higher fee to compensate for the risk
-- [x] Decline the lead generation work and offer or refer work that tests whether the offer sells
+- [x] Decline lead generation; offer or refer work that tests whether the offer sells
 - [ ] Decline and end the conversation, since they failed the pass mark
 
 **Why:** A zero on result fit means a condition for success is missing. The useful response is the smaller engagement that addresses that condition, not more promotion of an unproven offer.
@@ -114,7 +114,7 @@ Copy the eight lines into a document and rewrite the four working-fit lines in y
 ### Q2. An existing good client offers to triple your scope, which would make them about 70 percent of your income. Your written cap is 40 percent. Which response fits the lesson?
 - [ ] Accept immediately; turning down good work is irrational
 - [ ] Refuse any increase so the cap is never breached
-- [ ] Raise the cap to 70 percent, since the client is reliable
+- [ ] Raise the cap to 70 percent, since this client has proved reliable and pays on time
 - [x] Take only what the cap allows, or accept more with a dated plan to rebalance
 
 **Why:** The cap exists so one client cannot control your income or your candor. It can be exceeded deliberately and temporarily, but not quietly rewritten when tested.

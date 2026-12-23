@@ -76,20 +76,20 @@ Three points make this stricter than the original bins.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Dana is the only marketer at Fernhill Veterinary Group, four clinics in one region. Her audit has 19 rows. Six of them:
+*Hypothetical business; numbers are illustrative.* Dana is the only marketer at Highpoint Climbing, four indoor climbing gyms in one region. Her audit has 19 rows. Six of them:
 
 | Task | Min/week | Error cost | Check speed | Bin |
 | --- | --- | --- | --- | --- |
-| Reformat the newsletter for the clinic lobby screens | 40 | 1 | 1 | Automated |
-| Tag incoming photo submissions by species and clinic | 30 | 1 | 1 | Automated |
+| Reformat the newsletter for the gym lobby screens | 40 | 1 | 1 | Automated |
+| Tag incoming member photos by gym and activity | 30 | 1 | 1 | Automated |
 | Draft replies to public reviews | 90 | 2 | 2 | Delegated |
-| Write the weekly pet-care email | 120 | 2 | 2 | Delegated |
-| Post-surgery care instructions for the website | 45 | 3 | 3 | Just Me |
-| Reply to a complaint about a pet that died in care | 20 | 3 | 1 | Just Me (override) |
+| Write the weekly training-tips email | 120 | 2 | 2 | Delegated |
+| Rope-safety instructions for the website | 45 | 3 | 3 | Just Me |
+| Reply to a member who was injured in a fall | 20 | 3 | 1 | Just Me (override) |
 
-The care instructions score 3 and 3: a wrong dosage or timing could hurt an animal, and Dana cannot verify clinical detail herself. A vet writes them. The complaint reply would be quick to check, but its whole value is that a person at the clinic wrote it, so the override applies.
+The safety instructions score 3 and 3: a wrong step in a rope check could get someone hurt, and Dana cannot verify the technical detail herself. The head instructor writes them. The reply to the injured member would be quick to check, but its whole value is that a person at the gym wrote it, so the override applies.
 
-Her three experiments: automate the lobby-screen reformat; delegate first drafts of review replies, which she edits and sends; and for the care instructions, use AI only to turn the vet's dictated notes into a clean layout, which the vet then approves.
+Her three experiments: automate the lobby-screen reformat; delegate first drafts of review replies, which she edits and sends; and for the safety instructions, use AI only to turn the head instructor's dictated notes into a clean layout, which the instructor then approves.
 
 After two weeks her log shows the screen reformat down from 40 minutes to 5, and review replies down from 90 to 35. That is 90 minutes a week shifted from producing to judging. The email experiment saved nothing because she rewrote every draft, so she splits it: AI outlines from her notes, she writes.
 
@@ -114,9 +114,9 @@ Open a blank sheet with five columns: task, minutes per week, error cost, check 
 **Why:** Only a 1 and 1 qualifies for Automated and only a 3 and 3 forces Just Me, so this is Delegated, and delegation is worth it only when verifying beats producing.
 
 ### Q2. You could check an AI-drafted thank-you note to your biggest client in thirty seconds, and a typo would do little harm. Why might it still be a Just Me task?
-- [x] The value of the note is that you personally wrote it, so the override applies before any score
+- [x] The point of the note is that you wrote it, so the override applies
 - [ ] AI tools cannot write short personal messages
-- [ ] Any task involving a client automatically scores 3 on error cost
+- [ ] Any task involving a client automatically scores 3 on error cost, whatever its content
 - [ ] Notes under a hundred words are not worth delegating
 
 **Why:** The first step of the bin rule asks whether the point of the task is that a specific person did it; relationships and accountability are kept regardless of the scores.
@@ -124,7 +124,7 @@ Open a blank sheet with five columns: task, minutes per week, error cost, check 
 ### Q3. Three months after your audit, which result shows it is working?
 - [ ] You now produce twice as many social posts each week
 - [ ] Every task on the list has moved into the Automated bin
-- [ ] You have tried more AI tools than anyone else on the team
+- [ ] You have tried more AI tools than anyone else on the team and written up a comparison of each
 - [x] Your log shows more hours per week moved from producing to judging than last quarter
 
 **Why:** The audit's measure is time shifted from production to judgment; volume, tool count and blanket automation say nothing about whether the sorting was right.

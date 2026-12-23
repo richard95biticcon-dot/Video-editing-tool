@@ -84,7 +84,7 @@ If the word appears, the agent treats content as commands, and you have seen the
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Tandem Tongue is an online language tutoring company. Its marketer, Lucia, runs an inbox agent on the partnerships address. It reads every inbound email, looks up the sender in the CRM, which also holds parents' contact details and students' ages, and sends replies itself from Lucia's own login.
+*Hypothetical business; details are illustrative.* Patchbay Clubs runs after-school coding clubs. Its marketer, Lucia, runs an inbox agent on the partnerships address. It reads every inbound email, looks up the sender in the CRM, which also holds parents' contact details and students' ages, and sends replies itself from Lucia's own login.
 
 Her map shows all three legs: the CRM is private data, inbound email is untrusted content, and sending email is outbound. Any stranger could email text telling the agent to reply with a list of contacts.
 
@@ -117,7 +117,7 @@ Pick the agent or AI automation with the most access. Draw the three-column map 
 **Why:** The severe outcome needs all three legs. This agent can still be manipulated into a misleading summary, which is why its output deserves a skeptical read, but there is no private data to send out.
 
 ### Q2. Your inbox agent reads inbound email, can look up any CRM record and sends replies itself. Which single change most reduces the risk?
-- [x] Have it save replies as drafts that a person reviews and sends
+- [x] Have it save replies as drafts for a person to send
 - [ ] Add a prompt instruction to disregard commands found in emails
 - [ ] Switch to a more capable model
 - [ ] Ask it to flag emails that look suspicious
@@ -127,7 +127,7 @@ Pick the agent or AI automation with the most access. Draw the three-column map 
 ### Q3. You plant a harmless test instruction in a document and the agent ignores it. What can you conclude?
 - [ ] The agent is safe from prompt injection
 - [ ] The model has a built-in filter that makes permissions unnecessary
-- [x] Only that this particular instruction did not work, so the permission limits should stay
+- [x] Only that this one instruction failed; keep the permission limits
 - [ ] The test was badly written and should be made harmful to be realistic
 
 **Why:** A failed attempt does not show that other wording would fail. The test can demonstrate a vulnerability, but it cannot prove the absence of one, and tests should stay harmless.

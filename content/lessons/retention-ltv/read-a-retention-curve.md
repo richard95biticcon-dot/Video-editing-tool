@@ -28,7 +28,7 @@ The standard reading, used widely in growth and product teams, is to look for th
 
 ## The Upgrade
 
-"Look for flattening" is correct and leaves you staring at a line. Three additions make it a diagnostic.
+"Look for flattening" is correct and leaves you staring at a line. You still need a way to measure flatness, a rule that links each shape to a fix, and a layout that works with few customers.
 
 ### 1. Measure flatness with step survival
 

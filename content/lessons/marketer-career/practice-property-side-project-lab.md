@@ -131,7 +131,7 @@ In 15 minutes, write a one-page plan: the property you will run, who it is for, 
 **Why:** With three changes at once there is no way to separate their effects, which is why each cycle changes one variable.
 
 ### Q2. A cycle shows no difference between two offers after three weeks. What should you do with it?
-- [x] Write it up as a portfolio entry, including your reasoning and what you would test next
+- [x] Write it up as a portfolio entry, with your reasoning
 - [ ] Leave it out of your portfolio because it did not win
 - [ ] Present it with a more favorable metric so it looks like progress
 - [ ] Extend the test until one offer pulls ahead

@@ -109,7 +109,7 @@ The new chain has four milestones:
 
 Message 1 arrives on the delivery scan: "Plant your three pods tonight; it takes six minutes and you will see sprouts in about a week. Scan the code inside the lid when the light is on." When the scan arrives, message 2 opens with "Your garden is running" and asks only for the sprout check.
 
-After a month, 50 kits have been delivered. Step 1 was completed by 41 customers (82 percent), step 2 by 24 of those 41 (59 percent). The stall message for step 2 recovered only 3 of 17. That points at the step, not the copy: several replies say sprouts appeared but they did not see why a photo mattered. The team changes step 2 to a single tap and moves the photo to an optional extra.
+After a month, 50 kits have been delivered. Step 1 was completed by 41 customers (82 percent), step 2 by 24 of those 41 (59 percent) before any stall message went out. The stall message for step 2 went to the other 17 and recovered only 3. That points at the step, not the copy: several replies say sprouts appeared but they did not see why a photo mattered. The team changes step 2 to a single tap and moves the photo to an optional extra.
 
 ## Common Mistakes
 
@@ -126,19 +126,19 @@ Take your current first onboarding email. Underline every request in it. Rewrite
 
 ### Q1. A customer completed step 2 of your onboarding on the day they bought. Your calendar sequence will send the step 2 instructions on day 3. What is the best fix?
 - [ ] Send step 2 instructions on day 1 instead
-- [x] Trigger the step 3 message on completion of step 2, opening with a line that acknowledges what they did
+- [x] Trigger the step 3 message when step 2 is completed
 - [ ] Add "ignore this if you have already done it" to every email
 - [ ] Combine all steps into one long email on day 1
 
-**Why:** A completion trigger keeps pace with the customer and never asks for what is already done. Disclaimers and combined emails keep the calendar's flaws.
+**Why:** A completion trigger, opening with a line that acknowledges what they did, keeps pace with the customer and never asks for what is already done. Disclaimers and combined emails keep the calendar's flaws.
 
 ### Q2. Step 3 has a 35 percent completion rate, and its stall message recovers almost nobody. What does this most likely indicate?
 - [ ] The subject lines need more urgency
 - [ ] Customers are not opening emails
 - [ ] The stall message should be sent three more times
-- [x] The step itself is too large or unclear and should be shrunk or redesigned
+- [x] The step itself is too large or unclear
 
-**Why:** When offering help, a smaller version and a human contact still does not move people, wording is not the constraint. The step is.
+**Why:** When an offer of help, a smaller version and a human contact still do not move people, wording is not the constraint. The step is, so shrink or redesign it.
 
 ### Q3. A personal trainer with 20 clients and no software wants behavior-triggered onboarding. What is the most workable signal design?
 - [ ] It cannot be done without an app that tracks usage

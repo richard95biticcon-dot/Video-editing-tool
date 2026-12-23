@@ -32,7 +32,7 @@ The law says who to avoid without saying how to find them. Customers you have al
 
 ### Half one: the fit profile
 
-Pull two groups. **Early leavers** left within their first 90 days. **Stayers** have been with you a year or more. For each customer, record traits that were known *at the time of sale*: lead source, entry offer or discount, their starting situation, who made the decision, what they used before, and the stated reason they bought.
+Pull two groups. **Early leavers** left within their first 90 days. **Stayers** have been with you a year or more. For each customer, record traits that were known *at the time of sale*: lead source (the channel that brought them to you), entry offer or discount, their starting situation, who made the decision, what they used before, and the stated reason they bought.
 
 For each trait, compare how common it is in each group. Keep the three to five traits with the widest gap. Score a new prospect one point for each risk trait present.
 
@@ -90,7 +90,7 @@ The expectation-gap audit finds two rows that matter:
 | "Marathon-ready in 12 weeks, whatever your starting point" | Plans assume the runner already covers about 15 miles a week | "A 16-week marathon plan for runners already covering 15 miles a week" |
 | "A coach in your pocket, any time" | Coaches reply within one working day | "Your coach replies within one working day and adjusts your plan every week" |
 
-Baseline early-churn rate by source: paid social with the promotion 44%, organic search 21%, running-club partnerships 9%. The half-price promotion is withdrawn from cold audiences. The founder will read the same three figures again once the first filtered sign-ups pass 90 days.
+Baseline early-churn rate by source: paid social with the promotion 44%, organic search 21%, running-club partnerships 9%. The half-price promotion is withdrawn from ads shown to people who have never heard of Stride. The founder will read the same three figures again once the first filtered sign-ups pass 90 days.
 
 ## Common Mistakes
 
@@ -107,7 +107,7 @@ List your last ten customers who left within 90 days and ten who have stayed a y
 ## Quiz
 
 ### Q1. Your comparison shows 70% of early leavers bought through a steep first-month discount, against 15% of stayers. Sign-ups from that discount are your largest source. What is the best next step?
-- [ ] Extend the discount to three months so they stay longer
+- [ ] Extend the discount to three months so those customers stay past the risky period
 - [ ] Keep it, since it is the biggest source of sign-ups
 - [x] Report early-churn rate for that source separately and restrict or redesign the discount
 - [ ] Send those customers more onboarding emails
@@ -123,9 +123,9 @@ List your last ten customers who left within 90 days and ten who have stayed a y
 **Why:** The gap between promise and delivery is creating the churn. Either side can move, but they have to match; hiding the timing just relocates the surprise.
 
 ### Q3. After tightening the filter, monthly sign-ups fall by a fifth. How should you judge whether it worked?
-- [x] Compare early-churn rate by lead source once the new customers have passed 90 days
+- [x] Compare early-churn rate by lead source after 90 days
 - [ ] Reverse the filter immediately, since sign-ups are the goal
-- [ ] Compare total revenue for the month against last month
+- [ ] Compare total revenue for the month against the month before the change
 - [ ] Ask the sales team whether leads feel better
 
 **Why:** The filter is meant to remove sales that would have churned early, so fewer sign-ups is expected. The proof is whether a smaller share of each source's customers leave in their first 90 days.

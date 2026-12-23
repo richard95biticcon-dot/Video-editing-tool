@@ -47,7 +47,7 @@ Judge the stage by what the person did just before arriving.
 | What they did | Stage |
 | --- | --- |
 | Searched your brand name, clicked from your customer or buyer emails, returned from a cart | Most aware |
-| Clicked from your newsletter, a retargeting ad, or a review of your product | Product aware |
+| Clicked from your newsletter, a retargeting ad (one shown to people who have already visited your site), or a review of your product | Product aware |
 | Searched a category term or a comparison ("best X for Y") | Solution aware |
 | Searched a symptom or question, or clicked an ad that names a frustration | Problem aware |
 | Was interrupted by an ad or post about something else they care about | Unaware |
@@ -64,7 +64,7 @@ Block names follow *The 12-Block Sales Letter Map: Give Every Section One Job*. 
 | Product aware | Proof and what makes it different | Problem; keep mechanism brief | About half |
 | Solution aware | Mechanism: why this approach beats the alternatives they are comparing | Problem to a few lines | About three quarters |
 | Problem aware | Problem, in their words, then mechanism | Nothing; hold price until late | Full page |
-| Unaware | A story or observation about something they already care about, leading to the problem | Nothing | Full page plus the lead-in, or a separate pre-sell |
+| Unaware | A story or observation about something they already care about, leading to the problem | Nothing | Full page plus the lead-in, or a separate pre-sell page (a short article that introduces the problem before the sales page) |
 
 Compress means reduce to a line or two that a knowledgeable reader can nod at. It does not mean delete the guarantee or the terms; those stay on every version.
 
@@ -102,7 +102,7 @@ The two largest sources are stages 4 and 2: two apart. The split rule says build
 - **Version A, for the ads:** keeps the problem opening, moves into how automatic waitlists refill cancelled slots, then proof, then the offer.
 - **Version B, for the newsletter:** opens with a short case from a 40-horse yard and a three-row comparison with a generic calendar tool. The problem section becomes one sentence. The offer appears by the second screen.
 
-Search traffic at 15% goes to Version A, following the "less aware when in doubt" rule, with a jump link to plans.
+Search traffic, at 15%, sits one stage from each version. It goes to Version A, the less aware of the two, with a jump link to plans: a reader can skip an explanation they do not need, but cannot supply one the page left out.
 
 Both versions share everything from the offer down, so there is one offer section to maintain. Reading conversion by source after the change will show whether the long problem section was what subscribers were scrolling past.
 
@@ -128,17 +128,17 @@ Open your analytics for one sales page and write down the top three sources by v
 **Why:** Brand-plus-pricing searchers are most aware. They need the deal; the problem section is something they must scroll past.
 
 ### Q2. Your two largest sources are a cold ad naming a frustration (problem aware) and a category-term search (solution aware). What does the split rule recommend?
-- [ ] Two fully separate pages with different offers
+- [ ] Two fully separate pages, each with its own offer, price and guarantee
 - [ ] One page written for the search traffic only
 - [ ] Remove the problem section for everyone
-- [x] One page written for the problem-aware source, with a jump link for readers who already know the category
+- [x] One page for the problem-aware source, with a jump link for the others
 
 **Why:** The stages are adjacent, so one page serves both. It is built for the less aware source, and the jump link lets the others skip ahead.
 
 ### Q3. A marketer says their audience is "product aware" because they sell to experienced professionals. What is wrong with that reasoning?
-- [x] Awareness is about what this visitor knows of this problem and product on this visit, shown by what they did before arriving
+- [x] Awareness belongs to the visit, and is shown by what the person did just before arriving
 - [ ] Professionals are always unaware
-- [ ] Awareness stages only apply to consumer products
+- [ ] Awareness stages were designed for consumer products and do not carry over to professional buyers
 - [ ] Experienced buyers never read long pages
 
 **Why:** Expertise in a field says nothing about whether someone has heard of your product. The click that brought them is the evidence.

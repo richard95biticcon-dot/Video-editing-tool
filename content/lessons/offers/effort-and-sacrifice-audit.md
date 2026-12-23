@@ -120,14 +120,14 @@ Write down the steps a new customer takes in their first week, in their words. S
 
 ### Q1. Members of a public-speaking course watch every lesson but few ever post the practice video the course asks for in week two. Which cost is most likely the peak?
 - [ ] Money, because recording needs equipment
-- [ ] Time, because the video is two minutes long
+- [ ] Time, because recording, checking and uploading a video takes longer than watching a lesson
 - [ ] Physical effort, because they must stand up
 - [x] Social cost, because they must show unpolished work to a group
 
 **Why:** They have time and attention for the lessons, and the task itself is short. Exposing a weak first attempt to peers is the heavy cost, so the fix is privacy or a lower-stakes first submission.
 
 ### Q2. Your audit shows one step scoring 3 on mental effort and six steps scoring 1 on time. What do you fix first?
-- [ ] The six time costs, because there are more of them
+- [ ] The six time costs, because together they add up to more than the single mental-effort score
 - [x] The mental-effort step, because the highest single cost is where customers stop
 - [ ] Nothing, because the average score is low
 - [ ] The price, to compensate for the effort

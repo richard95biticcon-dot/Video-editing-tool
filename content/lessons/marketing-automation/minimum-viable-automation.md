@@ -81,19 +81,19 @@ One override: if a single exception could harm a customer or break a legal or co
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Commercial Cleaning serves offices and clinics. The operations lead, Dana, has sketched a 14-step nurture flow and has not launched it in three months. She sets it aside and scores four candidates:
+*Hypothetical business; numbers are illustrative.* Northgate Commercial Cleaning serves offices and clinics. The operations lead, Dana, has sketched a 14-step nurture flow (a series of messages for leads who are not ready to buy) and has not launched it in three months. She sets it aside and scores four candidates:
 
 | Candidate | Closeness | Volume | Product |
 | --- | --- | --- | --- |
 | When a quote form is submitted, create a call task for the estimator | 3 | 3 | 9 |
 | When a guide is downloaded, start a five-email series | 1 | 2 | 2 |
-| When a contract is 60 days from renewal, alert the account manager | 3 | 1 | 3 |
+| When a contract is 60 days from renewal, alert the account manager | 2 | 1 | 2 |
 | When a site walk-through is completed, send a thank-you message | 2 | 2 | 4 |
 
 The quote-form task wins. Her spec:
 
 - **Trigger:** a quote request form is submitted.
-- **Action:** create a task for the estimator with the form answers attached and send a notification to the estimator's phone, within one minute.
+- **Action:** create a call task for the estimator, with the form answers attached, within one minute.
 - **Owner:** Dana.
 - **Success metric:** share of quote requests called within one business hour, now 40 percent, target 80 percent in 30 days.
 - **Out of scope:** after-hours requests, existing customers, requests outside the service area.
@@ -119,7 +119,7 @@ Write four "when X, then Y" candidates, score each on closeness to revenue and v
 ### Q1. Which candidate should a business with steady daily inquiries build first?
 - [ ] A birthday greeting sent to past customers once a year
 - [ ] A six-branch nurture sequence for newsletter subscribers
-- [x] A task and alert for the salesperson whenever a pricing request comes in
+- [x] A call task for the salesperson whenever a pricing request comes in
 - [ ] A quarterly reminder to update the email footer
 
 **Why:** A pricing request scores highest on both closeness to revenue and volume, so it gives the fastest, clearest evidence of whether the automation works.
@@ -133,7 +133,7 @@ Write four "when X, then Y" candidates, score each on closeness to revenue and v
 **Why:** A single harmless exception is not yet a pattern; logging it keeps the evidence while avoiding complexity built for a rare case.
 
 ### Q3. Your draft spec says: "Trigger: when a form is submitted or a call is missed. Action: send a text and create a task and add to the newsletter." What is the problem?
-- [x] It describes several automations at once, so you will not know which part works or fails
+- [x] It describes several automations at once
 - [ ] It has too few actions to be worth building
 - [ ] A spec should not name the channels used
 - [ ] Triggers should always be based on time, not events

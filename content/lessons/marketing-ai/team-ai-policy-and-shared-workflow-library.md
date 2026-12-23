@@ -96,7 +96,7 @@ The anonymous survey shows eight of nine people use AI weekly, across six differ
 
 Leandro writes the one-pager. Tools: two approved products on business plans. Data: client booking data and unreleased menus are on the never list. Review: all client-facing copy gets a second reader. Disclosure: he checks the client agreements, finds two that require notice of AI-assisted work, and adds a standard line to the agency's proposals describing how AI is used and that a named person reviews everything. Accountability: the account lead owns what ships.
 
-The first session shows a junior designer's workflow for turning a client's event calendar into a month of social captions. Within six weeks the library has seven cards. Three have been reused by non-authors; the captions card by four people. Two cards have had no outside use, and when asked, a colleague says one depends on a brand file that lives on the author's laptop. The file moves to the shared drive.
+The first session shows a junior designer's workflow for turning a client's event calendar into a month of social captions. Within six weeks the library has seven cards. Three have been reused by non-authors; the captions card by four people. The other four have had no outside use yet. Leandro asks about one of them, and a colleague says it depends on a brand file that lives on the author's laptop. The file moves to the shared drive.
 
 ## Common Mistakes
 
@@ -131,7 +131,7 @@ Copy the five-section template and fill in sections 2 and 5 for your team as it 
 ### Q3. An AI-drafted client email goes out with a wrong price. Under the policy, who is accountable?
 - [ ] The AI tool vendor
 - [ ] Nobody, since it was a machine error
-- [x] The person who sent it, who owns the asset however it was produced
+- [x] The person who sent it
 - [ ] The colleague who wrote the original prompt
 
 **Why:** The accountability section assigns ownership to whoever publishes. Using AI changes how the work is made, not who answers for it.

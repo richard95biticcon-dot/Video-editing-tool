@@ -127,8 +127,8 @@ Pick one live page. Copy its headline, subheads, captions, bold lines and button
 
 ### Q1. A page's extracted skim layer reads: a strong promise headline, then "Features", "FAQ", "Pricing", and a button saying "Get started for $49". Which check fails most clearly?
 - [ ] Promise
-- [x] Proof
 - [ ] Action
+- [x] Proof
 - [ ] None; the layer is complete
 
 **Why:** The headline gives the promise and the button gives offer and action, but nothing in the layer offers a reason to believe. Any proof is buried in paragraphs.
@@ -142,9 +142,9 @@ Pick one live page. Copy its headline, subheads, captions, bold lines and button
 **Why:** It is a specific statement the reader could check or dispute. The others are labels or generic phrases that could sit on any competitor's page.
 
 ### Q3. Why does usability research on scanning change how you should treat Kennedy's two kinds of reader?
-- [x] Most visitors scan first, so the skim layer decides whether the detailed copy is read at all
 - [ ] It shows that nobody reads long copy, so the body can be deleted
+- [x] Most visitors scan first, so the skim layer decides whether the rest is read
 - [ ] It proves skimmers never buy
-- [ ] It means subheads should be removed to force careful reading
+- [ ] It means subheads and bold lines should be removed, so that scanners are forced to read carefully
 
 **Why:** Scanner and reader are often the same person at two moments. The skim layer must both sell on its own and earn the closer read.

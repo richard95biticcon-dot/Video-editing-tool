@@ -37,13 +37,13 @@ Put the two together and you get a graded plan with three parts.
 
 ### 1. The dial ladder
 
-Stay on a rung until you have completed it on three separate days, then climb. Never skip a rung, and never stay on one for comfort.
+Stay on a rung until you have completed it on three separate days, then climb. A day is complete when you have made at least five dials on rungs 1 and 2, or hit your no quota (below) on rungs 3 and 4. Never skip a rung, and never stay on one for comfort.
 
 | Rung | Who you call | What you ask | Why it is on this rung |
 | --- | --- | --- | --- |
 | 1 | Businesses you will never sell to | A factual question (opening hours, who handles a task) | Practises dialing and speaking with nothing at stake |
 | 2 | Current or past customers | One question about how things are going | A friendly voice, and it is useful in its own right |
-| 3 | Your lowest-priority prospects | Your real opener and ask | Real rejection, but losing the account costs little |
+| 3 | Your lowest-priority prospects | Your real opener (the first sentences of the call) and ask (the request you make) | Real rejection, but losing the account costs little |
 | 4 | Your best-fit prospects | Your real opener and ask | The actual job, now with dozens of calls behind you |
 
 ### 2. The no quota
@@ -68,16 +68,16 @@ Your daily log needs only three numbers: dials, conversations, nos collected.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Dara runs Saltmarsh Kitchen, a catering company that wants standing lunch orders from offices of 30 to 150 people. She has a list of 200 office managers and has called none of them in six weeks. Her tick is "I keep researching": she reads each company's careers page before deciding it is too late in the day to ring.
+*Hypothetical business; numbers are illustrative.* Nell runs Saltmarsh Kitchen, a catering company that wants standing lunch orders from offices of 30 to 150 people. She has a list of 200 office managers and has called none of them in six weeks. Her tick is "I keep researching": she reads each company's careers page before deciding it is too late in the day to ring.
 
 Her ladder:
 
-- **Rung 1:** ten venue-hire businesses, asking whether they allow outside caterers.
-- **Rung 2:** twelve past wedding and event clients, asking how the food went down with guests.
-- **Rung 3:** forty offices outside her delivery sweet spot.
+- **Rung 1:** fifteen venue-hire businesses, asking whether they allow outside caterers.
+- **Rung 2:** sixteen past wedding and event clients, asking how the food went down with guests.
+- **Rung 3:** the 140 offices outside her delivery sweet spot.
 - **Rung 4:** the sixty offices within two miles of her kitchen.
 
-Week one, rungs 1 and 2: 31 dials, 19 conversations, no real rejection, and two past clients mention their workplaces. Week two, rung 3, quota of five nos a day: 68 dials, 17 conversations, 14 nos, 2 tasting requests. She notices that the fourteenth no felt like nothing. Week three she moves to rung 4 with the same quota and the same sixty-second gap.
+Days 1 to 6, three on each of rungs 1 and 2: 31 dials, 19 conversations, no real rejection, and two past clients mention their workplaces. Days 7 to 9, rung 3, quota of five nos a day: 54 dials, 19 conversations, 15 nos, 2 tasting requests. She notices that the fifteenth no felt like nothing. On day 10 she moves to rung 4 with the same quota and the same sixty-second gap.
 
 Her research habit did not vanish. It is now fenced into ten minutes.
 
@@ -104,8 +104,8 @@ On one page, write your escape route at the top, then draw the four-rung table a
 **Why:** The escape route is over-preparation, so the fix is a hard limit on preparation plus low-stakes calls that make dialing routine.
 
 ### Q2. Why set a daily target of collected nos instead of booked meetings?
-- [x] It rewards the behaviour you control and turns the feared outcome into progress
-- [ ] Nos are more valuable than meetings in the long run
+- [x] It counts attempts, which you control, not outcomes
+- [ ] Nos are more valuable to a business than meetings in the long run
 - [ ] It lets you count unanswered calls as successes
 - [ ] Meetings cannot be measured accurately
 

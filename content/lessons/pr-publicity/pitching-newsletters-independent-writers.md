@@ -50,7 +50,7 @@ A solo writer has no researcher and no editor. Three things raise your odds.
 3. **Offer an exclusive data cut.** One slice of your own numbers that nobody else gets, relevant to their particular readers.
 
 ```text
-Subject: For "Numbers Corner": [the finding in under ten words]
+Subject: For [section name]: [the finding in under ten words]
 
 Hi [name],
 
@@ -117,8 +117,8 @@ Send this one question to five customers today: "What do you read or listen to e
 ## Quiz
 
 ### Q1. A solo newsletter with 2,500 subscribers is named by most of your customers. A national magazine with a far larger audience is named by almost none. Where should your next pitch go?
-- [ ] The magazine, because reach is what coverage is for
-- [x] The newsletter, because your buyers actually read and trust it
+- [ ] The magazine, because reach is what coverage is for and it has far more
+- [x] The newsletter, because your buyers read and trust it
 - [ ] Neither; wait until the newsletter grows
 - [ ] Both, with the same press release
 
@@ -126,9 +126,9 @@ Send this one question to five customers today: "What do you read or listen to e
 
 ### Q2. A newsletter writer says they will mention your product if you give them a free annual licence. What is the right way to handle this?
 - [ ] Accept and ask them not to mention the licence
-- [ ] Accept and count it as earned coverage in your report
+- [ ] Accept and count it as earned coverage in your report, since no cash changed hands
 - [ ] Offer cash instead, since that is cleaner
-- [x] Treat it as a sponsored arrangement that must be clearly disclosed to readers, or decline
+- [x] Treat it as sponsored: disclose it clearly to readers, or decline
 
 **Why:** A free licence is something of value given in return for a mention, so it is not independent coverage. Readers should be told, and rules in many countries require it.
 

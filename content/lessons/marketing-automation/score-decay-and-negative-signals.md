@@ -101,7 +101,7 @@ Work out your median sales cycle from recent wins and write three numbers on one
 ## Quiz
 
 ### Q1. Your median sales cycle is 80 days. Under the starting schedule, what is a demo-video view from 30 days ago worth?
-- [ ] Full points, because it is within the sales cycle
+- [ ] Full points, because 30 days is well inside the 80-day cycle and the lead may still be deciding
 - [ ] Zero, because it is more than two weeks old
 - [x] Half points, because it falls between one-quarter and one-half of the cycle
 - [ ] Double points, because the lead is close to deciding

@@ -108,7 +108,7 @@ Spend 15 minutes pulling four numbers from the last 30 days: reached, engaged, e
 ## Quiz
 
 ### Q1. A newsletter creator's sales page for a paid workshop gets strong traffic from her own subscribers, who read to the bottom, but almost nobody clicks to register. Where does the tree point?
-- [ ] Branch A, because she needs a larger audience
+- [ ] Branch A, because she needs a larger audience than her own subscribers to judge the page fairly
 - [x] Branch B, because qualified people are paying attention without taking the next step
 - [ ] Branch C, because buyers lack belief
 - [ ] Branch D, because the workshop under-delivers
@@ -124,7 +124,7 @@ Spend 15 minutes pulling four numbers from the last 30 days: reached, engaged, e
 **Why:** The hand-picked test shows the message works on the right people. The original campaign failed because of who received it, so the audience source is the first change.
 
 ### Q3. A coaching program closes about half of its sales calls, but a third of clients ask for refunds in the first month, saying it was not what they expected. What is the right first move?
-- [ ] Add more proof and a stronger guarantee to close even more calls
+- [ ] Add more proof and a stronger guarantee so that the other half of the sales calls close as well
 - [ ] Rewrite the ads to attract a bigger audience
 - [x] Bring the promise made in selling into line with what the program actually delivers
 - [ ] Lower the price so refunds cost less

@@ -105,7 +105,7 @@ Run the readiness test now. Write the four questions on one page, answer each wi
 **Why:** Only directly reachable subscribers count as owned. Forty buyers at 2 percent needs about 2,000 active subscribers.
 
 ### Q2. Six months into a sponsored newsletter, sponsorship income is growing, but content-sourced qualified leads have fallen for two months as media hours climbed. What should happen?
-- [x] Freeze the media work at its current stage and return hours to pipeline content
+- [x] Freeze the media work at its current stage
 - [ ] Raise sponsorship prices to make up for the lost leads
 - [ ] Carry on, since the newsletter is now profitable on its own
 - [ ] Shut the newsletter down permanently

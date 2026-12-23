@@ -88,13 +88,13 @@ Compliments are pleasant and unreliable. Track three things per client instead: 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Keiko is a freelance content strategist. Her largest client is Lingua Loft, an online language school for adults, where she reports to the head of growth, Andre.
+*Hypothetical business; numbers are illustrative.* Keiko is a freelance content strategist. Her largest client is Chordwise, an online music school for adult beginners, where she reports to the head of growth, Andre.
 
 Her scores: credibility 4 (he acts on most recommendations), reliability 4, self-orientation 4. Intimacy is a 2. In eight months Andre has never told her anything difficult, and she learned about a budget cut from a calendar cancellation.
 
-Her one behavior: in their next call she asks, "What are you being asked to prove to leadership this quarter?" Andre admits that leadership doubts content brings in paying students at all and that he has no way to show it. That changes her work. Her next weekly update reads, under recommendations: "Pause two of the four monthly articles and put that time into tracking which articles lead to trial lessons. This cuts my writing hours by roughly a third for six weeks."
+Her one behavior: in their next call she asks, "What are you being asked to prove to leadership this quarter?" Andre admits that leadership doubts content brings in paying students at all and that he has no way to show it. That changes her work. Her next weekly update reads, under recommendations: "Pause two of the four monthly articles and put that time into tracking which articles lead to trial lessons. This cuts my writing hours by roughly half for six weeks."
 
-Andre forwards the update to his director unedited. Three months later the retainer is renewed with reporting added to her scope, and he introduces her to a former colleague. Two of the three trust behaviors, from one question and a consistent update.
+Andre forwards the update to his director unedited. Three months later the retainer is renewed with reporting added to her scope, and he introduces her to a former colleague. All three trust behaviors, from one question and a consistent update.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Choose your most important client. Score the four factors with the table questio
 
 ### Q1. A client is consistently friendly and says your work is "great," but in fourteen months has never expanded your scope or referred anyone, and quietly ignores about half your recommendations. What should you conclude?
 - [ ] Trust is high; the praise shows it
-- [x] Something in the equation is low, most likely credibility, and you should re-score using behavior
+- [x] Something in the equation is low, probably credibility; re-score it
 - [ ] The client simply has no budget, so nothing can be learned
 - [ ] You should ask them directly for a referral to test the relationship
 
@@ -121,8 +121,8 @@ Choose your most important client. Score the four factors with the table questio
 ### Q2. Your data shows a client's paid social spend is not paying back, and managing it is a third of your retainer. Which update line fits the lesson?
 - [ ] Leave it out this week and wait for more data to be certain
 - [ ] Recommend increasing the budget to give the channel a fair test
-- [ ] Mention the numbers under results and make no recommendation
-- [x] Recommend pausing the channel, say it reduces your hours, and say where the budget would do more
+- [ ] Mention the numbers under results, make no recommendation and let the client decide
+- [x] Recommend pausing the channel and say that it reduces your hours
 
 **Why:** Recommending against your own scope when the evidence supports it is the clearest demonstration of low self-orientation, the factor that divides all the others.
 

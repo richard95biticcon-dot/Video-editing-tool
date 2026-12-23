@@ -84,11 +84,11 @@ Minus baseline:                             - $1,045
 Minus peak revenue lost:          1 x $95 = -   $95
 Incremental revenue per week:                 $435
 Per slow slot (36):                           about $12
-Minus extra therapist pay:        10 x $35 = - $350
-Left over per week:                            $85
+Minus extra therapist pay:         9 x $35 = - $315
+Left over per week:                           $120
 ```
 
-Twenty-one redemptions produced $85 a week. The time fence did not stop regulars from simply paying less.
+Therapist pay covers nine sessions, not ten: ten extra midday sessions, less the one evening session no longer given. Twenty-one redemptions produced $120 a week. The time fence did not stop regulars from simply paying less.
 
 **Second version: add a specific-service fence.** The $75 price is withdrawn. In its place is the Midday Reset, a 45-minute back, neck and shoulder session at $65, sold only in those slots and booked at least 24 hours ahead. The 60-minute massage is $95 at every hour.
 
@@ -101,7 +101,7 @@ Minus therapist pay: 9 x $35            = $315
 Left over per week:                       $270
 ```
 
-Fewer redemptions, three times the gain.
+Fewer redemptions, more than twice the gain.
 
 ## Common Mistakes
 

@@ -103,8 +103,8 @@ Open your last ten enquiries or call notes and copy out every phrase describing 
 ## Quiz
 
 ### Q1. A careers coach writes: "From feeling stuck to feeling confident about your career in 30 days." Which slot most needs rework?
-- [ ] The time frame, because 30 days is too short for any outcome
-- [x] The visible marker, because nothing in the sentence could be observed or counted by someone else
+- [ ] The time frame, because 30 days is too short for any meaningful career outcome
+- [x] The visible marker, because nothing in it could be observed or counted
 - [ ] The starting state, because "stuck" is too informal
 - [ ] None; emotional outcomes are the strongest ones
 
@@ -121,7 +121,7 @@ Open your last ten enquiries or call notes and copy out every phrase describing 
 ### Q3. A web designer's draft outcome says "a conversion-optimised site". Enquiries say "people visit but nobody gets in touch". What is the best next move?
 - [x] Rebuild the end state around the buyer's phrase, such as enquiries arriving from the site each week
 - [ ] Keep the draft, because it is the accurate professional term
-- [ ] Add a definition of conversion optimisation under the headline
+- [ ] Keep the draft and add a plain-language definition of conversion optimisation under the headline, so buyers learn the term
 - [ ] Replace it with a longer list of the site's features
 
 **Why:** The first test is whether the buyer would phrase it this way. Their words name the result they are paying for; the technical term names your method.

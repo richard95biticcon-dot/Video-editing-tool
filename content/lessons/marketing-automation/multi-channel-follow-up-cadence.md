@@ -110,7 +110,7 @@ Export your last 50 inbound leads with every outbound attempt and the first repl
 ### Q1. A lead replies to your step 2 text with a question. An hour later the step 3 email goes out asking if they are still interested. What should you fix?
 - [ ] Shorten the delay before step 3
 - [ ] Move step 3 to SMS
-- [ ] Rewrite the step 3 email to be friendlier
+- [ ] Rewrite the step 3 email so it reads well even when the lead has already replied
 - [x] Make a reply on any channel a stop event for the whole cadence
 
 **Why:** The cadence had no shared stop switch. A reply anywhere must halt every remaining automated step and hand the conversation to a person.
@@ -119,7 +119,7 @@ Export your last 50 inbound leads with every outbound attempt and the first repl
 - [x] An email, because consent for texting is missing and nothing urgent was requested
 - [ ] A text, because texts are read faster
 - [ ] A call task within five minutes
-- [ ] A text and an email together to increase the odds
+- [ ] A text and an email together, since they supplied the phone number themselves and two channels raise the odds
 
 **Why:** Consent is a gate that rules out SMS. A guide download is low intent and low urgency, so a lighter automated email is the right fit.
 

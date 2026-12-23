@@ -81,7 +81,7 @@ The owner defines the market as the roughly 40,000 dog-owning households within 
 
 The rows sum to 40,000. Ten non-customers the owner can describe each fit one row. There is no leftover row.
 
-The persona turns out to be the smallest segment in the market. It is also the most valuable, and Tailgate already holds 14% of it alongside five competitors. The grid shows two things the persona hid: a walker-and-sitter segment worth nearly as much where Tailgate is almost absent, and 13,000 home-alone households, growing as offices call staff back, whom a five-day package was never designed for.
+The persona turns out to be the smallest segment in the market. It is also the most valuable, and Tailgate already holds 14% of it alongside five competitors. The grid shows two things the persona hid: a walker-and-sitter segment worth about two-thirds as much where Tailgate is almost absent, and 13,000 home-alone households, growing as offices call staff back, whom a five-day package was never designed for.
 
 The grid does not say which to pursue. It makes the question visible, with numbers, for the first time.
 

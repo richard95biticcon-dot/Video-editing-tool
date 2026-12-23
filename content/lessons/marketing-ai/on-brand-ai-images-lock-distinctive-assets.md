@@ -75,7 +75,7 @@ The rights check is educational, not legal advice. Terms differ between tools, a
 3. **Choose three to five reference images** from your own past work that best represent the look you want repeated.
 4. **Write the style block and exclusions** in the sheet. Keep it to one page and put a name and date on it.
 5. **Generate the variable layer only**, attaching the references and pasting the style block each time.
-6. **Run the rejection checklist** at full size. Regenerate rather than repair an image that fails two or more checks.
+6. **Run the rejection checklist** at full size. A failed image is rejected. Regenerate it; retouch only when one small flaw can be removed cleanly, then run the checklist again.
 7. **Composite the locked layer** in your design tool, then view the final next to three recent brand images to confirm it looks like a sibling.
 
 ## Worked Example
@@ -108,12 +108,12 @@ Open a blank page and write two lists: every visual element that makes your bran
 - [ ] Keep it, since it reinforces the brand
 - [ ] Ask the model to make the emblem closer to the real logo
 - [ ] Crop the image so the emblem is partly hidden
-- [x] Reject or remove it, and add the real logo from the master file
+- [x] Reject it; the real logo is added from the master file
 
 **Why:** Logos are in the locked layer. A near-miss version weakens the consistent cue that recognition depends on.
 
 ### Q2. With your logo and frame hidden, a generated image looks like something any competitor could post. What does that tell you?
-- [x] The variable layer is generic and needs stronger references and style guidance
+- [x] The variable layer is generic and needs stronger references
 - [ ] The image is fine, because the locked layer will carry the branding
 - [ ] The model you are using is too old
 - [ ] You should add more adjectives about the brand personality to the prompt

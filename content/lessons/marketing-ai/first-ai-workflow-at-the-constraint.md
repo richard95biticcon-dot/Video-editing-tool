@@ -110,7 +110,7 @@ List the steps from brief to shipped for one asset type your team makes. Next to
 
 ### Q1. A team's legal reviewer has 22 emails waiting for approval. The team proposes an AI workflow that doubles the number of email drafts produced each week. What is the likely result?
 - [ ] Twice as many emails are sent
-- [x] The approval queue grows and the number of emails sent stays about the same
+- [x] The approval queue grows and emails sent stay about the same
 - [ ] The legal reviewer works faster because there is more to review
 - [ ] Cycle time falls because drafting is quicker
 
@@ -125,7 +125,7 @@ List the steps from brief to shipped for one asset type your team makes. Next to
 **Why:** 10 x ((60 x 0.5) - 20) = 10 x 10 = 100. The verification discount and the review cost remove most of the apparent saving.
 
 ### Q3. Your highest-scoring candidate is Neutral and reformats approved case studies into sales one-pagers. Your second-highest is in the Relieves class and pre-checks case studies before the founder approves them. Which do you build first?
-- [x] The pre-check, because it increases how many case studies get approved at all
+- [x] The pre-check, because it gets more case studies approved
 - [ ] The reformatter, because it has the higher score
 - [ ] Both at once, to save time
 - [ ] Neither, until the founder agrees to stop approving case studies

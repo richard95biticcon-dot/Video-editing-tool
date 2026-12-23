@@ -41,8 +41,8 @@ Holiday shows the accelerator. A working marketer also needs the brake, written 
 
 ### The decision rule
 
-- **Stay silent (red):** question 1 is red *and* any other question is red. Also red: question 2 is red on its own for a tragedy or a heated political fight.
-- **Rework (amber):** question 1 is red but 2, 3 and 4 can honestly be made green. Strip out everything commercial, keep only what helps the people affected, and get a second person to read it.
+- **Stay silent (red):** question 1 is red *and* another question is red that you cannot honestly turn green. Also red: question 2 is red on its own for a tragedy or a heated political fight.
+- **Rework (amber):** question 1 is red but 2, 3 and 4 are green or can honestly be made green. Strip out everything commercial, keep only what helps the people affected, and get a second person to read it. Also amber: question 1 is green but another question is red. Fix that red or drop the idea.
 - **Go (green):** all four are green.
 
 One more rule: jokes and wordplay about a story with victims are always red.
@@ -89,7 +89,7 @@ The owner, Halima, runs the check.
 3. **Would we say it unseen?** A discount, no. Safety guidance, yes.
 4. **Sells in the same breath?** The draft has a discount code. Red.
 
-Question 1 and question 4 are both red, so the email as drafted is a stay-silent. Because standing is genuine, a reworked version is possible. Halima removes the discount, the product links and the brand voice. What is left is a plain message to subscribers in the affected regions: never run a camping stove or fuel lantern indoors because of carbon monoxide, how to ventilate, and the number for the regional emergency line. No offer, no "shop now."
+Question 1 and question 4 are both red, so the email as drafted cannot go. Because standing is genuine and the selling can be taken out, the idea is amber: a reworked version is possible. Halima removes the discount, the product links and the brand voice. What is left is a plain message to subscribers in the affected regions: never run a camping stove or fuel lantern indoors because of carbon monoxide, how to ventilate, and the number for the regional emergency line. No offer, no "shop now."
 
 She also runs the pause protocol: a scheduled post joking about "surviving winter" is pulled, a weekend sale email is held, and ads with urgent copy are stopped in those regions. Order and delivery updates continue. She reviews each morning and restarts promotions five days later, beginning with ordinary product posts.
 
@@ -110,8 +110,8 @@ Fill in the pause protocol for your business in 15 minutes: the decider and back
 
 ### Q1. A celebrity's death is trending. Your snack brand's social manager drafts a post with a pun linking the star's best-known film to your product. What does the check say?
 - [ ] Go, because the tone is affectionate
-- [ ] Rework by adding a line of condolence
-- [x] Stay silent, because someone has died, you have no standing, and wordplay about a story with victims is always red
+- [ ] Rework by adding a line of condolence above the pun and removing the product name
+- [x] Stay silent: a death, no standing, and the joke rule all say red
 - [ ] Go, but remove the product photo
 
 **Why:** Question 1 and question 2 are both red, and the joke rule applies on its own. No rewrite gives the brand a reason to speak.
@@ -125,9 +125,9 @@ Fill in the pause protocol for your business in 15 minutes: the decider and back
 **Why:** Question 1 is red, but 2, 3 and 4 are honestly green, which makes it a rework-and-check case. Adding an offer would turn question 4 red.
 
 ### Q3. A national tragedy breaks at 2 pm. Your "Flash Friday: prices slashed!" email is scheduled for 4 pm to the whole country. What is the right action?
-- [ ] Send it, since it was written before the news
+- [ ] Send it as planned, since it was written and scheduled well before the news broke
 - [ ] Send it with an apology added at the top
 - [ ] Cancel all customer communication for a month
-- [x] Pause it under the protocol, keep service messages running, and review daily before restarting
+- [x] Pause it under the protocol, keep service messages running, and review daily
 
 **Why:** The protocol pauses promotional and celebratory content while keeping operational messages on, and it sets a daily review instead of an arbitrary long silence.

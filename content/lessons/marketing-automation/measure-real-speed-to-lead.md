@@ -33,7 +33,7 @@ The finding tells you speed matters. It does not tell you how to measure your ow
 ### Rule 1: Define the clock precisely
 
 - **Start:** the moment the person submitted the form, sent the message or ended the missed call. Use the submission timestamp, not the time the record synced into the CRM. If those differ, that gap is part of your delay.
-- **Stop:** the first **human attempt** to reach them: a logged call, a personally written email or a manually sent text. An autoresponder does not stop the clock. It is useful, but the lead is still waiting for a person.
+- **Stop:** the first **human attempt** to reach them: a logged call, a personally written email or a manually sent text. An autoresponder (an automatic reply) does not stop the clock. It is useful, but the lead is still waiting for a person.
 - **Count calendar time.** The lead experiences Saturday night as waiting, whatever your opening hours are.
 
 ### Rule 2: Report the median and the slowest tenth, never the average
@@ -76,7 +76,7 @@ Ignore any group with fewer than about ten leads; a median of three values is no
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Lane runs evening Spanish and Italian courses for adults. Two course advisors handle inquiries, and the owner is sure they reply "within the hour".
+*Hypothetical business; numbers are illustrative.* Lantern Lane is a personal-training studio for adults. Two membership advisors handle inquiries, and the owner is sure they reply "within the hour".
 
 She exports 120 inquiries from the last 30 days. Seven have no human attempt at all. For the other 113:
 
@@ -93,7 +93,7 @@ She exports 120 inquiries from the last 30 days. Seven have no human attempt at 
 
 The average, just over seven hours, described nobody. The median says a typical lead is handled reasonably well. The slowest tenth says one in ten waits more than a day.
 
-The splits explain why. The advisors are nearly identical, so this is not a people problem. Two things stand out. Social lead forms are slow even at midday, because those leads land in the ad platform and are downloaded into the CRM once each morning. And evening inquiries wait until the next day, which matters for a school whose prospects are working adults browsing after dinner.
+The splits explain why. The advisors are nearly identical, so this is not a people problem. Two things stand out. Social lead forms are slow even at midday, because those leads land in the ad platform and are downloaded into the CRM once each morning. And evening inquiries wait until the next day, which matters for a studio whose prospects are working adults browsing after dinner.
 
 Her sentence: "Social form leads wait 19 hours against 14 minutes for the website form." The first fix is a direct connection from the lead form to the CRM, not a lecture about urgency.
 
@@ -114,7 +114,7 @@ Export your last 30 days of leads with submission time and first human activity 
 ### Q1. Your CRM report shows an average first response time of 40 seconds. What is the most likely explanation?
 - [ ] Your team is among the fastest in your industry
 - [x] The automatic confirmation email is being counted as the first response
-- [ ] Leads are being submitted only during business hours
+- [ ] Leads are being submitted only during business hours, when someone is always at a desk to reply
 - [ ] The report is using the median instead of the average
 
 **Why:** No human responds in 40 seconds on average. The clock is stopping at the autoresponder, so it must be redefined to stop at the first human attempt.

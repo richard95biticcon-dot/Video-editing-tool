@@ -110,6 +110,6 @@ Take the next promotion you plan to run, or the last one you ran. Write its purp
 - [ ] Extend it quietly, since nobody tracks the date
 - [ ] Extend it but only for visitors who ask
 - [ ] End it publicly but leave the code active
-- [x] End it on Friday as stated, and plan any future promotion separately under your policy
+- [x] End it on Friday as stated
 
 **Why:** A real end date is one of the three honesty conditions. Extending, or keeping a hidden code live, makes the stated deadline false and teaches buyers to ignore the next one.

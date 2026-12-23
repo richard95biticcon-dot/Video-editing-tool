@@ -87,7 +87,7 @@ One honesty limit: cutting steps must never mean hiding information the buyer ne
 
 The owner runs the walkthrough for a bedroom blind. Result: **23 steps, 41 active minutes, 6 elapsed days.** The elapsed days come from ordering fabric samples at $2 each and waiting for the post. Eleven of the active minutes go on finding and following measuring instructions. She hesitates longest at a line saying made-to-measure items cannot be returned.
 
-The alternative, a ready-made blind from a home store, takes 9 steps and one trip, with a normal return policy.
+The alternative, a ready-made blind from a home store, takes 9 steps and one trip, is finished the same day, and comes with a normal return policy.
 
 | P (what is offered) | C (what the buyer experiences) | Gap |
 | --- | --- | --- |
@@ -114,8 +114,8 @@ Set a 15-minute timer. On your phone, in a private window, search for what you s
 ## Quiz
 
 ### Q1. Your walkthrough shows 12 steps and 8 minutes. The main alternative takes 30 steps and a week, but offers free returns while you offer none. Where do you focus?
-- [ ] On cutting more steps, since fewer is always better
-- [x] On the risk cost, because it is the one cost where you are worse than the alternative
+- [ ] On cutting more steps and minutes, since a shorter path is always the better one
+- [x] On the risk cost, the one cost where you are worse than the alternative
 - [ ] On lowering the price to compensate
 - [ ] Nowhere, because you already win on convenience
 
@@ -123,7 +123,7 @@ Set a 15-minute timer. On your phone, in a private window, search for what you s
 
 ### Q2. A colleague proposes moving the delivery charge to the final confirmation screen to shorten the visible path. What is the right response?
 - [ ] Accept, because it reduces steps-to-buy
-- [ ] Accept, as long as the charge is shown in small print earlier
+- [ ] Accept, as long as the charge is also mentioned in small print somewhere earlier in the path
 - [ ] Reject, because the delivery charge should be removed entirely
 - [x] Reject, because hiding a cost the buyer needs raises their risk and is a dark pattern
 

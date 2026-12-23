@@ -87,7 +87,7 @@ Compare the second figure with what you can afford to pay for a customer. Goodwi
 
 The golf day draws players from across the county for one afternoon. The owner likes the charity, so she gives 200 from the giving budget and declines the sponsorship.
 
-The league scores 8, but presence is weak. She asks for two things at no extra cost: to be the only garage among the sponsors, and a stall at four Saturday fixture mornings. The league agrees, lifting the score to 11.
+The league scores 8, but presence is weak. She asks for two things at no extra cost: to be the only garage among the sponsors, and a stall at four Saturday fixture mornings. The league agrees. Exclusivity rises to 3 and presence to 2 (a stall on four mornings, not every week), lifting the score to 11.
 
 The activation plan:
 
@@ -102,7 +102,7 @@ Cost per new contact  = (1,200 + 400) / 64 = 25
 Cost per new customer = 1,600 / 19 = about 84
 ```
 
-A typical first-year customer is worth more than that to the garage in margin, so the league is renewed.
+The stricter count uses only the 11 who booked paid work: 1,600 / 11 is about 145. A typical first-year customer is worth more than that to the garage in margin, so the league is renewed.
 
 ## Common Mistakes
 
@@ -135,7 +135,7 @@ Find the last sponsorship you paid for, or the most recent request in your inbox
 
 ### Q3. A school fair scores 7 because the right to be present is only 1. What is the best next move?
 - [x] Ask the organizer for a stall and category exclusivity, then rescore
-- [ ] Pay anyway, since 7 is close to 8
+- [ ] Pay anyway, since 7 is close to 8 and the organizer is a good customer of yours
 - [ ] Decline immediately without a conversation
 - [ ] Offer double the fee for a bigger logo
 

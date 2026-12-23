@@ -106,10 +106,10 @@ Take the first three screens of your page. Copy every claim into four columns: c
 ## Quiz
 
 ### Q1. Your page claims "customers recover the cost within 60 days". The only support is a general testimonial saying "worth every penny". What does the map tell you to do?
-- [ ] Leave it, because a testimonial is on the ladder
+- [ ] Leave it, because a testimonial is on the ladder and one rung is enough
 - [ ] Make the claim bolder so it stands out
 - [ ] Move the testimonial to the footer
-- [x] Treat it as an under-proven doubt-3 claim: add checkable data or scale the claim to what you can show
+- [x] Add checkable data, or scale the claim back to what you can show
 
 **Why:** A specific result claim is doubt 3 and needs rung 1-2 proof or two lower-rung proofs. One vague testimonial does not meet that standard.
 

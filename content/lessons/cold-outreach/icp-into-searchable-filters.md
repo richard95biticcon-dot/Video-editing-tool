@@ -50,7 +50,7 @@ Proxies do most of the work. "Outgrowing their spreadsheets" is invisible; "adve
 
 ### 3. Write disqualifiers as carefully as inclusions
 
-Now look at the opposite group: customers who churned, haggled or never got value, and deals that died. Whatever they share becomes an exclusion, and it must pass the same test. A disqualifier you cannot see is useless.
+Now look at the opposite group: customers who churned (cancelled), haggled or never got value, and deals that died. Whatever they share becomes an exclusion, and it must pass the same test. A disqualifier you cannot see is useless.
 
 ### The filter sheet
 
@@ -91,12 +91,12 @@ Then the test:
 
 The disqualifiers came from the five poor fits. Three were clinics owned by a corporate group that later imposed its own system, and two were one-vet practices that cancelled within three months.
 
-Back-test: the sheet admits nine of the ten best customers and rejects all five poor fits. The one it misses is a three-vet clinic open seven days a week, so the founder loosens the first row to "3+ vets when open at weekends."
+Back-test: with all three include rows required, the sheet admits only six of the ten best customers, mostly because three show no named practice manager. That row says who to contact, not whether the clinic fits, so the founder turns it into a preference: write to the practice manager where one is named, otherwise the owner. Now seven of the ten get in and all five poor fits stay out. One of the three misses is a three-vet clinic open seven days a week, so the founder loosens the first row to "3+ vets when open at weekends", which admits eight. The other two are weekday-only clinics, a miss the founder accepts.
 
 ## Common Mistakes
 
 - **Filtering on what the tool offers and not on what matters.** Industry and headcount are convenient but rarely what separates a good customer from a poor one. Add at least one proxy drawn from your own customers.
-- **Keeping invisible traits in the profile.** They make every account look like a possible fit. Move them to your discovery questions.
+- **Keeping invisible traits in the profile.** They make every account look like a possible fit. Move them to your discovery questions, the ones you ask in a first conversation.
 - **Skipping disqualifiers.** Inclusions alone let in the accounts that waste the most time. Write the exclusions from real lost and churned deals.
 - **Never back-testing.** A filter sheet that would have rejected your best customers is wrong, however sensible it reads.
 
@@ -107,8 +107,8 @@ Write the names of your five best customers down the side of a page. Across the 
 ## Quiz
 
 ### Q1. Your profile says best customers are "founders who are frustrated with their current agency." How should this appear on the filter sheet?
-- [ ] As an include filter, because it is the most important trait
-- [x] As a proxy if you can name a visible trace of it, otherwise as a question for the first conversation
+- [ ] As an include filter at the top of the sheet, because it is the most important trait
+- [x] As a proxy with a visible trace, or else as a first-call question
 - [ ] As a disqualifier for founders who seem content
 - [ ] As a job-title filter for the word founder
 

@@ -94,8 +94,8 @@ Open one AI assistant and ask it to tell you about your business by name and tow
 
 ### Q1. An assistant quotes a price for your main service that you stopped charging two years ago. What is the most useful response?
 - [ ] Remove all prices from your website so there is nothing to get wrong
-- [ ] Ask customers to mention the correct price in every review
-- [x] Find the listing or page that still shows the old price, correct it, and state the current price in the same words everywhere
+- [ ] Ask customers to mention the correct price in every review they write, so the new figure outnumbers the old one
+- [x] Find the listing or page that still shows the old price, correct it, and use the same wording everywhere
 - [ ] Ignore it, since assistants cannot be influenced
 
 **Why:** A wrong fact usually has a findable source. Correcting it and making the current figure consistent gives the assistant one answer to repeat.

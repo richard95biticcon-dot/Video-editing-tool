@@ -110,7 +110,7 @@ Answer the three decision questions for your main sales page and write down the 
 
 ### Q1. A $39 template pack is sold mainly to people on your own email list who have seen it mentioned several times. Should the page have a hero summary block?
 - [x] Yes, because the readers are aware, returning and the price is low
-- [ ] No, because summary blocks only suit expensive offers
+- [ ] No, because a summary block only earns its space on expensive offers that need explaining
 - [ ] No, because email readers always read the full page
 - [ ] Only if the page is under 500 words
 
@@ -119,14 +119,14 @@ Answer the three decision questions for your main sales page and write down the 
 ### Q2. After adding a summary block with the price, offer-reach rate rises from 30% to 48% but sales per 1,000 visits drop. What is the best response?
 - [ ] Keep the block, since more people are seeing the offer
 - [ ] Lower the price shown in the block
-- [x] Replace the price cue with a jump link or remove the block, because readers are skipping an argument they needed
+- [x] Swap the price cue for a jump link, or remove the block
 - [ ] Add more components to the Includes line
 
 **Why:** Rising reach with falling sales means the shortcut is delivering people to the offer before they are convinced.
 
 ### Q3. A page sells a $3,000 service to cold visitors who do not yet think they have the problem. A colleague wants a summary block "so people know what it costs". What is the strongest objection?
-- [ ] Summary blocks are a dated direct-mail device
-- [x] It gives an unconvinced reader the components and price to reject before the page has made its case
+- [ ] Summary blocks are a dated direct-mail device that web readers no longer recognise or respond to
+- [x] It hands an unconvinced reader a price to reject before the case is made
 - [ ] The block would make the page too long
 - [ ] Cold visitors never look at the top of a page
 

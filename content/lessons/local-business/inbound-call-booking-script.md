@@ -87,25 +87,26 @@ Exclude existing customers rescheduling, suppliers and wrong numbers, or the fig
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tideline Physiotherapy has three clinicians and two part-time receptionists. In a tallied week, 31 new-enquiry calls produce 14 bookings, a booked-call rate of 45 percent. Listening to ten calls, the manager finds that in six of them nobody offered an appointment. The caller asked the cost, heard it, and left.
+*Hypothetical business; numbers are illustrative.* Greenlight Driving School has five instructors and two part-time office staff. In a tallied week, 31 new-enquiry calls produce 14 bookings, a booked-call rate of 45 percent. Listening to ten calls, the manager finds that in six of them nobody offered an appointment. The caller asked the cost, heard it, and left.
 
-The new script, for a caller with a sore shoulder:
+The new script, for a caller who needs a licence for a new job:
 
 ```text
-"Tideline Physiotherapy, this is Maya. How can I help?"
-"Sorry to hear that. What has been happening with the shoulder?"
-"That is very common with desk work. Dana, one of our physios, sees
-a lot of shoulder cases and will give you a written plan at the
-first visit."
-"The initial assessment is 45 minutes and costs $95. Follow-ups are
-$70, and Dana will tell you how many she expects before you commit.
-I have Thursday at 8:10 or Friday at 4:30. Which suits you better?"
-"Lovely. Friday 4:30 with Dana at our Harbour Road clinic. Wear
-something that leaves the shoulder free. What is the best mobile
-for your reminder?"
+"Greenlight Driving School, this is Maya. How can I help?"
+"Happy to help with that. What has prompted you to start now?"
+"A start date eight weeks away is doable. Imran, one of our
+instructors, teaches a lot of learners on a deadline and gives you
+a written plan at the first lesson."
+"The first lesson is a two-hour assessment and costs $95. Lessons
+after that are $70, and Imran will tell you how many he expects
+before you commit. I have Thursday at 8:10 or Friday at 4:30. Which
+suits you better?"
+"Lovely. Friday 4:30 with Imran, collecting you from home. Bring
+your provisional licence, and glasses if you wear them. What is
+the best mobile for your reminder?"
 ```
 
-The manager scores one call each Monday. In week one the lowest item is number eight: two specific times. The team practises only that line. Four weeks later the tally reads 19 bookings from 30 enquiries. One month is a small sample, so the manager keeps counting before drawing conclusions, but the calls where nobody offered a time have nearly disappeared.
+The manager scores one call each Monday. In week one the lowest item is number eight: two specific times. The team practises only that line. Four weeks later the tally reads 19 bookings from 30 enquiries, or 63 percent. One month is a small sample, so the manager keeps counting before drawing conclusions, but the calls where nobody offered a time have nearly disappeared.
 
 ## Common Mistakes
 

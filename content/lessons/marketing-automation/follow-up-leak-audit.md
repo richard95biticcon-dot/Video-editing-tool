@@ -64,11 +64,11 @@ The highest number is the first fix. A terrible response on a form nobody uses m
 3. **Submit through every entry point (30 minutes).** Note the exact time for each. Send at least one outside working hours.
 4. **Log what arrives.** For 14 days, record each touch: date, time, channel, and whether it was automated or from a person. This takes a minute a day.
 5. **Score and rank (20 minutes on day 14).** Fill in the sheet, estimate monthly leads per entry point from your records, and calculate leak priority.
-6. **Close out the test leads.** Mark them as tests in your CRM so they do not distort reports, and thank the people who responded well. The audit examines the system, not individuals.
+6. **Close out the test leads.** Mark them as tests in your CRM (customer relationship management system, the database of your leads and customers) so they do not distort reports, and thank the people who responded well. The audit examines the system, not individuals.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Physio is a clinic with four therapists and a front desk of two. The manager believes new-patient inquiries are answered "within the hour." She audits five entry points on a Tuesday, with one sent at 7:40 pm.
+*Hypothetical business; numbers are illustrative.* Tidewater Vets is a veterinary clinic with four vets and a front desk of two. The manager believes new-client inquiries are answered "within the hour." She audits five entry points on a Tuesday, with one sent at 7:40 pm.
 
 | Entry point | First human response | Touches | Channels | Score | Leads/mo | Leak priority |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ The first two fixes need no software purchase: route listing messages to the fro
 ## Common Mistakes
 
 - **Testing only the main form.** It is the door you already watch. Test the neglected ones too.
-- **Counting the autoresponder as a response.** It proves the form works, not that anyone followed up. Log it, but time the first person.
+- **Counting the autoresponder (the automatic acknowledgment) as a response.** It proves the form works, not that anyone followed up. Log it, but time the first person.
 - **Stopping the log at the first reply.** The second measure exists because most follow-up ends after one attempt. Keep recording for the full 14 days.
 - **Ranking by worst score alone.** Multiply by volume, or you will spend a week fixing a door three people a month use.
 - **Using the results to blame staff.** A missed inbox is a routing problem. Punish people for it and the next audit will be gamed.
@@ -113,7 +113,7 @@ Spend 15 minutes writing your entry-point inventory: every form, number, inbox, 
 **Why:** Leak priority is (9 minus score) times monthly leads: B is 3 x 80 = 240, A is 7 x 5 = 35.
 
 ### Q3. The audit shows a social inbox that nobody answered for three days. What is the most useful response?
-- [ ] Reprimand the person who was meant to check it
+- [ ] Reprimand the person who was meant to check it, so the whole team sees that inboxes matter
 - [ ] Close the social account to remove the leak
 - [ ] Repeat the audit until the result improves
 - [x] Change where those messages are delivered and who owns them, then retest

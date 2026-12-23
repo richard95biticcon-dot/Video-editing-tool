@@ -126,8 +126,8 @@ Write your X-because, Y-because statement for one offer in two sentences. Under 
 
 ### Q1. An accountancy firm drafts: "Most accountants are lazy, and only our revolutionary system gets small businesses the refunds they deserve." Which rewrite follows the lesson?
 - [ ] "Our award-winning team delivers a premium service you can trust."
-- [ ] "A breakthrough new opportunity in tax is available only through our system."
-- [x] "Year-end-only accounting falls short for small businesses because problems surface too late to fix; our monthly review works because a named accountant checks your books every four weeks."
+- [ ] "A breakthrough new opportunity in small-business tax refunds is now available, and only through our proprietary system."
+- [x] "Year-end accounting finds problems too late to fix; our named accountant checks your books every four weeks."
 - [ ] "We are cheaper, faster and friendlier than other accountants."
 
 **Why:** It gives a cause instead of an insult, a difference in how the service works instead of adjectives, makes both halves checkable and drops the "only" claim.
@@ -141,9 +141,9 @@ Write your X-because, Y-because statement for one offer in two sentences. Under 
 **Why:** The test judges a section by whether it serves the belief or removes a barrier, not by its quality as writing.
 
 ### Q3. After labelling, a page has seven Y sections, three B sections and no X sections. Visitors are mostly people still using the usual approach. What is the likely problem?
-- [x] The page explains why the offer works without first showing why the reader's current approach is falling short
+- [x] The page argues for the offer before showing why the current approach falls short
 - [ ] There are too few barrier sections
 - [ ] The page needs a second belief
-- [ ] The Y sections should be replaced by a longer guarantee
+- [ ] Seven Y sections repeat one point, so most should be replaced by a longer guarantee
 
 **Why:** A reader who sees nothing wrong with their current approach has no reason to weigh an alternative. X has to be established before Y matters.

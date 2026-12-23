@@ -118,7 +118,7 @@ Write your one retention measure at the top of a page. Under it, write the figur
 ### Q2. A payroll software company loses customers at roughly twice the rate of comparable providers that its founder knows well. What does the decision rule say?
 - [ ] Shift budget to acquisition, since loyalty follows market share
 - [ ] Ignore the comparison, because benchmarks are unreliable
-- [x] Treat it as a leak and fix retention before buying more customers
+- [x] Treat it as a leak and fix retention first
 - [ ] Launch a referral program to offset the losses
 
 **Why:** Far worse than genuinely comparable businesses, in a contracted category with switching costs, signals a fixable problem. Acquiring into it wastes spend.

@@ -112,24 +112,24 @@ Write a desired outcome statement for your largest segment using the template. R
 
 ## Quiz
 
-### Q1. A web design studio writes: "Clients will have a modern site they love, with monthly performance reports from us." Which verification check does this fail most clearly?
-- [ ] None; it names both an outcome and an experience
-- [ ] Only the dated check
-- [x] All three: the outcome is not measurable by the client, has no date, and relies on the studio's reports
-- [ ] Only the experience half is missing
+### Q1. A web design studio writes: "Clients will have a modern site they love, with monthly performance reports from us." How does it fare on the verification test?
+- [ ] It passes, because it names both an outcome and an experience
+- [ ] It fails only the dated check
+- [x] It fails all three checks
+- [ ] It passes the checks but leaves out the experience half
 
 **Why:** "A site they love" cannot be confirmed against the client's own records, nothing is dated, and the proof is a report the studio produces. A statement passes only when all three checks do.
 
 ### Q2. An email tool reliably sends campaigns, but customers with no subscriber list see no sales and cancel. Using the success-gap check, what is the best first move?
-- [ ] Add more campaign templates
-- [x] List list-building as a customer-side requirement and decide whether to do it, teach it, refer it or say it before the sale
-- [ ] Offer a discount at cancellation
-- [ ] Redefine success as "campaign sent"
+- [ ] Add more campaign templates so each send looks more professional
+- [x] Name list-building as a customer-side requirement and assign it do, teach, refer or say
+- [ ] Offer a discount to customers at the moment they try to cancel
+- [ ] Redefine success as "campaign sent", which the product reliably achieves
 
 **Why:** The product works; the outcome depends on something the customer must have and does not. Naming that item and assigning a response closes the gap, while usage redefinitions and discounts leave it open.
 
 ### Q3. Two segments want the same required outcome, but one expects a named contact and the other wants to self-serve without calls. What follows?
-- [x] Each segment needs its own statement, because the appropriate experience differs
+- [x] Write a separate statement for each segment
 - [ ] One statement is enough, since the required outcome is identical
 - [ ] Serve only the segment that wants less contact
 - [ ] Give everyone a named contact to be safe

@@ -57,7 +57,7 @@ One caution about stop 1: search and map results change with where the searcher 
 
 ## How to Apply It
 
-1. **Write the search a stranger would type.** Not your business name. The need plus the place, such as "dog groomer near me" or "emergency plumber" plus your suburb.
+1. **Write the search a stranger would type.** Not your business name. The need plus the place, such as "phone screen repair near me" or "emergency plumber" plus your suburb.
 2. **Name one competitor.** The one customers mention, or the one that shows up beside you most.
 3. **Set a 15-minute timer and use only a phone.** On mobile data, in a private window, ideally somewhere other than your premises.
 4. **Walk the five stops for yourself, then for the competitor.** Mark P or F for each. Take a screenshot at every fail.
@@ -67,17 +67,17 @@ One caution about stop 1: search and map results change with where the searcher 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Wag & Whistle is a two-person dog grooming salon on a suburban side street. Bookings are flat, and the owner is about to pay for social ads. She runs the audit first, against Paws Parlour, 1.5 km away.
+*Hypothetical business; details are illustrative.* Fix & Flash is a two-person phone repair shop on a suburban side street. Repairs are flat, and the owner is about to pay for social ads. She runs the audit first, against QuickFix Mobile, 1.5 km away.
 
-| Stop | Wag & Whistle | Paws Parlour |
+| Stop | Fix & Flash | QuickFix Mobile |
 | --- | --- | --- |
-| 1. Search ("dog groomer near me", from three spots) | P | P |
+| 1. Search ("phone screen repair near me", from three spots) | P | P |
 | 2. Map listing | F: holiday hours still showing, photos are of the old shopfront | P |
-| 3. Reviews | P: recent, several mention nervous dogs | P |
-| 4. Website or booking link | F: no prices, "contact us for a quote" form | P: price by dog size, online booking |
+| 3. Reviews | P: recent, several mention same-day repairs | P |
+| 4. Website or booking link | F: no prices, "contact us for a quote" form | P: price by phone model, online booking |
 | 5. Call | F: went to voicemail at 11 am, called back the next day | F: voicemail, no callback |
 
-She fails three stops. The rule says to list those where the competitor passes (stops 2 and 4) and fix the earliest. So this week's job is stop 2: correct the hours, upload six current photos including the entrance and the parking, and list services by coat type. Stop 4 is next month: a three-row price table and a booking link. Stop 5 is a shared failure, which makes it her chance to pull ahead later. The ad budget waits; paid traffic would have landed on wrong hours and a quote form.
+She fails three stops. The rule says to list those where the competitor passes (stops 2 and 4) and fix the earliest. So this week's job is stop 2: correct the hours, upload six current photos including the entrance and the parking, and list services by repair type. Stop 4 is next month: a three-row price table and a booking link. Stop 5 is a shared failure, which makes it her chance to pull ahead later. The ad budget waits; paid traffic would have landed on wrong hours and a quote form.
 
 ## Common Mistakes
 
@@ -109,7 +109,7 @@ Run the audit now: 15 minutes, one phone, one competitor, ten P or F marks. Fini
 **Why:** The audit tests whether new nearby buyers can find you, and they do not know your name.
 
 ### Q3. You and your competitor both fail stop 5: calls go to voicemail and nobody rings back the same day. You pass every other stop. How should you read this?
-- [ ] It does not matter, because the competitor is no better
+- [ ] It does not matter, because the competitor is no better at answering than you are
 - [ ] It means you should stop taking phone calls
 - [ ] It proves the audit is too strict
 - [x] It is the stop where you can pull ahead, so fix it next

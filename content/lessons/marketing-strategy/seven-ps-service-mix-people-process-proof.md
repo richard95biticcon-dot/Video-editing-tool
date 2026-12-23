@@ -64,7 +64,7 @@ Three rules make it work:
 
 ### The measurement
 
-Each week, count how often each standard was met and divide by the number of times the moment occurred. That is the **hit rate** per moment. Publish a standard to buyers only after it has held at a high hit rate for a month.
+Each week, count how often each standard was met and divide by the number of times the moment occurred. That is the **hit rate** per moment. Publish a standard to buyers only after it has held at a high hit rate for a month. Set the bar yourself and write it down; nine times in ten is a sensible minimum for anything you promise in public.
 
 ## How to Apply It
 
@@ -109,7 +109,7 @@ Write your service's moments down the left side of a page. Next to each, put a n
 
 ### Q1. A remote consultancy has a rule that every client email is answered within one working day, and it meets the rule nearly always. Prospects still say they worry about being ignored. What is missing?
 - [ ] A shorter response standard
-- [ ] A more senior person owning the inbox
+- [ ] A more senior person owning the inbox, so that replies carry more authority with clients
 - [ ] A discount for first-time clients
 - [x] A proof point that lets buyers see the standard before and during the work
 
@@ -125,7 +125,7 @@ Write your service's moments down the left side of a page. Next to each, put a n
 
 ### Q3. Which of these is preview evidence for a service delivered remotely?
 - [ ] A weekly status message during the project
-- [ ] A stated four-hour reply time on the enquiry form
+- [ ] A stated four-hour reply time shown on the enquiry form and in the acknowledgement
 - [x] A redacted example of a finished deliverable sent with the quote
 - [ ] A review on an independent platform
 

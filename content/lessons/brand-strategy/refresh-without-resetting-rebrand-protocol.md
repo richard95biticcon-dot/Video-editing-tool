@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The people approving a rebrand see the brand every day; the people buying it glance at it a few times a year. A change that feels overdue inside the company can erase the few cues buyers use to find you. Treat a rebrand as surgery on memory: measure first, cut only what is not doing work, and check the patient afterwards.
+A rebrand is surgery on memory. Buyers find you by a few cues they learned slowly, and a new identity can remove those cues in one launch day without anyone inside the company noticing. So work the way a surgeon would: measure first, cut only what is not doing work, and check the patient afterwards.
 
 ## The Baseline
 
@@ -29,7 +29,7 @@ Success is usually judged by how the work looks to the people who commissioned i
 
 ## The Upgrade
 
-Jenni Romaniuk's method of measuring distinctive assets by **fame** (how many category buyers link the element to your brand) and **uniqueness** (how few link it to anyone else) is normally used to manage assets. Used *before design work begins*, it becomes the rebrand's brief. The lesson The Fame and Uniqueness Grid: Measure Which Assets Really Signal You covers how to run the test; this protocol covers what to do with the result.
+Jenni Romaniuk's method of measuring distinctive assets by **fame** (how many category buyers link the element to your brand) and **uniqueness** (how few link it to anyone else) is normally used to manage assets. Used *before design work begins*, it becomes the rebrand's brief. The lesson *The Fame and Uniqueness Grid: Measure Which Assets Really Signal You* covers how to run the test; this protocol covers what to do with the result.
 
 ### Phase 0: Is the trigger legitimate?
 
@@ -95,7 +95,7 @@ The team tests elements with 120 local gardeners. The green-and-orange striped a
 - **Evolve:** the wheelbarrow, redrawn as a simple silhouette that keeps its side-on angle and single wheel.
 - **Free:** typeface and tagline.
 
-The agency's favourite concept, a minimal leaf mark in dark green, breaks two protects and is declined. The chosen route keeps the stripes, simplifies the wheelbarrow and changes the type.
+The agency's favourite concept, a minimal leaf mark in dark green, drops the stripes and the orange, so it breaks a protect and is declined. The chosen route keeps the stripes, simplifies the wheelbarrow and changes the type.
 
 Gardeners in this region typically visit a few times a season, so the bridge runs one full spring: old and new wheelbarrows sit side by side on bags, receipts and the site. The autumn retest puts the new silhouette at 49%, which is 84% of the old score. Hold.
 
@@ -113,13 +113,13 @@ List your identity elements in one column. In the next, write your honest guess 
 
 ## Quiz
 
-### Q1. A new marketing director says the packaging "looks ten years old" and proposes a full redesign. Recognition tests show the pack shape and colour are strongly linked to the brand. What does the protocol say?
+### Q1. After a rival relaunches, the sales team says your packaging now "looks ten years old" and asks for a full redesign. Recognition tests show the pack shape and colour are strongly linked to the brand. What does the protocol say?
 - [ ] Redesign, because a dated look loses younger buyers
 - [x] The trigger is not sufficient, and shape and colour are protected whatever else changes
 - [ ] Redesign, but announce it loudly so buyers notice
 - [ ] Run the redesign in half the stores
 
-**Why:** Insider fatigue is not a legitimate trigger, and high-fame, high-uniqueness elements are off limits to change.
+**Why:** A competitor's refresh and a dated look to insiders are not legitimate triggers, and high-fame, high-uniqueness elements are off limits to change.
 
 ### Q2. An evolved logo scores 65% of the old logo's fame at the first retest. What is the next move?
 - [ ] Declare success, since most recognition survived
@@ -130,7 +130,7 @@ List your identity elements in one column. In the next, write your honest guess 
 **Why:** A score between the hold and reverse lines means the link between old and new has not formed yet, which more bridging can fix.
 
 ### Q3. A tagline is recognised by many buyers, but they attribute it to three different brands. How should it be classed?
-- [x] Free, with caution: replace it or pair it with a protected asset
+- [x] Free, with caution, since rivals share it
 - [ ] Protect, because fame is high
 - [ ] Evolve, by changing one word
 - [ ] Protect, and spend more to raise uniqueness

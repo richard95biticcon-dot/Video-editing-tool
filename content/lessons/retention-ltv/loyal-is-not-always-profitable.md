@@ -121,7 +121,7 @@ Take your ten longest-standing customers. Beside each, write last year's gross p
 - [ ] Spend heavily on win-back offers during the quiet months
 - [ ] Classify them as a stranger and stop serving them
 - [ ] Give them the largest tenure discount you offer
-- [x] Make each buying period easy and profitable, and do not chase once it ends
+- [x] Serve each buying period well and do not chase after it
 
 **Why:** That pattern describes a butterfly. The value is in the active period, so spend lightly there and avoid pouring money into a relationship that was never going to be continuous.
 

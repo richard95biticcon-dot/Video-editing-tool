@@ -68,17 +68,17 @@ Scoring one market alone tells you little, because you will be generous to the o
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Tobias is a freelance email marketer trading as Inbox Orchard. He wants to stop taking anyone who asks and specialise. His three candidates: independent garden centres, online course creators, and craft breweries with a taproom.
+*Hypothetical business; all figures are illustrative.* Tobias is a freelance email marketer trading as Inbox Orchard. He wants to stop taking anyone who asks and specialise. His three candidates: independent garden centres, online course creators, and independent bike shops.
 
-| | Garden centres | Course creators | Craft breweries |
+| | Garden centres | Course creators | Bike shops |
 | --- | --- | --- | --- |
-| **Pain** | 3 — owners in a trade forum say their list sits unused between seasons | 5 — they already pay for launch help and complain about flat launches | 4 — taproom midweek trade is a recurring complaint in a brewers group |
+| **Pain** | 3 — owners in a trade forum say their list sits unused between seasons | 5 — they already pay for launch help and complain about flat launches | 4 — empty workshop bays in winter are a recurring complaint in a shop-owners group |
 | **Money** | 4 — they retain web and signage firms at similar fees | 4 — several advertise for freelancers at his rate | 2 — the retainers he can find advertised are a third of his fee |
-| **Reach** | 4 — a trade association directory lists members by region | 2 — no directory; they are scattered and guarded by assistants | 5 — a public guild list, plus two regional festivals a year |
+| **Reach** | 4 — a trade association directory lists members by region | 2 — no directory; they are scattered and guarded by assistants | 5 — a public dealer directory, plus two regional trade shows a year |
 | **Growth** | 3 — the association reports stable membership | 4 — course platforms keep reporting more creators | 3 — openings and closures in his region look about even |
 | **Total** | 14 | 15 | 14 |
 
-On totals, course creators win. The gate says otherwise: their reach score is 2, and breweries score 2 on money. Garden centres are the only market that clears every gate.
+On totals, course creators win. The gate says otherwise: their reach score is 2, and bike shops score 2 on money. Garden centres are the only market that clears every gate.
 
 Tobias would not have picked them on instinct. He circles pain, his lowest cell at 3, and decides his first ten conversations will test whether the unused-list problem bothers owners enough to pay for.
 

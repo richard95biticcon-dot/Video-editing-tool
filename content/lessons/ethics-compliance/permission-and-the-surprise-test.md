@@ -27,8 +27,6 @@ Seth Godin's *Permission Marketing* argues that attention you have been invited 
 
 Helen Nissenbaum, a privacy scholar, supplies the missing half in *Privacy in Context*. Her theory of **contextual integrity** says privacy is not about secret versus public. Every setting carries norms about how information should move. You tell a doctor things you would not tell an employer, and the same fact becomes a violation when it travels from one to the other. A flow of information is appropriate when it matches the norms of the context in which the information was shared.
 
-Godin tells you what you earn when people expect to hear from you. Nissenbaum tells you why a perfectly accurate, lawfully held piece of data can still be misused.
-
 ## The Upgrade
 
 Neither idea gives you a procedure, and a principle without one loses every argument with a targeting option that is already switched on. The surprise test is my combination of the two into a sorting tool. It is not a framework from either author.
@@ -82,7 +80,7 @@ One boundary: the test sits on top of the law, not in place of it. A use can pas
 
 Four expected, two explain first, two do not do.
 
-The newsletter would be an ordinary explain-first case anywhere. The birthday email looked harmless, but the date came from a clinical record, so the escalator moved it up from expected. The ad upload failed Said aloud: nobody at the clinic would tell a visitor that their hearing result had earned them adverts on a feed their family might scroll past. Enrichment failed because customers never gave Tidewater their income.
+The birthday email looked harmless, but the date came from a clinical record, so the escalator moved it up from expected. The ad upload failed Said aloud: nobody at the clinic would tell a visitor that their hearing result had earned them adverts on a feed their family might scroll past. Enrichment failed because customers never gave Tidewater their income.
 
 The fixes: the result form gains an unticked box reading "Also send me Tidewater's monthly hearing-care email." The booking form asks, optionally, "Want a birthday treat from us? Tell us the day and month." The ad audience and the data purchase are cancelled.
 
@@ -91,7 +89,6 @@ The fixes: the result form gains an unticked box reading "Also send me Tidewater
 - **Treating the privacy policy as the answer to "Told?"** Almost nobody reads it. Count only what was said at the point of collection.
 - **Reviewing data types instead of pairings.** "We hold email addresses" tells you nothing. The use is what surprises people.
 - **Softening the Said-aloud sentence.** "We personalise your experience" is not the sentence. "We bought your income bracket" is.
-- **Assuming accuracy makes it welcome.** The more precisely a message shows what you know, the more unsettling it can be.
 - **Running the test once.** Each new tool, integration or audience feature creates new pairings. Re-run it whenever you add one.
 
 ## Action Step

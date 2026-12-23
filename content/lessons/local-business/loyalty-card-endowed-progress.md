@@ -91,7 +91,7 @@ Break-even extra visits per card = $4.60 / $6 = 0.77
 
 The rate is under the 15% ceiling, and the card pays if it produces about one extra visit per completed card.
 
-After eight weeks the owner compares 60 card holders with 60 customers who paid with a phone number on file, started the same month and made two visits in their first fortnight. Holders averaged 7.1 visits over the eight weeks; the comparison group averaged 5.8. That is 1.3 extra visits per holder, above the 0.77 needed, and most free sandwiches were collected after 2pm when the counter had time.
+After eight weeks the owner compares 60 card holders with 60 non-holders the till can recognize from their order-ahead accounts, who started the same month and made two visits in their first fortnight. Holders averaged 7.1 visits over the eight weeks; the comparison group averaged 5.8. That is 1.3 extra visits per holder, above the 0.77 needed, and most free sandwiches were collected after 2pm when the counter had time.
 
 The owner also has 60 numbers with consent. Anyone whose card has gone three weeks without a stamp gets one short text.
 
@@ -110,7 +110,7 @@ Sketch your card on paper: number of boxes, how many are pre-stamped and why, th
 ## Quiz
 
 ### Q1. A juice bar wants to use the head-start effect. Its current card has eight blank boxes. Which redesign applies the principle without giving away extra margin?
-- [ ] Keep eight boxes and pre-stamp two of them
+- [ ] Keep the eight boxes and pre-stamp two of them as a welcome gift for joining the list
 - [ ] Cut the card to six blank boxes
 - [x] Move to ten boxes with two pre-stamped, so eight purchases are still required
 - [ ] Keep eight blank boxes and double the size of the reward
@@ -127,7 +127,7 @@ Sketch your card on paper: number of boxes, how many are pre-stamped and why, th
 
 ### Q3. After two months, card holders at a bakery visit twice as often as the average customer. Why is this weak evidence that the card works?
 - [x] People who take a card were likely more frequent visitors already, so the comparison group is wrong
-- [ ] Two months is too long a period to measure
+- [ ] Two months is too short a period for any loyalty scheme to change how often people visit
 - [ ] Visit frequency does not matter for a loyalty scheme
 - [ ] Bakeries cannot measure visits reliably
 

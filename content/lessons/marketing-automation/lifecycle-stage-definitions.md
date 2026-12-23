@@ -97,9 +97,9 @@ Take the stage your team argues about most. Write its current definition at the 
 
 ### Q1. Your MQL definition reads "a contact who has engaged meaningfully with our content." What is the best first fix?
 - [ ] Ask the sales team to be more patient with early leads
-- [x] Replace it with a condition on specific fields, such as which form was submitted and a fit attribute
+- [x] Replace it with a condition on specific fields, such as the form submitted
 - [ ] Raise the number of MQLs marketing must deliver each month
-- [ ] Add a second approval meeting before leads reach sales
+- [ ] Add a second approval meeting before leads reach sales, so both teams look at every record
 
 **Why:** The definition cannot be tested against a record, so two people will classify the same lead differently. A field condition removes the interpretation.
 

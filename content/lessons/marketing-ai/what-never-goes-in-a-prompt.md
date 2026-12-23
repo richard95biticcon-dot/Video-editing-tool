@@ -64,7 +64,7 @@ A tool is **approved for amber** only when all four answers are known, written d
 
 Most tasks do not need the red parts. The model can find themes in complaints without knowing who complained.
 
-- **Names become roles.** "Priya Shah at Northgate Dental" becomes "the practice manager at a dental client".
+- **Names become roles.** "Leila Haddad at Elm Court Opticians" becomes "the practice manager at an optician client".
 - **Exact figures become ranges.** "Revenue of 1,284,000" becomes "revenue between 1 and 1.5 million".
 - **Identifiers are removed.** Emails, phone numbers, addresses, order and account numbers are deleted outright.
 - **Rare details are generalised.** A description precise enough to point to one person is still personal data without the name.
@@ -83,11 +83,11 @@ Then re-read once, asking whether a stranger could work out who or which company
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Harbor and Pine is a three-person marketing studio. One client is a chain of physiotherapy clinics; another is a kitchen renovation firm about to announce a new showroom.
+*Hypothetical business; details are illustrative.* Harbor and Pine is a three-person marketing studio. One client is a chain of physiotherapy clinics; another is a flooring firm about to announce a new showroom.
 
 Jo, the account lead, wants AI help with three things on Monday.
 
-**Rewriting the kitchen firm's published service page.** Green. Any tool will do.
+**Rewriting the flooring firm's published service page.** Green. Any tool will do.
 
 **Planning the showroom launch campaign.** The opening date and location are unannounced, and the client contract includes a confidentiality clause. Red as it stands. Jo redacts: "a home-improvement client opening a second location in the spring". That brief is now amber and goes into the studio's business account, which passed all four questions last month. It does not go into the free personal account on her phone.
 
@@ -107,7 +107,7 @@ Write a one-page paste rule for yourself: three colour rows with two examples ea
 ## Quiz
 
 ### Q1. You want AI to summarise a spreadsheet of campaign results. It contains aggregate click and conversion totals by channel, plus one tab listing the email addresses of webinar attendees. How do you classify the file?
-- [ ] Amber, because most of the content is aggregate performance data
+- [ ] Amber, because nearly all of the content is aggregate performance data
 - [x] Red until the attendee tab is removed, after which the rest is amber
 - [ ] Green, because campaign results are not sensitive
 - [ ] Red permanently, because it once contained personal data
@@ -116,7 +116,7 @@ Write a one-page paste rule for yourself: three colour rows with two examples ea
 
 ### Q2. A colleague says a new AI writing tool is fine for unpublished client strategy because it is popular and well reviewed. What is missing?
 - [ ] Nothing; wide adoption is a reasonable test
-- [ ] A check that the tool produces good copy
+- [ ] A side-by-side test showing that the tool writes better strategy documents than the one you use now
 - [ ] A comparison of its price against other tools
 - [x] Written answers on training use, retention, visibility and whether the account is company-managed
 

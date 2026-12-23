@@ -75,7 +75,7 @@ Line F is the test. Compare it with what clients in your market actually pay for
 
 ## Worked Example
 
-*Hypothetical person; numbers are illustrative.* Priya is an SEO and content marketer serving small law firms. She has drifted into a half-studio: two writers on call, five clients, constant coordination.
+*Hypothetical person; numbers are illustrative.* Nadia is an SEO and content marketer serving small law firms. She has drifted into a half-studio: two writers on call, five clients, constant coordination.
 
 Her worksheet: 44 weeks, 35 hours a week, and when she tracks two weeks she finds 45 percent of her time is non-billable. That leaves about 847 billable hours. Her enough number is $110,000, which covers her household share, tax, health cover, retirement saving and software. Line F: roughly $130 an hour.
 
@@ -106,17 +106,17 @@ Fill in lines A to F now with your best estimates. Circle line F, write the rate
 **Why:** Her numbers work and she likes her days. A studio would trade the craft for management, which nothing in her situation calls for.
 
 ### Q2. Your worksheet shows a required rate of $140 per billable hour. Execution work in your specialty pays about $90, and you have never managed a team or owned a budget. What is the best next move?
-- [ ] Rebrand as a fractional marketing leader immediately
+- [ ] Rebrand as a fractional marketing leader immediately, since that work pays more
 - [ ] Hire subcontractors to increase volume
 - [ ] Reduce line C to 5 percent so the arithmetic works
-- [x] Narrow your specialty and client selection to raise your rate, and revisit the in-house option if the gap remains
+- [x] Narrow your specialty and client selection to raise your rate
 
-**Why:** Fractional work requires leadership experience she lacks, and hiring adds cost to a pricing gap. Selectivity is the first lever; in-house remains a valid outcome.
+**Why:** Fractional work requires leadership experience you lack, and hiring adds cost to a pricing gap. Selectivity is the first lever; in-house remains a valid outcome.
 
 ### Q3. You add one subcontractor for reporting. After three projects, briefing and correcting their work takes you six hours per project and saves you five. What does the decision rule say?
 - [ ] Add a second subcontractor to spread the load
 - [ ] Keep going; it always gets easier with time
-- [x] Stop, or fix the brief once and retest, because the arrangement costs more time than it saves
-- [ ] Move to a full studio model so you can hire a manager
+- [x] Stop, because the arrangement costs more time than it saves
+- [ ] Move to a full studio model so you can hire someone to manage them
 
 **Why:** The rule sets a clear check: if review costs more than it saves after three projects, the subcontracting is not working in its current form.

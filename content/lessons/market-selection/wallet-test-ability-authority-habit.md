@@ -65,13 +65,13 @@ One dial hides three different failures. Split it.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tessa is a physiotherapist who built Steady Hands, a 900 dollar course that helps dental hygienists reduce neck and wrist strain. Hygienists tell her the pain is constant. Forty joined her waiting list. Three bought.
+*Hypothetical business; numbers are illustrative.* Tessa is a physiotherapist who built Steady Hands, a 900 dollar course that helps sonographers, the staff who carry out ultrasound scans, reduce shoulder and wrist strain. Sonographers tell her the pain is constant. Forty joined her waiting list. Three bought.
 
-- **Ability:** fails for the hygienist as an individual. Tessa cannot find three things they personally buy at 900 dollars for work problems. It passes for the practice, which routinely pays more than that for instruments and staff training.
-- **Authority:** fails. Four of five hygienists say the practice owner approves training, and two have never asked for any.
-- **Habit:** passes at practice level. Owners already pay for continuing education and for equipment sold on comfort.
+- **Ability:** fails for the sonographer as an individual. Tessa cannot find three things they personally buy at 900 dollars for work problems. It passes for the imaging clinic, which routinely pays more than that for equipment and staff training.
+- **Authority:** fails. None of the five can approve it themselves. Four say the clinic manager signs off training, and only two can recall a request that was approved.
+- **Habit:** passes at clinic level. Managers already pay for continuing education and for equipment sold on comfort.
 
-Counted against the hygienist, two checks fail, so the rule says change the buyer. Counted against the practice owner, only authority was ever the issue, and the remedy is to sell to the approver. Tessa repackages the course as a practice licence at 1,800 dollars for up to four staff, framed around fewer sick days and keeping experienced hygienists. She also writes a one-page summary that a hygienist can hand to the owner. The pain sits in the same place. The invoice goes somewhere new.
+Counted against the sonographer, two checks fail, so the rule says change the buyer. With the clinic as the buyer, ability and habit pass and the only gap is authority: her message was reaching people who cannot sign. That row's remedy is to sell to the approver. Tessa repackages the course as a clinic licence at 1,800 dollars for up to four staff, framed around fewer sick days and keeping experienced sonographers. She also writes a one-page summary that a sonographer can hand to the manager. The pain sits in the same place. The invoice goes somewhere new.
 
 ## Common Mistakes
 

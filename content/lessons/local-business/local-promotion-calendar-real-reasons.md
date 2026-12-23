@@ -89,7 +89,7 @@ The new calendar has six promotions:
 
 | Month | Trigger | Offer | Type | Why it ends |
 | --- | --- | --- | --- | --- |
-| February | Workshop is quiet | Winter overhaul with free collection within three miles | Bonus | Collection van is needed for spring deliveries from 1 March |
+| February | Last weeks of winter, before riders bring bikes back out | Winter overhaul with free collection within three miles | Bonus | Collection van is needed for spring deliveries from 1 March |
 | April | First warm weekends | Spring safety check booked in advance, with a free chain clean | Bonus | Workshop is fully booked from May |
 | June | Town charity ride | Pre-ride check, 30 places | Event | The ride is on the 14th and there are 30 workshop slots before it |
 | September | Start of term | Kids' bike, helmet and lock bundle | Bundle | The bundle uses a single delivery of children's bikes |

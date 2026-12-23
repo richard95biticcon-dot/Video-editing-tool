@@ -110,7 +110,7 @@ Take a blank page and write your five boxes, one or two sentences each. Under ho
 
 ### Q2. A team lists eight conditions for its strategy. Which one should be tested first?
 - [ ] The one that is quickest to test
-- [ ] The one the most senior person is confident about
+- [ ] The one the most senior person in the room already feels confident about
 - [ ] The one with the most existing data
 - [x] The one where uncertainty and the damage if it is false are both high
 
@@ -119,7 +119,7 @@ Take a blank page and write your five boxes, one or two sentences each. Under ho
 ### Q3. A test of your critical condition falls just short of the pass line you set in advance. What is the disciplined response?
 - [x] Revise the box of the cascade named on the test card
 - [ ] Lower the pass line, since the result was close
-- [ ] Commit the full budget and watch closely
+- [ ] Commit the full budget anyway and watch the numbers closely
 - [ ] Extend the test until it passes
 
 **Why:** The pass line was set before the result so that attachment to the plan could not move it. A miss means the choice that depended on the condition is rewritten.

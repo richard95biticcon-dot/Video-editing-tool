@@ -111,7 +111,7 @@ Write your pricing rules as a list, one per line: discounts, waitlists, price ch
 ### Q1. Buyers of a $300 skincare device say they chose it because clinical testing showed better results than two rivals. Which rulebook applies?
 - [ ] Luxury, because the price is high for the category
 - [ ] Fashion, because devices are updated regularly
-- [x] Premium, because buyers justify the price by comparing performance
+- [x] Premium, because buyers justify it by comparison
 - [ ] None, because the product is too new to classify
 
 **Why:** A purchase explained through comparison of results is premium. The price must stay explainable, and the comparison should be made easy.

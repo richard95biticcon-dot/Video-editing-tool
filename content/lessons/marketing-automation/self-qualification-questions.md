@@ -64,7 +64,7 @@ Never punish an answer. "Just researching" should get a helpful, slower path, no
 
 *Hypothetical business; numbers are illustrative.* Harbour and Oak is a four-person kitchen remodeling firm. Its form asks for name, email, phone and a free-text message. About 50 people a month submit it, and the owner calls every one. Roughly half turn out to live outside the service area, want a single countertop replaced, or are a year away from doing anything.
 
-The owner adds three questions:
+The owner adds three questions, one every two weeks:
 
 - "What are you planning?" Full kitchen remodel / Cabinets and counters only / Small repair or single item / Not sure yet
 - "When would you like work to begin?" Within 3 months / 3 to 6 months / Later than 6 months / Just gathering ideas
@@ -72,7 +72,7 @@ The owner adds three questions:
 
 Routes: a full remodel or cabinets-and-counters job starting within six months, in area, creates a same-day call task for the owner. "Later than 6 months" and "Just gathering ideas" start a monthly email of finished projects with a revisit date. "Small repair" and "Somewhere else" get an honest automated reply explaining the firm does not take that work, with a suggestion for what kind of tradesperson to look for.
 
-Completion drops from 6.0 percent of page visitors to 5.2 percent, so 50 monthly leads become about 43. Of those, 21 land in the same-day route, close to the number of worthwhile calls the owner was finding before by phoning all 50. He keeps all three questions and gets back about thirty calls a month.
+With all three in place, completion has dropped from 6.0 percent of page visitors to 5.2 percent, so 50 monthly leads become about 43. Of those, 21 land in the same-day route, close to the number of worthwhile calls the owner was finding before by phoning all 50. He keeps all three questions and gets back about thirty calls a month.
 
 ## Common Mistakes
 

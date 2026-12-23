@@ -112,7 +112,7 @@ Take your top five obstacles. For each, write the "how to" solution statement, o
 **Why:** The obstacle is doubt about something already done. The ladder says stop at the first rung that resolves it, which is proof.
 
 ### Q2. An obstacle is raised by 2 of 50 buyers, but for those two it makes the result impossible. What does the kill rule say?
-- [ ] Kill it, because it is under one in ten
+- [ ] Kill it, because 2 of 50 is far under the one-in-ten threshold and the list has to stay short
 - [x] Do not kill it, because both conditions must be true and it does stop the result
 - [ ] Build a deliverable for it immediately
 - [ ] Tag it with all four levers to raise its priority
@@ -121,7 +121,7 @@ Take your top five obstacles. For each, write the "how to" solution statement, o
 
 ### Q3. After tagging, a software consultant's nine keepers are all tagged E, yet the top-ranked obstacle was "I doubt this works for a firm our size." What should happen next?
 - [ ] Nothing; nine solutions is within the limit
-- [ ] Retag three of them as L to balance the table
+- [ ] Retag the three keepers closest to belief as L, so that the table shows a balanced spread
 - [x] Add a solution aimed at likelihood, starting with proof from firms of that size
 - [ ] Remove the top obstacle because no solution fits it
 

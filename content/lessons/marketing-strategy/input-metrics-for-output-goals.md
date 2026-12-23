@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-You cannot do "revenue" on a Tuesday morning. You can send quotes faster, publish the case study, or call back every enquiry within the hour. Outcome objectives say where you need to end up; input metrics say what the team does each week to get there. Manage the inputs, and keep checking that they still lead to the outcome.
+Nobody can sit down at a desk and do "revenue". You can send quotes faster, publish the case study, or call back every enquiry within the hour. Outcome objectives say where you need to end up; input metrics say what the team does each week to get there. Manage the inputs, and keep checking that they still lead to the outcome.
 
 ## The Baseline
 
@@ -77,7 +77,7 @@ Once a quarter, for each input, line up its weekly values against the outcome, s
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marlow & Finch Kitchens designs and installs kitchens for homeowners. Outcome objective: among homeowners in its three service towns, move signed projects from 5 a month to 8 a month by 31 December.
+*Hypothetical business; numbers are illustrative.* Aldergrove Kitchens designs and installs kitchens for homeowners. Outcome objective: among homeowners in its three service towns, move signed projects from 5 a month to 8 a month by 31 December.
 
 The marketing coordinator traces backward: signed contract, quote received, design consultation, enquiry. She pairs the outcome with three inputs.
 

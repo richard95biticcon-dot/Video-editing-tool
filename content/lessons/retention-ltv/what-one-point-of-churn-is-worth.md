@@ -51,7 +51,7 @@ Use gross profit, not revenue, in line B. Revenue flatters every answer.
 
 | Simplification | What it hides | What to do |
 | --- | --- | --- |
-| One constant churn rate | New customers usually leave faster than long-standing ones | Run the payback check on new customers only, never on the blended rate |
+| One constant churn rate | New customers usually leave faster than long-standing ones | Run the payback check on new customers only, never on the blended rate (all customers, old and new, averaged together) |
 | One average customer | Sources and plans differ widely | Rerun the page per source once you can |
 | Flat profit per period | Reichheld's own point: profit may grow with tenure | Read line D as conservative on that count |
 | Very low churn | At 1% the formula claims 100 periods, longer than you have existed | Cap lifetime at a horizon you can defend, such as three years |
@@ -110,8 +110,8 @@ Fill in the calculator for your business now, using rough numbers if exact ones 
 **Why:** Fewer than half of new customers reach payback, so each added customer is more likely to lose money than repay it. The blended rate is hiding fast early losses.
 
 ### Q3. Your calculator shows an average lifetime of 100 months because monthly churn is 1%, but the business is three years old. What is the sensible adjustment?
-- [x] Cap the lifetime at a horizon you can defend and state the cap alongside the figure
-- [ ] Use the 100 months, since the formula is mathematically correct
+- [x] Cap the lifetime at a horizon you can defend, and state the cap
+- [ ] Use the 100 months, since the formula is mathematically correct at any churn rate
 - [ ] Switch to revenue instead of gross profit to keep the number conservative
 - [ ] Ignore lifetime value until churn rises
 

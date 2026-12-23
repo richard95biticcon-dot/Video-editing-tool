@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A journey map describes what you want customers to experience. It does not make any of it happen. Until each stage is tied to an event you can detect, a field that records it, a person who owns it and a response that fires, the map is a poster. The work of this lesson is translating the poster into a table your CRM and your team can execute.
+A journey map describes what you want customers to experience. It does not make any of it happen. Until each stage is tied to an event you can detect, a field that records it, a person who owns it and a response that fires, the map is a poster. The work of this lesson is translating the poster into a table your CRM (customer relationship management system, the database of your leads and customers) and your team can execute.
 
 ## The Baseline
 
@@ -79,7 +79,7 @@ The order matters. A response cannot be automated without a trigger, and an auto
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Calle Abierta is an online Spanish school for adults with a founder, one student-success coordinator named Priya, and six part-time tutors. Its journey map hangs in the founder's notes. Here is the middle of its ops table after the first pass:
+*Hypothetical business; numbers are illustrative.* Calle Abierta is an online Spanish school for adults with a founder, one student-success coordinator named Priya, and six part-time tutors. Its journey map hangs in the founder's notes. Here is the middle of its ops table after the first pass, with the exit column left off to save space:
 
 | Stage | Trigger | Field | Owner | Response |
 | --- | --- | --- | --- | --- |
@@ -117,7 +117,7 @@ Take the three stages that sit closest to your first sale and write a row for ea
 ### Q2. Your table shows a stage with a clear trigger and a field, but the owner cell says "Sales and support." What should you do?
 - [ ] Leave it, since two teams means double coverage
 - [x] Replace it with one named person accountable for the stage working
-- [ ] Remove the stage from the table until the teams agree
+- [ ] Remove the stage from the table until the two teams agree between themselves who should have it
 - [ ] Automate the response so that no owner is needed
 
 **Why:** Shared ownership means each side assumes the other has it, and even a fully automated response needs one person responsible for keeping it working.

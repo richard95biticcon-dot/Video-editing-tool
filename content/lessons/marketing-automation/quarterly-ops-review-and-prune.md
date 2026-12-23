@@ -87,13 +87,13 @@ Two exceptions are worth writing into the rule. Automations that are rare by des
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Plateful sells payroll software to independent restaurants. Its three-person revenue team holds a first review.
+*Hypothetical business; numbers are illustrative.* Spokewise sells inventory software to independent bike shops. Its three-person revenue team holds a first review.
 
 The scorecard: median speed to lead 9 minutes in hours and 14 hours after hours, next-step coverage 58 percent, data completeness 91 percent, 7 automation errors, handoff compliance 84 percent. With no prior quarter, they compare against their own targets and agree coverage is the weakest.
 
-Their plan: create a task automatically whenever a deal changes stage, for the trial-stage segment only. Prediction: coverage in that segment rises from 58 to 85 percent within six weeks. Study date set.
+Their plan: create a task automatically whenever a deal changes stage, for the trial-stage segment only. Prediction: coverage in that segment, which also stands at 58 percent, rises to 85 percent within six weeks. Study date set.
 
-The prune pass covers 31 automations, 74 custom fields and 9 tools. Six automations have had no entries all quarter; one is the annual tax-season campaign and stays. Five are paused. Nineteen fields are empty on every record created this quarter and are hidden. A webinar tool nobody has opened since spring is downgraded to its free tier.
+The prune pass covers 31 automations, 74 custom fields and 9 tools. Six automations have had no entries all quarter; one is the annual pre-season stocking campaign and stays. Five are paused. Nineteen fields are empty on every record created this quarter and are hidden. A webinar tool nobody has opened since spring is downgraded to its free tier.
 
 At the next review, trial-stage coverage is 71 percent, not 85. Studying why, they find tasks were being created but closed without a new one being set. They adjust: closing a task now requires a next date. Nobody asked for any pruned item, so the five automations and nineteen fields are deleted.
 
@@ -112,7 +112,7 @@ Create a one-tab scorecard with the five numbers as rows and columns for this qu
 ## Quiz
 
 ### Q1. Your scorecard shows speed to lead improved, completeness flat, and handoff compliance down from 90 to 72 percent. What should the quarter's improvement target?
-- [ ] Speed to lead, to build on momentum
+- [ ] Speed to lead, to build on the momentum of the one number that is already improving
 - [ ] All three, to save time
 - [x] Handoff compliance, with a written prediction
 - [ ] Nothing until next quarter confirms the trend
@@ -121,7 +121,7 @@ Create a one-tab scorecard with the five numbers as rows and columns for this qu
 
 ### Q2. An automation had no entries this quarter and its owner has left. Following the prune rule, what happens first?
 - [x] Pause it, log the date, and delete at the next review if nobody asks for it
-- [ ] Delete it immediately to keep the account tidy
+- [ ] Delete it immediately, since an automation with no owner and no entries cannot be missed
 - [ ] Leave it running in case it is needed
 - [ ] Rebuild it with a new name
 

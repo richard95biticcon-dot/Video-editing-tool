@@ -74,25 +74,25 @@ At each review also look the other way: has anything drifted to automation that 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Saltmarsh Journeys is a six-person company that designs walking holidays for small groups. The team uses AI heavily for itinerary descriptions, email sequences and supplier research. The founder, Oluwaseun, notices that a reply to a guest whose trip was disrupted by a ferry cancellation went out as a polished, AI-drafted message, and the guest replied coldly.
+*Hypothetical business; details are illustrative.* Brackenridge Music School is a six-person company that runs evening instrument courses for adults. The team uses AI heavily for course descriptions, email sequences and venue research. The founder, Oluwaseun, notices that a reply to a student whose course was cancelled at short notice went out as a polished, AI-drafted message, and the student replied coldly.
 
-She lists 28 recurring tasks and runs the tests. Nine stay human:
+She lists 28 recurring tasks and runs the tests. Ten stay human:
 
-- **Accountability (4):** approving any safety or difficulty-grading claim on a route; approving prices and refund terms; the publish decision on each brochure; statements during a trip disruption.
-- **Presence (3):** apologies and goodwill gestures; the pre-trip call with each group leader; the founder's seasonal letter.
-- **Taste (2):** choosing which new routes to offer; selecting the lead photograph and headline for each trip.
+- **Accountability (5):** approving any claim about the level a student will reach on a course; approving prices and refund terms; the publish decision on each term's prospectus; statements when a course is cancelled; sign-off on every social caption.
+- **Presence (3):** apologies and goodwill gestures; the first call with each new student; the founder's termly letter.
+- **Taste (2):** choosing which new courses to offer; selecting the lead photograph and headline for each course.
 
-The other 19, including first drafts of route descriptions and supplier comparison tables, are delegated with review.
+The other 18, including first drafts of course descriptions and venue comparison tables, are delegated with review.
 
-Each of the nine gets a name. The content calendar gains an owner column. The apology rule is written plainly: the person who knows the guest writes it and may phone instead.
+Each of the ten gets a name. The content calendar gains an owner column. The apology rule is written plainly: the person who knows the student writes it and may phone instead.
 
-At the first six-month review, a colleague proposes moving headline selection to AI because the suggestions have become very good. The reason on the list reads "taste: we choose what this brand sounds like." The reason still holds, so AI now proposes ten and a person still picks. One item does leave: approving routine social captions, which was listed under accountability but in practice carried no claims and no consequence.
+At the first six-month review, a colleague proposes moving headline selection to AI because the suggestions have become very good. The reason on the list reads "taste: we choose what this brand sounds like." The reason still holds, so AI now proposes ten and a person still picks. One item does leave: sign-off on routine social captions, which was listed under accountability but in practice carried no claims and no consequence.
 
 ## Common Mistakes
 
 - **Defining the list by what AI does badly.** That list shrinks by default. Write the reason instead.
 - **Protecting tasks out of pride.** If a task passes no test, keeping it human is preference, not principle. Let it go and spend the time on the items that pass.
-- **Naming a team as owner.** Shared ownership means the question "who checked this?" has no answer. One name.
+- **Listing a department or role as owner.** Then the question "who checked this?" has no answer. Record one name.
 - **Faking presence.** Automating a personal message and hoping nobody notices spends trust you cannot easily rebuild. Either a person does it, or it is honestly presented as automated.
 - **Never reviewing.** A list from two years ago describes a different team and different tools.
 
@@ -112,7 +112,7 @@ Write down ten tasks you did last week. Beside each, write A, P, T or "none" for
 
 ### Q2. Which basis for a human-only list will hold up best over several years?
 - [x] The reason a person must decide, be present or choose
-- [ ] The tasks current models make the most errors on
+- [ ] The tasks that current AI models make the most errors on today
 - [ ] The tasks the team most enjoys
 - [ ] The tasks that take the longest to do
 
@@ -121,7 +121,7 @@ Write down ten tasks you did last week. Beside each, write A, P, T or "none" for
 ### Q3. A published landing page contains a claim nobody can substantiate. The asset record lists the owner as "content team". What is the underlying process failure?
 - [ ] AI was used to draft the page
 - [ ] The team did not use a strong enough model
-- [x] No single named person was accountable for approving what shipped
-- [ ] The page was not reviewed twice a year
+- [x] No named person was accountable for what shipped
+- [ ] The page was missed at the twice-yearly review of the list
 
 **Why:** The accountability test requires a specific person who answers for the asset. A team as owner leaves the approval unowned.

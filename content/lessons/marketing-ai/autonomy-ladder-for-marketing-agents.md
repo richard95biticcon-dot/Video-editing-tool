@@ -86,7 +86,7 @@ These share one property. They cannot be fully taken back, and the cost of a rar
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Fernhouse is an online houseplant shop run by two people. The owner, Priya, has set up an agent with access to the support inbox, the review platform and the ad account reports. It had been posting replies to reviews unreviewed until it told an unhappy customer a refund was on its way when none had been approved.
+*Hypothetical business; details are illustrative.* Wickfield is an online shop for candle-making supplies, run by two people. The owner, Priya, has set up an agent with access to the support inbox, the review platform and the ad account reports. It had been posting replies to reviews unreviewed until it told an unhappy customer a refund was on its way when none had been approved.
 
 Priya splits the work into four tasks and builds a ladder.
 
@@ -97,9 +97,9 @@ Priya splits the work into four tasks and builds a ladder.
 | Draft replies to product reviews | Not once posted | 2 | 2 | 10 consecutive passes at rung 1; Priya approves each before posting |
 | Suggest ad budget changes | No, spends money | 2 | 1 | New task; suggestions only |
 
-Her pass criteria for review replies: no promise of a refund, replacement or timeline; care advice matches the plant care sheet; the reply addresses what the reviewer actually said.
+Her pass criteria for review replies: no promise of a refund, replacement or timeline; usage advice matches the product safety sheet; the reply addresses what the reviewer actually said.
 
-Three weeks later Priya moves to a newer model. Under the reset rule, email tagging drops from rung 3 to rung 2 with its count at zero, and the other tasks restart their counts where they stand. Tagging climbs back within a month. Review replies stay at rung 2 permanently, which costs her a few minutes a day.
+Three weeks later Priya moves to a newer model. Under the reset rule, every task drops one rung with its count at zero: email tagging to rung 2, the ad summary and review replies to rung 1. Budget suggestions, already on rung 1, restart their count. Tagging climbs back within a month. Review replies return to rung 2 after ten clean drafts and stay there permanently, which costs her a few minutes a day.
 
 ## Common Mistakes
 

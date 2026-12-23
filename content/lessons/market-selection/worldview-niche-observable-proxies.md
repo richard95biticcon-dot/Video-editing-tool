@@ -56,7 +56,7 @@ Then grade each proxy from 0 to 2 on three criteria.
 - **Findable:** can you reach the people who do it through a list, a community, a sponsorship, a search or a partner?
 - **Sizeable:** are there enough of them to matter?
 
-Keep proxies scoring 5 or 6. Replace any that score 0 on a criterion.
+Keep proxies scoring 5 or 6. Replace any that score lower, or that score 0 on any single criterion.
 
 **Two-proxy rule:** treat someone as inside the niche only when they show two proxies of different types. One signal is a coincidence; a newsletter subscription plus a matching purchase is a pattern.
 

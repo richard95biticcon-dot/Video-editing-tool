@@ -27,7 +27,7 @@ Two respected thinkers appear to disagree here.
 
 In *Permission Marketing*, Seth Godin argued that interruption, the model behind most advertising, weakens as it multiplies. The more uninvited messages people receive, the better they get at ignoring them. His alternative is to earn permission first, so that what you send is **anticipated** (people expect it), **personal** (it is addressed to them) and **relevant** (it is about something they care about).
 
-In *Fanatical Prospecting*, Jeb Blount answers from the seller's side. Prospecting means contacting people who are not expecting you. There is no way to do that without interrupting, and waiting for buyers to come to you leaves the pipeline empty. His instruction is to accept the discomfort and interrupt consistently.
+In *Fanatical Prospecting*, Jeb Blount answers from the seller's side. Prospecting means contacting people who are not expecting you. There is no way to do that without interrupting, and waiting for buyers to come to you leaves the pipeline, your stock of open sales opportunities, empty. His instruction is to accept the discomfort and interrupt consistently.
 
 Both are right about their own half. Blount is right that a stranger cannot anticipate you. Godin is right that an interruption with nothing in it for the reader trains people to ignore you, and now trains spam filters too.
 
@@ -35,7 +35,7 @@ Both are right about their own half. Blount is right that a stranger cannot anti
 
 Of Godin's three qualities, a cold message can never be anticipated. That leaves two you fully control: personal and relevant. So the practical rule is this: **you may interrupt when the message would have been welcome had the person known it was coming.**
 
-The relevance test turns that rule into three yes-or-no questions. Run them before every send, or before every batch when a whole segment shares one message.
+The relevance test turns that rule into three yes-or-no questions. Run them before every send, or once per batch when a whole segment, a group of prospects with the same problem, shares one message.
 
 | Question | Passes when | Fails when |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ Take the last ten cold messages you sent, or ten prospects you plan to contact. 
 ### Q1. Your list has 500 operations managers at logistics firms. You have no information about any of them beyond title and industry. What does the relevance test tell you to do?
 - [ ] Send to all 500, because the title makes the problem likely enough
 - [x] Find an observable sign of the problem and send only to the prospects who show it
-- [ ] Send to all 500 with their first name and company in the opening line
+- [ ] Send to all 500, with each person's first name, company and job title worked into the opening line
 - [ ] Give up on the list, because cold outreach to strangers is always unwelcome
 
 **Why:** Title and industry fail question 1. The fix is to look for a visible reason and cut everyone without one, not to add surface details or abandon outbound.
@@ -119,7 +119,7 @@ Take the last ten cold messages you sent, or ten prospects you plan to contact. 
 
 ### Q3. A campaign that passed the test on a small segment gets replies. You want more conversations. What is the right next move?
 - [x] Find more prospects who show the same observable reason and keep the message
-- [ ] Send the same message to the 166 prospects you cut earlier
+- [ ] Send the same message to the prospects you cut earlier for failing question 1, now that it is proven
 - [ ] Add a second ask to each message so one send does more work
 - [ ] Remove the observable detail so the message can go out faster
 

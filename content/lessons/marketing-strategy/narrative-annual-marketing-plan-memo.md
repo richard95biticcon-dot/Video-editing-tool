@@ -74,7 +74,7 @@ A budget line with no objective above it is the most common failure. It is usual
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerleaf sells appointment-scheduling software to independent dental practices. Its marketing lead has always presented the annual plan as a 40-slide deck. This year she writes a five-page memo requesting $420,000.
+*Hypothetical business; numbers are illustrative.* Ledgerleaf sells patient-billing software to independent dental practices. Its marketing lead has always presented the annual plan as a 40-slide deck. This year she writes a five-page memo requesting $420,000.
 
 The diagnosis says that trial sign-ups are healthy but practices with one dentist cancel within months, while practices with three or more stay. The choice follows: target multi-dentist practices and stop paying to acquire solo ones. Three objectives are numbered, including O1: raise multi-dentist practices from 30 to 50 percent of new accounts by year end.
 
@@ -99,7 +99,7 @@ Open your current plan or budget. Number your objectives, then write an objectiv
 
 ### Q1. During a plan review, a colleague opens by suggesting a different paid social format. Under the review protocol, what should the chair do?
 - [ ] Discuss it now while it is fresh
-- [ ] Reject it, because the author owns the tactics
+- [ ] Reject it outright, because the author owns the tactics and reviewers own only the logic
 - [x] Park it until the diagnosis, choices and objectives have been accepted
 - [ ] Add it to the appendix
 
@@ -108,7 +108,7 @@ Open your current plan or budget. Number your objectives, then write an objectiv
 ### Q2. An initiative has run for four years, costs a meaningful share of the budget, and cannot be tied to any numbered objective. What is the right move?
 - [x] Write and defend the objective it serves, or cut the line
 - [ ] Keep it, since its longevity shows it works
-- [ ] Move it into a general brand category
+- [ ] Move it into a general brand category, where long-running lines normally sit
 - [ ] Reduce it slightly as a compromise
 
 **Why:** A line with no objective above it has no test of success. Either it earns a stated purpose or its money goes to something that has one.

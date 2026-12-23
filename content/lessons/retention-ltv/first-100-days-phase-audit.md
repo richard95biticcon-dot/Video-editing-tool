@@ -129,7 +129,7 @@ Draw the grid on one page. Fill in the Sent column from memory for all eight pha
 **Why:** The rule is to repair the earliest phase that scores 0, and only fall back to the earliest 1 when no phase scores 0. One phase at a time keeps the result readable.
 
 ### Q2. A downloadable budgeting template sells for $19 with no human contact. What is the most sensible way to audit it?
-- [x] Collapse the journey into four checkpoints and use behavior such as refunds and never-opened purchases as evidence of gaps
+- [x] Use the four-checkpoint version, with refunds and unopened purchases as evidence
 - [ ] Skip the audit, since the framework only applies to service businesses
 - [ ] Phone every buyer to ask how they felt in each of the eight phases
 - [ ] Score every phase 2 because the delivery is automated and instant

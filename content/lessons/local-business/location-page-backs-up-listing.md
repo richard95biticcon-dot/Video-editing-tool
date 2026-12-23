@@ -84,15 +84,15 @@ Visits tell you little. Track **calls and bookings that start on the page**: tap
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stride Physiotherapy has two clinics: Riverside, inside a leisure centre, and Hillcrest, in a converted house near the hospital. Both map listings link to the homepage, and the website has one "Our Clinics" page with two addresses. A consultant has proposed fourteen new pages, one per surrounding suburb.
+*Hypothetical business; numbers are illustrative.* Stride Physiotherapy has two clinics: Lakeside, inside a leisure centre, and Hillcrest, in a converted house near the hospital. Both map listings link to the homepage, and the website has one "Our Clinics" page with two addresses. A consultant has proposed fourteen new pages, one per surrounding suburb.
 
-The owner drafts the Riverside page first. People: the three physiotherapists based there, including the one who runs the clinic's hydrotherapy sessions. Photos: the leisure centre entrance and the clinic door on the first floor. Directions: enter through the leisure centre main doors, take the stairs beside the cafe, free parking for two hours. Neighborhoods: the four suburbs that account for most Riverside patients in the booking system. Reviews: three from Riverside patients. Services: pool-based rehabilitation, offered only here, with the initial assessment price.
+The owner drafts the Lakeside page first. People: the three physiotherapists based there, including the one who runs the clinic's hydrotherapy sessions. Photos: the leisure centre entrance and the clinic door on the first floor. Directions: enter through the leisure centre main doors, take the stairs beside the cafe, free parking for two hours. Neighborhoods: the four suburbs that account for most Lakeside patients in the booking system. Reviews: three from Lakeside patients. Services: pool-based rehabilitation, offered only here, with the initial assessment price.
 
-Swap test: replace "Riverside" with another town and nine things become false. The page is published and the listing is re-pointed to it.
+Swap test: replace "Lakeside" with another town and nine things become false. The page is published and the listing is re-pointed to it.
 
 Then the fourteen suburb pages. The owner drafts one and runs the test. Only the suburb name changes; nothing else breaks. All fourteen are dropped. Instead, each clinic page names the suburbs it draws from.
 
-In the first full month, the Riverside page receives 420 visits and produces 34 phone taps and 29 completed bookings, an action rate of 15%.
+In the first full month, the Lakeside page receives 420 visits and produces 34 phone taps and 29 completed bookings, an action rate of 15%.
 
 ## Common Mistakes
 
@@ -118,7 +118,7 @@ Open the page your main listing links to and run the swap test on it: mentally c
 ### Q2. A location page gets steady visits, but phone taps and bookings have fallen for two months. Where should you look first?
 - [ ] The map listing's categories
 - [x] The page itself: buttons, hours, prices and whether details still match reality
-- [ ] The number of directories the business appears in
+- [ ] The number of directories the business appears in, since fewer listings mean fewer actions
 - [ ] The homepage design
 
 **Why:** Steady visits with a falling action rate means people arrive and then do not act, which points to the page's content or its call and booking buttons.

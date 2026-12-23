@@ -73,7 +73,7 @@ Buyers increasingly ask an assistant or read a comparison page instead of visiti
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Northgate Physio has two clinics and a good local reputation. Referrals from doctors and gyms are steady, yet new-patient bookings are flat.
+*Hypothetical business; all numbers are illustrative.* Larkfield Physio has two clinics and a good local reputation. Referrals from doctors and gyms are steady, yet new-patient bookings are flat.
 
 The practice manager runs the audit on her partner's phone.
 
@@ -103,7 +103,7 @@ On a phone that is not yours, search your brand name and one category phrase, th
 
 ## Quiz
 
-### Q1. A candle maker sells through her own site, which works well, but is not on the handmade marketplace where most buyers browse the category. Which part of physical availability is weakest?
+### Q1. A potter sells through her own site, which works well, but is not on the handmade marketplace where most buyers browse the category. Which part of physical availability is weakest?
 - [x] Presence
 - [ ] Prominence
 - [ ] Relevance

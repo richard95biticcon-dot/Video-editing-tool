@@ -57,7 +57,10 @@ The numbers are deliberately simple; a tally sheet at the counter will do. Platf
 ```text
 Step 1  Any stage with zero touchpoints is the empty stage. Fix it first.
         If several are empty, start with the LATEST one (closest to refer).
-Step 2  If no stage is empty, compare each number with the stage before it.
+        Exception: fill Repeat before Refer. Nobody recommends a place
+        they have visited once.
+Step 2  If no stage is empty, compare each count with the stage before it
+        (skip Trust, which is a rating).
         The biggest drop is your leak.
 Step 3  Add ONE touchpoint to that stage. Do not add anything at Know
         until Try, Repeat and Refer each have a touchpoint and a number.
@@ -82,14 +85,14 @@ Why latest first? Later stages work on people you have already paid to attract, 
 | Stage | Touchpoints | Last month |
 | --- | --- | --- |
 | Know | Map listing, A-board on the pavement, social page | 2,900 listing views |
-| Like | Photos of cuts, posted weekly | 140 direction requests or calls |
+| Like | Photos of cuts, posted weekly | 140 direction requests or calls (about 5 per 100 views) |
 | Trust | Reviews | Rating 4.8, 9 new reviews in 90 days |
 | Try | None (but a walk-in cut is already low risk) | n/a |
 | Buy | Walk-in or online booking | 62 new customers |
 | Repeat | None | Unknown |
 | Refer | None | Unknown |
 
-Two stages are empty and unknown. Latest first would say Refer, but he cannot ask someone to recommend a shop they have visited once, so he applies the rule sensibly: Repeat gets the touchpoint, and Refer gets its number. He checks the booking system by hand and finds that 19 of last month's 62 new customers have returned within six weeks. Roughly two in three first-timers had not come back, and he was about to pay to find more of them.
+Try has no touchpoint, but a walk-in cut is already a low-risk trial, so he leaves it. Repeat and Refer are both empty and unknown, and the exception applies: Repeat gets the touchpoint first, and Refer gets its number. Last month's newcomers have not had time to return yet, so he checks the booking system by hand for the 58 new customers from two months ago and finds that 18 came back within six weeks. About seven in ten first-timers had not returned, and he was about to pay to find more of them.
 
 The new touchpoint is one sentence at the chair as the cape comes off: "This will want tidying in about four weeks. Shall I put you in for the 14th, same time?" The booking system sends a reminder two days before. At intake, every new customer is asked who sent them, and the answer goes in a column. The sponsorship is postponed until the repeat number has three months of history.
 

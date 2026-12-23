@@ -82,7 +82,7 @@ Cost per saved customer = cost per treated customer / retention gap
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Climbing runs two climbing gyms with 2,400 members paying $79 a month, about $60 of it gross profit. Its membership software flags "high-risk" members, and the manager has been emailing them an offer of a free coaching session. Each session costs about $12 in coach time per member contacted, averaged across those who do and do not book.
+*Hypothetical business; numbers are illustrative.* Crosscourt runs two racquet clubs with 2,400 members paying $79 a month, about $60 of it gross profit. Its membership software flags "high-risk" members, and the manager has been emailing them an offer of a free coaching session. Each session costs about $12 in coach time per member contacted, averaged across those who do and do not book.
 
 This time she holds out a random 20% of each band and measures who is still a member 60 days later.
 
@@ -121,7 +121,7 @@ Open your next planned retention send. Add a column of random numbers to the rec
 **Why:** Without a randomly held-out group you cannot know how many would have stayed anyway. The effect is the gap between treated and holdout, not the raw retention rate.
 
 ### Q2. Your holdout test shows gaps of 0 points for high-risk customers, +8 for medium-risk and -3 for long-tenured customers on autopay. What should you do?
-- [x] Move the action to medium-risk customers and stop contacting the autopay group with it
+- [x] Aim it at the medium-risk band and leave the autopay group alone
 - [ ] Increase the offer for high-risk customers until they respond
 - [ ] Send the action to everyone, since the average gap is positive
 - [ ] Drop the campaign, because the highest-risk group did not respond

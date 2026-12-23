@@ -117,7 +117,7 @@ Take the next promotion you are considering, or the last one you ran. Write down
 **Why:** Promoting to existing customers pushes c toward one, which raises the cost per redemption and shrinks the pool of new customers who could earn it back.
 
 ### Q2. Your formula returns a required repeat rate of 18%. Your records show 30% of ordinary new customers return within a year. What does the rule say?
-- [ ] Go without limits, since 18% is below 30%
+- [ ] Go without limits, since 18% is comfortably below the 30% your records show
 - [ ] Go only if you deepen the discount to increase volume
 - [ ] No-go, because any required rate above zero loses money
 - [x] No-go as designed, because 18% is above half of your recorded rate
@@ -127,7 +127,7 @@ Take the next promotion you are considering, or the last one you ran. Write down
 ### Q3. A barber wants to attract new clients without lowering the price of a haircut. Which offer fits the first-visit add-on shape?
 - [x] New clients get a free beard trim with their first full-price haircut
 - [ ] Everyone gets 30% off haircuts on Tuesdays
-- [ ] A voucher for five haircuts at half price
+- [ ] A voucher for five haircuts at half price, sold through a local deal site to anyone who wants one
 - [ ] A prize draw for a free year of haircuts
 
 **Why:** It is limited to new customers, keeps the haircut at full price, and adds a low-cost extra, which keeps both c and the margin given away small.

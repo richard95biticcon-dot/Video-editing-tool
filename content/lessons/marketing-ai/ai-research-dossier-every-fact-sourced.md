@@ -73,7 +73,7 @@ Do not estimate, round or infer numbers.
 
 ## Worked Example
 
-*Hypothetical business; details and numbers are illustrative.* Imran is a freelance copywriter hired to write the launch page for Northbeam Desks, a small maker of standing desks. He has six days.
+*Hypothetical business; details and numbers are illustrative.* Imran is a freelance copywriter hired to write the launch page for Stannard Desks, a small maker of standing desks. He has six days.
 
 He loads the engineering spec, the warranty terms, 140 support tickets and 60 reviews, and has the model fill Product and Customer. Web research fills the other two parts. The result is 86 lines: 41 P, 27 S, 18 U.
 
@@ -95,7 +95,7 @@ Pick one piece you will write this month. Create a table with the five columns f
 
 ## Quiz
 
-### Q1. Your dossier includes a striking statistic the model found on a competitor-neutral blog, which gives no origin for the number. You cannot find the original. What do you do with it?
+### Q1. Your dossier includes a striking statistic the model found on an independent blog, which gives no origin for the number. You cannot find the original. What do you do with it?
 - [ ] Use it but phrase it as "studies suggest"
 - [ ] Use it and cite the blog
 - [x] Keep it out of the copy and leave it marked as an unverified lead, or cut it

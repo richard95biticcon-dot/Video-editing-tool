@@ -28,7 +28,7 @@ You do not need mastery of the second skill. Competent is enough, provided the s
 
 ## The Upgrade
 
-"Provided the skills combine" is where the idea breaks down in practice. Marketers collect skills that sit next to marketing without multiplying it: a second design tool, a third analytics certificate, a language unrelated to their market. Each is fine. None changes what they can do on a Tuesday. Three additions make the stack deliberate.
+"Provided the skills combine" is where the idea breaks down in practice. Marketers collect skills that sit next to marketing without multiplying it: a second design tool, a third analytics certificate, a language unrelated to their market. Each is fine. None changes what they can do in an ordinary working week. Three additions make the stack deliberate.
 
 ### 1. The pairing test
 
@@ -43,7 +43,7 @@ The skill must change which decisions you can make alone. The pairs that most of
 
 | Second skill | Decision it unlocks |
 | --- | --- |
-| Finance | Whether a campaign is worth running at this margin and payback period |
+| Finance | Whether a campaign is worth running at this margin and payback period (how long it takes to earn back its cost) |
 | Data querying (pulling your own data from the company database) | Which segment to target, without a ticket to the data team |
 | Sales | Which objections the marketing must answer, from conversations you ran yourself |
 | Design | Whether a concept works visually, before briefing anyone |
@@ -109,16 +109,16 @@ Write down three marketing decisions you waited on someone else for in the past 
 ## Quiz
 
 ### Q1. A social media marketer is choosing a second skill. Which option passes the pairing test?
-- [ ] Learning a second scheduling tool so posting is faster
+- [ ] Learning a second scheduling tool so that posting across accounts is faster
 - [ ] Earning another social media certificate
-- [x] Learning enough finance to decide whether a paid campaign pays back at current margins
+- [x] Learning enough finance to judge whether a paid campaign pays back
 - [ ] Improving typing speed
 
 **Why:** Only the finance skill changes a decision the marketer can make alone; the others speed up or decorate existing work.
 
 ### Q2. You check 20 job descriptions and all 20 require the second skill you are considering. What does that tell you?
-- [ ] The pair is extremely rare and valuable
-- [x] It is a baseline requirement, so it will not differentiate you, though you may still need it
+- [ ] The pair is extremely rare and valuable, because every employer is looking for it
+- [x] It is a baseline requirement, so it will not set you apart
 - [ ] Nobody values the skill
 - [ ] You should aim for expert level in it
 

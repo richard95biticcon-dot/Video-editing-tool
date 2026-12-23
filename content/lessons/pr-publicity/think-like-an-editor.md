@@ -74,13 +74,13 @@ A decision rule follows: **if what you plan to send would add work to their week
 
 ## Worked Example
 
-*Hypothetical business and people; details are illustrative.* Lockstep runs phishing-awareness training for accountancy firms. Its marketing lead, Tomas, wants coverage of a new training module and has three names.
+*Hypothetical business and people; details are illustrative.* Lockstep runs phishing-awareness training for accountancy firms. Its marketing lead, Idris, wants coverage of a new training module and has three names.
 
-**A staff reporter at an accountancy trade weekly.** Her last five pieces are short news items on regulation and firm mergers, about 400 words each, always with one named practitioner quoted. Job sheet: news briefs, needs a named accountant, never runs product launches. Tomas's module is not her job. What is: Lockstep's anonymised figures on which fake-invoice emails staff at 60 firms clicked most during tax season, plus a managing partner willing to be named. He sends two sentences, the figures and the partner's direct number.
+**A staff reporter at an accountancy trade weekly.** Her last five pieces are short news items on regulation and firm mergers, about 400 words each, always with one named practitioner quoted. Job sheet: news briefs, needs a named accountant, never runs product launches. Idris's module is not her job. What is: Lockstep's anonymised figures on which fake-invoice emails staff at 60 firms clicked most during tax season, plus a managing partner willing to be named. He sends two sentences, the figures and the partner's direct number.
 
-**A freelancer who writes long features on professional services for several business titles.** She must convince an editor first. Tomas offers her something no one else has: a day shadowing a simulated attack at a client firm, with permission arranged. He tells her there is no rush and that he has not offered it elsewhere.
+**A freelancer who writes long features on professional services for several business titles.** She must convince an editor first. Idris offers her something no one else has: a day shadowing a simulated attack at a client firm, with permission arranged. He tells her there is no rush and that he has not offered it elsewhere.
 
-**An independent writer with a paid newsletter for practice managers.** Her issues are first-person essays with practical checklists. Tomas does not pitch a story at all. He sends the checklist Lockstep uses for the first hour after a suspicious payment request, says she may use it freely with or without credit, and offers a conversation if useful.
+**An independent writer with a paid newsletter for practice managers.** Her issues are first-person essays with practical checklists. Idris does not pitch a story at all. He sends the checklist Lockstep uses for the first hour after a suspicious payment request, says she may use it freely with or without credit, and offers a conversation if useful.
 
 Three writers, three different things sent, and the training module itself appears in none of the pitches.
 
@@ -100,9 +100,9 @@ Pick the one writer you most want to reach. Read three of their recent pieces an
 
 ### Q1. You want to reach a freelancer who writes for several magazines. Which offer fits her job best?
 - [ ] A finished press release she can paste in
-- [ ] A request to mention your product in her next piece
+- [ ] A request to mention your product in the next piece she writes for any title
 - [ ] The same email you sent to twenty staff reporters
-- [x] A distinct angle with exclusive access that she can sell to an editor
+- [x] An angle and exclusive access she can sell to an editor
 
 **Why:** A freelancer earns nothing until an editor commissions the piece, so the useful thing is an idea and access that make her own pitch stronger.
 
@@ -115,7 +115,7 @@ Pick the one writer you most want to reach. Read three of their recent pieces an
 **Why:** The sheet shows the announcement is not her job. Either change what you offer to fit the beat and proof she uses, or redirect the idea.
 
 ### Q3. Why is the "evidence" line, three recent pieces with dates, on the job sheet?
-- [x] It forces the sheet to reflect what the writer does now, not what you assume
+- [x] It ties the sheet to what the writer does now
 - [ ] It gives you articles to compliment in the pitch
 - [ ] Reporters expect you to list their work back to them
 - [ ] It makes the sheet look more thorough

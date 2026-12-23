@@ -131,15 +131,15 @@ Write down four occasions on which your target segment buys your category and es
 **Why:** Availability requires both finding and completing; an out-of-stock listing fails the second condition for the time it is unavailable.
 
 ### Q2. A route scores margin 2, data 1, reach 5 and dependence risk 2. What is the soundest way to use it?
-- [ ] Make it the main route, because reach matters most
+- [ ] Make it the main route for the whole business, because reach matters more than the other three factors combined
 - [x] Use it to acquire buyers, cap its share of revenue, and give those buyers a permitted path to a route you control
-- [ ] Reject it, because its average score is low
+- [ ] Reject it outright, because its average score across the four factors is low
 - [ ] Move all demand spend there to maximise volume
 
 **Why:** The profile shows an acquisition role with high dependence, so it needs a ceiling and a route-compliant way to build a direct relationship.
 
 ### Q3. You have a 60 percent availability gap, mostly from one occasion you cannot currently serve, and budget for one initiative. Which comes first?
-- [ ] A bigger awareness campaign across all occasions
+- [ ] A bigger awareness campaign across all occasions, to lift demand everywhere at once
 - [ ] A redesign of the website's home page
 - [ ] A price cut on the existing route
 - [x] Adding or fixing a route that serves the largest unserved occasion

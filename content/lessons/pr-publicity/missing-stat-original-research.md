@@ -72,17 +72,17 @@ We publish whatever we find. Signed: ________________
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Perchline makes appointment software for independent veterinary clinics. In nearly every trade article about clinic finances, someone writes that missed appointments are a major drain on revenue. The marketing lead traces the claim through four articles and finds no measurement specific to independent clinics, only figures borrowed from human healthcare.
+*Hypothetical business; numbers are illustrative.* Brackenridge Lettings manages rented homes for small landlords. In nearly every trade article about landlord finances, someone writes that void periods, the empty weeks between one tenancy and the next, are a major drain on income. The marketing lead traces the claim through four articles and finds no measurement specific to small landlords, only figures borrowed from large housing providers.
 
 Her brief reads:
 
-- **Headline question:** What share of booked appointments at independent vet clinics end as no-shows?
-- **Hypothesis headline:** "One in X appointments at independent vet clinics is a no-show."
-- **Opposite headline:** "No-shows at vet clinics are rarer than the industry assumes." A trade editor would run either.
-- **Method:** Perchline's own anonymized booking data, aggregated across clinics, because it records what happened rather than what managers recall. Stated limit: it describes clinics that use Perchline, not all clinics.
-- **Findings planned:** the overall rate; the rate by appointment type (routine check versus procedure); the rate by how far ahead the booking was made.
+- **Headline question:** How many weeks does a home owned by a small landlord stand empty between tenancies?
+- **Hypothesis headline:** "Small landlords' homes stand empty for X weeks between tenants."
+- **Opposite headline:** "Empty weeks between tenancies are shorter than landlords assume." A trade editor would run either.
+- **Method:** Brackenridge's own anonymized tenancy records, aggregated across landlords, because they record what happened rather than what landlords recall. Stated limit: they describe homes Brackenridge manages, not all rented homes.
+- **Findings planned:** the overall figure; the figure by property type (flat versus house); the figure by how much notice the outgoing tenant gave.
 
-The data comes back with a lower overall rate than expected, but a much higher one for routine checks booked more than a month ahead. That weakens Perchline's sales line about no-shows being everywhere. She publishes it anyway, leading with the long-lead finding, and states the customer-only limit in the second paragraph. The correction is more useful to clinic owners than the original claim, and it is a number only Perchline could supply.
+The data comes back with a shorter overall void than expected, but a much longer one where the tenant gave less than a month's notice. That weakens Brackenridge's sales line about voids being a problem everywhere. She publishes it anyway, leading with the short-notice finding, and states the managed-homes-only limit in the second paragraph. The correction is more useful to landlords than the original claim, and it is a number only Brackenridge could supply.
 
 ## Common Mistakes
 

@@ -76,9 +76,9 @@ Gross retention can never exceed 100% and tells you how well you keep what you h
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rotaleaf sells appointment-scheduling software to physiotherapy clinics, priced per practitioner seat. The founder reports 103% net revenue retention and plans to push an "add five seats" campaign to all 160 clinics.
+*Hypothetical business; numbers are illustrative.* Rotaleaf sells staff-rostering software to independent hotels, priced per manager seat. The founder reports 103% net revenue retention and plans to push an "add five seats" campaign to all 160 hotels.
 
-First, the split. Twelve months ago these clinics paid $80,000 a month in total. Since then:
+First, the split. Twelve months ago these hotels paid $80,000 a month in total. Since then:
 
 | Line | Monthly amount |
 | --- | --- |
@@ -86,15 +86,15 @@ First, the split. Twelve months ago these clinics paid $80,000 a month in total.
 | Downgrades | $2,400 |
 | Expansion | $14,400 |
 
-Gross retention is (80,000 - 9,600 - 2,400) / 80,000 = 85%. Expansion rate is 14,400 / 80,000 = 18%. Net is 103%. And $10,100 of the expansion, about 70%, came from five clinic groups opening new locations. Take those five away and the business is shrinking by 15% a year.
+Gross retention is (80,000 - 9,600 - 2,400) / 80,000 = 85%. Expansion rate is 14,400 / 80,000 = 18%. Net is 103%. And $10,100 of the expansion, about 70%, came from five hotel groups opening new properties. Without it, net retention would be about 90%: a base shrinking by roughly a tenth a year.
 
-Next, the readiness check. Each clinic's stated outcome at signup was a lower no-show rate. Of 160 clinics:
+Next, the readiness check. Each hotel's stated outcome at signup was fewer overtime hours. Of 160 hotels:
 
 - **31 are at risk** (usage falling or a complaint open). They get a call from support, not a campaign.
-- **22 pass all three signals:** no-shows are down and the owner said so in a review, at least 80% of seats have been in use for two months, and the owner replied within 60 days.
-- **107 pass two or fewer.** The most common gap, in 64 clinics, is that no outcome has been confirmed.
+- **22 pass all three signals:** overtime is down and the general manager said so in a review, at least 80% of seats have been in use for two months, and the general manager replied within 60 days.
+- **107 pass two or fewer.** The most common gap, in 64 hotels, is that no outcome has been confirmed.
 
-The blanket campaign is cancelled. The 22 ready clinics receive a personal note that opens with their own no-show improvement and proposes seats for the practitioners currently sharing logins. The 64 clinics with no confirmed outcome get a 20-minute review to measure no-shows before and after. The founder now reports 85% gross retention first.
+The blanket campaign is cancelled. The 22 ready hotels receive a personal note that opens with their own overtime reduction and proposes seats for the department heads currently sharing logins. The 64 hotels with no confirmed outcome get a 20-minute review to measure overtime before and after. The founder now reports 85% gross retention first.
 
 ## Common Mistakes
 
@@ -127,7 +127,7 @@ Take your ten largest accounts. Next to each, mark yes or no for outcome achieve
 **Why:** Net retention is gross retention plus expansion, so a high net figure can sit on top of a serious leak. Splitting the number exposes both the churn and the concentration.
 
 ### Q3. A customer has achieved their stated outcome and the budget holder attended last month's review, but they use 40% of their current plan. What is the right move?
-- [x] Make no expansion offer yet, because there is no real need for more
+- [x] Make no expansion offer yet; there is nothing they need
 - [ ] Offer the higher plan, since two of three signals is a majority
 - [ ] Mark the account at risk because usage is low
 - [ ] Offer a discount to encourage them to use more

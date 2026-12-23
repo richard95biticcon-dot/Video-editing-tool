@@ -67,7 +67,7 @@ Compare 12-month retention for customers who complained with customers who did n
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Copper Kettle Catering delivers weekday lunches to 85 offices, each spending about $2,400 a month. Team members may spend up to $300 on a fix; the operations lead up to $1,200.
+*Hypothetical business; numbers are illustrative.* Copper Ladle Catering delivers weekday lunches to 85 offices, each spending about $2,400 a month. Catering margins are thin, so the owner set limits below the starting point above: team members may spend up to $300 on a fix; the operations lead up to $1,200.
 
 On a Tuesday, lunch for a law firm's client meeting arrives 40 minutes late and missing the two vegan meals. The office manager emails at 12:15, furious.
 
@@ -109,8 +109,8 @@ Open a spreadsheet and create the seven log columns. Enter the last five complai
 
 ### Q3. A team member spent $250, within their limit, to fix a problem you think deserved $100. What is the best response?
 - [ ] Reduce everyone's limit to $100
-- [ ] Require approval for anything above $100 from now on
-- [x] Thank them, then discuss the case at the monthly review as a learning example
+- [ ] Require approval from you for anything above $100 from now on
+- [x] Thank them, and raise the case at the monthly review
 - [ ] Deduct the difference from the team's bonus pool
 
 **Why:** Authority only works if people feel safe using it. One judgment call you disagree with is cheap compared with a team that stops acting on the spot.

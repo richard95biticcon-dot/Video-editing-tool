@@ -100,8 +100,8 @@ Draw the three-column filter and list every early win you are considering, or wo
 ### Q1. In week two of a new job, the founder asks you to run a 30 percent sale to show quick results. What is the best response?
 - [ ] Run it immediately, because an early win matters more than anything else
 - [ ] Refuse, because discounts are always bad marketing
-- [x] Score it against the filter, show that it fails on reversibility, and offer a candidate that passes all three tests
-- [ ] Delay your answer until day 90, when you know the business better
+- [x] Score it against the filter and offer a candidate that passes all three tests
+- [ ] Delay your answer until day 90, when you know the business well enough to judge the idea
 
 **Why:** A deep discount is visible and tied to revenue but resets price expectations, so it is not reversible. The filter gives you a reasoned alternative instead of a flat yes or no.
 

@@ -121,7 +121,7 @@ Pull your enrolments for the last eight weeks and compute the average per week. 
 ### Q2. Your calculated cadence is 8 weeks, but buyers say they would wait about 3. What is the best response?
 - [ ] Start cohorts every 3 weeks with whoever has enrolled
 - [x] Keep the cadence and add an on-ramp buyers can begin immediately
-- [ ] Stop publishing start dates so the wait is less visible
+- [ ] Stop publishing start dates in advance so that the long wait is less visible to buyers
 - [ ] Add a countdown timer to push faster decisions
 
 **Why:** Starting more often than the formula allows produces groups too small to work. An on-ramp gives the buyer immediate progress while the group fills.

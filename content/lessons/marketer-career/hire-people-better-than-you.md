@@ -87,7 +87,7 @@ Two or more yes answers means someone else should review the decision with you.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Alder Vets runs six veterinary clinics. Its marketing lead, Noor, built her career on local partnerships and content. Search ads now bring in most new clients, the freelancer who ran them has left, and Noor must hire a paid search specialist whose work she cannot evaluate.
+*Hypothetical business; numbers are illustrative.* Alder Physio runs six physiotherapy clinics. Its marketing lead, Noor, built her career on local partnerships and content. Search ads now bring in most new clients, the freelancer who ran them has left, and Noor must hire a paid search specialist whose work she cannot evaluate.
 
 She pays a paid-search consultant she met at an industry meetup for ninety minutes across two finalist interviews. His listen-for list includes "talks about search terms and booked appointments, not clicks" and, as a warning sign, "credits every improvement to their own changes."
 
@@ -95,7 +95,7 @@ In the teach-me interviews, the first finalist is polished but answers the trade
 
 Noor notices a flicker of discomfort: this candidate politely questioned the clinics' current campaign structure, which Noor had approved. The self-check gives one yes. She hires her.
 
-Their written agreement: new-client bookings from search at $45 or less each, within a $6,000 monthly budget; no ads on emergency terms for clinics without after-hours cover; health claims approved by a vet. In month two Noor asks what the specialist is least sure about and learns that phone bookings are not being tracked, a gap Noor can fix with the clinic managers.
+Their written agreement: new-client bookings from search at $45 or less each, within a $6,000 monthly budget; no ads on same-day terms for clinics without walk-in slots; treatment claims approved by a senior physiotherapist. In month two Noor asks what the specialist is least sure about and learns that phone bookings are not being tracked, a gap Noor can fix with the clinic managers.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Think of one skill your team needs that you cannot judge. Write the name of one 
 ## Quiz
 
 ### Q1. You are a brand marketer hiring a data analyst. A finalist answers your teach-me question with dense terminology, and after ten minutes you still cannot say what they decided or why. What is the most reasonable reading?
-- [ ] They are too advanced for you to assess, which is a good sign
+- [ ] They are probably too advanced for a non-specialist to assess, which is a good sign in a technical hire
 - [x] It is evidence against them, since strong practitioners can explain a decision to a non-expert
 - [ ] You should take a course before interviewing anyone else
 - [ ] The question was unfair and should be dropped
@@ -120,10 +120,10 @@ Think of one skill your team needs that you cannot judge. Write the name of one 
 **Why:** The teach-me interview works because real expertise includes the ability to explain trade-offs plainly. Confusion after a fair attempt is a signal about the candidate.
 
 ### Q2. Your new specialist proposes an approach you would not have chosen, in an area you do not understand. What should you do?
-- [ ] Overrule them, because you are accountable for the result
+- [ ] Overrule them, because you are accountable for the result and cannot defend a method you do not follow
 - [ ] Approve it without discussion to show trust
 - [ ] Ask them to use your approach for the first quarter
-- [x] Check it against the agreed outcomes and constraints, then ask what they expect and what they are least sure about
+- [x] Check it against the agreed outcomes and constraints, then ask about their reasoning
 
 **Why:** You set outcomes and constraints, not method. Reasoning questions let you test the thinking without needing the technical skill.
 

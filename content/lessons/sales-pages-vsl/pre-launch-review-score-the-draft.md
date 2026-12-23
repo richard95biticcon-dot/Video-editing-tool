@@ -85,9 +85,9 @@ Any objection that appears in both the AI list and a cold reader's answer goes t
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbor Ledger sells a $390 online course that teaches independent restaurant owners to run a weekly cash-flow review. The founder, Ines, has a finished page and an ad budget ready.
+*Hypothetical business; numbers are illustrative.* Pass and Plate sells a $390 online course that teaches independent restaurant owners to run a weekly food-cost review. The founder, Ines, has a finished page and an ad budget ready.
 
-She scores it after a day away: problem 4 (it opens on the Sunday-night dread of not knowing whether payroll clears), promise 3 (a 30-minute weekly review, but no statement of when the first one happens), proof 1 (two short quotes from friends, no numbers, no sample of the review sheet), proposition 3 (clear modules, but the 30-day guarantee sits in the footer).
+She scores it after a day away: problem 4 (it opens on the supplier invoice that climbs every month while menu prices stay put), promise 3 (a 30-minute weekly review, but no statement of when the first one happens), proof 1 (two short quotes from friends, no numbers, no sample of the review sheet), proposition 3 (clear modules, but the 30-day guarantee sits in the footer).
 
 The cold read confirms it. All three readers can say what is sold. Only one finds the guarantee. Two give the same main doubt: "I've bought spreadsheets before and never opened them." The AI skeptic lists nine objections; one matches that doubt almost exactly, and another asks whether the method works for a venue with seasonal trade.
 

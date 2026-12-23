@@ -98,7 +98,7 @@ BECAUSE:     Last year's postcard to 3,000 homes brought 24 requests;
              this one is larger and names a neighbor's street.
 ```
 
-Thirty days later the count is 19. Calibration: **out, below**. Reasoning: he reviews it and finds that last year's mailing went out in spring and this one landed during two weeks of storms, and that he had not checked whether last year's 24 included phone calls, which it did not. One factor was outside his control; the other was a check he skipped. He marks the reasoning **flawed** and writes: "Confirm how the comparison number was counted."
+Thirty days later the count is 19. Calibration: **out, below**. Reasoning: he reviews it and finds that last year's mailing went out in spring and this one landed during two weeks of storms, and that he had not checked how last year's 24 was counted: it included phone calls, while this year's 19 counts web forms only. One factor was outside his control; the other was a check he skipped. He marks the reasoning **flawed** and writes: "Confirm how the comparison number was counted."
 
 After two months he has 34 predictions. The tally:
 
@@ -136,13 +136,13 @@ Take 15 minutes. Set up the log, then write entries for the next three things yo
 - [ ] Nothing, since roughly half is a reasonable hit rate
 - [ ] Narrow your ranges to be more precise
 - [ ] Stop stating confidence levels, as they are unreliable
-- [x] Widen your ranges or lower your stated confidence, because you are overconfident
+- [x] Widen your ranges or lower your stated confidence
 
 **Why:** Hitting under half of calls you rated at 80 percent shows your certainty exceeds your accuracy, so the ranges or the confidence must be adjusted.
 
 ### Q3. Your prediction was in range, but on review you realize you had no real basis for it and simply guessed. What is the right conclusion?
 - [ ] Your instinct is strong and can be trusted on similar calls
-- [x] It was a lucky hit, so the win should not increase your confidence in that kind of call
+- [x] It was a lucky hit, so do not trust that kind of call more
 - [ ] The reasoning must have been sound, since the outcome matched
 - [ ] Remove the entry so it does not distort the tally
 

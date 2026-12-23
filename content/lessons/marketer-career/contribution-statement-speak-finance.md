@@ -116,14 +116,14 @@ Take the project consuming most of your time this month and write its five-line 
 
 ### Q1. A campaign returned four dollars of revenue for each advertising dollar, on products with a 30 percent gross margin. How should you describe it to finance?
 - [ ] As a fourfold return on investment
-- [ ] As clearly profitable, because the return is above one
+- [ ] As clearly profitable, because every dollar spent came back four times over in sales
 - [ ] As a brand success that cannot be valued
 - [x] As about $1.20 of gross margin per dollar of advertising, before other costs
 
 **Why:** Return on ad spend is revenue, not profit. Applying the 30 percent margin shows the true picture: a thin positive result that depends on what other costs the campaign carried.
 
 ### Q2. You believe a podcast sponsorship is improving how prospects respond to sales calls, but you have no data. Which label fits, and what do you do?
-- [ ] Measured, because the sales team has noticed a difference
+- [ ] Measured, because several people on the sales team say they have noticed a difference on calls
 - [x] A bet, stated with its reasoning, a capped cost and a date to review it
 - [ ] Estimated, using the podcast's total audience as the result
 - [ ] Leave it out of the statement to avoid questions

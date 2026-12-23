@@ -90,9 +90,9 @@ Their library:
 | --- | --- | --- | --- | --- |
 | Advert for a first HR hire | 3 x 3 = 9 | 3 weeks, while the advert is open | Job boards, careers pages | Mention |
 | First office in another country | 3 x 2 = 6 | 8 weeks | Company news, professional posts | Mention |
+| Run of negative employee reviews | 2 x 3 = 6 | 4 weeks | Public review sites | Prioritise only |
 | New operations director in post | 2 x 2 = 4 | 6 weeks from start date | Professional profiles | Mention |
 | Funding announcement | 1 x 1 = 1 | 2 weeks | Business press | Prioritise only |
-| Run of negative employee reviews | 2 x 3 = 6 | 4 weeks | Public review sites | Prioritise only |
 
 The reviews are public, but opening with them would feel like an accusation, so they only move an account up the list.
 

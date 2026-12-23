@@ -117,9 +117,9 @@ Open your promotions calendar and order export. Calculate full-price share of re
 **Why:** Memory that does not convert into sales points to a blockage between being thought of and being bought, which is a physical availability or pricing question.
 
 ### Q3. Which single line gives the clearest evidence of pricing power?
-- [ ] Total revenue including all promotions
+- [ ] Total revenue for the year, including every promotional period
 - [ ] Number of social media followers
 - [ ] Email open rate during a sale
-- [x] A falling discount depth needed to reach the same sales target
+- [x] Falling discount depth needed to hit the same target
 
 **Why:** If the business hits its target with shallower discounts, buyers are accepting a price closer to list, which is what reduced price sensitivity means.

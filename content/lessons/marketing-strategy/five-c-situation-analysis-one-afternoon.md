@@ -69,37 +69,37 @@ The output is one page: fifteen graded facts and a research list of three to six
 1. **Block three hours and set five 25-minute timers,** one per C. Spend the remaining time grading and writing tasks.
 2. **Gather sources first:** sales or booking exports, analytics, your last ten customer conversations, competitors' websites and price pages.
 3. **For each C, write as many candidate facts as you can in ten minutes,** then cut to the three that would most change your decisions.
-4. **Write each fact as one sentence with a number or a named thing in it.** "Competitors are cheaper" becomes "Two of three nearby rivals list a lower first-visit price than ours."
+4. **Write each fact as one sentence with a number or a named thing in it.** "Competitors are cheaper" becomes "Two of three nearby rivals list a lower first-order price than ours."
 5. **Grade each fact M, O or A.** When unsure between two grades, take the lower one.
 6. **Apply the conversion rule** to every A. Keep tasks small enough to finish within two weeks.
 7. **Total the grades** and write the split at the top of the page, for example "6 M, 5 O, 4 A".
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbor Street Physio is a two-therapist physiotherapy clinic. The owner, Dana, runs the analysis on a Friday afternoon. Part of her sheet:
+*Hypothetical business; numbers are illustrative.* Longreach Pilates is a two-instructor pilates studio. The owner, Dana, runs the analysis on a Friday afternoon. Part of her sheet:
 
 | C | Fact | Grade |
 | --- | --- | --- |
-| Company | 62% of appointment slots were filled over the last 12 weeks | M |
-| Customers | New patients book an average of 4.1 sessions | M |
-| Customers | Most patients come for sports injuries | A |
-| Competitors | A chain clinic 1 km away advertises same-week appointments | O |
-| Collaborators | Two GP practices send most referrals | A |
+| Company | 62% of class places were filled over the last 12 weeks | M |
+| Customers | New clients book an average of 4.1 classes | M |
+| Customers | Most clients join to get stronger for a sport | A |
+| Competitors | A chain gym 1 km away advertises pilates classes included in its membership | O |
+| Collaborators | Two physiotherapy practices send most referrals | A |
 | Context | Local running-club membership is growing | A |
 
-Her totals: 5 M, 4 O, 6 A. Three of the assumptions would change her plan, so they become tasks:
+Her totals: 5 M, 4 O, 6 A. Three of the assumptions would change her plan, so they become tasks. Two of them:
 
 ```text
-Assumption: Most patients come for sports injuries
+Assumption: Most clients join to get stronger for a sport
 If wrong, we would: stop sponsoring the running club and rewrite the homepage
-Cheapest test: tag the reason for visit on the last 100 intake forms - Owner: Dana - Due: 14th
+Cheapest test: tag the stated goal on the last 100 sign-up forms - Owner: Dana - Due: 14th
 
-Assumption: Two GP practices send most referrals
+Assumption: Two physiotherapy practices send most referrals
 If wrong, we would: change who we visit and thank each quarter
 Cheapest test: add "who referred you?" to the booking form and count four weeks - Owner: front desk - Due: 30th
 ```
 
-The intake forms show 38 of 100 visits were sports injuries and 41 were desk-related back and neck pain. The strategy she nearly chose, built around runners, rested on a guess that was wrong. The afternoon cost her three hours and saved a year of sponsorship aimed at a minority of her patients.
+The sign-up forms show 38 of 100 clients named a sport and 41 named desk-related back and neck pain. The strategy she nearly chose, built around runners, rested on a guess that was wrong. The afternoon cost her three hours and saved a year of sponsorship aimed at a minority of her clients.
 
 ## Common Mistakes
 
@@ -118,7 +118,7 @@ Take one C, customers, and set a timer for 15 minutes. Write three facts about y
 ### Q1. Your sheet says "Customers choose us because we answer the phone fast." It came from a team discussion; nobody has asked customers. How should you handle it?
 - [ ] Grade it M, because the team agrees
 - [ ] Grade it O, because staff talk to customers every day
-- [x] Grade it A and write a task to test it, since your positioning may rest on it
+- [x] Grade it A and write a task to test it, since your message may rest on it
 - [ ] Delete it, because opinions do not belong in a situation analysis
 
 **Why:** Team agreement is not evidence. The belief could change what you say about yourself, so it stays on the sheet as an assumption with a research task attached.

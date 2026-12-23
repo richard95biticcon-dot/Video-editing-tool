@@ -12,7 +12,6 @@ export default function UserLearningStats(_props: { userId: string }) {
         icon={GraduationCap}
         title="No learning activity to show yet"
         description="Completed lessons and tracks appear here."
-        
       />
     </Card>
   );

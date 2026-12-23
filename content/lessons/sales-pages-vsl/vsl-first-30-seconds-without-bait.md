@@ -42,7 +42,7 @@ Line 1 lets the wrong viewer leave, which is useful: they were never going to bu
 
 ### The match requirement
 
-The opening must repeat the promise that earned the click. Put the ad or email next to line 2. If the ad promised fewer no-shows and the video opens on growing revenue, the viewer has to work out whether they are in the right place, and many will not bother. Each traffic source with a different promise needs its own first 30 seconds, even when the rest of the video is shared.
+The opening must repeat the promise that earned the click. Put the ad or email next to line 2. If the ad promised faster payment and the video opens on growing revenue, the viewer has to work out whether they are in the right place, and many will not bother. Each traffic source with a different promise needs its own first 30 seconds, even when the rest of the video is shared.
 
 ### The bait test
 
@@ -80,28 +80,28 @@ Judge both against your own earlier versions, not against someone else's publish
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* GroomSlot is booking software for mobile dog groomers at $39 a month. Its ad says: stop losing Saturdays to no-shows.
+*Hypothetical business; numbers are illustrative.* VanPaid is invoicing software for mobile car valeters at $39 a month. Its ad says: stop spending your evenings chasing unpaid invoices.
 
 The current VSL opens like this:
 
 ```text
-What I am about to show you is the one thing the big salon chains
+What I am about to show you is the one thing the big valeting franchises
 hope you never find out. Watch closely, because this video
 may not be online for long.
 ```
 
 Bait test: the "one thing" has no timestamp, because it is the product. The video is not coming down. Both fail. The numbers agree: of 1,000 page visitors, 380 press play (38%), and only 171 are still watching at 0:30 (45%). People were interested enough to play and left as soon as the opening began, which points at the lines and the match.
 
-The founder, Tomasz, rewrites:
+The founder, Emeka, rewrites:
 
 ```text
-If you run a mobile grooming van and no-shows keep wrecking your Saturdays,
-in the next seven minutes you will see the three-message reminder sequence
-and the deposit rule that our customers use to protect their bookings.
+If you run a mobile valeting van and spend your evenings chasing unpaid invoices,
+in the next seven minutes you will see the three-message payment reminder sequence
+and the deposit rule that our customers use to cut down the chasing.
 You can copy both today, with or without our software.
 ```
 
-Bait test: the reminder sequence is shown at 2:10, the deposit rule at 3:40, and both can be used without buying. Pass. Over the next 1,000 visitors, play rate is about the same at 39%, which is expected because the page around the player did not change. The thirty-second hold rises to 62%. Tomasz then checks trial sign-ups before calling the new opening the winner.
+Bait test: the reminder sequence is shown at 2:10, the deposit rule at 3:40, and both can be used without buying. Pass. Over the next 1,000 visitors, play rate is about the same at 39%, which is expected because the page around the player did not change. The thirty-second hold rises to 62%. Emeka then checks trial sign-ups before calling the new opening the winner.
 
 ## Common Mistakes
 
@@ -119,14 +119,14 @@ Write the three-line opening for your video using the ad or email that sends the
 
 ### Q1. Your play rate is healthy but more than half of viewers are gone by thirty seconds. Where should you look first?
 - [ ] The order button and the price
-- [x] The opening lines and whether they match the promise that earned the click
+- [x] The opening lines and their match with the click
 - [ ] The length of the offer section
-- [ ] The page headline and poster frame
+- [ ] The page headline and the poster frame around the player
 
 **Why:** A good play rate means the page earned the play; an early drop means the first lines did not deliver what the viewer came for.
 
 ### Q2. An opening says: stay to the end for the one mistake that ruins most first launches. The video never names a single mistake. What is the right call?
-- [ ] Keep it, because it holds attention
+- [ ] Keep it, because it holds attention and most viewers will not remember it
 - [ ] Move the line to the middle of the video
 - [ ] Add a countdown timer so viewers stay anyway
 - [x] Rewrite it to a promise the video delivers at a timestamp, or cut it

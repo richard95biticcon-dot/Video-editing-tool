@@ -142,7 +142,7 @@ revenue by code and write the largest avoidable code at the top of the sheet.
 **Why:** A price complaint is a stated reason. The record shows no ongoing result, so the trace stops at the setup or value question before price is ever considered.
 
 ### Q2. Your monthly review shows FIT caused six small losses worth $900 and FAIL caused two large losses worth $2,400. Both are avoidable. Which gets this month's fix?
-- [x] FAIL, because it accounts for the most lost revenue
+- [x] FAIL, because it lost the most revenue
 - [ ] FIT, because it has the most accounts
 - [ ] Both, split between two owners
 - [ ] Neither until another quarter of data is in

@@ -112,17 +112,17 @@ Write your offer's decision sentence, then list five beliefs it depends on. For 
 
 ### Q1. A page's scroll report shows a sudden loss of readers immediately after a subhead claiming "Cut your onboarding time in half." What should you check first, after ruling out technical causes?
 - [ ] Whether the subhead is in a large enough font
-- [ ] Whether the claim should be made bigger to hold attention
+- [ ] Whether the claim should be made bigger and more specific so that it holds attention
 - [ ] Whether the page needs more testimonials at the bottom
 - [x] Whether the beliefs that claim depends on have been established before it
 
 **Why:** A sharp drop straight after a big claim usually signals a missing link: the reader had no reason yet to accept it.
 
 ### Q2. Two beliefs have no dependency on each other. Readers already hold the first; the second is new to them. How should you order them?
-- [x] The already-held belief first, so the reader is agreeing before the harder one arrives
+- [x] The already-held belief first, so agreement comes before the hard one
 - [ ] The new belief first, to get the hard part over with
 - [ ] Either order, since they are independent
-- [ ] Leave out the already-held belief as unnecessary
+- [ ] Leave out the already-held belief, since stating what readers know wastes their time
 
 **Why:** The easy-first rule applies when dependency does not decide the order. Early agreement makes the harder belief easier to consider.
 

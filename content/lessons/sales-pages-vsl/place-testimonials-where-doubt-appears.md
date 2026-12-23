@@ -78,7 +78,7 @@ Rules on testimonials and endorsements differ by country; this is educational, n
 
 ## Worked Example
 
-Second Wind Strength is a hypothetical online coaching programme teaching strength training to adults over 55, at 89 a month. The details are illustrative.
+Second Wind Strength is a hypothetical online coaching programme teaching strength training to adults over 55, at $89 a month. The details are illustrative.
 
 Its page had 18 testimonials in a block after the price. Sorting them into a grid showed that 14 said some version of "great coaches, love it", and almost all came from members who had exercised for years.
 
@@ -115,24 +115,24 @@ List your three most common objections down the side of a page and your two main
 
 ### Q1. Your page sells accounting software to both freelancers and ten-person agencies. Every testimonial comes from agencies. What is the likely effect on freelance readers?
 - [ ] None, since a good result persuades everyone
-- [x] They discount the proof as coming from businesses unlike theirs
 - [ ] They assume the product is cheaper than it is
-- [ ] They read more testimonials to compensate
+- [ ] They read more of the testimonials, looking for the one detail that applies to them
+- [x] They discount the proof as coming from businesses unlike theirs
 
 **Why:** Social proof works best from similar others. Freelancers need to see a freelancer answer their doubts.
 
 ### Q2. A customer's interview includes "I nearly did not sign up because I thought it would take hours a week", followed by a specific account of spending 20 minutes. Where does it belong?
-- [ ] In the testimonial block after the guarantee
+- [ ] In the testimonial block after the guarantee, where readers expect to find customer stories
+- [x] Directly after the section on the weekly time commitment
 - [ ] At the very top of the page as the headline
 - [ ] On a separate reviews page
-- [x] Directly after the section that describes the weekly time commitment
 
 **Why:** The quote answers the time objection, so it should sit where that objection forms, not in a general collection.
 
 ### Q3. Your most dramatic testimonial describes a result far beyond what members usually get. What is the honest way to handle it?
-- [x] Leave it out, or label it clearly as exceptional and state what is typical
 - [ ] Use it prominently, since it is a real customer
 - [ ] Remove the specific numbers so it sounds less extreme
+- [x] Leave it out, or label it clearly as exceptional and state what is typical
 - [ ] Blend it with two other quotes into a composite
 
 **Why:** A real but unrepresentative result misleads readers when presented as normal. Disclose what is typical or do not use it, and never edit the facts or merge customers.

@@ -100,7 +100,7 @@ Job becomes the planning variable. One further variable, how much light the buye
 
 ## Action Step
 
-Take your current segmentation variable and one job-based alternative. Pull last quarter's orders or leads, split them both ways, and fill in a two-row-per-variable table of average order value and repeat rate. Then write one context, one first-party signal and one community for each job-based group.
+Take your current segmentation variable and one job-based alternative. Pull your last 30 orders or leads, split them both ways, and fill in a two-row-per-variable table of average order value and repeat rate. Then write one context, one first-party signal and one community for each job-based group.
 
 ## Quiz
 
@@ -120,7 +120,7 @@ Take your current segmentation variable and one job-based alternative. Pull last
 
 **Why:** A variable that changes response but cannot be found from outside is best handled by letting buyers sort themselves at the point of arrival.
 
-### Q3. A meal-prep company notices the same customers order family boxes in term time and single-portion boxes in school holidays. What does this suggest about its segmentation?
+### Q3. A grocery-box company notices the same customers order family boxes in term time and single-portion boxes in school holidays. What does this suggest about its segmentation?
 - [x] Segment by the situation and job, because one person can move between needs
 - [ ] The customer data must contain errors
 - [ ] Customers should be assigned to whichever box they ordered first

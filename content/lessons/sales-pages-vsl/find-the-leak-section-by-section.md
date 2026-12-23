@@ -122,7 +122,7 @@ Draw the five-step chain for your page on one sheet. Fill in whatever counts you
 **Why:** Downstream pass rates depend on who arrives. Fixing upstream first gives you stable numbers to judge the later step.
 
 ### Q3. Why does this method hold up when ad-platform tracking is incomplete?
-- [ ] It estimates missing conversions with a statistical model
+- [ ] It estimates the missing conversions with a statistical model of past buyers
 - [x] Every measure is an event on your own page, video player or checkout
 - [ ] It relies on visitors self-reporting where they came from
 - [ ] It uses only total sales, which are always known

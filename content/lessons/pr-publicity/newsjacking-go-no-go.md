@@ -79,17 +79,17 @@ on [phone]. Happy to send the figures behind this.
 
 ## Worked Example
 
-*Hypothetical business; details and numbers are illustrative.* Kestrel Practice IT manages computers and backups for 60 independent dental practices. At 9:10 on a Tuesday, a widely used appointment-booking provider confirms a ransomware incident, and early reports say practices cannot see their diaries.
+*Hypothetical business; details and numbers are illustrative.* Kestrel Practice IT manages computers and backups for 60 independent opticians' practices. At 9:10 on a Tuesday, a widely used appointment-booking provider confirms a ransomware incident, and early reports say practices cannot see their diaries.
 
-The founder, Dana, runs the test at 9:25.
+The founder, Marit, runs the test at 9:25.
 
 - **Standing:** yes. Restoring practice systems is what her clients pay for, and 22 of them use the affected product.
 - **Speed:** yes. The kit is ready and her morning is clear.
-- **Information:** the first reports focus on the vendor. Nobody has explained what a practice can do today. Dana knows that most practices can export the next two weeks of bookings as a spreadsheet, and that only 9 of her 22 affected clients had ever done so before this morning.
+- **Information:** the first reports focus on the vendor. Nobody has explained what a practice can do today. Marit knows that most practices can export the next two weeks of bookings as a spreadsheet, and that only 9 of her 22 affected clients had ever done so before this morning.
 
 That last figure is the missed fact. Her note, sent at 10:40 to four health-trade and local business reporters, opens with it: most practices hit by the outage have no offline copy of this week's appointments, and making one takes about ten minutes. She adds the 9-of-22 figure, labelled as her own client base, and offers a call before 3 pm.
 
-One trade reporter replies within the hour and uses the export advice in a follow-up piece, with Dana quoted. Dana did not speculate on who attacked the vendor or criticize its security. She had no information on either.
+One trade reporter replies within the hour and uses the export advice in a follow-up piece, with Marit quoted. Marit did not speculate on who attacked the vendor or criticize its security. She had no information on either.
 
 ## Common Mistakes
 
@@ -107,13 +107,13 @@ Open a blank document and title it "Reaction kit." In 15 minutes, write your spo
 ### Q1. A major airline cancels hundreds of flights. You run a bookkeeping firm and have a sharp opinion about how the airline treats customers. What does the go or no-go test say?
 - [ ] Go, because the story is large and reporters need quotes
 - [ ] Go, as long as you can send the note within an hour
-- [x] No-go, because you have no standing on the subject and no information to add
+- [x] No-go: you have no standing and no information to add
 - [ ] Go, but publish the opinion on social media instead of emailing reporters
 
 **Why:** Speed cannot make up for a "no" on standing and information. An opinion on a subject you do not work in gives a reporter nothing they lack.
 
 ### Q2. A story breaks squarely in your field at 8 am. Your only spokesperson is on a flight until tomorrow and nothing is pre-approved. What is the right call?
-- [x] Stay out this time and fix the gap by building a reaction kit and naming a backup spokesperson
+- [x] Stay out this time, then build a kit and name a backup
 - [ ] Send a statement tomorrow evening once the spokesperson has reviewed it
 - [ ] Send a note today with a quote the spokesperson has not seen
 - [ ] Email reporters today asking them to hold the story for you

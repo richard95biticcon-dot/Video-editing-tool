@@ -90,7 +90,7 @@ Open a blank sheet with five columns: skill, rare, valuable, provable, evidence.
 ## Quiz
 
 ### Q1. A marketer has run webinars for four years and says this is her strongest skill, but she has no attendance, pipeline or revenue figures and the recordings are internal. How should the ledger treat it?
-- [ ] As her top capital, because four years is substantial experience
+- [ ] As her top capital, because four years of running webinars is substantial, hard-won experience
 - [x] As a claim, not capital, until she can show a result a stranger could check
 - [ ] As worthless, so she should stop running webinars
 - [ ] As capital only if her manager agrees it is her strongest skill
@@ -99,7 +99,7 @@ Open a blank sheet with five columns: skill, rare, valuable, provable, evidence.
 
 ### Q2. Your quarterly review shows no new entries and nothing moved up a point. What is the first move the lesson recommends?
 - [ ] Start applying for roles with a more senior title
-- [ ] Enrol in a certification to add a line to the ledger
+- [ ] Enrol in a certification course so that there is at least one new line to add to the ledger
 - [ ] Wait another quarter to see whether it was a slow period
 - [x] Ask for a project in your current job that would create an entry
 

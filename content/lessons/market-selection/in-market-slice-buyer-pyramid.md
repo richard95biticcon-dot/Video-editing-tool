@@ -100,7 +100,7 @@ He tests a different offer to the same bakeries: a servicing and parts plan bill
 100 x 0.25 x 0.20 = 5 new plans per month
 ```
 
-Five new plans a month, each of which keeps paying, clears his threshold within a few months. It also places him inside the bakery when the oven does reach the end of its life, which raises the reach figure for the rare, large purchase. Same market, same headcount, a very different business, purely because of frequency.
+His three-ovens-a-month target does not apply to plans, so he restates it: about 30 active plans would cover the same costs. At five new plans a month, and provided most customers stay, he reaches that in about six months. It also places him inside the bakery when the oven does reach the end of its life, which raises the reach figure for the rare, large purchase. Same market, same headcount, a very different business, purely because of frequency.
 
 ## Common Mistakes
 

@@ -66,19 +66,19 @@ The pay-off is practical. Inside a segment that passes, one good result becomes 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Ridgeback IT is a three-person firm selling a managed security package for 450 dollars a month. Its website says it protects small business owners. After a year it has eleven clients and almost no referrals.
+*Hypothetical business; details are illustrative.* Ridgeback Records is a three-person firm selling document storage and secure shredding for 450 dollars a month. Its website says it serves small business owners. After a year it has eleven clients and almost no referrals.
 
-The founder lists them: four dental practices, three accounting firms, two independent retailers, a joinery workshop and a yoga studio.
+The founder lists them: four optometry practices, three accounting firms, two independent retailers, a joinery workshop and a yoga studio.
 
-- **Same product?** Mostly yes. The package barely changes. Pass.
-- **Same purchase?** No. The dentists and accountants decide within a few weeks because they hold sensitive records and face professional obligations, and they ask for evidence about how records are protected. The retailers and the studio take months and ask mainly about price. Fail.
-- **Same conversation?** No. The dentists know each other through a local study group. The accountants swap supplier names in a professional forum. Neither group has any contact with the retailers. Shown a dental case study, an accountant says the work is nothing like hers. Fail.
+- **Same product?** Mostly yes. The service barely changes. Pass.
+- **Same purchase?** No. The optometrists and accountants decide within a few weeks because they hold sensitive records and face professional obligations, and they ask for evidence about how records are handled. The retailers and the studio take months and ask mainly about price. Fail.
+- **Same conversation?** No. The optometrists know each other through a local study group. The accountants swap supplier names in a professional forum. Neither group has any contact with the retailers. Shown an optometry case study, an accountant says the work is nothing like hers. Fail.
 
-He splits by profession. Dental practices pass all three. So do accounting firms. Retailers, the workshop and the studio are three singletons with no links, so they do not form a segment at all.
+He splits by profession. Optometry practices pass all three. So do accounting firms. Retailers, the workshop and the studio are three singletons with no links, so they do not form a segment at all.
 
-He then checks the stopping rule: should dentists and accountants merge into "regulated professional practices"? The purchase is alike, and the conversation is not. Keep them apart.
+He then checks the stopping rule: should optometrists and accountants merge into "regulated professional practices"? The purchase is alike, and the conversation is not. Keep them apart.
 
-Ridgeback picks dental practices first, because four clients in one study group is the densest web of references it has. The next page it publishes is written for practice owners and features a client they may already know.
+Ridgeback picks optometry practices first, because four clients in one study group is the densest web of references it has. The next page it publishes is written for practice owners and features a client they may already know.
 
 ## Common Mistakes
 

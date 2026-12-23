@@ -101,7 +101,7 @@ Choose one outcome from a role you are hiring for or might hire for. Write the e
 ## Quiz
 
 ### Q1. Two finalists submit work samples. One is beautifully formatted and generic; the other is plain but identifies a specific pattern in the data you supplied. Under this lesson's rubric, which scores higher on diagnosis?
-- [ ] The formatted one, because presentation signals care
+- [ ] The formatted one, because careful presentation signals care about the work
 - [ ] Neither, because diagnosis cannot be scored
 - [x] The plain one, because it found the real problem in your material
 - [ ] Both equally, since each reached a recommendation
@@ -119,7 +119,7 @@ Choose one outcome from a role you are hiring for or might hire for. Write the e
 ### Q3. A candidate's submission contains a campaign idea you would love to run, but you are hiring someone else. What do you do?
 - [ ] Run it, since they submitted it voluntarily
 - [ ] Run a slightly altered version
-- [ ] Ask the new hire to rebuild it from the document
+- [ ] Ask the new hire to rebuild the idea from the document, since the company paid for the test
 - [x] Leave it unused unless you agree terms with the candidate and pay for it
 
 **Why:** The brief promised that submitted work would not be used. The test fee paid for their time on an assessment, not for the right to their ideas.

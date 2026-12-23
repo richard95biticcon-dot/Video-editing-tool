@@ -63,7 +63,7 @@ If all four are "yes" and results are still short downstream, with qualified lea
 
 ### Persist, adjust or pivot
 
-- **Persist** when inputs were incomplete, or you have fewer than four weeks of full inputs. You do not have a fair reading yet.
+- **Persist** when inputs were incomplete, or the channel has had fewer than four weeks of full inputs in total. You do not have a fair reading yet.
 - **Adjust** when the same branch is flagged two weeks running with full inputs. Make one change at that branch and nowhere else.
 - **Pivot** when two separate adjustments have each had a fair run and cost per qualified lead is still above your ceiling. Move those hours and dollars to your next-best source. The goal stays; the route changes.
 
@@ -81,25 +81,25 @@ Also flag the week if concentration is above the threshold you set in "One Is th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Drumroast Supply leases espresso machines to independent cafes. The owner, Ines, gets leads mainly by calling and visiting cafes with an offer of a free machine health check. Her goal is 6 qualified leads a week, and her ceiling is $150 per qualified lead.
+*Hypothetical business; numbers are illustrative.* Frostgate Supply leases display fridges to independent convenience shops. The owner, Ines, gets leads mainly by calling and visiting shops with an offer of a free fridge health check. Her goal is 6 qualified leads a week, and her ceiling is $150 per qualified lead.
 
 This week's page:
 
-- **Inputs:** 50 cafe contacts planned, 48 completed (96%).
+- **Inputs:** 50 shop contacts planned, 48 completed (96%).
 - **Leads by tier:** 48 contacts, 14 engaged (usual 12 to 15), 2 qualified (usual 5 to 6).
 - **Cost:** $60 in fuel and samples plus 12 hours at $30, so $420, or $210 per qualified lead.
-- **Concentration:** 85% from outreach.
+- **Concentration:** 85% from outreach, above her 70 percent threshold for a source she controls. Noted as a risk item, not a shortfall.
 
-The tree: inputs done, yes. Reach usual, yes. Engagement usual, yes; cafe owners still want the health check. Qualified share usual, no: 2 of 14 against the usual 5 or 6. The branch is **qualification**, and last week's page flagged the same one. Two weeks running with full inputs means adjust.
+The tree: inputs done, yes. Reach usual, yes. Engagement usual, yes; shop owners still want the health check. Qualified share usual, no: 2 of 14 against the usual 5 or 6. The branch is **qualification**, and last week's page flagged the same one. Two weeks running with full inputs, on a routine she has run for months, means adjust.
 
-Her notes on the 12 unqualified leads show nine are locked into an equipment lease with more than a year left. The magnet is fine; the list is wrong. One change: build next week's list from cafes that have been trading for at least four years, where a first lease is likely to be ending, and ask about the lease end date in the first conversation.
+Her notes on the 12 unqualified leads show nine are locked into an equipment lease with more than a year left. The magnet is fine; the list is wrong. One change: build next week's list from shops that have been trading for at least four years, where a first lease is likely to be ending, and ask about the lease end date in the first conversation.
 
-She does not rewrite the offer, switch to ads or raise her call count. If the new list gets a fair run and a second adjustment also fails to bring cost under $150, the rule sends her outreach hours to her next-best source, referrals from cafe-fitting contractors.
+She does not rewrite the offer, switch to ads or raise her call count. If the new list gets a fair run and a second adjustment also fails to bring cost under $150, the rule sends her outreach hours to her next-best source, referrals from shop-fitting contractors.
 
 ## Common Mistakes
 
 - **Judging a channel on a week of half-done inputs.** Question 1 comes first for a reason. Finish the inputs before you diagnose.
-- **Changing three things after a bad week.** You will not know what worked. One change, at the flagged branch.
+- **Adjusting at several branches at once.** You will not know which fix worked. One change, at the flagged branch.
 - **Skipping the review when numbers are good.** Good weeks define your usual range. Record them.
 - **Treating a pivot as quitting.** You are still open to goal. You are closing a route that had a fair test.
 - **Pushing volume into a capacity problem.** If qualified leads are waiting, more of them makes things worse. Fix the wait first.
@@ -113,7 +113,7 @@ Copy the review template onto one page and fill it in for last week, using estim
 ### Q1. You planned 100 outreach messages and sent 45. Qualified leads were half of your goal. What does the tree say?
 - [ ] The message is weak and needs rewriting
 - [x] The fault is execution, so complete the inputs before judging anything else
-- [ ] The channel is exhausted and it is time to pivot
+- [ ] The channel is exhausted, so it is time to pivot those hours to the next-best source
 - [ ] Qualification is too strict and should be loosened
 
 **Why:** The first question failed. With under half the inputs done, the results say nothing reliable about the channel, the message or qualification.
@@ -129,7 +129,7 @@ Copy the review template onto one page and fill it in for last week, using estim
 ### Q3. Which situation meets the pivot rule?
 - [x] Two adjustments have each had a fair run with full inputs, and cost per qualified lead remains above the ceiling
 - [ ] One bad week after a strong month
-- [ ] Three weeks of work on a channel with inputs at 60 percent of plan
+- [ ] Three weeks of work on a channel with inputs at 60 percent of plan and cost per qualified lead above the ceiling
 - [ ] A competitor has started using a different platform
 
 **Why:** A pivot requires a fair test: full inputs, targeted adjustments, and a cost that still does not work. The other cases call for persisting or are not evidence at all.

@@ -76,7 +76,7 @@ Keep two tallies. A **mentions log** records each time the business is named in 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chalk and Timber is an indoor bouldering gym in a commuter town. The manager joins three residents' groups and the duty manager is named as the second permitted voice.
+*Hypothetical business; numbers are illustrative.* Chalk and Timber is an indoor bouldering gym in a market town. The manager joins three residents' groups and the duty manager is named as the second permitted voice.
 
 Over a month they make 17 helpful contributions: answering a rainy-day question about activities for nine-year-olds with three options, only one of them the gym; recommending a physiotherapist to someone with a finger injury; sharing a road closure near the industrial estate. They make four promotional posts, all in the groups' weekly business threads, announcing a beginners' evening. That is slightly better than 4:1.
 
@@ -115,8 +115,8 @@ Open the local group your customers use most and read its rules on business post
 
 ### Q3. After three months your mentions log is growing and positive, but almost no new customers name a group or creator at intake. What should you check first?
 - [ ] Whether to stop taking part in groups altogether
-- [ ] Whether to increase promotional posts to one in every two
+- [ ] Whether to increase promotional posts to one in every two, so that more group members finally see what you sell
 - [ ] Whether to pay creators for guaranteed positive reviews
-- [x] Whether staff are asking the intake question, and whether your listing, offer or booking path is losing interested people
+- [x] Whether staff ask the intake question, and whether your listing, offer or booking path loses people
 
 **Why:** Goodwill without named visits means either the question is not being asked or people are dropping out after they look you up. More promotion or paid praise fixes neither.

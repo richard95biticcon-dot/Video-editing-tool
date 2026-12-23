@@ -64,7 +64,7 @@ The **Set by** line is the one most models skip, and it catches a different fail
 
 Two supporting rules keep the model honest:
 
-- **Prefer picklists to free text** for anything you will filter on. "Dental", "dentist" and "dental practice" are three segments to a computer.
+- **Prefer picklists (fixed lists of options to choose from) to free text** for anything you will filter on. "Dental", "dentist" and "dental practice" are three segments to a computer.
 - **Put the fact on the object it describes.** Employee count describes a company, so it lives on the company record, not copied onto each contact.
 
 ## How to Apply It
@@ -79,11 +79,11 @@ Two supporting rules keep the model honest:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tessera Language Training sells group language courses to employers. Its CRM has grown to 64 custom fields across contacts, companies and deals. The sales coordinator says the deal screen takes two scrolls to get through, so she skips most of it.
+*Hypothetical business; numbers are illustrative.* Tessera Workplace Safety sells first-aid and fire-safety courses to employers. Its CRM has grown to 64 custom fields across contacts, companies and deals. The sales coordinator says the deal screen takes two scrolls to get through, so she skips most of it.
 
 The ops lead exports the list and runs the test. Results:
 
-- **19 fields pass.** For example, *Target language* (single-select on the deal) routes the deal to the right course director and personalizes the proposal template.
+- **19 fields pass.** For example, *Course type* (single-select on the deal) routes the deal to the right lead trainer and personalizes the proposal template.
 - **11 are duplicates.** Three fields hold headcount under different names, two of them on the contact.
 - **34 fail.** *Office decor style*, *Preferred biscuit* and a set of fields from a campaign that ended two years ago have no list, rule, template or reader.
 
@@ -99,7 +99,7 @@ Set by:          enquiry form question; coordinator corrects after discovery cal
 Used by:         routing rule (51+ goes to senior rep); "Large accounts" list
 ```
 
-Tessera ends with 23 custom fields, all documented. The deal screen fits on one view, and fill rate on the scoring fields is something the ops lead can now check monthly.
+The 11 duplicates merge into four fields that pass the test, so Tessera ends with 23 custom fields, all documented. The deal screen fits on one view, and fill rate on the scoring fields is something the ops lead can now check monthly.
 
 ## Common Mistakes
 
@@ -116,9 +116,9 @@ Pick the object your team uses most, probably deals. List its ten most visible c
 ## Quiz
 
 ### Q1. A manager asks for a new contact field, "Favourite sports team", because reps could mention it on calls. Under the earn-its-place test, what is the right response?
-- [ ] Add it, because rapport helps close deals
+- [ ] Add it, because rapport helps close deals and a field is the surest way to make reps collect it
 - [ ] Add it as free text so reps can write anything
-- [x] Put that kind of detail in notes unless a template, list, rule or read report will actually use it
+- [x] Keep that detail in notes unless a list, rule, template or report will use it
 - [ ] Add it but make it required so it is always filled
 
 **Why:** None of the five jobs applies, since nothing would read the field. A note serves a rep preparing for a call without adding a promise the team must keep on every record.

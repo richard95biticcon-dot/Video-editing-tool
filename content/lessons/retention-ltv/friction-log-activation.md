@@ -113,7 +113,7 @@ Set a 15-minute timer, open a private browser window and start your own signup o
 
 ### Q1. New customers must upload three documents before they can use your service, and half never do. Which fix fits the model best?
 - [ ] Send a stronger email about the benefits of getting started
-- [x] Let them begin with one document and collect the other two after their first result
+- [x] Let them begin with one document and collect the rest later
 - [ ] Add a countdown showing when their account will be closed
 - [ ] Offer a discount on the second month
 
@@ -128,7 +128,7 @@ Set a 15-minute timer, open a private browser window and start your own signup o
 **Why:** Customers who completed setup had the motivation and the means. What is missing at that moment is the ask, which is the fastest of the three to add.
 
 ### Q3. Drop-off is 12 points at step 2, 31 points at step 5 and 5 points at step 7. Your team finds step 2 the most embarrassing. Where do you start?
-- [x] Step 5, because it loses the most customers before activation
+- [x] Step 5, because it loses the most customers
 - [ ] Step 2, because it comes earliest in the path
 - [ ] Step 7, because it is the easiest to change
 - [ ] All three in the same release to save time

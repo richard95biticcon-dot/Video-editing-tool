@@ -37,7 +37,7 @@ Three additions close the gap.
 Every detail must connect to the problem you solve in one sentence. Fill this in before you write anything else:
 
 ```
-I noticed [detail], which usually means [situation or pressure], and that is when [the problem I solve] shows up.
+Because [detail, and where I found it], [name] is probably facing [situation or pressure], which makes [the problem I solve] worth raising now.
 ```
 
 If you cannot complete it honestly, the detail does not go in the email. This is a filter, not a formula for the final wording.
@@ -73,24 +73,24 @@ Set a timer. Minutes one and two: the person's own recent public words. Minutes 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Quillon Translations is a four-person studio that translates instructions and labelling for medical device makers. Imre, who runs sales, is writing to Helena, head of regulatory affairs at a company that makes blood pressure monitors.
+*Hypothetical business; details are illustrative.* Wrenfield Signs is a four-person firm that designs and installs wayfinding signage for clinics and hospitals. Imre, who runs sales, is writing to Sunita, head of estates at a private clinic group.
 
-Minute one: Helena's profile shows she studied in Edinburgh and recently ran a charity 10K. Rank 6. Imre tries the bridge: the race usually means... nothing to do with translation. Discarded.
+Minute one: Sunita's profile shows she studied in Edinburgh and recently ran a charity 10K. Rank 6. Imre tries the bridge: because she ran a 10K, she is probably facing... nothing to do with signage. Discarded.
 
-Minute three: the company's news page announces it will start selling in Germany and Austria next spring. Rank 2. The bridge: *I noticed you are launching in Germany and Austria in spring, which usually means instructions and labels need approved German versions before the first shipment, and that is when translation turns into the thing holding up the launch.* It holds.
+Minute three: the group's news page announces two new outpatient clinics opening in spring. Rank 2. The bridge: *Because the news page says two outpatient clinics open in spring, Sunita is probably facing a fit-out with a fixed opening date, which makes signage worth raising now, before it becomes the job left to the final week.* It holds.
 
-Minute four: the careers page lists a regulatory affairs specialist with German required. Rank 3, and it supports the same story. Imre stops at four and a half minutes.
+Minute four: the careers page lists a fit-out project manager for the new sites. Rank 3, and it supports the same story. Imre stops at four and a half minutes.
 
 ```
-Subject: German IFUs before the spring launch
+Subject: Signage for the spring clinics
 
-Hi Helena,
+Hi Sunita,
 
-Saw the announcement that the monitors go on sale in Germany and Austria this spring, and that you are hiring a German-speaking regulatory specialist.
+Saw the announcement that two outpatient clinics open in spring, and that you are hiring a project manager for the fit-out.
 
-That combination usually means the instructions and labels are the last thing standing between a finished device and a shipping date.
+That combination usually means signage is the last thing decided, after the walls are painted and the opening date is fixed.
 
-We translate device documentation into German with reviewers who work only in medical devices. Would a sample page from your current manual be useful to compare?
+We design and install wayfinding for clinics only, and plan it around the fit-out schedule. Would a sample signage plan for one floor be useful to compare?
 
 Imre
 ```
@@ -112,7 +112,7 @@ Choose three prospects from your current list. Give each one a five-minute timer
 ## Quiz
 
 ### Q1. You find that a prospect won an industry award last month and also that their company just opened a second warehouse. You sell inventory software. Which detail do you lead with?
-- [ ] The award, because people enjoy recognition
+- [ ] The award, because people enjoy recognition and it makes for a warmer opening line
 - [ ] Both, to show how much research you did
 - [x] The second warehouse, because it connects directly to an inventory problem
 - [ ] Neither, because personalization does not affect replies
@@ -121,7 +121,7 @@ Choose three prospects from your current list. Give each one a five-minute timer
 
 ### Q2. Your five minutes are up and the best thing you found is the prospect's university. What should you do?
 - [ ] Keep researching until something better appears
-- [ ] Open with the university and move to your pitch in the next line
+- [ ] Open with the university, since some personal detail beats none, and move to your pitch in the next line
 - [ ] Skip the prospect permanently
 - [x] Send the segment-level email built on the shared problem, with no personal line
 

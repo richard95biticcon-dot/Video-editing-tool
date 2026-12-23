@@ -111,7 +111,7 @@ Answer the three placement questions for your current page and write down "high"
 ### Q1. You sell a $2,400 coaching programme to individuals who have never heard of your method, in a category where most options cost a few hundred dollars. Where does the price belong?
 - [ ] In the headline, to filter out unqualified readers
 - [ ] Only on the order form, after they click
-- [x] After the mechanism and proof, with the full figure visible before the order form
+- [x] After the mechanism and proof, still on the page
 - [ ] Nowhere; ask them to book a call to find out
 
 **Why:** Unaware, self-deciding buyers facing an above-expectation price give zero left-column answers, so the price follows the proof. It is still shown on the page before checkout.
@@ -128,6 +128,6 @@ Answer the three placement questions for your current page and write down "high"
 - [ ] Nothing; instalments are a legitimate way to present price
 - [ ] The instalment figure should be even smaller
 - [ ] The price should appear higher on the page
-- [x] The full cost, including the fee, must be visible on the page before the order form
+- [x] The full cost, fee included, must be on the page itself
 
 **Why:** Breaking a price into units is fine next to the full figure. Revealing the total and a fee only at checkout crosses the honesty line into hidden terms.

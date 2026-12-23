@@ -71,7 +71,7 @@ Three rules keep it honest:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettle and Leaf sells a monthly loose-tea box for $30, with a gross profit of $14 per box. The founder's dashboard shows 6% monthly churn across all subscribers. She divides one by 0.06, gets about 17 months, multiplies by $14 and concludes a customer is worth roughly $233. On that basis, paying $70 per customer on paid social looks comfortable.
+*Hypothetical business; numbers are illustrative.* Inkwell Monthly sells a monthly stationery box for $30, with a gross profit of $14 per box. The founder's dashboard shows 6% monthly churn across all subscribers. She divides one by 0.06, gets about 17 months, multiplies by $14 and concludes a customer is worth roughly $233. On that basis, paying $70 per customer on paid social looks comfortable.
 
 She then builds the table for last year's first-quarter cohorts, with a 12-month cut-off. Customers still active per 100 acquired:
 
@@ -84,9 +84,9 @@ The social cohort's churn is 42% in the first month, 24% in the second and about
 
 Twelve-month value: the half-price first box loses $1, so the social cohort earns 3.55 further boxes at $14 minus $1, about $49 per acquired customer. The referral cohort earns 8.06 times $14, about $113.
 
-With a limit of half the 12-month value, she can pay up to $24 for a social customer and $56 for a referred one. Social currently costs $70, nearly three times its limit. Referral costs her a $15 free box for the referrer.
+With a limit of half the 12-month value, she can pay up to $24 for a social customer and $56 for a referred one. Social currently costs $70, nearly three times its limit. Referral costs her a free box for the referrer, about $16.
 
-Her decisions: pause the half-price social offer and test a full-price offer with a small free sample instead; raise the referral reward; and treat the first-to-second box drop in the social cohort as an expectation problem created by the discount.
+Her decisions: pause the half-price social offer and test a full-price offer with a small free gift instead; raise the referral reward; and treat the first-to-second box drop in the social cohort as an expectation problem created by the discount.
 
 ## Common Mistakes
 
@@ -119,7 +119,7 @@ Pick your two largest acquisition sources from the same quarter a year ago. For 
 **Why:** The steepest drop marks the priority. A loss that large before the second payment points to who the offer attracts and what they expected, not to later-stage loyalty.
 
 ### Q3. You have nine months of data on a new channel. Which figure belongs in your cohort table?
-- [x] Nine-month gross profit per acquired customer, labelled with that cut-off
+- [x] Nine-month gross profit per acquired customer
 - [ ] A five-year lifetime value based on the ninth month's churn rate
 - [ ] Average revenue per customer still active
 - [ ] The company-wide lifetime value, since the channel is too new to judge

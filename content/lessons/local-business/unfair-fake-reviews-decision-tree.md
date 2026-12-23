@@ -114,7 +114,7 @@ Find the most damaging review on your listing. Screenshot it, check your records
 ### Q2. A real customer writes a scathing but accurate review about a missed appointment. What should you do?
 - [ ] Flag it as inappropriate because of its tone
 - [ ] Ask staff and friends to report it
-- [ ] Post several positive reviews to push it down
+- [ ] Post several positive reviews yourself so that it is pushed further down the page
 - [x] Reply with ownership and the change you made, and do not flag it
 
 **Why:** Harsh but honest reviews break no policy. The useful response is a reply for future readers and a fix to the underlying problem.

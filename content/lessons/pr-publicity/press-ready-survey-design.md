@@ -34,7 +34,7 @@ The standard tells you what to disclose. A marketer running a small survey needs
 
 Run every question against four faults.
 
-| Fault | Leading version | Neutral version |
+| Fault | Faulty version | Neutral version |
 | --- | --- | --- |
 | Leading | "How frustrated are you with slow suppliers?" | "How satisfied or dissatisfied are you with supplier delivery times?" |
 | Loaded term | "Do you support wasteful agency fees?" | "Do you think the agency fees you pay are too high, about right or too low?" |
@@ -88,7 +88,7 @@ Limits: this sample is not representative of [population];
 3. **Test with five real people** from the target group. Ask them to say aloud what each question means. Fix every one that is read two ways.
 4. **Write the screening rules** and the knowledge question before launch.
 5. **Field the survey**, apply the screening once, and record how many responses were removed and why.
-6. **Fill in the can-claim table**, then write the headline. If the headline is not in the left-hand column, change the headline.
+6. **Fill in the can-claim table**, then write the headline. If the headline goes further than the "You can claim" column allows, change the headline.
 7. **Attach the methodology note and full wording** to everything you send to press.
 
 ## Worked Example
@@ -116,7 +116,7 @@ Take the most recent survey your business ran, or a draft you are planning. Pick
 ## Quiz
 
 ### Q1. A survey of 180 of your own newsletter subscribers finds that most plan to raise prices next year. Which headline fits the data?
-- [ ] "Industry set for price rises next year"
+- [ ] "Industry set for price rises next year, new research reveals"
 - [ ] "Prices up: definitive sector forecast"
 - [x] "Most subscribers we surveyed plan to raise prices next year"
 - [ ] "Survey proves rising costs are forcing prices up"

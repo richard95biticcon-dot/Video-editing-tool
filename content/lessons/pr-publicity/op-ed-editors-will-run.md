@@ -77,7 +77,7 @@ Offer it to a second outlet once the first has declined or your stated date has 
 2. Fill in the one-page outline. Rewrite the argument until it fits one sentence.
 3. Read five recent pieces in your target section and note their length and tone.
 4. Draft to the outlet's stated length, opening with the peg and placing the argument by the second paragraph.
-5. Send the draft with a two-line pitch, your disclosure and a release date.
+5. Send the draft with a two-line pitch, your disclosure and the date after which you will offer it elsewhere.
 6. If declined, move to the next outlet the same day while the peg is live.
 
 ## Worked Example
@@ -137,7 +137,7 @@ Choose one peg in the next three weeks and fill in all ten lines of the outline.
 **Why:** One-at-a-time submission still allows you to set a clear release date. That protects the relationship and leaves time to place the piece while the peg is live.
 
 ### Q3. A site offers to publish your article under a "leadership council" for an annual fee and no editorial review. How should you treat it?
-- [x] As advertising, to be judged on cost and never described as earned coverage
+- [x] As advertising, never described as earned coverage
 - [ ] As an op-ed, because it runs under your name
 - [ ] As better than an op-ed, because acceptance is guaranteed
 - [ ] As earned media, provided the article is well written

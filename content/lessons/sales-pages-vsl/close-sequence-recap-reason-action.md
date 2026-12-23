@@ -82,35 +82,35 @@ Oli Gardner's **attention ratio** compares the number of things a visitor can do
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ward Spanish runs a ten-week live course teaching clinical Spanish to nurses, at $640. The current close says "Enrol today! Spots are filling fast!" above a timer, beside links to the blog, three social profiles and a free phrase sheet.
+*Hypothetical business; numbers are illustrative.* Lectern Club runs a ten-week live public-speaking course for first-time managers, at $640. The current close says "Enrol today! Spots are filling fast!" above a timer, beside links to the blog, three social profiles and a free checklist.
 
 The rewrite:
 
 ```
 RECAP
-In ten weeks you will be able to take a patient history and explain
-a discharge plan in Spanish.
+In ten weeks you will have given six short talks to a small group
+and built one presentation you can use at work.
 - 20 live sessions, Tuesday and Thursday, 7 pm, recorded
-- Role-play practice in groups of four
-- Clinical phrase handbook (PDF)
+- Practice in groups of four with a coach
+- Printed speaker's handbook
 - $640, or two payments of $320
 - Full refund if you ask before session three
 
 REASON NOW
 The next group starts 14 September and is capped at 24, because
-role-play groups stop working above four per tutor and we have six
-tutors. Enrolment closes on 10 September so we can post handbooks.
+practice groups stop working above four per coach and we have six
+coaches. Enrolment closes on 10 September so we can post handbooks.
 The group after this one starts in January.
 
 [ Reserve my seat for 14 September ]
 
 WHAT HAPPENS NEXT
 1. Right away: a receipt and your session calendar by email.
-2. Within 2 working days: a placement quiz to set your group.
+2. Within 2 working days: a short questionnaire to set your group.
 3. By 12 September: your handbook and joining link.
 ```
 
-The cap and the closing date are real, and both are explained. The timer goes. So do the blog, social and phrase-sheet links, taking the close from seven clickable elements to one. Say the final-button click rate was 6% of those who reached the close; the team checks it again after the next enrolment window, alongside completed enrolments.
+The cap and the closing date are real, and both are explained. The timer goes. So do the blog, social and checklist links, taking the close from six clickable elements to one. Say the final-button click rate was 6% of those who reached the close; the team checks it again after the next enrolment window, alongside completed enrolments.
 
 ## Common Mistakes
 
@@ -135,16 +135,16 @@ Count the clickable elements between your recap and your footer and write the nu
 **Why:** With no real limit, the only honest options are a true cost of waiting or no urgency at all. The other three fail the "real" check.
 
 ### Q2. Final-button click rate is low, but buttons higher on the page are clicked at a healthy rate. What is the most reasonable reading?
-- [ ] The whole page is failing and needs a rewrite
+- [ ] The whole page is failing and needs a rewrite from the headline down
 - [ ] The price is too high
-- [x] Readers who go the full distance are stalling at the close, so the close is where to work
+- [x] Readers who reach the close are stalling there
 - [ ] Scroll tracking must be broken
 
 **Why:** Healthy earlier clicks show the offer and price are acceptable to many. A weak final rate isolates the closing section: recap, reason, competing links or missing next steps.
 
 ### Q3. A course close states: "Enrolment closes Friday." The course is self-paced and enrolment reopens every Monday. How should this be judged?
-- [ ] Acceptable, because the date is technically accurate
-- [x] It fails the "real" check, because the limit reappears and has no genuine cause
+- [ ] Acceptable, because the date is technically accurate for the week it is shown
+- [x] It fails the "real" check: the limit reappears every week
 - [ ] Acceptable if a timer is added to make it clearer
 - [ ] It only needs a better button label
 

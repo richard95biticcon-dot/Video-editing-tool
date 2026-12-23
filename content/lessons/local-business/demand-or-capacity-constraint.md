@@ -71,7 +71,7 @@ And one overall rule: **if more than about a third of your open cells are blue, 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ridgeway Auto Care is a three-bay garage open Monday to Saturday. The owner feels "too quiet" and is pricing a local radio spot. He maps three weeks of bay-hours first.
+*Hypothetical business; numbers are illustrative.* Ridgeway Auto Care is a three-bay garage open Monday to Saturday. The workshop sits idle most afternoons, yet customers complain that they cannot get a morning slot. To see which impression is true, the owner maps three weeks of bay-hours.
 
 | Block | Mon | Tue | Wed | Thu | Fri | Sat |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -83,7 +83,7 @@ And one overall rule: **if more than about a third of your open cells are blue, 
 
 Of 27 open cells, 8 are red, 9 are green and 10 are blue. More than a third are blue, so he does have a demand problem, but all of it sits between 10 and 4 on Monday to Thursday. Everyone wants to drop the car before work or collect it after.
 
-A radio spot saying "book your service today" would pile callers onto 8 am, where he is already full. His plan instead:
+A general ad saying "book your service today" would pile callers onto 8 am, where he is already full. His plan instead:
 
 - **Blue blocks:** a "lunchtime service" aimed at the business park eight minutes away. The car is collected from the office at 11.30 and returned by 3.30. The ad names the time window.
 - **Red blocks, rung 1:** a text confirmation the day before for every 8 am drop-off, since a missed 8 am slot cannot be refilled.
@@ -113,7 +113,7 @@ Sketch the grid for last week only: days across, three time blocks down. From yo
 **Why:** With few blue cells the constraint is capacity, and an unrestricted discount would send demand to hours that are already full.
 
 ### Q2. A restaurant has 40 seats and is 30 percent full on Tuesday to Thursday evenings and 95 percent full on weekends. Which promotion fits the diagnosis?
-- [ ] A general brand campaign with no day mentioned
+- [ ] A general brand campaign across the whole town with no day mentioned
 - [ ] A weekend set menu at a lower price
 - [ ] More tables squeezed in for Saturday
 - [x] A midweek-only offer that names Tuesday to Thursday

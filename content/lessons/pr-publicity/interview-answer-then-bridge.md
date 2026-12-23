@@ -83,7 +83,7 @@ Reporters pull short, vivid lines. Prepare one per pillar.
 
 ## Worked Example
 
-*Hypothetical business; figures are illustrative.* Lumen Row sells refurbished phones and laptops online. Its co-founder, Tomas, has a radio interview on a consumer programme.
+*Hypothetical business; figures are illustrative.* Lumen Row sells refurbished phones and laptops online. Its co-founder, Henrik, has a radio interview on a consumer programme.
 
 **His message house**
 
@@ -137,9 +137,9 @@ Write your five hardest questions as bluntly as a reporter would ask them. Under
 **Why:** "I don't know, and I'll find out" is a direct answer. Guessing risks printing a wrong number, and fast follow-up builds trust with the reporter.
 
 ### Q3. After a good interview, a founder emails: "Could you send me the piece to approve before it runs?" What is wrong with this?
-- [x] Approval is not the source's to give; offering to help check facts is the appropriate request
+- [x] It asks for control a source is not owed; offer fact-checking instead
 - [ ] Nothing, as long as the request is polite
 - [ ] It should have been requested by phone, not email
-- [ ] It should have been agreed in writing before the interview
+- [ ] Only the timing: the request belonged in the first hour, with the promised facts
 
 **Why:** Many newsrooms prohibit copy approval, and asking implies you expect control over the story. Being available for fact-checking is welcome and achieves the legitimate goal.

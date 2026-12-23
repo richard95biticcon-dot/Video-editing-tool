@@ -113,7 +113,7 @@ Corvid Compost is thrilled to announce an exciting new chapter in its
 journey as a leading innovator in sustainable kitchen waste solutions.
 ```
 
-It fails the lift test: no action, no number, no place, no date. The ban list removes five words and leaves nothing. The rewrite:
+It fails the lift test: no action, no number, no place, no date. The ban list catches five words or close variants of them (thrilled, exciting, leading, innovator, solutions) and leaves nothing. The rewrite:
 
 ```text
 Corvid Compost, a maker of composting machines for commercial kitchens,
@@ -138,19 +138,19 @@ Take the last announcement your business made, or the next one planned. Answer t
 
 ## Quiz
 
-### Q1. A consultancy wants to tell the market it has redesigned its website. Which format does the rule point to?
-- [ ] A press release sent through a distribution service
-- [ ] A press release published only on its own site
-- [x] Neither a release nor a pitch as it stands, because it answers no to all three questions and is not yet a story
+### Q1. A joinery firm sees in its own job sheets that requests to repair old sash windows, not replace them, have doubled in two years. Nothing here is a matter of record, no embargo is planned and customers will not need to look it up later. Which format does the rule point to?
+- [ ] A press release sent to every outlet through a distribution service
+- [ ] A press release published only on its own site, with no pitch
+- [x] A personal pitch to the writers who would care, with no release
 - [ ] An embargoed briefing for trade reporters
 
-**Why:** A redesign is not a matter of record, involves no embargo and needs no archive entry. With no release justified and no story for a writer, the right move is to find real news first.
+**Why:** Three no answers mean no release. A trend drawn from your own records is a story for a particular writer, so it travels as a personal pitch.
 
 ### Q2. A release opens: "We are proud to share that our team has reached an important milestone this spring." What is the main defect?
-- [x] It fails the lift test: no named company, no specific action, number, place or date
+- [x] It fails the lift test: nothing in it can stand alone
 - [ ] It is too short
 - [ ] It lacks a quote
-- [ ] It should be written in the first person throughout
+- [ ] It should be written in the first person throughout, not only in the opening
 
 **Why:** Pasted into another article, the sentence tells the reader nothing and cannot stand alone. The opening must carry who, what, where and when without help.
 

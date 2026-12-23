@@ -80,18 +80,18 @@ IF IT FAILS: we revert on [date] at a cost of [amount].
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Cycles sells a $2,400 commuter e-bike through its own website. The target segment is city commuters replacing car or transit trips. Ads bring plenty of visitors, but few complete checkout, and the marketing lead has been asked for "better creative".
+*Hypothetical business; numbers are illustrative.* Selvedge Sewing Co. sells a $2,400 computerised embroidery machine through its own website. The target segment is hobby sewers upgrading from a basic machine. Ads bring plenty of visitors, but few complete checkout, and the marketing lead has been asked for "better creative".
 
-She reads 30 exit-survey replies and chat transcripts. Seventeen are about what happens when the bike breaks, eight about not being able to try it, five about price. Barrier sentence: *"I can't spend this much on a bike nobody near me can fix."*
+She reads 30 exit-survey replies and chat transcripts. Seventeen are about what happens when the machine breaks, eight about not being able to try it, five about price. Barrier sentence: *"I can't spend this much on a machine nobody near me can fix."*
 
 | P | Score | Reason | Owner | Marketing's evidence |
 | --- | --- | --- | --- | --- |
-| Product | 1 | Two-year warranty exists, but the bike must be boxed and shipped back | Founder | Chat transcripts |
+| Product | 1 | Two-year warranty exists, but the machine must be boxed and shipped back | Founder | Chat transcripts |
 | Price | 2 | Monthly financing softens the outlay | Founder | Survey: only 5 of 30 cite price |
-| Place | 0 | Online only; no local service or test ride anywhere | Head of operations | Order data: three metro areas account for 40% of orders |
+| Place | 0 | Online only; no local servicing or demonstration anywhere | Head of operations | Order data: three metro areas account for 40% of orders |
 | Promotion | 2 | Ads are clear but cannot answer the service question | Marketing lead | Ad and landing-page results |
 
-Place scores lowest, and operations owns it. Her case asks for a 90-day test in one of the three metro areas: two independent bike shops paid a fee to assemble, offer test rides and handle warranty repairs. She offers to move $6,000 of ad budget to fund the fees and to build a "service near you" page. The metric is checkout completion for visitors from that metro area against the other two, reviewed at day 90. If it fails, the partnerships end with no ongoing cost.
+Place scores lowest, and operations owns it. Her case asks for a 90-day test in one of the three metro areas: two independent sewing shops paid a fee to keep a demonstration machine, run try-it sessions and handle warranty repairs. She offers to move $6,000 of ad budget to fund the fees and to build a "service near you" page. The metric is checkout completion for visitors from that metro area against the other two, reviewed at day 90. If it fails, the partnerships end with no ongoing cost.
 
 ## Common Mistakes
 
@@ -107,16 +107,16 @@ Draw the influence map as a four-row table. Write your target segment's barrier 
 ## Quiz
 
 ### Q1. Your audit gives product 2, price 2, place 0 and promotion 1. You own promotion; the sales director owns place. What do you do first?
-- [ ] Improve promotion, since it is the lowest score among the things you control
+- [ ] Improve promotion first, since it is the lowest score among the things you control yourself
 - [ ] Average the scores and conclude the mix is adequate
-- [x] Write a one-page case asking the sales director for a bounded test of a change to place
+- [x] Write a one-page case asking the sales director for a bounded test on place
 - [ ] Raise ad spend so that more buyers reach the existing channel
 
 **Why:** The lowest barrier score is fixed first regardless of ownership, and a P you do not own is approached with evidence and a small, reversible test.
 
 ### Q2. Which entry is acceptable as the reason for a barrier score?
 - [x] "Nineteen of 25 lost deals mention the twelve-month minimum contract"
-- [ ] "Our pricing page looks dated compared with competitors"
+- [ ] "Our pricing page looks dated next to the three competitors we checked"
 - [ ] "The team feels the product is strong"
 - [ ] "Price is always a problem in this market"
 

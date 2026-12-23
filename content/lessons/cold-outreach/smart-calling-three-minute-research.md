@@ -81,9 +81,9 @@ Mark each conversation R (researched) or S (segment). Each month, compare conver
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Imran sells for Kestrel Solar, which fits rooftop solar on warehouses and light-industrial units. He has a ninety-minute block and 45 names.
+*Hypothetical business; numbers are illustrative.* Imran sells for Kestrel Floors, which lays and repairs resin flooring in food factories and cold stores. He has a ninety-minute block and 45 names.
 
-Tiering: 7 are tier A (four own large refrigerated sites where a deal would be among his biggest; three have recent planning applications for extensions). 33 are B. 5 are tenants who cannot authorise roof work, so they are C and come off the list.
+Tiering: 7 are tier A (four run large refrigerated sites where a deal would be among his biggest; three have recent planning applications for extensions). 33 are B. 5 are tenants who cannot authorise building work, so they are C and come off the list.
 
 Seven cards take 21 minutes, just under his quarter cap. One of them:
 
@@ -92,14 +92,14 @@ PROSPECT: Helen Osei, Operations Director, Fenmoor Cold Storage
 
 TRIGGER   Planning application for a second chill hall, on the
           council's planning register
-PROBLEM   More refrigeration load, so a bigger exposure to daytime
-          electricity prices
-PROOF     A frozen-food distributor with a similar roof now covers a
-          large share of its daytime chiller demand from its own panels
+PROBLEM   A floor to specify early, before racking is ordered, or the
+          opening date slips
+PROOF     A frozen-food distributor whose extension floor we laid in
+          the gap before its racking went in, with the opening date kept
 
 OPENING LINE: "I saw the application for the second chill hall. Often
-that means a jump in daytime power use. We helped a frozen-food
-distributor with a similar roof cover a good part of that, and I wanted
+that means a floor decision before the racking is ordered. We helped a
+frozen-food distributor fit that into a similar extension, and I wanted
 to see whether it's on your radar."
 ```
 
@@ -120,7 +120,7 @@ Take tomorrow's call list and mark every name A, B or C. Pick the first three A 
 ## Quiz
 
 ### Q1. Three minutes are up and you have found nothing specific about a tier A prospect. What does the lesson say to do?
-- [ ] Keep searching until you find a usable trigger
+- [ ] Keep searching a little longer, since a tier A prospect deserves a usable trigger
 - [ ] Skip the prospect entirely this month
 - [ ] Open with a general compliment about the company
 - [x] Move them to a segment-level call and dial with the segment opener
@@ -130,7 +130,7 @@ Take tomorrow's call list and mark every name A, B or C. Pick the first three A 
 ### Q2. Which trigger passes the test for the card?
 - [ ] "Your company seems to be doing really well lately"
 - [x] "You posted two openings for night-shift supervisors this month"
-- [ ] "Businesses in your sector are facing rising costs"
+- [ ] "Businesses in your sector are facing rising energy and labour costs this year"
 - [ ] "I noticed you have an impressive background"
 
 **Why:** The prospect can verify it in seconds and it points to a specific operational change. The others are vague or could apply to anyone.
