@@ -1,0 +1,387 @@
+{
+  "track": "offers",
+  "overview": "A fixture curriculum for the Irresistible Offers track. It mirrors the shape of a real track, with eight modules of five lessons each, so server tests can exercise progress, access rules and search without depending on the real library.",
+  "outcomes": [
+    "Explain the core ideas of irresistible offers in plain words",
+    "Apply each lesson to a small, clearly hypothetical business",
+    "Measure whether a change worked and decide what to do next"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Offer Foundations",
+      "description": "Module 1 of the fixture track covers offer foundations with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "offer-statement-basics",
+          "title": "Write a One-Sentence Offer Statement Buyers Understand",
+          "level": "beginner",
+          "objective": "Produce a working offer statement for your own business in one sitting.",
+          "baseline": "Common practice around the one-sentence offer statement, as widely taught in direct-response marketing.",
+          "upgrade": "Turns the one-sentence offer statement into a checklist with a simple measurement so you know whether it worked."
+        },
+        {
+          "slug": "find-the-weakest-lever",
+          "title": "Find the Weakest Lever in Your Offer Before You Change the Price",
+          "level": "beginner",
+          "objective": "Produce a working lever scorecard for your own business in one sitting.",
+          "baseline": "Common practice around the weakest-lever review, as widely taught in direct-response marketing.",
+          "upgrade": "Turns the weakest-lever review into a checklist with a simple measurement so you know whether it worked."
+        },
+        {
+          "slug": "proof-before-promise",
+          "title": "Lead With Proof Before You Make a Bigger Promise",
+          "level": "beginner",
+          "objective": "Produce a working proof inventory for your own business in one sitting.",
+          "baseline": "Common practice around the proof-first offer page, as widely taught in direct-response marketing.",
+          "upgrade": "Turns the proof-first offer page into a checklist with a simple measurement so you know whether it worked."
+        },
+        {
+          "slug": "offer-foundations-part-4",
+          "title": "Offer Foundations: Practice Session 4",
+          "level": "beginner",
+          "objective": "Apply offer foundations to one concrete asset and review the result.",
+          "baseline": "Established practice in offer foundations, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "offer-foundations-part-5",
+          "title": "Offer Foundations: Practice Session 5",
+          "level": "beginner",
+          "objective": "Apply offer foundations to one concrete asset and review the result.",
+          "baseline": "Established practice in offer foundations, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Value and Proof",
+      "description": "Module 2 of the fixture track covers value and proof with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "guarantee-you-can-afford",
+          "title": "Design a Guarantee You Can Afford to Honor",
+          "level": "intermediate",
+          "objective": "Produce a working guarantee worksheet for your own business in one sitting.",
+          "baseline": "Common practice around the affordable guarantee, as widely taught in direct-response marketing.",
+          "upgrade": "Turns the affordable guarantee into a checklist with a simple measurement so you know whether it worked."
+        },
+        {
+          "slug": "value-and-proof-part-2",
+          "title": "Value and Proof: Practice Session 2",
+          "level": "beginner",
+          "objective": "Apply value and proof to one concrete asset and review the result.",
+          "baseline": "Established practice in value and proof, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "value-and-proof-part-3",
+          "title": "Value and Proof: Practice Session 3",
+          "level": "beginner",
+          "objective": "Apply value and proof to one concrete asset and review the result.",
+          "baseline": "Established practice in value and proof, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "value-and-proof-part-4",
+          "title": "Value and Proof: Practice Session 4",
+          "level": "beginner",
+          "objective": "Apply value and proof to one concrete asset and review the result.",
+          "baseline": "Established practice in value and proof, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "value-and-proof-part-5",
+          "title": "Value and Proof: Practice Session 5",
+          "level": "beginner",
+          "objective": "Apply value and proof to one concrete asset and review the result.",
+          "baseline": "Established practice in value and proof, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Guarantees and Risk",
+      "description": "Module 3 of the fixture track covers guarantees and risk with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "guarantees-and-risk-part-1",
+          "title": "Guarantees and Risk: Practice Session 1",
+          "level": "beginner",
+          "objective": "Apply guarantees and risk to one concrete asset and review the result.",
+          "baseline": "Established practice in guarantees and risk, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "guarantees-and-risk-part-2",
+          "title": "Guarantees and Risk: Practice Session 2",
+          "level": "beginner",
+          "objective": "Apply guarantees and risk to one concrete asset and review the result.",
+          "baseline": "Established practice in guarantees and risk, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "guarantees-and-risk-part-3",
+          "title": "Guarantees and Risk: Practice Session 3",
+          "level": "beginner",
+          "objective": "Apply guarantees and risk to one concrete asset and review the result.",
+          "baseline": "Established practice in guarantees and risk, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "guarantees-and-risk-part-4",
+          "title": "Guarantees and Risk: Practice Session 4",
+          "level": "beginner",
+          "objective": "Apply guarantees and risk to one concrete asset and review the result.",
+          "baseline": "Established practice in guarantees and risk, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "guarantees-and-risk-part-5",
+          "title": "Guarantees and Risk: Practice Session 5",
+          "level": "beginner",
+          "objective": "Apply guarantees and risk to one concrete asset and review the result.",
+          "baseline": "Established practice in guarantees and risk, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Bonuses and Stacks",
+      "description": "Module 4 of the fixture track covers bonuses and stacks with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "bonuses-and-stacks-part-1",
+          "title": "Bonuses and Stacks: Practice Session 1",
+          "level": "intermediate",
+          "objective": "Apply bonuses and stacks to one concrete asset and review the result.",
+          "baseline": "Established practice in bonuses and stacks, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "bonuses-and-stacks-part-2",
+          "title": "Bonuses and Stacks: Practice Session 2",
+          "level": "intermediate",
+          "objective": "Apply bonuses and stacks to one concrete asset and review the result.",
+          "baseline": "Established practice in bonuses and stacks, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "bonuses-and-stacks-part-3",
+          "title": "Bonuses and Stacks: Practice Session 3",
+          "level": "intermediate",
+          "objective": "Apply bonuses and stacks to one concrete asset and review the result.",
+          "baseline": "Established practice in bonuses and stacks, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "bonuses-and-stacks-part-4",
+          "title": "Bonuses and Stacks: Practice Session 4",
+          "level": "intermediate",
+          "objective": "Apply bonuses and stacks to one concrete asset and review the result.",
+          "baseline": "Established practice in bonuses and stacks, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "bonuses-and-stacks-part-5",
+          "title": "Bonuses and Stacks: Practice Session 5",
+          "level": "intermediate",
+          "objective": "Apply bonuses and stacks to one concrete asset and review the result.",
+          "baseline": "Established practice in bonuses and stacks, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Scarcity Done Honestly",
+      "description": "Module 5 of the fixture track covers scarcity done honestly with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "scarcity-done-honestly-part-1",
+          "title": "Scarcity Done Honestly: Practice Session 1",
+          "level": "intermediate",
+          "objective": "Apply scarcity done honestly to one concrete asset and review the result.",
+          "baseline": "Established practice in scarcity done honestly, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "scarcity-done-honestly-part-2",
+          "title": "Scarcity Done Honestly: Practice Session 2",
+          "level": "intermediate",
+          "objective": "Apply scarcity done honestly to one concrete asset and review the result.",
+          "baseline": "Established practice in scarcity done honestly, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "scarcity-done-honestly-part-3",
+          "title": "Scarcity Done Honestly: Practice Session 3",
+          "level": "intermediate",
+          "objective": "Apply scarcity done honestly to one concrete asset and review the result.",
+          "baseline": "Established practice in scarcity done honestly, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "scarcity-done-honestly-part-4",
+          "title": "Scarcity Done Honestly: Practice Session 4",
+          "level": "intermediate",
+          "objective": "Apply scarcity done honestly to one concrete asset and review the result.",
+          "baseline": "Established practice in scarcity done honestly, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "scarcity-done-honestly-part-5",
+          "title": "Scarcity Done Honestly: Practice Session 5",
+          "level": "intermediate",
+          "objective": "Apply scarcity done honestly to one concrete asset and review the result.",
+          "baseline": "Established practice in scarcity done honestly, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Naming and Framing",
+      "description": "Module 6 of the fixture track covers naming and framing with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "naming-and-framing-part-1",
+          "title": "Naming and Framing: Practice Session 1",
+          "level": "intermediate",
+          "objective": "Apply naming and framing to one concrete asset and review the result.",
+          "baseline": "Established practice in naming and framing, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "naming-and-framing-part-2",
+          "title": "Naming and Framing: Practice Session 2",
+          "level": "intermediate",
+          "objective": "Apply naming and framing to one concrete asset and review the result.",
+          "baseline": "Established practice in naming and framing, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "naming-and-framing-part-3",
+          "title": "Naming and Framing: Practice Session 3",
+          "level": "intermediate",
+          "objective": "Apply naming and framing to one concrete asset and review the result.",
+          "baseline": "Established practice in naming and framing, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "naming-and-framing-part-4",
+          "title": "Naming and Framing: Practice Session 4",
+          "level": "intermediate",
+          "objective": "Apply naming and framing to one concrete asset and review the result.",
+          "baseline": "Established practice in naming and framing, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "naming-and-framing-part-5",
+          "title": "Naming and Framing: Practice Session 5",
+          "level": "intermediate",
+          "objective": "Apply naming and framing to one concrete asset and review the result.",
+          "baseline": "Established practice in naming and framing, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Testing Offers",
+      "description": "Module 7 of the fixture track covers testing offers with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "testing-offers-part-1",
+          "title": "Testing Offers: Practice Session 1",
+          "level": "advanced",
+          "objective": "Apply testing offers to one concrete asset and review the result.",
+          "baseline": "Established practice in testing offers, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "testing-offers-part-2",
+          "title": "Testing Offers: Practice Session 2",
+          "level": "advanced",
+          "objective": "Apply testing offers to one concrete asset and review the result.",
+          "baseline": "Established practice in testing offers, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "testing-offers-part-3",
+          "title": "Testing Offers: Practice Session 3",
+          "level": "advanced",
+          "objective": "Apply testing offers to one concrete asset and review the result.",
+          "baseline": "Established practice in testing offers, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "testing-offers-part-4",
+          "title": "Testing Offers: Practice Session 4",
+          "level": "advanced",
+          "objective": "Apply testing offers to one concrete asset and review the result.",
+          "baseline": "Established practice in testing offers, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "testing-offers-part-5",
+          "title": "Testing Offers: Practice Session 5",
+          "level": "advanced",
+          "objective": "Apply testing offers to one concrete asset and review the result.",
+          "baseline": "Established practice in testing offers, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Refreshing Offers",
+      "description": "Module 8 of the fixture track covers refreshing offers with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "refreshing-offers-part-1",
+          "title": "Refreshing Offers: Practice Session 1",
+          "level": "advanced",
+          "objective": "Apply refreshing offers to one concrete asset and review the result.",
+          "baseline": "Established practice in refreshing offers, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "refreshing-offers-part-2",
+          "title": "Refreshing Offers: Practice Session 2",
+          "level": "advanced",
+          "objective": "Apply refreshing offers to one concrete asset and review the result.",
+          "baseline": "Established practice in refreshing offers, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "refreshing-offers-part-3",
+          "title": "Refreshing Offers: Practice Session 3",
+          "level": "advanced",
+          "objective": "Apply refreshing offers to one concrete asset and review the result.",
+          "baseline": "Established practice in refreshing offers, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "refreshing-offers-part-4",
+          "title": "Refreshing Offers: Practice Session 4",
+          "level": "advanced",
+          "objective": "Apply refreshing offers to one concrete asset and review the result.",
+          "baseline": "Established practice in refreshing offers, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "refreshing-offers-part-5",
+          "title": "Refreshing Offers: Practice Session 5",
+          "level": "advanced",
+          "objective": "Apply refreshing offers to one concrete asset and review the result.",
+          "baseline": "Established practice in refreshing offers, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "categories": [
+    {
+      "id": "offers-monetization",
+      "title": "Offers & Monetization"
+    },
+    {
+      "id": "acquisition",
+      "title": "Lead Generation & Traffic"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "offers",
+      "title": "Irresistible Offers",
+      "category": "offers-monetization",
+      "tagline": "Build offers people are glad to say yes to.",
+      "scope": "Fixture track: designing the offer itself, from the promise to the guarantee.",
+      "thinkers": [
+        "Common direct-response practice: the offer as the main lever",
+        "Established positioning practice: competitive alternatives"
+      ]
+    },
+    {
+      "id": "email-marketing",
+      "title": "Email Marketing",
+      "category": "acquisition",
+      "tagline": "Turn a list into a relationship that sells.",
+      "scope": "Fixture track: welcome sequences, newsletters, segmentation and deliverability basics.",
+      "thinkers": [
+        "Common email practice: the welcome sequence",
+        "Permission-based marketing as established practice"
+      ]
+    }
+  ]
+}
