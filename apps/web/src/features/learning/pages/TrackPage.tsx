@@ -233,7 +233,7 @@ function TrackView({ track }: { track: TrackDetail }) {
             <ProgressRing value={progress.completed} max={Math.max(progress.lessons, 1)} label={`Progress in ${track.title}`} tone={done ? 'success' : 'brand'} size={76} />
             <div className="min-w-0">
               <p className="text-subheading text-fg">
-                {done ? 'Track complete' : touched ? `${progress.completed} of ${progress.lessons} lessons done` : 'Not started yet'}
+                {done ? 'Track complete' : touched ? `${progress.completed} of ${progress.lessons} ${progress.lessons === 1 ? 'lesson' : 'lessons'} done` : 'Not started yet'}
               </p>
               <p className="mt-1 text-caption text-muted">
                 {pluralize(track.lessons, 'lesson')} · {formatDuration(track.minutes)}

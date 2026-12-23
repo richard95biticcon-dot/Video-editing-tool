@@ -1062,6 +1062,25 @@ expect(requestsTo(fetchMock, 'POST /api/auth/login')[0]?.body).toEqual({ /* ... 
 - `realtime.dispatch({ type: 'notification.new', data })` from `@/lib/realtime.ts` delivers a realtime message.
 - Never depend on the real lesson library or a running server in a unit test.
 
+### End-to-end tests (`e2e/`, `playwright.config.ts`)
+
+`npm run build && npm run e2e` runs every journey twice against the production bundle: in a 1440 × 900 desktop
+window and on a 390 × 844 phone. Each project has its own server (`e2e/server.mjs`, ports `E2E_PORT` and the
+next one) with a fresh temporary database and the fixture library in `e2e/fixtures/content`, never `content/`.
+
+- `tests/first-run.setup.ts` is the first visit (the first account becomes the admin) and runs before everything
+  else; `tests/last-run.teardown.ts` changes who may register and runs after everything else. Every other spec
+  signs up its own members and must not depend on another spec, on the order of files or on a member count.
+- `support/app.ts` is the fixture: `app.member({ name?, tier?, onboarded? })`, `app.owner()`, `app.visitor()`,
+  `member.page()`, `member.api` (the JSON API as that member), `app.phone`, plus `expectHealthy(page)` (one h1,
+  no error state, no sideways scroll). A page error or a 5xx from `/api` fails the test that caused it.
+- Arrange through the API, then click through only what the journey is about. Find things the way a member
+  does: by role and name. When a journey fails, decide first whether the product or the test is wrong.
+- The phone project differs where the shell does (bottom tabs, `/me`): branch on `app.phone`, not on widths.
+- `E2E_SCREENSHOTS=1 npx playwright test screens` photographs every main screen in both themes and writes
+  what `support/audit.ts` measured (content outside the window, cut-off text, contrast, touch targets).
+- No test may reach a real third party: there is no AI key and no payment provider in the e2e server.
+
 ### Build and run
 
 ```bash

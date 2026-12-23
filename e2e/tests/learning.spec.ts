@@ -200,3 +200,52 @@ test('a bookmark and a private note are kept with the lesson and listed under Sa
   const notes = await other.api.get<{ items: unknown[] }>('/api/learning/notes');
   expect(notes.items).toEqual([]);
 });
+
+test('learning paths lay several tracks out as one route, and count their lessons in plain English', async ({ app }) => {
+  const member = await app.member({ name: 'Pat' });
+  const page = await member.page();
+  await page.goto('/learn/paths');
+  await expect(page.getByRole('heading', { level: 1, name: 'Learning paths' })).toBeVisible();
+
+  const path = page.getByRole('article', { name: 'Your First Customers' });
+  await expect(path).toContainText('0 of 4 lessons');
+  await path.getByRole('button', { name: /^See the route/ }).click();
+  await expect(path.getByRole('link', { name: LIBRARY.track.title }).first()).toBeVisible();
+  // One lesson is "1 lesson".
+  await expect(page.getByRole('article', { name: 'Words That Sell' })).toContainText('0 of 1 lesson');
+  await expect(page.getByRole('main')).not.toContainText('1 lessons');
+  await expectHealthy(page, 'learning paths');
+
+  await path.getByRole('link', { name: 'Start path' }).click();
+  await expect(page).toHaveURL(/\/learn\/offers/);
+});
+
+test('the lesson page answers to its keyboard shortcuts', async ({ app }) => {
+  test.skip(app.phone, 'shortcuts are for keyboards');
+  const member = await app.member({ name: 'Kay' });
+  const page = await member.page();
+  await page.goto(LIBRARY.free.path);
+  await expect(page.getByRole('heading', { level: 1, name: LIBRARY.free.title })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'The Core Idea' })).toBeVisible();
+
+  await page.keyboard.press('?');
+  const help = page.getByRole('dialog', { name: 'Keyboard shortcuts' });
+  await expect(help).toContainText('Mark the lesson complete');
+  await page.keyboard.press('Escape');
+  await expect(help).toBeHidden();
+
+  await page.keyboard.press('b');
+  await expect(page.getByRole('button', { name: 'Bookmarked' })).toBeVisible();
+  // Typing in a field is typing, not a shortcut.
+  await page.getByLabel('Your private note').fill('b is for bookmark, n is for next');
+  await expect(page).toHaveURL(new RegExp(`${LIBRARY.free.path}$`));
+  await expect(page.getByRole('button', { name: 'Bookmarked' })).toBeVisible();
+  await page.getByRole('heading', { level: 1 }).click();
+
+  await page.keyboard.press('n');
+  await expect(page).toHaveURL(new RegExp(`${LIBRARY.free2.path}$`));
+  await page.keyboard.press('p');
+  await expect(page).toHaveURL(new RegExp(`${LIBRARY.free.path}$`));
+  await page.keyboard.press('/');
+  await expect(page.getByRole('banner').getByRole('searchbox', { name: 'Search' })).toBeFocused();
+});

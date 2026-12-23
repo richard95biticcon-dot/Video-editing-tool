@@ -60,7 +60,7 @@ function Featured({ lesson, label, cta, progress }: { lesson: LessonCard; label:
           max={progress.progress.lessons}
           label={`Progress in ${progress.title}`}
           hideLabel
-          valueText={`${progress.progress.completed} of ${progress.progress.lessons} lessons in this track`}
+          valueText={`${progress.progress.completed} of ${pluralize(progress.progress.lessons, 'lesson')} in this track`}
         />
       ) : null}
     </div>

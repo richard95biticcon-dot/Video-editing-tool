@@ -116,7 +116,8 @@ environment variables (they win over the file). Relative paths are resolved from
 | `GUILD_MOBILE_CLEARTEXT` | mobile build | Allows an `http://` server address for local testing. |
 | `GUILD_DESKTOP_SERVER_BUNDLE`, `GUILD_DESKTOP_WEB_DIST`, `GUILD_DESKTOP_CONTENT_DIR` | desktop app | Point the shell at builds outside the default locations. |
 | `GUILD_DESKTOP_DEVTOOLS`, `GUILD_DESKTOP_NO_SANDBOX`, `GUILD_DESKTOP_DISABLE_GPU` | desktop app | Debugging and CI switches (see `apps/desktop/README.md`). |
-| `E2E_PORT` | `npm run e2e` | Port of the throwaway server the end-to-end tests start (default `8791`). |
+| `E2E_PORT` | `npm run e2e` | Port of the first throwaway server the end-to-end tests start; the phone project uses the next one (default `8791` and `8792`). |
+| `E2E_SCREENSHOTS`, `E2E_SCREENS_DIR` | `npm run e2e` | `E2E_SCREENSHOTS=1 npx playwright test screens` also photographs every main screen in both themes and both sizes, with a list of measured problems, into `e2e/test-results/screens` or the folder named. |
 
 ## The lesson library
 
@@ -305,7 +306,7 @@ Checklist:
 | Command | What runs | Where |
 | --- | --- | --- |
 | `npm test` | 843 unit and API tests: server (380, including `test/integration.test.ts`, which runs the seams between all seven modules), web (427), desktop (33), mobile (3) | `apps/*/src/**/*.test.ts(x)`, `apps/server/test/` |
-| `npm run e2e` | 8 Playwright tests of the production build in Chromium: sign-up, onboarding, a lesson with its quiz, the lesson discussion, community, search, plans, the admin console, every main route at desktop and phone width | `e2e/` |
+| `npm run e2e` | 46 Playwright journeys against the production build with a fixture library, each in a 1440 × 900 desktop window and on a 390 × 844 phone (Chromium): first run and onboarding, lessons and quizzes, locked lessons, search, bookmarks and notes, the community, direct messages and live notifications, events, the leaderboard and achievements, the AI coach without a connection, plans and upgrade codes, the admin console, settings, sign-out and sign-in, installability and offline reading, registration modes, and every route down to 360 px | `e2e/`, `playwright.config.ts` |
 | `npm run smoke -w @guild/desktop` | 23 checks of the Electron app | `apps/desktop/scripts/smoke.mjs` |
 | `node apps/web/src/platform/tooling/verify-pwa.mjs --url=<server>` | Manifest, icons, offline reading, cache hygiene, update flow | needs a running built server |
 | `npm run content:validate` | Every curriculum and lesson file | `scripts/` |

@@ -29,6 +29,9 @@ const targets = [
 const FIRST_RUN = /first-run\.setup\.ts$/;
 // Changes who may sign up, so it runs when every other journey of the project has finished.
 const LAST_RUN = /last-run\.teardown\.ts$/;
+// Pictures of every screen for a person to look at: only when asked (E2E_SCREENSHOTS=1).
+const SCREENS = /screens\.spec\.ts$/;
+const skipped = process.env.E2E_SCREENSHOTS ? [FIRST_RUN, LAST_RUN] : [FIRST_RUN, LAST_RUN, SCREENS];
 
 export default defineConfig({
   testDir: './e2e/tests',
@@ -56,7 +59,7 @@ export default defineConfig({
     const use = { ...target.use, baseURL: `http://localhost:${target.port}` };
     return [
       { name: `${target.name}:first-run`, testMatch: FIRST_RUN, teardown: `${target.name}:last-run`, use },
-      { name: target.name, testIgnore: [FIRST_RUN, LAST_RUN], dependencies: [`${target.name}:first-run`], use },
+      { name: target.name, testIgnore: skipped, dependencies: [`${target.name}:first-run`], use },
       { name: `${target.name}:last-run`, testMatch: LAST_RUN, use },
     ];
   }),

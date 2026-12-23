@@ -59,6 +59,26 @@ test('with no AI connection, the coach, the tools and the lesson coach each expl
   });
 });
 
+test('the AI tools are part of Pro: a free member is shown both ways in, the plan and their own key', async ({ app }) => {
+  const member = await app.member({ name: 'Fred' });
+  const page = await member.page();
+
+  await page.goto('/tools');
+  await expect(page.getByText('AI tools are part of Pro')).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: 'See plans' })).toHaveAttribute('href', /\/upgrade/);
+  await expect(page.getByRole('main').getByRole('link', { name: 'Connect your key' })).toHaveAttribute('href', '/settings/ai');
+
+  await page.getByRole('link', { name: /^Hook Lab/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Hook Lab' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Upgrade to Pro' })).toContainText('Hook Lab is part of Pro');
+  await expect(page.getByRole('button', { name: /hooks|Generate|Find/i })).toHaveCount(0);
+  await expectHealthy(page, 'tool page, free member');
+
+  const refused = await member.api.call('POST', '/api/ai/tools/hook-lab/run', { input: { topic: 'Welcome emails', audience: 'Tea drinkers', platform: 'email' } });
+  expect(refused.status).toBe(402);
+  expect(refused.error).toMatchObject({ code: 'upgrade_required', details: { requiredTier: 'pro' } });
+});
+
 test('the connect-your-own-key form checks the key before sending it anywhere', async ({ app }) => {
   const member = await app.member({ name: 'Kai' });
   const page = await member.page();

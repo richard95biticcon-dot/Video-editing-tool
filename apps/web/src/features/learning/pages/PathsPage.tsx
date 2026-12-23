@@ -95,7 +95,7 @@ function PathCard({ path, open, onToggle }: { path: LearningPath; open: boolean;
               max={Math.max(path.lessons, 1)}
               label={`Progress on ${path.title}`}
               hideLabel
-              valueText={`${path.completed} of ${path.lessons} lessons`}
+              valueText={`${path.completed} of ${pluralize(path.lessons, 'lesson')}`}
             />
             <p className="mt-2 text-caption text-muted">
               {pluralize(path.steps.length, 'step')} · {pluralize(path.lessons, 'lesson')} · {formatDuration(path.minutes)}
