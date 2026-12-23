@@ -5,6 +5,7 @@
 //   npm run build && npm run e2e
 //
 // It never touches data/ or content/, ignores .env, and listens on 127.0.0.1:E2E_PORT.
+import { randomBytes } from 'node:crypto';
 import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -36,7 +37,8 @@ const { startServer } = await import(pathToFileURL(bundle).href);
 const running = await startServer({
   // No environment and no .env: the suite must see "AI not connected" and "billing not configured".
   processEnv: {},
-  standalone: true,
+  // A hosted production install, not the desktop app's single-user mode: a real secret and a public address.
+  appSecret: randomBytes(48).toString('base64'),
   host: '127.0.0.1',
   port,
   publicUrl: `http://localhost:${port}`,

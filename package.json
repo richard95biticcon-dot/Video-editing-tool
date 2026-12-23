@@ -20,7 +20,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "seed": "npm run seed -w @guild/server",
-    "e2e": "playwright test --config e2e",
+    "e2e": "playwright test",
     "content:validate": "node scripts/validate-curriculum.mjs && node scripts/validate-lessons.mjs --quiet",
     "content:stats": "node scripts/content-stats.mjs"
   },
