@@ -14,7 +14,7 @@ import { awaitTranscripts, ensureBeats, ensureFaces } from '../actions';
 import { material, plainly } from '../claude';
 import { ensureLevels } from '../levels';
 import { ensureShots } from '../shots';
-import { planFirst, type Answer, type Hands } from './tool';
+import { inSentences, planFirst, type Answer, type Hands } from './tool';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // What was meant
@@ -54,17 +54,29 @@ export function meant(schema: z.ZodType, input: unknown): unknown {
 
 const NAMED = /\b(?:clp|trk|mrk)_[A-Za-z0-9]+/g;
 
-/** The timeline that holds what an edit names, when that is not the open one. What is nowhere is left to the edit, which says what is closest. */
-function placeOf(input: unknown): Sequence | undefined {
+interface Place {
+  seq: Sequence;
+  ids: string[];
+}
+
+/** The timelines that hold what an edit names. What is nowhere is left to the edit, which says what is closest. */
+function placesOf(input: unknown): Place[] {
   const named = new Set(JSON.stringify(input).match(NAMED));
-  if (!named.size) return undefined;
-  const { activeSequenceId, sequences } = getProject();
-  const there = Object.values(sequences).flatMap((seq) => {
+  if (!named.size) return [];
+  return Object.values(getProject().sequences).flatMap((seq) => {
     const ids = [...seq.tracks.flatMap((t) => [t.id, ...t.clips.map((c) => c.id)]), ...seq.markers.map((m) => m.id)].filter((id) => named.has(id));
     return ids.length ? [{ seq, ids }] : [];
   });
-  if (there.length > 1) throw new ApiFailure('invalid', 'These are on several timelines, and one call works on one of them.', `Make one call for each: ${there.map(({ seq, ids }) => `${ids.slice(0, 20).join(', ')} on ${seq.id}`).join('; ')}.`, 422);
-  return there[0]?.seq.id === activeSequenceId ? undefined : there[0]?.seq;
+}
+
+/** An edit of clips on several timelines, as one for each. Only a plain list of clips can be divided. Each gets the ids that are nowhere, and refuses them. */
+function divided(def: CommandDef, input: unknown, places: readonly Place[]): Share[] {
+  const { clipIds, ...rest } = input as { clipIds?: string[] };
+  if (!clipIds || JSON.stringify(rest).match(NAMED)) {
+    throw new ApiFailure('invalid', 'These are on several timelines, and one call works on one of them.', `Make one call for each: ${places.map(({ seq, ids }) => `${ids.slice(0, 20).join(', ')} on ${seq.id}`).join('; ')}.`, 422);
+  }
+  const held = new Set(places.flatMap(({ ids }) => ids));
+  return places.map(({ seq, ids }) => ({ seq, steps: [{ def, input: { ...rest, clipIds: clipIds.filter((id) => ids.includes(id) || !held.has(id)) } }] }));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -93,9 +105,9 @@ const BEFORE: Before = {
     await locatePeople(wanted, signal);
     await awaitWords(wanted, { signal, say });
   },
-  async renew_ads({ sequenceIds }, _, signal) {
+  async renew_ads({ sequenceIds, only }, _, signal) {
     const wanted = getProject().ad.variants.filter((v) => sequenceIds.includes(v.sequenceId));
-    await locatePeople(wanted, signal);
+    if (!only) await locatePeople(wanted, signal);
     await awaitWords(wanted, { signal, say });
   },
   build_clips: ({ candidateIds }, _, signal) => readMoments((c) => candidateIds.includes(c.id), signal),
@@ -130,7 +142,10 @@ export async function edit(def: CommandDef, given: unknown, hands: Hands, on?: s
   const input = meant(def.input, given);
   const wanted = checkedInput(def, input);
   const { activeSequenceId, sequences } = getProject();
-  const place = on === undefined ? placeOf(input) : on === activeSequenceId ? undefined : sequences[on];
+  const places = on === undefined ? placesOf(input) : [];
+  if (places.length > 1) return editEach(divided(def, input, places), hands);
+  const holds = on === undefined ? places[0]?.seq : sequences[on];
+  const place = holds?.id === activeSequenceId ? undefined : holds;
   const name = def.name as CommandName;
   const find = BEFORE[name] as ((input: unknown, seq: Sequence, signal: AbortSignal) => Promise<unknown>) | undefined;
   // Without it the edit does what it can, and says what was missing.
@@ -145,6 +160,32 @@ export async function edit(def: CommandDef, given: unknown, hands: Hands, on?: s
     text: plainly([place && on === undefined ? `On ${place.id} ${quote(place.name)}, which is not open:` : '', result, ...notes.map((note) => `Note: ${note}`)].filter(Boolean).join('\n')),
     clipIds: [...new Set(`${result} ${JSON.stringify(input)}`.match(CLIP_ID) ?? [])], ...(place ? { sequenceId: place.id } : {}),
   };
+}
+
+interface Share {
+  seq: Sequence;
+  steps: readonly { def: CommandDef; input: unknown }[];
+}
+
+/** Edits of several timelines, with a line for each. One that does not take them keeps none of the others from theirs. */
+export async function editEach(shares: readonly Share[], hands: Hands): Promise<Answer> {
+  const lines: string[] = [];
+  let done = 0;
+  for (const { seq, steps } of shares) {
+    const said: string[] = [];
+    try {
+      for (const { def, input } of steps) {
+        said.push((await edit(def, input, hands, seq.id)).text);
+        done++;
+      }
+    } catch (error) {
+      hands.signal.throwIfAborted();
+      said.push(`${steps[said.length]!.def.name} failed: ${inSentences(error as Partial<ApiFailure>)}`);
+    }
+    lines.push(`${seq.id} ${quote(seq.name)}: ${said.join(' | ')}`);
+  }
+  if (!done) throw new ApiFailure('invalid', `Nothing was changed. ${lines.slice(0, 3).join('\n')}`, undefined, 422);
+  return { text: lines.join('\n') };
 }
 
 export const editCalled = (name: string): CommandDef | undefined => {

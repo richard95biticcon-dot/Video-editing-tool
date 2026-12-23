@@ -219,7 +219,7 @@ export const stageCommands = [
 
   command({
     name: 'make_readable', title: 'Make text readable', group: 'text',
-    description: 'Gives titles and captions letters that can be read on what is behind them: another colour on a calm picture, an outline or a label on a busy one or a film. Leave clipIds out for all of them. Words that can be read already stay as they are.',
+    description: 'Mends titles and captions that are hard to read, with too little contrast to the background: another colour on a calm picture, an outline or a label on a busy one or a film. Leave clipIds out for all of them. Text that can be read already stays as it is.',
     input: z.object({ clipIds: clipIds.optional() }),
     run(ctx, input) {
       const wanted = input.clipIds && new Set(input.clipIds);

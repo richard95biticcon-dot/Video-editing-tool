@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
 import { ensureTranscripts, spokenAssets } from '../../ai/actions';
 import { keysOf } from '../../keys/store';
-import { pickAssets } from '../../kit';
+import { ClaudeButton, pickAssets } from '../../kit';
 import { clock, plural } from '../../lib/format';
 import { comboOf } from '../../lib/shortcuts';
 import { openSettings, showError, toast, useApp } from '../../state/app';
@@ -13,7 +13,7 @@ import { seek } from '../../state/transport';
 import { Button, Dialog, IconButton, Input, NumberField, Select, Spinner, Toggle } from '../../ui';
 import { byName } from '../panels/media/listing';
 import { voicesIn } from '../panels/transcript/voices';
-import { chooseLines } from './choose';
+import { chooseLines, choosePrice, lettersIn } from './choose';
 import { Cut } from './Cut';
 import { hasPicture, isUsed, keepRows, mayTalk, rowsOf, scriptOf, usualShape, whatCame, type Entry, type Row } from './lines';
 import { hear, stopHearing } from './listening';
@@ -92,6 +92,7 @@ function PaperDialog({ ids }: { ids: string[] }) {
   const drawn = useRef<Row[]>([]);
   const rows = useMemo(() => (drawn.current = keepRows(drawn.current, rowsOf(paper, scripts, heard))), [paper, scripts, heard]);
   const lines = scripts.reduce((n, s) => n + s.lines.length, 0);
+  const letters = useMemo(() => lettersIn(scripts), [scripts]);
 
   const write = (entries: Entry[]) => run('set_paper_cut', { lines: entries });
   /** From the left list. Lines that are added one after the other follow each other, also behind a chosen one. */
@@ -197,7 +198,7 @@ function PaperDialog({ ids }: { ids: string[] }) {
         {ready ? (
           <>
             <Input value={wish} aria-label="What the video should be about" placeholder="What should it be about, and for whom?" onChange={(e) => setWish(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !work && lines) void askClaude(); }} />
-            {work === 'claude' ? <Button onClick={() => stop.current?.abort()}>Stop</Button> : <Button variant="ai" icon={<Sparkles size={14} />} disabled={!lines || Boolean(work)} onClick={() => void askClaude()}>Let Claude choose</Button>}
+            {work === 'claude' ? <Button onClick={() => stop.current?.abort()}>Stop</Button> : <ClaudeButton disabled={!lines || Boolean(work)} cost={() => choosePrice({ letters, lines, footage: footage.length, seconds: limit })} onClick={() => void askClaude()}>Let Claude choose</ClaudeButton>}
           </>
         ) : <p>Rules go by how it is worded. Claude reads for the meaning. <Button size="sm" icon={<KeyRound size={13} />} onClick={() => openSettings('keys')}>Connect Claude</Button></p>}
       </div>

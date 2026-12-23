@@ -27,7 +27,7 @@ export const soundTools = [
   tool({
     name: 'balance_sound',
     description:
-      'Makes the mix of the open sequence right in one go. Listens to every sound first, then makes voices equally loud, also from one passage of a recording to the next where its words are known, puts music 18 to 20 dB under speech with ducking, turns down effects that cover the voice, and aims the finished file at -14 LUFS. Muted clips and locked tracks stay as they are. Use it once a cut with voice, music or effects is finished, and when someone says that something is too loud or too quiet. To change one clip on purpose use set_audio.',
+      'Makes the mix of the open sequence right in one go: the level of every sound, and the loudness of the whole. Listens first, then makes voices equally loud, also from one passage of a recording to the next where its words are known, puts music 18 to 20 dB under speech with ducking, turns down effects that cover the voice, and aims the finished file at -14 LUFS. Muted clips and locked tracks stay as they are. Use it once a cut with voice, music or effects is finished, and when someone says that something is too loud or too quiet. To change one clip on purpose use set_audio.',
     input: z.object({}),
     changes: true,
     title: () => 'Balancing the sound',
@@ -59,7 +59,7 @@ export const soundTools = [
   tool({
     name: 'line_up_recordings',
     description:
-      'Puts recordings of the same event where they belong on the timeline by comparing their sound: a separate microphone under its camera, or a second camera above the first. Offset, loudness, noise and the room do not matter. The picture on the main track stays, the others are laid beside it, cut where it is cut, and linked to it. Nothing moves when the sound does not clearly fit. Use it whenever sound or a second picture was recorded on another device. Every recording needs a clip on the timeline first, no matter where. For one cut that changes between cameras use cut_between_cameras, which lines them up itself.',
+      'Puts recordings of the same event in sync on the timeline by comparing their sound: the audio of a separate, external microphone under its camera, or a second camera above the first. Offset, loudness, noise and the room do not matter. The picture on the main track stays, the others are laid beside it, cut where it is cut, and linked to it. Nothing moves when the sound does not clearly fit. Use it whenever sound or a second picture was recorded on another device. Every recording needs a clip on the timeline first, no matter where. For one cut that changes between cameras use cut_between_cameras, which lines them up itself.',
     input: z.object({
       clipIds: z.array(id).min(2).describe('One clip of every recording.'),
       cameraSound: z.enum(['off', 'keep']).default('off').describe("\"off\" mutes a camera's own sound where another recording of the same moment is heard."),

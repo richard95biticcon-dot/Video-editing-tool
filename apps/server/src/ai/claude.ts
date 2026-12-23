@@ -107,6 +107,8 @@ const USUAL_REPLY = 1000;
 function expectedCost({ model, betas: _betas, ...body }: Params): number {
   let pictures = 0;
   const text = JSON.stringify(body, (key, value: unknown) => {
+    // Most tools wait to be searched for. Until one is found it is not read, and not paid for.
+    if ((value as { defer_loading?: boolean } | null)?.defer_loading) return undefined;
     if (key !== 'data' || typeof value !== 'string') return value;
     pictures++;
     return '';

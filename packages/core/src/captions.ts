@@ -1,5 +1,5 @@
 import type { CaptionAnimation, CaptionStyle, CaptionWord, TranscriptWord } from './types';
-import { clone } from './util';
+import { clone, partWell } from './util';
 
 const base: CaptionStyle = {
   preset: 'clean',
@@ -26,6 +26,8 @@ const base: CaptionStyle = {
 };
 
 const noShadow = { enabled: false, color: '#00000000', blur: 0, x: 0, y: 0 };
+/** Holds white letters together on a white shirt or a bright window, where a shadow alone is lost, and is too thin to be seen as an outline. */
+const hairline = { color: '#000000', width: 4 };
 
 const preset = (id: string, name: string, use: string, style: Partial<CaptionStyle>) => ({ id, name, use, style: { ...base, ...style, preset: id } });
 
@@ -38,25 +40,28 @@ export const CAPTION_PRESETS: { id: string; name: string; use: string; style: Ca
     font: 'Anton', weight: 400, uppercase: true, size: 112, tracking: 5, stroke: { color: '#000000', width: 10 }, activeColor: '#ffd23f', maxWords: 3, maxLines: 1,
   }),
   preset('slider', 'Slider', 'A box follows the voice; clear with the sound off', {
-    font: 'Poppins', weight: 800, size: 72, animation: 'box', activeColor: '#101010', activeBox: '#d7f64a', maxWords: 4,
+    font: 'Poppins', weight: 800, size: 72, stroke: hairline, animation: 'box', activeColor: '#101010', activeBox: '#d7f64a', maxWords: 4,
+  }),
+  preset('calm', 'Calm', 'Whole phrases in two lines that light up as they are said; podcasts, interviews and stories', {
+    font: 'Inter', weight: 700, size: 62, lineHeight: 1.22, tracking: -10, stroke: hairline, animation: 'karaoke', activeColor: '#ffffff', maxWords: 12,
   }),
   preset('native', 'Native', 'Looks typed in the app; best for UGC-style ads', {
     font: 'Inter', weight: 700, size: 56, fill: '#111111', activeColor: '#111111', accent: '#d0174f', animation: 'none', lineHeight: 1.34, shadow: noShadow,
     box: { mode: 'line', color: '#ffffff', padX: 20, padY: 9, radius: 12 }, maxWords: 7, y: 0.18,
   }),
-  preset('clean', 'Clean', 'Quiet and legible; tutorials, founders, B2B', { size: 62, weight: 700, animation: 'none', maxWords: 6, activeColor: '#ffffff' }),
+  preset('clean', 'Clean', 'Quiet and legible; tutorials, founders, B2B', { size: 62, weight: 700, stroke: hairline, animation: 'none', maxWords: 6, activeColor: '#ffffff' }),
   preset('one-word', 'One word', 'Fast cuts and big statements', {
     font: 'Archivo Black', weight: 400, uppercase: true, size: 128, animation: 'single', maxWords: 1, maxLines: 1, activeColor: '#ffffff', stroke: { color: '#000000', width: 8 }, y: 0.05,
   }),
-  preset('build', 'Build', 'Words arrive as they are said; stories and reveals', { font: 'Poppins', weight: 700, size: 70, animation: 'reveal', maxWords: 6, activeColor: '#ffffff' }),
+  preset('build', 'Build', 'Words arrive as they are said; stories and reveals', { font: 'Poppins', weight: 700, size: 70, stroke: hairline, animation: 'reveal', maxWords: 6, activeColor: '#ffffff' }),
   preset('broadcast', 'Broadcast', 'Solid bar; busy footage and interviews', {
-    font: 'Roboto', weight: 700, size: 52, animation: 'none', activeColor: '#ffffff', lineHeight: 1.3, shadow: noShadow, box: { mode: 'block', color: '#000000d9', padX: 26, padY: 14, radius: 8 }, maxWords: 8,
+    font: 'Roboto', weight: 700, size: 58, animation: 'none', activeColor: '#ffffff', lineHeight: 1.3, shadow: noShadow, box: { mode: 'block', color: '#000000d9', padX: 26, padY: 14, radius: 8 }, maxWords: 8,
   }),
   preset('editorial', 'Editorial', 'Beauty, interiors, slower premium ads', {
-    font: 'Playfair Display', weight: 600, italic: true, size: 72, tracking: -10, animation: 'reveal', activeColor: '#ffffff', maxWords: 5, y: 0.24,
+    font: 'Playfair Display', weight: 800, italic: true, size: 76, tracking: -5, stroke: hairline, animation: 'reveal', activeColor: '#ffffff', maxWords: 5, y: 0.24,
   }),
   preset('comic', 'Comic', 'Gaming, kids, comedy', { font: 'Bangers', weight: 400, size: 100, tracking: 20, stroke: { color: '#1a1030', width: 12 }, activeColor: '#ff5fa2', animation: 'pop', maxWords: 3, maxLines: 1 }),
-  preset('marker', 'Marker', 'Handmade, behind the scenes', { font: 'Permanent Marker', weight: 400, size: 74, activeColor: '#ffd23f', maxWords: 4 }),
+  preset('marker', 'Marker', 'Handmade, behind the scenes', { font: 'Permanent Marker', weight: 400, size: 74, stroke: hairline, activeColor: '#ffd23f', maxWords: 4 }),
   preset('terminal', 'Terminal', 'Software and tech demos', {
     font: 'JetBrains Mono', weight: 700, size: 48, tracking: 0, fill: '#c9f7d0', activeColor: '#ffffff', animation: 'reveal', lineHeight: 1.36, shadow: noShadow, box: { mode: 'line', color: '#0b1210e6', padX: 18, padY: 9, radius: 6 }, maxWords: 6,
   }),
@@ -79,14 +84,43 @@ export const CAPTION_ANIMATIONS: { id: CaptionAnimation; name: string }[] = [
   { id: 'highlight', name: 'Colour the spoken word' },
   { id: 'pop', name: 'Pop the spoken word' },
   { id: 'box', name: 'Box follows the voice' },
+  { id: 'karaoke', name: 'Light up as spoken' },
   { id: 'reveal', name: 'Reveal as spoken' },
   { id: 'single', name: 'One word at a time' },
 ];
+/** Whether the word that is being said has a colour of its own. */
+export const colorsSpoken = (animation: CaptionAnimation): boolean => !['none', 'karaoke', 'reveal'].includes(animation);
 
 export const ENDS_SENTENCE = /[.!?…]["”’)]*$/;
 export const ENDS_CLAUSE = /[,;:–—]["”’)]*$/;
 /** Leaving one of these hanging at the end of a caption makes it read badly. */
 export const WEAK_ENDING: ReadonlySet<string> = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'for', 'and', 'or', 'but', 'is', 'my', 'your', 'our', 'i', "i'm", 'with', 'that']);
+
+/** Words that begin something, so a phrase may end before them. */
+const OPENS: ReadonlySet<string> = new Set([
+  'and', 'but', 'or', 'so', 'because', 'that', 'which', 'who', 'when', 'where', 'while', 'if', 'than', 'as', 'with', 'for', 'from', 'to', 'in', 'on', 'at', 'by', 'about', 'into', 'until', 'after', 'before', 'without', 'like', 'i', "i'm", 'he', 'she', 'we', 'they',
+]);
+/** Words that belong to the next one, and those among them that nobody ever stops after. Short words must not end a phrase in any language. */
+const CLINGS: ReadonlySet<string> = new Set([
+  ...WEAK_ENDING, 'as', 'by', 'from', 'than', 'if', 'so', 'because', 'his', 'her', 'their', 'its', 'we', 'you', 'he', 'she', 'they', 'it', 'this', 'these', 'very', 'no', 'not', 'who', 'what', 'which', 'when', 'where', 'why', 'how', 'was', 'were', 'are', 'be', 'have', 'has', 'had', 'do', 'does', 'did', 'can', 'will', 'would', 'into', 'about',
+]);
+const NEVER_LAST: ReadonlySet<string> = new Set(['a', 'an', 'the', 'to', 'of', 'my', 'your', 'our', 'his', 'her', 'their', 'its', 'very']);
+/** Belong to the next word in "you said", "her coat" and "did you", but not in "told you about", "asked her when" and "what we did in". */
+const EITHER: ReadonlySet<string> = new Set(['you', 'it', 'her', 'this', 'these', 'do', 'does', 'did']);
+const bare = (text: string): string => text.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+
+/** A word with its time, and who says it. */
+export type Said = Pick<TranscriptWord, 'text' | 'start' | 'end'> & { speaker?: string | undefined };
+
+/** What it costs to break between two words: nothing where a sentence is over, much where a phrase is torn apart. */
+export function breakCost(before: Said, after: Said): number {
+  const silence = after.start - before.end;
+  if (ENDS_SENTENCE.test(before.text) || before.speaker !== after.speaker) return 0;
+  if (ENDS_CLAUSE.test(before.text) || silence > 0.6) return 0.6;
+  const [last, opens] = [bare(before.text), OPENS.has(bare(after.text))];
+  const free = opens && EITHER.has(last);
+  return (silence > 0.25 ? 1 : opens ? 1.4 : 3) + (!free && NEVER_LAST.has(last) ? 5 : !free && CLINGS.has(last) ? 2.5 : last.length < 4 ? 0.8 : 0);
+}
 
 export interface CaptionPage {
   words: TranscriptWord[];
@@ -134,37 +168,70 @@ function inTurn(pages: CaptionPage[]): CaptionPage[] {
   return sorted;
 }
 
+/** How many words and letters a caption has room for. */
+interface Room {
+  maxWords: number;
+  maxChars: number;
+}
+const lettersOf = (words: readonly TranscriptWord[]): number => words.reduce((n, w) => n + w.text.length + 1, -1);
+
+/** A few words at a time in the rhythm of the voice, without a "the" or "to" left hanging. */
+function inBeats(run: TranscriptWord[], { maxWords, maxChars }: Room): TranscriptWord[][] {
+  const out: TranscriptWord[][] = [[]];
+  for (const word of run) {
+    const current = out.at(-1)!;
+    const previous = current.at(-1);
+    if (previous) {
+      const full = current.length >= maxWords || lettersOf([...current, word]) > maxChars;
+      const clause = ENDS_CLAUSE.test(previous.text) && current.length >= Math.max(2, maxWords - 1);
+      if (full && !clause && current.length > 2 && WEAK_ENDING.has(previous.text.toLowerCase())) out.push([current.pop()!]);
+      else if (full || clause) out.push([]);
+    }
+    out.at(-1)!.push(word);
+  }
+  return out;
+}
+
+/** From so many words at once on, a caption is a phrase that is read and not a beat that is felt, so it has to end where a phrase does. */
+const PHRASE = 4;
+/** Seconds. A caption that is shown for less than this is a flicker, such as the last word of a sentence on its own. */
+const READABLE = 1;
+
+/** Whole phrases, as few of them torn apart as possible, and about as long as each other. */
+function inPhrases(run: TranscriptWord[], { maxWords, maxChars }: Room): TranscriptWord[][] {
+  const priceOf = (first: number, to: number): number | null => {
+    const words = run.slice(first, to);
+    const letters = lettersOf(words);
+    if (words.length > 1 && (words.length > maxWords || letters > maxChars)) return null;
+    const [last, next] = [words.at(-1)!, run[to]];
+    const empty = Math.max(0, 1 - Math.max(letters / maxChars, words.length / maxWords));
+    const hurried = Math.max(0, READABLE - ((next?.start ?? last.end) - words[0]!.start));
+    // One caption more is better than a phrase torn apart, unless there is next to nothing in it.
+    return 0.3 + 0.7 * empty ** 2 + hurried * 3 + (next ? breakCost(last, next) : 0);
+  };
+  return partWell(run.length, priceOf).map(([first, to]) => run.slice(first, to));
+}
+
+/** What is said in one go: until a sentence is over, somebody stops for a moment, or another one speaks. */
+function inOneGo(words: TranscriptWord[], pause: number): TranscriptWord[][] {
+  const out: TranscriptWord[][] = [];
+  for (const word of words) {
+    const previous = out.at(-1)?.at(-1);
+    if (!previous || ENDS_SENTENCE.test(previous.text) || word.start - previous.end > pause || voiceOf(word) !== voiceOf(previous)) out.push([word]);
+    else out.at(-1)!.push(word);
+  }
+  return out;
+}
+
 /**
- * Groups spoken words into caption phrases the way an editor would: never across a sentence end, a real pause or two speakers,
- * avoiding a dangling "the" or "to", and holding each phrase until the next begins when the gap is short.
+ * Groups spoken words into captions the way an editor would: never across a sentence end, a real pause or two speakers, long ones as whole
+ * phrases, and holding each of them until the next begins when the gap is short.
  */
 export function pageWords(words: TranscriptWord[], opts: { maxWords: number; maxChars?: number; pause?: number; hold?: number }): CaptionPage[] {
   const { maxWords, maxChars = 34, pause = 0.45, hold = 0.35 } = opts;
-  const pages: CaptionPage[] = [];
-  let current: TranscriptWord[] = [];
-  const flush = () => {
-    if (!current.length) return;
-    pages.push({ words: current, start: current[0]!.start, end: current[current.length - 1]!.end });
-    current = [];
-  };
-  for (const word of untangled(words)) {
-    if (!word.text.trim()) continue;
-    const previous = current[current.length - 1];
-    if (previous) {
-      const chars = current.reduce((n, w) => n + w.text.length + 1, 0) + word.text.length;
-      const full = current.length >= maxWords || chars > maxChars;
-      const broke = ENDS_SENTENCE.test(previous.text) || word.start - previous.end > pause || voiceOf(word) !== voiceOf(previous) || (ENDS_CLAUSE.test(previous.text) && current.length >= Math.max(2, maxWords - 1));
-      if (full && !broke && current.length > 2 && WEAK_ENDING.has(previous.text.toLowerCase())) {
-        const carried = current.pop()!;
-        flush();
-        current.push(carried);
-      } else if (full || broke) {
-        flush();
-      }
-    }
-    current.push(word);
-  }
-  flush();
+  const divide = maxWords < PHRASE ? inBeats : inPhrases;
+  const pages = inOneGo(untangled(words).filter((w) => w.text.trim()), pause).flatMap((run) => divide(run, { maxWords, maxChars }))
+    .map((page): CaptionPage => ({ words: page, start: page[0]!.start, end: page.at(-1)!.end }));
   const shown = inTurn(pages);
   shown.forEach((page, i) => {
     const next = shown[i + 1];

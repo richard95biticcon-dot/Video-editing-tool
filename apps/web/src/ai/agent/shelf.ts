@@ -155,7 +155,7 @@ export const shelfTools = [
   tool({
     name: 'use_from_shelf',
     description:
-      'Puts something the person saved to use, by its name. A caption style dresses all captions of the open sequence. A title style is added as a new title with your text, or given to the titles in clipIds. A look and a set of effects go on clipIds. A piece is added with all its clips and media. A brand kit replaces the one of this project. A product replaces everything that is known here about what is being sold. A macro does its edits on clipIds: all of them, or none and it says why. The files it needs come along.',
+      'Puts to use what the person saved, in this or any other project, by its name. A caption style dresses all captions of the open sequence. A title style is added as a new title with your text, or given to the titles in clipIds. A look and a set of effects go on clipIds. A piece is added with all its clips and media. A brand kit replaces the one of this project. A product replaces everything that is known here about what is being sold. A macro does its edits on clipIds: all of them, or none and it says why. The files it needs come along.',
     input: z.object({
       name: z.string().min(1).max(200), kind: kindOf.optional().describe('Needed when two kinds of things have the same name.'), clipIds: z.array(id).max(500).optional(),
       at: z.number().min(0).optional().describe('Seconds on the timeline, for a new title or a piece. Left out: the playhead.'), text: z.string().min(1).max(2000).optional().describe('What a new title says.'),
@@ -189,7 +189,7 @@ export const shelfTools = [
 
   tool({
     name: 'get_versions',
-    description: 'Lists the earlier versions of this project with their ids, times, names and notes. compare_versions says what is different since one. Only the person can bring a whole one back: "Versions" in the menu beside the name of the project.',
+    description: 'Lists the earlier versions of this project with their ids, times, names and notes. compare_versions says what is different since one. Only the person can restore a whole one: "Versions" in the menu beside the name of the project.',
     input: z.object({}),
     title: () => 'Looking at the earlier versions',
     async run() {

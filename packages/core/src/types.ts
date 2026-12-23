@@ -681,6 +681,7 @@ export type CaptionAnimation =
   | 'highlight' // whole phrase, spoken word changes colour
   | 'box' // whole phrase, box slides to the spoken word
   | 'pop' // spoken word scales up
+  | 'karaoke' // whole phrase, dimmed; words light up as they are spoken and stay lit
   | 'reveal' // words appear as they are spoken
   | 'single'; // one word at a time
 
@@ -1478,6 +1479,8 @@ export interface ClipRecipe extends CaptionChoice {
   /** For the layout "screen". Absent means the camera on top with two fifths of the frame. */
   camera?: Partial<Pick<CameraScreen, 'side' | 'share' | 'screen'>>;
   captions: boolean;
+  /** Every caption in the colour of the person who says it. */
+  speakerColors?: boolean;
   headline: boolean;
   headlineLook?: HeadlineLook;
   removeSilences: boolean;

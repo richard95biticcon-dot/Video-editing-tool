@@ -83,9 +83,12 @@ describe('where captions stand', () => {
     e.run('add_captions', { preset: 'punch' });
     e.run('set_caption_style', { style: { y: 0.05 } });
     expect(captionWish(e.project, e.seq, e.track('captions'))).toBeNull();
+    const { right } = areaFor(e.project, e.seq)!;
     for (const [name, input] of [['add_captions', {}], ['set_caption_style', { preset: 'clean' }], ['set_caption_style', { style: { size: 70 } }], ['set_sequence', { runsAs: 'post' }]] as const) {
       e.run(name, input);
       expect(look(e).y, name).toBe(0.05);
+      // That was about the height. At the sides there are buttons as before.
+      expect(look(e).width / 2, name).toBeLessThanOrEqual(0.5 - right + 0.001);
     }
   });
 

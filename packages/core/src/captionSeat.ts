@@ -33,7 +33,7 @@ export function putCaptions(track: Track, wish: number, y: number, kept: boolean
 }
 
 /** As wide as a look is made, but for the buttons that the apps have at the sides. */
-function clearWidth(project: Where, seq: Sequence, width: number): number {
+export function clearWidth(project: Where, seq: Sequence, width: number): number {
   const area = areaFor(project, seq);
   return area ? Math.min(width, Math.round((1 - 2 * Math.max(area.left, area.right)) * 1000) / 1000) : width;
 }

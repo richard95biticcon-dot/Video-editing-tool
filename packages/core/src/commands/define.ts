@@ -3,6 +3,7 @@ import { rippleFor, type Following } from '../closed';
 import { makeTrack, numbered } from '../defaults';
 import { fontsOf } from '../fonts';
 import { type IdPrefix } from '../ids';
+import { pictureEnd } from '../musicFit';
 import { framesToSeconds, secondsToFrames } from '../time';
 import { allClips, clipEnd, findClip, type ClipLocation } from '../timeline';
 import type { Asset, Project, Sequence, Track, Transcript } from '../types';
@@ -110,6 +111,15 @@ export class CommandContext {
   /** Rounded to the millisecond: enough to survive a round trip to frames, short enough to read. */
   seconds(frames: number): number {
     return Math.round(framesToSeconds(frames, this.fps) * 1000) / 1000;
+  }
+
+  /** Frames that something new stays: as long as was asked for, or until the video ends. */
+  lasting({ at = 0, duration = 3, toEnd }: { at?: number | undefined; duration?: number | undefined; toEnd?: boolean | undefined }): number {
+    if (!toEnd) return Math.max(1, this.frames(duration));
+    const end = pictureEnd(this.seq);
+    if (!end) throw new CommandError('There is nothing on this timeline yet.', 'Put a video on it first.');
+    if (this.frames(at) >= end) throw new CommandError(`The video ends before ${at} s.`, `It is ${this.seconds(end)} s long.`);
+    return end - this.frames(at);
   }
 
   note(message: string, aside = false): void {

@@ -15,6 +15,22 @@ export function firstAbove(values: readonly number[], value: number): number {
   return lo;
 }
 
+/** Parts a row of so many things where it costs the least. `priceOf` is what those from `first` up to `to` cost together, null when they are too many, as more would be too. One alone always has a price. */
+export function partWell(count: number, priceOf: (first: number, to: number) => number | null): [first: number, to: number][] {
+  const [best, from] = [[0], [0]];
+  for (let to = 1; to <= count; to++) {
+    best[to] = Infinity;
+    for (let first = to - 1; first >= 0; first--) {
+      const price = priceOf(first, to);
+      if (price === null) break;
+      if (best[first]! + price < best[to]!) [best[to], from[to]] = [best[first]! + price, first];
+    }
+  }
+  const parts: [number, number][] = [];
+  for (let to = count; to > 0; to = from[to]!) parts.unshift([from[to]!, to]);
+  return parts;
+}
+
 /** 128 bits of a text: enough to tell apart whatever a person will ever make. */
 export function digest(text: string): string {
   let [a, b, c, d] = [0xdeadbeef, 0x41c6ce57, 0x9e3779b9, 0x85ebca6b];

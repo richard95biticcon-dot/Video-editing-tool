@@ -19,7 +19,8 @@ const DISSOLVE = 'mod+t alt+t';
 
 export const KEY_SETS: readonly KeySet[] = [
   {
-    // V, A, B, U, R, G, \, [, ] and the key of the keyboard window were not in what Adobe's page showed. They come from other people's lists of its defaults.
+    // V, A, B, U, R, G, \ and the key of the keyboard window were not in what Adobe's page showed. They come from other people's lists of its defaults.
+    // [ and ] for the sound of a clip are from memory: no list that was found names them.
     id: 'premiere', name: 'Premiere Pro', source: 'https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html',
     keys: {
       'edit.split': 'mod+k', 'edit.split-all': 'mod+shift+k', 'edit.trim-start': 'q', 'edit.trim-end': 'w', 'edit.extend': 'e',
@@ -64,6 +65,7 @@ export const KEY_SETS: readonly KeySet[] = [
       'edit.clips': 'mod+f', 'edit.match': 'shift+f', 'edit.enable': 'v',
       'edit.nudge-back': ',', 'edit.nudge-on': '.', 'edit.nudge-back-ten': '<', 'edit.nudge-on-ten': '>',
       'edit.cut-back': 'up ;', 'edit.cut-on': "down '", 'edit.loop': 'mod+l',
+      // Command+R for the speed is from memory: no list that was found names it.
       'edit.speed': 'mod+r', 'edit.louder': { mac: 'ctrl+=', other: 'alt+=' }, 'edit.quieter': { mac: 'ctrl+-', other: 'alt+-' }, 'edit.nest': 'alt+g',
       'edit.tool-select': 'a', 'edit.tool-blade': 'b', 'edit.tool-roll': 't', 'edit.closed-up': 'p', 'edit.snapping': 'n',
       'edit.mark-in': 'i', 'edit.mark-out': 'o', 'edit.mark-clip': 'x', 'edit.mark-clear': 'alt+x',

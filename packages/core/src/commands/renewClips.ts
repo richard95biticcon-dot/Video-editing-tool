@@ -68,7 +68,7 @@ export function lossesOf(project: Project, seq: Sequence, moment: ClipCandidate)
   const captions = seq.tracks.find((t) => t.role === 'captions' && t.captionStyle && t.clips.length);
   const looks = [
     work.includes('headline') && (headlineOf(seq) ? now.title && 'The look of its headline' : recipe.headline && moment.headline.trim() && 'That its headline was taken off'),
-    work.includes('captions') && (captions ? (now.track || captions.captionStyle!.speakerColors) && 'The look of its captions' : recipe.captions && 'That its captions were taken off'),
+    work.includes('captions') && (captions ? (now.track || now.colors) && 'The look of its captions' : recipe.captions && 'That its captions were taken off'),
   ].filter((line) => typeof line === 'string' && line !== '') as string[];
   const changed = (Object.keys(CHANGED) as (keyof typeof CHANGED)[]).filter((kind) => work.includes(kind) && (kind !== 'words' || captions)).map((kind) => CHANGED[kind]);
   return { known: Boolean(seq.built?.clip), lost: [...changed, ...looks, ...addedTo(project, seq, moment)] };

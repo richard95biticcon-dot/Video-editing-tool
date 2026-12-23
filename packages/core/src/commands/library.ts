@@ -180,7 +180,7 @@ export const libraryCommands = [
 
   command({
     name: 'create_bin', title: 'New bin', group: 'library',
-    description: 'Creates a folder in the media library.',
+    description: 'Creates a folder in the media library, to organize files. set_asset puts them into it.',
     input: z.object({ name: z.string().min(1).max(120), parentId: z.string().nullable().default(null) }),
     run(ctx, input) {
       const bin = { id: ctx.newId('bin'), name: input.name, parentId: input.parentId };

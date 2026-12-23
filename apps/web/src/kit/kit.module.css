@@ -74,6 +74,8 @@
   display: inline-block;
   max-width: 100%;
   white-space: pre-wrap;
+  /* As in the film: no short word alone on the last line. */
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 .sampleLine {

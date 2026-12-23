@@ -1,5 +1,5 @@
 /** Captions: the words of one, and the style of one or of all of them. */
-import { CAPTION_ANIMATIONS, CAPTION_PRESETS, brandedCaptions, captionPreset, clipEnd, exactFps, findClip, shadeOn, wordsText, type CaptionStyle, type Clip } from '@cutroom/core';
+import { CAPTION_ANIMATIONS, CAPTION_PRESETS, brandedCaptions, captionPreset, clipEnd, colorsSpoken, exactFps, findClip, shadeOn, wordsText, type CaptionAnimation, type CaptionStyle, type Clip } from '@cutroom/core';
 import { LayoutTemplate, Merge, Scissors } from 'lucide-react';
 import { useMemo, useState, type CSSProperties } from 'react';
 import { CaptionSample } from '../../kit';
@@ -136,8 +136,8 @@ export function CaptionStyleSection({ clips }: { clips: Clip[] }) {
 }
 
 function SpokenColors({ bind }: { bind: Bind }) {
-  const { value: animation } = useSource<string>(bind('animation'));
-  if (animation === 'none' || animation === 'reveal') return null;
+  const { value: animation } = useSource<CaptionAnimation>(bind('animation'));
+  if (animation && !colorsSpoken(animation)) return null;
   return (
     <>
       <ColorRow {...bind<string>('activeColor')} label="Colour" words="active spoken" />

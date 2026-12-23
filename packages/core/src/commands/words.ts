@@ -11,7 +11,7 @@ import { exactFps } from '../time';
 import { chooseNumbers, chooseStrong } from '../strong';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
 import { correctedWords, timelineWords } from '../transcripts';
-import type { Clip, Person, Project, TranscriptWord } from '../types';
+import type { Clip, Person, Project, Track, TranscriptWord } from '../types';
 import { clone } from '../util';
 import { shownAt } from '../who';
 import { command, CommandError, invoke, type CommandContext } from './define';
@@ -102,6 +102,25 @@ export function personOf(ctx: CommandContext, name: string): Person {
   const person = newPerson(ctx, name);
   claim(ctx, name, person, scripts);
   return person;
+}
+
+/** Makes a person with a colour of everybody who is heard on the open timeline. False when the words do not say who speaks. */
+function knowSpeakers(ctx: CommandContext): boolean {
+  const names = new Set(timelineWords(ctx.project, ctx.seq, ctx.transcripts).flatMap((w) => w.speaker ?? []));
+  const strangers = [...names].filter((name) => !personNamed(ctx.project, name));
+  for (const name of strangers) personOf(ctx, name);
+  if (strangers.length) settle(ctx);
+  return names.size > 0;
+}
+
+/** Gives every caption of a track the colour of whoever says it, or all of them the colours of their style again. */
+export function colorBySpeaker(ctx: CommandContext, track: Track, on: boolean): void {
+  if (on) knowSpeakers(ctx);
+  const style = (track.captionStyle ??= captionsFor(ctx.project.brand, ctx.project.brand));
+  if (on) style.speakerColors = true;
+  else delete style.speakerColors;
+  // A caption with a look of its own should follow as well.
+  for (const { caption } of track.clips) if (caption) delete caption.style.speakerColors;
 }
 
 const labelText = ({ name, about }: Pick<Person, 'name' | 'about'>): string => `*${name}*${about ? `\n${about}` : ''}`;
@@ -274,19 +293,11 @@ export const wordCommands = [
       const tracks = ctx.seq.tracks.filter((t) => t.role === 'captions' && t.clips.length);
       if (!tracks.length) throw new CommandError('There are no captions yet.', 'Make them first with add_captions.');
       for (const track of tracks) ctx.assertEditable(track);
-      if (input.on) {
-        const names = [...new Set(timelineWords(ctx.project, ctx.seq, ctx.transcripts).flatMap((w) => w.speaker ?? []))];
-        if (!names.length) throw new CommandError('Nobody has said who speaks yet.', 'Transcribe with a service that tells speakers apart, or mark who speaks in the script (set_speaker).');
-        for (const name of names) personOf(ctx, name);
-        settle(ctx);
+      if (input.on && !knowSpeakers(ctx)) {
+        throw new CommandError('Nobody has said who speaks yet.', ctx.actor === 'ai' ? 'Transcribe with a service that tells speakers apart, or mark who speaks in the script (set_speaker).' : 'Say it in the Transcript panel, or have it written down by a model that tells voices apart.');
       }
-      for (const track of tracks) {
-        const style = (track.captionStyle ??= captionsFor(ctx.project.brand, ctx.project.brand));
-        if (input.on) style.speakerColors = true;
-        else delete style.speakerColors;
-        // A caption with a look of its own should follow as well.
-        for (const { caption } of track.clips) if (caption) delete caption.style.speakerColors;
-      }
+      if (input.on) settle(ctx);
+      for (const track of tracks) colorBySpeaker(ctx, track, input.on);
       return { on: input.on, speakers: input.on ? Object.values(ctx.project.people ?? {}).map(({ name, color }) => ({ name, color })) : [] };
     },
   }),

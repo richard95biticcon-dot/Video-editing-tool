@@ -24,7 +24,7 @@ export const tidyingTools = [
   tool({
     name: 'find_doubles',
     description:
-      'Finds media files that show or play the same: the same file twice, the same in another size, other takes of one shot. It compares pictures and sound, not names, and is free. Nothing is changed. To put files away make a folder with create_bin and move them there with set_asset; delete only when the person says so.',
+      'Finds duplicate media in the library, files that show or play the same: the same file twice, the same in another size, other takes of one shot. It compares pictures and sound, not names, and is free. Nothing is changed. To put files away make a folder with create_bin and move them there with set_asset; delete only when the person says so.',
     input: z.object({ assetIds }),
     title: () => 'Looking for doubles in the library',
     async run({ assetIds: ids }, { signal }) {

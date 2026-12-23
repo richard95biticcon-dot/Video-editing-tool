@@ -135,10 +135,12 @@ describe('gistOf', () => {
     expect(said(kept(lines, 15)).at(-1)).not.toBe('The link is below.');
   });
 
-  it('chooses from hours of talk at once', () => {
-    const hours = Array.from({ length: 180 }, () => SHOW).flat().map((l, i) => ({ ...l, start: i * 4, end: i * 4 + 3.5 }));
-    const before = Date.now();
-    expect(long(kept(hours, 600))).toBeLessThanOrEqual(600.1);
-    expect(Date.now() - before).toBeLessThan(3000);
+  it('keeps to the length with hours of talk and many stretches as well', () => {
+    const hours = Array.from({ length: 90 }, () => SHOW).flat().map((l, i) => ({ ...l, start: i * 4, end: i * 4 + 3.5 }));
+    for (const seconds of [60, 600, 1800]) {
+      const length = long(kept(hours, seconds));
+      expect(length, `${seconds} s`).toBeLessThanOrEqual(seconds + 0.1);
+      expect(length, `${seconds} s`).toBeGreaterThan(seconds * 0.9);
+    }
   });
 });

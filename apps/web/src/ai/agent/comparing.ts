@@ -139,7 +139,7 @@ export const comparingTools = [
   tool({
     name: 'take_back_changes',
     description:
-      'Makes single changes undone that compare_versions lists: these clips, words or looks are again what they were there, and everything else stays as it is now. What went along with a clip comes back with it. Call compare_versions first and give ids from it. Only for what the person wants back.',
+      'The undo for a single change, or several, from the list of compare_versions: these clips, words or looks are again what they were there, and everything else stays as it is now. What went along with a clip comes back with it. Call compare_versions first and give ids from it. Only for what the person wants back.',
     input: z.object({
       with: id.describe(`${WITH} The same as for compare_versions.`),
       ids: z.array(id).min(1).max(400).describe('The ids of the changes to take back.'),

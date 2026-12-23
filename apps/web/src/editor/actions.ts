@@ -25,7 +25,7 @@ export function targets(): string[] {
 }
 
 /** The same as clips, in which the sound of a shot goes without saying. */
-const meantNow = (): Meant => meant(getProject(), targets(), useProjectStore.getState().apart);
+export const meantNow = (): Meant => meant(getProject(), targets(), useProjectStore.getState().apart);
 
 /** Picked with Alt, clips are changed without what they are linked to. */
 const alone = (): { alone?: true } => (useProjectStore.getState().apart ? { alone: true } : {});

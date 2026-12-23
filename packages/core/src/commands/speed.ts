@@ -217,7 +217,7 @@ const rowsOf = (track: Track): Clip[][] => track.clips.reduce<Clip[][]>((rows, c
 export const speedCommands = [
   command({
     name: 'set_speed', title: 'Change speed', group: 'edit',
-    description: 'Changes playback speed, reverses, or applies a speed ramp. Linked sound gets the same, and captions, titles and later clips stay with their moments. keep "content" plays the same footage in more or less time; keep "duration" fills the same slot with more or less footage. set_pace does it for the whole video.',
+    description: 'Changes playback speed, slow motion included, plays a clip in reverse (backwards), or applies a speed ramp. Linked sound gets the same, and captions, titles and later clips stay with their moments. keep "content" plays the same footage in more or less time; keep "duration" fills the same slot with more or less footage. set_pace does it for the whole video.',
     input: z.object({
       clipId: z.string(),
       speed: z.number().min(MIN_SPEED).max(MAX_SPEED).optional(),

@@ -2,14 +2,15 @@ import type { Asset, ClipCandidate } from '@cutroom/core';
 import { ArrowDownWideNarrow, Check, ChevronDown, Cpu, RotateCcw, ScanText, Sparkles, Triangle, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { placeText } from '../../editor/panels/transcript/text';
-import { Thumb } from '../../kit';
+import { Thumb, useClaudePrice } from '../../kit';
 import { cx, plural } from '../../lib/format';
 import { withKeys } from '../../lib/shortcuts';
 import { hasKey, openSettings, useApp } from '../../state/app';
 import { Button, Empty, IconButton, Input, Menu, Progress, Segmented, Tip, type MenuEntry } from '../../ui';
-import { findMoments, useSearch, type Finder, type Look } from './find';
+import { findMoments, searchCost, useSearch, type Finder, type Look } from './find';
+import { usualCount } from './finder';
 import css from './list.module.css';
-import { lengthOf } from './moments';
+import { lengthOf, type Line } from './moments';
 import { setClips, SHOWS, useClips, type Show, type Sort } from './state';
 
 const SORTS: { id: Sort; label: string }[] = [{ id: 'score', label: 'Best first' }, { id: 'time', label: 'As they come in the recording' }, { id: 'length', label: 'Shortest first' }];
@@ -17,14 +18,16 @@ const SORTS: { id: Sort; label: string }[] = [{ id: 'score', label: 'Best first'
 export const useClaude = (): boolean => useApp((s) => s.settings?.providers.find((p) => p.id === 'anthropic')?.hasKey ?? false);
 const best = (): Finder => (hasKey('anthropic') ? 'claude' : 'local');
 
-/** `heard`: the recording has words to search. */
-export function MomentList({ asset, all, shown, heard }: { asset: Asset; all: ClipCandidate[]; shown: ClipCandidate[]; heard: boolean }) {
+/** `lines`: what is said in the recording, to search in. */
+export function MomentList({ asset, all, shown, lines }: { asset: Asset; all: ClipCandidate[]; shown: ClipCandidate[]; lines: Line[] }) {
   const { show, sort, chosen } = useClips();
   const now = useSearch((s) => (s.now?.assetId === asset.id ? s.now : null));
   const claude = useClaude();
   const [subject, setSubject] = useState('');
   const count = (which: Show) => all.filter(SHOWS[which]).length;
   const look = (more: Partial<Look> = {}) => void findMoments(asset.id, { by: best(), ...more });
+  const heard = lines.length > 0;
+  const price = useClaudePrice(() => (claude && heard ? searchCost(lines, usualCount(asset.duration)) : 0));
 
   return (
     <section className={css.list} aria-label="Moments">
@@ -40,12 +43,12 @@ export function MomentList({ asset, all, shown, heard }: { asset: Asset; all: Cl
                 setSubject('');
               }}
             >
-              <Input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Find more about…" aria-label="Find more about a subject" disabled={!!now} />
+              <Input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Find more about…" aria-label="Find more about a subject" title={price && `Press Enter. Costs ${price} with your Claude key`} disabled={!!now} />
             </form>
             <Menu
               align="end"
               trigger={<Button variant={claude ? 'aiSoft' : 'secondary'} disabled={!!now} icon={claude ? <Sparkles size={13} /> : <ScanText size={13} />}>Find more <ChevronDown size={12} /></Button>}
-              entries={() => finderEntries(claude, look, all.length > 0)}
+              entries={() => finderEntries(claude, price, look, all.length > 0)}
             />
           </>
         )}
@@ -85,11 +88,12 @@ export function MomentList({ asset, all, shown, heard }: { asset: Asset; all: Cl
   );
 }
 
-export function finderEntries(claude: boolean, look: (more: Partial<Look>) => void, again: boolean): MenuEntry[] {
+function finderEntries(claude: boolean, price: string, look: (more: Partial<Look>) => void, again: boolean): MenuEntry[] {
+  const costs = price && `, ${price}`;
   return [
-    { label: claude ? 'More with Claude' : 'More with Claude, needs a key', icon: <Sparkles size={14} />, run: () => (claude ? look({ by: 'claude' }) : openSettings('keys')) },
+    { label: claude ? `More with Claude${costs}` : 'More with Claude, needs a key', icon: <Sparkles size={14} />, run: () => (claude ? look({ by: 'claude' }) : openSettings('keys')) },
     { label: 'More with the finder on this computer', icon: <Cpu size={14} />, run: () => look({ by: 'local' }) },
-    ...(again ? ['line' as const, { label: 'Start over, but keep what I kept', icon: <RotateCcw size={14} />, run: () => look({ fresh: true }) }] : []),
+    ...(again ? ['line' as const, { label: `Start over, but keep what I kept${costs}`, icon: <RotateCcw size={14} />, run: () => look({ fresh: true }) }] : []),
   ];
 }
 

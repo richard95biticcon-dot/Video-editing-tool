@@ -4,6 +4,7 @@ import { closingWords } from './ask';
 import { beatTimes, totalSeconds } from './beatTimes';
 import { standing } from './behind';
 import { busesOf, busOf, isStanding, makeBus, soundTracks } from './buses';
+import { colorsSpoken } from './captions';
 import { cardTexts } from './cards';
 import { DEFAULT_TEXT_STYLE, aspectOf, emptyBrand, makeClip, neutralGrade } from './defaults';
 import { hiddenBetween, isFollowed } from './follow';
@@ -91,7 +92,7 @@ const captionWords = ({ name, caption }: Clip): string => caption?.words.map((w)
 
 /** How captions look: what "bigger" and "in my colours" are measured against. */
 function wornBy(s: CaptionStyle): string {
-  const said = s.animation === 'box' ? `, the word being said ${s.activeColor} on ${s.activeBox}` : s.activeColor === s.fill || s.animation === 'none' ? '' : `, the word being said ${s.activeColor}`;
+  const said = s.animation === 'box' ? `, the word being said ${s.activeColor} on ${s.activeBox}` : s.activeColor === s.fill || !colorsSpoken(s.animation) ? '' : `, the word being said ${s.activeColor}`;
   const box = s.box.mode === 'none' ? '' : `, on a ${s.box.color} box`;
   return `style ${s.preset}, ${s.font} ${num(s.size)}px, ${s.fill}${s.fillTo ? ` to ${s.fillTo}` : ''}, highlighted ${s.accent}${said}${box}, up to ${s.maxWords} words, y ${num(s.y)}${s.speakerColors ? ', in speaker colours' : ''}`;
 }

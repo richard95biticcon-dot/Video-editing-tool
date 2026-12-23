@@ -101,6 +101,20 @@ test('an emoji comes with its word and sits above the words, which stay where th
   }
 });
 
+test('words light up as they are said, and can be read before that', async () => {
+  const style = captionPreset('calm');
+  const at = (frame: number) => caption(said(WORDS), style, { frame });
+  const nothing = await caption(said(['']), style);
+  const [early, late] = [changed(await at(8), nothing)!, changed(await at(58), nothing)!];
+  for (const side of ['top', 'bottom', 'left', 'right'] as const) near(early[side], late[side], 2, side);
+  const lit: number[] = [];
+  for (const frame of [8, 20, 32, 44, 56]) lit.push(count(await at(frame), [255, 255, 255]));
+  assert(lit.every((n, i) => i === 0 || n > lit[i - 1]! + 40), `white pixels word by word: ${lit.join(', ')}`);
+  // Before anybody speaks the first word is lit already, because the first frame of a video is its picture in every list.
+  const silent = said(WORDS).map((w) => ({ ...w, start: w.start + 1, end: w.end + 1 }));
+  near(count(await caption(silent, style, { frame: 2 }), [255, 255, 255]), lit[0]!, 4, 'the first word');
+});
+
 test('at the top of the frame the emoji goes below the words', async () => {
   const style = { ...captionPreset('punch'), y: -0.44 };
   const area = changed(await caption(said(WORDS), style), await caption(withEmoji(2), style))!;

@@ -18,8 +18,10 @@ const BRAND: Partial<BrandKit> = { colors: ['#fff6e5', '#12302b', '#ff8a3d'], he
 /** A head as large as in a podcast: hair from about 30 % of the height on, the chin at 63 %. */
 const FACE: FaceBox = { x: 0.5, y: 0.5, w: 0.14, h: 0.26, talk: 0.5 };
 
-function session({ brand = {} as Partial<BrandKit>, face = FACE as FaceBox | null, recipe = {} } = {}): Editor {
-  const e = new Editor({ transcripts: { ast_talk: { assetId: 'ast_talk', language: 'en', provider: 'test', words } } });
+/** With `turns` two people talk, sentence by sentence. */
+function session({ brand = {} as Partial<BrandKit>, face = FACE as FaceBox | null, recipe = {}, turns = false } = {}): Editor {
+  const said = turns ? words.map((word, i) => ({ ...word, speaker: `Speaker ${(Math.floor(i / 10) % 2) + 1}` })) : words;
+  const e = new Editor({ transcripts: { ast_talk: { assetId: 'ast_talk', language: 'en', provider: 'test', words: said } } });
   const samples = Array.from({ length: 121 }, () => (face ? [face] : []));
   const talk = makeAsset({ id: 'ast_talk', kind: 'video', name: 'Talk', duration: 60, width: 1920, height: 1080, fps: 30, hasAudio: true, faces: { interval: 0.5, samples } } as never);
   e.project = { ...e.project, assets: { ...e.project.assets, ast_talk: talk } };
@@ -248,6 +250,45 @@ describe('the look of all clips', () => {
     while (e.history.past.length > step) ({ project: e.project, history: e.history } = undo(e.project, e.history)!);
     expect(e.project.sequences).toEqual(before.sequences);
     expect(e.project.clip.recipe).toEqual(before.clip.recipe);
+  });
+
+  it('holds whether captions are in the colours of the speakers, from the first clip on', () => {
+    const e = session({ turns: true, recipe: { speakerColors: true } });
+    const [one, two, three] = clips(e) as [string, string, string];
+    const track = (id: string) => e.project.sequences[id]!.tracks.find((t) => t.role === 'captions')!;
+    const people = Object.values(e.project.people!);
+    expect(people.map((p) => p.name)).toEqual(['Speaker 1', 'Speaker 2']);
+    for (const id of [one, two, three]) {
+      expect(track(id).captionStyle!.speakerColors).toBe(true);
+      expect(new Set(track(id).clips.map((c) => c.caption!.speaker))).toEqual(new Set(people.map((p) => p.id)));
+    }
+    expect(clipsThatDiffer(e.project)).toEqual([]);
+    // Another colour for somebody holds in all of them, because captions only know who speaks.
+    e.run('style_speaker', { speaker: 'Speaker 2', color: '#ff8a3d' });
+    expect(clipsThatDiffer(e.project)).toEqual([]);
+
+    open(e, one);
+    e.run('color_captions_by_speaker', { on: false });
+    expect(clipsThatDiffer(e.project, e.project.sequences[one]).map((s) => s.id).sort()).toEqual([two, three].sort());
+    e.run('hand_on_look', { from: one, headline: false });
+    expect([one, two, three].map((id) => track(id).captionStyle!.speakerColors)).toEqual([undefined, undefined, undefined]);
+    expect(e.project.clip.recipe.speakerColors).toBe(false);
+    clips(e, ['Later']);
+    expect(e.track('captions').captionStyle!.speakerColors).toBeUndefined();
+    e.run('set_clip_settings', { recipe: { speakerColors: true } });
+    expect(e.run<{ changed: unknown[] }>('hand_on_look', {}).changed).toHaveLength(4);
+    expect(track(three).captionStyle).toMatchObject({ preset: 'punch', speakerColors: true });
+    expect(clipsThatDiffer(e.project)).toEqual([]);
+  });
+
+  it('asks nobody for speakers where the words do not tell them apart', () => {
+    const e = session({ recipe: { speakerColors: true } });
+    clips(e, ['One thing']);
+    expect(e.lastNotes).toEqual([]);
+    expect(e.track('captions').clips.every((c) => c.caption!.speaker === undefined)).toBe(true);
+    // They come as soon as somebody says who it is.
+    e.run('set_speaker', { words: [{ assetId: 'ast_talk' }], name: 'Tom' });
+    expect(e.track('captions').clips.every((c) => c.caption!.speaker === Object.keys(e.project.people!)[0])).toBe(true);
   });
 
   it('is given to a single clip without a word to the others, and says what it left alone', () => {

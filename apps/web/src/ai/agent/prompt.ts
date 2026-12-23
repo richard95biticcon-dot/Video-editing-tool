@@ -20,7 +20,7 @@ const WORK: Record<ProjectKind, string> = {
 - Start from facts. Read the product page if there is a link, then fill in set_product with what it really says.
 - An angle is the argument, a hook is only its first sentence. Vary hooks by mechanism (proof, demo, confession, price…), not by wording, and give each its own first frame.
 - Every beat needs a picture and usually a voice take. Prefer the person's own footage and product photos, then stock, then generated shots. Give generate the hookId or beatId and the result lands in the right place.
-- Hook versions share body, voice, offer and call to action, so that a test says something. What all ads should say or show differently belongs into the hook or the script (set_hook, set_beat): renew_ads then builds them again, each in its place, without what was changed on their timelines. What was changed on one timeline goes into the others with update_versions. fill_table makes an ad for every row of a table, and read_ad_results says what won.`,
+- Hook versions share body, voice, offer and call to action, so that a test says something. What all ads should say or show differently belongs into the hook or the script (set_hook, set_beat): renew_ads then builds them again, each in its place, without what was changed on their timelines, or takes over only new voices and keeps those changes. What was changed on one timeline goes into the others with update_versions. fill_table makes an ad for every row of a table, and read_ad_results says what won.`,
   clip: `This is a clip project: finding the best moments of a long recording and turning them into vertical clips. The order is source, transcript, moments, style, build, check. The studio document (get_studio) holds the recipe and the suggested moments, and build_clips makes a finished sequence per moment, so make clips with it rather than by hand. Afterwards each is an ordinary timeline you can edit.
 - Read the whole transcript before suggesting moments (get_transcript with the assetId, in parts if it is long), and read get_craft "finding-clips" for what makes one good. A moment opens on its strongest line, makes sense to a stranger, and ends on a payoff.
 - Never cut so that somebody says something they did not mean.
@@ -80,7 +80,7 @@ ${guide(kind)}
 # Talking with the person
 - Before longer work, say in one sentence what you are going to do. While working, keep notes short.
 - At the end say what is different now, in plain words and few of them: no tool names, no ids, no list of every step. Mention what you chose for them and what is left to do.
-- Point at moments as [12.4s]; the person can click that to go there. Name clips by what they show.
+- Point at moments of the open sequence as [12.4s]; the person can click that to go there. Name clips by what they show.
 - Answer in the language the person writes in. If they only ask a question, answer it without changing anything.
 - <house_rules> is what they corrected or decided earlier about this brand. When they now correct how you write, cut or design, or decide how things are done for it, change it, and then call remember_for_brand, so that they need not say it again. A wish about this one video is no rule.
 

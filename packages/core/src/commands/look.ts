@@ -125,7 +125,7 @@ export const lookCommands = [
 
   command({
     name: 'set_color', title: 'Colour', group: 'clip',
-    description: `Colour-corrects and grades clips. Values are measured from a neutral picture, not added to the current setting. Start from a look with "lut" and dial it with lutMix, or set the controls yourself. Match shots before you stylise them. Looks: ${lookList}.`,
+    description: `Gives clips a colour grade: corrects them, makes them warmer, cooler, brighter or darker, or gives them a look. Values are measured from a neutral picture, not added to the current setting. Start from a look with "lut" and dial it with lutMix, or set the controls yourself. Match shots before you stylise them. Looks: ${lookList}.`,
     input: grade.extend({ clipIds, reset: z.boolean().default(false).describe('Go back to neutral before applying the other values.') }),
     run(ctx, { clipIds: ids, reset, lift, gamma, gain, curves, ...v }) {
       if (v.lut && !LOOKS.some((l) => l.id === v.lut) && ctx.project.assets[v.lut]?.kind !== 'lut') {
@@ -260,7 +260,7 @@ export const lookCommands = [
 
   command({
     name: 'set_motion', title: 'Animate', group: 'clip',
-    description: 'Gives clips an entrance, an exit, and a loop or camera move. This is the quick way to bring stills, text and cut-outs to life; use set_keyframes for anything custom. Pass null to remove one.',
+    description: 'Animates clips: an entrance (a title also word by word), an exit, and a loop or camera move such as a slow zoom. This is the quick way to bring stills, text and cut-outs to life; use set_keyframes for anything custom. Pass null to remove one.',
     input: z.object({ clipIds, in: motionIn.nullable().optional(), out: motionIn.nullable().optional(), loop: motionLoop.nullable().optional() }),
     run(ctx, input) {
       for (const id of input.clipIds) {
@@ -328,7 +328,7 @@ export const lookCommands = [
 
   command({
     name: 'set_keyframes', title: 'Keyframes', group: 'clip',
-    description: `Animates a property over time. Times are seconds from the start of the clip. Properties: ${ANIMATABLE.flatMap(({ path }) => (path.startsWith('surface.') ? [] : path)).join(', ')}, surface.corners.<0 to 3>.<x or y>, or effects.<effectId>.<param>.`,
+    description: `Animates a property over time, such as position, zoom or volume. Times are seconds from the start of the clip. Properties: ${ANIMATABLE.flatMap(({ path }) => (path.startsWith('surface.') ? [] : path)).join(', ')}, surface.corners.<0 to 3>.<x or y>, or effects.<effectId>.<param>.`,
     input: z.object({
       clipId: z.string(),
       path: z.string(),
@@ -383,7 +383,7 @@ export const lookCommands = [
 
   command({
     name: 'paste_attributes', title: 'Paste attributes', group: 'clip',
-    description: 'Copies the look of one clip onto others: useful to give a whole scene the same grade, framing or animation. "audio" is how it sounds, from the sound of the one shot to that of the other, also where it lies beside the picture. What is muted stays muted.',
+    description: 'Gives other clips a copy of the look of one: its grade, effects, framing or animation. "audio" is how it sounds, from the sound of the one shot to that of the other, also where it lies beside the picture. What is muted stays muted.',
     input: z.object({
       fromClipId: z.string(),
       clipIds,

@@ -9,10 +9,13 @@ import { command, CommandError, type CommandContext } from './define';
 import { dressCaptions } from './graphics';
 import { wearHeadline, wearsHeadline, wornHeadline } from './headline';
 import { within } from './scenes';
+import { colorBySpeaker } from './words';
 
 export interface ClipLook {
   /** Missing where a clip has none. */
   captions?: CaptionStyle;
+  /** With captions: every one of them in the colour of the person who says it. */
+  speakerColors?: boolean;
   headline?: HeadlineLook;
 }
 
@@ -27,11 +30,13 @@ const captionsOf = ({ tracks }: Sequence): Track | undefined => tracks.find((t) 
 
 export function clipLook(project: Project, seq: Sequence): ClipLook {
   const [track, headline] = [captionsOf(seq), headlineOf(seq)];
-  return { ...(track ? { captions: wornCaptions(project, seq, track) } : {}), ...(headline ? { headline: wornHeadline(project, seq, headline) } : {}) };
+  return { ...(track ? { captions: wornCaptions(project, seq, track), speakerColors: bySpeaker(track) } : {}), ...(headline ? { headline: wornHeadline(project, seq, headline) } : {}) };
 }
 
+const bySpeaker = ({ captionStyle }: Track): boolean => captionStyle?.speakerColors === true;
+
 /** What new clips get. */
-export const usualLook = ({ clip: { recipe }, brand }: Pick<Project, 'clip' | 'brand'>): Required<ClipLook> => ({ captions: captionsFor(recipe, brand), headline: recipe.headlineLook ?? {} });
+export const usualLook = ({ clip: { recipe }, brand }: Pick<Project, 'clip' | 'brand'>): Required<ClipLook> => ({ captions: captionsFor(recipe, brand), speakerColors: recipe.speakerColors === true, headline: recipe.headlineLook ?? {} });
 
 /** Whether captions have this look already: on this timeline, where the buttons of the apps can leave less room than it is made for. */
 function wearsCaptions(project: Project, seq: Sequence, track: Track, look: CaptionStyle): boolean {
@@ -43,10 +48,11 @@ function wearsCaptions(project: Project, seq: Sequence, track: Track, look: Capt
 }
 
 /** What of a look a clip does not have yet. What it has not got at all, such as captions, it does not lack. */
-export function lacks(project: Project, seq: Sequence, { captions, headline }: ClipLook): { track?: Track; title?: Clip } {
+export function lacks(project: Project, seq: Sequence, { captions, speakerColors = false, headline }: ClipLook): { track?: Track; colors?: Track; title?: Clip } {
   const [track, title] = [captionsOf(seq), headlineOf(seq)];
   return {
     ...(captions && track && !wearsCaptions(project, seq, track, captions) ? { track } : {}),
+    ...(captions && track && bySpeaker(track) !== speakerColors ? { colors: track } : {}),
     ...(headline && title && !wearsHeadline(project, seq, title, headline) ? { title } : {}),
   };
 }
@@ -60,7 +66,7 @@ export function clipsThatDiffer(project: Project, from?: Sequence): Sequence[] {
 export const clipLookCommands = [
   command({
     name: 'hand_on_look', title: 'One look for the clips', group: 'clips',
-    description: 'Gives finished clips the captions and the headline of one of them: fonts, colours, size, height, and how long the headline stays. Words and cuts stay as they are. Without "from" it is the look that new clips get (set_clip_settings, set_usual_captions). Without "to" all finished clips get it, in every shape, and new clips will have it as well.',
+    description: 'Gives finished clips the captions and the headline of one of them: fonts, colours, size, height, whether captions are in the colours of the speakers, and how long the headline stays. Words and cuts stay as they are. Without "from" it is the look that new clips get (set_clip_settings, set_usual_captions). Without "to" all finished clips get it, in every shape, and new clips will have it as well.',
     input: z.object({
       from: z.string().optional().describe('The clip that looks right.'),
       to: z.array(z.string()).min(1).max(200).optional().describe('Only these clips.'),
@@ -70,7 +76,7 @@ export const clipLookCommands = [
       const { project } = ctx;
       const from = input.from === undefined ? undefined : ctx.sequence(input.from);
       const all = from ? clipLook(project, from) : usualLook(project);
-      const look: ClipLook = { ...(input.captions && all.captions ? { captions: all.captions } : {}), ...(input.headline && all.headline ? { headline: all.headline } : {}) };
+      const look: ClipLook = { ...(input.captions && all.captions ? { captions: all.captions, speakerColors: all.speakerColors === true } : {}), ...(input.headline && all.headline ? { headline: all.headline } : {}) };
       if (!look.captions && !look.headline) throw new CommandError(from ? `"${from.name}" has nothing of that to hand on.` : 'There is nothing to hand on.', 'Choose a clip with captions or a headline.');
       const targets = (input.to?.map((id) => ctx.sequence(id)) ?? finishedClips(project)).filter((seq) => seq.id !== from?.id);
       const changed: { sequenceId: string; name: string }[] = [];
@@ -82,7 +88,10 @@ export const clipLookCommands = [
       }
       if (from && !input.to) {
         const { recipe } = project.clip;
-        if (look.captions) chooseCaptions(recipe, clone(look.captions), project.brand);
+        if (look.captions) {
+          chooseCaptions(recipe, clone(look.captions), project.brand);
+          recipe.speakerColors = look.speakerColors === true;
+        }
         if (look.headline) recipe.headlineLook = clone(look.headline);
       }
       // What all clips get, and new ones as well, is no work on a single one of them. See built.ts.
@@ -94,13 +103,14 @@ export const clipLookCommands = [
 
 /** Gives the open clip what it lacks of a look. True when that was something, or why it could not be done. */
 function give(ctx: CommandContext, look: ClipLook): boolean | string {
-  const { track, title } = lacks(ctx.project, ctx.seq, look);
-  const shut = ctx.seq.tracks.find((t) => (t === track || t.clips.some((c) => c.id === title?.id)) && !ctx.canEdit(t));
+  const { track, colors, title } = lacks(ctx.project, ctx.seq, look);
+  const shut = ctx.seq.tracks.find((t) => (t === track || t === colors || t.clips.some((c) => c.id === title?.id)) && !ctx.canEdit(t));
   if (shut) return `Its track "${shut.name}" is ${shut.locked ? 'locked' : 'protected from AI edits'}.`;
   const notes = ctx.notes.length;
   if (track) dressCaptions(ctx, track, look.captions!);
+  if (colors) colorBySpeaker(ctx, colors, look.speakerColors === true);
   if (title) wearHeadline(ctx, title, look.headline!);
   // Which track it took, or that it stands clear of the buttons, is nothing to say once for every clip.
   ctx.notes.length = notes;
-  return Boolean(track || title);
+  return Boolean(track || colors || title);
 }

@@ -1,7 +1,7 @@
 import { makeAsset, makeProject, runCommand, type CommandInput, type CommandName, type Project, type Transcript } from '@cutroom/core';
 import { expect, it } from 'vitest';
 import { madeClips } from './made';
-import { draftPosts, heardOn } from './posts';
+import { draftPosts, heardOn, PLACES, readPosts } from './posts';
 
 const asset = makeAsset({ id: 'ast_talk', kind: 'video', name: 'Talk.mp4', status: 'ready', duration: 600, width: 1920, height: 1080, hasAudio: true, hasTranscript: true });
 const soundOnly = makeAsset({ ...asset, kind: 'audio', name: 'Talk.mp3', width: 0, height: 0, hasVideo: false });
@@ -55,6 +55,13 @@ it('drafts a post for every place from what is said', () => {
   expect(posts.facebook!.text).toBe('I nearly closed the bakery. Would you pay five pounds for sourdough?');
   expect(posts.linkedin!.text.match(/nearly closed/g)).toHaveLength(1);
   expect(posts.x!.text.length).toBeLessThanOrEqual(280);
+});
+
+it('keeps of an answer what has a place, a text and room for it', () => {
+  const places = PLACES.filter((p) => ['x', 'youtube', 'tiktok'].includes(p.id));
+  const posts = readPosts({ youtube: { title: `  ${'a'.repeat(140)}`, text: ' On bread. ' }, x: { title: 'Not asked for', text: 'b'.repeat(400) }, tiktok: { title: '', text: '   ' }, linkedin: { title: '', text: 'Not chosen' } }, places);
+  expect(posts).toEqual({ youtube: { title: 'a'.repeat(100), text: 'On bread.' }, x: { title: '', text: 'b'.repeat(280) } });
+  expect(readPosts({}, places)).toEqual({});
 });
 
 it('still has something to post when nothing is said', () => {

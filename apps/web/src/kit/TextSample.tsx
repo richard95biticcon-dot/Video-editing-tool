@@ -52,8 +52,8 @@ export function CaptionSample({ style, words = SAMPLE, scale, playing = false, c
   const count = style.animation === 'single' ? words.length : page.length;
   useEffect(() => {
     if (!playing) {
-      // At rest the words that come one by one are all there.
-      setActive(style.animation === 'none' ? -1 : style.animation === 'reveal' ? count - 1 : Math.min(1, count - 1));
+      // At rest the words that come one by one are all there, and half of those that light up are lit.
+      setActive(style.animation === 'none' ? -1 : style.animation === 'reveal' ? count - 1 : style.animation === 'karaoke' ? Math.ceil(count / 2) - 1 : Math.min(1, count - 1));
       return;
     }
     const timer = setInterval(() => setActive((n) => (n + 1) % count), 380);
@@ -61,13 +61,16 @@ export function CaptionSample({ style, words = SAMPLE, scale, playing = false, c
   }, [playing, count, style.animation]);
   const spoken = (i: number): CSSProperties => {
     if (i > active && style.animation === 'reveal') return { opacity: 0 };
+    if (i > active && style.animation === 'karaoke') return { opacity: 0.5 };
     if (i !== active) return {};
     if (style.animation === 'highlight') return { color: style.activeColor };
     if (style.animation === 'pop') return { color: style.activeColor, transform: `scale(${popOf(shown[i]!)})` };
-    if (style.animation === 'box') return { color: style.activeColor, background: style.activeBox, borderRadius: Math.max(3, style.box.radius * scale), boxShadow: `0 0 0 ${8 * scale}px ${style.activeBox}` };
+    // The box takes the place of the outline.
+    if (style.animation === 'box') return { color: style.activeColor, background: style.activeBox, borderRadius: Math.max(3, style.box.radius * scale), boxShadow: `0 0 0 ${8 * scale}px ${style.activeBox}`, WebkitTextStrokeWidth: 0, textShadow: 'none' };
     return {};
   };
-  const shown = style.animation === 'single' ? [words[Math.max(0, active)]!] : page;
+  // Right after a change of the style, `active` can still count the words of the one before.
+  const shown = style.animation === 'single' ? [words[Math.max(0, active)] ?? words[0] ?? ''] : page;
   return (
     <span className={cx(css.sample, className)} style={{ ...letters(style, scale), ...(style.box.mode === 'none' ? {} : boxed(style, scale)) }}>
       {shown.map((word, i) => (

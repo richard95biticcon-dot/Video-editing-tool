@@ -3,14 +3,15 @@ import { z } from 'zod';
 import { busOf } from '../buses';
 import { captionsFor } from '../captionLook';
 import { clipAtFrame } from '../evaluate';
+import { stopMusic } from '../musicFit';
 import { readProperty } from '../properties';
 import { fitWords, holeFor, positionOf, spokenPart } from '../repair';
 import { exactFps } from '../time';
-import { clampSpeed, clearRange, clipEnd, findClip, fitExtras, freeTrack, handles, insertClip, isFree, removeClip, sourceTimeAt, splitClip, trimTail, withPartners } from '../timeline';
+import { clampSpeed, clipEnd, findClip, fitExtras, freeTrack, handles, insertClip, isFree, removeClip, sourceTimeAt, splitClip, trimTail, withPartners } from '../timeline';
 import { knownMatch } from '../together';
-import { audibleClips, timelineWords, type TimelineWord } from '../transcripts';
+import { audibleClips, timelineWords, type Range, type TimelineWord } from '../transcripts';
 import { makeTransition } from '../transitions';
-import type { CaptionWord, Clip, Sequence, Track } from '../types';
+import type { Asset, CaptionWord, Clip, Sequence, Track } from '../types';
 import { clone } from '../util';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { clipFromAsset } from './edit';
@@ -49,7 +50,7 @@ export const storyEnd = ({ tracks }: Pick<Sequence, 'tracks'>): number => Math.m
 export function endMusicAt(ctx: CommandContext, track: Track, end: number): void {
   const last = track.clips.at(-1);
   const more = last ? end - clipEnd(last) : 0;
-  if (more < 0) clearRange(track, end, Number.MAX_SAFE_INTEGER, ctx.fps, ctx.clipId);
+  if (more < 0) stopMusic(ctx.project, track, end, ctx.fps, ctx.clipId);
   else if (last && more) trimTail(last, Math.min(more, handles(last, ctx.project.assets[last.assetId ?? ''], ctx.fps).tail), ctx.fps);
 }
 
@@ -199,6 +200,27 @@ export function recaption(ctx: CommandContext, old: ReadonlySet<string>, voiceId
     }
   }
   if (typed) ctx.note('The captions there were typed or imported, so they still have the old wording.');
+}
+
+/**
+ * Another recording of a whole line in the place of the one before, treated the same and at its own pace. What is seen with it lasts as long
+ * as the new one, its captions follow, and everything behind it moves along. `clips` are all the pieces of the old one.
+ */
+export function recordAgain(ctx: CommandContext, { track, clips }: { track: Track; clips: readonly Clip[] }, asset: Asset, part: Range): void {
+  const clip = clips[0]!;
+  const [from, to] = [clip.start, clipEnd(clips.at(-1)!)];
+  const ids = new Set(clips.map((c) => c.id));
+  const old = new Set(timelineWords(ctx.project, ctx.seq, ctx.transcripts).filter((w) => ids.has(w.clipId)).map((w) => `${w.assetId}:${w.index}`));
+  const duration = Math.max(1, Math.round(((part.end - part.start) / clip.speed) * exactFps(ctx.fps)));
+  const by = duration - (to - from);
+  for (const id of ids) removeClip(track, id);
+  if (by) stretchTime(ctx, from, to, by, new Set());
+  const take = clip.takes?.find((t) => t.assetId === clip.assetId);
+  if (take) Object.assign(take, { assetId: asset.id, at: part.start });
+  Object.assign(clip, { assetId: asset.id, name: asset.name, sourceIn: part.start, duration });
+  fitExtras(clip);
+  insertClip(track, clip);
+  recaption(ctx, old, clip.id, [from, to], by);
 }
 
 const wordRef = z.object({ clipId: z.string(), assetId: z.string(), word: z.number().int().min(0).describe('Number of the word in the transcript of its file.') });

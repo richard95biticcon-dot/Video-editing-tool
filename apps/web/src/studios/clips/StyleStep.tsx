@@ -16,7 +16,7 @@ import { findPeople, lookAt, makeClips, needsCamera, needsFaces, shortfalls, use
 import { Screen, ScreenBar, toggleScreen } from './Screen';
 import { goTo, setClips, useClips } from './state';
 import css from './style.module.css';
-import { WhoRow } from './WhoSpeaks';
+import { useMainVoices, WhoRow } from './WhoSpeaks';
 
 const set = (recipe: Partial<ClipRecipe>): void => void run('set_clip_settings', { recipe });
 
@@ -89,9 +89,10 @@ function Differing() {
 function Recipe({ asset, moment, moments, seen }: StyledProps & { seen: Sequence | undefined }) {
   const recipe = useProject((p) => p.clip.recipe);
   const brand = useProject((p) => p.brand);
-  const { aspect, layout, both = true, captions, headline, headlineLook = {}, removeSilences, silenceSeconds, removeFillers, punchIns, smoothJumps = false, progressBar, pace = 1 } = recipe;
+  const { aspect, layout, both = true, captions, speakerColors = false, headline, headlineLook = {}, removeSilences, silenceSeconds, removeFillers, punchIns, smoothJumps = false, progressBar, pace = 1 } = recipe;
   const words = useMemo(() => moment.hookLine.split(/\s+/).filter(Boolean).slice(0, 10), [moment.hookLine]);
   const style = useMemo(() => captionsFor(recipe, brand), [recipe, brand]);
+  const voices = useMainVoices(asset);
   const usualY = captionPreset(style.preset).y;
   const onlySound = asset.kind === 'audio';
   const choose = (next: ClipRecipe['layout']) => {
@@ -137,6 +138,7 @@ function Recipe({ asset, moment, moments, seen }: StyledProps & { seen: Sequence
             usual style={style} y={seen?.tracks.find((t) => t.captionStyle)?.captionStyle?.y ?? style.y} free={style.y === usualY} words={words.length > 2 ? words : ['this', 'is', 'how', 'it', 'looks']}
             onChange={(change) => liveEdit(`captions ${Object.keys(change).join()}`, [{ name: 'set_usual_captions', input: restyle(change) }])} onWords={(maxWords) => run('set_usual_captions', restyle({ maxWords }))}
             onFree={() => run('set_usual_captions', restyle({ y: usualY }))} onPreset={ready} onReset={() => ready(style.preset)} onSaved={(item) => void setUsualCaptions(item, 'clips')}
+            speakers={{ on: speakerColors, people: voices, onChange: (value) => set({ speakerColors: value }) }}
           />
         )}
       </Part>

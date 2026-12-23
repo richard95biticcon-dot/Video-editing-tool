@@ -2,7 +2,7 @@
 import { makeClip, makeTrack, type Asset, type BrandKit, type CaptionStyle, type Clip, type ColorGrade, type Product, type SavedEffect, type SavedTitle, type ShelfKind } from '@cutroom/core';
 import { Blend, Captions, Contrast, Layers, LayoutTemplate, ListRestart, Package, Palette, Type, type LucideIcon } from 'lucide-react';
 import { useMemo } from 'react';
-import { fitCaption } from '../editor/panels/captions/PresetGrid';
+import { inTile } from '../editor/panels/captions/PresetGrid';
 import { useTable } from '../editor/panels/effects/tables';
 import { LivePicture } from '../editor/panels/LivePicture';
 import type { Moves } from '../editor/panels/motion';
@@ -23,8 +23,7 @@ const SAMPLE = ['this', 'is', 'how', 'it', 'looks'];
 
 export function ShownCaptions({ style, assets, active, words = SAMPLE }: ShownProps & { style: CaptionStyle; words?: string[] }) {
   const shown = useMemo(() => ({ ...style, font: shownFont(style.font, assets) }), [style, assets]);
-  const some = words.slice(0, Math.max(4, style.maxWords));
-  return <CaptionSample style={shown} words={some} scale={fitCaption(style, words)} playing={active} className={css.sample} />;
+  return <CaptionSample style={shown} {...inTile(style, words)} playing={active} className={css.sample} />;
 }
 
 /** Without other words it says what it said when it was saved. */

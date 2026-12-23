@@ -27,13 +27,13 @@ export function shotStarts(project: Pick<Project, 'assets'>, seq: Sequence, coun
 
 /**
  * Moves the ends of what is about to be cut out on to the change of picture right beside them, unless something is heard in between. Timeline
- * seconds. With `reactions`, laughs are cut out too and hold nothing back.
+ * seconds. With `reactions`, laughs are cut out too and hold nothing back. A picture that is seen for `enough` seconds stays.
  */
-export function withoutGlimpses(project: Pick<Project, 'assets'>, seq: Sequence, transcripts: Transcripts, ranges: readonly Range[], reactions = false): Range[] {
+export function withoutGlimpses(project: Pick<Project, 'assets'>, seq: Sequence, transcripts: Transcripts, ranges: readonly Range[], reactions = false, enough = GLIMPSE): Range[] {
   const rate = exactFps(seq.fps);
   const starts = shotStarts(project, seq).map((frame) => frame / rate);
   const heard = clipsHeard(project, seq, transcripts).flatMap(({ speech, loud }) => [...speech, ...(reactions ? [] : loud)]);
-  const canGo = (from: number, to: number) => to - from < GLIMPSE && !heard.some((h) => h.end > from + SLIP && h.start < to - SLIP);
+  const canGo = (from: number, to: number) => to - from < enough && !heard.some((h) => h.end > from + SLIP && h.start < to - SLIP);
   return ranges.map(({ start, end }) => {
     const before = starts.findLast((at) => at <= start) ?? -Infinity;
     const after = starts.find((at) => at >= end) ?? Infinity;

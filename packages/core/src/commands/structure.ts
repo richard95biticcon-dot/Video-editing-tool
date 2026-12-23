@@ -272,7 +272,7 @@ export const structureCommands = [
 
   command({
     name: 'set_sequence', title: 'Sequence settings', group: 'sequence',
-    description: 'Changes a sequence: name, shape or format (aspect, such as 9:16 upright, 1:1 square or 16:9 wide) or size, frame rate, background colour, loudness target, master level, the ad placement whose safe zones are shown, or the text and caption that go with the post. For another shape beside this one use duplicate_sequence with an aspect.',
+    description: 'Changes a sequence (a timeline): its name, to rename it, shape or format (aspect, such as 9:16 upright, 1:1 square or 16:9 wide) or size, frame rate, background colour, loudness target, master level, the ad placement whose safe zones are shown, or the text and caption that go with the post. For another shape beside this one use duplicate_sequence with an aspect.',
     input: z.object({
       sequenceId: z.string().optional(),
       name: z.string().min(1).max(200).optional(),
@@ -282,7 +282,7 @@ export const structureCommands = [
       masterVolume: z.number().min(-60).max(12).optional(),
       placement: z.string().nullable().optional().describe('Placement id, e.g. from the platform list.'),
       runsAs: z.enum(['ad', 'post']).nullable().optional().describe('Whether it runs as an ad or as a normal post. The apps cover more of an ad: a longer text and a button. null goes by the project.'),
-      posts: z.record(z.string().max(40), z.object({ title: z.string().max(200).default(''), text: z.string().max(5000).default('') })).optional().describe('What to write beside the video when it is posted, by platform: tiktok, instagram, youtube, linkedin, x, facebook (for Meta ads too: title is the headline, text the primary text), snapchat (title is the brand, text the headline), pinterest. Platforms you leave out keep theirs. Give all ads of one script the same texts.'),
+      posts: z.record(z.string().max(40), z.object({ title: z.string().max(200).default(''), text: z.string().max(5000).default('') })).optional().describe('What to write beside the video when it is posted, by platform: tiktok, instagram, youtube, linkedin, x, facebook (for Meta ads too: title is the headline, text the primary text), snapchat (title is the brand, text the headline), pinterest. Platforms you leave out keep theirs. Give all ads of one script the same texts. The person copies them beside the exported file.'),
     }),
     run(ctx, input) {
       const seq = ctx.sequence(input.sequenceId);

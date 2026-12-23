@@ -8,9 +8,11 @@ import { makeClip, makeSequence, makeTrack } from '../defaults';
 import { clipAtFrame } from '../evaluate';
 import { bringsVoice } from '../filmed';
 import { keepOnFilm } from '../follow';
+import { withoutGlimpses } from '../glimpses';
 import { headlineOf } from '../headlines';
 import { inkNew } from '../legible';
 import { motionPreset } from '../motion';
+import { stopMusic } from '../musicFit';
 import { RAMPS } from '../properties';
 import { rampMoment, rampOnto } from '../ramps';
 import { settleTimed } from '../repair';
@@ -24,7 +26,7 @@ import { exactFps } from '../time';
 import type { Asset, Clip, Sequence, SpeedPoint, Track, TrackRole } from '../types';
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
-import { alone, at, beat, clipIds, fit, motionLoop, ripple, trackRole } from './schemas';
+import { alone, at, beat, clipIds, fit, motionLoop, ripple, toEnd, trackRole } from './schemas';
 
 const ROLE_FOR_ASSET: Partial<Record<NonNullable<Asset['role']>, TrackRole>> = { voiceover: 'voice', music: 'music', sfx: 'sfx', logo: 'overlay', cutout: 'overlay' };
 
@@ -206,9 +208,24 @@ function tellLost(ctx: CommandContext, pictures: readonly { seq: Sequence; clip:
   if (lost.size) ctx.note(`Hard to read on it: ${[...lost.values()].join(', ')}. make_readable mends that${on.size > 1 ? ', through edit_sequences on all of these timelines at once' : ''}.`);
 }
 
+/** What is said in a file after a clip of it has ended. */
+const unheardAfter = (ctx: CommandContext, seq: Sequence, clip: Clip): string =>
+  (ctx.transcripts[clip.assetId ?? '']?.words ?? []).filter((w) => w.start >= clip.sourceIn + sourceSpan(clip, seq.fps) - 0.05).map((w) => w.text).join(' ');
+
+/** Another recording says a line in its own time: its end may not be heard, and captions run with the one before. */
+function tellVoice(ctx: CommandContext, seq: Sequence, clip: Clip, asset: Asset, before: Asset | undefined): void {
+  const end = unheardAfter(ctx, seq, clip);
+  const stale = Boolean(ctx.transcripts[asset.id]?.words.length) && wordsOver(seq, clip, seq.fps).some((w) => before && w.ref?.startsWith(`${before.id}:`));
+  if (!end && !stale) return;
+  const wrong = [end ? `"${asset.name}" is longer than its place, so its end is not heard: "${end.replace(/\p{P}+$/u, '')}".` : '', stale ? 'The captions there still run with the recording before.' : ''];
+  const way = ctx.actor === 'ai' ? 'respeak does this better for a line, and renew_ads with only "voices" for an ad.' : [end ? 'Make the clip longer.' : '', stale ? 'Make them again under Captions.' : ''].filter(Boolean).join(' ');
+  ctx.note([...wrong, way].filter(Boolean).join(' '));
+}
+
 /** Another file in a clip. Its timing, position, effects and animation stay. */
 function replaceIn(ctx: CommandContext, seq: Sequence, { clip, track }: ClipLocation, asset: Asset, from: number): void {
   const before = ctx.project.assets[clip.assetId ?? ''];
+  const whole = track.role === 'voice' && !unheardAfter(ctx, seq, clip);
   const sound = track.kind === 'audio';
   if (!canReplace(asset, sound)) throw new CommandError(sound ? `"${asset.name}" has no sound.` : `"${asset.name}" cannot be seen, and "${track.name}" is a track for pictures.`);
   const kind = sound ? 'audio' : asset.kind === 'image' ? 'image' : 'video';
@@ -238,6 +255,8 @@ function replaceIn(ctx: CommandContext, seq: Sequence, { clip, track }: ClipLoca
   if (shown) Object.assign(shown, { assetId: asset.id, at: clip.sourceIn - late });
   const inOther = before && carryWords(ctx.project, ctx.transcripts, before, asset);
   if (inOther) for (const word of wordsOver(seq, clip, seq.fps)) if (word.ref) word.ref = inOther(word.ref) ?? word.ref;
+  // Who shows only a part of a recording wants no more of it.
+  if (whole && !inOther) tellVoice(ctx, seq, clip, asset, before);
 }
 
 /** The same in every clip that shows one file, on all timelines or on some. */
@@ -334,7 +353,7 @@ export function cutTime(ctx: CommandContext, ranges: { start: number; end: numbe
   const removed = merged.reduce((sum, [start, end]) => sum + end - start, 0);
   const end = Math.max(0, ...tracks.flatMap((t) => t.clips.map(clipEnd)));
   // Music was cut to the length of the edit; keep it that way instead of letting it run on over black.
-  if (close && !includeMusic && end > 0) for (const t of ctx.editableTracks()) if (t.role === 'music') clearRange(t, end, Number.MAX_SAFE_INTEGER, ctx.fps, ctx.clipId);
+  if (close && !includeMusic && end > 0) for (const t of ctx.editableTracks()) if (t.role === 'music') stopMusic(ctx.project, t, end, ctx.fps, ctx.clipId);
   return { cuts: merged.length, removedSeconds: ctx.seconds(removed) };
 }
 
@@ -371,6 +390,7 @@ export const editCommands = [
       from: z.number().min(0).optional(),
       to: z.number().min(0).optional(),
       duration: z.number().min(0.03).optional(),
+      toEnd,
       part: z.enum(['both', 'picture', 'sound']).default('both').describe('For a video with sound: both, only the picture (its sound is muted), or only the sound, on a sound track.'),
       fit: fit.optional(),
       motion: motionLoop.optional().describe('Camera move or loop, e.g. push-in for a still.'),
@@ -380,15 +400,17 @@ export const editCommands = [
     }),
     run(ctx, input) {
       const asset = ctx.asset(input.assetId);
-      const clip = clipFromAsset(ctx, asset, ctx.frames(input.at ?? 0), sourceRange(ctx, asset, input), input.part);
+      const role = input.role ?? laneFor(asset) ?? (asset.kind === 'audio' || input.part === 'sound' ? 'voice' : 'main');
+      // Music ends with the picture without being asked, and fades out there.
+      const range = input.toEnd ? { from: input.from, to: undefined, duration: role === 'music' ? undefined : ctx.seconds(ctx.lasting(input)) } : input;
+      const clip = clipFromAsset(ctx, asset, ctx.frames(input.at ?? 0), sourceRange(ctx, asset, range), input.part);
       if (input.fit) clip.fit = input.fit;
       if (input.beat) clip.beat = input.beat;
       if (input.name) clip.name = input.name;
       if (input.volume !== undefined) clip.audio.volume = input.volume;
       if (input.motion) clip.motionLoop = { id: input.motion.id, duration: ctx.frames(input.motion.seconds ?? motionPreset(input.motion.id)!.seconds) || clip.duration, strength: input.motion.strength ?? 1 };
-      const role = input.role ?? laneFor(asset) ?? (clip.kind === 'audio' ? 'voice' : 'main');
-      if (role === 'music' && input.to === undefined && input.duration === undefined) endWithPicture(ctx, clip);
-      putClip(ctx, clip, { role, mode: input.at === undefined && input.mode === 'place' ? 'append' : input.mode, ...receiver(ctx, clip, input) });
+      if (role === 'music' && range.to === undefined && range.duration === undefined) endWithPicture(ctx, clip);
+      putClip(ctx, clip, { role, mode: input.at === undefined && !input.toEnd && input.mode === 'place' ? 'append' : input.mode, ...receiver(ctx, clip, input) });
       if (clip.kind !== 'audio') tellLost(ctx, [{ seq: ctx.seq, clip }]);
       return ctx.describe(clip.id);
     },
@@ -768,7 +790,8 @@ export const editCommands = [
       includeMusic: z.boolean().default(false),
       close: z.boolean().default(true).describe('false leaves gaps instead of closing up.'),
     }),
-    run: (ctx, input) => cutTime(ctx, input.ranges, input),
+    // A person marks the very frame. The AI reads times in a list, and between two of them a few frames of the next picture would be left to flash up.
+    run: (ctx, input) => cutTime(ctx, ctx.actor === 'ai' ? withoutGlimpses(ctx.project, ctx.seq, ctx.transcripts, input.ranges, false, 0.2) : input.ranges, input),
   }),
 
   command({

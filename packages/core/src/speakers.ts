@@ -72,15 +72,24 @@ export function freeColor(people: readonly Pick<Person, 'color'>[]): string {
   return SPEAKER_COLORS.find((color) => !people.some((p) => p.color === color)) ?? SPEAKER_COLORS[people.length % SPEAKER_COLORS.length]!;
 }
 
+/** What a style has from whoever speaks, in place of its own. */
+function fromSpeaker(style: CaptionStyle, color: string): Partial<Pick<CaptionStyle, 'fill' | 'activeColor' | 'activeBox' | 'box'>> {
+  const ink = inkOn(color);
+  if (style.animation === 'box') return { activeBox: color, activeColor: ink };
+  const lightLabel = style.box.mode !== 'none' && inkOn(style.box.color) === '#101010';
+  if (lightLabel) return { box: { ...style.box, color }, fill: ink, activeColor: ink };
+  return style.animation === 'highlight' || style.animation === 'pop' ? { activeColor: color } : { fill: color, activeColor: color };
+}
+
 /**
  * A caption style in the colour of whoever speaks. Styles that mark the spoken word mark it in that colour, a light label takes it as its
  * background, and everything else is written in it. So the look stays what was chosen.
  */
 export function inSpeakerColor(style: CaptionStyle, color: string): CaptionStyle {
-  if (style.animation === 'box') return { ...style, activeBox: color, activeColor: inkOn(color) };
-  const lightLabel = style.box.mode !== 'none' && inkOn(style.box.color) === '#101010';
-  if (lightLabel) return { ...style, box: { ...style.box, color }, fill: inkOn(color), activeColor: inkOn(color) };
-  if (style.animation === 'highlight' || style.animation === 'pop') return { ...style, activeColor: color };
-  const { fillTo: _, ...plain } = style;
-  return { ...plain, fill: color, activeColor: color };
+  const { fillTo, ...plain } = style;
+  const theirs = fromSpeaker(style, color);
+  return { ...plain, ...theirs, ...(fillTo && !theirs.fill ? { fillTo } : {}) };
 }
+
+/** The colours of a style that do not show as long as captions are in those of the speakers. */
+export const speakersTake = (style: CaptionStyle): ReadonlySet<string> => new Set(Object.keys(fromSpeaker(style, style.fill)));

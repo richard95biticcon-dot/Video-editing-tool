@@ -76,7 +76,7 @@ function Moments({ asset, words, lines }: { asset: Asset; words: SpokenWord[]; l
     <div className={css.moments} data-none={none || undefined}>
       {none ? (heard ? <Start asset={asset} lines={lines} /> : <Watching asset={asset}><ByHand asset={asset} /></Watching>) : (
         <>
-          <MomentList asset={asset} all={all} shown={shown} heard={heard} />
+          <MomentList asset={asset} all={all} shown={shown} lines={lines} />
           {moment ? <MomentPanel asset={asset} moment={moment} words={words} lines={lines} />
             : heard ? <div className={css.blank}>{searching && !shown.length && <Empty icon={<ScanText size={22} />} title="Reading what was said">The first moments appear as soon as they are found. You can start going through them while the rest is read.</Empty>}</div>
               : <Watching asset={asset} />}

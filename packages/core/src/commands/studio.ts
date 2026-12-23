@@ -227,7 +227,7 @@ export const studioCommands = [
 
   command({
     name: 'set_hook', title: 'Edit hook', group: 'ads',
-    description: `Changes a hook: its words, its opening shot and first frame, its voice take, or whether it is picked for the variants. ${FILMED}`,
+    description: `Changes a hook: its spoken words, its text on the screen, its opening shot and first frame, its voice take, or whether it is picked for the variants. ${FILMED}`,
     input: z.object({ hookId: z.string(), assetId: z.string().nullable().optional(), sourceIn: z.number().min(0).optional(), ...recorded, jobId: z.string().nullable().optional(), angleId: z.string().nullable().optional(), patternId: z.string().nullable().optional(), verbal: text(600).optional(), onScreen: text(200).optional(), visual: text(1000).optional(), shotId: z.string().nullable().optional(), score: z.number().min(0).max(100).nullable().optional(), scoreNote: text(600).optional(), picked: z.boolean().optional() }),
     run(ctx, { hookId, ...v }) {
       const hook = ctx.project.ad.hooks.find((h) => h.id === hookId);
@@ -347,7 +347,8 @@ export const studioCommands = [
         aspect: z.enum(['9:16', '1:1', '4:5', '16:9']), layout: z.enum(['follow', 'fill', 'blur', 'split', 'letterbox', 'screen']).describe('follow: whoever speaks fills the frame. split: two people above each other in every shot that shows both, and whoever is filmed alone fills the frame. screen: for a screen, game or slides with a small camera picture in it; the camera large above the screen. find_camera_picture has to know the recording first.'),
         both: z.boolean().describe('For the layout "follow": while two people talk at once or take quick turns, both are shown, one above the other. On unless it is false.'),
         camera: z.object(cameraLook).partial().describe('For the layout "screen".'), captionPreset: captionPresetId,
-        captions: z.boolean(), headline: z.boolean(), headlineLook: headlineChange.describe('How headlines look, where they stand and how long they stay. Only what is named changes.'), removeSilences: z.boolean(), silenceSeconds: z.number().min(0.2).max(3), removeFillers: z.boolean(), punchIns: z.boolean(),
+        captions: z.boolean(), speakerColors: z.boolean().describe('Every caption in the colour of the person who says it, so that a conversation can be followed with the sound off. Change a colour with style_speaker.'),
+        headline: z.boolean(), headlineLook: headlineChange.describe('How headlines look, where they stand and how long they stay. Only what is named changes.'), removeSilences: z.boolean(), silenceSeconds: z.number().min(0.2).max(3), removeFillers: z.boolean(), punchIns: z.boolean(),
         smoothJumps: z.boolean().describe('Smooth cuts where something was cut out and no punch-in covers it.'), progressBar: z.boolean(),
         pace: z.number().min(0.8).max(1.5).describe('How fast the finished clip plays. 1.1 is a tenth faster than it was recorded, with voices at their own pitch.'),
         minSeconds: z.number().min(3).max(600), maxSeconds: z.number().min(5).max(900),

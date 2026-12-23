@@ -29,6 +29,9 @@ const LINES = 60;
 
 /** A face this small belongs to a camera picture and not to a film of somebody. */
 const SMALL_FACE = 0.3;
+/** The same where no straight edges speak for a camera picture, and how near to a corner it has to lie then. */
+const CUT_OUT_FACE = 0.2;
+const CORNER = 0.12;
 
 const clamp = (n: number, low: number, high: number): number => Math.min(high, Math.max(low, n));
 
@@ -85,10 +88,15 @@ export function steadyFace(faces: readonly (readonly FaceBox[])[]): FaceBox | nu
   return { x: usual('x'), y: usual('y'), w: usual('w'), h: usual('h') };
 }
 
-/** What a camera usually shows around a face, for pictures without straight edges: round ones, or somebody cut out in front of a game. */
-export function aroundFace({ x, y, w, h }: FaceBox): Area {
+/**
+ * What a camera usually shows around a face, for pictures without straight edges: round ones, or somebody cut out in front of a game. They are
+ * small and lie in a corner. Anybody else sits in the film itself, as in the wide and the close shots of a conversation.
+ */
+export function aroundFace({ x, y, w, h }: FaceBox): Area | null {
   const [width, height] = [Math.min(1, w * 2.6), Math.min(1, h * 2.1)];
-  return { x: clamp(x - width / 2, 0, 1 - width), y: clamp(y + h * 0.15 - height / 2, 0, 1 - height), width, height };
+  const area = { x: clamp(x - width / 2, 0, 1 - width), y: clamp(y + h * 0.15 - height / 2, 0, 1 - height), width, height };
+  const [aside, upright] = [Math.min(area.x, 1 - area.x - width), Math.min(area.y, 1 - area.y - height)];
+  return h < CUT_OUT_FACE && Math.max(aside, upright) < CORNER ? area : null;
 }
 
 export function findInset(looks: readonly Look[], face: FaceBox | null = null): Area | null {

@@ -38,6 +38,7 @@ import { DIMMED, placeSound } from './soundPicture';
 import { speedCommands } from './speed';
 import { arrange, captionsTrack, inkCaptions, inkTitles } from './stage';
 import { structureCommands } from './structure';
+import { colorBySpeaker } from './words';
 
 const pick = <T extends { name: string }>(list: readonly T[], name: string): T => {
   const found = list.find((c) => c.name === name);
@@ -398,8 +399,10 @@ export const buildCommands = [
         if (recipe.progressBar) run(ctx, 'add_shape', { shape: 'progress', at: 0, duration: seconds, y: 0.496, width: 1, height: 0.008, fill: ctx.project.brand.colors[2] ?? '#d7f64a' });
         if (recipe.captions) {
           if (ctx.transcripts[asset.id]?.words.length) {
-            styleCaptions(ctx, captionTrack(ctx), recipe);
+            const track = captionTrack(ctx);
+            styleCaptions(ctx, track, recipe);
             run(ctx, 'add_captions', {});
+            if (recipe.speakerColors) colorBySpeaker(ctx, track, true);
             seatCaptions(ctx.project, seq);
           } else ctx.note(`"${candidate.title}": no transcript, so no captions.`);
         }

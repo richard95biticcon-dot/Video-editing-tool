@@ -143,4 +143,4 @@ export const POST_SYSTEM = `You write the text that goes with a short clip when 
 - x: text up to 240 characters, no hashtags. No title.
 - An empty title is an empty text.
 Hashtags are welcome here where the list says so. No emoji.`;
-export const postSchema = z.object({ posts: z.array(z.object({ platform: z.string(), title: z.string(), text: z.string() })) });
+export const postSchema = (platforms: readonly string[]) => z.object({ posts: z.array(z.object({ platform: z.enum(platforms), title: z.string(), text: z.string() })) });

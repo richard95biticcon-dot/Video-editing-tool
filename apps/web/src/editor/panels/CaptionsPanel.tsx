@@ -1,5 +1,5 @@
 import {
-  areaFor, captionChoice, captionPlace, captionPreset, captionsCovered, captionsInTheWay, parseSubtitles, subtitleCues, toSrt, toVtt, wordsText, wornCaptions, type CaptionStyle, type Project, type Sequence, type ShelfItemOf, type Track,
+  areaFor, captionChoice, captionPlace, captionPreset, captionsCovered, captionsInTheWay, colorsSpoken, parseSubtitles, speakersTake, subtitleCues, toSrt, toVtt, wordsText, wornCaptions, type CaptionStyle, type Project, type Sequence, type ShelfItemOf, type Track,
 } from '@cutroom/core';
 import { Captions, Ellipsis, FileDown, FileUp } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
@@ -11,7 +11,7 @@ import { Button, ColorField, IconButton, Menu, Row, SliderNumber } from '../../u
 import { openDub } from '../dub/work';
 import css from './captions/captions.module.css';
 import { CaptionList } from './captions/CaptionList';
-import { BySpeaker } from './captions/BySpeaker';
+import { BySpeaker, GoesBySpeaker } from './captions/BySpeaker';
 import { openGoOver } from './captions/GoOver';
 import { captionTrack } from './captions/lines';
 import { PresetGrid } from './captions/PresetGrid';
@@ -162,6 +162,8 @@ function Look({ track }: { track: Track }) {
   const change = (fields: Partial<CaptionStyle>) => liveEdit(`captions ${Object.keys(fields).join()}`, [{ name: 'set_caption_style', input: { style: fields } }]);
   const wrong = useMemo(() => badPlace(project, seq, track), [project, seq, track]);
   const boxed = style.animation === 'box';
+  // Captions that nobody is known to say keep the colours of the style.
+  const taken = style.speakerColors && track.clips.every((c) => c.caption?.speaker) ? speakersTake(style) : null;
   // Where the app put them on this timeline is no part of a style.
   const worn = useMemo(() => (track.captionStyle ? wornCaptions(project, seq, track) : undefined), [project, seq, track]);
   return (
@@ -178,8 +180,8 @@ function Look({ track }: { track: Track }) {
           </Row>
           <Row label="Size"><SliderNumber label="Caption size" min={24} max={180} step={1} digits={0} value={style.size} onChange={(size) => change({ size })} onDone={endLive} /></Row>
           <Row label="Height" title="Up and down from the middle of the picture"><SliderNumber label="Caption height" {...percent} value={Math.round(style.y * 100)} onChange={(y) => change({ y: y / 100 })} onDone={endLive} /></Row>
-          <Row label="Text"><ColorField label="Text colour" value={style.fill} onChange={(fill) => change({ fill })} onDone={endLive} /></Row>
-          {style.animation !== 'none' && <Row label={boxed ? 'Word box' : 'Spoken word'}><ColorField label={boxed ? 'Colour of the box behind the spoken word' : 'Colour of the spoken word'} value={boxed ? style.activeBox : style.activeColor} onChange={(color) => change(boxed ? { activeBox: color } : { activeColor: color })} onDone={endLive} /></Row>}
+          <Row label="Text">{taken?.has('fill') ? <GoesBySpeaker /> : <ColorField label="Text colour" value={style.fill} onChange={(fill) => change({ fill })} onDone={endLive} />}</Row>
+          {colorsSpoken(style.animation) && <Row label={boxed ? 'Word box' : 'Spoken word'}>{taken?.has('activeColor') ? <GoesBySpeaker /> : <ColorField label={boxed ? 'Colour of the box behind the spoken word' : 'Colour of the spoken word'} value={boxed ? style.activeBox : style.activeColor} onChange={(color) => change(boxed ? { activeBox: color } : { activeColor: color })} onDone={endLive} />}</Row>}
           <BySpeaker track={track} />
           <p className={css.note}>Click a caption for its own words, times and style in the inspector.</p>
         </Section>

@@ -59,6 +59,9 @@ const spring = (seconds: number): number => (seconds <= 0 ? 0 : 1 - Math.exp(-15
 const LIGHT_UP = 0.07;
 const SLIDE = 0.14;
 const APPEAR = 0.1;
+const GLOW = 0.16;
+/** How bright the letters of a word are before it is said. Its outline is there in full, so that people can read ahead on any picture. */
+const TO_COME = 0.68;
 
 /** An emoji and the air between it and the words, by the size of the letters. Next to small captions it still has to be seen on a phone. */
 const EMOJI = 1.5;
@@ -269,6 +272,8 @@ export class Captions {
     }
 
     const lit = (word: Word): number => (word.token === spoken ? clamp01((since(word) + 0.012) / LIGHT_UP) : 0);
+    // The first word is lit from the start: the first frame of a video is its picture in every list, and nobody has said anything there yet.
+    const bright = (word: Word): number => (animation === 'karaoke' && word.token > 0 ? TO_COME + (1 - TO_COME) * clamp01(since(word) / GLOW) : 1);
     const around = animation === 'box' ? this.spokenBox(scene) : null;
     // The box takes the place of the spoken word's outline.
     each((word, i) => tiles[i]!.outline && put(word, tiles[i]!.outline!, { uOpacity: around ? 1 - lit(word) : 1 }));
@@ -276,7 +281,7 @@ export class Captions {
     each((word, i) => {
       const { fill, active } = tiles[i]!;
       const look: Uniforms = around?.line === word.line ? { uInBox: true, uBox: area(around.rect), uRadius: around.radius } : { uMix: animation === 'highlight' ? lit(word) : 0 };
-      put(word, fill, { uOther: area(active), ...look });
+      put(word, fill, { uOther: area(active), uOpacity: bright(word), ...look });
     });
   }
 

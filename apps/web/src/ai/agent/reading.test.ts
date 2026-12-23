@@ -49,6 +49,18 @@ describe('the marketing library', () => {
   });
 });
 
+it('says which ads are out of date, and calls no translation so, which is never built again', async () => {
+  film = new Film();
+  const { scriptId, beats } = film.run('add_script', { title: 'Pans', beats: [{ role: 'hook', vo: 'Stop.', overlay: 'Stop', seconds: 2 }, { role: 'cta', overlay: 'Get the pan', seconds: 2 }] }) as unknown as { scriptId: string; beats: { id: string }[] };
+  film.run('build_ads', { scriptIds: [scriptId] });
+  film.run('duplicate_sequence', { name: 'In German' });
+  film.project = { ...film.project, sequences: { ...film.project.sequences, [film.seq.id]: { ...film.seq, language: 'de' } } };
+  const states = async () => { open(); return (await read('get_studio')).split('\n').filter((line) => line.startsWith('var_')).map((line) => line.replace(/^.*own\)/, '')); };
+  expect(await states()).toEqual(['', ' TRANSLATION']);
+  film.run('set_beat', { scriptId, beatId: beats[0]!.id, overlay: 'Stop it' });
+  expect(await states()).toEqual([' OUT OF DATE, different by now: script', ' TRANSLATION']);
+});
+
 it('reads clips of any timeline, and says of one that is gone that it is', async () => {
   const clip = getProject().sequences[second]!.tracks.flatMap((t) => t.clips).find((c) => c.kind === 'text')!;
   const [there, gone] = (await read('get_clip', { clipIds: [clip.id, 'clp_gone'] })).split('\n');

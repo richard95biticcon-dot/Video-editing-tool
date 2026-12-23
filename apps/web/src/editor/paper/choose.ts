@@ -1,10 +1,10 @@
 /** Claude makes the first cut: it reads what was said and chooses the lines, their order and the footage over them. */
 import { describeAsset, type Asset } from '@cutroom/core';
 import { z } from 'zod';
-import { ask, material } from '../../ai/claude';
+import { ask, askCost, material } from '../../ai/claude';
 import { ApiFailure } from '../../lib/api';
 import { getProject } from '../../state/project';
-import type { Entry, Script } from './lines';
+import { textOfLine, type Entry, type Script } from './lines';
 import { listFrom, sheetOf } from './sheet';
 
 const SYSTEM = `You make the first cut of raw footage. You get what was said on one or more recordings as numbered lines, in the order they were recorded, and a list of other footage. You choose which lines are used and in which order. The result is a draft that a person goes on working with.
@@ -29,6 +29,13 @@ const answer = z.object({
   leftOut: z.array(z.object({ from: z.number().int(), to: z.number().int().describe('Last line, inclusive.'), why: z.string().describe('Six words at most.') })).describe('Lines the person may miss, with the reason. Leave out what is plainly of no use.'),
   why: z.string().describe('Two or three plain sentences for the person: what the cut is about, how it runs, and what was given up.'),
 });
+
+/** How much there is to read, in letters. A number, the length and the name of whoever speaks stand beside every line. */
+export const lettersIn = (scripts: readonly Script[]): number => scripts.reduce((n, { lines }) => lines.reduce((sum, line) => sum + textOfLine(line).length + 25, n), 0);
+
+/** What it costs to ask, roughly, in dollars. */
+export const choosePrice = ({ letters, lines, footage, seconds }: { letters: number; lines: number; footage: number; seconds: number | null }): number =>
+  (lines ? askCost({ system: SYSTEM, prompts: [''], more: letters + footage * 200, answer: 1200 + 28 * (seconds ? Math.min(lines, seconds / 4) : lines) }) : 0);
 
 export async function chooseLines(scripts: readonly Script[], footage: readonly Asset[], { wish, seconds }: { wish: string; seconds: number | null }, signal: AbortSignal): Promise<{ entries: Entry[]; why: string }> {
   const { text, lines } = sheetOf(scripts);

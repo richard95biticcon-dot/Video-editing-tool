@@ -43,6 +43,11 @@ export function CameraPart({ asset, moment, moments, recipe }: { asset: Asset; m
     else run(edit.name, edit.input);
   };
   const mark = (inset: Area) => liveEdit(`camera ${asset.id}`, [{ name: 'set_asset', input: { assetIds: [asset.id], inset } }]);
+  const takeOff = () => {
+    setByHand('');
+    if (asset.inset) run('set_asset', { assetIds: [asset.id], inset: null });
+    useSearching.setState((s) => ({ missed: [...s.missed, asset.id] }));
+  };
 
   if (busy) return <div className={css.people}><ScanSearch size={15} /><p>Looking for the camera picture</p><Progress value={null} tone="ai" /></div>;
   const none = missed.includes(asset.id);
@@ -51,7 +56,10 @@ export function CameraPart({ asset, moment, moments, recipe }: { asset: Asset; m
       {asset.inset || byHand === asset.id ? (
         <>
           <AreaPicker asset={asset} at={(moment.start + moment.end) / 2} what="the camera picture" value={asset.inset ?? CORNER} onChange={mark} onDone={endLive} />
-          <p className={css.note}>{asset.inset ? 'The box belongs around the camera picture, inside its border.' : 'Put the box around the camera picture, inside its border.'}</p>
+          <div className={css.choice}>
+            <p className={css.note}>{asset.inset ? 'The box belongs around the camera picture, inside its border.' : 'Put the box around the camera picture, inside its border.'}</p>
+            <Button size="sm" title="Takes the box off this recording" onClick={takeOff}>There is none</Button>
+          </div>
         </>
       ) : (
         <div className={css.people}>

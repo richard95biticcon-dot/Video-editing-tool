@@ -51,7 +51,7 @@ export const repairTools = [
     name: 'respeak',
     changes: true,
     description:
-      'Says something else in place of words on the open timeline, without recording again: a wrong name, price or claim, a slip of the tongue. A voice speaks the new words, and they take the place of the old ones, as loud as those and with the sound of the same room. Words that take longer are spoken a little faster, then the timeline makes room; captions, transcript and everything behind them follow. Uses the voice that spoke for this person the last time. To sound like the person in the recording their own voice has to be copied, which only the person can do, under Generate, because its owner has to agree. The mouth in the picture still says the old words, and the answer says where.',
+      'Says something else in place of words on the open timeline, without recording again: a wrong name, price or claim, a slip of the tongue, or the same words in another voice. A voice speaks the new words, and they take the place of the old ones, as loud as those and with the sound of the same room. Words that take longer are spoken a little faster, then the timeline makes room; captions, transcript and everything behind them follow. Uses the voice that spoke for this person the last time. To sound like the person in the recording their own voice has to be copied, which only the person can do, under Generate, because its owner has to agree. The mouth in the picture still says the old words, and the answer says where.',
     input: z.object({
       assetId: id.describe('The recording the old words are in.'),
       from: word.describe('First word that is replaced, by its number from get_transcript.'),

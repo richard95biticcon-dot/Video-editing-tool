@@ -2,8 +2,9 @@
  * Cuts a piece of music to a length: it leaves out, or plays again, what lies between two places that sound alike, so that
  * its real ending comes last. Which places those are was found in the file; here the ones that add up are chosen.
  */
-import { clipEnd, positionOfSourceTime, sourceSpan } from './timeline';
-import type { Asset, Clip, Repeat, Repeats, Sequence, Track } from './types';
+import { exactFps } from './time';
+import { clearRange, clipEnd, positionOfSourceTime, sourceSpan } from './timeline';
+import type { Asset, Clip, Project, Repeat, Repeats, Sequence, Track } from './types';
 
 /** Where the music is left and where it carries on, seconds in the file. */
 export interface Jump extends Pick<Repeat, 'likeness' | 'same'> {
@@ -179,8 +180,8 @@ function routes(starts: readonly number[], moves: readonly Move[], low: number, 
 // ---------------------------------------------------------------------------------------------------------------------
 // Music on the timeline
 
-/** Where the picture is over, or everything but this track when there is none. */
-export function pictureEnd({ tracks }: Pick<Sequence, 'tracks'>, music: Track): number {
+/** Where the picture is over, or everything (but this music) when there is none. */
+export function pictureEnd({ tracks }: Pick<Sequence, 'tracks'>, music?: Track): number {
   const last = (some: Track[]) => Math.max(0, ...some.flatMap((t) => t.clips.map(clipEnd)));
   return last(tracks.filter((t) => t.kind === 'video')) || last(tracks.filter((t) => t !== music));
 }
@@ -203,6 +204,22 @@ export function musicEnding(asset: Asset, last: Clip, fps: number): { at: number
   const { end, fades } = asset.repeats ?? { end: asset.duration, fades: asset.duration - 0.4 };
   const own = !last.reversed && last.sourceIn + sourceSpan(last, fps) >= fades - 0.05;
   return { own, at: Math.min(clipEnd(last), own ? Math.ceil(positionOfSourceTime(last, end, fps)) : Infinity) };
+}
+
+/**
+ * Stops the music of a track at a frame. Where it came to its own ending until now, it would break off in the middle of the tune, so it fades out.
+ * What was cut off before stays that way, because a video that loops may be meant to.
+ */
+export function stopMusic({ assets }: Pick<Project, 'assets'>, track: Track, at: number, fps: number, newId: () => string): void {
+  const ends = (clip: Clip | undefined): boolean => {
+    const asset = assets[clip?.assetId ?? ''];
+    return !!asset && musicEnding(asset, clip!, fps).own;
+  };
+  const whole = ends(track.clips.at(-1));
+  clearRange(track, at, Number.MAX_SAFE_INTEGER, fps, newId);
+  const last = track.clips.at(-1);
+  if (!whole || !last || clipEnd(last) < at || last.audio.fadeOut || ends(last)) return;
+  last.audio.fadeOut = Math.min(Math.round(1.5 * exactFps(fps)), last.duration);
 }
 
 export type Heard = 'no' | 'hardly' | 'maybe';

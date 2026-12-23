@@ -71,9 +71,13 @@ function Name({ voice, others, assetId, share }: { voice: Voice; others: Voice[]
 }
 
 /** The people a recording is about, as far as its words tell them apart. */
-export function useMainVoices(asset: Asset | undefined): string[] {
+export function useMainVoices(asset: Asset | undefined): Voice[] {
   const words = useSpoken(asset);
-  return useMemo(() => (words ? mainVoices(words) : []), [words]);
+  const people = useProject((p) => p.people);
+  return useMemo(() => {
+    const main = new Set(words ? mainVoices(words) : []);
+    return main.size ? voicesIn(people ? { people } : {}, words!).filter((v) => main.has(v.name)) : [];
+  }, [words, people]);
 }
 
 /** Whom the picture follows, for the places where somebody is seen who does not speak. What is put right there holds for all clips of the recording. */
@@ -87,7 +91,7 @@ export function WhoRow({ asset }: { asset: Asset }) {
     <div className={css.whoRow}>
       <ScanFace size={15} />
       <p>
-        {several ? `Goes by who speaks: ${list(voices)}.` : 'The words do not say who speaks, so it goes by whose mouth moves.'}
+        {several ? `Goes by who speaks: ${list(voices.map((v) => v.name))}.` : 'The words do not say who speaks, so it goes by whose mouth moves.'}
         {several && known?.open && <small>{known.text}</small>}
       </p>
       {several ? <Button size="sm" onClick={() => openWho(asset.id)}>Who is who</Button> : <Button size="sm" onClick={() => goTo('source')}>To the source</Button>}

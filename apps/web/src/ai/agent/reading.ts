@@ -39,11 +39,13 @@ function describePosts({ sequences }: Project): string[] {
   return [...groups].map(([texts, ids]) => `Post texts of ${ids.join(', ')}:\n${texts}`);
 }
 
-/** What was changed in the studio since an ad was built, and whether building it again would cost somebody their work. */
+/** What was changed in the studio since an ad was built, and whether building it again would cost somebody their work. A translation is never built from the plan. */
 function builtState(project: Project, sequenceId: string): string {
   const seq = project.sequences[sequenceId];
-  const changed = seq ? changesIn(project, seq) : [];
-  return `${changed.length ? ` OUT OF DATE, different by now: ${changed.join(', ')}` : ''}${seq && holdsWork(seq, 'plan') ? ' WORKED ON since it was built' : ''}`;
+  if (!seq) return '';
+  if (seq.language !== undefined) return ' TRANSLATION';
+  const changed = changesIn(project, seq);
+  return `${changed.length ? ` OUT OF DATE, different by now: ${changed.join(', ')}` : ''}${holdsWork(seq, 'plan') ? ' WORKED ON since it was built' : ''}`;
 }
 
 const NEEDS: Record<Need, string> = {

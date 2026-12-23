@@ -90,6 +90,19 @@ describe('edits that cut speech', () => {
     expect(seen(e, scenes).every(([, frames]) => frames > 15)).toBe(true);
   });
 
+  it('leave none where the AI cuts by times it has read, while the marks of a person are exact', () => {
+    const cut = (actor: 'ai' | 'human', start: number) => {
+      const e = make([], talk);
+      e.run('add_clip', { assetId: 'ast_tall', at: 10, to: 3 });
+      e.run('delete_ranges', { ranges: [{ start: 6.1, end: 9.9 }, { start, end: 12 }] }, { actor });
+      return e.layout('main');
+    };
+    expect(cut('human', 10.1)).toEqual([[0, 183], [183, 186], [186, 189], [189, 219]]);
+    expect(cut('ai', 10.1)).toEqual([[0, 183], [183, 213]]);
+    // A quick shot is no mistake.
+    expect(cut('ai', 10.3)).toEqual([[0, 183], [183, 192], [192, 222]]);
+  });
+
   it('change the size of the picture together with the camera', () => {
     const e = make([5.2], talk);
     e.run('punch_ins', { splitSentences: true, minSeconds: 1 });

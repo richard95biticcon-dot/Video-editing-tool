@@ -1,6 +1,6 @@
 /** Everything about one finished clip that does not need the timeline. */
 import {
-  allClips, ASPECTS, aspectOf, captionPreset, clipsThatDiffer, clipSource, facesKnown, finishedClips, headlineOf, wordsText, wornCaptions, wornHeadline, type CaptionStyle, type Clip, type Sequence, type Track,
+  allClips, ASPECTS, aspectOf, captionPreset, clipsThatDiffer, clipSource, facesKnown, finishedClips, headlineOf, inSpeakerColor, wordsText, wornCaptions, wornHeadline, type CaptionStyle, type Clip, type Sequence, type Track,
 } from '@cutroom/core';
 import { CLIP_CTAS, getCta } from '@cutroom/core/marketing';
 import { Captions, Copy, MoreHorizontal, Paintbrush, RefreshCw, ScanFace, SlidersHorizontal, SquarePen, TextSearch, Trash2, Upload, X } from 'lucide-react';
@@ -9,6 +9,7 @@ import { captionTimeline } from '../../ai/actions';
 import { GetTimelineWords } from '../../editor/panels/transcript/GetTimelineWords';
 import { useHeard } from '../../editor/panels/transcript/heard';
 import { placeText } from '../../editor/panels/transcript/text';
+import type { Voice } from '../../editor/panels/transcript/voices';
 import { openWho } from '../../editor/who/WhoDialog';
 import { CaptionSample, TextSample } from '../../kit';
 import { go, projectPath } from '../../lib/router';
@@ -90,7 +91,7 @@ function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; ma
   // There is nothing else to look at while a recording that is only sound plays.
   const source = project.assets[moment.assetId];
   const onlySound = source?.kind === 'audio';
-  const several = useMainVoices(source).length > 1 && !onlySound;
+  const voices = useMainVoices(source);
   const { missing } = useHeard();
   const write = () => {
     setBusy(true);
@@ -102,11 +103,11 @@ function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; ma
         {headline ? <Headline seq={seq} clip={headline} onlySound={onlySound} /> : <Button size="sm" onClick={() => run('set_headline', { text: moment.headline || moment.title })}>Add a headline</Button>}
       </Part>
       <Part title="Captions">
-        {track ? <Spoken seq={seq} track={track} /> : missing.length ? <GetTimelineWords assets={missing} action="Write captions" onReady={write} />
+        {track ? <Spoken seq={seq} track={track} voices={voices} /> : missing.length ? <GetTimelineWords assets={missing} action="Write captions" onReady={write} />
           : <Button size="sm" busy={busy} icon={<Captions size={13} />} onClick={write}>Write captions</Button>}
       </Part>
       {(track || headline) && <OthersToo seq={seq} />}
-      {several && (
+      {voices.length > 1 && !onlySound && (
         <Part title="Who is on screen">
           <p className={css.hint}>Is somebody shown who does not speak? Say once who is who, and every clip of this recording goes by it.</p>
           <Button size="sm" icon={<ScanFace size={13} />} onClick={() => openWho(moment.assetId)}>Who is who</Button>
@@ -194,10 +195,12 @@ function Headline({ seq, clip, onlySound }: { seq: Sequence; clip: Clip; onlySou
   );
 }
 
-function Spoken({ seq, track }: { seq: Sequence; track: Track }) {
+function Spoken({ seq, track, voices }: { seq: Sequence; track: Track; voices: Voice[] }) {
   const project = useProject((p) => p);
   const now = track.captionStyle ?? captionPreset('punch');
   const style = useMemo(() => (track.captionStyle ? wornCaptions(project, seq, track) : now), [project, seq, track]);
+  const bySpeaker = now.speakerColors ?? false;
+  const first = bySpeaker ? project.people?.[track.clips[0]?.caption?.speaker ?? ''] : undefined;
   const words = wordsText(track.clips.slice(0, 4).flatMap((c) => c.caption?.words ?? [])).split(' ').slice(0, 10);
   const change = (fields: Partial<CaptionStyle>) => liveEdit(`captions ${Object.keys(fields).join()}`, [{ name: 'set_caption_style', input: { style: fields } }]);
   const reset = () => runTogether('Caption style', (o) => {
@@ -205,10 +208,11 @@ function Spoken({ seq, track }: { seq: Sequence; track: Track }) {
     run('place_captions', {}, o);
   });
   return (
-    <Sample label="Change how the captions look" sample={<CaptionSample style={now} words={words} scale={0.2} />}>
+    <Sample label="Change how the captions look" sample={<CaptionSample style={first ? inSpeakerColor(now, first.color) : now} words={words} scale={0.2} />}>
       <CaptionLooks
         style={style} y={now.y} free={style.y === captionPreset(style.preset).y} words={words} onChange={change} onWords={(maxWords) => run('set_caption_style', { style: { maxWords } })}
         onFree={() => run('place_captions', {})} onPreset={(preset) => run('set_caption_style', { preset })} onReset={reset} onSaved={(item) => void applyCaptionStyle(item)}
+        speakers={{ on: bySpeaker, people: voices, onChange: (on) => void run('color_captions_by_speaker', { on }) }}
       />
     </Sample>
   );

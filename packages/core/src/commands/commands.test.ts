@@ -185,6 +185,25 @@ describe('cutting', () => {
     expect(e.track('main').clips.map((c) => c.sourceIn)).toEqual([0, 2, 7]);
   });
 
+  it('fades music out that came to its own ending until the video got shorter', () => {
+    const make = (to: number) => {
+      const e = new Editor();
+      const { clipId } = e.run('add_clip', { assetId: 'ast_wide', to });
+      e.run('add_clip', { assetId: 'ast_music', to });
+      const music = () => e.track('music').clips.map((c) => [c.duration, c.audio.fadeOut]);
+      expect(music()).toEqual([[to * 30, 0]]);
+      return { e, clipId, music };
+    };
+    const [cut, trimmed, off] = [make(30), make(30), make(20)] as const;
+    cut.e.run('delete_ranges', { ranges: [{ start: 10, end: 30 }] });
+    expect(cut.music()).toEqual([[300, 45]]);
+    trimmed.e.run('trim_clip', { clipId: trimmed.clipId, end: 20 });
+    expect(trimmed.music()).toEqual([[600, 45]]);
+    // Cut off in the middle before: a video that loops may be meant that way.
+    off.e.run('delete_ranges', { ranges: [{ start: 10, end: 12 }] });
+    expect(off.music()).toEqual([[540, 0]]);
+  });
+
   it('rolls, slips and slides without moving anything else', () => {
     const e = new Editor();
     const ids = [1, 20, 40].map((from) => e.run('add_clip', { assetId: 'ast_wide', from, to: from + 3 }).clipId);
@@ -271,6 +290,18 @@ describe('time', () => {
   });
 });
 
+it('lets a handle, a logo or a bar stay until the picture ends, to the frame', () => {
+  const e = new Editor();
+  e.run('add_clip', { assetId: 'ast_wide', from: 0, to: 4.47 });
+  e.run('add_clip', { assetId: 'ast_music', at: 0, to: 20, role: 'music' });
+  const ids = [
+    e.run('add_text', { text: '@handle', at: 0, toEnd: true }), e.run('add_clip', { assetId: 'ast_still', toEnd: true, role: 'overlay' }),
+    e.run('add_shape', { shape: 'progress', at: 1, toEnd: true }),
+  ].map((made) => made.clipId);
+  expect(ids.map((id) => [e.clip(id).start, clipEnd(e.clip(id))])).toEqual([[0, 134], [0, 134], [30, 134]]);
+  expect(() => e.run('add_text', { text: 'Late', at: 30, toEnd: true })).toThrow('The video ends before 30 s.');
+});
+
 describe('putting something else in a clip', () => {
   it('leaves nothing of the scene that was in it, and changes nothing else about the clip', () => {
     const e = new Editor();
@@ -326,6 +357,22 @@ describe('putting something else in a clip', () => {
     const { beats } = e.run<{ beats: { id: string }[] }>('add_script', { title: 'PAS', beats: [{ role: 'demo', vo: 'Look.', seconds: 2, assetId: 'ast_wide' }] });
     e.run('replace_media', { insteadOf: 'ast_wide', assetId: 'ast_tall' }, { actor: 'ai' });
     expect(e.lastNotes.join(' ')).toContain(`the plan names it for ${beats[0]!.id}`);
+  });
+
+  it('says what is not heard any more of a longer voice, and that the captions run with the old one', () => {
+    const said = (pace: number) => 'It works in two weeks.'.split(' ').map((text, i) => ({ text, start: i * pace, end: (i + 0.9) * pace }));
+    const spoken = (assetId: string, pace: number) => ({ assetId, language: 'en', provider: 'test', words: said(pace) });
+    const e = new Editor({ transcripts: { ast_voice: spoken('ast_voice', 0.5), ast_slow: spoken('ast_slow', 0.8), ast_quick: spoken('ast_quick', 0.4) } });
+    e.run('add_assets', { assets: ['ast_slow', 'ast_quick'].map((id) => ({ ...e.project.assets.ast_voice!, id, name: id })) });
+    const { clipId } = e.run('add_clip', { assetId: 'ast_voice', to: 2.5, role: 'voice' });
+    const swap = (assetId: string, actor: 'ai' | 'human') => { e.run('replace_media', { clipIds: [clipId], assetId }, { actor }); return e.lastNotes; };
+    expect(swap('ast_slow', 'human')).toEqual(['"ast_slow" is longer than its place, so its end is not heard: "weeks". Make the clip longer.']);
+    swap('ast_voice', 'human');
+    e.run('add_captions', {});
+    expect(swap('ast_quick', 'ai')).toEqual(['The captions there still run with the recording before. respeak does this better for a line, and renew_ads with only "voices" for an ad.']);
+    // Who shows only a part of a recording wants no more of it.
+    e.run('trim_clip', { clipId, to: 1 });
+    expect(swap('ast_slow', 'human').join(' ')).not.toContain('not heard');
   });
 
   it('tells the AI which words nobody can read on the new picture', () => {
@@ -669,6 +716,20 @@ describe('speech', () => {
     expect(after.map((w) => w.text).join(' ')).toContain('Loomwell really works');
     expect(after[0]!.start).toBeCloseTo(before[0]!.start);
     expect(after[after.length - 1]!.end).toBeCloseTo(before[before.length - 1]!.end);
+  });
+
+  it('finds the words of a title as they read, calls it by the new ones, and names the titles there are when it finds none', () => {
+    const e = make();
+    const { clipId } = e.run('add_text', { text: '*20% off* until Sunday', at: 0 });
+    e.run('add_captions', { preset: 'clean', maxWords: 8 });
+    e.run('replace_words', { find: '20% off until sunday', replace: '*Free* engraving', titles: true });
+    expect([e.clip(clipId).text!.text, e.clip(clipId).name]).toEqual(['*Free* engraving', 'Free engraving']);
+    // Captions have no stars: their words are coloured one by one.
+    e.run('replace_words', { find: 'this works', replace: '*this* really works' });
+    expect(e.track('captions').clips[0]!.caption!.words.map((w) => w.text).join(' ')).toContain('this really works');
+    const wrong = { find: '30% off', replace: 'x' };
+    expect(() => e.run('replace_words', wrong)).toThrow(/^"30% off" does not appear in captions or titles\.$/);
+    expect(() => e.run('replace_words', wrong, { actor: 'ai' })).toThrow(expect.objectContaining({ hint: 'The titles say: "*Free* engraving".' }));
   });
 });
 

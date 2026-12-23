@@ -1,5 +1,5 @@
 /** Tools that bring media into the project: generating it, finding it, reading it off the web, and measuring what is there. */
-import { bringsVoice, castOf, describeAsset, findClip, languageName, quote, spokenLevels, STUDIO_PARTS, studioFindings, type Asset, type BeatSource, type Capability, type FreeSound, type Job, type ModelInfo, type ModelParam, type Project, type StockItem, type Voice } from '@cutroom/core';
+import { bringsVoice, castOf, changesIn, describeAsset, findClip, hasResults, languageName, quote, spokenLevels, STUDIO_PARTS, studioFindings, whyNotBuilt, type Asset, type BeatSource, type Capability, type FreeSound, type Job, type ModelInfo, type ModelParam, type Project, type StockItem, type Voice } from '@cutroom/core';
 import { z } from 'zod';
 import { api, ApiFailure } from '../../lib/api';
 import { list, plural } from '../../lib/format';
@@ -82,9 +82,12 @@ export function describeAbilities(): string {
     const names = list([...new Set(modelsFor(c).map((m) => settings?.providers.find((p) => p.id === m.provider)?.name ?? m.provider))], 'or');
     if (names && !can.includes(c)) missing.set(names, [...(missing.get(names) ?? []), c]);
   }
+  const needs = [...missing].map(([names, jobs]) => `${jobs.join(', ')} (${names})`);
+  const stock = settings?.providers.filter((p) => p.id === 'pexels' || p.id === 'pixabay') ?? [];
+  if (stock.length && !stock.some((p) => p.hasKey)) needs.push(`stock footage and photos (${list(stock.map((p) => p.name), 'or')}, the key is free)`);
   return [
     can.length ? `Can be made now, free: ${free.join(', ') || 'nothing'}. For money: ${paid.join(', ') || 'nothing'}.` : 'Nothing can be made now: no keys are connected.',
-    missing.size ? `Needs a key first: ${[...missing].map(([names, jobs]) => `${jobs.join(', ')} (${names})`).join('; ')}.` : '',
+    needs.length ? `Needs a key first: ${needs.join('; ')}.` : '',
   ].filter(Boolean).join('\n');
 }
 
@@ -126,6 +129,9 @@ interface Order {
   request: MakeRequest;
 }
 
+/** Directions for a voice, such as [excited] or <#0.4#>. Nobody hears them, so they belong in no name. */
+const DIRECTIONS = /\s*(\[[^\]]*\]|[<‹][^>›]*[>›])\s*/g;
+
 /** Fills in what a person would expect without saying: the shape of the open video, its voice, the line that is to be spoken, a length that covers the gap. */
 function orderFor(item: Item, project: Project): Order {
   const { capability, image, endImage, video, audio, references, hookId, beatId = hookId, place: at, tags } = item;
@@ -137,7 +143,8 @@ function orderFor(item: Item, project: Project): Order {
   const settings = fittingSettings(model, at?.duration, capability === 'outpaint-video' ? project.assets[video ?? ''] : undefined);
   const filed = item.role ?? ROLES[capability];
   const prompt = item.prompt ?? (capability === 'voiceover' ? card?.vo.trim() : undefined);
-  const name = item.name ?? (card ? short(`${card.name}: ${prompt ?? card.visual}`, 60) : undefined);
+  const told = capability === 'voiceover' ? prompt?.replace(DIRECTIONS, ' ').trim() : prompt;
+  const name = item.name ?? (card ? short(`${card.name}: ${told || card.visual}`, 60) : undefined);
   const request: MakeRequest = {
     capability, modelId: model.id, params: { ...settings, ...item.params }, ...(name ? { name } : {}),
     ...(prompt ? { prompt } : {}), ...(Object.keys(inputs).length ? { inputs } : {}), ...(filed ? { role: filed } : {}), ...(tags ? { tags } : {}),
@@ -167,6 +174,13 @@ function deliver({ item, card }: Order, asset: Asset, { how }: Hands): string {
   if (!now || ((source === 'voice' || speaks) && now.vo !== card.vo)) return ` It is not on ${card.id}, which was changed in the meantime.`;
   if (now.assetId !== asset.id && now.voAssetId !== asset.id) setCard(now, source === 'voice' ? { voAssetId: asset.id } : { assetId: asset.id, sourceIn: 0, source, ...(speaks ? { voAssetId: asset.id, sourceOut: null } : {}) }, how);
   return ` It is on ${card.id} now.`;
+}
+
+/** Which finished ads still play what their lines were recorded with before. */
+function behind(): string {
+  const project = getProject();
+  const old = Object.values(project.sequences).filter((seq) => changesIn(project, seq).includes('voices') && !whyNotBuilt(project, seq) && !hasResults(project, seq.id));
+  return old.length ? `\n${plural(old.length, 'finished ad')} still ${old.length > 1 ? 'have' : 'has'} older recordings: ${old.map((seq) => seq.id).join(', ')}. renew_ads puts the new ones in.` : '';
 }
 
 /** It is made and paid for, whatever goes wrong with it afterwards. Whoever does not hear that would order it again. */
@@ -259,7 +273,8 @@ export const makingTools = [
           return `${quote(name)}: ready, ${made.id}, ${lengthOf(made)}.${using(() => deliver(order, made, hands))}${put}`;
         }, (error: unknown) => `${quote(name)}: failed. ${failure(error)}`);
       });
-      return { text: (await Promise.all(lines)).join('\n'), clipIds };
+      const text = (await Promise.all(lines)).join('\n');
+      return { text: `${text}${wait && orders.some(({ card, item }) => card && cardSource(item.capability) === 'voice') ? behind() : ''}`, clipIds };
     },
   }),
 
@@ -305,7 +320,8 @@ export const makingTools = [
       const voices = (await api.voices(provider, getProject().id)).map((voice) => ({ voice, hits: wanted.filter((w) => voiceWords(voice).some((word) => word.startsWith(w))).length }));
       if (!voices.length) return 'There are no voices to choose from.';
       const most = Math.max(...voices.map((v) => v.hits));
-      const best = voices.filter((v) => v.hits === most).slice(0, 60).map(({ voice: v }) => `${v.id} (${v.provider}) ${v.name}: ${v.about}`).join('\n');
+      const { kind, ad } = getProject();
+      const best = voices.filter((v) => v.hits === most).slice(0, 60).map(({ voice: v }) => `${v.id} (${v.provider}) ${v.name}: ${v.about}${kind === 'ad' && v.id === ad.voice.voiceId ? ', SPEAKS IN THE ADS NOW' : ''}`).join('\n');
       return most === wanted.length ? best : `No voice is described with ${most ? 'all of ' : ''}these words. The models speak the language of the text all the same, often with the accent of the voice. ${most ? 'These come closest' : 'These are there'}:\n${best}`;
     },
   }),
@@ -365,7 +381,7 @@ export const makingTools = [
   tool({
     name: 'remake_clip',
     changes: true,
-    description: 'Changes the picture or sound inside a clip with AI and puts the result in its place, keeping its position, timing and effects: restyle, edit, sharpen, clean up speech, let somebody else say the same words with the same pauses and feeling (change-voice; the voice is a setting, see get_models and get_voices), or make lips match a new voice line (lipsync, with audio). erase-from-video takes one thing out of a video or picture; the prompt only names it, such as "cup". outpaint-video paints more of the scene around a video or picture that does not have the shape of the frame, until it fills it with nothing cut off; the prompt says what belongs there, and zoom, place and crop start again. For grain, flicker or slow motion that stutters use repair_picture: it is free.',
+    description: 'Changes the picture or sound inside a clip with AI and puts the result in its place, keeping its position, timing and effects: restyle, edit (change one thing, such as a shirt or its color), sharpen, clean up speech, let somebody else say the same words with the same pauses and feeling (change-voice; the voice is a setting, see get_models and get_voices), or make lips match a new voice line (lipsync, with audio). To remove an object from a video or picture use erase-from-video; the prompt only names it, such as "cup". outpaint-video paints more of the scene around a video or picture that does not have the shape of the frame, until it fills it with nothing cut off; the prompt says what belongs there, and zoom, place and crop start again. For grain, flicker or slow motion that stutters use repair_picture: it is free.',
     input: z.object({
       clipId: id,
       capability: z.enum(['edit-image', 'upscale-image', 'edit-video', 'erase-from-video', 'outpaint-video', 'upscale-video', 'clean-voice', 'change-voice', 'lipsync', 'image-to-video']),
@@ -514,7 +530,7 @@ export const makingTools = [
   tool({
     name: 'import_from_web',
     changes: true,
-    description: 'Downloads files from the web into the library: by the address of the file, such as the product pictures found with read_web_page, or by a sharing link of Google Drive or Dropbox. The web page or feed (RSS) of a podcast, or its page on Apple Podcasts, gives the list of its episodes instead, each with the address to call this with next. Folders and sites that allow no downloads, such as YouTube, are refused: tell the person what the answer says to do instead, and look for no way around it. Only for material the person owns or may use.',
+    description: 'Downloads files from the web into the library, a video, picture or sound: by the address (URL) of the file, such as the product pictures found with read_web_page, or by a sharing link of Google Drive or Dropbox. The web page or feed (RSS) of a podcast, or its page on Apple Podcasts, gives the list of its episodes instead, each with the address to call this with next. Folders and sites that allow no downloads, such as YouTube, are refused: tell the person what the answer says to do instead, and look for no way around it. Only for material the person owns or may use.',
     input: z.object({ files: z.array(z.object({ url: z.string().url().max(4000), name: z.string().max(200).optional() })).min(1).max(20), role: role.optional(), find: z.string().max(100).optional().describe('Words from the title of an episode, for a podcast with many') }),
     title: ({ files }) => `Downloading ${plural(files.length, 'file')}`,
     async run({ files, role, find }, hands) {

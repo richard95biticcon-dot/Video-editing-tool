@@ -96,7 +96,18 @@ describe('findInset', () => {
       return Math.hypot(x - cx, y - cy) < r ? person(8)(Math.round(x), Math.round(y), f) : null;
     };
     const face = faceIn(place);
+    expect(aroundFace(face)).toMatchObject({ x: expect.closeTo(0.83, 1), width: expect.closeTo(0.1, 1) });
     expect(findInset(film([round, editor]), face)).toEqual(aroundFace(face));
+  });
+
+  it('takes nobody who sits in the film itself for a camera picture', () => {
+    const room = film([(x, y, f) => person(4)(x, y, f)]);
+    // The close shot and the wide one of a conversation, somebody at the side of the frame, and a large face in the corner.
+    for (const [x, y, h] of [[0.594, 0.545, 0.287], [0.29, 0.52, 0.16], [0.88, 0.45, 0.14], [0.78, 0.6, 0.26]] as const) {
+      const face = { x, y, w: h * 0.56, h };
+      expect(findInset(room, face), `${x}, ${y}`).toBeNull();
+      expect(findInset(room.slice(0, 1), face), `${x}, ${y}, one look`).toBeNull();
+    }
   });
 
   it('finds nothing where there is nothing', () => {

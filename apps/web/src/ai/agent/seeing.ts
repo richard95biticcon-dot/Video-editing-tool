@@ -36,7 +36,7 @@ export const seeingTools = [
     name: 'follow_thing',
     changes: true,
     description:
-      'Follows one thing in a video through every frame, forwards and backwards from the moment you point it out, and lets something go along with it: blur, pixelate or cover it (number plates, screens, logos, names), a correction of light and colour for it alone or for everything but it (a face in the shade, a product that should stand out, an eye led by darkening the rest), a mask that shows nothing else, clips from a track above that stick to it (texts, stickers, pictures), or a new title that is a label for it. Point at it with a box: look at the frame first, at a moment when all of it can be seen well. It finds the thing again after it was covered for a while, and says where it was lost, why, and from when on it may be something else. For faces use hide_faces. The path becomes ordinary keyframes.',
+      'Tracks one object in a video through every frame, forwards and backwards from the moment you point it out, and lets something go along with it: blur, pixelate or cover it (number plates, screens, logos, names), a correction of light and colour for it alone or for everything but it (a face in the shade, a product that should stand out, an eye led by darkening the rest), a mask that shows nothing else, clips from a track above that stick to it (texts, stickers, pictures), or a new title that is a label for it. Point at it with a box: look at the frame first, at a moment when all of it can be seen well. It finds the thing again after it was covered for a while, and says where it was lost, why, and from when on it may be something else. For faces use hide_faces. The path becomes ordinary keyframes.',
     input: z.object({
       clipId: id.describe('The video or picture clip that shows the thing.'),
       at: z.number().min(0).describe('Seconds on the timeline: the moment the box belongs to.'),
@@ -178,7 +178,7 @@ export const seeingTools = [
   tool({
     name: 'hide_faces',
     changes: true,
-    description: 'Finds the faces in videos and pictures and hides them wherever they go, so that nobody can be recognised: everybody, or only some people, with their numbers from list_faces. Say afterwards that a face that is turned away or very small can be missed, and that the person should watch it once.',
+    description: 'Finds every face in videos and pictures and hides it with a blur, pixels or a cover wherever it goes, so that nobody can be recognised: everybody, or only some people, with their numbers from list_faces. Say afterwards that a face that is turned away or very small can be missed, and that the person should watch it once.',
     input: z.object({
       clipIds,
       faces: z.array(z.number().int().min(1)).min(1).optional().describe('Numbers from list_faces, to hide only these people. One clip only.'),
@@ -217,7 +217,7 @@ export const seeingTools = [
   tool({
     name: 'steady_shot',
     changes: true,
-    description: 'Takes the shake out of handheld videos. It measures how the camera moved in every frame, smooths that, and shows the picture a little closer so that no edge can be seen; it tells you how much closer. 0.5 keeps the way a person moves with the camera, 1 is close to a tripod. It cannot repair blur or a rolling, wobbling picture. Look at the clip afterwards: heads and text near the edge may be cut off.',
+    description: 'Stabilizes a shaky, handheld video. It measures how the camera moved in every frame, smooths that, and shows the picture a little closer so that no edge can be seen; it tells you how much closer. 0.5 keeps the way a person moves with the camera, 1 is close to a tripod. It cannot repair blur or a rolling, wobbling picture. Look at the clip afterwards: heads and text near the edge may be cut off.',
     input: z.object({ clipIds, strength: z.number().min(0.05).max(1).default(0.5), off: z.boolean().default(false).describe('Takes the steadying away again.') }),
     title: ({ clipIds: ids, off }) => `${off ? 'No longer steadying' : 'Steadying'} ${ids.length > 1 ? plural(ids.length, 'clip') : `"${nameOf(ids[0]!)}"`}`,
     async run({ clipIds: ids, strength, off }, { how, signal }) {

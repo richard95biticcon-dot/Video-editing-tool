@@ -14,6 +14,12 @@ export const PLACES: PostPlace[] = [
   { id: 'linkedin', name: 'LinkedIn', most: 3000 }, { id: 'x', name: 'X', most: 280 }, { id: 'facebook', name: 'Facebook', most: 5000 },
 ];
 
+/** What can be used of it: a text for every place that got one, no longer than it may be there. */
+export const readPosts = (posts: Posts, places: readonly PostPlace[]): Posts => Object.fromEntries(places.flatMap((p) => {
+  const [text, title] = [posts[p.id]?.text.trim() ?? '', posts[p.id]?.title.trim() ?? ''];
+  return text ? [[p.id, { title: title.slice(0, p.title ?? 0), text: text.slice(0, p.most) }]] : [];
+}));
+
 /** The sentences heard on a finished clip, in order. A teaser is a line from further on, so it is not repeated. */
 export function heardOn(project: Project, seq: Sequence, transcripts: Transcripts): string[] {
   const seen = new Set<string>();

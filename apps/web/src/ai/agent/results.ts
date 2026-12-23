@@ -36,7 +36,7 @@ export const resultTools = [
   tool({
     name: 'read_ad_results',
     description:
-      'How the ads of this project did: which hook, angle, script or ad won, how sure that is, where the others lose people, and what to test next. The app compares them with a statistical test, so go by its verdict and never name a winner that it does not name. Use it when the person asks what worked, or gives you numbers from Meta, TikTok or Google: pass their table in `table` as it stands, with its header row, and it replaces the numbers from before.',
+      'How the ads of this project did: which hook, angle, script or ad won, how sure that is, where the others lose people, and what to test next. The app compares them with a statistical test, so go by its verdict and never name a winner that it does not name. Use it when the person asks what worked, or gives you numbers from Meta, TikTok or Google: pass their spreadsheet or table in `table` as it stands, with its header row, and it replaces the numbers from before.',
     input: z.object({
       table: z.string().max(200_000).optional().describe('CSV, or cells separated by tabs. Copy it, do not tidy it up. Leave it out to read the results that are there.'),
       source: z.string().max(200).default('').describe('Where the table comes from, e.g. "Meta, 1 to 14 December".'),

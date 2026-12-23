@@ -3,13 +3,14 @@
  * on in a player wants whole lines that stay for long enough to be read, so the same words are laid out again, the way subtitlers do it.
  */
 import { coveredWords, shownWords } from './bleep';
-import { ENDS_CLAUSE, ENDS_SENTENCE, untangled, UNSPACED, WEAK_ENDING } from './captions';
+import { breakCost, ENDS_SENTENCE, untangled, UNSPACED, type Said } from './captions';
 import type { Transcripts } from './commands/define';
 import type { Cue } from './subtitles';
 import { exactFps } from './time';
 import { clipEnd, sequenceDuration, sourceSpan } from './timeline';
 import { audibleClips, timelineWords, type Range } from './transcripts';
 import type { Clip, Project, Sequence } from './types';
+import { partWell } from './util';
 
 /** Letters in a line. There are two lines at the most. */
 const LINE = 42;
@@ -22,18 +23,6 @@ const [HOLD, GAP, STILL] = [0.3, 0.08, 0.5];
 /** Seconds. Words that begin this much before others are over are said at the same time. */
 const AT_ONCE = 0.15;
 
-interface Said {
-  text: string;
-  start: number;
-  end: number;
-  speaker?: string | undefined;
-}
-
-/** Words that begin something, so a line may end before them. Short words that belong to the next one must not end a line in any language. */
-const OPENS = new Set(['and', 'but', 'or', 'so', 'because', 'that', 'which', 'who', 'when', 'where', 'while', 'if', 'than', 'as', 'with', 'for', 'from', 'to', 'in', 'on', 'at', 'by', 'of', 'about', 'into', 'until', 'after', 'before', 'without', 'like']);
-const CLINGS = new Set([...WEAK_ENDING, 'as', 'by', 'from', 'than', 'if', 'so', 'because', 'his', 'her', 'their', 'its', 'we', 'you', 'he', 'she', 'they', 'it', 'this', 'these', 'very', 'no', 'not', 'who', 'which', 'when', 'where', 'was', 'were', 'are', 'be', 'have', 'has', 'had', 'can', 'will', 'would', 'into', 'about']);
-const bare = (text: string): string => text.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
-
 /** Scripts without spaces, with the signs between their words. Those of East Asia are twice as wide as other letters. */
 const TIGHT = new RegExp(`${UNSPACED.source}|[\u3000-\u303f\uff00-\uffef]`);
 const WIDE = /[\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/g;
@@ -42,15 +31,6 @@ const written = (words: readonly Said[]): string => words.reduce((line, { text }
   const next = text.trim();
   return line + (line && next && !(TIGHT.test(line.at(-1)!) && TIGHT.test(next[0]!)) ? ' ' : '') + next;
 }, '');
-
-/** What it costs to break between two words: nothing where a sentence is over, much where a phrase is torn apart. */
-function tear(before: Said, after: Said): number {
-  const silence = after.start - before.end;
-  if (ENDS_SENTENCE.test(before.text) || before.speaker !== after.speaker) return 0;
-  if (ENDS_CLAUSE.test(before.text) || silence > 0.6) return 0.6;
-  const last = bare(before.text);
-  return (silence > 0.25 ? 1 : OPENS.has(bare(after.text)) ? 1.4 : 3) + (CLINGS.has(last) ? 2.5 : last.length < 4 ? 0.8 : 0);
-}
 
 /** The words in one line or two, or null when they do not fit. Two people get a line each. */
 function set(words: readonly Said[]): string | null {
@@ -67,7 +47,7 @@ function set(words: readonly Said[]): string | null {
     const [first, second] = lines.map(widthOf) as [number, number];
     if (first > LINE || second > LINE) continue;
     // Two lines of about one length are read at a glance, and the lower one may be the longer one.
-    const price = tear(words[at - 1]!, words[at]!) + (Math.abs(first - second) / LINE) * 2 + (first > second ? 0.2 : 0);
+    const price = breakCost(words[at - 1]!, words[at]!) + (Math.abs(first - second) / LINE) * 2 + (first > second ? 0.2 : 0);
     if (!best || price < best.price) best = { lines, price };
   }
   return best && best.lines.join('\n');
@@ -90,23 +70,12 @@ const roomUntil = (over: number, next: number): number => (over - next > AT_ONCE
 
 /** Puts words together to subtitles so that as few phrases as possible are torn apart. */
 function divide(words: readonly Said[], until: number): Said[][] {
-  const [best, from] = [[0], [0]];
-  for (let to = 1; to <= words.length; to++) {
-    best[to] = Infinity;
-    const next = words[to];
-    const over = words[to - 1]!.end;
-    for (let first = to - 1; first >= 0; first--) {
-      const these = words.slice(first, to);
-      const text = set(these);
-      // More words would not fit either.
-      if (text === null || (these.length > 1 && over - these[0]!.start > LONGEST)) break;
-      const price = best[first]! + priceOf(these, text, roomUntil(over, next?.start ?? until) - these[0]!.start) + (next ? tear(words[to - 1]!, next) : 0);
-      if (price < best[to]!) [best[to], from[to]] = [price, first];
-    }
-  }
-  const out: Said[][] = [];
-  for (let to = words.length; to > 0; to = from[to]!) out.unshift(words.slice(from[to]!, to));
-  return out;
+  return partWell(words.length, (first, to) => {
+    const these = words.slice(first, to);
+    const [text, last, next] = [set(these), these.at(-1)!, words[to]];
+    if (text === null || (these.length > 1 && last.end - these[0]!.start > LONGEST)) return null;
+    return priceOf(these, text, roomUntil(last.end, next?.start ?? until) - these[0]!.start) + (next ? breakCost(last, next) : 0);
+  }).map(([first, to]) => words.slice(first, to));
 }
 
 /** Whole lines out of spoken words. `until` is the second in which everything is over. */

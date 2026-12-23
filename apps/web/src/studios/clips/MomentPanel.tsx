@@ -1,17 +1,18 @@
 import { headlineOf, listenerFirst, movedSince, type Asset, type ClipCandidate, type Sequence, type TranscriptWord } from '@cutroom/core';
 import { CLIP_CRITERIA } from '@cutroom/core/marketing';
 import { Check, ChevronLeft, ChevronRight, CircleAlert, CopyPlus, Ellipsis, Merge, Pause, Play, RefreshCw, ScanFace, Scissors, Sparkles, StepForward, Trash2, TriangleAlert, Undo2, WandSparkles, X } from 'lucide-react';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useWho } from '../../ai/who';
 import { placeText } from '../../editor/panels/transcript/text';
+import { ClaudeButton } from '../../kit';
 import { cx, list, plural } from '../../lib/format';
 import { endCoalescing, endLive, liveEdit, run, useProject } from '../../state/project';
-import { Button, IconButton, Input, Menu, Segmented, Spinner, Tip } from '../../ui';
+import { Button, IconButton, Input, Menu, Segmented, Tip, type ButtonProps } from '../../ui';
 import { askAgain } from './Again';
 import { decide, duplicate, following, join, openOn, remove, setEdge, split } from './edits';
-import { findMoments, useSearch } from './find';
+import { findMoments, searchCost, useSearch } from './find';
 import { openingsFrom } from './finder';
-import { otherHeadlines, otherOpenings, useIdeas } from './ideas';
+import { ideasPrice, otherHeadlines, otherOpenings, useIdeas } from './ideas';
 import css from './moment.module.css';
 import { useClaude } from './MomentList';
 import { lengthOf, linesIn, rangesOf, stepEdge, stretchOf, wholeLines, type Line } from './moments';
@@ -35,9 +36,13 @@ export function MomentPanel({ asset, moment, words, lines }: Props) {
   const ranges = useMemo(() => rangesOf(moment), [moment]);
   const listener = useListener(asset, moment, words);
   const clip = useClip(moment);
-  useEffect(() => seekStage(rangesOf(moment)[0]!.start), [moment.id]);
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => {
+    seekStage(rangesOf(moment)[0]!.start);
+    box.current!.scrollTop = 0;
+  }, [moment.id]);
   return (
-    <section className={css.moment} aria-label={moment.title}>
+    <section ref={box} className={css.moment} aria-label={moment.title}>
       <Head key={`name ${moment.id}`} moment={moment} lines={lines} />
       {clip && <AlreadyMade moment={moment} sequenceId={clip.id} />}
       <div className={css.screen}><SourcePlayer asset={asset} ranges={ranges} /></div>
@@ -50,7 +55,7 @@ export function MomentPanel({ asset, moment, words, lines }: Props) {
           <HeadlineEditor moment={moment} lines={lines} />
           {(lines.length > 0 || moment.opening) && <OpeningEditor moment={moment} lines={lines} />}
         </div>
-        <Judgement moment={moment} heard={lines.length > 0} listener={listener} />
+        <Judgement moment={moment} lines={lines} listener={listener} />
       </div>
     </section>
   );
@@ -196,10 +201,9 @@ const Section = ({ title, action, children }: { title: string; action?: ReactNod
   </section>
 );
 
-/** The button that asks for more: Claude with a key, the words themselves without. */
-function IdeasButton({ busy, onClick, children }: { busy: boolean; onClick: () => void; children: ReactNode }) {
-  const claude = useClaude();
-  return <Button size="sm" variant={claude ? 'aiSoft' : 'secondary'} busy={busy} icon={claude ? <Sparkles size={12} /> : <WandSparkles size={12} />} onClick={onClick}>{children}</Button>;
+/** The button that asks for more: Claude with a key, for the price on it, the words themselves without. */
+function IdeasButton({ cost, children, ...rest }: Pick<ButtonProps, 'variant' | 'busy' | 'disabled' | 'onClick' | 'children'> & { cost: () => number }) {
+  return useClaude() ? <ClaudeButton size="sm" variant="aiSoft" cost={cost} {...rest}>{children}</ClaudeButton> : <Button size="sm" icon={<WandSparkles size={12} />} {...rest}>{children}</Button>;
 }
 
 function HeadlineEditor({ moment, lines }: { moment: ClipCandidate; lines: Line[] }) {
@@ -210,7 +214,7 @@ function HeadlineEditor({ moment, lines }: { moment: ClipCandidate; lines: Line[
   const clip = useClip(moment);
   const shown = clip && headlineOf(clip)?.text?.text === headline;
   return (
-    <Section title="Headline on screen" action={lines.length > 0 && <IdeasButton busy={busy} onClick={() => void otherHeadlines(moment, lines)}>{ideas?.length ? 'Five more' : 'Five others'}</IdeasButton>}>
+    <Section title="Headline on screen" action={lines.length > 0 && <IdeasButton busy={busy} cost={() => ideasPrice('headlines', moment, lines)} onClick={() => void otherHeadlines(moment, lines)}>{ideas?.length ? 'Five more' : 'Five others'}</IdeasButton>}>
       <Input value={headline} placeholder="Who is talking, or what is at stake" aria-label="Headline on screen" maxLength={120} onChange={(e) => liveEdit(`headline ${id}`, [{ name: 'set_candidate', input: { candidateId: id, headline: e.target.value } }])} onBlur={endLive} />
       <small className={css.note} data-odd={count > 9 || undefined}>{count > 9 ? `${count} words. Nine or fewer can be read in two seconds.` : `Shown for the first seconds. ${shown ? 'The finished clip changes with it.' : 'It tells a stranger what this is about.'}`}</small>
       {ideas && (
@@ -237,7 +241,7 @@ function OpeningEditor({ moment, lines }: { moment: ClipCandidate; lines: Line[]
   const spoken = opening && (lines.find((l) => Math.abs(l.start - opening.start) < 0.05)?.text ?? 'Your own choice of words');
   const open = choosing || !!opening;
   return (
-    <Section title="Opening" action={open && claude ? <IdeasButton busy={busy} onClick={() => void otherOpenings(moment, lines)}>Let Claude choose</IdeasButton> : undefined}>
+    <Section title="Opening" action={open && claude ? <IdeasButton busy={busy} cost={() => ideasPrice('openings', moment, lines)} onClick={() => void otherOpenings(moment, lines)}>Let Claude choose</IdeasButton> : undefined}>
       <Segmented
         label="Opening"
         value={open ? 'teaser' : 'plain'}
@@ -265,7 +269,10 @@ function OpeningEditor({ moment, lines }: { moment: ClipCandidate; lines: Line[]
   );
 }
 
-function Judgement({ moment, heard, listener }: { moment: ClipCandidate; heard: boolean; listener: Listener | null }) {
+/** How many others are looked for that work like this one. */
+const ALIKE = 4;
+
+function Judgement({ moment, lines, listener }: { moment: ClipCandidate; lines: Line[]; listener: Listener | null }) {
   const { score, scores, why, origin, assetId } = moment;
   const warnings = [...moment.warnings, ...(listener ? [listener.all] : [])];
   const claude = useClaude();
@@ -274,7 +281,7 @@ function Judgement({ moment, heard, listener }: { moment: ClipCandidate; heard: 
   return (
     <Section
       title={origin === 'ai' ? 'What Claude thinks' : parts.length ? 'How it scores' : 'About it'}
-      action={heard && <Button size="sm" variant="ghost" disabled={searching} icon={searching ? <Spinner size={11} /> : claude ? <Sparkles size={12} /> : <WandSparkles size={12} />} onClick={() => void findMoments(assetId, { by: claude ? 'claude' : 'local', like: moment, count: 4 })}>More like this</Button>}
+      action={lines.length > 0 && <IdeasButton variant="ghost" busy={searching} cost={() => searchCost(lines, ALIKE)} onClick={() => void findMoments(assetId, { by: claude ? 'claude' : 'local', like: moment, count: ALIKE })}>More like this</IdeasButton>}
     >
       <div className={css.verdict} data-ai={origin === 'ai' || undefined}>
         {score > 0 && <b>{score}</b>}

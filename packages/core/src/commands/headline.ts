@@ -248,7 +248,7 @@ export const headlineCommands = [
 
   command({
     name: 'set_ending', title: 'Ending', group: 'clips',
-    description: 'The words in the last seconds of the open clip that ask for something, such as "Follow for more": in the letters of its headline, clear of faces. A headline that stays to the end makes way for them. Words that are there already are changed.',
+    description: 'The call to action at the end of the open clip: words in its last seconds that ask for something, such as "Follow for more" or "Save this", in the letters of its headline, clear of faces. A headline that stays to the end makes way for them. Words that are there already are changed.',
     input: z.object({ text: z.string().trim().min(1).max(200).nullable().describe('What they say. null: no ending.') }),
     run(ctx, { text }) {
       const endings = endingsOf(ctx.seq);

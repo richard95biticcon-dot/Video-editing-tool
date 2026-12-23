@@ -5,10 +5,12 @@ import { clipEnd } from '../timeline';
 import { Editor } from './testing';
 
 const words = 'This serum works in two weeks.'.split(' ').map((text, i) => ({ text, start: i * 0.45, end: i * 0.45 + 0.4 }));
+/** The same line, said half as fast again. */
+const slowly = words.map((w) => ({ ...w, start: w.start * 1.5, end: w.end * 1.5 }));
 
 /** Two hooks of one script, both 9:16. */
 function ads() {
-  const e = new Editor({ transcripts: { ast_voice: { assetId: 'ast_voice', language: 'en', provider: 'test', words } } });
+  const e = new Editor({ transcripts: { ast_voice: { assetId: 'ast_voice', language: 'en', provider: 'test', words }, ast_slow: { assetId: 'ast_slow', language: 'en', provider: 'test', words: slowly } } });
   e.run('set_product', { name: 'Serum', imageAssetIds: ['ast_still'] });
   e.run('set_ad_settings', { musicAssetId: 'ast_music' });
   const script = e.run<{ scriptId: string; beats: { id: string }[] }>('add_script', { title: 'PAS', beats: [
@@ -183,5 +185,78 @@ describe('building ads again', () => {
     expect(renew([one]).left[0]!.reason).toMatch(/^It was built before/);
     expect(renew([one], { anyway: true }).renewed).toHaveLength(1);
     expect(holdsWork(e.project.sequences[one]!, 'plan')).toBe(false);
+  });
+});
+
+describe('taking over only the new recordings', () => {
+  /** The first ad holds work, and the plan has a slower recording of the line in the middle by now. */
+  function spokenAnew() {
+    const all = ads();
+    const { e, demo, one, on, beat } = all;
+    e.run('add_assets', { assets: [{ ...e.project.assets.ast_voice!, id: 'ast_slow', name: 'slow', duration: 9 }] });
+    e.run('activate_sequence', { sequenceId: one });
+    e.run('set_text', { clipIds: [on(one, 'overlay')[1]!.id], text: 'Mine' });
+    e.run('set_audio', { clipIds: [on(one, 'voice')[0]!.id], volume: -3 });
+    beat(demo, { voAssetId: 'ast_slow' });
+    return all;
+  }
+  /** Start and length in frames. */
+  const times = (clips: { start: number; duration: number }[]) => clips.map((c) => [c.start, c.duration]);
+
+  it('lets everything go along with them, and keeps what somebody has done', () => {
+    const { e, one, two, seq, on, texts, changes, renew } = spokenAnew();
+    e.run('activate_sequence', { sequenceId: two });
+    const [shots, titles, others] = [times(on(one, 'main')), on(one, 'overlay').length, seq(one).built!.worked];
+    const [opening, middle, end] = shots as [number[], number[], number[]];
+    expect(renew([one, two], { only: 'voices' })).toMatchObject({ renewed: [{ sequenceId: one, changed: ['voices'] }, { sequenceId: two, changed: ['voices'] }], left: [] });
+
+    // The line takes 9 seconds instead of 6. It is heard to its end, as loud as somebody made the old one, and its scene lasts as long.
+    expect(on(one, 'voice').map((c) => [c.assetId, c.start, c.duration, c.beat, c.audio.volume, c.audio.compress])).toEqual([['ast_slow', middle[0], 270, 'demo', -3, 0.3]]);
+    expect(times(on(one, 'main'))).toEqual([opening, [middle[0], middle[1]! + 90], [end[0]! + 90, end[1]]]);
+    expect(texts(one)).toContain('Mine');
+    expect(on(one, 'overlay')).toHaveLength(titles);
+    expect(clipEnd(on(one, 'music').at(-1)!)).toBe(clipEnd(on(one, 'main').at(-1)!));
+    // The captions run with the new recording.
+    const said = on(one, 'captions').flatMap((c) => c.caption!.words.filter((w) => w.ref).map((w) => [w.ref, Math.round((c.start / 30 + w.start - middle[0]! / 30) * 100) / 100]));
+    expect(said.map(([ref]) => ref)).toEqual(slowly.map((_, i) => `ast_slow:${i}`));
+    slowly.forEach((w, i) => expect(said[i]![1]).toBeCloseTo(w.start, 1));
+
+    expect([changes(one), changes(two)]).toEqual([[], []]);
+    expect(seq(one).built!.worked).toEqual(others);
+    expect([holdsWork(seq(one), 'plan'), holdsWork(seq(two), 'plan')]).toEqual([true, false]);
+    expect(e.project.activeSequenceId).toBe(two);
+    expect(undo(e.project, e.history)!.project.sequences[one]!.tracks.flatMap((t) => t.clips.map((c) => c.assetId))).toContain('ast_voice');
+  });
+
+  it('makes a scene shorter when they are, also when somebody has cut the old one into pieces', () => {
+    const { e, demo, one, on, beat, renew } = spokenAnew();
+    renew([one], { only: 'voices' });
+    const [, middle] = times(on(one, 'main'));
+    e.run('split_clip', { clipIds: [on(one, 'voice')[0]!.id], at: middle![0]! / 30 + 2 });
+    expect(on(one, 'voice')).toHaveLength(2);
+    beat(demo, { voAssetId: 'ast_voice' });
+    renew([one], { only: 'voices' });
+    expect(on(one, 'voice').map((c) => [c.assetId, c.start, c.duration])).toEqual([['ast_voice', middle![0], 180]]);
+    expect(times(on(one, 'main'))[1]).toEqual([middle![0], middle![1]! - 90]);
+  });
+
+  it('is what the AI is told of when an ad with new recordings holds work', () => {
+    const { e, demo, one, beat } = spokenAnew();
+    const reason = (): string => e.run<{ left: { reason: string }[] }>('renew_ads', { sequenceIds: [one] }, { actor: 'ai' }).left[0]!.reason;
+    expect(reason()).toMatch(/^Somebody has worked on it.* With only "voices" .* Otherwise ask the person first\.$/);
+    beat(demo, { voAssetId: 'ast_voice', overlay: 'Three drops' });
+    expect(reason()).not.toContain('voices');
+  });
+
+  it('says why when it cannot be done', () => {
+    const { e, demo, one, two, seq, on, beat, renew } = spokenAnew();
+    const why = (id: string) => renew([id], { only: 'voices' }).left[0]?.reason;
+    e.run('delete_clips', { clipIds: [on(one, 'voice')[0]!.id] });
+    const before = seq(one);
+    expect(why(one)).toMatch(/^Its lines are not those of the script any more/);
+    expect(seq(one)).toBe(before);
+    expect(e.run<{ left: { reason: string }[] }>('renew_ads', { sequenceIds: [two], only: 'voices' }, { transcripts: {} }).left[0]!.reason).toMatch(/^Nobody has listened to "slow" yet/);
+    beat(demo, { voAssetId: 'ast_voice' });
+    expect(why(two)).toBe('It has the recordings of the script already.');
   });
 });

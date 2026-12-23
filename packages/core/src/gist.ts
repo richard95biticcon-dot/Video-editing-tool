@@ -58,6 +58,8 @@ function askingEnd(lines: readonly Choice[]): number[] {
 function stretches(lines: readonly Choice[], seconds: number, late: number): boolean[] {
   if (total(lines) <= seconds) return lines.map(() => true);
   const marks = readLines(lines);
+  const good = lines.filter((_, i) => !marks[i]!.chores);
+  if (!good.length) return nearest(lines, lines, seconds);
   const goesOn = lines.map((l, i) => i > 0 && l.assetId === lines[i - 1]!.assetId && l.start >= lines[i - 1]!.end - 0.01 && l.gap < TOGETHER);
   const answers = (i: number): boolean => i > 0 && lines[i]!.words < SHORT && lines[i]!.speaker !== lines[i - 1]!.speaker && WORDING.ASKS.test(lines[i - 1]!.text);
   // Where somebody turns to something else is a place to begin at, and nothing to have in the middle.
@@ -74,50 +76,54 @@ function stretches(lines: readonly Choice[], seconds: number, late: number): boo
     at = Math.max(from + 1, parts(time));
     return at - from;
   });
-  const nothing = () => new Float64Array(PARTS + 1).fill(-Infinity);
   // The best that can be had for exactly so much time: when the last line looked at is left out, and when it is used.
-  let [out, used] = [nothing(), nothing()];
+  const [out, used] = [new Float64Array(PARTS + 1).fill(-Infinity), new Float64Array(PARTS + 1).fill(-Infinity)];
   out[0] = 0;
   const steps = lines.map((_, i) => {
-    const [without, within] = [nothing(), nothing()];
     // Whether the line before was used: when this one is left out or begins a stretch, and when it goes on with one.
     const [ended, on] = [new Uint8Array(PARTS + 1), new Uint8Array(PARTS + 1)];
-    for (let m = 0; m <= PARTS; m++) {
-      const over = i ? used[m]! + ending[i - 1]! : -Infinity;
-      ended[m] = +(over > out[m]!);
-      without[m] = Math.max(over, out[m]!);
+    for (let m = 0; i && m <= PARTS; m++) {
+      const over = used[m]! + ending[i - 1]!;
+      if (over <= out[m]!) continue;
+      ended[m] = 1;
+      out[m] = over;
     }
-    for (let m = size[i]!; m <= PARTS; m++) {
+    // From the longest down, so that what is read still belongs to the line before.
+    for (let m = PARTS; m >= 0; m--) {
       const before = m - size[i]!;
-      const begun = without[before]! + (before ? opening[i]! : opening[i]! * FIRST - (late * i) / lines.length);
-      const further = goesOn[i] ? used[before]! : -Infinity;
+      const begun = before < 0 ? -Infinity : out[before]! + (before ? opening[i]! : opening[i]! * FIRST - (late * i) / lines.length);
+      const further = before >= 0 && goesOn[i] ? used[before]! : -Infinity;
       on[m] = +(further >= begun);
-      within[m] = worth[i]! + Math.max(begun, further);
+      used[m] = worth[i]! + Math.max(begun, further);
     }
-    [out, used] = [without, within];
     return { ended, on };
   });
 
-  const good = lines.filter((_, i) => !marks[i]!.chores);
-  let [m, last, top] = [0, false, -Infinity];
-  for (let k = parts(LEAST * Math.min(seconds, total(good))); k <= PARTS; k++) {
-    const over = used[k]! + ending.at(-1)!;
-    if (Math.max(out[k]!, over) > top) [m, last, top] = [k, over > out[k]!, Math.max(out[k]!, over)];
+  const best = (m: number) => Math.max(out[m]!, used[m]! + ending.at(-1)!);
+  const keepFor = (time: number): boolean[] => {
+    const keep = lines.map(() => false);
+    let [m, last] = [time, best(time) > out[time]!];
+    for (let i = lines.length - 1; i >= 0; i--) {
+      const { ended, on } = steps[i]!;
+      keep[i] = last;
+      const further = last && on[m] === 1;
+      if (last) m -= size[i]!;
+      last = further || ended[m] === 1;
+    }
+    return keep;
+  };
+  const least = Math.max(1, parts(LEAST * Math.min(seconds, total(good))));
+  const times = Array.from({ length: PARTS + 1 - least }, (_, i) => least + i).filter((m) => best(m) > -Infinity).sort((a, b) => best(b) - best(a));
+  for (const time of times) {
+    const keep = keepFor(time);
+    // What is rounded adds up over many stretches.
+    if (total(lines.filter((_, i) => keep[i])) <= seconds + 0.1) return keep;
   }
-  if (!m) {
-    // Lines that are too long to choose among, as in a transcript without full stops: the one nearest to the time.
-    const nearest = (good.length ? good : lines).reduce((a, b) => (Math.abs(b.takes - seconds) < Math.abs(a.takes - seconds) ? b : a));
-    return lines.map((l) => l === nearest);
-  }
-  const keep = lines.map(() => false);
-  for (let i = lines.length - 1; i >= 0; i--) {
-    const { ended, on } = steps[i]!;
-    keep[i] = last;
-    const further = last && on[m] === 1;
-    if (last) m -= size[i]!;
-    last = further || ended[m] === 1;
-  }
-  // What is rounded adds up over many stretches.
-  const over = total(lines.filter((_, i) => keep[i])) - seconds;
-  return over > 0.1 ? stretches(lines, seconds - over, late) : keep;
+  return nearest(lines, good, seconds);
+}
+
+/** For lines that are too long to choose among, as in a transcript without full stops. */
+function nearest(lines: readonly Choice[], among: readonly Choice[], seconds: number): boolean[] {
+  const one = among.reduce((a, b) => (Math.abs(b.takes - seconds) < Math.abs(a.takes - seconds) ? b : a));
+  return lines.map((l) => l === one);
 }

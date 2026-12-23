@@ -1,5 +1,6 @@
 /** Titles, shapes, colour cards, adjustment layers and captions. */
 import { z } from 'zod';
+import { swapper, unstarred } from '../accents';
 import { sizeInRoom } from '../boxes';
 import { clearPlace, takenBy } from '../clearPlace';
 import { brandedCaptions, captionChoice, captionsFor, chooseCaptions, followBrand, pickedOut } from '../captionLook';
@@ -13,7 +14,7 @@ import { shotStarts } from '../glimpses';
 import { refScale } from '../layout';
 import { inkNew } from '../legible';
 import { misfit, motionPreset, moveFits } from '../motion';
-import { captionsInTheWay, captionWish, placeLook, putCaptions, seatCaptions, wornCaptions } from '../captionSeat';
+import { captionsInTheWay, captionWish, clearWidth, placeLook, putCaptions, seatCaptions, wornCaptions } from '../captionSeat';
 import { areaFor, keepSafe } from '../safe';
 import { captionsOf } from '../seams';
 import type { SavedTitle } from '../shelf';
@@ -26,7 +27,7 @@ import type { CaptionChoice, CaptionContent, CaptionStyle, CaptionWord, Clip, Sh
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
-import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, textStyle } from './schemas';
+import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, textStyle, toEnd } from './schemas';
 
 /** The colour people know their captions by: that of the spoken word, or of the box behind it. */
 const spokenColor = (style: CaptionStyle): string => (style.animation === 'box' ? style.activeBox : style.activeColor);
@@ -110,7 +111,7 @@ function setTrackPreset(ctx: CommandContext, track: Track, id: string): void {
   // Someone who has moved the captions out of the way of something does not want them to jump back with a new font.
   const moved = old && old.preset !== id && (track.captionSeat?.kept || captionWish(ctx.project, ctx.seq, track) === null);
   track.captionStyle = brandedCaptions(id, ctx.project.brand);
-  if (moved) track.captionStyle.y = old.y;
+  if (moved) Object.assign(track.captionStyle, { y: old.y, width: clearWidth(ctx.project, ctx.seq, track.captionStyle.width) });
   else placeCaptions(ctx, track);
   if (old?.speakerColors) track.captionStyle.speakerColors = true;
 }
@@ -209,7 +210,8 @@ function layAgain(ctx: CommandContext, track: Track): void {
     style: new Set(page.map((w) => JSON.stringify(w.style))).size === 1 ? clone(page[0]!.style) : {},
     ...(page[0]!.speaker ? { speaker: page[0]!.speaker } : {}),
   }));
-  if (track.clips.length !== clips.length) ctx.note(`${track.clips.length} captions instead of ${clips.length}, with up to ${track.captionStyle!.maxWords} words at once.`);
+  const { maxWords } = track.captionStyle!;
+  if (track.clips.length !== clips.length) ctx.note(`${track.clips.length} captions instead of ${clips.length}, with ${maxWords === 1 ? 'one word at a time' : `up to ${maxWords} words at once`}.`);
 }
 
 /** A close enough guess at how tall a title is, for placing it. The renderer measures the real thing. */
@@ -256,6 +258,14 @@ export function reword(ctx: CommandContext, clip: Clip, text: string, heard = tr
   clip.name = text;
 }
 
+/** Gives a title other words. It is called by them, and stays in the room it was given. */
+function retitle({ seq }: CommandContext, clip: Clip, text: string): void {
+  clip.text!.text = text;
+  clip.text!.style.size = sizeInRoom(clip.text!, seq);
+  // The words on a small moving graphic are filled in by the name of their piece, so that name stays.
+  if (!seq.scene) clip.name = text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60);
+}
+
 export const graphicsCommands = [
   command({
     name: 'add_text', title: 'Add text', group: 'text',
@@ -264,6 +274,7 @@ export const graphicsCommands = [
       text: z.string().min(1).max(1000),
       at,
       duration: z.number().min(0.1).max(3600).default(3),
+      toEnd,
       preset: preset.default('headline'),
       follows: z.string().optional().describe('Id of a title style of this project, instead of a preset: the text begins with its look, size and place, and changes with it later.'),
       x: z.number().min(-1).max(1).optional(),
@@ -281,7 +292,7 @@ export const graphicsCommands = [
       if (input.style?.font) input.style.font = ctx.font(input.style.font);
       const p = startOf(ctx, input.follows, input.preset);
       const clip = makeClip('text', {
-        id: ctx.clipId(), name: input.text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60), start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), origin: ctx.actor,
+        id: ctx.clipId(), name: input.text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60), start: ctx.frames(input.at), duration: ctx.lasting(input), origin: ctx.actor,
         text: { text: input.text, width: input.width ?? p.width, style: mergeStyle(mergeStyle(DEFAULT_TEXT_STYLE, p.style), input.style ?? {}), ...(input.follows ? { follows: input.follows } : {}) },
         ...(input.beat ? { beat: input.beat } : {}),
       });
@@ -306,11 +317,7 @@ export const graphicsCommands = [
         const { clip, track } = ctx.clip(id);
         if (!clip.text) throw new CommandError(`${id} is a ${clip.kind} clip, not text.`, clip.kind === 'caption' ? 'Use edit_caption for captions.' : '');
         if (input.preset) clip.text.style = mergeStyle(DEFAULT_TEXT_STYLE, titlePreset(input.preset).style);
-        if (input.text !== undefined) {
-          clip.text.text = input.text;
-          // The words on a small moving graphic are filled in by the name of their piece, so that name stays.
-          if (!ctx.seq.scene) clip.name = input.text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60);
-        }
+        if (input.text !== undefined) retitle(ctx, clip, input.text);
         if (input.width !== undefined) clip.text.width = input.width;
         if (input.style) clip.text.style = mergeStyle(clip.text.style, input.style);
         // A size that was asked for holds. Otherwise the words stay in the room they were given.
@@ -328,7 +335,7 @@ export const graphicsCommands = [
     description: 'Adds a shape: rect, ellipse, triangle, line, arrow, star, or progress (a bar that fills over the length of the clip). Width and height are fractions of the frame.',
     input: z.object({
       shape: z.enum(PLAIN),
-      at, duration: z.number().min(0.1).max(3600).default(3),
+      at, duration: z.number().min(0.1).max(3600).default(3), toEnd,
       x: z.number().min(-2).max(2).default(0), y: z.number().min(-2).max(2).default(0),
       width: z.number().min(0.001).max(3).default(0.4), height: z.number().min(0.001).max(3).optional(),
       rotation: z.number().min(-360).max(360).default(0),
@@ -339,7 +346,7 @@ export const graphicsCommands = [
     run(ctx, input) {
       const height = input.height ?? heightOf(input.shape, input.width, ctx.seq);
       const shape: ShapeContent = { shape: input.shape, width: input.width, height, fill: input.fill, stroke: { color: '#ffffff', width: 0, ...input.stroke }, radius: input.radius, ...(input.fillTo ? { fillTo: input.fillTo } : {}) };
-      const clip = makeClip('shape', { id: ctx.clipId(), name: SHAPE_NAMES[input.shape], start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), origin: ctx.actor, shape, opacity: input.opacity });
+      const clip = makeClip('shape', { id: ctx.clipId(), name: SHAPE_NAMES[input.shape], start: ctx.frames(input.at), duration: ctx.lasting(input), origin: ctx.actor, shape, opacity: input.opacity });
       Object.assign(clip.transform, { x: input.x, y: input.y, rotation: input.rotation });
       motions(ctx, clip, input);
       putClip(ctx, clip, { role: 'overlay', mode: 'place', ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
@@ -469,7 +476,7 @@ export const graphicsCommands = [
 
   command({
     name: 'set_caption_style', title: 'Caption style', group: 'text',
-    description: `Changes the look of all captions, or only some when clipIds is given: font, size, colours, outline, box, height in the frame, animation, how many words show at once. With style only what is named changes. Ready-made looks (preset): ${captionList}. Another number of words at once lays the captions out again; corrections, times, emoji and highlighted words stay. Which words are highlighted: pick_out_words.`,
+    description: `Changes the look of all captions, or only some when clipIds is given: font, size, colours, outline, box, height in the frame (y, to move them higher or lower), animation, how many words show at once. With style only what is named changes. Ready-made looks (preset): ${captionList}. Another number of words at once lays the captions out again; corrections, times, emoji and highlighted words stay. Which words are highlighted: pick_out_words.`,
     input: z.object({ preset: captionPresetId.optional(), style: captionStyle.optional(), clipIds: z.array(z.string()).optional(), reset: z.boolean().default(false).describe('With clipIds: these captions drop their own style and follow the others again.'), keepPages: z.boolean().default(false).describe('Leaves the captions divided as they are, also when the style shows another number of words at once. For subtitles out of a file, and for captions divided by hand.') }),
     run(ctx, input) {
       if (input.style?.font) input.style.font = ctx.font(input.style.font);
@@ -514,7 +521,7 @@ export const graphicsCommands = [
 
   command({
     name: 'place_captions', title: 'Put captions in the clear', group: 'text',
-    description: 'Gives all captions of the sequence the one height at which they cover faces, other words and the buttons of the apps the least, near where they are now. New captions stand there from the start; this is for later, when somebody moved them or the picture changed.',
+    description: 'Moves all captions of the sequence higher or lower, to the one place at which they cover faces, other words and the buttons of the apps the least, near where they are now. New captions stand there from the start; this is for later, when somebody moved them or the picture changed. For a height of your own choice use set_caption_style.',
     input: z.object({}),
     run(ctx) {
       const track = captionsOf(ctx.seq);
@@ -572,7 +579,7 @@ export const graphicsCommands = [
 
   command({
     name: 'set_word_times', title: 'Time caption words', group: 'text',
-    description: 'Moves the moment at which single words of a caption light up: where the transcriber was early or late, for lyrics, or for captions nobody speaks. A word cannot pass its neighbours or leave its caption. Kept when the captions are made again.',
+    description: 'Corrects the timing of a caption that is out of sync, by moving the moment at which single words light up: where the transcriber was early or late, for lyrics, or for captions nobody speaks. A word cannot pass its neighbours or leave its caption. Kept when the captions are made again.',
     input: z.object({ clipId: z.string(), words: z.array(z.object({ word: z.number().int().min(0).describe('Its position in the caption, from 0, as get_clip shows it.'), start: at })).min(1).max(100) }),
     run(ctx, input) {
       const { clip } = ctx.clip(input.clipId);
@@ -667,16 +674,18 @@ export const graphicsCommands = [
     description: 'Finds and replaces wording across captions, titles and graphics, for example to fix how a brand name was transcribed.',
     input: z.object({ find: z.string().min(1).max(200), replace: z.string().max(200), captions: z.boolean().default(true), titles: z.boolean().default(true), remember: z.boolean().default(false).describe('Also write it this way in every future transcript and caption of this project. Use it for names.') }),
     run(ctx, input) {
-      const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${input.find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}])`, 'giu');
       let count = 0;
-      const swap = (text: string) => text.replace(pattern, () => { count++; return input.replace; });
+      const swap = swapper(input.find, input.replace, () => count++);
+      // The words of captions are coloured one by one, without stars.
+      const [find, write] = [unstarred(input.find), unstarred(input.replace)];
+      const swapSaid = swapper(find, write, () => count++);
       // Both halves of a scene that was cut show the same one.
       const scenes = new Set<string>();
       for (const track of ctx.editableTracks()) {
         for (const clip of track.clips) {
           if (input.titles && clip.text) {
             const next = swap(clip.text.text);
-            if (next !== clip.text.text) clip.text.text = next;
+            if (next !== clip.text.text) retitle(ctx, clip, next);
           }
           if (input.titles && clip.card) changeCard(clip, (card) => rewriteCard(card, swap));
           if (input.titles && clip.sequenceId && !scenes.has(clip.sequenceId)) {
@@ -685,7 +694,7 @@ export const graphicsCommands = [
           }
           if (input.captions && clip.caption) {
             const old = wordsText(clip.caption.words);
-            const next = swap(old);
+            const next = swapSaid(old);
             if (next !== old) {
               clip.caption.words = retimeWords(clip.caption.words, next);
               clip.name = next;
@@ -693,11 +702,17 @@ export const graphicsCommands = [
           }
         }
       }
-      if (input.remember && input.replace.trim()) {
+      if (input.remember && write.trim()) {
         const { brand } = ctx.project;
-        brand.spellings = [...brand.spellings.filter((s) => s.heard.toLowerCase() !== input.find.toLowerCase()), { heard: input.find, write: input.replace }];
+        brand.spellings = [...brand.spellings.filter((s) => s.heard.toLowerCase() !== find.toLowerCase()), { heard: find, write }];
       }
-      if (!count && !input.remember) throw new CommandError(`"${input.find}" does not appear in ${[input.captions && 'captions', input.titles && 'titles'].filter(Boolean).join(' or ')}.`);
+      if (!count && !input.remember) {
+        const titles = input.titles && ctx.actor === 'ai' ? ctx.seq.tracks.flatMap((t) => t.clips.flatMap((c) => c.text?.text ?? [])) : [];
+        throw new CommandError(
+          `"${input.find}" does not appear in ${[input.captions && 'captions', input.titles && 'titles'].filter(Boolean).join(' or ')}.`,
+          titles.length ? `The titles say: ${titles.slice(0, 12).map((text) => `"${text.replace(/\s+/g, ' ').slice(0, 80)}"`).join(', ')}.` : '',
+        );
+      }
       return { replaced: count };
     },
   }),

@@ -1,11 +1,11 @@
 /** What lies in the panels: their pages, the captions, the settings of a clip and of the timeline, and how the picture is shown. */
-import { findClip, hasSubtitles, type Clip } from '@cutroom/core';
+import { hasSubtitles, type Clip } from '@cutroom/core';
 import { Blend, Captions, Eye, Gauge, MonitorCog, PanelLeft, SlidersHorizontal, SquareActivity } from 'lucide-react';
-import { selectedIds, targets } from '../editor/actions';
+import { meantNow, selectedIds, targets } from '../editor/actions';
 import { hasSpeed, isMedia } from '../editor/inspector/clips';
-import { hasSound } from '../editor/pairs';
 import { openSection } from '../editor/inspector/section';
 import { musicOf } from '../editor/musicFit';
+import { hasSound } from '../editor/pairs';
 import { PANELS } from '../editor/panels';
 import { setAudio } from '../editor/panels/audio/store';
 import { openDub } from '../editor/dub/work';
@@ -69,6 +69,7 @@ export function captions(): Entry[] {
   const unsaid = !hasSubtitles(getProject(), getSequence(), useProjectStore.getState().transcripts) && 'There are no captions on this timeline, and no words of a recording.';
   const pictured = track?.clips.some((c) => c.caption?.words.some((w) => w.emoji));
   const strong = track?.clips.some((c) => c.caption?.words.some((w) => w.emphasis));
+  const colored = track?.captionStyle?.speakerColors === true;
   const dress = (name: 'add_caption_emoji' | 'pick_out_words', clear: boolean) => () => {
     openLeft('captions');
     run(name, { clear });
@@ -79,6 +80,7 @@ export function captions(): Entry[] {
     { id: 'caption.no-strong', label: 'Let no word of the captions stand out', words: 'keywords highlight emphasis remove clear', blocked: none || (!strong && 'No word stands out.'), run: dress('pick_out_words', true) },
     { id: 'caption.emoji', label: 'Add emoji to the captions', words: 'emojis smiley icons', blocked: none, run: dress('add_caption_emoji', false) },
     { id: 'caption.no-emoji', label: 'Take the emoji off the captions', words: 'emojis remove smiley icons', blocked: none || (!pictured && 'No caption has an emoji.'), run: dress('add_caption_emoji', true) },
+    { id: 'caption.speakers', label: colored ? 'Captions without the colours of the speakers' : 'Captions in the colours of the speakers', detail: 'Each caption in the colour of the person who says it.', words: 'by speaker person people who speaks says conversation interview podcast two different color', blocked: none, run: () => void run('color_captions_by_speaker', { on: !colored }) },
     { id: 'caption.translate', label: 'Translate the captions', words: 'translation language dub subtitles localise localize foreign', ai: true, blocked: none, run: () => openDub({ captionsOnly: true }) },
     { id: 'caption.srt', label: 'Save the captions as .srt', detail: 'What is said, in whole lines, for YouTube and other players.', words: 'subtitles closed cc export file youtube download transcript', blocked: unsaid, run: () => saveCaptions('srt') },
     { id: 'caption.vtt', label: 'Save the captions as .vtt', detail: 'What is said, in whole lines, for websites.', words: 'subtitles closed cc export file web download transcript', blocked: unsaid, run: () => saveCaptions('vtt') },
@@ -125,12 +127,12 @@ const LINE_PARTS: [id: string, label: string, words: string][] = [
 ];
 
 export function inspector(): Entry[] {
-  const clips = targets().flatMap((id) => findClip(getSequence(), id)?.clip ?? []);
+  const { clips } = meantNow();
   return under('Inspector', SlidersHorizontal, [
     ...CLIP_PARTS.map(([id, label, words, fits]): Row => ({
       id: `part.${id}`, label, words: `settings ${words}`, detail: 'Opens its settings', blocked: !clips.length ? 'Select a clip first.' : !clips.every(fits) && 'What is selected does not have this.',
       run: () => {
-        if (!selectedIds().length) select(clips.map((c) => c.id));
+        if (!selectedIds().length) select(targets());
         showSetting(...new Set([id.split('.')[0]!, id]));
       },
     })),

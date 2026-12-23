@@ -11,7 +11,7 @@ import { clone } from './util';
 /** Looks in which the typeface is the point. */
 const OWN_TYPE: ReadonlySet<string> = new Set(['slab', 'one-word', 'editorial', 'comic', 'marker', 'terminal']);
 /** Looks that are set like body text. */
-const QUIET: ReadonlySet<string> = new Set(['native', 'clean', 'broadcast']);
+const QUIET: ReadonlySet<string> = new Set(['native', 'calm', 'clean', 'broadcast']);
 /** What letters of this size need to be told from their outline or label. */
 const READABLE = 4.5;
 

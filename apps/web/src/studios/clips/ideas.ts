@@ -1,7 +1,7 @@
 /** Other headlines and other openings for one moment, from Claude or worked out from what is said. Kept until the page is closed. */
 import type { ClipCandidate } from '@cutroom/core';
 import { create } from 'zustand';
-import { ask, material } from '../../ai/claude';
+import { ask, askCost, material } from '../../ai/claude';
 import { hasKey, showError } from '../../state/app';
 import { perProject } from '../../state/perProject';
 import { getProject } from '../../state/project';
@@ -38,6 +38,18 @@ const brief = (moment: ClipCandidate, lines: Line[], inside: Stretch): string =>
   ].filter(Boolean).join('\n\n');
 };
 
+function headlinesPrompt(moment: ClipCandidate, lines: Line[], inside: Stretch): string {
+  const old = useIdeas.getState().headlines[moment.id] ?? [];
+  return `${brief(moment, lines, inside)}\n\nThe headline now: "${moment.headline}". Write five others${old.length ? `, different from these too: ${old.map((h) => `"${h.text}"`).join(', ')}` : ''}.`;
+}
+
+/** What Claude costs for other headlines, or for other openings, roughly, in dollars. */
+export function ideasPrice(what: 'headlines' | 'openings', moment: ClipCandidate, lines: Line[]): number {
+  const inside = stretchOf(lines, moment);
+  if (!inside) return 0;
+  return what === 'headlines' ? askCost({ system: HEADLINE_SYSTEM, prompts: [headlinesPrompt(moment, lines, inside)], answer: 400 }) : askCost({ system: OPENING_SYSTEM, prompts: [brief(moment, lines, inside)], answer: 400 });
+}
+
 async function think(key: string, work: () => Promise<Partial<Ideas>>): Promise<void> {
   if (useIdeas.getState().busy[key]) return;
   useIdeas.setState((s) => ({ busy: { ...s.busy, [key]: true } }));
@@ -53,12 +65,8 @@ async function think(key: string, work: () => Promise<Partial<Ideas>>): Promise<
 export const otherHeadlines = (moment: ClipCandidate, lines: Line[]): Promise<void> => think(`headlines ${moment.id}`, async () => {
   const inside = stretchOf(lines, moment);
   if (!inside) return {};
-  const { headlines: old } = useIdeas.getState();
   const found = hasKey('anthropic')
-    ? (await ask({
-      purpose: 'clip-headlines', system: HEADLINE_SYSTEM, schema: headlineSchema,
-      prompt: `${brief(moment, lines, inside)}\n\nThe headline now: "${moment.headline}". Write five others${old[moment.id]?.length ? `, different from these too: ${old[moment.id]!.map((h) => `"${h.text}"`).join(', ')}` : ''}.`,
-    })).headlines
+    ? (await ask({ purpose: 'clip-headlines', system: HEADLINE_SYSTEM, schema: headlineSchema, prompt: headlinesPrompt(moment, lines, inside) })).headlines
     : headlinesFrom(lines, inside, 7).filter((text) => text !== moment.headline).slice(0, 5).map((text) => ({ text, way: /\?$/.test(text) ? 'The question' : 'From the clip' }));
   return { headlines: { ...useIdeas.getState().headlines, [moment.id]: found.map((h) => ({ ...h, text: h.text.trim().slice(0, 120) })).filter((h) => h.text) } };
 });

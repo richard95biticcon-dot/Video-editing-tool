@@ -134,6 +134,11 @@ describe('work on a clip', () => {
     e.run('set_usual_captions', { where: ['clips'], preset: 'clean' });
     e.run('set_clip_settings', { recipe: { headlineLook: { look: 'loud' } } });
     expect(lost().lost).toEqual([]);
+    e.run('set_speaker', { words: [{ assetId: 'ast_talk' }], name: 'Tom' });
+    e.run('color_captions_by_speaker', {});
+    expect(lost().lost).toEqual(['The look of its captions']);
+    e.run('set_clip_settings', { recipe: { speakerColors: true } });
+    expect(lost().lost).toEqual([]);
     e.run('delete_clips', { clipIds: e.track('captions').clips.map((c) => c.id), ripple: 'none' });
     expect(lost().lost).toEqual(['That its captions were taken off']);
   });

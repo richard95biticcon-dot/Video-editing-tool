@@ -48,6 +48,53 @@ describe('captions of people who talk at once', () => {
   });
 });
 
+describe('captions with many words at once', () => {
+  const divided = (text: string, maxWords: number, maxChars = 52) => pageWords(says('Tom', 0, text), { maxWords, maxChars }).map((p) => p.words.map((w) => w.text).join(' '));
+
+  it('are whole phrases', () => {
+    expect(divided('That was the moment I realised that I had been hiding the numbers from the only people who could help me fix them.', 12)).toEqual([
+      'That was the moment I realised', 'that I had been hiding the numbers', 'from the only people who could help me fix them.',
+    ]);
+    // One more of them is better than "the second" without its week.
+    expect(divided('The first week it scared them, the second week they started turning the lights off.', 12, 44)).toEqual([
+      'The first week it scared them,', 'the second week', 'they started turning the lights off.',
+    ]);
+    expect(divided('Let me ask you about the staff, because you have an unusual way of hiring people.', 6)).toEqual([
+      'Let me ask you', 'about the staff,', 'because you have an unusual', 'way of hiring people.',
+    ]);
+  });
+
+  it('leave no last word on its own', () => {
+    const line = 'That is the worst advice I ever took.';
+    expect(divided(line, 7)).toEqual(['That is the worst advice', 'I ever took.']);
+    expect(divided('Everyone tells you to give customers more choice.', 4)).toEqual(['Everyone tells you', 'to give customers', 'more choice.']);
+    // A few words at a time go by the beat of the voice.
+    expect(divided(line, 3, 15)).toEqual(['That is', 'the worst', 'advice I ever', 'took.']);
+  });
+
+  it('go by the punctuation in other languages, and find an end without any', () => {
+    expect(divided('Das war der Moment, in dem ich gemerkt habe, dass ich die Zahlen vor den einzigen Menschen versteckt hatte.', 6)).toEqual([
+      'Das war der Moment,', 'in dem ich gemerkt habe,', 'dass ich die Zahlen', 'vor den einzigen Menschen versteckt hatte.',
+    ]);
+    expect(divided('she said maybe we should just go home and forget the whole thing because nobody was going to pay for it anyway', 12)).toEqual([
+      'she said maybe we should just go home', 'and forget the whole thing', 'because nobody was going to pay for it anyway',
+    ]);
+  });
+
+  it('never have more than there is room for, except one word that is too long by itself', () => {
+    const talk = Array.from({ length: 80 }, (_, i) => ['so', 'the', 'counterintuitive', 'thing', 'is', 'that', 'nobody', 'asks'][(i * 5) % 8]!).join(' ');
+    for (const [maxWords, maxChars] of [[4, 30], [6, 52], [12, 52]] as const) {
+      const pages = divided(`${talk} Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenauszahlungsstelle.`, maxWords, maxChars);
+      expect(pages.join(' ').startsWith(talk)).toBe(true);
+      expect(pages.at(-1)).toMatch(/^Donau/);
+      for (const page of pages.slice(0, -1)) {
+        expect(page.length).toBeLessThanOrEqual(maxChars);
+        expect(page.split(' ').length).toBeLessThanOrEqual(maxWords);
+      }
+    }
+  });
+});
+
 describe('captions beside a cut', () => {
   const times = (words: TranscriptWord[], cuts: number[]) => {
     const pages = pageWords(words, { maxWords: 3 });

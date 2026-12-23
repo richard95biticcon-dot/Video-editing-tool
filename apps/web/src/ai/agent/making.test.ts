@@ -58,6 +58,17 @@ beforeEach(() => {
   run('add_hooks', { hooks: [{ verbal: LINE, onScreen: '', visual: 'A burned pan', trigger: 'pain', formula: 'command' }] } as never);
 });
 
+describe('what Claude is told can be made', () => {
+  it('names the free key that stock footage needs, until there is one', async () => {
+    const { describeAbilities } = await import('./making');
+    const keys = (hasKey: boolean) => useApp.setState({ settings: { providers: [{ id: 'pexels', name: 'Pexels', hasKey: false }, { id: 'pixabay', name: 'Pixabay', hasKey }], defaults: {} } as never });
+    keys(false);
+    expect(describeAbilities()).toMatch(/Needs a key first: .*stock footage and photos \(Pexels or Pixabay, the key is free\)\.$/);
+    keys(true);
+    expect(describeAbilities()).not.toContain('stock');
+  });
+});
+
 describe('something for a hook', () => {
   it('needs no words of its own, and is there with its words when the call is over', async () => {
     const words = vi.spyOn(api, 'transcript').mockResolvedValue({ assetId: 'ast_line', language: 'en', provider: 'x', words: WORDS } as never);
@@ -69,6 +80,21 @@ describe('something for a hook', () => {
     expect(words).toHaveBeenCalledTimes(1);
     expect(useProjectStore.getState().transcripts.ast_line!.words).toHaveLength(3);
     expect(text).toBe(`"H1: ${LINE}": ready, ast_line, 1.60 s. It is on ${hook().id} now.`);
+  });
+
+  it('is named by its words, without the directions for the voice', async () => {
+    answers({ id: 'ast_line', kind: 'audio' });
+    await say('generate', { title: 'Voice', items: [{ capability: 'voiceover', hookId: hook().id, prompt: `[excited] Stop <#0.4#> scrubbing pans.` }] });
+    expect(requests()).toMatchObject([{ prompt: '[excited] Stop <#0.4#> scrubbing pans.', name: `H1: ${LINE}` }]);
+  });
+
+  it('says which finished ads still have the recording before', async () => {
+    vi.spyOn(api, 'transcript').mockImplementation(async (_project, assetId) => ({ assetId, language: 'en', provider: 'x', words: WORDS }) as never);
+    const voice = async (id: string) => { answers({ id, kind: 'audio', hasTranscript: true }); return say('generate', { title: 'Voice', wait: true, items: [{ capability: 'voiceover', hookId: hook().id }] }); };
+    expect(await voice('ast_first')).not.toContain('renew_ads');
+    const { scriptId } = run('add_script', { title: 'Pans', beats: [{ role: 'hook', vo: 'Stop.', seconds: 2 }, { role: 'cta', overlay: 'Get the pan', seconds: 2 }] } as never)!.output as { scriptId: string };
+    run('build_ads', { scriptIds: [scriptId], hookIds: [hook().id] } as never);
+    expect(await voice('ast_second')).toMatch(new RegExp(`\\n1 finished ad still has older recordings: ${getProject().ad.variants[0]!.sequenceId}\\. renew_ads puts the new ones in\\.$`));
   });
 
   it('may be its voice and its picture at once', async () => {
@@ -117,6 +143,11 @@ describe('looking for a voice', () => {
   it('says so when none fits, and names the closest', async () => {
     expect(await say('get_voices', { query: 'german male' })).toMatch(/^No voice is described with all of these words\. .* These come closest:\n/);
     expect(await say('get_voices', { query: 'klingon' })).toMatch(/^No voice is described with these words\. .* These are there:\n/);
+  });
+
+  it('marks the one that speaks already, so that another one is another one', async () => {
+    run('set_ad_settings', { voice: { provider: 'elevenlabs', voiceId: 'rachel' } } as never);
+    expect((await say('get_voices', { query: 'female' })).split('\n')).toEqual(['rachel (elevenlabs) Rachel: calm female voice, SPEAKS IN THE ADS NOW', 'greta (elevenlabs) Greta: warm female voice']);
   });
 });
 

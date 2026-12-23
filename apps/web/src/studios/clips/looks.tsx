@@ -1,9 +1,10 @@
 /** How captions and headlines look: the same tiles and fields for all new clips, in the step Style, and for one that is finished. */
 import {
-  brandedCaptions, brandHasLook, HEADLINE_LOOKS, HEADLINE_SECONDS, headlineStyle, usualHeadline, type CaptionStyle, type CommandInput, type HeadlineLook, type Sequence, type TextStyle,
+  brandedCaptions, brandHasLook, colorsSpoken, HEADLINE_LOOKS, HEADLINE_SECONDS, headlineStyle, speakersTake, usualHeadline, type CaptionStyle, type CommandInput, type HeadlineLook, type Sequence, type TextStyle,
 } from '@cutroom/core';
 import { useMemo, useRef, useState } from 'react';
 import { openBrandKit } from '../../brandkit';
+import { GoesBySpeaker, SpeakerRows, type SpeakerRowsProps } from '../../editor/panels/captions/BySpeaker';
 import { PresetGrid } from '../../editor/panels/captions/PresetGrid';
 import { Card, Cards } from '../../editor/panels/parts';
 import { StyledTitle, useFontLoads } from '../../editor/panels/text/TitlePicture';
@@ -55,6 +56,8 @@ interface CaptionRowsProps {
   y: number;
   /** Nobody has chosen the height. */
   free: boolean;
+  /** Offered where more than one person is heard. */
+  speakers: SpeakerRowsProps;
   onChange: (style: Partial<CaptionStyle>) => void;
   /** Lays the captions out again, so it is not done while a slider is held. */
   onWords: (maxWords: number) => void;
@@ -64,15 +67,16 @@ interface CaptionRowsProps {
 }
 
 /** What can be set about a caption style, the most wanted things first. The rest is in the editor. */
-function CaptionRows({ style, y, free, onChange, onWords, onFree, onReset }: CaptionRowsProps) {
+function CaptionRows({ style, y, free, speakers, onChange, onWords, onFree, onReset }: CaptionRowsProps) {
   const brand = useProject((p) => p.brand);
   const saved = useShelf('caption');
   const [held, setHeld] = useState<number | null>(null);
   const wished = useRef<number | null>(null);
   const { box, animation } = style;
   const changed = !wearsCaptions(style, brandedCaptions(style.preset, brand)) && !saved?.some((item) => wearsCaptions(style, item.content!));
-  const color = (label: string, name: string, value: string, change: (hex: string) => void) => (
-    <Row label={label}><ColorField label={name} value={value} swatches={brand.colors} onChange={change} onDone={endLive} /></Row>
+  const taken = speakers.on ? speakersTake(style) : null;
+  const color = (label: string, name: string, part: 'fill' | 'activeColor' | 'activeBox' | 'box', value: string, change: (hex: string) => void) => (
+    <Row label={label}>{taken?.has(part) ? <GoesBySpeaker /> : <ColorField label={name} value={value} swatches={brand.colors} onChange={change} onDone={endLive} />}</Row>
   );
   return (
     <div className={css.rows}>
@@ -85,10 +89,11 @@ function CaptionRows({ style, y, free, onChange, onWords, onFree, onReset }: Cap
           setHeld((wished.current = null));
         }} />
       </Row>
-      {color('Letters', 'Colour of the letters', style.fill, (fill) => onChange({ fill }))}
-      {animation === 'box' ? color('Word box', 'Colour of the box behind the spoken word', style.activeBox, (activeBox) => onChange({ activeBox }))
-        : animation !== 'none' && color('Spoken word', 'Colour of the spoken word', style.activeColor, (activeColor) => onChange({ activeColor }))}
-      {box.mode !== 'none' && color('Label', 'Colour of the label behind the letters', box.color, (hex) => onChange({ box: { ...box, color: hex } }))}
+      {color('Letters', 'Colour of the letters', 'fill', style.fill, (fill) => onChange({ fill }))}
+      {animation === 'box' ? color('Word box', 'Colour of the box behind the spoken word', 'activeBox', style.activeBox, (activeBox) => onChange({ activeBox }))
+        : colorsSpoken(animation) && color('Spoken word', 'Colour of the spoken word', 'activeColor', style.activeColor, (activeColor) => onChange({ activeColor }))}
+      {box.mode !== 'none' && color('Label', 'Colour of the label behind the letters', 'box', box.color, (hex) => onChange({ box: { ...box, color: hex } }))}
+      {(speakers.on || speakers.people.length > 1) && <SpeakerRows {...speakers} />}
       <Button size="sm" variant="ghost" className={css.back} disabled={!changed} title={changed ? 'Takes back what was changed here' : 'Nothing was changed: this is how the brand kit has it'} onClick={onReset}>Back to the brand's look</Button>
     </div>
   );

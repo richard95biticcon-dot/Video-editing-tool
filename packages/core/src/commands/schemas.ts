@@ -9,6 +9,8 @@ export const font = z.string().min(1).max(120).describe(`One of ${FONT_NAMES.joi
 const seconds = (what: string) => z.number().finite().min(0).describe(what);
 
 export const at = seconds('Timeline position in seconds.');
+/** One call can go to several timelines, and each is of another length. */
+export const toEnd = z.boolean().optional().describe('Until the video ends, in place of duration: a handle, small print, a logo.');
 export const hex = z.string().regex(/^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/, 'Use #rrggbb or #rrggbbaa.');
 export const clipIds = z.array(z.string()).min(1).describe('Clip ids.');
 export const ripple = z
@@ -56,7 +58,7 @@ export const textStyle = z
 
 export const captionStyle = textStyle.extend({
   accent: hex.optional().describe('Colour of highlighted words, such as numbers.'),
-  animation: z.enum(['none', 'highlight', 'box', 'pop', 'reveal', 'single']).optional(),
+  animation: z.enum(['none', 'highlight', 'box', 'pop', 'karaoke', 'reveal', 'single']).optional().describe('How they follow the voice. karaoke: the whole phrase is there, dimmed, and its words light up as they are said and stay lit. reveal: words appear as they are said. single: one word at a time.'),
   activeColor: hex.optional().describe('Colour of the word that is being said.'),
   activeBox: hex.optional().describe('Colour behind it, with the animation "box".'),
   maxWords: z.number().int().min(1).max(12).optional(),

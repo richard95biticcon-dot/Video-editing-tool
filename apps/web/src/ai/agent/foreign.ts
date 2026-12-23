@@ -106,7 +106,7 @@ export const foreignTools = [
     name: 'find_missing_files',
     changes: true,
     description:
-      'Finds files that the project uses and that are no longer where they were, for example after a drive got another name or a timeline of another program was opened. Looks for them in the library, at their old places, and by their names in `folder` and all folders inside it. What is found takes the place of the missing file in every clip, with all cuts and effects, and stays where it is on this computer. Says what is still missing: ask the person which folder that is in. To put one particular file of the library in the place of a missing one, use replace_missing.',
+      'Finds files that the project uses and that were moved or are offline, to relink them, for example after a drive got another name or a timeline of another program was opened. Looks for them in the library, at their old places, and by their names in `folder` and all folders inside it. What is found takes the place of the missing file in every clip, with all cuts and effects, and stays where it is on this computer. Says what is still missing: ask the person which folder that is in. To put one particular file of the library in the place of a missing one, use replace_missing.',
     input: z.object({ folder: z.string().min(1).max(4000).optional().describe('Full path of a folder to look through, e.g. "/Volumes/Footage/Launch".') }),
     title: ({ folder }) => (folder ? `Looking for missing files in "${short(folder.split(/[\\/]/).filter(Boolean).at(-1) ?? folder, 40)}"` : 'Looking for missing files'),
     async run({ folder }, { signal, how }) {

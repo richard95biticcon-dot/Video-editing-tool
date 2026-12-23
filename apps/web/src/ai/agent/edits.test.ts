@@ -87,11 +87,25 @@ describe('an edit of clips', () => {
     expect(titleIn(second).text!.text).toBe('My eggs kept *burning*');
   });
 
-  it('says how to divide it when they are on several', async () => {
+  it('is made on each of several timelines that hold them, in one call and one step', async () => {
     const [a, b] = [titleIn(first).id, titleIn(second).id];
-    const { message, hint } = await failing('delete_clips', { clipIds: [a, b] });
+    const { text } = await call('set_text', { clipIds: [b, a], text: 'No more eggs' }, hands);
+    expect([titleIn(first).text!.text, titleIn(second).text!.text]).toEqual(['No more eggs', 'No more eggs']);
+    expect(text.split('\n')).toEqual([`${first} ${JSON.stringify(getProject().sequences[first]!.name)}: {"changed":["${a}"]}`, `${second} "Second hook": {"changed":["${b}"]}`]);
+    expect(getProject().activeSequenceId).toBe(first);
+    undo();
+    expect([titleIn(first).text!.text, titleIn(second).text!.text]).not.toContain('No more eggs');
+    // An id that is nowhere is a mistake, and nobody knows on which timeline.
+    expect((await failing('set_text', { clipIds: [a, 'clp_gone', b], text: 'No more eggs' })).message).toMatch(/^Nothing was changed\. .*clp_gone/);
+    expect(titleIn(first).text!.text).toBe('My eggs kept *burning*');
+  });
+
+  it('says how to divide it when it names more than a list of clips', async () => {
+    const [a, b] = [titleIn(first).id, titleIn(second).id];
+    const track = getProject().sequences[first]!.tracks.find((t) => t.role === 'overlay')!.id;
+    const { message, hint } = await failing('move_clips', { clipIds: [a, b], trackId: track, by: 1 });
     expect(message).toContain('on several timelines');
-    expect(hint).toBe(`Make one call for each: ${a} on ${first}; ${b} on ${second}.`);
+    expect(hint).toBe(`Make one call for each: ${track}, ${a} on ${first}; ${b} on ${second}.`);
   });
 
   it('finds out for free what the button would find out before', async () => {

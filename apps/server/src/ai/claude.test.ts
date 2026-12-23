@@ -129,6 +129,15 @@ describe('trouble', () => {
     expect(sent()).toHaveLength(0);
     await lab.api('PUT', '/settings', { monthlyBudget: 50 });
   });
+
+  it('is compared with that limit without the tools that Claude has to search for first', async () => {
+    const { month } = await lab.spend();
+    await lab.api('PUT', '/settings', { monthlyBudget: month + 0.1 });
+    const asked = (more: object) => ask('Hi', { tools: [{ type: 'tool_search_tool_bm25_20251119', name: 'tool_search_tool_bm25' }, { name: 'trim_clip', description: 'word '.repeat(40_000), input_schema: { type: 'object' }, ...more }] });
+    expect(await refused(asked({}))).toMatchObject({ code: 'budget' });
+    expect((await read(await post(asked({ defer_loading: true })))).stop_reason).toBe('end_turn');
+    await lab.api('PUT', '/settings', { monthlyBudget: 50 });
+  });
 });
 
 describe('the credentials', () => {
