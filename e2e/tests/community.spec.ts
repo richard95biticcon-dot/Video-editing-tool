@@ -98,8 +98,8 @@ test('one member posts; another reacts, comments and follows; the author is told
     const posts = await author.api.get<{ items: { title: string; commentCount: number; reactionCount?: number }[] }>('/api/posts?limit=50');
     const post = posts.items.find((item) => item.title === title);
     expect(post?.commentCount).toBe(2);
-    const profile = await reader.api.get<{ followerCount?: number; followers?: number }>(`/api/members/${author.handle}`);
-    expect(profile.followerCount ?? profile.followers).toBe(1);
+    const profile = await reader.api.get<{ counts: { followers: number; posts: number }; isFollowing: boolean }>(`/api/members/${author.handle}`);
+    expect(profile).toMatchObject({ counts: { followers: 1, posts: 1 }, isFollowing: true });
   });
 });
 
