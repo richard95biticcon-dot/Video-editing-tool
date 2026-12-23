@@ -1,6 +1,7 @@
 /** What the sound buttons do: listen first, then run the edit that uses what was heard. The copilot has the same as tools. */
 import { clipEnd, exactFps, heardTracks, loudestMoment, makeTrack, soundGroup, spokenLevels, timelineWords, type Asset, type Clip, type CommandInput, type Loudest, type Project, type Sequence, type Transcripts } from '@cutroom/core';
 import { create } from 'zustand';
+import { CUT_SOUNDS, cutSounds, type CutSound } from '../editor/panels/audio/kinds';
 import { ApiFailure, mediaUrl } from '../lib/api';
 import { loadPeaks } from '../lib/media';
 import { activeSequence, getProject, getSequence, openedOn, run, useProjectStore, type RunOptions, type RunResult } from '../state/project';
@@ -123,11 +124,6 @@ export async function builtInSound(sound: string, name: string): Promise<Asset |
     useMaking.setState({ [sound]: false });
   }
 }
-
-/** What can go with a cut, by the name it has on the server. */
-export const CUT_SOUNDS = { whoosh: 'Whoosh', click: 'Click', impact: 'Hit' } as const;
-export type CutSound = keyof typeof CUT_SOUNDS;
-export const cutSounds = Object.keys(CUT_SOUNDS) as CutSound[];
 
 /** Seconds into a sound at which it is loudest. A new file has its waveform a moment later than its length. */
 export async function loudestIn({ id }: Asset): Promise<number> {

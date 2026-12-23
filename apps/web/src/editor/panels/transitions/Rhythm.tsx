@@ -8,6 +8,7 @@ import { showError, toast } from '../../../state/app';
 import { getSequence, run, undo, useProject, useProjectStore, useSequence } from '../../../state/project';
 import { askCopilot, openLeft } from '../../../state/view';
 import { Button, Row, Segmented, Select, SliderNumber, Toggle } from '../../../ui';
+import { openMontage } from '../../montage/open';
 import { findBeats, useListening } from '../listen';
 import { PanelBody, Section } from '../parts';
 import { cutsOf, picturesOf } from './cuts';
@@ -18,6 +19,9 @@ const PACE = 'Look at the pace of this video. Where does it drag, which shots st
 
 export const Rhythm = () => (
   <PanelBody>
+    <Section title="Shots to music" about="Films and photos onto the beat of a song in one go: long shots where it is quiet, short ones where it is full.">
+      <Button icon={<Music size={13} />} onClick={() => openMontage()}>Cut shots to music</Button>
+    </Section>
     <Beat />
     <PunchIns />
     <Jumps />

@@ -7,7 +7,7 @@ import { getSequence, liveEdit, run, runEdits, runTogether, setFocus, useProject
 import { currentFrame, getPlayer, seek, useTransport } from '../../../state/transport';
 import { useSelectedClips } from '../../properties';
 import { currentCut, cutsOf, edgeOf, joined, picturesOf, sameCut, selectedCuts, transitionOf, type Cut } from './cuts';
-import { setCuts, useCuts, type Scope } from './store';
+import { setCuts, sinceChosen, useCuts, type Scope } from './store';
 
 /** The cut that is meant right now. While the video plays the answer stays what it was. */
 export function useCurrentCut(): Cut | null {
@@ -20,7 +20,7 @@ export function useCurrentCut(): Cut | null {
   const key = useTransport(({ playing, frame }) => {
     if (playing && held.current) return held.current;
     const stays = stepped && !focus && stepped.at === frame && selection.length === 1 && selection[0] === stepped.clipId;
-    const cut = stays ? stepped : currentCut(seq, focus, selection, frame);
+    const cut = stays ? stepped : currentCut(seq, focus, selection, frame, sinceChosen());
     held.current = cut ? `${cut.clipId} ${cut.where}` : '';
     return held.current;
   });

@@ -8,6 +8,7 @@ import { currentFrame, getPlayer, pause, seek, useTransport } from '../../state/
 import { useView } from '../../state/view';
 import { playCut } from '../panels/transitions/apply';
 import type { Cut } from '../panels/transitions/cuts';
+import { sinceChosen } from '../panels/transitions/store';
 import { courseOf, cutAt, cutMeant, leadAt, neighbour, pairsOf, sidesOf, trimEdit, type Course, type Place, type Side, type Subject } from './cut';
 
 /** What is trimmed, with its clips as they were when that began. */
@@ -61,7 +62,7 @@ export function openTrim(place: Place, side?: Side): void {
 /** The cut at hand: of what is selected, else the one nearest to the playhead. */
 export function openNearest(): void {
   const { focus, selection } = useProjectStore.getState();
-  const cut = cutMeant(getSequence(), focus, selection, currentFrame());
+  const cut = cutMeant(getSequence(), focus, selection, currentFrame(), sinceChosen());
   if (cut) openTrim(cut);
   else toast('There is no cut to trim yet.', { detail: 'Put a clip on the timeline first.' });
 }

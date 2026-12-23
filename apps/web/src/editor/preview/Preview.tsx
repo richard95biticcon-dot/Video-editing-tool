@@ -33,6 +33,7 @@ import { OutlinePen } from './Outline';
 import { makePlayer } from './player';
 import { SCOPES, SCOPE_KINDS } from './plots';
 import css from './preview.module.css';
+import { RoutePen } from './Route';
 import { SafeZones } from './SafeZones';
 import { Scopes, toggleScope } from './Scopes';
 import { saveStill } from './still';
@@ -109,9 +110,10 @@ export function Preview() {
           <StillView />
           {guides && <div className={css.guides} />}
           {safeZones && <SafeZones />}
-          {shown.width > 0 && overlay !== 'pick' && overlay !== 'mark' && overlay !== 'draw' && <Handles width={shown.width} height={shown.height} k={shown.width / pixels.width} onEditText={typeWords} />}
+          {shown.width > 0 && overlay !== 'pick' && overlay !== 'mark' && overlay !== 'draw' && overlay !== 'route' && <Handles width={shown.width} height={shown.height} k={shown.width / pixels.width} onEditText={typeWords} />}
           {overlay === 'pick' && <Picker canvas={canvas} />}
           {shown.width > 0 && overlay === 'mark' && <Marker width={shown.width} height={shown.height} />}
+          {shown.width > 0 && overlay === 'route' && <RoutePen width={shown.width} height={shown.height} />}
           {shown.width > 0 && overlay === 'draw' && <OutlinePen width={shown.width} height={shown.height} k={shown.width / pixels.width} />}
           {notes && overlay === 'transform' && <Pins />}
           {typing && <TextEditor clipId={typing} onClose={() => typeWords(null)} />}

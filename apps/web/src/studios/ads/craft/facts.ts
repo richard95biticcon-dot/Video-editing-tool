@@ -1,7 +1,9 @@
 /** What is known about the product, in the shapes the templates can use. Anything not known stays empty, so no line claims it. */
 import type { Product, ProofPoint } from '@cutroom/core';
 import { fillSlots, type Awareness } from '@cutroom/core/marketing';
-import { asDoubt, asOutcome, asPain, asPeople, asPrice, asRival, asSentence, countWords, spokenName } from './wording';
+import { inBritish } from './english';
+import { authorIn, crowdIn, isBritish, knownOf, makingIn, type Known } from './known';
+import { aboutMany, asDoubt, asOutcome, asPain, asPeople, asPrice, asRival, asSentence, countWords, isPlural, several, spokenName, thingIn } from './wording';
 
 export type ProductKind = 'thing' | 'consumable' | 'software' | 'service';
 /** The slots of the marketing data that a product can answer. {time} and {number} mean something else in every line, see `lines.ts`. */
@@ -19,11 +21,17 @@ export interface Facts {
   name: string;
   kind: ProductKind;
   slots: Record<Slot, string[]>;
+  /** Small certain things for our own lines: what it smells of, what an hour of it costs, who made it. */
+  known: Known;
+  /** Boots and sheets: "they", not "it". */
+  many: boolean;
+  /** Its owner spells the British way. */
+  british: boolean;
   /** Out of five, and from how many reviews. */
   rating: string | null;
   reviews: string | null;
   /** Word for word from customers. */
-  quotes: Said[];
+  quotes: (Said & { author: string | null })[];
   /** What these people say about the problem, in their own words. */
   language: string[];
   stats: Said[];
@@ -31,6 +39,8 @@ export interface Facts {
   badges: Said[];
   guarantee: Said | null;
   offer: string;
+  /** The description, as it was typed. */
+  about: string;
   /** Said out loud: "It heats evenly." */
   benefits: string[];
   features: string[];
@@ -41,22 +51,28 @@ export interface Facts {
   awareness: Awareness;
 }
 
-const known = <T>(list: (T | null | undefined)[]): T[] => [...new Set(list.filter((v): v is T => v !== null && v !== undefined && v !== ''))];
+const distinct = <T>(list: (T | null | undefined)[]): T[] => [...new Set(list.filter((v): v is T => v !== null && v !== undefined && v !== ''))];
 
 function kindOf(product: Product): ProductKind {
   const text = [product.category, product.name, product.description, ...product.features, ...product.benefits].join(' ').toLowerCase();
   if (/\b(?:app|software|saas|dashboard|plugin|browser extension|web tool|log ?in|integrat\w+|ios|android|workspace)\b/.test(text)) return 'software';
   if (/\b(?:consult\w+|coaching|agency|appointment|booking|lessons?|clinic|cleaning service|per session|membership)\b/.test(text)) return 'service';
   if (/\b(?:serum|cream|lotion|shampoo|soap|balm|powder|capsules?|gumm(?:y|ies)|drink|snack|coffee|tea|supplement|vitamins?|protein|sauce|oil|spray|ingredients?|flavou?rs?|servings?|detergent|toothpaste|ml)\b/.test(text)) return 'consumable';
-  return 'thing';
+  // These only count where it is named: a lamp may be the colour of honey.
+  const named = `${product.category} ${product.name}`;
+  if (/\b(?:courses?|class(?:es)?|workshops?|services?|repairs?|cleaning|tours?|trips?|studio|salon|photograph(?:y|er))\b/i.test(named)) return 'service';
+  return /\b(?:foods?|kibble|treats?|chocolates?|honey|granola|jams?|biscuits?|cookies?|crisps|pasta|cheeses?|breads?|wines?|beers?|gins?|juices?|candles?|wax melts?|conditioner|deodorant|moisturi[sz]er|sunscreen|lipstick|mascara)\b/i.test(named) ? 'consumable' : 'thing';
 }
 
-const EXPLAINS = /\b(?:made (?:of|from|with)|because|instead of|unlike|core|layers?|coat(?:ed|ing)|pre-?\w+ed|patent\w*|sensor|motor|weave|filter|built.in|without|by itself|automatic\w*|no \w+)\b/i;
-/** "1.4 kg" is a feature, but it explains nothing. */
-export const mechanismIn = (features: string[]): string | null => features.find((f) => EXPLAINS.test(f)) ?? features.find((f) => countWords(f) >= 3 && !/^(?:It's )?\d/.test(f)) ?? null;
-
-const REVIEWS = /(\d[\d.,]*\+?)\s*(?:k\+?\s*)?(?:verified |customer |five-star |5-star )?(?:reviews?|ratings?)/i;
-const RATING = /\b([1-5](?:[.,]\d)?)\s*(?:\/\s*5|out of (?:5|five)|stars?|★)/i;
+const EXPLAINS = /\b(?:made (?:of|from|with)|because|instead of|rather than|unlike|core|layers?|coat(?:ed|ing)|pre-?\w+ed|patent\w*|sensor|motor|weave|filter|built.in|without|by itself|automatic\w*|no \w+)\b|, not\b/i;
+/** "1.4 kg", "No ads", "Yours to keep" and where it is made are true and explain nothing. */
+const EXPLAINS_NOTHING = /^(?:\d|no\b|yours\b|free\b|works? with\b|you get\b)|\b(?:lasts?|burns? for|or)\b/i;
+const explainsNothing = (sentence: string): boolean => { const text = sentence.replace(/^(?:It's|They're|It|They) /, ''); return EXPLAINS_NOTHING.test(text) || makingIn(text) !== null; };
+/** What makes it work. Anything with three words may be that for a thing to hold, never for an app or a course. */
+export function mechanismIn(features: readonly string[], benefits: readonly string[] = [], canBeHeld = true): string | null {
+  const [parts, gains] = [features, benefits].map((list) => list.filter((f) => !explainsNothing(f))) as [string[], string[]];
+  return parts.find((f) => EXPLAINS.test(f)) ?? (canBeHeld ? parts.find((f) => countWords(f) >= 3) : null) ?? gains.find((f) => EXPLAINS.test(f)) ?? null;
+}
 
 /** The name to say. Without a product yet, "it" keeps every sentence readable. */
 export const callIt = (product: Pick<Product, 'callIt' | 'name'>): string => product.callIt.trim() || spokenName(product.name) || 'it';
@@ -65,51 +81,79 @@ export const callIt = (product: Pick<Product, 'callIt' | 'name'>): string => pro
 export function factsOf(product: Product, audienceId: string | null = null): Facts {
   const audiences = [...product.audiences].sort((a, b) => Number(b.id === audienceId) - Number(a.id === audienceId));
   const proof = (...kinds: ProofPoint['kind'][]): Said[] => product.proof.filter((p) => kinds.includes(p.kind) && p.text.trim()).map(({ text, source }) => ({ text: text.trim(), source }));
-  const stats = proof('stat');
-  const numbers = stats.map((s) => s.text).join(' · ');
-  const guarantee = proof('guarantee')[0] ?? null;
+  const { rating, reviews } = crowdIn(product.proof);
   const promise = [...product.benefits, ...product.features, product.description].join(' · ');
-  const features = known(product.features.map(asSentence));
+  const said = callIt(product);
+  const kind = kindOf(product);
+  const many = several(said) && thingIn(product.name) !== null;
+  const sentence = many ? (text: string) => aboutMany(asSentence(text)) : asSentence;
+  const [benefits, features] = [product.benefits, product.features].map((list) => distinct(list.map(sentence))) as [string[], string[]];
   const material = /\b(?:made (?:of|from|with)|with|contains?|100%)\s+((?:[a-z-]+ ){0,2}(?:steel|iron|cotton|linen|wool|leather|wood|oak|bamboo|ceramic|glass|silicone|titanium|aluminium|aluminum|copper|cashmere|silk|down|foam|magnesium|zinc|retinol|niacinamide|collagen|caffeine|protein|oats|honey|cocoa|vitamin [a-z]\d*|acid))\b/i.exec(promise)?.[1];
   return {
-    product: callIt(product),
-    name: product.name.trim() || callIt(product),
-    kind: kindOf(product),
+    product: said,
+    name: product.name.trim() || said,
+    kind, many,
     slots: {
-      product: product.name.trim() || product.callIt.trim() ? [callIt(product)] : [],
-      audience: known(audiences.map((a) => asPeople(a.name))),
-      pain: known(audiences.flatMap((a) => a.pains.map(asPain))),
-      outcome: known([...audiences.flatMap((a) => a.desires.map(asOutcome)), ...product.benefits.map(asOutcome)]),
-      competitor: known(product.competitors.map(asRival)),
-      ingredient: known([material?.toLowerCase()]),
-      objection: known(product.objections.map(asDoubt)),
-      price: known([asPrice(product.price)]),
+      product: product.name.trim() || product.callIt.trim() ? [said] : [],
+      audience: distinct(audiences.map((a) => asPeople(a.name))),
+      pain: distinct(audiences.flatMap((a) => a.pains.map(asPain))),
+      outcome: distinct([...audiences.flatMap((a) => a.desires.map(asOutcome)), ...product.benefits.map(asOutcome)]),
+      competitor: distinct(product.competitors.map(asRival)),
+      ingredient: distinct([material?.toLowerCase()]),
+      objection: distinct(product.objections.map(asDoubt)),
+      price: distinct([asPrice(product.price)]),
     },
-    rating: RATING.exec(numbers)?.[1]?.replace(',', '.') ?? null,
-    reviews: REVIEWS.exec(numbers)?.[1] ?? null,
-    quotes: proof('testimonial').map((q) => ({ ...q, text: q.text.replace(/^["“”']+|["“”']+$/g, '').trim() })),
-    language: known(audiences.flatMap((a) => a.language.map((l) => l.replace(/^["“”']+|["“”']+$/g, '').trim()))),
-    stats,
+    known: knownOf({ ...product, audiences }, { name: said, many, usedUp: kind === 'consumable', software: kind === 'software' }),
+    british: isBritish(product), rating, reviews,
+    quotes: proof('testimonial').map((q) => ({ ...q, text: q.text.replace(/^["“”']+|["“”']+$/g, '').trim(), author: authorIn(q.source) })),
+    language: distinct(audiences.flatMap((a) => a.language.map((l) => l.replace(/^["“”']+|["“”']+$/g, '').trim()))),
+    stats: proof('stat'),
     badges: proof('award', 'press', 'study'),
-    guarantee,
+    guarantee: proof('guarantee')[0] ?? null,
     offer: product.offer.trim(),
-    benefits: known(product.benefits.map(asSentence)),
-    features, mechanism: mechanismIn(features),
+    about: product.description.trim(),
+    benefits, features, mechanism: mechanismIn(features, benefits, kind === 'thing' || kind === 'consumable'),
     quick: /\b(?:in|under|only|just|takes?|within)\s+(?:about |under |only |just )?(\d+\s?(?:seconds?|minutes?|mins?))\b/i.exec(promise)?.[1]?.replace(/mins?$/i, 'minutes') ?? null,
     awareness: audiences[0]?.awareness ?? 'problem',
   };
 }
 
+/** The names of the facts in a template. */
+export const slotsOf = (template: string): string[] => [...new Set([...template.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!))];
+
 /** Fills a template, or gives null when something it needs is not known. `turn` picks among several facts of a kind. */
 export function fill(template: string, values: Partial<Record<string, string[]>>, turn = 0): string | null {
   const chosen: Record<string, string> = {};
-  for (const [, slot] of template.matchAll(/\{(\w+)\}/g)) {
-    const options = values[slot!];
+  for (const slot of slotsOf(template)) {
+    const options = values[slot];
     if (!options?.length) return null;
-    chosen[slot!] = options[turn % options.length]!;
+    chosen[slot] = options[turn % options.length]!;
   }
   return fillSlots(template, chosen);
 }
 
+/** Templates are written for one of a thing. For boots and sheets they change with it. */
+const IN_PLURAL: [RegExp, string][] = [
+  [/This is \{product\}/, 'These are {product}'], [/\bIt's (\{price\}|for )/, "They're $1"], [/\bit's there for/, "they're there for"], [/\{product\} (come|cost|work)s\b/g, '{product} $1'], [/\blike it\b/g, 'like them'],
+  [/\bthis isn't\b/, "these aren't"], [/\bthere's this\./, 'there are these.'], [/\bHere it is\b/, 'Here they are'],
+];
+
+/** The template in its owner's English, with verbs that agree with what is going to stand beside them. */
+function agree(template: string, values: Partial<Record<string, string[]>>, turn: number, { many, british }: Facts): string {
+  const said = (slot: string): string => { const all = values[slot] ?? []; return all[turn % all.length] ?? ''; };
+  let text = british ? inBritish(template) : template;
+  if (isPlural(said('competitor'))) text = text.replace(/\{competitor\} is\b/g, '{competitor} are').replace(/\{competitor\} gets\b/g, '{competitor} get').replace(/that's \{competitor\}/g, 'those are {competitor}');
+  if (many) text = IN_PLURAL.reduce((line, [from, to]) => line.replace(from, to), text);
+  return several(said('rivals')) ? text : text.replace('There are {rivals}', "There's {rivals}");
+}
+
+/** A template of the library as this shop would say it. */
+export const sayFor = (template: string, values: Partial<Record<string, string[]>>, facts: Facts, turn = 0): string | null => fill(agree(template, values, turn, facts), values, turn);
+
+/** Text for the screen. It may come in several versions, best first, split by " | ": the first whose facts are all known is used. */
+export function labelFor(template: string, values: Partial<Record<string, string[]>>, facts: Facts, turn = 0): string | null {
+  return template.split(' | ').map((version) => sayFor(version, values, facts, turn)).find((text) => text !== null) ?? null;
+}
+
 /** What the template would need and the product does not have yet. */
-export const missingSlots = (template: string, values: Partial<Record<string, string[]>>): string[] => [...new Set([...template.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!).filter((slot) => !values[slot]?.length))];
+export const missingSlots = (template: string, values: Partial<Record<string, string[]>>): string[] => slotsOf(template).filter((slot) => !values[slot]?.length);

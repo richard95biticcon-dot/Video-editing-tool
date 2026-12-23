@@ -4,15 +4,15 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ClaudeButton, useClaudePrice } from '../../../kit';
 import { plural } from '../../../lib/format';
 import { openSettings } from '../../../state/app';
-import { run } from '../../../state/project';
+import { run, useProject } from '../../../state/project';
 import { Button, IconButton, Menu, Tip } from '../../../ui';
 import { concernsIn } from '../craft/check';
-import { fitStructures, lengthsOf, paceOf, planOf, structureOf } from '../craft/script';
+import { lengthsOf, paceOf, planOf, structureOf } from '../craft/script';
 import { fitTo, wordFit } from '../craft/timing';
-import { fitTimes, scriptAngle, scriptPrice, versionsPrice, writeNewScript } from '../flow';
+import { fitTimes, scriptAngle, scriptPrice, structuresFor, versionsPrice, writeNewScript } from '../flow';
 import { BeatBar } from '../parts/BeatBar';
 import { EditText, typing } from '../parts/EditText';
-import { contextFor, goTo, oneStep, openMaker, openScript, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
+import { goTo, oneStep, openMaker, openScript, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
 import { BeatRow } from './BeatRow';
 import { ScriptMaker, Working } from './ScriptMaker';
 import { ScriptPanel, useTimes } from './ScriptPanel';
@@ -40,8 +40,8 @@ function NoScript() {
   const ad = useAd();
   const claude = useClaude();
   const angle = scriptAngle(ad);
-  const { facts } = contextFor(ad, angle);
-  const best = useMemo(() => fitStructures(facts, angle, ad.structures).slice(0, 3), [facts, angle, ad.structures]);
+  const assets = useProject((p) => p.assets);
+  const best = useMemo(() => structuresFor({ ad, assets }, angle).slice(0, 3), [ad, assets, angle]);
   return (
     <div className={css.empty}>
       <div>

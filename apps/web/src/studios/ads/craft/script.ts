@@ -2,10 +2,11 @@
 import type { AdAngle, BeatSource, ScriptBeat } from '@cutroom/core';
 import { beatsToTimeline, CLIP_CTAS, CTAS, getAngle, getShot, getStructure, ROLE_CRAFT, STRUCTURES, type AdStructure, type Awareness, type BeatRole, type TimedBeat } from '@cutroom/core/marketing';
 import { plural } from '../../../lib/format';
-import { fill, type Facts } from './facts';
-import { BY_ROLE, BY_STRUCTURE, NEEDS_REAL, OWN_ENDINGS, type Version } from './lines';
+import { labelFor, sayFor, type Facts } from './facts';
 import type { HookDraft } from './hooks';
-import { countWords, lower, sameLine, secondsToSay, upper } from './wording';
+import { senseIn } from './known';
+import { BY_ANGLE, BY_ROLE, BY_STRUCTURE, DETAIL, NEEDS_FILM, NEEDS_REAL, OWN_ENDINGS, SAYS_WHAT_IT_CAN, type Version } from './lines';
+import { countWords, keywords, lower, oneOf, overlap, sameLine, secondsToSay, upper } from './wording';
 
 export type BeatDraft = Pick<ScriptBeat, 'role' | 'name' | 'vo' | 'overlay' | 'button' | 'visual' | 'shotId' | 'seconds' | 'source'>;
 /** What a copy of a beat takes along: the plan, without picture and voice. */
@@ -29,44 +30,53 @@ export const hasBlank = (text: string): boolean => /\[[^\]]+\]/.test(text);
 // ---------------------------------------------------------------------------------------------------------------------
 // Words
 
-/**
- * Answers a doubt with the fact that speaks to it. Null when none does: "Does it rust?" answered with the return terms
- * sounds like a yes.
- */
-function answerTo(doubt: string, facts: Facts): string | null {
-  const price = facts.slots.price[0];
-  const terms = facts.guarantee ? `${facts.guarantee.text.replace(/[.\s]+$/, '')}.` : null;
-  const claim = (test: RegExp) => [...facts.benefits, ...facts.features].find((c) => test.test(c)) ?? null;
-  if (/expens|pric|cost|cheap|worth|money|afford/i.test(doubt)) return price ? `It's ${price}, once. Look at what you spend now, then decide.` : terms;
-  if (/heavy|weigh|big|bulky|size|small|fit/i.test(doubt)) return claim(/\bkg\b|\blbs?\b|weight|light|\bcm\b|inch|size|fits/i);
-  if (/hard|difficult|complicat|clean|maintain|care|learn|time/i.test(doubt)) return claim(/easy|easily|minutes?|seconds?|dishwasher|wipe|by itself/i);
-  if (/last|break|durab|wear|quality|flimsy/i.test(doubt)) return claim(/\d+ years?|warranty|lifetime|tested/i) ?? terms;
-  if (/work|really|true|scam|believe|gimmick/i.test(doubt) && facts.reviews) return `${facts.reviews} people have reviewed it. Go and read them.`;
-  return /\?$/.test(doubt) ? null : terms;
-}
+type Values = Partial<Record<string, string[]>>;
 
 const bare = (text: string): string => text.replace(/[.\s]+$/, '');
-/** "It heats evenly." on screen is "heats evenly". */
-const onScreen = (sentence: string | undefined): string | null => (sentence && countWords(sentence) <= 9 ? bare(sentence).replace(/^(?:It's|It|You get|You)\s+/, '').toLowerCase() : null);
+const ended = (text: string): string => (/[.?!…]$/.test(text) ? text : `${text}.`);
+const OF_IT = /^(?:It's|They're|It|They|You get|You)\s+/;
+/** "It heats evenly." as a label is "heats evenly". Of a long one only what stands before its comma. */
+function asLabel(sentence: string | undefined): string | null {
+  if (!sentence) return null;
+  const text = lower(bare(sentence).replace(OF_IT, ''));
+  const [start] = text.split(/,\s/) as [string];
+  const label = countWords(text) > 5 && countWords(start) > 1 ? start : text;
+  return countWords(label) <= 9 ? label : null;
+}
 
-function valuesOf(facts: Facts): Partial<Record<string, string[]>> {
+/** Who wrote it and where, to be said behind the quote: "Priya, in a review". */
+function saidBy({ source, author }: Facts['quotes'][number]): string {
+  const what = /\b(e-?mail|comment|message)\b/i.exec(source)?.[1]?.toLowerCase() ?? 'review';
+  return author ? `${author}, in ${oneOf(what)}` : `from ${oneOf(what)}, word for word`;
+}
+
+/** Everything a line can use. A 2 at the end of a name is the second of its kind. */
+function valuesOf(facts: Facts): Values {
+  const { known, slots, mechanism, features, badges, guarantee, offer, language, kind, many } = facts;
   const one = (value: string | null | undefined) => (value ? [value] : []);
-  const [benefit, benefit2, benefit3] = facts.benefits;
-  const quote = facts.quotes.find((q) => countWords(q.text) <= 20)?.text;
-  const [doubt, doubt2] = facts.slots.objection;
-  // A sentence of its own, so a doubt that ends in a question keeps its mark.
-  const quoted = (d: string | undefined) => d && (/[?!.]$/.test(d) ? upper(d) : `${upper(d)}.`);
+  const second = (slot: string) => one(known[slot]?.[1]);
+  // What it smells or tastes of is what people ask first, and is said in the order it was typed, not as "It smells of …".
+  const [senses] = known.senses ?? [];
+  const [benefit, benefit2, benefit3] = [...(senses ? [senses] : []), ...facts.benefits.filter((b) => !senses || !senseIn(b))];
+  const label = (b: string | undefined) => one(b && b === senses ? `what ${many ? 'they' : 'it'} ${known.sense![0]!}${many ? '' : 's'} like` : asLabel(b));
+  const [quote, quote2] = facts.quotes.filter((q) => countWords(q.text) <= 20);
+  const open = slots.objection.map((d) => ended(upper(d))).find((d) => !known.doubt?.includes(d));
+  const feature = mechanism ?? features[0];
   return {
-    ...facts.slots,
-    objection: one(quoted(doubt)), answer: one(doubt && answerTo(doubt, facts)), objection2: one(quoted(doubt2)), answer2: one(doubt2 && answerTo(doubt2, facts)),
-    benefit: one(benefit), benefit2: one(benefit2), benefit3: one(benefit3), short: one(onScreen(benefit)), short2: one(onScreen(benefit2)), short3: one(onScreen(benefit3)),
-    feature: one(facts.mechanism ?? facts.features[0]), quote: one(quote), tryit: [facts.kind === 'thing' || facts.kind === 'consumable' ? 'Try it at home.' : 'Try it first.'], language: facts.language.slice(0, 1),
-    stat: one(facts.stats[0] && bare(facts.stats[0].text)), badge: one(facts.badges[0] && bare(facts.badges[0].text)), guarantee: one(facts.guarantee && bare(facts.guarantee.text)),
-    offer: one(facts.offer && bare(facts.offer)), rating: one(facts.rating), reviews: one(facts.reviews),
+    ...known, ...slots,
+    painsaid2: second('painsaid'), doubt2: second('doubt'), reply2: second('reply'), objection: one(open),
+    benefit: one(benefit), benefit2: one(benefit2), benefit3: one(benefit3), short: label(benefit), short2: label(benefit2), short3: label(benefit3),
+    feature: one(feature), detail: one(asLabel(feature)), language: one(language[0] && ended(language[0])),
+    quote: one(quote && ended(quote.text)), by: one(quote && saidBy(quote)), quote2: one(quote2 && ended(quote2.text)), by2: one(quote2 && saidBy(quote2)),
+    rating: one(facts.rating), reviews: /review/.test(known.crowd?.[0] ?? '') ? one(facts.reviews) : [], badge: one(badges[0] && bare(badges[0].text)), guarantee: one(guarantee && lower(bare(guarantee.text))), offer: one(bare(offer)),
+    // The deal as a label: "Three for £72", or the whole offer when it is as short as that.
+    deal: one(known.bundle?.[0] ?? (countWords(offer) <= 5 ? bare(offer) : null)),
+    // What is eaten or burnt cannot be tried and sent back.
+    tryit: kind === 'consumable' ? [] : [kind === 'thing' ? `Try ${many ? 'them' : 'it'} at home.` : 'Try it first.'],
   };
 }
 
-/** Benefits already are sentences, so a filled line can end in two full stops. */
+/** Facts already are sentences, so a filled line can end in two full stops. */
 const clean = (line: string): string => upper(line.replace(/([.?!]["”]?)\./g, '$1').replace(/\s+/g, ' ').trim());
 
 interface Line {
@@ -75,25 +85,34 @@ interface Line {
 }
 
 /** Every version whose facts are all known, in order. */
-function filled(versions: readonly Version[], values: Partial<Record<string, string[]>>): Line[] {
+function filled(versions: readonly Version[], values: Values, facts: Facts): Line[] {
   return versions.flatMap(([vo, overlay]) => {
-    const said = fill(vo, values);
-    const text = fill(overlay, values);
-    if (said === null || (!vo && text === null)) return [];
-    // Text on screen is a label, not a sentence: no capital because a fact happens to stand first, and no full stop.
-    return [{ vo: clean(said), overlay: (overlay.startsWith('{') ? lower(text ?? '') : (text ?? '')).replace(/^([^.]+)\.$/, '$1') }];
+    const said = sayFor(vo, values, facts);
+    const text = overlay === DETAIL ? DETAIL : labelFor(overlay, values, facts);
+    return said === null || (!vo && !text) ? [] : [{ vo: clean(said), overlay: (text ?? '').replace(/^([^.]+)\.$/, '$1') }];
   });
 }
 
-const sentences = (text: string): string[] => text.split(/(?<=[.?!]["”]?)\s+/).filter((s) => countWords(s) >= 3);
-
-/** The best version that does not say again what an earlier beat has said, the price included. Without any: the first one, or with `once` none at all. */
-function choose(versions: readonly Version[], values: Partial<Record<string, string[]>>, said: readonly string[] = [], once = false): Line {
-  const price = values.price?.[0];
-  const repeats = ({ vo }: Line) => sentences(vo).some((s) => said.some((t) => sameLine(t) === sameLine(s))) || (!!price && vo.includes(price) && said.some((t) => t.includes(price)));
-  const all = filled(versions, values);
-  return all.find((v) => !repeats(v)) ?? (once ? undefined : all[0]) ?? { vo: '', overlay: '' };
+/** A short fact for the screen that is not heard, or nothing. */
+function detailFor({ benefits, features, known }: Facts, heard: string): string {
+  return [...[...benefits, ...features].map(asLabel), known.unitprice?.[0]].find((text) => !!text && countWords(text) <= 6 && overlap(text, heard) < 0.5) ?? '';
 }
+
+/** The sentences that say something. "Fair." stands before every answer to a doubt. */
+const sentences = (text: string): string[] => text.split(/(?<=[.?!]["”]?)\s+/).filter((s) => countWords(s) > 1 && !/^Fair\b/.test(s));
+/** The figure itself, not the start of a longer one: "£7" is not in "£72". */
+function names(line: string, figure: string): boolean {
+  const at = line.indexOf(figure);
+  return at >= 0 && !/\d/.test(`${line[at - 1] ?? ''}${line[at + figure.length] ?? ''}`);
+}
+/** What somebody has heard after a line. A figure that is worth saying once, such as the price, counts by itself, however it is wrapped. */
+const heard = (line: string, figures: readonly string[]): string[] => [...sentences(line), ...figures.filter((f) => names(line, f))];
+/** "It's 60% chicken." says what "60% chicken." says. */
+const gist = (sentence: string): string => sameLine(sentence.replace(OF_IT, ''));
+/** The same in nearly the same words. The name of the product alone is bound to come again. */
+const isSame = (a: string, b: string): boolean => gist(a) === gist(b) || (keywords(a).length > 1 && overlap(a, b) >= 0.75);
+const repeats = (line: string, said: readonly string[], figures: readonly string[]): boolean =>
+  figures.some((f) => said.includes(f) && names(line, f)) || sentences(line).some((s) => said.some((t) => !figures.includes(t) && isSame(s, t)));
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Pictures
@@ -135,16 +154,15 @@ const CLIP_ONLY: ReadonlySet<string> = new Set(CLIP_CTAS);
 
 export function endings(facts: Facts, awareness: Awareness): Ending[] {
   const values = valuesOf(facts);
-  const warm = awareness === 'product' || awareness === 'most' || awareness === 'solution';
-  const own = OWN_ENDINGS.filter((e) => e.id !== 'reviews-first' || facts.quotes.length || facts.reviews).flatMap(({ id, name, warm: wants, versions, why }): Ending[] => {
-    const { vo, overlay } = choose(versions, values);
-    return vo ? [{ id, name, vo, overlay, why, fits: wants === null ? awareness !== 'unaware' && awareness !== 'most' : wants === warm, sure: true }] : [];
+  const own = OWN_ENDINGS.flatMap(({ id, name, stages, versions, why }): Ending[] => {
+    const [line] = filled(versions, values, facts);
+    return line ? [{ id, name, ...line, why, fits: stages.includes(awareness), sure: true }] : [];
   });
   const library = CTAS.filter((c) => !CLIP_ONLY.has(c.id)).flatMap((c): Ending[] => {
-    const at = c.verbal.findIndex((v) => fill(v, values) !== null);
+    const at = c.verbal.findIndex((v) => sayFor(v, values, facts) !== null);
     if (at < 0) return [];
-    const text = [c.onScreen[at], ...c.onScreen].map((t) => fill(t ?? '', values)).find((t) => t) ?? '';
-    return [{ id: c.id, name: c.name, vo: clean(fill(c.verbal[at]!, values)!), overlay: text, why: c.why, fits: c.awareness.includes(awareness), sure: PROMISES_NOTHING.has(c.id) }];
+    const [line] = filled([[c.verbal[at]!, [c.onScreen[at], ...c.onScreen].filter(Boolean).join(' | ')]], values, facts);
+    return [{ id: c.id, name: c.name, ...line!, why: c.why, fits: c.awareness.includes(awareness), sure: PROMISES_NOTHING.has(c.id) }];
   });
   return [...own, ...library].sort((a, b) => Number(b.fits && b.sure) - Number(a.fits && a.sure) || Number(b.fits) - Number(a.fits) || Number(b.sure) - Number(a.sure));
 }
@@ -195,19 +213,31 @@ function madeLike({ beats, from, summary }: AdStructure): string {
   return `Built like an ad of ${Math.round(from!.seconds)} s: ${[plural(beats.length, 'beat'), shots && plural(shots, 'shot'), shots && (words ? plural(words, 'word') : 'nobody speaks')].filter(Boolean).join(', ')}. ${summary}`.trim();
 }
 
+export interface Circumstances {
+  /** Structures read from other ads. */
+  others?: readonly AdStructure[];
+  /** There are pictures, and nothing that moves. */
+  stills?: boolean;
+  /** What the ad opens with. */
+  opening?: string;
+}
+
 /** Every structure there is to choose from, the best one first. Those of other ads come before the library: somebody brought them here to use them. */
-export function fitStructures(facts: Facts, angle: Pick<AdAngle, 'patternId' | 'awareness'> | null, others: readonly AdStructure[] = []): StructureFit[] {
+export function fitStructures(facts: Facts, angle: Pick<AdAngle, 'patternId' | 'awareness'> | null, { others = [], stills = false, opening = '' }: Circumstances = {}): StructureFit[] {
   const listed = getAngle(angle?.patternId ?? '')?.structures ?? [];
   const awareness = angle?.awareness ?? facts.awareness;
+  const hook = { verbal: opening, onScreen: '', visual: '', shotId: null };
   const library = STRUCTURES.map((structure): StructureFit => {
     const place = listed.indexOf(structure.id);
     const suits = structure.awareness.includes(awareness);
-    const real = NEEDS_REAL[structure.id] ?? null;
-    const beats = structure.beats.map((b, i) => (b.role === 'hook' || b.role === 'cta' ? true : !hasBlank(choose(BY_STRUCTURE[structure.id]?.[i] ?? BY_ROLE[b.role], valuesOf(facts)).vo)));
-    const complete = beats.filter(Boolean).length / beats.length;
-    const score = (place >= 0 ? 40 - place * 6 : 0) + (suits ? 25 : 0) + complete * 25 - (real ? 22 : 0) + (structure.id === 'problem-demo-proof-cta' ? 8 : 0);
-    const reason = place >= 0 ? `Made for this angle. ${structure.summary}` : structure.summary;
-    return { structure, score, reason, real };
+    const real = NEEDS_REAL[structure.id] ?? (stills && NEEDS_FILM.has(structure.id) ? 'Needs a film: the point is to see it happen.' : null);
+    const beats = writeScript(structure, facts, { awareness, seconds: lengthFor(structure, awareness), pace: paceOf(1), hook });
+    const complete = beats.filter((b) => !hasBlank(b.vo)).length / beats.length;
+    // Whoever has photos and nothing else can make this one today.
+    const now = !stills ? 0 : structure.id === SAYS_WHAT_IT_CAN ? 60 : NEEDS_FILM.has(structure.id) ? -40 : 0;
+    const score = (place >= 0 ? 40 - place * 6 : 0) + (suits ? 25 : 0) + complete * 25 - (complete < 1 ? 30 : 0) - (real ? 22 : 0) + (structure.id === 'problem-demo-proof-cta' ? 8 : 0) + now;
+    const why = now > 0 ? 'Works with the photos you have. ' : place >= 0 ? 'Made for this angle. ' : '';
+    return { structure, score, reason: `${why}${structure.summary}`, real };
   }).sort((a, b) => b.score - a.score);
   return [...others.map((structure): StructureFit => ({ structure, score: Infinity, reason: madeLike(structure), real: null })), ...library];
 }
@@ -217,9 +247,16 @@ export interface ScriptOptions {
   seconds: number;
   pace: number;
   hook: Pick<HookDraft, 'verbal' | 'onScreen' | 'visual' | 'shotId'> | null;
+  /** The other hooks of the test, which stand before the same script: its lines should say none of them again. */
+  openings?: readonly string[];
+  /** The angle of the library it argues. */
+  patternId?: string | null;
   /** Which of several endings to use. */
   ending?: number;
 }
+
+/** Seconds a photo is worth looking at beyond the words. A script with little to say is shorter instead of slower. */
+const TO_LOOK = 1.25;
 
 /** What a beat is before anybody has written anything for it. */
 function blank({ role, name, shots, duration }: TimedBeat): BeatDraft {
@@ -233,37 +270,117 @@ export const emptyScript = (structure: AdStructure, { seconds, pace, hook }: Pic
     i || !hook ? blank(beat) : { ...blank(beat), vo: hook.verbal, overlay: hook.onScreen, visual: hook.visual, ...(hook.shotId ? { shotId: hook.shotId, source: sourceForShot(hook.shotId) } : {}) }
   )), seconds, pace);
 
-export function writeScript(structure: AdStructure, facts: Facts, { awareness, seconds, pace, hook, ending = 0 }: ScriptOptions): BeatDraft[] {
+interface Option extends Line {
+  worth: number;
+  seconds: number;
+}
+/** A beat with everything that could be said in it, the best first. Where it is not needed, it may stay empty. */
+interface Place {
+  options: readonly Option[];
+  needed: boolean;
+}
+const NOTHING: Option = { vo: '', overlay: '', worth: 0, seconds: 0 };
+
+/** The set of lines that says most in the time and nothing twice, or null when what is needed does not fit. */
+function bestSet([place, ...rest]: readonly Place[], left: number, said: readonly string[], figures: readonly string[]): { worth: number; lines: Line[] } | null {
+  if (!place) return { worth: 0, lines: [] };
+  // What the beats after this one can add at best, and the time they take at least.
+  const most = rest.reduce((sum, { options }) => sum + (options[0]?.worth ?? 0), 0);
+  const least = rest.reduce((sum, { options, needed }) => sum + (needed ? Math.min(...options.map((o) => o.seconds)) : 0), 0);
+  let best: ReturnType<typeof bestSet> = null;
+  for (const option of place.needed ? place.options : [...place.options.filter((o) => o.worth > 0), NOTHING]) {
+    if (best && option.worth + most <= best.worth) break;
+    const line = option.vo || option.overlay;
+    if (option.seconds + least > left || repeats(line, said, figures)) continue;
+    const next = bestSet(rest, left - option.seconds, [...said, ...heard(line, figures)], figures);
+    if (next && (!best || option.worth + next.worth > best.worth)) best = { worth: option.worth + next.worth, lines: [option, ...next.lines] };
+  }
+  return best;
+}
+
+/**
+ * What the best line of a beat adds, and how much less every further one. An ad made of what is known needs its ask, then
+ * the name with something about it, the price, and somebody else's word. In a fixed plan every beat counts the same.
+ */
+const WORTH: Partial<Record<BeatRole, readonly [best: number, step: number]>> = { cta: [40, 5], turn: [16, 1], offer: [10, 0.5], proof: [7, 0.4], benefit: [5, 0.3] };
+const PLANNED = [10, 1] as const;
+/** Nothing but the name, and something about it that leaves out what it is called. */
+const [ONLY_NAMED, UNNAMED] = [8, 7];
+/** The first line there is for the argument of the angle. */
+const ARGUES = 6;
+/** Taken off for what the person has to fill in, for a figure that the opening has named already, and for what another hook of the test says. */
+const [OPEN, NAMED, HEARD] = [30, 2, 0.7];
+/** When it does not fit, it may take this much longer. */
+const LONGER = [1, 1.2, 1.5, Infinity];
+
+function chooseLines(structure: AdStructure, facts: Facts, asks: readonly Ending[], { hook, openings = [], patternId, seconds, pace }: ScriptOptions): Line[] {
+  const free = structure.id === SAYS_WHAT_IT_CAN;
   const values = valuesOf(facts);
-  const lines = BY_STRUCTURE[structure.id];
+  const figures = [values.price?.[0], facts.reviews].filter((f) => f != null);
+  const opening = hook?.verbal ?? '';
+  const others = openings.flatMap(sentences);
+  const named = clean(sayFor('This is {product}.', values, facts) ?? '');
+  const rated = (role: BeatRole, lines: readonly Line[], extra = 0): Option[] => {
+    const [best, step] = (free || role === 'cta' ? WORTH[role] : null) ?? PLANNED;
+    const says = (vo: string, i: number) => (!free || !named || role !== 'turn' ? best - i * step : vo === named ? ONLY_NAMED : lower(vo).includes(lower(facts.product)) ? best - i * step : UNNAMED);
+    return lines.map(({ vo, overlay }, i) => ({
+      vo, overlay, seconds: secondsFor(vo, pace),
+      worth: says(vo, i) + (i ? 0 : extra) - (hasBlank(vo) ? OPEN : 0) - (figures.some((f) => names(vo, f) && names(opening, f)) ? NAMED : 0) - (repeats(vo, others, []) ? HEARD : 0),
+    }));
+  };
+  const places = structure.beats.map(({ role }, i): Place => {
+    const own = BY_STRUCTURE[structure.id]?.[i];
+    const argued = free && role === 'benefit' ? rated(role, filled(BY_ANGLE[patternId ?? ''] ?? [], values, facts), ARGUES) : [];
+    const options = role === 'hook' ? [] : role === 'cta' ? rated(role, asks) : [...argued, ...rated(role, filled(own?.length ? own : BY_ROLE[role], values, facts))];
+    // Another ad may have three demos. What the library cannot say in a new way is left for the person.
+    return { options: options.sort((a, b) => b.worth - a.worth), needed: options.length > 0 && (role === 'cta' || (!free && !structure.from)) };
+  });
+  for (const more of LONGER) {
+    const found = bestSet(places, seconds * more - secondsFor(opening, pace), sentences(opening), figures);
+    if (found) return found.lines;
+  }
+  return places.map(({ options }) => options[0] ?? NOTHING);
+}
+
+export function writeScript(structure: AdStructure, facts: Facts, options: ScriptOptions): BeatDraft[] {
+  const { awareness, seconds, pace, hook, ending = 0 } = options;
   const silent = structure.id === 'text-over-broll' || structure.beats.every((b) => b.counted?.words === 0);
-  const said: string[] = [];
-  const beats = beatsToTimeline(structure, seconds).map((beat, i): BeatDraft => {
+  const known = endings(facts, awareness).filter((e) => e.fits && e.sure);
+  const asks = [...known.slice(ending % known.length), ...known.slice(0, ending % known.length)];
+  const lines = chooseLines(structure, facts, asks, options);
+  const free = structure.id === SAYS_WHAT_IT_CAN;
+  const told = [hook?.verbal ?? '', ...lines.map(({ vo, overlay }) => `${vo} ${overlay}`)];
+  const beats = beatsToTimeline(structure, seconds).flatMap((beat, i): BeatDraft[] => {
+    const line = lines[i]!;
+    // Nothing is known that this beat could say, so the ad does without it.
+    if (free && beat.role !== 'hook' && !line.vo) return [];
     const draft = blank(beat);
     const { shotId } = draft;
     const base = { ...draft, visual: shotId ? visualFor(shotId, beat.role, facts) : '' };
-    // Where the other ad lets the picture speak, this one does too.
+    if (beat.role === 'hook') return [{ ...base, vo: silent ? '' : (hook?.verbal ?? ''), overlay: silent ? (hook?.verbal ?? '') : (hook?.onScreen ?? ''), visual: hook?.visual || base.visual, shotId: hook?.shotId ?? shotId, source: hook ? sourceForShot(hook.shotId) : base.source }];
+    // Where the other ad lets the picture speak, this one does too, and what would be said is read.
     const quiet = silent || beat.counted?.words === 0;
-    if (beat.role === 'hook') return { ...base, vo: silent ? '' : (hook?.verbal ?? ''), overlay: silent ? (hook?.verbal ?? '') : (hook?.onScreen ?? ''), visual: hook?.visual || base.visual, shotId: hook?.shotId ?? shotId, source: hook ? sourceForShot(hook.shotId) : base.source };
-    if (beat.role === 'cta') {
-      const list = endings(facts, awareness).filter((e) => e.fits && e.sure);
-      const ask = list[ending % Math.max(1, list.length)] ?? endings(facts, awareness)[0];
-      return { ...base, vo: quiet ? '' : (ask?.vo ?? ''), overlay: ask?.overlay ?? '', source: 'product' };
-    }
-    // Another ad may have three demos. What the library cannot say in a new way is left for the person.
-    const { vo, overlay } = choose(lines?.[i]?.length ? lines[i]! : BY_ROLE[beat.role], values, said, !!structure.from);
-    said.push(...sentences(vo));
+    const detail = line.overlay === DETAIL ? (quiet ? '' : detailFor(facts, told.join(' '))) : line.overlay;
+    told.push(detail);
+    const words = { vo: quiet ? '' : line.vo, overlay: detail || (quiet ? (asLabel(line.vo) ?? line.vo) : '') };
+    if (beat.role === 'cta') return [{ ...base, ...words, source: 'product' }];
     // A customer is shown where one is quoted. Behind the shop's own terms and numbers stands the product.
-    const nobody = shotId === 'customer-testimonial' && !structure.from && !NEEDS_REAL[structure.id] && !facts.quotes.some(({ text }) => vo.includes(text));
-    return { ...base, ...(nobody && { shotId: 'product-hero', source: 'product', visual: visualFor('product-hero', beat.role, facts) }), vo: quiet ? '' : vo, overlay };
+    const nobody = shotId === 'customer-testimonial' && !structure.from && !NEEDS_REAL[structure.id] && !facts.quotes.some(({ text }) => line.vo.includes(text));
+    return [{ ...base, ...(nobody && { shotId: 'product-hero', source: 'product', visual: visualFor('product-hero', beat.role, facts) }), ...words }];
   });
-  return timeBeats(beats, seconds, pace);
+  const enough = beats.reduce((sum, b) => sum + secondsFor(b.vo, pace) + TO_LOOK, 0);
+  return timeBeats(beats, free ? Math.min(seconds, enough) : seconds, pace);
 }
 
 /** New words for one beat, from every version the facts allow, without repeating what is there. */
-export function otherLines(beat: Pick<ScriptBeat, 'role' | 'vo'>, index: number, structureId: string, facts: Facts): Line[] {
+export function otherLines(beat: Pick<ScriptBeat, 'role' | 'name' | 'vo'>, index: number, structureId: string, facts: Facts, patternId: string | null = null): Line[] {
+  // Beats are moved, added and left out, so its name says better than its number which one it is.
+  const at = getStructure(structureId)?.beats.findIndex((b) => b.role === beat.role && b.name === beat.name) ?? -1;
+  const versions = [...(beat.role === 'benefit' ? (BY_ANGLE[patternId ?? ''] ?? []) : []), ...(BY_STRUCTURE[structureId]?.[at < 0 ? index : at] ?? []), ...BY_ROLE[beat.role]];
   const seen = new Set([beat.vo.trim()]);
-  return filled([...(BY_STRUCTURE[structureId]?.[index] ?? []), ...BY_ROLE[beat.role]], valuesOf(facts)).filter(({ vo }) => vo && !seen.has(vo) && seen.add(vo));
+  return filled(versions, valuesOf(facts), facts)
+    .filter(({ vo }) => vo && !/^\[[^\]]*\]$/.test(vo) && !seen.has(vo) && seen.add(vo))
+    .map(({ vo, overlay }) => ({ vo, overlay: overlay === DETAIL ? detailFor(facts, vo) : overlay }));
 }
 
 export const structureOf = (id: string, others: readonly AdStructure[] = []): AdStructure | undefined => getStructure(id) ?? others.find((s) => s.id === id);

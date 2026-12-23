@@ -15,6 +15,7 @@ import { fillSequence } from './fill';
 import { refit } from './reshape';
 import { dropScenes } from './scenes';
 import { conformFps, copySequence } from './structure';
+import { keepWhole, shownWhole } from './whole';
 
 /** Where a clip belongs. Music, a progress bar or a logo in the corner lie over the whole ad. */
 type Lot = 'opening' | 'body' | 'whole';
@@ -180,6 +181,7 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
   const { fps } = target;
   const rate = exactFps(fps);
   const before = sequenceDuration(target);
+  const whole = shownWhole(ctx.project, target);
   const own = sortOut(ctx, target, cut);
   const old = target.tracks.flatMap((track) => track.clips.filter((c) => own.get(c.id) === 'whole').map((clip) => ({ track, clip })));
   for (const track of target.tracks) track.clips = track.clips.filter((c) => own.get(c.id) === 'opening');
@@ -238,6 +240,7 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
   Object.assign(target, { background: source.background, loudness: source.loudness, masterVolume: source.masterVolume, built: handedOn(source, target) });
   takeBuses(target, source);
   refit(ctx, target, [...fresh], source);
+  if (!sameShape(source, target)) keepWhole(ctx.project, target, [...fresh], whole);
   const script = source.variant?.scriptId;
   if (script && target.variant) {
     target.variant.scriptId = script;
@@ -287,7 +290,9 @@ export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequenc
     for (const gap of fillSequence(ctx, next, row)) ctx.note(`"${name}": ${gap}.`);
     if (posts) next.posts = posts;
   }
-  refit(ctx, next, next.tracks.flatMap((t) => t.clips), source);
+  const all = next.tracks.flatMap((t) => t.clips);
+  refit(ctx, next, all, source);
+  if (!sameShape(source, next)) keepWhole(ctx.project, next, all, shownWhole(ctx.project, old));
   keepClear(ctx, old, next);
   return { opening: 0, replaced };
 }

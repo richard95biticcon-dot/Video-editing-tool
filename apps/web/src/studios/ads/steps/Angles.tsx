@@ -37,7 +37,7 @@ export function AnglesStep() {
   const ad = useAd();
   const { product, angles } = ad;
   const facts = factsFor(ad);
-  const fits = useMemo(() => fitAngles(facts, product), [facts, product]);
+  const fits = useMemo(() => fitAngles(facts), [facts]);
   const places = usePlaces(angles, (id) => fits.some((f) => f.pattern.id === id));
   const [top, aside, here] = (['picked', 'aside', 'here'] as const).map((place) => angles.filter((a) => places.get(a.id) === place)) as [AdAngle[], AdAngle[], AdAngle[]];
   const chosen = new Map(here.map((a) => [a.patternId, a]));
@@ -130,7 +130,7 @@ function OwnCard({ angle, full }: { angle: AdAngle; full: boolean }) {
   const claude = useClaude();
   const pattern = getAngle(angle.patternId);
   const facts = factsFor(ad, angle);
-  const fit = useMemo(() => pattern && fitAngle(pattern, facts, ad.product, angle.awareness), [pattern, facts, ad.product, angle.awareness]);
+  const fit = useMemo(() => pattern && fitAngle(pattern, facts, angle.awareness), [pattern, facts, angle.awareness]);
   const hooks = ad.hooks.filter((h) => h.angleId === angle.id).length;
   const busy = useDoing((s) => !!s.hooks);
   const write = { size: 'sm', disabled: busy, onClick: () => { setOpen({ angleId: angle.id }); goTo('hooks'); void writeMoreHooks({ angleId: angle.id }); } } as const;

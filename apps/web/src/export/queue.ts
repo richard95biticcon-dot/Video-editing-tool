@@ -261,8 +261,8 @@ export async function startAgain({ sequenceId, name, settings }: Wish, gone: Pro
   startExports([{ sequenceId, name, settings }]);
 }
 
-/** Which page of the window to show when it opens. "show" is the one for making something to show to others. */
-export const useExportPage = create<{ page: 'new' | 'files' | 'show' }>(() => ({ page: 'new' }));
+/** Which page of the window to show when it opens. "show" is the one for making something to show to others, "account" the one for an ad account. */
+export const useExportPage = create<{ page: 'new' | 'files' | 'show' | 'account' }>(() => ({ page: 'new' }));
 
 export function showFiles(): void {
   useExportPage.setState({ page: 'files' });

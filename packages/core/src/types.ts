@@ -132,6 +132,10 @@ export interface Asset {
   /** Musical beat times in seconds. */
   beats?: number[];
   bpm?: number;
+  /** How much goes on in the music at each of these beats, 0 to 100. */
+  drive?: number[];
+  /** How much its seconds are worth seeing, 0 to 100 for every `step` seconds: sharp, held calmly, and something moves. */
+  worth?: { step: number; scores: number[] };
   /** What sounds alike in a piece of music, and where it really ends. */
   repeats?: Repeats;
   /** How a voice was recorded, for Studio voice. */
@@ -734,7 +738,7 @@ export type DrawnShape =
   | 'cross' | 'tick' | 'highlighter' | 'scribble' | 'sparks' | 'burst';
 
 export interface ShapeContent {
-  shape: 'rect' | 'ellipse' | 'triangle' | 'line' | 'arrow' | 'star' | 'progress' | DrawnShape;
+  shape: 'rect' | 'ellipse' | 'triangle' | 'line' | 'arrow' | 'star' | 'progress' | 'route' | DrawnShape;
   /** Size as a fraction of canvas width / height. */
   width: number;
   height: number;
@@ -743,7 +747,7 @@ export interface ShapeContent {
   stroke: Stroke;
   /** Corner radius in reference pixels. */
   radius: number;
-  /** The rest is only for marks drawn by hand. Thickness of the line in reference pixels. */
+  /** The rest is only for marks drawn by hand and for routes. Thickness of the line in reference pixels. */
   thickness?: number;
   /** How much of the drawing is done, 0 to 1. */
   drawn?: number;
@@ -751,6 +755,23 @@ export interface ShapeContent {
   hand?: number;
   /** The line trembles, as in a film drawn picture by picture. */
   alive?: boolean;
+  /** Only for a "route". */
+  route?: RouteContent;
+}
+
+/** A way over a map or a photo, and what travels along it. */
+export interface RouteContent {
+  /** In the order they are reached, as fractions of the shape's box from its top left corner. */
+  places: { x: number; y: number }[];
+  /** Between two places the line is bent softly, straight, or an arch as flights are drawn. */
+  way: 'curved' | 'straight' | 'arch';
+  line: 'solid' | 'dashed' | 'dotted';
+  /** A dot at every place the line has reached. */
+  stops: boolean;
+  /** What is still ahead can be seen faintly from the start. */
+  ahead: boolean;
+  /** Travels at the head of the line. */
+  traveller: 'none' | 'dot' | 'plane' | 'car' | 'train' | 'boat' | 'pin';
 }
 
 export type CardValue = string | number | boolean | null;

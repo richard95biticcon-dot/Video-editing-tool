@@ -459,13 +459,32 @@ button.receive:hover {
   height: calc(50% - 2px);
   min-width: 8px;
   z-index: 3;
-  background: rgb(236 236 239 / 0.86);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
   cursor: pointer;
 }
-.transition:hover,
-.transition[data-on='true'] {
+/* Only the picture of it is a triangle. What takes the pointer is as wide everywhere as the transition is long. */
+.transition::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(236 236 239 / 0.86);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.transition:hover::before,
+.transition[data-on='true']::before {
   background: var(--accent);
+}
+.transition i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: min(8px, 33%);
+  cursor: ew-resize;
+}
+.transition [data-end='left'] {
+  left: 0;
+}
+.transition [data-end='right'] {
+  right: 0;
 }
 .pull {
   position: absolute;
@@ -540,6 +559,9 @@ button.receive:hover {
   display: block;
   color: var(--text-3);
   font: 400 10.5px var(--font);
+}
+.hint .warns {
+  color: var(--warn);
 }
 .strip {
   height: 26px;

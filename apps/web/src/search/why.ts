@@ -35,7 +35,7 @@ const NEEDS: Record<string, Need> = {
   'edit.delete': anything, 'edit.ripple-delete': anything, 'edit.select-none': anything,
   'edit.copy': chosen, 'edit.cut': chosen, 'edit.duplicate': chosen, 'edit.nudge-back': chosen, 'edit.nudge-on': chosen, 'edit.nudge-back-ten': chosen, 'edit.nudge-on-ten': chosen,
   'edit.group': chosen, 'edit.ungroup': chosen, 'edit.link': chosen, 'edit.nest': chosen, 'edit.louder': here, 'edit.quieter': here, 'edit.volume': here, 'edit.speed': here,
-  'edit.slip-back': chosen, 'edit.slip-on': chosen, 'edit.take-on': here, 'edit.take-back': here, 'edit.enable': here, 'edit.mute': here, 'edit.detach': here, 'edit.mark-clip': here,
+  'edit.swap-back': here, 'edit.swap-on': here, 'edit.slip-back': chosen, 'edit.slip-on': chosen, 'edit.take-on': here, 'edit.take-back': here, 'edit.enable': here, 'edit.mute': here, 'edit.detach': here, 'edit.mark-clip': here,
   'edit.paste': copied, 'edit.paste-insert': copied, 'edit.again': () => whyNotAgain() ?? false,
   'edit.paste-look': () => (!copiedLook() && 'Copy a clip first, whose look the others should get.') || chosen(),
   'edit.match': () => footage() || (!shownAt(getSequence(), currentFrame(), selectedIds()) && 'Put the playhead on a shot, a picture or a sound first.'),

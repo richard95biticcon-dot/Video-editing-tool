@@ -2,7 +2,7 @@
 import { saidLines, sentences, timelineReactions, timelineWords, type ClipCandidate, type Project, type SaidLine, type Sequence, type Transcripts } from '@cutroom/core';
 import { CLIP_CTAS, CTAS, checkCompliance, fillSlots, hooksFor } from '@cutroom/core/marketing';
 import { factsOf, type Facts } from '../../../studios/ads/craft/facts';
-import { libraryLines } from '../../../studios/ads/craft/hooks';
+import { readyLines } from '../../../studios/ads/craft/hooks';
 import { endings } from '../../../studios/ads/craft/script';
 import { countWords, sameLine, upper } from '../../../studios/ads/craft/wording';
 import { headlinesFrom } from '../../../studios/clips/finder';
@@ -54,7 +54,7 @@ function fromVideo(candidates: ClipCandidate[], sequenceId: string, lines: SaidL
 
 /** Lines that name something about the product. The strongest of every pattern comes first, so the list shows different ways to open. */
 function aboutProduct(facts: Facts, platforms: readonly string[]): Idea[] {
-  const lines = libraryLines({ facts, awareness: facts.awareness, platforms }).sort((a, b) => b.score.total - a.score.total);
+  const lines = readyLines({ facts, awareness: facts.awareness, platforms }).sort((a, b) => b.score.total - a.score.total);
   const seen = new Set<string>();
   const first = lines.filter((l) => !seen.has(l.pattern.id) && seen.add(l.pattern.id));
   const specific = (template: string | undefined, text: string) => (template?.includes('{') && short(text) ? text : '');

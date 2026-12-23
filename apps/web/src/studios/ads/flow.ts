@@ -15,10 +15,10 @@ import { fitAngles, premiseFor, proofFor, type AngleFit } from './craft/angles';
 import type { Combination } from './craft/due';
 import type { Facts } from './craft/facts';
 import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraft } from './craft/hooks';
-import { EFFORT, framesFrom, needOf, type Frame, type Need } from './craft/makeable';
+import { EFFORT, framesFrom, needOf, onlyStills, type Frame, type Need } from './craft/makeable';
 import { fillPictures } from './craft/match';
 import { angleOfMost, leadingShape } from './craft/plan';
-import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, secondsFor, sourceForShot, writeScript } from './craft/script';
+import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, secondsFor, sourceForShot, writeScript, type StructureFit } from './craft/script';
 import type { fitTo } from './craft/timing';
 import { isEarlierVoice } from './craft/voices';
 import { cardOfBeat, cardOfHook, follow, isBeingSpoken, isMaking, setCard, type Card as StoryCard } from './media/card';
@@ -51,7 +51,7 @@ function settleAngles(options: RunOptions): AdAngle[] {
   const ad = getAd();
   if (!pickedAngles(ad).length) {
     const [first] = ad.angles;
-    const best = fitAngles(factsFor(ad), ad.product)[0];
+    const best = fitAngles(factsFor(ad))[0];
     if (first) run('set_angle', { angleId: first.id, picked: true }, options);
     else if (best?.ready) pickFit(best, options);
   }
@@ -152,11 +152,13 @@ export async function writeMoreHooks({ by = bestWriter(), count = FOR_EACH, angl
   settleAngles(step);
   const angles = anglesFor(angleId);
   if (by === 'library') {
+    // Somebody who has photos and no film gets lines that a photo can carry, each with its picture.
+    const stills = fromFiles || onlyStills(getProject());
     const added = angles.flatMap((angle) => {
       const ad = getAd();
-      return addHooks(writeHooks(contextFor(ad, angle), angle, { count, families: familiesOf(angle), existing: ad.hooks.map((h) => h.verbal), free: fromFiles }), angle?.id ?? null, step);
+      return addHooks(writeHooks(contextFor(ad, angle), angle, { count, families: familiesOf(angle), existing: ad.hooks.map((h) => h.verbal), free: stills }), angle?.id ?? null, step);
     });
-    if (fromFiles) openWithFiles(added, step);
+    if (stills) openWithFiles(added, step);
     suggestHooks(step);
     if (!added.length) toast('The library has no more hooks for this.', { detail: 'Add facts to the product, pick another angle, or let Claude write new ones.' });
     return;
@@ -293,19 +295,22 @@ const letter = (n: number): string => String.fromCharCode(65 + (n % 26));
 /** What the next script argues: the same as most hooks of the test, because it has to work behind all of them. */
 export const scriptAngle = (ad: AdWorkspace): AdAngle | null => angleOf(ad, angleOfMost(pickedHooks(ad), (h) => scoreIn(ad, h).total) ?? pickedAngles(ad)[0]?.id ?? null);
 
+/** The hooks of the test. The first one is what a script for this angle opens with itself. */
+const openingsOf = (ad: AdWorkspace, angle: AdAngle | null): AdHook[] =>
+  pickedHooks(ad).sort((a, b) => Number(b.angleId === angle?.id) - Number(a.angleId === angle?.id) || scoreIn(ad, b).total - scoreIn(ad, a).total);
+
+/** The structures for a script, the best one first, going by what is known and which files there are. */
+export const structuresFor = ({ ad, assets }: Pick<Project, 'ad' | 'assets'>, angle: AdAngle | null): StructureFit[] =>
+  fitStructures(contextFor(ad, angle).facts, angle, { others: ad.structures, stills: onlyStills({ ad, assets }), opening: openingsOf(ad, angle)[0]?.verbal });
+
 /** What a script is written from, the way things are now. */
 function scriptWish({ structure, seconds, wish, angleId, scriptId }: ScriptOrder): ScriptWish & { angle: AdAngle | null; facts: Facts; hooks: AdHook[] } {
   const project = getProject();
   const { ad } = project;
-  const hooks = pickedHooks(ad);
   const angle = angleOf(ad, angleId ?? ad.scripts.find((s) => s.id === scriptId)?.angleId ?? null) ?? scriptAngle(ad);
   const { facts, awareness } = contextFor(ad, angle);
-  const shape = structure ?? fitStructures(facts, angle, ad.structures)[0]!.structure;
-  return {
-    project, angle, facts, awareness, structure: shape, seconds: seconds ?? lengthFor(shape, awareness), pace: paceOf(ad.voice.speed),
-    // The first one is what the script itself opens with.
-    hooks: hooks.sort((a, b) => Number(b.angleId === angle?.id) - Number(a.angleId === angle?.id) || scoreIn(ad, b).total - scoreIn(ad, a).total), ...(wish ? { wish } : {}),
-  };
+  const shape = structure ?? structuresFor(project, angle)[0]!.structure;
+  return { project, angle, facts, awareness, structure: shape, seconds: seconds ?? lengthFor(shape, awareness), pace: paceOf(ad.voice.speed), hooks: openingsOf(ad, angle), ...(wish ? { wish } : {}) };
 }
 
 export const scriptPrice = (order: ScriptOrder = {}): number => scriptCost(scriptWish(order));
@@ -323,7 +328,8 @@ export async function writeNewScript({ empty = false, by = empty ? 'library' : b
   };
   const naming = (name: string) => (ad.scripts.length && !scriptId ? `${name} ${letter(ad.scripts.length)}` : name);
   if (by === 'library') {
-    const options = { awareness, seconds, pace, hook: hooks[0] ?? null, ending: ad.scripts.length };
+    const [hook = null, ...others] = hooks;
+    const options = { awareness, seconds, pace, hook, openings: others.map((h) => h.verbal), patternId: angle?.patternId ?? null, ending: ad.scripts.length };
     keep(naming(shape.name), empty ? emptyScript(shape, options) : writeScript(shape, facts, options));
     return;
   }
@@ -353,8 +359,8 @@ export async function rewriteBeat(script: AdScript, beat: ScriptBeat, title: str
   const add = (list: Version[]) => useVersions.setState((s) => ({ [beat.id]: { title, list: [...(s[beat.id]?.list ?? []), ...list] } }));
   useVersions.setState({ [beat.id]: { title, list: [] } });
   if (by === 'library') {
-    const { facts } = contextFor(getAd(), angleOf(getAd(), script.angleId));
-    return add(otherLines(beat, script.beats.indexOf(beat), script.structureId, facts).slice(0, 6).map((line) => ({ ...line, visual: '', shotId: null })));
+    const angle = angleOf(getAd(), script.angleId);
+    return add(otherLines(beat, script.beats.indexOf(beat), script.structureId, contextFor(getAd(), angle).facts, angle?.patternId).slice(0, 6).map((line) => ({ ...line, visual: '', shotId: null })));
   }
   await doing('beat', 'Claude is writing other versions', ({ signal, count }) => {
     let n = 0;

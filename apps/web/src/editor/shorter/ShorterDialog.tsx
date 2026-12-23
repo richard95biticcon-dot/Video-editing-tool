@@ -1,14 +1,15 @@
-import { exactFps, sequenceDuration, subtractRanges } from '@cutroom/core';
+import { exactFps, mainTrack, sequenceDuration, subtractRanges, type Asset } from '@cutroom/core';
 import { KeyRound, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
 import { ensureTranscripts, spokenAssets } from '../../ai/actions';
 import { cleanly } from '../../ai/shots';
+import { Thumb } from '../../kit';
 import { clock, cx } from '../../lib/format';
 import { openSettings, showError, toast, useApp } from '../../state/app';
 import { getSequence, run, runTogether, useProject, useProjectStore, useSequence } from '../../state/project';
 import { Button, Dialog, Field, Input, NumberField, Segmented, Spinner, Tag } from '../../ui';
-import { choose, kept, lengthOf, partsOf, ROOM, type Part } from './parts';
+import { choose, inTime, kept, lengthOf, livesFromShots, partsOf, ROOM, type Part } from './parts';
 import { pick } from './pick';
 import css from './shorter.module.css';
 
@@ -73,6 +74,9 @@ function ShorterDialog() {
     const done = runTogether('Shorter version', (how) => {
       ({ name } = run('duplicate_sequence', { name: `${seq.name}, ${Math.round(now)} s` }, how).output);
       if (ranges.length) run('delete_ranges', { ranges }, how);
+      // Every shot that goes is up to a frame longer or shorter than its beats, and that adds up.
+      const main = mainTrack(getSequence());
+      if (main && main.clips.length > 1 && inTime(project, seq)) run('snap_cuts_to_beat', { trackId: main.id, within: 0.12 }, how);
     });
     if (!done) return;
     close();
@@ -112,13 +116,13 @@ function ShorterDialog() {
         </Field>
       ) : (
         <div className={css.notice}>
-          <p>These lines were chosen by simple rules. Claude reads them for their meaning.</p>
+          <p>{livesFromShots(parts) ? 'These shots were chosen by simple rules: the first, the last, and different ones between them.' : 'These lines were chosen by simple rules. Claude reads them for their meaning.'}</p>
           <Button size="sm" icon={<KeyRound size={13} />} onClick={() => openSettings('keys')}>Connect Claude</Button>
         </div>
       )}
       {why && <p className={css.why}><Sparkles size={13} /> {why}</p>}
       <ul className={css.parts} aria-busy={work === 'claude'}>
-        {parts.map((part) => <Line key={part.id} part={part} on={keep.has(part.id)} onClick={() => setKeep((s) => flip(s, part.id))} />)}
+        {parts.map((part) => <Line key={part.id} part={part} film={project.assets[part.shot?.assetId ?? '']} on={keep.has(part.id)} onClick={() => setKeep((s) => flip(s, part.id))} />)}
       </ul>
       {work === 'claude' && <p className={css.busy}><Spinner size={12} /> Reading the lines</p>}
     </Dialog>
@@ -131,11 +135,14 @@ function flip(set: Set<string>, id: string): Set<string> {
   return next;
 }
 
-const Line = ({ part, on, onClick }: { part: Part; on: boolean; onClick: () => void }) => (
+const Line = ({ part, film, on, onClick }: { part: Part; film: Asset | undefined; on: boolean; onClick: () => void }) => (
   <li>
     <button type="button" aria-pressed={on} onClick={onClick}>
       <time>{clock(part.start)}</time>
-      <span className={cx(!part.said && css.shot)}>{part.text}</span>
+      <span className={cx(!part.said && css.shot)}>
+        {!part.said && film && <Thumb asset={film} at={part.shot!.at} className={css.face} badge={false} scrub={false} />}
+        <span>{part.text}</span>
+      </span>
       {part.role && <Tag>{part.role}</Tag>}
       <small>{(part.end - part.start).toFixed(1)} s</small>
     </button>

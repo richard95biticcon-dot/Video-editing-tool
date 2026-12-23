@@ -9,9 +9,9 @@ import { YourProducts } from '../../../shelf';
 import { endLive, liveEdit, run } from '../../../state/project';
 import { MEDIA_TYPES, pickAndImport, reportImport } from '../../../state/uploads';
 import { Button, Dialog, IconButton, Menu, Select, TextArea, Tip } from '../../../ui';
-import { gapsIn, isProof, textsIn, type ListField, type TextField } from '../craft/fields';
-import { unlocks } from '../craft/hooks';
-import { asPeople, spokenName } from '../craft/wording';
+import { examplesOf } from '../craft/examples';
+import { gapsIn, isProof, shareKnown, textsIn, type ListField, type ProductField, type TextField } from '../craft/fields';
+import { asPeople, lower, spokenName } from '../craft/wording';
 import { EditText, useCursor } from '../parts/EditText';
 import { Lines } from '../parts/Lines';
 import { StageScale } from '../parts/Stage';
@@ -148,14 +148,16 @@ function LinkBar({ product }: { product: Product }) {
 // ---------------------------------------------------------------------------------------------------------------------
 // The facts
 
-/** How many more hook lines one fact opens up. */
-function useWorth(): (slot: string) => number {
+type Worth = (field: ProductField) => number;
+/** How many more hook lines an empty field would open up. */
+function useWorth(): Worth {
   const ad = useAd();
+  const { product } = ad;
   const facts = factsFor(ad);
   return useMemo(() => {
-    const counts = new Map(unlocks(facts).map(({ slot, lines }) => [slot, lines]));
-    return (slot) => counts.get(slot) ?? 0;
-  }, [facts]);
+    const gaps = gapsIn(product, facts);
+    return (field) => (textsIn(product, field).length ? 0 : gaps.reduce((sum, gap) => sum + (gap.field === field ? gap.lines : 0), 0));
+  }, [product, facts]);
 }
 
 function Slot({ label, about, worth = 0, children }: { label: string; about?: ReactNode; worth?: number; children: ReactNode }) {
@@ -195,26 +197,27 @@ function Facts({ product }: { product: Product }) {
   const worth = useWorth();
   const wanted = useOpen((s) => s.field);
   const [blank] = useState(!product.name && !product.imageAssetIds.length && !wanted);
-  const text = (field: TextField, label: string, placeholder: string, about?: ReactNode, slot?: string) => (
-    <Slot label={label} about={about} worth={slot && !product[field] ? worth(slot) : 0}>
-      <Line focus={wanted === field} autoFocus={blank && field === 'name'} value={product[field]} placeholder={placeholder} aria-label={label} onChange={(e) => edit(field, { [field]: e.target.value })} />
+  const like = examplesOf(product);
+  const text = (field: TextField, label: string, placeholder: string, about?: ReactNode) => (
+    <Slot label={label} about={about} worth={worth(field)}>
+      <Line focus={wanted === field} autoFocus={blank && field === 'name'} value={product[field] ?? ''} placeholder={placeholder} aria-label={label} onChange={(e) => edit(field, { [field]: e.target.value })} />
     </Slot>
   );
-  const lines = (field: ListField, label: string, examples: string[], about: string, slot?: string) => (
-    <Slot label={label} about={about} worth={slot && !product[field].length ? worth(slot) : 0}>
-      <Lines values={product[field]} label={label} examples={examples} onChange={(v) => edit(field, { [field]: v })} onDone={endLive} focus={wanted === field} onFocused={found} />
+  const lines = (field: ListField, label: string, about: string) => (
+    <Slot label={label} about={about} worth={worth(field)}>
+      <Lines values={product[field]} label={label} examples={like[field]} onChange={(v) => edit(field, { [field]: v })} onDone={endLive} focus={wanted === field} onFocused={found} />
     </Slot>
   );
   return (
     <>
       <Section title="The product" about="What it is, in plain words.">
         <div className={css.two}>
-          {text('name', 'Name', 'Halden 26 cm carbon steel pan')}
-          {text('callIt', 'Said out loud', spokenName(product.name) || 'the Halden pan', 'How a friend would say it in a sentence. Every spoken line uses this.')}
+          {text('name', 'Name', like.name)}
+          {text('callIt', 'Said out loud', spokenName(product.name || like.name), 'How a friend would say it in a sentence. Every spoken line uses this.')}
         </div>
         <div className={css.two}>
-          {text('price', 'Price', '$79', undefined, 'price')}
-          {text('category', 'Kind of product', 'Cookware')}
+          {text('price', 'Price', like.price)}
+          {text('category', 'Kind of product', like.category)}
         </div>
         <Slot label="What it is and does">
           <EditText label="What it is and does" value={product.description} placeholder="One or two sentences, the way you would explain it to a neighbour." onChange={(description) => edit('description', { description })} onDone={endLive} focus={wanted === 'description'} onFocused={found} />
@@ -223,15 +226,15 @@ function Facts({ product }: { product: Product }) {
 
       <Section title="Why people buy it" about="The effect first, then the reason it works.">
         <div className={css.two}>
-          {lines('benefits', 'What it does for them', ['Eggs slide right off', 'Half the weight of cast iron', 'Heats evenly'], 'Things you could film happening.', 'benefit')}
-          {lines('features', 'What makes it work', ['Made of carbon steel', 'Pre-seasoned', 'Oven safe to 260 °C'], 'Materials, parts, numbers. The answer to "why should I believe that?"')}
+          {lines('benefits', 'What it does for them', 'What somebody sees, smells or notices when they use it.')}
+          {lines('features', 'What it is made of, and how', 'Materials, parts, numbers, who makes it and where. The answer to "why should I believe that?"')}
         </div>
       </Section>
 
       <Section title="What it has to beat" about="Nobody compares you with nothing. They compare you with what they have.">
         <div className={css.two}>
-          {lines('competitors', 'What they use today', ['nonstick pans', 'cast iron', 'takeaway'], 'Kinds of things, not brand names: naming a brand can get an ad rejected.', 'competitor')}
-          {lines('objections', 'What makes them hesitate', ["It's just an expensive pan", 'Does it rust?'], 'In their words. Look at your two-star reviews and your inbox.', 'objection')}
+          {lines('competitors', 'What they use today', 'Kinds of things, not brand names: naming a brand can get an ad rejected.')}
+          {lines('objections', 'What makes them hesitate', 'In their words. Look at your two-star reviews and your inbox.')}
         </div>
       </Section>
 
@@ -239,7 +242,10 @@ function Facts({ product }: { product: Product }) {
       <Proof product={product} worth={worth} />
 
       <Section title="The offer" about="Only what is on the page today. An offer that has ended can cost you the ad account.">
-        {text('offer', 'Offer', '20% off until Sunday', 'Leave it empty when there is none. A full price is fine.', 'offer')}
+        <div className={css.two}>
+          {text('offer', 'Offer', like.offer, 'Leave it empty when there is none. A full price is fine.')}
+          {text('occasion', 'What people buy it for', like.occasion ?? 'Nothing special', 'A date or a present, with the last day to order. Leave it empty when there is none.')}
+        </div>
       </Section>
     </>
   );
@@ -250,8 +256,9 @@ function Facts({ product }: { product: Product }) {
 
 const NEW_PEOPLE: Omit<Audience, 'id'> = { name: '', pains: [], desires: [], language: [], awareness: 'problem' };
 
-function People({ product, worth }: { product: Product; worth: (slot: string) => number }) {
+function People({ product, worth }: { product: Product; worth: Worth }) {
   const wanted = useOpen((s) => s.field);
+  const like = examplesOf(product);
   const list: Omit<Audience, 'id'>[] = product.audiences.length ? product.audiences : [NEW_PEOPLE];
   const set = (at: number, patch: Partial<Audience>) => edit('audiences', { audiences: list.map((a, i) => (i === at ? { ...a, ...patch } : a)) as Audience[] });
   return (
@@ -259,23 +266,23 @@ function People({ product, worth }: { product: Product; worth: (slot: string) =>
       {list.map((person, i) => (
         <div key={i} className={css.person}>
           <header>
-            <Line focus={wanted === 'people' && !i} value={person.name} aria-label="Who they are" placeholder="People who cook every evening" onChange={(e) => set(i, { name: e.target.value })} />
+            <Line focus={wanted === 'people' && !i} value={person.name} aria-label="Who they are" placeholder={like.people} onChange={(e) => set(i, { name: e.target.value })} />
             {product.audiences.length > 0 && <IconButton size="sm" label="Remove this group" icon={<Trash2 size={13} />} onClick={() => run('set_product', { audiences: product.audiences.filter((_, j) => j !== i) })} />}
           </header>
-          {person.name.trim() && !asPeople(person.name) && <p className={css.reword}>No hook can say this yet. Name them as people: "home cooks", "people who sit at a desk all day".</p>}
+          {person.name.trim() && !asPeople(person.name) && <p className={css.reword}>No hook can say this yet. Name them as people, like "{lower(like.people)}".</p>}
           <Slot label="How much do they know already?">
             <StageScale value={person.awareness} onChange={(awareness: Awareness) => { set(i, { awareness }); endLive(); }} />
           </Slot>
           <div className={css.two}>
-            <Slot label="What bothers them today" worth={person.pains.length ? 0 : worth('pain')} about="The moment it goes wrong, not the feature they lack.">
-              <Lines values={person.pains} label="What bothers them today" examples={['Eggs stick to the pan', 'Scrubbing for ten minutes', 'A new pan every two years']} onChange={(pains) => set(i, { pains })} onDone={endLive} focus={wanted === 'pains' && !i} onFocused={found} />
+            <Slot label="What bothers them today" worth={worth('pains')} about="The moment it goes wrong, not the feature they lack.">
+              <Lines values={person.pains} label="What bothers them today" examples={like.pains} onChange={(pains) => set(i, { pains })} onDone={endLive} focus={wanted === 'pains' && !i} onFocused={found} />
             </Slot>
             <Slot label="What they want instead">
-              <Lines values={person.desires} label="What they want instead" examples={['Breakfast without scrubbing', 'One pan for life']} onChange={(desires) => set(i, { desires })} onDone={endLive} focus={wanted === 'desires' && !i} onFocused={found} />
+              <Lines values={person.desires} label="What they want instead" examples={like.desires} onChange={(desires) => set(i, { desires })} onDone={endLive} focus={wanted === 'desires' && !i} onFocused={found} />
             </Slot>
           </div>
-          <Slot label="In their own words" worth={person.language.length ? 0 : worth('language')} about="Sentences from reviews, comments and emails, word for word. They make the best hooks, because nobody has to invent them.">
-            <Lines values={person.language} label="In their own words" examples={["I just want one pan that doesn't hate me."]} onChange={(language) => set(i, { language })} onDone={endLive} focus={wanted === 'language' && !i} onFocused={found} />
+          <Slot label="In their own words" worth={worth('language')} about="Sentences from reviews, comments and emails, word for word. They make the best hooks, because nobody has to invent them.">
+            <Lines values={person.language} label="In their own words" examples={[like.language]} onChange={(language) => set(i, { language })} onDone={endLive} focus={wanted === 'language' && !i} onFocused={found} />
           </Slot>
         </div>
       ))}
@@ -287,17 +294,19 @@ function People({ product, worth }: { product: Product; worth: (slot: string) =>
 // ---------------------------------------------------------------------------------------------------------------------
 // Proof
 
-const PROOF: { value: ProofPoint['kind']; label: string; example: string; where: string; slot?: string }[] = [
-  { value: 'testimonial', label: 'Review', example: 'My eggs slide right off after a week.', where: 'Review by Anna, March 2026', slot: 'quote' },
+/** A review has an example from the same kind of shop. */
+const PROOF: { value: ProofPoint['kind']; label: string; example?: string; where: string }[] = [
+  { value: 'testimonial', label: 'Review', where: 'Review by Anna, March 2026' },
   { value: 'stat', label: 'Number', example: '4.8 out of 5 from 2,140 reviews', where: 'Product page' },
-  { value: 'guarantee', label: 'Guarantee', example: 'Free returns for 100 days', where: 'Returns page', slot: 'guarantee' },
-  { value: 'award', label: 'Award', example: 'Best pan, Kitchen Awards 2026', where: 'Link to the award' },
-  { value: 'study', label: 'Test or study', example: '30% less oil in a lab test', where: 'Who ran it, and when' },
-  { value: 'press', label: 'Press', example: '"The last pan you buy", The Kitchen Post', where: 'Link to the article' },
+  { value: 'guarantee', label: 'Guarantee', example: 'Returns within 30 days', where: 'Returns page' },
+  { value: 'award', label: 'Award', example: 'What it won, and which year', where: 'Link to the award' },
+  { value: 'study', label: 'Test or study', example: 'What was measured, and the result', where: 'Who ran it, and when' },
+  { value: 'press', label: 'Press', example: 'The sentence, and who printed it', where: 'Link to the article' },
 ];
 
-function Proof({ product, worth }: { product: Product; worth: (slot: string) => number }) {
+function Proof({ product, worth }: { product: Product; worth: Worth }) {
   const { proof } = product;
+  const { review } = examplesOf(product);
   const wanted = useOpen((s) => s.field);
   const set = (at: number, patch: Partial<ProofPoint>) => edit('proof', { proof: proof.map((p, i) => (i === at ? { ...p, ...patch } : p)) });
   /** An empty line of this kind with the cursor in it: the one that is there, or a new one. */
@@ -321,7 +330,7 @@ function Proof({ product, worth }: { product: Product; worth: (slot: string) => 
             return (
               <li key={i} data-proof={i}>
                 <Select className={css.kind!} label="Kind of proof" value={p.kind} options={PROOF} onChange={(v) => run('set_product', { proof: proof.map((x, j) => (j === i ? { ...x, kind: v as ProofPoint['kind'] } : x)) })} />
-                <EditText label={kind.label} value={p.text} placeholder={kind.example} onChange={(text) => set(i, { text })} onDone={endLive} />
+                <EditText label={kind.label} value={p.text} placeholder={kind.example ?? review} onChange={(text) => set(i, { text })} onDone={endLive} />
                 <Line className={!p.source && p.text ? css.unsure : undefined} value={p.source} placeholder={kind.where} aria-label="Where it comes from" onChange={(e) => set(i, { source: e.target.value })} />
                 <IconButton size="sm" label="Remove" icon={<Trash2 size={13} />} onClick={() => run('set_product', { proof: proof.filter((_, j) => j !== i) })} />
               </li>
@@ -330,7 +339,7 @@ function Proof({ product, worth }: { product: Product; worth: (slot: string) => 
         </ul>
       )}
       <div className={css.addProof}>
-        {missing.slice(0, 3).map((k) => <Button key={k.value} size="sm" icon={<Plus size={13} />} onClick={() => add(k.value)}>{k.label}{k.slot && worth(k.slot) > 0 && <em>+{worth(k.slot)} hooks</em>}</Button>)}
+        {missing.slice(0, 3).map((k) => <Button key={k.value} size="sm" icon={<Plus size={13} />} onClick={() => add(k.value)}>{k.label}{worth(k.value) > 0 && <em>+{worth(k.value)} hooks</em>}</Button>)}
         <Menu trigger={<Button size="sm" variant="ghost" icon={<Plus size={13} />}>{missing.length === PROOF.length ? 'Other proof' : 'More proof'}</Button>} entries={PROOF.map((k) => ({ label: k.label, run: () => add(k.value) }))} />
       </div>
     </Section>
@@ -344,8 +353,7 @@ function Material() {
   const ad = useAd();
   const facts = factsFor(ad);
   const missing = useMemo(() => gapsIn(ad.product, facts), [ad.product, facts]);
-  const open = missing.reduce((n, m) => n + m.lines, 0);
-  const share = Math.round((1 - Math.min(1, open / 120)) * 100);
+  const share = useMemo(() => Math.round(shareKnown(ad.product, facts) * 100), [ad.product, facts]);
   return (
     <section className={css.box}>
       <h3>What the ads can work with</h3>
@@ -355,7 +363,7 @@ function Material() {
           <p>Each of these opens up more hooks that are true for your product:</p>
           <ul className={css.missing}>
             {missing.slice(0, 4).map(({ title, field, lines, say }) => (
-              <li key={field}><button type="button" onClick={() => setOpen({ field })}>{say ? <PenLine size={12} /> : <Plus size={12} />}<span>{title}{say && <small>No hook can take it as it is. {say}</small>}</span><em>+{lines}</em></button></li>
+              <li key={title}><button type="button" onClick={() => setOpen({ field })}>{textsIn(ad.product, field).length ? <PenLine size={12} /> : <Plus size={12} />}<span>{title}{say && <small>{say}</small>}</span><em>+{lines}</em></button></li>
             ))}
           </ul>
         </>

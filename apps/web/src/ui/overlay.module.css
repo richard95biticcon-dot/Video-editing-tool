@@ -156,6 +156,21 @@
 .item > span {
   flex: 1;
 }
+.item:has(> .face) {
+  height: 38px;
+  padding-left: 4px;
+}
+.face {
+  flex: none;
+  width: 48px;
+  height: 32px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.face > * {
+  width: 100%;
+  height: 100%;
+}
 .item kbd {
   color: var(--text-3);
   font: inherit;

@@ -1,7 +1,7 @@
 /** Cells and numbers of tables: a CSV file, or what was copied out of a spreadsheet. */
 
 /** The mark most lines agree on. A comma inside of a sentence or a price does not come up equally often in all of them. */
-function separatorOf(text: string): string {
+export function separatorOf(text: string): string {
   const lines = text.split('\n', 40).map((line) => line.replace(/"[^"]*"/g, ''));
   const agree = (mark: string): number => {
     const votes = new Map<number, number>();
@@ -42,12 +42,12 @@ export function readCells(text: string): string[][] {
 /** A spreadsheet would work these out instead of showing them: "-20% today", "=", "@handle". A number is no such thing. */
 const LIKE_A_FORMULA = /^(?:[=@+]|-(?![\d.,]+$))/;
 
-/** Rows and cells as the text of a CSV file. */
-export const writeCells = (rows: readonly (readonly string[])[]): string =>
+/** Rows and cells as the text of a CSV file. `exact` is for one that another program takes in, where a space in front would count. */
+export const writeCells = (rows: readonly (readonly string[])[], { separator = ',', exact = false } = {}): string =>
   rows.map((row) => row.map((cell) => {
-    const shown = LIKE_A_FORMULA.test(cell) ? ` ${cell}` : cell;
+    const shown = !exact && LIKE_A_FORMULA.test(cell) ? ` ${cell}` : cell;
     return /[",;\t\r\n]/.test(shown) ? `"${shown.replaceAll('"', '""')}"` : shown;
-  }).join(',')).join('\r\n');
+  }).join(separator)).join('\r\n');
 
 /** The mark in front of the decimals. One that is followed by anything but three digits gives it away. Null when none does. */
 export function decimalMark(cells: readonly string[]): '.' | ',' | null {

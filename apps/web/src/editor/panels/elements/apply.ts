@@ -1,5 +1,5 @@
 /** Putting elements on the timeline. Each is one undo step. */
-import { clipEnd, drawnMark, exactFps, findClip, stickerOf, type Clip, type CommandInput, type CommandName } from '@cutroom/core';
+import { clipEnd, drawsItself, exactFps, findClip, stickerOf, type Clip, type CommandInput, type CommandName } from '@cutroom/core';
 import { pickAssets } from '../../../kit';
 import type { DragPayload } from '../../../lib/drag';
 import { showError, toast } from '../../../state/app';
@@ -46,7 +46,7 @@ function whereFor(element: Element, place: Place | undefined): Spot {
 }
 
 /** What points at something is not itself a thing to point at: the next sticker would go on the one before. A mark can go around a sticker. */
-const points = (clip: Clip, mark: boolean): boolean => !!drawnMark(clip.shape?.shape) || (!mark && !!stickerOf(clip.card?.template));
+const points = (clip: Clip, mark: boolean): boolean => drawsItself(clip.shape?.shape) || (!mark && !!stickerOf(clip.card?.template));
 
 /** The one thing that is selected and in the picture right now. What fills the frame has no edge that a mark could go around. */
 function selected(mark: boolean): { thing: Spot['thing'] & object; end: number } | null {
@@ -65,10 +65,10 @@ function selected(mark: boolean): { thing: Spot['thing'] & object; end: number }
 }
 
 /** How it is built, once everything for that is there. Null when it cannot be, which has been said then. */
-async function prepared({ name, build, prepare }: Element): Promise<Element['build'] | null> {
+async function prepared({ name, build, prepare }: Element, at: number): Promise<Element['build'] | null> {
   if (!prepare) return build;
   try {
-    return await prepare();
+    return await prepare(at);
   } catch (error) {
     showError(error, `"${name}" could not be added.`);
     return null;
@@ -92,7 +92,7 @@ export async function add(element: Element, place?: Place): Promise<void> {
   const projectId = getProject().id;
   const pictures = element.pictures ? await choosePictures(element.pictures) : [];
   if (!pictures) return;
-  const build = await prepared(element);
+  const build = await prepared(element, where.at);
   if (!build || getProject().id !== projectId) return;
   let ids: string[] = [];
   const done = runTogether(element.name, (options) => {

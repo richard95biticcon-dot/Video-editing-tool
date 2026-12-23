@@ -209,8 +209,10 @@ export interface MixOptions {
   from: number;
   to: number;
   sampleRate?: number;
-  /** Bring the mix to the sequence's target loudness and hold peaks under -1 dBTP. Default true. */
+  /** Bring the mix to the sequence's target loudness and hold peaks under the ceiling. Default true. */
   master?: boolean;
+  /** dBTP. -1 unless told otherwise. Packing sound as AAC or MP3 makes its peaks higher again, so that needs a lower one. */
+  ceiling?: number;
   /** Just the voices, the music or the effects, exactly as loud as they are in the whole. The three add up to it. */
   only?: SoundGroup;
   signal?: AbortSignal;

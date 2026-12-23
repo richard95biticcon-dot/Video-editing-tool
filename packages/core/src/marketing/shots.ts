@@ -20,7 +20,7 @@ export const SHOTS: ShotType[] = [
   {
     id: 'macro-texture',
     name: 'Macro texture',
-    description: 'Fill the frame with the surface, weave, foam or grain until it stops looking like a product.',
+    description: 'So close to the product that its surface, weave, foam or grain fills the frame.',
     prompt:
       'Extreme macro of the surface of {product}, every ridge and droplet visible, lit by a single hard light skimming from the side so the texture throws tiny shadows. 100mm macro lens, a razor-thin plane of focus drifting across the material, clean dark background. The camera slides sideways very slowly. {mood} mood. Vertical framing with clear space for text in the soft, out-of-focus upper half.',
     camera: 'slow macro slide, left to right',

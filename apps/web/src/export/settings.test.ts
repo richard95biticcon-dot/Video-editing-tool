@@ -2,7 +2,7 @@ import { adNamed, clipEnd, footprintOf, sequenceDuration, timelineFormat, writeT
 import { describe, expect, it } from 'vitest';
 import { Film } from '../review/testing';
 import { PRESETS, presetOf, printLimits, shapeFor } from './presets';
-import { DEFAULTS, FORMATS, besideOf, cuesOf, estimate, fileName, fileNames, fits, formatOf, hasSound, onlyIn, partsOf, planOf, sizeOf, stretchOf, toFile, unavailable, type ExportSettings } from './settings';
+import { DEFAULTS, FORMATS, besideOf, cuesOf, estimate, fileName, fileNames, fits, formatOf, hasSound, mixFor, partsOf, planOf, sizeOf, stretchOf, toFile, unavailable, type ExportSettings } from './settings';
 
 const film = () => Film.finished('clip');
 const plan = (f: Film, extra: Partial<ExportSettings> = {}) => planOf(f.project, f.seq.id, 'Test', { ...DEFAULTS, ...extra });
@@ -125,7 +125,7 @@ describe('separate sound files', () => {
     const f = film();
     const parts = partsOf(f.project, f.seq, 'Ad', settings);
     expect(parts.map((p) => p.name)).toEqual(['Ad voice', 'Ad music']);
-    expect(parts.map((p) => onlyIn(p.settings))).toEqual([{ only: 'voice' }, { only: 'music' }]);
+    expect(parts.map((p) => mixFor(p.settings))).toEqual([{ only: 'voice' }, { only: 'music' }]);
     expect(new Set(parts.map((p) => planOf(f.project, f.seq.id, p.name, p.settings).request.frames)).size).toBe(1);
     f.run('add_clip', { assetId: 'broll', at: 1, duration: 3, role: 'broll' });
     expect(partsOf(f.project, f.seq, 'Ad', settings).map((p) => p.settings.sound)).toEqual(['voice', 'music', 'effects']);
@@ -138,8 +138,14 @@ describe('separate sound files', () => {
     for (const extra of [{}, { format: 'mp3' as const }, { format: 'mp4' as const, sound: 'apart' as const }]) {
       const parts = partsOf(f.project, f.seq, 'Ad', { ...DEFAULTS, ...extra });
       expect(parts.map((p) => p.name)).toEqual(['Ad']);
-      expect(onlyIn(parts[0]!.settings)).toEqual({});
+      expect(mixFor(parts[0]!.settings)).not.toHaveProperty('only');
     }
+  });
+
+  it('packed sound gets more room above its peaks than sound without loss', () => {
+    const ceiling = (format: ExportSettings['format']) => mixFor({ sound: 'all', format }).ceiling;
+    expect(['mp4', 'hevc', 'webm', 'mp3'].map((format) => ceiling(format as 'mp4'))).toEqual(Array(4).fill(-2.5));
+    expect([ceiling('prores'), ceiling('wav')]).toEqual([undefined, undefined]);
   });
 });
 

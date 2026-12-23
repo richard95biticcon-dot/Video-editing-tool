@@ -10,7 +10,7 @@ import css from './stills.module.css';
 import { setLine, stillIn, useStills } from './store';
 
 /** What is drawn or picked then is about the picture itself. */
-const ALONE: readonly string[] = ['pick', 'mark', 'draw'];
+const ALONE: readonly string[] = ['pick', 'mark', 'draw', 'route'];
 /** How far an arrow key moves the line. */
 const STEP = 0.02;
 

@@ -74,8 +74,8 @@ export function Popover({ trigger, children, side = 'bottom', align = 'start', w
 }
 
 export type MenuEntry =
-  /** `why` says what is missing while it is disabled. */
-  | { label: string; icon?: ReactNode; shortcut?: string; tone?: 'danger' | 'ai'; disabled?: boolean; why?: string; checked?: boolean; run: () => void }
+  /** `why` says what is missing while it is disabled. `face`: a small picture of what is meant, in place of an icon. */
+  | { label: string; icon?: ReactNode; face?: ReactNode; shortcut?: string; tone?: 'danger' | 'ai'; disabled?: boolean; why?: string; checked?: boolean; run: () => void }
   /** `clear`: what lies in it says everything without the name of this menu. */
   | { label: string; icon?: ReactNode; items: MenuEntry[]; disabled?: boolean; tone?: 'ai'; clear?: true }
   | { heading: string }
@@ -108,6 +108,7 @@ function renderEntries(entries: MenuEntry[], M: typeof DropdownMenu | typeof Con
     return (
       <M.Item key={i} className={css.item} data-tone={entry.tone} disabled={entry.disabled} title={entry.disabled ? entry.why : undefined} onSelect={entry.run}>
         {entry.checked !== undefined ? entry.checked ? <Check size={14} /> : <i style={{ width: 14 }} /> : entry.icon}
+        {entry.face && <i className={css.face}>{entry.face}</i>}
         <span>{entry.label}</span>
         {entry.shortcut && <Key of={entry.shortcut} />}
       </M.Item>

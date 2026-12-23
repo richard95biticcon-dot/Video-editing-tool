@@ -45,6 +45,36 @@ describe('the first shot of a new timeline', () => {
     expect(frame(titled)).toEqual([1080, 1920, 30]);
   });
 
+  it('is not the measure when most of the footage is like the timeline already', () => {
+    // One wide shot of a drone at 23.976, and a minute of upright film from a phone.
+    const e = fresh({ width: 3840, height: 2160, fps: 23.976, duration: 9 });
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_tall: { ...e.project.assets.ast_tall!, duration: 60, fps: 59.94 } } };
+    e.run('add_clip', { assetId: 'ast_wide', at: 0, to: 4 });
+    expect(frame(e)).toEqual([1080, 1920, 29.97]);
+    expect(e.seq.asShot).toBeUndefined();
+  });
+
+  it('does not take a finished video or one to learn from for footage', () => {
+    for (const role of ['export', 'reference'] as const) {
+      const e = fresh({ duration: 9, fps: 25 });
+      e.project = { ...e.project, assets: { ...e.project.assets, ast_tall: { ...e.project.assets.ast_tall!, duration: 60, role } } };
+      e.run('add_clip', { assetId: 'ast_wide', at: 0, to: 4 });
+      expect(frame(e)).toEqual([1920, 1080, 25]);
+    }
+  });
+
+  it('counts for no more than the others when several come at once', () => {
+    const e = fresh({ fps: 25 });
+    const song = { ...e.project.assets.ast_music!, beats: Array.from({ length: 60 }, (_, i) => i / 2), bpm: 120 };
+    const lay = (...ids: string[]) => {
+      e.project = { ...startProject('edit'), assets: { ...e.project.assets, ast_music: song } };
+      e.run('cut_to_music', { shots: ids.map((assetId) => ({ assetId })), songId: 'ast_music' });
+      return frame(e);
+    };
+    expect(lay('ast_tall', 'ast_wide', 'ast_wide')).toEqual([1920, 1080, 25]);
+    expect(lay('ast_wide', 'ast_tall', 'ast_tall')).toEqual([1080, 1920, 30]);
+  });
+
   it('leaves a shape alone that somebody chose, and the one an assistant sees', () => {
     const chosen = fresh();
     chosen.run('set_sequence', { aspect: '9:16' });

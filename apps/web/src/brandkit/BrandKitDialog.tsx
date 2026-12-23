@@ -46,8 +46,8 @@ function Kit() {
         <YourBrands />
         <Part title="Name and logo">
           <div className={css.pair}>
-            <Field label="Brand name">{(id) => <Input id={id} value={brand.name} maxLength={200} placeholder="Halden" onChange={(e) => saveLive({ name: e.target.value })} onBlur={endLive} />}</Field>
-            <Field label="Website">{(id) => <Input id={id} value={brand.website} maxLength={500} placeholder="halden.com" onChange={(e) => saveLive({ website: e.target.value })} onBlur={endLive} />}</Field>
+            <Field label="Brand name">{(id) => <Input id={id} value={brand.name} maxLength={200} placeholder="What it says above your shop" onChange={(e) => saveLive({ name: e.target.value })} onBlur={endLive} />}</Field>
+            <Field label="Website">{(id) => <Input id={id} value={brand.website} maxLength={500} placeholder="yourshop.com" onChange={(e) => saveLive({ website: e.target.value })} onBlur={endLive} />}</Field>
           </div>
           <AssetSlot label="Logo" kinds={['image']} role="logo" hint="A PNG or SVG with a see-through background works best" value={brand.logoAssetId} onChange={(logoAssetId) => save({ logoAssetId })} />
         </Part>

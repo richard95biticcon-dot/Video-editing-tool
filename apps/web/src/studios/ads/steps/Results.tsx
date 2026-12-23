@@ -41,7 +41,7 @@ function Take({ onTaken, onBack }: { onTaken: () => void; onBack: (() => void) |
       <h1>How did they do?</h1>
       <p>Bring the table from your ad account. You see which opening won, how sure that is, and what to test next. The numbers stay on this computer.</p>
       <TakeTable take={take} text={text} onText={setText} example={'Ad name\tImpressions\t3-second video plays\tLink clicks\tPurchases\nH1 9:16\t8,200\t2,130\t96\t4\nH2 9:16\t8,050\t3,010\t141\t9'}>
-        <b>Drop the exported CSV file here</b>, or select the rows in the ad account, copy them and paste them below, together with the names of the columns.
+        <b>Drop the exported file here</b>, CSV or Excel, or select the rows in the ad account, copy them and paste them below, together with the names of the columns.
       </TakeTable>
       <div className={css.buttons}>
         <Button variant="primary" disabled={!text.trim()} onClick={() => take(text, '')}>Read these cells</Button>

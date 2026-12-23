@@ -4,6 +4,7 @@ export * from './compliance';
 export * from './ctas';
 export * from './helpers';
 export * from './hooks';
+export * from './kinds';
 export * from './platforms';
 export * from './playbook';
 export * from './roles';

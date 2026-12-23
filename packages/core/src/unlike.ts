@@ -117,7 +117,7 @@ const PICTURE: Partial<Record<keyof Clip, (was: Clip, is: Clip) => string>> = {
   motionLoop: () => 'another movement',
   transitionIn: (was, is) => transition(was.transitionIn, is.transitionIn, 'before it'),
   transitionOut: (was, is) => transition(was.transitionOut, is.transitionOut, 'after it'),
-  shape: (was, is) => (was.shape?.shape === is.shape?.shape && same([was.shape?.width, was.shape?.height], [is.shape?.width, is.shape?.height]) ? 'another colour or outline' : 'another shape or size'),
+  shape: (was, is) => (was.shape?.route && is.shape?.route && !same(was.shape.route, is.shape.route) ? 'another way' : was.shape?.shape === is.shape?.shape && same([was.shape?.width, was.shape?.height], [is.shape?.width, is.shape?.height]) ? 'another colour or outline' : 'another shape or size'),
   fill: () => 'another colour',
   behind: (_, is) => (is.behind ? 'behind the person' : 'in front of the person'),
 };

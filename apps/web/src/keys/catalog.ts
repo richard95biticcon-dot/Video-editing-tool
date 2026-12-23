@@ -90,6 +90,8 @@ export const ACTIONS: readonly KeyAction[] = [
     ['nudge-on', 'alt+right', 'Move one frame later', 'nudge right'],
     ['nudge-back-ten', 'alt+shift+left', 'Move ten frames earlier', 'nudge left'],
     ['nudge-on-ten', 'alt+shift+right', 'Move ten frames later', 'nudge right'],
+    ['swap-back', 'mod+shift+left', 'Change places with the clip before', 'swap exchange switch two shots reorder rearrange earlier left'],
+    ['swap-on', 'mod+shift+right', 'Change places with the clip after', 'swap exchange switch two shots reorder rearrange later right'],
     ['slip-back', ',', 'Slip one frame earlier in the source', 'slip left'],
     ['slip-on', '.', 'Slip one frame later in the source', 'slip right'],
     ['take-on', 'alt+down', 'Next take of the clip', 'version versions alternative audition take selector variant other generation switch swap'],

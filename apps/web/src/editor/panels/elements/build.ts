@@ -50,8 +50,8 @@ export interface Element {
   ground?: string;
   /** Returns its clips, the lowest first. `pictures` are the chosen files, or clips of the timeline that show them. */
   build: (act: Act, spot: Spot, project: Project, pictures: string[]) => string[];
-  /** For things that have to choose or look at a picture, or make a sound first. Returns how it is built then, or null when the person thought better of it. */
-  prepare?: () => Promise<Element['build'] | null>;
+  /** For things that have to choose or look at a picture, or make a sound first; `at` is the second where it goes. Returns how it is built then, or null when the person thought better of it. */
+  prepare?: (at: number) => Promise<Element['build'] | null>;
 }
 
 /** What an element is made to fit: the brand, the product, the shape of the video, and how far up and down the apps leave it free. */

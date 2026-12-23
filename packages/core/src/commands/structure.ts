@@ -2,13 +2,12 @@
 import { z } from 'zod';
 import { handedOn } from '../built';
 import { seatCaptions } from '../captionSeat';
-import { openedBy } from '../closed';
 import { ASPECTS, aspectOf, makeSequence } from '../defaults';
 import { forgetRemarks, remarksOf } from '../notes';
 import { areaFor, captionsCovered, placementsFor } from '../safe';
 import { captionsOf } from '../seams';
 import { exactFps } from '../time';
-import { allClips, clipEnd, holdsSequence, openGap, sequenceDuration, untie } from '../timeline';
+import { allClips, clipEnd, holdsSequence, sequenceDuration, untie } from '../timeline';
 import type { Marker, Sequence } from '../types';
 import { clone } from '../util';
 import { freeName, inShape, sameShape } from '../versions';
@@ -19,6 +18,7 @@ import { receiveCaptions } from './graphics';
 import { NOTE_COLOR } from './notes';
 import { bringScenes } from './readyScenes';
 import { refit } from './reshape';
+import { makeRoom } from './room';
 import { at, hex, trackRole } from './schemas';
 
 export const aspect = z.enum(Object.keys(ASPECTS) as [string, ...string[]]).describe('9:16 Reels/TikTok/Shorts, 4:5 and 1:1 feed, 16:9 YouTube, 2:3 Pinterest.');
@@ -266,7 +266,7 @@ export const structureCommands = [
 
   command({
     name: 'duplicate_sequence', title: 'Duplicate sequence', group: 'sequence',
-    description: 'Copies a sequence, optionally into another aspect ratio. The safe way to try a different version: the original stays untouched. In another shape, texts move clear of the app buttons and footage keeps showing what it showed; run auto_reframe afterwards when people are cut off. update_versions brings later changes into the copy.',
+    description: 'Copies a sequence, optionally into another aspect ratio. The safe way to try a different version: the original stays untouched. In another shape, texts move clear of the app buttons and footage keeps showing what it showed; run auto_reframe afterwards when people are cut off, or show_whole when upright footage went into a wide frame. update_versions brings later changes into the copy.',
     input: z.object({ sequenceId: z.string().optional(), name: z.string().max(200).optional(), aspect: aspect.optional(), activate: z.boolean().default(true) }),
     run(ctx, input) {
       const source = ctx.sequence(input.sequenceId);
@@ -390,7 +390,7 @@ export const structureCommands = [
       const length = Math.max(...found.map(({ clip }) => clipEnd(clip))) - start;
       const target = ctx.frames(input.at);
       const receiving = ctx.seq.tracks.filter((t) => found.some((f) => f.originalTrackId === t.id || (f.track.role && f.track.role === t.role)));
-      if (input.mode === 'insert') openGap(openedBy(ctx.seq, receiving, ctx.editableTracks()), target, length, ctx.fps, ctx.clipId);
+      if (input.mode === 'insert') makeRoom(ctx, receiving, target, length);
       const main = ctx.editableTracks().find((t) => t.role === 'main');
       const look = found.find(({ track }) => track.captionStyle)?.track.captionStyle;
       const captions = look && receiveCaptions(ctx, look);

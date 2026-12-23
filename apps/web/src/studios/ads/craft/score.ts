@@ -57,12 +57,14 @@ const judged = (id: PartId, points: number, good: string, bad: string): Judged =
 
 /** What gets a line heard, strongest first, and how to say so. */
 const PULLS: [RegExp, number, string][] = [
-  [/\b(?:stop(?:ped)?|don'?t (?:buy|do|use|touch|be|need)|never|quit|skip|nobody|no one|worst|wrong|overrated|shouldn'?t|sent .+ back|threw out|lost|returned)\b/i, 14, 'goes against what people expect'],
-  [/\b(?:one thing|one question|the reason|guess|until|turns out|that'?s when|let'?s (?:see|find out)|which one|third line|give it a second|hang on|find out|the catch|in about \w+ seconds)\b|\bthis\b(?! (?:pan|product|week|app|bag|is (?:a|the|our))\b)/i, 13, 'opens a question'],
+  [/\b(?:stop(?:ped)?|don'?t (?:buy|do|use|touch|be|need)|never|quit|skip|nobody|no one|worst|wrong|overrated|shouldn'?t|sent .+ back|threw out|lost|returned|isn'?t for you|keep your money|can'?t (?:smell|taste|feel|hear)|the whole ad|get back to it)\b/i, 14, 'goes against what people expect'],
+  [/\b(?:[Oo]ne thing|[Oo]ne question|the reason|[Gg]uess|until|[Tt]urns out|that'?s when|[Ll]et'?s (?:see|find out|start)|[Ww]hich one|third line|give it a second|[Hh]ang on|find out|the catch|in about \w+ seconds)\b|\b[Tt]his\b(?! (?:(?:pan|product|week|app|bag|one'?s|by hand|is (?:an?|the|our))\b|is [A-Z]))/, 13, 'opens a question'],
   [/^["“'‘]/, 11, 'starts in somebody\'s own voice'],
-  [/^(?:okay,? )?(?:look|watch|go|say|read|guess|flip|cover|turn|listen|pick|see|tell me|take|scroll|wait|be honest)\b/i, 11, 'gives the viewer something to do'],
+  [/^(?:okay,? )?(?:look|watch|go|say|read|guess|flip|cover|turn|listen|pick|see|tell me|take|scroll|wait|be honest|close your eyes)\b/i, 11, 'gives the viewer something to do'],
+  [/^this one'?s for\b/i, 11, 'says at once who it is for'],
   [/\?/, 10, 'asks something people answer in their head'],
-  [/^(?:so |okay,? )?(?:i|we|my|he|she|they)\b(?! (?:love|think you|am excited|are excited))/i, 9, 'starts in the middle of someone\'s story'],
+  [/\bfirst\b.*\bthen\b/i, 10, 'makes you wait for the next part'],
+  [/^(?:so |okay,? )?(?:i|we|my|he|she|they|somebody)\b(?! (?:love|think you|am excited|are excited))/i, 9, 'starts in the middle of someone\'s story'],
   [/^\W?\s?\d|[$€£]\s?\d/, 8, 'leads with a number'],
   [/\b(?:but|instead|except|and (?:nobody|that|i|now)|because)\b|\.\s\w+[.?!]$/i, 6, 'turns halfway'],
 ];
@@ -121,25 +123,28 @@ function stopping({ verbal, patternId }: HookText): Judged {
 function specific({ verbal, onScreen }: HookText, facts: Facts): Judged {
   const both = `${verbal} ${onScreen}`;
   const { pain, outcome, competitor, ingredient, objection, price } = facts.slots;
-  const own = [...pain, ...outcome, ...competitor, ...ingredient, ...objection, ...price, ...facts.language, ...facts.quotes.map((q) => q.text), ...facts.benefits];
+  const own = [...pain, ...outcome, ...competitor, ...ingredient, ...objection, ...price, ...facts.language, ...facts.quotes.map((q) => q.text), ...facts.benefits, ...facts.features, facts.offer, ...['senserun', 'maderun', 'agift', 'unitprice', 'crowd'].flatMap((slot) => facts.known[slot] ?? [])];
   const vague = [...new Set((both.match(VAGUE) ?? []).map((w) => w.toLowerCase()))];
-  const real = mentions(both, own);
+  const said = mentions(verbal, own);
+  const real = said || mentions(both, own);
   const figure = FIGURE.test(both);
   const moment = MOMENT.test(both);
-  const points = 5 + (mentions(verbal, own) ? 7 : real ? 4 : 0) + (figure ? 4 : 0) + (moment ? 4 : 0) - vague.length * 4;
+  const points = 5 + (said ? 9 : real ? 5 : 0) + (figure ? 3 : 0) + (moment ? 3 : 0) - vague.length * 4;
   const good = real && figure ? 'names the real thing with a number on it' : real ? 'names the real thing' : figure ? 'has a number to hold on to' : 'puts you in a real moment';
-  return judged('specific', points, good, vague.length ? `says "${vague[0]}" where a detail should be` : 'could be about any product');
+  return judged('specific', points, good, vague.length ? `says "${vague[0]}" where a detail should be` : real ? 'leaves the details to the text on screen' : 'could be about any product');
 }
 
 function viewer({ verbal, onScreen, patternId }: HookText, { facts, awareness }: ScoreContext): Judged {
   const both = `${verbal} ${onScreen}`;
   const cold = COLD.has(awareness);
   const named = facts.product === 'it' ? [] : [facts.product];
-  const spotted = mentions(both, [...facts.slots.audience, ...facts.slots.pain, ...facts.language]) || (cold && /\b(?:you|yours?|you'?re|you'?ve)\b/i.test(verbal));
+  // Whoever looks for a present wants to see one, with its price, however little they know about it.
+  const present = mentions(both, facts.known.agift ?? []);
+  const spotted = present || mentions(both, [...facts.slots.audience, ...facts.slots.pain, ...facts.language]) || (cold && /\b(?:you|yours?|you'?re|you'?ve)\b/i.test(verbal));
   const weighs = mentions(both, [...named, ...facts.slots.objection, facts.offer, facts.guarantee?.text, ...facts.quotes.map((q) => q.text), ...facts.slots.competitor]) || /[$€£]\s?\d/.test(both);
   const pattern = patternOf(patternId);
   const fits = !pattern || pattern.awareness.includes(awareness);
-  const early = cold && (mentions(verbal, named) || /[$€£]\s?\d/.test(verbal));
+  const early = cold && !present && (mentions(verbal, named) || /[$€£]\s?\d/.test(verbal));
   const points = 6 + (cold ? (spotted ? 6 : 0) : (weighs ? 5 : 0) + (spotted ? 2 : 0)) + (fits ? 3 : -3) - (early ? 5 : 0);
   const good = cold ? 'speaks straight to the right person' : spotted && !weighs ? 'names the problem they came with' : 'gives a buyer something to weigh up';
   return judged('viewer', points, good, early ? 'talks about the product before they know they need it' : !fits ? 'suits people at another stage' : cold ? 'does not say who it is for' : 'gives a buyer nothing to weigh up');

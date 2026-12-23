@@ -1,6 +1,6 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
-import { audibleClips, chaptersOf, clipEnd, clipsThatDiffer, findClip, finishedClips, mainTrack, momentOf, openRemarks, sequenceDuration, tempoOf } from '@cutroom/core';
-import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, CalendarClock, Captions, ChartColumn, Clapperboard, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FileText, Flag, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, KeyRound, Keyboard, Layers, LayoutTemplate, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Paintbrush, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, RefreshCw, Scissors, Settings2, Sparkles, Tags, Type, Users, Video, type LucideIcon } from 'lucide-react';
+import { audibleClips, chaptersOf, clipEnd, clipsThatDiffer, cutOffShots, findClip, finishedClips, mainTrack, momentOf, openRemarks, sequenceDuration, tempoOf } from '@cutroom/core';
+import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, CalendarClock, Captions, ChartColumn, Clapperboard, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FileText, Flag, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, KeyRound, Keyboard, Layers, LayoutTemplate, Link, ListChecks, ListRestart, ListVideo, Maximize, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Paintbrush, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, RefreshCw, Scissors, Settings2, Sparkles, Tags, Type, Users, Video, type LucideIcon } from 'lucide-react';
 import { speakToCopilot } from '../ai/chat/voice';
 import { severalSpeak } from '../ai/who';
 import { openBrandKit } from '../brandkit';
@@ -12,6 +12,8 @@ import { openCover } from '../editor/cover/CoverDialog';
 import { nameLayout } from '../editor/layouts/LayoutMenu';
 import { chooseLayout, goBack, OWN_KEYS, useLayouts } from '../editor/layouts/store';
 import { openDub } from '../editor/dub/work';
+import { openMontage } from '../editor/montage/open';
+import { allShots } from '../editor/montage/plan';
 import { cutToFit, lastMusic } from '../editor/musicFit';
 import { balanceNow } from '../editor/panels/audio/Mixer';
 import { showSaid } from '../editor/panels/elements/said';
@@ -22,6 +24,7 @@ import { hasLayers } from '../editor/panels/media/layers/work';
 import { setMedia, useMedia } from '../editor/panels/media/store';
 import { openPaper } from '../editor/paper/PaperDialog';
 import { EDITOR_SHORTCUTS, APP_SHORTCUTS } from '../editor/shortcuts';
+import { showWhole } from '../editor/shape';
 import { openShorter } from '../editor/shorter/ShorterDialog';
 import { useStills } from '../editor/stills/store';
 import { arrangeCards, captionsHere, cardsHere, clearCaptions, makeReadable, wordsHere } from '../editor/tidy';
@@ -31,6 +34,7 @@ import { trackMenu } from '../editor/timeline/TrackHeader';
 import { openWho } from '../editor/who/WhoDialog';
 import { pickPreset } from '../export/form';
 import { copyChaptersOf } from '../export/posts';
+import { openAccountSheet } from '../export/filling';
 import { openPage } from '../export/showing';
 import { findMissing, missingFiles } from '../foreign/store';
 import { show } from '../home/shown';
@@ -174,6 +178,8 @@ function timelineMenu(): Entry[] {
       select([]);
       showSetting('seq.pace');
     } },
+    { id: 'timeline.whole', label: 'Show cut-off shots whole, on a blurred copy', detail: 'Upright films in a wide video, wide ones in an upright one. A blurred copy fills the rest of the frame.', words: 'blur blurred background bars sides vertical upright landscape canvas fit fill letterbox pillarbox cropped 16:9 9:16', icon: Maximize, blocked: !cutOffShots(getProject(), getSequence()).length && 'Every shot here shows most of its picture.', run: () => showWhole() },
+    { id: 'timeline.montage', label: 'Cut films and photos to music', detail: 'Onto the beat of a song in one go: the marked ones, or all there are.', words: 'beat beats sync synchronise synchronize rhythm montage travel reel highlight highlights slideshow song music video automatic auto cut first rough cut assembly', icon: Music, blocked: !allShots(getProject().assets).length && 'Bring in films or photos first.', run: () => openMontage() },
     { id: 'timeline.music', label: 'End the music with the video', detail: 'Cuts it where two places sound alike, so that its own ending comes last.', words: 'song length shorter longer fit loop repeat remix ending outro', icon: Music, blocked: !lastMusic(getProject().assets, getSequence()) && 'Put music on the timeline first.', run: () => void cutToFit() },
     { id: 'timeline.numbers', label: 'Numbers somebody says, as graphics', detail: 'Found in what is said here. Each goes to its moment.', words: 'chart graph statistics stats data figures count up percent spoken speech transcript infographic', icon: ChartColumn, blocked: !audibleClips(getProject(), getSequence()).length && 'Nobody speaks on this timeline.', run: showSaid },
     { id: 'timeline.chapter', label: 'Begin a chapter here', detail: 'A marker at the playhead, with a name. Chapters go into the file you export.', words: 'marker youtube timestamps sections podcast table of contents', icon: Flag, blocked: !sequenceDuration(getSequence()) && 'The timeline is still empty.', run: () => addChapter() },
@@ -325,6 +331,7 @@ function places(mode: Mode): Entry[] {
       { id: 'project.onward', label: 'Go on in another editing program', detail: 'The timeline as a file for Premiere Pro, DaVinci Resolve, Final Cut Pro and others: XML, FCPXML, OpenTimelineIO or EDL.', words: 'export avid fcp otio sequence interchange exchange hand over handoff round trip conform finish', icon: FileOutput, run: () => { pickPreset('edit'); openExport(); } },
       ...exportRows(),
       { id: 'project.show', label: 'Show it to someone', detail: 'One file with finished videos in it. Notes and approvals come back.', words: 'client customer feedback review link approve approval sign off comments send share page html proof', icon: MessageSquareShare, run: () => openPage() },
+      { id: 'project.account', label: 'Put the ads into your ad account', detail: 'Many at once: finished videos with their names and texts go into a sheet that your account takes in.', words: 'bulk import upload launch publish meta facebook instagram tiktok google ads manager sheet csv excel campaign ad set', icon: Megaphone, run: () => openAccountSheet() },
       { id: 'project.notes', label: 'Notes on this timeline', detail: 'What should change, each at its moment, beside the picture.', words: 'feedback comments client review approval annotations remarks list', icon: MessageSquareText, run: () => on('edit', showNotes) },
       { id: 'project.arrivals', label: 'Add notes that came back', detail: 'A file or a text from somebody you sent a page to.', words: 'client customer feedback comments review approval import read answer paste', icon: Inbox, run: () => openArrivals() },
       { id: 'project.name', label: 'Rename this project', words: 'name title', icon: PenLine, run: () => document.querySelector<HTMLElement>('input[aria-label="Project name"]')?.focus() },

@@ -1,6 +1,11 @@
 import { emptyProduct, type Product, type ScriptBeat } from '@cutroom/core';
+import { STRUCTURES } from '@cutroom/core/marketing';
 import { describe, expect, it } from 'vitest';
 import { concernsIn, unknownQuotes, unsourced } from './check';
+import { factsOf } from './facts';
+import { writeHooks } from './hooks';
+import { writeScript } from './script';
+import { SHOPS } from './testing';
 
 const product: Product = {
   ...emptyProduct(), name: 'Halden pan', price: '$79', features: ['Weighs 1.4 kg'],
@@ -34,6 +39,17 @@ describe('concernsIn', () => {
     expect(found[0]).toMatchObject({ beatId: 'b3', field: 'vo', tone: 'block' });
     expect(found.map((c) => c.beatId)).toContain('b2');
     expect(found.at(-1)).toMatchObject({ beatId: 'b1', tone: 'open' });
+  });
+  it.each(SHOPS)('has nothing against what the app adds to the words of the owner: %s', (_, shop) => {
+    const facts = factsOf(shop);
+    const typed = JSON.stringify(shop).toLowerCase();
+    const hooks = writeHooks({ facts, awareness: 'problem', platforms: [] }, null, { count: 8 });
+    for (const structure of STRUCTURES) {
+      hooks.forEach((hook, i) => {
+        const beats = writeScript(structure, facts, { awareness: 'problem', seconds: 30, pace: 2.7, hook, ending: i }).map((b, n) => beat({ ...b, id: `b${n}` }));
+        expect(concernsIn({ beats }, shop, ['meta', 'tiktok', 'youtube'], 2.7).filter((c) => c.tone !== 'open' && !typed.includes(c.title.replace(/"/g, '').toLowerCase())), `${structure.id}: ${hook.verbal}`).toEqual([]);
+      });
+    }
   });
   it('notices words that do not fit, but not once they are recorded', () => {
     const vo = 'This is a very long line that nobody on earth could ever say in only two short seconds of time.';

@@ -49,4 +49,11 @@ describe('messages', () => {
     toast('Two.');
     expect(useApp.getState().said).toMatchObject([{ title: 'Two.' }, { title: 'One.', detail: 'With a reason.', tone: 'error' }]);
   });
+
+  it('keep only those buttons that are as good later', () => {
+    const action = { label: 'Keep it 9:16', run: () => {} };
+    toast('The video is 16:9 now.', { action, lasting: true });
+    toast('Deleted.', { action: { label: 'Undo', run: () => {} } });
+    expect(useApp.getState().said.map((m) => m.action)).toEqual([undefined, action]);
+  });
 });

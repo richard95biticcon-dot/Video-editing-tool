@@ -334,6 +334,11 @@
   color: var(--text-2);
   line-height: 1.45;
 }
+.earlier button {
+  margin-top: 3px;
+  color: var(--accent);
+  font-weight: 600;
+}
 
 .find {
   display: flex;

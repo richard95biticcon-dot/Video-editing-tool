@@ -43,9 +43,15 @@ test('peaks are held down without distorting what is around them', () => {
     const blow = t % 1 < 0.03 ? 0.8 * Math.sin(2 * Math.PI * 200 * t) : 0;
     return [x + blow, x + blow];
   });
+  const lower = { left: sound.left.slice(), right: sound.right.slice() };
   master(sound, RATE, -14);
   expect(highest(sound)).toBeLessThanOrEqual(fromDb(-1));
+  expect(highest(sound)).toBeGreaterThan(fromDb(-1.5));
   expect(Math.abs(integratedLoudness(sound, RATE) + 14)).toBeLessThan(1.5);
+  // For sound that is packed afterwards. It is hardly quieter by that, even here.
+  master(lower, RATE, -14, -2.5);
+  expect(highest(lower)).toBeLessThanOrEqual(fromDb(-2.5));
+  expect(Math.abs(integratedLoudness(lower, RATE) - integratedLoudness(sound, RATE))).toBeLessThan(1);
 });
 
 test('room noise is not blown up, and silence stays silent', () => {

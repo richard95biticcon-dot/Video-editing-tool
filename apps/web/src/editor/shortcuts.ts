@@ -12,7 +12,7 @@ import { openExport, setView, useView } from '../state/view';
 import { switchTake } from '../takes/clip';
 import {
   addMarker, addTransition, copy, cut, detachAudio, duplicate, extendToPlayhead, freeze, goToMark, markRange, nudge, paste, pasteAttributes, remove, selectAll, selectFromPlayhead,
-  group, louder, nest, slip, split, toggleClosedUp, toggleEnabled, toggleLink, toggleMuted, trimToPlayhead, ungroup, zoomToFit,
+  group, louder, nest, slip, split, swap, toggleClosedUp, toggleEnabled, toggleLink, toggleMuted, trimToPlayhead, ungroup, zoomToFit,
 } from './actions';
 import { findOnTimeline } from './goTo';
 import { fromViewer } from './hands';
@@ -82,6 +82,8 @@ export const EDITOR_SHORTCUTS: Shortcut[] = [
   { id: 'edit.nudge-on', run: () => nudge(1) },
   { id: 'edit.nudge-back-ten', run: () => nudge(-10) },
   { id: 'edit.nudge-on-ten', run: () => nudge(10) },
+  { id: 'edit.swap-back', run: () => swap(-1) },
+  { id: 'edit.swap-on', run: () => swap(1) },
   { id: 'edit.slip-back', run: () => slip(-1) },
   { id: 'edit.slip-on', run: () => slip(1) },
   { id: 'edit.take-on', run: () => switchTake() },

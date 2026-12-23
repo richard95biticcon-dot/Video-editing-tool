@@ -174,7 +174,7 @@ export function neighbour(seq: Sequence, place: Place, step: 1 | -1): Cut | null
 }
 
 /** The cut a person means. Sounds and captions have cuts too, but only the ones of a selected clip are meant. */
-export function cutMeant(seq: Sequence, focus: Focus, selection: string[], frame: number): Cut | null {
+export function cutMeant(seq: Sequence, focus: Focus, selection: string[], frame: number, since = frame): Cut | null {
   const nearest = (cuts: Cut[]): Cut | null => cuts.toSorted((a, b) => Math.abs(a.at - frame) - Math.abs(b.at - frame))[0] ?? null;
   const pictures = picturesOf(seq);
   const chosen = selection.map((id) => findClip(seq, id)).find((found) => found !== null);
@@ -182,7 +182,7 @@ export function cutMeant(seq: Sequence, focus: Focus, selection: string[], frame
     const ends = (['start', 'end'] as const).map((where) => edgeOf(chosen.track, chosen.index, where));
     return nearest(ends.some(joined) ? ends.filter(joined) : ends);
   }
-  return currentCut(seq, focus, selection, frame) ?? nearest(pictures.flatMap(placesOf));
+  return currentCut(seq, focus, selection, frame, since) ?? nearest(pictures.flatMap(placesOf));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

@@ -37,19 +37,30 @@ export const placesOf = (track: Track): Cut[] => track.clips.flatMap((_, i) => {
 
 export const cutsOf = (track: Track): Cut[] => placesOf(track).filter(joined);
 
-/** The cut a person means: the selected one, else the nearer end of the selected clip, else the cut closest to the playhead. */
-export function currentCut(seq: Sequence, focus: Focus, selection: string[], frame: number): Cut | null {
+/** Frames by which a playhead may miss a cut and still stand on it. */
+const ON_IT = 1;
+
+/**
+ * The cut a person means: the selected one, else the nearer end of the selected clip, else the cut closest to the playhead.
+ * `since` is where the playhead was when that was selected. Whoever has put it onto another cut since then means that one.
+ */
+export function currentCut(seq: Sequence, focus: Focus, selection: string[], frame: number, since = frame): Cut | null {
   const nearest = (cuts: Cut[]): Cut | null => cuts.reduce<Cut | null>((best, cut) => (!best || Math.abs(cut.at - frame) < Math.abs(best.at - frame) ? cut : best), null);
+  const under = (cuts: Cut[]): Cut | null => nearest(cuts.filter((cut) => Math.abs(cut.at - frame) <= ON_IT));
   const tracks = picturesOf(seq);
+  const moved = (track: Track, own: Cut[]): Cut | null => (frame === since || under(own) ? null : (under(cutsOf(track)) ?? under(tracks.flatMap(cutsOf))));
   if (focus?.type === 'transition') {
     const found = findClip(seq, focus.clipId);
-    if (found && tracks.includes(found.track)) return edgeOf(found.track, found.index, focus.where);
+    if (found && tracks.includes(found.track)) {
+      const own = edgeOf(found.track, found.index, focus.where);
+      return moved(found.track, [own]) ?? own;
+    }
   }
   const chosen = selection.map((id) => findClip(seq, id)).find((found) => found && tracks.includes(found.track));
   if (!chosen) return nearest(tracks.flatMap(cutsOf));
   const ends = [edgeOf(chosen.track, chosen.index, 'start'), edgeOf(chosen.track, chosen.index, 'end')];
   // A real cut is what people mean, even at the first clip of a video where the playhead rests on the open start.
-  return nearest(ends.some(joined) ? ends.filter(joined) : ends);
+  return moved(chosen.track, ends) ?? nearest(ends.some(joined) ? ends.filter(joined) : ends);
 }
 
 /** The cuts between several selected clips, or where each of them begins when they do not touch. */

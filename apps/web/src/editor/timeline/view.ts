@@ -8,8 +8,8 @@ import { HEADER, MAX_ZOOM, MIN_ZOOM, RULER, pxPerFrame } from './geometry';
 interface DragUi {
   /** Frame a dragged edge is stuck to. */
   guide: number | null;
-  /** Follows the pointer: how far, how long. `keys` says what holding a key would do instead. */
-  hint: { x: number; y: number; text: string; keys?: string } | null;
+  /** Follows the pointer: how far, how long. `keys` says what holding a key would do instead. With `warns` something would be lost. */
+  hint: { x: number; y: number; text: string; keys?: string; warns?: boolean } | null;
   /** Where dropped media would land. Track is null for a new one. */
   ghost: { trackId: string | 'new-video' | 'new-audio'; start: number; duration: number } | null;
   /** In content pixels. */

@@ -16,22 +16,55 @@ export interface Beats {
   bpm: number;
   /** Seconds. */
   beats: number[];
+  /** How much goes on from each beat to the next, 0 to 100. */
+  drive: number[];
 }
 
 export async function findBeats(path: string, signal?: AbortSignal): Promise<Beats | null> {
-  const strength = await onsets(path, signal);
+  const heard = await onsets(path, signal);
+  const { strength } = heard;
   if (strength.length < 4 * PER_SECOND) return null;
   const period = tempo(strength);
   if (!period) return null;
   const found = track(strength, period);
-  return found.length >= 4 ? grid(found, strength.length / PER_SECOND) : null;
+  if (found.length < 4) return null;
+  const { bpm, beats } = grid(found, strength.length / PER_SECOND);
+  return { bpm, beats, drive: driveOf(heard, beats) };
+}
+
+/** Decibels below the loudest beats at which nothing goes on any more. */
+const QUIET = 24;
+
+/** Half of it is how loud the music is next to its loudest beats, half how much new sound begins: a held chord can be as loud as drums. */
+function driveOf({ power, rises }: Heard, beats: readonly number[]): number[] {
+  const last = power.length / PER_SECOND;
+  const over = (values: readonly number[]) => beats.map((beat, i) => {
+    const [from, to] = [Math.floor(beat * PER_SECOND), Math.ceil((beats[i + 1] ?? last) * PER_SECOND)];
+    const part = values.slice(from, Math.max(from + 1, to));
+    return part.reduce((sum, v) => sum + v, 0) / Math.max(1, part.length);
+  });
+  const most = (values: readonly number[]) => [...values].sort((a, b) => a - b)[Math.floor(0.95 * (values.length - 1))]! || 1;
+  const [levels, starts] = [over(power), over(rises)];
+  const [loudest, busiest] = [most(levels), most(starts)];
+  const within = (value: number) => Math.min(1, Math.max(0, value));
+  return beats.map((_, i) => Math.round(50 * within(1 + (10 * Math.log10(levels[i]! / loudest + 1e-9)) / QUIET) + 50 * within(starts[i]! / busiest)));
+}
+
+/** What is heard every 10 ms. */
+interface Heard {
+  /** How much new sound begins, next to the half second around it. */
+  strength: Float32Array;
+  /** The same as it is. */
+  rises: number[];
+  power: number[];
 }
 
 /** How much louder each frequency band became compared with 10 ms before, summed, with the slow swell taken out. */
-async function onsets(path: string, signal?: AbortSignal): Promise<Float32Array> {
+async function onsets(path: string, signal?: AbortSignal): Promise<Heard> {
   const window = Float64Array.from({ length: WINDOW }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / WINDOW));
   const edges = Array.from({ length: BANDS + 1 }, (_, i) => Math.round(2 + (WINDOW / 2 - 3) * ((40 ** (i / BANDS) - 1) / 39)));
   const flux: number[] = [];
+  const loud: number[] = [];
   const [re, im] = [new Float64Array(WINDOW), new Float64Array(WINDOW)];
   let before: Float64Array | null = null;
   let held = new Float64Array(0);
@@ -47,15 +80,17 @@ async function onsets(path: string, signal?: AbortSignal): Promise<Float32Array>
       }
       fft(re, im);
       const bands = new Float64Array(BANDS);
-      let rise = 0;
+      let [rise, all] = [0, 0];
       for (let b = 0; b < BANDS; b++) {
         let power = 0;
         const [from, to] = [edges[b]!, Math.max(edges[b]! + 1, edges[b + 1]!)];
         for (let k = from; k < to; k++) power += re[k]! * re[k]! + im[k]! * im[k]!;
+        all += power;
         bands[b] = Math.log10(1e-3 + power / (to - from));
         if (before) rise += Math.max(0, bands[b]! - before[b]!);
       }
       flux.push(rise);
+      loud.push(all);
       before = bands;
     }
     held = next.slice(start);
@@ -69,7 +104,7 @@ async function onsets(path: string, signal?: AbortSignal): Promise<Float32Array>
     return Math.max(0, value - (sums[b]! - sums[a]!) / (b - a));
   });
   const spread = Math.sqrt(out.reduce((s, v) => s + v * v, 0) / Math.max(1, out.length)) || 1;
-  return out.map((v) => v / spread);
+  return { strength: out.map((v) => v / spread), rises: flux, power: loud };
 }
 
 /** Frames per beat with fractions, or null when nothing repeats. People tap along at around 120, which settles half and double time. */
@@ -137,7 +172,7 @@ function centre(values: Float32Array, i: number): number {
 /** From the start of a frame to where a click inside it makes the biggest difference. Measured on click tracks. */
 const LAG = (0.7 * WINDOW) / RATE;
 
-function grid(beats: number[], duration: number): Beats {
+function grid(beats: number[], duration: number): Pick<Beats, 'bpm' | 'beats'> {
   const n = beats.length;
   // Fitted a second time without the beats that were far off, such as those guessed in a quiet intro.
   let keep = beats.map((time, i) => ({ time, i }));

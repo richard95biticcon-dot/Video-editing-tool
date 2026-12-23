@@ -201,7 +201,7 @@ export const lookCommands = [
 
   command({
     name: 'add_effect', title: 'Add effect', group: 'clip',
-    description: `Adds a visual effect to clips. Add it to an adjustment clip to affect everything underneath for a stretch of time. Effects:\n${effectList}`,
+    description: `Adds a visual effect to clips. Add it to an adjustment clip to affect everything underneath for a stretch of time: what is in the air, such as snow, rain, confetti and soft lights, belongs on one over the whole video. Effects:\n${effectList}`,
     input: z.object({ clipIds, type: effectType, params: params.optional() }),
     run(ctx, input) {
       const added = input.clipIds.map((id) => {

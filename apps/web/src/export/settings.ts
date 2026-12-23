@@ -130,10 +130,14 @@ export function partsOf(project: Project, seq: Sequence, name: string, settings:
   return apart.length ? apart.map((sound) => ({ name: `${name} ${sound}`, settings: { ...settings, sound } })) : [{ name, settings }];
 }
 
-/** The part of the mix a file holds, in the words of the engine. */
-export function onlyIn({ sound }: ExportSettings): { only?: SoundGroup } {
+/** dBTP. Packing loud music as AAC, MP3 or Opus made its peaks 0.4 to 1.6 dB higher, and players crackle above 0. */
+const PACKED_CEILING = -2.5;
+const LOSSLESS: ReadonlySet<FormatId> = new Set(['prores', 'wav']);
+
+/** What a file wants from the mix, in the words of the engine: only one part of it, and room above the peaks when the sound is packed. */
+export function mixFor({ sound, format }: Pick<ExportSettings, 'sound' | 'format'>): { only?: SoundGroup; ceiling?: number } {
   const only = SOUND_GROUPS.find((group) => group === sound);
-  return only ? { only } : {};
+  return { ...(only ? { only } : {}), ...(LOSSLESS.has(format) ? {} : { ceiling: PACKED_CEILING }) };
 }
 
 /** Whether captions are in the picture. */

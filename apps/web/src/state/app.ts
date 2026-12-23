@@ -9,12 +9,14 @@ export interface Toast {
   title: string;
   detail?: string;
   action?: { label: string; run: () => void };
+  /** What the button does is as good later as it is now, so the earlier messages have it too. Never for an undo. */
+  lasting?: boolean;
   /** Milliseconds, or null to stay until closed. */
   life: number | null;
 }
 
 /** A message as it can be read again later. */
-export type Said = Pick<Toast, 'id' | 'tone' | 'title' | 'detail'> & { at: number };
+export type Said = Pick<Toast, 'id' | 'tone' | 'title' | 'detail' | 'action'> & { at: number };
 
 export type SettingsPage = 'keys' | 'models' | 'spend' | 'shortcuts' | 'assistants' | 'general';
 
@@ -55,7 +57,7 @@ export function toast(title: string, options: Partial<Omit<Toast, 'id' | 'title'
   const same = (t: Said | Toast) => t.title === title && t.detail === options.detail;
   set((s) => ({
     toasts: [...s.toasts.filter((t) => !same(t)).slice(-3), entry],
-    said: [{ id, tone, title, at: Date.now(), ...(options.detail && { detail: options.detail }) }, ...s.said.filter((t) => !same(t))].slice(0, REMEMBERED),
+    said: [{ id, tone, title, at: Date.now(), ...(options.detail && { detail: options.detail }), ...(options.lasting && options.action && { action: options.action }) }, ...s.said.filter((t) => !same(t))].slice(0, REMEMBERED),
   }));
   if (life !== null) {
     clocks.set(id, { left: life, since: Date.now() });

@@ -50,7 +50,7 @@ export function MusicFitGroup({ clips }: { clips: Clip[] }) {
       )}
       <ChoiceRow label="Begins" words="start intro first note" options={BEGINS} property={plain<Begin>(begin, (next) => useAsk.setState({ begin: next }), settled)} />
       <Part className={css.form}>
-        <Button variant={right ? 'secondary' : 'primary'} block busy={busy} title={music.asset.repeats ? undefined : 'Listens to the music once, which is free and takes a few seconds'} onClick={() => void cutToFit(input)}>{busy ? 'Listening to it' : 'Cut it to fit'}</Button>
+        <Button variant={right ? 'secondary' : 'primary'} block busy={busy} disabled={!end} title={!end ? 'Lay some shots on the timeline first' : music.asset.repeats ? undefined : 'Listens to the music once, which is free and takes a few seconds'} onClick={() => void cutToFit(input)}>{busy ? 'Listening to it' : 'Cut it to fit'}</Button>
         {(joins.length > 0 || tried) && (
           <ul className={css.places}>
             {joins.map(({ clipId, at, heard }) => <Place key={clipId} at={at} rate={rate} words={heard ? HEARD[heard] : 'Cut by hand'} warn={heard === 'maybe'} />)}
@@ -77,6 +77,7 @@ function Place({ at, rate, words, warn, before = 2, after = 2 }: { at: number; r
 
 /** How things are, in two words and in a sentence, and whether that is how it should be. */
 function standing(music: Music, goal: number, fps: number, what: string): { short: string; words: string; right?: boolean } {
+  if (!goal) return { short: 'No picture yet', words: 'There is no picture yet that it could end with.' };
   const { own, apart, fades } = endingOf(music, goal, fps);
   const seconds = Math.abs(apart) / exactFps(fps);
   const near = seconds < 0.15;

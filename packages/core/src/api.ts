@@ -309,7 +309,7 @@ export interface FilesThere {
   cutShort?: true;
 }
 
-export type AnalysisKind = 'silence' | 'scenes' | 'loudness' | 'levels' | 'beats' | 'repeats' | 'voice';
+export type AnalysisKind = 'silence' | 'scenes' | 'worth' | 'loudness' | 'levels' | 'beats' | 'repeats' | 'voice';
 
 export const MEDIA_FILES = ['original', 'proxy', 'mezzanine', 'audio', 'peaks', 'thumbs', 'poster', 'matte'] as const;
 export type MediaFile = (typeof MEDIA_FILES)[number];

@@ -178,7 +178,7 @@ function Stock({ card, aspect }: { card: Card; aspect: string }) {
   return (
     <>
       <form className={css.search} onSubmit={(e) => { e.preventDefault(); search(); }}>
-        <Input value={query} aria-label="Search stock video" placeholder="frying egg close up" onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
+        <Input value={query} aria-label="Search stock video" placeholder="living room evening" onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
         <Button type="submit" busy={busy === 'search'} icon={<Search size={13} />}>Search</Button>
       </form>
       {error && <p className={css.quiet}>{error.message} {error.hint} {error.code === 'no_key' && <button type="button" onClick={() => showError(error)}>Add a key</button>}</p>}

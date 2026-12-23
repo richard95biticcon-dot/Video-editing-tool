@@ -1,5 +1,5 @@
 /** What happens when something is let go over the timeline. */
-import { clipEnd, exactFps, findClip, isEmptyPlace, isKeptClosed, motionPreset, nearestCut, transitionDef, type Clip, type Track } from '@cutroom/core';
+import { clipEnd, exactFps, findClip, isEmptyPlace, isFree, isKeptClosed, motionPreset, nearestCut, soundRole, transitionDef, type Clip, type Track } from '@cutroom/core';
 import type { DragEvent } from 'react';
 import { dragged, type DragPayload } from '../../lib/drag';
 import { plural } from '../../lib/format';
@@ -147,7 +147,7 @@ export function dropPayload(payload: DragPayload, e: DragEvent, place: DropPlace
       });
       return;
     case 'assets':
-      withTrack(place, (trackId) => void addToTimeline(payload.ids, place.mode, trackId, place.frame));
+      withTrack(place, (trackId) => offerMusic(addToTimeline(payload.ids, place.mode, trackId, place.frame)));
       return;
     case 'build':
       withTrack(place, (trackId) => payload.build({ at, mode: place.mode, ...(trackId ? { trackId } : {}) }));
@@ -202,6 +202,30 @@ function withTrack(place: DropPlace, work: (trackId: string | undefined) => void
   if (made) work(made.output.trackId);
 }
 
+/**
+ * The track for voices is often the only one for sound that is in sight, so songs are dropped there. Music would then not go down while somebody speaks, and
+ * nobody would look for its beat. It stays where the hand laid it, but the better place is one click away.
+ */
+function offerMusic(clipIds: string[]): void {
+  const { assets } = getProject();
+  const laid = clipIds.flatMap((id) => findClip(getSequence(), id) ?? []);
+  const [first] = laid;
+  const isSong = ({ track, clip }: (typeof laid)[number]) => track.role === 'voice' && (assets[clip.assetId ?? '']?.role ?? soundRole(assets[clip.assetId ?? '']!)) === 'music';
+  const music = getSequence().tracks.find((t) => t.role === 'music' && !t.locked && laid.every(({ clip }) => isFree(t, clip.start, clipEnd(clip))));
+  if (!first || !music || !laid.every(isSong)) return;
+  toast(`${laid.length > 1 ? `${laid.length} songs lie` : `"${first.clip.name}" lies`} on "${first.track.name}".`, {
+    life: 14_000,
+    detail: `On "${music.name}" a song goes down by itself while somebody speaks, and its beats are marked.`,
+    action: {
+      label: `Move ${laid.length > 1 ? 'them' : 'it'} to "${music.name}"`,
+      run: () => {
+        const start = findClip(getSequence(), first.clip.id)?.clip.start;
+        if (start !== undefined) run('move_clips', { clipIds, to: start / exactFps(getSequence().fps), trackId: music.id });
+      },
+    },
+  });
+}
+
 /** Files dropped from the desktop: import them, then lay them down one after another where they were dropped. */
 export async function dropFiles(files: PickedFile[], place: DropPlace): Promise<void> {
   const projectId = getProject().id;
@@ -222,7 +246,7 @@ export async function dropFiles(files: PickedFile[], place: DropPlace): Promise<
       await replaceWith([instead.id], ready[0]!.id);
       if (ready.length > 1) toast(`${plural(ready.length - 1, 'more file')} found no place.`, { detail: 'You find them in the media library.' });
     } else if (into && suits && isEmptyPlace(into)) fillPlaces(into, ready.map((a) => a.id));
-    else addToTimeline(ready.map((a) => a.id), place.mode, suits ? track.id : undefined, place.frame);
+    else offerMusic(addToTimeline(ready.map((a) => a.id), place.mode, suits ? track.id : undefined, place.frame));
   } catch (error) {
     showError(error);
   }

@@ -5,6 +5,7 @@ import { measure } from '../ai/actions';
 import { showError, toast } from '../state/app';
 import { getProject, getSequence, run, select } from '../state/project';
 import type { MenuEntry } from '../ui';
+import { openMontage } from './montage/open';
 
 export interface Music {
   track: Track;
@@ -92,5 +93,8 @@ export async function cutToFit(input: CommandInput<'fit_music'> = {}): Promise<C
 /** What the menu of a clip offers for music. */
 export function musicEntries(ids: string[]): MenuEntry[] {
   const music = musicOf(getProject().assets, getSequence(), ids);
-  return music ? [{ label: 'Cut it to fit the video', run: () => void cutToFit({ clipId: music.run[0]!.id }) }] : [];
+  return music ? [
+    { label: 'Cut shots to it…', run: () => openMontage({ songId: music.asset.id }) },
+    { label: 'Cut it to fit the video', run: () => void cutToFit({ clipId: music.run[0]!.id }) },
+  ] : [];
 }

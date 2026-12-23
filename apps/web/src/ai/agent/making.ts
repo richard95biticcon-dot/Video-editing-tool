@@ -1,5 +1,5 @@
 /** Tools that bring media into the project: generating it, finding it, reading it off the web, and measuring what is there. */
-import { bringsVoice, castOf, changesIn, describeAsset, findClip, hasResults, languageName, quote, spokenLevels, STUDIO_PARTS, studioFindings, whyNotBuilt, type Asset, type BeatSource, type Capability, type FreeSound, type Job, type ModelInfo, type ModelParam, type Project, type StockItem, type Voice } from '@cutroom/core';
+import { bestStretches, bringsVoice, castOf, changesIn, describeAsset, findClip, hasResults, languageName, quote, spokenLevels, STUDIO_PARTS, studioFindings, whyNotBuilt, type Asset, type BeatSource, type Capability, type FreeSound, type Job, type ModelInfo, type ModelParam, type Project, type StockItem, type Voice } from '@cutroom/core';
 import { z } from 'zod';
 import { api, ApiFailure } from '../../lib/api';
 import { list, plural } from '../../lib/format';
@@ -438,8 +438,8 @@ export const makingTools = [
 
   tool({
     name: 'analyze_media',
-    description: 'Measures a file, free of charge: silence (pauses), scenes (where shots change), loudness, beats (musical beats and tempo), repeats (places in music that sound alike, needed for fit_music), voice (noise, hum, rumble, echo, S sounds and evenness of a recording in which somebody speaks, needed for studio_voice), people (where faces are, needed for auto_reframe; in a long recording only the parts used on the open sequence or in clip candidates, so choose those first. With several speakers in the transcript also which face is whose, for each way in which the recording is filmed).',
-    input: z.object({ assetId: id, what: z.array(z.enum(['silence', 'scenes', 'loudness', 'beats', 'repeats', 'voice', 'people'])).min(1) }),
+    description: 'Measures a file, free of charge: silence (pauses), scenes (where shots change), worth (which seconds of a film are sharp, held calmly and show movement), loudness, beats (musical beats and tempo), repeats (places in music that sound alike, needed for fit_music), voice (noise, hum, rumble, echo, S sounds and evenness of a recording in which somebody speaks, needed for studio_voice), people (where faces are, needed for auto_reframe; in a long recording only the parts used on the open sequence or in clip candidates, so choose those first. With several speakers in the transcript also which face is whose, for each way in which the recording is filmed).',
+    input: z.object({ assetId: id, what: z.array(z.enum(['silence', 'scenes', 'worth', 'loudness', 'beats', 'repeats', 'voice', 'people'])).min(1) }),
     title: ({ assetId, what }) => `Measuring ${what.join(', ')} in "${short(getProject().assets[assetId]?.name ?? 'a file', 28)}"`,
     async run({ assetId, what }, { signal }) {
       if (!getProject().assets[assetId]) throw new ApiFailure('not_found', `There is no media "${assetId}".`, undefined, 404);
@@ -454,6 +454,7 @@ export const makingTools = [
       const times = (list: number[], max = 80) => `${list.slice(0, max).map((t) => t.toFixed(2)).join(', ')}${list.length > max ? ` and ${list.length - max} more` : ''}`;
       if (what.includes('silence')) out.push(`Pauses: ${asset.silences?.slice(0, 80).map(([a, b]) => `${a.toFixed(2)}-${b.toFixed(2)}`).join(', ') || 'none'}`);
       if (what.includes('scenes')) out.push(`Shots change at: ${asset.scenes?.length ? times(asset.scenes) : 'nowhere, it is one shot'}`);
+      if (what.includes('worth')) out.push(`Worth seeing most, 0 to 100 within this film: ${bestStretches(asset).map(({ from, to, score }) => `${from.toFixed(1)}-${to.toFixed(1)} (${score})`).join(', ') || 'it is too short to tell'}`);
       if (what.includes('loudness')) out.push(`Loudness: ${asset.loudness === undefined ? 'no sound' : `${asset.loudness.toFixed(1)} LUFS`}`);
       if (what.includes('beats')) out.push(asset.beats?.length ? `${Math.round(asset.bpm ?? 0)} beats a minute, at ${times(asset.beats)}` : 'No steady beat found.');
       if (what.includes('repeats')) out.push(asset.repeats?.places.length ? `${asset.repeats.places.length} pairs of places sound alike, ${asset.repeats.places.filter((p) => p.likeness >= 0.9).length} of them so much that nobody hears a change. fit_music can use them now.` : 'No two places sound alike. fit_music can only let the music begin later.');

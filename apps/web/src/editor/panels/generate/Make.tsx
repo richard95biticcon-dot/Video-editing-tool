@@ -149,7 +149,7 @@ function Words({ job, form, model, onStart }: { job: JobKind; form: Form; model:
   useEffect(() => () => work?.abort(), [work]);
   const write = (text: string) => setForm(job.id, { prompt: text });
   const script = model?.script ?? job.id === 'voiceover';
-  const { label, example, rows } = script && job.id !== 'voiceover' ? { label: 'What they say', example: 'Three things I wish I knew before buying a pan.', rows: 4 } : job.prompt!;
+  const { label, example, rows } = script && job.id !== 'voiceover' ? { label: 'What they say', example: 'Three things I wish I had known before I bought one.', rows: 4 } : job.prompt!;
   const improve = () => {
     if (!model) return;
     const controller = new AbortController();

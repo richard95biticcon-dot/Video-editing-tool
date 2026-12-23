@@ -1,5 +1,7 @@
 /** Paints shapes and marks drawn by hand with Canvas2D. */
 import { drawnSoFar, inkReach, penStrokes, type PenStroke, type ShapeContent } from '@cutroom/core';
+import { inkOf } from './ink';
+import { paintRoute } from './route';
 import { limitScale, sheet, type Painted } from './text';
 
 type Point = [x: number, y: number];
@@ -88,6 +90,7 @@ function penStroke(ctx: Context, { ink, round }: PenStroke, scale: number): void
 
 /** `width` and `height` are the shape's box in reference pixels. The outline is drawn outside it, like the outline of text. */
 export function paintShape(shape: ShapeContent, width: number, height: number, wantedScale: number, drawing: Drawing = { drawn: 1, take: 0 }): Painted {
+  if (shape.route) return paintRoute(shape, shape.route, width, height, wantedScale, drawing.drawn);
   const strokes = penStrokes(shape, width, height, drawing.take);
   const margin = shape.stroke.width + 2 + inkReach(strokes, width, height);
   const scale = limitScale(wantedScale, width + margin * 2, height + margin * 2);
@@ -107,14 +110,7 @@ export function paintShape(shape: ShapeContent, width: number, height: number, w
     ctx.fill();
     ctx.globalCompositeOperation = 'source-over';
   }
-  ctx.fillStyle = shape.fill;
-  if (shape.fillTo) {
-    // A progress bar fills sideways, so its colours run that way too.
-    const shade = shape.shape === 'progress' ? ctx.createLinearGradient(0, 0, w, 0) : ctx.createLinearGradient(0, 0, 0, h);
-    shade.addColorStop(0, shape.fill);
-    shade.addColorStop(1, shape.fillTo);
-    ctx.fillStyle = shade;
-  }
+  ctx.fillStyle = inkOf(ctx, shape, w, h);
   ctx.fill();
   return { canvas: ctx.canvas, info: { left: edge, top: edge, width, height, scale } };
 }

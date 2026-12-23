@@ -27,7 +27,7 @@ import { askNext } from '../inspector/NextShot';
 import { typeSpeed } from '../inspector/typeInto';
 import { musicEntries } from '../musicFit';
 import { studioEntries } from '../studioVoice';
-import { addChapter, addMarker, canPaste, copiedLook, copy, cut, duplicate, extendToPlayhead, freeze, group, markRange, nest, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted, ungroup } from '../actions';
+import { addChapter, addMarker, canPaste, copiedLook, copy, cut, duplicate, extendToPlayhead, freeze, group, markRange, nest, paste, pasteAttributes, remove, selectForward, split, swap, toggleEnabled, toggleMuted, ungroup } from '../actions';
 import { meant, pickedWith } from '../pairs';
 import { askReplacement, isReplaceable } from '../replace';
 import { fitInto, matchFrame, partFor } from '../sourceLink';
@@ -128,6 +128,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     ...studioEntries(spoken),
     ...musicEntries(spoken),
     'line',
+    clips.length === 2 && (clips[0]!.kind === 'audio') === (clips[1]!.kind === 'audio') && { label: 'Swap places', run: () => swap() },
     many && { label: 'Group', shortcut: 'edit.group', run: group },
     many && { label: 'Link', shortcut: 'edit.link', run: () => void run('link_clips', { clipIds: ids, action: 'link' }) },
     !!clip.linkId && { label: 'Unlink', shortcut: 'edit.link', run: () => void run('link_clips', { clipIds: ids, action: 'unlink' }) },

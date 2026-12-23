@@ -1,7 +1,7 @@
 /** The menu of whatever is selected in the library. */
-import { LABEL_COLORS, type Asset, type AssetRole, type Bin } from '@cutroom/core';
+import { LABEL_COLORS, soundRole, type Asset, type AssetRole, type Bin } from '@cutroom/core';
 import {
-  ArrowRightToLine, AudioLines, Bookmark, Clapperboard, FileSearch, FileText, Film, Folder, FolderInput, FolderPlus, GitCompareArrows, Image, Info, Layers2, ListChecks, ListEnd, MicVocal, Package, Palette, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Split, Star, SwitchCamera, Tag, Trash2, Unplug,
+  ArrowRightToLine, AudioLines, Bookmark, Clapperboard, FileSearch, FileText, Film, Folder, FolderInput, FolderPlus, GitCompareArrows, Image, Info, Layers2, ListChecks, ListEnd, MicVocal, Music, Package, Palette, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Split, Star, SwitchCamera, Tag, Trash2, Unplug,
 } from 'lucide-react';
 import { modelsFor } from '../../../ai/generate';
 import { findMissing } from '../../../foreign/store';
@@ -12,6 +12,7 @@ import { fileTakes } from '../../../takes/entries';
 import type { MenuEntry } from '../../../ui';
 import { openCameras } from '../../cameras/CamerasDialog';
 import { openLike } from '../../inspector/Like';
+import { openMontage } from '../../montage/open';
 import { mayTalk } from '../../paper/lines';
 import { openPaper } from '../../paper/PaperDialog';
 import { replaceWith } from '../../replace';
@@ -101,6 +102,8 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     files.length > 0 && files.every((a) => a.layer) && { label: single ? 'Add where it is in the design' : 'Put together as in the design', icon: <Layers2 size={14} />, run: () => placeLayers(inside) },
     screen && camera && { label: 'Add as screen with camera', icon: <PictureInPicture2 size={14} />, run: () => placeBoth(screen, camera) },
     heard.some(mayTalk) && { label: `First cut from ${single ? 'this' : 'these'}…`, icon: <ListChecks size={14} />, run: () => openPaper(files.filter((a) => a.status === 'ready').map((a) => a.id)) },
+    (visual.length > 1 || (visual[0]?.kind === 'video' && visual[0].duration > 12)) && { label: `Cut ${visual.length > 1 ? 'these' : 'this'} to music…`, icon: <Music size={14} />, run: () => openMontage({ ids: visual.map((a) => a.id) }) },
+    single?.kind === 'audio' && single.status === 'ready' && (single.role ?? soundRole(single)) === 'music' && { label: 'Cut shots to this song…', icon: <Music size={14} />, run: () => openMontage({ songId: single.id }) },
     heard.filter((a) => a.kind === 'video').length > 1 && { label: 'Cut between these cameras…', icon: <SwitchCamera size={14} />, run: () => openCameras(heard.map((a) => a.id)) },
     single?.scenes && single.scenes.length > 0 && { label: `Add shot by shot (${single.scenes.length + 1})`, icon: <Scissors size={14} />, run: () => act.addShots(single) },
     single && act.canPlace(single) && { label: selected ? 'Replace the selected clip' : 'Replace the selected clip (select one first)', icon: <Film size={14} />, disabled: !selected, run: () => void replaceWith(useProjectStore.getState().selection, single.id) },

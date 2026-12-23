@@ -1,10 +1,10 @@
-/** Hooks without AI: the library's lines, filled with this product's facts, sorted by how well they would do. */
+/** Hooks without AI: lines filled with this product's facts, sorted by how well they would do. */
 import type { AdAngle } from '@cutroom/core';
 import type { Awareness, HookFamily, HookPattern } from '@cutroom/core/marketing';
-import { fill, missingSlots, type Facts } from './facts';
-import { conditionOf, HARMLESS, patternOf, PATTERNS, SOME_TIME, suggestable, suits, type Condition } from './patterns';
+import { labelFor, sayFor, slotsOf, type Facts } from './facts';
+import { conditionOf, HARMLESS, isOffered, patternOf, PATTERNS, SOME_TIME, suits, type Condition } from './patterns';
 import { scoreHook, type HookScore, type ScoreContext } from './score';
-import { countWords, isPlural, sameLine, upper } from './wording';
+import { countWords, overlap, sameLine, upper } from './wording';
 
 export interface HookDraft {
   patternId: string | null;
@@ -23,83 +23,77 @@ export interface LibraryLine extends HookDraft {
 
 type Values = Partial<Record<string, string[]>>;
 
+/** Nice to know at the end of an ad, and no reason to stop for one. */
+const ONLY_DELIVERY = /^(?:free )?(?:uk |us |eu |next.day |fast )?(?:delivery|shipping|postage|gift wrapping)\b/i;
+
 export function valuesFor(pattern: HookPattern, line: number, facts: Facts): Values {
   const harmless = HARMLESS[`${pattern.id}/${line}`] ?? {};
   const one = (value: string | null | undefined) => (value ? [value.replace(/[.\s]+$/, '')] : []);
+  // A name in the middle of a sentence only works for short ones.
+  const quotes = facts.quotes.filter((q) => countWords(q.text) <= 16);
   return {
-    ...facts.slots,
-    // A name in the middle of a sentence only works for short ones.
-    quote: facts.quotes.map((q) => q.text).filter((q) => countWords(q) <= 16),
-    language: facts.language.filter((l) => countWords(l) <= 14),
-    guarantee: one(facts.guarantee?.text), offer: one(facts.offer), benefit: facts.benefits.filter((b) => countWords(b) <= 9),
-    rating: one(facts.rating), reviews: one(facts.reviews),
+    ...facts.known, ...facts.slots,
+    quote: quotes.map((q) => q.text), author: quotes.map((q) => q.author ?? 'a customer'),
+    language: facts.language.filter((l) => countWords(l) <= 14), badge: facts.badges.flatMap((b) => one(b.text)).filter((b) => countWords(b) <= 9), offer: ONLY_DELIVERY.test(facts.offer) ? [] : one(facts.offer),
     number: pattern.id === 'number-first' && line === 0 ? one(facts.reviews) : one(harmless.number),
     time: pattern.id === 'one-take-timer' ? one(facts.quick) : [harmless.time ?? SOME_TIME],
   };
 }
 
-/** The library is written for one of a thing. Pants, scissors and headphones need the verb changed with them. */
-const agree = (template: string, values: Values): string => (isPlural(values.competitor?.[0] ?? '') ? template.replace(/\{competitor\} is\b/g, '{competitor} are').replace(/\{competitor\} gets\b/g, '{competitor} get').replace(/that's \{competitor\}/g, 'those are {competitor}') : template);
-
 /** Text for the screen when the pattern's own cannot be filled. It has to add something, so it says what the voice did not. */
-function otherText(verbal: string, facts: Facts): string {
-  const options = [facts.slots.pain[0], facts.rating && facts.reviews ? `${facts.rating} out of 5, ${facts.reviews} reviews` : null, facts.slots.price[0], facts.guarantee && countWords(facts.guarantee.text) <= 7 ? facts.guarantee.text : null];
-  return options.find((text): text is string => !!text && !verbal.toLowerCase().includes(text.toLowerCase())) ?? '';
+function otherText(verbal: string, { slots, known, rating, guarantee }: Facts): string {
+  const options = [known.senserun?.[0], slots.pain[0], rating && known.crowd?.[0] ? `${rating} out of 5, ${known.crowd[0]}` : null, slots.price[0], known.unitprice?.[0], guarantee?.text];
+  return options.find((text): text is string => !!text && countWords(text) <= 9 && overlap(text, verbal) < 0.5) ?? '';
 }
 
 const showProduct = (visual: string, facts: Facts): string => (facts.slots.product.length ? visual.replace(/\bthe product\b/gi, (_, at: number) => (at === 0 ? upper(facts.product) : facts.product)) : visual);
 
-/** One line of a pattern with the facts in it, or null when a fact it needs is not known. */
+/** One line of a pattern with the facts in it, or null when a fact it needs is not known. `turn` picks among several facts of a kind. */
 export function fillLine(pattern: HookPattern, line: number, facts: Facts, turn = 0): HookDraft | null {
   const values = valuesFor(pattern, line, facts);
-  const verbal = fill(agree(pattern.verbal[line]!, values), values, turn);
+  const verbal = sayFor(pattern.verbal[line]!, values, facts, turn);
   if (verbal === null) return null;
-  const onScreen = fill(pattern.onScreen[line] ?? '', values, turn) ?? otherText(verbal, facts);
-  const visual = fill(pattern.visual[(line + turn) % pattern.visual.length] ?? '', { ...values, product: [facts.product] }, turn) ?? '';
+  const onScreen = labelFor(pattern.onScreen[line] ?? '', values, facts, turn) ?? otherText(verbal, facts);
+  const visual = sayFor(pattern.visual[(line + turn) % pattern.visual.length] ?? '', { ...values, product: [facts.product] }, facts, turn) ?? '';
   return { patternId: pattern.id, verbal, onScreen, visual: showProduct(visual, facts), shotId: pattern.shot };
 }
 
-/** Every line that can be said about this product today. */
-export function libraryLines(context: ScoreContext, patterns: HookPattern[] = PATTERNS): LibraryLine[] {
-  const { facts } = context;
-  return patterns.filter((p) => suits(p.id, facts.kind)).flatMap((pattern, n) => pattern.verbal.flatMap((_, line): LibraryLine[] => {
-    if (!suggestable(pattern.id, line, facts)) return [];
-    const draft = fillLine(pattern, line, facts, n + line);
-    return draft ? [{ ...draft, pattern, line, condition: conditionOf(pattern.id, line, facts), score: scoreHook(draft, context) }] : [];
+/** Of a line about something there are several of, at most this many. */
+const OF_ONE_LINE = 3;
+
+/** Lines of the library that can be said about this product today, one for each fact they could be about. */
+function linesOf({ facts, ...context }: ScoreContext, wanted: (patternId: string) => boolean): LibraryLine[] {
+  return PATTERNS.filter((p) => wanted(p.id) && suits(p.id, facts.kind)).flatMap((pattern) => pattern.verbal.flatMap((template, line): LibraryLine[] => {
+    const values = valuesFor(pattern, line, facts);
+    const turns = Math.min(OF_ONE_LINE, Math.max(1, ...slotsOf(template).map((slot) => values[slot]?.length ?? 0)));
+    return Array.from({ length: turns }, (_, turn) => fillLine(pattern, line, facts, turn)).flatMap((draft) => (draft ? [{ ...draft, pattern, line, condition: conditionOf(pattern.id, line, facts), score: scoreHook(draft, { facts, ...context }) }] : []));
   }));
 }
 
-/** How many more lines each missing fact would open up, most first. */
-export function unlocks(facts: Facts): { slot: string; lines: number }[] {
-  const counts = new Map<string, number>();
-  for (const pattern of PATTERNS) {
-    if (!suits(pattern.id, facts.kind)) continue;
-    pattern.verbal.forEach((template, line) => {
-      if (!suggestable(pattern.id, line, facts)) return;
-      const missing = missingSlots(template, valuesFor(pattern, line, facts));
-      if (missing.length === 1) counts.set(missing[0]!, (counts.get(missing[0]!) ?? 0) + 1);
-    });
-  }
-  return [...counts].map(([slot, lines]) => ({ slot, lines })).sort((a, b) => b.lines - a.lines);
-}
+/** What can be said without adding anything to what was typed. Only these are offered unasked. */
+export const readyLines = (context: ScoreContext): LibraryLine[] => linesOf(context, isOffered);
 
 type AngleLike = Pick<AdAngle, 'patternId' | 'awareness'>;
 
 /** The facts an angle turns on. A line that uses one of them argues the angle; the others only get attention. */
-const TURNS_ON: Record<string, string[]> = {
-  'us-vs-them': ['competitor'], 'cost-math': ['price', 'competitor'], 'new-mechanism': ['benefit', 'ingredient'], 'ingredient-truth': ['ingredient'], 'time-back': ['pain', 'time'], 'failed-alternatives': ['competitor', 'pain'],
-  'social-proof-scale': ['quote', 'reviews', 'number'], 'expert-pick': ['competitor'], 'founder-mission': ['pain'], 'hidden-cost': ['pain', 'competitor'], 'identity-fit': ['audience', 'language'], 'first-use-moment': ['outcome', 'benefit', 'quote'],
-  'myth-bust': ['pain', 'competitor'], 'ritual-upgrade': ['quote'], 'gift-worthy': ['price', 'quote'], 'safe-to-try': ['guarantee', 'objection'], newness: ['offer'], 'real-scarcity': ['offer'], 'same-spec-less-money': ['price', 'competitor', 'ingredient'],
-  'unnamed-problem': ['pain', 'language'], 'season-moment': ['offer', 'pain'], 'craft-and-care': ['benefit', 'ingredient'], 'easy-switch': ['competitor'], 'doubter-convinced': ['objection', 'quote'],
+const TURNS_ON: Record<string, string> = {
+  'up-close': 'senses sense', 'us-vs-them': 'competitor rivals difference', 'cost-math': 'unitprice sum lasting', 'new-mechanism': 'claim happens contents difference ingredient', 'ingredient-truth': 'contents without inside ingredient', 'time-back': 'pain painsaid painasked claim',
+  'failed-alternatives': 'competitor rivals pain painsaid painasked', 'social-proof-scale': 'quote crowd stat number', 'expert-pick': 'badge', 'founder-mission': 'made madeby place', 'hidden-cost': 'pain painsaid painasked competitor unitprice', 'identity-fit': 'audience language',
+  'first-use-moment': 'senses claim happens quote', 'myth-bust': 'doubt pain', 'ritual-upgrade': 'senses opening quote', 'gift-worthy': 'agift occasion orderby share', 'safe-to-try': 'terms doubt', newness: 'offer', 'real-scarcity': 'offer orderby', 'same-spec-less-money': 'price contents inside competitor',
+  'unnamed-problem': 'pain painsaid painasked language', 'season-moment': 'occasion orderby agift offer', 'craft-and-care': 'made madeby place maderun mademore', 'easy-switch': 'rivals happens claim competitor', 'doubter-convinced': 'doubt objection quote',
 };
 
-function relevance({ pattern, line, condition, score }: LibraryLine, angle: AngleLike | null, families: readonly HookFamily[]): number {
-  const about = angle ? (TURNS_ON[angle.patternId] ?? []) : [];
-  const used = (template: string | undefined) => about.some((slot) => template?.includes(`{${slot}}`));
+/** Whether a line says something about the angle, and not only about the product. */
+function argues({ pattern, line }: LibraryLine, angle: AngleLike): boolean {
+  const slots = slotsOf(pattern.verbal[line]!);
+  return !!TURNS_ON[angle.patternId]?.split(' ').some((slot) => slots.includes(slot));
+}
+
+function relevance(line: LibraryLine, angle: AngleLike | null, families: readonly HookFamily[]): number {
+  const { pattern, condition, score } = line;
   return score.total * 0.6
-    + (angle && pattern.angles.includes(angle.patternId) ? 14 : 0) + (families.includes(pattern.family) ? 7 : 0)
-    + (used(pattern.verbal[line]) ? 12 : used(pattern.onScreen[line]) ? 4 : 0)
-    - (condition ? { shot: 3, person: 9, business: 14 }[condition.by] : 0);
+    + (angle && pattern.angles.includes(angle.patternId) ? 14 : 0) + (families.includes(pattern.family) ? 7 : 0) + (angle && argues(line, angle) ? 14 : 0)
+    - (angle && !pattern.awareness.includes(angle.awareness) ? 18 : 0) - (condition ? { shot: 3, person: 9, business: 14 }[condition.by] : 0);
 }
 
 export interface WriteOptions {
@@ -112,28 +106,20 @@ export interface WriteOptions {
   free?: boolean;
 }
 
-/** The best lines for an angle, spread over as many families as possible: a test teaches more when the openings work in different ways. */
+/** Hooks that only get attention fill up to this many. Beyond that they are more of the same, and an angle with little to say is better left with a few. */
+const ENOUGH = 4;
+
+/** The best lines for an angle. A test teaches more when the openings work in different ways, so what is there already counts against its own kind. */
 export function writeHooks(context: ScoreContext, angle: AngleLike | null, { count, families = [], existing = [], free = false }: WriteOptions): LibraryLine[] {
   const taken = new Set(existing.map(sameLine));
-  const fits = (l: LibraryLine) => Number(!angle || l.pattern.awareness.includes(angle.awareness));
-  const all = libraryLines(context).filter((l) => !taken.has(sameLine(l.verbal)) && !(free && l.condition)).map((line) => ({ line, worth: relevance(line, angle, families) })).sort((a, b) => b.worth - a.worth);
-  // Lines for people at another stage only fill up what is left over.
-  const suited = all.filter(({ line }) => fits(line));
-  const ranked = suited.length >= count ? suited : all.sort((a, b) => fits(b.line) - fits(a.line));
+  const all = readyLines(context).filter((l) => !taken.has(sameLine(l.verbal)) && !(free && l.condition))
+    .map((line) => ({ line, worth: relevance(line, angle, families), about: !angle || line.pattern.angles.includes(angle.patternId) || argues(line, angle) }));
   const chosen: LibraryLine[] = [];
-  const used = { family: new Map<string, number>(), pattern: new Set<string>(), hard: 0 };
-  // Each round allows one more hook per family, so breadth comes before depth.
-  for (let round = 1; chosen.length < count && round <= 6; round++) {
-    for (const { line } of ranked) {
-      if (chosen.length >= count) break;
-      const { pattern, condition } = line;
-      const hard = condition !== null && condition.by !== 'shot';
-      if (chosen.includes(line) || (used.family.get(pattern.family) ?? 0) >= round || (round < 4 && used.pattern.has(pattern.id)) || (hard && round < 5 && used.hard >= count / 4)) continue;
-      chosen.push(line);
-      used.family.set(pattern.family, (used.family.get(pattern.family) ?? 0) + 1);
-      used.pattern.add(pattern.id);
-      if (hard) used.hard++;
-    }
+  const repeats = (line: LibraryLine): number => chosen.reduce((sum, c) => sum + (c.pattern === line.pattern ? 24 : 0) + (c.pattern.family === line.pattern.family ? 12 : 0) + (overlap(line.verbal, c.verbal) > 0.6 ? 14 : 0), 0);
+  while (chosen.length < count) {
+    const open = all.filter(({ line, about }) => !chosen.includes(line) && (about || chosen.length < ENOUGH)).map(({ line, worth }) => ({ line, worth: worth - repeats(line) }));
+    if (!open.length) break;
+    chosen.push(open.reduce((best, next) => (next.worth > best.worth ? next : best)).line);
   }
   return chosen;
 }
@@ -188,7 +174,8 @@ export function varyFromLibrary(hook: HookDraft, direction: Direction, context: 
   const family = patternOf(hook.patternId)?.family;
   const taken = new Set([hook.verbal, ...existing].map(sameLine));
   const { facts } = context;
-  const lines = libraryLines(context).filter((l) => !taken.has(sameLine(l.verbal)));
+  // Somebody who took a line out of the library wants to see its other lines too, with what has to be true for them.
+  const lines = linesOf(context, (patternId) => isOffered(patternId) || patternId === hook.patternId).filter((l) => !taken.has(sameLine(l.verbal)));
   const near = (l: LibraryLine) => (l.pattern.id === hook.patternId ? 40 : 0) + (l.pattern.family === family ? 25 : 0) + (angle && l.pattern.angles.includes(angle.patternId) ? 12 : 0) + relevance(l, null, []) * 0.5;
   const best = (list: LibraryLine[], worth: (l: LibraryLine) => number) => list.map((l) => ({ l, w: worth(l) })).sort((a, b) => b.w - a.w).map(({ l }) => l);
   const stop = (l: { score: HookScore }) => l.score.parts[0]!.points;

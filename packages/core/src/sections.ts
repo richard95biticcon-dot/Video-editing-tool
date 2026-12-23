@@ -4,6 +4,7 @@
  */
 import { gainOf } from './buses';
 import { isSpoken } from './cards/heard';
+import { AIRY } from './effects';
 import { nestedFrame, visibleTracks } from './evaluate';
 import { trackAbove } from './inside';
 import { motionPreset } from './motion';
@@ -42,8 +43,10 @@ const STILL = new Set([
 ]);
 /** Whether all of it looks different when it ends at another moment. */
 const showsEnd = (clip: Clip): boolean => !!clip.ramp?.length || motionPreset(clip.motionLoop?.id ?? '')?.kind === 'camera' || clip.shape?.shape === 'progress';
+/** Whether it shows what time it is on the timeline. */
+const showsClock = (clip: Clip): boolean => clip.effects.some((e) => e.enabled && AIRY.has(e.type));
 /** Whether it shows how long it has been running. */
-const showsStart = (clip: Clip): boolean => showsEnd(clip) || !!(clip.motionLoop || clip.front || clip.caption || clip.shape?.alive) || clip.effects.some((e) => e.enabled && !STILL.has(e.type));
+const showsStart = (clip: Clip): boolean => showsEnd(clip) || !!(clip.motionLoop || clip.front || clip.caption || clip.shape?.alive) || clip.effects.some((e) => e.enabled && !STILL.has(e.type) && !AIRY.has(e.type));
 
 interface Look {
   text: string;
@@ -149,7 +152,7 @@ function pictureOf(project: Project, seq: Sequence, from: number, to: number, ou
     // Played backwards, the last frame shows what comes first.
     const inside = nested ? [a, b - 1].map((frame) => nestedFrame({ sourceTime: seconds(frame) }, nested)) : [];
     return [
-      a - from, b - from, complete(project, clipLook(clip), fileLook), seconds(a).toFixed(5), showsStart(clip) ? start - from : '', showsEnd(clip) ? end - from : '',
+      a - from, b - from, complete(project, clipLook(clip), fileLook), seconds(a).toFixed(5), showsStart(clip) ? start - from : '', showsEnd(clip) ? end - from : '', showsClock(clip) ? from : '',
       motionIn && (front || a < start + motionIn.duration) ? [start - from, motionIn] : '',
       motionOut && (front || b > end - motionOut.duration) ? [end - from, motionOut] : '',
       movesOf(clip).map(([what, keys]) => [what, stretchOf(keys, a - start, b - start)]),

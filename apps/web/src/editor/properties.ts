@@ -26,6 +26,7 @@ export function setProperty(clipIds: string[], path: string, value: Value): Edit
     case 'text':
       return { name: 'set_text', input: { clipIds, ...nest(rest, value) } as CommandInput<'set_text'> };
     case 'shape':
+      if (rest[0] === 'route') return { name: 'set_route', input: { clipIds, ...nest(rest.slice(1), value) } as CommandInput<'set_route'> };
       return { name: 'set_shape', input: { clipIds, ...nest(rest, value) } as CommandInput<'set_shape'> };
     case 'card':
       return { name: 'set_card', input: { clipIds, ...nest(rest, value) } as CommandInput<'set_card'> };

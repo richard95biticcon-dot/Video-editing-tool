@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { READY } from '../../editor/layouts/ready';
 import { chooseLayout, layoutCalled, useLayouts } from '../../editor/layouts/store';
 import { showSource } from '../../editor/sourceLink';
+import { openAccountSheet } from '../../export/filling';
 import { closeStills, openStills } from '../../editor/stills/store';
 import { ApiFailure } from '../../lib/api';
 import { go, projectPath } from '../../lib/router';
@@ -85,6 +86,17 @@ export const aroundTools = [
       if (missing) throw new ApiFailure('not_found', `There is no sequence "${missing}".`, undefined, 404);
       openExport(sequenceIds);
       return 'The export window is open.';
+    },
+  }),
+
+  tool({
+    name: 'open_account_sheet',
+    description: 'Opens the page on which finished ads are put into the sheet of an ad account (Meta, TikTok and others), to import many of them there at once. The person brings the sheet that their account exported, with one ad in it that is set up the way they want. Names, texts, addresses and videos are filled in, and the new ads start paused. Export the ads first, and write their post texts with set_sequence. Nothing here can send ads to an account by itself.',
+    input: z.object({}),
+    title: () => 'Opening the page for the ad account',
+    run() {
+      openAccountSheet();
+      return 'The page is open. The person drops the sheet of their account there and saves it with the new ads.';
     },
   }),
 

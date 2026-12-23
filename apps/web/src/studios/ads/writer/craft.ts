@@ -40,6 +40,7 @@ export function factSheet({ ad, brand }: Pick<Project, 'ad' | 'brand'>, audience
   add('What it is', product.description);
   add('Price', product.price);
   add('Offer running now', product.offer);
+  add('What people buy it for', product.occasion ?? '');
   add('What it does for people', product.benefits);
   add('What makes it work', product.features);
   add('What people use today', product.competitors);

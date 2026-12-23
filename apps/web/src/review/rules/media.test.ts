@@ -1,4 +1,4 @@
-import { makeAsset } from '@cutroom/core';
+import { AIRY, LOOKS, makeAsset } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { Film } from '../testing';
 
@@ -26,6 +26,17 @@ describe('media', () => {
     expect(film.found('missing')).toMatchObject([{ severity: 'blocker', title: 'The file of a look is missing', detail: '"warm.cube" colours "talk.mp4". Its file cannot be read.', clipIds: [shot] }]);
     expect(film.fix('missing')).toEqual([]);
     expect(film.track('main').clips[0]).toMatchObject({ enabled: true, color: { lut: null } });
+  });
+
+  it('never stops on what the app draws by itself', () => {
+    const film = Film.finished();
+    const shot = film.track('main').clips[0]!.id;
+    const { clipId: layer } = film.run('add_adjustment', { at: 0, toEnd: true });
+    expect(film.check(), 'an empty layer over everything').toEqual([]);
+    for (const lut of LOOKS.map((l) => l.id)) film.run('set_color', { clipIds: [shot, layer as string], lut });
+    for (const type of AIRY) film.run('add_effect', { clipIds: [layer as string], type });
+    film.run('add_route', { places: [{ x: -0.3, y: 0.05 }, { x: 0.3, y: -0.1 }], at: 5 });
+    expect(film.check().filter((f) => f.severity === 'blocker' || f.area === 'media')).toEqual([]);
   });
 
   it('does not care about missing media nobody sees or hears', () => {

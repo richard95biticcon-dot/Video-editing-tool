@@ -111,6 +111,16 @@ export function nudge(frames: number): void {
   if (clipIds.length) run('move_clips', { clipIds, by: seconds(frames), ...alone() }, { coalesce: 'nudge' });
 }
 
+/** Two selected clips change places. With a direction it is the selected one and its neighbour, so that a shot can be walked along its track. */
+export function swap(way?: 1 | -1): void {
+  const { clips: [one, two, more] } = meantNow();
+  if (!one || more) return void toast(way ? 'Select one clip first.' : 'Select two clips first.');
+  const { track, index } = findClip(getSequence(), one.id)!;
+  const other = two ?? (way && track.clips[index + way]);
+  if (!other) return void toast(way ? `No clip lies ${way > 0 ? 'behind' : 'in front of'} it on "${track.name}".` : 'Select two clips first.');
+  if (run('swap_clips', { clipId: one.id, withId: other.id }) && !selectedIds().length) select([one.id]);
+}
+
 export function slip(frames: number): void {
   const [clipId] = selectedIds();
   if (!clipId) return;

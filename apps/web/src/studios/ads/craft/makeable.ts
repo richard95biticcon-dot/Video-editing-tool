@@ -34,6 +34,10 @@ export function needOf(hook: Opening, facts: Facts, library: Library, transcript
 /** What the need for a camera or for somebody's story takes off its score when hooks are suggested for a test. */
 export const EFFORT: Record<Need, number> = { nothing: 0, frame: 5, filming: 18, somebody: 28 };
 
+/** There are pictures of the product, and nothing that moves. */
+export const onlyStills = ({ assets, ad: { product } }: Library): boolean =>
+  product.imageAssetIds.some((id) => assets[id]?.kind === 'image' && assets[id].status !== 'error') && !Object.values(assets).some((a) => a.kind === 'video' && a.status !== 'error' && a.role !== 'export' && a.role !== 'reference');
+
 /** What can run under any line: films in which nobody speaks, then the pictures of the product, cut-outs last. */
 export function undersOf({ assets, ad: { product } }: Library, transcripts: Transcripts): Asset[] {
   const films = Object.values(assets).filter((a) => a.kind === 'video' && a.status !== 'error' && !SPOKEN.has(a.role ?? '') && !a.filmedFor && a.ai?.capability !== 'avatar' && (transcripts[a.id]?.words.length ?? 0) < 8);

@@ -1,8 +1,8 @@
 /** Colour by numbers: evens out a shot, or gives it the colours of another one. Both only move the sliders below. */
-import { allClips, clockTime, exactFps, stillsOf, type Clip } from '@cutroom/core';
+import { allClips, clockTime, exactFps, secondAt, stillsOf, type Clip } from '@cutroom/core';
 import { Activity, Blend, Wand } from 'lucide-react';
 import { balance, match, type Recolored, type Reference } from '../../ai/colors';
-import { pickAsset } from '../../kit';
+import { pickAsset, Thumb } from '../../kit';
 import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
 import { getProject, getSequence, undo } from '../../state/project';
@@ -52,18 +52,21 @@ export function Matching({ clips }: { clips: Clip[] }) {
     const others = all.filter(({ clip }) => !ids.includes(clip.id)).sort((a, b) => a.clip.start - b.clip.start);
     const beside = others.filter((c) => c.track.id === track).map((c) => c.clip);
     const [before, after] = [beside.findLast((c) => c.start < clips[0]!.start), beside.find((c) => c.start > clips[0]!.start)];
+    const { assets } = getProject();
     const stills = stillsOf(getProject());
-    const nameOf = (clip: Clip): string => getProject().assets[clip.assetId!]?.name ?? 'Clip';
+    const nameOf = (clip: Clip): string => assets[clip.assetId!]?.name ?? 'Clip';
+    // Names of files say little, so each clip shows the picture in its middle.
+    const face = (clip: Clip) => ({ face: <Thumb asset={assets[clip.assetId!]} at={secondAt(clip, clip.duration / 2, seq.fps)} badge={false} scrub={false} /> });
     return [
-      { label: 'The clip before', disabled: !before, why: 'There is none on this track', run: () => like({ clipId: before!.id }, 'the clip before') },
-      { label: 'The clip after', disabled: !after, why: 'There is none on this track', run: () => like({ clipId: after!.id }, 'the clip after') },
+      { label: 'The clip before', disabled: !before, why: 'There is none on this track', ...(before && face(before)), run: () => like({ clipId: before!.id }, 'the clip before') },
+      { label: 'The clip after', disabled: !after, why: 'There is none on this track', ...(after && face(after)), run: () => like({ clipId: after!.id }, 'the clip after') },
       {
         label: 'Another clip', disabled: !others.length,
-        items: others.slice(0, 30).map(({ clip }) => ({ label: `${clockTime(clip.start / fps)}  ${nameOf(clip)}`, run: () => like({ clipId: clip.id }, `"${nameOf(clip)}"`) })),
+        items: others.slice(0, 60).map(({ clip }) => ({ label: `${clockTime(clip.start / fps)}  ${nameOf(clip)}`, ...face(clip), run: () => like({ clipId: clip.id }, `"${nameOf(clip)}"`) })),
       },
       {
         label: 'A still', disabled: !stills.length, why: 'Keep a frame first, with the camera under the preview',
-        items: stills.slice(0, 30).map(({ id, name }) => ({ label: bareName(name), run: () => like({ assetId: id }, `"${bareName(name)}"`) })),
+        items: stills.slice(0, 60).map((still) => ({ label: bareName(still.name), face: <Thumb asset={still} badge={false} />, run: () => like({ assetId: still.id }, `"${bareName(still.name)}"`) })),
       },
       'line',
       { label: 'A picture or video from your media', run: () => void fromLibrary() },

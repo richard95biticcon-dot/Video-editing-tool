@@ -356,7 +356,7 @@ export const graphicsCommands = [
 
   command({
     name: 'set_shape', title: 'Edit shape', group: 'text',
-    description: 'Changes the size, colours or corners of shape clips, makes them another shape, and sets the pen of marks drawn by hand: thickness, how much of it is drawn, and which hand drew it.',
+    description: 'Changes the size, colours or corners of shape clips, makes them another shape, and sets the pen of marks drawn by hand and of routes: thickness, how much of it is drawn, and which hand drew it.',
     input: z.object({
       clipIds, width: z.number().min(0.001).max(3).optional(), height: z.number().min(0.001).max(3).optional(), fill: hex.optional(), fillTo: hex.nullable().optional(), stroke: stroke.optional(), radius: z.number().min(0).max(999).optional(),
       shape: z.enum([...PLAIN, ...DRAWN.map((m) => m.id)] as [ShapeContent['shape'], ...ShapeContent['shape'][]]).optional().describe('Makes it this one, see add_shape and add_mark.'),
@@ -368,6 +368,10 @@ export const graphicsCommands = [
         const { clip } = ctx.clip(id);
         if (!clip.shape) throw new CommandError(`${id} is a ${clip.kind} clip, not a shape.`);
         const was = clip.shape.shape;
+        if (was === 'route') {
+          if (input.shape || input.hand !== undefined || input.alive !== undefined) throw new CommandError('A route stays a route, and no hand has drawn it.', ctx.actor === 'ai' ? 'set_route changes its line and what travels along it.' : 'Delete it, and draw a mark instead.');
+          for (const key of ['thickness', 'drawn'] as const) if (input[key] !== undefined) clip.shape[key] = input[key];
+        }
         const plain = PLAIN.find((s) => s === (input.shape ?? was));
         if (plain && PEN.some((key) => input[key] !== undefined)) throw new CommandError(`${id} is a plain shape, and only marks drawn by hand have a pen.`, 'Its outline is "stroke". Give "shape" to turn it into a mark.');
         const named = clip.name === SHAPE_NAMES[was] || clip.name === was;
@@ -409,10 +413,10 @@ export const graphicsCommands = [
 
   command({
     name: 'add_adjustment', title: 'Add adjustment layer', group: 'text',
-    description: 'Adds an empty layer whose colour and effects apply to everything beneath it for a stretch of time.',
-    input: z.object({ at, duration: z.number().min(0.03).max(7200) }),
+    description: 'Adds an empty layer whose colour and effects apply to everything beneath it for a stretch of time. With at 0 and toEnd it lies over the whole video, and still does when that gets longer: right for snow, soft lights or one look for all of it.',
+    input: z.object({ at, duration: z.number().min(0.03).max(7200).default(3), toEnd }),
     run(ctx, input) {
-      const clip = makeClip('adjustment', { id: ctx.clipId(), name: 'Adjustment', start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), origin: ctx.actor });
+      const clip = makeClip('adjustment', { id: ctx.clipId(), name: 'Adjustment', start: ctx.frames(input.at), duration: ctx.lasting(input), origin: ctx.actor });
       const { tracks } = ctx.seq;
       // It has to sit above the picture but below text and captions, or it would grade the type as well.
       const free = tracks.find((t) => t.kind === 'video' && t.name.startsWith('Adjustment') && ctx.canEdit(t) && t.clips.every((c) => clipEnd(c) <= clip.start || c.start >= clipEnd(clip)));

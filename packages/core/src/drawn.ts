@@ -6,7 +6,7 @@
 import { refScale, type Size } from './layout';
 import type { Clip, DrawnShape, ShapeContent } from './types';
 
-type Point = readonly [x: number, y: number];
+export type Point = readonly [x: number, y: number];
 
 /** The two edges of the line at one moment: the left one, seen in the direction the pen moves, then the right one. */
 export type Ink = readonly [ax: number, ay: number, bx: number, by: number];
@@ -55,10 +55,12 @@ export const DRAWN: DrawnMark[] = [
 const BY_ID = new Map<string, DrawnMark>(DRAWN.map((m) => [m.id, m]));
 /** Undefined for shapes that are not drawn by hand. */
 export const drawnMark = (shape: string | undefined): DrawnMark | undefined => BY_ID.get(shape ?? '');
+/** Its line can appear bit by bit: a mark drawn by hand, or a route. */
+export const drawsItself = (shape: string | undefined): boolean => shape === 'route' || BY_ID.has(shape ?? '');
 
 /** What shapes and marks are called, on the timeline as well. */
 export const SHAPE_NAMES = {
-  rect: 'Rectangle', ellipse: 'Ellipse', triangle: 'Triangle', line: 'Line', arrow: 'Arrow', star: 'Star', progress: 'Progress bar', ...Object.fromEntries(DRAWN.map((m) => [m.id, m.name])),
+  rect: 'Rectangle', ellipse: 'Ellipse', triangle: 'Triangle', line: 'Line', arrow: 'Arrow', star: 'Star', progress: 'Progress bar', route: 'Route', ...Object.fromEntries(DRAWN.map((m) => [m.id, m.name])),
 } as Record<ShapeContent['shape'], string>;
 
 type Drawn = Pick<ShapeContent, 'shape' | 'thickness' | 'drawn' | 'hand' | 'alive'>;
@@ -78,9 +80,9 @@ export function changeMark(shape: ShapeContent, { shape: next, thickness, drawn,
   }
 }
 
-/** The same mark in a frame of another shape: as large as before, because the words or the thing it belongs to are too. */
+/** The same mark or route in a frame of another shape: as large as before, because the words or the thing it belongs to are too. */
 export function refitMark({ shape, keyframes }: Clip, was: Size, now: Size): void {
-  if (!shape || !drawnMark(shape.shape)) return;
+  if (!shape || !drawsItself(shape.shape)) return;
   for (const side of ['width', 'height'] as const) {
     const by = (was[side] / refScale(was)) * (refScale(now) / now[side]);
     shape[side] = Math.min(3, shape[side] * by);
@@ -113,7 +115,7 @@ function drift(seed: number, x: number): number {
 const distance = (a: Point, b: Point): number => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const between = (a: Point, b: Point, t: number): Point => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
-function bezier(a: Point, b: Point, c: Point, d: Point): Point[] {
+export function bezier(a: Point, b: Point, c: Point, d: Point): Point[] {
   const steps = 48;
   return Array.from({ length: steps + 1 }, (_, i): Point => {
     const t = i / steps;
@@ -124,7 +126,7 @@ function bezier(a: Point, b: Point, c: Point, d: Point): Point[] {
 }
 
 /** A line without corners through all the points. */
-function through(points: readonly Point[]): Point[] {
+export function through(points: readonly Point[]): Point[] {
   const at = (i: number): Point => points[Math.min(points.length - 1, Math.max(0, i))]!;
   const out: Point[] = [at(0)];
   for (let i = 0; i < points.length - 1; i++) {
@@ -136,7 +138,7 @@ function through(points: readonly Point[]): Point[] {
 }
 
 /** The same line as points at even distances. */
-function evenly(points: readonly Point[], step: number): { points: Point[]; length: number } {
+export function evenly(points: readonly Point[], step: number): { points: Point[]; length: number } {
   const lengths = [0];
   for (let i = 1; i < points.length; i++) lengths.push(lengths[i - 1]! + distance(points[i - 1]!, points[i]!));
   const length = lengths[lengths.length - 1]!;
@@ -181,7 +183,7 @@ interface Pen {
 }
 
 const clamp = (v: number, low: number, high: number): number => Math.min(high, Math.max(low, v));
-const soft = (p: number): number => p * p * (3 - 2 * p);
+export const soft = (p: number): number => p * p * (3 - 2 * p);
 /** Quick at first: a line that waited before it got wider would seem to begin with a knob. */
 const swelling = (p: number): number => 1 - (1 - clamp(p, 0, 1)) ** 2;
 

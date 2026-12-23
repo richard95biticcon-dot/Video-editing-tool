@@ -94,7 +94,7 @@ export function makeLayer(clip: Clip, track: Track, timelineFrame: number, fps: 
     frame,
     time: framesToSeconds(frame + into, fps),
     sourceTime: sourceTimeAt(clip, frame, fps),
-    motion: motionState(clip.front ? { ...clip, duration: length } : clip, inside + into),
+    motion: motionState(clip.front ? { ...clip, duration: length } : clip, inside + into, fps),
   };
 }
 

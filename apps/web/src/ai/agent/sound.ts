@@ -2,14 +2,15 @@
 import { exactFps, transitionWindows } from '@cutroom/core';
 import { z } from 'zod';
 import { cutMoments } from '../../editor/panels/audio/cues';
+import type { CutSound } from '../../editor/panels/audio/kinds';
 import { ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
 import { getProject, getSequence, run as edit } from '../../state/project';
-import { balanceSound, soundOnCuts, type CutSound } from '../sound';
+import { balanceSound, soundOnCuts } from '../sound';
 import { cutCameras, lineUp, speakersIn, sureness, type CameraPlan } from '../together';
 import { id, tool } from './tool';
 
-const SOUNDS = { whoosh: 'whoosh', click: 'click', hit: 'impact', none: null } as const satisfies Record<string, CutSound | null>;
+const SOUNDS = { whoosh: 'whoosh', click: 'click', hit: 'impact', riser: 'riser', bass_drop: 'drop', glitch: 'glitch', scratch: 'scratch', shutter: 'shutter', none: null } as const satisfies Record<string, CutSound | null>;
 
 /** Seconds. A time that was read off a list is seldom exactly on the cut. */
 const NEAR = 0.5;
@@ -40,19 +41,19 @@ export const soundTools = [
   tool({
     name: 'cut_sound',
     description:
-      'Puts a built-in sound on cuts so that its loudest moment falls exactly on them, or takes it off again. Free. A whoosh suits whips, slides and zooms, a click suits something small that appears, a hit suits one strong statement. The same sound on every cut tires people, so choose the few that matter. It replaces the one that is there.',
+      'Puts a built-in sound on cuts so that its loudest moment falls exactly on them, or takes it off again. Free. A whoosh suits whips, slides and zooms, a click suits something small that appears, a hit suits one strong statement. A riser leads up to a reveal, a bass_drop falls on it, a glitch or the scratch of a record breaks something off, a shutter suits photos. The same sound on every cut tires people, so choose the few that matter. It replaces the one that is there.',
     input: z.object({
-      sound: z.enum(['whoosh', 'click', 'hit', 'none']),
+      sound: z.enum(Object.keys(SOUNDS) as [keyof typeof SOUNDS, ...(keyof typeof SOUNDS)[]]),
       at: z.array(z.number().min(0)).min(1).optional().describe('Seconds on the timeline; the nearest cut is taken. Leave it out for every cut that has a transition.'),
     }),
     changes: true,
-    title: ({ sound }) => (sound === 'none' ? 'Taking the sound off the cuts' : `Putting a ${sound} on the cuts`),
+    title: ({ sound }) => (sound === 'none' ? 'Taking the sound off the cuts' : `Putting a ${sound.replace('_', ' ')} on the cuts`),
     async run({ sound, at }, { how }) {
       const cuts = cutsAt(at);
       if (!cuts.length) return 'No cut has a transition, so nothing changed. Say in `at` which cuts are meant.';
       const done = await soundOnCuts(cuts, SOUNDS[sound], { run: how });
       const places = cuts.map((s) => `${s.toFixed(2)}s`).join(', ');
-      return { text: `${sound === 'none' ? 'No sound any more' : `A ${sound} is`} on ${plural(cuts.length, 'cut')}: ${places}. ${done?.notes.join(' ') ?? ''}`.trim(), clipIds: done?.output.clipIds ?? [], at: cuts[0]! };
+      return { text: `${sound === 'none' ? 'No sound any more' : `A ${sound.replace('_', ' ')} is`} on ${plural(cuts.length, 'cut')}: ${places}. ${done?.notes.join(' ') ?? ''}`.trim(), clipIds: done?.output.clipIds ?? [], at: cuts[0]! };
     },
   }),
 

@@ -2,7 +2,7 @@
 import { closeUp, goAlong, mainTrack, sameTiming } from '../closed';
 import { pairUp, straighten } from '../pairs';
 import { audibleClips, speechInSource } from '../transcripts';
-import { clipEnd } from '../timeline';
+import { clipEnd, trimTail } from '../timeline';
 import type { Clip, Sequence, Track } from '../types';
 import { waitForVoice, type Waited } from '../waiting';
 import type { CommandContext } from './define';
@@ -30,6 +30,17 @@ function takeAlong(ctx: CommandContext, seq: Sequence, before: Sequence, main: T
   if (waited) tell(ctx, waited);
 }
 
+/** A layer that lay over all of the picture, such as snow or a look, still does, however long that is now. */
+function coverAll(ctx: CommandContext, seq: Sequence, before: Sequence, main: Track): void {
+  const [was, end] = [mainTrack(before)?.clips ?? [], clipEnd(main.clips.at(-1)!)];
+  if (!was.length) return;
+  for (const track of seq.tracks) {
+    const [last, old] = [track.clips.at(-1), before.tracks.find((t) => t.id === track.id)?.clips.at(-1)];
+    if (last?.kind !== 'adjustment' || old?.id !== last.id || !ctx.canEdit(track) || end <= last.start) continue;
+    if (old.start <= was[0]!.start && Math.abs(clipEnd(old) - clipEnd(was.at(-1)!)) <= 2) trimTail(last, end - clipEnd(last), seq.fps);
+  }
+}
+
 export function settleMain(ctx: CommandContext, seq: Sequence, before: Sequence | undefined): void {
   const main = mainTrack(seq);
   if (main && seq.closedUp && ctx.canEdit(main)) closeUp(seq);
@@ -39,6 +50,8 @@ export function settleMain(ctx: CommandContext, seq: Sequence, before: Sequence 
     if (ctx.canEdit(main)) straighten(seq, before, ctx.project.assets);
     takeAlong(ctx, seq, before, main, cut);
   }
+
+  if (main.clips.length) coverAll(ctx, seq, before, main);
 
   // Music that ended with the picture still does, however long that is now. Captions only find their places later.
   const [was, end] = [before, seq].map(({ tracks }) => storyEnd({ tracks: tracks.filter((t) => t.role !== 'captions') })) as [number, number];

@@ -167,6 +167,7 @@ export const studioCommands = [
     description: 'Fills in what is being sold and to whom. Lists replace the old list. Only write facts the user or their website gave you; never invent proof, numbers or testimonials.',
     input: z.object({
       name: text(200), callIt: text(80).describe('What people call it in the middle of a sentence, e.g. "the Halden pan".'), url: text(1000), category: text(200), description: text(6000), price: text(100), offer: text(500),
+      occasion: text(200).describe('What people buy it for on a date, with the last day to order when it is known: "Christmas, last orders 18 December". Empty when there is none.'),
       benefits: list(), features: list(), objections: list(), competitors: list(),
       proof: z.array(z.object({ kind: z.enum(['testimonial', 'stat', 'award', 'study', 'press', 'guarantee']), text: text(1000), source: text(500).default('') })).max(60),
       audiences: z.array(z.object({ name: text(200), pains: list().default([]), desires: list().default([]), language: list().default([]).describe('Phrases these people really use.'), awareness: awareness.default('problem') })).max(12),

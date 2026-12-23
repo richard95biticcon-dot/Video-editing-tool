@@ -1,6 +1,6 @@
 import { emptyProduct, type Product } from '@cutroom/core';
 import { expect, it } from 'vitest';
-import { callIt, factsOf, fill, missingSlots } from './facts';
+import { callIt, factsOf, fill, labelFor, missingSlots, sayFor } from './facts';
 
 const product = (over: Partial<Product>): Product => ({ ...emptyProduct(), name: 'Halden 26 cm carbon steel pan', ...over });
 const proof = (kind: Product['proof'][number]['kind'], text: string) => ({ id: text, kind, text, source: '' });
@@ -41,6 +41,19 @@ it('fills a template completely or not at all', () => {
   expect(fill('{pain}? Try {product}.', values, 1)).toBe('Scrubbing? Try the Halden pan.');
   expect(fill('{pain} for {price}', values)).toBeNull();
   expect(missingSlots('{pain} for {price} or {price}', values)).toEqual(['price']);
+});
+
+it('says a line of the library the way this shop would', () => {
+  const say = (over: Partial<Product>, template: string) => { const facts = factsOf(product(over)); return sayFor(template, { ...facts.slots, ...facts.known }, facts); };
+  expect(say({ price: '£79' }, 'Go have a look at {product}.')).toBe('Go and have a look at the Halden pan.');
+  expect(say({ price: '$79' }, 'Go have a look at {product}.')).toBe('Go have a look at the Halden pan.');
+  expect(say({ name: 'Linen bed sheets', price: '£120' }, "This is {product}. It's {price}.")).toBe("These are the linen bed sheets. They're £120.");
+  expect(say({ competitors: ['cast iron'] }, 'There are {rivals}.')).toBe("There's cast iron.");
+});
+
+it('takes the first text for the screen whose facts are known', () => {
+  const label = (over: Partial<Product>) => { const facts = factsOf(product(over)); return labelFor('{title}, {price} | {title}', { ...facts.slots, ...facts.known }, facts); };
+  expect([label({ price: '$79' }), label({})]).toEqual(['Halden pan, $79', 'Halden pan']);
 });
 
 it('uses the spoken name somebody typed', () => {

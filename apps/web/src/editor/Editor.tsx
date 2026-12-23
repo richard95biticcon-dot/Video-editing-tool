@@ -2,6 +2,7 @@ import { PanelRightClose, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Copilot } from '../ai/Copilot';
 import { watchLevels } from '../ai/levels';
+import { watchSongs } from '../ai/rhythm';
 import { startFilms } from '../films/maker';
 import { listen } from '../lib/shortcuts';
 import { ErrorBoundary } from '../shell/ErrorBoundary';
@@ -34,6 +35,7 @@ export function Editor() {
   useEffect(startFilms, []);
   useEffect(watchFirstShot, []);
   useEffect(watchLevels, []);
+  useEffect(watchSongs, []);
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => setSize({ width: entry!.contentRect.width, height: entry!.contentRect.height }));
     observer.observe(root.current!);

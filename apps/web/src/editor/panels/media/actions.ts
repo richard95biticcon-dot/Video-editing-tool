@@ -245,7 +245,7 @@ export const addEpisodes = ({ title: source }: Feed, episodes: readonly Episode[
 // ---------------------------------------------------------------------------------------------------------------------
 // Measuring and AI
 
-const FOUND: Record<Exclude<AnalysisKind, 'loudness' | 'levels' | 'repeats' | 'voice'>, { title: (a: Asset) => string; detail: string }> = {
+const FOUND: Record<Exclude<AnalysisKind, 'loudness' | 'levels' | 'repeats' | 'voice' | 'worth'>, { title: (a: Asset) => string; detail: string }> = {
   silence: { title: (a) => `${plural(a.silences?.length ?? 0, 'pause')} found in "${a.name}".`, detail: 'They are marked in the source viewer. "Tighten speech" cuts them out of the timeline.' },
   scenes: { title: (a) => `${plural((a.scenes?.length ?? 0) + 1, 'shot')} found in "${a.name}".`, detail: 'The cuts are marked in the source viewer, and the file can be added shot by shot.' },
   beats: { title: (a) => (a.beats?.length ? `${a.bpm ? `${Math.round(a.bpm)} beats a minute` : plural(a.beats.length, 'beat')} in "${a.name}".` : `No steady beat found in "${a.name}".`), detail: 'Cuts can snap to these beats in the Cuts panel.' },

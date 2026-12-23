@@ -1,4 +1,4 @@
-import { drawnMark } from './drawn';
+import { drawsItself } from './drawn';
 import { ease } from './ease';
 import type { Clip, MotionRef } from './types';
 
@@ -19,6 +19,17 @@ export interface MotionState {
   words: number;
   /** 0..1 of a mark drawn by hand that is on the paper. */
   drawn: number;
+  pan?: Pan;
+}
+
+/** A slow move across a picture. How far it goes depends on how much of it lies outside the frame, which only `layerBox` knows. */
+export interface Pan {
+  axis: 'x' | 'y';
+  /** Where it stands on its way, from −0.5 to 0.5. */
+  at: number;
+  /** Lengths of the frame it goes in any case, which is in x and y already, and at the most. */
+  least: number;
+  most: number;
 }
 
 export const STILL: Readonly<MotionState> = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, blur: 0, wipe: 1, chars: 1, words: 1, drawn: 1 };
@@ -34,13 +45,21 @@ export interface MotionPreset {
   needs?: 'letters' | 'mark';
   /**
    * inout: p runs 0 (absent) to 1 (settled); exits play it backwards.
-   * loop: p is the phase 0..1 within one period. camera: p is progress through the clip.
+   * loop: p is the phase 0..1 within one period. camera: p is progress through the clip, which is `seconds` long.
    */
-  at: (p: number, strength: number) => Partial<MotionState>;
+  at: (p: number, strength: number, seconds?: number) => Partial<MotionState>;
 }
 
 const fadeQuick = (p: number) => Math.min(1, p * 2.5);
 const wave = (p: number) => Math.sin(p * Math.PI * 2);
+
+/** Lengths of the frame that a pan covers in a second. Any faster, and nobody sees what goes by. */
+const PACE = 0.3;
+/** The picture goes the other way than the camera: `way` is 1 when it moves to the right or down. */
+const pan = (axis: Pan['axis'], way: 1 | -1): MotionPreset['at'] => (p, s, seconds = 0) => {
+  const [at, least] = [(p - 0.5) * way, 0.08 * s];
+  return { ...(axis === 'x' ? { x: at * least } : { y: at * least }), scale: 1 + 0.09 * s, pan: { axis, at, least, most: PACE * seconds * s } };
+};
 
 export const MOTIONS: MotionPreset[] = [
   { id: 'fade', name: 'Fade', kind: 'inout', about: 'Neutral, never distracts.', seconds: 0.3, at: (p) => ({ opacity: p }) },
@@ -58,7 +77,7 @@ export const MOTIONS: MotionPreset[] = [
   { id: 'wipe', name: 'Wipe on', kind: 'inout', about: 'Uncovers left to right; underlines and bars.', seconds: 0.4, at: (p) => ({ wipe: ease('inOut', p) }) },
   { id: 'write', name: 'Typewriter', kind: 'inout', about: 'Text only: letter by letter.', seconds: 0.9, needs: 'letters', at: (p) => ({ chars: p }) },
   { id: 'words', name: 'Word by word', kind: 'inout', about: 'Text only: one word at a time.', seconds: 0.8, needs: 'letters', at: (p) => ({ words: p }) },
-  { id: 'draw', name: 'Draws itself', kind: 'inout', about: 'Marks drawn by hand only: the line appears as a pen would draw it.', seconds: 0.6, needs: 'mark', at: (p) => ({ drawn: p }) },
+  { id: 'draw', name: 'Draws itself', kind: 'inout', about: 'Marks drawn by hand and routes only: the line appears as a pen would draw it.', seconds: 0.6, needs: 'mark', at: (p) => ({ drawn: p }) },
 
   { id: 'pulse', name: 'Pulse', kind: 'loop', about: 'Gentle breathing; buttons and prices.', seconds: 1.2, at: (p, s) => ({ scale: 1 + (0.5 - 0.5 * Math.cos(p * Math.PI * 2)) * 0.06 * s }) },
   { id: 'float', name: 'Float', kind: 'loop', about: 'Hovers up and down; cut-out products.', seconds: 3, at: (p, s) => ({ y: wave(p) * 0.012 * s, rotation: Math.cos(p * Math.PI * 2) * 1.2 * s }) },
@@ -68,19 +87,21 @@ export const MOTIONS: MotionPreset[] = [
 
   { id: 'push-in', name: 'Slow push in', kind: 'camera', about: 'The default way to give a still life; builds attention.', seconds: 0, at: (p, s) => ({ scale: 1 + p * 0.12 * s }) },
   { id: 'pull-out', name: 'Slow pull out', kind: 'camera', about: 'Reveals context.', seconds: 0, at: (p, s) => ({ scale: 1 + (1 - p) * 0.12 * s }) },
-  { id: 'pan-left', name: 'Pan left', kind: 'camera', about: 'Drifts across wide stills.', seconds: 0, at: (p, s) => ({ x: (0.5 - p) * 0.08 * s, scale: 1 + 0.09 * s }) },
-  { id: 'pan-right', name: 'Pan right', kind: 'camera', about: 'Drifts across wide stills.', seconds: 0, at: (p, s) => ({ x: (p - 0.5) * 0.08 * s, scale: 1 + 0.09 * s }) },
-  { id: 'tilt-up', name: 'Tilt up', kind: 'camera', about: 'Climbs a tall product.', seconds: 0, at: (p, s) => ({ y: (p - 0.5) * 0.08 * s, scale: 1 + 0.09 * s }) },
+  { id: 'pan-left', name: 'Pan left', kind: 'camera', about: 'Crosses a wide shot in an upright frame; drifts over any other.', seconds: 0, at: pan('x', 1) },
+  { id: 'pan-right', name: 'Pan right', kind: 'camera', about: 'Crosses a wide shot in an upright frame; drifts over any other.', seconds: 0, at: pan('x', -1) },
+  { id: 'tilt-up', name: 'Tilt up', kind: 'camera', about: 'Climbs a tall picture in a wide frame, such as a tower; drifts over any other.', seconds: 0, at: pan('y', 1) },
+  { id: 'tilt-down', name: 'Tilt down', kind: 'camera', about: 'Comes down a tall picture in a wide frame; drifts over any other.', seconds: 0, at: pan('y', -1) },
   { id: 'punch-in', name: 'Punch in', kind: 'camera', about: 'Instant closer crop held for the clip; emphasis on a talking head.', seconds: 0, at: (_p, s) => ({ scale: 1 + 0.16 * s }) },
 ];
 
 export const motionPreset = (id: string): MotionPreset | undefined => MOTIONS.find((m) => m.id === id);
 
-export const moveFits = ({ needs }: MotionPreset, clip: Pick<Clip, 'text' | 'caption' | 'shape'>): boolean => !needs || (needs === 'letters' ? !!(clip.text ?? clip.caption) : !!drawnMark(clip.shape?.shape));
+export const moveFits = ({ needs }: MotionPreset, clip: Pick<Clip, 'text' | 'caption' | 'shape'>): boolean => !needs || (needs === 'letters' ? !!(clip.text ?? clip.caption) : drawsItself(clip.shape?.shape));
 /** What to say about a move that cannot be seen on a clip. */
 export const misfit = (preset: MotionPreset, clip: Clip): string | null => (moveFits(preset, clip) ? null : `"${preset.name}" cannot be seen on ${clip.id}, because it only works on ${preset.needs === 'letters' ? 'text' : 'marks drawn by hand (add_mark)'}. Use another one there, such as fade or pop.`);
 
 export function combineMotion(a: MotionState, b: Partial<MotionState>): MotionState {
+  const moved = b.pan ?? a.pan;
   return {
     x: a.x + (b.x ?? 0),
     y: a.y + (b.y ?? 0),
@@ -92,16 +113,17 @@ export function combineMotion(a: MotionState, b: Partial<MotionState>): MotionSt
     chars: Math.min(a.chars, b.chars ?? 1),
     words: Math.min(a.words, b.words ?? 1),
     drawn: Math.min(a.drawn, b.drawn ?? 1),
+    ...(moved ? { pan: moved } : {}),
   };
 }
 
 /** Combined entrance, exit and loop for a clip at `frame` (0-based inside the clip). */
-export function motionState(clip: { duration: number; motionIn?: MotionRef; motionOut?: MotionRef; motionLoop?: MotionRef }, frame: number): MotionState {
+export function motionState(clip: { duration: number; motionIn?: MotionRef; motionOut?: MotionRef; motionLoop?: MotionRef }, frame: number, fps = 30): MotionState {
   let state: MotionState = { ...STILL };
   const { motionIn, motionOut, motionLoop, duration } = clip;
   if (motionLoop) {
     const preset = motionPreset(motionLoop.id);
-    if (preset?.kind === 'camera') state = combineMotion(state, preset.at(duration > 1 ? Math.min(1, Math.max(0, frame / (duration - 1))) : 0, motionLoop.strength));
+    if (preset?.kind === 'camera') state = combineMotion(state, preset.at(duration > 1 ? Math.min(1, Math.max(0, frame / (duration - 1))) : 0, motionLoop.strength, duration / fps));
     else if (preset) state = combineMotion(state, preset.at((((frame / Math.max(1, motionLoop.duration)) % 1) + 1) % 1, motionLoop.strength));
   }
   if (motionIn && frame < motionIn.duration) {

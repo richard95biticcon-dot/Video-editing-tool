@@ -1,6 +1,6 @@
 /** Contact sheets of everything that is a matter of taste. Run with --shots and look at them. */
 import {
-  CAPTION_ANIMATIONS, CAPTION_PRESETS, EFFECTS, LOOKS, TITLE_PRESETS, TRANSITIONS, captionPreset, defaultParams, defaultTransform, makeTrack, makeTransition, neutralGrade,
+  AIRY, CAPTION_ANIMATIONS, CAPTION_PRESETS, EFFECTS, LOOKS, TITLE_PRESETS, TRANSITIONS, captionPreset, defaultParams, defaultTransform, makeTrack, makeTransition, neutralGrade,
   type BlendMode, type CaptionStyle, type Clip, type ColorGrade, type Effect, type ShapeContent,
 } from '@cutroom/core';
 import { loadFonts } from '../src/gl';
@@ -63,6 +63,14 @@ test('contact sheet: effects close up', async () => {
     cells.push({ name: id, image: cut(await picture(scene([day({ effects: [effect(id)] })], library.assets), 1080, 1920, 12), 150, 650, 640, 640) });
   }
   await shot('closeups.png', contactSheet(cells, 4, 640));
+});
+
+test('contact sheet: atmosphere', async () => {
+  const cells = [];
+  for (const id of AIRY) {
+    for (const [name, on] of [['by day', day], ['at dusk', dusk]] as const) cells.push({ name: `${id} ${name}`, image: await picture(scene([on({ effects: [effect(id)] })], library.assets), 1080, 1920, 12) });
+  }
+  await shot('atmosphere.png', contactSheet(cells, 8, 420));
 });
 
 test('contact sheet: transitions', async () => {

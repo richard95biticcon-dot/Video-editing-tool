@@ -77,10 +77,11 @@ function Earlier() {
   if (!said.length) return <p>What the app tells you stays here, so that you can read it again.</p>;
   return (
     <ul className={css.earlier}>
-      {said.map(({ id, tone, title, detail, at }) => (
+      {said.map(({ id, tone, title, detail, action, at }) => (
         <li key={id} data-tone={tone}>
           <div><b>{title}</b><small>{ago(at)}</small></div>
           {detail && <p>{detail}</p>}
+          {action && <button type="button" onClick={action.run}>{action.label}</button>}
         </li>
       ))}
     </ul>

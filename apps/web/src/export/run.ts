@@ -7,7 +7,7 @@ import { fontsBeside } from '../state/fonts';
 import { useProjectStore } from '../state/project';
 import { shortWork, waitsFor, type Work } from '../state/tasks';
 import { onlyFor, readOrder, type KeptOrder } from './order';
-import { besideOf, cuesOf, formatOf, onlyIn, planOf, stillFrame, stretchOf, toFile, type ExportSettings, type Format, type Quality } from './settings';
+import { besideOf, cuesOf, formatOf, mixFor, planOf, stillFrame, stretchOf, toFile, type ExportSettings, type Format, type Quality } from './settings';
 
 export interface Order extends KeptOrder {
   dataDir: string;
@@ -86,7 +86,7 @@ export async function draw({ job: { id }, request, kept, ...there }: ExportLeft,
     // The sound comes before the picture: it is quick, and a file that cannot be read shows up before minutes of drawing.
     if (noSound) {
       progress(null, 'Mixing the sound');
-      const mix = await engine.renderMix({ ...base, ...onlyIn(settings) });
+      const mix = await engine.renderMix({ ...base, ...mixFor(settings) });
       tell({ loudness: engine.measureLoudness(mix) });
       await api.exportAudio(id, engine.encodeWav(mix, settings.quality === 'high' ? 24 : 16));
     }
@@ -158,7 +158,7 @@ async function sound(order: Order, { signal, progress }: Work): Promise<Made> {
   const { project, stretch, request } = planOf(order.project, order.sequenceId, order.name, order.settings);
   const { renderMix, measureLoudness, encodeWav } = await loadEngine();
   progress(null, 'Mixing the sound');
-  const mix = await renderMix({ project, sequenceId: order.sequenceId, mediaUrl, signal, ...stretch, ...onlyIn(order.settings) });
+  const mix = await renderMix({ project, sequenceId: order.sequenceId, mediaUrl, signal, ...stretch, ...mixFor(order.settings) });
   const file = new Blob([encodeWav(mix, request.quality === 'high' ? 24 : 16)], { type: 'audio/wav' });
   return { ...save(file, `${order.name}.wav`), seconds: mix.duration, loudness: measureLoudness(mix) };
 }

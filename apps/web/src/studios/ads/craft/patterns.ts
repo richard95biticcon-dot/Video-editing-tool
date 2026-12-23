@@ -1,59 +1,14 @@
 /** The hook library as the studio uses it: which patterns suit which product, and what has to be true before a line may run. */
 import { HOOKS, type HookFamily, type HookPattern } from '@cutroom/core/marketing';
 import type { Facts, ProductKind } from './facts';
-
-/** Patterns built only from what a customer or the shop has already said. They need no invention, so they are often the safest first test. */
-const OWN: HookPattern[] = [
-  {
-    id: 'customer-words', name: 'In their own words', family: 'callout', modes: ['ad'], awareness: ['unaware', 'problem', 'solution'], shot: 'problem-scenario',
-    why: 'People stop for a sentence they have said themselves. No copywriter can beat it, because it is not copy.',
-    verbal: ['"{language}" If you\'ve ever said that, stay a second.', '"{language}"', 'Somebody told us, "{language}" And I thought, yeah. Same.'],
-    onScreen: ['their words, not ours', 'who else says this?', 'word for word'],
-    visual: ['The exact moment that makes someone say it, filmed from where they stand.', 'Someone says it to themselves, not to the camera, in the middle of the chore.'],
-    angles: ['unnamed-problem', 'identity-fit', 'failed-alternatives', 'hidden-cost', 'time-back', 'doubter-convinced', 'founder-mission'],
-    avoidWhen: 'You made the sentence up. Take it from a review, an email or a comment.', example: '"I just want one pan that doesn\'t hate me."',
-  },
-  {
-    id: 'review-line', name: 'One real review', family: 'proof', modes: ['ad'], awareness: ['solution', 'product', 'most'], shot: 'review-scroll',
-    why: 'One specific sentence from a stranger is easier to believe than a rating, and it was never written to sell.',
-    verbal: ['"{quote}"', 'I\'m just going to read you one review. "{quote}"', '"{quote}" I didn\'t write that. A customer did.'],
-    onScreen: ['{rating} out of 5, {reviews} reviews', 'a real review, word for word', 'name hidden, words untouched'],
-    visual: ['The review on a phone held up to the lens, name hidden, {product} out of focus behind it.', 'A thumb scrolls through reviews and stops on this one.'],
-    angles: ['social-proof-scale', 'doubter-convinced', 'safe-to-try', 'first-use-moment', 'ritual-upgrade', 'failed-alternatives', 'gift-worthy', 'easy-switch'],
-    avoidWhen: 'The review was edited, paid for or written by someone who works for you.', example: '"My eggs slide right off after a week."',
-  },
-  {
-    id: 'the-way-out', name: 'The way out first', family: 'offer', modes: ['ad'], awareness: ['product', 'most'], shot: 'order-packing',
-    why: 'The last worry before buying is being stuck with it. Opening on the exit is unusual, and it answers that before they ask.',
-    verbal: ['Don\'t like it? {guarantee}.', 'Worst case, you send it back. {guarantee}.', 'Let\'s start with how you get your money back.'],
-    onScreen: ['the worst case, spelled out', 'read that again', '{guarantee}'],
-    visual: ['{product} goes back into its box, and the box gets a returns label.', 'A returned parcel is opened on a packing bench by someone who is not upset about it.'],
-    angles: ['safe-to-try', 'doubter-convinced', 'easy-switch', 'newness'],
-    avoidWhen: 'The terms have conditions the ad does not mention.', example: "Don't like it? Free returns for 100 days.",
-  },
-  {
-    id: 'offer-out-loud', name: 'The offer, nothing else', family: 'offer', modes: ['ad'], awareness: ['most'], shot: 'offer-end-card',
-    why: 'People who already want it do not need a story. They need to hear what changed.',
-    verbal: ['{offer}. That\'s the whole ad.', 'I was told to make this exciting. {offer}.', '{offer}. I\'ll let you get back to it.'],
-    onScreen: ['{product}, {price}', 'no story today', 'same {product}, better price'],
-    visual: ['{product} on a plain table, a price tag turned over beside it.', 'Everything in the order laid out from above, tag last.'],
-    angles: ['real-scarcity', 'season-moment', 'newness', 'cost-math', 'gift-worthy', 'safe-to-try'],
-    avoidWhen: 'Strangers will see it. Without wanting the product first, a discount says nothing.', example: "20% off until Sunday. That's the whole ad.",
-  },
-  {
-    id: 'plain-claim', name: 'One claim, then the proof', family: 'demo', modes: ['ad'], awareness: ['solution', 'product'], shot: 'hands-on-demo',
-    why: 'A flat sentence followed by the thing itself. The viewer waits to catch it failing.',
-    verbal: ['{benefit} Watch.', '{benefit} Here, I\'ll show you.', 'One claim. {benefit} Let\'s see.'],
-    onScreen: ['no trick to it', 'watch the whole thing', 'one claim, one test'],
-    visual: ['Hands already using {product}, the moment the claim is about in the middle of the frame.', 'The claim about to be tested, everything set up, nobody touching it yet.'],
-    angles: ['new-mechanism', 'first-use-moment', 'us-vs-them', 'craft-and-care', 'time-back', 'ingredient-truth', 'easy-switch'],
-    avoidWhen: 'You cannot show it happening. Then it is only a claim.', example: 'Eggs slide right off. Watch.',
-  },
-];
+import { BEHIND_OWN, OWN } from './own';
 
 export const PATTERNS: HookPattern[] = [...OWN, ...HOOKS.filter((h) => h.modes.includes('ad'))];
 const byId = new Map(PATTERNS.map((p) => [p.id, p]));
 export const patternOf = (id: string | null): HookPattern | undefined => (id ? byId.get(id) : undefined);
+
+/** Whether its lines are offered without being asked for: they are made of what was typed, with nobody and nothing invented around it. */
+export const isOffered = (patternId: string): boolean => patternId in BEHIND_OWN;
 
 export const FAMILY_NAMES: Record<HookFamily, string> = {
   negative: 'Warning', curiosity: 'Curiosity', contrarian: 'Against the grain', callout: 'Call out the viewer', question: 'Question', proof: 'Proof', demo: 'Demo', story: 'Story',
@@ -66,10 +21,11 @@ export const FAMILY_NAMES: Record<HookFamily, string> = {
 /**
  * What stands behind each line of a pattern, one letter per line:
  * a - anyone can say it; s - the camera has to show it really happening; p - the speaker has to have lived it;
- * b - it is a fact about the business; x - only fits particular products or stories, so it is never suggested unasked.
+ * b - it is a fact about the business; x - only fits particular products or stories.
  */
 type Letter = 'a' | 's' | 'p' | 'b' | 'x';
 export const BEHIND: Record<string, [string, string?]> = {
+  ...BEHIND_OWN,
   'stop-the-habit': ['apa', 'The next line has to name the one thing to stop.'],
   'dont-buy-yet': ['aaa', 'Name who should not buy it, and mean it.'],
   'sent-it-back': ['ppp', 'Only if the person on camera really sent one back.'],
@@ -86,7 +42,7 @@ export const BEHIND: Record<string, [string, string?]> = {
   'boring-answer': ['aaa'],
   'right-now-scene': ['aaa'],
   'go-get-yours': ['axx', 'They have to find something when they look.'],
-  'job-callout': ['aab', 'Only if it was really made for them.'],
+  'job-callout': ['sab', 'Show something only they would know, and only if it was really made for them.'],
   'not-for-you': ['aaa'],
   'you-do-this-too': ['aaa'],
   'how-long-since': ['aax'],
@@ -145,11 +101,6 @@ export const BEHIND: Record<string, [string, string?]> = {
   'green-screen-source': ['bbb', 'Show a real source that really says so.'],
   'voice-note': ['aaa'],
   'talk-over-task': ['aaa'],
-  'customer-words': ['aaa', 'It has to be something a customer really said.'],
-  'review-line': ['aaa', 'Use it word for word, and keep the original.'],
-  'the-way-out': ['aaa', 'The ad and the page have to give the same terms.'],
-  'offer-out-loud': ['aaa', 'The offer has to be live on the page.'],
-  'plain-claim': ['sss', 'The next shot has to show it.'],
 };
 
 /** Offers and launches the product details already mention make the matching lines true. */
@@ -188,13 +139,12 @@ export const ruleOfPattern = (patternId: string): string | null => BEHIND[patter
 
 /** Anybody can say it, over any picture. */
 export const isFreeLine = (patternId: string, line: number, facts: Facts): boolean => letterOf(patternId, line, facts) === 'a';
-export const suggestable = (patternId: string, line: number, facts: Facts): boolean => letterOf(patternId, line, facts) !== 'x';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Which products a pattern suits
 
 const PHYSICAL = new Set(('sent-it-back hidden-detail unfinished-action odd-object guess-the-price go-get-yours how-long-since which-one third-person-proof blind-swap mid-action stress-test side-by-side-race cut-it-open price-next-to-price bought-both '
-  + 'mom-vs-me the-one-i-took-home wish-the-listing-said set-math back-in-stock made-too-many wrong-place perfect-landing just-the-sound match-cut a-years-worth pov-scene the-way-out').split(' '));
+  + 'mom-vs-me the-one-i-took-home wish-the-listing-said set-math back-in-stock made-too-many wrong-place perfect-landing just-the-sound match-cut a-years-worth pov-scene').split(' '));
 const USED_UP = new Set(['the-empties', 'label-read', 'same-spec', 'order-history']);
 
 export function suits(patternId: string, kind: ProductKind): boolean {

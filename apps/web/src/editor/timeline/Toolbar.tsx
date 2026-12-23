@@ -15,6 +15,7 @@ import { Button, IconButton, Menu, Slider, type MenuEntry } from '../../ui';
 import { addMarker, addTransition, deleteTimeline, remove, split, toggleClosedUp, zoomToFit } from '../actions';
 import { findOnTimeline } from '../goTo';
 import { dubLabel, openDub } from '../dub/work';
+import { copyInShape } from '../shape';
 import { openShorter } from '../shorter/ShorterDialog';
 import { openTable } from '../table/TableDialog';
 import { expected, updateLabel } from '../versions/update';
@@ -93,7 +94,7 @@ export function sequenceEntries(): MenuEntry[] {
     ads.length > 0 && { label: `Ad versions (${ads.length})`, items: ads.map((s, i) => line(s, names[i])) },
     'line',
     { label: 'New sequence', icon: <Plus size={14} />, items: ['9:16', '4:5', '1:1', '16:9'].map((aspect) => ({ label: { '9:16': 'Vertical 9:16', '4:5': 'Feed 4:5', '1:1': 'Square 1:1', '16:9': 'Wide 16:9' }[aspect]!, run: () => void run('create_sequence', { name: `Sequence ${all.length + 1}`, aspect }) })) },
-    { label: 'Copy into another shape', items: ['9:16', '4:5', '1:1', '16:9'].map((aspect) => ({ label: aspect, run: () => void run('duplicate_sequence', { aspect }) })) },
+    { label: 'Copy into another shape', items: ['9:16', '4:5', '1:1', '16:9'].map((aspect) => ({ label: aspect, run: () => copyInShape(aspect) })) },
     { label: 'Duplicate', run: () => void run('duplicate_sequence', {}) },
     { label: 'Shorter version', run: openShorter },
     { label: dubLabel(seq), run: () => openDub() },

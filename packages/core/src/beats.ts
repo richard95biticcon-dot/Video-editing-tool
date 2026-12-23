@@ -1,7 +1,25 @@
 /** Where the music has its beats on the timeline. */
 import { secondsToFrames } from './time';
-import { clipEnd, everyRound } from './timeline';
+import { clipEnd, everyRound, roundOf } from './timeline';
 import type { Asset, Clip, Project, Sequence, Track } from './types';
+
+export interface Beat {
+  /** Second of the file, counted on in a song that goes round. */
+  at: number;
+  /** Which of the beats of the file it is. */
+  index: number;
+  /** Counted from the first beat of a bar, or from the first one of all where nobody has looked for bars. */
+  nth: number;
+}
+
+/** The beats of a song as a clip comes past them. */
+export function beatsOn(clip: Clip, asset: Asset, fps: number): Beat[] {
+  const { beats = [], repeats } = asset;
+  const first = repeats ? Math.max(0, beats.findIndex((at) => at >= repeats.one - 0.05)) : 0;
+  const { round = Infinity } = roundOf(asset, clip) ?? {};
+  const count = beats.filter((at) => at < round).length;
+  return everyRound(clip, asset, beats, fps).map((at, i) => ({ at, index: i % count, nth: (i % count) - first }));
+}
 
 export interface Music {
   clip: Clip;
@@ -15,11 +33,11 @@ export const musicOn = (project: Pick<Project, 'assets'>, seq: Sequence): Music[
   return asset && (track.role === 'music' || asset.beats?.length) ? [{ clip, track, asset }] : [];
 }));
 
-/** Frames with a beat, sorted. */
+/** Frames with a beat, sorted. Every second or fourth one begins where the bars do. */
 export function beatFrames(project: Pick<Project, 'assets'>, seq: Sequence, every = 1): number[] {
-  const frames = musicOn(project, seq).flatMap(({ clip, asset }) => (clip.speed <= 0 ? [] : everyRound(clip, asset, asset.beats ?? [], seq.fps).flatMap((beat, i) => {
-    const at = clip.start + secondsToFrames((beat - clip.sourceIn) / clip.speed, seq.fps);
-    return i % every === 0 && at >= clip.start && at < clipEnd(clip) ? [at] : [];
+  const frames = musicOn(project, seq).flatMap(({ clip, asset }) => (clip.speed <= 0 ? [] : beatsOn(clip, asset, seq.fps).flatMap((beat) => {
+    const at = clip.start + secondsToFrames((beat.at - clip.sourceIn) / clip.speed, seq.fps);
+    return beat.nth % every === 0 && at >= clip.start && at < clipEnd(clip) ? [at] : [];
   })));
   return [...new Set(frames)].sort((a, b) => a - b);
 }

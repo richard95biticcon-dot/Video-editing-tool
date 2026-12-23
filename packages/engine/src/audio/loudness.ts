@@ -113,7 +113,8 @@ export function measureLoudness(buffer: AudioBuffer): { integrated: number; loud
   return { integrated: together(blocks) - twice, loudest: lufs(blocks.reduce((a, b) => Math.max(a, b), 0)) - twice, truePeak: db(peak) };
 }
 
-const CEILING = fromDb(-1.05);
+/** dBTP. What platforms ask for, so that the players' own converters do not crackle. */
+const CEILING = -1;
 /** Mixes quieter than this are room noise, and noise is not worth raising by more than this. */
 const SILENT = -50;
 const MOST_GAIN = 24;
@@ -121,10 +122,10 @@ const MOST_GAIN = 24;
 const AHEAD = 12;
 const RELEASE = CELL / (0.15 * RATE);
 
-/** Level at every cell boundary so that nothing passes the ceiling: it eases down before a peak and comes back slowly. */
-function limiterCurve(peaks: Float32Array, gain: number): Float32Array {
+/** Level at every cell boundary so that nothing passes the highest amplitude: it eases down before a peak and comes back slowly. */
+function limiterCurve(peaks: Float32Array, gain: number, highest: number): Float32Array {
   const points = peaks.length + 1;
-  const most = (p: number) => Math.min(1, CEILING / Math.max(1e-9, gain * Math.max(peaks[p - 1] ?? 0, peaks[p] ?? 0)));
+  const most = (p: number) => Math.min(1, highest / Math.max(1e-9, gain * Math.max(peaks[p - 1] ?? 0, peaks[p] ?? 0)));
   const held = new Float32Array(points);
   let level = 1;
   for (let p = 0; p < points; p++) {
@@ -146,13 +147,15 @@ function limiterCurve(peaks: Float32Array, gain: number): Float32Array {
 /** Changes the level of a piece of sound that begins at sample `at`. */
 export type Levelling = (piece: Stereo, at: number, length: number) => void;
 
-/** How to bring a finished mix to its target loudness: with one steady gain, holding the true peaks under -1 dB. */
-export function levelling(sound: Stereo, rate: number, target: number): Levelling {
+/** How to bring a finished mix to its target loudness: with one steady gain, holding the true peaks under a ceiling in dBTP. */
+export function levelling(sound: Stereo, rate: number, target: number, ceiling = CEILING): Levelling {
   const now = integratedLoudness(sound, rate);
+  // The measured peaks are a little lower than the real ones between two samples.
+  const top = fromDb(ceiling - 0.05);
   let boost = now < SILENT ? 0 : Math.min(MOST_GAIN, target - now);
   const highest = boost + 3;
-  const peaks = peaksAbove(sound, CEILING / fromDb(highest));
-  let curve = limiterCurve(peaks, fromDb(boost));
+  const peaks = peaksAbove(sound, top / fromDb(highest));
+  let curve = limiterCurve(peaks, fromDb(boost), top);
   const shape = (piece: Stereo, at: number, length: number) => {
     const gain = fromDb(boost);
     for (let i = 0; i < length; i++) {
@@ -168,10 +171,10 @@ export function levelling(sound: Stereo, rate: number, target: number): Levellin
     const short = target - integratedLoudness(sound, rate, shape);
     if (short < 0.05) break;
     boost = Math.min(highest, boost + short);
-    curve = limiterCurve(peaks, fromDb(boost));
+    curve = limiterCurve(peaks, fromDb(boost), top);
   }
   return shape;
 }
 
 /** Brings a finished mix to its target loudness, in place. */
-export const master = (sound: Stereo, rate: number, target: number): void => levelling(sound, rate, target)(sound, 0, sound.left.length);
+export const master = (sound: Stereo, rate: number, target: number, ceiling?: number): void => levelling(sound, rate, target, ceiling)(sound, 0, sound.left.length);

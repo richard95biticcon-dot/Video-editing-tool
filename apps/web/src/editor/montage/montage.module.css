@@ -1,0 +1,266 @@
+.top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.top > :first-child {
+  flex: none;
+  width: 250px;
+}
+.top > :first-child:only-child {
+  flex: 1;
+}
+.from {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.from > :last-child {
+  width: 72px;
+}
+/* The song, coloured like on the timeline. */
+.song {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--clip-music);
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+}
+.dim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgb(8 10 14 / 0.62);
+}
+.part {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--radius-s);
+  box-shadow: inset 0 0 0 2px var(--text);
+  cursor: grab;
+}
+.part:active {
+  cursor: grabbing;
+}
+.part small {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgb(8 10 14 / 0.72);
+  color: var(--text);
+  font-size: 10.5px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 14px 0 6px;
+}
+.head h3 {
+  font-size: 12px;
+  font-weight: 650;
+}
+.head > span {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.order {
+  width: 190px;
+  margin-left: auto;
+}
+.shots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 136px;
+  margin: 0;
+  padding: 5px;
+  overflow: hidden auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-0);
+  list-style: none;
+}
+.shots.over {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.shots > li {
+  position: relative;
+}
+.shots > li:only-child {
+  flex: 1;
+}
+.shots > li > button:first-child {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-s);
+  touch-action: none;
+}
+.shots > [data-shot] > button:first-child {
+  cursor: grab;
+}
+.thumb {
+  width: 78px;
+  height: 58px;
+}
+.shots b,
+.plan b {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  min-width: 15px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.72);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+.shots [data-left] .thumb {
+  opacity: 0.35;
+}
+.shots [data-dragged] {
+  opacity: 0.4;
+}
+/* Where a dragged shot would go. */
+.shots [data-before]::before,
+.shots [data-after]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.shots [data-after]::after {
+  right: -5px;
+  left: auto;
+}
+.away {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--bg-4);
+  opacity: 0;
+}
+.shots li:hover > .away,
+.away:focus-visible {
+  opacity: 1;
+}
+.shots .add {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 78px;
+  height: 58px;
+  border: 1px dashed var(--line-strong);
+  color: var(--text-3);
+}
+.add:hover {
+  border-color: var(--text-3);
+  color: var(--text);
+}
+.how {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+/* The number beside a row of choices. */
+.how [role='radiogroup'] + * {
+  flex: none;
+  width: 92px;
+}
+.toggles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+/* What would be on the timeline. */
+.plan {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-0);
+}
+.plan > div {
+  position: relative;
+}
+.plan span {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.plan [data-lane='shots'] > span {
+  background: var(--clip-video);
+}
+.plan [data-lane='shots'] > span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 1px 0 0 var(--bg-0);
+  pointer-events: none;
+}
+.plan [data-lane='music'] {
+  margin-top: 2px;
+}
+.plan [data-lane='music'] > span {
+  background: var(--clip-music);
+}
+.none {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  height: 78px;
+  padding: 0 20px;
+  border-radius: var(--radius);
+  background: var(--bg-0);
+  color: var(--text-2);
+  text-align: center;
+  text-wrap: pretty;
+}
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+  margin-right: auto;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.total > span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--text-3);
+}
+.total b {
+  color: var(--text);
+}

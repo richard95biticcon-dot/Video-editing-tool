@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import { factsOf, missingSlots } from './facts';
 import { FACTS, gapsIn, textsIn } from './fields';
 import { PATTERNS } from './patterns';
+import { LITTLE, MUCH } from './testing';
 
 const bottle: Product = {
   ...emptyProduct(), name: 'Halden bottle', competitors: ['Tefal'], proof: [{ id: 'p', kind: 'guarantee', text: 'Free returns for 60 days', source: '' }],
@@ -25,7 +26,17 @@ it('asks for what is missing, each in its own field, and stops when it is there'
 it('says how to put what is there in words that no hook can take', () => {
   expect(gaps(bottle).get('competitors')!.say).toContain('kind of thing');
   expect(gaps({ ...bottle, competitors: [] }).get('competitors')!.say).toBeNull();
-  expect(gaps({ ...bottle, audiences: [{ ...bottle.audiences[0]!, name: 'Premium segment' }] }).get('people')!.say).toContain('home cooks');
+  expect(gaps({ ...bottle, audiences: [{ ...bottle.audiences[0]!, name: 'Premium segment' }] }).get('people')!.say).toContain('Name them as people');
+});
+
+it('asks a shop for candles what a candle needs, with examples of candles', () => {
+  const open = gapsIn(LITTLE.candle, factsOf(LITTLE.candle));
+  const say = (title: string) => open.find((gap) => gap.title === title)?.say;
+  expect(say('What it smells or tastes like')).toContain('fig leaf');
+  expect(say('How long one lasts')).toContain('50 hours');
+  expect(open.map((gap) => gap.field)).toContain('occasion');
+  expect(gapsIn(MUCH.candle, factsOf(MUCH.candle)).map((gap) => gap.title)).not.toContain('What it smells or tastes like');
+  expect(JSON.stringify(open)).not.toMatch(/\bpans?\b/);
 });
 
 it('finds what is typed in a field', () => {

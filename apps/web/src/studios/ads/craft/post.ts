@@ -21,6 +21,8 @@ const PLACES: Record<string, PostPlace> = {
   linkedin: { id: 'linkedin', name: 'LinkedIn', title: 70, most: 600, shows: 150, fields: { title: 'Headline', text: 'Intro text' }, tip: 'Start with the point. Nobody unfolds a warm-up.' },
 };
 export const placesFor = (platformIds: readonly string[]): PostPlace[] => platformIds.flatMap((id) => PLACES[id] ?? []);
+/** All of them, with the platform the ads of a project have to run on to get a text there. */
+export const AD_PLACES: (PostPlace & { runsOn: string })[] = Object.entries(PLACES).map(([runsOn, place]) => ({ ...place, runsOn }));
 
 const sentence = (text: string): string => (/[.?!…]["”]?$/.test(text) ? text : `${text}.`);
 const bare = (text: string): string => text.replace(/[.\s]+$/, '');

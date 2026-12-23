@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { ClaudeButton } from '../../../kit';
 import { cx, plural } from '../../../lib/format';
 import { Button, Dialog, Spinner, Tag, TextArea } from '../../../ui';
+import { examplesOf } from '../craft/examples';
 import { alreadyThere, type FactField, type FoundFact } from '../craft/found';
 import { hostOf } from '../craft/page';
 import { StageScale } from '../parts/Stage';
@@ -35,6 +36,8 @@ export function ReadDialog() {
   const [awareness, setAwareness] = useState<Awareness>('problem');
   const groups = useMemo(() => GROUPS.map((g) => ({ ...g, facts: facts.filter((f) => g.fields.includes(f.field)) })).filter((g) => g.facts.length), [facts]);
   if (!open || !page) return null;
+  const read = Object.fromEntries((['name', 'category', 'description', 'price'] as const).flatMap((field) => { const found = facts.find((f) => f.field === field); return found ? [[field, found.text]] : []; }));
+  const like = examplesOf({ ...ad.product, ...read });
   const chosen = facts.filter((f) => f.on).length + people.filter((p) => p.on).length;
   const shots = pictures.filter((p) => p.on).length;
   const asks = !ad.product.audiences.length && !people.length;
@@ -84,8 +87,8 @@ export function ReadDialog() {
           {asks && (
             <section className={css.ask}>
               <h3>Two things no page knows</h3>
-              <label>Who is it for?<input className={css.input} value={who} placeholder="People who cook every evening" onChange={(e) => setWho(e.target.value)} onKeyDown={(e) => e.stopPropagation()} /></label>
-              <label>What bothers them today?<TextArea rows={2} value={bothers} placeholder={'Eggs stick to the pan\nA new pan every two years'} onChange={(e) => setBothers(e.target.value)} onKeyDown={(e) => e.stopPropagation()} /></label>
+              <label>Who is it for?<input className={css.input} value={who} placeholder={like.people} onChange={(e) => setWho(e.target.value)} onKeyDown={(e) => e.stopPropagation()} /></label>
+              <label>What bothers them today?<TextArea rows={2} value={bothers} placeholder={like.pains.slice(0, 2).join('\n')} onChange={(e) => setBothers(e.target.value)} onKeyDown={(e) => e.stopPropagation()} /></label>
               <div>How much do they know already?<StageScale value={awareness} onChange={setAwareness} /></div>
             </section>
           )}

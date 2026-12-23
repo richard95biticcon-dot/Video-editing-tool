@@ -1,24 +1,27 @@
 /** What can be put on clips and on the timeline: effects, looks, moves, transitions, titles, caption styles and elements, and what the person saved. */
-import { CAPTION_PRESETS, EFFECTS, LOOKS, TITLE_PRESETS, TRANSITIONS, exactFps, findClip, needsClips, type Clip, type ShelfItem } from '@cutroom/core';
+import { AIRY, CAPTION_PRESETS, EFFECTS, LOOKS, TITLE_PRESETS, TRANSITIONS, exactFps, findClip, needsClips, type Clip, type ShelfItem } from '@cutroom/core';
 import { AudioLines, Blend, Bookmark, Captions, Layers, ListRestart, Move, Music, Palette, Shapes, SplitSquareHorizontal, Type, WandSparkles } from 'lucide-react';
 import { modelsFor } from '../ai/generate';
 import { targets } from '../editor/actions';
 import { addMusic, builtIns, put } from '../editor/panels/audio/sounds';
 import { meant } from '../editor/pairs';
 import { captionTrack } from '../editor/panels/captions/lines';
-import { applyEffect, applyLook, applyMotion, hasEffect, hasLook, hasMotion } from '../editor/panels/effects/apply';
+import { applyLook, applyMotion, hasEffect, hasLook, hasMotion, toggleEffect, wearing } from '../editor/panels/effects/apply';
 import { findMoves, missing, SLOTS } from '../editor/panels/effects/find';
 import { add, addAdjustment, addColor } from '../editor/panels/elements/apply';
 import { COMBINATIONS, LOGO, SHAPES, type Element } from '../editor/panels/elements/build';
 import { GRAPHICS } from '../editor/panels/elements/graphics';
 import { MARKS } from '../editor/panels/elements/marks';
+import { ROUTE } from '../editor/panels/elements/route';
 import { SCENES } from '../editor/panels/elements/readyScenes';
 import { signOffs } from '../editor/panels/elements/signoffs';
 import { stickerGroups } from '../editor/panels/elements/stickers';
 import { useElements } from '../editor/panels/elements/store';
+import { layersAt } from '../editor/panels/subject';
 import { addTitle } from '../editor/panels/text/place';
 import { choose, hasType } from '../editor/panels/transitions/apply';
 import { currentCut, selectedCuts, type Cut } from '../editor/panels/transitions/cuts';
+import { sinceChosen } from '../editor/panels/transitions/store';
 import { clock } from '../lib/format';
 import type { Mode } from '../lib/router';
 import { runMacro, stepsInLine, useMacroKeys } from '../macros';
@@ -38,7 +41,7 @@ const subjects = (): Clip[] => targets().flatMap((id) => findClip(getSequence(),
 function cuts(): Cut[] {
   const { focus, selection, apart } = useProjectStore.getState();
   if (meant(getProject(), selection, apart).clips.length > 1) return selectedCuts(getSequence(), selection);
-  const cut = currentCut(getSequence(), focus, selection, currentFrame());
+  const cut = currentCut(getSequence(), focus, selection, currentFrame(), sinceChosen());
   return cut ? [cut] : [];
 }
 
@@ -83,6 +86,7 @@ export function ingredients(): Entry[] {
   const aimed = cuts();
   const seq = getSequence();
   const nobody = !clips.length && NOBODY;
+  const [layers, chosen] = [layersAt(currentFrame()), useProjectStore.getState().selection.length > 0];
   const where = aimed.length > 1 ? `on ${aimed.length} cuts` : `at ${clock((aimed[0]?.at ?? 0) / exactFps(seq.fps))}`;
   const sounds = builtIns(modelsFor('sound-effect'), 'sound');
   const music = builtIns(modelsFor('music'), 'mood');
@@ -91,7 +95,7 @@ export function ingredients(): Entry[] {
     ...under('Transitions', SplitSquareHorizontal, TRANSITIONS.map((t) => ({
       id: `transition.${t.id}`, label: t.name, detail: `${hasType(aimed, t.id) ? `Is ${where} already. This takes it off again.` : `Goes ${where}.`} ${t.about}`, words: `transition ${t.group} cut`, blocked: !aimed.length && 'There is no cut to put it on yet. Split a clip first.', run: () => choose('cut', cuts(), t.id),
     }))),
-    ...under('Effects', WandSparkles, also(EFFECTS.map((e) => ({ id: `effect.${e.id}`, label: e.name, detail: state(hasEffect(clips, e.id), e.about), words: `effect filter ${e.group}`, blocked: nobody, run: () => applyEffect(subjects(), e.id) })))),
+    ...under('Effects', WandSparkles, also(EFFECTS.map((e) => ({ id: `effect.${e.id}`, label: e.name, detail: state(hasEffect(wearing(e.id, clips, layers, chosen), e.id), e.about), words: `effect filter ${e.group}`, blocked: !AIRY.has(e.id) && nobody, run: () => toggleEffect(e.id, subjects()) })))),
     ...under('Looks', Palette, also(LOOKS.map((l) => ({ id: `look.${l.id}`, label: l.name, detail: state(hasLook(clips, l.id), l.use), words: 'look lut colour color grade filter', blocked: nobody, run: () => applyLook(subjects(), l.id) })))),
     ...under('Motion', Move, SLOTS.flatMap(({ value, title }) => findMoves('', value).map((m) => ({
       id: `motion.${value}.${m.id}`, label: `${m.name}: ${title.toLowerCase()}`, detail: state(hasMotion(clips, value, m.id), m.about), words: 'motion animation animate move entrance exit', blocked: nobody || missing(m, clips), run: () => applyMotion(subjects(), value, m.id),
@@ -103,7 +107,7 @@ export function ingredients(): Entry[] {
       ...music.choices.map(({ value, label, about }): Row => ({ id: `music.${value}`, label: `Music: ${label}`, detail: about ?? 'Built in and free. As long as the video.', words: 'music song beat background built in', icon: Music, run: () => void addMusic(music.model!, value, label) })),
     ]),
     ...under('Elements', Shapes, [
-      ...GRAPHICS.map(element('graphic card overlay')), ...MARKS.map(element('mark drawn by hand draw annotate')), ...SCENES.map(element('overlay')), ...COMBINATIONS.map(element('layout combination')), ...also(SHAPES.map(element('shape'))),
+      ...GRAPHICS.map(element('graphic card overlay')), ...MARKS.map(element('mark drawn by hand draw annotate')), element('draw')(ROUTE), ...SCENES.map(element('overlay')), ...COMBINATIONS.map(element('layout combination')), ...also(SHAPES.map(element('shape'))),
       ...stickerGroups(useElements.getState()).flatMap((g) => g.all).map((sticker): Row => ({ ...element('emoji')(sticker), label: `Sticker: ${sticker.name}`, run: () => void add(sticker) })),
       ...signOffs(useElements.getState()).map((way): Row => ({ ...element('ending closing brand')(way), label: `Sign-off: ${way.name}`, run: () => void add(way) })),
       { ...element('brand watermark')(LOGO), blocked: !getProject().brand.logoAssetId && 'Put your logo in the brand kit first.' },
@@ -113,4 +117,4 @@ export function ingredients(): Entry[] {
   ];
 }
 
-const ALL = new Map([...GRAPHICS, ...MARKS, ...SCENES, ...COMBINATIONS, ...SHAPES, LOGO].map((e) => [e.id, e]));
+const ALL = new Map([...GRAPHICS, ...MARKS, ROUTE, ...SCENES, ...COMBINATIONS, ...SHAPES, LOGO].map((e) => [e.id, e]));

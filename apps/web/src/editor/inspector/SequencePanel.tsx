@@ -8,7 +8,7 @@ import { copyChaptersOf } from '../../export/posts';
 import { clock, plural } from '../../lib/format';
 import { inOrder, shortNames } from '../../lib/names';
 import { withKeys } from '../../lib/shortcuts';
-import { showError, toast } from '../../state/app';
+import { showError } from '../../state/app';
 import { getSequence, liveEdit, run, setFocus, useProject, useSequence } from '../../state/project';
 import { seek } from '../../state/transport';
 import { setView, useView } from '../../state/view';
@@ -17,6 +17,7 @@ import { addChapter, addMarker, deleteTimeline, markRange } from '../actions';
 import { LiveCameras } from '../cameras/CamerasSection';
 import { CoverSection } from '../cover/CoverSection';
 import { lookAsSet } from '../preview/lookAt';
+import { copyInShape, cutOffIn, cutOffWords, reshape, showWhole } from '../shape';
 import { openTable } from '../table/TableDialog';
 import { updateLabel } from '../versions/update';
 import { openVersions } from '../versions/VersionsDialog';
@@ -83,12 +84,6 @@ const USES = [{ value: 'post', label: 'A post' }, { value: 'ad', label: 'An ad' 
 
 const shapeOf = ({ width, height }: Pick<Sequence, 'width' | 'height'>): string | null => Object.entries(ASPECTS).find(([, a]) => a.width * height === a.height * width)?.[0] ?? null;
 
-function reshape(aspect: string): void {
-  if (!run('set_sequence', { aspect: aspect as NonNullable<CommandInput<'set_sequence'>['aspect']> })) return;
-  const filmed = getSequence().tracks.some((t) => t.clips.some((c) => c.kind === 'video' && c.assetId));
-  if (filmed) toast(`The frame is ${aspect} now.`, { life: 9000, detail: 'Footage that fills it is cut off at other sides than before, so people may be out of the picture.', action: { label: 'Follow people', run: () => void followPeople().catch(showError) } });
-}
-
 /** Where a video runs. Somebody may have looked at another app before. */
 function setPlace(where: Pick<CommandInput<'set_sequence'>, 'placement' | 'runsAs'>): void {
   if (run('set_sequence', where)) lookAsSet();
@@ -126,7 +121,24 @@ function FrameSection({ seq }: { seq: Sequence }) {
       </SelectRow>
       <ChoiceRow label="Runs as" words="ad post organic boosted safe zone" title="Apps cover more of an ad: a longer text and a button" options={USES} property={plain<string>(ad ? 'ad' : 'post', (use) => setPlace({ runsAs: use as 'ad' | 'post' }), settled)} />
       <Part words="shape size"><p className={css.note}>Everything keeps its place in the frame when the shape changes. Footage that fills the frame is cropped again.</p></Part>
+      <CutOffPart seq={seq} />
     </Section>
+  );
+}
+
+/** Upright films in a wide video and the like: how much of them is gone, and two ways out. */
+function CutOffPart({ seq }: { seq: Sequence }) {
+  const project = useProject((p) => p);
+  const cut = useMemo(() => cutOffIn(project, seq), [project, seq]);
+  if (!cut) return null;
+  return (
+    <Part words="cut off cropped whole blur blurred background bars sides upright vertical follow people">
+      <p className={css.note}>{cutOffWords(cut)}</p>
+      <div className={css.actions}>
+        <Button size="sm" title="A blurred copy of each shot fills the rest of the frame" onClick={() => showWhole()}>Show them whole</Button>
+        <Button size="sm" title="Moves the picture with whoever is in it" onClick={() => void followPeople().catch(showError)}>Follow people</Button>
+      </div>
+    </Part>
   );
 }
 
@@ -225,9 +237,6 @@ function VersionSection({ seq }: { seq: Sequence }) {
   const facts = variant ? [
     ['Angle', angles.find((a) => a.id === variant.angleId)?.title], ['Hook', hooks.find((h) => h.id === variant.hookId)?.verbal], ['Script', scripts.find((s) => s.id === variant.scriptId)?.title],
   ].filter((fact): fact is [string, string] => !!fact[1]) : [];
-  const make = (aspect: string) => {
-    if (run('duplicate_sequence', { aspect: aspect as NonNullable<CommandInput<'duplicate_sequence'>['aspect']> })) toast(`This is the ${aspect} version.`, { tone: 'ok', detail: 'The one it was made from stays as it is.', life: 9000, action: { label: 'Follow people', run: () => void followPeople().catch(showError) } });
-  };
   return (
     <Section id="seq.versions" title="Versions" words="variant duplicate format hook angle" summary={others.length ? plural(others.length, 'other') : undefined}>
       {facts.map(([label, text]) => <Part key={label} words={`${label} ${text}`}><p className={css.told}><b>{label}</b><span title={text}>{text}</span></p></Part>)}
@@ -246,7 +255,7 @@ function VersionSection({ seq }: { seq: Sequence }) {
       </Part>
       <Part words="make a version in another shape duplicate aspect">
         <p className={css.note}>A copy in another shape:</p>
-        <div className={css.actions}>{SHAPES.filter((s) => s.value !== shape).map((s) => <Button key={s.value} size="sm" title={s.title} onClick={() => make(s.value)}>{s.value}</Button>)}</div>
+        <div className={css.actions}>{SHAPES.filter((s) => s.value !== shape).map((s) => <Button key={s.value} size="sm" title={s.title} onClick={() => copyInShape(s.value)}>{s.value}</Button>)}</div>
       </Part>
       <Part words="fill from a table csv spreadsheet rows products prices">
         <div className={css.actions}><Button size="sm" title="One version for every product, price or city in a spreadsheet" onClick={() => openTable(seq.id)}>Fill from a table</Button></div>

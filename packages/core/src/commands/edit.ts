@@ -3,7 +3,7 @@ import { original } from 'immer';
 import { z } from 'zod';
 import { canReplace, soundsOf, soundWithin, spareTake } from '../alternates';
 import { backgroundLevel, UNMEASURED } from '../ambience';
-import { follow, goAlong, isKeptClosed, mainTrack, nearestCut, openedBy, reorder } from '../closed';
+import { follow, goAlong, isKeptClosed, mainTrack, nearestCut, reorder } from '../closed';
 import { makeClip, makeSequence, makeTrack } from '../defaults';
 import { clipAtFrame } from '../evaluate';
 import { bringsVoice } from '../filmed';
@@ -26,7 +26,11 @@ import { exactFps } from '../time';
 import type { Asset, Clip, Sequence, SpeedPoint, Track, TrackRole } from '../types';
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
+import { makeRoom } from './room';
 import { alone, at, beat, clipIds, fit, motionLoop, ripple, toEnd, trackRole } from './schemas';
+
+/** A clip of no more frames than this is a leftover of cutting, and would flash by. */
+const SCRAP = 2;
 
 const ROLE_FOR_ASSET: Partial<Record<NonNullable<Asset['role']>, TrackRole>> = { voiceover: 'voice', music: 'music', sfx: 'sfx', logo: 'overlay', cutout: 'overlay' };
 
@@ -46,7 +50,7 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
   // A new graphic or b-roll goes in front of the others there. A free place behind a full scene would hide it.
   const covered = (t: Track) => (t.role === 'overlay' || t.role === 'broll') && seq.tracks.slice(seq.tracks.indexOf(t) + 1).some((o) => o.role === t.role && !o.hidden && !isFree(o, clip.start, clipEnd(clip)));
   if (track && opts.mode === 'append') clip.start = track.clips.length ? clipEnd(track.clips[track.clips.length - 1]!) : 0;
-  else if (track && opts.mode === 'insert') openGap(openedBy(seq, [track], ctx.editableTracks()), clip.start, clip.duration, ctx.fps, ctx.clipId);
+  else if (track && opts.mode === 'insert') makeRoom(ctx, [track], clip.start, clip.duration);
   else if (track && opts.mode === 'overwrite') clearRange(track, clip.start, clipEnd(clip), ctx.fps, ctx.clipId);
   else if (!track || !isFree(track, clip.start, clipEnd(clip)) || (!opts.track && covered(track))) {
     const lane = opts.track ? opts.track.role : opts.role;
@@ -624,7 +628,11 @@ export const editCommands = [
 
       if (input.mode === 'insert') {
         let start = earliest + delta;
-        for (const { from, clip } of [...plan].sort((a, b) => b.clip.start - a.clip.start)) {
+        // What lies over the shots that move goes along with them.
+        ctx.following(plan.flatMap((m) => [m.from, m.dest]), 'all');
+        for (const { from, dest, clip } of [...plan].sort((a, b) => b.clip.start - a.clip.start)) {
+          // On a track of its own everything belongs to a moment, and stays there when one of them goes into the story.
+          if (from !== dest && from.role !== 'main') continue;
           closeGap([from], clipEnd(clip), clip.duration);
           if (from === plan[0]!.dest && clip.start < start) start = Math.max(0, start - clip.duration);
         }
@@ -639,10 +647,13 @@ export const editCommands = [
           clip.start += delta;
           if (input.mode === 'place' && !isFree(dest, clip.start, clipEnd(clip))) throw new CommandError(`"${dest.name}" is occupied there.`, 'Use mode "insert" to push clips along, "overwrite" to replace them, or another track.');
         }
+        const there = [...new Set(plan.map((m) => m.dest))].filter((t) => t.role !== 'captions').map((track) => ({ track, clips: [...track.clips] }));
         for (const { dest, clip } of plan) {
           clearRange(dest, clip.start, clipEnd(clip), ctx.fps, ctx.clipId, ids);
           insertClip(dest, clip);
         }
+        const gone = there.flatMap(({ track, clips }) => clips.filter((c) => !track.clips.some((now) => now.id === c.id)));
+        if (gone.length) ctx.note(`${gone.length > 1 ? `${gone.length} clips are` : `"${gone[0]!.name}" is`} gone, because ${gone.length > 1 ? 'they were' : 'it was'} covered completely. ${ctx.actor === 'ai' ? 'Mode "insert" makes room instead.' : `Undo brings ${gone.length > 1 ? 'them' : 'it'} back.`}`);
       }
       return ctx.describe(input.clipIds[0]!);
     },
@@ -822,7 +833,7 @@ export const editCommands = [
       const end = Math.max(...sources.map((s) => clipEnd(s.clip)));
       const target = input.at !== undefined ? ctx.frames(input.at) : end;
       const copies = sources.map(({ clip, track }) => ({ track: destination(track), clip: clone(clip) }));
-      if (input.mode === 'insert') openGap(openedBy(ctx.seq, copies.map((c) => c.track), ctx.editableTracks()), target, end - start, ctx.fps, ctx.clipId);
+      if (input.mode === 'insert') makeRoom(ctx, copies.map((c) => c.track), target, end - start);
       const links = new Map<string, string>();
       const inRow = goesInRow(ctx, copies.map((c) => c.track), input.mode);
       untie(copies.map((c) => c.clip));
@@ -872,13 +883,22 @@ export const editCommands = [
       const frame = ctx.frames(input.at);
       if (clip.kind !== 'video') throw new CommandError('Only video clips can be frozen.');
       if (frame < clip.start || frame >= clipEnd(clip)) throw new CommandError(`${ctx.seconds(frame)} s is not inside that clip.`, `It runs from ${ctx.seconds(clip.start)} to ${ctx.seconds(clipEnd(clip))} s.`);
-      const time = sourceTimeAt(clip, frame - clip.start, ctx.fps);
+      // A frame or two left over beside it would flash by, so close to an end it holds the very first or the very last picture.
+      const end = frame - clip.start <= SCRAP ? 'In' : clipEnd(clip) - frame <= SCRAP ? 'Out' : null;
+      const shown = end ? (end === 'In' ? 0 : clip.duration - 1) : frame - clip.start;
+      const from = end ? (end === 'In' ? clip.start : clipEnd(clip)) : frame;
+      const time = sourceTimeAt(clip, shown, ctx.fps);
       const length = Math.max(1, ctx.frames(input.seconds));
       // Everything that was moving stops where it is.
-      const still = clone(clipAtFrame(clip, frame - clip.start));
-      openGap(openedBy(ctx.seq, [track], ctx.editableTracks()), frame, length, ctx.fps, ctx.clipId);
-      Object.assign(still, { id: ctx.clipId(), name: `${clip.name} (freeze)`, start: frame, duration: length, sourceIn: time, speed: 0, reversed: false, keyframes: {}, origin: ctx.actor });
+      const still = clone(clipAtFrame(clip, shown));
+      makeRoom(ctx, [track], from, length);
+      Object.assign(still, { id: ctx.clipId(), name: `${clip.name} (freeze)`, start: from, duration: length, sourceIn: time, speed: 0, reversed: false, keyframes: {}, origin: ctx.actor });
       for (const key of ['ramp', 'linkId', 'transitionIn', 'transitionOut', 'motionIn', 'motionOut'] as const) delete still[key];
+      // The way the clip came or went is the way the held picture comes or goes now.
+      if (end) for (const key of [`transition${end}`, `motion${end}`] as const) {
+        if (clip[key]) Object.assign(still, { [key]: clip[key] });
+        delete clip[key];
+      }
       still.audio.muted = true;
       insertClip(track, still);
       return ctx.describe(still.id);

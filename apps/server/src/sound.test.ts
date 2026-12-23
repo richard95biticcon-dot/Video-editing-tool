@@ -139,6 +139,21 @@ describe('beats', () => {
     for (const [i, time] of found.beats.slice(1).entries()) expect(Math.abs(time / beat - Math.round(time / beat)) * beat, `beat ${i + 1}`).toBeLessThan(0.02);
   });
 
+  it('say where the music is quiet and where it is full', async () => {
+    const hiss = noise();
+    // A held chord for eight seconds, and then drums with it.
+    const song = (t: number) => {
+      const since = t % 0.5;
+      const drums = 0.5 * Math.exp(-since * 19) * tone(since, 60) + 0.2 * Math.exp(-(t % 0.25) * 90) * hiss();
+      return (t < 8 ? 0.05 * Math.exp(-since * 4) : drums) + 0.12 * tone(t, [220, 196, 174.6, 261.6][Math.floor(t / 2) % 4]!);
+    };
+    const { beats, drive } = (await findBeats(wav('grows.wav', 16, song)))!;
+    expect(drive).toHaveLength(beats.length);
+    const part = (from: number, to: number) => drive.filter((_, i) => beats[i]! >= from && beats[i]! < to);
+    expect(Math.max(...part(1, 7))).toBeLessThan(Math.min(...part(9, 15)) - 20);
+    expect(drive.every((d) => Number.isInteger(d) && d >= 0 && d <= 100)).toBe(true);
+  });
+
   it('are not invented in speech, noise and silence', async () => {
     const hiss = noise();
     expect(await findBeats(wav('hiss.wav', 8, () => 0.2 * hiss()))).toBeNull();

@@ -5,7 +5,7 @@ import { useKeyChoice } from '../../keys/store';
 import { dragPointer, type Handlers } from '../../lib/pointer';
 import { printCombo } from '../../lib/shortcuts';
 import { toast } from '../../state/app';
-import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, resetGesture, run, runTogether, select, setFocus, updateGesture, updateGestureMany, useProjectStore } from '../../state/project';
+import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, resetGesture, run, runTogether, select, setFocus, undo, updateGesture, updateGestureMany, useProjectStore } from '../../state/project';
 import { currentFrame, seek } from '../../state/transport';
 import { useView } from '../../state/view';
 import { selectForward } from '../actions';
@@ -15,6 +15,7 @@ import { edgeOf, joined } from '../panels/transitions/cuts';
 import { canPart, cutAt, leadAt, trimEdit, type Side, type Subject } from '../trim/cut';
 import { endPassing, showPassing } from '../trim/store';
 import { yToLevel } from './ClipPicture';
+import { coveredBy, coverWords, shotBehind } from './covers';
 import { snap, snapPoints } from './geometry';
 import { clearDragUi, contentY, edgeScroll, frameAt, laneX, ppf, secondsOf, signed, trackAt, useDragUi } from './view';
 
@@ -88,9 +89,19 @@ function movingClips(e: Down, clip: Clip, track: Track, choose: boolean): Handle
   const earliest = Math.min(...clips.map((c) => c.clip.start));
   const edges = [...new Set(clips.flatMap((c) => [c.clip.start, clipEnd(c.clip)]))];
   const moved = travel(e);
+  const laid = track.clips.filter((c) => moving.has(c.id));
+  const block = { start: laid[0]!.start, duration: clipEnd(laid.at(-1)!) - laid[0]!.start };
+  // Without a hole in it, and with nothing else that begins earlier, it can go between two shots as one.
+  const solid = block.start === earliest && laid.reduce((sum, c) => sum + c.duration, 0) === block.duration;
   let copying = false;
   let zone: 'video' | 'audio' | null = null;
   let landing = earliest;
+  let lost: Clip[] = [];
+  let where: { trackId?: string; alone?: true } = {};
+  const put = (go: typeof run, to: number, mode: 'overwrite' | 'insert'): void => {
+    if (copying) go('duplicate_clips', { clipIds: ids, at: secondsOf(to), mode, ...where });
+    else go('move_clips', { clipIds: ids, to: secondsOf(to), mode, ...where });
+  };
 
   return {
     start: () => {
@@ -105,27 +116,37 @@ function movingClips(e: Down, clip: Clip, track: Track, choose: boolean): Handle
       landing = Math.max(0, earliest + delta);
       const under = trackAt(y);
       zone = under === 'above' && track.kind === 'video' ? 'video' : under === 'below' && track.kind === 'audio' ? 'audio' : null;
-      ui({ guide: at, zone, hint: { x, y, text: zone ? 'New track' : `${signed(landing - earliest)}${copying ? '  copy' : command(event) ? '  insert' : ''}` } });
+      lost = [];
       if (zone) {
+        ui({ guide: at, zone, hint: { x, y, text: 'New track' } });
         resetGesture();
         return;
       }
-      const onto = typeof under === 'object' && under.kind === track.kind && !under.locked ? under : track;
-      const where = { ...(onto.id === track.id ? {} : { trackId: onto.id }), ...(alone ? { alone } : {}) };
-      if (copying) updateGesture('duplicate_clips', { clipIds: ids, at: secondsOf(landing), mode: command(event) ? 'insert' : 'overwrite', ...where });
-      else updateGesture('move_clips', { clipIds: ids, to: secondsOf(landing), mode: command(event) ? 'insert' : 'overwrite', ...where });
-      const by = landing - earliest;
-      const laid = track.clips.filter((c) => moving.has(c.id));
-      const covered = command(event) ? [] : onto.clips.filter((c) => (copying || !moving.has(c.id)) && laid.some((l) => l.start + by <= c.start && clipEnd(l) + by >= clipEnd(c)));
-      if (covered.length) ui({ hint: { x, y, text: signed(landing - earliest), keys: `${covered.length > 1 ? `${covered.length} clips go` : `"${covered[0]!.name}" goes`}. ${printCombo('mod')} makes room instead.` } });
-      // On a track without gaps it goes between two others, which is not where the pointer is.
-      if (isKeptClosed(seq, onto)) ui({ guide: null, hint: { x, y, text: copying ? 'copy' : signed(findClip(getSequence(), clip.id)!.clip.start - clip.start) } });
+      // As it was before the drag: what is on screen now has been covered already.
+      const onto = (typeof under === 'object' && under.kind === track.kind && !under.locked && seq.tracks.find((t) => t.id === under.id)) || track;
+      where = { ...(onto.id === track.id ? {} : { trackId: onto.id }), ...(alone ? { alone } : {}) };
+      const [closed, there, by] = [isKeptClosed(seq, onto), onto.clips.filter((c) => copying || !moving.has(c.id)), landing - earliest];
+      // At a cut of the story a shot goes between the two others. Anywhere else it lies over what is there.
+      const reach = event.shiftKey || !useView.getState().snapping ? 0 : REACH / ppf();
+      const behind = solid && !closed && onto.role === 'main' && !command(event) ? shotBehind(there, { ...block, start: earliest + Math.max(-earliest, moved(x)) }, reach) : undefined;
+      if (behind) landing = behind.start;
+      put(updateGesture as typeof run, landing, behind || command(event) ? 'insert' : 'overwrite');
+      // Between two others, which is not where the pointer is.
+      if (closed) return ui({ guide: null, zone, hint: { x, y, text: copying ? 'copy' : signed(findClip(getSequence(), clip.id)!.clip.start - clip.start) } });
+      const how = copying ? '  copy' : command(event) ? '  insert' : '';
+      if (behind) return ui({ guide: null, zone, hint: { x, y, text: `In front of "${behind.name}"${how}` } });
+      const covered = command(event) ? null : coveredBy(there, laid.map((c) => ({ start: c.start + by, duration: c.duration })));
+      const words = covered && coverWords(covered, secondsOf);
+      lost = covered?.gone ?? [];
+      ui({ guide: at, zone, hint: { x, y, text: `${signed(by)}${how}`, ...(words ? { keys: `${words}. ${printCombo('mod')} makes room instead.`, warns: lost.length > 0 } : {}) } });
     },
     end: () => {
       clearDragUi();
       if (track.locked) return;
       if (!zone) {
         finishGesture();
+        const [first] = lost;
+        if (first) tellLost(lost, clip, () => put(run, first.start - block.start + earliest, 'insert'));
         return;
       }
       cancelGesture();
@@ -148,6 +169,21 @@ function movingClips(e: Down, clip: Clip, track: Track, choose: boolean): Handle
       cancelGesture();
     },
   };
+}
+
+/** What was covered completely is nowhere to be seen any more. */
+function tellLost(lost: readonly Clip[], under: Clip, makeRoom: () => void): void {
+  const newest = () => useProjectStore.getState().history.past.at(-1)?.id;
+  const step = newest();
+  const many = lost.length > 1;
+  toast(many ? `${lost.length} clips are gone.` : `"${lost[0]!.name}" is gone.`, {
+    life: 12_000, detail: `"${under.name}" lies in ${many ? 'their' : 'its'} place now.`,
+    action: { label: 'Make room instead', run: () => {
+      if (newest() !== step) return void toast('Something else was changed since then.', { detail: 'Undo leads back to it, step by step.' });
+      undo();
+      makeRoom();
+    } },
+  });
 }
 
 /** Pressing on the left or right edge of a clip. */
@@ -398,17 +434,16 @@ function dragPart(e: Down, clip: Clip, track: Track, height: number): void {
 // ---------------------------------------------------------------------------------------------------------------------
 // Transitions
 
-export function pressTransition(e: Down, clip: Clip, where: 'start' | 'end', side: 'left' | 'right' | null): void {
+/** `both`: it lies centred on a cut, so both halves grow together. */
+export function pressTransition(e: Down, clip: Clip, where: 'start' | 'end', end?: { side: 'left' | 'right'; both: boolean }): void {
   if (e.button !== 0) return;
   e.stopPropagation();
   setFocus({ type: 'transition', clipId: clip.id, where });
-  if (!side) return;
+  if (!end) return;
   const transition = where === 'start' ? clip.transitionIn! : clip.transitionOut!;
   const moved = travel(e);
-  // Centred on a cut, both halves grow together.
-  const both = where === 'start' && transition.align === 'center' && clip.start > 0;
   gesture(e, ({ x, y }) => {
-    const frames = Math.max(2, transition.duration + moved(x) * (side === 'left' ? -1 : 1) * (both ? 2 : 1));
+    const frames = Math.max(2, transition.duration + moved(x) * (end.side === 'left' ? -1 : 1) * (end.both ? 2 : 1));
     updateGesture('set_transition', { clipIds: [clip.id], type: transition.type, seconds: Math.min(5, secondsOf(frames)), where });
     ui({ hint: { x, y, text: `${secondsOf(frames).toFixed(2)}s` } });
   });

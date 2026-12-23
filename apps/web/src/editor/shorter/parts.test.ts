@@ -1,6 +1,6 @@
 import { makeAsset, makeClip, makeProject, sequenceDuration, type Project, type Transcripts, type TranscriptWord } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { choose, fit, kept, lengthOf, partsOf, ROOM, type Part } from './parts';
+import { choose, fit, inTime, kept, lengthOf, partsOf, ROOM, type Part } from './parts';
 
 const LINES = ['Most people cut their videos the slow way.', 'I did that for years.', 'Then one tool saved me 4 hours a week.', 'And it does the boring part for you.', 'My editor asked what changed.', 'Try it today with the link below.'];
 
@@ -79,6 +79,49 @@ describe('choosing', () => {
 
   it('keeps one line when even that is longer than asked for', () => {
     expect(choose(parts, 1, length).size).toBe(1);
+  });
+
+  it('fills the length of a reel in which nobody speaks, with different shots from all over it', () => {
+    // Three long shots, twenty short ones and an end card, of six files.
+    const lengths = [4, 4, 4, ...Array.from({ length: 20 }, () => 1), 3];
+    const reel = lengths.map((long, i): Part => {
+      const start = lengths.slice(0, i).reduce((a, b) => a + b, 0);
+      return { id: `s${i}`, start, end: start + long, text: `IMG_${i}.MOV`, said: false, shot: { assetId: `f${i % 6}`, at: 0 } };
+    });
+    const all = 35;
+    const keep = choose(reel, 15, all);
+    const seconds = lengthOf(kept(reel, keep, all));
+    expect(seconds).toBeGreaterThan(14);
+    expect(seconds).toBeLessThanOrEqual(15 + ROOM);
+    expect(keep.has('s0') && keep.has('s23')).toBe(true);
+    const chosen = reel.filter((p) => keep.has(p.id));
+    expect(new Set(chosen.map((p) => p.shot!.assetId)).size).toBe(6);
+    // Not only from its beginning.
+    expect(chosen.filter((p) => p.start > 20 && p.end < 32).length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('knows a video whose shots change on the beat', () => {
+    const cutAt = (...frames: number[]) => {
+      const reel = structuredClone(project);
+      reel.assets['ast_song'] = makeAsset({ id: 'ast_song', kind: 'audio', name: 'song.mp3', role: 'music', duration: 20, beats: Array.from({ length: 40 }, (_, i) => i / 2), bpm: 120 });
+      const { tracks } = reel.sequences[reel.activeSequenceId]!;
+      tracks.find((t) => t.role === 'main')!.clips = frames.slice(1).map((end, i) => makeClip('video', { id: `clp_${i}`, assetId: 'ast_a', name: 'shot', start: frames[i]!, duration: end - frames[i]! }));
+      tracks.find((t) => t.role === 'music')!.clips = [makeClip('audio', { id: 'clp_song', assetId: 'ast_song', name: 'song', start: 0, duration: 540 })];
+      return inTime(reel, reel.sequences[reel.activeSequenceId]!);
+    };
+    expect(cutAt(0, 60, 91, 119, 150, 210)).toBe(true);
+    expect(cutAt(0, 67, 98, 113, 150, 210)).toBe(false);
+    // Two shots say nothing.
+    expect(cutAt(0, 60, 120)).toBe(false);
+    expect(inTime(project, seq)).toBe(false);
+  });
+
+  it('knows what is seen in a silent stretch', () => {
+    const [talk, card] = partsOf(project, seq, {});
+    expect(talk).toMatchObject({ shot: { assetId: 'ast_a', at: 7.5 } });
+    expect(talk).not.toHaveProperty('titled');
+    expect(card).toMatchObject({ titled: true });
+    expect(card).not.toHaveProperty('shot');
   });
 
   it('brings a choice that is too long down to the length, in the order given', () => {

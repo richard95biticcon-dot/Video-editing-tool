@@ -1,11 +1,12 @@
-/** The line that gives cuts a sound: a whoosh, a click or a hit whose loudest moment sits on them. */
+/** The line that gives cuts a sound, a whoosh or a hit for example, whose loudest moment sits on them. */
 import { exactFps, loudestMoment, soundsOnCut, type Loudest } from '@cutroom/core';
 import { useMemo, useState } from 'react';
-import { CUT_SOUNDS, builtIn, cutSounds, soundOnCuts, type CutSound } from '../../../ai/sound';
+import { builtIn, soundOnCuts } from '../../../ai/sound';
 import { usePeaks } from '../../../lib/media';
 import { showError } from '../../../state/app';
 import { getSequence, useProject, useSequence } from '../../../state/project';
-import { ChoiceRow, plain } from '../../inspector/fields';
+import { SelectRow, plain } from '../../inspector/fields';
+import { CUT_SOUNDS, cutSounds, type CutSound } from './kinds';
 
 type Choice = CutSound | 'none';
 const OPTIONS: { value: Choice; label: string }[] = [{ value: 'none', label: 'None' }, ...cutSounds.map((value) => ({ value, label: CUT_SOUNDS[value] }))];
@@ -21,7 +22,8 @@ const done = () => {};
 
 /** `at` holds the frames of the cuts that are meant. */
 export function CutSoundRow({ at }: { at: number[] }) {
-  const made = [useMade('whoosh'), useMade('click'), useMade('impact')].flatMap((s) => s ?? []);
+  // Always the same ones in the same order, as hooks need it.
+  const made = cutSounds.map(useMade).flatMap((s) => s ?? []);
   const loudest: Loudest = Object.fromEntries(made.map((s) => [s.id, s.at]));
   const there = useSequence((seq): Choice | null => {
     const each = at.map((frame) => made.find((s) => s.id === soundsOnCut(seq, frame, loudest)[0]?.clip.assetId)?.sound ?? 'none');
@@ -34,5 +36,5 @@ export function CutSoundRow({ at }: { at: number[] }) {
     setComing(choice);
     soundOnCuts(at.map((frame) => frame / rate), choice === 'none' ? null : choice).catch((error) => showError(error, 'The sound could not be made.')).finally(() => setComing(null));
   };
-  return <ChoiceRow label="Sound" words="whoosh click hit impact effect" title="A sound on the sound effects track, with its loudest moment on the cut" options={OPTIONS} property={plain<Choice>(coming ?? there, choose, done)} />;
+  return <SelectRow label="Sound" words="whoosh click hit impact riser bass drop glitch scratch shutter effect" title="A sound on the sound effects track, with its loudest moment on the cut" options={OPTIONS} property={plain<Choice>(coming ?? there, choose, done)} />;
 }

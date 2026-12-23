@@ -1,5 +1,5 @@
 /** What a ready-made graphic says and how it looks. The rows come from the table that the AI reads as well: packages/core/src/cards. */
-import { cardFields, cardSeconds, cardTemplate, clipEnd, drawnMark, exactFps, fieldsInUse, findClip, givenBy, positionOfSourceTime, sourceSpan, startOf, type CardField, type CardValue, type Clip } from '@cutroom/core';
+import { cardFields, cardSeconds, cardTemplate, clipEnd, drawsItself, exactFps, fieldsInUse, findClip, givenBy, positionOfSourceTime, sourceSpan, startOf, type CardField, type CardValue, type Clip } from '@cutroom/core';
 import { useMemo } from 'react';
 import { AssetSlot } from '../../kit';
 import { getProject, getSequence, runEdits, useProject, useSequence } from '../../state/project';
@@ -107,8 +107,8 @@ function PictureRow({ clips, field }: { clips: Clip[]; field: CardField }) {
 export function showGraphic(clipId: string, what?: CardField | string): void {
   const { clip } = findClip(getSequence(), clipId) ?? {};
   const scene = getProject().sequences[clip?.sequenceId ?? ''];
-  // On its first frame a mark drawn by hand is no more than a dot.
-  if (!clip || !(clip.text ?? clip.card ?? drawnMark(clip.shape?.shape) ?? scene?.scene)) return;
+  // On its first frame a mark drawn by hand or a route is no more than a dot.
+  if (!clip || !(clip.text ?? clip.card ?? (drawsItself(clip.shape?.shape) || scene?.scene))) return;
   const last = clipEnd(clip) - 1 - (clip.motionOut?.duration ?? 0);
   const since = scene ? arrival(scene, typeof what === 'string' ? what : undefined) : clip.card && typeof what === 'object' ? what.appears?.(cardFields(clip.card)) : 0;
   const appears = positionOfSourceTime(clip, since ?? 0, getSequence().fps);

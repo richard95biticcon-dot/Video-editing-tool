@@ -34,7 +34,7 @@ export async function renderMix(options: MixOptions): Promise<AudioBuffer> {
   const level = only && finish ? await levelOf(options, seq) : null;
   const mix = await mixed(options, seq, only);
   if (level) level(mix, 0, mix.left.length);
-  else if (finish) master(mix, RATE, seq.loudness);
+  else if (finish) master(mix, RATE, seq.loudness, options.ceiling);
   return toBuffer(mix, sampleRate);
 }
 
@@ -44,8 +44,8 @@ const levels = new WeakMap<Project, Map<string, Levelling>>();
 async function levelOf(options: MixOptions, seq: Sequence): Promise<Levelling> {
   const known = levels.get(options.project) ?? new Map<string, Levelling>();
   levels.set(options.project, known);
-  const key = [options.sequenceId, options.from, options.to].join();
-  const level = known.get(key) ?? levelling(await mixed(options, seq), RATE, seq.loudness);
+  const key = [options.sequenceId, options.from, options.to, options.ceiling].join();
+  const level = known.get(key) ?? levelling(await mixed(options, seq), RATE, seq.loudness, options.ceiling);
   known.set(key, level);
   return level;
 }

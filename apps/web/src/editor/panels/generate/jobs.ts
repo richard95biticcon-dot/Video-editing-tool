@@ -78,7 +78,7 @@ export const GROUPS: { id: string; label: string; jobs: JobKind[] }[] = [
   },
   {
     id: 'voice', label: 'Voice', jobs: [
-      { id: 'voiceover', label: 'Voiceover', does: ['voiceover'], places: true, prompt: { label: 'Words to speak', example: 'I had this pan for a week before I got it. Then the eggs just slid off.', rows: 6 } },
+      { id: 'voiceover', label: 'Voiceover', does: ['voiceover'], places: true, prompt: { label: 'Words to speak', example: 'I had this for a week before I got it. Now nobody else in the house may touch it.', rows: 6 } },
       { id: 'copy-voice', label: 'Copy a voice', does: ['clone-voice'], places: false },
       { id: 'other-voice', label: 'Change a voice', does: ['change-voice'], places: false, suffix: 'another voice', slots: { audio: { label: 'Recording', hint: 'Its words, pauses and feeling stay', kinds: ['audio', 'video'], sound: true } } },
     ],

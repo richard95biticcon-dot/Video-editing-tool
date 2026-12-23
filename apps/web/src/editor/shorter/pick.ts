@@ -25,7 +25,9 @@ const answer = z.object({
 
 export async function pick(parts: Part[], target: number, length: number, wish: string, signal: AbortSignal): Promise<{ keep: Set<string>; why: string }> {
   const project = getProject();
-  const list = parts.map((p) => `${p.id} (${(p.end - p.start).toFixed(1)} s${p.role ? `, ${p.role}` : ''}${p.said ? '' : ', nobody speaks'}): ${p.text}`).join('\n');
+  // The name of a file says nothing about a shot. What is known about its picture does.
+  const seen = (p: Part) => (p.said ? '' : (project.assets[p.shot?.assetId ?? '']?.description ?? '').slice(0, 200));
+  const list = parts.map((p) => `${p.id} (${(p.end - p.start).toFixed(1)} s${p.role ? `, ${p.role}` : ''}${p.said ? '' : ', nobody speaks'}): ${p.text}${seen(p) && `. Seen: ${seen(p)}`}`).join('\n');
   const question = (note: string) => [
     material('the video, part by part', list),
     `This is ${project.kind === 'ad' ? 'an ad' : project.kind === 'clip' ? 'a clip from a longer recording' : 'a short video'} of ${length.toFixed(1)} seconds. Cut it down to ${target} seconds.`,

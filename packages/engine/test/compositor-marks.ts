@@ -116,3 +116,45 @@ test('an outline goes around the line and not over it', async () => {
   // In the middle, where both strokes cross, there is only the colour of the pen.
   for (const [x, y] of [[0, 0], [2, 2], [-2, -2], [-2, 2]] as const) assert(pixels.at(SIDE / 2 + x, SIDE / 2 + y)[0] < 20, 'the outline runs through the mark');
 });
+
+/** A way over the picture, as the edit draws it. */
+const route = (input: object): Clip => {
+  const start = scene([clip('image', { assetId: 'day', duration: 90 })], library.assets);
+  const { project, output } = runCommand({ ...start.project, activeSequenceId: start.seq.id }, 'add_route', { places: [{ x: -0.35, y: 0.3 }, { x: 0, y: -0.2 }, { x: 0.35, y: 0.25 }], at: 0, duration: 3, ...input });
+  return project.sequences[start.seq.id]!.tracks.flatMap((t) => t.clips).find((c) => c.id === output.clipId)!;
+};
+
+test('a route grows from place to place, and is all there in the end', async () => {
+  for (const line of ['solid', 'dashed', 'dotted']) {
+    const made = route({ line, traveller: 'none', color: '#000000', outline: { width: 0 }, in: { id: 'draw', seconds: 2 } });
+    const amounts = [];
+    for (const frame of [0, 10, 20, 30, 40, 50, 60]) amounts.push(ink(await paper(made, frame)));
+    // While a place pops up it is a little too large for a moment.
+    assert(amounts.slice(1).every((a, i) => a > amounts[i]! * 0.98), `a ${line} way shrinks while it grows: ${amounts.map((a) => a.toFixed(4))}`);
+    assert(amounts[3]! < amounts[6]! * 0.7, `a ${line} way is there too early`);
+    assert((await paper(made, 60)).largest(await paper(route({ line, traveller: 'none', color: '#000000', outline: { width: 0 }, in: null }))) === 0, `a ${line} way is not whole at the end`);
+  }
+});
+
+test('a plane looks where it flies, and a car does not drive on its roof', async () => {
+  const there = { places: [{ x: -0.3, y: 0 }, { x: 0.3, y: 0 }], way: 'straight', line: 'solid', stops: false, color: '#000000', outline: { width: 0 }, in: null };
+  const back = { ...there, places: there.places.toReversed() };
+  const halfway = (input: object): Clip => {
+    const made = route(input);
+    return { ...made, shape: { ...made.shape!, drawn: 0.5 } };
+  };
+  for (const traveller of ['plane', 'car', 'train', 'boat']) {
+    const [one, other] = [halfway({ ...there, traveller }), halfway({ ...back, traveller })];
+    const mirrored = { ...one, transform: { ...one.transform, flipX: true } };
+    near((await paper(other)).difference(await paper(mirrored)), 0, 0.06, `${traveller} on its way back`);
+  }
+});
+
+test('contact sheet: routes and what travels along them', async () => {
+  const cells = [];
+  for (const traveller of ['plane', 'car', 'train', 'boat', 'pin', 'dot']) {
+    const made = route({ traveller, ahead: true, line: traveller === 'car' ? 'solid' : traveller === 'boat' ? 'dotted' : 'dashed', way: traveller === 'train' ? 'straight' : traveller === 'dot' ? 'arch' : 'curved' });
+    for (const [i, frame] of [6, 30, 80].entries()) cells.push({ name: `${traveller} ${i + 1}`, image: (await draw(on(made, i % 2 ? 'night' : 'day'), library, 540, 540, frame)).canvas() });
+  }
+  await shot('m-routes.png', contactSheet(cells, 6, 320));
+});

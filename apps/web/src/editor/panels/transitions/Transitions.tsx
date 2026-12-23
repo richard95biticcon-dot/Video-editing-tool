@@ -1,8 +1,8 @@
-import { TRANSITIONS, exactFps, transitionDef, type TransitionDef } from '@cutroom/core';
+import { TRANSITIONS, exactFps, timecode, transitionDef, type TransitionDef } from '@cutroom/core';
 import { ArrowRight, ChevronLeft, ChevronRight, Clapperboard, Play, ScissorsLineDashed, Sparkles } from 'lucide-react';
 import { useMemo } from 'react';
 import { useModel } from '../../../kit';
-import { clock, plural } from '../../../lib/format';
+import { plural } from '../../../lib/format';
 import { withKeys } from '../../../lib/shortcuts';
 import { select, setFocus, useSequence } from '../../../state/project';
 import { seek, useTransport } from '../../../state/transport';
@@ -91,9 +91,12 @@ function Plain({ before, after }: { before: Still | null; after: Still | null })
   );
 }
 
+/** Minutes, seconds and frames, and hours only where there are some. */
+const told = (frame: number, fps: number): string => timecode(frame, fps).replace(/^00:/, '');
+
 /** Says which cuts a click will change, and steps from one to the next. */
 function Aim({ scope, cut, cuts }: { scope: Scope; cut: Cut | null; cuts: Cut[] }) {
-  const fps = useSequence((s) => exactFps(s.fps));
+  const fps = useSequence((s) => s.fps);
   if (scope === 'playhead') return <Playhead />;
   if (!cut) return <p className={css.none}>There is no cut yet. Split a clip{withKeys('edit.split')}, or drag a transition onto the start or the end of a clip.</p>;
   if (scope === 'track' || cuts.length > 1) return <p className={css.aim}><b>{plural(cuts.length, 'cut')}</b><span>{scope === 'track' ? `on ${cut.track.name}` : 'in the selection'}</span></p>;
@@ -109,7 +112,7 @@ function Aim({ scope, cut, cuts }: { scope: Scope; cut: Cut | null; cuts: Cut[] 
   const names = cut.before && cut.after ? <>{cut.before.name}<ArrowRight size={11} />{cut.after.name}</> : cut.where === 'start' ? `Start of ${cut.after!.name}` : `End of ${cut.before!.name}`;
   return (
     <div className={css.aim}>
-      <span className={css.names}><b>{clock(cut.at / fps)}</b><span>{names}</span></span>
+      <span className={css.names}><b title="Minutes, seconds and frames, as below the picture">{told(cut.at, fps)}</b><span>{names}</span></span>
       <IconButton size="sm" label="Trim this cut with both of its pictures" shortcut="edit.trim" icon={<ScissorsLineDashed size={13} />} onClick={() => openTrim(cut)} />
       <IconButton size="sm" label="Play around the cut" icon={<Play size={13} />} onClick={() => playCut(cut)} />
       <IconButton size="sm" label="Cut before" icon={<ChevronLeft size={14} />} disabled={index <= 0} onClick={go(-1)} />
@@ -120,9 +123,9 @@ function Aim({ scope, cut, cuts }: { scope: Scope; cut: Cut | null; cuts: Cut[] 
 
 function Playhead() {
   const at = useTransport((s) => s.frame);
-  const fps = useSequence((s) => exactFps(s.fps));
+  const fps = useSequence((s) => s.fps);
   const clip = useSequence(() => clipToSplit(at));
-  return <p className={css.aim}><b>{clock(at / fps)}</b><span>{clip ? `Cuts "${clip.name}" there` : 'No clip under the playhead'}</span></p>;
+  return <p className={css.aim}><b>{told(at, fps)}</b><span>{clip ? `Cuts "${clip.name}" there` : 'No clip under the playhead'}</span></p>;
 }
 
 /** Length and options of the transitions that are there, as far as they agree, and the sound of the cuts. */

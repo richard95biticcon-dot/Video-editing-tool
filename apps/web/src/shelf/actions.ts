@@ -32,7 +32,7 @@ const fromHere = () => ({ projectId: getProject().id, client: useProjectStore.ge
 export function chosenClips(kind: Takeable): Clip[] {
   const seq = getSequence();
   const { selection } = useProjectStore.getState();
-  const under = selection.length || kind === 'piece' ? null : clipUnderPlayhead();
+  const under = selection.length || kind === 'piece' ? null : clipUnderPlayhead(kind === 'title' ? (c) => !!c.text : undefined);
   return under ? [under] : selection.flatMap((id) => findClip(seq, id)?.clip ?? []);
 }
 

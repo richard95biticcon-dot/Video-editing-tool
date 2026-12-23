@@ -53,7 +53,7 @@ export function Path() {
 function Next({ ad }: { ad: AdWorkspace }) {
   const working = !!useDoing((s) => s.hooks ?? s.script ?? s.storyboard);
   const facts = factsFor(ad);
-  const best = useMemo(() => fitAngles(facts, ad.product)[0], [facts, ad.product]);
+  const best = useMemo(() => fitAngles(facts)[0], [facts]);
   const view = useOpen((s) => s.view);
   const claude = useClaude();
   /** `cost`: what Claude writes when it is pressed has to be paid. */

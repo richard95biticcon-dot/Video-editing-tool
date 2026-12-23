@@ -49,6 +49,34 @@ export function clipSize(clip: Clip, natural: Size | null, canvas: Size, pixelSc
 
 const MIDDLE = [0.5, 0.5] as const;
 
+/** Shares of a picture in sight. With more than the first a pan only drifts, with less than the second it crosses the picture. */
+const [MOSTLY, HARDLY] = [0.65, 0.55];
+
+/**
+ * A pan crosses what lies outside the frame, no faster than one can follow and never past an edge. Where most of a picture is in sight anyway it only
+ * drifts, so that a product in the middle stays there.
+ */
+function panned(box: Box, { clip, motion: { x, y, pan } }: Pick<Layer, 'clip' | 'motion'>, canvas: Size): Box {
+  const { axis, at, least, most } = pan!;
+  const wide = axis === 'x';
+  const [frame, beside] = wide ? [canvas.width, canvas.height] : [canvas.height, canvas.width];
+  // It goes along the picture's own edge, or one that was levelled by a degree or two would show what is behind it.
+  const quarters = Math.round(box.rotation / 90);
+  const tilt = ((box.rotation - quarters * 90) * Math.PI) / 180;
+  const [alongX, alongY] = wide ? [Math.cos(tilt), Math.sin(tilt)] : [-Math.sin(tilt), Math.cos(tilt)];
+  const seen = croppedBox(box, clip.crop);
+  const length = Math.abs(wide === (quarters % 2 === 0) ? seen.width : seen.height) / frame;
+  const needed = Math.cos(tilt) + (beside / frame) * Math.abs(Math.sin(tilt));
+  const far = Math.min(1, Math.max(0, (MOSTLY - needed / length) / (MOSTLY - HARDLY)));
+  if (!far) return box;
+  const way = least + far * Math.max(0, Math.min(most, length - needed) - least);
+  // The middle of the way is where the picture was put, or as close to it as leaves the whole way inside the picture.
+  const middle = ((seen.cx / canvas.width - 0.5 - x) * canvas.width * alongX + (seen.cy / canvas.height - 0.5 - y) * canvas.height * alongY) / frame;
+  const room = Math.max(0, (length - needed - way) / 2);
+  const shift = (at * (way - least) + far * (Math.min(room, Math.max(-room, middle)) - middle)) * frame;
+  return { ...box, cx: box.cx + shift * alongX, cy: box.cy + shift * alongY };
+}
+
 /** The box after position, scale, rotation and motion. Scaling and rotating pivot on the clip's anchor. */
 export function layerBox(layer: Pick<Layer, 'clip' | 'motion'>, size: Size, canvas: Size): Box {
   const { transform: t } = layer.clip;
@@ -65,13 +93,14 @@ export function layerBox(layer: Pick<Layer, 'clip' | 'motion'>, size: Size, canv
   const angle = (rotation * Math.PI) / 180;
   const dx = ox * sx;
   const dy = oy * sy;
-  return {
+  const box = {
     cx: cx - ox + dx * Math.cos(angle) - dy * Math.sin(angle),
     cy: cy - oy + dx * Math.sin(angle) + dy * Math.cos(angle),
     width: size.width * sx,
     height: size.height * sy,
     rotation,
   };
+  return m.pan ? panned(box, layer, canvas) : box;
 }
 
 /** The part of a box left after cropping, for handles and hit testing. */

@@ -28,8 +28,8 @@ export interface ViewState {
   rippleTrim: boolean;
   safeZones: boolean;
   guides: boolean;
-  /** What the handles on the picture change. "pick" waits for a click that chooses a colour, "mark" for a box around something, "draw" for an outline, "place" is where an effect works. */
-  overlay: 'transform' | 'crop' | 'mask' | 'pick' | 'mark' | 'draw' | 'place';
+  /** What the handles on the picture change. "pick" waits for a click that chooses a colour, "mark" for a box around something, "draw" for an outline, "route" for the places of a way, "place" is where an effect works. */
+  overlay: 'transform' | 'crop' | 'mask' | 'pick' | 'mark' | 'draw' | 'route' | 'place';
   /** Preview detail relative to the space it has. */
   quality: 1 | 0.5 | 0.25;
   /** The picture without colour and effects, to compare. */

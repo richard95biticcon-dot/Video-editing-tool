@@ -146,7 +146,7 @@ export const HOOKS: HookPattern[] = [
     shot: 'macro-texture',
     awareness: ['solution', 'product'],
     modes: ['ad'],
-    angles: ['craft-and-care', 'new-mechanism', 'ingredient-truth'],
+    angles: ['craft-and-care', 'new-mechanism', 'ingredient-truth', 'up-close'],
     avoidWhen: 'The detail does nothing the viewer can feel or see later in the video.',
     example:
       'Says: "See this little gap? That\'s the whole reason it doesn\'t drip." Screen: "we argued about 2 mm for a year" Frame one: a bead of oil hangs off the lip of a bottle and slides back inside.',
@@ -410,11 +410,11 @@ export const HOOKS: HookPattern[] = [
     family: 'callout',
     why: 'People look up when their own group is named, and everyone else gets curious about the club.',
     verbal: [
-      "This one's for {audience}. Everybody else, carry on.",
+      "If you know what this is, this one's for you.",
       '{audience} are going to get this immediately.',
       'I made this for {audience}, because nobody ever asks us.',
     ],
-    onScreen: ['if you know what this is, hi', 'the rest of you can laugh', 'break room edition'],
+    onScreen: ['hi, {audience}', 'the rest of you can laugh', 'break room edition'],
     visual: [
       'A detail only that group recognizes: the worn-down shoe, the badge, the van dashboard.',
       'The tool of the trade being put down at the end of a shift.',
@@ -508,7 +508,7 @@ export const HOOKS: HookPattern[] = [
     shot: 'split-screen',
     awareness: ['problem', 'solution', 'product'],
     modes: ['ad'],
-    angles: ['us-vs-them', 'same-spec-less-money', 'craft-and-care'],
+    angles: ['us-vs-them', 'same-spec-less-money', 'craft-and-care', 'up-close'],
     avoidWhen: 'The answer is obvious, or the difference only shows up on a spec sheet.',
     example:
       'Says: "One of these shirts has been washed fifty times. Which one?" Screen: "my whole team got it wrong" Frame one: two white T-shirts on hangers, sleeves nearly touching.',
@@ -742,7 +742,7 @@ export const HOOKS: HookPattern[] = [
     shot: 'hands-on-demo',
     awareness: ['problem', 'solution', 'product'],
     modes: ['ad'],
-    angles: ['new-mechanism', 'first-use-moment', 'us-vs-them', 'time-back'],
+    angles: ['new-mechanism', 'first-use-moment', 'us-vs-them', 'time-back', 'up-close'],
     avoidWhen: 'The action needs explaining first, or the footage is sped up and the text says it is not.',
     example:
       'Says: "I haven\'t even pressed down yet." Screen: "I did half so you can see" Frame one: a single clean stripe down the middle of a black oven door.',
@@ -1422,7 +1422,7 @@ export const HOOKS: HookPattern[] = [
     shot: 'object-drop',
     awareness: ['unaware', 'solution', 'product'],
     modes: ['ad'],
-    angles: ['newness', 'first-use-moment', 'craft-and-care'],
+    angles: ['newness', 'first-use-moment', 'craft-and-care', 'up-close'],
     avoidWhen: 'The next shot is slower. The landing buys you one second, so spend it.',
     example:
       'Says: "Okay. Now we can talk about it." Screen: "try 31. nobody clapped." Frame one: a thermos falls into a white frame, lands upright and rocks once.',
@@ -1438,7 +1438,7 @@ export const HOOKS: HookPattern[] = [
     shot: 'asmr',
     awareness: ['unaware', 'solution', 'product'],
     modes: ['ad'],
-    angles: ['craft-and-care', 'first-use-moment', 'ritual-upgrade'],
+    angles: ['craft-and-care', 'first-use-moment', 'ritual-upgrade', 'up-close'],
     avoidWhen: 'Most of the audience watches on mute, as they do on LinkedIn.',
     example:
       'Says: "Wait, let me do it again." Screen: "the second click matters" Frame one: a thumb presses a heavy metal latch, and the whole frame is the latch.',

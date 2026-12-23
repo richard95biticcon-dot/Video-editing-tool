@@ -29,6 +29,8 @@ const page = seen((x, y) => {
   return row % 4 === 1 && col % 28 > 15 && (col * 7 + row * 3) % 5 < 3 ? [200, 204, 210] : [30, 33, 38];
 });
 const bottle = seen((x, y) => (Math.abs(x - 0.5) < 0.18 && y > 0.12 && y < 0.92 ? [120 + 120 * x, 60 + 150 * y, 200 - 120 * y] : [244, 243, 245]), 3);
+/** A lighthouse: the sky gets paler towards the ground, and the edge of the picture is not even. */
+const tower = seen((x, y) => (Math.abs(x - 0.5) < 0.16 && y > 0.2 ? [200, (Math.floor(x * 24) + Math.floor(y * 14)) % 2 ? 60 : 130, 50] : [90 + 110 * y, 150 + 70 * y, 235]));
 const sign = seen((x, y) => (Math.abs(x - 0.5) < 0.3 && Math.abs(y - 0.5) < 0.2 ? [230, 40, 50] : [0, 0, 0, 0]));
 const cup = seen((x, y) => (Math.abs(x - 0.5) < 0.3 && Math.abs(y - 0.5) < 0.3 ? [120 + 200 * (x - 0.2), 60 + 190 * y, 220 - 190 * y] : [0, 0, 0, 0]));
 
@@ -58,6 +60,13 @@ describe('what a file is', () => {
     expect(guessRole(still('a.png', { hasAlpha: true }), { seen: cup })).toMatchObject({ role: 'cutout' });
     expect(guessRole(still('a.png'), { seen: page })).toMatchObject({ role: 'screen-recording' });
     expect(guessRole(still('IMG_3.jpg'), { seen: outdoors })).toBeNull();
+  });
+
+  it('takes one thing before the sky for a product in an ad, and for nothing in a travel film', () => {
+    expect(guessRole(still('IMG_4.jpg'), { seen: tower })).toMatchObject({ role: 'product', sure: false });
+    expect(guessRole(still('IMG_4.jpg'), { seen: tower, ads: false })).toBeNull();
+    // On paper in a studio it is one anywhere.
+    expect(guessRole(still('IMG_2.jpg'), { seen: bottle, ads: false })).toMatchObject({ role: 'product' });
   });
 
   it('leaves tables and fonts alone and hears music', () => {

@@ -120,9 +120,9 @@ const TALK = 60;
 
 /**
  * `words` is how many words are spoken, when that is known. `faces` is the share of the time in which a large face is seen, when
- * somebody looked for faces. Null for what nobody could tell without watching.
+ * somebody looked for faces. Outside of ads (`ads: false`) a tower before the sky is no product. Null for what nobody could tell without watching.
  */
-export function guessRole(asset: Asset, { seen, words, faces }: { seen?: Seen | null; words?: number; faces?: number } = {}): Guess | null {
+export function guessRole(asset: Asset, { seen, words, faces, ads = true }: { seen?: Seen | null; words?: number; faces?: number; ads?: boolean } = {}): Guess | null {
   const sound = soundRole(asset);
   if (asset.kind === 'audio') return sound ? { role: sound, why: { voiceover: 'Sounds like somebody speaking', music: 'Plays on without a pause', sfx: 'Short, or named like one' }[sound], sure: asset.duration < 4 || Boolean(asset.hasTranscript) } : null;
   if (asset.kind !== 'video' && asset.kind !== 'image') return null;
@@ -136,7 +136,7 @@ export function guessRole(asset: Asset, { seen, words, faces }: { seen?: Seen | 
     if (asset.hasAlpha && seen && seen.clear > 0.05) return seen.colours <= 6 ? { role: 'logo', why: 'See-through, with few colours', sure: false } : { role: 'cutout', why: 'Has no background', sure: true };
     if (screen) return { role: 'screen-recording', why: 'A few exact colours and straight lines, like a screen', sure: false };
     if (seen?.plainEdge && seen.colours <= 4 && !isBare(seen)) return { role: 'logo', why: 'Few colours on one even colour', sure: false };
-    return seen && !isBare(seen) && (seen.plainEdge || standsAlone(seen)) ? { role: 'product', why: 'Stands alone in front of an even background', sure: false } : null;
+    return seen && !isBare(seen) && (seen.plainEdge || (ads && standsAlone(seen))) ? { role: 'product', why: 'Stands alone in front of an even background', sure: false } : null;
   }
   if (screen) return { role: 'screen-recording', why: 'A few exact colours and straight lines, like a screen', sure: false };
   if (seen && isBare(seen) && !spoken) return null;

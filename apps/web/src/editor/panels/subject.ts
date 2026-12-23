@@ -1,5 +1,5 @@
 /** What the panels work on and show: the selected clips, or else the clip under the playhead, and pictures of them. */
-import { framesToSeconds, makeClip, makeProject, makeSequence, makeTrack, sourceTimeAt, type Asset, type Clip } from '@cutroom/core';
+import { clipEnd, framesToSeconds, makeClip, makeProject, makeSequence, makeTrack, sourceTimeAt, type Asset, type Clip } from '@cutroom/core';
 import { renderStills } from '@cutroom/engine';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { mediaUrl } from '../../lib/api';
@@ -20,6 +20,21 @@ export function useSubjects(): Clip[] {
     return held.current;
   });
   return useMemo(() => (chosen.length ? chosen : tracks.flatMap((t) => t.clips.filter((c) => c.id === under))).filter((c) => c.kind !== 'audio'), [chosen, tracks, under]);
+}
+
+/** The layers that change everything below them at a frame. */
+export const layersAt = (frame: number, tracks = getSequence().tracks): Clip[] =>
+  tracks.flatMap((t) => t.clips.filter((c) => c.kind === 'adjustment' && c.start <= frame && clipEnd(c) > frame));
+
+/** Those at the playhead. While the video plays the answer stays what it was. */
+export function useLayers(): Clip[] {
+  const tracks = useSequence((s) => s.tracks);
+  const held = useRef('');
+  const here = useTransport(({ playing }) => {
+    if (!playing) held.current = layersAt(currentFrame(), tracks).map((c) => c.id).join();
+    return held.current;
+  });
+  return useMemo(() => tracks.flatMap((t) => t.clips.filter((c) => here.split(',').includes(c.id))), [tracks, here]);
 }
 
 export function nothingChosen(): void {

@@ -26,7 +26,7 @@ describe('files', () => {
   });
 
   it('says what to do with a file it cannot read', async () => {
-    await expect(read(0x50, 0x4b, 3, 4)).rejects.toMatchObject({ message: 'That is a spreadsheet, not a CSV file.', hint: 'Save it as CSV, or select its cells and paste them here.' });
+    await expect(read(0xd0, 0xcf, 0x11, 0xe0)).rejects.toMatchObject({ message: 'That is an Excel file of the old kind.', hint: 'Save it as .xlsx or CSV, or select its cells and paste them here.' });
     await expect(read(0x89, 0x4e, 0, 0)).rejects.toThrow('That is not a table.');
   });
 });

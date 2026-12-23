@@ -63,7 +63,7 @@ export async function guessAll(files: readonly Asset[], signal: AbortSignal): Pr
     }
     const words = spokenIn(asset.id)?.length;
     const faces = faceShare(asset);
-    return guessRole(asset, { seen, ...(words === undefined ? {} : { words }), ...(faces === undefined ? {} : { faces }) });
+    return guessRole(asset, { seen, ads: getProject().kind === 'ad', ...(words === undefined ? {} : { words }), ...(faces === undefined ? {} : { faces }) });
   }, { signal });
   return Object.fromEntries(files.map(({ id }) => [id, guesses.get(id) ?? { role: null, why: 'Nothing gives it away', sure: false }]));
 }

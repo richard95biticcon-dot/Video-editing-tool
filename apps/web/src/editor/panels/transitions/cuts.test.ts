@@ -38,6 +38,19 @@ describe('cuts', () => {
     expect(currentCut({ ...seq, tracks: [over] }, null, [], 0)).toBeNull();
   });
 
+  it('means the cut the playhead was put on after something else was selected', () => {
+    const clips = [clip('p', 0, 30), clip('q', 30, 30), clip('r', 60, 30), clip('s', 90, 30)];
+    const reel = { ...seq, tracks: [makeTrack('video', { role: 'main', clips }), makeTrack('video', { role: 'broll', clips: [clip('t', 60, 10), clip('u', 70, 10)] })] };
+    const first = { type: 'transition', clipId: 'q', where: 'start' } as const;
+    expect(at(currentCut(reel, first, [], 90, 30))).toBe('start s');
+    expect(at(currentCut(reel, first, [], 61, 30)), 'one frame beside it').toBe('start r');
+    expect(at(currentCut(reel, first, [], 75, 30)), 'no cut there').toBe('start q');
+    expect(at(currentCut(reel, first, [], 90)), 'it stood there when the other one was clicked').toBe('start q');
+    expect(at(currentCut(reel, null, ['p'], 90, 0))).toBe('start s');
+    expect(at(currentCut(reel, null, ['q'], 60, 0)), 'an end of the selected clip').toBe('start r');
+    expect(at(currentCut(reel, first, [], 70, 30)), 'on another track, where the own one has none').toBe('start u');
+  });
+
   it('works between selected clips, or at the start of each when they are apart', () => {
     expect(selectedCuts(seq, ['a', 'b', 'c']).map(at)).toEqual(['start b']);
     expect(selectedCuts(seq, ['x', 'y']).map(at)).toEqual(['start x', 'start y']);

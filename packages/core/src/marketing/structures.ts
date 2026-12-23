@@ -6,6 +6,57 @@ import type { AdStructure } from './types';
  */
 export const STRUCTURES: AdStructure[] = [
   {
+    id: 'photo-story',
+    name: 'Photos and a voice',
+    summary: 'Good photos that move slowly, and a voice that says what a shop would say across the counter. Nothing has to be filmed.',
+    seconds: [12, 25],
+    awareness: ['unaware', 'problem', 'solution', 'product', 'most'],
+    beats: [
+      {
+        role: 'hook', name: 'First line', share: 0.16,
+        goal: 'Say one true thing that the right person stops for.',
+        vo: 'One short sentence. A question, their own words, or what it is like.',
+        overlay: 'The name or the price, whichever the voice leaves out.',
+        shots: ['product-hero', 'macro-texture', 'flat-lay'],
+      },
+      {
+        role: 'turn', name: 'This is it', share: 0.22,
+        goal: 'Name the thing and say what it is like.',
+        vo: 'The name once, then what somebody sees, smells or feels.',
+        overlay: 'The name, clean and small.',
+        shots: ['macro-texture', 'product-hero', 'flat-lay'],
+      },
+      {
+        role: 'benefit', name: 'One thing worth knowing', share: 0.2,
+        goal: 'Give the reason this ad is about.',
+        vo: 'One fact: who makes it, what is in it, how long it lasts, or what makes it different.',
+        overlay: 'The same fact in three words, or the figure in it.',
+        shots: ['flat-lay', 'macro-texture', 'product-hero'],
+      },
+      {
+        role: 'proof', name: 'Somebody else says it', share: 0.18,
+        goal: 'Let a customer say what you cannot.',
+        vo: 'One short review, word for word, and whose it is.',
+        overlay: 'The rating, with the number of reviews.',
+        shots: ['product-hero', 'macro-texture', 'review-scroll'],
+      },
+      {
+        role: 'offer', name: 'What it costs', share: 0.12,
+        goal: 'Say the price as if it were nothing special.',
+        vo: 'The price, and what two or three of them cost.',
+        overlay: 'The price, exactly as it is on the page.',
+        shots: ['flat-lay', 'product-hero', 'packaging-spin'],
+      },
+      {
+        role: 'cta', name: 'The ask', share: 0.12,
+        goal: 'Tell them where it is, and by when.',
+        vo: 'One sentence. The last day to order, when there is one.',
+        overlay: 'The name and the price, or the date.',
+        shots: ['offer-end-card', 'product-hero'],
+      },
+    ],
+  },
+  {
     id: 'pas',
     name: 'Problem, agitate, solve',
     summary: 'Name the problem, show what it keeps costing, then relieve it. The safe choice for people who feel the pain and have not looked for a fix.',

@@ -89,7 +89,7 @@ export const FileTile = memo(function FileTile({ asset, used, list, dated, folde
   const rights = rightsState(asset);
   const viewable = asset.status === 'ready' && asset.kind !== 'lut' && asset.kind !== 'font';
   const filmed = dated && asset.filmedAt ? moment(asset.filmedAt) : null;
-  const about = [!list && filmed, folder, asset.role ? ROLES[asset.role] : KINDS[asset.kind], asset.loops && 'loops', used && 'used', asset.subclips?.length && plural(asset.subclips.length, 'subclip')].filter(Boolean).join(' · ');
+  const about = [filmed, folder, asset.role ? ROLES[asset.role] : KINDS[asset.kind], asset.loops && 'loops', used && 'used', asset.subclips?.length && plural(asset.subclips.length, 'subclip')].filter(Boolean).join(' · ');
   return (
     <div
       id={domId}
@@ -126,7 +126,7 @@ export const FileTile = memo(function FileTile({ asset, used, list, dated, folde
             {isMadeByAi(asset) && <Sparkles data-ai aria-label="Made with AI" />}
             {asset.favorite && <Star data-star aria-label="Favourite" />}
           </span>
-          <span className={css.cell} data-wide>{dated ? filmed : ago(asset.createdAt)}</span>
+          <span className={css.cell} data-wide>{ago(asset.createdAt)}</span>
           <span className={css.cell} data-wide>{bytes(asset.sizeBytes)}</span>
           <span className={css.cell}>{asset.duration > 0 ? clock(asset.duration) : asset.width ? `${asset.width}×${asset.height}` : ''}</span>
         </>

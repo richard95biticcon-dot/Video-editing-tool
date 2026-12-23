@@ -218,6 +218,9 @@ const Row = memo(function Row({ track, fps, ppf, from, width, quiet }: RowProps)
           if (x + w < from || x > to) return null;
           const owner = (after ?? before)!;
           const where = after ? 'start' : 'end';
+          // An end that sits on the cut, or on the edge of the only clip, stays there.
+          const both = !!before && !!after && transition.align === 'center';
+          const ends = both ? (['left', 'right'] as const) : ([!after || (before && transition.align === 'end') ? 'left' : 'right'] as const);
           return (
             <div
               key={`${owner.id}${where}`}
@@ -226,12 +229,11 @@ const Row = memo(function Row({ track, fps, ppf, from, width, quiet }: RowProps)
               data-where={where}
               data-on={focus?.type === 'transition' && focus.clipId === owner.id && focus.where === where}
               style={{ left: x, width: w }}
-              title={`${transitionDef(transition.type)?.name ?? transition.type}. Drag the ends to change its length.`}
-              onPointerDown={(e) => {
-                const at = e.clientX - e.currentTarget.getBoundingClientRect().left;
-                pressTransition(e, owner, where, at < 7 ? 'left' : at > w - 7 ? 'right' : null);
-              }}
-            />
+              title={`${transitionDef(transition.type)?.name ?? transition.type}. Drag ${both ? 'an end' : `its ${ends[0]} end`} to change its length.`}
+              onPointerDown={(e) => pressTransition(e, owner, where)}
+            >
+              {ends.map((side) => <i key={side} data-end={side} onPointerDown={(e) => pressTransition(e, owner, where, { side, both })} />)}
+            </div>
           );
         })}
         <TrimMark track={track} ppf={ppf} />
@@ -270,7 +272,7 @@ function Feedback({ ppf }: { ppf: number }) {
       {guide !== null && <div className={css.guide} style={{ transform: `translateX(${guide * ppf}px)` }} />}
       {marquee && <div className={css.marquee} style={{ left: marquee.x, top: marquee.y, width: marquee.width, height: marquee.height }} />}
       {/* Close to the right edge of the window it stands on the other side of the pointer. */}
-      {hint && <div className={css.hint} style={{ ...(hint.x > innerWidth - 300 ? { right: innerWidth - hint.x + 10 } : { left: hint.x + 14 }), ...(hint.y > innerHeight - 64 ? { bottom: innerHeight - hint.y + 12 } : { top: hint.y + 18 }) }}>{hint.text}{hint.keys && <small>{hint.keys}</small>}</div>}
+      {hint && <div className={css.hint} style={{ ...(hint.x > innerWidth - 300 ? { right: innerWidth - hint.x + 10 } : { left: hint.x + 14 }), ...(hint.y > innerHeight - 64 ? { bottom: innerHeight - hint.y + 12 } : { top: hint.y + 18 }) }}>{hint.text}{hint.keys && <small className={cx(hint.warns && css.warns)}>{hint.keys}</small>}</div>}
     </>
   );
 }

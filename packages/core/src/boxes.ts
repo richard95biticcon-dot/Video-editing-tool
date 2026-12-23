@@ -1,6 +1,6 @@
 /** About where things stand in the frame, worked out without drawing them. Good enough to keep them apart and to tell what is off the edge. */
 import { cardGround, cardSize } from './cards';
-import { drawnMark } from './drawn';
+import { drawsItself } from './drawn';
 import { clipSize, croppedBox, layerBox, refScale, type Box, type Size } from './layout';
 import { STILL } from './motion';
 import { clipEnd } from './timeline';
@@ -84,7 +84,7 @@ export function roughBox(project: Pick<Project, 'assets' | 'sequences'>, seq: Se
 
 /** Fills what is behind it: colour, or a picture. Lines, marks and words do not, and one can look past a cut-out. */
 const isGround = ({ kind, shape, assetId }: Clip, assets: Project['assets']): boolean =>
-  kind === 'solid' || kind === 'video' || kind === 'sequence' || (kind === 'image' && !assets[assetId ?? '']?.hasAlpha) || (!!shape && !drawnMark(shape.shape) && !['line', 'arrow', 'progress'].includes(shape.shape));
+  kind === 'solid' || kind === 'video' || kind === 'sequence' || (kind === 'image' && !assets[assetId ?? '']?.hasAlpha) || (!!shape && !drawsItself(shape.shape) && !['line', 'arrow', 'progress'].includes(shape.shape));
 
 /** Eight digits carry how much one sees through a colour. */
 export const opaque = (color: string): boolean => color.length < 9 || parseInt(color.slice(7), 16) >= 150;

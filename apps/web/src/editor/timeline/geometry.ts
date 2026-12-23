@@ -1,4 +1,4 @@
-import { allClips, clipEnd, everyRound, exactFps, frameOfSourceTime, sequenceDuration, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
+import { allClips, beatsOn, clipEnd, everyRound, exactFps, frameOfSourceTime, sequenceDuration, type Asset, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
 
 export const HEADER = 188;
 export const RULER = 26;
@@ -30,6 +30,30 @@ export function snapPoints(project: Project, seq: Sequence, moving: ReadonlySet<
     }
   }
   return [...points].sort((a, b) => a - b);
+}
+
+/** Pixels that have to lie between two dots for anybody to tell them apart. */
+const APART = 7;
+
+export interface BeatDot {
+  /** Pixels from the start of the clip. */
+  x: number;
+  /** A bar begins here. */
+  one: boolean;
+}
+
+/** Where the beats of a song lie on its clip. Without room for all of them, only the beginnings of bars, then of every second bar and so on. */
+export function beatDots(clip: Clip, asset: Asset, fps: number, ppf: number): BeatDot[] {
+  const bar = asset.repeats?.bar;
+  const all = beatsOn(clip, asset, fps).flatMap(({ at, nth }) => {
+    const frame = frameOfSourceTime(clip, at, fps);
+    return frame === null ? [] : [{ x: (frame - clip.start) * ppf, nth }];
+  });
+  const gap = all.length > 1 ? Math.abs(all.at(-1)!.x - all[0]!.x) / (all.length - 1) : Infinity;
+  if (!gap) return [];
+  let every = 1;
+  while (every * gap < APART) every = every === 1 ? (bar ?? 4) : every * 2;
+  return all.filter(({ nth }) => nth % every === 0).map(({ x, nth }) => ({ x, one: bar !== undefined && nth % (every === 1 ? bar : every * 4) === 0 }));
 }
 
 /** Adjusts a move so that whichever edge comes closest to a snap point lands on it. */

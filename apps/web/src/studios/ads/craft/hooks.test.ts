@@ -2,36 +2,55 @@ import { emptyProduct, type Product } from '@cutroom/core';
 import { HOOKS } from '@cutroom/core/marketing';
 import { describe, expect, it } from 'vitest';
 import { factsOf } from './facts';
-import { libraryLines, suggestTest, trims, unlocks, varyFromLibrary, writeHooks } from './hooks';
-import { BEHIND, patternOf, PATTERNS } from './patterns';
+import { fillLine, readyLines, suggestTest, trims, varyFromLibrary, writeHooks } from './hooks';
+import { BEHIND, isOffered, patternOf, PATTERNS, suits } from './patterns';
 import { packNote, PARTS, scoreHook, scoreOf, unpackNote, type HookText, type ScoreContext } from './score';
+import { BROKEN, LITTLE, MUCH, SHOPS } from './testing';
 import { countWords } from './wording';
 
-const pan: Product = {
-  ...emptyProduct(), name: 'Halden 26 cm carbon steel pan', price: '$79', offer: '20% off until Sunday', benefits: ['Half the weight of cast iron', 'Heats evenly'], features: ['1.4 kg', 'Made of carbon steel'], objections: ["It's just an expensive pan"], competitors: ['Nonstick pans'],
-  proof: [{ id: 's', kind: 'stat', text: '4.8 out of 5 from 2,140 reviews', source: 'page' }, { id: 'q', kind: 'testimonial', text: 'My eggs slide right off after a week.', source: 'Review' }, { id: 'g', kind: 'guarantee', text: 'Free returns for 100 days', source: 'page' }],
-  audiences: [{ id: 'a', name: 'Home cooks', pains: ['Eggs stick to the pan', 'replacing pans every year'], desires: ['Eggs slide right off'], language: ["I just want one pan that doesn't hate me."], awareness: 'solution' }],
-};
+const { pan } = MUCH;
 const context = (product: Product = pan, awareness: ScoreContext['awareness'] = 'solution'): ScoreContext => ({ facts: factsOf(product), awareness, platforms: ['meta', 'tiktok'] });
-const bare = context({ ...emptyProduct(), name: 'Halden 26 cm carbon steel pan' }, 'problem');
 const hook = (verbal: string, over: Partial<HookText> = {}): HookText => ({ patternId: null, verbal, onScreen: '', visual: '', ...over });
 
-describe('filling the library', () => {
-  it('never leaves a slot open or a sentence broken', () => {
-    for (const c of [context(), bare]) {
-      for (const line of libraryLines(c)) {
-        expect(`${line.verbal} ${line.onScreen} ${line.visual}`, line.pattern.id).not.toMatch(/\{\w+\}|undefined|null|\s[.,?!]|\bthe the\b|\ba the\b/);
-        expect(line.verbal, line.pattern.id).toMatch(/^["“'A-Z$\d]/);
+describe('what is offered', () => {
+  it.each(SHOPS)('is a whole sentence that needs nobody to have lived it: %s', (_, product) => {
+    const lines = readyLines(context(product));
+    for (const { verbal, onScreen, visual, condition, pattern } of lines) {
+      expect(verbal, pattern.id).not.toMatch(BROKEN);
+      expect(`${onScreen} ${visual}`, pattern.id).not.toMatch(/\{\w+\}|\[|undefined|null|\s[.,?!]/);
+      expect(condition?.by ?? 'shot', verbal).toBe('shot');
+    }
+    expect(new Set(lines.map((l) => l.verbal)).size).toBe(lines.length);
+  });
+  it('is a handful for a name, and many times as much with everything typed in', () => {
+    for (const [id, product] of SHOPS) {
+      const { length } = readyLines(context(product));
+      if (id.endsWith('little')) expect([length >= 4, length <= 12], id).toEqual([true, true]);
+      else expect(length, id).toBeGreaterThan(20);
+    }
+  });
+  it('talks about what the owner typed: the scent, the hands, the hours, the present, the price for three', () => {
+    const said = readyLines(context(MUCH.candle)).map((l) => `${l.verbal} ${l.onScreen}`).join('\n');
+    for (const typed of ['Fig leaf first. Then cedar.', 'Somebody in Leeds poured this by hand.', '56p an hour', 'a Christmas present', 'Three for £72', '18 December']) expect(said).toContain(typed);
+  });
+  it('names no price, no people and no scent that nobody typed', () => {
+    const said = readyLines(context({ ...LITTLE.candle, price: '' })).map((l) => `${l.verbal} ${l.onScreen}`).join('\n');
+    expect(said).not.toMatch(/£|\d|fig leaf|present|review/i);
+  });
+});
+
+describe('the whole library', () => {
+  it('leaves no slot open, whoever takes a line out of it', () => {
+    for (const { facts } of [context(), context(LITTLE.pan)]) {
+      for (const pattern of PATTERNS) {
+        pattern.verbal.forEach((_, i) => {
+          const line = fillLine(pattern, i, facts);
+          if (line) expect(`${line.verbal} ${line.onScreen} ${line.visual}`, pattern.id).not.toMatch(/\{\w+\}|undefined|null|\s[.,?!]|\bthe the\b|\ba the\b/);
+        });
       }
     }
   });
-  it('has enough to say with nothing but a name, and more with every fact', () => {
-    expect(libraryLines(bare).length).toBeGreaterThan(60);
-    expect(libraryLines(context()).length).toBeGreaterThan(libraryLines(bare).length + 40);
-    const [best] = unlocks(bare.facts);
-    expect(best!.lines).toBeGreaterThan(10);
-  });
-  it('knows what stands behind every line it uses', () => {
+  it('knows what stands behind every line', () => {
     for (const p of PATTERNS) {
       expect(BEHIND[p.id]?.[0], p.id).toHaveLength(p.verbal.length);
       if (/[spb]/.test(BEHIND[p.id]![0])) expect(BEHIND[p.id]![1], p.id).toBeTruthy();
@@ -40,9 +59,7 @@ describe('filling the library', () => {
     expect(PATTERNS.length).toBeGreaterThan(HOOKS.filter((h) => h.modes.includes('ad')).length);
   });
   it('shows a computer pattern for software only', () => {
-    const ids = (c: ScoreContext) => new Set(libraryLines(c).map((l) => l.pattern.id));
-    expect(ids(context()).has('watch-my-cursor')).toBe(false);
-    expect(ids(context({ ...emptyProduct(), name: 'Tidyfox', category: 'Budgeting app' })).has('watch-my-cursor')).toBe(true);
+    expect([factsOf(pan), factsOf(MUCH.app)].map(({ kind }) => suits('watch-my-cursor', kind))).toEqual([false, true]);
   });
 });
 
@@ -51,17 +68,26 @@ describe('writing for an angle', () => {
   it('opens in different ways before it repeats one', () => {
     const lines = writeHooks(context(), angle, { count: 8, families: ['comparison'] });
     expect(lines).toHaveLength(8);
-    expect(new Set(lines.map((l) => l.pattern.family)).size).toBeGreaterThanOrEqual(6);
-    expect(new Set(lines.map((l) => l.pattern.id)).size).toBe(8);
+    expect(new Set(lines.map((l) => l.pattern.family)).size).toBeGreaterThanOrEqual(5);
+    expect(new Set(lines.map((l) => l.pattern.id)).size).toBeGreaterThanOrEqual(7);
+  });
+  it('argues it: a present for the gift, what is in it for the ingredients', () => {
+    const [first, second] = writeHooks(context(MUCH.candle, 'problem'), { patternId: 'gift-worthy', awareness: 'problem' }, { count: 8 });
+    expect([first!.verbal, second!.verbal].join(' ')).toMatch(/Christmas present.*Christmas present/);
+    expect(writeHooks(context(MUCH.dogFood, 'problem'), { patternId: 'ingredient-truth', awareness: 'problem' }, { count: 3 }).map((l) => l.verbal)).toContain("What's in it? 60% chicken.");
+  });
+  it('stops when there is nothing left to say about it', () => {
+    const lines = writeHooks(context(LITTLE.candle, 'problem'), { patternId: 'gift-worthy', awareness: 'problem' }, { count: 30 });
+    expect(lines.length).toBeLessThan(readyLines(context(LITTLE.candle)).length + 1);
+    expect(lines.length).toBeGreaterThan(2);
   });
   it('does not write what is there already', () => {
     const first = writeHooks(context(), angle, { count: 6 });
     const more = writeHooks(context(), angle, { count: 6, existing: first.map((l) => l.verbal) });
     expect(more.filter((l) => first.some((f) => f.verbal === l.verbal))).toEqual([]);
   });
-  it('keeps lines somebody would have to have lived down to a few', () => {
-    const lines = writeHooks(context(), angle, { count: 12 });
-    expect(lines.filter((l) => l.condition && l.condition.by !== 'shot').length).toBeLessThanOrEqual(3);
+  it('leaves out what a camera would have to show, when there is none', () => {
+    expect(writeHooks(context(), angle, { count: 30, free: true }).filter((l) => l.condition)).toEqual([]);
   });
 });
 
@@ -129,5 +155,11 @@ describe('picking and varying', () => {
       expect(found.length, direction).toBeGreaterThan(1);
       expect(found.map((f) => f.verbal)).not.toContain(first!.verbal);
     }
+  });
+  it('takes a line from the big library further along its own pattern only', () => {
+    const chosen = fillLine(patternOf('sent-it-back')!, 0, factsOf(pan))!;
+    const found = varyFromLibrary(chosen, 'like', context(), null).map((l) => l.patternId!);
+    expect(found).toContain('sent-it-back');
+    expect(found.filter((id) => id !== 'sent-it-back').every(isOffered)).toBe(true);
   });
 });

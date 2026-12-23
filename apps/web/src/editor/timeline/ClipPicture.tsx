@@ -2,6 +2,7 @@ import { SILENCE_DB, evenedAt, exactFps, momentIn, roundOf, sampleKeyframes, sou
 import { memo, useEffect, useRef } from 'react';
 import { usePeaks, useSheet } from '../../lib/media';
 import { getProject, useProject } from '../../state/project';
+import { beatDots, type BeatDot } from './geometry';
 
 interface Props {
   clip: Clip;
@@ -35,6 +36,19 @@ export const ClipPicture = memo(function ClipPicture({ clip, asset, fps, ppf, he
     const waveHeight = picture ? Math.min(18, height * 0.34) : height;
     if (picture && sheet) drawFilm(ctx, sheet, height);
     if (sound) drawWave(ctx, height - waveHeight, waveHeight, picture);
+    if (!picture && asset.beats?.length) drawBeats(ctx, beatDots(clip, asset, fps, ppf), height);
+
+    function drawBeats(c: CanvasRenderingContext2D, dots: readonly BeatDot[], h: number): void {
+      c.fillStyle = 'rgb(8 10 14 / 0.4)';
+      c.fillRect(0, h - 2 * BEAT, width, 2 * BEAT);
+      c.fillStyle = 'rgb(255 255 255 / 0.95)';
+      for (const { x, one } of dots) {
+        if (x < from - BEAT || x > to + BEAT) continue;
+        c.beginPath();
+        c.arc(x - from, h - BEAT, one ? 2.4 : 1.2, 0, 2 * Math.PI);
+        c.fill();
+      }
+    }
 
     function drawFilm(c: CanvasRenderingContext2D, image: ImageBitmap, h: number): void {
       const cell = asset.thumbs ?? { cols: 1, rows: 1, count: 1, interval: Infinity, width: image.width, height: image.height };
@@ -89,6 +103,9 @@ export const ClipPicture = memo(function ClipPicture({ clip, asset, fps, ppf, he
 
   return <canvas ref={canvas} aria-hidden style={{ position: 'absolute', left: from, top: 0, width, height }} />;
 });
+
+/** Pixels from the lower edge of a song to its beats. */
+const BEAT = 4;
 
 /** The track of a timeline that shows best what it is about: its story, else the lowest one with footage. */
 export const storyOf = ({ tracks }: Sequence): Track | undefined => {

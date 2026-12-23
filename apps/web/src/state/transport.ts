@@ -1,5 +1,5 @@
 /** The playhead and everything that moves it. Kept apart from the project so playing does not re-render the editor. */
-import { allClips, clipEnd, exactFps, sequenceDuration, type Clip, type Project, type Sequence } from '@cutroom/core';
+import { allClips, clipEnd, exactFps, sequenceDuration, type Clip, type ClipKind, type Project, type Sequence } from '@cutroom/core';
 import type { DrawnLayer, Player, PlayerState } from '@cutroom/engine';
 import { create } from 'zustand';
 import { filmsOf, loseFilm, useFilms } from '../films/state';
@@ -158,11 +158,16 @@ export function pauseOn(clip: Clip): number {
   return frame;
 }
 
-/** The clip a person most likely means at the playhead: the selected one, else the topmost picture. */
-export function clipUnderPlayhead(): Clip | null {
+const SHOTS: ReadonlySet<ClipKind> = new Set(['video', 'image', 'sequence', 'solid']);
+
+/** The clip a person most likely means at the playhead: the selected one, else the topmost that is `wanted`, else the topmost shot, and a title or a logo only where nothing lies under it. */
+export function clipUnderPlayhead(wanted?: (clip: Clip) => boolean): Clip | null {
   const seq = getSequence();
   const at = currentFrame();
   const { selection } = useProjectStore.getState();
   const here = allClips(seq).filter(({ clip }) => clip.start <= at && clipEnd(clip) > at);
-  return (here.find(({ clip }) => selection.includes(clip.id)) ?? here.filter(({ clip, track }) => track.kind === 'video' && track.role !== 'captions' && !clip.front).at(-1) ?? here[0])?.clip ?? null;
+  const seen = here.filter(({ clip, track }) => track.kind === 'video' && track.role !== 'captions' && !clip.front && clip.kind !== 'adjustment');
+  const found = here.find(({ clip }) => selection.includes(clip.id)) ?? (wanted && seen.findLast(({ clip }) => wanted(clip)))
+    ?? seen.findLast(({ clip, track }) => SHOTS.has(clip.kind) && track.role !== 'overlay') ?? seen.at(-1) ?? here[0];
+  return found?.clip ?? null;
 }

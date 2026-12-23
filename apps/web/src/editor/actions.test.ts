@@ -198,6 +198,8 @@ it('makes a group of what is selected, takes it apart, and folds it into one cli
   expect(of(title)!.groupId).toBeUndefined();
   nest();
   expect([of(title), getSequence().tracks.flatMap((t) => t.clips).map((c) => c.name)]).toEqual([undefined, expect.arrayContaining(['Nested clips'])]);
+  // What comes next is meant for the new clip.
+  expect(useProjectStore.getState().selection.map((id) => of(id)?.name)).toEqual(['Nested clips']);
 });
 
 it('says which timeline was deleted, and brings it back', () => {

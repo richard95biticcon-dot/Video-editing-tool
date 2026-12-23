@@ -2,7 +2,7 @@
  * How Claude's calls reach the app's own edits: what is nearly right is taken as it was meant, an edit finds its timeline by the clips it names, and what a
  * button finds out before the same edit is found out here as well.
  */
-import { allClips, audibleClips, checkedInput, clipSource, commandDef, momentsToMake, quote, type ClipCandidate, type CommandDef, type CommandInput, type CommandName, type Sequence } from '@cutroom/core';
+import { allClips, audibleClips, checkedInput, clipSource, commandDef, momentsToMake, musicOn, quote, type ClipCandidate, type CommandDef, type CommandInput, type CommandName, type Sequence } from '@cutroom/core';
 import { z } from 'zod';
 import { findPeople as findIn } from '../../editor/versions/update';
 import { ApiFailure } from '../../lib/api';
@@ -13,6 +13,7 @@ import { findCameras, findPeople, needsCamera, needsFaces } from '../../studios/
 import { awaitTranscripts, ensureBeats, ensureFaces } from '../actions';
 import { material, plainly } from '../claude';
 import { ensureLevels } from '../levels';
+import { ensureRhythm } from '../rhythm';
 import { ensureShots } from '../shots';
 import { inSentences, planFirst, type Answer, type Hands } from './tool';
 
@@ -92,6 +93,7 @@ const BEFORE: Before = {
   add_captions: heard, cut_words: heard, tighten_speech: heard, pick_out_words: heard, punch_ins: heard,
   studio_voice: ({ clipIds }, seq, signal) => ensureLevels(allClips(seq).flatMap(({ clip }) => (clip.assetId && clipIds.includes(clip.id) ? clip.assetId : [])), signal),
   snap_cuts_to_beat: (_, seq, signal) => (seq.id === getSequence().id ? ensureBeats(signal) : Promise.resolve()),
+  cut_to_music: ({ shots, songId }, seq, signal) => ensureRhythm([...(songId ? [songId] : musicOn(getProject(), seq).map((m) => m.asset.id)), ...shots.map((s) => s.assetId)], { signal }),
   async auto_reframe({ clipIds }, seq, signal) {
     const clips = allClips(seq).map(({ clip }) => clip).filter((c) => c.kind === 'video' && c.assetId && (!clipIds || clipIds.includes(c.id)));
     await ensureFaces(clips.map((c) => c.assetId!), signal, (id) => clips.filter((c) => c.assetId === id).map((c) => clipSource(c, seq.fps)));

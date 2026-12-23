@@ -277,6 +277,30 @@ describe('time', () => {
     expect(e.clip(still.clipId).audio.muted).toBe(true);
   });
 
+  it('leaves no frame or two beside a held picture that would flash by', () => {
+    const e = new Editor();
+    const held = (at: number) => e.run('freeze_frame', { clipId: e.track('main').clips.find((c) => c.speed && c.start <= at * 30 && clipEnd(c) > at * 30)!.id, at, seconds: 1 }).clipId;
+    const sourceFrame = (id: string) => Math.floor(sourceTimeAt(e.clip(id), 0, 30) * 30);
+    const [a, b] = [e.run('add_clip', { assetId: 'ast_wide', to: 2 }), e.run('add_clip', { assetId: 'ast_wide', from: 10, to: 12, mode: 'append' })];
+    e.run('set_transition', { clipIds: [b.clipId], where: 'end', type: 'dissolve' });
+    // One frame before its end: the clip plays to its last picture, which is held then.
+    const last = held(59 / 30);
+    expect(e.layout('main')).toEqual([[0, 60], [60, 90], [90, 150]]);
+    expect(sourceFrame(last)).toBe(59);
+    // Two frames into the next one: its first picture is held, and then it moves.
+    const first = held(92 / 30);
+    expect(e.layout('main')).toEqual([[0, 60], [60, 90], [90, 120], [120, 180]]);
+    expect(sourceFrame(first)).toBe(300);
+    // Fading out is for the end of the video, which is the held picture now.
+    const end = held(179 / 30);
+    expect(e.clip(end).transitionOut?.type).toBe('dissolve');
+    expect(e.clip(b.clipId).transitionOut).toBeUndefined();
+    expect([a.clipId, b.clipId].map((id) => e.clip(id).duration)).toEqual([60, 60]);
+    // Three frames are a piece somebody can want.
+    held(3 / 30);
+    expect(e.layout('main').slice(0, 3)).toEqual([[0, 3], [3, 33], [33, 90]]);
+  });
+
   it('keeps clips at the same second when the frame rate changes', () => {
     const e = new Editor();
     for (const d of [1.03, 0.5, 2.2]) e.run('add_clip', { assetId: 'ast_still', duration: d });

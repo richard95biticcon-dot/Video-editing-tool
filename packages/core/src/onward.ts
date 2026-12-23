@@ -109,6 +109,8 @@ export function lookToKeep({ assets }: Pick<Project, 'assets'>, seq: Sequence, c
     return asset?.width && asset.height && !asset.hasAlpha ? asset : undefined;
   };
   const [from, to] = [pictureOf(clip), next && pictureOf(next)];
+  // How far a pan has come depends on how much of the picture lies outside the frame, so it cannot be set on another one.
+  if ([clip, ...(next ? [next] : [])].some((c) => motionState(c, 0).pan)) return null;
   const look = stillOf(clip, first - clip.start);
   if (!from || (next && !(to && sameShape(from, to) && alike(look, stillOf(next, last! - next.start))))) return null;
   return look;

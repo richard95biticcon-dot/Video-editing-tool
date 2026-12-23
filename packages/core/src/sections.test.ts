@@ -89,6 +89,15 @@ describe('sections', () => {
     expect(change('trim_clip', { clipId: right!.id, startBy: 0.1 }).length).toBeGreaterThan(3);
   });
 
+  it('show the time of the timeline where it snows, so that a cut does not make the snow jump', () => {
+    const e = film();
+    const { clipId } = e.run('add_adjustment', { at: 0, duration: 4.5 });
+    e.run('add_effect', { clipIds: [clipId], type: 'snow' });
+    // The layer begins somewhere else, and still the same snow falls behind its first cut.
+    expect(after(e, () => e.run('split_clip', { at: 2, clipIds: [clipId] }))).toEqual([]);
+    expect(after(e, () => e.run('move_clips', { clipIds: e.seq.tracks.filter((t) => t.kind === 'video').flatMap((t) => t.clips.map((c) => c.id)), by: 1 })).length).toBe(3);
+  });
+
   it('know what is seen though it is not in the clip', () => {
     const e = film();
     const change = (edit: (project: Project) => unknown) => after(e, () => {

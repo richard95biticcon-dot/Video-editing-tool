@@ -1,5 +1,5 @@
 /** Turns what a clip holds into one picture and the place it goes, whatever kind of clip it is. */
-import { clipSize, croppedBox, drawnMark, invertMap, layerBox, pictureInBox, refScale, STILL, takeAt, type Asset, type Box, type Clip, type Layer, type Row, type Size } from '@cutroom/core';
+import { clipSize, croppedBox, drawsItself, invertMap, layerBox, pictureInBox, refScale, STILL, takeAt, type Asset, type Box, type Clip, type Layer, type Row, type Size } from '@cutroom/core';
 import type { PictureSource } from '../contract';
 import { layoutCard, paintPlan, type Hear, type Images } from '../raster/cards';
 import { fontVersion } from '../raster/fonts';
@@ -189,7 +189,7 @@ export class Subjects {
     const width = (shape.width * canvas.width) / ref;
     const height = (shape.height * canvas.height) / ref;
     if (!(width > 0.01 && height > 0.01)) return null;
-    const drawing = drawnMark(shape.shape) && { drawn: Math.min(shape.drawn ?? 1, layer.motion.drawn), take: shape.alive ? takeAt(layer.time) : 0 };
+    const drawing = drawsItself(shape.shape) ? { drawn: Math.min(shape.drawn ?? 1, layer.motion.drawn), take: shape.alive ? takeAt(layer.time) : 0 } : undefined;
     const { texture, info } = this.rasters.get(JSON.stringify([shape, width, height, scale, drawing]), () => paintShape(shape, width, height, scale, drawing));
     const placed = placePainted(layer, flat(texture), info, canvas);
     if (placed && shape.shape === 'progress') {

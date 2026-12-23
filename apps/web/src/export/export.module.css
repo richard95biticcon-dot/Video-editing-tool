@@ -215,6 +215,10 @@
   align-content: start;
   gap: 8px;
 }
+.settings h4 {
+  min-height: 24px;
+  font-weight: 600;
+}
 .fixed {
   color: var(--text-3);
 }
@@ -228,6 +232,67 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.sheet {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+.sheet svg {
+  flex: none;
+  color: var(--text-3);
+}
+.sheet p {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sheet b {
+  margin-right: 8px;
+  font-weight: 600;
+}
+.sheet small {
+  color: var(--text-3);
+  font-size: 11px;
+}
+.sources {
+  display: grid;
+  gap: 8px;
+  color: var(--text-2);
+}
+.sources li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+}
+.sources b {
+  color: var(--text);
+  font-weight: 550;
+}
+.shown small.beside {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+.shown small.warn {
+  color: var(--warn);
+}
+.next h4 {
+  margin-right: auto;
+}
+.next ol {
+  display: grid;
+  gap: 6px;
+  padding-left: 18px;
+  list-style: decimal;
+  color: var(--text-2);
+  text-wrap: pretty;
 }
 
 .notice {

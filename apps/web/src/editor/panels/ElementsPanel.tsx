@@ -14,6 +14,7 @@ import { ElementCards, useLook } from './elements/ElementCards';
 import css from './elements/elements.module.css';
 import { GRAPHICS } from './elements/graphics';
 import { MARKS } from './elements/marks';
+import { ROUTE } from './elements/route';
 import { nestable } from './elements/nested';
 import { SCENES } from './elements/readyScenes';
 import { useSaid } from './elements/said';
@@ -61,7 +62,7 @@ function Found(shown: ShownProps) {
   const { query, said } = shown;
   const yours = useFindsYours(query, 'piece');
   const dress = useElements();
-  const found = [...said.all, ...GRAPHICS, ...SCENES, ...COMBINATIONS, ...MARKS, ...SHAPES, ...signOffs(dress), ...stickerGroups(dress).flatMap((g) => g.all)];
+  const found = [...said.all, ...GRAPHICS, ...SCENES, ...COMBINATIONS, ...MARKS, ROUTE, ...SHAPES, ...signOffs(dress), ...stickerGroups(dress).flatMap((g) => g.all)];
   if (!yours && !find(query, found).length) return <p className={css.nothing}>Nothing here is called "{query}".</p>;
   return <><Graphics {...shown} /><Stickers {...shown} /><Drawn {...shown} /><Shapes {...shown} /></>;
 }
@@ -146,8 +147,13 @@ function Stickers({ square, query }: ShownProps) {
 }
 
 function Drawn({ square, query }: ShownProps) {
-  const marks = find(query, MARKS);
-  return marks.length > 0 && <Section title="Drawn by hand" {...(query ? {} : { about: 'Select something on the picture first, and the mark goes around it.' })}><ElementCards all={marks} look={square} over="nothing" /></Section>;
+  const [marks, routes] = [find(query, MARKS), find(query, [ROUTE])];
+  return (
+    <>
+      {marks.length > 0 && <Section title="Drawn by hand" {...(query ? {} : { about: 'Select something on the picture first, and the mark goes around it.' })}><ElementCards all={marks} look={square} over="nothing" /></Section>}
+      {routes.length > 0 && <Section title="On a map or a photo" {...(query ? {} : { about: 'Click the places on the picture, one after the other.' })}><ElementCards all={routes} look={square} over="nothing" /></Section>}
+    </>
+  );
 }
 
 function Shapes({ square, query }: ShownProps) {

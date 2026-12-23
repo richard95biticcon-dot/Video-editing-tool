@@ -1,163 +1,185 @@
 /**
  * Spoken lines for every beat of every structure, for writing a script without AI. The marketing data describes what a
  * beat has to do; these are words that do it. Each beat lists versions, best first. The first one whose facts are all
- * known is used, so nothing is claimed that the product page does not say. [Square brackets] are for the person to fill.
+ * known is used, so nothing is claimed that the product page does not say, and nobody's life is made up. What only the
+ * owner or a customer can say stands in [square brackets], for the person to fill in.
  */
-import type { BeatRole } from '@cutroom/core/marketing';
+import type { Awareness, BeatRole } from '@cutroom/core/marketing';
 
-/** What the voice says, and the text on screen. */
+/** What the voice says, and the text on screen, which may name several split by " | ": the first whose facts are known is used. */
 export type Version = readonly [vo: string, overlay: string];
 
+/** On screen instead of a text: a short fact that no voice line of the script says. */
+export const DETAIL = '*';
+
+/** Never "a real review": the platforms look for those words, and somebody who has to say it is not believed. */
+const REVIEWS = '{rating} out of 5, {crowd} | from a review';
+const NAME = '{title}';
+const NAME_AND_PRICE = '{title}, {price} | {title}';
+
 const PROOF: Version[] = [
-  ['"{quote}" That\'s a real review, word for word.', '{rating} out of 5, {reviews} reviews'],
-  ['"{quote}" That\'s a real review, word for word.', 'one of our reviews'],
-  ['{stat}. You can go and read them.', '{stat}'],
-  ['{badge}. That wasn\'t us, by the way.', '{badge}'],
-  ['{guarantee}. It says so on the page.', '{guarantee}'],
-  ['Don\'t take my word for it. Here it is again.', 'same thing, second time'],
+  ['"{quote}" That\'s {by}.', REVIEWS],
+  ['"{quote2}" That\'s {by2}.', REVIEWS],
+  ['{crowd}. {rating} out of 5.', NAME],
+  ['{stat}.', NAME],
+  ['{badge}.', NAME],
 ];
-const TURN: Version[] = [['So. This is {product}.', '{product}']];
-const DEMO: Version[] = [['{benefit} {benefit2} Just watch.', 'no trick to it'], ['{benefit} Just watch.', 'no trick to it'], ['Just watch this for a second.', 'watch the middle']];
-const MECHANISM: Version[] = [
-  ['Here\'s the difference. {feature}', 'the part that matters'],
-  ['It\'s the {ingredient}. That\'s what does the work.', '{ingredient}'],
-  ['Here\'s the difference. {benefit}', 'the part that matters'],
-  ['Here\'s the difference. [the one thing it does that others cannot]', 'the part that matters'],
-];
+const TURN: Version[] = [['This is {product}.', NAME], ['Here it is.', NAME]];
+const DEMO: Version[] = [['{benefit} {benefit2}', DETAIL], ['{benefit}', DETAIL], ['{benefit2}', DETAIL], ['{feature}', DETAIL], ['[What it does for them, in one sentence]', '']];
+const DIFFERENCE: Version[] = [['Here\'s the difference. {feature}', DETAIL], ['Here\'s the difference. {contrast}', DETAIL], ['{contents}', 'read the label'], ['{made}', NAME]];
+const MECHANISM: Version[] = [...DIFFERENCE, ['Here\'s the difference. [The one thing it does that others cannot]', '']];
 const PROBLEM: Version[] = [
-  ['You know how it goes. {pain}, right when you\'re in a hurry.', 'every. single. time.'],
-  ['Somebody told us, "{language}" We hear that a lot.', 'their words'],
-  ['You\'ve probably got {competitor}. It\'s fine, until the day it isn\'t.', 'sound familiar?'],
-  ['It\'s a small thing. That\'s why nobody ever fixes it.', 'sound familiar?'],
+  ['{painsaid}', 'sound familiar?'],
+  ['{painsaid2}', 'sound familiar?'],
+  ['Somebody told us, "{language}"', 'their words, not ours'],
+  ['Most people make do with {rivals}.', 'the usual way'],
+  ['[What goes wrong today, in one sentence]', ''],
 ];
-const AGITATE: Version[] = [['So you replace {competitor}, and it all starts again.', 'again. and again.'], ['And it adds up. Not today. Over a year.', 'now times 365']];
-const COMPARISON: Version[] = [['On the left, {competitor}. On the right, {product}. Same job.', 'same test, both sides'], ['The usual one on the left. This one on the right. Same job.', 'same test, both sides']];
-const OBJECTION: Version[] = [['"{objection}" Fair. {answer}', '"{objection}"'], ['"{objection}" Fair. [your honest answer, in one sentence]', '"{objection}"'], ['Is it for everyone? No. If yours still does the job, keep it.', 'honestly']];
-const OFFER: Version[] = [['{product} is {price}. {offer}.', '{price}'], ['{product} is {price}. That\'s the price on the page, too.', '{price}'], ['The price is on the page, right next to it.', 'see the price']];
-const BENEFIT: Version[] = [['{benefit}', '{short}'], ['{feature}', 'worth knowing'], ['[what they get out of it]', '']];
-const STORY: Version[] = [['It started with {pain}. Nothing big. Just every single day.', ''], ['It started with something small that happened every single day.', '']];
+const AGITATE: Version[] = [['{costly} Add that up.', 'now add it up'], ['{painsaid2}', 'and then this'], ['Most people make do with {rivals}.', 'the usual way'], ['And next time it\'s the same again.', 'again']];
+const COMPARISON: Version[] = [['There are {rivals}. And then there\'s this. {contrast}', NAME], ['Most people make do with {rivals}.', 'the usual way'], ['[What the usual one does, and what this one does]', '']];
+const DOUBTS: Version[] = [['"{doubt}" {reply}', 'here\'s the honest answer'], ['"{doubt2}" {reply2}', 'here\'s the honest answer']];
+const OBJECTION: Version[] = [...DOUBTS, ['"{objection}" [Your honest answer, in one sentence]', ''], ['{terms}', '{guarantee}'], ['[The doubt you hear most, and your honest answer]', '']];
+const DEAL = '{deal} | {title}';
+const PRICE: Version[] = [['It\'s {price}{oroffer}. {share}', '{price}'], ['It\'s {price}{oroffer}.', '{price}'], ['It\'s {price}.', '{price}'], ['{offer}. {share}', DEAL], ['{offer}.', DEAL]];
+const OFFER: Version[] = [...PRICE, ['[What it costs]', '']];
+const BENEFIT: Version[] = [['{benefit}', DETAIL], ['{benefit2}', DETAIL], ['{benefit3}', DETAIL], ['{feature}', DETAIL], ['{lasting}', DETAIL], ['[What they get out of it]', '']];
+const STORY: Version[] = [['{madeby}', '{mademore} | {title}'], ['{made}', NAME], ['{painsaid}', 'sound familiar?'], ['[What happened, with the day and the place]', '']];
 
 /** For beats of structures without their own lines, and for beats somebody adds. */
 export const BY_ROLE: Record<BeatRole, Version[]> = {
-  hook: [['', '']], problem: PROBLEM, agitate: AGITATE, turn: TURN, mechanism: MECHANISM, demo: DEMO, benefit: BENEFIT, proof: PROOF, objection: OBJECTION, comparison: COMPARISON, story: STORY, offer: OFFER, cta: [],
+  hook: [['', '']], problem: PROBLEM, agitate: AGITATE, turn: TURN, mechanism: MECHANISM, demo: DEMO, benefit: BENEFIT, proof: [...PROOF, ['{terms}', '{guarantee}'], ['[One review, word for word]', '']], objection: OBJECTION, comparison: COMPARISON, story: STORY, offer: OFFER, cta: [],
 };
+
+/**
+ * The structure that puts together only what is known. Each beat offers its lines, the writer takes the set that fits the
+ * time and says nothing twice, and a beat with nothing to say is left out.
+ */
+export const SAYS_WHAT_IT_CAN = 'photo-story';
 
 /** One entry per beat of the structure. The hook and the ask are left out: both are chosen on their own. */
 export const BY_STRUCTURE: Record<string, readonly (readonly Version[])[]> = {
-  pas: [[], PROBLEM, AGITATE, TURN, DEMO, PROOF, []],
+  [SAYS_WHAT_IT_CAN]: [
+    [],
+    [
+      ['This is {product}. {senses}', NAME], ['This is {product}. {happens}', NAME], ['This is {product}. {benefit}', NAME], ['This is {product}. {benefit2}', NAME], ['This is {product}. {feature}', NAME],
+      ['{senses}', NAME], ['{happens}', NAME], ['This is {product}.', NAME],
+    ],
+    [['{made}', ''], ['{contents}', ''], ['{benefit}', ''], ['{benefit2}', ''], ['{benefit3}', ''], ['{feature}', ''], ['{lasting} That\'s {unitprice}.', '{sum}'], ['{lasting}', '']],
+    PROOF, PRICE, [],
+  ],
+  pas: [[], PROBLEM, AGITATE, TURN, DEMO, BY_ROLE.proof, []],
   'before-after-bridge': [
     [],
-    [['This is before. {pain}, like every other day.', 'before'], ['This is before. A completely normal day.', 'before']],
-    [['And this is after. {benefit}', 'after'], ['And this is after. Same spot, same light.', 'after']],
-    [['One thing changed in between, and it\'s {product}. {feature}', 'what changed'], ['Only one thing changed in between, and it\'s {product}.', 'what changed']],
+    [['Before. {painsaid}', 'before'], ['Before. [What it looks like on a normal day]', 'before']],
+    [['After. {happens}', 'after'], ['After. [What is different now]', 'after']],
+    [['The only thing that changed is {product}. {feature}', 'what changed'], ['The only thing that changed is {product}.', 'what changed']],
     [],
   ],
   'problem-demo-proof-cta': [
-    [],
-    [['Most people have {competitor} and just put up with {pain}.', 'the usual way'], ['Most people just put up with {pain}.', 'the usual way'], ...PROBLEM],
-    [['This is {product}. {benefit} {benefit2}', 'watch closely'], ['This is {product}. {benefit} Just watch.', 'watch closely'], ['This is {product}. I\'ll just show you.', 'watch closely']],
-    PROOF, [],
+    [], PROBLEM,
+    [['This is {product}. {benefit} {benefit2}', DETAIL], ['This is {product}. {benefit}', DETAIL], ['This is {product}. {feature}', DETAIL], ['This is {product}. [What it does, while we watch it]', NAME]],
+    BY_ROLE.proof, [],
   ],
   testimonial: [
     [],
-    [['Before this I had {competitor}. And {pain}, pretty much every day.', ''], ['[How it was before, in their own words]', '']],
-    [['I nearly didn\'t buy it. I thought, "{objection}"', '"{objection}"'], ['I nearly didn\'t buy it, to be honest.', 'the honest bit']],
-    [['So I tried it. {benefit}', 'in use since: [when]'], ['So I tried it at home. This is it.', 'in use since: [when]']],
-    [['"{quote}"', 'her words, not ours'], ['[The one thing that changed, in their own words]', '']],
+    [['[How it was before, in their own words]', '']],
+    [['"{objection}" [Why they tried it anyway]', 'the honest bit'], ['[What nearly stopped them, and why they tried it]', 'the honest bit']],
+    [['[How they use it, and since when]', NAME]],
+    [['"{quote}"', '{by}'], ['[The one thing that changed, in their own words]', '']],
     [],
   ],
   listicle: [
     [],
-    [['One. {benefit}', '1. {short}'], ['One. [the most visible reason]', '1.']],
-    [['Two. {benefit2}', '2. {short2}'], ['Two. {feature}', '2.'], ['Two. [how it fits their day]', '2.']],
-    [['Three. {benefit3}', '3. {short3}'], ['Three. {guarantee}.', '3. {guarantee}'], ['Three. {feature}', '3.'], ['Three. [the strongest reason]', '3.']],
-    [['And the honest one: "{objection}" {answer}', 'the honest one'], ['And the honest one: "{objection}" [your honest answer]', 'the honest one'], ['And the honest one. It\'s not for everybody. [who should skip it]', 'the honest one']],
+    [['One. {benefit}', '1. {short}'], ['One. [The reason people see first]', '1.']],
+    [['Two. {benefit2}', '2. {short2}'], ['Two. {feature}', '2. {detail}'], ['Two. [How it fits their day]', '2.']],
+    [['Three. {benefit3}', '3. {short3}'], ['Three. {feature}', '3. {detail}'], ['Three. {lasting}', '3.'], ['Three. {terms}', '3. {guarantee}'], ['Three. [The reason to remember]', '3.']],
+    [['And the honest one. "{doubt}" {answer}', 'the honest one'], ['And the honest one. "{objection}" [Your honest answer]', 'the honest one'], ['And the honest one. [What it cannot do, and who should skip it]', 'the honest one']],
     [],
   ],
   'us-vs-them': [
     [],
-    [['This is {competitor}. Watch what happens.', 'the usual one'], ['This is the usual one. Watch what happens.', 'the usual one']],
-    [['Now {product}. Same thing, same time. {benefit}', 'this one'], ['Now {product}. Same thing, same time.', 'this one']],
-    [['So that\'s the score. {benefit2} {feature}', 'the score'], ['So that\'s the score. {benefit}', 'the score'], ['So that\'s the score. You saw it yourself.', 'the score']],
+    [['Most people make do with {rivals}.', 'the usual one'], ['This is the usual one.', 'the usual one']],
+    [['This is {product}. {contrast}', 'this one'], ['This is {product}. {benefit}', 'this one'], ['This is {product}.', 'this one']],
+    [['{benefit2} {lasting}', DETAIL], ['{benefit2}', DETAIL], ['{benefit}', DETAIL], ['{feature}', DETAIL], ...PRICE, ['[Two or three differences that anybody can check]', '']],
     [],
   ],
   'founder-story': [
     [],
-    [['It started with {pain}. I kept thinking somebody must have fixed this already.', ''], ['It started because I was annoyed. I kept thinking somebody must have fixed this already.', '']],
-    [['The first version was bad. I still have it.', 'version one'], ['The first version was bad. I still have it.', 'version one']],
-    [['There was one thing I wouldn\'t budge on. {feature}', 'the one rule'], ['There was one thing I wouldn\'t budge on. [what it is]', 'the one rule']],
-    [['And now people write to me and say, "{quote}"', 'a real review'], ['{stat}. I still read them.', '{stat}'], ['And now it\'s in other people\'s homes. That still feels strange.', 'today']],
+    [['[What started it: the day, the place, what annoyed you]', '']],
+    [['[What went wrong at first]', 'version one']],
+    [['{made}', NAME], ['[The one thing you would not give up on]', 'the one rule']],
+    [['And now people write things like this. "{quote}"', 'from a review'], ['And now? {crowd}.', NAME], ['[One customer, one moment]', 'today']],
     [],
   ],
   unboxing: [
     [],
-    [['I ordered it because of {pain}. So let\'s see.', 'will it fix it?'], ['I\'ve been going back and forth on this one. So let\'s see.', 'worth it?']],
-    [['Okay. {feature} You notice that straight away.', 'first touch'], ['Okay. [the first thing you notice when you pick it up]', 'first touch']],
-    [['First go, straight out of the box. {benefit}', 'minutes later'], ['First go, straight out of the box.', 'minutes later']],
-    [['So that\'s {product}, for {price}.', '{price}'], ...OFFER],
+    [['[Why it was ordered, said while the tape is being cut]', '']],
+    [['[The first thing you notice when you pick it up]', 'first touch']],
+    [['[Using it for the first time, straight out of the box]', 'minutes later']],
+    [['That\'s {product}, for {price}.', '{price}'], ...OFFER],
     [],
   ],
   'myth-bust': [
     [],
-    [['And I get it. Everybody has {competitor}, so it must be right.', '"everybody has one"'], ['And I get it. It sounds right, because everyone says it.', '"everyone knows that"']],
-    [['Here\'s what that leaves out. {feature}', 'the part nobody mentions'], ['Here\'s what that leaves out. {benefit}', 'the part nobody mentions'], ['Here\'s what that leaves out. [the one fact that does not fit]', 'the part nobody mentions']],
-    [['So here are both, side by side. I\'ll stop talking.', 'same test, both sides']],
-    [['Try it this way instead. {benefit}', 'do this instead'], ['Try it this way instead, just once.', 'do this instead']],
+    [['People say, "{doubt}"', 'what everybody says'], ['People say, "{objection}"', 'what everybody says'], ['[What everybody believes, said the way they say it]', 'what everybody says']],
+    [['{answer}', 'the part nobody mentions'], ['[The one fact that does not fit]', 'the part nobody mentions']],
+    [['So here it is. See for yourself.', 'one test']],
+    [['{benefit}', DETAIL], ['{contrast}', DETAIL], ['[What to do instead]', '']],
     [],
   ],
   'skit-pov': [
     [],
-    [['"Is that new?" "It\'s {product}." "You already have {competitor}." "I know."', 'him / me'], ['"Is that new?" "Maybe." "What was wrong with the old one?"', 'him / me']],
+    [['"Is that new?" "It\'s {product}." "You already have {rivals}." "I know."', 'them / me'], ['"Is that new?" "Maybe." "What was wrong with the old one?"', 'them / me']],
     [['"Just try it."', '']],
-    [['"Oh." "Yeah." "Okay, that\'s annoying."', '{product}']],
+    [['"Oh." "Yeah."', NAME]],
     [],
   ],
   'street-interview': [
     [],
     [['[Three or four short answers, the best one last]', 'the word they keep using']],
     [['"Here. You try it."', 'their first go']],
-    [['[Their reaction, word for word. Keep the one who shrugs.]', 'word for word']],
+    [['[What they say, word for word. Keep the one who shrugs.]', 'word for word']],
     [],
   ],
-  'one-shot-demo': [[], [['I\'m just going to do it, and you can watch. {benefit}', 'start to finish'], ['I\'m just going to do it, and you can watch.', 'start to finish']], [['And that\'s it. {benefit2}', 'done'], ['And that\'s it. Done.', 'done']], []],
+  'one-shot-demo': [[], [['{happens} Here it is, in one go.', 'start to finish'], ['Here it is, in one go.', 'start to finish']], [['And that\'s it. {benefit2}', 'done'], ['And that\'s it.', 'done']], []],
   'offer-retargeting': [
-    [],
-    [['{product}, {price}. {offer}.', '{price}'], ['{product}, {price}. Same one you looked at.', '{price}'], ...OFFER],
-    [['Still not sure? {guarantee}.', '{guarantee}'], ['Still not sure? "{quote}"', 'a real review'], ['Still not sure? Read the reviews first. That\'s what I\'d do.', 'take your time']],
+    [], OFFER,
+    [['Still not sure? {terms}', '{guarantee}'], ['Still not sure? "{quote}" That\'s {by}.', REVIEWS], ['Still not sure? {crowd}, {rating} out of 5.', NAME], ['Still not sure? Take your time. It\'s all on the page.', NAME]],
     [],
   ],
   'objection-crusher': [
     [], OBJECTION,
-    [['And yes, it\'s {price}. Divide that by every day you\'ll use it.', '{price} ÷ 365'], ['And the other one. "{objection2}" {answer2}', '"{objection2}"'], ['And add up what the usual way costs you in a year. Go on.', 'do the sum']],
-    PROOF, [],
+    [['"{doubt2}" {reply2}', 'here\'s the honest answer'], ['And the price? {lasting} That\'s {unitprice}.', '{sum}'], ['And the price? It\'s {price}{oroffer}.', '{price}'], ['{terms}', '{guarantee}'], ['[The second doubt, and your honest answer]', '']],
+    BY_ROLE.proof, [],
   ],
-  'mechanism-explainer': [
-    [],
-    [['Take {competitor}. It\'s fine, until one day. {pain}.', 'the usual way'], ['Most of them work the same way, so they fail the same way.', 'the usual way']],
-    MECHANISM,
-    [['And there it is, happening. {benefit}', 'right there'], ['And there it is, happening.', 'right there']],
-    PROOF, [],
-  ],
+  'mechanism-explainer': [[], [['Most people make do with {rivals}.', 'the usual way'], ...PROBLEM], MECHANISM, DEMO, BY_ROLE.proof, []],
   'routine-day': [
     [],
-    [['Morning. Nothing special. This is where {pain} used to come in.', '7:10'], ['Morning. Nothing special.', '7:10']],
-    [['And then this. {benefit}', '12:30'], ['And then this. I do like this part.', '12:30']],
-    [['By the evening I\'ve forgotten about it. That\'s sort of the point.', '21:40']],
+    [['[Morning: what comes before it]', '7:10']],
+    [['[The moment it is used, and what that used to be like]', '12:30']],
+    [['[The evening: what they do instead]', '21:40']],
     [],
   ],
-  'text-over-broll': [[], [['', '{pain}. again.'], ['', 'you know the feeling']], [['', '{benefit}'], ['', 'it doesn\'t have to be like that']], []],
-  'stress-test': [
-    [],
-    [['Round one. Nobody would ever do this at home.', 'round 1']],
-    [['Okay. One more. This one\'s worse.', 'round 2']],
-    [['Right. Let\'s look at it properly, scratches included. {benefit}', 'what broke, what didn\'t'], ['Right. Let\'s look at it properly, scratches included.', 'what broke, what didn\'t']],
-    [],
-  ],
+  'text-over-broll': [[], [['', '{painsaid}'], ['', '{opening}'], ['', '{title}']], [['', '{senses}'], ['', '{benefit}'], ['', '{contrast}'], ['', '{title}, {price}'], ['', '{title}']], []],
+  'stress-test': [[], [['Round one. [What you do to it]', 'round 1']], [['Round two. [Something worse]', 'round 2']], [['[What broke, and what did not]', 'the damage']], []],
+};
+
+/** The one thing worth knowing, for the argument the ad makes. Where an angle is not listed, any of the others will do. */
+const SWITCH: Version[] = [['There are {rivals}. And then there\'s this. {contrast}', ''], ...DIFFERENCE.slice(0, 2)];
+const SUM: Version[] = [['{lasting} That\'s {unitprice}.', '{sum}'], ['That\'s {unitprice}.', '{sum}']];
+const HANDS: Version[] = [['{madeby}', '{mademore}'], ['{made}', '']];
+const DOUBT: Version[] = DOUBTS.map(([vo]) => [vo, '']);
+export const BY_ANGLE: Record<string, readonly Version[]> = {
+  'us-vs-them': SWITCH, 'failed-alternatives': SWITCH, 'easy-switch': SWITCH, 'same-spec-less-money': SWITCH, 'new-mechanism': DIFFERENCE.slice(0, 2), 'cost-math': SUM, 'hidden-cost': SUM,
+  'craft-and-care': HANDS, 'founder-mission': HANDS, 'gift-worthy': HANDS, 'ritual-upgrade': [['{senses}', ''], ...HANDS], 'up-close': [['{senses}', ''], ...HANDS],
+  'ingredient-truth': [['{contents} {without}', 'read the label'], ['{contents}', 'read the label'], ['{without}', 'read the label']], 'safe-to-try': [['{terms}', '{guarantee}']], 'doubter-convinced': DOUBT, 'myth-bust': DOUBT,
+  'first-use-moment': [['{happens}', '']], 'time-back': [['{happens}', '']], 'expert-pick': [['{badge}.', '']],
+  'social-proof-scale': [['{crowd}. {rating} out of 5.', ''], ['"{quote2}" That\'s {by2}.', '']],
 };
 
 /** Who or what has to be real for a structure to be honest. Shown before choosing it. */
 export const NEEDS_REAL: Record<string, string> = {
-  testimonial: 'Needs a real customer. The lines here only show the shape; swap in what they really said.',
+  testimonial: 'Needs a real customer. The brackets say what to ask them.',
   'founder-story': 'Needs the real founder, saying what really happened.',
   'street-interview': 'Needs real people and real answers.',
   'one-shot-demo': 'Needs one real take without a cut.',
@@ -166,14 +188,21 @@ export const NEEDS_REAL: Record<string, string> = {
   'routine-day': 'Needs one person through a real day.',
   'skit-pov': 'Needs someone willing to act.',
 };
+/** Cannot be made of photos: the point is to see it happen. */
+export const NEEDS_FILM: ReadonlySet<string> = new Set(['testimonial', 'street-interview', 'one-shot-demo', 'stress-test', 'unboxing', 'routine-day', 'skit-pov', 'myth-bust', 'before-after-bridge']);
 
 // ---------------------------------------------------------------------------------------------------------------------
 // The ask
 
-/** Extra endings made of the shop's own terms. They come before the library's, because they are known to be true. */
-export const OWN_ENDINGS: { id: string; name: string; warm: boolean | null; versions: Version[]; why: string }[] = [
-  { id: 'terms', name: 'The terms', warm: true, versions: [['{tryit} {guarantee}.', '{guarantee}']], why: 'Says exactly what happens if it goes wrong, which removes the last reason to wait.' },
-  { id: 'the-offer', name: 'The offer', warm: true, versions: [['{offer}. It\'s on the page.', '{offer}']], why: 'A reason to do it today. It has to be live on the page.' },
-  { id: 'price-plain', name: 'The price, plainly', warm: true, versions: [['It\'s {price}. Go have a look.', '{price}']], why: 'Saying the price out loud sorts out who should tap.' },
-  { id: 'reviews-first', name: 'Read the reviews first', warm: null, versions: [['Go read the reviews, all {reviews} of them. The bad ones too.', '{rating} out of 5'], ['Go read the reviews. The bad ones too.', '{rating} out of 5']], why: 'Pointing at the mixed reviews is more convincing than pointing at the perfect ones.' },
+const ANYBODY: readonly Awareness[] = ['unaware', 'problem', 'solution', 'product', 'most'];
+const WARM: readonly Awareness[] = ['solution', 'product', 'most'];
+
+/** Endings made of the shop's own terms. They come before the library's, because they are known to be true. */
+export const OWN_ENDINGS: { id: string; name: string; stages: readonly Awareness[]; versions: Version[]; why: string }[] = [
+  { id: 'in-time', name: 'The last day to order', stages: ANYBODY, versions: [['Order by {orderby} and it\'s there for {occasion}.', 'order by {orderby}'], ['Order by {orderby}.', NAME_AND_PRICE]], why: 'A date that is true moves more people than a discount. Take the ad down on that day.' },
+  { id: 'the-offer', name: 'The offer', stages: WARM, versions: [['{offer}. It\'s on the page.', NAME_AND_PRICE]], why: 'A reason to do it today. It has to be live on the page.' },
+  { id: 'terms', name: 'The terms', stages: WARM, versions: [['{tryit} {terms}', '{guarantee}'], ['{terms} Have a look.', '{guarantee}']], why: 'Says exactly what happens if it goes wrong, which removes the last reason to wait.' },
+  { id: 'price-plain', name: 'The price, plainly', stages: WARM, versions: [['It\'s {price}. Have a look.', NAME_AND_PRICE]], why: 'Saying the price out loud sorts out who should tap.' },
+  { id: 'reviews-first', name: 'Read the reviews first', stages: ['problem', 'solution', 'product'], versions: [['Read the reviews first. There are {reviews} of them.', NAME_AND_PRICE]], why: 'Sending people to read what others say shows that there is nothing to hide.' },
+  { id: 'have-a-look', name: 'Have a look', stages: ANYBODY, versions: [['Have a look. It\'s all on the page.', NAME_AND_PRICE]], why: 'Asks for nothing but a look, which is all somebody will give who has just met it.' },
 ];

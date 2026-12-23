@@ -1,5 +1,7 @@
 /** What the cuts panel shows. It stays as it was left while other panels are open. */
 import { create } from 'zustand';
+import { useProjectStore } from '../../../state/project';
+import { currentFrame } from '../../../state/transport';
 
 /** Where a chosen transition goes: the cut that is meant, a new cut at the playhead, or every cut of a track. */
 export type Scope = 'cut' | 'playhead' | 'track';
@@ -20,3 +22,10 @@ interface CutsState {
 
 export const useCuts = create<CutsState>(() => ({ tab: 'transitions', scope: 'cut', stepped: null, beatTrack: null, every: '1', within: 0.4, strength: 1, sentences: false }));
 export const setCuts = useCuts.setState;
+
+let chosenAt = 0;
+useProjectStore.subscribe((now, before) => {
+  if (now.focus !== before.focus || now.selection !== before.selection) chosenAt = currentFrame();
+});
+/** Where the playhead was when something was last selected. */
+export const sinceChosen = (): number => chosenAt;

@@ -4,6 +4,7 @@
  * small preview and in a 4K export. All randomness comes from the frame number.
  */
 import { PLACED, SOFT_EDGE, applyMap, defaultParams, neutralGrade, sanitizeParams, type ColorGrade, type Effect, type PlaneMap, type Size } from '@cutroom/core';
+import * as air from './atmosphere';
 import { blur, blurSmall, halvings, SMOOTH_GLSL, streak } from './blur';
 import { parseColor } from './color';
 import { NOISE_GLSL, SURFACE_GLSL } from './glsl';
@@ -27,6 +28,8 @@ export interface Fx {
   framePx: number;
   /** Seconds since the clip began. */
   time: number;
+  /** Seconds of the timeline that the clip lies on. */
+  clock: number;
   tick: number;
   fps: number;
 }
@@ -248,6 +251,19 @@ void main() {
   vec3 lit = bare(c) * (1.0 + uLight * 0.8);
   outColor = dithered(vec4(min(mix(lit, vec3(1.0), uLight * 0.9), 1.0) * c.a, c.a));
 }`);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Atmosphere
+
+const [SNOW, RAIN, MIST, CONFETTI, SPARKLE, LIGHTS, EMBERS, DUST] = [
+  shader('snow', air.SNOW), shader('rain', air.RAIN), shader('mist', air.MIST), shader('confetti', air.CONFETTI),
+  shader('sparkle', air.SPARKLE), shader('soft lights', air.LIGHTS), shader('embers', air.EMBERS), shader('dust', air.DUST),
+];
+/** They run by the clock of the timeline: see AIRY. */
+const airy = (use: Shader, uniforms: (p: Values) => Uniforms): Program => simple(use, (p, fx) => ({ uTime: fx.clock, uSpeed: p('speed'), ...uniforms(p) }));
+/** Five colours of paper. */
+const papers = (kind: string, own: string): string[] =>
+  kind === 'gold' ? ['#f7d774', '#e0b040', '#fff0b8', '#c98f1e', '#f2c14e'] : kind === 'own' ? [own, own, own, own, own] : ['#ff4d6d', '#ffd23f', '#3bceac', '#4d8dff', '#ff8a3d'];
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Stylise
@@ -800,6 +816,15 @@ const EFFECT_PROGRAMS: Record<string, Program> = {
   vignette: simple(VIGNETTE, (p) => ({ uStart: 0.25 + p('size') * 0.9 - p('softness') * 0.75, uEnd: 0.25 + p('size') * 0.9 + p('softness') * 0.85 })),
   'light-leak': simple(LEAK, (p) => ({ uHue: p('hue'), uSpeed: p('speed') })),
   flash: simple(FLASH, (p, fx) => ({ uLight: p('amount') * (1 - fraction(fx.time / p('period'))) ** 4 })),
+
+  snow: airy(SNOW, (p) => ({ uFlake: p('size'), uWind: p('wind'), uColor: rgb(p.text('color')) })),
+  rain: airy(RAIN, (p) => ({ uLean: turn(p('angle')) })),
+  mist: airy(MIST, (p) => ({ uHeight: p('height'), uColor: rgb(p.text('color')) })),
+  confetti: airy(CONFETTI, (p) => ({ uPiece: p('size'), uColors: papers(p.text('colors'), p.text('color')).flatMap(rgb) })),
+  sparkle: airy(SPARKLE, (p) => ({ uStar: p('size'), uColor: rgb(p.text('color')) })),
+  lights: airy(LIGHTS, (p) => ({ uDisc: p('size'), uColor: rgb(p.text('color')) })),
+  embers: airy(EMBERS, (p) => ({ uSpark: p('size'), uColor: rgb(p.text('color')) })),
+  dust: airy(DUST, (p) => ({ uMote: p('size'), uColor: rgb(p.text('color')) })),
 
   mono: simple(MONO),
   duotone: simple(DUOTONE, (p) => ({ uDark: rgb(p.text('dark')), uLight: rgb(p.text('light')) })),

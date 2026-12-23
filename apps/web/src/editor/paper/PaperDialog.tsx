@@ -11,6 +11,7 @@ import { openSettings, showError, toast, useApp } from '../../state/app';
 import { getProject, redo, run, undo, useProject, useProjectStore, useSequence } from '../../state/project';
 import { seek } from '../../state/transport';
 import { Button, Dialog, IconButton, Input, NumberField, Select, Spinner, Toggle } from '../../ui';
+import { openMontage } from '../montage/open';
 import { byName } from '../panels/media/listing';
 import { voicesIn } from '../panels/transcript/voices';
 import { chooseLines, choosePrice, lettersIn } from './choose';
@@ -165,6 +166,11 @@ function PaperDialog({ ids }: { ids: string[] }) {
     const more = await pickAssets({ title: 'Add other footage', about: 'It goes over the longer stretches, and over lines that mention what it shows.', kinds: ['video', 'image'], multiple: true, fits: (a) => hasPicture(a) && !files.footage.includes(a.id) });
     setFiles((f) => ({ ...f, footage: [...new Set([...f.footage, ...more])] }));
   };
+  const cutToMusic = () => {
+    close();
+    const wanted = ids.length ? ids : [...files.recordings, ...files.footage];
+    openMontage(wanted.length ? { ids: wanted } : {});
+  };
   const make = () => {
     const { maxPause, stumbles, captions, shape } = how;
     const input: CommandInput<'build_paper_cut'> = { maxPause, stumbles, captions, footage: files.footage, ...(shape === 'usual' ? {} : { aspect: shape }) };
@@ -205,10 +211,11 @@ function PaperDialog({ ids }: { ids: string[] }) {
       <div className={css.desk} inert={work === 'claude'}>
         <Said
           scripts={scripts} paper={paper} colors={colors} after={after} reading={work === 'words'} onWrite={choose} onRecordings={() => void addRecordings()} onForget={(id) => setFiles((f) => ({ ...f, recordings: f.recordings.filter((r) => r !== id) }))}
-          notice={unread.length > 0 && (
+          notice={scripts.length + files.footage.length > 0 && (unread.length > 0 || !lines) && (
             <p className={css.notice}>
-              <span>{work === 'words' ? 'Listening. This can take a while; the lines appear here.' : `What is said in ${unread.length === 1 ? `"${unread[0]!.asset.name}"` : plural(unread.length, 'recording')} has not been read yet.`}</span>
-              <Button size="sm" busy={work === 'words'} disabled={Boolean(work)} onClick={() => void read()}>Read what is said</Button>
+              <span>{work === 'words' ? 'Listening. This can take a while; the lines appear here.' : !unread.length ? 'Nobody says anything in these files. They can be cut to a song instead.' : `What is said in ${unread.length === 1 ? `"${unread[0]!.asset.name}"` : plural(unread.length, 'recording')} has not been read yet.`}</span>
+              {!lines && work !== 'words' && <Button size="sm" variant="ghost" title="For films in which nobody speaks: every cut on the beat of a song" onClick={cutToMusic}>Cut to music instead</Button>}
+              {unread.length > 0 && <Button size="sm" busy={work === 'words'} disabled={Boolean(work)} onClick={() => void read()}>Read what is said</Button>}
             </p>
           )}
         />

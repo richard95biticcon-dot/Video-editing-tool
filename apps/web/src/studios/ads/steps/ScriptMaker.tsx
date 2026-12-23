@@ -7,8 +7,8 @@ import { plural } from '../../../lib/format';
 import { run, useProject } from '../../../state/project';
 import { Button, Dialog, IconButton, Segmented, Select, Spinner, Tag, Tip } from '../../../ui';
 import { chooseAd, rename, setRole, useDoubts } from '../borrow';
-import { fitStructures, lengthFor, lengthsOf, paceOf, ROLE_NAMES, wordBudget } from '../craft/script';
-import { scriptAngle, scriptPrice, writeNewScript, type ScriptOrder } from '../flow';
+import { lengthFor, lengthsOf, paceOf, ROLE_NAMES, wordBudget } from '../craft/script';
+import { scriptAngle, scriptPrice, structuresFor, writeNewScript, type ScriptOrder } from '../flow';
 import { BeatBar, TONES } from '../parts/BeatBar';
 import { EditText } from '../parts/EditText';
 import { angleOf, contextFor, oneStep, pickedAngles, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen, type Doing } from '../state';
@@ -27,8 +27,9 @@ export function ScriptMaker({ replace, onClose }: { replace: AdScript | null; on
   const [argues, setArgues] = useState(replace?.angleId ?? null);
   const angle = angleOf(ad, argues) ?? scriptAngle(ad);
   const hooks = pickedHooks(ad);
-  const { facts, awareness } = contextFor(ad, angle);
-  const fits = useMemo(() => fitStructures(facts, angle, ad.structures), [facts, angle, ad.structures]);
+  const { awareness } = contextFor(ad, angle);
+  const assets = useProject((p) => p.assets);
+  const fits = useMemo(() => structuresFor({ ad, assets }, angle), [ad, assets, angle]);
   const openId = useOpen((s) => s.structureId);
   const maker = useOpen((s) => s.maker);
   // Only once this window is there: whatever opens first lies below.

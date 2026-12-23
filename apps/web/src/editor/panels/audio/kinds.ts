@@ -1,8 +1,13 @@
 /** What the sounds that come with the app are for. */
 
+/** What can go with a cut, by the name it has on the server. */
+export const CUT_SOUNDS = { whoosh: 'Whoosh', click: 'Click', impact: 'Impact', riser: 'Riser', drop: 'Bass drop', glitch: 'Glitch', scratch: 'Scratch', shutter: 'Shutter' } as const;
+export type CutSound = keyof typeof CUT_SOUNDS;
+export const cutSounds = Object.keys(CUT_SOUNDS) as CutSound[];
+
 /** What each of them is for. The first ones can go on every cut in one go. */
-const FOR = {
-  'On cuts': ['whoosh', 'click', 'impact', 'riser', 'drop', 'glitch', 'scratch', 'shutter'],
+const FOR: Record<string, readonly string[]> = {
+  'On cuts': cutSounds,
   'For things': ['pop', 'ding', 'cash', 'typing', 'beep', 'clock', 'match', 'pour'],
   'For a mood': ['success', 'error', 'sparkle', 'drumroll', 'applause', 'heartbeat', 'bells'],
 };

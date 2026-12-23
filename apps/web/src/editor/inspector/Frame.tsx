@@ -1,7 +1,7 @@
 /** Where a clip sits in the frame, how it is cut and edged, and what is behind it. */
 import { areaFor, type Clip } from '@cutroom/core';
 import { CaretsToAxisDashedHorizontal, CaretsToAxisDashedVertical, Crop, Pipette, RotateCw } from 'lucide-react';
-import { getProject, getSequence, runEdits, useSequence, type Edit } from '../../state/project';
+import { getProject, getSequence, run, runEdits, useSequence, type Edit } from '../../state/project';
 import { pickColor } from '../../state/view';
 import { Button, IconButton, Tip } from '../../ui';
 import { propertyEdits, setProperty, useProperty, valueNow } from '../properties';
@@ -58,7 +58,7 @@ function QuickPlace({ clips }: { clips: Clip[] }) {
   const media = clips.every(isMedia);
   const flip = (axis: 'flipX' | 'flipY') => runEdits('Flip', [setProperty(ids, `transform.${axis}`, !clips[0]!.transform[axis])]);
   return (
-    <Part words="quick place align centre corner fill fit flip mirror rotate turn" className={css.quick}>
+    <Part words="quick place align centre corner fill fit blur background whole flip mirror rotate turn" className={css.quick}>
       <div className={css.places} role="group" aria-label="Move to">
         {PLACES.map(([name, column, row]) => (
           <Tip key={name} label={name}><button type="button" aria-label={name} onClick={() => moveTo(clips, name, column, row)}><i /></button></Tip>
@@ -67,6 +67,7 @@ function QuickPlace({ clips }: { clips: Clip[] }) {
       <Actions>
         {media && <Button size="sm" title="Fills the frame and cuts off what does not fit" onClick={() => fitTo(clips, 'cover')}>Fill</Button>}
         {media && <Button size="sm" title="Shows all of it, as large as it goes" onClick={() => fitTo(clips, 'contain')}>Fit</Button>}
+        {clips.every((c) => (c.kind === 'video' || c.kind === 'image') && c.assetId) && <Button size="sm" title="Shows all of it, and a blurred copy of it fills the rest of the frame" onClick={() => run('show_whole', { clipIds: ids })}>Fit on blur</Button>}
         <IconButton size="sm" variant="secondary" label="Flip sideways" icon={<CaretsToAxisDashedVertical size={13} />} on={clips.every((c) => c.transform.flipX)} onClick={() => flip('flipX')} />
         <IconButton size="sm" variant="secondary" label="Flip upside down" icon={<CaretsToAxisDashedHorizontal size={13} />} on={clips.every((c) => c.transform.flipY)} onClick={() => flip('flipY')} />
         <IconButton size="sm" variant="secondary" label="Turn by 90°" icon={<RotateCw size={13} />} onClick={() => runEdits('Turn', clips.flatMap((c) => propertyEdits([c.id], 'transform.rotation', turned(Number(valueNow(c, 'transform.rotation'))))))} />

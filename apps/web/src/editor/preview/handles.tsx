@@ -13,6 +13,7 @@ import { edgeOf, roomAround, showsAt } from './grip';
 import { OutlinePoints } from './Outline';
 import { onPiece, sceneIn } from './pieces';
 import { PlaceBox } from './PlaceBox';
+import { RoutePoints } from './Route';
 import css from './preview.module.css';
 import { SafeZones } from './SafeZones';
 import { SurfaceCorners, dragCorners } from './Surface';
@@ -338,6 +339,7 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
         const fixed = clip.kind === 'caption' || clip.kind === 'solid';
         const wraps = clip.kind === 'text' || clip.kind === 'card';
         const hangs = clip.text?.pin?.[0] ?? 0.5;
+        if (clip.shape?.route) return <RoutePoints key={clip.id} clip={clip} box={box} width={width} height={height} />;
         return (
           <div key={clip.id} className={css.outline} style={placed(fixed ? box : roomAround(box, !!clip.text))}>
             {!fixed && (

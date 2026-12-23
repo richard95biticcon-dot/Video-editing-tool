@@ -71,7 +71,7 @@ function Take({ seq }: { seq: Sequence }) {
   return (
     <Dialog open onClose={close} width={620} title={TITLE} about={<>One {kindOf(seq)} for every row: a product, a price, a city. "{seq.name}" is the pattern and stays as it is.</>} footer={<><Button onClick={close}>Cancel</Button><Button variant="primary" disabled={!text.trim()} onClick={() => take(text, '')}>Use these cells</Button></>}>
       <TakeTable take={take} text={text} onText={setText} example={'Name\tPrice\tPhoto\nHalden 24\t$59\thalden-24.jpg\nHalden 28\t$79\thalden-28.jpg'}>
-        <b>Drop a CSV file here</b>, or select the cells in your spreadsheet, copy them and paste them below. The first row names the columns.
+        <b>Drop a CSV or Excel file here</b>, or select the cells in your spreadsheet, copy them and paste them below. The first row names the columns.
       </TakeTable>
     </Dialog>
   );

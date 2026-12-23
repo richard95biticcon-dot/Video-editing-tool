@@ -1,6 +1,6 @@
 /** Whether the compositor is right: geometry, colour, reading back, repeatability, and surviving a lost graphics card. */
 import {
-  CAPTION_ANIMATIONS, EFFECTS, LOOKS, TRANSITIONS, STILL, captionPreset, croppedBox, defaultParams, defaultTransform, layerBox, makeTrack, makeTransition, neutralGrade,
+  AIRY, CAPTION_ANIMATIONS, EFFECTS, LOOKS, TRANSITIONS, STILL, captionPreset, croppedBox, defaultParams, defaultTransform, layerBox, makeTrack, makeTransition, neutralGrade,
   type BlendMode, type Box, type Clip, type ColorGrade, type Effect, type Mask,
 } from '@cutroom/core';
 import { createCompositor, cubeLut, loadFonts } from '../src/gl';
@@ -388,6 +388,20 @@ test('every effect looks the same at every size', async () => {
   }
 });
 
+test('it goes on snowing across a cut, and a wide frame has as much snow as a tall one', async () => {
+  const weather = [...AIRY].map((type) => ({ id: type, type, enabled: true, params: defaultParams(type) }));
+  const snowed = (fields: Partial<Clip>) => shown('photo', { effects: weather, ...fields });
+  const [whole, cut] = [[snowed({ duration: 60 })], [snowed({ duration: 30 }), snowed({ start: 30, duration: 30 })]].map((clips) => scene([clips], library.assets));
+  near((await draw(cut!, library, 270, 480, 41)).largest(await draw(whole!, library, 270, 480, 41)), 0, 0, 'behind the cut');
+  for (const type of ['snow', 'confetti', 'sparkle']) {
+    const [tall, wide] = await Promise.all([[540, 960], [960, 540]].map(async ([width, height]) => {
+      const night = (effects: Clip['effects']) => scene([clip('solid', { fill: '#101820', duration: 90, effects })], {}, { width: width! * 2, height: height! * 2 });
+      return (await draw(night([{ id: type, type, enabled: true, params: defaultParams(type) }]), library, width!, height!, 60)).difference(await draw(night([]), library, width!, height!, 60));
+    }));
+    near(wide! / tall!, 1, 0.35, `${type}, wide against tall`);
+  }
+});
+
 test('the same frame gives the same bytes, whatever was drawn before', async () => {
   const noisy = ['grain', 'glitch', 'old-film', 'shake', 'vhs'].map((type, i) => ({ id: `e${i}`, type, enabled: true, params: defaultParams(type) }));
   const a = shown('photo', { duration: 30, effects: noisy });
@@ -432,8 +446,8 @@ test('every effect, look, mask and transition does something', async () => {
   // A flash between two beats is meant to be nearly over, and a drift starts gently.
   // Correcting one place begins without a change, like every other slider for colour.
   const set: Record<string, Effect['params']> = { 'local-color': { exposure: 1 } };
-  // What takes faults out finds little to do in a drawing. How well it does that is measured in compositor-repairs.
-  const subtle: Record<string, number> = { sharpen: 0.05, denoise: 0.05, skin: 0.005 };
+  // Motes of dust are tiny. What takes faults out finds little to do in a drawing. How well it does that is measured in compositor-repairs.
+  const subtle: Record<string, number> = { sharpen: 0.05, denoise: 0.05, skin: 0.005, dust: 0.1 };
   for (const { id } of EFFECTS) await changes(`effect ${id}`, only(shown('photo', { effects: [{ id: 'e', type: id, enabled: true, params: { ...defaultParams(id), ...set[id] } }] })), plain, 9, subtle[id] ?? 0.2);
   for (const { id } of LOOKS) await changes(`look ${id}`, only(shown('photo', { color: { ...neutralGrade(), lut: id } })), plain);
   const mask: Mask = { shape: 'rect', x: 0.5, y: 0.5, width: 0.5, height: 0.5, rotation: 10, feather: 0.1, radius: 0.2, invert: false };

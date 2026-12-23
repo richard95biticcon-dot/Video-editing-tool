@@ -18,7 +18,7 @@ export interface ParamDef {
 export interface EffectDef {
   id: string;
   name: string;
-  group: 'Blur' | 'Repair' | 'Light' | 'Stylise' | 'Distort' | 'Retro' | 'Camera' | 'Frame';
+  group: 'Blur' | 'Repair' | 'Light' | 'Atmosphere' | 'Stylise' | 'Distort' | 'Retro' | 'Camera' | 'Frame';
   about: string;
   params: ParamDef[];
 }
@@ -67,6 +67,22 @@ export const EFFECTS: EffectDef[] = [
   { id: 'light-leak', name: 'Light leak', group: 'Light', about: 'Drifting warm flare, like film exposed to light.', params: [num('amount', 'Amount', 0.6, 0, 1.5), num('hue', 'Hue', 24, 0, 360, 1, '°'), num('speed', 'Speed', 0.4, 0, 3)] },
   { id: 'flash', name: 'Flash pulse', group: 'Light', about: 'Rhythmic white flashes. Keep it slow: fast strobing is unsafe for some viewers.', params: [num('amount', 'Amount', 0.6, 0, 1), num('period', 'Every', 0.5, 0.34, 4, 0.01, 's')] },
 
+  { id: 'snow', name: 'Snow', group: 'Atmosphere', about: 'Snow falls through the picture, near and far.', params: [num('amount', 'Amount', 0.55, 0, 1), num('size', 'Flakes', 1, 0.3, 3, 0.01, 'x'), num('speed', 'Speed', 1, 0, 3, 0.01, 'x'), num('wind', 'Wind', 0.2, -1.5, 1.5), color('color', 'Colour', '#ffffff')] },
+  { id: 'rain', name: 'Rain', group: 'Atmosphere', about: 'Rain falls through the picture, and takes a little light out of it.', params: [num('amount', 'Amount', 0.55, 0, 1), num('speed', 'Speed', 1, 0.2, 2, 0.01, 'x'), num('angle', 'Slant', 8, -45, 45, 1, '°')] },
+  { id: 'mist', name: 'Mist', group: 'Atmosphere', about: 'Drifting fog, on the ground or over the whole picture.', params: [num('amount', 'Amount', 0.6, 0, 1), num('height', 'How high', 0.65, 0.05, 1), num('speed', 'Speed', 1, 0, 4, 0.01, 'x'), color('color', 'Colour', '#eef1f5')] },
+  {
+    id: 'confetti', name: 'Confetti', group: 'Atmosphere', about: 'Tumbling paper, for a sale, a win or a birthday.',
+    params: [
+      num('amount', 'Amount', 0.5, 0, 1), num('size', 'Pieces', 1, 0.4, 3, 0.01, 'x'), num('speed', 'Speed', 1, 0, 3, 0.01, 'x'),
+      { key: 'colors', label: 'Colours', type: 'select', default: 'party', options: [{ value: 'party', label: 'All sorts' }, { value: 'gold', label: 'Gold' }, { value: 'own', label: 'One colour' }] },
+      color('color', 'That one', '#ff4d6d'),
+    ],
+  },
+  { id: 'sparkle', name: 'Sparkle', group: 'Atmosphere', about: 'Little stars light up all over the picture: jewellery, gifts, clean things.', params: [num('amount', 'Amount', 0.4, 0, 1), num('size', 'Stars', 1, 0.3, 3, 0.01, 'x'), num('speed', 'Speed', 1, 0, 4, 0.01, 'x'), color('color', 'Colour', '#ffe9b0')] },
+  { id: 'lights', name: 'Soft lights', group: 'Atmosphere', about: 'Fairy lights far out of focus, also called bokeh. Warm, festive, evening.', params: [num('amount', 'Amount', 0.5, 0, 1), num('size', 'Size', 1, 0.4, 2.5, 0.01, 'x'), num('speed', 'Speed', 1, 0, 4, 0.01, 'x'), color('color', 'Colour', '#ffb45c')] },
+  { id: 'embers', name: 'Embers', group: 'Atmosphere', about: 'Glowing sparks rise as from a fire.', params: [num('amount', 'Amount', 0.5, 0, 1), num('size', 'Sparks', 1, 0.4, 3, 0.01, 'x'), num('speed', 'Speed', 1, 0, 3, 0.01, 'x'), color('color', 'Colour', '#ff7a1f')] },
+  { id: 'dust', name: 'Dust in the light', group: 'Atmosphere', about: 'Tiny motes drift and catch the light. Makes stills and AI shots feel filmed.', params: [num('amount', 'Amount', 0.5, 0, 1), num('size', 'Size', 1, 0.4, 3, 0.01, 'x'), num('speed', 'Speed', 1, 0, 4, 0.01, 'x'), color('color', 'Colour', '#fff1d6')] },
+
   { id: 'mono', name: 'Black & white', group: 'Stylise', about: 'Removes colour with a filmic mix; reads as "before" or as memory.', params: [num('amount', 'Amount', 1, 0, 1)] },
   { id: 'duotone', name: 'Duotone', group: 'Stylise', about: 'Maps shadows and highlights to two brand colours.', params: [color('dark', 'Shadows', '#14103a'), color('light', 'Highlights', '#d7f64a'), num('amount', 'Amount', 1, 0, 1)] },
   { id: 'posterize', name: 'Posterise', group: 'Stylise', about: 'Reduces to flat bands of colour.', params: [num('levels', 'Levels', 5, 2, 24, 1)] },
@@ -93,6 +109,9 @@ export const EFFECTS: EffectDef[] = [
 ];
 
 export const effectDef = (id: string): EffectDef | undefined => EFFECTS.find((e) => e.id === id);
+
+/** Snow and the like are in the air of a whole scene, not on one shot of it: they run by the clock of the timeline, so a cut does not make them jump. */
+export const AIRY: ReadonlySet<string> = new Set(EFFECTS.filter((e) => e.group === 'Atmosphere').map((e) => e.id));
 
 /** Effects that work on one place of the picture, which can follow something in it. */
 export const PLACED: ReadonlySet<string> = new Set(EFFECTS.filter((e) => e.params.some((p) => p.key === 'turn')).map((e) => e.id));
