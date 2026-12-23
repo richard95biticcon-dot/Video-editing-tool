@@ -47,6 +47,8 @@ export interface CurriculumLesson {
   objective: string;
   baseline: string;
   upgrade: string;
+  /** Slugs this lesson had before it was renamed; members' progress, notes and XP follow them to the current slug. */
+  formerSlugs?: string[];
 }
 
 export interface CurriculumModule {

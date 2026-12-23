@@ -459,6 +459,8 @@ export function validateCurriculum(cur, trackId) {
   }
   const slugs = new Set();
   const titles = new Set();
+  /** @type {{ where: string, slug: unknown, former: unknown }[]} */
+  const renamed = [];
   cur.modules.forEach((/** @type {any} */ mod, /** @type {number} */ i) => {
     const where = `module ${i + 1}`;
     if (!mod || typeof mod !== 'object') {
@@ -491,8 +493,24 @@ export function validateCurriculum(cur, trackId) {
       if (!isStr(l.objective) || l.objective.length < 30) errors.push(`${lw}: "objective" must be at least 30 chars`);
       if (!isStr(l.baseline) || l.baseline.length < 20) errors.push(`${lw}: "baseline" must be at least 20 chars`);
       if (!isStr(l.upgrade) || l.upgrade.length < 40) errors.push(`${lw}: "upgrade" must be at least 40 chars`);
+      if (l.formerSlugs !== undefined) renamed.push({ where: lw, slug: l.slug, former: l.formerSlugs });
     });
   });
+  // A renamed lesson lists the slugs it used to have, so what members stored under the old id follows it. A
+  // former slug must be a slug, must not be in use by a lesson of the track, and belongs to one lesson only.
+  const claimed = new Map();
+  for (const { where, slug, former } of renamed) {
+    if (!Array.isArray(former) || former.length === 0) {
+      errors.push(`${where}: "formerSlugs" must be a list of the slugs this lesson used to have`);
+      continue;
+    }
+    for (const old of former) {
+      if (!isStr(old) || !SLUG_RE.test(old)) errors.push(`${where}: former slug ${JSON.stringify(old)} must be lowercase kebab-case`);
+      else if (slugs.has(old)) errors.push(`${where}: former slug "${old}" is the slug of a lesson in this track`);
+      else if (claimed.has(old)) errors.push(`${where}: former slug "${old}" is already listed by lesson "${claimed.get(old)}"`);
+      else claimed.set(old, slug);
+    }
+  }
   return errors;
 }
 

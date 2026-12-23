@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { PLANS, planFor, type Tier } from '@guild/shared';
 import { CODE_LIST_STATUSES, type CodeListStatus, type InviteCode } from '@guild/shared/billing';
 import { api, errorMessage, fieldErrors } from '@/lib/api.ts';
+import { shareUrl } from '@/lib/links.ts';
 import {
   Alert,
   Badge,
@@ -38,7 +39,13 @@ const STATUS_FILTER_LABELS: Record<CodeListStatus, string> = { all: 'All codes',
 const describeGrant = (code: Pick<InviteCode, 'tier' | 'durationDays'>): string =>
   code.tier === 'free' ? 'Invitation only' : `${planFor(code.tier).name}${code.durationDays ? ` for ${code.durationDays} days` : ', no end date'}`;
 
-const inviteLink = (code: string): string => `${window.location.origin}/register?invite=${encodeURIComponent(code)}`;
+// The sign-up address with the code filled in, for someone outside this window. Inside the desktop and mobile
+// apps the page's own address is internal, so the link is built from the community's public address; without
+// one there is no link worth copying (null), only the code itself.
+const inviteLink = (code: string): string | null => {
+  const link = shareUrl(`/register?invite=${encodeURIComponent(code)}`);
+  return /^https?:\/\//.test(link) ? link : null;
+};
 
 interface CodeForm {
   code: string;
@@ -292,9 +299,11 @@ export default function InvitesSection() {
           <DropdownMenuItem icon={Copy} onSelect={() => copy(code.code, 'Code copied')}>
             Copy code
           </DropdownMenuItem>
-          <DropdownMenuItem icon={Link2} onSelect={() => copy(inviteLink(code.code), 'Invite link copied', 'Anyone who opens it finds the code already filled in.')}>
-            Copy invite link
-          </DropdownMenuItem>
+          {inviteLink(code.code) ? (
+            <DropdownMenuItem icon={Link2} onSelect={() => copy(inviteLink(code.code) ?? code.code, 'Invite link copied', 'Anyone who opens it finds the code already filled in.')}>
+              Copy invite link
+            </DropdownMenuItem>
+          ) : null}
           <DropdownMenuItem icon={Users} onSelect={() => setViewing(code)}>
             See who used it
           </DropdownMenuItem>

@@ -5,6 +5,7 @@ import { BRAND, type Me, type Page, type PublicConfig, type SiteSettings } from 
 import type { AdminMember, AdminMemberDetail, AdminOverview, AuditEntry, ContentHealth, PlatformSettings, Report } from '@guild/shared/admin';
 import type { AdminMembership, InviteCode, PriceReport } from '@guild/shared/billing';
 import { RequireAuth } from '@/lib/auth.tsx';
+import { setPublicUrl } from '@/lib/links.ts';
 import { fail, makeConfig, makeUser, mockApi, ok, renderApp, requestsTo, type MockRoute } from '@/test/utils.tsx';
 import { humanize } from './labels.ts';
 import AdminPage from './pages/AdminPage.tsx';
@@ -603,6 +604,33 @@ describe('admin console', () => {
       { code: 'GUILD-ABCD-EFGH', tier: 'pro', durationDays: 30, maxUses: null, expiresAt: null, note: '' },
       { tier: 'pro', durationDays: 30, maxUses: null, expiresAt: null, note: '' },
     ]);
+  });
+
+  it("copies an invite link on the community's public address, not the address of the window", async () => {
+    const code: InviteCode = {
+      id: 'c1',
+      code: 'GUILD-ABCD-EFGH',
+      tier: 'free',
+      durationDays: null,
+      maxUses: 10,
+      uses: 0,
+      expiresAt: null,
+      note: '',
+      status: 'active',
+      createdBy: { id: 'u_boss', name: 'Boss', handle: 'boss' },
+      createdAt: '2026-03-01T10:00:00.000Z',
+    };
+    // What the desktop and mobile apps see: an operator who set PUBLIC_URL, and a window whose own address is internal.
+    setPublicUrl('https://guild.example.com/');
+    try {
+      const { user } = renderAdmin('/admin/invites', admin, { 'GET /api/admin/settings': ok(SETTINGS), 'GET /api/billing/codes': ok(page([code])) });
+      await user.click(await screen.findByRole('button', { name: 'Actions for GUILD-ABCD-EFGH' }));
+      await user.click(screen.getByRole('menuitem', { name: 'Copy invite link' }));
+      expect(await screen.findByText('Invite link copied')).toBeInTheDocument();
+      expect(await navigator.clipboard.readText()).toBe('https://guild.example.com/register?invite=GUILD-ABCD-EFGH');
+    } finally {
+      setPublicUrl(null);
+    }
   });
 
   it('changes who can join and sends an announcement only after a review', async () => {

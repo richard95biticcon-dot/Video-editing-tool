@@ -307,3 +307,22 @@ your offer that would move that lever this week.
 
 Exactly 8 modules, each with exactly 5 lessons (40 per track). Slugs and titles are unique within the track.
 Modules progress from foundations (mostly `beginner`) through `intermediate` to `advanced` by modules 7-8.
+
+### Renaming a lesson
+
+A lesson's id is `<track>/<slug>`, and everything a member has on a lesson is stored under that id: progress,
+quiz results, notes, bookmarks, XP and streak days. To rename a lesson without taking that away:
+
+1. Change the `slug` in the curriculum, rename the file to match, and change the `id` in its frontmatter.
+2. Add the old slug to `"formerSlugs"` on the same curriculum entry:
+
+   ```json
+   { "slug": "write-your-offer-statement", "formerSlugs": ["offer-statement-basics"], "title": "..." }
+   ```
+
+When the library loads (at start-up and on every reload) the server moves what members stored under the old id
+to the new one, and links to the old address open the lesson at its new one. A former slug must be a slug, must
+not be the slug of a lesson that still exists in the track, and may be listed by one lesson only; the curriculum
+validator checks this. Keep the entry for good: a lesson renamed twice lists both old slugs. A rename that is
+not declared loses nothing on disk, but members see the lesson as new until the old slug is added; the server
+log names the lesson that disappeared.
