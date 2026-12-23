@@ -102,16 +102,16 @@ Write your workflow as a list of tasks and mark each one AI, You or AI-drafts-yo
 ## Quiz
 
 ### Q1. You ask an AI tool for hooks on your topic and the first result sounds strong. What is the best next step?
-- [ ] Post it immediately; speed is the point of using AI
+- [ ] Post it immediately; speed is the whole point of bringing AI into the workflow
 - [ ] Ask the tool which hook is best and use that
-- [x] Treat it as one option, compare it against the others, and choose or rewrite one that fits your video and your voice
+- [x] Compare it with the other variants, then choose or rewrite one yourself
 - [ ] Stop using AI for hooks entirely
 
 **Why:** Generating range is the tool's strength; choosing is a judgment about what the video honestly delivers and how you speak, which stays with you.
 
 ### Q2. A finished video explains "five tips for better sleep" with stock footage and a clear script. A competitor could post it unchanged. What is the most effective fix?
-- [x] Add something only your business has, such as your own data, footage or a client situation, and state your position
-- [ ] Ask the AI to rewrite the script in a more energetic tone
+- [x] Add one thing only your business has, and state your position
+- [ ] Ask the AI to rewrite the whole script in a more energetic and distinctive tone of voice
 - [ ] Add trending music
 - [ ] Shorten it by ten seconds
 
@@ -121,6 +121,6 @@ Write your workflow as a list of tasks and mark each one AI, You or AI-drafts-yo
 - [ ] Keep it, because the tool probably found it somewhere
 - [ ] Keep it but say "studies show" instead of naming a source
 - [ ] Round the number so it is harder to check
-- [x] Remove it unless you can verify it from a source you trust
+- [x] Remove it unless you can verify it
 
 **Why:** Models can produce plausible figures that do not exist. You are accountable for every claim, so unverified numbers come out.

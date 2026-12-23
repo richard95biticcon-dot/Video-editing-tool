@@ -130,14 +130,14 @@ Choose one signal from your own business. Write its four gates on a single page 
 - [ ] It passes, because the browsing shows intent
 - [ ] It passes if the product value is high enough
 - [ ] It passes as long as the card does not mention the visit
-- [x] It fails Gate 2, because the person did not give you the address and the legal position varies by country
+- [x] It fails Gate 2: the person did not give you the address
 
 **Why:** The rule limits triggers to addresses and actions the person knowingly shared with you.
 
 ### Q3. A customer saves a $900 quote on Monday, orders on Wednesday, and receives a "you forgot your quote" card on Friday. Which gate was missing or misapplied?
 - [ ] The value gate
 - [x] The suppression check at the moment of printing
-- [ ] The contact cap
+- [ ] The contact cap, since two messages reached her in one week
 - [ ] The holdout
 
 **Why:** Suppression has to be rechecked when the piece is released, since people often complete the action after the signal fires.

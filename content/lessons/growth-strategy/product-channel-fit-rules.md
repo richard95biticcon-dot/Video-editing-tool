@@ -97,9 +97,9 @@ Write your target channel at the top of a page. Under it, write your current ent
 ## Quiz
 
 ### Q1. A bookkeeper for film freelancers gets steady traffic from search ads on "bookkeeper near me", but her main offer is a twelve-month retainer and almost nobody signs. Which diagnostic question fails first?
-- [ ] Demand, because nobody searches for bookkeepers
+- [ ] Demand, because people searching that phrase are only browsing and do not want a bookkeeper
 - [ ] Economics, because retainers are unprofitable
-- [x] Decision size, because a year-long commitment is too big for a first click
+- [x] Decision size: a year-long commitment is too big for a first click
 - [ ] None; she needs more traffic
 
 **Why:** People are searching, so demand is present; the stall happens because the first ask exceeds the trust a search click provides, which calls for a smaller first step.
@@ -116,6 +116,6 @@ Write your target channel at the top of a page. Under it, write your current ent
 - [ ] The search rule that demand must already exist
 - [ ] The sales rule that deals must be large
 - [ ] The paid rule that the first purchase must pay back quickly
-- [x] The word-of-mouth rule that value must arrive fast and be easy to mention
+- [x] The word-of-mouth rule: fast value that is easy to mention
 
 **Why:** Referral depends on quick, visible or talkable value; slow and private results give happy customers nothing to pass on.

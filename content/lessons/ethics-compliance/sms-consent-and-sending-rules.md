@@ -145,6 +145,6 @@ Write your SMS opt-in using the template: fill in the program name, the message 
 - [ ] A link to the brand's new podcast episode
 - [ ] A general announcement that the spring collection has arrived
 - [ ] A reminder that the business has a loyalty scheme
-- [x] A notice that the customer's back-ordered item is in stock, held for 48 hours, with a reply keyword to claim it
+- [x] The customer's back-ordered item is in stock; reply HOLD to claim it
 
 **Why:** It is timely, about the customer's own request, and can be acted on from the message. The others lose nothing by arriving in email tomorrow.

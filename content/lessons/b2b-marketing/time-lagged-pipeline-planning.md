@@ -106,8 +106,8 @@ Take next quarter's revenue target for one segment. Work out the qualified oppor
 
 ### Q1. Your median sales cycle is six months and it is the first week of April. Leadership asks marketing to lift revenue for July to September. What is the accurate response?
 - [ ] Launch a large campaign in May to fill the quarter
-- [x] That quarter depends on pipeline created around January to March, so check existing pipeline and report the gap
-- [ ] Raise the lead target for June by the size of the shortfall
+- [x] That quarter depends on pipeline created around January to March; size the gap now
+- [ ] Raise the lead target for May and June by the size of the shortfall so the quarter is covered
 - [ ] Shorten the plan to one month to make it more achievable
 
 **Why:** With a six-month cycle the creation window for that revenue has passed. The useful work is sizing the gap now and directing new effort at quarters still open.
@@ -122,7 +122,7 @@ Take next quarter's revenue target for one segment. Work out the qualified oppor
 
 ### Q3. Two segments share one revenue target. One has a three-month cycle, the other ten months. Why plan them on separate calendars?
 - [x] Their pipeline must be created in different months for revenue to land in the same period
-- [ ] Longer-cycle segments always have lower win rates
+- [ ] Longer-cycle segments always have lower win rates, so they need a separate conversion assumption
 - [ ] Finance requires separate reporting for each segment
 - [ ] Short-cycle segments do not need pipeline planning
 

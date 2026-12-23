@@ -37,7 +37,7 @@ The near-even figure is an average across many companies. It is a starting point
 
 ### The four-question adjustment
 
-Start at 50/50. Answer each question and move ten points in the direction shown. Cap the result at 70/30 either way.
+Start at 50/50 (splits here are written brand first, activation second). Answer each question and move ten points in the direction shown. Cap the result at 70/30 either way.
 
 | Question | If yes, move 10 points toward |
 | --- | --- |
@@ -83,7 +83,7 @@ Hold the split for at least four quarters unless a question in the table above c
 
 *Hypothetical business; numbers are illustrative.* Routewise sells fleet telematics software to regional haulage firms with 20 to 200 trucks. Annual marketing budget: $400,000.
 
-Tagging shows $340,000 on search ads, review-site listings, retargeting and trade-show lead capture, and $60,000 on a sponsored industry newsletter. The split is 15/85.
+Tagging shows $340,000 on search ads, review-site listings, retargeting and trade-show lead capture, and $60,000 on a sponsored industry newsletter. The split is 15/85, brand to activation.
 
 The four questions:
 
@@ -92,11 +92,11 @@ The four questions:
 - Capture cost rising with flat volume? Yes. Cost per qualified opportunity has gone from $2,100 to $2,900 in three quarters.
 - Long cycle, many people? Yes. Eight months, with the owner, operations lead, finance and a driver representative involved.
 
-Two moves toward brand: target 70/30. Routewise steps there over three quarters, taking money first from retargeting and the weakest trade show.
+Two moves toward brand: target 70/30. That is 55 points from where Routewise stands, so at no more than ten points a quarter it steps there over six quarters, taking money first from retargeting and the weakest trade show.
 
 Its brand program: transport managers at mid-size hauliers (about 6,000 people in its region), one professional social network, and one idea — knowing where every load is before the customer calls to ask. It runs every week.
 
-The review page starts with branded search at 900 a month and 22 percent of demo requests naming Routewise before any ad click. The team agrees not to touch the split for four quarters.
+The review page starts with branded search at 900 a month and 22 percent of demo requests naming Routewise before any ad click. The team agrees to keep stepping toward the target and, once there, not to touch the split for four quarters unless an answer to one of the four questions changes.
 
 ## Common Mistakes
 
@@ -116,7 +116,7 @@ Export last quarter's marketing spend. Mark every line A or B using the test in 
 - [ ] 50/50, because that is the researched average
 - [ ] 70/30 in favour of brand, because brand compounds
 - [x] 30/70 in favour of activation, because capture is unsaturated and runway is short
-- [ ] 100 percent activation until the company is profitable
+- [ ] 100 percent activation until the company is profitable, because brand can wait for cash
 
 **Why:** Two questions point toward activation and none toward brand, so the rule gives 30/70. It never goes to zero brand, because the cap exists to keep future demand alive.
 
@@ -132,6 +132,6 @@ Export last quarter's marketing spend. Mark every line A or B using the test in 
 - [x] Hold the split; a leading sign is moving and the lagging signs need more time
 - [ ] Reverse the change, since leads have not grown
 - [ ] Double the brand budget immediately
-- [ ] Add a lead form to the brand campaign to prove its value
+- [ ] Add a lead form to the brand campaign so it can prove its value in the same report as search
 
 **Why:** Leading signs move first and lagging ones follow. The plan was to hold for four quarters unless the inputs changed, and an early positive signal is no reason to break it.

@@ -75,7 +75,7 @@ Line 3 is protected because it is the turning point. A short story without it is
 2. **Fill the eight lines in order**, one sentence each, using the marketing version of each starter. Do not polish.
 3. **Date the turning point.** Line 3 must be something that could be filmed: a missed deadline, a comment, a bill. "They realised they needed a change" does not count.
 4. **Run the causality check** on lines 4 to 6. Cut or replace anything that is an "and also".
-5. **Check the product count.** Your product should be named in no more than two lines.
+5. **Check the product count.** Your product should appear only where the customer chooses and first uses it, never in lines 1 to 3 or line 8.
 6. **Make the four-sentence version** with the cut-down rule and remove the starters themselves once the logic is clear.
 
 ## Worked Example

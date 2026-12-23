@@ -119,8 +119,8 @@ Message one customer who sent somebody your way and ask questions 1, 2 and 3 by 
 **Why:** The trigger was the listener's problem, and the customer spoke up in order to help them.
 
 ### Q2. Your dominant motive is product-involvement, but typical customers describe the experience as "fine, did the job." What should you do first?
-- [x] Create one moment in the experience strong enough that people want to retell it
-- [ ] Give customers a prepared line to post
+- [x] Create one moment strong enough that people want to retell it
+- [ ] Give customers a prepared line to post, so the sentence is ready for them to use
 - [ ] Publish more shareable guides
 - [ ] Add a status tier for long-standing customers
 

@@ -59,13 +59,13 @@ Go through the full draft and put a mark wherever a reader has a natural excuse 
 At each mark, do one of two things. **Remove** the friction: split the paragraph, define the term, move the proof up. Or **plant a reason to continue** in the line just before it:
 
 ```text
-Open question:   "So why do most puppies still pull at six months?"
-Promise ahead:   "The fix takes four minutes a day. Here is the routine."
+Open question:   "So why are most knives blunt again within a month?"
+Promise ahead:   "The fix takes ten seconds after each use. Here is the habit."
 Partial reveal:  "Two of these three habits help. The third undoes both."
 Stakes:          "Skip this step and the first two stop working."
 ```
 
-Every seed is a debt. If the next section does not answer the question or deliver the routine, the reader learns your signposts are noise and stops following them. Plant only what you pay off within a few lines.
+Every seed is a debt. If the next section does not answer the question or deliver the habit, the reader learns your signposts are noise and stops following them. Plant only what you pay off within a few lines.
 
 ### The measurement
 
@@ -83,24 +83,24 @@ If your page analytics show scroll depth, find where the largest share of visito
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Harbor Lane sells a six-week online puppy training course for $129. The sales page is well written, yet few visitors reach the enrol button.
+*A made-up service; every detail is for illustration.* Harbor Lane sharpens kitchen knives by post for $39 a set. The sales page is well written, yet few visitors reach the order button.
 
-The skeleton reads: "Harbor Lane Puppy School / About the Course / What You Get / Meet Your Trainer / FAQ / Enrol Now." Score: one out of four. A scanner learns it is a puppy school and nothing else.
+The skeleton reads: "Harbor Lane Knife Sharpening / About the Service / What You Get / Meet the Sharpener / FAQ / Order Now." Score: one out of four. A scanner learns it is a sharpening service and nothing else.
 
 Rewritten skeleton:
 
 ```text
-A calm puppy on a loose lead in six weeks of 10-minute sessions
-For first-time owners with a puppy under six months
-Why short daily sessions beat a weekly hour-long class
-Taught by a trainer who has run puppy classes for 12 years
-$129 once. Start tonight, cancel within 14 days for a full refund
-Enrol and get week one now
+Your kitchen knives sharpened by hand and back in your drawer in 7 days
+For home cooks whose knives crush a tomato instead of slicing it
+Why we sharpen on a stone, one knife at a time
+Sharpened by a cutler who has done this work for 12 years
+$39 for up to five knives, postage box included, re-sharpened free if you are not happy
+Order your postage box
 ```
 
 Four out of four, and the page can be understood in ten seconds.
 
-The friction audit finds nine marks. The worst is a 140-word paragraph on learning theory, sitting directly above the course outline, full of the undefined term "marker training". The owner cuts it to three sentences, defines the term in plain words, and ends the section with a partial reveal: "Week three is where most owners quit. It is also the week the pulling stops." The outline that follows explains why.
+The friction audit finds nine marks. The worst is a 140-word paragraph on steel hardness, sitting directly above the how-it-works steps, full of the undefined term "burr". The owner cuts it to three sentences, defines the term in plain words, and ends the section with an open question: "So why are most knives blunt again within a month?" The section that follows answers it with how to store and wash them.
 
 ## Common Mistakes
 

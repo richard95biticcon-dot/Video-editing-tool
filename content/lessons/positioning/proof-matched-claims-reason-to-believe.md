@@ -111,7 +111,7 @@ Write your value themes down the left of a page. Beside each, note the single st
 ## Quiz
 
 ### Q1. A value theme is supported by a detailed, accurate explanation of your method and nothing else. What does the floor rule say?
-- [ ] Keep it; a clear mechanism is sufficient proof
+- [ ] Keep it; a detailed and accurate mechanism is sufficient proof for a careful buyer
 - [ ] Move it to the headline to give it more weight
 - [x] Build a demonstration, narrow the claim to what you can show, or cut it
 - [ ] Add confident wording so it reads as stronger
@@ -119,7 +119,7 @@ Write your value themes down the left of a page. Beside each, note the single st
 **Why:** A mechanism is rung 2, below the floor. The theme needs proof the buyer can see for themselves, or a smaller claim, or removal.
 
 ### Q2. You sell to ten-person architecture practices. Which proof is strongest for them?
-- [ ] A large saving reported by a multinational engineering group
+- [ ] A large, audited saving reported by a well-known multinational engineering group
 - [x] A modest, specific result from a named twelve-person architecture practice
 - [ ] A statement that hundreds of firms rely on you
 - [ ] An award from an industry magazine for product design

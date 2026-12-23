@@ -44,7 +44,7 @@ Left out:         [n] customers excluded because [reason].
 What it took:     Customers who got these results [conditions and effort].
 ```
 
-Why the **median** (the middle value when results are lined up in order) and not the mean? A few outstanding results drag a mean upward, so it describes nobody. The median is what the customer in the middle actually got.
+Why the **median** (the middle value when results are lined up in order) and not the mean (the total divided by the number of customers)? A few outstanding results drag a mean upward, so it describes nobody. The median is what the customer in the middle actually got. The 25th and 75th percentiles are the values a quarter and three quarters of the way up the same sorted list.
 
 ### Wording rules
 
@@ -84,7 +84,7 @@ Sorted results for the 83:
 - Median first-year saving: $1,180
 - Middle half: $860 to $1,490
 - Best: $2,140
-- Customers saving $2,000 or more: 3 of 83, about 4%
+- Customers saving $2,100 or more: 3 of 83, about 4%
 
 The advertised figure was true for roughly one customer in 28. The top savers shared two conditions: an unshaded south-facing roof, and someone at home using power in the daytime.
 
@@ -109,15 +109,15 @@ Find the single biggest result number in your marketing. Write down, from record
 ## Quiz
 
 ### Q1. A fitness coach's page shows a client who lost 20 kg, with "results not typical" in small grey text below. Her records show the median client loses 4 kg in the same programme. What is the best correction?
-- [ ] Make the "results not typical" line slightly larger
+- [ ] Make the "results not typical" line larger and move it directly under the photo
 - [ ] Remove the client story entirely and show no results
-- [x] Keep the story and state beside it that the typical client loses about 4 kg over the same period
+- [x] Keep the story and state beside it that the typical client loses about 4 kg
 - [ ] Replace it with a client who lost 25 kg
 
 **Why:** A stated result implies it is generally achievable. A bare disclaimer does not fix that impression; stating the generally expected result next to the exceptional one does.
 
 ### Q2. A course reports that graduates earn "an average of $6,000 a month". Two graduates earn over $40,000 and most earn under $1,500. Which statement is most honest?
-- [ ] The mean figure, because it is mathematically correct
+- [ ] The mean figure, because it is mathematically correct and includes every graduate
 - [x] The median figure, with the range and how many graduates were measured
 - [ ] "Up to $40,000 a month"
 - [ ] "Results vary" with no number

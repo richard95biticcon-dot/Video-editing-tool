@@ -78,17 +78,17 @@ One override: **a zero on repeat use or on full-price payment caps the verdict a
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Dockhand sells booking software to small boat-rental marinas for $140 a month. The founder feels fit is close: demos go well and owners say they love it.
+*Hypothetical business; numbers are illustrative.* Linen Loop collects, launders and returns bed linen for small guesthouses for $140 a month. The founder feels fit is close: first visits go well and owners say they love it.
 
 She scores the last 90 days across 26 accounts.
 
-- **Repeat use: 2.** Nineteen of 26 marinas took bookings through Dockhand in each of the last four weeks.
-- **Full price: 1.** Only 9 accounts pay $140. The other 17 are on a "founding marina" rate of $70.
-- **Unprompted referrals: 1.** Four new accounts named another marina owner on their sign-up call. No reward was offered.
-- **Sales cycle: 0.** Median time from demo to payment was 41 days last quarter and 44 this quarter.
-- **Demand outrunning effort: 0.** Every demo came from her own outreach. No inbound requests.
+- **Repeat use: 2.** Nineteen of 26 guesthouses put linen out for collection in each of the last four weeks.
+- **Full price: 1.** Only 9 accounts pay $140. The other 17 are on a "founding guesthouse" rate of $70.
+- **Unprompted referrals: 1.** Four new accounts named another guesthouse owner on their first call. No reward was offered.
+- **Sales cycle: 0.** Median time from first visit to payment was 41 days last quarter and 44 this quarter.
+- **Demand outrunning effort: 0.** Every first visit came from her own outreach. No inbound requests.
 
-Total: 4 out of 10. The compliments on demos scored nothing. The card shows real use but weak evidence that owners will pay the real price, and no sign of the market coming to her.
+Total: 4 out of 10. The compliments on first visits scored nothing. The card shows real use but weak evidence that owners will pay the real price, and no sign of the market coming to her.
 
 Her next work is the full-price signal: every new account is quoted $140, and she records how many accept. She postpones the trade-show booth she was about to book.
 
@@ -102,13 +102,13 @@ Her next work is the full-price signal: every new account is quoted $140, and sh
 
 ## Action Step
 
-Draw the five-row scorecard on one page. For each signal, write the score and one line of dated evidence from the last 90 days. Strike any point that depends on words alone, apply the override, and write your verdict and the one signal you will work on first.
+List the five signals down the left of a page. Beside each, write the score and one line of dated evidence from the last 90 days. Strike any point that depends on words alone, apply the override, and write your verdict and the one signal you will work on first.
 
 ## Quiz
 
 ### Q1. A founder has 300 waitlist sign-ups, glowing feedback from a launch post and 12 paying customers, 3 of whom have bought a second time. How should repeat use be scored?
 - [ ] 2, because the waitlist shows strong demand
-- [x] 1, because repeat purchase is recorded but only for a minority of customers
+- [x] 1, because some customers have bought again, but only a minority
 - [ ] 0, because 12 customers is too few to score anything
 - [ ] 2, because the feedback confirms that customers love the product
 
@@ -123,7 +123,7 @@ Draw the five-row scorecard on one page. For each signal, write the score and on
 **Why:** The override exists for exactly this case. Until new buyers pay the real price, you do not know whether the pull survives it.
 
 ### Q3. A six-week-old business scores zero on the shortening sales cycle because it has no earlier period to compare. What is the right response?
-- [x] Record zero, mark it too early, and judge progress on the leading signals for now
+- [x] Record zero and mark it too early
 - [ ] Estimate what the earlier cycle probably was and score against that
 - [ ] Leave the signal off and score the card out of 8
 - [ ] Conclude there is no fit and change the product

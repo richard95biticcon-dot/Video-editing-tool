@@ -149,7 +149,7 @@ Open your backlink tool or Search Console and export the URLs on your site that 
 
 ### Q2. An old guide with 15 linking domains was deleted, and no page on your site covers that topic now. What is the best action?
 - [ ] Redirect it to the homepage so the links count for something
-- [x] Restore the guide at its original URL, updating it if needed
+- [x] Restore the guide at its original URL
 - [ ] Redirect it to your pricing page
 - [ ] Email all 15 sites asking them to link to a different page
 

@@ -122,7 +122,7 @@ Write down one topic you have been tempted to add. Score the four adjacency ques
 
 ### Q2. In a probe, returning viewers respond below your median on all three videos, yet new viewers frequently continue into your older videos. Which decision fits?
 - [x] Keep the topic occasional, used as a bridge to recruit new viewers
-- [ ] Fold it in as a regular pillar
+- [ ] Fold it in as a regular pillar, since a topic that brings in new viewers has earned a permanent slot
 - [ ] Move it to a separate channel at once
 - [ ] Replace your main topic with it
 

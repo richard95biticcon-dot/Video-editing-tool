@@ -136,7 +136,7 @@ Open your last ten enquiries and write, for each, the sentence or situation that
 **Why:** A cue has to be visible or audible to a third party. A private feeling cannot be detected by the customer who is supposed to make the referral.
 
 ### Q2. After 90 days your cue-match rate is flat. Five customers all recite the cue correctly but say they have not heard anyone say it. What is the right move?
-- [ ] Repeat the teaching sentence in more places
+- [ ] Repeat the teaching sentence in more places so that customers hear it more often
 - [ ] Add a reward for referrals
 - [ ] Make the follow-up action smaller
 - [x] Return to the trigger map and choose a more frequent cue

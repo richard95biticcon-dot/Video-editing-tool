@@ -34,7 +34,7 @@ The types differ mainly in investment per account. Strategic ABM is reserved for
 
 ## The Upgrade
 
-The model tells you what the tiers are. It leaves the choice to judgment, and judgment tends to say every account sales cares about deserves one-to-one. Three tests replace that with arithmetic.
+Choosing among the three types is left to judgment, and judgment tends to say every account sales cares about deserves one-to-one. Three tests replace that with arithmetic.
 
 ### 1. The spend ceiling per account
 
@@ -76,14 +76,14 @@ Broad demand generation wins when any of these is true:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Sensing sells temperature-monitoring systems to food distributors. A typical regional distributor signs a three-year contract worth $240,000 at 55% gross margin. Three national chains would each be worth about $1.5 million.
+*Hypothetical business; numbers are illustrative.* Coldmark Sensing sells temperature-monitoring systems to food distributors. A typical regional distributor signs a three-year contract worth $240,000 at 55% gross margin. Three national chains would each be worth about $1.5 million.
 
 The marketing lead assumes ABM could lift the win rate among targeted accounts from 4% to 9% over eighteen months: five points. She sets the reinvestment share at 40%.
 
 - **Regional band:** $240,000 x 0.55 x 0.05 = $6,600 incremental gross profit. Ceiling: $2,640 per account.
 - **National band:** $1,500,000 x 0.55 x 0.05 = $41,250. Ceiling: $16,500 per account.
 
-Her costing: one-to-one runs about $15,000 per account a year once research, custom content and executive time are counted. A one-to-few cluster of twelve similar distributors costs about $24,000, or $2,000 each.
+Her costing covers the same eighteen months as the lift: one-to-one runs about $15,000 per account once research, custom content and executive time are counted. A one-to-few cluster of twelve similar distributors costs about $24,000, or $2,000 each.
 
 So the three nationals get one-to-one, and the regionals get one-to-few. One-to-one for regionals would cost more than five times their ceiling.
 
@@ -107,14 +107,14 @@ Take your largest deal-size band. Write down expected deal value, gross margin, 
 - [ ] Run one-to-few anyway and expect the lift to exceed the estimate
 - [ ] Raise the assumed win-rate lift until the ceiling reaches $2,500
 - [x] Move these accounts to one-to-many if that cost fits, otherwise to broad demand generation
-- [ ] Give each account a one-to-one plan so the higher deal value is realised
+- [ ] Give each account a one-to-one plan, so the deeper program can raise deal value above the ceiling
 
 **Why:** The tier must cost less than the ceiling. Adjusting the assumption to fit the plan defeats the test; the honest move is a cheaper tier or no ABM for that band.
 
 ### Q2. A team of one marketer lists 25 accounts as one-to-one. Which check exposes the problem fastest?
 - [x] Dividing available hours per month by the hours a real one-to-one account needs
 - [ ] Comparing the list with competitors' customer logos
-- [ ] Asking sales to rank the accounts by revenue
+- [ ] Asking sales to rank the 25 accounts by expected revenue and keeping only the top half
 - [ ] Recalculating gross margin for each account
 
 **Why:** Capacity is the binding limit here. If each account gets only a few hours a month, the program is one-to-many in practice whatever it is called.

@@ -81,7 +81,7 @@ Repeat each quarter with different people. Ten answers is a directional check, n
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stillwater Roofing is a 38-person contractor that maintains flat roofs on warehouses and schools. Its narrative fills a 400-word page. The operations director cuts it to three beats:
+*Hypothetical business; numbers are illustrative.* Dunmore Roofing is a 38-person contractor that maintains flat roofs on warehouses and schools. Its narrative fills a 400-word page. The operations director cuts it to three beats:
 
 1. Flat roofs fail slowly, long before they leak.
 2. Waiting for the leak is the most expensive way to own a roof.
@@ -95,11 +95,11 @@ She asks five colleagues (two estimators, a site supervisor, an accounts clerk a
 | 2. Cost of waiting | 2 of 10 | 80% |
 | 3. Twice-yearly inspection | 9 of 10 | 10% |
 
-Only 2 of 10 retellings contain all three beats: an alignment metric of 20 percent. Most people describe Stillwater as a firm that checks roofs twice a year, which is a service description with no reason attached.
+Only 2 of 10 retellings contain all three beats: an alignment metric of 20 percent. Most people describe Dunmore as a firm that checks roofs twice a year, which is a service description with no reason attached.
 
-Two further patterns show up. Beat 2 is dropped by colleagues and customers alike, so the sentence is the problem and not the training. And four of the five customers mention something that appears in no beat: Stillwater sends photographs after every visit.
+Two further patterns show up. Beat 2 is dropped by colleagues and customers alike, so the sentence is the problem and not the training. And four of the five customers mention something that appears in no beat: Dunmore sends photographs after every visit.
 
-She rewrites beat 2 with a figure from the firm's own job records, where an emergency call-out last year averaged about four times the cost of a planned repair. The new line reads: an emergency repair costs us four times a planned one, and you pay for it. Beat 3 takes in the customers' own observation: we inspect twice a year, fix small faults and send you the photos.
+She rewrites beat 2 with a figure from the firm's own job records, where an emergency call-out last year averaged about four times the cost of a planned repair. The new line reads: an emergency repair costs about four times a planned one. Beat 3 takes in the customers' own observation: we inspect twice a year, fix faults early and send photos.
 
 The new beats go into the estimators' call opening, the quote template and the homepage. Three months later, with ten different people, 6 of 10 retellings carry all three beats, and beat 2 appears in 7.
 
@@ -118,7 +118,7 @@ Write your three beats, each under twelve words. Send the test question to three
 ## Quiz
 
 ### Q1. In a drift test, beat 1 appears in 9 of 10 retellings, beat 2 in 8 and beat 3 in 3. What should you do first?
-- [ ] Rewrite all three beats so they match in style
+- [ ] Rewrite all three beats together so they match in style and length, then retest
 - [ ] Run a training session on the full narrative
 - [x] Rewrite beat 3 alone, making it shorter or more concrete, then retest
 - [ ] Add a fourth beat to reinforce the third
@@ -127,8 +127,8 @@ Write your three beats, each under twelve words. Send the test question to three
 
 ### Q2. Four of five customers describe your second beat in the same different words, and their version is accurate. What is the best response?
 - [ ] Correct them in the next newsletter
-- [x] Adopt their wording, since it is the version that already survives retelling
-- [ ] Score it as missing and leave the beat unchanged
+- [x] Adopt their wording, since it already survives retelling
+- [ ] Score it as distorted and leave the beat unchanged until the next quarter
 - [ ] Exclude customers from the next test
 
 **Why:** A consistent, truthful paraphrase is evidence of what sticks; the aim is a narrative that is retold accurately, not one that preserves the original phrasing.

@@ -100,8 +100,8 @@ Open your last 30 reviews, referral messages or thank-you emails. Tally which at
 ## Quiz
 
 ### Q1. A café adds a neon sign and a robot that waves at the door. People photograph it, but lunchtime trade does not change. Which test did the idea fail?
-- [x] The core job test, because the feature is unrelated to why people choose a place for lunch
-- [ ] The one sentence test, because it is too hard to describe
+- [x] The core job test, because it is unrelated to why people choose a lunch spot
+- [ ] The one sentence test, because a waving robot and a neon sign cannot be described in one line
 - [ ] The hard to copy test, because robots are cheap
 - [ ] None; it simply needs more time to work
 
@@ -111,7 +111,7 @@ Open your last 30 reviews, referral messages or thank-you emails. Tally which at
 - [ ] Add a second edge on price so the offer is stronger
 - [ ] Launch and see whether clients mention it
 - [x] Name what she will be visibly worse on, such as unlimited revisions or fully custom layouts
-- [ ] Soften "always" to "usually" so she cannot break the promise
+- [ ] Soften "always" to "usually" so that an occasional late project never breaks the promise she has made
 
 **Why:** An extreme has to be paid for by giving something up. Without a chosen sacrifice the five-day promise will slip, and softening it removes the absolute that makes it remarkable.
 

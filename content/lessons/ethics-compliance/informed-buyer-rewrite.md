@@ -98,12 +98,12 @@ The team asks what true thing sits behind each line. They have 212 practices as 
 
 1. "212 independent dental practices run their schedule on Chairside; the list of those who agreed to be named is on our customers page." **F**
 2. "A patient books in four taps without creating an account. Try the demo below." **F**
-3. "In a time study at 30 customer practices, front-desk staff spent a median of 50 fewer minutes a day on the phone. The method is linked under the chart." **F**
+3. "In a time study at 30 customer practices, front-desk staff at the middle practice (the median) spent 50 fewer minutes a day on the phone. The method is linked under the chart." **F**
 4. "We import your existing calendar and train your team within 10 working days of signup, or your first month is free." **P**
 5. "Plans start at $189 per month per location. Text reminders are billed separately at cost." **F**
 6. "Support answers by phone on weekdays, 7am to 6pm Central. We think that matters more than a chatbot." **F** and **O**
 
-After: 6 of 6 checkable. The family test adds one thing: the separate charge for text reminders, now stated in line 5 rather than discovered on the first invoice.
+After: 6 of 6 checkable, a check rate of 100%. The family test adds one thing: the separate charge for text reminders, now stated in line 5 rather than discovered on the first invoice.
 
 The rewritten version is longer, and every added word gives a skeptical office manager a reason to believe.
 
@@ -123,15 +123,15 @@ Take the first ten sentences of your highest-traffic page. Put them in a list, t
 
 ### Q1. A draft says "Our customers see amazing results." You have data showing 61% of customers who finish onboarding reach their first goal within 30 days. What is the best rewrite?
 - [ ] "Our customers see truly remarkable results."
-- [ ] "Nearly all customers reach their goals fast."
+- [ ] "Nearly all customers who finish onboarding reach their first goal within the first month."
 - [x] "61% of customers who finish onboarding reach their first goal within 30 days."
 - [ ] "Results may vary and are not guaranteed."
 
 **Why:** The replacement rule swaps the adjective for the true, checkable figure, including the condition it depends on. Another adjective is still vapor, "nearly all" inflates the data, and a bare disclaimer tells the reader nothing.
 
 ### Q2. Every sentence on your pricing page is tagged F and has evidence. The page does not mention a mandatory setup fee charged at checkout. What catches this?
-- [x] The family test, because it looks for what a buyer would need to know that is missing
-- [ ] The F, O, P tagging, because a fee is a fact
+- [x] The family test, which looks for what is true but missing
+- [ ] The F, O, P tagging, because a fee is a fact and every fact gets a tag
 - [ ] The check rate, which would fall below 100%
 - [ ] Nothing, since no sentence on the page is false
 

@@ -113,7 +113,7 @@ Take your five best-selling product types. Search each one, count listings versu
 
 ### Q1. You search a keyword you want and find seven "best of" articles, two videos and one store listing in the top ten. Where does the keyword belong?
 - [ ] On your category page, with more text added
-- [x] On a guide that links to your category and named products
+- [x] On a guide that links to your category
 - [ ] On your best-selling product page
 - [ ] On the homepage
 

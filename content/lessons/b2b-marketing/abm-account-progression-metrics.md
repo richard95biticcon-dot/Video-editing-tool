@@ -32,7 +32,7 @@ The central point is the unit of measurement. All three are tracked per account,
 
 ## The Upgrade
 
-The three Rs tell you what to look at. They do not give a finance director a single picture of progress during the quarters before revenue arrives, or any way to tell whether the program caused what happened. Two tools fill those gaps.
+Two things are missing when you take the three Rs to a finance director: a single picture of progress during the quarters before revenue arrives, and a way to tell whether the program caused what happened. A board and a comparison group supply them.
 
 ### 1. The account progression board
 
@@ -82,17 +82,17 @@ After two quarters:
 
 | Stage | Start | End |
 | --- | --- | --- |
-| Unaware | 22 | 9 |
-| Aware | 12 | 15 |
-| Engaged | 4 | 10 |
-| Opportunity | 2 | 5 |
+| Unaware | 22 | 11 |
+| Aware | 12 | 21 |
+| Engaged | 4 | 3 |
+| Opportunity | 2 | 4 |
 | Customer | 0 | 1 |
 
-Eighteen of the 40 treated accounts advanced one or more stages: 45%. One engaged account went quiet and dropped back to aware, which the report shows.
+The movements behind the table: 11 accounts went from unaware to aware, 3 from aware to engaged, 3 from engaged to opportunity and 1 from opportunity to customer. That is 18 of the 40 treated accounts advancing a stage: 45%. One engaged account went quiet and dropped back to aware, which the report shows.
 
 In the comparison group, 4 of 20 advanced: 20%. Lift is 25 points.
 
-The marketing lead presents it this way: 18 of 40 against 4 of 20, an encouraging gap on a small sample, with one new customer so far. She also points out the sticking point. Many accounts moved from unaware to aware, but aware to engaged is slow, so next quarter's work goes into role-specific sessions for regulatory affairs leads, not more reach.
+The marketing lead presents it this way: 18 of 40 against 4 of 20, an encouraging gap on a small sample, with one new customer so far. She also points out the sticking point. Eleven accounts moved from unaware to aware, but only three went on from aware to engaged, so next quarter's work goes into role-specific sessions for regulatory affairs leads, not more reach.
 
 ## Common Mistakes
 
@@ -109,10 +109,10 @@ Write your own entry evidence for the six stages in one sentence each. Then take
 ## Quiz
 
 ### Q1. Your ABM program has run for one quarter with no closed revenue, and the finance director asks whether it is working. What is the most useful thing to show?
-- [ ] The number of leads generated from target accounts
+- [ ] The number of leads generated from target accounts, split by campaign
 - [ ] Total impressions served to the account list
 - [ ] A forecast of revenue for next year
-- [x] The movement table showing how many accounts advanced a stage, beside the same figure for the comparison group
+- [x] The movement table, beside the same figures for the comparison group
 
 **Why:** Stage movement gives revenue visible leading steps, and the comparison group shows whether that movement exceeds what would have happened anyway.
 
@@ -126,7 +126,7 @@ Write your own entry evidence for the six stages in one sentence each. Then take
 
 ### Q3. After two quarters, most accounts have moved from unaware to aware but few have moved from aware to engaged. What should next quarter focus on?
 - [x] Activity that gets specific buying roles to respond or attend, such as role-specific sessions
-- [ ] More advertising reach across the account list
+- [ ] More advertising reach across the whole account list, since reach is what produced the movement so far
 - [ ] Replacing the account list with new names
 - [ ] Asking sales to open opportunities on aware accounts
 

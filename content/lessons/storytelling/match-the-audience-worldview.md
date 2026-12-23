@@ -114,8 +114,8 @@ Find ten real quotes from your audience. Write the three "people like us believe
 ## Quiz
 
 ### Q1. Your audit shows buyers believe "agencies lock you into contracts and then stop trying." Your agency has month-to-month terms. How should your story use this?
-- [ ] Open by explaining that most agencies are actually trustworthy
-- [x] Tell a true client story in which the freedom to leave mattered, leading with the monthly terms
+- [ ] Open by explaining that most agencies are actually trustworthy and that the bad ones are rare
+- [x] Tell a true client story in which the freedom to leave mattered
 - [ ] Avoid the topic so you do not remind them of bad experiences
 - [ ] Add a long-term contract so you look more established
 
@@ -131,7 +131,7 @@ Find ten real quotes from your audience. Write the three "people like us believe
 
 ### Q3. You are writing for a returning visitor who has your pricing page open and has read two case studies. How much story do they need?
 - [ ] A full founder origin story before the price
-- [ ] A long narrative about a problem they have not yet noticed
+- [ ] A long narrative about a problem they have not yet noticed in their business
 - [x] Very little; a brief proof point at most, then clear terms
 - [ ] None of the page should mention customers
 

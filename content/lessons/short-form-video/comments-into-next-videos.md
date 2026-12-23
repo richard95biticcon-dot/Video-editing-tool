@@ -65,6 +65,7 @@ Use medians, not averages, so one hit does not distort the picture, and wait unt
 - **Both ratios at 1.0 or above:** comments are a good compass. Keep or raise the share of reply videos.
 - **Views below 0.7 but follows at or above 1.0:** replies serve existing fans. Keep them, cap them at about a quarter of output.
 - **Both below 0.7:** the replies depend on context strangers lack. Rewrite them to stand alone, or cut back.
+- **Anything else:** no clear signal. Hold the current share and check again next month.
 
 The thresholds are starting points; adjust them once you know your own variation.
 

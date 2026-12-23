@@ -66,17 +66,17 @@ This rule is my extension of Google's position that relevance outweighs page exp
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Nursery sells houseplants online. Its Lighthouse score on the home page is 58, and the owner wants "a 95". The marketer builds the grid instead.
+*Hypothetical business; numbers are illustrative.* Wickfield Candles sells scented candles online. Its Lighthouse score on the home page is 58, and the owner wants "a 95". The marketer builds the grid instead.
 
 | Template | URLs | LCP | INP | CLS | Revenue-critical |
 | --- | --- | --- | --- | --- | --- |
 | Product | 1,400 | 3.9 s | 180 ms | 0.24 | Yes |
 | Category | 60 | 2.3 s | 310 ms | 0.05 | Yes |
-| Care guide | 220 | 2.1 s | 120 ms | 0.02 | No |
+| Scent guide | 220 | 2.1 s | 120 ms | 0.02 | No |
 
-Care guides pass everything and are left alone. Three cells fail, all on revenue templates.
+Scent guides pass everything and are left alone. Three cells fail, all on revenue templates.
 
-- **Product LCP, 3.9 s.** The main plant photo is a 2.1 MB file and is set to lazy-load. Brief: serve a compressed, correctly sized image, load it with priority, target 2.5 s or under.
+- **Product LCP, 3.9 s.** The main candle photo is a 2.1 MB file and is set to lazy-load. Brief: serve a compressed, correctly sized image, load it with priority, target 2.5 s or under.
 - **Product CLS, 0.24.** A free-shipping banner and the reviews widget push the page down after it loads. Brief: reserve their space in the layout, target 0.1 or under.
 - **Category INP, 310 ms.** Ticking a filter redraws the whole product grid while a chat widget competes for the browser. Brief: update only changed items and delay the chat script until the page is idle, target 200 ms or under.
 
@@ -106,7 +106,7 @@ Draw the grid for your site: one row per template, columns for mobile LCP, INP a
 **Why:** Google assesses field data, and the template already passes. Beyond that point the stop rule requires a commercial case, not ranking hopes.
 
 ### Q2. Field data shows a blog template with a CLS of 0.31 and a checkout template with an LCP of 2.9 seconds. You can brief one fix this sprint. Which?
-- [ ] The blog, because its number is further from the threshold
+- [ ] The blog, because its number is much further from the good threshold
 - [x] The checkout, because it is on the revenue path and failing
 - [ ] Neither, until the lab score is checked
 - [ ] Both halfway, to be fair to each template

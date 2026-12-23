@@ -118,8 +118,8 @@ Open your About page or your most recent case study. On a sheet of paper write t
 **Why:** The testimonial has a point but no change. Asking for the before and after supplies the missing part with the customer's real experience.
 
 ### Q3. Your draft fails both the change and the point checks. What do you do first?
-- [x] Find and add the true before state, then rerun the test
-- [ ] Write a stronger closing line about your values
+- [x] Add the true before state, then rerun the test
+- [ ] Write a stronger closing line about your values and mission
 - [ ] Add more dates so the sequence is fuller
 - [ ] Invent a setback so the story has more drama
 

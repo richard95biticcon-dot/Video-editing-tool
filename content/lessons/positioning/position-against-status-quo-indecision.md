@@ -99,8 +99,8 @@ List your last ten deals that ended in no decision. Beside each, paste the buyer
 ## Quiz
 
 ### Q1. A prospect says, "You're right, the manual process is costing us. I just want to compare a couple more vendors first," then goes quiet for two months. Which response fits?
-- [ ] Send a calculation showing how much the delay has cost
-- [x] Offer a limited first step with a clear recommendation and proof from a similar customer
+- [ ] Send a calculation showing how much the two-month delay has already cost them
+- [x] Offer a small first step, one recommendation and matched proof
 - [ ] Offer a 20 percent discount if they sign this week
 - [ ] Send a longer comparison of all your packages
 
@@ -109,7 +109,7 @@ List your last ten deals that ended in no decision. Beside each, paste the buyer
 ### Q2. Fourteen of your 20 no-decision losses are tagged F. Where should your position put its weight?
 - [x] On a specific, checkable cost of continuing the current way
 - [ ] On a money-back guarantee
-- [ ] On a free pilot
+- [ ] On a free pilot that lets them try the product with nothing at stake
 - [ ] On more customer logos
 
 **Why:** F buyers are not yet convinced change is worth it. Risk reducers help people who already want to move; these buyers first need a concrete reason to.

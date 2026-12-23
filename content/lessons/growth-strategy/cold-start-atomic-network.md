@@ -112,8 +112,8 @@ Take one thing you plan to launch that needs other people to be useful. Fill in 
 ## Quiz
 
 ### Q1. A new marketplace for wedding photographers has 900 couples on a waiting list across the country and 11 photographers. What should the founder do first?
-- [ ] Open to all 900 couples to show photographers there is demand
-- [x] Choose one city and recruit enough good photographers there before inviting that city's couples
+- [ ] Open to all 900 couples now, to prove to photographers that the demand is real
+- [x] Choose one city and recruit enough good photographers there first
 - [ ] Run ads to double the waiting list
 - [ ] Add videographers and florists to widen the appeal
 
@@ -128,9 +128,9 @@ Take one thing you plan to launch that needs other people to be useful. Fill in 
 **Why:** The self-sustaining test asks whether members get value from each other. Here the founder is the network, so a second niche would simply double her workload.
 
 ### Q3. A referral program gives every invited friend 20 percent off, but few customers ever send an invitation. Where is the problem?
-- [x] The hard side is the referrers, and the program gives them too little reason to act
+- [x] The referrers are the hard side and get nothing for acting
 - [ ] The discount for friends is too small
 - [ ] Referral programs only work for software
-- [ ] The program needs more customers before it can work
+- [ ] The customer base is too small for any referral program to work yet
 
 **Why:** Friends are the easy side. Customers who refer do the work, so the design has to serve what they want, such as looking good to the friend or a reward worth the effort.

@@ -74,7 +74,7 @@ One honesty limit: evidence means representative evidence. Choosing the single m
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Tidewater Payroll runs payroll for independent restaurants. Its first BrandScript, written in an afternoon, said the customer wants "stress-free payroll", the problem is "payroll is complicated", and success is "getting back to what you love".
+*Hypothetical business; details are illustrative.* Passline Payroll runs payroll for independent restaurants. Its first BrandScript, written in an afternoon, said the customer wants "stress-free payroll", the problem is "payroll is complicated", and success is "getting back to what you love".
 
 Every one of those lines fails the swap test. Any payroll provider in any industry could use them.
 
@@ -90,7 +90,7 @@ The owner pulls 14 sources: nine onboarding calls, three reviews and two cancell
 | Failure | A cook leaving over a short pay packet | 2 calls | 1 |
 | Success | No line of staff at the office door on payday | 3 calls | 2 |
 
-Nothing scores zero, so the script is usable. The guide and failure boxes are weakest. The owner asks three long-standing customers what went wrong with payroll before they switched, and two describe the same thing: a pay correction that took three weeks. That phrase moves the failure box to a 2 and gives the homepage its second headline.
+Nothing scores zero, so the script is usable. Four boxes score 1, and the owner starts with failure. The owner asks three long-standing customers what went wrong with payroll before they switched, and all three describe the same thing: a pay correction that took three weeks. That phrase moves the failure box to a 2 and gives the homepage its second headline.
 
 ## Common Mistakes
 
@@ -115,7 +115,7 @@ Open your five most recent reviews or call notes. Copy every phrase about the pr
 **Why:** A line with no source scores zero under the evidence rule. The fix is asking customers, since rewording a guess only produces a better-sounding guess.
 
 ### Q2. Your scores are: problem 2, guide 2, plan 0, failure 1, success 2, character 1, call to action 1. Where do you work first?
-- [x] The plan, because it is the only part with no evidence behind it
+- [x] The plan, the only part scoring zero
 - [ ] The problem, because it carries the most copy
 - [ ] Success, to push an already strong part further
 - [ ] All seven together, to keep the script consistent

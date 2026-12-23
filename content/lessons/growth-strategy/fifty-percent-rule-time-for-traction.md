@@ -22,7 +22,7 @@ Ask a founder how the week was split and you will hear something close to half a
 
 ## The Baseline
 
-In *Traction*, Gabriel Weinberg and Justin Mares set out what they call the 50 percent rule: spend half your time on the product and half on getting traction, and do both from the beginning instead of one after the other.
+In *Traction*, Gabriel Weinberg and Justin Mares set out what they call the 50 percent rule: spend half your time on the product and half on getting traction, meaning real evidence of demand such as sign-ups, sales and usage, and do both from the beginning instead of one after the other.
 
 Their reasoning has two parts. Building first and marketing later feels natural, but it means you find out late whether anyone can be reached at a sensible cost. Running the two in parallel also improves the product, because the people you reach while seeking traction tell you what is missing, what is confusing and what they would pay for. Those answers arrive while changing direction is still cheap.
 
@@ -93,7 +93,7 @@ The fourth line is the test of whether the hours were real. If no new person tol
 
 *Hypothetical business; numbers are illustrative.* Dev is the solo founder of Rota Robin, shift-scheduling software for independent cafes. He works on it full time and believes his split is about 60 to 40.
 
-His one-week log shows 46 hours: 31 building, 9 overhead and 6 that he had thought of as marketing. Applying the test, 4 of those 6 hours went on redesigning the pricing page and comparing email tools. Neither put the product in front of anyone. Real traction time: 2 hours, a single demo call and a forum reply. That is 2 out of 33 hours of building plus traction, or about 6 percent.
+His one-week log shows 46 hours: 31 building, 9 overhead and 6 that he had thought of as marketing. Applying the test, 3 of those 6 hours went on redesigning the pricing page, which is building, and 1 on comparing email tools, which is overhead. Neither put the product in front of anyone. Real traction time: 2 hours, a single demo call and a forum reply. With building now at 34 hours, that is 2 out of 36 hours of building plus traction, or about 6 percent.
 
 All 46 hours are discretionary, so the rule's target is 23. Jumping from 2 to 23 would not last a week. He plans 10 hours and commits to adding two more each fortnight.
 
@@ -118,7 +118,7 @@ Open last week's calendar and sent messages. List everything you did in roughly 
 
 ### Q1. A freelance designer spends Saturday rebuilding her portfolio site and logs it as six hours of traction. How should it be classified?
 - [ ] Traction, because a portfolio exists to win clients
-- [x] Building, because no new person saw it or responded during those hours
+- [x] Building, because no new person saw it or responded
 - [ ] Overhead, because it is not client work
 - [ ] Half traction and half building
 
@@ -133,8 +133,8 @@ Open last week's calendar and sent messages. List everything you did in roughly 
 **Why:** Apply the split to discretionary hours. Half of 10 is a target he can meet without breaking commitments he cannot move.
 
 ### Q3. For three weeks your scorecard shows eight traction hours done, 60 new people reached and zero responses. What should you do?
-- [x] Keep the hours and change the activity, audience or message, because exposure without response is not working
-- [ ] Double the hours so the numbers eventually work
+- [x] Keep the hours and change the activity, audience or message
+- [ ] Double the hours, because a larger sample will eventually produce replies
 - [ ] Go back to building until the product is better
 - [ ] Stop filling in the scorecard because it is discouraging
 

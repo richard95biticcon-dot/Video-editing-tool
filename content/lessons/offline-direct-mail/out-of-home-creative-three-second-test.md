@@ -111,8 +111,8 @@ Take a sign, poster or vehicle design you use now, or a photo of it. Shrink it t
 
 ### Q1. In a three-second reveal, four of five people repeat your funny headline and none can name the business. What is the most useful change?
 - [ ] Add a second line explaining the joke
-- [x] Make the name a dominant, distinctive element, even if the headline has to shrink or go
-- [ ] Add a QR code so people can look the business up
+- [x] Make the name dominant, even if the headline shrinks
+- [ ] Add a QR code so interested people can look the business up later
 - [ ] Run the test again with colleagues
 
 **Why:** On roadside formats the response path is memory then search, and people cannot search for a name they did not take in.
@@ -126,9 +126,9 @@ Take a sign, poster or vehicle design you use now, or a photo of it. Shrink it t
 **Why:** What fails the thumbnail is not really on the sign. Removing it frees the space to make the one idea and the name legible.
 
 ### Q3. Your billboard phrase is "The Honest Roofers". A search for it shows two other firms above you. What does that mean for the design?
-- [ ] Nothing; the creative passed the reveal test
+- [ ] Nothing; the creative passed the reveal test, and search results are a separate matter
 - [ ] Add your phone number to the board
-- [x] The hook sends your audience to competitors, so choose a more distinctive one or fix your listing first
+- [x] Change the hook or fix your listing before the board goes up
 - [ ] Add a web address with a tracking path
 
 **Why:** A hook is only a response device if searching for it finds you. A generic phrase that others own gives your paid attention away.

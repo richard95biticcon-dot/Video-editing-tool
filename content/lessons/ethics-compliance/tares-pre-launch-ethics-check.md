@@ -123,7 +123,7 @@ Take the campaign you launched most recently. Answer the five questions with yes
 ### Q1. A campaign gets yes on T, A, E and S, but the cancellation offer shames users with a button reading "No thanks, I do not care about my health." What does the stop rule say?
 - [ ] Launch, since four of five passed
 - [ ] Launch, then fix the button in the next sprint
-- [ ] Fix before launch, but a senior manager may waive it
+- [ ] Fix before launch, though a senior manager may waive it if the deadline is tight
 - [x] Blocked until the button is changed, because it fails Respect
 
 **Why:** Penalising or shaming a refusal fails the R question, and a no on T or R blocks the launch no matter how the other principles score.
@@ -138,8 +138,8 @@ Take the campaign you launched most recently. Answer the five questions with yes
 
 ### Q3. A subscription app's upsell works mainly on first-time users who do not yet understand which features are already included in their plan. Which question does it most clearly fail?
 - [ ] Authenticity, because the team dislikes the upsell
-- [x] Equity, because it relies on a knowledge gap rather than the merits of the upgrade
+- [x] Equity, because it relies on a knowledge gap, not on merit
 - [ ] Social responsibility, because subscriptions are harmful
-- [ ] None, because users can read the plan details
+- [ ] None, because users can read the plan details whenever they choose to look
 
 **Why:** The E question asks whether the appeal would work on someone who understood the product as well as you do. An upsell that only works on the uninformed exploits the imbalance.

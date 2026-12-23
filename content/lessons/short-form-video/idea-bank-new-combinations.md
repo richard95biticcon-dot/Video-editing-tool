@@ -47,7 +47,7 @@ Q and C supply **topics**. B and X supply **formats and structures**. That split
 
 ### The combining session (the digesting)
 
-Draw a grid: five topics from Q and C down the side, four formats from B and X across the top. That gives 20 cells. Take two minutes per row and write a rough idea in every cell you can, including bad ones. Forced pairings are the point; the topic you would never have put in that format is where the unexpected idea sits.
+Draw a grid: five topics from Q and C down the side, four formats from B and X across the top. That gives 20 cells. Take about five minutes per row and write a rough idea in every cell you can, including bad ones. Forced pairings are the point; the topic you would never have put in that format is where the unexpected idea sits.
 
 Then stop. Leave the grid overnight. This is Young's incubation step, kept deliberately: schedule the session one day and the selection the next.
 
@@ -115,11 +115,11 @@ Create the four-heading note now and add three entries to each list from memory:
 
 ### Q2. Why are the four lists split into two that give topics and two that give formats?
 - [ ] So each list has the same number of entries
-- [x] So the session can cross one kind with the other and force new combinations
-- [ ] Because platforms rank topic videos and format videos differently
+- [x] So the session can cross one kind with the other
+- [ ] Because platforms rank topic-led videos and format-led videos in different ways
 - [ ] So customer questions are never mixed with comments
 
-**Why:** Young's definition of an idea is a new combination of old elements; crossing topics with formats is a mechanical way to produce those combinations.
+**Why:** Young's definition of an idea is a new combination of old elements; crossing topics with formats is a mechanical way to force those combinations.
 
 ### Q3. Two ideas pass the gate. Idea A: demand 3, proof 1, effort 1. Idea B: demand 2, proof 3, effort 3. Which goes first, and why?
 - [x] Idea B, because its total is higher and it can be shown and made quickly

@@ -95,19 +95,19 @@ Use several issues on each side; a single send is noise. As a working convention
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Greenbench is a weekly newsletter and podcast for independent garden-centre owners, delivered to 21,500 subscribers. It carries three kinds of paid content, all currently tagged "Partner" in small type at the end.
+*Hypothetical business; all figures are illustrative.* Tillside is a weekly newsletter and podcast for independent toy-shop owners, delivered to 21,500 subscribers. It carries three kinds of paid content, all currently tagged "Partner" in small type at the end.
 
 Through the tree:
 
-- A feature on an irrigation supplier's new system, drafted by the supplier and edited by Greenbench: value changed hands, the payer wrote it. **Label A.**
+- A feature on a till supplier's new stock system, drafted by the supplier and edited by Tillside: value changed hands, the payer wrote it. **Label A.**
 - A four-part podcast series on staffing, funded by a payroll company that never saw the scripts: **Label B.**
 - A "tools we rate" roundup with commission links: **Label C.**
 
 Baseline metric. Over the last eight regular issues, unsubscribes averaged 26, a rate of 26 ÷ 21,500 = 0.12%. Over the last four sponsored issues they averaged 71, a rate of 71 ÷ 21,500 = 0.33%. Trust ratio = 0.33 ÷ 0.12 = about 2.7. Spam complaints averaged 2 on regular issues and 9 on sponsored ones.
 
-The editor moves "Ad from Arden Irrigation" above the feature and into its headline, has the podcast host say Label B aloud at the top of each episode, and places Label C above the roundup.
+The editor moves "Ad from Arden Tills" above the feature and into its headline, has the podcast host say Label B aloud at the top of each episode, and places Label C above the roundup.
 
-Over the next four sponsored issues, unsubscribes average 34, a rate of 34 ÷ 21,500 = 0.16%. Trust ratio = 0.16 ÷ 0.12 = about 1.3, and complaints average 3. Clicks on the irrigation feature fall somewhat, and the supplier is told why.
+Over the next four sponsored issues, unsubscribes average 34, a rate of 34 ÷ 21,500 = 0.16%. Trust ratio = 0.16 ÷ 0.12 = about 1.3, and complaints average 3. Clicks on the till feature fall somewhat, and the supplier is told why.
 
 ## Common Mistakes
 

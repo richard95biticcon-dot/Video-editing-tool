@@ -78,6 +78,7 @@ For a 40-second video showing a spaniel that pulls, the card reads:
 - **Spoken line:** "I wrote up this drill as a seven-day plan. Comment LOOSE and an automated message will send it to you."
 - **On-screen text:** "Comment LOOSE for the 7-day plan (auto-reply)."
 - **Tracking:** LOOSE is used on this video only; the plan page has a tagged link to the course.
+- **Disclosure:** "automated message" in the spoken line, "auto-reply" in the on-screen text.
 
 The video reaches 18,000 views, 140 people comment the keyword and 96 open the plan: about 5.3 leads per thousand views. A second video with a different drill and the keyword SETTLE reaches 31,000 views and 62 opens, or 2.0 per thousand. The smaller video is the better lead source, which the view counts alone would have hidden. The trainer plans three more videos on pulling.
 
@@ -104,7 +105,7 @@ Pick the next video you plan to post that sits closest to what you sell. Fill in
 **Why:** A prompt only works when motivation is present. Before the video has helped, the viewer has no reason to act, and the early ask reads as an ad.
 
 ### Q2. Two videos use different keywords. Video A: 50,000 views, 40 leads. Video B: 9,000 views, 36 leads. What should you conclude?
-- [x] B's topic produces leads far more efficiently, so make more videos like B
+- [x] B is the stronger lead source; make more like it
 - [ ] A is better because it has more views and more leads
 - [ ] The two performed about the same
 - [ ] Neither result means anything without follower counts

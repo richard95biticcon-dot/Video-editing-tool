@@ -66,7 +66,7 @@ Build one line from the customers' own words in this shape:
 who [situation in their words]."
 ```
 
-Rules: no more than about fifteen words after the name. No word a customer did not use. No "and" joining two audiences. It must make sense with nothing else around it, because it will be repeated with nothing else around it.
+Rules: no more than about fifteen words after the name. No describing word a customer did not use. No "and" joining two audiences. It must make sense with nothing else around it, because it will be repeated with nothing else around it.
 
 Then test it for survival: say it once to someone outside the business, change the subject for two minutes, and ask them to tell you what the company does. What comes back is what will travel. Shorten until it comes back intact.
 
@@ -86,17 +86,17 @@ Then test it for survival: say it once to someone outside the business, change t
 
 Five owners answer the spoken prompt:
 
-1. "They do our contracts and staff issues."
+1. "They do our HR. Contracts, staff issues, that sort of thing."
 2. "It is like having an HR person without hiring one."
-3. "Hollis something? They sorted out a nightmare with a chef who walked out."
+3. "Hollis something? The HR lot. They sorted out a nightmare with a chef who walked out."
 4. "They are the HR people for restaurants. When something kicks off with staff, I ring them."
 5. "Outsourced HR. They keep me legal."
 
-Scoring: **Category** passes, since all five say HR in some form. **Who** fails, with only one mentioning restaurants. **Words** fails outright; nobody said strategic, partner, culture or high-performing. **Name** fails; one stumbled and three did not use it at all.
+Scoring: **Category** passes, since all five say HR in some form. **Who** fails: only two of the five name a kind of customer or a situation, and only one says restaurants. **Words** fails outright; nobody said strategic, partner, culture or high-performing. **Name** fails; one stumbled over it and the other four did not use it at all.
 
-The draft line: "Hollis and Reed is the HR department for independent restaurants who are too small to hire one."
+The draft line, built from answers 2 and 4: "Hollis and Reed are the HR people for restaurants who want an HR person without hiring one."
 
-In the survival check, two of three listeners return "HR for restaurants that cannot afford an HR person." Close enough: category and who both survive. The line goes on the proposal cover, and every monthly check-in call now ends with the same spoken tag, "that is what your HR department is for." The strategic language stays in the services page for buyers who want detail.
+In the survival check, two of three listeners return "HR for restaurants that cannot afford an HR person." Close enough: category and who both survive. The line goes on the proposal cover, and every monthly check-in call now ends with the same spoken tag, "that is what your HR people are for." The strategic language stays in the services page for buyers who want detail.
 
 ## Common Mistakes
 
@@ -115,21 +115,21 @@ Send one customer a voice note with the prompt and ask for a voice note back. Tr
 ### Q1. In your five spoken answers, everyone names the same category but nobody says who you are for. What is the likely effect on recommendations?
 - [ ] Customers will forget your name
 - [ ] Customers will stop recommending you altogether
-- [ ] Customers will recommend you to more people than before
-- [x] Customers will not recognise the right moment or the right person to mention you to
+- [ ] Customers will recommend you to more people than before, because the category is clear
+- [x] Customers will not know when, or to whom, to mention you
 
 **Why:** Without a "who", the customer has no cue for matching you to a friend's situation, so the mention does not get triggered.
 
 ### Q2. Your pitch says "an integrated wellness ecosystem." Customers say "the physio who fixes runners." Which should your who-it-is-for line be built from?
 - [ ] Your pitch, because it covers everything you offer
 - [x] The customers' words, because that is what gets repeated from memory
-- [ ] A blend that includes both phrases
+- [ ] A blend that includes both phrases, so that nothing important is left out
 - [ ] Neither; commission a new tagline
 
 **Why:** The line has to survive in someone else's mouth, and people repeat the words they already use.
 
 ### Q3. Why does the test insist on a spoken answer instead of a survey field?
-- [x] Recommendations are mostly spoken or dashed off from memory, and writing produces a tidier answer than people would really give
+- [x] Real recommendations are unprepared, and writing produces a tidier answer than people would say
 - [ ] Spoken answers are faster to analyse
 - [ ] Customers dislike surveys
 - [ ] Written answers cannot be stored

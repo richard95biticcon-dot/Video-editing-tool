@@ -71,15 +71,15 @@ you were unsure how to group.
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Kiln Street Studio is a community pottery studio writing a page for its open-studio membership at $95 a month.
+*Hypothetical business; details are illustrative.* Bench Street Workshop is a community woodworking shop writing a page for its open-bench membership at $95 a month.
 
-**Brief.** The manager pastes 40 answers from a member survey into an AI tool using the prompt above. It returns three themes: skill progress (11 comments), social connection (9) and protected time alone (20). The tool suggests leading with skill, reasoning that it is the most concrete. The manager disagrees: the largest theme, and the one members raise unprompted at the wheel, is time. The desire is hers to choose, and the brief reads: two hours a week when nobody needs anything from you.
+**Brief.** The manager pastes 40 answers from a member survey into an AI tool using the prompt above. It returns three themes: skill progress (11 comments), social connection (9) and protected time alone (20). The tool suggests leading with skill, reasoning that it is the most concrete. The manager disagrees: the largest theme, and the one members raise unprompted at the bench, is time. The desire is hers to choose, and the brief reads: two hours a week when nobody needs anything from you.
 
-**Incubation and fast draft.** Overnight she remembers a member saying the studio is the only place her phone stays in her bag. Next morning she writes 500 words in 25 minutes, asks for 15 headline variants on the chosen desire, keeps one, and rewrites it using the phone remark.
+**Incubation and fast draft.** Overnight she remembers a member saying the workshop is the only place her phone stays in her bag. Next morning she writes 500 words in 25 minutes, asks for 15 headline variants on the chosen desire, keeps one, and rewrites it using the phone remark.
 
-**Edit.** Her claim table has seven rows. Two fail. An AI-suggested bullet says members get "24/7 access"; the studio is open 7am to 10pm. A line says "hundreds of members"; the roster shows 140. Both are corrected to the true figures. On the voice pass she cuts "unleash your creativity", a phrase no member has ever said, and replaces it with a member's own words about clay under her fingernails.
+**Edit.** Her claim table has seven rows. Two fail. An AI-suggested bullet says members get "24/7 access"; the workshop is open 7am to 10pm. A line says "hundreds of members"; the roster shows 140. Both are corrected to the true figures. On the voice pass she cuts "unleash your creativity", a phrase no member has ever said, and replaces it with a member's own words about sawdust in her hair.
 
-**Critique.** The AI first read flags the firing fee as unclear. Three people on the waiting list read it next, and two mark the same line. She adds a plain price table.
+**Critique.** The AI first read flags the timber charge as unclear. Three people on the waiting list read it next, and two mark the same line. She adds a plain price table.
 
 ## Common Mistakes
 
@@ -105,7 +105,7 @@ For the next piece of copy on your list, write the five-line brief: reader, desi
 ### Q2. A fast AI-assisted draft includes "rated 4.9 by over 2,000 customers". You do not recall where that came from. What does the process require?
 - [ ] Keep it, since specific figures make copy more believable
 - [ ] Soften it to "rated highly by thousands"
-- [ ] Ask the AI tool to confirm that the figure is accurate
+- [ ] Ask the AI tool to confirm that the figure is accurate and to cite where it found it
 - [x] Trace it to a record you hold, and remove or correct it if you cannot
 
 **Why:** Claim verification stays with you; an untraceable figure is unverified, softening an invented claim leaves it invented, and the tool cannot vouch for a number it may have produced itself.

@@ -33,7 +33,7 @@ So trust is something you can gain or lose in measurable ways, and the bar is ac
 
 ## The Upgrade
 
-Neither book gives a small team a routine for checking where it stands. This capstone turns the standards from the whole track into one recurring review with three parts.
+Proactive care and a trust dividend are hard to put in a calendar. This capstone turns the standards from the whole track into one recurring review with three parts.
 
 ### Part 1: The sampled scorecard
 
@@ -73,11 +73,11 @@ The output of the whole audit is one page: the score, the indicators, a fix list
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Halden Campers rents twelve campervans. The owner and the bookings manager run the first audit.
+*Hypothetical business; numbers are illustrative.* Skerry Campers rents twelve campervans. The owner and the bookings manager run the first audit.
 
 | Area | Score | Evidence |
 | --- | --- | --- |
-| Claims | 8 | One ad implies unlimited mileage; the limit is 200 miles a day |
+| Claims | 8 | One ad implies unlimited mileage; the limit is 200 miles a day (a zero) |
 | Proof | 6 | "Rated 4.9" on the homepage; current average is 4.6 (a zero) |
 | Pricing | 5 | "From $89 a day" omits a mandatory $120 cleaning fee (a zero) |
 | Interfaces | 9 | Extra-driver cover preselected on one booking path |
@@ -89,7 +89,7 @@ Indicators, last quarter to this: complaints per 100 bookings 3.1 to 4.4; refund
 
 Complaints rose while most indicators held. Reading them, the manager finds that most new complaints mention the cleaning fee, which confirms the pricing zero is the real problem.
 
-**Fix list:** show the cleaning fee in the first price seen (owner, two weeks); correct the rating and add it to the claims library with a review date (manager, this week); state the mileage limit in the ad; remove the preselected cover; set a deletion period for licence scans.
+**Fix list:** show the cleaning fee in the first price seen (owner, two weeks); correct the rating and add it to the claims library with a review date (manager, this week); state the mileage limit in the ad (owner, this week); remove the preselected cover (manager, two weeks); set a deletion period for licence scans (owner, end of month). The SMS wording is carried to next quarter's list.
 
 **Proactive backlog:** tell two-person bookings of the six-berth van that the two-berth costs $40 a day less; remind customers two days before their free-cancellation window closes; show flexible-date customers that September rates are lower than August.
 

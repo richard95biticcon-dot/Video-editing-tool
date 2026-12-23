@@ -113,8 +113,8 @@ Pick one draft and run the solo version now. Read it aloud with a pen, marking C
 ### Q2. A reviewer returns your draft with several paragraphs rewritten in their own words and no marks. What should you do?
 - [ ] Paste in the rewrites, since they come from a target reader
 - [ ] Discard the feedback as unusable
-- [ ] Merge their rewrites with your original to get the best of both
-- [x] Treat each rewritten spot as a location where something failed, then ask which reaction they had there
+- [ ] Merge their rewrites with your original wording to get the best of both versions in one draft
+- [x] Treat each rewritten spot as a place something failed, and ask which reaction they had
 
 **Why:** The rewrites show where the reader was lost, doubtful or bored, which is the useful information; their wording is not the fix, and the writer still owns the solution.
 

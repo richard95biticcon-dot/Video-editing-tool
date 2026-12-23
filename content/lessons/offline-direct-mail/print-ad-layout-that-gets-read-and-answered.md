@@ -106,16 +106,16 @@ Take your current or most recent print ad and print it at actual size. Run the g
 ## Quiz
 
 ### Q1. Your proof passes the glance test, but at the skim test a reader can describe the product and cannot say what you are offering or how to reply. What do you change?
-- [ ] Enlarge the logo so the brand is remembered
+- [ ] Enlarge the logo so the brand is remembered at a glance
 - [ ] Shorten the body copy by half
-- [x] Move the offer into a caption or subhead and make the action line stand out in the response block
+- [x] Move the offer into a caption or subhead
 - [ ] Swap the photograph for a bolder one
 
 **Why:** Skimmers read captions, subheads and boxed text. If the offer lives only in body copy, those readers never meet it.
 
 ### Q2. A magazine offers to set your ad in its own article typeface with no "Advertisement" label, so it will pass as a feature. What is the right call?
 - [x] Decline: keep the editorial layout, use your own typeface and insist on a clear label
-- [ ] Accept, because Ogilvy recommended making ads look like editorial
+- [ ] Accept, because Ogilvy recommended making ads look like editorial and this simply goes one step further
 - [ ] Accept, but only for the first insertion
 - [ ] Decline and switch to a poster-style layout to be safe
 

@@ -40,7 +40,7 @@ Selection test, all three required:
 - They hold opinions colleagues ask them for.
 - They are willing. Never conscript; reluctant posts read that way.
 
-### A system that asks for thirty minutes a month
+### A system built on one thirty-minute interview a month
 
 | Step | Owner | Time |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ Write down five colleagues who work with customers weekly. Next to each, note th
 ## Quiz
 
 ### Q1. Your founder produces all the company's personal-voice content and has just told you she can only spare time once a quarter. What is the best structural response?
-- [ ] Have marketing write posts in her name without interviews
+- [ ] Have marketing write posts in her name from her old material, so no interviews are needed
 - [x] Build a bench of willing experts with separate lanes and a low-effort interview system
 - [ ] Move all the content to the company page
 - [ ] Pause the program until she has more time

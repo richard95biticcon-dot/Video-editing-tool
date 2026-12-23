@@ -62,14 +62,14 @@ Your product still appears, in beats 2 and 3, as the thing the hero chose and th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyfield sells stock-management software to independent garden centres. Its existing case study reads: Challenge, inaccurate stock records. Solution, Tallyfield's real-time inventory module. Results, fewer write-offs and faster ordering.
+*Hypothetical business; numbers are illustrative.* Tallyfield sells stock-management software to independent farm shops. Its existing case study reads: Challenge, inaccurate stock records. Solution, Tallyfield's real-time inventory module. Results, fewer write-offs and faster ordering.
 
-The rebuild centres on Priya, who manages a two-site garden centre.
+The rebuild centres on Priya, who manages a two-site farm shop.
 
-- **Struggling moment.** A May bank holiday Saturday. The system showed 140 trays of bedding plants; the benches held about 30. Priya: "I stood at the till apologising to the same queue I'd advertised to."
+- **Struggling moment.** The first Saturday of the strawberry season, which she had advertised. The system showed 140 punnets; the chiller held about 30. Priya: "I stood at the till apologising to the same queue I'd advertised to."
 - **Decision.** She had priced up a second part-time stock clerk and almost hired. "A person felt safer than software. What changed my mind was seeing the count update while the delivery was still being unloaded."
 - **Setback.** In week three, the supplier catalogue import duplicated around 400 product lines. Priya: "I honestly thought we'd made it worse." Tallyfield's narration adds one line: the duplicates were merged over two days and the import check was changed.
-- **Measured result.** Plant write-offs fell from 9% of purchases to 5% across the following spring season, compared with the spring before.
+- **Measured result.** Fresh-produce write-offs fell from 9% of purchases to 5% across the following summer season, compared with the summer before.
 - **New normal.** "Friday ordering used to be me and a clipboard until seven. Now it's a twenty-minute job and I trust the number."
 
 The finished piece is 420 words. Tallyfield is the subject of four sentences.
@@ -90,8 +90,8 @@ Take your most-used case study and draw the five-beat table on one page. Fill ev
 
 ### Q1. Your delivery for a customer went exactly to plan, with no problems at all. How should you handle beat 3?
 - [ ] Exaggerate a minor hiccup so the story has tension
-- [ ] Delete the beat and move straight from decision to result
-- [x] Use the customer's biggest worry before starting and report honestly that it did not happen
+- [ ] Delete the beat and move straight from the decision to the result, since nothing went wrong
+- [x] Use the customer's biggest worry beforehand and say it did not come true
 - [ ] Describe a setback from a different customer's project
 
 **Why:** The beat exists to give the doubting reader something to recognise. A real worry that proved unfounded does that without inventing anything.
@@ -99,7 +99,7 @@ Take your most-used case study and draw the five-beat table on one page. Fill ev
 ### Q2. A draft says: "The team was thrilled with how intuitive the dashboard felt." What is the right edit?
 - [x] Replace it with an approved quote from the named customer, or cut it
 - [ ] Keep it, because positive emotion increases persuasion
-- [ ] Move it to the results section and add an exclamation mark
+- [ ] Keep it, but move it into the results section where positive reactions belong
 - [ ] Attribute it to the customer's company in general
 
 **Why:** Emotional beats must be carried by the customer's own words. Vendor-narrated feelings are the part readers discount first.

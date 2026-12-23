@@ -75,7 +75,7 @@ In the video's traffic source report, look at the proportion of views arriving f
 
 Suggestions show that phrase, but the results page scores 0: recent, dedicated videos from large cycling channels. She narrows. Customers keep bringing in one specific problem, so she types "hydraulic disc brake rubbing after" and the suggestions complete it with "wheel change."
 
-The top five for that phrase: two general brake videos that mention rubbing briefly, one six-year-old clip, one forum-style screen recording from a channel with 900 subscribers, and one dedicated video for a different brake type. Age 1, depth 1, channel size 1, match 1. Score: 4.
+The top five for that phrase: two general brake videos that mention rubbing briefly, one six-year-old clip, one forum-style screen recording, older still, from a channel with 900 subscribers, and one dedicated video for a different brake type. Age 1, depth 1, channel size 1, match 1. Score: 4.
 
 Her better-answer sentence: "The only video that shows the caliper realignment on a through-axle bike, start to finish, in under five minutes."
 
@@ -96,7 +96,7 @@ Take one question a customer asked you this week. Confirm the phrasing with sear
 ## Quiz
 
 ### Q1. Your phrase scores 1: the top results are recent, dedicated videos from large channels. What is the best next move?
-- [ ] Make it anyway with a longer, more detailed video
+- [ ] Make it anyway, with a longer and more detailed video than any of the current top five
 - [x] Narrow the question by model, situation or audience and re-run the test
 - [ ] Add more keywords to the title to compete
 - [ ] Abandon search videos and wait for recommendations
@@ -111,10 +111,10 @@ Take one question a customer asked you this week. Confirm the phrasing with sear
 
 **Why:** Search share and the terms list show whether the video is being matched to the query. A miss there points to phrasing, not production.
 
-### Q3. Why give the short answer in the first 30 seconds of a search video?
-- [x] The searcher is checking whether they clicked the right result, and a fast answer confirms it
-- [ ] It guarantees the video will rank first
-- [ ] Search viewers never watch beyond one minute
-- [ ] It removes the need for labelled sections
+### Q3. Your draft for "how to descale a kettle" opens with 90 seconds on why limescale forms before the method. Analytics on a similar video showed searchers leaving in the first half minute. What do you change?
+- [x] Open with the short answer, then put the background in a labelled section
+- [ ] Keep the order and add more keywords to the title so the video ranks higher
+- [ ] Cut the labelled sections so nobody can skip the background
+- [ ] Move the method to the end so viewers stay for the whole video
 
-**Why:** A searcher arrived with a specific need. Confirming it immediately keeps them from returning to the results, and the labelled sections then serve the detail.
+**Why:** A searcher is checking whether they clicked the right result. Answering first confirms it, and the labelled sections then serve the detail for those who want it.

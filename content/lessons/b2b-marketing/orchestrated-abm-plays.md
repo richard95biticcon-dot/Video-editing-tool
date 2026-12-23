@@ -83,23 +83,23 @@ Activity counts say the play ran. Only the comparison says it worked. With few a
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Packaging makes compostable packaging for food brands. Its team writes a play called "New pledge".
+*Hypothetical business; numbers are illustrative.* Fernhollow Signs makes wayfinding and signage systems for hospital groups. Its team writes a play called "New wing".
 
-- **Trigger:** a target brand publicly commits to removing a type of plastic by a stated year.
-- **Target roles:** head of packaging, sustainability lead, procurement director.
-- **Exit criterion:** a sample-review meeting with at least two of the three roles.
+- **Trigger:** a target hospital group publicly announces a new building or wing with an opening date.
+- **Target roles:** head of estates, patient-experience lead, procurement director.
+- **Exit criterion:** a site-walk meeting with at least two of the three roles.
 
 | Step | Day | Owner | Channel | Role | What it gives |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | Marketing | Post from Fernhollow's materials scientist, promoted to the account | All three | What the pledged material change means for shelf life |
-| 2 | 3 | SDR | Email | Head of packaging | Two formats that fit the brand's current product shapes, named specifically |
-| 3 | 8 | Marketing | Posted sample kit | Head of packaging, sustainability lead | Samples matched to those formats, with test data |
-| 4 | 12 | SDR | Phone | Head of packaging | Offer of a sample-review session; no pitch |
-| 5 | 16 | Chief executive | Short note | Procurement director | Unit-cost ranges at the brand's likely volumes |
+| 1 | 1 | Marketing | Post from Fernhollow's accessibility specialist, promoted to the account | All three | What a new wing changes about finding your way through the older buildings |
+| 2 | 3 | SDR | Email | Head of estates | Two specific observations on the published plans for the new wing |
+| 3 | 8 | Marketing | Posted sample kit | Head of estates, patient-experience lead | Material and finish samples matched to the existing buildings, with durability data |
+| 4 | 12 | SDR | Phone | Head of estates | Offer of a site walk; no pitch |
+| 5 | 16 | Chief executive | Short note | Procurement director | Cost ranges per floor for a building of that size |
 
 A sixth step, an SDR email asking whether the kit had arrived, fails question two and is cut. If nobody responds by day 25, the account returns to general advertising and is not approached with a play for 90 days.
 
-Over a quarter, 16 listed accounts make such pledges. Eight are run through the play and eight are left to normal activity. Five of the eight play accounts reach the exit criterion against two of the eight others. The team treats that as encouraging and runs it again before drawing conclusions.
+Over a year, 16 listed accounts announce such projects. Eight are run through the play and eight are left to normal activity. Five of the eight play accounts reach the exit criterion against two of the eight others. The team treats that as encouraging and runs it again before drawing conclusions.
 
 ## Common Mistakes
 
@@ -117,8 +117,8 @@ Choose one trigger you already see happening at target accounts. Copy the templa
 
 ### Q1. A draft play has an SDR email on day 2 and a marketing email on day 4 that restates the same offer with a different subject line. What should happen to the day 4 touch?
 - [ ] Keep it, since repetition improves recall
-- [x] Cut it or replace it with something new, because it adds nothing the previous touch did not
-- [ ] Move it to day 3 so the account sees more activity
+- [x] Cut it or replace it, because it adds nothing the previous touch did not
+- [ ] Move it to day 3 so the account sees more activity while interest is fresh
 - [ ] Have the executive send it instead
 
 **Why:** The second relevance question asks whether a touch adds something new. A restated offer fails regardless of who sends it or when.
@@ -126,7 +126,7 @@ Choose one trigger you already see happening at target accounts. Copy the templa
 ### Q2. Your team runs three live plays and a sales leader proposes a fourth for a new trigger. What does the three-play limit require?
 - [ ] Run the fourth with fewer steps
 - [ ] Refuse, because three is the maximum any company can run
-- [ ] Assign the fourth to an agency so the limit does not apply
+- [ ] Assign the fourth play to an outside agency, so the limit on your own team does not apply
 - [x] Retire or pause one of the existing plays before launching the new one
 
 **Why:** The limit protects quality: each play needs monitoring, current assets and owners who know their steps. A new play replaces an old one.

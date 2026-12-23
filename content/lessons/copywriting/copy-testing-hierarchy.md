@@ -81,9 +81,9 @@ Where else this lesson applies:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Upswing Tutors sells online maths tutoring for teenagers. Its page gets about 1,800 visitors a month and 2.5% book a free trial lesson, which is 45 bookings. The founder wants to test the button colour and the phrase "Book a trial".
+*Hypothetical business; numbers are illustrative.* Tidepool Swim School sells children's swimming lessons at one indoor pool. Its page gets about 1,800 visitors a month and 2.5% book a free trial lesson, which is 45 bookings. The founder wants to test the button colour and the phrase "Book a trial".
 
-**Hierarchy.** Both ideas are level 4. The page has only ever used one appeal, better grades, so level 1 is untested.
+**Hierarchy.** Both ideas are level 4. The page has only ever used one appeal, learning the strokes, so level 1 is untested.
 
 **Traffic rule.** Split in two, each version would collect about 22 bookings a month. Reaching 100 per version would take more than four months. No split test.
 
@@ -91,13 +91,13 @@ Where else this lesson applies:
 
 | Appeal | Impressions | Clicks | Click-through |
 | --- | --- | --- | --- |
-| A. Raise the grade by summer | 6,000 | 54 | 0.9% |
-| B. End the nightly homework fights | 6,000 | 126 | 2.1% |
-| C. Rebuild their confidence | 6,000 | 60 | 1.0% |
+| A. Swim a full length by summer | 6,000 | 54 | 0.9% |
+| B. Stop worrying every time they are near water | 6,000 | 126 | 2.1% |
+| C. Build their confidence in the pool | 6,000 | 60 | 1.0% |
 
-B draws more than twice the clicks of either rival. To check that this is more than curiosity, the founder alternates openings A and B across ten parent enquiry calls. On four of the five calls opened with B, the parent interrupts with their own story about arguments at home. That happens on one of the five A calls.
+B draws more than twice the clicks of either rival. To check that this is more than curiosity, the founder alternates openings A and B across ten parent enquiry calls. On four of the five calls opened with B, the parent interrupts with their own story about a scare at a beach or a pool. That happens on one of the five A calls.
 
-**Log entry.** Level 1, ads plus calls, confidence "suggestive". Lesson: parents in this market feel the evening conflict more sharply than the grade itself. Applies to: page headline, welcome email, the tutor's call opening.
+**Log entry.** Level 1, ads plus calls, confidence "suggestive". Lesson: parents in this market feel the worry about water more sharply than the wish for good technique. Applies to: page headline, welcome email, the instructor's call opening.
 
 The page is rewritten around appeal B. With no split test possible, the founder watches trial bookings and paid sign-ups for eight weeks against the prior eight, knowing a before-and-after comparison can be distorted by season and ad changes.
 
@@ -125,8 +125,8 @@ Write down every copy test you have run or considered in the past six months. La
 
 ### Q2. A split test with plenty of volume shows a headline about avoiding fines clearly beating one about saving time. Which log entry is most useful?
 - [ ] "Headline B won; keep headline B."
-- [x] "This market responds more to avoiding a penalty than to saving time; try that appeal in the email sequence."
-- [ ] "Negative headlines always beat positive ones."
+- [x] "This market responds more to avoiding a penalty than to saving time; try it in the emails."
+- [ ] "Negative headlines always beat positive ones, so every future headline should lead with a loss."
 - [ ] "Headline tests work well on this page."
 
 **Why:** A useful entry states what the result suggests about these buyers and where to apply it, without stretching one result into a universal law.

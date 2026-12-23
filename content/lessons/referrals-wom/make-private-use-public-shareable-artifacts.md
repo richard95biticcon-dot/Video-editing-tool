@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A car on a driveway advertises itself. A tax return, a therapy session or a piece of back-office software does not. If nobody can see your customers using you, give them something worth showing: a by-product of the work that belongs to them, carries your name and tells a curious viewer where to go.
+A car on a driveway advertises itself. An insurance policy, a course of physiotherapy or a piece of back-office software does not. If nobody can see your customers using you, give them something worth showing: a by-product of the work that belongs to them, carries your name and tells a curious viewer where to go.
 
 ## The Baseline
 
@@ -111,16 +111,16 @@ Write down the one moment your customers are proudest of. Choose an artifact typ
 ### Q1. A financial coach gives clients a handsome "debt-free date" card. Clients love it and many post it, but the card carries no name or address. Which check does it fail, and what happens?
 - [ ] Wanted, so clients keep it private
 - [x] Named and way back, so viewers admire it but cannot tell who helped or find them
-- [ ] The consent rule, because clients posted it
+- [ ] The consent rule, because clients posted details of their finances where anyone could see them
 - [ ] None, because clients are sharing it
 
 **Why:** The card passes the wanted check but gives a viewer no name and no route. Visibility without attribution does not lead anyone back to the business.
 
 ### Q2. A software company plans to post a "milestone reached" graphic to each user's linked social account automatically, with an option to switch it off in settings. How does this stand against the consent rule?
-- [ ] It passes, because users can opt out
+- [ ] It passes, because users who object can switch it off in settings at any time
 - [ ] It passes, because the graphic shows only positive news
 - [ ] It passes if the company's logo is kept small
-- [x] It fails, because nothing should be published unless the customer actively chooses to
+- [x] It fails, because publishing must be the customer's active choice
 
 **Why:** The rule puts every act of publishing in the customer's hands. An automatic post with an opt-out publishes on their behalf by default.
 

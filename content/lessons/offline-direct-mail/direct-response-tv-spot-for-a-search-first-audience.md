@@ -109,10 +109,10 @@ Search your product or brand name on your phone in a private window. Screenshot 
 ## Quiz
 
 ### Q1. Your first airing produces a strong visit lift but almost no orders. The landing page is your normal home page. What is the most likely repair?
-- [ ] Buy more airings at the same time of day
+- [ ] Buy more airings at the same time of day, since that slot clearly works
 - [ ] Shorten the spot to 30 seconds
 - [ ] Remove the phone number from the spot
-- [x] Send viewers to a page that repeats the spot's product shot, offer wording and price
+- [x] Send viewers to a page that mirrors the spot
 
 **Why:** The spot is creating intent, shown by the lift. The break is at the handoff, where the viewer does not find what they were just promised.
 
@@ -125,7 +125,7 @@ Search your product or brand name on your phone in a private window. Screenshot 
 **Why:** Dividing cost by lift gives $3 for the first and $2 for the second. The comparison is cost per incremental visit, not the price of the spot.
 
 ### Q3. A colleague multiplies total ten-minute lift by conversion rate and declares that television lost money. What is wrong with the conclusion?
-- [x] The ten-minute window misses delayed responders, so it understates the total and suits comparison, not a verdict
+- [x] The ten-minute window misses everyone who responds later
 - [ ] Baseline visits should have been added rather than subtracted
 - [ ] Phone orders are never caused by television
 - [ ] Lift should be measured over a full week after each airing

@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Weak positioning rarely announces itself. It shows up as slow deals, discount requests and leads that go nowhere, which look exactly like an ad problem, a sales problem or a price problem. Before you spend weeks on any fix, check what the evidence in your own pipeline points to. The same symptom can have four causes, and only one of them is solved by repositioning.
+Weak positioning rarely announces itself. It shows up as slow deals, discount requests and leads that go nowhere, which look exactly like an ad problem, a sales problem or a price problem. Before you spend weeks on any fix, check what the evidence in your own pipeline (your open and recent deals) points to. The same symptom can have four causes, and only one of them is solved by repositioning.
 
 ## The Baseline
 
@@ -28,7 +28,7 @@ In *Obviously Awesome*, April Dunford describes how weak positioning shows itsel
 - **They compare you with the wrong competitors,** so you are judged on features that are not your strength.
 - **Sales cycles drag,** because much of the conversation is spent on basic understanding.
 - **Price pressure,** because buyers who do not see what is different treat you as interchangeable.
-- **Churn from poor-fit customers,** who bought expecting something else.
+- **Churn (customers cancelling or not returning) among poor-fit customers,** who bought expecting something else.
 
 Her point is that these are downstream effects. When the context is wrong, every later stage of marketing and sales has to work harder to compensate.
 
@@ -62,7 +62,7 @@ If almost none do
 
 The one-third threshold is a judgment call that keeps a single loud anecdote from driving the decision. What matters is that you look for a **cluster**. Positioning sits upstream of everything, so when it is weak it leaves marks at several stages at once. One isolated symptom usually has a local cause.
 
-A second check: positioning problems come from **qualified** people misunderstanding you. If the people in your records were never a fit, you are looking at a traffic or targeting problem, whatever they said.
+A second check: positioning problems come from **qualified** people (those with the need and the means to buy) misunderstanding you. If the people in your records were never a fit, you are looking at a traffic or targeting problem, whatever they said.
 
 ## How to Apply It
 
@@ -107,14 +107,14 @@ Open your five most recent lost or stalled deals with qualified prospects. For e
 - [x] Buyers have put you in the wrong comparison set, which is a positioning problem
 - [ ] Your price is too high and should be lowered to match
 - [ ] Your ads are reaching the wrong people
-- [ ] Your sales team needs objection-handling training
+- [ ] Your sales team is not handling the price objection well and needs training on it
 
 **Why:** A wrong comparison plus price pressure anchored on it is a cluster of positioning patterns. Matching the price would accept the wrong frame.
 
 ### Q2. Your records show prospects understand the product, compare you with the right rivals and say "we see the value, but it is beyond our budget". What should you do?
-- [ ] Start a repositioning project
+- [ ] Start a repositioning project so the value comes across more strongly
 - [ ] Rewrite the homepage headline
-- [x] Look at pricing, packaging or whether you are targeting buyers who can afford it
+- [x] Look at pricing, packaging or audience
 - [ ] Ask for more testimonials
 
 **Why:** Understanding and comparison are sound, so the context is working. The evidence points to price or audience.

@@ -68,13 +68,13 @@ Extending a format that viewers already abandon only adds seconds nobody sees. E
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallybird is an invoicing app for freelancers. Its marketer, Ikenna, posts a weekly format called "Invoice Autopsy", where he marks up a real-looking invoice and shows what delays payment. Videos run about 48 seconds.
+*Hypothetical business; numbers are illustrative.* Shiftwell is a staff rota app for cafés and small restaurants. Its marketer, Ikenna, posts a weekly format called "Rota Autopsy", where he marks up a real-looking weekly rota and shows what will cause a no-show or a double shift. Videos run about 48 seconds.
 
 He pulls three curves. All three hold well through the opening: about 70 percent remain at five seconds, so the hook is working. All three then show a step. In one it comes at 0:19, in another at 0:22, in the third at 0:17.
 
-Scrubbing back two seconds each time, he finds the same thing: the moment he stops marking up the invoice and cuts to the app's dashboard with the line about how Tallybird handles this automatically. Viewers came for the autopsy and left when it turned into a demonstration.
+Scrubbing back two seconds each time, he finds the same thing: the moment he stops marking up the rota and cuts to the app's dashboard with the line about how Shiftwell handles this automatically. Viewers came for the autopsy and left when it turned into a demonstration.
 
-Hypothesis: "At around 0:20 viewers leave because the pitch interrupts the teardown before the last mistake is revealed." The fix is to finish all three invoice mistakes first, then show the app for four seconds as the way to avoid them. In the next two videos the step disappears and the curve becomes a gentle slope.
+Hypothesis: "At around 0:20 viewers leave because the pitch interrupts the teardown before the last mistake is revealed." The fix is to finish all three rota mistakes first, then show the app for four seconds as the way to avoid them. In the next two videos the step disappears and the curve becomes a gentle slope.
 
 Length rule: median end hold for the format was 24 percent against an account median of 31 percent, so he does not extend it. He trims to 38 seconds by cutting one of the slower mark-ups.
 
@@ -101,9 +101,9 @@ Open the retention graph for your most recent video that has one. Sketch the lin
 
 ### Q2. Your tutorial format holds a flat line until 0:26, drops sharply, then stays flat to the end. Where do you look?
 - [ ] The first frame and opening line
-- [x] What happens at about 0:24, just before the drop
+- [x] What is on screen at about 0:24
 - [ ] The final three seconds
-- [ ] The overall pacing of every section
+- [ ] The overall pacing of every section of the tutorial
 
 **Why:** A step is caused by one moment, and viewers decide to leave slightly before the line falls. The rest of the video is holding.
 

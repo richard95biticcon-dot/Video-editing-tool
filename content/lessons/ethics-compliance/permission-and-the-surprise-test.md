@@ -29,7 +29,7 @@ Helen Nissenbaum, a privacy scholar, supplies the missing half in *Privacy in Co
 
 ## The Upgrade
 
-Neither idea gives you a procedure, and a principle without one loses every argument with a targeting option that is already switched on. The surprise test is my combination of the two into a sorting tool. It is not a framework from either author.
+Godin describes what permission feels like, and Nissenbaum explains why a flow of data can be wrong. A marketer looking at a targeting option that is already switched on needs a procedure. The surprise test is my combination of the two into a sorting tool. It is not a framework from either author.
 
 **The unit of review is a pairing: one data source plus one use.** "Email address from the checkout" plus "order confirmation" is one pairing. The same email address plus "uploaded to an ad platform" is a different one, and gets its own verdict.
 
@@ -47,9 +47,9 @@ Then sort:
 | **Explain first** | A no on Told or Same context, yes on Said aloud | Say it at the point of collection and offer a choice before you start |
 | **Do not do** | A no on Said aloud, or the data came from somewhere the person never gave it to you | Stop, and delete what the use depended on |
 
-**The sensitivity escalator.** If the data reveals anything about health, money trouble, family circumstances, precise location, or a child, move the verdict one step stricter. Expected becomes explain first. Explain first becomes do not do.
+**The sensitivity escalator.** If the data reveals anything about health, money trouble, family circumstances, precise location, or a child, and the use is anything other than delivering what the person asked for, move the verdict one step stricter. Expected becomes explain first. Explain first becomes do not do.
 
-Two patterns fail this test again and again although they are widely available as product features. **Retargeting a sensitive purchase or enquiry** moves private information onto screens other people can see. **Enrichment**, which means buying extra facts about a person from a third party and attaching them to an email address, gives you data the person never chose to share with you at all.
+Two patterns fail this test again and again although they are widely available as product features. **Retargeting**, which means showing ads to people based on what they did earlier, goes wrong with a sensitive purchase or enquiry: it moves private information onto screens other people can see. **Enrichment**, which means buying extra facts about a person from a third party and attaching them to an email address, gives you data the person never chose to share with you at all.
 
 One boundary: the test sits on top of the law, not in place of it. A use can pass and still need formal consent where you operate, and a use can be lawful and still fail. This is educational, not legal advice, and privacy rules differ by country.
 
@@ -71,18 +71,18 @@ One boundary: the test sits on top of the law, not in place of it. A use can pas
 | --- | --- | --- |
 | Booking form: phone | Appointment reminder by text | Expected |
 | Online check: email, result | Email the result | Expected |
-| Purchase record | Reminder that a service visit is due | Expected |
-| Purchase record | Request for a review after fitting | Expected |
+| Purchase record: aftercare plan | Reminder that an included service visit is due | Expected |
+| Booking form: email | Appointment confirmation | Expected |
 | Online check: email | Monthly newsletter | Explain first |
-| Clinical record: date of birth | Birthday discount email | Explain first |
+| Clinical record: date of birth | Birthday discount email | Do not do |
 | Online check: email list | Upload to a social platform for ads | Do not do |
 | Any email | Buy age and income data to pick who is shown premium devices | Do not do |
 
-Four expected, two explain first, two do not do.
+Four expected, one explain first, three do not do.
 
-The birthday email looked harmless, but the date came from a clinical record, so the escalator moved it up from expected. The ad upload failed Said aloud: nobody at the clinic would tell a visitor that their hearing result had earned them adverts on a feed their family might scroll past. Enrichment failed because customers never gave Tidewater their income.
+The birthday email looked harmless. Nobody was told about it, which makes it explain first, and the date came from a clinical record, so the escalator moved it on to do not do. The ad upload failed Said aloud: nobody at the clinic would tell a visitor that their hearing result had earned them adverts on a feed their family might scroll past. Enrichment failed because customers never gave Tidewater their income.
 
-The fixes: the result form gains an unticked box reading "Also send me Tidewater's monthly hearing-care email." The booking form asks, optionally, "Want a birthday treat from us? Tell us the day and month." The ad audience and the data purchase are cancelled.
+The fixes: the result form gains an unticked box reading "Also send me Tidewater's monthly hearing-care email." Tidewater stops pulling dates from clinical records; instead the booking form asks, optionally, "Want a birthday treat from us? Tell us the day and month." The ad audience and the data purchase are cancelled.
 
 ## Common Mistakes
 
@@ -114,7 +114,7 @@ Take your three most recent campaigns. For each, write one row: where the audien
 **Why:** Financial distress triggers the sensitivity escalator, and the use puts private information on screens others can see. Relevance does not make a flow appropriate.
 
 ### Q3. Your team sorts a use as expected, but each send produces a cluster of replies asking how you got the person's details. What is the right response?
-- [x] Treat the replies as evidence the row was sorted too generously and move it to explain first or stop
+- [x] Move the row to a stricter verdict
 - [ ] Ignore them, because the three questions were all answered yes
 - [ ] Add a longer paragraph to the privacy policy
 - [ ] Send the campaign less often so fewer people reply

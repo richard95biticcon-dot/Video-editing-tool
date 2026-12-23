@@ -58,17 +58,17 @@ The fix is my own arrangement of standard editing practice into five passes in a
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettle Row Roasters sells wholesale coffee to independent cafes. The owner has drafted a 620-word email to cafe owners offering a two-week trial.
+*Hypothetical business; numbers are illustrative.* Oven Lane Bakery sells wholesale bread and pastries to independent cafes. The owner has drafted a 620-word email to cafe owners offering a two-week trial.
 
-**Pass 1.** The reverse outline shows nine paragraphs. Two have no job: an 85-word company history and a 60-word aside about a tea range. Both go, leaving 475 words. The trial offer, buried in paragraph seven, moves to paragraph two.
+**Pass 1.** The reverse outline shows nine paragraphs. Two have no job: an 85-word company history and a 60-word aside about a wedding-cake service. Both go, leaving 475 words. The trial offer, buried in paragraph seven, moves to paragraph two.
 
-**Pass 2.** Four claims are underlined. "Fresher than your current supplier" cannot be proven, so it is softened to what Kettle Row controls: beans are roasted Tuesday and delivered Wednesday. "Cafes love it" gets proof: a named cafe that has reordered every week for 14 months, used with permission. Adding proof costs 40 words, bringing the draft to 515. The owner brackets 110 words of proof and specifics.
+**Pass 2.** Four claims are underlined. "Fresher than your current supplier" cannot be proven, so it is softened to what Oven Lane controls: every loaf is baked overnight and delivered before 7 am. "Cafes love it" gets proof: a named cafe that has reordered every week for 14 months, used with permission. Adding proof costs 40 words, bringing the draft to 515. The owner brackets 110 words of proof and specifics.
 
 **Pass 3.** That leaves 405 unprotected words, so the target is about 81. The owner cuts 85: an opening line about how busy cafe owners are, three hedges, and a paragraph that repeated the offer. The draft is 430 words, and every figure survived.
 
 **Pass 4.** Read aloud, one 41-word sentence becomes two. The closing sentence is turned around so it ends on "two weeks, no contract".
 
-**Pass 5.** The owner checks the price list and finds the email quotes last quarter's per-kilo price. It is corrected before sending. The final email is 430 words, about a third shorter than the draft, with more proof than the original.
+**Pass 5.** The owner checks the price list and finds the email quotes last quarter's price per loaf. It is corrected before sending. The final email is 430 words, about 30 percent shorter than the draft, with more proof than the original.
 
 ## Common Mistakes
 
@@ -85,7 +85,7 @@ Take one draft you have not yet sent. Run pass 1 only: write a one-line summary 
 ## Quiz
 
 ### Q1. You open a rough sales email and notice the first sentence is clumsy. Under the five-pass order, what do you do first?
-- [ ] Rewrite the sentence so the opening is strong before you go further
+- [ ] Rewrite the sentence so the opening is strong before you go any further into the draft
 - [ ] Read the whole email aloud to find the other clumsy sentences
 - [x] Reverse-outline the email to decide which paragraphs stay and in what order
 - [ ] Check the price and dates against the source document

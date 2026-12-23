@@ -115,15 +115,15 @@ Write your current category and one qualifier you could add. Beneath it, write t
 ### Q1. A web designer positions as "web design for dentists." Which finding would show this is a real subcategory and not only a label?
 - [ ] Most of her existing clients are dentists
 - [ ] Dentists tend to have larger budgets than other clients
-- [ ] No other designer in her town mentions dentists
-- [x] Dentists require online booking tied to practice software and compliance with rules on health advertising, which general designers do not handle
+- [ ] No other designer in her town or the neighbouring towns mentions dentists anywhere on their site
+- [x] Dentists need booking tied to practice software, which general designers do not handle
 
 **Why:** The must-have test asks whether the qualifier changes what the buyer requires; a distinct requirement that general providers fail is what creates the subcategory.
 
 ### Q2. Your candidate subcategory passes the must-have test, but you cannot find a single enquiry in which a buyer asked for it in their own words. What does that tell you?
 - [ ] The subcategory is ready to launch
-- [x] Buyers do not yet hold this ladder in mind, so you would be creating a category, which costs far more
-- [ ] You should add another qualifier to narrow it further
+- [x] You would be creating a category, which costs far more
+- [ ] You should add another qualifier to narrow it further until requests appear
 - [ ] The must-have test was applied incorrectly
 
 **Why:** The demand check confirms the ladder already exists for buyers. Without unprompted requests, you would have to teach the need first, which is category creation.

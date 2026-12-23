@@ -95,11 +95,11 @@ The sales lead fills in the record from the last 40 enquiries and 22 completed o
 
 | Component | Answer | Evidence | Confidence |
 | --- | --- | --- | --- |
-| Alternatives | A house extension; renting a desk nearby | 14 of 22 buyers had priced an extension; 5 had rented desks | High |
-| Unique attributes | Fixed five-day install; planning paperwork handled | Install logs; no local rival advertises a fixed duration (checked this month) | Medium |
-| Value | A usable office this month without living on a building site | Phrases like "no builders in the house for months" in 9 call notes | High |
+| Alternatives | A house extension; renting a desk nearby | Order notes: 14 of 22 buyers had priced an extension and 5 had rented desks; the same two options recur in enquiry forms | High |
+| Unique attributes | Fixed five-day install; planning paperwork handled | Install logs show the five days; uniqueness rests on one check of rival websites this month | Medium |
+| Value | A usable office this month without living on a building site | Phrases like "no builders in the house for months" in 9 call notes and in public reviews | High |
 | Best-fit customers | Full-time home workers with a hard deadline, such as a new job or a baby | 3 anecdotes from the sales lead | Low |
-| Category | Garden office | The term buyers use in enquiry forms | High |
+| Category | Garden office | The term buyers use in enquiry forms, on calls and in reviews | High |
 
 Claims they will not make: that the building adds a specific amount to property value; that no permission is ever required; that it is the cheapest option.
 
@@ -123,7 +123,7 @@ Create the record with the six rows and fill only two columns for now: your answ
 
 ### Q1. A leadership team fills in a positioning statement in one meeting and everyone likes it. What is the main risk?
 - [ ] The sentence is too short to be useful
-- [ ] It names a competitor, which may be legally sensitive
+- [ ] It names a competitor in writing, which could be legally sensitive if the document is shared
 - [x] It may only restate existing assumptions while looking like a finished decision
 - [ ] It cannot be used on a website
 
@@ -138,9 +138,9 @@ Create the record with the six rows and fill only two columns for now: your answ
 **Why:** Internal belief alone is Low by the standard. You can still act on it while the open question gets real evidence.
 
 ### Q3. What is the purpose of the "claims we will not make" list?
-- [x] To stop the position being stretched into untrue or off-fit promises as new people and campaigns reuse it
+- [x] To stop the position being stretched into untrue or off-fit promises
 - [ ] To list competitor weaknesses for sales to mention
 - [ ] To record features planned for next year
-- [ ] To satisfy a legal requirement that applies everywhere
+- [ ] To satisfy a legal requirement on advertising claims that applies in every country
 
 **Why:** Boundaries written into the record keep marketing honest and keep the position focused on best-fit buyers.

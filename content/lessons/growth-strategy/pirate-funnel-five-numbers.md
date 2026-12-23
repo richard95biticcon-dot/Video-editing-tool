@@ -30,7 +30,7 @@ Dave McClure's talk *Startup Metrics for Pirates* gave early-stage companies a s
 - **Referral** — they like it enough to tell others.
 - **Revenue** — they do something that earns you money.
 
-His advice was to pick a small number of metrics for each stage, measure conversion from one to the next, and stop drowning in data that changes no decision.
+His advice was to pick a small number of metrics for each stage, measure conversion (the share of people who move from one stage to the next), and stop drowning in data that changes no decision.
 
 ## The Upgrade
 
@@ -122,9 +122,9 @@ Fill in the Event, Window and Source columns of the worksheet for all five stage
 - [ ] Add a second retention metric for customer satisfaction
 - [ ] Rename it loyalty so it is clearer
 - [ ] Measure it weekly instead of monthly
-- [x] Specify the event and a time window, such as a second booking within six months of the first
+- [x] Add a specific event and a time window
 
-**Why:** Without a window, the count keeps rising with time and cannot be compared between periods. A defined event and window make it a real metric.
+**Why:** Without a window, the count keeps rising with time and cannot be compared between periods. "A second booking within six months of the first" is a metric; "come back" is not.
 
 ### Q2. A store owner sees that 3 percent of visitors buy and 35 percent of buyers reorder, and concludes acquisition is his weakest stage. What is wrong with that reasoning?
 - [x] The two rates measure different events over different populations and windows, so they cannot be ranked against each other
@@ -137,7 +137,7 @@ Fill in the Event, Window and Source columns of the worksheet for all five stage
 ### Q3. A yoga studio offers a free first class. Which is the best activation metric?
 - [ ] People who created an account on the booking page
 - [ ] People who followed the studio on social media
-- [x] People who attended their first class within 14 days of signing up
-- [ ] People who bought a ten-class pass
+- [x] People who attended a first class within 14 days of signing up
+- [ ] People who bought a ten-class pass in their first month at the studio
 
 **Why:** Activation is the first time the person receives the promised value, tied to a window. Account creation is acquisition, and buying a pass is revenue.

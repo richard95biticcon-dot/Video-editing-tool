@@ -69,7 +69,7 @@ A tie is still information. If the story-led version only matches the claim, kee
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Kayak sells guided sunrise tours at $85 a person. The owner's favourite story, told in emails, is about a guest who could not swim, nearly cancelled, and ended the morning paddling ahead of the group. The intended point: you do not need experience, because the guide stays beside you.
+*Hypothetical business; numbers are illustrative.* Heron Point Kayak sells guided sunrise tours at $85 a person. The owner's favourite story, told in emails, is about a guest who could not swim, nearly cancelled, and ended the morning paddling ahead of the group. The intended point: you do not need experience, because the guide stays beside you.
 
 **Playback.** Five strangers read it. Two say the point is "sunrise tours are beautiful". Two say "facing your fears". One says "the guides look after beginners". One of five: a fail. The story spends four sentences on the sunrise and one on the guide. Repair: rewrite the moment so the guide clips a tow line to her kayak and says, "I am not going anywhere." Five new readers: four give the intended point.
 
@@ -92,11 +92,11 @@ Choose one story you use often. Write its intended point in one sentence, send t
 
 ## Quiz
 
-### Q1. Five strangers read your founder story. Four give your intended point straight away. A week later, only one remembers anything beyond "something about a bakery". Which repair applies?
+### Q1. Five strangers read your founder story. Four give your intended point straight away. Four days later, only one remembers anything beyond "something about a bakery". Which repair applies?
 - [ ] Rewrite the bridge to the offer
 - [x] Add one concrete image, object or spoken line to carry the change
 - [ ] Cut the story to half its length
-- [ ] Rewrite the opening sentence
+- [ ] Rewrite the moment of change so that before and after are visibly different
 
 **Why:** Playback passed and delayed recall failed, so the story is understood but has nothing vivid to hold on to. The recall repair is a concrete detail.
 
@@ -104,7 +104,7 @@ Choose one story you use often. Write its intended point in one sentence, send t
 - [ ] Agree, since a split test is the only real evidence
 - [ ] Ask the team to rate the story out of ten first
 - [ ] Skip testing, because the team knows the customer best
-- [x] Run playback with five outsiders first, because the team shares the founder's context
+- [x] Run playback with five outsiders first
 
 **Why:** The team is subject to the same Curse of Knowledge as the teller. Playback with strangers is cheap and catches failures before real traffic is spent.
 

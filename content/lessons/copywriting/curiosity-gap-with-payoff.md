@@ -36,7 +36,7 @@ Many readers have been tricked by teasing headlines often enough to treat an ope
 | Test | Question to ask | Fails when |
 | --- | --- | --- |
 | **Want** | Is the gap about something this reader already wants or worries about? | The mystery is about you, your brand or a random oddity |
-| **Answer** | Is the full answer in the piece, with no purchase or sign-up required to get it? | The piece hints, pads or sells the answer |
+| **Answer** | Is the full answer in the piece, with no purchase or sign-up required to get it? | The piece only hints at the answer, or sells it |
 | **Placement** | Does the answer arrive where the headline implied it would? | It is buried at the end of something that promised a quick answer, or split across pages |
 
 All three must pass. A gap that passes two is still clickbait to the person who hit the third.
@@ -82,7 +82,7 @@ Decision rule: **clicks up and read-through down means the gap was not paid.** F
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rootbound is an online houseplant shop with a weekly care email sent to 8,000 subscribers. Its subject lines are plain: "October plant care tips." Opens sit around 24 percent.
+*A hypothetical shop; the percentages are made up for the example.* Rootbound is an online houseplant shop with a weekly care email sent to 8,000 subscribers. Its subject lines are plain: "October plant care tips." Opens sit around 24 percent.
 
 A new marketer tries "You're killing your plants and don't know it." Opens jump to 41 percent. But clicks per open fall by half and unsubscribes triple that week. The email opened with shop news, and the promised reason appeared in the sixth paragraph: a general remark about overwatering.
 
@@ -108,9 +108,9 @@ Find your best-performing curiosity headline or subject line from the last three
 
 ### Q1. A video titled "The pricing mistake that cost me a client" reveals the mistake in the final 20 seconds of a 14-minute video, after unrelated stories. Which part of the test fails?
 - [ ] Want, because nobody cares about pricing
-- [x] Placement, because the answer arrives far from where the title implied
+- [x] Placement, because the answer comes far too late
 - [ ] Answer, because the mistake is never revealed
-- [ ] None, because the answer is in the piece
+- [ ] None, because the answer is in the piece and that is all the test asks
 
 **Why:** The gap is relevant and it does get closed, but the payoff is delayed by padding. Placement requires the answer to arrive where the promise set the expectation.
 

@@ -72,17 +72,17 @@ Two cautions. If repeat business in the niche is also falling, the problem is th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Pawbook sells booking software to independent dog groomers in one country for $39 a month. It grew for three years entirely through two groomer communities and a trade newsletter.
+*Hypothetical business; numbers are illustrative.* Pawtill rents a card reader with built-in tipping to independent dog groomers in one country for $39 a month. It grew for three years entirely through two groomer communities and a trade newsletter.
 
 The founder fills in the worksheet:
 
 - **Signal 1:** cost per trial signup from groomer channels was $22, $27, $34 and $41 over the last four quarters. Offer and ads were unchanged. ON.
-- **Signal 2:** of 20 non-customer groomers asked, 13 named Pawbook unprompted. ON.
+- **Signal 2:** of 20 non-customer groomers asked, 13 named Pawtill unprompted. ON.
 - **Signal 3:** new groomer accounts were 140, 138, 131 and 127. Monthly cancellations stayed steady. ON.
 
-Three signals: BROADEN. Customer happiness is not the issue; nearly every groomer who might buy has already heard of Pawbook, so each extra dollar chases people who have already decided.
+Three signals: BROADEN. Customer happiness is not the issue; nearly every groomer who might buy has already heard of Pawtill, so each extra dollar chases people who have already decided.
 
-Adjacency: mobile pet services such as dog walkers and home-visit trainers, who share the same problem of appointments, reminders and no-shows. The founder moves 20 percent of acquisition budget to them for one quarter, with a target of 40 first-time accounts. The homepage keeps groomers as its headline and gains a second entry point for the new group.
+Adjacency: mobile pet services such as dog walkers and home-visit trainers, who share the same problem of taking small card payments and tips with no time for admin. The founder moves 20 percent of acquisition budget to them for one quarter, with a target of 40 first-time accounts. The homepage keeps groomers as its headline and gains a second entry point for the new group.
 
 ## Common Mistakes
 
@@ -106,18 +106,18 @@ Write your niche in one line, then list the last four quarters of first-time cus
 
 **Why:** With no saturation signals, most of the niche has not yet heard of the studio. Spreading limited effort wider now would dilute it before traction is earned.
 
-### Q2. Signals 1 and 3 are on, but repeat purchases inside the niche have also dropped sharply. What should you do first?
-- [ ] Move a fifth of the budget to an adjacent group
+### Q2. Cost per lead has risen and new-customer counts have fallen for three quarters, but repeat purchases inside the niche have also dropped sharply. What should you do first?
+- [ ] Move a fifth of the acquisition budget to the nearest adjacent group for one quarter
 - [ ] Double spend inside the niche
-- [x] Investigate the product or experience, because falling repeat business points to a defect that reach would not fix
+- [x] Investigate the product or experience before reaching wider
 - [ ] Run the awareness check again with a larger sample
 
 **Why:** The broadening verdict assumes existing customers are still satisfied. Declining repeat business suggests a product problem, and wider reach would only show it to more people.
 
 ### Q3. Why is it fair to say Godin and Sharp are not simply contradicting each other?
-- [ ] Sharp's findings apply only to very small businesses
+- [ ] Sharp's findings apply only to very small businesses that have not yet found a niche to serve
 - [ ] Godin's advice is based on the same purchase data as Sharp's
 - [ ] Both recommend targeting only heavy buyers
-- [x] Godin mainly addresses how to start with few resources, while Sharp mainly describes how established brands in repeat-purchase categories grow
+- [x] Godin mainly addresses starting with few resources; Sharp describes established brands
 
 **Why:** They are answering different stage questions. The real tension appears only once a niche is won, which is what the three-signal worksheet is designed to detect.

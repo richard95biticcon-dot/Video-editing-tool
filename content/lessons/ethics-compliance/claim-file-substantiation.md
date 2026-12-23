@@ -91,7 +91,7 @@ A claim expires on its review date **or** when any of its triggers fires, whiche
 | Exact wording | Type / needed rung | Evidence held | Verdict |
 | --- | --- | --- | --- |
 | "Ships in 2 working days" | Operations / 1 | Order system: 371 of 412 orders in the last 90 days shipped within 2 working days | Does not fit the wording |
-| "Rated 4.8 by 300+ riders" | Customer data / 2 | Review platform export: 312 reviews, mean 4.8, pulled 3 November | Supported |
+| "Rated 4.8 by 300+ riders" | Customer data / 2 | Review platform export: 312 reviews, average 4.8, pulled 3 November | Supported |
 | "70-mile range" | Performance / 3 | Manufacturer test sheet: 70 miles on lowest assist, flat route, 70 kg rider | Does not fit the wording |
 
 371 of 412 is 90%, so about one order in ten misses the promise. The range figure is real but describes one ideal condition, and the page states it as what a rider gets.
@@ -99,8 +99,8 @@ A claim expires on its review date **or** when any of its triggers fires, whiche
 Fixes:
 
 - Shipping becomes "9 in 10 orders ship within 2 working days". Owner: operations lead. Review: 90 days. Trigger: any change of courier or warehouse.
-- The rating stays. Review: 90 days. Trigger: mean rating falls below 4.75 or the review platform changes.
-- Range becomes "Up to 70 miles in the maker's test (lowest assist, flat route, 70 kg rider). On our mixed-terrain demo rides the median was 41 miles", backed by the shop's log of 28 demo rides. Trigger: battery or motor specification changes.
+- The rating stays. Review: 90 days. Trigger: average rating falls below 4.75 or the review platform changes.
+- Range becomes "Up to 70 miles in the maker's test (lowest assist, flat route, 70 kg rider). On our mixed-terrain demo rides the typical (median) ride was 41 miles", backed by the shop's log of 28 demo rides. Trigger: battery or motor specification changes.
 
 The page is slightly less bold and every line on it now has a row, a file and a name.
 
@@ -127,7 +127,7 @@ Open a spreadsheet with the ten claim-file columns. Take your single highest-tra
 **Why:** A claim that states its own level of proof needs that proof, and health claims sit on the top rung. Reviews are rung 2 evidence.
 
 ### Q2. Your claim "the lowest monthly price of any local gym" has a review date four months away. Yesterday a competitor cut its price. What should happen?
-- [ ] Nothing until the review date arrives
+- [ ] Nothing until the review date arrives, because that date was set when the claim was filed
 - [ ] Add a footnote saying prices may change
 - [ ] Wait to see whether a customer complains
 - [x] Treat the claim as expired now and re-check it before it keeps running
@@ -135,9 +135,9 @@ Open a spreadsheet with the ten claim-file columns. Take your single highest-tra
 **Why:** Under the expiry rule a claim lapses on its review date or when a trigger fires, whichever comes first. A named competitor changing price is a trigger.
 
 ### Q3. A software company claims "setup takes 15 minutes". Its only evidence is the founder timing herself once. What is the best next move?
-- [x] Time setup for a sample of real new customers and word the claim to match what the data shows
+- [x] Time setup for a sample of new customers and word the claim to match
 - [ ] Keep the claim, since the founder's test was genuine
 - [ ] Replace it with "setup takes seconds"
-- [ ] Commission a university study before saying anything about setup
+- [ ] Commission an independent university study before saying anything at all about setup time
 
 **Why:** The evidence must fit the wording, which implies a typical customer's experience. Systematic customer data is the proportionate rung for this low-stakes performance claim.

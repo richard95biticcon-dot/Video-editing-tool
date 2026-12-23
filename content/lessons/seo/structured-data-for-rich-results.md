@@ -81,7 +81,7 @@ The selection rule gives:
 
 The match test removes the sitewide 4.9 rating: no page shows it, and it is the business rating itself. Recipe ratings stay only on recipes where readers have left visible ratings.
 
-Recipe markup goes onto 40 recipes first. In the four weeks before, those pages had 52,000 impressions and 1,560 clicks: a click-through rate of 3.0%. In the four weeks after, 54,000 impressions and 2,106 clicks: 3.9%. Average position went from 7.2 to 7.0, close enough to compare. The search appearance filter shows recipe rich results accounting for most of the new impressions. Rankings did not change; the listing did. That is enough to justify the remaining 280 recipes.
+Recipe markup goes onto 40 recipes first. In the four weeks before, those pages had 52,000 impressions and 1,560 clicks: a click-through rate of 3.0%. In the four weeks after, 54,000 impressions and 2,106 clicks: 3.9%. Average position went from 7.2 to 7.0, close enough to compare. The search appearance filter shows recipe rich results accounting for most of the added clicks. Rankings did not change; the listing did. That is enough to justify the remaining 280 recipes.
 
 ## Common Mistakes
 
@@ -108,15 +108,15 @@ Put your most valuable URL into Google's Rich Results Test. Write down each type
 ### Q2. After adding Product markup, the validator shows no errors. Four weeks later, how do you judge whether it worked?
 - [ ] By the validator still showing no errors
 - [ ] By the number of schema types on the page
-- [ ] By total site traffic compared with last year
-- [x] By rich-result appearances in Search Console and click-through rate at a similar position
+- [ ] By total organic traffic to the whole site compared with the same weeks last year
+- [x] By rich-result appearances and click-through rate at a similar position
 
 **Why:** Validation confirms syntax only. The proof is whether the richer listing appeared and whether more searchers clicked at a comparable ranking.
 
 ### Q3. Your product template outputs an aggregate rating of 4.8 in its markup, but the page displays no reviews. What should you do?
-- [ ] Leave it, because the validator accepts it
+- [ ] Leave it in place, because the validator accepts it and reports no error
 - [ ] Raise it to 5.0 for a stronger listing
-- [x] Remove the rating from the markup until real reviews are collected and shown on the page
+- [x] Remove the rating until real reviews are shown on the page
 - [ ] Move the rating into the page footer in small text
 
 **Why:** Markup must match visible, genuine content. A rating with nothing behind it fails the match test and risks losing rich results across the site.

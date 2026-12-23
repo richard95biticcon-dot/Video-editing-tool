@@ -28,9 +28,9 @@ The interviewer works like a documentary maker rebuilding events: when was that,
 
 ## The Upgrade
 
-The same timeline, walked for a different purpose, is the best story-mining script available. A researcher wants patterns across ten interviews. You want one customer's scenes, in order, in their words. Three additions make the switch.
+The same timeline, walked for a different purpose, is the best story-mining script available. A researcher wants patterns across ten interviews. You want one customer's scenes, in order, in their words. It takes a set of prompts, a way to catch the turning point, and a consent routine.
 
-### 1. Seven prompts, one per stage, all asking for a day
+### 1. Seven prompts along the timeline, each asking for a memory
 
 ```text
 1. First thought   "Take me back to the day you first thought, this can't go on. Where were you?"
@@ -62,7 +62,13 @@ Requirements for consent, testimonials and personal data differ by country and i
 ## How to Apply It
 
 1. **Choose a customer whose result is real and recent** enough that they still remember the before.
-2. **Send a two-line invitation** stating the purpose, 30 minutes, recording, and their right to approve the final piece.
+2. **Send a two-line invitation** stating the purpose, 30 minutes, recording, and their right to approve the final piece:
+
+```text
+Could I ask you about your project on a 30-minute call? I would like to write it up as a customer story.
+I would record the call, and nothing is published until you have read and approved the final wording.
+```
+
 3. **Open with prompt 1, not with "how are we doing?"** Praise questions set the tone for the whole call.
 4. **Walk the seven prompts in order,** using the three scene questions whenever an answer has no place, person or action in it.
 5. **Star turning points live** with a timestamp and slow down on each.
@@ -98,16 +104,16 @@ Write the seven prompts into a one-page interview sheet, adapting the wording to
 ### Q1. A customer answers your first prompt with "We just needed something more efficient." What do you say next?
 - [ ] "Great. And how would you rate our service overall?"
 - [x] "Was there a particular day that brought that home? Where were you?"
-- [ ] "Would you say efficiency was your main priority?"
+- [ ] "Would you say efficiency was your main priority, or was it more about cost and reliability?"
 - [ ] "Can you list the features that improved efficiency?"
 
 **Why:** The answer is a summary with no place, person or action. A scene question pulls it back to a specific remembered moment.
 
 ### Q2. Mid-interview, the customer suddenly says, "So I'm standing in the car park and my boss says, 'Tell me this is fixed.'" What should you do?
-- [ ] Move on quickly to stay on schedule for all seven prompts
+- [ ] Let them finish, then move on so there is still time for all seven prompts
 - [ ] Interrupt to confirm the exact date for your records
 - [ ] Wait for the transcript and look for the passage later
-- [x] Note the time, star it, and ask them to walk you through that moment in more detail
+- [x] Star it with the time and ask them to walk you through that moment
 
 **Why:** Present tense and quoted speech are signals of a turning point. The detail is richest while they are reliving it, so you slow down there and then.
 

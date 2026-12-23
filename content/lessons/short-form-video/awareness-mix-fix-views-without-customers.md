@@ -82,16 +82,16 @@ Begin with roughly **six reach videos to four trust videos** in each batch of te
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Puente Spanish sells a 12-week coaching programme at $900 to professionals who are relocating to Spain for work. The account has 62,000 followers and averages two enquiries a month, mostly from students asking about free resources.
+*Hypothetical business; numbers are illustrative.* Puente Spanish sells a 12-week coaching programme at $900 to professionals who are relocating to Spain for work. The account has 62,000 followers and gets about fifteen enquiries a month, nearly all from students asking about free resources. Only two a month match the buyer definition.
 
 The founder tags the last 20 videos. Seventeen are reach, and fifteen of those are broad: funny false friends, words with no English equivalent, accent impressions. Anyone who likes languages enjoys them. Three are trust videos, all of which had low views and produced both of last month's qualified enquiries.
 
-The next batch of ten:
+The next batch of ten, posted over the following month:
 
 - **Reach, qualified (6).** The broad hook "Spanish words that sound rude but are not" becomes "If you start a job in Madrid this year, these three phrases will be in your first meeting, and the textbook version sounds stiff." Others cover renting a flat, registering with the town hall and small talk with colleagues.
 - **Trust (4).** A recorded slice of a mock work-meeting session, a comparison of apps versus coaching for a relocation deadline, a client's week-one and week-twelve voice notes shared with permission, and an answer to "can I do this while working full time?"
 
-Views on the batch fall to about a third of the old average. Qualified enquiries rise from two to nine. The founder keeps the mix and stops counting the view drop as a loss: the missing viewers were never going to buy.
+Views on the batch fall to about a third of the old average. Qualified enquiries rise from two a month to nine. The founder keeps the mix and stops counting the view drop as a loss: the missing viewers were never going to buy.
 
 ## Common Mistakes
 
@@ -113,11 +113,11 @@ Take your five most-viewed videos from the past three months. Tag each R or T, r
 - [ ] Stop posting reach videos and publish only pricing videos
 - [x] Replace them with reach videos about problems only someone planning a renovation would recognise
 
-**Why:** The clips pass the non-buyer test in the wrong direction: non-buyers love them. Qualified reach keeps discovery going while selecting people with the buying problem.
+**Why:** The clips fail the non-buyer test: someone who will never renovate enjoys them just as much. Qualified reach keeps discovery going while selecting people with the buying problem.
 
 ### Q2. After qualifying your hooks, views fall by half and qualified enquiries double. How should you read the batch?
 - [ ] As a failure, because reach is the main goal of short-form
-- [x] As a success, because the measure that tracks customers improved
+- [x] As a success: the customer measure improved
 - [ ] As inconclusive until views recover
 - [ ] As a sign the platform has penalised the account
 

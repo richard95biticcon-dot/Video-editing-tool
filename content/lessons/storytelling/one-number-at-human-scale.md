@@ -92,16 +92,16 @@ Open one published customer story. Write its headline result as a pair with a pe
 
 ### Q1. A customer story opens with a restaurant owner turning away walk-ins on Friday nights. You hold three results. Which should be the one number in the story?
 - [ ] Email open rate rose from 18% to 34%
-- [ ] Online review score rose from 4.1 to 4.6
-- [ ] Website visits doubled over the quarter
+- [ ] Online review score rose from 4.1 to 4.6 across the same three months
+- [ ] Website visits doubled over the quarter after the new menu page launched
 - [x] Friday covers rose from 90 to 110 after the booking layout changed
 
 **Why:** The headline number should resolve the struggle the story opened with. The other figures can go in the supporting table.
 
 ### Q2. Your draft says "reduced processing time by 60%." What is missing before a careful buyer can judge it?
 - [ ] A larger percentage to make the claim more striking
-- [x] The starting point, the end point and the period over which it was measured
-- [ ] A comparison with a named competitor's product
+- [x] The starting point, the end point and the period measured
+- [ ] A comparison with the processing time of a named competitor's product
 - [ ] A second and third statistic to back it up
 
 **Why:** A percentage without its base and time frame cannot be evaluated. The before-and-after pair with a period is what makes the change checkable.

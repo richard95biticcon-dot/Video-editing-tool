@@ -86,7 +86,7 @@ This time the marketing manager starts with the ten best clients. They share thr
 
 Four account executives say they can each actively work 25 accounts. The cap is 100.
 
-In the working session, reps veto 14 accounts and add 11. Nine of the vetoes carry the same reason: the company already uses an in-house transport management team that audits its own invoices. That becomes a new disqualifier in the ICP. One proposed add scores 2 on fit and is declined, with the reason explained.
+In the working session, reps veto 14 accounts and propose 12 additions. Nine of the vetoes carry the same reason: the company already uses an in-house transport management team that audits its own invoices. That becomes a new disqualifier in the ICP. One proposed add scores 2 on fit and is declined, with the reason explained. The other 11 go on, and the three places still open go to the next-highest scores on the long list.
 
 Timing changes the order too. A manufacturer with fit 4 that has just hired a new head of logistics and has a former Marlowe client contact on staff scores 4 + 2 + 2 = 8 and ranks above a fit-5 account with no signal and no way in.
 
@@ -126,6 +126,6 @@ Ask one rep to name the accounts they are actively working today and count them.
 - [x] Reopen the list with sales to find out which accounts they do not believe in and why
 - [ ] Increase advertising spend on the untouched accounts
 - [ ] Wait another quarter, since ABM takes time
-- [ ] Ask sales leadership to mandate a minimum number of calls per account
+- [ ] Ask sales leadership to mandate a minimum number of logged calls for every account on the list
 
 **Why:** Low adoption is evidence the list lacks sales agreement or exceeds capacity. Marketing spend or mandates aimed at a list sales rejects will not fix that.

@@ -29,7 +29,7 @@ When the overall "very disappointed" share came in below Ellis's 40 percent guid
 
 ## The Upgrade
 
-Vohra's engine is aimed at the product roadmap. For most small businesses, the faster win sits in go-to-market: you can change who you target and what you say this week, while product changes take months. Three additions extend the method.
+Vohra's engine is aimed at the product roadmap. For most small businesses, the faster win sits in go-to-market: you can change who you target and what you say this week, while product changes take months. The extension has three parts.
 
 ### 1. Carry the segment into targeting and messaging
 
@@ -73,9 +73,9 @@ The second-to-last column is the go-to-market check: if your targeting is workin
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* The Pass is a paid weekly newsletter for people in the restaurant trade, at $19 a month with 210 subscribers. The must-have survey returns 64 responses, of which 17 are "very disappointed". That is about a quarter, well short of the guide.
+*Hypothetical business; numbers are illustrative.* The Pass is a subscription toolkit for people in the restaurant trade: costing templates, a supplier directory and a weekly ingredient price watch, at $19 a month with 210 subscribers. The must-have survey returns 64 responses, of which 17 are "very disappointed". That is about a quarter, well short of the guide.
 
-The editor tags respondents by type:
+The founder tags respondents by type:
 
 | Segment | Very disappointed |
 | --- | --- |
@@ -91,12 +91,12 @@ Seven more single-site owners answered "somewhat disappointed". Five of them als
 The decisions:
 
 - **Target:** owner-operators of one independent restaurant. Outreach to restaurant groups stops.
-- **Lead message:** the sign-up page changes from "Smart reading for the restaurant trade" to "Know what you should be paying for ingredients this week".
-- **Deepen:** the price watch moves to the top of every issue and gains more ingredients.
+- **Lead message:** the sign-up page changes from "Smart tools for the restaurant trade" to "Know what you should be paying for ingredients this week".
+- **Deepen:** the price watch moves to the first screen subscribers see and gains more ingredients.
 - **Fix:** a regional price split is added.
-- **Park:** the multi-site staffing column, which the fans never mentioned.
+- **Park:** the multi-site rota templates, which the fans never mentioned.
 
-The tracker gets its first row. Next quarter the editor will watch two numbers: the count of "very disappointed" among single-site owners, and how many new subscribers fit the profile.
+The tracker gets its first row. Next quarter the founder will watch two numbers: the count of "very disappointed" among single-site owners, and how many new subscribers fit the profile.
 
 ## Common Mistakes
 
@@ -116,7 +116,7 @@ Take your most recent must-have responses, even if there are only fifteen. Add o
 - [ ] Build the team features, because agencies are worth more
 - [ ] Split effort evenly between both groups to raise the average
 - [ ] Discard the result because 9 is too small a segment
-- [x] Target freelance designers and lead with the benefit they name, while parking the agency requests
+- [x] Target freelance designers and park the agency requests
 
 **Why:** The freelance segment clears the floor and the gap survives two people changing their answer. Doubling down on the group that would miss you most is the point; revenue per account does not create fit.
 
@@ -129,7 +129,7 @@ Take your most recent must-have responses, even if there are only fifteen. Add o
 **Why:** The benefit the must-have segment names most often is the lead message. It belongs at the top, in their words, not buried under a generic description.
 
 ### Q3. A "somewhat disappointed" customer in your target segment values a different main benefit from your fans and asks for a major new feature. How should you treat the request?
-- [x] Park it, because the half of product effort spent on blockers goes to people who share the fans' main benefit
+- [x] Park it, because it comes from someone who values a different benefit
 - [ ] Prioritize it, because converting "somewhat" customers is the fastest way to raise the score
 - [ ] Build it only if two more customers ask
 - [ ] Ask the fans to vote on it

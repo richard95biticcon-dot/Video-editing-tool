@@ -113,7 +113,7 @@ After two quarters the ledger shows:
 | Other six sources | 2 | 0 |
 | **Total** | **13** | **8** |
 
-Eight introductions arrived and three became bookings. The owners owe the coordinator and the planner, so the next gives go there. The duo has received five introductions and returned one, so they ask directly; it turns out the duo did not know Juniper takes short-notice dates. Two of the silent six are replaced.
+Eight introductions arrived and three became bookings. The owners owe the coordinator and the planner, so the next gives go there. The duo has received five introductions and returned one, so they ask directly; it turns out the duo did not know Juniper takes short-notice dates. The silent sources get the same direct question, and any still silent a quarter later will be swapped.
 
 ## Common Mistakes
 
@@ -139,9 +139,9 @@ List the types of business your ideal client deals with before they need you. Wr
 
 ### Q2. Your ledger shows you have sent a source four introductions over two quarters and received none. What does the lesson's rule say to do next?
 - [ ] Remove them from the bench immediately
-- [ ] Stop giving and wait for them to reciprocate
+- [ ] Stop giving and wait for them to reciprocate before you send another introduction
 - [ ] Offer them a commission to encourage referrals
-- [x] Ask them directly whether your clients are a fit for them to recommend, then decide next quarter
+- [x] Ask them directly whether your clients are a fit for them to recommend
 
 **Why:** Silence often has a fixable cause, such as not knowing who you serve. The rule is to ask once, give it a quarter, and only then swap the name.
 

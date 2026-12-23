@@ -102,8 +102,8 @@ Open the records for your most recently finished customer. Write the last three 
 ## Quiz
 
 ### Q1. A software agency ends every project with a polite email: "All done, invoice attached, thanks for working with us." Clients are satisfied and rarely mention the agency. What is the most likely explanation?
-- [ ] The clients were the wrong fit
-- [x] The ending leaves clients settled, which is remembered kindly but gives no push to talk
+- [ ] The clients were the wrong fit for the agency, so they have nobody suitable to tell
+- [x] The ending leaves clients settled, with no push to talk
 - [ ] The invoice should have been sent by post
 - [ ] Software projects cannot produce word of mouth
 
@@ -119,7 +119,7 @@ Open the records for your most recently finished customer. Write the last three 
 
 ### Q3. Your audit shows the final touchpoint is an automated payment reminder sent three days after a warm handover call. What should you change first?
 - [ ] Add a second thank-you email after the reminder
-- [ ] Make the reminder friendlier in tone
+- [ ] Make the reminder friendlier in tone and add a line thanking them for the project
 - [x] Move billing ahead of the handover so the call is the true last touchpoint
 - [ ] Drop the handover call, since it is not the ending anyway
 

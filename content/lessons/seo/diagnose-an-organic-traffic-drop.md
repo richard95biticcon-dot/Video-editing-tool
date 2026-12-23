@@ -107,17 +107,17 @@ Do this before you need it. In Search Console, compare the last 28 days with the
 
 ### Q1. Analytics shows organic sessions down 35% since Tuesday. Search Console clicks for the same dates are flat. What do you do first?
 - [ ] Refresh your top twenty articles
-- [ ] Check whether a core update was announced
-- [x] Investigate tracking: the analytics tag, consent banner or a filter change around Tuesday
+- [ ] Check whether a core update was announced and compare the dates
+- [x] Investigate tracking changes made around Tuesday
 - [ ] Disavow recent backlinks
 
 **Why:** When only one measurement tool shows the drop, the likeliest cause is the measurement. Step 1 of the tree ends the investigation there.
 
 ### Q2. Non-brand clicks to your glossary pages fell by a third. Average position is unchanged; click-through rate dropped sharply. What does the tree indicate?
 - [ ] A technical fault on the glossary template
-- [x] A change on the results page, such as an AI answer, taking clicks at the same ranking
+- [x] A results-page change, such as an AI answer, taking clicks
 - [ ] A manual action
-- [ ] A quality reassessment requiring a full rewrite
+- [ ] A quality reassessment requiring a full rewrite of the glossary
 
 **Why:** Stable position with falling click-through points to branch 4: the results page changed. The response is a query-by-query decision, not rewriting pages that still rank.
 

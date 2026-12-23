@@ -122,7 +122,7 @@ Pick one page or email you are responsible for. In 15 minutes, list the stranger
 - [x] Answer the top three questions and ask only for the click to a page that answers the rest
 - [ ] Squeeze all 11 answers into fragments so the ad is complete
 - [ ] Ask for the purchase and rely on the price being stated clearly
-- [ ] Skip the ad, since long copy is the only thing that sells expensive products
+- [ ] Skip the ad altogether, since long copy is the only thing that has ever sold an expensive product
 
 **Why:** A short format sells the next rung. With most questions still open, the paragraph can earn a click but cannot carry a $900 decision.
 
@@ -130,6 +130,6 @@ Pick one page or email you are responsible for. In 15 minutes, list the stranger
 - [ ] The page is too long and should be cut in half
 - [ ] Buyers are not reading carefully, so nothing needs to change
 - [ ] The question should be removed from the inventory
-- [x] The answer is placed too low for how early buyers ask it, so move it up
+- [x] The answer sits too low, so move it up
 
 **Why:** The answer exists but buyers ask the question earlier than the page answers it. Answers go in the order buyers ask, so the fix is placement, not length.

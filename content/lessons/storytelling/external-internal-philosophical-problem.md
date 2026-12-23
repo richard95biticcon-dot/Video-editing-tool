@@ -75,7 +75,7 @@ A villain who is the customer ("you have been lazy about this") shames the perso
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Oakline Windows replaces windows in older houses. Its ads and emails all open with the same line about energy-efficient glazing.
+*Hypothetical business; details are illustrative.* Sashwell Windows replaces windows in older houses. Its ads and emails all open with the same line about energy-efficient glazing.
 
 The owner sorts 18 quotes from reviews and survey notes:
 

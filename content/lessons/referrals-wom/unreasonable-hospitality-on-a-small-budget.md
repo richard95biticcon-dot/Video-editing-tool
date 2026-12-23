@@ -80,9 +80,9 @@ In the last column, write what followed: a mention, a review, a referral, or not
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyboard makes booking software for independent climbing gyms. Five staff, 140 customers. The founder sets £200 a month with a £35 cap, and a menu that includes a handwritten card with a small relevant item, a lunch voucher for the customer's team, and a £30 account credit.
+*Hypothetical business; numbers are illustrative.* Fenwick Labels prints product labels for small food and drink producers. Five staff, 140 customers. The founder sets £200 a month with a £35 cap, and a menu that includes a handwritten card with a small relevant item, a lunch voucher for the customer's team, and a £30 account credit.
 
-On a support call, a gym owner mentions that the gym turns ten on Saturday. The support agent, without asking anyone, arranges a card signed by the Tallyboard team and a box of ten doughnuts delivered on Saturday morning: £22. The owner posts a photo in a gym-owners' group.
+On a reorder call, a jam maker mentions that her business turns ten on Saturday. The account handler, without asking anyone, arranges a card signed by the Fenwick team and a box of ten doughnuts delivered on Saturday morning: £22. The jam maker posts a photo in a small-producers' group.
 
 After one quarter the log shows 18 gestures:
 
@@ -93,7 +93,7 @@ After one quarter the log shows 18 gestures:
 | Account credit (£30) | 5 | £150 | 0 | 0% |
 | **Total** | **18** | **£416** | **7** | **39%** |
 
-Spend was £416 of the £600 available. The account credit, the most "sensible" item, produced nothing: it reads as a discount and gives nobody a story. The founder removes it, and adds a short personal video from the developer who built the feature a customer asked for, which costs only time.
+Spend was £416 of the £600 available. The account credit, the most "sensible" item, produced nothing: it reads as a discount and gives nobody a story. The founder removes it, and adds a short personal video from the press operator showing a customer's new label coming off the press, which costs only time.
 
 ## Common Mistakes
 
@@ -121,14 +121,14 @@ Reread your last 20 customer emails or call notes and highlight every cue in the
 - [ ] Double the value of the gift cards
 - [x] Drop gift cards from the menu and test a new gesture type in their place
 - [ ] Stop logging, since the pattern is now clear for good
-- [ ] Ask the gift card recipients to post a review in return
+- [ ] Ask the eight gift card recipients to post a review in return, so the spend is not wasted
 
 **Why:** A 0% travel rate against 60% is the signal the log exists to produce. Replace the type that does not travel; do not convert past gifts into obligations.
 
 ### Q3. A customer mentions on a call that her dog had surgery this week. A team member wants to send a card and a small dog toy, £12, with a referral link inside "while she is feeling warm towards us". What is the right call?
 - [ ] Send it as planned; the timing is ideal
-- [ ] Do not send anything, because the cue is too personal
+- [ ] Do not send anything, because a pet's surgery is too personal a cue to act on
 - [ ] Get the founder's approval before spending £12
-- [x] Send the card and toy without the link, and keep any referral ask for a separate conversation
+- [x] Send the card and toy without the link; ask another time
 
 **Why:** The cue was volunteered and the gesture is within the cap, so no approval is needed. Adding a request turns a personal gesture into a transaction, which breaks the rule that keeps it honest.

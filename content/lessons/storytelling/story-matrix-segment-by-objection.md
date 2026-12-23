@@ -76,7 +76,7 @@ Segments: homeowners, farms, small commercial sites. Objections: "the payback ta
 | Farms (20%) | 2 | 0 | 0 |
 | Small commercial (30%) | 2, 2 | 2 (starred), 1 | 0 |
 
-Five of six stories sit in the commercial row, the smallest source of enquiries after farms. The whole aftercare column is empty, and the sales notes show aftercare ends deals often.
+Four of six stories sit in the commercial row, which brings in 30% of enquiries, while homeowners, half of all enquiries, have a single grade-1 story. The whole aftercare column is empty, and the sales notes show aftercare ends deals often.
 
 Priority scores: homeowner-aftercare is 3 x 3 = 9. Homeowner-disruption, an objection that sometimes ends deals, is 3 x 2 = 6. Commercial-aftercare is 2 x 3 = 6. The first interview goes to a homeowner whose inverter failed in year two and was replaced under warranty within a week: a story about something going wrong, which is exactly what the aftercare cell needs.
 
@@ -99,13 +99,13 @@ Draw a grid with your three largest segments down the side and your three most c
 ### Q1. A sole-trader prospect has read your flagship story about a national chain and says, "You're probably set up for bigger clients than me." What does this tell you?
 - [ ] The flagship story is weak and should be retired
 - [ ] The prospect is not a serious buyer
-- [x] The story proved capability but not fit, so they need a story from their own segment
-- [ ] You should send two more stories about large clients
+- [x] The story proved capability but not fit; they need one from their own segment
+- [ ] The prospect needs more reassurance, so send two further stories about large clients
 
 **Why:** A Sinatra-test story answers whether you can do it. This buyer is asking whether it works for someone like them, which needs a matched-segment story.
 
 ### Q2. Two cells are empty. Cell A: a segment with high pipeline share and an objection that rarely ends deals. Cell B: a medium-share segment and an objection that often ends deals. Which do you collect first?
-- [ ] Cell A, because larger segments always come first
+- [ ] Cell A, because the segment with the largest pipeline share always comes first
 - [x] Cell B, because it scores 2 x 3 = 6 against 3 x 1 = 3
 - [ ] Neither; collect another flagship story instead
 - [ ] Whichever customer is easiest to reach

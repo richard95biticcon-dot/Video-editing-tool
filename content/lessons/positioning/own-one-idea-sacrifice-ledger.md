@@ -115,7 +115,7 @@ Write your three candidate ideas on a page. Send the unaided question for each t
 ### Q2. A founder's sacrifice ledger has four lines, all of type "claim", with a total of $0. What does that tell you?
 - [x] No real choice has been made yet; the position is a wording change
 - [ ] The focus is unusually efficient because it costs nothing
-- [ ] The ledger is complete and ready to carry out
+- [ ] The ledger is complete, and the sacrifices are ready to be carried out this quarter
 - [ ] The idea must already be owned by the company
 
 **Why:** A ledger that totals zero means nothing has been given up. Without a customer type or feature on the list, the business still behaves as a generalist.

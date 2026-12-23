@@ -90,11 +90,11 @@ A low capture rate means the page or the offer is failing. A high later-sales sh
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Larch & Lane builds insulated garden offices priced from $18,000. A quarter-page ad in a regional homes magazine and a postcard to 5,000 selected households both invite readers to book a site visit. The earlier campaign sent people to the home page: 210 tracked visits, 6 site visits booked, 2 sales. The other 204 visitors were never heard from again.
+*Hypothetical business; numbers are illustrative.* Larch & Lane converts panel vans into campervans, priced from $18,000. A quarter-page ad in a regional outdoor-leisure magazine and a postcard to 5,000 selected households both invite readers to book a workshop visit. The earlier campaign sent people to the home page: 210 tracked visits, 6 workshop visits booked, 2 sales. The other 204 visitors were never heard from again.
 
-For the next run the owner changes the ask. Both pieces now offer "The Garden Office Price and Planning Guide" at a short campaign address. The page repeats the headline and photograph from the ad, shows the guide cover and asks for an email, with an unticked box for a fortnightly planning email. The sequence delivers the guide, explains when planning permission is typically needed, shows one finished build with its full cost, then invites a site visit before the spring build slots close, which is a real capacity limit.
+For the next run the owner changes the ask. Both pieces now offer "The Campervan Conversion Price and Planning Guide" at a short campaign address. The page repeats the headline and photograph from the ad, shows the guide cover and asks for an email, with an unticked box for a fortnightly planning email. The sequence delivers the guide, explains how to choose a base van, shows one finished conversion with its full cost, then invites a workshop visit before the spring build slots close, which is a real capacity limit.
 
-Results: 240 tracked responders, 96 request the guide, 71 tick the consent box. Capture rate: 40 percent. Over five months the campaign produces 5 sales. One came from a booking on the first visit. Four came from people on the sequence, weeks later. Later-sales share: 80 percent.
+Results: 240 tracked responders, 96 request the guide and 71 of them tick the consent box. Those 71 are the consented contacts, so the capture rate is 71 of 240, about 30 percent. The other 25 get the guide and nothing more. Over five months the campaign produces 5 sales. One came from a booking on the first visit. Four came from people on the sequence, weeks later. Later-sales share: 80 percent.
 
 ## Common Mistakes
 
@@ -112,9 +112,9 @@ Take your next offline piece and fill in the continuity check: copy its headline
 
 ### Q1. A postcard for a $9,000 service sends readers to the company home page and produces visits but few inquiries. Which change follows this lesson?
 - [ ] Add a larger discount to the postcard
-- [x] Send readers to a campaign page that repeats the postcard and offers a deliverable in exchange for a consented email
+- [x] Send readers to a matching campaign page with a capture step
 - [ ] Mail the same postcard twice as often
-- [ ] Remove the web address and list only a phone number
+- [ ] Remove the web address and list only a phone number, so every responder speaks to a person
 
 **Why:** The interruption is being wasted because responders leave no way to continue; a matching page with a capture step converts the visit into permission.
 
@@ -127,7 +127,7 @@ Take your next offline piece and fill in the continuity check: copy its headline
 **Why:** People are giving permission, but almost no sales arrive afterwards, which points to the messages sent after capture.
 
 ### Q3. Which capture step respects permission as Godin describes it?
-- [x] An unticked box stating what will be sent and how often, separate from the request for the guide
+- [x] An unticked box stating what will be sent and how often
 - [ ] A pre-ticked box in small type under the button
 - [ ] Adding every guide requester to all company mailing lists
 - [ ] No mention of future emails, to avoid putting people off

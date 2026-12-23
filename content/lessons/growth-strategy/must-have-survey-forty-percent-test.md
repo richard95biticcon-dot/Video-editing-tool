@@ -89,7 +89,7 @@ Twenty-two reply: 7 very disappointed, 11 somewhat, 4 not disappointed. That is 
 
 The swing check: each person is worth about 4.5 points. Two more in the top group would make 9 of 22, or 41 percent. Two fewer would make 23 percent. The verdict flips, so the result is directional.
 
-They phone nine respondents. A pattern appears in the reasons. Five of the seven "very disappointed" clients were changing careers and said they could not have translated their old experience themselves. Most of the "somewhat" group were staying in the same field and said they would otherwise have used a template or an AI writing assistant.
+They phone nine respondents and reread every written reason. A pattern appears. Five of the seven "very disappointed" clients were changing careers and said they could not have translated their old experience themselves. Most of the "somewhat" group were staying in the same field and said they would otherwise have used a template or an AI writing assistant.
 
 The owners do not declare fit or failure. They postpone advertising, note that career changers may be their must-have customer, and plan to ask the same question of the next 30 qualifying clients.
 
@@ -109,14 +109,14 @@ Write your version of the must-have question using the wording table, with its f
 ### Q1. A meal-kit company sends the must-have question to all 6,000 people on its email list, including those who never ordered. 18 percent answer "very disappointed". What is the main problem with this result?
 - [ ] The sample is too small to be meaningful
 - [ ] The 40 percent threshold does not apply to food businesses
-- [x] It mixes in people who never experienced the product, so it understates how real customers feel
+- [x] It mixes in people who never experienced the product
 - [ ] The question should have offered more answer options
 
 **Why:** The survey measures fit among people who have received the core value. Including those who never ordered dilutes the result and says little about actual customers.
 
 ### Q2. You get 15 responses and 7 are "very disappointed", which is 47 percent. What should you conclude?
 - [ ] You have passed the test and can invest in growth
-- [x] The result is directional, because two people moving would drop it to 33 percent
+- [x] It is directional: two people moving would make it 33 percent
 - [ ] The survey failed and should be discarded
 - [ ] You should keep re-sending the survey until the number stops changing
 

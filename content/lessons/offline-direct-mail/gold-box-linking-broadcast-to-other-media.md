@@ -77,27 +77,27 @@ The word is unadvertised elsewhere, not forbidden to anyone. The reward must exi
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Nurseries runs garden centres in two towns of similar size. Each spring it mails a catalogue with a coupon to 20,000 households in each town. Last year the coupon came back from 4.4 percent of households in Ashby and 4.6 percent in Marlow, close enough to treat as matched.
+*Hypothetical business; numbers are illustrative.* Brackenridge Hardware runs hardware stores in two towns of similar size. Each spring it mails a catalogue with a coupon to 20,000 households in each town. Last year the coupon came back from 4.4 percent of households in Ashby and 4.6 percent in Wexcombe, close enough to treat as matched.
 
-This year Fernhollow adds three weeks of radio in Ashby only. The spot ends by telling listeners to say "marigold" at the till when they use the coupon, for a free tray of bedding plants. The word appears nowhere in the catalogue, the emails or the shop.
+This year Brackenridge adds three weeks of radio in Ashby only. The spot ends by telling listeners to say "ladder" at the till when they use the coupon, for a free pair of work gloves. The word appears nowhere in the catalogue, the emails or the shop.
 
-| | Ashby (radio) | Marlow (silent) |
+| | Ashby (radio) | Wexcombe (silent) |
 | --- | --- | --- |
 | Catalogues mailed | 20,000 | 20,000 |
 | Coupons redeemed | 1,160 | 900 |
 | Response rate | 5.8% | 4.5% |
-| Said "marigold" | 310 | 4 |
+| Said "ladder" | 310 | 4 |
 
-Lift is 1.3 points, or 260 incremental responders. Notice that 310 people said the word, more than the lift. Some of them would have used the coupon regardless. Four people in Marlow asked too, having heard from friends, and each got a tray.
+Lift is 1.3 points, or 260 incremental responders. Notice that 310 people said the word, more than the lift. Some of them would have used the coupon regardless. Four people in Wexcombe asked too, having heard from friends, and each got a pair.
 
-Radio cost $3,900 and 314 trays at $4 cost $1,256, for $5,156 in total. That is about $19.83 per incremental responder. Fernhollow's average coupon basket carries $31 of margin, so the radio paid on this reading, and the owners now have a figure to beat next spring.
+Radio cost $3,900 and 314 pairs at $4 cost $1,256, for $5,156 in total. That is about $19.83 per incremental responder. Brackenridge's average coupon basket carries $31 of margin, so the radio paid on this reading, and the owners now have a figure to beat next spring.
 
 ## Common Mistakes
 
 - **Leaking the word.** Once it appears in an email or a shop poster, it measures nothing. Keep the silent-media list and enforce it.
 - **Reporting redemptions as lift.** Redemptions prove the connection. Only the silent market shows the increase.
 - **A reward nobody wants.** A weak bonus undercounts the broadcast. Make it something a customer would mention to a friend.
-- **Refusing people who "heard it elsewhere".** Give them the reward. Trust costs more than a tray of plants.
+- **Refusing people who "heard it elsewhere".** Give them the reward. Trust costs more than a pair of gloves.
 
 ## Action Step
 
@@ -115,14 +115,14 @@ Fill in the seven-line design template for one upcoming campaign where broadcast
 
 ### Q2. Your marketing assistant wants to add the code word to the weekly email "so more people get the bonus". What is the right response?
 - [ ] Agree, since more redemptions prove the radio works
-- [x] Keep the word out of the email, and give the reward to any customer who asks for it
+- [x] Keep the word out of the email, but honour anyone who asks
 - [ ] Agree, but only send it to customers outside the broadcast area
 - [ ] Cancel the reward so nobody feels left out
 
 **Why:** The word only measures broadcast if broadcast is the only place it is revealed. The honesty rule is met by honouring every request, not by publishing the word.
 
 ### Q3. Before launch you find that last year the two towns you planned to compare responded at 3.1 percent and 5.4 percent to the same mailing. What should you do?
-- [ ] Proceed, since any difference this year must come from the broadcast
+- [ ] Proceed, since both towns get the same mailing and any difference this year must come from the broadcast
 - [ ] Broadcast in both towns and rely on redemptions alone
 - [ ] Mail more catalogues to the weaker town to even things out
 - [x] Find a better-matched pair, or compare each town's change against its own past rate

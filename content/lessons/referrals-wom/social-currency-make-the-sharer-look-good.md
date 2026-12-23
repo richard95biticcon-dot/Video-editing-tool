@@ -109,10 +109,10 @@ Pick the one thing you most often ask customers to share. Write the caption a re
 
 ## Quiz
 
-### Q1. A language app asks learners to post "I'm learning Spanish with LingoPath, the best app out there! Join me." Few do. What is the most likely reason according to this lesson?
-- [ ] The reward for posting is too small
+### Q1. A language app asks learners to post "I'm learning Spanish with [app name], the best app out there! Join me." Few do. What is the most likely reason according to this lesson?
+- [ ] The reward for posting is too small to be worth the effort of sharing it
 - [ ] Learners are not proud of studying a language
-- [x] The caption makes the brand the subject and reads like an advert in the learner's voice
+- [x] The caption reads like an advert in the learner's voice
 - [ ] The post is missing a branded hashtag
 
 **Why:** A friend reading it concludes the learner is promoting an app. The brand is the subject and the wording is a superlative the learner did not choose, so it fails the cut rules.
@@ -126,7 +126,7 @@ Pick the one thing you most often ask customers to share. Write the caption a re
 **Why:** The chart is knowledge the client can pass on that makes them look helpful and informed. The other options make the client a promoter of the firm.
 
 ### Q3. You run the caption test on a new idea and cannot write any caption a real customer would plausibly use. What should you conclude?
-- [ ] Customers need a pre-written caption supplied to them
+- [ ] Customers need a pre-written caption supplied to them, since they will not write one themselves
 - [ ] The test does not apply to your industry
 - [ ] A larger incentive would produce captions
 - [x] There is nothing worth sharing yet, so the thing being shared needs redesigning

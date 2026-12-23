@@ -112,18 +112,18 @@ Take the growth idea you are most excited about right now and write it as a full
 ### Q1. A teammate adds "launch a referral program" to the backlog with the note "everyone in our space has one". What should happen to it?
 - [ ] Reject it, because ideas copied from competitors never work
 - [ ] Add it to the main backlog with three target metrics so its full value is visible
-- [x] Log it as a teardown observation with one target input, or park it as a hunch until there is evidence from your own customers
+- [x] Log it as a teardown with one target input, or park it as a hunch
 - [ ] Test it immediately, since competitors have already proven it
 
 **Why:** A competitor's tactic shows the idea exists, not that it works. It needs a named input and honest labelling of how thin the evidence is.
 
 ### Q2. Your backlog has 20 ideas: 14 from customer language, 4 from drop-offs, 2 from prior tests and none from teardowns. What is the best next move?
-- [x] Run sourcing sessions on teardowns and prior tests until each lens holds at least three ideas
+- [x] Run sourcing sessions on the two thin lenses
 - [ ] Delete ten of the customer-language ideas to restore balance
 - [ ] Nothing, because customer language is the most reliable lens
 - [ ] Ask an AI tool for ten fresh ideas to fill the gap
 
-**Why:** The minimum share exists so no lens goes unused. You add from the thin lenses rather than discarding evidence-backed ideas.
+**Why:** Teardowns and prior tests each hold fewer than three ideas, and the minimum share exists so no lens goes unused. You add from the thin lenses rather than discarding evidence-backed ideas.
 
 ### Q3. Which idea card is ready to enter the backlog?
 - [ ] "Redesign the homepage to improve conversion, retention and brand perception"

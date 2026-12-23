@@ -60,7 +60,7 @@ Kennedy's rule is about being clear on the step. How big a step to ask for is a 
 | **Warm** (has consumed proof, or was referred) | Ask for the purchase | Ask for a short, defined conversation |
 | **Hot** (has talked to you, has a quote) | Ask for the purchase | Ask for the commitment, with exact terms |
 
-A step is "small" when it is low on four things: money, time, exposure to a salesperson, and how hard it is to undo. Asking a cold reader to book an hour-long call about an expensive project fails on three of the four.
+A step is "small" when it is low on four things: money, time, exposure to a salesperson, and how hard it is to undo. Asking a cold reader to book an hour-long call about an expensive project is free and easy to cancel, and still fails on the other two: time and exposure.
 
 Two guards. A smaller step must still lead toward the sale, giving the reader something useful and you a reason to follow up. And one piece gets one primary action; a smaller fallback may sit beneath it, never beside it as an equal.
 
@@ -119,8 +119,8 @@ Take your most important call to action. Write the four parts as four short line
 **Why:** Cold reader and high price call for a step that costs minutes and no visit. Repetition and pressure do not change the size of the step.
 
 ### Q2. A form says "Get your free audit". After submitting, people are phoned by a sales rep the same afternoon, and many do not pick up. What is the most useful fix?
-- [x] Add a line saying a named person will call within one working day to go through the audit, and let them pick a time
-- [ ] Have the rep call from a hidden number so more people answer
+- [x] Add a line saying who will call and when, and let them pick a time
+- [ ] Have the rep call from a hidden number, so that more people answer before they can screen it
 - [ ] Remove the word "free" so only serious people apply
 - [ ] Change the button colour to increase submissions
 
@@ -129,7 +129,7 @@ Take your most important call to action. Write the four parts as four short line
 ### Q3. A CTA reads "Start your free trial. Takes one minute." Many people start it; only 15 percent finish, because the trial requires connecting a bank account. What does the gap tell you?
 - [ ] The offer is weak and needs a bigger promise
 - [ ] Nothing, since the start rate is healthy
-- [ ] The traffic is poor quality and should be replaced
-- [x] The step is larger than the CTA described, so state the bank connection up front or make the step smaller
+- [ ] The traffic is poor quality, so pause the campaign and find a better source of visitors
+- [x] The step is larger than the CTA said; state the bank connection up front
 
-**Why:** A wide gap between starting and finishing means the Cost and Next parts were wrong. Either describe the real step or change it.
+**Why:** A wide gap between starting and finishing means the Cost and Next parts were wrong. Describe the real step, or make the step itself smaller.

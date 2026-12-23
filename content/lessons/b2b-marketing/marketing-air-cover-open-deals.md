@@ -93,15 +93,15 @@ Read it with care. Sellers choose which deals to submit, so the two groups diffe
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Corbel Estimating sells cost-estimating software to commercial building contractors. It has 38 open opportunities. In the mid-market segment the median time in the evaluation stage is 30 days, so the stall line is 45.
+*Hypothetical business; numbers are illustrative.* Marrow Lane sells practice-management software to veterinary hospital groups. It has 38 open opportunities. In the mid-market segment the median time in the evaluation stage is 30 days, so the stall line is 45.
 
 The first weekly report lists seven evaluation-stage deals past 45 days with no next step. Sellers submit four requests.
 
-One is a 120-person contractor, 58 days in evaluation. Roles engaged: the chief estimator. Roles missing: the finance director and the IT manager. Holding it up: the estimator will not take it to finance without knowing what migration involves.
+One is a 120-person group, 58 days in evaluation. Roles engaged: the clinical operations lead. Roles missing: the finance director and the IT manager. Holding it up: the operations lead will not take it to finance without knowing what migration involves.
 
-Marketing picks the stalled-deal play. The item is a two-page migration account from a customer of similar size, written with that customer's approval, with hours required from each department. The seller sends it with the question, "Is this still something you want to take to finance this quarter?" The estimator replies in three days and brings the finance director to a call.
+Marketing picks the stalled-deal play. The item is a two-page migration account from a customer of similar size, written with that customer's approval, with hours required from each department. The seller sends it with the question, "Is this still something you want to take to finance this quarter?" The operations lead replies in three days and brings the finance director to a call.
 
-After one quarter, 14 supported evaluation-stage deals show a median of 34 days in stage against 47 for 19 comparable unsupported ones. Corbel reports that as an encouraging direction on a small sample, not as proof. Of nine stalled-play deals, four advanced, four were recycled and one was lost, which also made the forecast more accurate.
+After one quarter, 14 supported evaluation-stage deals show a median of 34 days in stage against 47 for 19 comparable unsupported ones. Marrow Lane reports that as an encouraging direction on a small sample, not as proof. Of nine stalled-play deals, four advanced, four were recycled and one was lost, which also made the forecast more accurate.
 
 ## Common Mistakes
 
@@ -119,7 +119,7 @@ Export last year's closed opportunities for one segment with the date each stage
 
 ### Q1. A deal in evaluation has been open 50 days; the median for its segment is 30. A demo with the buyer's finance lead is booked for next week. Is it stalled under the rule?
 - [ ] Yes, because 50 is more than 45
-- [ ] Yes, because any deal past the median is stalled
+- [ ] Yes, because any deal past its segment median counts as stalled
 - [ ] No, because evaluation deals are never stalled
 - [x] No, because a dated next step is on the calendar
 
@@ -128,7 +128,7 @@ Export last year's closed opportunities for one segment with the date each stage
 ### Q2. An early-stage deal has one engaged contact, a department head. Which menu action fits best?
 - [x] Reach the other buying-group roles with content written for each
 - [ ] Send a note from your chief executive to theirs
-- [ ] Arrange a reference call with a customer
+- [ ] Arrange a reference call with a customer of the same size and industry
 - [ ] Run the stalled-deal play
 
 **Why:** Early deals are usually limited by how few people in the account know you. Executive notes and references suit later stages, and nothing suggests this deal has stalled.

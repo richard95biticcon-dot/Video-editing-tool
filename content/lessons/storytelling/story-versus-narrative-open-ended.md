@@ -32,7 +32,7 @@ Hagel argues that organisations rarely have a narrative in this sense. What they
 
 ## The Upgrade
 
-The distinction is clear and hard to use. Three tools make it practical.
+The distinction is clear and hard to use. A template, a check and a map make it practical.
 
 **1. A three-part template.**
 
@@ -102,9 +102,9 @@ Write the three parts for your company on one page, with no mention of the compa
 ## Quiz
 
 ### Q1. A company's narrative ends with this line: our platform will finally fix the broken hiring market. What is wrong with it under the resolver check?
-- [x] The company resolves it, so the audience has no role and it is a story rather than a narrative
+- [x] The company resolves it, leaving the audience with no role
 - [ ] It is too short to be a narrative
-- [ ] It names an obstacle, which narratives should avoid
+- [ ] It names an obstacle, the broken market, which an open narrative should avoid
 - [ ] It should mention the founder before the platform
 
 **Why:** A narrative is resolved by the audience's action; when the company is the subject of the final verb, the listener is left watching.
@@ -113,7 +113,7 @@ Write the three parts for your company on one page, with no mention of the compa
 - [ ] Another founder story, because those perform well
 - [ ] A longer version of the opportunity statement
 - [ ] A product comparison page
-- [x] Stories of customers who took the action and what happened when they did
+- [x] Stories of customers who took the action
 
 **Why:** The map shows the unproven part; without evidence that people like the listener have acted, the invitation is only a claim.
 

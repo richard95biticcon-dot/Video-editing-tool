@@ -55,7 +55,8 @@ Act on an account only when:
 - at least one of them is tier A or B.
 
 One tier C signal alone  -> no outreach; add to an ad audience at most.
-A + B or A + A           -> SDR researches and sends a relevant message.
+A + B or A + A           -> a sales development rep (SDR) researches and
+                            sends a relevant message.
 Hand-raiser              -> overrides everything; route to sales now.
 ```
 
@@ -84,7 +85,7 @@ Lift near 1 means the signal told you nothing. Keep paying only for signals that
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Halden Audit sells food-safety audit software to food manufacturers. It has 400 fit accounts, and 29 of them opened an opportunity last quarter. The marketing manager back-tests three signals.
+*Hypothetical business; numbers are illustrative.* Sorrel Audit sells supplier-audit software to cosmetics manufacturers. It has 400 fit accounts, and 29 of them opened an opportunity last quarter. The marketing manager back-tests three signals.
 
 | Signal | Flagged | Flagged that opened | Flagged rate | Base rate | Lift |
 | --- | --- | --- | --- | --- | --- |
@@ -106,7 +107,7 @@ The manager notes the limits: 29 opportunities is a small sample, so the topic f
 
 ## Action Step
 
-Pick the one intent signal your team acts on most. Pull last quarter's opportunities and count how many had that signal in the 90 days before they opened. Then count how many flagged accounts opened nothing. Write the flagged rate, the base rate and the lift on one line and share it with your SDR lead.
+Pick the one intent signal your team acts on most. Pull last quarter's opportunities and count how many had that signal in the 90 days before they opened. Then count how many flagged accounts opened nothing, and how many fit accounts you have in total. Write the flagged rate, the base rate and the lift on one line and share it with your SDR lead.
 
 ## Quiz
 
@@ -119,7 +120,7 @@ Pick the one intent signal your team acts on most. Pull last quarter's opportuni
 **Why:** Both readings come from one source with one method, so they do not confirm each other, and the rule also requires at least one higher-tier signal.
 
 ### Q2. Your back-test shows 12 percent of flagged accounts opened an opportunity, against 11 percent of unflagged fit accounts. What is the right conclusion?
-- [x] The signal has almost no predictive value for you and should not trigger action or justify its cost
+- [x] The signal has almost no predictive value for you
 - [ ] The signal works, because 12 percent of flagged accounts became opportunities
 - [ ] The signal should be given to more SDRs to raise the rate
 - [ ] Unflagged accounts should be removed from the target list
@@ -128,8 +129,8 @@ Pick the one intent signal your team acts on most. Pull last quarter's opportuni
 
 ### Q3. An SDR wants to email a prospect saying the company noticed them comparing vendors on a review site. What is the better approach?
 - [ ] Send it; specificity proves relevance
-- [ ] Wait until the prospect fills in a form before any contact
-- [x] Send a message that is useful on the comparison question without revealing what was observed
+- [ ] Wait until the prospect fills in a form, since any contact before that would be intrusive
+- [x] Be useful on the comparison question without revealing what you observed
 - [ ] Phone instead, so nothing is in writing
 
 **Why:** The signal should shape timing and topic, not appear in the message. Naming the observation feels intrusive and can raise consent questions that vary by country.

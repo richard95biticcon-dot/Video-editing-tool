@@ -126,7 +126,7 @@ Open your most recent promotional email and score it against the ten points, wri
 
 ## Quiz
 
-### Q1. A two-person skincare brand based in the US has subscribers worldwide and location data for about a third of its list. Which approach fits the decision rule?
+### Q1. A two-person board-game publisher based in the US has subscribers worldwide and location data for about a third of its list. Which approach fits the decision rule?
 - [ ] Follow CAN-SPAM for everyone, since the company is American
 - [ ] Guess each subscriber's country from their email domain and segment the rules
 - [x] Apply the strictest applicable standard to the whole list

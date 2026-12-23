@@ -94,18 +94,20 @@ Grading follows from this. Hitting the inputs and missing the scoreboard is a us
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Staff Notes is a paid newsletter for private music teachers, run by Odile with a part-time assistant. Its north star is paying subscribers who open at least three issues a month, currently 1,900.
+*Hypothetical business; numbers are illustrative.* Staff Notes is a practice-log app for private music teachers and their students, run by Odile with a part-time developer. Its north star is paying teachers who assign practice at least three times a month, currently 1,900.
 
-Her model has four main inputs: free signups per month (1,200), free-to-paid conversion (4 percent), monthly paid churn (5 percent) and average price. Raising each by ten percent, churn has the largest effect over twelve months, with conversion second. Signups, where she had planned to spend the quarter, rank third.
+Her model has four main inputs: free signups per month (1,200), free-to-paid conversion (4 percent), monthly paid churn (5 percent) and average price. That is about 48 new paying teachers a month against roughly 95 cancellations. Improving each input by ten percent in turn, churn has the largest effect on the north star: it keeps nine or ten more teachers a month, where ten percent more signups or ten percent better conversion each add about five. Signups, where she had planned to spend the quarter, are not the constraint.
 
 Churn passes both filters: she can name tests on the first-month experience, and she controls every surface involved.
 
-- **Objective:** new paying subscribers find something they use in their teaching within the first month.
+- **Objective:** new paying teachers have their students logging practice within the first month.
 - **KR1:** launch six tests on the first 30 days of a paid subscription.
-- **KR2:** speak with 12 subscribers who cancelled inside 60 days.
+- **KR2:** speak with 12 teachers who cancelled inside 60 days.
 - **KR3:** cancellation reasons captured on every cancellation by week two.
 - **Scoreboard:** monthly paid churn from 5 percent to 4 percent.
 - **Counter-metric:** free-to-paid conversion stays at or above 3.5 percent.
+- **Win condition:** churn over the trailing four weeks at or below 4 percent for three weekly readings in a row.
+- **Stall condition:** all three key results on track and churn still above 4.8 percent.
 - **Shock condition:** free signups fall below 800 for two consecutive months.
 
 At week six all three inputs are on track and churn sits at 4.6 percent. No condition has tripped, so she continues.
@@ -126,7 +128,7 @@ List the four or five inputs to your growth model on a page. Beside each, write 
 ### Q1. Midway through the quarter, every input key result is on track but the focus metric has not moved beyond the threshold you set. What does that tell you?
 - [ ] The team underperformed and needs tighter deadlines
 - [ ] The north star should be replaced
-- [x] The lever is weaker than your model assumed, and the stall condition says to change focus
+- [x] The lever is weaker than your model assumed, so change focus
 - [ ] The key results should be rewritten as outcomes so they are harder to hit
 
 **Why:** The work was done and the metric did not respond. That is evidence about the model, not about effort, and the pre-agreed stall rule tells you to move on.
@@ -140,8 +142,8 @@ List the four or five inputs to your growth model on a page. Beside each, write 
 **Why:** Launching tests is fully within the team's control and is believed to cause the outcome. The other three are results the team hopes for.
 
 ### Q3. Your sensitivity check ranks pricing first, but your charter marks pricing as outside your authority. Referral rate ranks second and you control it. What should the focus metric be?
-- [x] Referral rate, while you make the case separately for pricing authority
-- [ ] Pricing, because the model says it matters most
+- [x] Referral rate, while you make the case for pricing authority
+- [ ] Pricing, because the model says it matters most and the model should decide
 - [ ] Both, with half the quarter on each
 - [ ] Neither, until the charter is rewritten
 

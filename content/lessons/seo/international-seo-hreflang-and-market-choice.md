@@ -88,7 +88,7 @@ Six to eight weeks after launch, filter the performance report by the new countr
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallybridge sells invoicing software to freelancers. It is based in the UK with an English-only site. The founder plans a Spanish version because a friend will translate it cheaply.
+*Hypothetical business; numbers are illustrative.* Billhaven sells invoicing software to freelancers. It is based in the UK with an English-only site. The founder plans a Spanish version because a friend will translate it cheaply.
 
 Three months of data say otherwise:
 
@@ -96,12 +96,12 @@ Three months of data say otherwise:
 | --- | --- | --- | --- | --- | --- |
 | United Kingdom | 410,000 | 12,300 | 3.0% | 369 | 3.0% |
 | Germany | 96,000 | 480 | 0.5% | 5 | 1.0% |
-| Australia | 38,000 | 1,140 | 3.0% | 40 | 3.5% |
+| Australia | 38,000 | 1,140 | 3.0% | 23 | 2.0% |
 | Spain | 4,000 | 40 | 1.0% | 0 | 0% |
 
-Germany has real demand and a severe mismatch: a sixth of the UK click-through. Serviceability needs work, because invoices there have their own required fields, so the product team confirms a compliant template before SEO begins. Australia has demand and no mismatch in clicks, and the product already works there. Spain fails question 1.
+Germany has real demand and a severe mismatch: a sixth of the UK click-through. Serviceability needs work, because invoices there have their own required fields, so the product team confirms a compliant template before SEO begins. Australia has demand and no mismatch in clicks, but fewer trials per click than the UK, which points at pound pricing and UK tax wording. The product already works there. Spain fails question 1.
 
-The plan: Australia first as a light country version at /en-au/, with dollar pricing and local tax wording. Germany second at /de/, with keywords from a German researcher, who finds that freelancers there search a different everyday term from the literal translation of "invoicing software". Spain is dropped.
+The plan: Australia first, because it can be served today, as a light country version at /en-au/, with dollar pricing and local tax wording. Germany second at /de/, with keywords from a German researcher, who finds that freelancers there search a different everyday term from the literal translation of "invoicing software". Spain is dropped.
 
 Each page set carries four annotations: en-gb, en-au, de and x-default pointing to the UK page. The first check finds the German pages missing their self-reference, and it is fixed before launch.
 

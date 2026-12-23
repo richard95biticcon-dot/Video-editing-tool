@@ -113,8 +113,8 @@ Copy the template and fill in only three lines: the owner, the metric owned, and
 ## Quiz
 
 ### Q1. An agency is hired to increase qualified demo requests. It controls ads and landing pages; the client controls the demo form, the pricing page and lead routing. Requests rise but qualified ones do not. What should the charter change first?
-- [ ] Add a second metric so the agency reports on more of the funnel
-- [x] Move at least one surface that shapes lead quality, such as the form, into green or amber for the agency
+- [ ] Add a second metric, total demo requests, so the agency reports on more of the funnel each month
+- [x] Move a surface that shapes lead quality, such as the form, to green or amber
 - [ ] Increase the ad budget so volume makes up for quality
 - [ ] Replace the owner with someone on the client side
 
@@ -129,7 +129,7 @@ Copy the template and fill in only three lines: the owner, the metric owned, and
 **Why:** Solo operators rarely skip the building. They skip or soften the honest read-out, so it needs a fixed day and ideally a second pair of eyes.
 
 ### Q3. What is the purpose of the 48-hour objection window on amber surfaces?
-- [x] It lets a stakeholder block a risky change without every change waiting on their approval
+- [x] It keeps the stakeholder's veto without creating a queue
 - [ ] It guarantees the stakeholder reviews every test in detail
 - [ ] It removes the stakeholder from decisions about those surfaces
 - [ ] It gives the growth owner time to gather more data before launch

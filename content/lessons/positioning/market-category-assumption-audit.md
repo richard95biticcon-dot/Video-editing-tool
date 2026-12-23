@@ -64,7 +64,7 @@ If a label fails all three, it is a description, not a category. Keep the words 
 3. **Score every cell** +1, -1 or 0 against your unique attributes and your actual price.
 4. **Apply the veto**, then compare totals.
 5. **Run the filing check** on the leader. If it fails, move to the next-highest candidate and reuse the failed label as a qualifier.
-6. **Write the hurting assumptions down.** Each remaining -1 is something your messaging must address early.
+6. **Write the hurting assumptions down.** Each remaining -1, and any unmet expectation that a minority of buyers voiced inside a cell you scored +1, is something your messaging must address early.
 
 ## Worked Example
 
@@ -82,7 +82,7 @@ The veto removes "nonprofit CRM" outright: donation processing is required and L
 
 "Grant deadline tracker" is tempting because it is the most literal description. But it fails the filing check. No directory the customers mentioned has such a section, and an assistant asked for deadline trackers returns calendar apps. It also anchors the price near zero.
 
-Ledgerleaf claims **grant management software** and keeps the losing label as a qualifier: grant management software for small teams, built around deadlines and funder reports. One caution from the calls goes on the to-do list: two buyers expected a funder research database. That is a -1 inside a winning column, so the comparison page will say plainly that Ledgerleaf does not include one.
+Ledgerleaf claims **grant management software** and keeps the losing label as a qualifier: grant management software for small teams, built around deadlines and funder reports. One caution from the calls goes on the to-do list: two of the nine buyers expected a funder research database. Two is too few to call it a required feature, so the +1 stands, but it is a hurting assumption inside a winning column, and the comparison page will say plainly that Ledgerleaf does not include one.
 
 ## Common Mistakes
 
@@ -101,7 +101,7 @@ Draw the audit table with three candidate categories across the top and the four
 ### Q1. Your product scores highest under a category whose buyers always expect a mobile app. You have no app and no plan to build one. What does the audit tell you to do?
 - [ ] Keep the category because its total is highest
 - [x] Drop the category, because a required feature you will not build is a veto
-- [ ] Keep the category and avoid mentioning mobile anywhere
+- [ ] Keep the category, avoid mentioning mobile anywhere and let the other strengths carry it
 - [ ] Average the score with the next category and use both labels
 
 **Why:** The veto exists because a missing must-have makes you look like a weak member of the category, and a high total on the other assumptions does not repair that.
@@ -115,7 +115,7 @@ Draw the audit table with three candidate categories across the top and the four
 **Why:** A label nobody else uses cannot be matched to a directory section, a buyer's search or an assistant's shortlist, so it leaves the product unlisted.
 
 ### Q3. Two categories tie on total score. In one, the usual budget owner already pays for a product in that category; in the other, the budget owner has nothing comparable. Which is the better choice, all else equal?
-- [x] The second, because you are not asking the buyer to replace something they already own
+- [x] The second, because you are not asking the buyer to replace anything
 - [ ] The first, because an existing budget proves demand and nothing else matters
 - [ ] Neither; a tie means you should invent a third label
 - [ ] The first, because replacement sales close faster than new purchases

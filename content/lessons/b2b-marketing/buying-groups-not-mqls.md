@@ -31,7 +31,7 @@ The shared argument is simple. Lead-based funnels count individuals, so they dou
 
 Buying-group measurement is often discussed alongside specialist software, so teams conclude they cannot start. You can. The version below runs in an ordinary CRM with three fields and one report, and it includes the step most rollouts skip: proving the method beats the old one before you tear the old one out.
 
-**1. Two fields on every contact.** A **buying role** picklist (for example: user, technical evaluator, budget holder, executive sponsor, procurement) and a **solution interest** picklist with one value per thing you sell. Fill them from form answers, job title rules and SDR research. A blank role counts as no role.
+**1. Two fields on every contact.** A **buying role** picklist (for example: user, technical evaluator, budget holder, executive sponsor, procurement) and a **solution interest** picklist with one value per thing you sell. Fill them from form answers, job title rules and research by sales development reps (SDRs). A blank role counts as no role.
 
 **2. One grouping key.** Account plus solution interest. Leads that are not attached to an account are matched by email domain first; anything unmatched stays in the individual process.
 
@@ -74,9 +74,9 @@ A quarter rarely covers a full sales cycle, so judge time-to-stage rather than t
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Yard sells yard-management software to regional distribution centers. Its lead score passes about 90 MQLs a month. Sales accepts 31 percent and complains that most are warehouse analysts with no say.
+*Hypothetical business; numbers are illustrative.* Oatfield Records sells crop-records software to agricultural cooperatives. Its lead score passes about 90 MQLs a month. Sales accepts 31 percent and complains that most are junior agronomy staff with no say.
 
-The marketing lead splits 600 target accounts into two halves of 300. In the test half, the grouping report shows an account where no individual reached the MQL score, yet a transport manager attended a webinar, an IT architect read the integration guide, and a site director visited the pricing page, all within five weeks. Under the old process nothing would have been sent. Under the new one, sales gets one opportunity with three roles mapped and a note that finance is absent.
+The marketing lead splits 600 target accounts into two halves of 300. In the test half, the grouping report shows an account where no individual reached the MQL score, yet a grain operations manager attended a webinar, an IT architect read the integration guide, and a general manager visited the pricing page, all within five weeks. Under the old process nothing would have been sent. Under the new one, sales gets one opportunity with three roles mapped and a note that finance is absent.
 
 After a quarter the test half has produced 38 group handoffs against 126 individual MQLs from the control half. Sales accepted 27 of the 38 (71 percent) and 39 of the 126 (31 percent). Qualified opportunities: 14 from the test half, 11 from control. Fewer handoffs, slightly more opportunities, and far less rep time spent rejecting. Median days from handoff to qualified stage fell from 34 to 21. The team switches, and keeps the hand-raiser rule unchanged.
 
@@ -96,7 +96,7 @@ Export contacts with any engagement in the last 60 days. Sort by account and fin
 
 ### Q1. Four people at a target account each attended one webinar on the same product in the past month. None reached your MQL score. What should happen under a buying-group process?
 - [ ] Nothing, until one of them reaches the score
-- [ ] Add their four scores together and send the highest scorer to sales
+- [ ] Add their four scores together and send the highest scorer to sales as the account's lead contact
 - [x] Check the roles they cover and, if the threshold is met, pass one opportunity with a role map
 - [ ] Send all four to sales as separate leads
 
@@ -113,7 +113,7 @@ Export contacts with any engagement in the last 60 days. Sort by account and fin
 ### Q3. A single operations director at a fit account fills in the request-a-demo form. No one else from the account has engaged. What do you do?
 - [x] Pass it to sales at once; a hand-raiser overrides the group threshold
 - [ ] Wait 60 days to see whether two more roles engage
-- [ ] Put the director in nurture until the account score rises
+- [ ] Put the director in nurture until a second role appears and the account score rises
 - [ ] Reject it because one role cannot be a buying group
 
 **Why:** Declared intent is the strongest signal available. The threshold exists to surface hidden group activity, not to delay someone who has asked to talk.

@@ -128,8 +128,8 @@ Open a spreadsheet and create two tabs. On the first, draw the slot grid for you
 ## Quiz
 
 ### Q1. You sent 80 invitations, 30 people booked and 11 turned up. Where is the problem most likely to be?
-- [ ] The list is wrong
-- [ ] The reason to visit is weak
+- [ ] The named list contains the wrong people for this show
+- [ ] The reason to visit is too weak to earn a place in their plan
 - [x] Confirmation and reminders between booking and the show
 - [ ] The stand is too small
 
@@ -137,8 +137,8 @@ Open a spreadsheet and create two tabs. On the first, draw the slot grid for you
 
 ### Q2. Which invitation offer best fits the lesson's definition of a real reason to stop by?
 - [ ] Enter our draw to win a tablet
-- [x] We have run your current product spec through our machine and will show you the sample
-- [ ] Visit us to learn about our full range
+- [x] We have made a sample to your current spec; see it at the stand
+- [ ] Visit us to see our full range, meet the team and pick up the new catalogue
 - [ ] Free coffee all day at our stand
 
 **Why:** A sample prepared for that visitor is valuable only to a genuine buyer and cannot be had from the website, which is what separates a reason from a general attraction.

@@ -113,8 +113,8 @@ List the channels you are currently spending time or money on. For the one you a
 ## Quiz
 
 ### Q1. Your podcast-sponsorship test ends with a cost per lead halfway between your pass and fail lines. What does the test card tell you to do?
-- [ ] Extend the test until the number improves
-- [x] Run it once more with one named change, and treat a second in-between result as a fail
+- [ ] Keep the test running past its end date until the cost per lead improves enough to pass
+- [x] Rerun it once with one named change; a second in-between result is a fail
 - [ ] Count it as a pass because it did not hit the fail line
 - [ ] Lower the pass line to match what the channel can deliver
 
@@ -128,10 +128,10 @@ List the channels you are currently spending time or money on. For the one you a
 
 **Why:** A cheap, fast, comfortable test in a place your buyers are not tells you nothing useful, so low audience presence disqualifies the channel.
 
-### Q3. A test produces one customer at a very low cost. Your card required at least five. How should you read it?
-- [x] As not yet a pass, because a single result cannot show the channel is repeatable
-- [ ] As a clear pass, because the cost beat the pass line
+### Q3. A test produces three customers at a very low cost. Your card's pass line required at least five, and its fail line was fewer than two. How should you read it?
+- [x] As in between, not a pass: too few results to show it repeats
+- [ ] As a clear pass, because the cost beat the pass line by a wide margin
 - [ ] As a fail for the channel permanently
 - [ ] As proof that the volume floor was set too high
 
-**Why:** The volume floor exists so one lucky result cannot pass; below the floor the cost figure is an anecdote, not evidence.
+**Why:** The volume floor exists so a lucky handful cannot pass; below it the cost figure is an anecdote, and the result earns one rerun.

@@ -80,13 +80,13 @@ A fair caution. These indicators show whether the principles are operating, not 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledge is an indoor climbing gym with 620 members, a weekly email and a members' group chat.
+*Hypothetical business; numbers are illustrative.* Joinery Row is a shared woodworking workshop with 620 members, a weekly email and a members' group chat.
 
 The manager back-fills eight weeks. Baselines: response rate 2.1 percent (about 13 replies or sign-ups per 620 emails), referred share 31 percent of new members over four weeks, and member-to-member rate 0.18 (roughly 110 unprompted member interactions among 620 members).
 
 Six weeks later the sheet shows response rate healthy at 2.4 percent and referred share healthy at 33 percent. Member-to-member rate has read 0.11, 0.10 and 0.09: stalled. Looking at the chat, she sees why. Staff have started answering every question within minutes, so members no longer answer each other.
 
-She runs only the matching action. Staff wait two hours before replying to non-urgent questions. She introduces pairs of members by name: two people both working on their first overhanging route, two parents asking about the kids' sessions. And she starts a Tuesday "partner board" post that a volunteer member takes over in week three.
+She runs only the matching action. Staff wait two hours before replying to non-urgent questions. She introduces pairs of members by name: two people both building their first dovetailed drawer, two parents asking about the family sessions. And she starts a Tuesday "spare hands" post, where members ask for help with a glue-up or a heavy lift, that a volunteer member takes over in week three.
 
 After four weeks the rate reads 0.21. Nothing was discounted and no campaign ran.
 
@@ -105,16 +105,16 @@ Open a blank sheet, add the four columns, and fill in last week's three numbers 
 ## Quiz
 
 ### Q1. A newsletter's subscriber count grew 20 percent this quarter, while its response rate fell below baseline for four straight weeks. What is the best reading?
-- [ ] Permission is strengthening, because the list is larger
+- [ ] Permission is strengthening, because the list is larger and more people are receiving each email
 - [ ] The stall rule does not apply to growing lists
-- [x] Permission is weakening: more people receive the emails but fewer choose to act, so the emails need to invite a response again
+- [x] Permission is weakening: more people receive the emails, fewer act
 - [ ] The publisher should send more often to raise the reply count
 
 **Why:** Permission is shown by people choosing to respond, not by list size. The matching action is a question-led message and pruning the inactive, not more volume.
 
 ### Q2. Referred share has stalled. Which response follows the scorecard?
-- [ ] Launch a refer-a-friend discount immediately
-- [x] Ask recent customers what they would tell a friend, then build the most repeated detail into every delivery
+- [ ] Launch a refer-a-friend discount immediately so that the number recovers this month
+- [x] Ask recent customers what they would tell a friend and standardize it
 - [ ] Post more often on social platforms
 - [ ] Replace the indicator with follower growth
 
@@ -123,7 +123,7 @@ Open a blank sheet, add the four columns, and fill in last week's three numbers 
 ### Q3. A course creator answers every community question personally within minutes, and members rarely reply to each other. Which indicator will show the problem, and what is the fix?
 - [ ] Response rate; send more emails
 - [ ] Referred share; add a testimonial page
-- [ ] None of the three; fast answers are always good service
-- [x] Member-to-member rate; hold back, introduce members to each other and hand a recurring ritual to a member
+- [ ] None of the three; fast personal answers are always good service and should continue
+- [x] Member-to-member rate; hold back and introduce members to each other
 
 **Why:** When every exchange runs through the leader, people are connected to the leader but not to each other. Stepping back and making introductions lets member-to-member interaction grow.

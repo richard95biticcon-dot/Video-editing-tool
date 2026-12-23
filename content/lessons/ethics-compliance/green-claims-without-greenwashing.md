@@ -33,7 +33,7 @@ Both say the same thing in different words: be specific, qualify, hold proof, an
 
 ## The Upgrade
 
-The guidance tells you what a good claim looks like. This method, which is this lesson's own working tool, gets you from a vague claim to a good one.
+Start from the vague claim you already have. The method below is this lesson's own working tool, and it rewrites that claim one part at a time.
 
 ### The four-part rewrite
 
@@ -121,7 +121,7 @@ Pick the one environmental claim that appears most often in your marketing. Fill
 
 **Why:** It names the attribute and its scope, and avoids extending a true statement about one part to the whole package.
 
-### Q2. A skincare brand removes every environmental word from its label but keeps a green leaf pattern, a kraft-paper box and the name Pure Earth. What is the right assessment?
+### Q2. A soap brand removes every environmental word from its label but keeps a green leaf pattern, a kraft-paper box and the name Pure Earth. What is the right assessment?
 - [x] The design and name still imply environmental benefits, so those implied claims need proof or the design needs to change
 - [ ] No claim is made because no environmental words are used
 - [ ] Only the kraft box matters, and only if it is not recyclable

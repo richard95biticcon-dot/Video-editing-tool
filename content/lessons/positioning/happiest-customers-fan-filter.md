@@ -62,7 +62,7 @@ who choose us because [reason fans give].
 Based on: [number] fans out of [number] customers.
 Confirm or break: the next five customers with these traits.
 Confirmed if at least 4 of 5 score 3+ on the fan filter within [period].
-Broken if 2 or fewer do. Review on [date].
+Broken if 2 or fewer do. If exactly 3 do, test five more. Review on [date].
 ```
 
 The date matters. It stops a guess from quietly hardening into company truth.
@@ -103,7 +103,7 @@ Open your customer list and add five columns, one per behaviour. Score your 20 m
 ## Quiz
 
 ### Q1. A customer praises you in every meeting, negotiated a 35 percent discount, has not bought anything extra in two years and has never referred anyone. How should you treat them in positioning work?
-- [ ] As a model customer, because their feedback is so positive
+- [ ] As a model customer, because their feedback is so consistently positive
 - [ ] As a fan, because they have stayed for two years
 - [x] As a friendly account that is left out of the pattern-finding
 - [ ] As a customer to drop, because they are unprofitable
@@ -111,10 +111,10 @@ Open your customer list and add five columns, one per behaviour. Score your 20 m
 **Why:** They score 1 of 5 on behaviour (stayed). Warm words do not show that your value was obvious or strong enough to act on, so they should not shape the position, though they remain a customer.
 
 ### Q2. You run the filter and find six fans out of 40 customers. Four of the six are dental practices. What is the right next move?
-- [ ] Rewrite the website for dental practices immediately
+- [ ] Rewrite the website for dental practices now, since two-thirds of fans is a clear majority
 - [ ] Ignore the pattern until you have 100 customers
 - [ ] Lower the fan threshold to 2 so the list gets longer
-- [x] Write a dated hypothesis and name five upcoming dental prospects who would confirm or break it
+- [x] Write a dated hypothesis and name five dental prospects to test it
 
 **Why:** Six fans is below the ten-fan line, so the pattern may be chance. A dated hypothesis with a clear test lets you act on it without betting the whole position.
 

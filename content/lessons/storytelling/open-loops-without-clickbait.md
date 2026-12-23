@@ -74,19 +74,19 @@ Compare each piece with your own recent average, not with an outside benchmark. 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerly sells payroll software to restaurants with 10 to 60 staff. Its marketer, Tomasz, writes a newsletter story with the subject line "The $9 mistake that cost a cafe owner her Saturday".
+*Hypothetical business; numbers are illustrative.* Ledgerly sells invoicing software to independent car repair garages with 3 to 15 staff. Its marketer, Tomasz, writes a newsletter story with the subject line "The $9 mistake that cost a garage owner her Saturday".
 
 His ledger for the first draft:
 
 | Loop | Opens | Closes | Answer |
 | --- | --- | --- | --- |
-| What was the $9 mistake? | Subject line | Line 31, after the demo link | One shift entered at the wrong rate |
-| Why did it cost a whole Saturday? | Line 2 | Line 14 | She recalculated 23 payslips by hand |
+| What was the $9 mistake? | Subject line | Line 31, after the demo link | One part entered at the wrong price |
+| Why did it cost a whole Saturday? | Line 2 | Line 14 | She corrected 23 invoices by hand |
 | Who is "the inspector"? | Line 9 | Never | (none) |
 
-Three problems, one per rule. The main loop opens on time but closes after the ask, so the demo link sits between the reader and the answer. Tomasz moves the reveal to line 12 and the link to line 20. "The inspector" was a leftover from an earlier draft; it fails rule three and is cut.
+Rule one passes: the main loop opens in the subject line. Rules two and three fail. The main loop closes after the ask, so the demo link sits between the reader and the answer. Tomasz moves the reveal to line 12 and the link to line 20. "The inspector" was a leftover from an earlier draft; it fails rule three and is cut.
 
-He then compares results with his last eight sends. Clicks on the demo link, now placed after the payoff, are a little above average, and unsubscribes are in the normal range. Two readers reply with their own payslip stories. He records the pattern in his notes: reveal by line 12, ask after.
+He then compares results with his last eight sends. Clicks on the demo link, now placed after the payoff, are a little above average, and unsubscribes are in the normal range. Two readers reply with their own invoice stories. He records the pattern in his notes: reveal by line 12, ask after.
 
 ## Common Mistakes
 
@@ -121,7 +121,7 @@ Take the last story-led email or post you published and build its loop ledger: e
 ### Q3. Your audience is restaurant owners who have never heard of a tax rule you want to write about. What does the gap theory suggest you do before posing your question?
 - [x] Give a little context so they know enough to notice what is missing
 - [ ] Withhold the name of the rule until the end
-- [ ] Open three separate questions to raise the odds one lands
+- [ ] Open three separate questions at once to raise the odds that one of them lands
 - [ ] Skip the question and present the rule as a list
 
 **Why:** A gap needs knowledge on either side of it; people are not curious about something they have no frame for.

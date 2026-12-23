@@ -78,20 +78,20 @@ One caution: the multiplier formula assumes the factor holds for later generatio
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* The Rooftop Brief is a free weekly newsletter for solar installers, earning money from sponsors. It gains subscribers through paid social ads at about $4 each and has a referral link in every issue. The editor has been describing referrals as "our viral engine".
+*Hypothetical business; numbers are illustrative.* Rooftop Circle is a free online community for solar installers, earning money from sponsors. It gains members through paid social ads at about $4 each, and every member has a personal invite link. The organizer has been describing invites as "our viral engine".
 
-The measurement uses the 1,000 subscribers who joined in March:
+The measurement uses the 1,000 members who joined in March:
 
-- 120 of them shared their referral link at least once.
-- Those shares produced 180 new subscribers.
+- 120 of them shared their invite link at least once.
+- Those shares produced 180 new members.
 - **Factor: 180 divided by 1,000 = 0.18.**
-- The median referred subscriber joined 24 days after their referrer did. **Cycle time: 24 days.**
+- The median invited member joined 24 days after their inviter did. **Cycle time: 24 days.**
 
-The factor is far below one, so this is an amplifier. The multiplier is 1 divided by 0.82, about 1.22. Every 1,000 subscribers bought through ads become roughly 1,220 over the following months. Effective cost per subscriber is $4 times 0.82, or $3.28.
+The factor is far below one, so this is an amplifier. The multiplier is 1 divided by 0.82, about 1.22. Every 1,000 members bought through ads become roughly 1,220 over the following months. Effective cost per member is $4 times 0.82, or $3.28.
 
-That changes two decisions. The editor stops forecasting as though referrals will carry growth when ad spend is cut; they will not. And the ad budget case improves, because the true cost per subscriber is lower than the dashboard shows.
+That changes two decisions. The organizer stops forecasting as though invites will carry growth when ad spend is cut; they will not. And the ad budget case improves, because the true cost per member is lower than the dashboard shows.
 
-Then the lever. Reading the data, most shares happen after a subscriber's fourth or fifth issue, which explains the 24-day cycle. The editor moves the referral ask into the welcome email, alongside the newsletter's most-forwarded past issue. Two months later the next cohort shows a factor of 0.21 and a cycle time of 9 days: a slightly larger total, arriving much sooner.
+Then the lever. Reading the data, most shares happen around a member's fourth week, which explains the 24-day cycle. The organizer moves the invite ask into the welcome message, alongside the community's most-saved discussion thread. Two months later the next cohort shows a factor of 0.21 and a cycle time of 9 days: a slightly larger total, arriving much sooner.
 
 ## Common Mistakes
 
@@ -123,9 +123,9 @@ Pick one loop. Write its input and cycle in one sentence, pull the counts for on
 **Why:** The multiplier moves only from about 1.43 to 1.49, while a cycle three times shorter delivers the amplification inside the quarter.
 
 ### Q3. Your referral loop has a factor of 0.25 and your paid channel is switched off to save money. What should you expect?
-- [x] Referral-driven signups shrink toward zero, because an amplifier needs another channel to feed it
+- [x] Referral signups shrink toward zero
 - [ ] Referrals keep growth steady at the current level
 - [ ] Growth accelerates because the loop is no longer diluted
 - [ ] The factor rises to compensate
 
-**Why:** Below one, each generation is smaller than the last, so without fresh inputs from a primary channel the loop fades out.
+**Why:** Below one, each generation is smaller than the last, so an amplifier with no primary channel feeding it fresh inputs fades out.

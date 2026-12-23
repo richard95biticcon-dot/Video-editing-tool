@@ -112,7 +112,7 @@ Sketch your flywheel with four to six components. On each arrow write a grade fr
 ## Quiz
 
 ### Q1. Your flywheel has five arrows. Four are graded A or B. The fifth, "happy customers lead to partner referrals", is graded D and has the smallest apparent gap ratio. What do you work on first?
-- [ ] The arrow with the largest gap ratio among the other four
+- [ ] The arrow with the largest gap ratio among the four proven ones
 - [ ] The arrow with the highest current rate
 - [x] The grade D arrow, to find out whether the link exists at all
 - [ ] All five equally
@@ -128,9 +128,9 @@ Sketch your flywheel with four to six components. On each arrow write a grade fr
 **Why:** The rule compares each arrow with its own reachable level; the second can double while the first can improve only slightly.
 
 ### Q3. A team fixes its weakest arrow and its rate doubles. What should happen next?
-- [ ] Keep optimizing the same arrow indefinitely
+- [ ] Keep optimizing the same arrow, since it has just shown it responds
 - [ ] Stop measuring, since the flywheel is now working
 - [ ] Add three new components to the wheel
-- [x] Re-measure every arrow, because a different link is now the weakest
+- [x] Re-measure every arrow before picking the next target
 
-**Why:** Removing one bottleneck moves the constraint elsewhere, so the numbers need redrawing before choosing the next experiment.
+**Why:** Removing one bottleneck makes a different link the weakest, so the numbers need redrawing before choosing the next experiment.

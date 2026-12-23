@@ -75,20 +75,20 @@ The practical tell is the pitch itself. If an offer leads with a price list, an 
 
 ## Worked Example
 
-*Hypothetical business; the scores are illustrative.* Tidewater Kayak Tours runs guided sea-kayak trips from a small harbour. The owner has four link opportunities this month.
+*Hypothetical business; the scores are illustrative.* Marrowfield Honey sells honey and runs beekeeping courses from a small farm. The owner has four link opportunities this month.
 
 | Opportunity | Rel. | Aud. | Edit. | Company | Want | Total |
 | --- | --- | --- | --- | --- | --- | --- |
-| A. Regional tourism board's outdoor activities listing | 2 | 2 | 1 | 2 | 2 | 9 |
-| B. Emailed offer: guest post on a general lifestyle blog, $150, "high authority" | 0 | 0 | 0 | 0 | 0 | 0 |
-| C. A coastal birdwatching blogger's page on ways to see seabird colonies | 1 | 1 | 2 | 2 | 1 | 7 |
-| D. Link swap with a tour operator abroad, on a partners page of 200 links | 1 | 0 | 0 | 0 | 0 | 1 |
+| A. Regional food producers' association directory | 2 | 2 | 1 | 2 | 2 | 9 |
+| B. Emailed offer: guest post on a general lifestyle blog, $150, "high authority" | - | - | - | - | - | Refused |
+| C. A regional baking blogger's page on cooking with local ingredients | 1 | 1 | 2 | 2 | 1 | 7 |
+| D. Link swap with a honey seller abroad, on a partners page of 200 links | 1 | 0 | 0 | 0 | 0 | 1 |
 
-A scores 9: the listing is vetted rather than hand-picked, so it loses one point, but holidaymakers use it to plan trips. Pursue.
+A scores 9: the listing is vetted rather than hand-picked, so it loses one point, but shoppers and chefs use it to find local producers. Pursue.
 
 B never reaches scoring: a price for a followed link is on the refusal list.
 
-C scores 7. The audience is small and the topic adjacent, but the blogger chooses every link. The owner sends one short email offering tide and landing-site notes for the seabird page.
+C scores 7. The audience is small and the topic adjacent, but the blogger chooses every link. The owner sends one short email offering notes on swapping honey for sugar in baking.
 
 D scores 1 and matches the link-exchange pattern. Skip.
 
@@ -108,7 +108,7 @@ Open your inbox or prospect list and pick the five most recent link opportunitie
 ### Q1. A marketing newsletter with a few thousand engaged subscribers in your exact niche offers to mention your guide. An SEO tool gives its site a low authority score. What should you do?
 - [ ] Decline, because the low authority score means the link has little value
 - [ ] Ask them to move the mention to a higher-authority site they know
-- [x] Pursue it, because it scores well on relevance, audience and editorial placement
+- [x] Pursue it: it is relevant, read and editorially chosen
 - [ ] Accept only if they agree to use your exact target keyword as anchor text
 
 **Why:** The rubric judges the link on what a real reader and editor would see, and this one is relevant, read and chosen. A vendor's authority estimate is only a tiebreaker.

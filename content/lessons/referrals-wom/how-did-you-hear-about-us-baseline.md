@@ -32,7 +32,7 @@ Knowing the gap exists does not fill it. Tracking has also become patchier since
 
 ### The question
 
-Place one optional open-text field immediately after purchase or signup (the confirmation page works well, because it cannot hurt conversion):
+Place one optional open-text field immediately after purchase or signup (the confirmation page works well, because the sale is already made, so the question cannot cost you one):
 
 ```text
 How did you hear about us?
@@ -120,8 +120,8 @@ Open your checkout, signup or intake form now and add the single open-text quest
 
 ## Quiz
 
-### Q1. A new customer writes: "My colleague Priya showed me hers, then I searched for you." Priya is on your customer list. Which code applies?
-- [ ] S, because the last step was a search
+### Q1. A new customer writes: "My colleague Marta showed me hers, then I searched for you." Marta is on your customer list. Which code applies?
+- [ ] S, because the last step before buying was a search, and the last step is the one to code
 - [ ] P, because a person was named
 - [x] C, because a matched existing customer prompted the purchase
 - [ ] O, because two sources were mentioned
@@ -129,7 +129,7 @@ Open your checkout, signup or intake form now and add the single open-text quest
 **Why:** When two sources appear, code the person, and a person you can match to your customer list is an existing customer.
 
 ### Q2. Month one shows a 55 percent word-of-mouth share from 11 answers out of 90 new customers. What is the right reading?
-- [ ] Word of mouth is your main channel
+- [ ] Word of mouth is your main channel, so you can safely shift budget towards it
 - [x] The response rate is too low to trust the share, so fix collection first
 - [ ] Advertising is not working
 - [ ] The coding scheme needs more categories

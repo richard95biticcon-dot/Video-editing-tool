@@ -59,7 +59,7 @@ So add a fifth, stricter test for your most important pages. Open the page's sou
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Tallyroot sells payroll software to restaurants. Its marketing site is a single-page application. The marketer tests four templates.
+*Hypothetical business; details are illustrative.* Clearstub sells payroll software to veterinary clinics. Its marketing site is a single-page application. The marketer tests four templates.
 
 | Template | 1 Rendered | 2 Links | 3 No waiting | 4 Mobile | Source view |
 | --- | --- | --- | --- | --- | --- |
@@ -68,10 +68,10 @@ So add a fifth, stricter test for your most important pages. Open the page's sou
 | Industry page | Pass | Fail | Pass | Fail | Fail |
 | Blog article | Pass | Pass | Pass | Pass | Pass |
 
-Seven of sixteen cells in the four checks fail, plus three of four source views. What the fails mean:
+Five of sixteen cells in the four checks fail, plus three of four source views. What the fails mean:
 
 - **Links (three templates).** The "Solutions" menu is built from clickable elements with no href. There is no open-in-new-tab option, and the 14 industry pages it leads to have no crawlable link from the main navigation. Brief: rebuild the menu with anchor elements.
-- **Pricing, check 3.** The plan comparison table is fetched only when someone presses "Compare plans". The phrase "tip pooling reports" is on screen after a click and nowhere in the rendered HTML. Brief: include the table in the page and collapse it visually.
+- **Pricing, check 3.** The plan comparison table is fetched only when someone presses "Compare plans". The phrase "locum pay reports" is on screen after a click and nowhere in the rendered HTML. Brief: include the table in the page and collapse it visually.
 - **Industry page, check 4.** A customer story of about 600 words was removed from the mobile layout to shorten it. Brief: keep it on mobile behind an expandable section.
 - **Source view.** The initial HTML is an empty container plus scripts on every template except the blog, which runs on a separate server-rendered system. Brief: prerender the three marketing templates.
 
@@ -100,8 +100,8 @@ Take your highest-value page. Write down three phrases from it, run the live tes
 **Why:** Rendered HTML reflects what Google sees after running scripts. The source view shows what a script-blind crawler gets, which is why critical content belongs in the first response.
 
 ### Q2. Your product reviews load when a shopper presses "Show reviews". The reviews do not appear in the rendered HTML. What should the brief ask for?
-- [ ] Remove the reviews, since hidden content is penalised
-- [x] Include the reviews in the page's HTML and collapse them visually
+- [ ] Remove the reviews from the page altogether, since any hidden content is penalised
+- [x] Include the reviews in the HTML and collapse them visually
 - [ ] Make the button larger so the crawler notices it
 - [ ] Add the reviews to the desktop layout only
 

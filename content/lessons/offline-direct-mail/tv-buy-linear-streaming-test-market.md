@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Two questions decide a first television campaign, and they are separate. Which way of buying fits the people who could buy from you? And how will you know it worked, given that much of television's effect arrives after the campaign ends? Answer the first with arithmetic and the second with a region you deliberately leave dark.
+Choosing how to buy television and proving that it worked are separate problems, and a first campaign has to solve both. The buying route comes down to arithmetic on how many households could buy from you. The proof needs a region you deliberately leave dark, because much of television's effect arrives after the campaign ends.
 
 ## The Baseline
 
@@ -89,13 +89,13 @@ Read three signals, each with its own clock:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Walk-In Clinics runs nine urgent-care clinics: five around one city, four around another of similar size and make-up. Almost any household might need a clinic this year, so the qualifying share is high and the rule points to linear broadcast. Had Northgate been promoting a sports-injury service to a small slice of households, the rule would have pointed to addressable.
+*Hypothetical business; numbers are illustrative.* Northgate Tyre & Service runs nine tyre-and-servicing centres: five around one city, four around another of similar size and make-up. Almost any household with a car will need tyres or a service this year, so the qualifying share is high and the rule points to linear broadcast. Had Northgate been promoting classic-car restoration to a small slice of households, the rule would have pointed to addressable.
 
 Northgate runs an eight-week local flight costing $48,000 in the first city and keeps the second dark.
 
 | Weekly average | Test: before | Test: during | Test: after | Dark: before | Dark: during | Dark: after |
 | --- | --- | --- | --- | --- | --- | --- |
-| Patient visits | 2,000 | 2,260 | 2,140 | 1,600 | 1,648 | 1,616 |
+| Customer visits | 2,000 | 2,260 | 2,140 | 1,600 | 1,648 | 1,616 |
 | Visit index | 1.00 | 1.13 | 1.07 | 1.00 | 1.03 | 1.01 |
 | Brand search index | 1.00 | 1.45 | 1.22 | 1.00 | 1.04 | 1.02 |
 
@@ -117,9 +117,9 @@ Write down your qualifying share as a percentage, with one line on how you estim
 ## Quiz
 
 ### Q1. A firm sells stairlift installation, relevant to perhaps 4 percent of households, and it can buy household data identifying likely buyers. Linear is quoted at $20 per thousand households and addressable at $90. Which is cheaper per thousand qualified households?
-- [ ] Linear, at $20
+- [ ] Linear, since $20 is less than a quarter of the addressable quote
 - [ ] They cost the same once reach is considered
-- [x] Addressable, since linear works out at $500 and addressable close to its quoted $90 if targeting is accurate
+- [x] Addressable: linear works out at $500, far above the $90 quote
 - [ ] It cannot be worked out without running a campaign
 
 **Why:** Dividing $20 by 0.04 gives $500 per thousand qualified households on linear. If the addressable data reaches mostly qualifying homes, its effective cost stays far below that.
@@ -133,9 +133,9 @@ Write down your qualifying share as a percentage, with one line on how you estim
 **Why:** The dark region shows what would have happened anyway. The lift is the difference between the indexes, here about one point.
 
 ### Q3. A test shows a clear sales gap during the flight that disappears completely in the first week after it ends, with brand search back to its starting level. What does the scale rule say?
-- [ ] Scale immediately, because the campaign drove sales
+- [ ] Scale immediately, because the gap during the flight proves the campaign drove sales
 - [ ] Double the budget to make the effect last
 - [ ] Ignore the AFTER period, since it had no advertising
-- [x] Do not scale yet; the effect looks like short-term activation, so revisit the creative or use a cheaper activation channel
+- [x] Do not scale yet; the effect looks like short-term activation
 
 **Why:** The rule requires part of the gap to persist. An effect that vanishes at once suggests the spots prompted immediate action without building memory, which other media can often do for less.

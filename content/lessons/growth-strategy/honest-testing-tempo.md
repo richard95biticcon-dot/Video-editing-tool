@@ -78,7 +78,7 @@ Your weekly tempo target becomes: measured tests your capacity allows, plus qual
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernbank Coffee is an online roaster with about 60 orders a week. The founder, Malik, set a goal of three A/B tests a week after reading about growth teams. Six weeks in he has eighteen "results", most contradicting each other.
+*Hypothetical business; numbers are illustrative.* Kiln Road Coffee is an online roaster with about 60 orders a week. The founder, Malik, set a goal of three A/B tests a week after reading about growth teams. Six weeks in he has eighteen "results", most contradicting each other.
 
 Capacity: 60 orders × 4 weeks = 240 conversions. A 50 percent lift needs 128, so he has one slot, with a little to spare. A 30 percent lift needs about 360, which is out of reach. A 20 percent lift would take over thirteen weeks.
 
@@ -115,13 +115,13 @@ Write down your average weekly conversions and run the capacity calculation for 
 - [ ] Rewording an unclear checkout button
 - [x] Removing the money-back guarantee from the sales page
 - [ ] Moving customer reviews higher on the product page
-- [ ] Fixing inconsistent product names across the site
+- [ ] Fixing product names that are spelled inconsistently across the site
 
 **Why:** Withdrawing a guarantee affects trust and is awkward to reverse once customers have seen it. The others are cheap and quick to undo.
 
 ### Q3. Your capacity calculation gives one measured slot per month for a 50 percent lift. Which idea deserves it?
-- [x] A restructured offer page that changes what people buy first and would be hard to unwind
-- [ ] A slightly different shade for the add-to-cart button
+- [x] A restructured offer page that would be hard to unwind
+- [ ] A slightly different shade of green for the add-to-cart button
 - [ ] A new footer layout
 - [ ] Swapping two testimonials on the home page
 

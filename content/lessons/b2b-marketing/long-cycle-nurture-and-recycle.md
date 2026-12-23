@@ -124,7 +124,7 @@ Pull the last 20 opportunities sales released without a win or a clear loss. Fro
 ## Quiz
 
 ### Q1. A seller releases an opportunity noting that the contact loved the product but could not get the operations and finance heads to engage. Which track fits?
-- [ ] R1, with evidence that the problem is costly
+- [ ] R1, with evidence of what the problem costs and what peer companies are doing about it
 - [ ] R4, with a quarterly check-in
 - [x] R3, with forwardable material and content aimed at the missing roles
 - [ ] X, because the deal failed

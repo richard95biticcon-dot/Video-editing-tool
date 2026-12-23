@@ -83,7 +83,7 @@ This is why a small channel whose viewers are mid-purchase can out-earn a large 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative and not a forecast.* Ledgerlight is a solo creator who teaches spreadsheet modelling to finance teams. The channel gets 60,000 views over 90 days.
+*Hypothetical business; numbers are illustrative and not a forecast.* Pivot Row is a solo creator who teaches spreadsheet modelling to finance teams. The channel gets 60,000 views over 90 days.
 
 | Stream | 90-day figure | Per 1,000 views |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ Open your analytics and your payment records for the last 90 days. Fill in a fou
 - [ ] Accept, since subscriber count is the industry standard
 - [x] Quote from the 5,000 median views at your chosen rate per thousand
 - [ ] Quote from your single best video
-- [ ] Refuse all sponsors until views match subscribers
+- [ ] Refuse all sponsors until your typical views catch up with your subscriber count
 
 **Why:** A sponsor is paying for the views the video will actually receive, and median recent views is the honest predictor.
 

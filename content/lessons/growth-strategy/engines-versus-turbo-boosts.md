@@ -119,18 +119,18 @@ List your ten most time-consuming marketing activities from the past ninety days
 ## Quiz
 
 ### Q1. A founder runs a giveaway every month. Each one brings 300 signups, and signups between giveaways stay near zero. How should the giveaway be classified?
-- [ ] An engine, because it repeats on a schedule
+- [ ] An engine, because it repeats on a schedule and reliably delivers
 - [ ] Fuel, because it produces users
-- [x] A boost, because results depend on fresh effort each time and the baseline does not rise
+- [x] A boost, because the baseline does not rise
 - [ ] A lubricant, because it improves conversion
 
-**Why:** Repetition does not make something self-sustaining; the stop-working test and the flat baseline both show it is a recurring boost.
+**Why:** Repetition does not make something self-sustaining, and each giveaway needs fresh effort; the stop-working test and the flat baseline both show it is a recurring boost.
 
 ### Q2. You are planning a product launch. Visitors will land on a page with a buy button and no email capture, and there is no follow-up for people who do not buy. What does the capture rule say?
 - [ ] Go ahead, because launches always create momentum
-- [ ] Go ahead but double the ad budget
+- [ ] Go ahead, but double the ad budget so enough visitors buy on the day
 - [ ] Cancel launches permanently
-- [x] Hold the launch until there is a way to record visitors and a sequence that works on them afterwards
+- [x] Hold it until visitors can be recorded and followed up
 
 **Why:** Questions 1 and 2 have no answer, so most of the attention the launch earns would be lost the moment it ends.
 

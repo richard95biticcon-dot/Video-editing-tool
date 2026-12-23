@@ -76,11 +76,11 @@ Repeat orders per week (north star)
 ├── Subscriber orders
 │   ├── Subscription opt-in rate at checkout      I  (11% of first orders)
 │   ├── Skip rate per delivery cycle              I  (18%)
+│   ├── Paused subscribers reactivated this week  I  (3 per week)
 │   └── Average subscriber lifetime               O  (takes months to read)
 │       └── Cancellations within the first two deliveries   I  (24%)
 └── One-off repeat orders
-    ├── Second order within 30 days of the first  I  (16%)
-    └── Paused subscribers reactivated this week  I  (3 per week)
+    └── Second order within 30 days of the first  I  (16%)
 ```
 
 "Average subscriber lifetime" fails the two-week test, so it becomes an outcome. Underneath sits a faster event: nearly a quarter of new subscribers cancel before their third bag. That passes, because around 25 new subscribers start every two weeks.
@@ -110,17 +110,17 @@ Draw your tree on one page: north star at the top, two levels of branches beneat
 **Why:** A vague reply to the Tuesday question means the metric is still a heading. She should decompose it into events such as "kickoff call held within five days of signing", where an action is clear.
 
 ### Q2. A gym lists "twelve-month member retention" as an input. It can influence retention through onboarding, but each reading takes a year. How should it be handled?
-- [ ] Keep it as an input because the gym can influence it
+- [ ] Keep it as an input, because onboarding gives the gym a lever on it
 - [ ] Remove it from the tree completely
 - [ ] Measure it monthly instead and treat that as a pass
-- [x] Relabel it as an outcome and find a faster event beneath it, such as visits in the first two weeks
+- [x] Relabel it as an outcome and find a faster event beneath it
 
-**Why:** It passes the first part of the input test but fails the two-week part. Outcomes stay visible on the tree, while experiments attach to the faster event that feeds them.
+**Why:** It passes the first part of the input test but fails the two-week part. Outcomes stay visible on the tree, while experiments attach to the faster event that feeds them, such as visits in the first two weeks.
 
 ### Q3. A backlog idea reads: "Launch a referral program to raise signups, activation and retention." What is the problem under the one-input rule?
-- [x] It names three targets, so nobody knows which number should move or where to look for the result
+- [x] It names three targets, so no single number decides the result
 - [ ] Referral programs never affect more than one metric
-- [ ] The idea is too ambitious for a small team
+- [ ] The idea is too ambitious for a small team to run in one quarter
 - [ ] It should name the north star instead of inputs
 
 **Why:** Each idea must target exactly one input. Forcing the choice sharpens the hypothesis and tells you in advance which metric decides whether the test worked.

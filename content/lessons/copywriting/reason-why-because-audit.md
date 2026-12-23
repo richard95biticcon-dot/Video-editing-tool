@@ -37,7 +37,7 @@ In 1978 Ellen Langer and two colleagues had someone approach people about to use
 
 Two cautions. It was a study of a brief favor between strangers, not of buying. And its own result contradicts the popular summary that the word "because" works by magic. The fair reading is that people accept a thin reason when little is at stake and examine the reason when a lot is.
 
-### The ask-size rule
+### The reason-weight rule
 
 | Size of ask | Examples | The reason must be |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ If you cannot write a true reason, the wording is not the problem. Change the of
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Pilates is opening a second studio. The launch email offers a founding membership at $129 a month instead of $169, for 80 people, closing on March 1, with a free pair of grip socks, and calls the teachers "the best in the city."
+*Hypothetical business; numbers are illustrative.* Tidewater Pilates is opening a second studio. The launch email offers a 12-month founding membership at $129 a month instead of $169, for 80 people, closing on March 1, with a free pair of grip socks, and calls the teachers "the best in the city."
 
 The audit:
 
@@ -87,7 +87,7 @@ The audit:
 - **Limit of 80.** Already explained by the lease figure. It is checkable in one sense: the offer page shows the count remaining and closes at zero.
 - **Deadline of March 1, no reason.** The owner admits the date was chosen to sound urgent. Offer changed: founding members vote on class times, and the timetable has to be fixed for the instructors by March 1. Now the date has a cause and a consequence.
 - **Bonus socks, small ask.** "Because the new studio's reformers need grip socks" is enough.
-- **"The best teachers in the city."** No reason is possible. Replaced with a claim that has one: every teacher has completed a comprehensive certification of 450 hours or more, which is why classes are capped at ten.
+- **"The best teachers in the city."** No reason is possible. Replaced with two claims that each have one. Every teacher holds a comprehensive certification of 450 hours or more, which the studio lists by name. And classes are capped at ten because one teacher cannot watch more reformers than that at once.
 
 ## Common Mistakes
 
@@ -103,7 +103,7 @@ Take your current offer and write five lines: one claim, the price, any discount
 
 ## Quiz
 
-### Q1. Your sales page for a $3,000 program says "Enrollment closes Friday because spots are limited." Judged by the ask-size rule, what is wrong?
+### Q1. Your sales page for a $3,000 program says "Enrollment closes Friday because spots are limited." Judged by the reason-weight rule, what is wrong?
 - [ ] Nothing; the sentence contains a because
 - [ ] The deadline should be moved to Sunday
 - [x] A large ask needs a specific, checkable reason, and "spots are limited" restates the limit without explaining it
@@ -113,16 +113,16 @@ Take your current offer and write five lines: one claim, the price, any discount
 
 ### Q2. You want to run a 20 percent discount but cannot find any true reason for it. What does the lesson say to do?
 - [ ] Write "for a limited time only" and leave it there
-- [x] Change the offer so that it has a real reason, or drop the discount
+- [x] Change the offer so it has a real reason, or drop it
 - [ ] Invent a plausible story, since customers expect one
 - [ ] Add the word "because" followed by a compliment to the reader
 
 **Why:** When no true reason exists the offer is the problem, not the wording. An invented reason is deception and damages every later offer.
 
 ### Q3. What is the most accurate takeaway from the copy-machine study for copywriters?
-- [ ] Adding the word "because" raises compliance in any situation
+- [ ] Adding the word "because" raises compliance in any situation, whatever follows it
 - [ ] Reasons do not matter when the request is large
 - [ ] People never notice whether a reason makes sense
-- [x] A thin reason may pass for a trivial request, but a bigger request needs a reason with real content
+- [x] A thin reason can pass for a small request; a big one needs real content
 
 **Why:** In the study the empty reason worked only for the small favor. For the large one, only a genuine reason beat giving no reason.

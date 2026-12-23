@@ -111,7 +111,7 @@ The published version: "For two people, three meals a week, Saltmarsh costs $9.5
 
 ## Action Step
 
-Open your existing comparison page or sales-deck slide. Add two columns: source and date captured. Fill them for every competitor cell you can verify from a public page today, and strike through each cell you cannot. Then note which of your buyers' five most-asked attributes are missing from the table.
+Open your existing comparison page or sales-deck slide; if you have none, start a comparison sheet for the competitor buyers mention most. Add two columns: source and date captured. Fill them for every competitor cell you can verify from a public page today, and strike through each cell you cannot. Then note which of your buyers' five most-asked attributes are missing from the table.
 
 ## Quiz
 
@@ -119,12 +119,12 @@ Open your existing comparison page or sales-deck slide. Add two columns: source 
 - [ ] Leave the table, since every cell in it is accurate
 - [x] Add the integrations row and show the competitor winning it
 - [ ] Add a footnote saying other features may differ
-- [ ] Remove the competitor's name so the omission matters less
+- [ ] Remove the competitor's name from the table so that the omission matters less
 
 **Why:** Under the materiality rule, the attributes buyers ask about most belong in the table whoever wins. Leaving out a material row misleads through the overall impression.
 
 ### Q2. A competitor's lawyer writes claiming your price comparison is false. Your sheet shows their price was captured from their site five weeks ago, and they changed it two weeks ago. What is the right response?
-- [ ] Ignore the letter because the figure was accurate when captured
+- [ ] Ignore the letter, because the figure was accurate on the date shown in your sheet
 - [ ] Reply that comparative advertising is legal and take no action
 - [ ] Delete the comparison permanently and never compare again
 - [x] Correct the cell promptly, update the date, and reply with the revised sheet

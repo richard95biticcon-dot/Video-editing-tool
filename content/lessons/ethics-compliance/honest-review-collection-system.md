@@ -85,9 +85,9 @@ Check both every quarter, so you see the problem before a platform or regulator 
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Northgate Heating & Air installs and repairs home heating systems. Technicians have been told to hand over a review card "when the visit went well."
+*Hypothetical business; all figures are illustrative.* Northgate Auto Care services and repairs cars. Mechanics have been told to hand over a review card "when the visit went well."
 
-Last quarter: 460 completed jobs, 138 cards handed out. Request coverage = 138 ÷ 460 = 30%. Of 52 resulting reviews, 51 were five-star, which is 98%. Meanwhile 41 jobs needed a return visit to fix something, a callback rate of 41 ÷ 460 = 8.9%. Nearly one job in eleven went wrong and almost none of that shows in the reviews: gating, done politely by technicians.
+Last quarter: 460 completed jobs, 138 cards handed out. Request coverage = 138 ÷ 460 = 30%. Of 52 resulting reviews, 51 were five-star, which is 98%. Meanwhile 41 cars came back to have the same job put right, a callback rate of 41 ÷ 460 = 8.9%. Nearly one job in eleven went wrong and almost none of that shows in the reviews: gating, done politely by mechanics.
 
 The owner replaces the cards with a text message sent two days after every job closes, with no incentive.
 
@@ -117,7 +117,7 @@ Work out last quarter's request coverage: customers asked for a review divided b
 ## Quiz
 
 ### Q1. A salon's booking app asks clients to rate their visit out of five. Those who choose four or five see a link to the public review page; the rest see a private feedback form. What is the problem?
-- [ ] Nothing, since every review posted is genuine
+- [ ] Nothing, since every review that reaches the public page is genuine
 - [ ] The app should ask for a rating out of ten to be fair
 - [x] It is review gating: the public page is filtered by sentiment
 - [ ] Private feedback forms are prohibited outright
@@ -136,6 +136,6 @@ Work out last quarter's request coverage: customers asked for a review divided b
 - [ ] The system is healthy because coverage is high
 - [ ] Customers who return products simply do not write reviews, so nothing needs checking
 - [ ] You should stop asking for reviews until returns fall
-- [x] Something after the request is filtering reviews, so inspect moderation, routing and removal
+- [x] Something after the request is filtering reviews; inspect moderation and removal
 
 **Why:** High coverage rules out selective asking, yet the distribution still does not match an unfilterable signal. The next place to look is what happens between a review being written and being displayed.

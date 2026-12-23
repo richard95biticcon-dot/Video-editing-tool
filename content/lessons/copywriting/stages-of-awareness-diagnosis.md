@@ -79,7 +79,7 @@ If two stages arrive through clearly separate entry points, such as a branded se
 
 1. **Name the entry point.** Write one line: who is reading and how they arrived.
 2. **Gather evidence for the five questions.** Ten real search terms, five enquiry messages and notes from three sales calls are enough to start.
-3. **Mark each question yes or no**, with the evidence beside it. No evidence means no.
+3. **Record the answers** with the evidence beside each: yes or no for questions 2, 4 and 5, a short note for 1 and 3. No evidence means no.
 4. **Read off the stage** using the backwards rule.
 5. **Choose the opening that stage allows** from the baseline table, and delete any first-screen sentence that assumes knowledge the reader lacks.
 6. **Check for a mix.** If the evidence splits, apply the mixed-audience rule and place the early route.

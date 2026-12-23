@@ -67,20 +67,20 @@ Use whatever you can split by geography: searches for your name by town in your 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Physio runs clinics in two similar towns, Marlow Quay and Penhale. It has $1,500 a month for outdoor in Marlow Quay. Penhale gets nothing and serves as the control.
+*Hypothetical business; numbers are illustrative.* Tidewater Cycles runs bike repair workshops in two similar towns, Marlow Quay and Penhale. It has $1,500 a month for outdoor in Marlow Quay. Penhale gets nothing and serves as the control.
 
 The rep's proposal is a single large digital board on the bypass for $1,400 a month, shared with five other advertisers. The owner sorts the options instead.
 
 | Site | Cell | Message | Monthly cost |
 | --- | --- | --- | --- |
-| Projecting sign and window panel at the clinic | Directional | "Tidewater Physio. Walk in today." | $60 (spread over a year) |
-| Poster inside the leisure centre next door | Closer | "Sore after training? Fifteen-minute assessment, next door, $20." | $120 |
-| Two panels on the rail platform, six-month term | Explainer | 90 words on desk-related back pain, with a QR code keyed RP1 to a booking page | $700 |
-| One bus-rear on the main commuter route | Awareness | "Back pain? Tidewater Physio." | $450 |
+| Projecting sign and window panel at the workshop | Directional | "Tidewater Cycles. Repairs while you wait." | $60 (spread over a year) |
+| Poster inside the leisure centre next door | Closer | "Gears slipping? Fifteen-minute safety check, next door, $20." | $120 |
+| Two panels on the rail platform, six-month term | Explainer | 90 words on getting a commuter bike ready for winter, with a QR code keyed RP1 to a booking page | $700 |
+| One bus-rear on the main commuter route | Awareness | "Bike repairs. Tidewater Cycles." | $450 |
 
 Total: $1,330. The bypass board is dropped: far, short dwell, and it would have taken the whole budget for one sixth of a screen's time.
 
-After twelve weeks, monthly new-patient bookings in Marlow Quay rose from 41 to 58. In Penhale they rose from 38 to 43. Lift: (58 − 41) − (43 − 38) = 12 bookings a month. Only 4 of those came through the RP1 code, so a code-only count would have missed two thirds of the effect. With one pair of towns this is an indication, not proof; the owner keeps the sites for the full term and watches whether the gap holds.
+After twelve weeks, monthly repair bookings in Marlow Quay rose from 41 to 58. In Penhale they rose from 38 to 43. Lift: (58 − 41) − (43 − 38) = 12 bookings a month. Only 4 of those came through the RP1 code, so a code-only count would have missed two thirds of the effect. With one pair of towns this is an indication, not proof; the owner keeps the sites for the full term and watches whether the gap holds.
 
 ## Common Mistakes
 
@@ -99,13 +99,13 @@ Sketch your catchment on a sheet of paper. Mark your location and every place wi
 - [ ] The motorway board, because audience size matters most
 - [ ] Neither; outdoor cannot be measured
 - [ ] The motorway board, with a QR code added
-- [x] The approach-road board, as a directional site reaching people who can act within minutes
+- [x] The approach-road board, as a directional site
 
 **Why:** The matrix says to fund near cells first. A directional site catches people at the point of purchase, where the last exposure is worth the most.
 
 ### Q2. You have a poster panel in a hospital car park's pay-station queue, where people wait several minutes, some distance from your premises. What should the creative be?
 - [x] Longer copy with a clear reason to act and a keyed scannable code
-- [ ] Your name and three words, as on a roadside board
+- [ ] Your name and three words in large type, exactly as you would run on a roadside board
 - [ ] A logo only, to build familiarity
 - [ ] A turn-left arrow
 

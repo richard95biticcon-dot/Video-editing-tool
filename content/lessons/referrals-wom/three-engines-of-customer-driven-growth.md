@@ -42,7 +42,7 @@ The Five Ts describe one activity. In practice there are three engines, and trea
 | **Requested referrals** | A customer introduces someone because you asked, at the right moment | Whoever holds the customer relationship | Introductions received per ask made |
 | **Product-driven invites** | A customer brings others in because using the product involves them | Whoever builds the product | Invites sent per active user, and the share accepted |
 
-Notice the owners. Talk is an operations job. Referrals are a relationship job. Virality is a product job. One person told to "own word of mouth" across all three owns none of them.
+Notice the owners. Talk is an operations job. Referrals are a relationship job. Virality, meaning growth that comes from the product itself pulling new users in, is a product job. One person told to "own word of mouth" across all three owns none of them.
 
 ### The three-question decision rule
 
@@ -106,7 +106,7 @@ Take a sheet of paper. Write your three scores with one line of evidence beside 
 ## Quiz
 
 ### Q1. A bookkeeping firm for dentists scores 0 on visibility, 2 on contact with similar buyers and 0 on better-with-others. What should it build first?
-- [ ] A shareable "books closed" badge for social media
+- [ ] A shareable "books closed" badge clients can post on social media
 - [x] A routine for asking satisfied clients for introductions
 - [ ] An invite-a-colleague feature in the client portal
 - [ ] Branded merchandise for client waiting rooms
@@ -114,10 +114,10 @@ Take a sheet of paper. Write your three scores with one line of evidence beside 
 **Why:** Use is invisible and the service is not improved by other clients, but dentists meet other dentists often, so requested referrals fit.
 
 ### Q2. A founder says "our product is viral because every account page has an invite button." What is the right test?
-- [ ] Whether the button is above the fold
+- [ ] Whether the button sits high enough on the page that most customers see it
 - [ ] Whether the invite carries a discount
 - [ ] Whether customers say they like the product
-- [x] Whether a customer gets noticeably more value once other people are using it with them
+- [x] Whether customers get more value once others use it with them
 
 **Why:** Product-driven invites only work when other people are part of the value; a button on a single-player product is a referral request in disguise.
 

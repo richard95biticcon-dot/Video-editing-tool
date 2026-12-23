@@ -29,7 +29,7 @@ Marketers have long applied this to third parties. It is established practice to
 
 ## The Upgrade
 
-AI assistants add a new simplifier. They compress whatever is publicly written about you into a few sentences, and they do it for buyers who may never click through. How any particular assistant builds its answer is not something you can see, and it will change. The durable principle is the one Ries and Trout described: inconsistent input produces a blurred label. So the upgrade, which is my own procedure, is an audit of the output and a fix aimed at the input.
+AI assistants add a new simplifier. They compress whatever is publicly written about you into a few sentences, and they do it for buyers who may never click through. How any particular assistant builds its answer is not something you can see, and it will change. The durable principle is the one Ries and Trout described: inconsistent input produces a blurred label. So the upgrade is a procedure of this lesson's own: an audit of the output and a fix aimed at the input.
 
 ### The three-question audit
 
@@ -98,7 +98,7 @@ On the main software directory, Wardwell is listed under "Employee Scheduling", 
 
 **Fix.** Standard lines are written: "rota software for care homes"; "unlike general scheduling apps, which only fill shifts"; "Wardwell checks every shift against your required staffing ratio and skills mix before the rota goes out". Nine of the eleven places are updated within a fortnight. The directory agrees to add a care-sector category. Customers are invited to leave a review and asked only to describe how they use the product.
 
-**Next quarter.** The same 12 prompts: category matches in 8 of 12 (67 percent), and the ratio check is mentioned in 6 (50 percent). The two unedited places are next.
+**Next quarter.** The same four prompts on the same three assistants, 12 answers again: category matches in 8 of 12 (67 percent), and the ratio check is mentioned in 6 (50 percent). The two unedited places are next.
 
 ## Common Mistakes
 
@@ -130,9 +130,9 @@ Write your intended category, alternatives and difference in three lines. Ask on
 **Why:** Buyers often ask category questions, not name questions. Absence there means third-party and owned sources do not connect you clearly with that category and buyer.
 
 ### Q3. A colleague suggests giving customers a discount for posting five-star reviews containing an exact sentence about your differentiator. Why is this the wrong fix?
-- [ ] Reviews have no influence on how you are described
+- [ ] Reviews have no influence on how assistants or directories end up describing you
 - [ ] Discounts are too expensive
 - [ ] The sentence should be longer
-- [x] Rewarding praise and scripting customers' words is deceptive; ask for honest reviews about how they use the product instead
+- [x] It rewards praise and scripts customers' words, which is deceptive
 
 **Why:** Incentivised, scripted praise misleads buyers and may breach review-site rules and consumer law, which varies by country. Honest reviews describing real use support the position without deception.

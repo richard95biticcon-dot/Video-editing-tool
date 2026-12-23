@@ -77,7 +77,7 @@ The real deadline is the calendar. Where Spoke Union operates, the clocks go bac
 - **Us:** Amara, a member and hospital porter, tells how she stopped riding every November for four years and took the bus, until two colleagues rode her route with her one dark evening. She has not missed a winter since.
 - **Now:** twelve guided dark-commute rides run in the two weeks before the clocks change, each capped at ten riders because that is what two ride leaders can look after. Pick one and book a place before that Sunday.
 
-The message goes to 3,000 people. It draws fewer likes than the previous launch post, and 186 bookings, a commitment rate of 6.2 percent. The earlier launch, a values-led announcement with three different calls to action, had produced 31 sign-ups from the same list, about 1 percent.
+The message goes to 3,000 people. It draws fewer likes than the previous launch post, and 108 bookings, a commitment rate of 3.6 percent. The earlier launch, a values-led announcement with three different calls to action, had produced 31 sign-ups from the same list, about 1 percent.
 
 ## Common Mistakes
 
@@ -93,18 +93,18 @@ Write the story of now for your next launch or community message in three lines:
 ## Quiz
 
 ### Q1. A launch post gets hundreds of warm comments and almost no sign-ups. According to the diagnostic table, what should you rewrite first?
-- [ ] The story of self, with more detail about the founder
+- [ ] The story of self, adding more detail about why the founder cares
 - [x] The story of now, reducing it to one action with one date
-- [ ] The story of us, replacing the member with a values list
+- [ ] The story of us, choosing a member closer to the audience
 - [ ] Nothing, because high engagement shows it worked
 
 **Why:** High applause with low commitment means people were moved but not given a clear, single choice to act on.
 
 ### Q2. Which of these deadlines passes the removal test?
 - [ ] A bonus that expires when a countdown timer you control reaches zero
-- [ ] A launch price described as ending soon, with no date set
+- [ ] A launch price described as ending soon, with the exact date still to be decided
 - [ ] A limit of 500 places on a digital download
-- [x] A training plan that must start this week to be finished before a fixed race date
+- [x] A training plan that must start this week to finish before a fixed race date
 
 **Why:** The race date exists whether or not the promotion does; the other three are constraints the seller created and could remove.
 

@@ -53,7 +53,7 @@ Constant punch-in zooms, whooshes and flashing words create motion, and motion c
 
 ### Measure it
 
-Opinion will not settle this, so compare. For one format, publish a plain cut and a busy cut of comparable videos, then look at average percentage viewed and the retention curve for each. One pair proves little because distribution is noisy; repeat it across several videos before you change how you edit. The lesson Judge Batches, Not Videos explains why.
+Opinion will not settle this, so compare. For one format, publish a plain cut and a busy cut of comparable videos, then look at average percentage viewed and the retention curve for each. One pair proves little because distribution is noisy; repeat it across several videos before you change how you edit. The lesson Judge Batches, Not Videos: Avoid Learning the Wrong Lesson from One Viral Hit explains why.
 
 ## How to Apply It
 
@@ -67,13 +67,13 @@ Opinion will not settle this, so compare. For one format, publish a plain cut an
 
 ## Worked Example
 
-*Hypothetical business; figures are illustrative.* Tidewater Roasters sells coffee subscriptions and posts brew guides. A 40-second pour-over video has 31 changes on screen: 14 cuts, 9 punch-in zooms, 5 sound effects and 3 animated stickers.
+*Hypothetical business; figures are illustrative.* Ironbark Cookware sells pans online and posts care guides. A 40-second video on seasoning a carbon-steel pan has 31 changes on screen: 14 cuts, 9 punch-in zooms, 5 sound effects and 3 animated stickers.
 
-The founder walks the timeline. Of the 14 cuts, 11 remove waiting (water heating, coffee dripping) and pass on pace. Two jump from a wide shot to a close-up where the kettle moves from the left edge to the right; those fail clarity and are reframed so the kettle stays centred. One cut chops off the first sip and the grin that follows. That is the only emotional beat in the video, so the full two seconds go back in.
+The founder walks the timeline. Of the 14 cuts, 11 remove waiting (the pan heating, the oil starting to smoke) and pass on pace. Two jump from a wide shot to a close-up where the pan moves from the left edge to the right; those fail clarity and are reframed so the pan stays centred. One cut chops off the first egg sliding across the finished pan and the grin that follows. That is the only emotional beat in the video, so the full two seconds go back in.
 
-Of the nine zooms, two survive: one makes the scale reading legible, one shows the colour of the bloom. Seven had no answer. All five sound effects and all three stickers go.
+Of the nine zooms, two survive: one makes the burner dial legible, one shows the colour of the seasoned surface. Seven had no answer. All five sound effects and all three stickers go.
 
-The strip test shows the plain version holds together, which says the script was sound. Over the next six brew guides, Tidewater alternates styles. In this illustration the plain cuts average 61 percent viewed and the busy cuts 58 percent: no meaningful gap, but the plain cuts take half the editing time. The decision is to edit plain and spend the saved hour on the script.
+The strip test shows the plain version holds together, which says the script was sound. Over the next six care guides, Ironbark alternates styles. In this illustration the plain cuts average 61 percent viewed and the busy cuts 58 percent: no meaningful gap, but the plain cuts take half the editing time. The decision is to edit plain and spend the saved hour on the script.
 
 ## Common Mistakes
 

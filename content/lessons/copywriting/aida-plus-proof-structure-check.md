@@ -86,7 +86,7 @@ Proof-first means the evidence *is* the attention step: a result, a demonstratio
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Quill & Rivet is a resume-writing service for mid-career engineers, charging $350. The founder's sales page has eight paragraphs. Coded, they read:
+*A hypothetical service, used only to show the check.* Quill & Rivet is a resume-writing service for mid-career engineers, charging $350. The founder's sales page has eight paragraphs. Coded, they read:
 
 ```text
 1  A   Headline: "A resume that gets engineers interviews"
@@ -106,15 +106,16 @@ Next, the chooser. Engineers have seen many resume services promise interviews, 
 Revised order:
 
 ```text
-1  A/P  Headline over a before-and-after of a single resume line
-2  V    The advantage: your work described the way hiring managers read it
-3  P    Two client comments, placed here
-4  G    The process, what is included, the price beside a weekend of your time
-5  P    The 30-day rewrite guarantee
-6  X    Book your intake call
+1  A  Headline: "One line from an engineer's resume, before and after"
+2  P  The before-and-after of that single line
+3  V  The advantage: your work described the way hiring managers read it
+4  P  Two client comments, placed here
+5  G  The process, what is included, the price beside a weekend of your time
+6  P  The 30-day rewrite guarantee
+7  X  Book your intake call
 ```
 
-The founder's origin story is cut to one sentence inside paragraph 4, where it explains why the process starts with an interview. No new claims were written. The page simply shows its evidence before asking for belief.
+The string is now `A P V P G P X`. The founder's origin story is cut to one sentence inside paragraph 5, where it explains why the process starts with an interview. No new claims were written. The page simply shows its evidence before asking for belief.
 
 ## Common Mistakes
 

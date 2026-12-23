@@ -64,7 +64,7 @@ links per hundred emails = (links earned / emails sent) x 100
 ```
 
 - **4 or more:** continue to the next batch.
-- **1 to 3:** pause. Change the pitch or the asset before sending more.
+- **Above 0 but below 4:** pause. Change the pitch or the asset before sending more.
 - **0 after 50 emails:** stop. The reason to switch is not strong enough.
 
 These thresholds are a working starting point, not an industry benchmark. Set your own once you have two campaigns of data. Decide the number before you start, so a weak campaign ends instead of dragging on.
@@ -108,7 +108,7 @@ Repeating the log on two similar pages adds 36 more Tool linkers, giving 60 pros
 - **Batch 1:** 30 emails, 3 links. 3 / 30 x 100 = 10 per hundred. Continue.
 - **Batch 2:** 30 emails, 1 link. 1 / 30 x 100 = 3.3 per hundred. Pause.
 
-Overall: 4 links from 60 emails, or 6.7 per hundred. The prospect list for this reason is now used up, and the second batch fell into the revise band, so the campaign ends there. The marketer does not pitch the 41 Stat linkers, because the spreadsheet gives them nothing.
+Overall: 4 links from 60 emails, or 6.7 per hundred. The prospect list for this reason is now used up, and the second batch fell into the pause band, so the campaign ends there. The marketer does not pitch the 41 Stat linkers, because the spreadsheet gives them nothing.
 
 ## Common Mistakes
 
@@ -142,7 +142,7 @@ Pick one well-linked competing page in your field. Open ten of the pages linking
 ### Q3. A site lists the competitor's page as one of twelve recommended resources on a links page. How should you approach it?
 - [ ] Ask them to replace the competitor's link with yours
 - [ ] Skip it, because list pages never add links
-- [x] Ask to be added to the list, and only if your page genuinely fits it
+- [x] Ask to be added, if your page fits the list
 - [ ] Offer to pay a small fee for inclusion
 
 **Why:** A list entry is not a link you can beat; lists grow by addition. Asking for a swap is an unreasonable request, and paying for the link breaches search engine link policies.

@@ -71,9 +71,9 @@ It costs an hour, and it may help agents that choose to read it. Its effect on v
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Saltmarsh Kitchen sells a meal-plan membership. Free recipes bring in new members; plans under /members/ are the paid product.
+*Hypothetical business; numbers are illustrative.* Stitchwise sells a sewing-pattern membership. Free tutorials bring in new members; patterns under /members/ are the paid product.
 
-**Policy:** block training crawlers, since the content is what it sells; allow search-index crawlers and user-triggered fetchers on free recipes; disallow /members/ for all.
+**Policy:** block training crawlers, since the content is what it sells; allow search-index crawlers and user-triggered fetchers on free tutorials; disallow /members/ for all.
 
 ```text
 User-agent: GPTBot
@@ -97,9 +97,9 @@ Similar groups follow for the other operators in the inventory.
 
 - The documented training crawler made 14 requests, all for robots.txt. Policy followed.
 - The search-index crawler made 420 requests, but 60 returned 403. That is 14 percent of an allowed agent's requests refused. The cause was a bot-protection rule on the CDN; an exception fixes it.
-- An undocumented agent made 310 requests to recipe pages and never requested robots.txt. It is blocked at the CDN.
+- An undocumented agent made 310 requests to tutorial pages and never requested robots.txt. It is blocked at the CDN.
 
-Without the log check, Saltmarsh would have believed its policy was working while an allowed crawler was being turned away and an unknown one was reading everything.
+Without the log check, Stitchwise would have believed its policy was working while an allowed crawler was being turned away and an unknown one was reading everything.
 
 ## Common Mistakes
 
@@ -118,7 +118,7 @@ Open your robots.txt and list every AI user agent it mentions. Next to each, wri
 ### Q1. A consultancy whose website exists to win clients has blocked every AI user agent to keep its articles out of model training. What is the main consequence?
 - [ ] Its Google rankings will fall
 - [ ] Nothing changes, because robots.txt does not apply to AI agents
-- [x] Assistants that search the web can no longer retrieve or cite its pages
+- [x] Search-backed assistants can no longer cite its pages
 - [ ] Its articles will be removed from models that were already trained
 
 **Why:** Blocking search-index crawlers and user-triggered fetchers along with training crawlers removes the site from search-backed answers, which is the visibility a marketing site wants.
@@ -134,7 +134,7 @@ Open your robots.txt and list every AI user agent it mentions. Next to each, wri
 ### Q3. A colleague proposes spending the quarter's SEO budget on a detailed llms.txt because "it gets you into AI answers". What is the accurate position?
 - [ ] Agree, since llms.txt is now a required standard
 - [ ] Refuse, since llms.txt is harmful to rankings
-- [ ] Agree, provided robots.txt blocks all crawlers first
-- [x] It is a cheap optional step with unproven effect, so do it quickly if at all and put the budget into access policy and content
+- [ ] Agree, provided robots.txt is changed to block all AI crawlers first
+- [x] It is optional and unproven, so keep it small
 
 **Why:** llms.txt is a proposal, not an adopted standard with demonstrated impact, so it should not displace work with clearer value.

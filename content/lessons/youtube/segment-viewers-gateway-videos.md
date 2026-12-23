@@ -77,19 +77,19 @@ A note on certainty: these are signs, not proof. Privacy limits mean you cannot 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Casa Verbo is a small online Spanish school selling group classes. Its channel has 60 videos. The founder has been making more "phrases for travel" videos because one of them has 140,000 views.
+*Hypothetical business; numbers are illustrative.* Six String Room is a small online guitar school selling group classes. Its channel has 60 videos. The founder has been making more quick-fix videos because one of them, on tuning, has 140,000 views.
 
 The segment review tells a different story. Channel medians: 55 percent new viewers, 0.9 percent end-screen click rate, 3 subscribers per 1,000 views.
 
 | Video | Views | New share | End-screen clicks | Subs per 1,000 | Score |
 | --- | --- | --- | --- | --- | --- |
-| 50 Travel Phrases | 140,000 | 88% | 0.3% | 1.1 | 1 |
-| Why Ser and Estar Finally Make Sense | 22,000 | 71% | 2.4% | 9.0 | 3 |
+| Tune a Guitar Without a Tuner | 140,000 | 88% | 0.3% | 1.1 | 1 |
+| Why Barre Chords Finally Make Sense | 22,000 | 71% | 2.4% | 9.0 | 3 |
 | Student Q&A, Episode 12 | 3,500 | 12% | 1.5% | 0.8 | 1 |
 
-The travel video is one-time traffic: mostly search viewers preparing for a holiday, with no reason to keep learning. The grammar explainer is a gateway. Its new viewers arrive from suggested videos beside larger language channels, click on to the next lesson, and subscribe at three times the median. The Q&A is a loyalty video and should be judged as one.
+The tuning video is one-time traffic: mostly search viewers who need an instrument in tune today, with no reason to stay once it is. The barre chord explainer is a gateway. Its new viewers arrive from suggested videos beside larger guitar channels, click on to the next lesson, and subscribe at three times the median. The Q&A is a loyalty video and should be judged as one.
 
-The new plan: a "finally make sense" series on por and para, the subjunctive and the past tenses, each ending with a hand-off to the next. The travel video stays up and gets an end screen pointing to the ser and estar lesson.
+The new plan: a "finally make sense" series on strumming patterns, the pentatonic scale and reading tablature, each ending with a hand-off to the next. The tuning video stays up and gets an end screen pointing to the barre chord lesson.
 
 ## Common Mistakes
 
@@ -97,7 +97,7 @@ The new plan: a "finally make sense" series on por and para, the subjunctive and
 - **Judging a loyalty video by new-viewer numbers.** Different job, different measure. Ask whether returning viewers watched it.
 - **Segmenting once.** Viewer mix shifts with every upload. Review monthly.
 - **Too many segments.** Slicing by age, country, device and hour produces a report and no decision. Start with the three cuts above.
-- **Calling a gateway from one sign.** A high new-viewer share alone describes the travel-phrases video too. Require the onward signs.
+- **Calling a gateway from one sign.** A high new-viewer share alone describes the tuning video too. Require the onward signs.
 
 ## Action Step
 
@@ -116,7 +116,7 @@ Pick your five most-viewed videos from the past year. For each, write down new-v
 ### Q2. A video has modest views, an above-median new-viewer share, strong onward viewing and high subscribers per 1,000 views. What do you do next?
 - [x] Make a sequel and a neighboring video, and link to it from related uploads
 - [ ] Ignore it because the view count is small
-- [ ] Change its title to chase more search traffic
+- [ ] Change its title to chase more search traffic, since modest views show the packaging is failing
 - [ ] Wait a year to see whether views rise
 
 **Why:** It scores three out of three, which marks a gateway. The rule is to plan from gateways, whatever their raw view count.

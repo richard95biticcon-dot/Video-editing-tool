@@ -69,15 +69,15 @@ Search Console's page indexing report lists non-indexed URLs by reason. Most are
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbourline Tours sells boat trips online. Its sitemap lists 340 pages: tours, harbour guides and articles. The page indexing report shows 610 indexed URLs.
+*Hypothetical business; numbers are illustrative.* Brackenmoor Stables sells riding lessons and day courses online. Its sitemap lists 340 pages: courses, horse-care guides and articles. The page indexing report shows 610 indexed URLs.
 
 Filtering to the sitemap, 322 of the 340 are indexed, so 288 indexed URLs are ones nobody chose (322 + 288 = 610) and 18 wanted pages are missing.
 
-**The 288 extras.** 240 are tour pages with a `?date=` parameter added by the booking calendar. Same content, many addresses: a duplication problem. Each variant gets a canonical pointing to the clean tour URL, and the calendar's internal links stop appending the parameter. The other 48 are internal search pages reported as indexed though blocked by robots.txt. A past developer had added noindex to them and also disallowed `/search` in robots.txt, so Google never read the tag. The disallow comes out, the noindex stays, and the block is reconsidered once the pages have left the index.
+**The 288 extras.** 240 are course pages with a `?date=` parameter added by the booking calendar. Same content, many addresses: a duplication problem. Each variant gets a canonical pointing to the clean course URL, and the calendar's internal links stop appending the parameter. The other 48 are internal search pages reported as indexed though blocked by robots.txt. A past developer had added noindex to them and also disallowed `/search` in robots.txt, so Google never read the tag. The disallow comes out, the noindex stays, and the block is reconsidered once the pages have left the index.
 
-**The 18 missing.** Eleven are excluded by a noindex tag: seasonal tours where a template setting survived a relaunch. That is trigger 1, and it is fixed the same day. Seven are crawled but not indexed, which is a content and internal linking question, not a controls question.
+**The 18 missing.** Eleven are excluded by a noindex tag: seasonal courses where a template setting survived a relaunch. That is trigger 1, and it is fixed the same day. Seven are crawled but not indexed, which is a content and internal linking question, not a controls question.
 
-Next month's check: have the 240 parameter URLs moved into the alternate-with-canonical line, and the 11 tours into indexed?
+Next month's check: have the 240 parameter URLs moved into the alternate-with-canonical line, and the 11 courses into indexed?
 
 ## Common Mistakes
 
@@ -101,7 +101,7 @@ Open the page indexing report, filter it to your submitted sitemap, and write do
 **Why:** Noindex only works if Google can fetch the page and read it. Blocking first, or at the same time, hides the instruction and can leave the URLs in results.
 
 ### Q2. A shop's colour filter creates ten URLs showing the same jacket page. Which control fits?
-- [x] A canonical on each variant pointing to the main jacket URL, with internal links using that URL
+- [x] A canonical on each variant pointing to the main jacket URL
 - [ ] Noindex on every variant plus a canonical to the main URL
 - [ ] A robots.txt disallow for the variants so Google sees only the main page
 - [ ] A 410 response on the variants
@@ -109,9 +109,9 @@ Open the page indexing report, filter it to your submitted sitemap, and write do
 **Why:** This is duplication, so the job is consolidation. Noindex adds a conflicting signal, a block hides the canonical, and a 410 breaks pages shoppers use.
 
 ### Q3. Your monthly review shows 900 URLs listed as alternate pages with a proper canonical, about the same as last month, and 6 sitemap URLs excluded by noindex. Where do you act?
-- [ ] On the 900, because it is the largest number
+- [ ] On the 900, because it is the largest number in the report and so the biggest risk
 - [ ] On both, since any exclusion costs rankings
 - [ ] On neither, because exclusions are normal housekeeping
-- [x] On the 6, because pages you want indexed are being told to stay out
+- [x] On the 6, because wanted pages are being kept out
 
 **Why:** Stable, intended exclusions are housekeeping. A sitemap URL carrying noindex meets the first trigger: a wanted page is excluded.

@@ -85,7 +85,7 @@ Repeat the audit every quarter, and immediately if you notice either trigger: ri
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Loft sells live online Spanish lessons for adults at $160 a month for eight small-group sessions. Its current headline is "Speak Spanish with confidence."
+*An imaginary school with invented figures.* Lingua Loft sells live online Spanish lessons for adults at $160 a month for eight small-group sessions. Its current headline is "Speak Spanish with confidence."
 
 The founder gathers 18 headlines from search results, search ads and social ads for "learn Spanish online for adults."
 
@@ -129,7 +129,7 @@ Search your buyer's main phrase and copy the first ten headlines you see, ads in
 
 ### Q2. Most rival headlines in your market lead with elaborate, stacked mechanisms. Which lead does the decision rule point to?
 - [x] Proof or identification, with your mechanism moved into the body
-- [ ] An even longer list of mechanisms
+- [ ] An even longer list of mechanisms, stacked to outdo every rival headline
 - [ ] A direct statement of the basic result
 - [ ] A larger numerical promise
 

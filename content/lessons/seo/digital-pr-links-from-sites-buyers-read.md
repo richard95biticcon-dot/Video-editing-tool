@@ -78,7 +78,7 @@ Branded search is an imperfect signal: seasons, ads and other campaigns move it 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Loamworks sells peat-free compost by subscription to home gardeners. Its marketer emails 40 customers asking what they read and listen to; 26 reply. Combined with referral data and two gardening forums, the tally gives 5 Tier 1 sources (two allotment newsletters, a gardening podcast, a regional gardening magazine site and a popular grow-your-own blog) and 9 Tier 2 sources. A national newspaper's lifestyle section sits in Tier 3.
+*Hypothetical business; numbers are illustrative.* Loamworks sells heirloom vegetable seeds by subscription to home gardeners. Its marketer emails 40 customers asking what they read and listen to; 26 reply. Combined with referral data and two gardening forums, the tally gives 5 Tier 1 sources (two allotment newsletters, a gardening podcast, a regional gardening magazine site and a popular grow-your-own blog) and 9 Tier 2 sources. A national newspaper's lifestyle section sits in Tier 3.
 
 The Tier 1 sources often run reader-participation stories. Loamworks would happily do this without links: it posts free soil-testing kits to 150 gardeners and publishes the pH results by region, with a planting guide.
 
@@ -118,7 +118,7 @@ Send five recent customers a two-line message asking which three sites, newslett
 - [ ] Decline, because without a link there is no SEO value
 - [ ] Accept only if they agree to add a followed link
 - [ ] Offer to pay for a link in the show notes
-- [x] Accept, and watch referral visits and branded search afterwards
+- [x] Accept, and track visits and branded search
 
 **Why:** The source is Tier 1 by audience evidence. Its payoff shows up in visits and brand searches, which are two of the three scorecard metrics.
 

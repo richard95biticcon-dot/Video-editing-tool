@@ -86,7 +86,7 @@ Pick one exit per customer segment. Trying all three at once changes price, proc
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Forklane sells online safety refresher training to warehouses at $1,900 per site per year, at an 80 percent gross margin.
+*Hypothetical business; numbers are illustrative.* Forklane sells a forklift-inspection logging subscription to warehouses at $1,900 per site per year, at an 80 percent gross margin.
 
 **Ceiling.** First-year gross profit is $1,520. Divided by three, the ceiling is about $507.
 
@@ -105,7 +105,7 @@ Operations managers will not put $1,900 on a card without talking to someone, an
 - *Single-site warehouses: lower the touch.* A weekly group demo replaces site visits, followed by one 20-minute call. An inside seller costing $5,000 a month closes 14 of these, with $120 of leads each: $477 per customer, just under the ceiling.
 - *Companies with four or more sites: raise price.* A company plan at $9,500 a year covers up to six sites. First-year gross profit becomes $7,600 and the ceiling $2,533, so the field rep is affordable here and only here.
 
-The product is the same training. What changed is which customers get which kind of selling.
+The product is the same subscription. What changed is which customers get which kind of selling.
 
 ## Common Mistakes
 
@@ -123,7 +123,7 @@ Take your best-selling product. Write its price, purchases per customer in the f
 
 ### Q1. A meal-planning app charges $60 a year at a 90 percent gross margin. Using the worksheet, what is its acquisition-cost ceiling, and what does that imply?
 - [ ] About $54, so a small inside sales team is affordable
-- [x] About $18, so only very low-cost channels such as referral, content and efficient paid can work
+- [x] About $18, so only very low-cost channels can work
 - [ ] About $60, because the customer pays that in year one
 - [ ] It cannot be calculated without lifetime value
 
@@ -138,9 +138,9 @@ Take your best-selling product. Write its price, purchases per customer in the f
 **Why:** Buyers need reassurance but the price cannot fund ten hours each; lowering the touch keeps the human contact while cutting its cost per sale.
 
 ### Q3. Your worksheet shows a channel at $420 per customer against a ceiling of $450. You then cut your price by 20 percent to boost conversion. What must you do next?
-- [x] Recalculate the ceiling, because lower gross profit may put the channel above it
+- [x] Recalculate the ceiling; the channel may now sit above it
 - [ ] Nothing; the channel was already below the ceiling
 - [ ] Raise the channel budget to use the extra conversion
-- [ ] Switch the divisor from three to two to compensate
+- [ ] Switch the divisor from three to two so the ceiling stays where it was
 
 **Why:** The ceiling is derived from price and margin, so a price cut lowers it; a marginal channel can flip to unaffordable even if conversion improves a little.

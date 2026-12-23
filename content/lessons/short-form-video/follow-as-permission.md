@@ -74,7 +74,7 @@ Compare against your own previous batch, not someone else's figures. Analytics l
 - Follows per thousand views: 95 ÷ 84,000 × 1,000 = about 1.1
 - Visit-to-follow rate: 95 ÷ 1,900 = 5%
 
-People are curious enough to visit; the profile is losing them. The audit scores 1 out of 5. The bio reads "Plants, pots and good vibes. Open Tue to Sun." The pins are a shop tour, a staff birthday and a giveaway that ended in spring. There is no visible series.
+People are curious enough to visit; the profile is losing them. The audit scores 0 out of 5. The bio reads "Plants, pots and good vibes. Open Tue to Sun." The pins are a shop tour, a staff birthday and a giveaway that ended in spring. There is no visible series.
 
 The changes:
 
@@ -117,9 +117,9 @@ Open your profile in a logged-out browser or from a friend's phone. Score the fi
 **Why:** A follow is a bet on future videos. Naming a specific next video that you will really post gives the viewer something to anticipate.
 
 ### Q3. A giveaway adds 2,000 followers in a week, but views and comments on later videos do not change. What is the best reading?
-- [x] The new followers gave permission for a prize, not for your videos, so they are not the audience your promise is for
+- [x] The new followers opted in for a prize, not for your videos
 - [ ] The giveaway worked and should be repeated monthly
-- [ ] The platform is hiding your videos from followers
+- [ ] The platform is hiding your videos from the followers the giveaway brought in
 - [ ] Follower count has no use at all
 
 **Why:** Permission is specific to what was promised. People who followed for a prize did not opt in to the ongoing content, so they behave like strangers.

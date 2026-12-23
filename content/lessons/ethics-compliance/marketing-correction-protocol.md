@@ -52,7 +52,13 @@ When unsure between two levels, choose the higher.
 
 ### The quiet-edit rule
 
-You may change something silently only at level 1. From level 2 upward, the edit carries a dated note saying what changed. Once anyone has relied on the original, a silent edit looks like concealment to any customer holding a screenshot, and it turns one mistake into two.
+You may change something silently only at level 1. From level 2 upward, the edit carries a dated note saying what changed:
+
+```text
+Correction, [date]: an earlier version of this [page / post / email]
+said [the exact wrong statement]. The correct information is: [fact].
+```
+ Once anyone has relied on the original, a silent edit looks like concealment to any customer holding a screenshot, and it turns one mistake into two.
 
 ### Template: level 3 message
 
@@ -83,17 +89,17 @@ Leave out excuses, "some customers may have been confused", and any marketing of
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Coppergate Coffee Roasters emails 4,200 subscribers with the subject line "Our Highland Blend is now certified organic". Three days later the roaster notices: only one of the blend's two beans is certified, so the blend is not. The same claim is on the product page and in two social posts.
+*Hypothetical business; numbers are illustrative.* Ashcombe Tea emails 4,200 subscribers with the subject line "Our Breakfast Blend is now certified organic". Three days later the owner notices: only one of the blend's two teas is certified, so the blend is not. The same claim is on the product page and in two social posts.
 
 **Stop.** The page and posts are screenshotted, then the claim is removed and the email automation paused.
 
-**Scope.** 4,200 people were sent the email. In the three days, 310 orders included the blend at $18 a bag.
+**Scope.** 4,200 people were sent the email. In the three days, 310 orders included the blend at $18 a tin.
 
-**Level.** People paid, and organic status is a reason many would choose a coffee. That is level 3. It is not level 4: no safety issue. Had the error been an undeclared allergen, it would be.
+**Level.** People paid, and organic status is a reason many would choose a tea. That is level 3. It is not level 4: no safety issue. Had the error been an undeclared allergen, it would be.
 
 **Correct.** A correction email goes to all 4,200 with "Correction" leading the subject line. The product page carries a dated note. Both social accounts post the correction.
 
-**Remedy.** Each of the 310 buyers gets the level 3 message: a full refund while keeping the coffee, or keep the order as it is. Maximum cost: 310 x $18 = $5,580. In the end 84 ask for a refund, costing $1,512.
+**Remedy.** Each of the 310 buyers gets the level 3 message: a full refund while keeping the tea, or keep the order as it is. Maximum cost: 310 x $18 = $5,580. In the end 84 ask for a refund, costing $1,512.
 
 **Record and cause.** The copywriter had worked from one supplier's certificate. The fix: certification claims may only be used from the claims library, with the certificate for the finished product attached.
 

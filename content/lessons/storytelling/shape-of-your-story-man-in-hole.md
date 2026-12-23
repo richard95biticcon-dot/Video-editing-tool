@@ -81,17 +81,17 @@ Fail on question 1 in either direction and rewrite. A dip drawn at -1 when they 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate IT manages computers and networks for dental practices. Its case study about a four-chair practice has five beats, scored by the marketer:
+*Hypothetical business; numbers are illustrative.* Harbourline IT manages computers and networks for small architecture studios. Its case study about a twelve-person studio has five beats, scored by the marketer:
 
 | Beat | Score |
 | --- | --- |
-| A busy, well-run practice | +2 |
-| Chose Northgate after reviewing providers | +2 |
+| A busy, well-run studio | +2 |
+| Chose Harbourline after reviewing providers | +2 |
 | Smooth onboarding in one weekend | +3 |
 | Systems now monitored around the clock | +4 |
-| Practice manager recommends Northgate | +5 |
+| Studio manager recommends Harbourline | +5 |
 
-The line is up-only. The job is problem-solution, so it needs Man in Hole. The marketer calls the practice manager and asks how bad it got before the switch. Her answer: "A minus four. The server failed on a Monday. We could not open X-rays or the appointment book, and we sent eleven patients home."
+The line is up-only. The job is problem-solution, so it needs Man in Hole. The marketer calls the studio manager and asks how bad it got before the switch. Her answer: "A minus four. The server failed on a Monday. We could not open a single drawing or the project archive, and eleven people sat idle until Wednesday."
 
 The depth check passes on all three questions: the score is hers, the cost is concrete, the wording is hers. The rebuilt beats score +2, **-4**, -1 (a temporary fix by the old provider that failed again within a month), +2, +3. The final score is deliberately +3, not +5: one step above the start, which is what Man in Hole promises and what actually happened.
 
@@ -118,7 +118,7 @@ Take your most-used case study or About page. Write its beats down the side of a
 
 ### Q2. A customer rates their worst point as -2, an irritation that cost a few hours a week. Your draft calls it a crisis that nearly closed the business. What does the depth check say?
 - [x] Rewrite it; the low point must match what they reported
-- [ ] Keep it, since a deeper hole makes a better story
+- [ ] Keep it, since a deeper hole makes a better story and few readers will check
 - [ ] Keep it but remove the customer's name
 - [ ] Delete the low point so there is nothing to dispute
 

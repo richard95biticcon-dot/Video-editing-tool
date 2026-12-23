@@ -34,7 +34,7 @@ In *Great Leads*, Michael Masterson and John Forde sort openings into six types 
 | Proclamation | A bold, surprising statement that demands an explanation |
 | Story | A narrative that carries the reader toward the idea |
 
-They connect this scale to Eugene Schwartz's stages of awareness, covered in the lesson Five Stages of Awareness. A reader who knows and wants your product needs only the offer. A reader who does not know they have a problem will ignore an offer, so you approach from the side with a story or a proclamation. Direct leads suit aware readers; indirect leads suit unaware ones.
+They connect this scale to Eugene Schwartz's stages of awareness, covered in *Five Stages of Awareness: Diagnose Where Your Reader Starts Before You Choose a First Line*. A reader who knows and wants your product needs only the offer. A reader who does not know they have a problem will ignore an offer, so you approach from the side with a story or a proclamation. Direct leads suit aware readers; indirect leads suit unaware ones.
 
 ## The Upgrade
 
@@ -77,7 +77,7 @@ Draw a line in your draft at the budget. Hand a stranger only the words above th
 
 ## How to Apply It
 
-1. **Write the awareness stage in one sentence.** For example: "They know bike fits exist but have never heard of us."
+1. **Write the awareness stage in one sentence.** For example: "They know lawn-care services exist but have never heard of us."
 2. **Rate skepticism high or low.** Collect five rival headlines. If three or more make your promise, rate it high.
 3. **Read the lead type off the table.** Do not overrule it because you have a story you love.
 4. **Draft the lead to the budget.** Count the words.
@@ -86,26 +86,26 @@ Draw a line in your draft at the budget. Hand a stranger only the words above th
 
 ## Worked Example
 
-*Hypothetical business; the figures are illustrative.* Northgate Cycle Fit is a studio that adjusts a rider's bike to their body in a two-hour session for $240. The owner is writing a landing page for riders arriving from a search about knee pain when cycling.
+*Greensward is an invented service with illustrative prices.* It tests the soil under a lawn and treats what the test finds, in one visit, for $240. The owner is writing a landing page for homeowners arriving from a search about moss that keeps coming back.
 
-**Awareness:** problem aware. They feel the pain; most do not know a professional fit is a fix.
+**Awareness:** problem aware. They see the moss; most do not know the cause sits in the soil, or that a service exists to fix it.
 
-**Skepticism:** high. Local shops advertise a "free fit" that amounts to raising the saddle, and riders who tried one say it changed nothing.
+**Skepticism:** high. Garden centres sell an all-in-one "feed, weed and moss killer", and owners who used one say the moss was back within the year.
 
-The table gives problem-solution, then the big secret. The owner's first draft was a story about her own racing injury that ran 310 words before a fit was mentioned. It failed the checkpoint: the test reader thought the page was a blog post.
+The table gives problem-solution, then the big secret. The owner's first draft was a story about rescuing her own lawn that ran 310 words before a soil test was mentioned. It failed the checkpoint: the test reader thought the page was a blog post.
 
 The rewrite, 71 words:
 
 ```text
-If your knee starts aching around mile 15, the usual advice is to
-stretch more or rest a week. The ache comes back anyway, because
-the cause is not your knee. It is the 6 or 7 millimetres between
-where your saddle is and where your leg needs it to be. A quick
-shop adjustment cannot find that gap. A measured fit, with your
-joint angles checked while you pedal, can.
+If moss is back across your lawn every spring, the usual advice is
+to rake it out and feed the grass. It returns anyway, because the
+cause is not the moss. It is the compacted soil a few centimetres
+down, which holds water where grass roots need air. A bag of lawn
+treatment cannot reach it. A soil test, then plugs of soil pulled
+out wherever the test shows compaction, can.
 ```
 
-The problem appears in the first twelve words, the mechanism arrives by word 50, and the difference from a free shop fit is named before the budget runs out. Her story moves lower on the page, where it works as proof.
+The problem appears in the first ten words, the mechanism arrives by word 50, and the difference from a garden-centre treatment is named before the budget runs out. Her story moves lower on the page, where it works as proof.
 
 ## Common Mistakes
 
@@ -130,8 +130,8 @@ Take one page or email you are working on. Write its reader's awareness stage an
 **Why:** These readers are most aware. They need the terms and a believable reason, and anything indirect only delays the action they are ready to take.
 
 ### Q2. Your buyers know your product category well, and every competitor promises the same result in the same words. What does the decision tree suggest?
-- [ ] State the same promise more boldly
-- [x] Lead with the mechanism that makes your version work
+- [ ] State the same promise more boldly, with a bigger number attached
+- [x] Lead with the mechanism behind your version
 - [ ] Open with the price
 - [ ] Open with a long founder story
 

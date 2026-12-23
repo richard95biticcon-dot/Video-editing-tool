@@ -30,7 +30,7 @@ Where the practice falls short is in the doing. "Publish original research" is n
 
 ## The Upgrade
 
-Three additions: a way to choose, a format, and a mechanism for links that arrive on their own.
+Four additions: a way to choose, a format, a mechanism for links that arrive on their own, and a measure.
 
 ### 1. The asset selector
 

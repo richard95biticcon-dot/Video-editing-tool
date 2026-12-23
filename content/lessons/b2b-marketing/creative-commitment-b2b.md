@@ -34,7 +34,7 @@ This is a pattern across many campaigns, not a guarantee for any one. A weak ide
 
 ## The Upgrade
 
-The baseline tells you commitment matters. It does not give you a way to check a plan on Monday morning, and it says little about why teams under-commit. Three additions fix that.
+Knowing that commitment matters is not the same as being able to check a plan on Monday morning, and the research says little about why teams under-commit in the first place. A scorecard, a planning rule and a test for boredom close that gap.
 
 ### 1. The pre-launch commitment scorecard
 
@@ -107,25 +107,25 @@ Take your current or next campaign plan and score it on the three dimensions. If
 ## Quiz
 
 ### Q1. You have budget for six campaigns scoring 4 each, or three scoring 7 each. A product manager objects that three products will get no campaign. What is the best response?
-- [ ] Run all six but shorten each by a week to save money
-- [x] Run three at full weight, and cover the other products through executions inside those ideas where they fit
+- [ ] Run all six, but shorten each by a week and drop a channel so the whole calendar still fits the budget
+- [x] Run three at full weight and let other products appear as executions inside those ideas
 - [ ] Run six, because internal fairness keeps teams motivated
 - [ ] Run one campaign scoring 9 and nothing else, regardless of fit
 
 **Why:** The rule is to cut campaigns before cutting life. Thin campaigns for every product mean none is noticed; other products can often appear as executions under a committed idea.
 
 ### Q2. After four months the team is bored of the campaign line. Response among the fixed audience is stable and prospects quote the line on calls. What should happen?
-- [ ] Replace the line; team energy matters more than data
+- [ ] Replace the line, because a team's energy matters more than response data
 - [ ] Pause for a quarter to let the audience rest
 - [ ] Switch the visual identity but keep the line
 - [x] Keep the idea and refresh the executions on schedule
 
 **Why:** None of the three retirement tests is met. Internal boredom is not evidence of audience wear-out, and unprompted playback shows the idea is only now landing.
 
-### Q3. A plan scores 3 for duration, 1 for budget density and 3 for channels. What is the most sensible fix?
+### Q3. A plan scores 3 for duration, 1 for budget density and 2 for channels. What is the most sensible fix?
 - [x] Narrow the audience or drop a channel so the budget reaches the remaining people more often
-- [ ] Add a fourth channel to raise the total
+- [ ] Add a third channel to lift the total to 7
 - [ ] Shorten the campaign to concentrate the spend into two months
-- [ ] Launch as planned, since 7 counts as committed
+- [ ] Launch as planned, since a total of 6 is close enough to committed
 
-**Why:** The weak dimension is density: the money is spread too thin to reach people repeatedly. Fewer people or fewer channels raises it without sacrificing duration.
+**Why:** A total of 6 may launch only with a named dimension to raise, and the weak one is density: the money is spread too thin to reach people repeatedly. Fewer people or fewer channels raises it without sacrificing duration, while a third channel would thin it further.

@@ -23,17 +23,17 @@ A category name succeeds when people who have never met you use it in their own 
 
 ## The Baseline
 
-Two sources set the starting point. In *Play Bigger*, Al Ramadan, Dave Peterson, Christopher Lochhead and Kevin Maney treat naming and defining the category as a deliberate design decision, separate from naming the company or the product. The category is the space; the company is one occupant of it.
+In *Play Bigger*, Al Ramadan, Dave Peterson, Christopher Lochhead and Kevin Maney treat naming and defining the category as a deliberate design decision, separate from naming the company or the product. The category is the space; the company is one occupant of it.
 
 Decades earlier, in *Positioning*, Al Ries and Jack Trout described the mind as holding a ladder for each product category, with brands on the rungs, and argued that the name is among the most important positioning decisions because it is what attaches a brand to its ladder. Put the two together and the task is clear: before your brand can sit on the top rung, the ladder itself needs a name that people can hold in their heads.
 
 ## The Upgrade
 
-Neither source gives you a way to choose between candidate names or to tell whether the one you chose is working. The rubric, the metrics and the retreat rule below are my additions.
+Neither source gives you a way to choose between candidate names or to tell whether the one you chose is working. The rubric, the metrics and the retreat rule below are this lesson's additions.
 
 ### The naming rubric
 
-Score each candidate 0, 1 or 2 on every criterion.
+Score each candidate 0, 1 or 2 on every criterion. Give 1 when a candidate falls between the two descriptions.
 
 | Criterion | 2 points | 0 points |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ Write three candidate category names and say each aloud in the sentence "we need
 ## Quiz
 
 ### Q1. A candidate name scores 2 on four criteria but 0 on "understood cold" because strangers cannot guess what it means. What should you do?
-- [ ] Keep it, since 8 out of 10 meets the pass mark
+- [ ] Keep it, since 8 out of 10 meets the pass mark and the other scores are perfect
 - [ ] Keep it and plan a larger education budget
 - [ ] Register it as a trademark to protect the idea
 - [x] Discard it, because a single zero disqualifies a name
@@ -110,7 +110,7 @@ Write three candidate category names and say each aloud in the sentence "we need
 ### Q2. Twelve months in, your term appears often in your own blog and ads, but no reviewer, job post or enquiry uses it. What does the retreat rule say?
 - [ ] Continue, because your content volume shows momentum
 - [x] Lead with an established category and keep the term as a descriptor
-- [ ] Invent a more distinctive term and start again immediately
+- [ ] Invent a more distinctive term and start the twelve months again immediately
 - [ ] Pay reviewers to use the term so the count rises
 
 **Why:** Only unprompted third-party use counts as adoption. With fewer than three independent uses at the second checkpoint and no shift in enquiry wording, the rule is to retreat.

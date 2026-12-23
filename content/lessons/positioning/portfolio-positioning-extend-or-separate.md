@@ -31,7 +31,7 @@ Ries and Trout give a strong default and some exceptions. Aaker and Joachimsthal
 
 ## The Upgrade
 
-The line-extension rule is often repeated as an absolute, which does not match what you can observe: plenty of names sit comfortably on many products. The trap is real, but it has conditions. The test and map below are my own way of stating those conditions, using components from earlier in this track.
+The line-extension rule is often repeated as an absolute, which does not match what you can observe: plenty of names sit comfortably on many products. The trap is real, but it has conditions. The test and map below are this lesson's way of stating those conditions, using components from earlier in this track.
 
 ### The three-condition carry-over test
 
@@ -76,7 +76,7 @@ Two checks:
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Hearthstone Kilns sells a small electric kiln to hobby potters working at home, at $1,400. Buyer: a hobbyist with no technical training. Category assumptions: compared with two other home kilns, bought online, priced between $1,000 and $2,500. Lead value: preset firing programmes, so you get a good result without understanding kiln schedules. Company position: firing made simple for people who are not technicians.
+*Hypothetical business; details are illustrative.* Hearthstone Kilns sells a small electric kiln, the Hearthstone 40, to hobby potters working at home, at $1,400. Buyer: a hobbyist with no technical training. Category assumptions: compared with two other home kilns, bought online, priced between $1,000 and $2,500. Lead value: preset firing programmes, so you get a good result without understanding kiln schedules. Company position: firing made simple for people who are not technicians.
 
 Three new products are planned.
 
@@ -88,12 +88,12 @@ Three new products are planned.
 
 The map:
 
-| | Buyer | Alternatives | Differentiator |
-| --- | --- | --- | --- |
-| Hearthstone (company) | - | - | Firing made simple for non-technicians |
-| Hearthstone 40 and 60 | Home hobbyist | Two rival home kilns, paying a studio to fire | Preset programmes |
-| Glaze Club | Home hobbyist | Buying glazes singly and testing them | Glazes matched to presets |
-| Arden Kilnworks | School technician, studio owner | Established industrial kilns | Faster turnaround between firings |
+| | Buyer | Alternatives | Differentiator | Lead value |
+| --- | --- | --- | --- | --- |
+| Hearthstone (company) | - | - | Firing made simple for non-technicians | - |
+| Hearthstone 40 and 60 | Home hobbyist | Two rival home kilns, paying a studio to fire | Preset programmes | A good result without learning kiln schedules |
+| Glaze Club | Home hobbyist | Buying glazes singly and testing them | Glazes matched to presets | A good result without learning kiln schedules |
+| Arden Kilnworks | School technician, studio owner | Established industrial kilns | Faster turnaround between firings | Throughput and durability |
 
 Overlap check: the 40 and 60 share buyer and alternatives, so they are presented as two sizes of one product, not two products. Umbrella check: had the production kiln carried the Hearthstone name, "simple for non-technicians" would have worked against it with technicians, and its industrial image would have unsettled hobbyists.
 
@@ -111,7 +111,7 @@ Pick the product you launched most recently, or the next one you plan. Write its
 ## Quiz
 
 ### Q1. A firm known for tax returns for freelancers plans a tax-return service for retired people. The alternatives, price range and way of buying are similar, and the lead value is the same: it is done for you without jargon. Only the buyer differs. What does the test suggest?
-- [ ] A completely separate name with no visible link
+- [ ] A completely separate name with no visible link, because the buyer is the condition that matters most
 - [ ] The existing name with no change at all
 - [x] A family link that signals the difference, such as a sub-brand or endorsed name
 - [ ] Do not launch, because any extension weakens the name
@@ -119,7 +119,7 @@ Pick the product you launched most recently, or the next one you plan. Write its
 **Why:** One condition differs, so the name's promise is mostly true but needs a signal about who this version is for. A fully separate name would discard relevant trust.
 
 ### Q2. A company's map shows two products with the same buyer and the same competitive alternatives, each with a slightly different feature list. Prospects often ask which one they should choose. What is the best fix?
-- [ ] Give the two products more distinct names
+- [ ] Give the two products more distinct names so that buyers can tell them apart
 - [ ] Write a longer comparison page
 - [ ] Raise the price of one
 - [x] Merge them or present them as clear tiers of one product

@@ -81,9 +81,9 @@ Also track your hit rate by confidence level. If your "high confidence" predicti
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Spokewright is a bicycle repair shop that publishes maintenance videos to sell service bookings and parts. The owner believes long intros are costing viewers.
+*Hypothetical business; numbers are illustrative.* Benchmark Repairs is a phone and laptop repair shop that publishes repair videos to sell bookings and parts. The owner believes long intros are costing viewers.
 
-**Entry.** Video: "Fix a Skipping Chain in 10 Minutes." Change: open on the skipping chain with no greeting, against the usual 20-second welcome. Prediction: retention at 0:30 above 70 percent, against a normal 60 to 65, by the first checkpoint. Wrong if: under 66 percent. Confidence: high.
+**Entry.** Video: "Fix a Laptop That Will Not Charge in 10 Minutes." Change: open on the dead laptop with its charger plugged in and no greeting, against the usual 20-second welcome. Prediction: retention at 0:30 above 70 percent, against a normal 60 to 65, by the first checkpoint. Wrong if: under 66 percent. Confidence: high.
 
 **Two days.** Retention at 0:30 is 73 percent. Click-through sits inside the normal band, as expected, since the package was standard.
 
@@ -91,7 +91,7 @@ Also track your hit rate by confidence level. If your "high confidence" predicti
 
 **Four weeks.** Verdict: Right. Candidate lesson: "cold open on the fault."
 
-The owner repeats the same change in a brake-pad video. Retention at 0:30 reaches 71 percent. Two confirmations, so the lesson moves to the Confirmed list and into the script template.
+The owner repeats the same change in a sticky-keyboard video. Retention at 0:30 reaches 71 percent. Two confirmations, so the lesson moves to the Confirmed list and into the script template.
 
 A third entry tests thumbnails showing the owner's face, with a prediction of click-through above the normal band. The rate lands in the middle of the band. Verdict: Wrong. Without the log, a modest rise in views that month would probably have been credited to the new thumbnails.
 
@@ -122,7 +122,7 @@ Create a spreadsheet with the seven entry fields, three checkpoint columns and a
 - [ ] The new intro style, since the jump was large
 - [x] Nothing yet; it stays a candidate until a second video shows the same result
 - [ ] Both the intro style and the topic of that video
-- [ ] A rule to use the new intro in every video from now on
+- [ ] A rule to use the new intro in every video from now on, because the jump was far above your normal range
 
 **Why:** One video cannot separate the change from the topic or chance. The two-confirmation rule keeps single results out of your standing habits.
 

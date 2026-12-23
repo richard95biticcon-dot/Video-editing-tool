@@ -95,7 +95,7 @@ The grey in this blanket is not dye. It is the natural fleece of
 darker sheep from two farms within 40 km of the mill, so your
 blanket's shade will differ slightly from the photo. We were offered
 a cheaper blended yarn. It pilled after five washes in our own test,
-so we said no.
+so we said no. That choice is a large part of the price.
 ```
 
 Placement: most orders are gifts, so the story goes directly under the photos. Size, weight and washing instructions follow immediately, because gift buyers still check whether it fits a double bed.

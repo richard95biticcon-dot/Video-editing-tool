@@ -32,7 +32,7 @@ Neither gives you a way to check a live funnel, where the timer came with a page
 
 ## The Upgrade
 
-What follows is my own checking method: an evidence card for each claim, build rules for the three most abused elements, and an audit that makes fake urgency visible in your own sales data.
+Three additions close that gap, none of them taken from either author: an evidence card for each claim, build rules for the three most abused elements, and an audit that makes fake urgency visible in your own sales data.
 
 ### 1. The evidence card
 
@@ -78,7 +78,7 @@ The honest target is zero, apart from documented exceptions such as a payment th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Saltmarsh Ceramics runs an eight-week wheel-throwing course and sells home glaze kits online. Its autumn campaign makes three urgency claims.
+*Hypothetical business; numbers are illustrative.* Claywell Studio runs an eight-week wheel-throwing course and sells home glaze kits online. Its autumn campaign makes three urgency claims.
 
 | Claim | What is limited | Who verifies | What happens at the limit | Verdict |
 | --- | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ Find the most recent offer you ran with a deadline. Export its orders with times
 ## Quiz
 
 ### Q1. A landing page shows a 15-minute countdown that restarts whenever a visitor reloads the page, and the price is the same afterwards. How should the evidence standard treat it?
-- [ ] Acceptable, because the visitor is never charged more
+- [ ] Acceptable, because the visitor is never charged more than the price shown beside the timer
 - [ ] Acceptable if the timer is small
 - [ ] Acceptable as long as the product is good
 - [x] Remove it: nothing is limited and nothing changes when it reaches zero
@@ -114,7 +114,7 @@ Find the most recent offer you ran with a deadline. Export its orders with times
 **Why:** The card's first and third lines are blank, and the return test shows the same offer. The timer asserts a deadline that does not exist.
 
 ### Q2. A consultant caps a programme at 8 clients because that is all she can serve well. When the eighth signs, a ninth asks to join. Which response keeps the scarcity claim honest?
-- [ ] Accept the ninth quietly, since one extra will not hurt
+- [ ] Accept the ninth quietly, since one extra client will not hurt anyone
 - [x] Offer a place on the waiting list or in the next intake
 - [ ] Accept the ninth at a higher price
 - [ ] Stop mentioning the cap in future marketing

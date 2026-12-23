@@ -36,7 +36,7 @@ They pair this with three tiers of noncustomers. The first tier sits at the edge
 
 ## The Upgrade
 
-The six paths are excellent at generating options. Used alone, they do not test two risks. Uncontested space is often uncontested because nobody wants what would fill it. And anything that works in the open gets copied. Kim and Mauborgne handle both elsewhere in the book, with a sequence of checks that starts from buyer utility and price, and a discussion of what makes a move hard to imitate. The three filters below are my own small-business versions, and they sit between the idea and the repositioning.
+The six paths are excellent at generating options. Used alone, they do not test two risks. Uncontested space is often uncontested because nobody wants what would fill it. And anything that works in the open gets copied. Kim and Mauborgne handle both elsewhere in the book, with a sequence of checks that starts from buyer utility and price, and a discussion of what makes a move hard to imitate. The three filters below are this lesson's small-business versions, and they sit between the idea and the repositioning.
 
 ### Filter 1: the demand gate
 
@@ -106,7 +106,7 @@ Pick the two paths you have never considered and write one option for each. Then
 ## Quiz
 
 ### Q1. Twelve of fifteen noncustomers you interview say they would definitely buy your proposed offer, but none currently spends money, time or effort on the problem. What is the right conclusion?
-- [ ] The option passes, because 80 percent expressed interest
+- [ ] The option passes, because 80 percent said they would buy, well above the half the gate requires
 - [x] The option fails the demand gate, because stated interest is not evidence of paying
 - [ ] The option passes if you lower the price
 - [ ] The interviews were too few to mean anything
@@ -125,6 +125,6 @@ Pick the two paths you have never considered and write one option for each. Then
 - [x] So the result is judged against a fixed standard and not reinterpreted afterwards
 - [ ] So the offer looks more professional to buyers
 - [ ] Because test offers always need a discount deadline
-- [ ] So you can cancel the test as soon as one person buys
+- [ ] So that you can stop the test early, as soon as the first handful of buyers have paid
 
 **Why:** A pass mark chosen in advance prevents you from calling a weak result a success because you are attached to the idea.

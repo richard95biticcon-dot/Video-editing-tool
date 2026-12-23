@@ -75,11 +75,11 @@ The detail must be true. Inventing an unguessable detail defeats the purpose and
 
 *Hypothetical business; details are illustrative.* Oakfold Joinery builds fitted wardrobes and shelving. Its website case study reads: "The Hendersons had struggled with storage in their loft conversion for years. After a consultation, we designed a bespoke solution they love."
 
-The owner, Dev, finds the carrying sentence: "after a consultation". Something changed in that visit. He fills in the card from his site notes:
+The owner, Callum, finds the carrying sentence: "after a consultation". Something changed in that visit. He fills in the card from his site notes:
 
 ```text
 WHERE:   under the sloped ceiling on the left side of the loft
-WHO:     Dev and Mrs Henderson
+WHO:     Callum and Mrs Henderson
 SAID:    "We've measured this wall three times and every wardrobe we order is 4 centimetres too tall."
 OBJECT:  three flat-pack returns labels stuck to the inside of a door
 ```
@@ -90,7 +90,7 @@ The scene:
 
 > We were standing under the slope on the left side of the loft, where the ceiling drops to shoulder height. Mrs Henderson opened a door and showed me three returns labels stuck inside it. "We've measured this wall three times," she said, "and every wardrobe we order is 4 centimetres too tall." I put the tape away. The wall wasn't the problem. Nothing sold in a box is made for a ceiling that moves.
 
-Seventy-odd words. Dev sends it to Mrs Henderson, who corrects one thing (it was two labels and a delivery note) and approves it. He changes the line to match.
+Seventy-odd words. Callum sends it to Mrs Henderson, who corrects one thing (it was two labels and a delivery note) and approves it. He changes the line to match.
 
 ## Common Mistakes
 
@@ -115,7 +115,7 @@ Open your most recent case study or "about" page and find one sentence containin
 **Why:** Every detail in the sentence is the typical one a model would supply, so none of them works as imagery or as evidence.
 
 ### Q2. You are filling in a scene card and cannot find any line the customer actually said. What is the right move?
-- [x] Go back to the customer or your notes and ask what was said before writing the scene
+- [x] Go back to your notes or the customer and ask what was said
 - [ ] Write a line that sounds like something they would say
 - [ ] Skip the scene and add a statistic instead
 - [ ] Use a line from a different customer who had a similar problem

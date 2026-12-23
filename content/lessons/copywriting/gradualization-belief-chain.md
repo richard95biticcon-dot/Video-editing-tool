@@ -124,7 +124,7 @@ Take one sales page or long email. Write its main claim at the top of a blank pa
 
 ### Q2. A link in your chain reads "Most people in your position are losing money without knowing it." You have no evidence for it, but readers tend to nod along. What should you do?
 - [ ] Keep it, since agreement is the goal of the chain
-- [ ] Move it later, where readers are more trusting
+- [ ] Move it later in the chain, where readers have agreed so often that they are more trusting
 - [ ] Soften it with the word "probably" and keep going
 - [x] Replace it with a statement you can support, even if fewer readers nod
 

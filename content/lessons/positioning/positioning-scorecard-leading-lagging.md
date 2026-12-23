@@ -31,7 +31,7 @@ Neither gives you a short list of numbers to watch month by month, or says what 
 
 ## The Upgrade
 
-The scorecard below is my own construction on those foundations. It has eight metrics, and each one points at a component of the positioning record.
+The scorecard below is this lesson's construction on those foundations. It has eight metrics, and each one points at a component of the positioning record.
 
 ### Leading signals (monthly)
 
@@ -91,9 +91,9 @@ Last quarter's figures:
 - **Explain time:** median 11 minutes of a 30-minute first call, about 37 percent. This has been above the baseline in both of the last two monthly reviews.
 - **Decided deals:** 27. Against generalist IT companies: 15 decided, 9 won, a 60 percent win rate. Against the status quo: 12 decided, 3 won, 25 percent. Overall: 12 ÷ 27 = 44 percent.
 - **Discounting:** 7 of the 12 wins closed below list price, 58 percent.
-- **Alternatives mentioned:** in the last two months, several prospects compared Brasswork with a software reseller, which is not in the record.
+- **Message test:** clarity has failed in both of the last two monthly tests, and the wrong answers agree: testers take Brasswork for a software reseller.
 
-Two signals point to the same component. Long explain time maps to market category. Prospects naming a software reseller suggests they are unsure what kind of company this is, which also maps to category. Both have slipped for two reviews, so the change rule says reopen that line of the record.
+Two signals point to the same component. Long explain time maps to market category. A clarity failure in which the misreadings agree maps to category too. Both have slipped for two reviews, so the change rule says reopen that line of the record.
 
 The team changes the category to "managed IT support for architecture practices" and reworks the first-call opening. Separately, the status-quo losses and the discounting both point to value, so they add a worked estimate of the hours an office manager spends on IT each month.
 
@@ -129,9 +129,9 @@ Open your last ten decided deals. For each, write the alternative the buyer was 
 **Why:** One slip is not enough to act on, and an obvious non-positioning cause is present, so the rule is to check execution and wait for a second review.
 
 ### Q3. For two monthly reviews running, prospects mention a type of competitor missing from your record, and best-fit pipeline share is flat. What is the appropriate response?
-- [ ] Reopen the whole position, since any slip repeated twice requires it
+- [ ] Reopen the whole positioning record, because any signal that slips twice in a row requires it
 - [ ] Ignore it until win rate falls
 - [ ] Lower the price to compete with the new alternative
-- [x] Adjust the messaging to address the new comparison, and add the alternative to the record as an open question
+- [x] Adjust the messaging for the new comparison and note the alternative in the record
 
 **Why:** One leading signal has slipped twice, which triggers a messaging change; reopening the record needs two signals pointing at the same component.

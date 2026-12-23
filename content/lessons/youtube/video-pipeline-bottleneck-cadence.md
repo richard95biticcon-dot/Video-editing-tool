@@ -60,7 +60,7 @@ Round up to a schedule a viewer can understand, such as every two weeks. That is
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Gardens is a two-person landscape design studio. Co-owner Priya runs the channel and has promised herself a weekly video. In the last ten weeks she has published four, and three shot videos sit on a drive.
+*Hypothetical business; numbers are illustrative.* Larkfield Weddings is a two-person wedding photography studio. Co-owner Priya runs the channel and has promised herself a weekly video. In the last ten weeks she has published four, and three shot videos sit on a drive.
 
 Her log for three videos, averaged:
 
@@ -78,7 +78,7 @@ Editing has the longest wait, the pile of shot footage sits in front of it, and 
 
 Cadence: 11 hours divided by 5 hours a week is 2.2 weeks, or about 15 days. With the buffer that is roughly 19 days. She announces a new video every third Thursday.
 
-She exploits the constraint next. During shoots she now claps before each good take so she stops scrubbing through bad ones, and she writes on-screen plant names into the script instead of looking them up in the edit. Editing drops to about eight hours, which supports an upload every two weeks. Only then does she price an outside editor, which would be the elevate step. The cap of two means the fourth shoot she had planned is postponed until one stored video is published.
+She exploits the constraint next. During shoots she now claps before each good take so she stops scrubbing through bad ones, and she writes the on-screen camera settings into the script instead of looking them up in the edit. Editing drops to about eight hours, which supports an upload every two weeks. Only then does she price an outside editor, which would be the elevate step. The cap of two applies as well: with three shot videos waiting, the fourth shoot she had planned is postponed until two of them are published and the count is back under the cap.
 
 ## Common Mistakes
 

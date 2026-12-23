@@ -109,7 +109,7 @@ The show yields 14 As, 52 Bs and 70 Cs. The cards are photographed each evening.
 | B | 52 | 6 | 12,000 | 20,000 | 4,000 |
 | C | 70 | 0 | 0 | 0 | 0 |
 
-The report shows that As produced most of the value, so next year's effort goes into booking more A-quality conversations rather than collecting more scans.
+Against the 11,000 cost, the 90-day report shows 22,000 won and 81,000 still open; won is revenue, so the owner checks the margin on it before calling the show paid for. As produced most of the value, so next year's effort goes into booking more A-quality conversations rather than collecting more scans.
 
 ## Common Mistakes
 
@@ -127,7 +127,7 @@ Write your A-grade next-day email now, using the template above, for your next e
 
 ### Q1. Your team always intends to follow up within two days and usually takes two weeks. According to this lesson, what is the most effective fix?
 - [ ] Remind the team before the show how much speed matters
-- [x] Draft and schedule the follow-up before the event so only the note has to be added afterwards
+- [x] Draft and schedule the follow-up before the event
 - [ ] Send one short email to every lead from the show floor
 - [ ] Collect fewer leads so the list is easier to handle
 
@@ -142,7 +142,7 @@ Write your A-grade next-day email now, using the template above, for your next e
 **Why:** The 30-day checkpoint measures whether follow-up produced meetings, while considered purchases need the 90-day view to show whether those meetings turn into business.
 
 ### Q3. A lead card for a B-grade visitor has no note of what was said. What should the next-day email do?
-- [x] Go out as the B template without an invented quote, and flag the missing note to the stand team
+- [x] Go out as the B template with no quoted note
 - [ ] Include a plausible guess at what they probably discussed
 - [ ] Be upgraded to the A version to compensate
 - [ ] Be withheld until someone remembers the conversation

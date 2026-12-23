@@ -77,7 +77,7 @@ Pull one lever per segment for at least one full sales cycle. Declare the expect
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Learning sells workplace-safety training subscriptions to mid-sized manufacturers. Per quarter the segment produces 40 qualified opportunities, an average won deal of $30,000, a 25 percent win rate and a 120-day cycle.
+*Hypothetical business; numbers are illustrative.* Castor Upkeep sells maintenance-planning software subscriptions to mid-sized manufacturers. Per quarter the segment produces 40 qualified opportunities, an average won deal of $30,000, a 25 percent win rate and a 120-day cycle.
 
 ```text
 40 x $30,000 x 0.25 / 120 = $2,500 per day
@@ -112,13 +112,13 @@ For your largest segment, write down the four inputs from the last two quarters 
 - [ ] It rises by 25 percent
 - [x] It stays the same, because 75 times 0.24 equals 60 times 0.30
 - [ ] It falls by 20 percent
-- [ ] It cannot be estimated without knowing deal value
+- [ ] It cannot be estimated without knowing the average deal value and the cycle
 
 **Why:** Opportunities times win rate is 18 in both cases, so the volume gain is fully cancelled by the win-rate loss; deal value and cycle length drop out of the comparison.
 
 ### Q2. Your table shows win rate and cycle length each offering about a 15 percent net gain. How should you choose between them?
 - [ ] Pull both at once to double the gain
-- [ ] Choose win rate, because it is in the top of the equation
+- [ ] Choose win rate, because it sits in the top of the equation and so compounds with volume
 - [ ] Choose whichever the sales team prefers
 - [x] Choose the one with stronger evidence and lower cost, and queue the other
 

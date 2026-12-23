@@ -106,7 +106,7 @@ Choose one story you have already published. List every difference between it an
 ## Quiz
 
 ### Q1. You are combining details from three similar customers into a single character to illustrate a common problem. Under the three-tier rule, what is required?
-- [ ] Nothing, because all the details are true
+- [ ] Nothing, because every detail in it is true and came from a real customer of yours
 - [ ] Give the character a realistic full name and job title to add credibility
 - [ ] It can never be published in any form
 - [x] State plainly beside the story that it is a composite and not one real customer

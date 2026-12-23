@@ -29,11 +29,11 @@ Each level rests on the one below. Spending on the top while the base is unprove
 
 ## The Upgrade
 
-The pyramid gives the principle. You still need to know which of your five funnel numbers to work on this week. Three additions make the order usable.
+The pyramid gives the principle. You still need to know which of your five funnel numbers to work on this week. The rest of this section turns that order into a sequence, a set of substitutes for missing data, and a rule.
 
 ### 1. The working order across the funnel
 
-Map the pyramid onto the pirate funnel stages and you get this sequence:
+Map the pyramid onto the pirate funnel (acquisition, activation, retention, referral and revenue, the five stages from the previous lesson) and you get this sequence:
 
 | Order | Stage | The question it answers | Pyramid level |
 | --- | --- | --- | --- |
@@ -65,8 +65,8 @@ CHECK 0  Do you have at least 30 customers old enough to have had
          the chance to return?
          NO  -> Acquire small manual batches of 10-20, by hand,
                 until you do. Then start again at Check 1.
-CHECK 1  RETENTION: does your proxy level off at a steady share
-         instead of sliding toward zero, across two cohorts in a row?
+CHECK 1  RETENTION: does your proxy hold at a steady share from one
+         cohort to the next, instead of sliding toward zero?
          NO  -> Work on retention. Stop here.
 CHECK 2  ACTIVATION: do most new customers reach the first-value
          moment inside your window?
@@ -97,7 +97,7 @@ A cohort is a group of customers who started in the same period.
 Proxy: rebooked within 12 weeks of the first clean. He exports bookings from his scheduling tool.
 
 - **Check 0:** 64 first-time customers from January to March have had 12 weeks. Pass.
-- **Check 1:** of the 30 January and February customers, 5 rebooked. Of the 34 from March, 6 did. Roughly one in six, both times. The number is steady, but he phones ten of the non-returners and seven say some version of "I meant to, I just never got round to it". The service is wanted. The return path is missing.
+- **Check 1:** of the 30 January and February customers, 7 rebooked. Of the 34 from March, only 4 did. The share is sliding, not holding. He phones ten of the non-returners and seven say some version of "I meant to, I just never got round to it". The service is wanted. The return path is missing.
 
 He stops at Check 1. Doubling ads would have bought about 20 more first cleans a month, of which around 17 would never be seen again.
 
@@ -111,11 +111,11 @@ For six weeks, ad spend stays where it is. He changes three things: he offers th
 
 ## Action Step
 
-Write your retention proxy as one sentence with an event and a window. Pull your customer list, count how many are eligible, and count how many did the proxy event. Then run the four checks on paper and write the name of the single stage you will work on at the top of the page.
+Write your retention proxy as one sentence with an event and a window. Pull your customer list, count how many are eligible, and count how many did the proxy event. Then run the checks in order on paper and write the name of the single stage you will work on at the top of the page.
 
 ## Quiz
 
-### Q1. A subscription coffee business has 400 subscribers. Six in ten cancel after the first delivery. The founder proposes a referral programme. What should come first?
+### Q1. A subscription coffee business has 400 subscribers. Half of last spring's sign-ups cancelled after the first delivery; among this autumn's, seven in ten did. The founder proposes a referral programme. What should come first?
 - [ ] The referral programme, because subscribers already know other coffee drinkers
 - [ ] A larger ad budget to outpace the cancellations
 - [x] Finding and fixing why most subscribers leave after one delivery
@@ -124,12 +124,12 @@ Write your retention proxy as one sentence with an event and a window. Pull your
 **Why:** There are plenty of eligible customers and retention fails Check 1. Referral and acquisition come last, because they would send more people into the same leak.
 
 ### Q2. A new bookkeeping practice has seven clients, all signed in the last two months. The owner plans to spend the quarter improving retention. What does the rule say?
-- [x] Win a small batch of additional clients by hand first, because seven recent clients cannot show a retention pattern
+- [x] Win a small batch of clients by hand first
 - [ ] Carry on, since retention always comes first
 - [ ] Launch paid ads at full budget
 - [ ] Work on activation instead
 
-**Why:** Check 0 is the exception. With too few eligible customers, there is no readable retention number, so the next step is small manual acquisition.
+**Why:** Check 0 is the exception. Seven clients, none old enough to have had the chance to return, give no readable retention number, so the next step is small manual acquisition.
 
 ### Q3. A wedding photographer wants to apply retention-first thinking, but clients rarely book twice. Which signal should she use?
 - [ ] Number of followers gained per wedding

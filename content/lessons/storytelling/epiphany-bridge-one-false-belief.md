@@ -78,9 +78,9 @@ Fail any row and you either rewrite honestly or tell it as what it is: a custome
 
 *Hypothetical business; the numbers are illustrative.* Kestrel Language Studio sells one-to-one conversational Spanish for adults, 30 minutes a day, at $290 a month. Trial lessons go well, then people decline.
 
-Marisol, the founder, lists 18 lost-trial reasons. Eleven are versions of "I'll sign up once I've finished my app course." Four mention schedule, three mention price. The belief under the eleven: *I need more vocabulary before I can talk to a real person.*
+Paloma, the founder, lists 18 lost-trial reasons. Eleven are versions of "I'll sign up once I've finished my app course." Four mention schedule, three mention price. The belief under the eleven: *I need more vocabulary before I can talk to a real person.*
 
-She held that belief for two years. Her story, 121 words:
+She held that belief for two years. Her story, 117 words:
 
 ```text
 I used to think I had to know enough words before I was allowed to speak.
@@ -96,7 +96,7 @@ Three weeks later I argued with a taxi driver about the route. I lost the
 argument, but I had it in Spanish.
 ```
 
-There is no line saying that speaking comes before vocabulary. The reader gets there alone. Marisol puts it in the email sent the day after a trial, then counts the "finish my app first" reason across her next 20 lost trials.
+There is no line saying that speaking comes before vocabulary. The reader gets there alone. Paloma puts it in the email sent the day after a trial, then counts the "finish my app first" reason across her next 20 lost trials.
 
 ## Common Mistakes
 
@@ -112,15 +112,15 @@ Open your inbox or CRM and copy the last ten "no" or "not now" replies into a do
 ## Quiz
 
 ### Q1. Twelve of your last twenty lost deals said some version of "we want to wait until things calm down." What do you do first?
-- [ ] Write an epiphany story about why you started the company
-- [x] Work out the belief under that reason, such as "this only works when we have spare time"
+- [ ] Write an epiphany story about why you started the company and send it to all twelve
+- [x] Work out the belief underneath that reason
 - [ ] Offer a discount for signing this month
 - [ ] Send a longer explanation of your onboarding process
 
 **Why:** The stated reason is not the belief. The story has to target the belief underneath, and you cannot choose the right epiphany until you have named it.
 
 ### Q2. Your 150-word draft ends with "That is when I understood that consistency beats intensity, which is exactly why our program works." What is the best edit?
-- [ ] Move that sentence to the start so the point is clear early
+- [ ] Move that sentence to the start of the story so the point is clear from the first line
 - [ ] Add a statistic after it to support the claim
 - [ ] Keep it, because readers need the takeaway spelled out
 - [x] Cut it and end on the event that the old belief could not explain

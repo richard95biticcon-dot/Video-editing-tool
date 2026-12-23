@@ -74,7 +74,7 @@ Report it by segment and split it into SQ and IN. A high SQ share points back to
 
 *Hypothetical business; numbers are illustrative.* Ampway Depot installs electric-vehicle charging for delivery fleets. Of 64 deals closed last year, 18 were won, 14 went to a rival and 32 ended with no decision: a 50 percent no-decision rate.
 
-The marketing lead reads the notes on those 32. Nine are SQ: the fleet manager never agreed that diesel costs were a problem worth solving now. Twenty are IN, and three are unclear. Of the twenty, thirteen are IN-Choice. Ampway's proposals offered four charger types and asked the customer to decide how many vans to convert. Buyers kept redrawing the plan and then went silent. Five are IN-Outcome, centred on the fear that a grid connection upgrade would blow the budget.
+The marketing lead reads the notes on those 32. Nine are SQ: the fleet manager never agreed that diesel costs were a problem worth solving now. Twenty are IN, and three are unclear. Of the twenty, thirteen are IN-Choice. Ampway's proposals offered four charger types and asked the customer to decide how many vans to convert. Buyers kept redrawing the plan and then went silent. Five are IN-Outcome, centred on the fear that a grid connection upgrade would blow the budget. The remaining two are IN-Research.
 
 The team had been planning a new return-on-investment calculator. The tags say that would add reasons to buy for people who already want to.
 
@@ -96,7 +96,7 @@ Open your five most recent no-decision deals. For each, find the sentence where 
 ## Quiz
 
 ### Q1. A prospect told your rep the current process is costing them badly, asked for three revised proposals with different scopes, then stopped replying. How should this be tagged, and what helps?
-- [ ] SQ; send content on the cost of inaction
+- [ ] SQ; send content on the cost of inaction, since they went quiet without buying
 - [x] IN-Choice; offer a recommended default with the reasoning behind it
 - [ ] IN-Outcome; add a longer contract discount
 - [ ] Lost to competitor; update the battlecard
@@ -113,8 +113,8 @@ Open your five most recent no-decision deals. For each, find the sentence where 
 
 ### Q3. Your team wants a phased-start offer but plans to bury an early-exit fee in the contract terms. What is the right call?
 - [ ] Proceed, since most buyers will not exit
-- [ ] Proceed, but mention the fee only if asked
+- [ ] Proceed, but have sellers explain the fee whenever a buyer asks about leaving early
 - [ ] Drop the phased start entirely
-- [x] State any exit terms plainly in the offer, or remove the fee, so the reduced risk is real
+- [x] State the exit terms plainly in the offer, or remove the fee
 
 **Why:** A risk reducer with hidden terms is deceptive and produces the regret it claims to prevent. Either the exit is genuinely low-risk or the terms are disclosed up front.

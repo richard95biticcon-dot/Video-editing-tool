@@ -84,7 +84,7 @@ Contact only people who agreed to hear from you, and honor opt-outs. Rules on ma
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallybook is an invoicing app for freelancers at $15 a month. The founder reports steady growth, since paying customers rose every month this year.
+*Hypothetical business; numbers are illustrative.* Northgate Climbing is a bouldering gym with memberships at $45 a month. The owner reports steady growth, since paying members rose every month this year.
 
 | Month | New | Resurrected | Churned | Net | Quick ratio |
 | --- | --- | --- | --- | --- | --- |
@@ -93,11 +93,11 @@ Contact only people who agreed to hear from you, and honor opt-outs. Rules on ma
 | March | 118 | 7 | 95 | +30 | 1.32 |
 | April | 130 | 6 | 118 | +18 | 1.15 |
 
-New customers rose by 44 percent from January to April, driven by a larger ad budget. Churn nearly doubled. The quick ratio fell each month. This is the treadmill row: in April, 118 of the 136 gains did nothing except replace departures.
+New members rose by 44 percent from January to April, driven by a larger ad budget. Churn nearly doubled. The quick ratio fell each month. This is the treadmill row: in April, 118 of the 136 gains did nothing except replace departures.
 
-Her plan had been to raise ad spend again. Instead she assigns four of the next six experiments to retention and resurrection. Looking into April's churned accounts, she finds most had sent fewer than two invoices, pointing to an activation problem among ad-sourced signups.
+Her plan had been to raise ad spend again. Instead she assigns four of the next six experiments to retention and resurrection. Looking into April's churned members, she finds most had visited fewer than three times, pointing to an activation problem among ad-sourced sign-ups.
 
-For resurrection, she tags 30 lapsed accounts. Fourteen left when a freelance contract ended, nine wanted recurring invoices (shipped since), seven gave no reason. Two ideas enter the backlog: an email to the nine-type group announcing recurring invoices, and a pause option at cancellation that keeps data and sends one reminder after 60 days.
+For resurrection, she tags 30 lapsed members. Fourteen left when they moved away or a university term ended, nine wanted early-morning opening (introduced since), seven gave no reason. Two ideas enter the backlog: an email to the early-morning group announcing the new hours, and a freeze option at cancellation that holds the membership and sends one reminder after 60 days.
 
 ## Common Mistakes
 
@@ -121,13 +121,13 @@ Take last month and the month before. Count new, resurrected and churned custome
 
 **Why:** Rising new customers with a falling quick ratio is the treadmill pattern: a growing share of acquisition only replaces losses. More spend speeds the treadmill up.
 
-### Q2. A hair salon whose clients typically return every eight to ten weeks runs growth accounting monthly and sees very high churn and very high resurrection. What is the most likely explanation?
-- [ ] Clients are leaving and being won back with discounts
-- [ ] The salon has a serious retention problem
-- [x] The period is shorter than the natural rebooking cycle, so healthy clients are misclassified
+### Q2. A window cleaner whose customers typically book every ten to twelve weeks runs growth accounting monthly and sees very high churn and very high resurrection. What is the most likely explanation?
+- [ ] Customers are leaving and being won back with discounts
+- [ ] The business has a serious retention problem
+- [x] The period is shorter than the natural booking cycle
 - [ ] The quick ratio formula does not apply to services
 
-**Why:** A client on a ten-week cycle is inactive in most months, so a monthly clock labels them churned and then resurrected. A quarterly period fits how they buy.
+**Why:** A healthy customer on a twelve-week cycle is inactive in most months, so a monthly clock labels them churned and then resurrected. A quarterly period fits how they buy.
 
 ### Q3. A membership site has 400 lapsed members from the past year. Which first step best treats resurrection as a deliberate lever?
 - [ ] Email all 400 the same discount code

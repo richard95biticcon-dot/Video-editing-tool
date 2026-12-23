@@ -58,7 +58,7 @@ Write your burden as one sentence before you write any copy. If you cannot name 
 
 ## How to Apply It
 
-1. **Name the leader test.** Ask ten buyers or prospects which provider comes to mind first for your category. If one name dominates, question 1 is a yes.
+1. **Run the leader test.** Ask ten buyers or prospects which provider comes to mind first for your category. If one name dominates, question 1 is a yes.
 2. **List candidate subsegments** you could define by observable traits: an activity, a job, a constraint, a life stage. For each, write the requirement that group has and the leader does not meet.
 3. **Run the three questions** and stop at the first deciding answer.
 4. **Write your burden-of-proof sentence** from the table, filled with your own specifics.

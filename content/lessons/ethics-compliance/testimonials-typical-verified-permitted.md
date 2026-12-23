@@ -92,19 +92,19 @@ On the review date, ask the person whether they still stand by it and check that
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Kestrel Prep runs a ten-week course for a university entrance exam scored out of 1,600. A student, Dana, emails that her score rose 240 points.
+*Hypothetical business; all figures are illustrative.* Rookery Chess Academy runs a ten-week online coaching course for adult club players. A student, Dana, emails that her online rating rose 240 points.
 
-The founder fills in the record. Customer proof: Dana's enrolment. Result proof: her score reports from before and after. Context: she completed all ten weeks and also sat six practice papers on her own. Permission: written yes for the website and paid social for two years.
+The founder fills in the record. Customer proof: Dana's enrolment. Result proof: screenshots of her rating history from before and after. Context: she completed all ten weeks and also played six weekend tournaments on her own. Permission: written yes for the website and paid social for two years.
 
-Then the typical figure. Of last year's students, 212 completed the course and supplied both scores. Their median gain was 80 points, and 19 of them, about one in eleven, gained fewer than 20.
+Then the typical figure. Of last year's students, 212 completed the course and shared both ratings. Their median gain was 80 points, and 19 of them, about one in eleven, gained fewer than 20.
 
-The trimmed version keeps the practice papers, because removing them would credit the course with work she did herself.
+The trimmed version keeps the tournaments, because removing them would credit the course with work she did herself.
 
 Published component:
 
-> "My score went up 240 points. I did the full ten weeks and six extra practice papers, and the weekly feedback kept me going." — Dana R., 2025 student
+> "My rating went up 240 points. I did the full ten weeks and played six tournaments on the side, and the weekly feedback kept me going." — Dana R., 2025 student
 >
-> Dana's gain is among our highest. Across the 212 students who completed the course in 2025 and shared both scores, the median gain was 80 points; about one in eleven gained fewer than 20.
+> Dana's gain is among our highest. Across the 212 students who completed the course in 2025 and shared both ratings, the median gain was 80 points; about one in eleven gained fewer than 20.
 
 Review date: twelve months on, or immediately if the course format changes.
 

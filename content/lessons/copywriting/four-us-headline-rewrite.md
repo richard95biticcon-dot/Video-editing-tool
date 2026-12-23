@@ -59,7 +59,7 @@ Two yeses, or the rewrite is discarded and the previous version stands. A 4 reac
 
 ### The loop and the stop rule
 
-Rewrite only the lowest score. Rescore all four, because raising one can lower another. Stop when no dimension is below 3 except urgency where no true reason exists, or when the only way to raise the lowest score fails the gate. A total of 12 or 13 that is true beats a 16 that is not.
+Rewrite only the lowest score. Rescore all four, because raising one can lower another. Stop when no dimension is below 3 except urgency where no true reason exists, or when the only way to raise the lowest score fails the gate. A total of 11 or 12 that is true beats a 16 that is not.
 
 ## How to Apply It
 
@@ -73,17 +73,17 @@ Rewrite only the lowest score. Rescore all four, because raising one can lower a
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fretwise sells a 12-week online guitar course to adults who gave up playing years ago. The sales page headline is "Unlock Your Musical Potential."
+*An invented course, scored for illustration.* Fretwise sells a 12-week online guitar course to adults who gave up playing years ago. The sales page headline is "Unlock Your Musical Potential."
 
 **Round 0.** Useful 2, urgent 1, unique 1, ultra-specific 1. Total 5. Three dimensions tie at 1, so the tiebreak order says to fix ultra-specific first, since useful is not the lowest.
 
 **Round 1, ultra-specific.** The course is built on 15-minute daily sessions and ends with students playing three complete songs. Rewrite: "Play 3 Complete Songs in 12 Weeks, Practising 15 Minutes a Day." Gate: the syllabus supports it and it is stated as what the course is built to do, with the practice condition in the line. Pass. Rescore: useful 3, urgent 1, unique 2, ultra-specific 4.
 
-**Round 2, urgent.** Is there a true reason for now? The founder checks interview notes. Several students joined because of an event: a wedding, a birthday, a family holiday. That is the reader's calendar, not an invented limit. But it applies to some readers only, so it belongs in a subhead, and urgency rises honestly to 2. A "doors close Friday" line is rejected because enrolment is always open.
+**Round 2, urgent.** Is there a true reason for now? The founder checks interview notes. Several students joined because of an event: a wedding, a birthday, a family holiday. That is the reader's calendar, not an invented limit. But it applies to some readers only, so it goes in a subhead and the headline's own urgency stays at 1. A "doors close Friday" line is rejected because enrolment is always open. With no true reason that fits every reader, urgency is left alone and the next lowest score, unique at 2, is the one to fix.
 
-**Round 3, unique.** What can only Fretwise say? Every lesson is designed for people who quit before, and starts from the chords they half remember. Rewrite: "Gave Up Guitar Years Ago? Play 3 Complete Songs in 12 Weeks, Starting From the Chords You Half Remember — 15 Minutes a Day." Gate: pass. Scores: useful 4, urgent 2, unique 3, ultra-specific 4. Total 13.
+**Round 3, unique.** What can only Fretwise say? Every lesson is designed for people who quit before, and starts from the chords they half remember. Rewrite: "Gave Up Guitar Years Ago? Play 3 Complete Songs in 12 Weeks, Starting From the Chords You Half Remember — 15 Minutes a Day." Gate: pass. Scores: useful 3, urgent 1, unique 3, ultra-specific 4. Total 11, up from 5.
 
-The stop rule applies. Pushing urgency higher would require a deadline that does not exist.
+The stop rule applies. Nothing is below 3 except urgency, and pushing that higher would require a deadline that does not exist.
 
 ## Common Mistakes
 

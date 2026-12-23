@@ -75,13 +75,13 @@ When watch time and the scorecard disagree, believe the scorecard.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Steady Paws is a dog-training business selling an online puppy course. Its channel medians: 20 likes and 2 shares per 1,000 views, 1.0 percent end-screen click rate, 4 subscribers per 1,000 views.
+*Hypothetical business; numbers are illustrative.* Wet Edge Studio teaches watercolor painting and sells an online beginner course. Its channel medians: 20 likes and 2 shares per 1,000 views, 1.0 percent end-screen click rate, 4 subscribers per 1,000 views.
 
-**Video 1, "Stop Leash Pulling: The Full Guide"** runs 18 minutes and has the channel's best watch time. Scorecard: returning viewers 1, likes and shares 0 (11 likes, 0.6 shares), comments 0 (of 30 coded: 4 T, 5 Q, 6 C, 12 D, 3 O, with several asking where the actual method starts), next-video clicks 0, subscribers 1. **Total: 2.** The method begins at minute seven, after equipment reviews and a long story.
+**Video 1, "Stop Muddy Colors: The Full Guide"** runs 18 minutes and has the channel's best watch time. Scorecard: returning viewers 1, likes and shares 0 (11 likes, 0.6 shares), comments 0 (of 30 coded: 4 T, 5 Q, 6 C, 12 D, 3 O, with several asking where the actual method starts), next-video clicks 0, subscribers 1. **Total: 2.** The method begins at minute seven, after supply reviews and a long story.
 
-**Video 2, "Loose-Leash Walking in Three Steps"** runs seven minutes with lower total watch time. Scorecard: returning viewers 2, likes and shares 2 (34 and 5), comments 2 (11 A, 12 T, 5 Q, 1 C, 1 D), next-video clicks 1, subscribers 2. **Total: 9.**
+**Video 2, "Clean Color Mixing in Three Steps"** runs seven minutes with lower total watch time. Scorecard: returning viewers 2, likes and shares 2 (34 and 5), comments 2 (11 A, 12 T, 5 Q, 1 C, 1 D), next-video clicks 1, subscribers 2. **Total: 9.**
 
-On watch time alone, the owner would have made more 18-minute guides. The scorecard points the other way. The next video uses the three-step format, and its ending is rewritten to hand off to a specific video on recall training, aimed at the one signal that scored only 1.
+On watch time alone, the owner would have made more 18-minute guides. The scorecard points the other way. The next video uses the three-step format, and its ending is rewritten to hand off to a specific video on painting a simple sky, aimed at the one signal that scored only 1.
 
 ## Common Mistakes
 

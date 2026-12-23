@@ -62,7 +62,7 @@ Score each point 0, 1 or 2 for each take.
 | **Pace** | Sound | Monotone rush or drag, filler words | Brisk, with at least one deliberate pause |
 | **Landing** | Sound | Key line sounds like every other line | Key line is slower or stressed and unmistakable |
 
-Keep the take with the highest total, provided it scores at least 1 on every point. If no take reaches 6 out of 8, do one more take aimed at the lowest-scoring point only. Then stop: a fourth and fifth take usually get stiffer, not better.
+Keep the take with the highest total, provided it reaches 6 out of 8 and scores at least 1 on every point. If no take meets both conditions, do one more take aimed at the lowest-scoring point only. Then stop: a fourth and fifth take usually get stiffer, not better.
 
 Raised energy does not mean a performed personality. The target is you on a good day explaining something you care about, at the size the camera needs.
 
@@ -89,7 +89,7 @@ The audio-only pass and the pace and landing points still apply to any narrated 
 
 ## Worked Example
 
-*Hypothetical business; scores are illustrative.* Fernwood Garden Design is a one-person landscape design practice. The owner, Priya, records a 25-second tip on why small gardens need fewer, larger plants. Her key line: "Three big plants read as a garden; thirty small ones read as clutter."
+*Hypothetical business; scores are illustrative.* Mitre and Mount is a one-person picture-framing workshop. The owner, Aroha, records a 25-second tip on why a small print needs a wide mount, the card border inside the frame. Her key line: "A wide mount makes a small print look chosen; a narrow one makes it look like an afterthought."
 
 | Take | Energy | Eye line | Pace | Landing | Total |
 | --- | --- | --- | --- | --- | --- |
@@ -99,7 +99,7 @@ The audio-only pass and the pace and landing points still apply to any narrated 
 
 The muted pass surprises her: take 2 felt theatrical while recording and looks merely awake. It also shows her eyes dropping to her own image in every take, including the moment of the key line. The audio pass on take 1 reveals the key line rattled off at the same speed as everything else; in take 3 she pauses before it and slows down.
 
-Take 3 clears the bar. Her log line reads: "Eye line 1 in all three. Next time, cover the screen." Had the camera itself been the obstacle, her fallback was ready: the same script as voiceover across footage of a finished courtyard.
+Take 3 clears the bar. Her log line reads: "Eye line 1 in all three. Next time, cover the screen." Had the camera itself been the obstacle, her fallback was ready: the same script as voiceover across footage of a print being mounted.
 
 ## Common Mistakes
 

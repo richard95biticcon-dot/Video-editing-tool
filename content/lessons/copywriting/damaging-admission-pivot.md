@@ -112,14 +112,14 @@ Write down three things a competitor would say against your product. Run each th
 - [ ] Admit it proudly and pivot to your desktop features
 - [ ] Mention it only in the terms and conditions
 - [ ] Describe the mobile website as an app
-- [x] Treat it as a product problem to fix, not as material for an admission
+- [x] Fix the product; this is not admission material
 
 **Why:** The flaw fails the second condition: it matters a great deal to the best-fit buyer. An admission cannot make a deal-breaker acceptable.
 
-### Q3. Where does a damaging admission do the most good in a piece of copy?
+### Q3. The hardest thing to believe on your page is that the service is worth its $4,000 price. You have one admission that passes all three conditions. Where does it go?
 - [ ] At the very end, after the call to action
-- [ ] In small print, so that it is technically disclosed
-- [x] Immediately before the claim that needs the most belief, such as the main promise or the price
-- [ ] Anywhere, as long as there are at least five admissions
+- [ ] In small print near the footer, so that it is technically disclosed
+- [x] Directly above the price
+- [ ] Split into five smaller admissions spread down the page, so the whole page looks honest
 
-**Why:** The credibility gained from saying something against your own interest is strongest in the lines that follow, so it should sit just ahead of your hardest-to-believe claim.
+**Why:** The credibility gained from saying something against your own interest is strongest in the lines that follow, so it should sit just ahead of your hardest-to-believe claim. A list of flaws reads as a warning label.

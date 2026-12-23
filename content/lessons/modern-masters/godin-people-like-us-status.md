@@ -101,8 +101,8 @@ Open your last 30 reviews, replies or community comments. Highlight every phrase
 
 ### Q1. A skincare brand's statement reads: "People like us care about their skin." What is the main problem?
 - [ ] It is too short to be memorable
-- [ ] It uses affiliation when it should use dominance
-- [x] It names no visible behavior and no refusal, so it describes almost everyone and marks nobody as a member
+- [ ] It uses affiliation when a skincare brand should lead with dominance and rank
+- [x] It names no visible behavior and no refusal, so it fits almost everyone
 - [ ] It should mention the product's ingredients
 
 **Why:** A usable statement names a group by behavior and includes what the group does not do. Without those it is a segment description that any competitor could also claim.
@@ -111,7 +111,7 @@ Open your last 30 reviews, replies or community comments. Highlight every phrase
 - [ ] Run more ads featuring the original statement until customers adopt it
 - [ ] Conclude that your customers have no culture
 - [ ] Ask customers to use the official phrase in reviews
-- [x] Rewrite the statement around the recurring phrase, because that is the culture customers actually hold
+- [x] Rewrite the statement around the phrase customers keep using
 
 **Why:** The check is designed to find the culture in customer language. A phrase that recurs unprompted is stronger evidence than one written internally.
 

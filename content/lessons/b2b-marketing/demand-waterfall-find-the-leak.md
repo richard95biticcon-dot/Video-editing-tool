@@ -70,7 +70,7 @@ The MQL stage is the one marketing defines and reports, so it is the one most li
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyrow sells staff-scheduling software to restaurant groups. Its sales cycle runs about four months.
+*Hypothetical business; numbers are illustrative.* Tallyrow sells stock-ordering software to restaurant groups. Its sales cycle runs about four months.
 
 In May the dashboard shows 800 inquiries and 4 new customers, "0.5 percent conversion", after a content syndication push doubled lead volume. Leadership concludes the funnel has collapsed. The cohort view tells a different story.
 
@@ -89,7 +89,7 @@ The January cohort produced 40 more MQLs and fewer customers. Splitting the MQL 
 - 50 hand-raisers produced 30 SALs, a 60 percent acceptance rate.
 - 70 score-only leads produced 12 SALs, a 17 percent acceptance rate.
 
-Rejection notes say "never heard of us" and "student". Reps also took longer to reach real demo requests because the queue was full. The what-if: October's 55 percent acceptance on 120 MQLs would mean 66 accepted leads, yet only 50 people asked to talk to anyone. Sales did not become pickier; the MQL count was inflated. Tallyrow removes attendance points, routes hand-raisers to sales directly, and re-reads the March cohort once it matures.
+Rejection notes say "never heard of us" and "student". Reps also took longer to reach real demo requests because the queue was full. The what-if: October's 55 percent acceptance on 120 MQLs would mean 66 accepted leads and, at January's later rates, about 6 customers instead of 4. Yet only 50 people asked to talk to anyone, so that rate was never reachable. Sales did not become pickier; the MQL count was inflated. Tallyrow removes attendance points, routes hand-raisers to sales directly, and re-reads the March cohort once it matures.
 
 ## Common Mistakes
 
@@ -106,16 +106,16 @@ Export every lead created in one month that is older than your sales cycle. In a
 ## Quiz
 
 ### Q1. Your cycle is five months. Lead volume tripled in September and the September dashboard shows deals divided by leads falling by two thirds. What is the soundest reading?
-- [ ] Lead quality has collapsed and the new program should stop
+- [ ] Lead quality has collapsed, so the new program should be paused until conversion recovers
 - [ ] Sales is failing to follow up on the new leads
-- [x] Nothing can be concluded yet, because September's deals came from leads created around April
+- [x] Nothing yet: September's deals came from leads created around April
 - [ ] The win rate has fallen by two thirds
 
 **Why:** A snapshot compares new leads with deals from an older, smaller cohort. The September cohort has to mature before its conversion can be read.
 
 ### Q2. MQL volume rose 50 percent after a scoring change, while sales acceptance fell from 55 to 35 percent. What should you check first?
-- [x] The acceptance rate of hand-raisers compared with leads that qualified on activity score alone
-- [ ] Whether the sales team needs more headcount
+- [x] Acceptance rate for hand-raisers versus score-only leads
+- [ ] Whether the sales team needs more headcount to work the larger MQL volume
 - [ ] Whether closed-won deals are being discounted too heavily
 - [ ] The total number of inquiries by channel
 

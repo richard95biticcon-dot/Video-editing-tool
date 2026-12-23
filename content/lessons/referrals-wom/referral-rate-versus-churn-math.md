@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Referrals and churn are two taps on the same tank. If customers send you new customers more slowly than customers leave, word of mouth is only slowing a leak, and a referral program will not change that. Two percentages, worked out from numbers you already have, tell you which side of the line you are on and what to work on first.
+Referrals and churn, the customers you lose in a given period, are two taps on the same tank. If customers send you new customers more slowly than customers leave, word of mouth is only slowing a leak, and a referral program will not change that. Two percentages, worked out from numbers you already have, tell you which side of the line you are on and what to work on first.
 
 ## The Baseline
 
@@ -118,13 +118,13 @@ On one sheet, write A, L, R and K for last month, calculate the four results, an
 ### Q1. A software firm has 400 customers, loses 8 in a month, gains 10 by referral, and has asked 60 customers for referrals in the last 90 days. Few leavers are new. What should it work on first?
 - [ ] Delivery, because any churn is too much
 - [x] Asking, because the gap is positive but only 15 percent of customers have been asked
-- [ ] A reward program, because referrals already exceed churn
+- [ ] A reward program, because referrals already exceed churn and an incentive would widen the gap
 - [ ] Nothing, because the gap is positive
 
 **Why:** Churn is 2.0 percent against a 2.5 percent referral rate, so delivery holds, but ask coverage of 15 percent is well under half.
 
 ### Q2. A wedding photographer gets 25 referred bookings for every 100 couples. What does that mean in practice?
-- [ ] Word of mouth alone will grow the business
+- [ ] Word of mouth alone will grow the business, so other marketing can be switched off
 - [ ] The business is shrinking by 75 percent
 - [ ] Churn is 75 percent
 - [x] Each booking won through other channels becomes roughly 1.33 bookings over time

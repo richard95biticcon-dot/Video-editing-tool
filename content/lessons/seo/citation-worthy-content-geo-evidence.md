@@ -63,7 +63,7 @@ Score each element 0, 1 or 2. Maximum 8.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernbank Compost sells home composting bins. Its article "How long does compost take?" sits at position 6 but is not cited in AI answers on the topic.
+*Hypothetical business; numbers are illustrative.* Heapwell sells home composting bins. Its article "How long does compost take?" sits at position 6 but is not cited in AI answers on the topic.
 
 **Before, 2 of 8.** Verifiable claims 0: it states temperature thresholds with no source. Named expertise 0: no author. Original numbers 1: it says "our customers usually see results in a few months". Definitional sentences 1: "hot composting" is explained in the fifth paragraph.
 
@@ -71,12 +71,12 @@ Score each element 0, 1 or 2. Maximum 8.
 
 - The temperature guidance is now attributed to the agricultural extension publication it came from, named in the sentence.
 - The founder, a trained horticulturist, adds three sentences on why turning matters, under her name and role.
-- Fernbank asks customers to log their bins. From 18 bins tracked between March and October, the 10 turned weekly produced finished compost in a median of 11 weeks; the 8 left unturned took a median of 30 weeks. The page states that this is a small customer-reported sample.
+- Heapwell asks customers to log their bins. From 18 bins tracked between March and October, the 10 turned weekly produced finished compost in a median of 11 weeks; the 8 left unturned took a median of 30 weeks. The page states that this is a small customer-reported sample.
 - "Hot composting" gets a one-sentence definition under its heading.
 
 **After, 7 of 8.** Verifiable claims 2, named expertise 2, original numbers 2, definitional sentences 1, because two secondary terms are still undefined. The gain is 5 points, and every one of them is something a reader could check.
 
-Fernbank logs the date and adds the page to its monthly prompt check. Citations are not guaranteed; the page is more useful and more defensible either way.
+Heapwell logs the date and adds the page to its monthly prompt check. Citations are not guaranteed; the page is more useful and more defensible either way.
 
 ## Common Mistakes
 
@@ -93,9 +93,9 @@ Choose one page that ranks in the top ten. Score it on the four elements and wri
 
 ### Q1. A colleague suggests adding "87% of customers see results in six weeks" to a product guide because statistics improve AI visibility. No such measurement exists. What is the right response?
 - [ ] Add it, since the research shows statistics work
-- [x] Leave it out, and measure a real figure from customer records with its sample and method stated
+- [x] Leave it out, and measure a real figure from customer records
 - [ ] Add it but soften the wording to "around 87%"
-- [ ] Attribute it to an unnamed industry survey
+- [ ] Add it and attribute it to an unnamed industry survey so that it reads as sourced
 
 **Why:** The research rewards evidence, and a fabricated number is not evidence. It is dishonest and can be exposed by anyone who checks.
 
@@ -108,9 +108,9 @@ Choose one page that ranks in the top ten. Score it on the four elements and wri
 **Why:** A page that already ranks is likely to be retrieved, so raising a low citability score there has the best chance of mattering.
 
 ### Q3. A client asks whether applying the GEO findings will get their pages cited by AI assistants. Which answer is accurate?
-- [ ] Yes, the study proves that adding citations, quotes and statistics produces citations
+- [ ] Yes, the study proves that adding citations, quotes and statistics to a page produces citations in assistants
 - [ ] No, the study has been shown to have no practical value
-- [x] The study found evidence-rich content did better in its tests, which is a sound direction, but results vary by subject and product and no outcome is guaranteed
+- [x] Evidence-rich content did better in the study's tests, a sound direction, but nothing is guaranteed
 - [ ] Only if keyword density is increased at the same time
 
 **Why:** The findings come from specific engines and query sets, so they indicate direction rather than a formula, and the same study found keyword stuffing did not help.

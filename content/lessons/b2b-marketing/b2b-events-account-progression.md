@@ -116,7 +116,7 @@ Take your most recent event. Write its total cost including staff time, count th
 ### Q1. Two weeks before a trade show you have confirmed meetings with 4 of the 30 target accounts expected to attend. What does the planning rule suggest?
 - [ ] Add a prize draw to increase stand traffic
 - [x] Reconsider the spend or shift to a format you host, because you are below a third
-- [ ] Proceed unchanged; walk-up traffic will make up the difference
+- [ ] Proceed unchanged; walk-up traffic at the stand usually makes up the difference in meetings
 - [ ] Cancel all four meetings and attend as a visitor
 
 **Why:** Below one-third pre-booked, the event is unlikely to produce enough target-account conversations to justify full cost, so the format or the spend should change.
@@ -125,7 +125,7 @@ Take your most recent event. Write its total cost including staff time, count th
 - [ ] $30 per lead
 - [ ] 600 leads generated
 - [x] $3,000 per target-account conversation
-- [ ] $18,000 of brand awareness
+- [ ] $18,000 of brand awareness across 600 attendees
 
 **Why:** The scorecard divides total cost by conversations with target accounts. Scans say nothing about fit, role or interest.
 

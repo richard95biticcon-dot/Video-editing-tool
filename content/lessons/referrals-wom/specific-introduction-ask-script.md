@@ -145,7 +145,7 @@ Choose one customer with a recent result. Spend ten minutes identifying one name
 ## Quiz
 
 ### Q1. Which request follows the specificity rule?
-- [ ] "Could you introduce me to Dana, or failing that anyone in your industry group?"
+- [ ] "Could you introduce me to Dana, or failing that anyone else in your industry group?"
 - [ ] "If you know any business owners who need a designer, send them my way."
 - [ ] "Could you share my details with your network this month?"
 - [x] "Would you be open to introducing me to Dana, who runs the studio next to yours?"
@@ -154,9 +154,9 @@ Choose one customer with a recent result. Spend ten minutes identifying one name
 
 ### Q2. You emailed an ask eight working days ago and sent one nudge on day five. No reply. What now?
 - [ ] Send a third message with a referral reward attached
-- [x] Close the request, treat it as a no, and carry on with the relationship as normal
+- [x] Close the request and carry on with the relationship as normal
 - [ ] Phone the client to check they saw it
-- [ ] Ask for a different person in a new email
+- [ ] Ask for a different person in a new email, since the first name may have been the problem
 
 **Why:** The follow-up rule is one nudge, then stop. In writing, silence after a nudge is the customer using the exit, and pressing further makes the relationship the price of the request.
 

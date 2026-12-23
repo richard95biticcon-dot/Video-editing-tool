@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A business is always in one of two modes. In search mode you are still finding out who buys, why, through which channel and at what cost. In scale mode you already know, and you are repeating it at greater volume. Spending that is sensible in one mode is reckless in the other, so the first growth decision is to say honestly which mode you are in.
+A business is always in one of two modes. In search mode you are still finding out who buys, why, through which channel (the route by which customers reach you, such as ads, referrals or leaflets) and at what cost. In scale mode you already know, and you are repeating it at greater volume. Spending that is sensible in one mode is reckless in the other, so the first growth decision is to say honestly which mode you are in.
 
 ## The Baseline
 
@@ -36,9 +36,9 @@ Every gate needs evidence. "Probably" is a fail.
 
 | Gate | Question | Passes when |
 | --- | --- | --- |
-| 1. Retention holds | Do customers stay? | Your older cohorts level off instead of sliding to zero (see "Read Your Retention Curve: The Clearest Evidence That You Have Something") |
+| 1. Retention holds | Do customers stay? | Your older cohorts (groups of customers who started in the same period) level off instead of sliding to zero (see "Read Your Retention Curve: The Clearest Evidence That You Have Something") |
 | 2. One channel repeats | Can you get customers the same way again? | One channel has produced customers at a similar cost in three separate rounds, without relying on your personal contacts |
-| 3. Each sale is profitable | Does a customer pay back more than they cost? | Contribution from a customer, over a period you can afford to wait, exceeds the cost of acquiring them in that channel |
+| 3. Each sale is profitable | Does a customer pay back more than they cost? | Contribution from a customer (what they pay minus the direct cost of serving them), over a period you can afford to wait, exceeds the cost of acquiring them in that channel |
 | 4. Delivery can absorb more | Can you serve the growth you are about to buy? | You can show the capacity for the added customers without quality dropping |
 
 **All four must pass.** They are not averaged. A failed gate is not a verdict on the business; it is the name of your next piece of work.
@@ -76,13 +76,13 @@ Three rules sit around the card:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Brasswick Detailing cleans cars at customers' homes on a $95 monthly plan. It has 58 plan customers and two vans. The owner, flush after a strong spring, plans to spend $3,000 a month on ads and lease a third van.
+*Hypothetical business; numbers are illustrative.* Brasswick Pools services home swimming pools on a $95 monthly plan. It has 58 plan customers and two vans. The owner, flush after a strong spring, plans to spend $3,000 a month on ads and lease a third van.
 
 He runs the gates first.
 
 - **Gate 1, retention: pass.** Of 20 customers who joined a year ago, 12 were still on the plan after six months and 11 after nine. The line has levelled.
 - **Gate 2, channel: fail.** Thirty-nine of the 58 came from people he knows or from their recommendations. Door hangers were tried once and brought six customers for $420. One round is not a repeat.
-- **Gate 3, economics: unknown, so fail.** Each customer contributes about $40 a month after technician time and supplies, and stays around ten months. That is roughly $400, which looks healthy against $70 per customer from the single door-hanger round, but one round proves little and ads are untested.
+- **Gate 3, economics: unknown, so fail.** Each customer contributes about $40 a month after technician time and chemicals, and stays around ten months. That is roughly $400, which looks healthy against $70 per customer from the single door-hanger round, but one round proves little and ads are untested.
 - **Gate 4, delivery: fail.** Two vans can serve about 70 plan customers. The ad plan assumed 40 more.
 
 Three gates fail. Brasswick is in search mode. The ad budget and the van lease are shelved, and he writes a test card:
@@ -94,7 +94,7 @@ Money cap: $900, as three drops of $300
 Time box: six weeks
 Pass line: each drop yields at least 4 plan customers at $100 or less
 If it passes: plan a stepped budget and trial a part-time technician
-If it fails: test a partnership with two local car dealerships next
+If it fails: test a partnership with two local pool builders next
 ```
 
 He also notes that even a pass adds only about 12 customers before the vans are full, so gate 4 becomes the next card.
@@ -123,14 +123,14 @@ Write the four gates on one page with a line of dated evidence, or the word "unk
 ### Q2. In search mode, a founder is offered a discount for committing to twelve months of a marketing agency retainer. What do the spending rules say?
 - [ ] Accept, because the discount lowers the cost per month
 - [ ] Accept, but only if the agency promises results
-- [ ] Decline all outside spending until every gate passes
-- [x] Decline the long commitment and propose a capped, time-boxed trial with a pass line agreed in advance
+- [ ] Decline all outside spending until every one of the four gates passes
+- [x] Decline the commitment and propose a capped, time-boxed trial
 
-**Why:** Search-mode money buys answers. A twelve-month commitment only pays off at volume that has not been proven, while a capped trial can still tell you whether the channel repeats.
+**Why:** Search-mode money buys answers. A twelve-month commitment only pays off at volume that has not been proven, while a capped trial with a pass line agreed in advance can still tell you whether the channel repeats.
 
 ### Q3. A consultant gets nearly all clients through former colleagues, and every project is profitable. She wants to hire two associates to handle the growth she expects. Which gate should she examine first?
 - [ ] Gate 3, because profitability must be recalculated with salaries
-- [x] Gate 2, because clients from personal contacts do not show a channel that repeats
+- [x] Gate 2, because personal contacts are not a repeatable channel
 - [ ] Gate 4, because hiring solves the delivery problem
 - [ ] Gate 1, because consultants cannot measure retention
 

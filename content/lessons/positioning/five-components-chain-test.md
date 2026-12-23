@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A position is five linked decisions, and each one depends on the one before it. Because they depend on each other, you cannot pick them independently. A persona you like, a category you admire and a feature you are proud of may each sound fine alone and still contradict one another. Checking the links between components is how you catch a position that reads well and has nothing holding it up.
+A position is five linked decisions, and each one depends on the one before it. Because they depend on each other, you cannot pick them independently. A persona (a sketch of an imagined ideal buyer) you like, a category you admire and a feature you are proud of may each sound fine alone and still contradict one another. Checking the links between components is how you catch a position that reads well and has nothing holding it up.
 
 ## The Baseline
 
@@ -84,7 +84,7 @@ Mark each link **backed** (you can point to evidence), **assumed** (plausible, u
 
 Testing the links:
 
-- **Alternative: broken.** In notes from 30 enrolment calls, only four nurses mentioned language apps. Nineteen had used a general exam-preparation course and two had hired a private tutor.
+- **Alternative: broken.** In notes from 30 enrolment calls, only four nurses mentioned language apps. Nineteen had used a general exam-preparation course, two had hired a private tutor and five named nothing.
 - **Alternative to attribute: broken.** General exam courses also have live tutors.
 - **Customer to category: broken.** No enrolling nurse used the phrase "language learning platform". They asked for "exam prep for nurses".
 
@@ -111,8 +111,8 @@ Write your chain sentence in one go, without editing. Under it, list the five li
 ## Quiz
 
 ### Q1. Your chain's alternative and attribute are backed, attribute-to-value is assumed, and customer-to-category is broken. Where do you work first?
-- [ ] The category, because broken is worse than assumed
-- [x] The attribute-to-value link, because it is the leftmost link that is not backed
+- [ ] The category, because a broken link is more urgent than an assumed one
+- [x] The attribute-to-value link, the leftmost one not backed
 - [ ] The alternative, to be safe
 - [ ] The trend, to make the position feel current
 
@@ -127,9 +127,9 @@ Write your chain sentence in one go, without editing. Under it, list the five li
 **Why:** Uniqueness is always relative to the real alternative. An attribute the alternative shares cannot carry the links that follow.
 
 ### Q3. A founder insists the product is "a platform" although buyers call it "a booking tool" and search for that. Which failure is this?
-- [x] A category chosen for how it sounds rather than derived from the buyers and the value
+- [x] A category chosen for how it sounds
 - [ ] A missing trend
 - [ ] Too many competitive alternatives
-- [ ] A weak proof point
+- [ ] A value claim with no proof point behind it
 
 **Why:** The category comes last and must be a frame best-fit buyers recognise. Choosing it first breaks the customer-to-category link.

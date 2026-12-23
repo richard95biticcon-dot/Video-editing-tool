@@ -117,13 +117,13 @@ Open your most important form or checkout. Write down every word within reach of
 ### Q2. A subscription box wants "Try it free!" beside its button. The free first box converts to $29 a month unless cancelled within seven days. What does the true-and-necessary cap, with the rule on terms, require?
 - [ ] Use "Try it free!" and put the renewal in the terms page
 - [ ] Drop the free offer, since it cannot be described honestly
-- [ ] Use "Try it free!" and show the renewal only in the confirmation email
-- [x] State at the button that the first box is free and that $29 a month begins after seven days unless cancelled
+- [ ] Use "Try it free!" and disclose the renewal only in the confirmation email sent after the order
+- [x] State at the button that the first box is free and $29 a month starts after seven days
 
 **Why:** A recurring charge is a material term. It must appear where the reader acts, at a readable size, alongside the reassurance and not instead of it.
 
 ### Q3. A newsletter signup asks only for an email address. A colleague wants to add "Your payment details are encrypted" to build trust. What is the right call?
-- [x] Leave it out, because it answers a worry no reader has and suggests one
+- [x] Leave it out; it answers a worry nobody has
 - [ ] Add it, since more reassurance always helps
 - [ ] Add it in smaller text so it does not distract
 - [ ] Add it, along with two more security lines for balance

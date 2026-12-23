@@ -128,7 +128,7 @@ Write your never-do list: open your most recent video, skim it, and write down f
 ### Q3. You can afford to delegate one thing this quarter. You are choosing between editing and picking which videos to make. Which should go first, and why?
 - [x] Editing, because it is furthest from the decisions that determine the channel's results
 - [ ] Idea selection, because it takes fewer hours
-- [ ] Idea selection, because an outsider sees the audience more clearly
+- [ ] Idea selection, because an outsider sees the audience more clearly than the person who has run the channel for years
 - [ ] Neither, because documented systems only work for large teams
 
 **Why:** The delegation order hands off execution first and keeps idea and packaging decisions with the person accountable for results.

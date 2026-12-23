@@ -106,17 +106,17 @@ Write your conditional agreement using the template: name the measurable result,
 
 ### Q1. A web developer wants a result to anchor her agreement. Which is the best choice?
 - [ ] When the client feels the project went well
-- [x] When the new site has been live for 30 days and enquiry forms are arriving in the client's inbox
-- [ ] When the developer judges that the code quality is high
+- [x] When the site has been live 30 days and enquiries are reaching the client's inbox
+- [ ] When the developer judges that the code quality is high and the build has passed her own tests
 - [ ] When the final invoice has been paid
 
 **Why:** The result must be something the customer can verify and that represents value received. Feelings are vague, code quality is the supplier's judgment, and a paid invoice is your outcome, not theirs.
 
 ### Q2. Your heard rate is 90 percent, most customers reach the result, and your asked rate is 20 percent. What should you fix?
-- [ ] Rewrite the day-one script so it is more persuasive
+- [ ] Rewrite the day-one script so it is more persuasive and customers remember agreeing
 - [ ] Move the agreement earlier, into the sales call
 - [ ] Offer a reward for referrals
-- [x] Add a check for the result to a review you already run, so reaching it prompts the ask
+- [x] Add a check for the result to a review you already run
 
 **Why:** The agreement is being made and the results are arriving, so the failure is in noticing the result and following through. That is a process gap, not a wording or incentive problem.
 

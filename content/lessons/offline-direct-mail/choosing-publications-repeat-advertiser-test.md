@@ -116,8 +116,8 @@ Pick one publication you have considered. Find its media pack and as many recent
 ## Quiz
 
 ### Q1. A glossy monthly has four advertisers repeating keyed ads in every issue, all for products under $25. You sell a $1,200 workshop by direct booking. What does the repeat-advertiser test tell you?
-- [ ] The publication will pay for you, because response advertisers repeat there
-- [x] Readers respond to cheap impulse offers there; with no price neighbours, treat it as unproven for your offer
+- [ ] The publication will pay for you, because four response advertisers keep repeating there issue after issue
+- [x] With no price neighbours among the repeaters, the space is unproven for your offer
 - [ ] The publication is saturated with advertisers, so avoid it
 - [ ] Nothing at all, since the test is obsolete
 
@@ -132,8 +132,8 @@ Pick one publication you have considered. Find its media pack and as many recent
 **Why:** A reaches 2,000 plausible buyers for $1,000; B reaches 6,000 for $600. Rate-card cost per thousand hides the difference.
 
 ### Q3. A sales rep offers 40% off if you sign for twelve insertions today. You have never advertised in the title and it scores 7. What do you do?
-- [x] Ask for an unsold-space test insertion, with the series rate applied if you rebook
-- [ ] Sign, because the discount lowers your break-even
+- [x] Ask for one test insertion at an unsold-space rate
+- [ ] Sign, because a 40% discount lowers your break-even response
 - [ ] Sign for six insertions as a compromise
 - [ ] Walk away, since a score of 7 means pass
 

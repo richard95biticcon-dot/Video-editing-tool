@@ -112,8 +112,8 @@ Take your About page or bio and write its events down the left side of a sheet o
 ## Quiz
 
 ### Q1. You fill in the two-column draft and the right-hand column says roughly the same thing in every row. What does that tell you?
-- [x] The story is a resume so far, and you need to look for a point where your thinking changed
-- [ ] The story is consistent, which makes it trustworthy
+- [x] It is a resume so far; look for the point where your thinking changed
+- [ ] The story is consistent from start to finish, which is what makes a founder trustworthy
 - [ ] You should add more events to the left-hand column
 - [ ] The inner journey is not needed for this business
 
@@ -121,8 +121,8 @@ Take your About page or bio and write its events down the left side of a sheet o
 
 ### Q2. A financial planner's most emotional story is about recovering from a serious illness. Her buyers need to stop believing "investing is for people with more money than me." What should she do with the illness story?
 - [ ] Lead with it on the sales page because emotion sells
-- [ ] Rewrite it so the illness taught her about investing
-- [x] Keep it off the sales path and find the turn in her history that matches the buyer's shift
+- [ ] Rewrite it so the illness becomes the experience that taught her investing is for everyone
+- [x] Keep it off the sales path and look for a turn that matches the buyer's shift
 - [ ] Shorten it to two sentences and keep it as the opener
 
 **Why:** The match rule says the inner shift must be the one the buyer needs. An unrelated shift is autobiography, and bending it to fit would be invention.

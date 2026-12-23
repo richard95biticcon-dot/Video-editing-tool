@@ -115,18 +115,18 @@ Draw the four-row flattening table for your main growth engine and mark each sig
 ## Quiz
 
 ### Q1. Your revenue grew 25 percent this year. Marginal acquisition cost is rising and your last five winning tests were all small. What does the flattening check say?
-- [ ] Nothing yet, because revenue is still growing strongly
-- [x] Two signs have tripped, so start funding the next curve this quarter
+- [ ] Nothing yet, because revenue growing at 25 percent shows the engine is healthy
+- [x] Two signs have tripped: start the next curve this quarter
 - [ ] Cut acquisition spend until costs recover
 - [ ] Replace the current engine with a new one immediately
 
 **Why:** Two of four leading signs is the trigger. Revenue lags, and the current engine should keep running while a slice of budget starts the next one.
 
 ### Q2. A yoga studio with a full local schedule is choosing between an online class library for its current members and a line of yoga mats sold to strangers nationwide. Which is nearer, and why?
-- [ ] The mats, because physical products are simpler than software
+- [ ] The mats, because physical products are simpler to make and ship than software
 - [ ] They are equally distant because both are new products
 - [ ] The mats, because the national market is far larger
-- [x] The class library, because the customers, the channel to reach them and the teaching skill all carry over
+- [x] The class library, because customers, channel and skill carry over
 
 **Why:** Adjacency is measured by what carries over. The library keeps three assets; the mats keep none.
 

@@ -126,10 +126,10 @@ Create a four-row table with the columns fit, how it works today, tripwire metri
 ### Q1. Your search impressions are unchanged but clicks have fallen for two quarters, mostly on how-to articles. What is the best reading?
 - [ ] A seasonal dip, so hold steady for another year
 - [ ] Market-product fit has broken and the product needs rebuilding
-- [x] A structural break in product-channel fit, so reshape the content or test another channel
+- [x] A structural break in product-channel fit
 - [ ] The tracking is faulty and can be ignored
 
-**Why:** Steady visibility with falling visits, sustained for two quarters, points to a change in how the channel works rather than seasonality or loss of demand.
+**Why:** Steady visibility with falling visits, sustained for two quarters, points to a change in how the channel works rather than seasonality or loss of demand. The tree then asks whether to reshape the content or test another channel.
 
 ### Q2. Organic reach has collapsed, so a founder selling a $15 product plans to hire two salespeople. What does the four-fits re-check say?
 - [ ] Good plan, because sales is a more controllable channel
@@ -140,7 +140,7 @@ Create a four-row table with the columns fit, how it works today, tripwire metri
 **Why:** Fixing one fit by breaking another solves nothing. An expensive channel needs high revenue per customer, so either the model changes too or a cheaper channel is needed.
 
 ### Q3. Retention of new cohorts has dropped sharply and acquisition cost is also rising. Where do you start?
-- [x] With retention, pausing acquisition increases until new customers stay
+- [x] With retention, pausing any increase in acquisition
 - [ ] With acquisition cost, because it affects cash soonest
 - [ ] With both at once to save time
 - [ ] With a price rise to cover the higher acquisition cost

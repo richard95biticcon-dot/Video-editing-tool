@@ -78,19 +78,19 @@ The rule also runs in your favour. When layers 1 and 2 pass both checks, a bad h
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Tern & Tide sells waterproof pannier bags for cargo bikes through its own online shop. The two founders agree the site "feels off" and have a quote from a studio for a new logo, palette and tagline.
+*Hypothetical business; details are illustrative.* Tern & Tide sells waterproof roll-top backpacks through its own online shop. The two founders agree the site "feels off" and have a quote from a studio for a new logo, palette and tagline.
 
 Before signing, they run the checks. Three people write who the bags are for and what they replace:
 
-- Founder A: "Parents doing the school run by bike, instead of a rucksack and a plastic bag."
-- Founder B: "Bike-touring enthusiasts, instead of the premium touring brands."
-- Customer service lead: "Couriers, mostly. They ask about load ratings."
+- Founder A: "City commuters who walk or take the train, instead of a laptop bag under an umbrella."
+- Founder B: "Kayakers and paddleboarders, instead of the premium dry-bag brands."
+- Customer service lead: "Photographers, mostly. They ask whether a camera insert fits."
 
 Three different buyers and three different alternatives. The traceability check fails too: the homepage headline, "Carry more, worry less", cannot be tied to any agreed point because no points exist.
 
-The complaint sounded like layer 4. The fault is in layer 1. A new identity would have forced the studio to guess between a family brand, an expedition brand and a workhorse brand.
+The complaint sounded like layer 4. The fault is in layer 1. A new identity would have forced the studio to guess between a commuter brand, an expedition brand and a professional-kit brand.
 
-They pause the rebrand. Order data shows most repeat purchases come from households that also buy child-seat accessories, so they settle layer 1 on school-run parents replacing improvised carrying. Layer 2 becomes three points in order: fits the bike you already own, stays dry, clips on and off one-handed. Only then does the studio get a brief, and it is a much shorter one.
+They pause the rebrand. Order data shows most repeat purchases come from customers who also buy the padded laptop sleeve, so they settle layer 1 on commuters replacing an ordinary laptop bag. Layer 2 becomes three points in order: keeps a laptop dry in a downpour, looks at home in an office, opens one-handed on a platform. Only then does the studio get a brief, and it is a much shorter one.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ Send this message to three colleagues who talk to customers, and ask them not to
 
 ## Quiz
 
-### Q1. Your team agrees on the target buyer, the alternative and the key value, and has a written message outline. Visitors still say the homepage is hard to follow. Where is the fix?
+### Q1. Your team agrees on the target buyer, the alternative and the key value, and has a written message outline. Visitors still say they cannot tell from the homepage text what the product does. Where is the fix?
 - [ ] Layer 1, position
 - [ ] Layer 2, messaging
 - [x] Layer 3, copy
@@ -116,7 +116,7 @@ Send this message to three colleagues who talk to customers, and ask them not to
 
 ### Q2. A founder wants a new tagline because "people do not get what we do". Three salespeople give three different descriptions of the customer. What should happen first?
 - [ ] Hire a copywriter to draft tagline options
-- [x] Agree and write down the position, because the layer above the tagline is unsettled
+- [x] Agree and write down the position first
 - [ ] Commission a new visual identity
 - [ ] Test five taglines with paid ads
 

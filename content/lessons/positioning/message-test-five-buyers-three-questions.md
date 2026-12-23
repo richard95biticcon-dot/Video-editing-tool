@@ -23,8 +23,6 @@ Before a message goes on a homepage or into an ad, find out what a real buyer th
 
 ## The Baseline
 
-Two established practices sit behind this lesson.
-
 **Qualitative message testing** means putting draft messaging in front of people from the target market and listening to how they interpret it. It has no single originator. It is small in scale and interpretive. Its purpose is to find misunderstanding, not to predict sales.
 
 The **five-second test** comes from usability research, where it is commonly traced to Christine Perfetti and her colleagues at the consultancy User Interface Engineering. You show someone a page or screen for a few seconds, remove it, and ask what they remember and what they think it was about.
@@ -33,7 +31,7 @@ Both are useful and both are usually run loosely: different questions each time,
 
 ## The Upgrade
 
-What follows is my own protocol built on those practices. It fixes the questions, the scoring, the pass mark and, most importantly, the rule for what a failure means.
+The protocol below is built on those practices and is this lesson's own. It fixes the questions, the scoring, the pass mark and, most importantly, the rule for what a failure means.
 
 ### The protocol
 
@@ -105,7 +103,7 @@ The principle underneath: **scattered confusion is a wording problem; consistent
 | 5 | Pass | Pass | Fail |
 | Total | 2 of 5 | 3 of 5 | 0 of 5 |
 
-Clarity fails, and the three wrong answers all differ. That is scattered confusion, so the rule says reword.
+Clarity fails, and the three wrong answers all differ. That is scattered confusion, so the rule says reword. Relevance and differentiation fail too, but neither can be read until buyers know what the thing is.
 
 **Round two.** New message: "Tax returns for owner-operator truckers. Text us your receipts from the cab, and a preparer who only works with truckers files for you." Five new drivers.
 
@@ -141,14 +139,14 @@ Write your screener: three facts a person must match to count as a best-fit test
 ### Q2. You are short of testers. Which person is acceptable?
 - [ ] A loyal customer of two years
 - [ ] A marketing consultant you respect
-- [ ] Your co-founder's partner, who has never used the product
+- [ ] Your co-founder's partner, who fits the screener but has heard the product described at home
 - [x] A stranger who matches your best-fit screener and has never heard of you
 
 **Why:** Only someone who fits the target and starts with no prior knowledge can show what the message communicates on its own.
 
 ### Q3. Clarity scores 5 of 5 and relevance 4 of 5. On differentiation, three buyers say "I can't tell how that's different from what I have". What should you do?
 - [x] Reword the contrast so the difference is concrete, then retest with new buyers
-- [ ] Return to the positioning record and choose a new category
+- [ ] Return to the positioning record and choose a new category and a new main alternative
 - [ ] Ship, because two dimensions passed
 - [ ] Narrow the best-fit customer definition
 

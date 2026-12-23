@@ -104,7 +104,7 @@ Pull one piece from your swipe file, or save one today from outside your industr
 - [ ] Reusing a well-known headline with your product name substituted
 - [ ] Borrowing a rival's customer story and changing the customer's name
 - [ ] Keeping a famous closing sentence because it is hard to improve
-- [x] Opening with a quick self-test because the piece you studied used one to reveal an unnoticed problem
+- [x] Opening with a quick self-test, as the piece you studied did
 
 **Why:** A self-test opening can be described without quoting the original and then built from your own material; the other three reuse another writer's expression or evidence.
 

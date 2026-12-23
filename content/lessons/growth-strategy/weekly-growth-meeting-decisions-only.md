@@ -92,16 +92,16 @@ Solo operators can still run this. Do the pre-read on one day and the decisions 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyroom sells appointment-reminder software to dental practices. Three people touch growth: Priya (founder), Dev (marketing) and Sam (a part-time developer). Their Monday meeting runs seventy minutes and mostly consists of Dev walking through dashboards.
+*Hypothetical business; numbers are illustrative.* Second Helping delivers prepared meals on a weekly plan in one city. Three people touch growth: Priya (founder), Dev (marketing) and Sam (a part-time developer). Their Monday meeting runs seventy minutes and mostly consists of Dev walking through dashboards.
 
 They switch formats. Dev sends the pre-read on Friday. In the first new meeting:
 
-- **Exceptions:** trial signups fell from 41 to 29. Decision: Dev checks whether a paused ad campaign explains it, by Wednesday.
-- **Tests closed:** a shorter signup form beat its success line. Decision: scale. A webinar invitation to old leads hit its kill line. Decision: kill.
+- **Exceptions:** trial-week signups fell from 41 to 29. Decision: Dev checks whether a paused ad campaign explains it, by Wednesday.
+- **Tests closed:** a shorter signup form beat its success line. Decision: scale. A win-back text to lapsed customers hit its kill line. Decision: kill.
 - **Next tests:** two committed, each with an owner and a launch date. A third is deferred because Sam has two days available, not five.
-- **Read-back:** four log entries, done in twenty-six minutes.
+- **Read-back:** six log entries, done in twenty-six minutes.
 
-Priya starts to pitch a partnership with a dental supplier. Sam says "backlog", and she adds it with the two customer conversations that prompted it.
+Priya starts to pitch a partnership with a gym chain. Sam says "backlog", and she adds it with the two customer conversations that prompted it.
 
 After four weeks the log shows nine tests committed and five launched: a launch rate of 56 percent. Every missed test needed Sam. The cause is over-commitment against developer time, so they cap commitments at two tests a week, one of which must need no code. Over the following four weeks seven of eight launch.
 
@@ -122,10 +122,10 @@ Open a blank document, paste the pre-read template and fill it in for the week j
 ### Q1. Halfway through the meeting a teammate proposes a new referral scheme and people start discussing how it might work. What should happen?
 - [ ] Give it ten minutes, since enthusiasm is valuable
 - [ ] Add it to this week's committed tests while the energy is there
-- [x] Ask them to add it to the backlog with its evidence so it can be scored and considered next week
+- [x] Ask them to add it to the backlog with its evidence
 - [ ] Reject it, because new ideas are not allowed
 
-**Why:** Ideas are welcome, but in the backlog, where they are scored on the same basis as everything else. Debating them in the room displaces the decisions the meeting exists to make.
+**Why:** Ideas are welcome, but in the backlog, where they are scored on the same basis as everything else before next week's selection. Debating them in the room displaces the decisions the meeting exists to make.
 
 ### Q2. Your launch rate over four weeks is 50 percent, and every unlaunched test was waiting for the same person outside the team to approve a pricing-page change. What is the right response?
 - [x] Treat it as a blocked dependency and resolve who may change that surface
@@ -136,7 +136,7 @@ Open a blank document, paste the pre-read template and fill it in for the week j
 **Why:** The pattern points to authority over a surface, not to effort or sizing. That is settled by agreeing decision rights, not by more commitments or longer meetings.
 
 ### Q3. Which agenda item is correctly finished?
-- [ ] "Signups dipped; we talked through several possible reasons"
+- [ ] "Signups dipped; we talked through several possible reasons and will keep an eye on it"
 - [ ] "The onboarding email test looks promising so far"
 - [ ] "Everyone agreed the new landing page idea is strong"
 - [x] "Annual-plan banner test: kill. Owner removes it by Thursday"

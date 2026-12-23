@@ -56,7 +56,7 @@ The hard part is getting from "thank you" to a request without a lurch. Use thre
              introduce me to? No problem at all if not.
 ```
 
-Line 1 proves you listened. Line 2 explains why you are asking them in particular, which turns the request into a compliment. Line 3 is small, specific and easy to decline. The lesson *Ask for One Introduction, Not 'Anyone You Know'* covers the wording of that third line in depth.
+Line 1 proves you listened. Line 2 explains why you are asking them in particular, which turns the request into a compliment. Line 3 is small, specific and easy to decline. The lesson *Ask for One Introduction, Not 'Anyone You Know': A Script for Calls, Email and DMs* covers the wording of that third line in depth.
 
 ### Two numbers
 
@@ -110,18 +110,18 @@ Search your inbox and messages for the last 30 days and list every unprompted co
 ## Quiz
 
 ### Q1. A customer scored you 10 on a survey three weeks ago. Yesterday a different customer emailed to say your work saved her a week of effort. Whom do you ask first, and why?
-- [ ] The survey respondent, because a 10 is the strongest possible signal
+- [ ] The survey respondent, because a 10 is the strongest possible signal of intent to recommend
 - [ ] Neither, until you have surveyed the second customer too
-- [x] The customer who emailed, because she has acted on her enthusiasm and the moment is under 48 hours old
+- [x] The customer who emailed, because her praise is behavior and it is fresh
 - [ ] Both at once, with the same template message
 
 **Why:** An unprompted compliment is behavior, and it is fresh. A three-week-old score is a stated intention with no live moment attached.
 
 ### Q2. Last month you logged 30 trigger events, made 27 asks and received 2 introductions. What does this tell you?
 - [ ] You need to log more trigger events
-- [x] The habit is working but the ask itself is not landing, so look at its wording and specificity
+- [x] The habit works but the ask is not landing, so review its wording
 - [ ] The 48-hour rule is too strict
-- [ ] You should stop asking, because customers are unwilling
+- [ ] You should stop asking, because customers have shown they are unwilling to introduce anyone
 
 **Why:** Asks per trigger is 90 percent, so the routine is being followed. Introductions per ask is about 0.07, which points to the request: too vague, too large, or aimed at results customers do not value.
 

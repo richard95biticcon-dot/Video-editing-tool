@@ -5,7 +5,7 @@ track: "short-form-video"
 module: 5
 order: 4
 level: "intermediate"
-summary: "Work down a four-rung audio ladder, then use a short decision rule to choose between trending audio and your own voice without creating a music-rights problem."
+summary: "Climb a four-rung audio ladder, then use a short decision rule to choose between trending audio and your own voice without creating a music-rights problem."
 objectives:
   - "Fix audio in priority order: intelligible voice, consistent level, music under the voice, effects"
   - "Decide whether a trending sound suits a given video using a three-question rule"

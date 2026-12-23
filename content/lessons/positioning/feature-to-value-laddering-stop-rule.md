@@ -40,7 +40,7 @@ So the climb needs two checks at every rung and a rule for stopping.
 | Check | Question | Pass means |
 | --- | --- | --- |
 | **Nod check** | Would a best-fit buyer hear this and say "yes, I want that" without further explanation? | High enough |
-| **Swap check** | Could your most common alternative put its name on this sentence and be telling the truth? | If yes: too high |
+| **Swap check** | Could your most common alternative put its name on this sentence and be telling the truth? | Too high. Here a pass is bad news: the claim is no longer yours |
 
 ### The stop rule
 
@@ -48,7 +48,7 @@ So the climb needs two checks at every rung and a rule for stopping.
 
 Three cases fall out:
 
-- **Nod passes, swap fails:** this is the claim. Stop.
+- **Nod passes, swap fails:** a candidate claim. Climb one more rung; if that one passes the swap check, come back to this rung and stop.
 - **Nod fails, swap fails:** still a feature in disguise. Climb.
 - **Nod never passes before swap does:** the attribute does not carry differentiated value. Demote it; do not rescue it with a generic benefit.
 
@@ -84,7 +84,7 @@ The rung you stepped back from is not wasted. Write it after "so that" in suppor
 
 Rung 2 is the claim. Rung 3 is true, but the national network says the same thing, so it becomes the "so that".
 
-A second attribute, a named account contact who works on the packing floor, ladders to "you can change an insert or a bundle today and have it in tomorrow's orders". A third, a late afternoon cut-off for same-day dispatch, ladders to "orders placed during the evening-before rush still leave on time", which fails the swap check only narrowly because the national network offers something similar. It is demoted to support.
+A second attribute, a named account contact who works on the packing floor, ladders to "you can change an insert or a bundle today and have it in tomorrow's orders". A third, a late afternoon cut-off for same-day dispatch, ladders to "orders placed during the evening-before rush still leave on time", which passes the swap check, because the national network offers a similar cut-off and could say the same. It is demoted to support.
 
 Two themes survive: **proof of what was packed** and **changes made the same day**. The old line, "fulfilment that saves you time", is gone.
 
@@ -119,9 +119,9 @@ Pick your single strongest unique attribute. Write it at the bottom of a page an
 **Why:** If the first valuable rung is one a rival can also claim, the attribute does not carry differentiated value. Climbing higher only makes the claim more generic.
 
 ### Q3. You finish laddering with seven circled rungs. What is the right next move?
-- [x] Group rungs that describe the same outcome and reduce to four themes or fewer
+- [x] Cluster them by outcome into four themes or fewer
 - [ ] Present all seven as separate value themes
 - [ ] Keep only the rung from your newest feature
-- [ ] Ladder each one higher until they merge into one
+- [ ] Ladder each one higher until they merge into a single theme
 
 **Why:** Buyers hold a few ideas, not seven. Clustering by outcome keeps the specifics while giving the position a small number of themes.

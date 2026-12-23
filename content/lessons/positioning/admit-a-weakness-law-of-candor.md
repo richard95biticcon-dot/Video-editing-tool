@@ -92,7 +92,7 @@ Suspected weaknesses from enquiries and reviews:
 | Website is dated | Yes | Rarely mentioned | Yes | No |
 | Dearer than high-street tables | Yes | Yes | Yes | Partly |
 
-The ten-week wait passes all four. The returns policy is true and related, but it affects what the buyer is committing to, so it is treated as a plain disclosure at checkout, not as the candour device. The dated website fails the fourth condition and is simply fixed.
+The ten-week wait passes all four. The returns policy is true and related, but it affects what the buyer is committing to, so it is treated as a plain disclosure at checkout, not as the candour device. The dated website fails the fourth condition and is simply fixed. The price is only partly a consequence of building to order, so it stays out of the block and is handled on the pricing page itself.
 
 The pricing page, below photos of finished tables and two named customer accounts, now carries:
 
@@ -118,15 +118,15 @@ The wait used to surface late and feel like bad news. Now it arrives early, atta
 
 ## Action Step
 
-Write your main strength, then finish this sentence three different ways: "We are [strength] because we are not ___." Pick the ending prospects already suspect, check it against the four conditions, and fill in the template. Paste the draft where your pricing page shows proof.
+Write your main strength, then finish this sentence three different ways: "We are [strength] because we are not ___." Pick the ending prospects already suspect, check it against the four conditions, and fill in the template. Paste the draft directly beneath the proof on your pricing page.
 
 ## Quiz
 
 ### Q1. A new consultancy with no case studies wants to open its homepage with "We are small and still learning". What does the competence-first rule say?
-- [ ] Good idea; honesty builds trust immediately
+- [ ] Good idea; honesty builds trust immediately with a sceptical visitor
 - [ ] Good idea, as long as the flaw is true
 - [ ] Fine, if a discount is offered alongside it
-- [x] Establish evidence of competence first; a flaw without it lowers appeal
+- [x] Show competence first; a flaw without it lowers appeal
 
 **Why:** Aronson found a blunder helped only the person already seen as capable. Without proof of competence, the admission confirms doubt.
 
@@ -139,7 +139,7 @@ Write your main strength, then finish this sentence three different ways: "We ar
 **Why:** The missing consolidation feature is true, suspected, irrelevant to single-company buyers and the direct cost of simplicity. The others are unrelated, a humblebrag, or harmful to best-fit buyers.
 
 ### Q3. Prospects never mention a minor limitation, and your best customers do not care about it. Should you state it in a not-for-you-if block?
-- [x] No; it fails the already-suspected condition and would plant a doubt nobody has
+- [x] No; it would plant a doubt nobody has
 - [ ] Yes; every true limitation should be listed
 - [ ] Yes; unexpected admissions are the most persuasive
 - [ ] No; limitations should never be mentioned

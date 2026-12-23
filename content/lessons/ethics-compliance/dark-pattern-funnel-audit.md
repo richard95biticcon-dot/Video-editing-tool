@@ -30,7 +30,7 @@ Regulators in several countries now use this vocabulary, and the practices can b
 
 ## The Upgrade
 
-A catalogue tells you what exists. It does not tell you what is in your funnel today, or what to fix first. The audit below is my own method built on Brignull's naming: a walk-through protocol, a ten-item checklist and a harm score.
+A catalogue is a field guide: it names a pattern once you have spotted it, and is silent on what is in your funnel today or what to fix first. The audit below is my own method built on Brignull's naming: a walk-through protocol, a ten-item checklist and a harm score.
 
 ### 1. The walk-through protocol
 
@@ -97,7 +97,7 @@ The team had been debating the pop-up wording, which scores 3. The audit puts tw
 5. Change the decline link to "No thanks".
 6. Cut the review request to one email and one reminder.
 
-Four of the six came from defaults or a forgotten test. The nursery adds a standing rule: whenever a plugin is installed or an experiment ends, the affected flow is re-walked.
+Five of the six came from defaults, plugin settings or a forgotten test. The nursery adds a standing rule: whenever a plugin is installed or an experiment ends, the affected flow is re-walked.
 
 ## Common Mistakes
 
@@ -114,17 +114,17 @@ Take out your phone, open a private window and go through your own cancellation 
 
 ### Q1. An audit finds two issues: a guilt-tripping decline link on a pop-up seen by every visitor, and a pre-ticked $4 monthly add-on in checkout seen by every buyer. Which is fixed first under the harm score?
 - [ ] The decline link, because more people see it
-- [x] The pre-ticked add-on, because a recurring charge is the highest stake
-- [ ] Neither, until an A/B test shows which costs more conversions
+- [x] The pre-ticked add-on, because a recurring charge is the top stake
+- [ ] Neither, until an A/B test shows which of the two is costing more conversions
 - [ ] Both are equal, since each affects everyone in its flow
 
 **Why:** Reach is 3 for both within their flows, but the add-on's stake is 3 against 1, giving 9 versus 3. The list is ordered by harm, not by visibility.
 
 ### Q2. Why does the protocol ask for someone outside the marketing team to walk the flows too?
 - [ ] To share the workload across departments
-- [ ] Because outsiders know more about design law
+- [ ] Because outsiders usually know more about design law and consumer regulation
 - [ ] So that the audit is finished faster
-- [x] Because people who built the funnel know where the hidden options are and stop noticing them
+- [x] Because the people who built the funnel no longer notice what is hidden
 
 **Why:** Familiarity hides the patterns. A first-time user's confusion is the evidence the audit is trying to capture.
 

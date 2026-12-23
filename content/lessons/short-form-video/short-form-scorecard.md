@@ -32,7 +32,7 @@ Ries gives you the test but not the replacement. Here it is for short-form: five
 
 | Ratio | How to calculate | Job it measures | If low, change |
 | --- | --- | --- | --- |
-| **Stay rate** | Share of viewers still watching after the opening seconds (use your platform's "viewed vs swiped" figure or the first point on the retention graph) | Hook | First frame, on-screen text, first line |
+| **Stay rate** | Share of viewers still watching after the opening seconds (use your platform's "viewed vs swiped" figure or the retention graph's value a few seconds in) | Hook | First frame, on-screen text, first line |
 | **Average percentage viewed** | Average watch time divided by video length | Retention | Structure and length: cut lines, add stakes, shorten |
 | **Shares per 1,000 views** | Shares divided by views, times 1,000 | Reward | The payoff: is it worth forwarding to one person? |
 | **Follows per 1,000 views** | Follows from this video divided by views, times 1,000 | Promise of more | Series signal, account promise, how the video ends |
@@ -47,7 +47,7 @@ Three rules make the table usable.
 **Rule 3: one change per video.** Write the verdict as a sentence:
 
 ```text
-Video: ______   Lowest ratio (earliest if tied): ______
+Video: ______   Earliest ratio below median: ______
 Component to change: ______
 Next video I will: ______ (one specific change)
 Everything else stays the same.
@@ -83,7 +83,7 @@ Her last five videos, scored:
 
 Stay rate is healthy, so the hook is not the problem she assumed it was. Follows are below median on four of five. People watch, even share, and then see no reason to expect a next video.
 
-Her verdict: "Lowest repeating ratio: follows per thousand. Component: series signal and ending. Next three videos I will open with the series name, 'Kitchen mistakes we get called to fix', and end by naming next week's mistake." Hooks, length and editing stay as they are. Three videos later she rescores to see whether follows moved.
+Her verdict: "Earliest repeating low ratio: follows per thousand. Component: series signal and ending. Next three videos I will open with the series name, 'Kitchen mistakes we get called to fix', and end by naming next week's mistake." Hooks, length and editing stay as they are. Three videos later she rescores to see whether follows moved.
 
 ## Common Mistakes
 
@@ -100,16 +100,16 @@ Open analytics for your five most recent videos on one platform. For each, write
 ## Quiz
 
 ### Q1. A video has a stay rate well below your median and shares per thousand also below median. What do you change first?
-- [x] The opening: first frame, on-screen text and first line
-- [ ] The payoff, to make it more shareable
+- [x] The opening of the video
+- [ ] The payoff, so the video is more worth forwarding to someone
 - [ ] Both at once, to save time
 - [ ] The call to action
 
-**Why:** Ratios are read in viewer order. Few people reached the payoff, so the share rate cannot yet be trusted; fix the hook first.
+**Why:** Ratios are read in viewer order. Few people reached the payoff, so the share rate cannot yet be trusted; fix the first frame, on-screen text and first line.
 
 ### Q2. One video last week scored far below your median on average percentage viewed. Your other four recent videos were near median. What is the sensible response?
 - [ ] Shorten every future video by half
-- [ ] Delete the video so it does not drag down the account
+- [ ] Delete the video so it does not drag down the numbers for the rest of the account
 - [x] Note it and wait; act only if the same ratio is low on three of five
 - [ ] Switch to a new format immediately
 

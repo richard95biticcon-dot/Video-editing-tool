@@ -72,21 +72,21 @@ A page also cannot see confusion. The map helps here too: any term a buyer asked
 
 ## Worked Example
 
-*An invented company; every figure is for illustration only.* Northgate Heating installs air-source heat pumps for homeowners. Its web page opens with the company history, then the technology, then prices at the very bottom.
+*An invented company; every figure is for illustration only.* Larkfield Driving School sells one-week intensive courses to adult learners. Its web page opens with the school's history, then the instructors' qualifications, then prices at the very bottom.
 
-The owner reviews eight recorded home-visit calls that ended in a sale. The merged map looks like this:
+The owner reviews eight recorded phone enquiries that ended in a booking. The merged map looks like this:
 
 | Question | Position | Asked by |
 | --- | --- | --- |
-| "Will it actually keep an old house warm?" | Early | 7 of 8 |
-| "What does it cost all-in, with the radiators?" | Early | 8 of 8 |
-| "How loud is the outside unit?" | Middle | 5 of 8 |
-| "How long are we without heating?" | Middle | 6 of 8 |
-| "What if it breaks in January?" | Late | 6 of 8 |
+| "Can I really be ready for a test in a week?" | Early | 7 of 8 |
+| "What does it cost all-in, with the test fee?" | Early | 8 of 8 |
+| "Do I get the same instructor every day?" | Middle | 5 of 8 |
+| "How many hours a day am I in the car?" | Middle | 6 of 8 |
+| "What if I fail the test?" | Late | 6 of 8 |
 
-Nobody asked about the company history. The page is rebuilt in map order: warmth in older houses first, total cost second, then noise, disruption and breakdown cover.
+Nobody asked about the school's history. The page is rebuilt in map order: readiness in a week first, total cost second, then the instructor, the daily hours and what happens after a failed test.
 
-Then the doubt-answer pass. The draft says the system keeps older homes comfortable. The silent doubt is "says who?", so the next line describes the heat-loss survey done before any quote and states that Northgate declines jobs where the survey shows the house needs insulation first. The draft says installation takes three days. The doubt is "three days without heat?", so the next line explains that the old boiler stays connected until the final afternoon.
+Then the doubt-answer pass. The draft says a beginner can be ready for a test by the end of the week. The silent doubt is "does that include me?", so the next line describes the two-hour assessment drive done before any booking is confirmed and states that Larkfield turns down a one-week booking when the assessment shows the learner needs longer. The draft says the course is 30 hours over five days. The doubt is "six hours a day behind the wheel?", so the next line explains that each day is three two-hour drives with a break between them.
 
 ## Common Mistakes
 

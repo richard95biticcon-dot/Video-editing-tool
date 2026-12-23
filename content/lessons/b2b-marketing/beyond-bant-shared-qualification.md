@@ -93,11 +93,11 @@ Track two numbers: the share of accepted records missing a required piece of evi
 
 *Hypothetical business; numbers are illustrative.* Halyard Learning sells security-awareness training to mid-sized law firms. Its sellers use BANT. Marketing runs a programme showing firms how client security questionnaires are getting stricter, and the meetings it books keep getting rejected as "no budget, no timeline".
 
-Marketing pulls last quarter's 30 rejected meetings. In 19, the notes show an operations director describing a real problem: failed or painful client questionnaires. None had a budget line, because the firm had not planned to buy anything.
+Marketing pulls last quarter's 30 meetings, of which sales rejected 26. In 19 of the rejected ones, the notes show an operations director describing a real problem: failed or painful client questionnaires. None had a budget line, because the firm had not planned to buy anything.
 
 The teams adopt the criteria above. For Halyard, "funding path" has a typical answer: the managing partner approves spend below a threshold, and above it the partnership votes quarterly. Sellers now record which applies.
 
-In the first month, 11 of 26 meetings become accepted opportunities under the new definition, compared with 4 of 30 before. The sample review finds two accepted records with no buyer quote in the notes; those two sellers get a reminder, and the field becomes mandatory. Sales keeps the stricter second stage, so the forecast is built only on opportunities with a second role and a mobilizer.
+In the following quarter, 11 of 28 meetings become accepted opportunities under the new definition, compared with 4 of 30 before. The first sample review finds two accepted records with no buyer quote in the notes; those two sellers get a reminder, and the field becomes mandatory. Sales keeps the stricter second stage, so the forecast is built only on opportunities with a second role and a mobilizer.
 
 ## Common Mistakes
 
@@ -114,8 +114,8 @@ Open five opportunities that were accepted last month. For each, look for a sent
 ## Quiz
 
 ### Q1. A fitting company attends your workshop, and its operations lead describes a costly problem and books a follow-up with a colleague. There is no budget or purchase date. How should it be treated?
-- [ ] Rejected, because two of the four BANT fields are empty
-- [x] Accepted as an early opportunity, because the buyer actions required for that stage are present
+- [ ] Rejected and sent back to marketing, because two of the four BANT fields are still empty
+- [x] Accepted as an early opportunity; the buyer actions for that stage are present
 - [ ] Marked qualified and added to the forecast
 - [ ] Held by marketing until a budget is confirmed
 
@@ -123,7 +123,7 @@ Open five opportunities that were accepted last month. For each, look for a sent
 
 ### Q2. Which proposed exit criterion is observable in the way this lesson requires?
 - [ ] The seller is confident the contact has authority
-- [ ] The buyer seems motivated to solve the problem this year
+- [ ] The buyer seems strongly motivated to solve the problem within this budget year
 - [ ] The account has strong engagement
 - [x] A person in a second role from the account has joined a call
 

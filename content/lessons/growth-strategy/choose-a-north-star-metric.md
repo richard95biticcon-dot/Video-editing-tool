@@ -105,10 +105,10 @@ Write your value sentence, then list four candidates including your current head
 ### Q1. A subscription tea store is choosing between "monthly revenue" and "subscribers who keep their box for a third month". Using the rubric, what happens to monthly revenue?
 - [ ] It wins, because it scores highest on measurability
 - [ ] It ties, and the tie is broken by question 3
-- [x] It is removed, because it scores 0 on reflecting value the customer received
+- [x] It is removed, because it scores 0 on question 1
 - [ ] It becomes a second north star alongside the other metric
 
-**Why:** The decision rule disqualifies any candidate that scores 0 on question 1. Revenue can rise from a price increase or a discount push without any customer receiving more value.
+**Why:** The decision rule disqualifies any candidate that scores 0 on question 1, reflecting value the customer received. Revenue can rise from a price increase or a discount push without any customer receiving more value.
 
 ### Q2. A newsletter owner's best-scoring candidate is "subscribers who replied or clicked in two of the last four issues", but she cannot currently measure it weekly. What should she do?
 - [x] Keep it and set up the measurement first, even as a manual weekly count
@@ -119,7 +119,7 @@ Write your value sentence, then list four candidates including your current head
 **Why:** A 0 on measurability is a reason to build the measurement, not to fall back on a metric that fails to reflect value. Total subscribers can grow while nobody reads.
 
 ### Q3. A physiotherapy clinic scores "appointments booked per week" highly, then notices a reminder campaign raised bookings while more patients dropped out before finishing treatment. Which rubric question did the metric fail?
-- [ ] It cannot be measured weekly
+- [ ] It cannot be pulled weekly from data the clinic already has
 - [ ] It does not move within weeks
 - [ ] It has no time window
 - [x] It can be inflated without real value being delivered

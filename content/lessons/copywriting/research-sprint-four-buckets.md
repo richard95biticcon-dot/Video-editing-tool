@@ -68,16 +68,16 @@ Two exceptions keep the rule honest:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallgrass Physio is a two-clinician physiotherapy practice writing a page for a new eight-week return-to-running program at $480.
+*Tallgrass Tutoring is invented for this lesson, and so are its figures.* It is a two-tutor maths practice writing a page for a new eight-week exam-resit program at $480.
 
 The owner blocks out a Tuesday morning.
 
-- **Product facts (31).** Among them: the first session is 60 minutes, not 30; every runner is filmed on a treadmill from two angles; the plan sets three runs a week from week one; both clinicians run distance events themselves.
-- **Customer language (34).** Pulled from intake forms and reviews. The phrase that keeps returning is some version of being told to "just rest," then getting hurt again the first week back. The stop rule fires after three intake forms in a row repeat it.
-- **Competitor claims (12 from 6 clinics).** Nine of the twelve promise to get you "back to doing what you love." Nobody mentions running during treatment.
-- **Proof assets (5).** Short of the minimum of eight. There are treadmill videos and two clinician credentials, but only one runner has agreed to share an outcome.
+- **Product facts (31).** Among them: the first session is 60 minutes, not 30, and is a diagnostic paper, not a lesson; every wrong answer is logged by topic; the plan sets three short practice sets a week from week one; both tutors have worked as exam markers.
+- **Customer language (34).** Pulled from enquiry forms and reviews. The phrase that keeps returning is some version of being told to "just do more past papers," then getting the same grade again. The stop rule fires after three enquiry forms in a row repeat it.
+- **Competitor claims (12 from 6 tutoring services).** Nine of the twelve promise to "build confidence in maths." Nobody mentions finding out which topics lost the marks.
+- **Proof assets (5).** Short of the minimum of eight. There are anonymised topic logs and two tutor credentials, but only one family has agreed to share a result.
 
-The shortfall goes at the top: proof is thin, so the page must not promise a finish time or a pain-free result. The intersection is clear, though. Runners resent being told to stop; the program has them running three times a week from week one; no rival says so. That becomes the opening, supported by the fact about filming. The owner also sends three past runners a short request for permission to share their story.
+The shortfall goes at the top: proof is thin, so the page must not promise a grade. The intersection is clear, though. Students resent being told to repeat papers; the program opens with a diagnostic that shows which topics cost them marks; no rival says so. That becomes the opening, supported by the fact about the topic log. The owner also sends three past families a short request for permission to share their result.
 
 ## Common Mistakes
 

@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-"Best", "fastest" and "number one" sit on a line between harmless bragging and a factual claim you must be able to prove. Which side a word falls on depends on whether it can be measured and whether a buyer would rely on it. Sort your superlatives before a competitor does it for you.
+"Best", "fastest" and "number one" sit on a line between harmless bragging and a factual claim you must be able to prove. Which side a word falls on depends on whether it can be measured and whether a buyer would rely on it. Sort your superlatives (words that claim the top spot) before a competitor does it for you.
 
 ## The Baseline
 
@@ -62,7 +62,7 @@ Two notes. Context can turn an opinion word into a claim: "best" beside a compar
 | "The leading provider" | "Used by [n] businesses in [sector/region]" |
 | "Highest quality" | The standard, material or test it meets, named |
 
-The right-hand column is both more defensible and more convincing, which is the point where the two baseline ideas stop fighting.
+A median is the middle value when results are lined up in order, so half are quicker and half slower. The right-hand column is both more defensible and more convincing, which is the point where the two baseline ideas stop fighting.
 
 ## How to Apply It
 
@@ -111,13 +111,13 @@ Print or screenshot your homepage. Circle every superlative, write Y/N for the t
 
 ## Quiz
 
-### Q1. A bakery's window sign says "The most delicious croissants in town". How does the three-question rule classify it?
-- [x] Keep: taste is subjective, it names no measurable rank, and buyers read it as enthusiasm
-- [ ] Prove: the bakery needs a blind taste test against every local rival
-- [ ] Rewrite: any use of "most" is a factual claim
+### Q1. A bakery's window sign says "Croissants worth getting up early for". How does the three-question rule classify it?
+- [x] Keep: it is taste, with no rank or comparison a buyer would rely on
+- [ ] Prove: the bakery needs a blind taste test against every local rival before the sign goes up
+- [ ] Rewrite: any praise of a product is a factual claim
 - [ ] Prove: customer reviews must be filed as evidence
 
-**Why:** Deliciousness cannot be measured and no reasonable buyer treats the sign as a verified ranking, so it is opinion.
+**Why:** Whether a croissant is worth an early start cannot be measured, the sign names no number, rank or comparison, and no reasonable buyer treats it as a verified fact. Three noes make it opinion.
 
 ### Q2. An accounting app's ad says "The #1 invoicing tool for freelancers". The team's basis is that it feels true. What is the best fix?
 - [ ] Leave it, since "#1" is obviously just bragging
@@ -128,7 +128,7 @@ Print or screenshot your homepage. Circle every superlative, write Y/N for the t
 **Why:** A rank is measurable and buyers rely on it, so without evidence the verdict is rewrite. Softer wording or an asterisk leaves the same unsupported ranking in place.
 
 ### Q3. A courier has test data showing it beat its two largest competitors on delivery time across 500 parcels. Which headline does that evidence support?
-- [ ] "The fastest courier in the country"
+- [ ] "The fastest courier in the country, as proven in our 500-parcel delivery test"
 - [ ] "Unbeatable delivery speed"
 - [x] "Faster than [Competitor A] and [Competitor B] in our 500-parcel test"
 - [ ] "Number one for speed"

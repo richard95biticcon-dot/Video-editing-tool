@@ -99,20 +99,20 @@ Write your four facts on one page, copy the table's four loop names beneath them
 ## Quiz
 
 ### Q1. A firm sells compliance software to hospitals at $40,000 a year. Purchases need sign-off from IT, legal and finance. Which loop does the table point to?
-- [x] Sales, because margin per customer funds a person's time and the purchase needs explanation
-- [ ] Viral, because hospitals talk to each other
+- [x] Sales, because margin funds a person's time on each deal
+- [ ] Viral, because hospital administrators talk to each other at conferences
 - [ ] Paid, because the price is high
 - [ ] None, because the product is too complex for a loop
 
 **Why:** A large margin and a multi-approver purchase are exactly the conditions under which revenue can fund salespeople who produce more revenue.
 
-### Q2. A $12 phone-case brand has a paid payback period of eleven months and most customers buy once. What follows?
+### Q2. A $12 phone-case brand spends more on ads to win each customer than it earns in margin on the order, and most customers buy once. What follows?
 - [ ] Raise the ad budget so the loop turns faster
-- [ ] Paid is feasible because the payback period is under a year
-- [x] Paid is ruled out as the primary loop, because thin one-time margin returns too slowly to reinvest
+- [ ] Paid is feasible as long as total sales keep rising
+- [x] Paid is ruled out as the primary loop
 - [ ] Switch to a sales loop
 
-**Why:** A paid loop compounds only when margin comes back fast enough to fund the next round of spend; a sales loop is ruled out even more firmly at this price.
+**Why:** A paid loop compounds only when a customer's margin repays the ad spend and funds the next round; with thin margin on a single purchase it never does. A sales loop is ruled out even more firmly at this price.
 
 ### Q3. Two loops survive your table: content and viral. You can count new customers per published piece now, but you have no way yet to trace referrals. What do you do?
 - [ ] Run both as equal primaries

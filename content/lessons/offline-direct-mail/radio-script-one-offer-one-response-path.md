@@ -90,26 +90,26 @@ Give the host the real experience first. If they have not used the service, they
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Greyfield Pest Control wants wasp-season bookings. The first draft lists six pests, a phone number said twice and a street address.
+*Hypothetical business; details are illustrative.* Redbank Pest Control wants wasp-season bookings. The first draft lists six pests, a phone number said twice and a street address.
 
-The rewrite keeps one offer: a free wasp nest check, booked before the end of June. The response path is "search Greyfield Wasps". The owner tests it: one spelling, easy to say, and after a new page is published a voice search brings up that page first, headed with the same free-check offer.
+The rewrite keeps one offer: a free wasp nest check, booked before the end of June. The response path is "search Redbank Wasps". The owner tests it: one spelling, easy to say, and after a new page is published a voice search brings up that page first, headed with the same free-check offer.
 
 ```text
 SFX: A screen door. A low buzz, getting louder.
 VOICE: That sound over the back door? It was a few wasps in May.
 By July it is a few thousand.
-Greyfield Pest Control will check your eaves, shed and loft for
+Redbank Pest Control will check your eaves, shed and loft for
 nests. Free. Twenty minutes. No treatment unless you say so.
-Search "Greyfield Wasps".
+Search "Redbank Wasps".
 Free checks end June thirtieth, before the nests get big.
-Greyfield. Free wasp nest check. Search "Greyfield Wasps".
+Redbank. Free wasp nest check. Search "Redbank Wasps".
 SFX: Buzz stops.
-VOICE: That is "Greyfield Wasps".
+VOICE: That is "Redbank Wasps".
 ```
 
-Read aloud it runs about 50 seconds, leaving room for the effects. The name appears five times, the path three. At the sink test, the first listener recalls "wasps, free check" but says "Grayson". The owner adds a beat of silence before the final line and has the voice slow down on the name. The second round passes.
+The words take about half a minute at a comfortable pace. With the effects and pauses the owner books a 30-second slot: the template's order at half its length. The name appears five times, the path three. At the sink test, the first listener recalls "wasps, free check" but says "Redburn". The owner adds a beat of silence before the final line and has the voice slow down on the name. The second round passes.
 
-For the Saturday gardening show, the host has a check done at her own house and gets the brief with three talking points, and opens by naming Greyfield as sponsor.
+For the Saturday gardening show, the host has a check done at her own house and gets the brief with three talking points, and opens by naming Redbank as sponsor.
 
 ## Common Mistakes
 
@@ -127,8 +127,8 @@ Take a radio script you have, or write one for your current offer with the 1-1-3
 ### Q1. In a sink test, your listener remembers a funny scene with a barking dog but cannot name the business. What is the most useful fix?
 - [ ] Add a phone number so there is a second way to respond
 - [ ] Remove the scene and replace it with a list of services
-- [x] Keep the scene and work the business name into the turn, the proof and each statement of the path
-- [ ] Lengthen the spot so there is more time to explain
+- [x] Keep the scene and say the business name in more places
+- [ ] Lengthen the spot to 90 seconds so there is more time to explain who you are
 
 **Why:** The scene is doing its job of earning attention. What is missing is repetition of the name, which the template places at several points rather than once at the end.
 
@@ -142,8 +142,8 @@ Take a radio script you have, or write one for your current offer with the 1-1-3
 
 ### Q3. A host offers to tell listeners your meal-prep service "changed her life", though she has never ordered from you. What is the right brief?
 - [ ] Accept, because personal stories convert best
-- [ ] Write her a first-person script so the claim sounds natural
+- [ ] Write her a first-person script so the claim sounds natural and matches the way she usually talks on air
 - [ ] Drop host reads and buy only produced spots
-- [x] Arrange for her to try it first, and until then have her describe the service without claiming experience, clearly as a sponsor message
+- [x] Have her try it first; until then she describes it as a sponsor, without claiming experience
 
 **Why:** A host read earns trust only when the experience is real and the listener knows it is paid. An invented endorsement is deceptive and, in many places, against broadcast or advertising rules.

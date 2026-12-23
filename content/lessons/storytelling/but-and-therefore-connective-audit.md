@@ -23,7 +23,7 @@ Tension in a story does not live in the events. It lives in the joins between th
 
 ## The Baseline
 
-Trey Parker and Matt Stone, the creators of South Park, have described a test they apply to their outlines. They look at each pair of neighbouring beats. If the words that fit between them are "and then", the outline is in trouble. Each beat should connect to the next with "but" (something gets in the way) or "therefore" (something happens as a result).
+Trey Parker and Matt Stone, the creators of South Park, have described a test they apply to their outlines. They look at each pair of neighbouring beats, a beat being one event or step in the story. If the words that fit between them are "and then", the outline is in trouble. Each beat should connect to the next with "but" (something gets in the way) or "therefore" (something happens as a result).
 
 Randy Olson, a scientist who became a filmmaker, turned this into a template in *Houston, We Have a Narrative*. He calls it **And-But-Therefore**, or ABT: a statement of the situation joined by "and", a "but" that introduces the problem, and a "therefore" that gives the consequence or action. He also names the two ways communication goes wrong:
 
@@ -130,7 +130,7 @@ Take the last email or post you published. List its beats, mark the gaps with A,
 **Why:** The structure would be sound in a long piece, but the one-turn limit applies under a minute. Three reversals in 30 seconds reads as DHY.
 
 ### Q2. You try to write the ABT sentence for a product update and cannot fill the but clause with anything true. What does that tell you?
-- [x] The piece is an announcement, and should be written as a clear one
+- [x] It is an announcement; write it as a clear one
 - [ ] You should borrow a problem from a competitor's marketing
 - [ ] The therefore clause should be moved to the front
 - [ ] The draft is DHY and needs fewer qualifications

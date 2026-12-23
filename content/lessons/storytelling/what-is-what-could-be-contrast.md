@@ -29,7 +29,7 @@ Two more ideas from the book matter here. The audience is the hero and the prese
 
 ## The Upgrade
 
-Duarte describes the shape. Three additions make it something you can check and choose.
+Duarte describes the shape. A count, a planned moment and a decision rule make it something you can check and choose.
 
 **1. The contrast count.** Label every slide or section of your deck:
 
@@ -93,15 +93,15 @@ Take the deck you present most often. Write IS or CB beside each slide, then not
 
 ### Q1. A deck's labels run IS, IS, IS, IS, IS, IS, CB, CB. What is the most useful fix for a conference talk?
 - [ ] Delete two IS slides so the deck is shorter
-- [ ] Move both CB slides to the start
+- [ ] Move both CB slides to the very start so the talk opens on what could be
 - [ ] Add a second memorable moment in the middle
-- [x] Break the six-slide stretch by following each main point with what it makes possible for the audience
+- [x] Follow each main point with what it makes possible for the audience
 
 **Why:** The problem is one crossing and a long flat stretch; interleaving what could be raises the contrast count, which trimming alone does not.
 
 ### Q2. A procurement team has invited you and two competitors to present next week. Which opening fits best?
 - [ ] A ten-minute story about how the industry has changed over a decade
-- [x] An insight into the problem that changes how the options should be compared, followed by a fair look at the alternatives
+- [x] An insight into the problem, then a fair look at the alternatives
 - [ ] Your founding story, to build rapport first
 - [ ] A dramatic demonstration before any context
 

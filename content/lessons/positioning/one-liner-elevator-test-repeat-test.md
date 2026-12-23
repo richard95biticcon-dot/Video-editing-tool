@@ -31,7 +31,7 @@ Moore tests whether the claim is short enough to travel. Neumeier tests uniquene
 
 ## The Upgrade
 
-Neither test involves a listener. You can pass both and still produce a line that people nod at and forget. This lesson adds three things: a build order that compresses Moore's formula into one spoken sentence, and two of my own, a rule about when to use onliness and a measurement.
+Neither test involves a listener. You can pass both and still produce a line that people nod at and forget. This lesson adds three things: a build order that compresses Moore's formula into one spoken sentence, a rule about when to use onliness, and a measurement. The last two come from neither book.
 
 ### 1. Build in this order
 
@@ -88,7 +88,7 @@ Also read what people say instead. If three of them give the same wrong category
 
 The founder's first line: "Chef-crafted nourishment for the people who keep the city running."
 
-She says it to five people at a neighbour's barbecue and asks the question the next day. One thinks it is a restaurant. One says "something for emergency workers, I think." Two remember only that it was about food. One remembers nothing.
+She says it to five people at a neighbour's barbecue and asks the question the next day. One thinks it is a restaurant. One says "food delivered to shift workers, I think." One says it is a meal delivery company. One remembers only that it was about food. One remembers nothing.
 
 | | Category | Buyer | Difference |
 | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ Write your four slots and your onliness statement now, then join the slots into 
 
 ### Q1. After a repeat test your column totals are category 5, buyer 4, difference 1. What should you change?
 - [ ] Rewrite the whole line from the start
-- [ ] Swap the category for a more distinctive invented term
+- [ ] Swap the category for a more distinctive invented term so that the line stands out
 - [ ] Add a second benefit so there is more to remember
 - [x] Restate the contrast as a concrete fact with the usual alternative named
 
@@ -146,7 +146,7 @@ Write your four slots and your onliness statement now, then join the slots into 
 ### Q3. Three of five people, asked a day later, say your bookkeeping service is "some kind of accounting app". What does that tell you?
 - [ ] The buyer slot is too narrow
 - [x] The words in your category slot are placing you on the wrong shelf and need to change
-- [ ] The sample is too small to act on
+- [ ] Nothing yet; five people is too small a sample to act on, so test again before changing a word
 - [ ] The line is too short and needs more detail
 
 **Why:** A consistent wrong answer is a pattern, not noise, and it shows exactly which category your current wording signals.

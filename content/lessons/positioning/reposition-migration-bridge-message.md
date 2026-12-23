@@ -31,7 +31,7 @@ That is a warning. It does not tell you what to do on Monday.
 
 ## The Upgrade
 
-The plan below is my own extension of that warning: four tools that turn "connect to what is already there" into a sequence with checkpoints.
+The plan below is this lesson's extension of that warning: four tools that turn "connect to what is already there" into a sequence with checkpoints.
 
 ### 1. The bridge message
 
@@ -79,23 +79,23 @@ Be honest about sample size. A dozen conversations show direction, not proof. Th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Corbel and Finch is a six-person accounting practice with 84 clients, known locally as friendly, reliable bookkeepers. Its evidence says its happiest clients are architecture practices, who value its project-by-project profit reports. The new position: the outsourced finance team for architecture practices.
+*Hypothetical business; numbers are illustrative.* Quillon and Finch is a six-person translation agency with 84 clients, known locally as quick, dependable general translators. Its evidence says its happiest clients are machinery manufacturers, who value the term glossary it keeps for each client, so a part is called the same thing in every manual. The new position: the translation team for machinery manuals.
 
-**Bridge message:** "You know us for books that are right and questions that get answered. Doing that for architects, we found the number they most needed was profit per project. So we now focus on being the finance team for architecture practices. For you, your accountant, your fees and your service stay exactly the same."
+**Bridge message:** "You know us for translations that are accurate and deadlines that are met. Doing that for machinery makers, we found what they most needed was every part named the same way in every manual. So we now focus on being the translation team for machinery manuals. For you, your translator, your rates and your turnaround stay exactly the same."
 
-**Constants:** name, logo, the named accountant per client, current fees for all 84 clients.
+**Constants:** name, logo, the named translator per client, current rates for all 84 clients.
 
-**Baselines** from the last two quarters: 9 of 30 proposals won (30 percent), a median cycle of 41 days, and 8 of 30 opportunities from architecture practices (27 percent).
+**Baselines** from the last two quarters: 9 of 30 proposals won (30 percent), a median cycle of 41 days, and 8 of 30 opportunities from machinery manufacturers (27 percent).
 
-**Rollback rule:** after 12 conversations with architecture practices using the new pitch, stop if fewer than 4 are won, which would be below the 30 percent baseline.
+**Rollback rule:** after 12 conversations with machinery manufacturers using the new pitch, stop if fewer than 4 are won, which would be below the 30 percent baseline.
 
 **Phase 1:** 6 of 12 won (50 percent), median cycle 28 days. The rule is cleared.
 
-**Phase 2:** the homepage, proposal template and two directory profiles change, with a line reading "Existing client? Nothing changes." Over eight weeks, 13 of 26 new enquiries come from architecture practices (50 percent, up from 27).
+**Phase 2:** the homepage, proposal template and two directory profiles change, with a line reading "Existing client? Nothing changes." Over eight weeks, 13 of 26 new enquiries come from machinery manufacturers (50 percent, up from 27).
 
-**Phase 3:** the 65 clients outside architecture receive the bridge message by email from their own accountant. Two leave during the quarter, in line with the usual two or three.
+**Phase 3:** the 65 clients outside machinery receive the bridge message by email from their own translator. Two leave during the quarter, in line with the usual two or three.
 
-**Phase 4:** engagement letters, the email footer and old blog posts are updated last.
+**Phase 4:** order confirmations, the email footer and old blog posts are updated last.
 
 ## Common Mistakes
 
@@ -113,8 +113,8 @@ Write your bridge message using the four-line template. Then list five things th
 
 ### Q1. You have a new position ready. Which step should come first?
 - [ ] Relaunch the website so the change is visible to everyone
-- [x] Use the new position in sales conversations with best-fit prospects while public assets stay unchanged
-- [ ] Email every existing customer announcing the change
+- [x] Use it in sales conversations with best-fit prospects, leaving public assets unchanged
+- [ ] Email every existing customer to announce the change, so they hear it before anyone else does
 - [ ] Rename the company to match the new focus
 
 **Why:** Sales conversations are private and reversible, and they give direct reactions. If the position fails there, you can roll back before anything public has changed.
@@ -129,7 +129,7 @@ Write your bridge message using the four-line template. Then list five things th
 
 ### Q3. Your rollback rule was "stop if fewer than 5 of 15 phase-1 conversations are won". You won 4, but the team argues the prospects were unusually difficult. What is the disciplined response?
 - [x] Treat the rule as triggered: pause, review what buyers misunderstood, and revise before trying again
-- [ ] Proceed to the public launch, since difficult prospects do not count
+- [ ] Proceed to the public launch and rerun the count later, since unusually difficult prospects should not count
 - [ ] Lower the threshold to 4 so the result passes
 - [ ] Abandon repositioning permanently
 

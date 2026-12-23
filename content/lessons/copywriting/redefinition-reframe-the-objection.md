@@ -74,18 +74,18 @@ Each blocker type has its own honest move and its own test question:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Plot & Peg sells a $340 raised-bed vegetable kit: a cedar frame, a season of seedlings shipped in stages, and a week-by-week planting card. Three objections block most sales.
+*Hypothetical business; numbers are illustrative.* Ninepatch sells a $340 beginner quilt kit: pre-cut fabric posted in stages, the cutting and pressing tools, and a week-by-week sewing card. Three objections block most sales.
 
-**Too hard: "I kill every plant I touch."**
-The first draft said "No skill needed. It practically grows itself." First-week list: 90 minutes assembling the frame, watering every other day. The frame fails.
-The rewrite concedes: "It is work. About 90 minutes to build, then ten minutes of watering every other day." Then it reframes: "What we have removed is the part beginners get wrong: choosing what to plant, when, and how far apart. The card tells you each week."
+**Too hard: "I can't sew a straight line."**
+The first draft said "No skill needed. It practically sews itself." First-week list: 90 minutes threading the machine and sewing the first block, then ten minutes at the machine every other day. The frame fails.
+The rewrite concedes: "It is work. About 90 minutes for your first block, then ten minutes of sewing every other day." Then it reframes: "What we have removed is the part beginners get wrong: choosing fabrics that go together, cutting them accurately, and knowing which seam comes next. The card tells you each week."
 
 **Not important enough: "Nice idea. Maybe next year."**
-Concession: nobody needs a vegetable bed. Reframe with a real timing fact: the seedlings ship during a six-week spring window, and after that the next chance is a year away. And connect it to what buyers said in the order survey: they wanted a reason to be outside after work. The test: would they still agree in June? If the window were invented, no. It is real, so the frame passes.
+Concession: nobody needs to make a quilt. Reframe with a real timing fact: the fabric is cut in one run each autumn, orders stay open for six weeks, and after that the next run is a year away. And connect it to what buyers said in the order survey: they wanted something to do with their hands in the evening that is not a screen. The test: would they still agree a month after ordering? If the window were invented, no. It is real, so the frame passes.
 
-**Too expensive: "$340 for vegetables?"**
-The tempting frame is "pays for itself." The first-week list includes a $340 charge and no harvest. It fails.
-Concession: "It will not pay for itself in vegetables this year." Reframe: it replaces an evening hobby, not a grocery bill. Across a 26-week season, $340 is about $13 a week, and next year's seedling refill is $60 because the frame is already built.
+**Too expensive: "$340 for a blanket?"**
+The tempting frame is "an heirloom for the price of a blanket." The first-week list includes a $340 charge and one finished block. It fails.
+Concession: "You can buy a warm blanket for far less." Reframe: it replaces an evening hobby, not a blanket. Across the 26 weeks on the card, $340 is about $13 a week, and a second fabric pack is $60 because the tools are already yours.
 
 All three passages now sit directly above the price.
 
@@ -111,9 +111,9 @@ Pick your most common objection and fill in the worksheet. Write the concession 
 
 **Why:** The buyer meets a task in week one that the copy implied was gone. The honest version states the 20 minutes and reframes the remaining difficulty.
 
-### Q2. Prospects for a $2,400 standing-seam gutter system say "that's four times the price of normal gutters." It is, and the product lasts about as long as normal gutters. What should the copy do?
-- [ ] Reframe the price as a few cents per day
-- [x] Not reframe; the objection is wholly true, so change the offer or the audience
+### Q2. Prospects for a $2,400 gutter system say "that's four times the price of normal gutters." It is, and the product lasts about as long as normal gutters. What should the copy do?
+- [ ] Reframe the price as a few cents per day over the life of the house
+- [x] Not reframe; change the offer or the audience
 - [ ] Compare it to the cost of a new roof
 - [ ] Move the price lower on the page
 

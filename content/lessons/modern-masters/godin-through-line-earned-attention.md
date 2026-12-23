@@ -106,22 +106,22 @@ Set a ten-minute timer and write the five lines for one current project. Spend t
 
 ### Q1. A brief says the product is for "ambitious founders who care about growth." What is the best repair?
 - [ ] Add more adjectives so the description is richer
-- [x] Replace it with a behavior that lets you list real people, such as founders who hired their first salesperson in the last six months
-- [ ] Narrow it by age and income bracket
+- [x] Replace it with a behavior you could list people by, such as a recent first sales hire
+- [ ] Narrow it by age and income bracket so the group sounds more precise and is easier to buy ads against
 - [ ] Leave it, because a broad audience keeps options open
 
 **Why:** The observability test asks whether you could point to ten of these people this week. A recent, specific behavior makes that possible; traits and demographics do not.
 
 ### Q2. You can write lines 1 to 3 easily but cannot produce a sentence a customer would say to a friend. What does that tell you?
 - [ ] The brief is finished enough to start advertising
-- [ ] You need a better copywriter for line 4
+- [ ] You need a better copywriter to find the wording for line 4
 - [ ] The audience is too small
-- [x] The offer may have nothing worth remarking on yet, which is a product decision to make before promotion
+- [x] The offer may have nothing worth remarking on yet
 
 **Why:** An unfillable line marks a missing decision. Godin's argument is that remarkability is built into the product, so a blank remark line points at the product, not the wording.
 
 ### Q3. Which of these is a genuine permission asset in the sense used in this lesson?
-- [x] A weekly email people signed up for, where subscribers reply and ask when the next one is due
+- [x] A weekly email people signed up for and reply to
 - [ ] A purchased list of 20,000 industry contacts
 - [ ] A post that reached a large number of non-followers once
 - [ ] A retargeting audience built from site visitors

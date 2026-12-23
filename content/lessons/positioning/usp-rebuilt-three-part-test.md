@@ -107,18 +107,18 @@ Write your current proposition as one "Buy X, get Y" sentence. Score it 0 to 2 o
 ## Quiz
 
 ### Q1. A proposition scores 2 on specific, 2 on unmatched, 2 on verifiable and 0 on worth switching for. What should you do?
-- [ ] Ship it, since 6 out of 8 is the pass mark
+- [ ] Ship it, since 6 out of 8 meets the pass mark and three tests are perfect
 - [x] Rewrite it, because a zero on any test fails the proposition
 - [ ] Add a second proposition alongside it
 - [ ] Lower the pass mark for this product
 
 **Why:** A precise, unique, checkable claim about something buyers do not care about will not pull anyone over. The no-zero rule exists for this case.
 
-### Q2. Your coffee roastery, like most, roasts in small batches. No local rival mentions it. Which wording is acceptable?
-- [ ] "The only roaster that roasts in small batches"
-- [ ] "Unlike other roasters, we roast in small batches"
-- [ ] "Small-batch roasting you will not find elsewhere"
-- [x] "We roast in small batches; here is what that does to the flavour"
+### Q2. Your pottery studio, like most, fires each piece twice. No local rival mentions it. Which wording is acceptable?
+- [ ] "The only studio that fires every piece twice"
+- [ ] "Unlike other studios, we fire every piece twice"
+- [ ] "Twice-fired pottery of a kind you will not find anywhere else in the region"
+- [x] "We fire every piece twice; here is what that does to the glaze"
 
 **Why:** This is a have-not-said claim. Explaining a standard practice is honest; stating or implying that others do not do it is not.
 

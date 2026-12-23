@@ -26,7 +26,7 @@ In *Play Bigger*, Al Ramadan, Dave Peterson, Christopher Lochhead and Kevin Mane
 
 ## The Upgrade
 
-The examples that come to mind for this tactic involve large budgets and big announcements. Two things are different for most members of this library: you do not have that budget, and your buyers are tired of launches. What follows is my adaptation.
+The examples that come to mind for this tactic involve large budgets and big announcements. Two things are different for most members of this library: you do not have that budget, and your buyers are tired of launches. What follows is this lesson's adaptation.
 
 ### Shrink the strike
 
@@ -57,9 +57,9 @@ Revenue lags by a sales cycle or more. These move first:
 
 Set numeric thresholds for the first two indicators before the strike. Check at day 30, day 60 and day 90 from the start.
 
-- **Continue** if at least two of the three indicators are present at day 60. Run the next strike on an adjacent audience.
-- **Narrow** if signals exist but come from one identifiable sub-group. Cut the audience to that sub-group and repeat.
-- **Stop** if none of the three is present at day 90. Return to an existing category and keep the problem language as messaging.
+- **Continue** if at least two of the three indicators are present at day 60. Run the next strike on an adjacent audience, chosen to resemble the part of the list that responded most.
+- **Narrow** if only one indicator is present at day 60 and it comes mostly from one identifiable sub-group. Cut the audience to that sub-group and repeat. If no sub-group stands out, wait for day 90.
+- **Stop** if none of the three is present at day 90, or if a single scattered indicator has not been joined by a second. Return to an existing category and keep the problem language as messaging.
 
 Do not move a threshold after you have seen the data.
 
@@ -106,10 +106,10 @@ Open a spreadsheet and list the narrowest audience you could name individually. 
 ## Quiz
 
 ### Q1. You have $4,000 and a possible audience of 30,000 small businesses nationwide. What does the lesson recommend?
-- [ ] Spread the budget evenly across the year to stay visible
+- [ ] Spread the budget evenly across the year so the whole audience sees you regularly
 - [ ] Spend it all on one national announcement
 - [ ] Wait until you can afford to reach all 30,000
-- [x] Cut the audience to a few hundred buyers you can list and saturate them for a few weeks
+- [x] Cut the audience to a few hundred buyers you can list, and saturate them
 
 **Why:** Concentration is what makes the tactic work. With a small budget, the only way to achieve it is to shrink the audience until repeated exposure is affordable.
 

@@ -107,8 +107,8 @@ Export or copy the results of your last 20 pieces in one format. Pick one rate m
 ## Quiz
 
 ### Q1. Your median is 8 saves per 1,000 reached. A new post scores 20. What is the right next move?
-- [ ] Put ad budget behind it immediately
-- [x] Remake the same idea in a different execution and see whether it beats the median again
+- [ ] Put ad budget behind it immediately, while the post is still gaining reach
+- [x] Remake the idea in a different execution and see if it wins again
 - [ ] Rewrite your homepage around it
 - [ ] Treat it as luck and ignore it
 
@@ -118,13 +118,13 @@ Export or copy the results of your last 20 pieces in one format. Pick one rate m
 - [ ] Keep going, since consistency eventually pays
 - [ ] Post culture content twice as often to find the angle
 - [ ] Compare the posts with a larger competitor's culture content
-- [x] Retire the theme for a quarter and give its slots to themes that are winning
+- [x] Retire the theme for a quarter and give its slots to winners
 
 **Why:** Five below-median attempts triggers retirement. The rule exists to stop personal preference overriding what the audience has shown.
 
 ### Q3. A team uses AI to produce 40 polished posts a week, and every one performs almost identically. What is the most likely problem?
-- [x] The posts are generic, so there is no real variation in message for the audience to respond to
-- [ ] Forty posts is not enough volume to learn anything
+- [x] The posts are generic, so the audience has nothing distinct to react to
+- [ ] Forty posts a week is still not enough volume to learn anything about the market
 - [ ] The median was calculated wrongly
 - [ ] The platform is suppressing the account
 

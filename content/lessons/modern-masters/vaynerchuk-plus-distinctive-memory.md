@@ -76,22 +76,22 @@ Repeat every six months, with the same method, to see movement.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Spoke & Saddle is a mobile bicycle repair service run from a van, covering one city. Two mechanics post short repair videos daily across three platforms, following whatever style is current on each.
+*Hypothetical business; numbers are illustrative.* Whetstone Van is a mobile knife-sharpening service run from a van, covering one city. Its two sharpeners post short sharpening videos daily across three platforms, following whatever style is current on each.
 
-The audit of 20 videos shows the name spoken in two, and no element that repeats. They test five unbranded videos, mixed with four from other repair accounts, on 15 customers. Recognition is 4 correct out of 75, about 5%. Several customers credit a competitor's video to them.
+The audit of 20 videos shows the name spoken in two, and no element that repeats. They test five unbranded videos, mixed with four from other sharpening accounts, on 15 customers. Recognition is 4 correct out of 75, about 5%. Several customers credit a competitor's video to them.
 
 They pick four cues from what they already have:
 
 ```
-Name early:        First words are always "Spoke & Saddle here."
-Visual signature:  The yellow repair stand is in frame in every shot.
-Verbal signature:  Every video ends "Ride it home."
-Recurring format:  "Kerbside Fix" - one repair, start to finish, on the street.
+Name early:        First words are always "Whetstone Van here."
+Visual signature:  The yellow sharpening bench is in frame in every shot.
+Verbal signature:  Every video ends "Mind your fingers."
+Recurring format:  "Back Door Edge" - one knife, dull to sharp, outside the customer's kitchen.
 ```
 
-Everything else keeps flexing. One platform gets fast cuts and trending audio, another gets a slower voiced walkthrough, a third gets a photo sequence. The yellow stand and the two lines appear in all of them.
+Everything else keeps flexing. One platform gets fast cuts and trending audio, another gets a slower voiced walkthrough, a third gets a photo sequence. The yellow bench and the two lines appear in all of them.
 
-Six months on, they retest with the same method. Recognition is 41 of 75, about 55%. Asked why, most people mention the yellow stand, and a few quote the closing line. The opening name is rarely mentioned, so they keep it but stop worrying about it, and put their effort into the stand and the series.
+Six months on, they retest with the same method. Recognition is 41 of 75, about 55%. Asked why, most people mention the yellow bench, and a few quote the closing line. The opening name is rarely mentioned, so they keep it but stop worrying about it, and put their effort into the bench and the series.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ Open your five most recent pieces. For each, write down the second at which your
 
 ## Quiz
 
-### Q1. A skincare brand adapts every video completely to each platform's current trends and gets strong views, but customers rarely remember seeing its content. What is the most useful change?
+### Q1. A tea brand adapts every video completely to each platform's current trends and gets strong views, but customers rarely remember seeing its content. What is the most useful change?
 - [ ] Post the same video unchanged on every platform
 - [x] Keep adapting, but hold a few cues constant in every piece
 - [ ] Add a larger logo watermark and change nothing else
@@ -115,16 +115,16 @@ Open your five most recent pieces. For each, write down the second at which your
 **Why:** Native variety earns the view, and a fixed layer of cues is what gets the view credited to the brand. Identical cross-posting or a watermark gives up one side or barely helps.
 
 ### Q2. In a recognition test, followers often credit your unbranded videos to a competitor because both of you film against the same green wall style. What does that tell you?
-- [ ] The cue is famous, so keep it
+- [ ] The cue is famous enough that both of you benefit, so keep it
 - [ ] Followers are not paying attention
 - [ ] You need more trending sounds
-- [x] The cue lacks uniqueness and should be replaced with something only you use
+- [x] The cue lacks uniqueness and should be replaced
 
 **Why:** A distinctive asset must be linked to you alone. A cue shared with a competitor builds memory for both of you, or for them.
 
 ### Q3. Eight months after choosing a signature opening line, a founder finds it stale and wants to swap it. Recognition scores are rising. What should she do?
-- [x] Keep it, because recognition comes from long consistent use and her boredom is not the audience's
-- [ ] Change it every quarter to stay fresh
+- [x] Keep it: recognition comes from long, consistent use
+- [ ] Change it every quarter so the content stays fresh for regular viewers
 - [ ] Drop verbal cues entirely
 - [ ] Use a different line on each platform
 

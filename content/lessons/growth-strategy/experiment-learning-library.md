@@ -122,7 +122,7 @@ Create a sheet with the template fields as column headers. Fill in one row for t
 - [ ] As a rule, since the lift was large
 - [x] As a win with LOW result confidence and a planned rerun
 - [ ] Not recorded until it has been rerun
-- [ ] As a loss, because the conditions were unusual
+- [ ] As a loss, because a result from unusual conditions cannot be trusted
 
 **Why:** The outcome and the trust you place in it are separate fields. Recording both keeps the finding without letting anyone treat it as settled.
 
@@ -137,7 +137,7 @@ Create a sheet with the template fields as column headers. Fill in one row for t
 ### Q3. Your library has sixty well-written entries, but the reuse rate has been under ten percent for two quarters. What is the most useful next move?
 - [ ] Add more detail to each entry
 - [ ] Run more experiments so there is more to cite
-- [x] Add a "based on" field to the backlog and bring the principles list into idea selection
+- [x] Add a "based on" field to the idea backlog
 - [ ] Archive the library and start again with a new tool
 
-**Why:** The content exists but is not connected to where ideas are created and chosen. Building the citation into the backlog and the selection step closes that gap.
+**Why:** The content exists but is not connected to where ideas are created. Building the citation into the backlog closes that gap.

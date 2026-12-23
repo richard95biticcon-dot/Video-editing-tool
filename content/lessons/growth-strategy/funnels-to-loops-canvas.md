@@ -108,7 +108,7 @@ Draw four boxes on one sheet. Fill them in for the single most plausible loop in
 **Why:** "Awareness grows" names no person, platform, object or money that carries an output to a new buyer, so the map fails the closing test.
 
 ### Q2. An online tutor gets a thank-you email from nearly every parent but almost no referrals. Where is the loop most likely breaking?
-- [ ] Input: not enough students are enrolling
+- [ ] Input: not enough students are enrolling to produce referrals
 - [ ] The tutor needs a paid loop instead
 - [ ] Reinvestment: the platform is not ranking the emails
 - [x] The output exists but stays private, so nothing can carry it
@@ -116,9 +116,9 @@ Draw four boxes on one sheet. Fill them in for the single most plausible loop in
 **Why:** Parents are taking an action and producing praise, but it sits in an inbox. The fix is to turn that moment into a public or forwardable output.
 
 ### Q3. A landscaper asks for reviews and gets twelve in the first two weeks, but new enquiries have not moved. What should they conclude?
-- [x] Nothing yet, because the loop needs a full cycle before the return link can be judged
+- [x] Nothing yet: the loop has not completed a full cycle
 - [ ] The loop does not work and should be dropped
-- [ ] Reviews only matter for clinics
+- [ ] The reviews are not reaching searchers, so switch to a referral scheme
 - [ ] They should offer a discount for each review
 
 **Why:** The time for a review to influence a searcher and become an enquiry is longer than two weeks, so the measurement is premature; discounts for reviews would also cross an honesty line.

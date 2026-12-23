@@ -71,7 +71,7 @@ The best source is your server logs, filtered to verified Googlebot requests for
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Living sells furniture online, with 1,900 products. Its sofas category has six facets: colour (12 options), material (6), seats (5), price band (5), brand (20) and sort order (4). Counting "not selected" as a choice for the first five, that is 13 x 7 x 6 x 6 x 21 x 4 = 275,184 possible URLs for one category.
+*Hypothetical business; numbers are illustrative.* Oakmere Living sells furniture online, with 1,900 products. Its sofas category has six facets: colour (12 options), material (6), seats (5), price band (5), brand (20) and sort order (4). Counting "not selected" as a choice for the first five, that is 13 x 7 x 6 x 6 x 21 x 4 = 275,184 possible URLs for one category.
 
 **Baseline.** Thirty days of logs show 60,000 Googlebot page requests: 43,800 to parameter URLs, 9,600 to categories and products, and 6,600 to everything else. Target-crawl share is 9,600 / 60,000 = 16%. New products are taking three weeks to appear in search.
 
@@ -106,7 +106,7 @@ Open the Crawl Stats report in Search Console and look through the example URLs 
 ### Q1. Your "oak + extendable" dining table filter has clear search demand and shows 22 products that differ from the parent listing. What should it become?
 - [ ] A parameter URL with a canonical to the parent category
 - [ ] A URL disallowed in robots.txt
-- [x] A static, indexable page linked from the parent category
+- [x] A static, indexable page linked from its parent
 - [ ] A noindexed page listed in the sitemap
 
 **Why:** It passes both tests, demand and distinct stock, so it earns a real landing page with a clean URL and internal links.

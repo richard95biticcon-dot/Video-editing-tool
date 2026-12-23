@@ -83,20 +83,20 @@ Why cheapest and not most important? Nobody can say in advance which principle w
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Oakline Kitchens designs and fits about 40 kitchens a year. The owner scores the last 90 days plus the past year's 12 reviews.
+*Hypothetical business; numbers are illustrative.* Oakline Garden Rooms designs and builds about 40 garden offices a year. The owner scores the last 90 days plus the past year's 12 reviews.
 
 | Principle | Score | Evidence | Smallest change | Effort |
 | --- | --- | --- | --- | --- |
-| Social currency | 1 | Hidden spice drawer is clever; nobody has posted it | A signature design feature | 3 |
+| Social currency | 1 | Fold-away desk is clever; nobody has posted it | A signature design feature | 3 |
 | Triggers | 0 | Five customers asked; five different answers | Interview customers to find a cue, then teach it at handover | 2 |
 | Emotion | 2 | 5 of 12 reviews use words like "stunned" about reveal day | None needed | - |
-| Public | 1 | Guests see the kitchen; nothing says who built it | Small maker's plate inside the cutlery drawer | 1 |
-| Practical value | 0 | Nothing to pass on | One-page "nine measurements to take before you get any kitchen quote" | 1 |
+| Public | 1 | Visitors see the garden room; nothing says who built it | Small maker's plate beside the door | 1 |
+| Practical value | 0 | Nothing to pass on | One-page "nine things to check in your garden before you get any garden room quote" | 1 |
 | Stories | 1 | "They were great" stories; name rarely included | Rework the handover into a retellable story | 2 |
 
 Total: 5 out of 12. Emotion is already at 2 (5 of 12 is about 42 percent, well over one in five), so it is left alone.
 
-Two changes have effort 1: practical value and public. No tie-break is needed. The owner writes the measurement sheet in an afternoon and orders maker's plates at £4 each, which is £160 a year for 40 kitchens. Triggers, stories and social currency are parked.
+Two changes have effort 1: practical value and public. No tie-break is needed. The owner writes the checklist in an afternoon and orders maker's plates at £4 each, which is £160 a year for 40 builds. Triggers, stories and social currency are parked.
 
 At the 90-day rescore, practical value moves to 2 only if a customer has forwarded the sheet or asked for a copy for someone. The plate moves public to 2 only if a visitor's enquiry mentions seeing it.
 
@@ -115,7 +115,7 @@ Draw the six-row table. Using only reviews and messages from the last 90 days, g
 ### Q1. A physiotherapy clinic scores itself 2 on stories because the founder has a strong origin story on the website. No review or referral note retells it. What is the right score?
 - [ ] 2, because the story exists and is well written
 - [x] 0 or 1, because no customer evidence shows a story with the clinic in it being retold
-- [ ] 2, as long as the story is also posted on social media
+- [ ] 2, as long as the story is also posted on social media where customers can find and share it
 - [ ] The principle should be skipped because clinics cannot have stories
 
 **Why:** The scorecard rates what customers pass on, and a 2 needs evidence of the same story appearing in their words. A story only the business tells does not qualify.

@@ -23,7 +23,7 @@ Being honest is not enough to be believed. When buyers cannot tell a good seller
 
 ## The Baseline
 
-Economist George Akerlof described the trap in his paper *The Market for "Lemons"*, using used cars. The seller knows whether a car is sound; the buyer does not. Unable to tell, the buyer offers a price that fits an average car. That price is too low for owners of good cars, so they withdraw, the average falls, and buyers lower their offers again. Honest sellers are punished for the existence of dishonest ones. Akerlof also noted the remedies markets invent: guarantees, brand names and other devices that let a good seller prove it.
+Economist George Akerlof described the trap in his paper *The Market for "Lemons"*, using used cars (a "lemon" is slang for a bad one). The seller knows whether a car is sound; the buyer does not. Unable to tell, the buyer offers a price that fits an average car. That price is too low for owners of good cars, so they withdraw, the average falls, and buyers lower their offers again. Honest sellers are punished for the existence of dishonest ones. Akerlof also noted the remedies markets invent: guarantees, brand names and other devices that let a good seller prove it.
 
 Rory Sutherland, in *Alchemy*, explains why some of those devices work and others do not. Drawing on costly signalling theory from biology and economics, he argues that a message is credible in proportion to what it costs the sender. Expense, effort or risk that would be wasted on a bad product tells the receiver something that words cannot, because only a seller confident in the product can afford it.
 
@@ -104,10 +104,10 @@ List ten trust signals from your main sales page. Score each 0 to 3 for cost to 
 ## Quiz
 
 ### Q1. Two accountants compete. One adds "trusted by hundreds of local businesses" to her site. The other publishes fixed fees and offers to refund the fee for any return she files late. Why is the second approach more believable?
-- [ ] It uses more specific numbers
+- [ ] It uses more specific numbers, and specific numbers are always more believable than words
 - [ ] Refunds are popular with all customers
 - [ ] Published fees are always lower
-- [x] It costs her only if she fails, which a careless competitor could not afford to copy
+- [x] It costs her only when she fails, so a careless rival could not copy it
 
 **Why:** The first line is free to write regardless of quality. The second carries a cost triggered by failure, so only a reliable seller can sustain it.
 
@@ -123,6 +123,6 @@ List ten trust signals from your main sales page. Score each 0 to 3 for cost to 
 - [ ] A free 14-day trial with no card required
 - [ ] Reviews on an independent platform the seller cannot edit
 - [x] Fifty glowing, unsourced text testimonials on the seller's own page
-- [ ] A public page listing what the product does not do
+- [ ] A public page listing what the product does not do and who should not buy it
 
 **Why:** Unsourced text praise can be generated in minutes at no risk. The other three expose the seller to real consequences if the product is poor.

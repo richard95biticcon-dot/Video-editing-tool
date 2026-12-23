@@ -74,9 +74,9 @@ Divide effective pipeline by starting pipeline needed. At 1.0 or above the segme
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Packaging sells custom corrugated packaging to food producers and to online retail brands. Next quarter's new-business target is $1.2 million. Open pipeline, counted from the quote stage, is $3.7 million: 3.1x. Nobody is worried.
+*Hypothetical business; numbers are illustrative.* Loomgate Workwear supplies branded uniforms to hotel groups and to independent gyms. Next quarter's new-business target is $1.2 million. Open pipeline, counted from the quote stage, is $3.7 million: 3.1x. Nobody is worried.
 
-| | Food producers | Online retail brands |
+| | Hotel groups | Independent gyms |
 | --- | --- | --- |
 | Target | $800,000 | $400,000 |
 | Win rate from quote stage | 40% | 20% |
@@ -85,11 +85,11 @@ Divide effective pipeline by starting pipeline needed. At 1.0 or above the segme
 | Of which aged | $600,000 | $300,000 |
 | Aged win rate | 10% | 5% |
 
-**Food producers.** Aged deals count at a quarter of their value (10 divided by 40). Effective pipeline is $1,800,000 plus $150,000, or $1,950,000. The cycle is about 90 days, so the in-period share is near zero and the starting need is $800,000 divided by 0.4, or $2,000,000. Ratio: 0.98. Roughly covered, with nothing to spare.
+**Hotel groups.** Aged deals count at a quarter of their value (10 divided by 40). Effective pipeline is $1,800,000 plus $150,000, or $1,950,000. The cycle is about 90 days, so the in-period share is near zero and the starting need is $800,000 divided by 0.4, or $2,000,000. Ratio: 0.98. Roughly covered, with nothing to spare.
 
-**Online retail brands.** Aged deals again count at a quarter (5 divided by 20). Effective pipeline is $1,000,000 plus $75,000, or $1,075,000. The cycle is about 45 days and 30 percent of a typical quarter's revenue comes from in-quarter opportunities. Starting need: $400,000 times 0.7, divided by 0.2, equals $1,400,000. Ratio: 0.77, a gap of $325,000. On top of that, $600,000 of new pipeline must be created in roughly the first six weeks to close in time.
+**Independent gyms.** Aged deals again count at a quarter (5 divided by 20). Effective pipeline is $1,000,000 plus $75,000, or $1,075,000. The cycle is about 45 days and 30 percent of a typical quarter's revenue comes from in-quarter opportunities. Starting need: $400,000 times 0.7, divided by 0.2, equals $1,400,000. Ratio: 0.77, a gap of $325,000. On top of that, $600,000 of new pipeline must be created in roughly the first six weeks to close in time.
 
-The 3.1x headline hid a segment at three quarters of what it needs. Marketing moves its retail-brand sample-kit program forward by a month, and sales reviews the $900,000 of aged deals to close or remove them.
+The 3.1x headline hid a segment at three quarters of what it needs. Marketing moves its gym fabric-sample program forward by a month, and sales reviews the $900,000 of aged deals to close or remove them.
 
 ## Common Mistakes
 
@@ -117,14 +117,14 @@ Pull every opportunity that reached your counting stage and resolved in the last
 - [ ] Report the segment as safely covered
 - [x] Recalculate with aged deals weighted by their own historical win rate before judging
 - [ ] Remove all aged deals from the system immediately
-- [ ] Raise the revenue target, since coverage is above requirement
+- [ ] Raise the revenue target for the segment, since reported coverage is comfortably above requirement
 
 **Why:** Aged deals usually win less often than fresh ones, so counting them at full value can overstate coverage; weighting them by their own measured rate shows the true position.
 
 ### Q3. Marketing proposes counting pipeline from an earlier stage so that coverage rises from 2.8x to 4.5x. Why does this not reduce the risk to the quarter?
-- [x] Win rate from the earlier stage is lower, so the required multiple rises along with the reported one
+- [x] Win rate from the earlier stage is lower, so the required multiple rises too
 - [ ] Earlier-stage deals are always larger than later-stage deals
 - [ ] Coverage ratios may only be calculated from the proposal stage
-- [ ] It does reduce the risk, because more pipeline is now visible
+- [ ] It does reduce the risk, because more pipeline is now visible to both teams earlier in the quarter
 
 **Why:** Required coverage is tied to win rate at the counting stage. Moving the stage earlier changes both numbers and leaves the expected revenue the same.

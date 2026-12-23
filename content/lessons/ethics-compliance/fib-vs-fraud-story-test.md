@@ -42,7 +42,7 @@ Run every story-level claim through these. Answer yes or no; "sort of" counts as
 
 | # | Question | What a "no" means |
 | --- | --- | --- |
-| 1 | **Still glad?** If the buyer learned exactly how this was made, priced and sold, would they still be glad they bought? | The story hides something material. |
+| 1 | **Still glad?** If the buyer learned exactly how this was made, priced and sold, would they still be glad they bought? | The story hides something material, meaning it would change the decision to buy. |
 | 2 | **Feeling delivered?** Does using the product produce the feeling the story promises? | The story is carrying weight the product cannot. |
 | 3 | **Checkable?** Could a skeptical reviewer verify the facts underneath the story? | The story rests on a claim you cannot show. |
 

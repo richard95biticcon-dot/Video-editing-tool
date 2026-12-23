@@ -32,7 +32,7 @@ Together: deception has costs outside and inside the company, and both arrive la
 
 ## The Upgrade
 
-Neither idea tells you how to see bad profits in next week's dashboard. The harm is delayed and lands in a different report from the win, so nobody connects them. The upgrade is to connect them deliberately, borrowing a tool from experimentation practice: the **guardrail metric**, a number that a campaign or test is not allowed to damage, whatever it does for the target.
+Bad profits do not show up in next week's dashboard. The harm is delayed and lands in a different report from the win, so nobody connects them. The upgrade is to connect them deliberately, borrowing a tool from experimentation practice: the **guardrail metric**, a number that a campaign or test is not allowed to damage, whatever it does for the target.
 
 ### 1. Pair each growth KPI with the harm it can hide
 
@@ -128,7 +128,7 @@ Write your single most important growth KPI at the top of a page. Under it, writ
 **Why:** Open rate is the first click and is exactly what a misleading subject inflates. The guardrails show the cost, and a deceptive subject line fails the standard before any test.
 
 ### Q3. Your refund tripwire is 8% with a minimum sample of 100 paid customers. A new campaign has 12 paid customers and 2 refunds. What should happen?
-- [x] Keep running and keep watching: the sample is below the minimum, so the rate does not yet count
+- [x] Keep running: the sample is below the minimum
 - [ ] Pause immediately, because 2 of 12 is about 17%
 - [ ] Raise the tripwire to 20% so the campaign can continue
 - [ ] Remove the refund guardrail for small campaigns

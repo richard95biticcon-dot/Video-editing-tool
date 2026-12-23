@@ -85,7 +85,7 @@ A bet that passes enters the tracker as an emerging channel. One that fails cost
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Slowtide Yoga runs an online membership at $22 a month. The founder spends about 30 hours and $1,200 a month on marketing. Her first tracker, built in December from June to November data:
+*Hypothetical business; numbers are illustrative.* Slowtide Sketch Club runs an online drawing membership at $22 a month. The founder spends about 30 hours and $1,200 a month on marketing. Her first tracker, built in December from June to November data:
 
 | Channel | Response rate: prior 3 mo to latest 3 mo | Marginal cost per trial | Stage |
 | --- | --- | --- | --- |
@@ -96,9 +96,9 @@ A bet that passes enters the tracker as an emerging channel. One that fails cost
 
 Membership grew in every one of those months, which is why she had not noticed the ads sliding: she had raised the budget twice.
 
-**Actions.** Ads: freeze at $800, replace polished studio clips with member-filmed sessions as the single refresh, review in February. Email: add a second weekly send to half the list as a stepped increase. Video: no change, first on January's agenda. Podcasts: book two more before judging.
+**Actions.** Ads: no further increases, and the budget drops from $920 to $800 as $120 moves to exploration. The single refresh replaces polished studio clips with members' own sketchbook videos. Review in February. Email: add a second weekly send to half the list as a stepped increase. Video: no change, first on January's agenda. Podcasts: book two more before judging.
 
-**Exploration.** Three hours and $120 a month, taken from the ad budget. First bet: a live class co-hosted with a running coach inside that coach's paid community, passing if it yields at least 10 trials within four weeks.
+**Exploration.** Three hours and $120 a month, taken from the ad budget. First bet: a live drawing session co-hosted with a calligraphy teacher inside that teacher's paid community, passing if it yields at least 10 trials within four weeks.
 
 ## Common Mistakes
 

@@ -90,7 +90,7 @@ You can check it: [anchor the buyer sees or receives].
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Home Cleaning sends two-person teams to about 140 households in a mid-sized city. Its page says "thorough, trusted, professional," like every rival's page.
+*A fictional company; the details are illustrative.* Fernhill Home Cleaning sends two-person teams to about 140 households in a mid-sized city. Its page says "thorough, trusted, professional," like every rival's page.
 
 The owner interviews her operations lead, Marisol. Nineteen facts come out. To question 10, Marisol mentions that cloths are colour-coded so one used in a bathroom is never used in a kitchen, and that every clean ends with a 22-point walk-through signed by the team lead.
 
@@ -124,10 +124,10 @@ Send question 10 to the person who does the hands-on work in your business, or a
 ## Quiz
 
 ### Q1. Your interview turns up a true, specific fact no rival mentions: your packaging supplier is 300 years old. Buyers never ask about packaging. What should you do with it?
-- [ ] Make it the headline because it is unique
+- [ ] Make it the headline, because nothing else you found is as unusual
 - [ ] Exaggerate the age to make it more impressive
 - [ ] Attach it to an unrelated buyer worry
-- [x] Set it aside and lead with a fact that answers a doubt buyers actually raise
+- [x] Set it aside and lead with a fact that answers a real doubt
 
 **Why:** The fact fails the fourth test. Unclaimed and specific is not enough if it resolves no hesitation.
 
@@ -143,6 +143,6 @@ Send question 10 to the person who does the hands-on work in your business, or a
 - [x] Every loaf rests for 18 hours before baking; the start time is written on the rack tag you can see from the counter
 - [ ] We are the only bakery in town that cares about quality
 - [ ] Our bread is made with passion and the finest ingredients
-- [ ] Unlike other bakeries, we never rush our dough
+- [ ] Unlike the other bakeries in town, we never rush our dough or cut the resting time short to fill the shelves
 
 **Why:** It names a step, gives a duration and points to something the buyer can check, without asserting anything about competitors.

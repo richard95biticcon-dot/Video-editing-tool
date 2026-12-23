@@ -79,7 +79,7 @@ A part kept by four or five people is finished. A part lost by three or more is 
 
 ## Worked Example
 
-*Hypothetical freelancer; details are illustrative.* Dana writes grant applications for small arts charities. Her introduction has been: "I provide strategic fundraising and development consultancy for the third sector."
+*Hypothetical freelancer; details are illustrative.* Noor writes grant applications for small arts charities. Her introduction has been: "I provide strategic fundraising and development consultancy for the third sector."
 
 She tells five people at a neighbour's party and asks them an hour later. Four say she "does something with charities". One says "fundraising". Problem: never stated. Solution: distorted to a category. Result: absent.
 
@@ -114,7 +114,7 @@ Second test, five new people. The grid:
 | Solution | 4 | 0 | 1 |
 | Result | 2 | 3 | 0 |
 
-The deadline stuck. The reusable document vanished for three people. Dana shortens the result to "they hit the deadline and can reuse the bid" and tests once more. She does not promise funding in any version, because winning the grant is outside her control.
+The deadline stuck. The reusable document vanished for three people. Noor shortens the result to "they hit the deadline and can reuse the bid" and tests once more. She does not promise funding in any version, because winning the grant is outside her control.
 
 ## Common Mistakes
 
@@ -130,9 +130,9 @@ Write your three parts on three lines, join them into a spoken version, and say 
 ## Quiz
 
 ### Q1. After the repeat test, four of five people remember the problem and the result accurately, but describe your solution as "some kind of software". What do you rewrite?
-- [ ] The problem, since it comes first
+- [ ] The problem, since it comes first and everything else depends on it
 - [ ] The whole one-liner
-- [x] The solution, using a plain verb and the one thing that makes it different
+- [x] The solution, with a plain verb and the one thing that differs
 - [ ] Nothing, because two of three parts survived
 
 **Why:** The grid shows the solution distorted into a generic category. Change only that part so the next test shows whether the change worked.

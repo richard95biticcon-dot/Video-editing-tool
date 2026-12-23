@@ -99,10 +99,10 @@ Take the main benefit on one page you own. Write its claim ruler in one sentence
 
 ## Quiz
 
-### Q1. A page for a meal-planning app says "Save time on dinner" in the headline, then "Save hours every week," then "Get your whole evening back." What is wrong?
+### Q1. A page for a recipe-planning app says "Save time on dinner" in the headline, then "Save hours every week," then "Get your whole evening back." What is wrong?
 - [ ] The benefit is repeated too many times
 - [x] The claim grows with each repetition instead of being shown from new angles
-- [ ] The page should switch to a different benefit after the headline
+- [ ] The page should switch to a different benefit after the headline so that it does not repeat itself
 - [ ] The lines need stronger adjectives to feel vivid
 
 **Why:** Each line promises more than the one before, which is escalation. Intensification keeps the claim the same size and changes the viewpoint.
@@ -117,7 +117,7 @@ Take the main benefit on one page you own. Write its claim ruler in one sentence
 
 ### Q3. Which line is an acceptable life-without-it angle for a password manager?
 - [x] "Cancel, and you are back to resetting the same three passwords every month."
-- [ ] "Cancel, and hackers will empty your bank account within the year."
+- [ ] "Cancel, and hackers will almost certainly empty your bank account within the year."
 - [ ] "Cancel, and you will regret it for the rest of your life."
 - [ ] "Cancel, and your family will never be safe online again."
 

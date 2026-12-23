@@ -122,18 +122,18 @@ Pick the next show on your calendar, or the one a sales rep has been pitching to
 ## Quiz
 
 ### Q1. Your worksheet shows a cost of 820 per qualified conversation against a ceiling of 500, but you know from attending last year that your buyers are at the show in numbers. What should you do?
-- [ ] Exhibit anyway, because the audience is right
+- [ ] Exhibit anyway, because the right audience matters more than the worksheet
 - [ ] Skip the show and ignore it
-- [x] Attend without a stand and book meetings with target buyers in advance
+- [x] Attend without a stand, with meetings booked in advance
 - [ ] Take a larger stand so more visitors stop
 
 **Why:** The buyers are present but the stand costs more than a conversation is worth, so the rule points to attending with booked meetings, which reaches the same people at a fraction of the cost.
 
 ### Q2. A colleague says the show will cost 5,000 because that is the price of the space and stand. Which missing item most often changes the verdict?
-- [x] The cost of staff days spent travelling, setting up and working the stand
-- [ ] The price of branded pens
+- [x] Staff days spent travelling, setting up and on the stand
+- [ ] The organiser's charges for power, carpet and other show services
 - [ ] The organiser's published attendance figure
-- [ ] The cost of the lanyards
+- [ ] Samples, printed literature and giveaways for the stand
 
 **Why:** Staff time away from other work is frequently as large as the visible invoices, and leaving it out makes a marginal show look cheap.
 

@@ -68,7 +68,7 @@ Answer each question for the **median buyer in that flow**, not for your best cu
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Invoicing is an invoicing app for freelancers with three plans: Solo at $9 a month, Pro at $19 and Studio at $39. The team tests three elements.
+*Hypothetical business; numbers are illustrative.* Quillpay is an invoicing app for freelancers with three plans: Solo at $9 a month, Pro at $19 and Studio at $39. The team tests three elements.
 
 **Case 1: the default plan.** The pricing page pre-selects Pro with a "Recommended" badge. Account data shows about 70% of new users send fewer than five invoices a month, which Solo covers.
 
@@ -108,9 +108,9 @@ Choose the one default or pre-selected option in your checkout that earns you th
 ## Quiz
 
 ### Q1. A gym's sign-up form pre-selects a 12-month contract; the monthly rolling option is behind a "See other options" link. Most members stop attending within three months. How does the line test score it?
-- [ ] Three yeses: keep it, because the longer contract is cheaper per month
+- [ ] Three yeses: keep it, because the longer contract is cheaper per month and the other option is one tap away
 - [ ] One no: fix the link colour
-- [x] At least two noes: redesign, since it relies on the alternative going unseen and most buyers would regret it
+- [x] At least two noes: redesign, because it hides the alternative and most buyers would regret it
 - [ ] It cannot be scored without an A/B test
 
 **Why:** An honest on-screen explanation would undo the effect, and typical members would not be grateful a month later, so questions 1 and 3 fail whatever one concludes about the extra tap.
@@ -119,7 +119,7 @@ Choose the one default or pre-selected option in your checkout that earns you th
 - [x] Keep it: it is explained, reversible in one step, and likely to be welcomed later
 - [ ] Redesign it: all defaults are manipulation
 - [ ] Fix it: defaults must always be set to zero
-- [ ] Redesign it: the user did not choose the amount
+- [ ] Redesign it: the user did not choose the amount, so the deposit cannot be in their interest
 
 **Why:** The default passes all three questions. Steering is not the problem; hidden, sticky or self-serving steering is.
 

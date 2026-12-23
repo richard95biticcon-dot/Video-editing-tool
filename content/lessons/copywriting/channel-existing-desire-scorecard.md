@@ -107,7 +107,7 @@ Write down three desires your product could serve. Spend ten minutes reading rec
 **Why:** When scope cannot vary, it tells you nothing. Urgency decides who will act now, which matters most in a small market.
 
 ### Q2. A founder says a desire must be weak because eight competitors already sell to it. What is the better reading?
-- [x] Eight funded competitors are evidence that people already spend money on this desire
+- [x] Eight competitors are evidence that people already spend money on this desire
 - [ ] She is right; crowded markets mean the desire is used up
 - [ ] Competition says nothing about desire either way
 - [ ] She should invent a new desire nobody is serving

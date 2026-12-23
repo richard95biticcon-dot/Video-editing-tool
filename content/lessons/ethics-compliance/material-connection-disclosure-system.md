@@ -87,7 +87,7 @@ Employees and agency staff are on the same ladder; for them, "pause" means no po
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Lantern Hollow Games publishes tabletop board games. It works with 14 creators (some paid, some sent free copies), 30 affiliates on commission, and has 9 staff, several of whom are active in hobby forums.
+*Hypothetical business; all figures are illustrative.* Owlbridge Games publishes tabletop board games. It works with 14 creators (some paid, some sent free copies), 30 affiliates on commission, and has 9 staff, several of whom are active in hobby forums.
 
 The marketing lead runs the first spot check on 20 randomly chosen pieces from the past month. Result: 13 pass, 7 fail. Disclosure rate = 13 ÷ 20 = 65%.
 
@@ -123,7 +123,7 @@ List everyone who promotes you and has a connection, grouped by type. Open the m
 **Why:** Free product is a connection whether or not a post was required, and for video the disclosure belongs in the video, spoken and on screen. The fix is to add it, not to remove the content.
 
 ### Q2. Your top-earning affiliate misses the disclosure for the second time in three months. What does the system require?
-- [ ] Another reminder, because the affiliate brings in too much revenue to disrupt
+- [ ] Another reminder, because the affiliate brings in too much revenue to risk disrupting the relationship
 - [ ] Ending the relationship immediately
 - [ ] Adding the disclosure yourself on your own website
 - [x] Pausing their code and payments until the content is fixed and they confirm the rules
@@ -132,7 +132,7 @@ List everyone who promotes you and has a connection, grouped by type. Open the m
 
 ### Q3. Your agency's account manager posts in an industry forum, from a personal account, that your software is the best she has used. What should the post include?
 - [x] A first-sentence statement that her agency works for your company
-- [ ] Nothing, because she posted on a personal account in her own time
+- [ ] Nothing, because she posted from a personal account, in her own time, and was not asked to
 - [ ] A link to your website so readers can judge for themselves
 - [ ] A note on her profile page that she works in marketing
 

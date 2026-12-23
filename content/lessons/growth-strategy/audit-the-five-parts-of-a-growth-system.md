@@ -47,7 +47,7 @@ What keeps the cycle turning is a set of five things you can point to. Audit the
 Score each part on evidence, not intention.
 
 - **0** — it does not exist, or it exists only in someone's head.
-- **1** — it exists in writing but has not been used or updated in the last 30 days.
+- **1** — it exists in writing but has not been used to make a decision in the last 30 days.
 - **2** — it exists and was used to make a decision in the last 30 days.
 
 ### The build-first rule
@@ -79,21 +79,21 @@ Without the last row a team of one quietly grades its own work as a success.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Tea is a two-person online store selling loose-leaf tea. In the past year the owners tried a giveaway, a referral code, two influencer parcels and a run of short videos. Sales rose a little each time and settled back. They run the audit.
+*Hypothetical business; numbers are illustrative.* Marlow & Stem is a two-person flower studio that delivers bouquets locally. In the past year the owners tried a giveaway, a referral code, two bouquets gifted to local influencers and a run of short videos. Orders rose a little each time and settled back. They run the audit.
 
 | Part | Evidence found | Score |
 | --- | --- | --- |
 | Growth model | None. Each owner describes it differently | 0 |
 | Focus metric | "More sales", no target or date | 0 |
-| Idea backlog | A notes file with 31 ideas, added to last week | 2 |
+| Idea backlog | A notes file with 31 ideas; this month's video test was picked from it | 2 |
 | Test cadence | Tests start whenever someone has an idea | 0 |
 | Learning log | A few screenshots in a chat thread | 1 |
 
 Total: 3 out of 10. The one strong part is the backlog, which explains why they feel busy and never move.
 
-Three parts tie at 0, so the tie-break picks the growth model. In 40 minutes they write it as five lines: visitors to the store, share who place a first order, average first order value, share who order again within 60 days, and where visitors come from. Filling in the numbers shows 78 percent of orders are first orders and only about one buyer in six comes back.
+Three parts tie at 0, so the tie-break picks the growth model. In 40 minutes they write it as five lines: visitors to the order page, share who place a first order, average first order value, share who order again within 90 days, and where visitors come from. Filling in the numbers shows 78 percent of orders are first orders and only about one buyer in six comes back.
 
-That makes the next part easy. The focus metric becomes repeat orders within 60 days, with a target and a date. Twenty of the 31 backlog ideas turn out to be about getting new visitors and move to a "later" tab.
+That makes the next part easy. The focus metric becomes repeat orders within 90 days, with a target and a date. Twenty of the 31 backlog ideas turn out to be about getting new visitors and move to a "later" tab.
 
 ## Common Mistakes
 
@@ -109,8 +109,8 @@ Draw the five-row table on one page. Set a timer for 15 minutes, hunt for the ev
 ## Quiz
 
 ### Q1. A consultant has a detailed growth model she built eight months ago and has not opened since. How should she score it?
-- [ ] 2, because it is thorough and in writing
-- [x] 1, because it exists in writing but has not been used in the last 30 days
+- [ ] 2, because it is thorough, in writing and took real work to build
+- [x] 1, because it is in writing but unused for 30 days
 - [ ] 0, because old documents do not count
 - [ ] She should skip the score until she has updated it
 
@@ -128,6 +128,6 @@ Draw the five-row table on one page. Set a timer for 15 minutes, hunt for the ev
 - [ ] Agree, and suggest she wait until she can hire
 - [ ] Tell her to copy the tactics of larger creators instead
 - [ ] Suggest she run ten tests at once to make up for lost time
-- [x] Replace each team role with a substitute: a weekly block, one spreadsheet tab, no-code tests and a monthly peer review
+- [x] Swap each team role for a version one person can run
 
-**Why:** The cycle depends on the five parts, not on headcount. Each thing the team provides has a version one person can run.
+**Why:** The cycle depends on the five parts, not on headcount. Each thing the team provides has a solo substitute: a weekly block, one spreadsheet tab, no-code tests and a monthly peer review.

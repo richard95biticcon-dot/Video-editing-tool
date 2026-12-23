@@ -31,7 +31,7 @@ Eugene Schwartz's *Breakthrough Advertising* supplies the second idea. He argued
 
 The matrix has a weakness: it invites each column to be written as though the others did not exist. A writer keen to please finance promises the lowest cost; the column for operations promises the most thorough service. Each is persuasive alone. Together they contradict each other.
 
-The fix is a rule, which is my own extension of the practice, for what may move.
+The fix is a rule for what may move. It is this lesson's extension of the practice, not part of the standard matrix.
 
 ### Fixed versus flexible
 
@@ -129,7 +129,7 @@ Pick the two audiences you sell to most. Write the three fixed lines at the top 
 ## Quiz
 
 ### Q1. Your reseller-facing page calls your product "an inventory app" and your enterprise page calls it "a supply-chain intelligence platform". Under the fixed-versus-flexible rule, what is wrong?
-- [ ] Nothing; vocabulary is flexible by audience
+- [ ] Nothing; vocabulary is flexible, and each audience should hear the label it prefers
 - [x] The market category has been changed between audiences, and category is fixed
 - [ ] The proof points should have been varied instead of the value themes
 - [ ] The enterprise audience is at the wrong awareness state
@@ -146,7 +146,7 @@ Pick the two audiences you sell to most. Write the three fixed lines at the top 
 
 ### Q3. The procurement version says "the most affordable option" and the engineering version says "the most rigorous testing on the market". What should you do?
 - [x] Rewrite so both versions express the same differentiator in each audience's terms
-- [ ] Keep both, because the two groups rarely talk to each other
+- [ ] Keep both, because procurement and engineering rarely read each other's documents
 - [ ] Remove the procurement version entirely
 - [ ] Add both claims to every version for consistency
 

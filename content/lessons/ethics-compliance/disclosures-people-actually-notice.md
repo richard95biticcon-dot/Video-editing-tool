@@ -74,7 +74,7 @@ A qualifier that only adds detail ("delivery in 2-4 days") can stay beside the c
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Pinecrest Fitness, a gym with two locations, runs a short video ad and a landing page with the headline "Your first month for $1." The condition: it requires a 12-month membership, and months two to twelve cost $39 each.
+*Hypothetical business; all figures are illustrative.* Stonebridge Fitness, a gym with two locations, runs a short video ad and a landing page with the headline "Your first month for $1." The condition: it requires a 12-month membership, and months two to twelve cost $39 each.
 
 The manager screenshots the landing page on her phone and scores it.
 

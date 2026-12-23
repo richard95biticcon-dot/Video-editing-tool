@@ -33,7 +33,7 @@ The roof of the house is Minto's answer and the pillars are her groups. Neither 
 
 ## The Upgrade
 
-The shape accepts anything. In a workshop, every team adds its favourite line, and the house fills with feature groups ("Platform", "Integrations", "Support") dressed as pillars. The fix is my addition to the practice: a **traceability rule**. Nothing goes on the page unless it carries a tag pointing to a line in your positioning record (the one-page document from the lesson "Why the Fill-in-the-Blank Positioning Statement Fails and What to Write Instead").
+The shape accepts anything. In a workshop, every team adds its favourite line, and the house fills with feature groups ("Platform", "Integrations", "Support") dressed as pillars. The fix this lesson adds to the practice is a **traceability rule**. Nothing goes on the page unless it carries a tag pointing to a line in your positioning record (the one-page document from the lesson "Why the Fill-in-the-Blank Positioning Statement Fails and What to Write Instead").
 
 ### Four rules
 
@@ -122,7 +122,7 @@ Take your current homepage or sales deck and copy every distinct claim onto its 
 ### Q1. A draft hierarchy has pillars titled "Dashboard", "Integrations" and "Customer Success". What is the most accurate diagnosis?
 - [ ] The pillars are fine but need to be reordered by buyer priority
 - [ ] There are too many pillars and one should be removed
-- [x] These are feature groups; each should be replaced by the value theme it produces and moved down to proof
+- [x] These are feature groups; move each under a value theme as proof
 - [ ] The promise needs rewriting before the pillars can be judged
 
 **Why:** A pillar states what the buyer gets. Product-area nouns describe what you built, so they belong beneath a value theme as its proof.
@@ -130,7 +130,7 @@ Take your current homepage or sales deck and copy every distinct claim onto its 
 ### Q2. The founder wants "family-owned since 1998" in the hierarchy. No value theme, attribute or best-fit trait in the positioning record relates to it. What does the traceability rule say?
 - [x] Cut it, unless evidence shows it belongs in the record first
 - [ ] Add it as a fourth pillar so nothing is lost
-- [ ] Place it under the promise as a general proof point
+- [ ] Place it under the promise as a general proof point that supports every pillar
 - [ ] Keep it because heritage always builds trust
 
 **Why:** Lines enter the hierarchy only through the record. If buyers genuinely value it, the evidence goes into the record and the line earns a tag; otherwise it is cut.

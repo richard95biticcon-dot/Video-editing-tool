@@ -41,8 +41,11 @@ Because a trigger is repeatable, its cost recurs with every customer served. Cap
 
 ```text
 Ceiling per customer = gross profit per customer visit x 5%
-Trigger cost per customer = materials + (staff minutes x loaded cost per minute) + tools / customers served
+Trigger cost per customer = materials + (staff minutes x loaded cost per minute)
+                            + (monthly tool cost / customers served per month)
 ```
+
+Gross profit is the price of the job minus the direct costs of doing it. Loaded cost is what a minute of staff time really costs you: the wage plus the employer costs on top of it.
 
 Five percent is a cautious opening figure. Count staff time honestly; most good triggers cost minutes, not materials. An idea over the ceiling is not dead, but it has to be redesigned until it fits.
 
@@ -104,7 +107,7 @@ Write three candidate triggers for your business. Next to each, mark pass or fai
 ### Q1. A bakery gives a free birthday cake to one randomly chosen customer each month and posts about it. Why is this not a talk trigger?
 - [ ] It is not relevant to a bakery
 - [x] It is not repeatable, because almost no customers experience it
-- [ ] It costs too much per customer
+- [ ] It is not reasonable, because a free cake is too generous for customers to believe
 - [ ] It is not remarkable enough
 
 **Why:** A talk trigger is something every customer meets every time. A monthly prize is a promotion that gives one person a story.
@@ -112,7 +115,7 @@ Write three candidate triggers for your business. Next to each, mark pass or fai
 ### Q2. A dog groomer earns £30 gross profit per appointment. Her trigger idea costs £1.20 in materials and 6 minutes of her time, which she values at £20 an hour. What should she conclude using the 5% starting ceiling?
 - [ ] It fits, because materials are under £1.50
 - [ ] It fits, because triggers always pay for themselves
-- [ ] It cannot be judged until the mention rate is known
+- [ ] It cannot be judged until she has run it for 90 days and knows what the mention rate is
 - [x] It is over the ceiling at £3.20 against £1.50, so it needs redesigning before launch
 
 **Why:** Six minutes at £20 an hour is £2.00, plus £1.20 materials is £3.20. The ceiling is £30 x 5% = £1.50, so the idea has to get cheaper, mainly in time.

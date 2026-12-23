@@ -89,15 +89,15 @@ As a working threshold, if fewer than six of the ten show at least three markers
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Plumbline Estimate sells estimating software to construction subcontractors. It has 46 customers spread across electrical, mechanical, roofing and concrete trades. Growth has slowed, and prospects keep asking who else in their trade uses it.
+*Hypothetical business; numbers are illustrative.* Pressmark Quote sells quoting software to print businesses. It has 46 customers spread across commercial print, signage, labels and garment decoration. Growth has slowed, and prospects keep asking who else in their line of work uses it.
 
-The founder and marketer choose one segment: mechanical subcontractors with 50 to 200 employees in their home region, a named list of 240 firms. Plumbline has 9 customers there. Only 4 are referenceable, giving a density of 4 out of 240, or 1.7 percent. The role gaps are stark: all four references are chief estimators, and none is an owner or a finance lead, the two people who sign.
+The founder and marketer choose one segment: commercial printers with 50 to 200 employees in their home region, a named list of 240 firms. Pressmark has 9 customers there. Only 4 are referenceable, giving a density of 4 out of 240, or 1.7 percent. The role gaps are stark: all four references are senior estimators, and none is an owner or a finance lead, the two people who sign.
 
 The ten-deal check scores 3 out of 10. Most recent wins involved a promised custom report and an owner who liked being early.
 
-For two quarters, Plumbline moves its whole event and content budget into this segment. It sends the reference menu to all 9 customers, and 7 agree to something. It hosts two breakfast roundtables through the regional trade association where customers sit beside prospects, and publishes three case studies, one led by an owner and one by a controller.
+For two quarters, Pressmark moves its whole event and content budget into this segment. It sends the reference menu to all 9 customers, and 7 agree to something. It hosts two breakfast roundtables through the regional trade association where customers sit beside prospects, and publishes three case studies, one led by an owner and one by a controller.
 
-At the end, the segment holds 17 customers and 12 are referenceable: 5 percent density, with every role covered. The ten-deal check reaches 6. Prospects now name a peer firm on first calls. The team holds for one more quarter before opening the electrical segment.
+At the end, the segment holds 17 customers and 12 are referenceable: 5 percent density, with every role covered. The ten-deal check reaches 6. Prospects now name a peer firm on first calls. The team holds for one more quarter before opening the signage segment.
 
 ## Common Mistakes
 
@@ -113,7 +113,7 @@ Choose the one segment where you have the most customers. Write the number of ac
 ## Quiz
 
 ### Q1. A regional hospital prospect asks for a reference. You have a delighted customer that is a global bank and a satisfied one that is a smaller hospital in another region. Which do you offer?
-- [ ] The global bank, because the brand is more impressive
+- [ ] The global bank, because a famous brand reassures a cautious buyer more than a small peer
 - [ ] Both, to show breadth
 - [ ] Neither, until you have a hospital of exactly the same size
 - [x] The smaller hospital, with a contact in the same role as the person asking
@@ -121,7 +121,7 @@ Choose the one segment where you have the most customers. Write the number of ac
 **Why:** Pragmatists trust peers in their own industry. The matching rule puts industry first, then role, and treats size as close enough within a broad band.
 
 ### Q2. Your segment produced six new customers this quarter. Five were promised custom features and were closed personally by the founder. What does the mainstream-pull check suggest?
-- [ ] The chasm is crossed; expand to the next segment
+- [ ] The chasm is crossed, since six wins in a quarter shows real momentum; expand to the next segment
 - [x] These are visionary-style deals; keep building references in this segment before expanding
 - [ ] The segment is wrong and should be abandoned
 - [ ] Reference density no longer matters at this growth rate

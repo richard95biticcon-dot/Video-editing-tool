@@ -69,7 +69,7 @@ It is already costing them [specific present cost].
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harrowgate sells traceability software to food manufacturers with 20 to 100 staff. Its deck opens with a line from a leadership offsite: the age of the intelligent food factory has arrived.
+*Hypothetical business; numbers are illustrative.* Lotmark sells traceability software to food manufacturers with 20 to 100 staff. Its deck opens with a line from a leadership offsite: the age of the intelligent food factory has arrived.
 
 The marketing lead tests it. In 14 call transcripts, nobody mentions it. No one can name a cost. It is too vague to check against the outside world. Three fails.
 
@@ -83,7 +83,7 @@ Now retail buyers ask for the record of a single lot, on demand, within hours.
 It is already costing them weekends of manual searching and, for two prospects, a formal warning.
 ```
 
-All three questions pass: buyers raised it themselves, the cost is current, and the retailers' behaviour has nothing to do with Harrowgate.
+All three questions pass: buyers raised it themselves, the cost is current, and the retailers' behaviour has nothing to do with Lotmark.
 
 The rest follows. **Winners and losers:** suppliers who answer the same day keep their listing; those who take a week go on probation. **Promised land:** any lot, traced in ten minutes, by whoever is on shift. **Gifts:** label scanning at goods-in, automatic lot linking, a one-click recall report. **Evidence:** a bakery customer that answered a mock recall in eight minutes, told with the customer's approval.
 
@@ -101,16 +101,16 @@ Open your five most recent customer call notes. Copy out every sentence where th
 ## Quiz
 
 ### Q1. Your draft opens by saying that buyers are entering the era of autonomous revenue operations, a phrase your team coined. Which validity question does it fail most clearly?
-- [ ] It is not costing buyers enough yet
-- [ ] It has too few winners and losers
-- [x] It would not be true if your company disappeared, because it is defined in your own terms
-- [ ] It names a promised land too early
+- [ ] Whether it is already costing buyers something they can put a figure on
+- [ ] Whether it produces clear winners and losers
+- [x] Whether it would still be true if your company disappeared
+- [ ] Whether it names the promised land too early
 
 **Why:** A shift described in language only the seller uses has no existence outside the seller, which is exactly what question 3 screens out.
 
 ### Q2. A proposed change shows up unprompted in 2 of your 18 recent customer conversations. What should you do?
-- [x] Treat it as not yet found, and keep mining the conversations for a shift more customers describe
-- [ ] Use it anyway and add stronger statistics to the slide
+- [x] Treat it as not yet found and keep mining the conversations
+- [ ] Use it anyway, since two customers raising it unprompted shows the shift is real
 - [ ] Ask the leadership team to vote on a better one
 - [ ] Move it to the end of the deck as evidence
 

@@ -73,16 +73,16 @@ Any no is a rewrite task. If more than two answers are no, fix and review again 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Dana teaches workplace Spanish to nurses and runs a channel called Turno Spanish. Her next script is titled "12 Spanish Phrases for a Patient in Pain." She reads it to two listeners on a call: a nurse from her community and a friend with no medical background.
+*Hypothetical business; details are illustrative.* Dana teaches sourdough baking online and runs a channel called Second Rise. Her next script is titled "12 Fixes for a Flat Sourdough Loaf." She reads it to two listeners on a call: a home baker from her community and a friend who has never baked bread.
 
 The marks come back:
 
-- Both put an **X** at line 6, forty seconds into a story about how Dana learned Spanish. The nurse says she was waiting for the first phrase and assumed it was not coming soon.
-- The friend puts a **?** at line 19, where Dana switches between the formal and informal "you" without saying why.
-- The nurse puts a lone **X** at line 31, a pronunciation drill she found slow. Dana believes learners need it.
-- Both put a **✓** at line 9, the first phrase, and the final ✓ at line 40. The script continues for nine more lines of recap.
+- Both put an **X** at line 6, forty seconds into a story about how Dana started baking. The home baker says she was waiting for the first fix and assumed it was not coming soon.
+- The friend puts a **?** at line 19, where Dana switches between "starter" and "levain" without saying she means the same jar.
+- The home baker puts a lone **X** at line 31, a folding demonstration she found slow. Dana believes learners need it.
+- Both put a **✓** at line 9, the first fix, and the final ✓ at line 40. The script continues for nine more lines of recap.
 
-Rubric: questions 1, 2 and 5 are no. Dana moves the first phrase to line 2 and cuts her backstory to one sentence placed later. She adds a single line explaining that staff use the formal form with patients. She replaces the recap with a pointer to her video on asking about medication. The drill at line 31 stays, logged as a spot to check in the retention report.
+Rubric: questions 1, 2 and 5 are no. Dana moves the first fix to line 2 and cuts her backstory to one sentence placed later. She adds a single line saying she uses both words for the same thing. She replaces the recap with a pointer to her video on shaping a loaf. The demonstration at line 31 stays, logged as a spot to check in the retention report. Three no answers is more than two, so she books a second read of the revised script before filming.
 
 ## Common Mistakes
 

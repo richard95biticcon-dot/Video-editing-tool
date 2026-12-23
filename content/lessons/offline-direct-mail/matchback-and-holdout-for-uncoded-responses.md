@@ -114,7 +114,7 @@ Open the file for your next mailing. Estimate the order rate these names would s
 - [ ] 28 orders per thousand mailed
 - [ ] Nothing can be said without the coded count
 
-**Why:** The mailed rate is 3.0 percent and the holdout rate is 2.8 percent, so the incremental effect is 0.2 points, or 2 orders per thousand.
+**Why:** The mailed rate is 3.0 percent and the holdout rate is 2.8 percent, so the incremental effect is 0.2 points, or 2 orders per thousand. A gap that small is also inside the holdout's uncertainty, so it is not yet proof the mail added anything.
 
 ### Q2. Your best customers show the highest matched response of any segment. What should you check before mailing them more often?
 - [ ] Whether they used the code more than other segments

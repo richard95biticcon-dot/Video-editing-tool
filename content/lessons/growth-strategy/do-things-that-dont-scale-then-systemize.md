@@ -109,7 +109,7 @@ Open a spreadsheet and create the six ledger columns. List your manual growth ac
 ## Quiz
 
 ### Q1. A founder has done 30 personal onboarding calls. The steps have been identical for the last 12, but in three of the last five a customer raised a problem she had never heard before. What should she do?
-- [ ] Automate it, because the steps are stable
+- [ ] Automate it, because twelve identical repeats prove the steps are stable
 - [ ] Delegate it, because 30 calls is enough
 - [x] Keep it manual, because the calls are still producing new learning
 - [ ] Drop it, because customers keep raising problems
@@ -117,7 +117,7 @@ Open a spreadsheet and create the six ledger columns. List your manual growth ac
 **Why:** Graduation needs both conditions. Stable steps are not enough while the activity is still teaching her things she did not know.
 
 ### Q2. A studio owner sends a handwritten card to every new client. The ledger shows 40 unchanged repeats, no new learning for months, and clients often mention the card when they refer friends. What is the best next step?
-- [ ] Replace it with an automated email to save time
+- [ ] Replace it with an automated email, because it has passed both graduation conditions
 - [ ] Stop sending cards because nothing new is being learned
 - [ ] Keep writing every card personally forever
 - [x] Delegate it with a written checklist, because clients value the human touch

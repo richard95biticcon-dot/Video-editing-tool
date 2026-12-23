@@ -113,7 +113,7 @@ Write your fact sheet using the template above, filling in only what is true and
 
 ### Q1. A buyer using your online configurator selects an unusual combination that often leads to returns. What should the page do?
 - [ ] Block the order until they book a sales call
-- [ ] Let it through silently, since they chose self-service
+- [ ] Let it through silently, since they chose self-service and a prompt would get in their way
 - [x] Offer a short, named, optional check with a specialist and let them continue either way
 - [ ] Show a countdown discount to encourage a faster decision
 
@@ -122,8 +122,8 @@ Write your fact sheet using the template above, filling in only what is true and
 ### Q2. An AI assistant tells prospects your service has a limit you removed a year ago. What is the most effective response?
 - [ ] Ignore it, because assistants cannot be influenced
 - [ ] Add more persuasive slogans to your home page
-- [ ] Gate your documentation so assistants cannot read it
-- [x] Find the outdated public source, correct it, and make the fact consistent everywhere you are listed
+- [ ] Gate your documentation so assistants can no longer read the outdated details
+- [x] Find and correct the outdated public source, then align every listing
 
 **Why:** You cannot dictate the output, but errors usually trace to stale or conflicting public statements. Specific, consistent facts across sources are the lever you hold.
 

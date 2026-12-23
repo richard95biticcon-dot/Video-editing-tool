@@ -85,20 +85,20 @@ Record the date, the result of each pass and who ran it. Run it again after any 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Wrenfield Inns runs three small hotels with one booking site. The marketing manager believes it has nine tags. The scan finds fourteen.
+*Hypothetical business; numbers are illustrative.* Wrenfield Garden Centres runs three garden centres with one online shop. The marketing manager believes it has nine tags. The scan finds fourteen.
 
 | Category | Count | Examples |
 | --- | --- | --- |
-| Necessary | 3 | Booking engine session, payment fraud check, the consent tool |
+| Necessary | 3 | Shopping basket session, payment fraud check, the consent tool |
 | Functional | 3 | Chat widget, map embed, video embed |
 | Analytics | 2 | Site analytics, a session-recording tool |
 | Advertising | 6 | Ad platform pixels, an affiliate tag, an old agency pixel |
 
-That adds up to fourteen. The five nobody knew about are a pixel from an agency dismissed two years ago, a social pixel from a finished campaign, an abandoned testing script, the session-recording tool left over from a free trial, and the affiliate tag. The recorder is the worst of them: it has been capturing activity on the booking form.
+That adds up to fourteen. The five nobody knew about are a pixel from an agency dismissed two years ago, a social pixel from a finished campaign, a retargeting script for an ad platform it no longer uses, the session-recording tool left over from a free trial, and the affiliate tag. The recorder is the worst of them: it has been capturing activity on the checkout form.
 
 The affiliate programme is still live, so that tag gets an owner. The other four are removed, leaving ten.
 
-The first test is uncomfortable. On Pass 1, eight of the original fourteen fired before any choice. The banner offered a large "Accept all" button and a small "Manage settings" link, with reject two screens deep.
+The first test is uncomfortable. On Pass 1, eight of the original fourteen fired before any choice, when only the three necessary ones should have. The banner offered a large "Accept all" button and a small "Manage settings" link, with reject two screens deep.
 
 After the fixes, the banner shows "Accept" and "Reject" as matching buttons. Pass 1 and Pass 2 show only the three necessary tags. Pass 3 shows all ten. Pass 4 shows the advertising tags held back. Fewer visitors now appear in the ad platforms' reports, and Wrenfield notes that in its reporting instead of working around it.
 

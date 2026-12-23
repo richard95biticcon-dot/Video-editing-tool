@@ -114,10 +114,10 @@ Take one sales page or email. Mark every sentence F or R and count both columns.
 
 **Why:** It states a real term in words a buyer could repeat to a manager. The others are advert language or feeling, and fail the repeat test.
 
-### Q3. Customer reviews for a meal-kit service mention "guilt about takeaways" 14 times, "boredom with cooking" 5 times and "pride in cooking" 3 times. How should the opening be written?
+### Q3. Customer reviews for a house-cleaning service mention "embarrassment when people drop by" 14 times, "boredom with chores" 5 times and "pride in a tidy home" 3 times. How should the opening be written?
 - [ ] Blend all three so every reader finds themselves in it
 - [ ] Lead with pride, because positive emotions are more pleasant to read
-- [ ] Skip emotion and open with the price per portion
-- [x] Write to the guilt about takeaways, in the customers' own phrasing
+- [ ] Skip emotion and open with the price per visit
+- [x] Write to the embarrassment, in the customers' own phrasing
 
 **Why:** The dominant emotion is the one most present in customers' own words. Blending dilutes it, and logic first gives the reader nothing to want.

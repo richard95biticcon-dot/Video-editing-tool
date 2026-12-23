@@ -32,7 +32,7 @@ Goldratt wrote about machines and inventory. A one-person content operation has 
 
 **1. Treat production as five stages with a countable pile in front of each.**
 
-| Stage | Done when | The pile to count |
+| Stage | Done when | The pile it leaves for the next stage |
 | --- | --- | --- |
 | Idea | A hook fits on one line | Ideas with a hook written |
 | Script | You could film from it | Scripts or outlines ready to film |
@@ -64,25 +64,25 @@ Planning from your worst normal week is the part that makes twelve weeks possibl
 
 ## How to Apply It
 
-1. **Count the piles.** Write today's number for each of the four piles in the table.
+1. **Count the piles.** Write today's number for each of the four piles in the table. Each pile sits in front of the stage that follows it.
 2. **Time one video.** For your next video, note minutes spent in each stage. One honest measurement beats an estimate.
 3. **Name the bottleneck.** Biggest pile in front, longest time per video. If two stages tie, choose the one you avoid.
 4. **Exploit it before expanding it.** List three things that waste the bottleneck's time (re-recording because the script was vague, hunting for files, restyling captions) and remove them.
 5. **Calculate your cadence** with the formula above and write it down as a number per week.
-6. **Build the buffer first.** Produce at your new pace for two weeks while publishing at your old one, or pause briefly, until two weeks of videos are finished.
+6. **Build the buffer first.** Produce at your new pace while publishing at your old one, or pause publishing briefly, until two weeks of videos at the new pace are finished.
 7. **Recount monthly.** When the pile moves to a different stage, the bottleneck has moved. Start again from step 3.
 
 ## Worked Example
 
 *Hypothetical business; numbers are illustrative.* Hollin Street Physio is a two-clinician physiotherapy practice. Dara, one of the owners, wants to post daily and manages about one video a week, in bursts.
 
-Her piles: 31 ideas with hooks, 9 scripts, 14 filmed clips, 0 finished videos. Timing one video gives idea 5 minutes, script 15, shoot 10, edit 70, publish 10. Editing is the bottleneck on both measures.
+Her piles: 12 ideas with hooks, 9 scripts, 14 filmed clips, 0 finished videos. Timing one video gives idea 5 minutes, script 15, shoot 10, edit 70, publish 10. Editing is the bottleneck on both measures.
 
 Three things waste the editing stage: she films each exercise from three angles and then has to choose, she rebuilds caption styling every time, and she edits late in the evening in scraps. The fixes are one angle per exercise with a single close-up, a saved caption preset, and one protected block on Wednesday afternoon when the clinic is quiet. Editing drops to about 40 minutes a video.
 
-In her worst normal week she can protect two hours. Two hours divided by 40 minutes gives three videos a week. She stops writing new scripts, since nine is already three weeks of supply, and spends two weeks editing the backlog while posting twice a week. That leaves a buffer of six finished videos. From week three she publishes three a week and refills the buffer every Wednesday.
+In her worst normal week she can protect two hours. Two hours divided by 40 minutes gives three videos a week. She stops writing new scripts, since nine is already three weeks of supply, and spends three weeks editing the backlog at three videos a week while still posting one a week. Nine edited and three published leaves a buffer of six finished videos. From week four she publishes three a week and refills the buffer every Wednesday.
 
-A month later the pile has moved: two scripts left, buffer full. Scripting is now the constraint, so twenty minutes of Monday goes to that.
+Some weeks later the pile has moved: two scripts left, buffer full. Scripting is now the constraint, so twenty minutes of Monday goes to that.
 
 ## Common Mistakes
 
@@ -94,7 +94,7 @@ A month later the pile has moved: two scripts left, buffer full. Scripting is no
 
 ## Action Step
 
-Draw the five stages across a sheet of paper. Under each, write the size of the pile waiting in front of it and your best estimate of minutes per video. Circle the bottleneck, run the cadence formula using your worst normal week, and write one line at the bottom: "I will publish __ videos a week for twelve weeks, with a buffer of __."
+Draw the five stages across a sheet of paper. Between each pair of stages, write the size of the pile waiting there, and under each stage your best estimate of minutes per video. Circle the bottleneck, run the cadence formula using your worst normal week, and write one line at the bottom: "I will publish __ videos a week for twelve weeks, with a buffer of __."
 
 ## Quiz
 
@@ -114,10 +114,10 @@ Draw the five stages across a sheet of paper. Under each, write the size of the 
 
 **Why:** Sustainable cadence is calculated from the worst normal week: 90 minutes divided by 45 gives two. Good weeks refill the buffer.
 
-### Q3. Your two-week buffer has fallen to three finished videos after a busy fortnight. Which response fits the system?
+### Q3. You publish four videos a week, and your two-week buffer has fallen to three finished videos after a busy fortnight. Which response fits the system?
 - [ ] Skip posting until the buffer is back to full
 - [ ] Double the posting pace next week to make up for it
 - [ ] Hire an editor immediately
 - [x] Keep the cadence and make the next few videos simpler to produce until the buffer recovers
 
-**Why:** The rule is to cut scope per video, not cadence, when the buffer runs low. Simpler videos pass through the bottleneck faster and rebuild the reserve.
+**Why:** Three videos is less than one week of supply, and below that level the rule is to cut scope per video, not cadence. Simpler videos pass through the bottleneck faster and rebuild the reserve.

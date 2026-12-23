@@ -84,19 +84,19 @@ Language models produce fluent claims that may be wrong: awards never won, stati
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Lanternway runs small-group walking holidays. Its marketer audits five uses of AI.
+*Hypothetical business; details are illustrative.* Lanternway Clay runs weekend pottery courses from one studio. Its marketer audits five uses of AI.
 
 | Asset | Mistaken for | Action |
 | --- | --- | --- |
-| Hero image: generated photo of smiling walkers at a viewpoint | Real customers on a real trip (1, 2, 3) | Removed; replaced with a guest photo used with permission |
+| Hero image: generated photo of smiling students at the wheel | Real customers in a real class (1, 2, 3) | Removed; replaced with a student photo used with permission |
 | Founder's cloned voice narrating videos in four languages | A real recording of her speaking (1) | Written consent signed; caption states the voice is AI-generated from her own |
 | Newsletter drafts tidied by an AI tool | Nothing | No label; facts checked as usual |
-| Three sample reviews written by AI to fill a new tour page | Real customer experiences (2) | Deleted; page states the tour is new and has no reviews yet |
+| Three sample reviews written by AI to fill a new course page | Real customer experiences (2) | Deleted; page states the course is new and has no reviews yet |
 | Chat assistant named Marta with a stock portrait | A human conversation (4) | Renamed Lanternway Assistant, states it is automated, offers a person by email |
 
-The fact-check gate catches one more problem. An AI-drafted paragraph calls the company the top-rated walking operator in the region. Nobody can find a source, so the line is cut.
+The fact-check gate catches one more problem. An AI-drafted paragraph calls the company the top-rated pottery studio in the region. Nobody can find a source, so the line is cut.
 
-Testing the chatbot, the marketer asks whether a deposit is refundable if it rains. The bot answers yes. The real policy says no. Refund questions are moved to the restricted list, and the bot now quotes the policy text and offers a human.
+Testing the chatbot, the marketer asks whether a deposit is refundable for a cancellation the day before. The bot answers yes. The real policy says no. Refund questions are moved to the restricted list, and the bot now quotes the policy text and offers a human.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Write down every AI-made or AI-altered asset live in your marketing this week. B
 
 ## Quiz
 
-### Q1. A new skincare brand has no reviews yet. The team proposes AI-written reviews marked with a small note saying illustrative. What is the right call?
+### Q1. A new candle brand has no reviews yet. The team proposes AI-written reviews marked with a small note saying illustrative. What is the right call?
 - [ ] Publish them, since the note discloses the method
 - [x] Do not publish them; invented customer experiences are off limits whatever the label
 - [ ] Publish them but limit the number to three

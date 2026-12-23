@@ -81,7 +81,7 @@ The founder reads 25 enrolment-call notes and 40 reviews. Seven factors recur. H
 | Cultural and literature content | 1 | 3 | 2 | 4 |
 | Ready for real tasks by move date | 1 | 1 | 2 | 2 |
 
-Harbour's line runs close to the evening class with a higher price. The last factor is the surprise: 14 of 25 callers raised it, and nobody scores above 2.
+Her working sheet carries the evidence count beside every score; the table shows the scores only. Harbour's line runs close to the evening class with a higher price. The last factor is the surprise: 14 of 25 callers raised it, and nobody scores above 2.
 
 Her four actions, with funding:
 
@@ -89,10 +89,10 @@ Her four actions, with funding:
 | --- | --- | --- |
 | Eliminate | Cultural and literature units | Frees 6 of 36 teaching hours |
 | Reduce | Grammar depth beyond everyday need | Frees 4 hours |
-| Raise | Fits around work (lessons at 7 am and 9 pm) | Uses tutor capacity freed above |
-| Create | Rehearsals for real tasks: renting a flat, registering with a doctor, a first team meeting | Uses the 10 freed hours |
+| Raise | Fits around work (lessons at 7 am and 9 pm) | 2 of the freed hours are not refilled; that saving pays tutors a premium for early and late slots |
+| Create | Rehearsals for real tasks: renting a flat, registering with a doctor, a first team meeting | Uses the other 8 freed hours |
 
-The new curve is low on cost, culture and grammar depth, and high on one factor no alternative serves. The one-sentence check: "Spanish for your move date: rehearse the conversations you will have in your first month."
+The new curve scores low on the cost factor, on culture and on grammar depth, and high on one factor no alternative serves. The one-sentence check: "Spanish for your move date: rehearse the conversations you will have in your first month."
 
 ## Common Mistakes
 
@@ -109,7 +109,7 @@ Open your ten most recent customer reviews or call notes. List every reason give
 ## Quiz
 
 ### Q1. A team's canvas scores its own product 5 on every factor and every rival 3 or below. What is the most likely problem?
-- [ ] The product is ready for a price increase
+- [ ] The product leads on everything, so it is ready for a price increase and a bolder headline
 - [x] The factors and scores came from internal opinion, not buyer evidence
 - [ ] Too few rivals were plotted
 - [ ] The team needs more factors on the axis
@@ -126,7 +126,7 @@ Open your ten most recent customer reviews or call notes. List every reason give
 
 ### Q3. A factor on your canvas has a score of 4 for you, supported by one review. How should you treat it?
 - [x] Mark it as a guess and gather more evidence before relying on it
-- [ ] Round it up to 5 because the review was enthusiastic
+- [ ] Round it up to 5, because the one review you have was detailed and enthusiastic
 - [ ] Delete the factor from the canvas
 - [ ] Make it the centre of your tagline
 

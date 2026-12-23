@@ -28,7 +28,7 @@ Two points carry the argument. First, being **different** beats being **better**
 
 ## The Upgrade
 
-The idea has a survivorship problem. The cases people remember are the companies that became category kings. The ones that tried, ran out of money while educating the market, and disappeared left no case study. A small company needs a way to estimate its odds before it starts. What follows is my extension of the idea, not part of the book.
+The idea has a survivorship problem. The cases people remember are the companies that became category kings. The ones that tried, ran out of money while educating the market, and disappeared left no case study. A small company needs a way to estimate its odds before it starts. What follows is this lesson's extension of the idea, not part of the book.
 
 ### The five-condition test
 
@@ -104,7 +104,7 @@ Draw the five-condition table on one page. For each row, write the single strong
 
 ### Q2. Five cold buyers understand why they would need your product after a median of two sentences when you use an existing category label. What does that suggest?
 - [x] The existing category already carries the meaning, so a new category is probably unnecessary
-- [ ] The category idea is strong and should be launched quickly
+- [ ] The new category idea is so clear that it should be launched quickly, before a rival names it
 - [ ] The buyers were not listening carefully
 - [ ] You should add more sentences to justify a new category
 
@@ -113,7 +113,7 @@ Draw the five-condition table on one page. For each row, write the single strong
 ### Q3. Which piece of evidence best supports the underselling condition?
 - [ ] The team finds the current category label boring
 - [ ] A competitor recently raised its prices
-- [ ] Website traffic has been flat for three months
+- [ ] Several prospects on recent calls said they had never heard of the category label you use
 - [x] Most recent lost deals compared you on a criterion that ignores your main strength
 
 **Why:** Underselling means the existing frame makes buyers judge you by the wrong yardstick. Lost deals decided on an irrelevant criterion show exactly that.

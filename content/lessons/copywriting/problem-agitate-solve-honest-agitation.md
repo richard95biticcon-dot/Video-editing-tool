@@ -64,7 +64,7 @@ Keep the proportions honest too. A workable split is roughly one part problem, t
 PAS assumes the reader feels the problem. Check before you use it:
 
 - **Reader names the problem unprompted** in reviews, calls or searches: use PAS.
-- **Reader does not yet feel it:** do not agitate. You would have to manufacture the pain, which is exactly the failure this lesson is about. Open with a story or a surprising fact that lets them discover the problem, as covered in Six Ways to Open.
+- **Reader does not yet feel it:** do not agitate. You would have to manufacture the pain, which is exactly the failure this lesson is about. Open with a story or a surprising fact that lets them discover the problem, as covered in *Six Ways to Open: Match Your Lead Type to How Much the Reader Already Knows*.
 - **Reader is already in acute distress** (a flooded kitchen, a missed deadline): skip agitation entirely. State the problem in one line and go straight to the solution and how fast it arrives.
 - **Reader already wants your product:** lead with the offer.
 
@@ -80,7 +80,7 @@ PAS assumes the reader feels the problem. Check before you use it:
 
 ## Worked Example
 
-*Hypothetical business; the numbers are illustrative.* Tidewater IT manages data backups for dental practices for $180 a month. Its first draft agitated with stolen patient records, lawsuits and a practice forced to close. None of the practice managers it spoke to had experienced any of that, and none could verify the claims. Every sentence failed the test.
+*Tidewater IT is fictional and the figures are illustrative.* It manages data backups for dental practices for $180 a month. Its first draft agitated with stolen patient records, lawsuits and a practice forced to close. None of the practice managers it spoke to had experienced any of that, and none could verify the claims. Every sentence failed the test.
 
 Interviews showed what managers do experience: the backup drive on the front desk blinks an error, someone unplugs it and plugs it back in, and nobody knows whether last night's copy completed.
 
@@ -94,16 +94,20 @@ again, and nobody is sure whether last night's copy finished.
 AGITATE
 Someone restarts it and hopes. That takes ten minutes, about
 twice a week: roughly 17 hours a year of a skilled person
-guessing. And you can test what the guessing is worth. Ask
-whoever handles it to restore one patient file from last
-Tuesday. If that takes longer than five minutes, or cannot be
-done, then a failed server would mean re-entering every
-appointment and X-ray note since the last good copy by hand.
+guessing. You can test what the guessing is worth. Ask for one
+patient file from last Tuesday to be restored. If that takes
+more than five minutes, a failed server would mean re-entering
+every appointment and X-ray note since the last good copy.
 
 SOLVE
 Tidewater checks every backup each morning and sends you a
 one-line report by 8 a.m.: completed, or fixed and completed.
-Once a month we restore a real file and show you the result.
+Nobody at the front desk restarts anything, so those 17 hours
+go back to the practice. Once a month we restore a real patient
+file and send you the result, so the five-minute test is one
+you never have to run yourself. And if a copy ever fails, you
+hear from us that morning, with what we did about it, instead
+of finding out from a blinking light.
 ```
 
 Rung one is the light. Rung two is 17 hours, with the sum visible. Rung three is a consequence the reader can verify with a five-minute test. No hackers appear, and the passage is more persuasive for it, because the manager can confirm every word.
@@ -139,7 +143,7 @@ Choose one problem your product solves. Write the three rungs for it, one senten
 **Why:** A reader in acute distress needs no intensifying. More agitation delays the only thing they want: the solution and its speed.
 
 ### Q3. Your prospects do not believe they have the problem your product fixes. What is the right move?
-- [x] Use an opening that lets them discover the problem before any agitation
+- [x] Open in a way that lets them discover the problem first
 - [ ] Agitate harder until they feel it
 - [ ] Describe consequences they cannot check, since those are scarier
 - [ ] Lead with the price

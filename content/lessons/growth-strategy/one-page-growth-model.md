@@ -28,7 +28,7 @@ The equation is a simplification on purpose. It leaves out most of what happens 
 
 ## The Upgrade
 
-An equation on a slide does not tell you where to experiment. Three additions turn it into a tool that does.
+An equation on a slide does not tell you where to experiment. The layout, the check and the range test below do.
 
 ### 1. A three-block spreadsheet layout
 
@@ -86,9 +86,9 @@ That gives 18 new customers a month (10 from referrals, 8 from ads). Run forward
 
 The owner had planned to raise the ad budget. The model says paid leads are her weakest lever, because ads supply fewer customers than referrals do.
 
-She is unsure about churn, so she tests the range. With churn at 8 percent and paid close rate at 15 percent, month-12 revenue falls to about $47,800; at 4.5 percent and 25 percent it reaches about $72,200. Churn's spread is wide enough that her first job is to measure it properly from twelve months of invoices.
+She is unsure about churn and the paid close rate, so she tests the range. With churn at 8 percent and paid close rate at 15 percent, month-12 revenue falls to about $47,800; at 4.5 percent and 25 percent it reaches about $72,200. Revenue per customer ranks first at both ends, but churn swings from a clear second at the pessimistic end to last at the optimistic end. A lever whose rank flips like that needs measuring, so her first job is to work out churn properly from twelve months of invoices.
 
-Then the difficulty question. Revenue per customer ranks first, and a ten percent lift could come from offering an add-on such as oven or fridge cleaning to existing customers. Churn ranks second and may respond to a check-in call after the third visit. Both are cheaper than more ad spend. Those become her next two experiments.
+Then the difficulty question. Revenue per customer ranks first, and a ten percent lift could come from offering an add-on such as oven or fridge cleaning to existing customers. Churn ranks second on her expected numbers and may respond to a check-in call after the third visit. Both are cheaper than more ad spend. Those become her next two experiments.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ Open a blank spreadsheet and build Block A for your business with at least two c
 
 ### Q1. Your model is a single line: visitors x conversion rate x average order value. You raise each by ten percent and each lifts revenue by exactly ten percent. What does this tell you?
 - [ ] All three inputs are equally worth working on
-- [x] The model is too simple to rank inputs; it needs separate sources and a retention term
+- [x] The model is too simple to rank inputs
 - [ ] The spreadsheet contains an error
 - [ ] Conversion rate should be the priority because it is a rate
 
@@ -121,9 +121,9 @@ Open a blank spreadsheet and build Block A for your business with at least two c
 **Why:** A conclusion that changes within your own uncertainty range is not yet a conclusion. Narrowing the range is the most valuable work available.
 
 ### Q3. Two levers rank first and second. The first needs a pricing overhaul taking a quarter; the second needs a one-week email change. How should you use the ranking?
-- [ ] Always start with the first-ranked lever
+- [ ] Always start with the first-ranked lever, since it has the largest payoff
 - [ ] Ignore the ranking, since effort matters more than payoff
-- [x] Weigh payoff against the difficulty of a ten percent gain, which likely favors testing the second lever first
+- [x] Weigh payoff against difficulty, which likely favors the second lever
 - [ ] Work on both at once to save time
 
 **Why:** Sensitivity measures payoff only. A slightly smaller payoff that can be tested in a week usually produces learning and results sooner than a larger one that takes months.

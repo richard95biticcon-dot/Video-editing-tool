@@ -55,7 +55,7 @@ A counter-metric you merely "keep an eye on" changes nothing. A tripwire is a th
 ```text
 Target:          [metric] from [baseline] to [goal] by [date]
 Counter-metric:  [metric], baseline [value], measured on [which group, over which window]
-Tripwire:        if the counter-metric falls below [threshold], the result is not a win,
+Tripwire:        if the counter-metric crosses [threshold: below or above], the result is not a win,
                  whatever the target shows
 If tripped:      [stop / roll back / rerun with a fix], decided by [name]
 ```
@@ -78,21 +78,21 @@ Three rules make it work:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* The Dock Report is a weekly newsletter for small-boat owners with 9,000 subscribers, funded by sponsors who pay according to list size. The owner sets a quarterly goal of 12,000 subscribers and plans a gear giveaway with a partner brand.
+*Hypothetical business; numbers are illustrative.* Saltmarsh Paddle runs guided kayak trips and fills most of its places through an email list of 9,000 subscribers. The owner sets a quarterly goal of 12,000 subscribers and plans a gear giveaway with a partner brand.
 
-The lazy route is plain: people enter for the prize and never read an issue. Sponsors would then be paying for readers who are not there, and rising complaints could harm deliverability for everyone on the list.
+The lazy route is plain: people enter for the prize and never open a trip email. He would then be planning the season around buyers who are not there, and rising complaints could harm deliverability (whether his emails reach inboxes at all) for everyone on the list.
 
-He chooses clicks as the engagement signal instead of opens, because privacy features in mail apps make open tracking unreliable. Over the last ten weeks, new subscribers have clicked something in their first three issues 31 to 38 percent of the time.
+He chooses clicks as the engagement signal instead of opens, because privacy features in mail apps make open tracking unreliable. Over the last ten weeks, new subscribers have clicked something in their first three emails 31 to 38 percent of the time.
 
 ```text
 Target:          subscribers from 9,000 to 12,000 by 31 March
-Counter-metric:  share of new subscribers who click in their first three issues,
+Counter-metric:  share of new subscribers who click in their first three emails,
                  baseline 31-38%, measured per weekly signup cohort
 Tripwire:        if a cohort falls below 20%, that source is not a win
 If tripped:      pause the source, send a "stay or go" email to that cohort, decided by owner
 ```
 
-The giveaway adds 2,400 subscribers in two weeks. Three issues later, 9 percent of that cohort have clicked, and unsubscribes are four times the usual rate. The wire trips. He logs the giveaway as not a win, sends the confirmation email, keeps the 410 who opt to stay, and removes the rest. The list stands at about 9,400 instead of 11,400, and he can still quote sponsors a figure he believes.
+The giveaway adds 2,400 subscribers in two weeks. Three emails later, 9 percent of that cohort have clicked, and unsubscribes are four times the usual rate. The wire trips. He logs the giveaway as not a win, sends the "stay or go" email, keeps the 410 who opt to stay, and removes the rest. The list stands at about 9,400 instead of 11,400, and he can still plan trips around a number he believes.
 
 ## Common Mistakes
 
@@ -111,8 +111,8 @@ Write down the one metric you are pushing hardest right now. Beside it, write th
 ### Q1. A software team cuts its signup form from six fields to two. Signups rise by a third. Which number should decide whether this was a win?
 - [ ] Total visits to the signup page
 - [ ] Time taken to complete the form
-- [ ] The absolute number of signups
-- [x] The activation rate of the people who signed up through the new form
+- [ ] The absolute number of signups over the following month
+- [x] The activation rate of signups from the new form
 
 **Why:** Removing friction can admit people who were never a fit. The activation rate of the new cohort shows whether the extra signups were real prospects or just easier entries.
 
@@ -125,9 +125,9 @@ Write down the one metric you are pushing hardest right now. Beside it, write th
 **Why:** A tripwire works only if it is honored after the fact. Moving it to fit the result is exactly the self-deception the rule exists to prevent.
 
 ### Q3. A paid ads manager reports that conversion rate doubled this month. What should you check before celebrating?
-- [x] Whether total conversions rose, or the rate improved because spend was narrowed to a small warm audience
-- [ ] Whether the ad creative was changed
+- [x] Whether total conversions rose or the audience was just narrowed
+- [ ] Whether the ad creative or the landing page was changed this month
 - [ ] Whether competitors raised their bids
 - [ ] Whether the landing page loads faster
 
-**Why:** A rate can improve while the business shrinks if the denominator was cut. Pairing the rate with absolute conversions reveals which happened.
+**Why:** A rate can improve while the business shrinks if spend was narrowed to a small warm audience. Pairing the rate with absolute conversions reveals which happened.

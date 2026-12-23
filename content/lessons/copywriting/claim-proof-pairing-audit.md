@@ -109,14 +109,14 @@ Open your highest-traffic page or most-sent email. Highlight every claim on the 
 
 ### Q2. A sales page has strong testimonials in a section near the bottom, but the claims in the first screen have nothing beside them. How should the audit score the first-screen claims?
 - [ ] Paired, because proof exists on the page
-- [ ] Paired, as long as there is a link down to the testimonials
+- [ ] Paired, as long as a link beside each claim jumps down to the testimonials section
 - [ ] Not counted, because headlines are exempt
 - [x] Orphans, because proof only counts in the same or the next sentence
 
 **Why:** Most readers judge a claim where they meet it. Evidence that sits far away does not reach the readers who already stopped believing.
 
 ### Q3. Which proof type best fits the claim "anyone on your team can run this without training"?
-- [ ] A credential showing the founders' qualifications
+- [ ] A credential showing the founders' qualifications and years in the industry
 - [ ] A third-party award for company growth
 - [x] A demonstration showing a first-time user completing the task
 - [ ] A count of how many customers you have

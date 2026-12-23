@@ -77,14 +77,14 @@ These thresholds are working rules, not laws of nature. Their job is to stop you
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Sleep is an independent mattress shop with $600 a week for radio. The rep's first proposal spreads 30 spots over three stations.
+*Hypothetical business; numbers are illustrative.* Lowmoor Sleep is an independent mattress shop with $600 a week for radio. The rep's first proposal spreads 30 spots over three stations.
 
 | Proposal | Spots | Net reach | Average frequency |
 | --- | --- | --- | --- |
 | Three stations, all hours | 30 | 41,000 | 1.3 |
-| One station, weekday 6-9am | 20 | 22,000 | 3.1 |
+| One station, weekday 6-9am | 20 | 17,500 | 3.1 |
 
-Morning spots cost more each, so the same $600 buys only 20. The owner still takes the second option: 22,000 people hearing the name three times beats 41,000 hearing it once. She asks for the spread and learns 8,400 listeners are reached three or more times, 38 percent of net reach. That passes Rule 3.
+Morning spots cost more each, so the same $600 buys only 20. The owner still takes the second option: 17,500 people hearing the name three times beats 41,000 hearing it once. She asks for the spread and learns 6,650 listeners are reached three or more times, 38 percent of net reach. That passes Rule 3.
 
 A mattress is a rare purchase, so this is the steady shape. She commits to 13 weeks and puts a review in the diary. For the shop's anniversary sale in October she sets aside a separate $1,500 and buys 50 spots on the same station in the eight days before the sale ends, for a frequency of about 6.
 
@@ -104,8 +104,8 @@ Take your current or proposed radio schedule and write three numbers on one line
 ## Quiz
 
 ### Q1. A station report shows your weekly schedule reaching 30,000 listeners at an average frequency of 1.6. You have no extra budget. What should you do?
-- [ ] Add a second station to lift total reach
-- [x] Concentrate the same spots into fewer hours on the same station until frequency reaches about 3
+- [ ] Ask the rep to move some spots to a second station to lift total reach
+- [x] Concentrate the same spots into fewer hours on the same station
 - [ ] Keep the schedule and run it for half as many weeks
 - [ ] Switch to a new script every week to keep it fresh
 
@@ -120,8 +120,8 @@ Take your current or proposed radio schedule and write three numbers on one line
 **Why:** Kitchens are a rare purchase, so few listeners are in the market in any given month. The steady shape is judged for direction at 13 weeks, not on four weeks of enquiries.
 
 ### Q3. Your average frequency is 3.2, but only 15 percent of the listeners reached hear the ad three or more times. What does that tell you?
-- [x] A small group of heavy listeners is inflating the average, so the hours should be tightened further
-- [ ] The schedule is working exactly as intended
+- [x] Heavy listeners are inflating the average; tighten the hours
+- [ ] The schedule is working as intended, since the average is above the target of 3
 - [ ] You should move to a station with a bigger audience
 - [ ] Frequency reports cannot be trusted and should be ignored
 

@@ -65,7 +65,7 @@ Name situations people would describe publicly. Do not write copy that implies y
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stillwater Swim School teaches adults in a city leisure centre. Its ads say "Swimming Lessons for All Ages and Abilities." The ads get clicks, but most enquiries are parents looking for toddler classes that Stillwater does not run. Of 40 enquiries in a month, 9 are adults.
+*A hypothetical school; the enquiry numbers are illustrative.* Stillwater Swim School teaches adults in a city leisure centre. Its ads say "Swimming Lessons for All Ages and Abilities." The ads get clicks, but most enquiries are parents looking for toddler classes that Stillwater does not run. Of 40 enquiries in a month, 9 are adults.
 
 The owner reviews her last ten adult sign-ups. Six had booked a beach or boat holiday. Three had children starting lessons and did not want to be the parent who stays on the side. One had been told by a doctor to find low-impact exercise — a reason she decides not to call out, because it is private.
 
@@ -77,7 +77,7 @@ Three drafts:
 
 She shows them to a neighbour who swims every morning. He says at once that none are for him and that they are for adults who cannot swim: pass. A current student reads the holiday line and says it describes her exactly.
 
-Stillwater runs the trigger-moment headline for a month. Enquiries fall to 26, but 21 are adults who cannot swim. Fewer conversations, more students, and no more time spent explaining that there are no toddler classes.
+Stillwater runs the trigger-moment headline for a month. Enquiries fall to 26, but 21 are adults who cannot swim. Fewer conversations, more than twice as many with people she can teach, and no more time spent explaining that there are no toddler classes.
 
 ## Common Mistakes
 
@@ -110,8 +110,8 @@ Write down the trigger moment behind your three most recent sales. Pick the one 
 **Why:** It names a public event that makes the need urgent and attaches an outcome. The demographic line selects nobody, the slogan flags no reader, and the divorce line asserts something private.
 
 ### Q3. After a rewrite, clicks drop by a third while the share of visitors who book a call doubles and most callers are a good fit. How should you read this?
-- [x] The headline is working: it is turning away poor-fit readers before they click
-- [ ] The headline is failing, because reach is the measure of a headline
+- [x] The headline is working: poor-fit readers now leave before clicking
+- [ ] The headline is failing, because reach is the first measure of any headline and it fell
 - [ ] The result means nothing until clicks return to the old level
 - [ ] The headline should be broadened to win the lost clicks back
 

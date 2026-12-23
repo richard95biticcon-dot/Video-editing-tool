@@ -70,7 +70,7 @@ Then run the checklist on the two sentences before it.
 
 1. **Print the story** or paste it into a document with one sentence per line.
 2. **Mark the change**: the line where the protagonist's situation or belief turns. If you cannot find it, the problem is structural; see "Is It Actually a Story? The Three-Part Test That Separates Stories From Timelines".
-3. **Run the five breakers** and tag each offending line with its initial: P, J, S, I or X.
+3. **Run the five breakers** and tag each offending line with a letter: P, J, S, I, or X for the protagonist switch.
 4. **Move every P below the change.** Rewrite J, S and I lines using the fixes in the table. For X, choose the protagonist and delete the other thread.
 5. **Publish, take the measure** that suits the format, then edit only around the exit line and compare.
 
@@ -85,7 +85,7 @@ The story, one sentence per line:
    mornings on the phone.
 2. That is where Chairside's AI-powered recall automation comes in.
 3. Our award-winning onboarding team had her live in a day.
-4. No-shows dropped 50 percent overnight.
+4. Empty chairs dropped 50 percent overnight.
 5. Now we are helping hundreds of practices do the same.
 ```
 
@@ -101,9 +101,9 @@ until lunch while she was still dialling.
 
 She set up automatic text offers to the waiting list that week. The
 first Monday, the texts went to three patients with old mobile
-numbers, and she fixed those by hand. By the sixth week, her
-no-shows had gone from eleven a week to seven, and Monday calls took
-twenty minutes.
+numbers, and she fixed those by hand. By the sixth week, the slots
+left empty had gone from eleven a week to seven, and Monday calls
+took twenty minutes.
 
 Marisol uses Chairside to send those texts. Here is a four-minute
 video of the exact setup she used.
@@ -126,7 +126,7 @@ Take one story you have already published. Put it one sentence per line, mark th
 
 ### Q1. A 60-second customer video loses a third of its viewers at second 14, where the narrator says, "That is when she found our platform." The customer's problem is not resolved until second 40. What is the most likely breaker?
 - [x] Early pitch: the product appears before the change
-- [ ] Jargon in the opening line
+- [ ] Jargon: the narrator uses a term the customer would never have said
 - [ ] The video is simply too long
 - [ ] Implausible detail in the result
 

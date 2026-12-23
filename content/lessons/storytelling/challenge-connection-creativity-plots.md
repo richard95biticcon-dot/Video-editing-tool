@@ -73,21 +73,21 @@ A second pattern: a Connection story where your staff member is the generous her
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Second Wind is a strength-training studio for people over 55, with about 140 members. Its website leads with the owner's story: a former competitive rower who rebuilt her fitness after back surgery. Trial bookings from the page are slow.
+*Hypothetical business; numbers are illustrative.* Kiln Street is a members' pottery studio for adult beginners, with about 140 members. Its website leads with the owner's story: a trained ceramicist who rebuilt her career after a wrist injury. Taster-session bookings from the page are slow.
 
 The owner sorts ten recent "not for me" replies from enquiry emails:
 
-- Six are versions of "I have never lifted anything and I am 68": doubt in self.
-- Three ask whether it is a room full of fit people: doubt about fitting in.
-- One asks how this differs from a physiotherapy class: doubt about method.
+- Six are versions of "I have not made anything since school and I am 68": doubt in self.
+- Three ask whether it is a room full of art-school people: doubt about fitting in.
+- One asks how this differs from a college evening class: doubt about method.
 
-The picker says **Challenge**, with a protagonist who started where the buyer is. The owner's comeback is a Challenge story, but the flattery check exposes it: subject is "I", obstacle is hers, effort is hers. A 68-year-old beginner reads it and thinks, she was an athlete.
+The picker says **Challenge**, with a protagonist who started where the buyer is. The owner's comeback is a Challenge story, but the flattery check exposes it: subject is "I", obstacle is hers, effort is hers. A 68-year-old beginner reads it and thinks, she was a professional.
 
-She replaces it with a member's story, told with permission: Arnav, 71, who on his first visit could not get out of a chair without pushing on the armrests, and nearly left when he saw the barbell rack. The coach handed him an empty broomstick. Fourteen weeks later he carried a 20 kg bag of compost from the car to the back garden. The story ends there.
+She replaces it with a member's story, told with permission: Arnav, 71, who on his first visit watched his clay collapse on the wheel three times, and nearly left when he saw the shelf of other members' finished bowls. The teacher moved him to a table and showed him how to pinch a pot from a ball of clay. Fourteen weeks later he sat back down at the wheel and threw the mug he now drinks his morning tea from. The story ends there.
 
 Because three replies were about fitting in, she adds a short Connection story lower on the page: two members who met in the Tuesday class and now walk to it together.
 
-Her own story moves to the About page, where trust in the coach is the question.
+Her own story moves to the About page, where trust in the teacher is the question.
 
 ## Common Mistakes
 
@@ -113,7 +113,7 @@ List the last ten hesitations you heard from prospects. Mark each S (self), Y (y
 
 ### Q2. Your draft is a comeback story in which every sentence starts with "we" and the audience's main worry is that they personally will fail. What should you change?
 - [x] Recast it with a customer who started where the audience is now
-- [ ] Add more detail about how hard it was for the company
+- [ ] Add more detail about how hard the early years were for the company and its founders
 - [ ] Switch to a list of product features
 - [ ] Keep it and add a discount at the end
 
@@ -121,7 +121,7 @@ List the last ten hesitations you heard from prospects. Mark each S (self), Y (y
 
 ### Q3. A membership community wants more lurkers to introduce themselves. Enquiries show people wonder whether they would belong. Which ending suits the story?
 - [ ] A member hitting a revenue milestone
-- [ ] The founder explaining the platform's new features
+- [ ] The founder walking through the platform's new features in a welcome video
 - [ ] A member inventing a clever workflow
 - [x] A new member being understood by another member in a specific moment
 

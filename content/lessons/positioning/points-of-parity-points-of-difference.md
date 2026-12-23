@@ -110,10 +110,10 @@ Open your homepage and highlight every claim on the first screen that your close
 ## Quiz
 
 ### Q1. Prospects for your accounting app keep asking whether it connects to their bank, which it does. Which bin and action apply?
-- [x] Met but invisible; state it plainly where buyers check, such as the features table and FAQ
+- [x] Met but invisible; state it plainly where buyers check
 - [ ] Not met; add it to the product roadmap
 - [ ] Met and visible; ignore the questions
-- [ ] It is a point of difference; make it the headline
+- [ ] It is a point of difference, since buyers keep asking; make it the headline
 
 **Why:** You already have the feature and buyers still doubt it, so this is a placement problem solved by a flat statement where they look, not by headline space.
 
@@ -125,9 +125,9 @@ Open your homepage and highlight every claim on the first screen that your close
 
 **Why:** These are table stakes for the category. They earn membership but cannot distinguish the hotel, so they belong in the details while a real difference takes the headline.
 
-### Q3. Half of your lost deals cite one missing basic, and you have just added it. Where should it go for now?
+### Q3. Most of your lost deals cite one missing basic, and you have just added it. Where should it go for now?
 - [ ] Nowhere; announcing it admits it was missing
-- [x] One calm line near the top until the objection fades from your log, then back with the other parity points
+- [x] One calm line near the top until the objection fades
 - [ ] Permanently in the headline, replacing your difference
 - [ ] Only in the terms and conditions
 

@@ -86,29 +86,30 @@ Three checks keep it honest and useful:
 
 ## Worked Example
 
-*Hypothetical creator business; details are illustrative.* Second Leash is run by Priya, who teaches owners of reactive dogs, dogs that lunge or bark at other dogs on walks, through an online course and group calls.
+*Hypothetical creator business; details are illustrative.* Steady Voice is run by Amara, who teaches people who dread presenting at work, through an online course and group calls.
 
-Her sales page has 31 sentences. The count comes to B 19, C 9, P 3: a hero-brand. Most B sentences describe her certifications and her own dog's progress.
+Her sales page has 31 sentences. The count comes to B 19, C 9, P 3: a hero-brand. Most B sentences describe her certifications and her own speaking wins.
 
-Her bio currently says she is an award-winning trainer who transformed her rescue dog and built a thriving community. She rewrites it:
+Her bio currently says she is an award-winning speaker who conquered her nerves and built a thriving community. She rewrites it:
 
 ```text
-Four years ago I was walking my dog at 5 a.m. so we would not meet
-anyone. I crossed the road so often that neighbours stopped waving.
+Four years ago I volunteered to take the minutes in every meeting
+so that nobody would ask me to present. I turned down a team-lead
+role because it came with a monthly update to the department.
 [past hero: same problem, ended]
 
-I trained formally, tested what I learned on my own dog, and have
-since taken more than 300 owners through the same three stages.
+I trained formally, tested what I learned on my own talks, and have
+since taken more than 300 people through the same three stages.
 [authority, light]
 
-If your walks are planned around avoiding other dogs, stage one
-takes ten minutes a day and starts in your hallway.
+If your week is planned around avoiding the presentation, stage one
+takes ten minutes a day and starts with your phone camera.
 [hands the lead role to the customer]
 ```
 
-Certifications move to a short line near the price. Two owner testimonials, each describing a specific walk, go directly under the opening. The recount: B 7, C 18, P 5. The page is now about the owner at the end of the lead.
+Certifications move to a short line near the price. Two student testimonials, each describing a specific presentation, go directly under the opening. The recount: B 7, C 18, P 5. The page is now about the person dreading the meeting.
 
-Priya does not exaggerate the 5 a.m. walks or the number of owners. Both are things she could show if asked.
+Amara does not exaggerate the minute-taking or the number of students. Both are things she could show if asked.
 
 ## Common Mistakes
 
@@ -132,7 +133,7 @@ Label the first 15 sentences of your homepage C, B or P and total them. Write th
 **Why:** High C with no P is the all-empathy pattern. Readers feel understood but have no evidence of competence, so authority goes in first.
 
 ### Q2. A fitness creator's bio ends: "Today I run a seven-figure business and live my dream life." Which check does it fail?
-- [ ] The struggle is the same problem the customer has
+- [ ] The struggle must be the same problem the customer has, not a bigger one
 - [ ] The struggle is told in the past tense
 - [ ] It includes a credential
 - [x] The last line should hand over to the customer's next step

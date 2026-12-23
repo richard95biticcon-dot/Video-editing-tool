@@ -85,7 +85,7 @@ The first draft of a flagship report was titled "Five Cold Chain Trends". It fai
 
 The support team mentions that warm-air alerts cluster around shift handovers. Marketing pulls twelve months of anonymized logs from 40 customer sites. In 31 of them, most temperature excursions fall within the half hour either side of a shift change, when doors are propped open, and not during equipment faults.
 
-The insight statement becomes: most warehouse managers believe spoilage risk is a compressor reliability problem and spend accordingly on maintenance contracts. Across 40 sites, the larger share of excursions came from doors held open at handover. Buyers can price it themselves: excursions per week, times average pallets exposed, times write-off value per pallet. Temperature-only logging cannot show the cause, because it records that the room warmed, not why.
+The insight statement becomes: most warehouse managers believe spoilage risk is a compressor reliability problem and spend accordingly on maintenance contracts. In 31 of the 40 sites monitored, most excursions came around shift handover, with doors held open. Buyers can price it themselves: excursions per week, times average pallets exposed, times write-off value per pallet. Temperature-only logging cannot show the cause, because it records that the room warmed, not why.
 
 Rubric check: news to the buyer, yes, confirmed with three managers who all named compressors. About their business, yes. Cost of staying the same, a formula they can fill in. Leads to a unique capability, yes, door-linked monitoring. Competitor test: a rival has no door data.
 
@@ -113,8 +113,8 @@ Take your most recent major content piece. Write its central claim in one senten
 
 ### Q2. You have a draft insight built from three public industry reports. What is the main risk?
 - [ ] Public reports are always inaccurate
-- [x] A competitor can publish the same argument, so it neither surprises buyers for long nor points to you
-- [ ] Buyers never read reports
+- [x] A rival could publish the same argument, so nothing in it points to you
+- [ ] Buyers in technical markets no longer read long reports, so the format itself is the problem
 - [ ] It will be too short to gate
 
 **Why:** The competitor test asks whether a rival could produce it without your data or people. Public sources fail that test.

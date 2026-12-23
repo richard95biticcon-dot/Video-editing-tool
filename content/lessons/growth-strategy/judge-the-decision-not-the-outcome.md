@@ -70,7 +70,7 @@ A test changed a decision if, because of it, you shipped something, stopped some
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerwise Academy sells a $400 online course in spreadsheet modelling to accountants. Its email sequence converts about 1.5 percent of new leads. The team tests a live workshop as a replacement, with a success line of 3 percent of invited leads buying.
+*Hypothetical business; numbers are illustrative.* Cellcraft Academy sells a $400 online course in spreadsheet modelling to accountants. Its email sequence converts about 1.5 percent of new leads. The team tests a live workshop as a replacement, with a success line of 3 percent of invited leads buying.
 
 Result: 1.4 percent. The first reaction in the team chat is that workshops do not work for accountants.
 
@@ -100,7 +100,7 @@ Take the last test or marketing change you made that disappointed you. Write ans
 
 ### Q1. A new onboarding email sequence showed no lift in activation. You then find that a sending error meant only 30 percent of the test group received the emails. What is the right verdict?
 - [ ] Retire the idea, because the result was flat
-- [x] Rerun it once with the delivery fixed, because the idea was not actually tested
+- [x] Rerun it once with the delivery fixed
 - [ ] Reframe it as a qualitative test
 - [ ] Count it as a win for the 30 percent who received it
 
@@ -115,7 +115,7 @@ Take the last test or marketing change you made that disappointed you. Write ans
 **Why:** An unusual event during the test means the outcome may be luck. Repeating it separates the effect of the change from the effect of the mention.
 
 ### Q3. Over a quarter you completed ten tests. Three led to a shipped change, one led you to retire an idea, and six ended with "inconclusive, keep monitoring". What does this tell you?
-- [x] Learning rate is 40 percent, so the design of your tests needs attention before you run more
+- [x] Learning rate is 40 percent, so review how tests are designed
 - [ ] Learning rate is 30 percent, because only wins count
 - [ ] Learning rate is 100 percent, because every test produced data
 - [ ] Nothing, because learning rate only applies to large teams

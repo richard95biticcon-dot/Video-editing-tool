@@ -113,15 +113,15 @@ Copy your purpose line and three competitors' lines into one document with the n
 - [ ] The belief is false and should be dropped
 - [ ] The line needs stronger, more emotional wording
 - [x] The sentence cannot prove the belief, so replace it with a scene and a costly decision
-- [ ] The competitors copied you, so add a date to show you were first
+- [ ] The competitors probably copied your line, so add a founding date to show that you said it first
 
 **Why:** Failing the swap test says the statement is interchangeable, not that the belief is untrue. The fix is a different form of proof, not better adjectives.
 
 ### Q2. Which of these best qualifies as a costly decision?
 - [ ] We always go the extra mile for our clients
-- [ ] We only hire people who share our values
+- [ ] We only hire people who share our values and who truly care about our customers
 - [ ] We use sustainable packaging wherever possible
-- [x] We turned down our largest wholesale order last spring because it required dropping our repair service
+- [x] We turned down our largest order last spring to keep our repair service
 
 **Why:** It is specific, names what was given up, and could be checked. The others state preferences with no stated cost or observable trade-off.
 

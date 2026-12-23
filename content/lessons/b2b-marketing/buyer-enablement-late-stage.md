@@ -24,7 +24,7 @@ A "yes" from the sponsor is not a signature. Between the two sit a security revi
 
 Buyer enablement is a term from Gartner's B2B research, set out most visibly by Brent Adamson. The reasoning runs like this. Companies invest heavily in sales enablement, giving sellers the information and tools to sell. But the larger difficulty in a complex purchase sits on the other side of the table: buying is hard work for the customer, with many people, many steps and plenty of conflicting information.
 
-So suppliers should also provide **buyer enablement**: information and tools that help customers complete the specific tasks a purchase demands. Gartner describes those tasks as a set of buying jobs, which the lesson The Six Buying Jobs covers in full. The guidance is that good enablement is practical and prescriptive, such as a calculator, a checklist, a diagnostic or a recommended set of steps, and that it should be useful to the buyer in doing the job, not a product pitch in disguise.
+So suppliers should also provide **buyer enablement**: information and tools that help customers complete the specific tasks a purchase demands. Gartner describes those tasks as a set of buying jobs, which the lesson The Six Buying Jobs: Find Where Your Buyers Get Stuck in a Journey That Loops covers in full. The guidance is that good enablement is practical and prescriptive, such as a calculator, a checklist, a diagnostic or a recommended set of steps, and that it should be useful to the buyer in doing the job, not a product pitch in disguise.
 
 ## The Upgrade
 
@@ -69,13 +69,13 @@ Use the median, because one six-month legal negotiation distorts an average. If 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Gantry Slot sells dock appointment scheduling software to regional distribution companies at about $40,000 a year. Its last twelve signed deals took a median of 61 days from verbal agreement to signature, and three other agreed deals died in that window.
+*Hypothetical business; numbers are illustrative.* Clausebook sells renewal-tracking software to regional insurance brokerages at about $40,000 a year. Its last twelve signed deals took a median of 61 days from verbal agreement to signature, and three other agreed deals died in that window.
 
 Tagging shows seven of the fifteen stalled longest in security review and four in finance. The marketing lead collects the questionnaires: five of them share around forty questions.
 
-She builds two tools first. The security pack answers those forty questions, attaches the current penetration-test summary, and states plainly that the company does not hold one certification buyers often ask about, with the controls it uses instead. The calculator asks for trucks per day, average wait time and detention charge per hour; the default improvement is set low, and licence and setup costs sit on the same sheet.
+She builds two tools first. The security pack answers those forty questions, attaches the current penetration-test summary, and states plainly that the company does not hold one certification buyers often ask about, with the controls it uses instead. The calculator asks for renewals due per month, the share that lapse unnoticed and average commission per policy; the default improvement is set low, and licence and setup costs sit on the same sheet.
 
-An implementation plan follows, showing that the buyer's site supervisor needs about six hours in week one and a carrier-communications person needs four hours in week two.
+An implementation plan follows, showing that the buyer's office manager needs about six hours in week one and a senior account handler needs four hours in week two.
 
 Over the next eleven signed deals the median falls to 38 days and one agreed deal is lost. The pattern in the remaining delays is legal redlines on liability, so the procurement and legal FAQ is next.
 
@@ -97,12 +97,12 @@ Open your five most recent deals that reached verbal agreement. For each, write 
 - [ ] A longer case study about a well-known customer
 - [ ] A security and compliance pack
 - [x] An implementation plan that names the buyer-side roles and hours week by week
-- [ ] A comparison page against your main competitor
+- [ ] A detailed comparison page showing where you beat your main competitor on rollout speed
 
 **Why:** Build for the most frequent stall. The reviewer's question is how much of their own team's time is needed, which only a buyer-side effort plan answers.
 
 ### Q2. A security reviewer asks whether you hold a certification you do not have. What should the pack say?
-- [x] That you do not hold it, followed by the controls you have in place and a contact for questions
+- [x] That you do not hold it, and which controls you use instead
 - [ ] That certification is in progress, whether or not it is
 - [ ] Nothing; leave the question out of the pack
 - [ ] That the certification is unnecessary for companies of your size

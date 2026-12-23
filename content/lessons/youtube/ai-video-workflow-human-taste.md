@@ -82,13 +82,13 @@ Platforms, YouTube included, have rules requiring creators to label realistic co
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Casa Verbo is a two-teacher online school offering Spanish courses for nurses and care workers. A teacher plans a video on Spanish phrases for a patient intake conversation.
+*Hypothetical business; details are illustrative.* Hazelcombe Bees is a two-teacher school offering beginner beekeeping courses. A teacher plans a video on carrying out a first hive inspection.
 
-She asks an AI tool for an outline. It returns ten phrases grouped by greeting, symptoms and history. Running the sameness test against five competing videos, she finds eight of her ten points appear in at least two of them. She has no only-you elements. By the rule, the video is not ready.
+She asks an AI tool for an outline. It returns ten points grouped by preparation, opening the hive and what to look for. Running the sameness test against five competing videos, she finds eight of her ten points appear in at least two of them. She has no only-you elements. By the rule, the video is not ready.
 
-She goes back to what the tool could not know. From her own classes she adds the three phrases her nursing students most often get wrong and what patients heard instead, and a short section on regional words for pain that her students had reported from their wards. The point of view sharpens: textbook intake phrases fail in the first minute, and here is what to say.
+She goes back to what the tool could not know. From her own classes she adds the three mistakes her students most often make on a first inspection and what each did to the colony, and a short section on what her students reported finding in their own hives. The point of view sharpens: a generic inspection checklist leaves out what actually goes wrong, and here is what to watch for.
 
-The claim list has 14 entries. Two regional usages suggested by the tool cannot be confirmed in a dictionary or by her colleague, so she cuts them. The critique prompt flags a slow second section, which she shortens. AI handles the rough cut and the captions; she corrects four medical terms the captions had mangled.
+The claim list has 14 entries. Two treatment figures suggested by the tool cannot be confirmed in her reference books or by her colleague, so she cuts them. The critique prompt flags a slow second section, which she shortens. AI handles the rough cut and the captions; she corrects four beekeeping terms the captions had mangled.
 
 ## Common Mistakes
 

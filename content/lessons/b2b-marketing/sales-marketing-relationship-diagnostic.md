@@ -52,7 +52,7 @@ Give these statements to at least three people in each team. They answer alone: 
 | 9 | Both teams read pipeline from the same report |
 | 10 | Part of each team's goals or pay depends on the same number |
 
-Average each team's total out of 20.
+Average each team's total out of 20 and round to the nearest whole number.
 
 ### 2. Two readings, not one
 
@@ -92,7 +92,7 @@ Skipping a stage rarely works. A shared target placed on top of two different de
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Dispatch sells route-planning software to regional freight carriers. It has four marketers and nine sellers. The head of marketing believes the teams work well together; the sales director has just asked for his own events budget.
+*Hypothetical business; numbers are illustrative.* Wexcombe Dispatch sells route-planning software to regional freight carriers. It has four marketers and nine sellers. The head of marketing believes the teams work well together; the sales director has just asked for his own events budget.
 
 Four marketers and five sellers answer. Marketing averages 13 out of 20. Sales averages 7. The stage is **defined**, not the "aligned" marketing assumed.
 
@@ -128,7 +128,7 @@ Copy the ten statements into a short form with the three answer choices and a si
 
 ### Q2. Both teams score statement 3 (agreed, tracked follow-up time) at 0.3. What does that tell you compared with a statement where the teams differ by 1.5 points?
 - [x] It is an agreed absence to fix later; the large gap is a hidden disagreement to discuss first
-- [ ] It is the most urgent item because the score is lowest
+- [ ] It is the most urgent item for the first meeting, because its score is the lowest on the whole form
 - [ ] It should be ignored because both teams answered the same
 - [ ] It proves the relationship is undefined
 

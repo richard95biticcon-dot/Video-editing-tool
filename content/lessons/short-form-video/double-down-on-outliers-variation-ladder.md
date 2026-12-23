@@ -63,13 +63,13 @@ Below median               -> a miss
 Two misses in a row        -> stop the ladder for this outlier
 ```
 
-Also stop on a format when its last three uses each scored lower than the one before, even if all are above median. That falling staircase is **format fatigue**: viewers recognise the pattern and the surprise has gone. Rest it for a month.
+Also stop on a format when its last three uses form a falling run, the second lower than the first and the third lower than the second, even if all are above median. That falling staircase is **format fatigue**: viewers recognise the pattern and the surprise has gone. Rest it for a month.
 
 When variations fall back to the median, the outlier has told you everything it can. Continuing past that point is repetition.
 
 ## How to Apply It
 
-1. **List your last 30 videos with views,** oldest excluded if the account has changed direction.
+1. **List your last 30 videos with views,** leaving out any under a week old and any from before the account changed direction.
 2. **Calculate the median and mark everything at 3 times or more.** Run the follow-through check on each.
 3. **Choose one outlier** and write its topic, hook and format in three lines.
 4. **Draft all four rungs as one-line ideas** before filming any.
@@ -92,7 +92,7 @@ Two videos clear it. A dye-pot reveal reached 19,000 but its follows per thousan
 | 3. Sequel | "I washed the same skein ten times. Here is wash ten" | 4,600 | 2.3x | Worked |
 | 4. Deeper cut | Which fibres bleed most, and the test she uses on each batch | 1,700 | 0.85x | Miss |
 
-Her reading: the **topic** is the engine. Bleeding works with a new hook and as a sequel, while the format alone gave an ordinary result. She makes one more rung 1 video, which reaches 1,900. Two misses in a row, so the ladder stops. Colour care becomes a recurring theme at a lower frequency, and she starts watching for the next outlier.
+Her reading: the **topic** is the engine. Bleeding works with a new hook and as a sequel, while the format alone gave an ordinary result. The rule earns each rung that worked one more video. She makes the extra rung 1 video first, and it reaches 1,900: below median, and the second miss in a row after the deeper cut, so the ladder stops before the extra sequel is filmed. Colour care becomes a recurring theme at a lower frequency, and she starts watching for the next outlier.
 
 ## Common Mistakes
 
@@ -130,4 +130,4 @@ Export or copy the view counts of your last 30 videos, find the median, multiply
 - [ ] Abandon the topic permanently
 - [ ] Post the next one on consecutive days to rebuild momentum
 
-**Why:** Three successive declines show viewers tiring of the pattern even though each video still beats the median.
+**Why:** A steady fall across three uses shows viewers tiring of the pattern even though each video still beats the median.

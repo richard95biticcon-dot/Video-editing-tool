@@ -50,9 +50,11 @@ The lags are starting estimates. Scale them to your sales cycle: nothing downstr
 Lines 3 and 4 depend on one new CRM field, filled in by the rep on the first call:
 
 ```text
-"Before you started looking into this, had you come across us?"
-[ ] Yes, knew us well   [ ] Had heard the name   [ ] No
+Rep asks:    "Which providers were already on your radar before you began?"
+Rep records: [ ] Named us unprompted   [ ] Knew the name once mentioned   [ ] No
 ```
+
+Ask it openly, as in "Get on the Day-One Shortlist Before the Buying Process Starts". Asking outright whether they had heard of you invites a polite yes.
 
 Be fair about what this shows. Companies that already knew you may differ in other ways, such as being closer to your core market, so the gap is evidence of association, not proof of cause. Its value is twofold: it puts a rough price on being known, and it gives you a number to grow, the share of opportunities in the first two boxes.
 
@@ -85,21 +87,21 @@ The rule cuts both ways on purpose. Finance gets a real exit, and you get protec
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Brackwell IT provides managed IT and security services to law firms with 20 to 150 staff. Its cycle averages five months. The marketing head wants $120,000 a year for an always-on brand program aimed at practice managers.
+*Hypothetical business; numbers are illustrative.* Brackwell Payroll provides outsourced payroll and HR administration to veterinary practice groups with 20 to 150 staff. Its cycle averages five months. The marketing head wants $120,000 a year for an always-on brand program aimed at practice managers.
 
 Baselines pulled before the meeting:
 
 | Indicator | Baseline |
 | --- | --- |
 | Share of search against five rivals | 9% |
-| Hand-raisers from law firms per quarter | 31 |
+| Hand-raisers from veterinary groups per quarter | 31 |
 | Win rate: knew us / did not (backfilled from call notes on 60 deals) | 38% / 21% |
 | Cycle: knew us / did not | 3.8 / 5.6 months |
 | Average discount | 12% |
 
-Only 25 percent of current opportunities come from firms that already knew Brackwell. The finance director's reaction to the win-rate gap is the turning point: if that 25 percent became 40 percent, the same sales team would close more with no extra pipeline. She also notes the gap may partly reflect referrals, so the agreement tracks referred deals separately.
+Only 25 percent of current opportunities come from practices that already knew Brackwell. The finance director's reaction to the win-rate gap is the turning point: if that 25 percent became 40 percent, the same sales team would close more with no extra pipeline. She also notes the gap may partly reflect referrals, so the agreement tracks referred deals separately.
 
-They sign the page. At the Q4 review, share of search is 12 percent, law-firm hand-raisers are 39 a quarter with activation spend flat, and knew-us-first opportunities are 33 percent of the total. Discount has not moved. Three of five: the budget renews without a new debate.
+They sign the page. At the Q4 review, share of search is 12 percent, veterinary hand-raisers are 39 a quarter with activation spend flat, and knew-us-first opportunities are 33 percent of the total. Discount has not moved. Three of five: the budget renews without a new debate.
 
 ## Common Mistakes
 
@@ -111,14 +113,14 @@ They sign the page. At the Q4 review, share of search is 12 percent, law-firm ha
 
 ## Action Step
 
-Draft the knew-us-first question in your own wording, then go through your last ten closed opportunities and mark each yes, heard the name, or no from the call notes. Write the win rate for each group at the bottom, however rough.
+Draft the knew-us-first question in your own wording, then go through your last ten closed opportunities and mark each named us, knew the name, or no from the call notes. Write the win rate for each group at the bottom, however rough.
 
 ## Quiz
 
 ### Q1. Six months into a brand program with an eight-month sales cycle, the CFO asks why discount depth has not improved. What is the sound answer?
 - [ ] Discount depth is unrelated to brand and should be removed
-- [ ] The program has failed and should be reviewed now
-- [x] Discount depth sits downstream of a full cycle; the agreed lag has not elapsed, and here are the earlier lines that have moved
+- [ ] The program has missed a committed indicator, so the budget should be reviewed now
+- [x] The agreed lag has not elapsed; here are the earlier lines that have moved
 - [ ] Brand cannot be measured with numbers
 
 **Why:** No deal-level indicator can shift before deals influenced by the program have closed. Pointing to the agreed lags and the leading lines is the evidence-based reply.
@@ -126,7 +128,7 @@ Draft the knew-us-first question in your own wording, then go through your last 
 ### Q2. Your brand name is also a common English word, and share of search looks huge. What should you do?
 - [x] Use more specific brand terms or drop the line, and lean on the CRM indicators
 - [ ] Report it as proof of dominant brand strength
-- [ ] Compare it only with your own past figures and ignore competitors
+- [ ] Keep reporting it, but compare it only with your own past figures and ignore competitors
 - [ ] Multiply competitor volumes to even things out
 
 **Why:** Polluted search data misleads everyone. The scorecard has five lines precisely so that one unreliable indicator can be replaced or discounted.

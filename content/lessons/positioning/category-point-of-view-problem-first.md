@@ -28,7 +28,7 @@ The logic is sound. People adopt a new kind of solution only after they accept a
 
 ## The Upgrade
 
-The concept is easy to agree with and hard to write. Left unstructured, most drafts become either a manifesto full of sweeping claims or a disguised attack on a rival. The template, the two rules and the test below are my additions to make the concept usable.
+The concept is easy to agree with and hard to write. Left unstructured, most drafts become either a manifesto full of sweeping claims or a disguised attack on a rival. The template, the two rules and the test below are this lesson's additions to make the concept usable.
 
 ### The five-part template
 
@@ -112,7 +112,7 @@ Write part 1 and part 2 only: one checkable change and one named problem, in no 
 
 ### Q2. After the listening test, 3 of 15 prospects used your term unprompted, though most agreed the problem was real. What should you rework first?
 - [ ] Part 5, by adding more evidence
-- [ ] Part 1, because the change is clearly not felt
+- [ ] Part 1, because a score this low shows the change itself is not felt or believed
 - [ ] The product, because the category is wrong
 - [x] Part 2, because the problem lands but the name is not sticking
 

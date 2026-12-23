@@ -45,7 +45,7 @@ Score each question 0, 1 or 2.
 
 - **5-6, with no zero:** make it within 48 hours.
 - **3-4, with no zero:** borrow the structure but drop the trend's packaging, and publish on your normal schedule.
-- **Any zero, or 2 and under:** skip. A zero on fit is a veto no matter how good the twist is.
+- **Any zero:** skip, whatever the total. A zero on fit is a veto no matter how good the twist is.
 
 Timing is judged by what you can observe, not by a rule about how many days trends last, because that varies by platform and by trend.
 
@@ -68,7 +68,7 @@ Call it the **late, twistless copy**: a trend joined after it peaked, with nothi
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Wet Nose Wagon is a one-van mobile dog grooming service run by Priyanka. Her account promise: calm grooming for nervous dogs, shown honestly. She posts 16 videos a month, so her trend budget is 3.
+*Hypothetical business; numbers are illustrative.* Bucket and Beam is a one-van mobile car valeting service run by Odile. Her account promise: honest care for family cars, with no miracle products. She posts 16 videos a month, so her trend budget is 3.
 
 Three trends are on her shortlist on Tuesday.
 
@@ -78,7 +78,7 @@ Three trends are on her shortlist on Tuesday.
 | "Things I would never do as a [profession]" | 2 | 2 | 1 | 5 | Make within 48 hours |
 | A slow-motion reveal template set to a specific sound | 2 | 1 | 0 | 3 | Skip: a zero on timing |
 
-Her twist sentence for the second: "Everyone lists their never-do items to camera; mine shows each one on a real nervous dog in the van, because I have the footage and the owner's permission."
+Her twist sentence for the second: "Everyone lists their never-do items to camera; mine shows what each one did to a real car I was called to put right, because I have the footage and the owner's permission."
 
 The third trend tempted her most, because her before-and-after reveals look great. The zero on timing vetoes the trend version, but nothing stops her posting a reveal as an ordinary original without the sound.
 
@@ -86,7 +86,7 @@ At month end she compares: her two trend videos averaged 9 follows per thousand 
 
 ## Common Mistakes
 
-- **Scoring fit generously.** "Dogs are fun, the trend is fun" is not fit. Ask whether a stranger could guess your promise from this video alone.
+- **Scoring fit generously.** "Clean cars are satisfying, the trend is satisfying" is not fit. Ask whether a stranger could guess your promise from this video alone.
 - **Treating a subject swap as a twist.** Putting your product into the template is the minimum. Change the outcome, the angle or the evidence.
 - **Joining because competitors did.** Their participation is a sign that timing is slipping, not a reason to follow.
 - **Letting a hit trend video rewrite the plan.** One strong result does not raise the budget. The monthly comparison does.

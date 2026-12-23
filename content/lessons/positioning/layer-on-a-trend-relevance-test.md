@@ -102,7 +102,7 @@ Write your current one-line position. If it contains a trend word, strike it out
 
 ### Q1. Every competitor in your category now describes itself as "AI-powered," and so do you. According to this lesson, how should you treat the label?
 - [ ] As your main point of difference, since buyers expect it
-- [x] As a point of parity: state it plainly in the details and lead with something only you have
+- [x] As a point of parity, stated plainly in the details
 - [ ] As a reason to create a new category
 - [ ] As something to repeat more often than rivals do
 

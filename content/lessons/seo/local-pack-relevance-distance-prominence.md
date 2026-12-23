@@ -109,7 +109,7 @@ Search your main service in Google Maps and write down the primary category of e
 ### Q1. A locksmith's grid shows top-three positions at every point within two kilometres of the shop and nothing beyond. What is the most sensible next move?
 - [ ] Change the primary category to something broader
 - [ ] Add the names of surrounding towns to the business name
-- [x] Invest in prominence: local links, mentions and pages for the areas worth serving
+- [x] Build prominence with local links and mentions
 - [ ] Rent a virtual office address on the far side of town
 
 **Why:** Strong results that fade evenly with distance show relevance is fine and prominence is the limit. Name stuffing and fake addresses violate Google's guidelines.

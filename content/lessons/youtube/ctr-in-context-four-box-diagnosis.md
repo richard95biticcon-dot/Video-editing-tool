@@ -70,13 +70,13 @@ Before you accept a low click-through reading, ask: did impressions grow sharply
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow is an online nursery selling houseplants, with a channel of 9,000 subscribers. Its browse band at day seven is 4.5 to 6.5 percent click-through and 38 to 46 percent average viewed.
+*Hypothetical business; numbers are illustrative.* Reefline is an online shop selling freshwater aquarium supplies, with a channel of 9,000 subscribers. Its browse band at day seven is 4.5 to 6.5 percent click-through and 38 to 46 percent average viewed.
 
-**Video A, "Why Your Fiddle Leaf Keeps Dropping Leaves":** 3.4 percent click-through, 44 percent viewed. That looks like Box 3. The widening check changes the reading: impressions are 210,000 against a usual 40,000, and the rate was 6.1 percent in the first two days before sliding. This is a winner being shown to strangers. Action: no changes; script a follow-up on repotting a fiddle leaf.
+**Video A, "Why Your Aquarium Water Keeps Turning Cloudy":** 3.4 percent click-through, 44 percent viewed. That looks like Box 3. The widening check changes the reading: impressions are 210,000 against a usual 40,000, and the rate was 6.1 percent in the first two days before sliding. This is a winner being shown to strangers. Action: no changes; script a follow-up on cycling a new tank.
 
-**Video B, "Five Plants You Cannot Kill":** 7.2 percent click-through, 24 percent viewed. Box 2. The retention graph shows viewers leaving during a 50-second greenhouse tour before the first plant. Action: keep the package; next list video names plant one within 15 seconds.
+**Video B, "Five Beginner Fish That Forgive Mistakes":** 7.2 percent click-through, 24 percent viewed. Box 2. The retention graph shows viewers leaving during a 50-second stock-room tour before the first fish. Action: keep the package; next list video names fish one within 15 seconds.
 
-**Video C, "Our Autumn Warehouse Update":** 2.1 percent click-through, 19 percent viewed, ordinary impressions. Box 4. Impressions came from the home feeds of people who had watched plant-care tutorials and had no interest in company news. Action: move updates to email, where customers want them.
+**Video C, "Our Autumn Warehouse Update":** 2.1 percent click-through, 19 percent viewed, ordinary impressions. Box 4. Impressions came from the home feeds of people who had watched fish-care tutorials and had no interest in company news. Action: move updates to email, where customers want them.
 
 Without the boxes, the owner had planned to redesign the thumbnail on Video A, the one video that needed nothing.
 

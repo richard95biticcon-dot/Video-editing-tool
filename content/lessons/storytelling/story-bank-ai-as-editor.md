@@ -88,9 +88,9 @@ Check consent and your AI tool's data terms before pasting customer information 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Northgate IT provides managed IT support to dental practices. Its marketing lead has two case studies, both from large multi-site groups, while most prospects are single-practice owners who say, "We are too small to need this."
+*Hypothetical business; details are illustrative.* Northgate IT provides managed IT support to independent opticians. Its marketing lead has two case studies, both from large multi-site groups, while most prospects are single-practice owners who say, "We are too small to need this."
 
-She starts the weekly capture. In week three a support technician brings this: a practice manager at a four-chair clinic phoned at 7:40 on a Monday because the imaging computer would not start and the first patient was due at 8:15. The technician restored it remotely by 8:05. The manager's words, noted in the ticket: "I had already started writing the cancellation texts."
+She starts the weekly capture. In week three a support technician brings this: a practice manager at a two-room optician phoned at 7:40 on a Monday because the eye-scanner computer would not start and the first patient was due at 8:15. The technician restored it remotely by 8:05. The manager's words, noted in the ticket: "I had already started writing the cancellation texts."
 
 The record is tagged *audience: single practice*, *objection: too small to need it*, *belief overturned: IT is for when something big breaks, to IT is what keeps Monday morning running*.
 
@@ -112,8 +112,8 @@ Create the bank with the nine fields and enter one moment from the past week fro
 ## Quiz
 
 ### Q1. An AI-shaped draft of a customer story includes "saving the team roughly ten hours a week". The record says only that the customer "stopped doing the report by hand". What do you do?
-- [ ] Keep it, since "roughly" makes it an estimate
-- [x] Remove the figure and ask the witness or customer whether a real number exists
+- [ ] Keep it, since "roughly" tells the reader it is an estimate
+- [x] Remove the figure and ask whether a real number exists
 - [ ] Change it to a smaller number to be safe
 - [ ] Keep it but add that results vary
 
@@ -123,7 +123,7 @@ Create the bank with the nine fields and enter one moment from the past week fro
 - [ ] Asking it to write a realistic customer quote that captures the spirit of the call
 - [ ] Asking it to add a vivid opening scene to make the entry more engaging
 - [ ] Asking it to estimate the likely result where the record has none
-- [x] Asking it to list what a sceptical reader would find missing and to reorder the recorded facts
+- [x] Asking it to list the gaps a sceptical reader would notice
 
 **Why:** Interrogating and restructuring work only with captured material. The other three ask the model to supply quotes, events or numbers.
 

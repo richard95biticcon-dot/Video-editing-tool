@@ -121,7 +121,7 @@ Write your five most common pre-sale objections in the exact words buyers use. N
 ### Q3. After one month, 9 of 10 package leads showed up against 7 of 10 without. What is the sound conclusion?
 - [ ] The package raises show-up rate by 20 points; roll it out to everyone
 - [ ] The package makes no difference at these numbers; stop sending it
-- [x] Promising, but the groups are too small; keep alternating and counting
+- [x] Promising, but the groups are too small; keep alternating
 - [ ] Show-up rate is the wrong measure; only close rate matters
 
 **Why:** A difference of two people in groups of ten can easily be chance. Continuing the alternating split builds enough cases to trust the result.

@@ -135,7 +135,7 @@ Write the leader's biggest strength at the top of a page. Under it, list three c
 
 ### Q3. Your draft says the leader "locks customers into three-year contracts". You last checked this eighteen months ago. Which fairness test does it fail as written?
 - [ ] About fit, not insult
-- [ ] None; it was true when checked
+- [ ] None; it was true when checked, and a contract term is unlikely to have changed since
 - [ ] The size rule
 - [x] Current: it must be rechecked and dated before publishing
 

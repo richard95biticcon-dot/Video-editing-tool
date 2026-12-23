@@ -101,7 +101,7 @@ CLOSING SCENE:  The Thursday visit and the question about her job.
 OFFER'S PLACE:  Cause of the moment.
 ```
 
-Labelling the old draft: the diagnosis is N, the agency comparison is N, the training standards are N, the tablet routine is S, the brother's offer is S, the Thursday visit is P. The rebuilt story is 220 words. The training standards move to a separate section of the page, where a reader checking credentials will look for them.
+Labelling the old draft: the diagnosis, the hospital stay, the agency comparison and the training standards are all N, and the first visit and the "very happy" line go too, because the moment came two weeks later. The tablet routine and the brother's offer, both from the interview notes, are S. The Thursday visit is P. The rebuilt story is 220 words. The training standards move to a separate section of the page, where a reader checking credentials will look for them.
 
 ## Common Mistakes
 

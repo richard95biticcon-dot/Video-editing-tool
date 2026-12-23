@@ -111,7 +111,7 @@ Pick the next test you plan to run and fill in the brief. Stop when you reach th
 
 ### Q1. Your conversion rate has ranged from 4 to 6 percent over the last six months with no changes. You plan a test with a success line of 5.5 percent. What is wrong?
 - [ ] Nothing, since 5.5 percent is above the average
-- [x] The line sits inside the normal range, so an ordinary good period could be mistaken for a win
+- [x] The line sits inside the metric's normal range
 - [ ] The success line should always be double the baseline
 - [ ] Six months of history is too little to set any line
 

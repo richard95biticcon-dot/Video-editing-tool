@@ -68,7 +68,7 @@ Tagged-link sign-ups are a floor, not the total. Report them as "at least", and 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Garden Design is a one-person studio that sells planting plans for small urban gardens. Its channel has 9,000 subscribers. Every video ends with the same line inviting people to the newsletter, and the list grows by a handful of addresses a month.
+*Hypothetical business; numbers are illustrative.* Mossbank Garden Design is a one-person studio that sells planting plans for small urban gardens. Its channel has 9,000 subscribers. Every video ends with the same line inviting people to the newsletter, and the list grows by a handful of addresses a month.
 
 The next upload is a 14-minute video on planning a shady north-facing border. The owner runs the test:
 

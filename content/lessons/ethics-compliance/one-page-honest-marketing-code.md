@@ -77,7 +77,7 @@ Keep it to one page and six to ten lines. Add a line when a new gray area appear
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Brackenfield Sleep sells mattresses online with a team of nine. The marketing lead lists ten uneasy decisions from the past two years. Three stand out:
+*Hypothetical business; numbers are illustrative.* Northmoor Sleep sells mattresses online with a team of nine. The marketing lead lists ten uneasy decisions from the past two years. Several overlap, so they become seven lines. Three stand out:
 
 | Past decision | Line it becomes | May cost us |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ Write down three marketing decisions from the past year that made you or a colle
 **Why:** Only the renewal line can be checked against a real page by someone who was not in the room. The others are values that both sides of an argument could claim.
 
 ### Q2. A founder wants to remove the "May cost us" column because it makes the code look negative. What is the strongest reason to keep it?
-- [x] A line whose cost was accepted in advance survives when that cost shows up; an uncosted line gets dropped under pressure
+- [x] A cost accepted in advance keeps the line alive when that cost shows up
 - [ ] Regulators require companies to publish the cost of their ethical commitments
 - [ ] It lets the team calculate bonuses more accurately
 - [ ] It proves to customers that the company loses money by being honest

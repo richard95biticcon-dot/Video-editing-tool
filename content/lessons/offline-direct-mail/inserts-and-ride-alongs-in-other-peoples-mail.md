@@ -89,7 +89,7 @@ The founder screens three carriers.
 
 For the kitchenware parcels, the ratio of 0.15 means the insert must bring at least 1.35 trials per thousand (9 × 0.15) to match solo mail.
 
-She prints 6,000 cards keyed KW1 offering the first box at half price. Over six weeks they bring 21 trials, or 3.5 per thousand. Cost per trial: $95 ÷ 3.5 = about $27, well under the $71 from postcards. She then checks the second number: 13 of the 21 stay for a third box, in line with her postcard customers. The carrier is kept and a second kitchenware merchant is approached with the same figures.
+She prints 6,000 cards keyed KW1 carrying the same first-box offer as the postcards. Over six weeks they bring 21 trials, or 3.5 per thousand. Cost per trial: $95 ÷ 3.5 = about $27, well under the $71 from postcards. She then checks the second number: 13 of the 21 stay for a third box, in line with her postcard customers. The carrier is kept and a second kitchenware merchant is approached with the same figures.
 
 ## Common Mistakes
 

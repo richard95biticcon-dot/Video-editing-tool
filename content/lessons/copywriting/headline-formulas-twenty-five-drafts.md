@@ -68,18 +68,18 @@ If more than three survive, keep the three that differ most in angle. That short
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Crewboard is scheduling software for residential cleaning companies with 5 to 30 cleaners. The founder's working headline is "The All-in-One Platform for Cleaning Businesses."
+*Crewboard is fictional, and its headlines and counts are examples only.* It is scheduling software for house-painting companies with 5 to 30 painters. The founder's working headline is "The All-in-One Platform for Painting Contractors."
 
 She answers the family questions, then drafts 25. A sample:
 
 | Family | Draft |
 | --- | --- |
-| How-to | "How to Cover a Cleaner's Sick Day Before the Client Notices" |
-| How-to | "How to Grow Your Cleaning Company 10x" |
-| News | "New: Crewboard Now Texts Your Next Available Cleaner the Moment Someone Calls In Sick" |
-| Question | "Who Covers Tuesday's Jobs When Two Cleaners Call In Sick at 6 a.m.?" |
+| How-to | "How to Cover a Painter's Sick Day Before the Client Notices" |
+| How-to | "How to Grow Your Painting Company 10x" |
+| News | "New: Crewboard Now Texts Your Next Available Painter the Moment Someone Calls In Sick" |
+| Question | "Who Covers Tuesday's Jobs When Two Painters Call In Sick at 6 a.m.?" |
 | Testimonial | "'I Stopped Rebuilding the Rota on My Phone Every Sunday Night'" |
-| Reason-why | "4 Reasons Cleaning Rotas Fall Apart Once You Pass 8 Cleaners" |
+| Reason-why | "4 Reasons Crew Rotas Fall Apart Once You Pass 8 Painters" |
 | Command | "Stop Rebuilding Your Rota Every Time Someone Calls In Sick" |
 
 **Filter one.** The 10x line goes: she holds no evidence for it. The testimonial stays only because the customer said it in a recorded interview and approved its use. The news line stays because the feature shipped last month. Sixteen of 25 survive.
@@ -114,7 +114,7 @@ Take one page or email you are working on. Write the six family questions and an
 ### Q2. Your favourite draft promises a result you believe is typical but have no data or customer statement to support. What does the filter require?
 - [ ] Keep it, since belief in the product counts as proof
 - [x] Strike it, or reduce it to a claim you can support on the page
-- [ ] Keep it and add proof later if someone complains
+- [ ] Keep it and add proof later if a customer or colleague questions the claim
 - [ ] Move it to filter two and judge it on specificity instead
 
 **Why:** Filter one runs first so that an unprovable headline cannot win on style. If the proof does not exist, the line goes or shrinks.

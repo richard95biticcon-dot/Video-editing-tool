@@ -101,12 +101,12 @@ The old homepage led with reminders and data hosting: both shared, both must-hav
 
 ## Action Step
 
-Open a spreadsheet and list ten attributes as facts. Add a column for your two most common alternatives and mark U, S or W. Add a Kano type from memory of your last few sales conversations and one word for the proof. Circle every row that is U, performance or delighter, and provable. Those rows are your candidates to lead with.
+Open a spreadsheet and list ten attributes as facts. Add a column for each of your two most common alternatives and mark U, S or W in every cell. Add a Kano type from memory of your last few sales conversations and one word for the proof. Circle every row that is U, performance or delighter, and provable. Those rows are your candidates to lead with.
 
 ## Quiz
 
 ### Q1. Your product is the only one in its market with audit logs. Prospects always ask about them before buying and leave if the answer is no. Where do audit logs belong?
-- [ ] In the headline, because they are unique
+- [ ] In the headline, because no alternative in your market offers them
 - [x] Stated plainly where buyers check, because they are a must-have
 - [ ] Nowhere, because must-haves should be cut
 - [ ] In the delighter list with a fast decay note
@@ -124,7 +124,7 @@ Open a spreadsheet and list ten attributes as facts. Add a column for your two m
 ### Q3. An attribute is marked U against your main rival but S against the spreadsheet most buyers currently use. What does the grid tell you?
 - [x] It does not differentiate you for most buyers and should not lead
 - [ ] It is your strongest lead attribute
-- [ ] The spreadsheet should be removed from the ledger
+- [ ] The spreadsheet is not a real competitor and should be removed from the ledger
 - [ ] It should be reclassified as a delighter
 
 **Why:** Uniqueness is judged against the alternatives buyers really weigh. If the most common one shares the attribute, it gives most buyers no reason to switch.

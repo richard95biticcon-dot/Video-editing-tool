@@ -61,7 +61,7 @@ You are subscribed as [email].
 [Save]
 ```
 
-The unsubscribe option matches the others in size and placement. Leave nothing pre-selected to steer the choice, or pre-select the full exit, since that is what the person clicked for.
+The unsubscribe option matches the others in size and placement. Pre-select the full exit, since that is what the person clicked for; the link plus Save then stays within two clicks. Never pre-select an opt-down.
 
 ### 3. Suppression that holds everywhere
 
@@ -75,7 +75,7 @@ Track two numbers per send: unsubscribes and spam complaints, each as a share of
 
 As a working rule of my own, not an industry standard: if the ratio is near or above 1, as many people are using the spam button as your link, and your exit is the problem. A healthy flow shows many more unsubscribes than complaints. Complaint figures in your email tool are incomplete, because not every mailbox provider reports complaints back to senders, so watch the trend and check the providers' own sender dashboards.
 
-A rise in unsubscribes after you fix the flow is the expected result, because the people leaving were not going to buy anyway.
+A rise in unsubscribes after you fix the flow is the expected result: people who used to complain or give up now leave through the link.
 
 ## How to Apply It
 

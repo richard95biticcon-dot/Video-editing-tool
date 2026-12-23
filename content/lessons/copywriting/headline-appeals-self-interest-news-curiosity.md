@@ -74,21 +74,21 @@ The rubric applies to any line that decides whether the rest gets attention:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Heat Pumps installs air-source heat pumps in older terraced houses. Its service page carries the heading "Warmth, Reimagined." Plenty of people land on the page; few ask for a survey.
+*Not a real firm: Corvid Tyres and its scores exist only for this example.* Corvid Tyres fits new tyres at the customer's home or workplace. Its service page carries the heading "Driven by Excellence." Plenty of people land on the page; few book a fitting.
 
 Score it. What do I get? Nothing stated: 0. What is new? Nothing: 0. Why read on? A faint pull at best: 1. Total 1, with a zero on self-interest. Rewrite.
 
-The owner writes the benefit sentence first: owners of pre-1930 terraces get a home that holds 20 degrees in winter without tearing out their radiators. Then five drafts, three of which look like this:
+The owner writes the benefit sentence first: drivers get new tyres fitted on their own driveway in under an hour, without losing a morning at a garage. Then five drafts, three of which look like this:
 
 | Draft | Get | New | Read on | Total |
 | --- | --- | --- | --- | --- |
-| "The Future of Home Heating Is Here" | 0 | 1 | 1 | 2 |
-| "A Heat Pump for Your 1920s Terrace, Fitted Without Replacing Every Radiator" | 2 | 1 | 1 | 4 |
-| "New: A One-Hour Survey That Shows Whether Your 1920s Terrace Can Hold 20 Degrees on a Heat Pump" | 2 | 2 | 2 | 6 |
+| "The Future of Tyre Fitting Is Here" | 0 | 1 | 1 | 2 |
+| "New Tyres Fitted on Your Driveway in Under an Hour, Without a Trip to the Garage" | 2 | 1 | 1 | 4 |
+| "New: Send a Photo of Your Tyre and Get a Fixed Fitted Price in 10 Minutes, Before You Book a Driveway Visit" | 2 | 2 | 2 | 6 |
 
-The third scores "news" honestly because the one-hour survey launched this season, and it scores "read on" because the reader does not yet know the answer for their own house. If the survey were two years old, the "New:" would have to go and the score would drop to 5 — still a pass.
+The third scores "news" honestly because the photo quote launched this season, and it scores "read on" because the reader does not yet know the price for their own car. If the photo quote were two years old, the "New:" would have to go and the score would drop to 5 — still a pass.
 
-Tidewater then applies the same rubric to the page title that appears in search results (which had been the company name alone) and to the opening line of its next social post.
+Corvid then applies the same rubric to the page title that appears in search results (which had been the company name alone) and to the opening line of its next social post.
 
 ## Common Mistakes
 
@@ -113,8 +113,8 @@ Open your highest-traffic page, your last email and your last social post. Copy 
 **Why:** The line is curiosity alone. The rule taken from Caples's warning is that a zero on "What do I get?" means a rewrite regardless of the total.
 
 ### Q2. A software company wants to open its headline with "Introducing" for a feature that shipped two years ago. What is the right call?
-- [x] Drop the news framing and lead with the benefit the feature delivers
-- [ ] Keep it, because news is the second strongest appeal
+- [x] Drop the news framing and lead with the feature's benefit
+- [ ] Keep it, because news is the second strongest appeal and the word still draws the eye
 - [ ] Keep it but add a question mark to raise curiosity
 - [ ] Replace the headline with the company slogan
 

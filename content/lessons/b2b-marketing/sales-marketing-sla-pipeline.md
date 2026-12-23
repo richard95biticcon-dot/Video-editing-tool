@@ -84,22 +84,22 @@ SALES
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Sensors makes temperature-monitoring hardware for food processors and for cold-storage warehouses. Marketing has been delivering 350 leads a month. Sales calls about a third of them.
+*Hypothetical business; numbers are illustrative.* Orrin Air sells and services compressed-air systems for furniture makers and for vehicle body shops. Marketing has been delivering 350 leads a month. Sales calls about a third of them.
 
-The teams rebuild the agreement for the food-processing segment:
+The teams rebuild the agreement for the furniture-making segment:
 
 - New-revenue target: $1,200,000 for the quarter
 - Marketing's agreed share: 50 percent, so $600,000
 - Win rate from accepted opportunity in this segment: 25 percent
 - Pipeline needed: $600,000 / 0.25 = $2,400,000 for the quarter, or **$800,000 a month**
 
-Cold storage works out at $450,000 a month by the same method.
+The body-shop segment works out at $450,000 a month by the same method.
 
-Because Northgate's deals take about four months to close, the teams note that this month's pipeline serves a later quarter's revenue; the lesson "Plan Pipeline Backward From the Revenue Target, With the Sales-Cycle Lag Built In" covers that timing.
+Because Orrin's deals take about four months to close, the teams note that this month's pipeline serves a later quarter's revenue; the lesson "Plan Pipeline Backward From the Revenue Target, With the Sales-Cycle Lag Built In" covers that timing.
 
 On the sales side, quote requests become tier 1 with a four-business-hour standard. The 350 leads turn out to be about 40 tier 1 and 310 tier 3. Sellers are released from the 310.
 
-In month two, marketing delivers $610,000 against $800,000 in food processing: 76 percent, a miss. The written cause: two planned plant-manager roundtables slipped. The corrective action is dated. Sales hit 97 percent on tier 1 that month, so the review takes 20 minutes and no one questions the agreement itself.
+In month two, marketing delivers $610,000 against $800,000 in furniture making: 76 percent, a miss. The written cause: two planned workshop-manager roundtables slipped. The corrective action is dated. Sales hit 97 percent on tier 1 that month, so the review takes 20 minutes and no one questions the agreement itself.
 
 ## Common Mistakes
 
@@ -125,7 +125,7 @@ Take one segment. Write down its quarterly new-revenue target, marketing's share
 
 ### Q2. Marketing proposes counting every webinar attendee as a lead toward its commitment, since some do become customers. What is the best response?
 - [ ] Accept, because more volume gives sales more chances
-- [ ] Accept, but ask sales to call all of them within four hours
+- [ ] Accept, on condition that sales agrees to call every attendee within four business hours
 - [ ] Refuse, because webinars never produce customers
 - [x] Keep attendees in tier 3 and count them only if they become accepted opportunities
 

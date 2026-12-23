@@ -76,13 +76,13 @@ Rules on pre-orders, deposits and advertising differ by country. Check yours bef
 
 **Rung 1.** She describes the idea to twelve regulars during appointments. Nine like it. Two useful things come out: people care about a guaranteed slot more than a discount, and several ask what happens when they travel. The polite yeses settle nothing about payment, so she climbs.
 
-**Rung 2.** She texts 30 regulars an offer: a guaranteed monthly slot for $79, billed by manual invoice, with one skip allowed per quarter. The pass line is 8 sign-ups in two weeks. Ten sign up. She runs it from a spreadsheet for six weeks. Delivery works, and the fixed days make her routes shorter.
+**Rung 2.** She texts 30 regulars an offer: a guaranteed monthly slot for $79, billed by manual invoice, with one skip allowed per quarter. The pass line is 8 sign-ups in two weeks. Ten sign up. She runs the first month from a spreadsheet. Delivery works, and the fixed days make her routes shorter.
 
 That answers the question for existing customers. Whether the membership can attract new ones is still open, and rung 2 cannot answer it.
 
-**Rung 3.** She puts up a page: "Monthly grooming membership, starting in March. Join the list and we will contact you before launch. No payment today." A post in two neighborhood groups brings 140 visits and 19 signups.
+**Rung 3.** While that month runs, she puts up a page: "Monthly grooming membership, starting in March. Join the list and we will contact you before launch. No payment today." The pass line is 10 signups from people who are not customers, within two weeks. A post in two neighborhood groups brings 140 visits and 19 signups.
 
-She stops there. Rung 4 would only tell her what paid acquisition costs, and she does not plan to advertise. The decision is made after about three weeks and almost no spending: build it, lead with the guaranteed slot, include the skip rule.
+She stops there. Rung 4 would only tell her what paid acquisition costs, and she does not plan to advertise. The decision is made after about six weeks, with almost no spending and none of the build work started: build it, lead with the guaranteed slot, include the skip rule.
 
 ## Common Mistakes
 
@@ -98,10 +98,10 @@ Take the largest item on your roadmap or backlog. Write the decision, the single
 ## Quiz
 
 ### Q1. You want to know whether your existing clients would pay for a new monthly reporting add-on. Eight of ten said in conversation that it sounds useful. What is the best next test?
-- [ ] Build the reporting dashboard, since most clients are interested
+- [ ] Build the reporting dashboard now, since eight of ten clients have said they are interested
 - [ ] Run paid ads to a landing page for the add-on
 - [ ] Hold ten more conversations to confirm the pattern
-- [x] Offer it to a small group at the real price and produce the reports by hand for a month
+- [x] Sell it to a few clients at the real price and make the reports by hand
 
 **Why:** Conversations cannot show willingness to pay. A concierge run is the cheapest rung that can, and the audience is existing clients, so no page or ads are needed.
 
@@ -114,7 +114,7 @@ Take the largest item on your roadmap or backlog. Write the decision, the single
 **Why:** It tells the visitor the product is not available before they commit to anything. The others mislead about availability, scarcity or terms.
 
 ### Q3. A concierge run with existing customers passed its line. You have no plans to use paid acquisition and the only open question is whether people who do not know you would want the offer. What should you do?
-- [x] Run a waitlist or pre-order page shown to people outside your customer base
+- [x] Show a waitlist or pre-order page to non-customers
 - [ ] Go straight to the full build, because the concierge run passed
 - [ ] Run a small paid test to measure cost per customer
 - [ ] Repeat the concierge run with a larger group of existing customers

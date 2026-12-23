@@ -31,7 +31,7 @@ This lesson is educational, not legal advice.
 
 ## The Upgrade
 
-The doctrine tells you the bar rises with the stakes. It does not hand you a way to rank forty claims on a Tuesday. The tiering tool below is this lesson's own construction for doing that.
+A sliding scale is hard to use when forty claims sit on one sales page. The tiering tool below is this lesson's own construction; it turns the scale into three fixed steps.
 
 ### Step one: score two things
 
@@ -92,7 +92,7 @@ A testimonial you publish is your claim. If a story implies a medical or income 
 | Most members feel less stiff within six weeks | 2 | 2 | 4 | 3 by override (health) |
 | Customer quote: skipped the surgery her doctor recommended | 3 | 3 | 9 | 3 |
 
-The first two are documented: the library exists and the licences are on file. The third rests on an in-app survey that only 140 of 900 members answered. That does not support a claim about most members, so it becomes: of the 140 members who answered our six-week survey, 96 said they felt less stiff. The page adds that the programme is for general stiffness and that anyone with persistent or severe pain should see a clinician.
+The first two are documented: the library exists and the licences are on file. The third rests on an in-app survey that only 140 of 900 members answered. That does not support a claim about most members, so it becomes: of the 140 members who answered our six-week survey, 96 said they felt less stiff. The page adds that the programme is for general stiffness and that anyone with persistent or severe pain should see a clinician. The two founders, as the qualified professionals, sign off the narrowed wording.
 
 The surgery quote goes. No evidence shows the programme replaces surgery, and a reader who delays treatment because of it could be seriously hurt. The customer is asked for a new quote about what she can verify: how easy the sessions were to fit into her day.
 

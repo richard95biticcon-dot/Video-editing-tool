@@ -101,12 +101,12 @@ Type your main product or service into the search bar of the app you post on mos
 ## Quiz
 
 ### Q1. You post an answer video titled on screen "The truth nobody tells you," with a caption of hashtags only. The spoken content answers "how much does roof cleaning cost?" well. Why is it unlikely to be found by search?
-- [ ] It is too long for search results
-- [x] The on-screen text and caption never state the question, so two of the three readable signals do not match the search
+- [ ] It runs too long to be shown among short-form search results
+- [x] The on-screen text and caption never state the question
 - [ ] Search only shows videos from large accounts
 - [ ] Answer videos should not mention cost
 
-**Why:** Only the spoken layer carries the question. Stating it on screen and in the caption as well makes the video legible to the system and to the searcher scanning results.
+**Why:** Only the spoken layer carries the question, so two of the three readable signals do not match the search. Stating it on screen and in the caption as well makes the video legible to the system and to the searcher scanning results.
 
 ### Q2. Six weeks after posting, one of your answer videos had a weak first week but still gains a steady number of views every day. What should you do?
 - [ ] Delete it because the launch underperformed
@@ -117,9 +117,9 @@ Type your main product or service into the search bar of the app you post on mos
 **Why:** Steady daily views long after posting are the signature of search demand. Adjacent questions are the most likely next wins.
 
 ### Q3. A customer asks what goes wrong with the product you sell. In the spirit of the baseline, what is the best video?
-- [x] An honest account of the common problems, who is most affected and how to avoid them
+- [x] An honest account of the common problems and how to avoid them
 - [ ] A video saying there are no real problems
-- [ ] A video about a competitor's problems only
+- [ ] A video about a competitor's problems only, so that yours look minor by comparison
 - [ ] No video, because the topic could put buyers off
 
 **Why:** Buyers will look for the problems anyway. Answering plainly earns trust and lets you explain fit, which protects you from poor-fit customers too.

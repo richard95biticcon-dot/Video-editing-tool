@@ -33,7 +33,7 @@ The baseline says "calibrate, then commit". It does not say how much calibration
 
 ### 1. Fire one more bullet at the same target
 
-A test usually gets called a winner because it was the best of several. Part of being the best is being lucky: a good week, a responsive pocket of audience, a small sample. Statisticians call the correction regression to the mean, and it means a standout result tends to shrink when you run it again.
+A test usually gets called a winner because it was the best of several. Part of being the best is being lucky: a good week, a responsive pocket of audience, a small sample. Statisticians call the pattern regression to the mean: a standout result tends to shrink when you run it again.
 
 So before any scale-up, **replicate once** with the same budget and one thing changed: a different period or a different audience. Then apply this rule:
 
@@ -134,6 +134,6 @@ Pick your most recent winning test. Fill in the scale-up sheet for it now: ceili
 - [ ] Turn the campaign off entirely and write the test up as a failure
 - [ ] Stay at the third step for a month to see whether it recovers
 - [ ] Take one more step to confirm the ceiling
-- [x] Return to the last step that passed and test a new audience, creative or offer
+- [x] Return to the last step that passed
 
-**Why:** The last passing step is still profitable, so it keeps running. The ceiling marks the size of this opportunity, and getting past it takes a new bullet.
+**Why:** The last passing step is still profitable, so it keeps running. The ceiling marks the size of this opportunity, and getting past it takes a new bullet: a new audience, creative or offer.

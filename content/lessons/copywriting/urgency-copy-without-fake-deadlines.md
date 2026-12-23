@@ -45,7 +45,7 @@ The deadline belongs to the reader, not to you. Their event, their season, their
 
 ```
 If you want [result] by [their date], [step] has to happen by [your date],
-because [lead time]. 
+because [lead time].
 ```
 
 ### Source 3: the measurable cost of waiting
@@ -72,7 +72,7 @@ The last row is the important one. Urgency and ask size do the same job from opp
 ### Wording rules
 
 - Dates and counts, not adjectives. "14 slots left as of 3 November" beats "selling fast".
-- Say what happens after. "Then the price returns to $169" is information. "Don't miss out" is noise.
+- Say what happens after. "Then the price returns to $89" is information. "Don't miss out" is noise.
 - Say it once. Repetition turns a fact into pressure.
 
 ## How to Apply It
@@ -121,10 +121,10 @@ Take one live offer. On a single page, answer three questions in writing: what r
 ### Q1. You sell a downloadable template pack, available all year at the same price. A colleague suggests a 24-hour timer that restarts for each new visitor. What does the lesson's decision rule say to do?
 - [ ] Use the timer, since every piece needs a reason to act now
 - [ ] Use the timer but mention the restart in the terms page
-- [x] Use no timer, and offer a smaller first step such as a free sample template
+- [x] Use no timer, and offer a smaller first step
 - [ ] Add "only 5 copies left" in place of the timer
 
-**Why:** None of the three sources is true for an unlimited, evergreen digital product, so the honest move is to lower the ask. A restarting timer and a false stock count are both invented.
+**Why:** None of the three sources is true for an unlimited, evergreen digital product, so the honest move is to lower the ask, for instance to a free sample template. A restarting timer and a false stock count are both invented.
 
 ### Q2. A caterer needs three weeks' notice to source and staff an event. A reader is planning a party for 20 June. Which line uses the reader's-calendar source correctly?
 - [ ] "Book now, our diary fills up fast!"

@@ -81,13 +81,13 @@ Ask conversion is actions taken divided by people the ask reached. Record it bes
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Crumb School is a one-person business teaching sourdough baking through a $149 four-week online cohort. The founder posts short videos and a weekly email.
+*Hypothetical business; numbers are illustrative.* Nib & Stroke is a one-person business teaching brush calligraphy through a $149 four-week online cohort. The founder posts short videos and a weekly email.
 
-She backfills the ledger. Of her last fifteen pieces, fifteen are gives and none are asks. Only six are on-offer, such as fixing a flat loaf or reading dough by feel. The other nine are bakery tours and kitchen humour, which get the most likes.
+She backfills the ledger. Of her last fifteen pieces, fifteen are gives and none are asks. Only six are on-offer, such as fixing shaky upstrokes or choosing a first pen. The other nine are stationery-shop tours and desk humour, which get the most likes.
 
 Signals tell a different story from likes. The six on-offer pieces drew four buying questions, including two people asking when the next class starts, plus most of the saves. The nine entertaining pieces drew none. The trigger fired weeks ago and nothing followed it.
 
-Her next piece is an explicit ask, sent by email and posted as a video: the cohort starts on the 3rd, it suits bakers whose loaves come out dense, it costs $149, twenty places because she reviews every student's bake photos herself, reply or tap to enrol. The ask reaches 1,100 people and eleven enrol, a 1% conversion she records next to six on-offer gives.
+Her next piece is an explicit ask, sent by email and posted as a video: the cohort starts on the 3rd, it suits beginners whose letters come out uneven, it costs $149, twenty places because she reviews every student's practice sheets herself, reply or tap to enrol. The ask reaches 1,100 people and eleven enrol, a 1% conversion she records next to six on-offer gives.
 
 For the next cycle she changes the mix to two on-offer gives for every entertaining one and waits for the trigger again.
 
@@ -116,12 +116,12 @@ Open your last ten posts or emails. For each, write G or A, then Y or N for on-o
 - [ ] As his strongest gives, because likes measure goodwill
 - [ ] As asks, because they promote his personality
 - [ ] As content to delete
-- [x] As off-offer gives that build reach but do not bank goodwill toward this offer
+- [x] As off-offer gives: reach, not goodwill toward this offer
 
 **Why:** Goodwill is specific to what you sell. Off-offer gives can stay in the mix, but they should not be counted toward readiness for the ask.
 
 ### Q3. Two asks in a row have produced no enrolments. What does the overdraft rule call for?
-- [x] Return to on-offer gives until readiness signals fire the trigger again
+- [x] Return to on-offer gives until the trigger fires again
 - [ ] Repeat the ask daily until someone responds
 - [ ] Add a countdown timer with an invented deadline
 - [ ] Stop asking permanently

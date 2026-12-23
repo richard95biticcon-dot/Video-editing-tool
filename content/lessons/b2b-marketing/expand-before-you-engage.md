@@ -115,13 +115,13 @@ Pick the target account where a meeting request has stalled. Draw the role-gap m
 - [x] Aim the next touches at gap roles such as the budget holder, without asking for a meeting
 - [ ] Ask all five contacts for a meeting in the same week
 - [ ] Buy more contact records for the account
-- [ ] Ask the user lead for a meeting a third time with a stronger incentive
+- [ ] Ask the user lead for a meeting once more, this time with a stronger incentive to accept
 
 **Why:** One engaged role is below the minimum, and none holds budget. Known contacts are not coverage, so the work is to engage missing roles first.
 
 ### Q2. A finance manager at an account with only one engaged role fills in your contact form asking for pricing and a call. What is the right response?
 - [ ] Delay the call until three roles are engaged
-- [ ] Send a nurture sequence and wait for a second signal
+- [ ] Send a nurture sequence and wait for a second signal from another role at the account
 - [ ] Refer them to the known contact inside their company
 - [x] Take the call promptly and keep working the gap roles in parallel
 

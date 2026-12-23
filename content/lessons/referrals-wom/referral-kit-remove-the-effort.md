@@ -118,14 +118,14 @@ Next quarter 32 owners say yes and 13 introductions are completed, a rate of 41 
 
 ## Action Step
 
-Take a sheet of paper and try to refer your own business as a customer would, writing every step and decision and marking each S or D. Count them. Then write the forwardable message and the fit line, and send both to the last customer who said they would recommend you.
+Open a blank note and try to refer your own business as a customer would, writing every step and decision and marking each S or D. Count them. Then write the forwardable message and the fit line, and send both to the last customer who said they would recommend you.
 
 ## Quiz
 
 ### Q1. Twenty customers said they would refer you. Two did. You are considering options. Which should come first?
 - [ ] Offer a gift card for every completed referral
 - [x] Audit the steps and decisions a referral requires and remove them with a kit
-- [ ] Send a second, more personal request explaining how much referrals matter
+- [ ] Send a second, more personal request explaining how much referrals matter to you
 - [ ] Survey the eighteen to ask why they did not follow through
 
 **Why:** These customers already agreed, so motivation is present. The model points to ability and prompt as the likely gaps, and the audit shows which steps to remove.
@@ -139,7 +139,7 @@ Take a sheet of paper and try to refer your own business as a customer would, wr
 **Why:** A fit line must let the customer decide in seconds whether a friend qualifies, and the "not for" half reassures them they will not make a bad recommendation. The others exclude nobody.
 
 ### Q3. Your kit is complete and customers praise it, yet completion rate is still low. Reminders go out on the first of every month. What is the most likely fix?
-- [x] Retime the reminder to just before the period when the need you solve usually comes up
+- [x] Retime the reminder to just before the need usually comes up
 - [ ] Rewrite the forwardable message to be longer and more detailed
 - [ ] Add two more links so customers can choose a destination
 - [ ] Send the reminder weekly

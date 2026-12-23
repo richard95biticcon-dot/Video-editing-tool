@@ -69,7 +69,7 @@ One honest limit: a minute is not always a minute. Someone searching for your se
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Paddle runs guided kayak tours on a coastal estuary. The owner values her time at $40 an hour and reviews one month.
+*Hypothetical business; numbers are illustrative.* Heron Reach Paddle runs guided kayak tours on a coastal estuary. The owner values her time at $40 an hour and reviews one month.
 
 | Channel | Hours | Spend | Total cost | Attention minutes | Buyer share | Qualified minutes | Cost per qualified minute |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ Short video felt like her free channel. It is the most expensive by a wide margi
 
 The shift rule applies: $0.18 is far under half of $2.67. She moves five of the twenty video hours into email, adding a second monthly send and a sign-up card handed out at the end of every tour.
 
-For the test, guests keep mentioning a regional trip-planning community where travellers ask locals for recommendations. She commits two hours a week to answering questions there, review date six weeks out, keep condition written down: under $0.36 per qualified minute or one booking inquiry that names the community.
+For the test, guests keep mentioning a regional trip-planning community where travellers ask locals for recommendations. She commits about 40 minutes a week, roughly a tenth of her marketing time, to answering questions there, review date six weeks out, keep condition written down: under $0.36 per qualified minute or one booking inquiry that names the community.
 
 ## Common Mistakes
 
@@ -100,14 +100,14 @@ Draw a five-column table: channel, total cost, attention minutes, buyer share, c
 ### Q1. A candle maker gets huge reach on a new video platform at almost no ad cost, but nearly all viewers are in countries she cannot ship to. How should she read this?
 - [ ] As underpriced attention she should scale immediately
 - [ ] As proof the platform's reporting is wrong
-- [x] As cheap attention that fails the presence filter, so its cost per qualified minute is high
+- [x] As cheap attention that fails the presence filter
 - [ ] As a reason to stop measuring attention altogether
 
 **Why:** Attention is only underpriced for you if plausible buyers are giving it. A low buyer share shrinks qualified minutes and pushes the real cost up.
 
 ### Q2. A consultant spends 15 hours a month on a podcast with no cash outlay and calls it free. What is the first correction to make?
-- [x] Multiply the hours by an hourly value so the podcast can be compared with paid channels
-- [ ] Move the podcast to a newer platform
+- [x] Price the hours so it can be compared with paid channels
+- [ ] Move the podcast to a newer platform where attention is still underpriced
 - [ ] Double the number of episodes
 - [ ] Ignore it because unpaid channels cannot be measured
 

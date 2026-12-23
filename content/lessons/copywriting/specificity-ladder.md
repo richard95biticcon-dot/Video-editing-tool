@@ -69,7 +69,7 @@ The same tools create a second risk. Ask one to "add specifics" and it may produ
 
 *Hypothetical business; numbers are illustrative.* Harrow & Pine sells solid-wood standing desks online for $1,150. A product page paragraph reads: "Premium craftsmanship and incredible stability. Built to last, shipped fast, and loved by customers."
 
-Five claims, all rung 1, all pass the competitor-swap test. The owner spends an hour in the workshop and the order system, then rewrites:
+Five claims, all rung 1, and every one still reads as true with a rival's name on it. The owner spends an hour in the workshop and the order system, then rewrites:
 
 - **Craftsmanship (rung 3):** "The top is a single slab of ash 32 mm thick, sanded through four grits and finished with three coats of hardwax oil."
 - **Stability (rung 4, it is the main promise):** "At full height with 60 kg on top, the front edge moved less than 2 mm when we pushed it sideways. We tested it in our workshop in October and the video is below."
@@ -103,16 +103,16 @@ Take one page of your copy and underline every claim-making adjective. Pick the 
 
 ### Q2. An AI-assisted draft includes the line "Customers report a 43 percent increase in productivity." Nobody on your team recognizes the figure. What do you do?
 - [ ] Keep it, since it is specific and specific claims are believed
-- [x] Remove it, and replace it only with a figure you can trace to a record, or with a lower-rung claim
+- [x] Remove it unless you can trace it to a record
 - [ ] Change it to 40 percent so it sounds less suspicious
 - [ ] Add "up to" in front of it
 
 **Why:** Every number needs a trace. An untraceable figure is an invented fact, and adjusting or hedging it does not make it true.
 
-### Q3. Which sentence fails the competitor-swap test?
+### Q3. You run the competitor-swap test on four lines. Which one would still read as true under a rival's name?
 - [x] "We are committed to delivering exceptional service to every client"
 - [ ] "Your account manager answers the phone herself until 7 pm on weekdays"
 - [ ] "Every order ships in a crate we build from the offcuts of your own desk"
 - [ ] "We take on 12 clients a year, and the 2027 list opens in January"
 
-**Why:** Any competitor could publish the first sentence unchanged, so it carries no information. The other three describe details only one business could state.
+**Why:** Any competitor could publish the commitment sentence unchanged, so it carries no information. The other three describe details only one business could state.

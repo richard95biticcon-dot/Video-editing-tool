@@ -81,11 +81,11 @@ Track it monthly. With privacy-limited tracking, this self-reported number is of
 
 *Hypothetical business; numbers are illustrative.* Northgate Heating repairs home boilers. Its site, written with an AI tool, promises fast, friendly, reliable service, as do the sites of its six local rivals.
 
-The remark test scores 7 out of 20. Seven answers are versions of "good, turned up on time". Three mention the same oddity: one engineer leaves the failed part in a labelled bag with a note saying what broke and why.
+The remark test scores 10 out of 20, well short of the 14 that would point to an edge. Four answers are versions of "good, turned up on time" and three have nothing to say beyond price. Three mention the same oddity: one engineer leaves the failed part in a labelled bag with a note saying what broke and why.
 
 That is a service edge hiding in one person's habit. The owner checks the filters: it fits one sentence, rivals would need to change engineer routines to copy it, and it can be done every visit. She adds a constraint edge beside it: a written quote before any work, never revised upward on the day.
 
-Both become standard. Every job ends with the bagged part, a photo and a three-line explanation. Before the change, 9 of 60 new customers in a quarter said a person sent them, a mention share of 15 percent. Two quarters later it is 19 of 68, or 28 percent, and the retest scores 15, with eight customers mentioning the bag. She treats the lift as encouraging, not proven.
+Both become standard. Every job ends with the bagged part, a photo and a three-line explanation. Before the change, 9 of 60 new customers in a quarter said a person sent them, a mention share of 15 percent. Two quarters later it is 19 of 68, or 28 percent, and the retest scores 17, with eight customers mentioning the bag. She treats the lift as encouraging, not proven.
 
 ## Common Mistakes
 
@@ -102,25 +102,25 @@ Send the remark-test question to five recent customers by message right now. Whi
 ## Quiz
 
 ### Q1. A design agency scores 16 on the remark test, but every customer names a different thing. What is the right reading?
-- [ ] The agency clearly has a purple cow
-- [x] Customers are happy, but there is no single retellable edge yet, so one detail should be chosen and made consistent
+- [ ] The agency clearly has a purple cow and should start advertising it now
+- [x] Customers are happy, but no single detail is being retold yet
 - [ ] The test was run incorrectly and should be discarded
 - [ ] The agency should advertise all ten details together
 
-**Why:** Word of mouth needs repetition of the same story. Scattered specifics show goodwill, not a shared remark that can spread.
+**Why:** Word of mouth needs repetition of the same story. Scattered specifics show goodwill, not a shared remark that can spread, so the next step is to choose one detail and make it consistent.
 
 ### Q2. Which candidate best passes the edge-finder filters for a tax preparer?
 - [ ] A redesigned logo and a livelier social media voice
 - [ ] The tagline "taxes, but friendly"
-- [ ] A surprise gift sent to the ten largest clients
-- [x] Every return comes back with a one-page summary in plain language and a ten-minute call, and the firm takes no more than 150 clients
+- [ ] A surprise gift sent to the ten largest clients at the end of each tax season, with a handwritten note
+- [x] Every return comes back with a one-page plain-language summary and a ten-minute call
 
 **Why:** It can be said in one sentence, a rival must change operations to match it, and it applies to every client. The other options are surface changes or one-off gestures.
 
 ### Q3. Mention share has stayed flat for two quarters after you introduced an edge, and the retest shows customers do not bring it up. What should you do first?
-- [x] Check whether customers actually notice the edge, and either make it more visible in the experience or move to the next candidate
+- [x] Check whether customers notice the edge at all
 - [ ] Increase ad spend to tell people about the edge
 - [ ] Stop asking how customers heard about you
 - [ ] Offer a referral discount to force the number up
 
-**Why:** If customers cannot name the edge, it is invisible or uninteresting to them. Advertising or incentives do not fix a remark nobody is making.
+**Why:** If customers cannot name the edge, it is invisible or uninteresting to them, so you make it more visible in the experience or move to the next candidate. Advertising or incentives do not fix a remark nobody is making.

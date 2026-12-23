@@ -34,7 +34,7 @@ That changes the task from "get listed on big sites" to "find the specific sourc
 
 ### 1. Find the sources
 
-Write ten prompts a buyer would ask: five **best-of** ("best invoicing software for freelance designers") and five **versus or alternative** ("X vs Y", "alternatives to X"). Run each in two assistants your buyers use. For every answer, record each source cited or linked, and each brand named.
+Write ten prompts a buyer would ask: five **best-of** ("best time-tracking app for freelance designers") and five **versus or alternative** ("X vs Y", "alternatives to X"). Run each in two assistants your buyers use. For every answer, record each source cited or linked, and each brand named.
 
 ### 2. Score your presence
 
@@ -70,7 +70,7 @@ One more honest point: the audit can reveal that the sources are fair and your p
 ## How to Apply It
 
 1. **Write the ten prompts** in buyers' words, including your category and your main customer type.
-2. **Run them twice each** across two assistants, giving 20 answers. Log cited sources and named brands in a spreadsheet.
+2. **Run each prompt once in both assistants**, giving 20 answers. Log cited sources and named brands in a spreadsheet.
 3. **Count appearances** per source across the 20 answers.
 4. **Score your presence** 0-3 on every source that appeared at least twice. Open each one and look; do not score from memory.
 5. **Compute priority** and sort.
@@ -79,23 +79,23 @@ One more honest point: the audit can reveal that the sources are fair and your p
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerly sells invoicing software for freelance translators. Its site ranks for several niche queries, yet assistants asked for "best invoicing tool for freelance translators" rarely name it.
+*Hypothetical business; numbers are illustrative.* Wordclock sells a time-tracking app for freelance translators. Its site ranks for several niche queries, yet assistants asked for "best time-tracking app for freelance translators" rarely name it.
 
 The founder runs the audit and gets 20 answers. Five sources recur:
 
 | Source | Appeared in | Presence | Gap (3 - presence) | Priority |
 | --- | --- | --- | --- | --- |
-| Freelancing blog's "best invoicing tools" roundup | 6 | 0 | 3 | 18 |
+| Freelancing blog's "best time-tracking tools" roundup | 6 | 0 | 3 | 18 |
 | Large software review platform | 8 | 1 | 2 | 16 |
 | Translators' community forum thread | 5 | 0 | 3 | 15 |
 | Translators' association resource list | 2 | 0 | 3 | 6 |
-| Accounting app directory | 3 | 2 | 1 | 3 |
+| Productivity app directory | 3 | 2 | 1 | 3 |
 
-The review platform appears most often, but the roundup is the larger gap because Ledgerly is not in it at all.
+The review platform appears most often, but the roundup is the larger gap because Wordclock is not in it at all.
 
-**Actions.** The founder emails the roundup's author with a free account, a one-paragraph description of the multi-currency feature translators asked for, and a plain request to be considered at the next update. On the review platform, the profile had an old price and four reviews; she corrects it and emails every customer, all 310 of them, a neutral request to leave an honest review. In the forum, where the thread asks about per-word invoicing, she answers the question in detail and opens with "I am the founder of Ledgerly, so weigh this accordingly". She applies to the association list.
+**Actions.** The founder emails the roundup's author with a free account, a one-paragraph description of the per-word rate feature translators asked for, and a plain request to be considered at the next update. On the review platform, the profile had an old price and four reviews; she corrects it and emails every customer, all 310 of them, a neutral request to leave an honest review. In the forum, where the thread asks about tracking time on per-word jobs, she answers the question in detail and opens with "I am the founder of Wordclock, so weigh this accordingly". She applies to the association list.
 
-A quarter later the same audit shows Ledgerly named in 7 of 20 answers, up from 2. The roundup author declined; the forum answer and the 23 new reviews did the work. The priority list set the order of effort, not the outcome.
+A quarter later the same audit shows Wordclock named in 7 of 20 answers, up from 2. The roundup author declined; the forum answer and the 23 new reviews did the work. The priority list set the order of effort, not the outcome.
 
 ## Common Mistakes
 

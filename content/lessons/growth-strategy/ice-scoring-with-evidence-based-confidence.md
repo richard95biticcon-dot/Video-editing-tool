@@ -83,19 +83,19 @@ Scores sort the discussion; they do not end it.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chairtime sells appointment-scheduling software to dental clinics. Its two-person marketing team has three ideas at the top of the backlog and had scored them by feel.
+*Hypothetical business; numbers are illustrative.* Planproof sells drawing-review software to small architecture firms. Its two-person marketing team has three ideas at the top of the backlog and had scored them by feel.
 
 | Idea | Evidence | I | Monthly reach | Reach share | Adj. I | C | E | Score |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Rewrite the enterprise pricing page | Opinion: the founder dislikes it | 8 | 300 | 0.05 | 0.4 | 1 | 6 | 2.5 |
 | Add a two-minute demo video to the homepage | Anecdote: four prospects asked to see it working before booking a call | 5 | 6,000 | 1.00 | 5.0 | 3 | 5 | 4.3 |
-| Setup checklist email on day two of the trial | Data: trials that import a patient list in week one convert at about three times the rate of those that do not | 7 | 400 | 0.07 | 0.5 | 5 | 9 | 4.8 |
+| Setup checklist email on day two of the trial | Data: trials that upload a drawing set in week one convert at about three times the rate of those that do not | 7 | 400 | 0.07 | 0.5 | 5 | 9 | 4.8 |
 
 Under gut scoring, the pricing page rewrite led with confidence of 9, because the founder was certain. With the evidence scale it falls to last place.
 
-The checklist email wins narrowly despite low reach, because it is nearly free to try and backed by the team's own data. The team also notices that reach is punishing it heavily and writes an override note: trial users are far closer to paying than homepage visitors, so the email goes first and the video second. That is a legitimate use of judgment, and it is on the record.
+The checklist email edges ahead despite low reach, because it is nearly free to try and backed by the team's own data. A 4.8 against a 4.3 is too close to call on the score alone, so the team settles the order by judgment and writes the reason beside the scores: trial users are far closer to paying than homepage visitors, so the email goes first and the video second. That is a legitimate use of judgment, and it is on the record.
 
-The pricing page is not thrown away. It becomes a research task: watch five session recordings and ask three lost enterprise prospects what they made of the page.
+The pricing page is not thrown away, and with an adjusted impact of 0.4 it is not a research task under the rule either. It stays in the backlog at confidence 1, with a note on the cheapest evidence that would raise it: five session recordings and three conversations with lost enterprise prospects.
 
 ## Common Mistakes
 
@@ -130,7 +130,7 @@ Take the top five ideas in your backlog. Next to each, write one of the four evi
 ### Q3. An idea has adjusted impact of 8 but confidence of 1. What is the right next step?
 - [ ] Run it as a full experiment immediately because the upside is large
 - [ ] Delete it because it scores poorly
-- [x] Define the cheapest step that would move its evidence up one level, such as five customer conversations
+- [x] Define the cheapest step that would raise its evidence one level
 - [ ] Raise the confidence score to 5 so that it ranks where it deserves to
 
 **Why:** High potential with weak evidence calls for cheap evidence-gathering, which either earns the idea a higher score or exposes it early.

@@ -83,25 +83,25 @@ One honest limit: won deals only show triggers where you were already recalled. 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Assayline sells laboratory information management software to independent food-testing labs. Its homepage and ads all carry one message: faster sample turnaround.
+*Hypothetical business; numbers are illustrative.* Carefile sells care-records software to independent care home groups. Its homepage and ads all carry one message: less time on paperwork.
 
 The marketing lead reviews 30 won deals and 12 lost ones. The triggers among wins:
 
 | Trigger | Won deals | Share |
 | --- | --- | --- |
-| Accreditation audit raised findings on record-keeping | 11 | 37% |
-| Won a large retail client who demands a results portal | 7 | 23% |
-| Opened a second site and spreadsheets stopped coping | 6 | 20% |
-| New lab manager arrived from a lab that had a system | 4 | 13% |
+| Regulator's inspection raised findings on record-keeping | 11 | 37% |
+| Won a public-sector contract that demands a reporting portal | 7 | 23% |
+| Opened a second home and spreadsheets stopped coping | 6 | 20% |
+| New home manager arrived from a group that had a system | 4 | 13% |
 | Other | 2 | 7% |
 
-Nobody cited slow turnaround as the reason they started looking. It is a benefit they valued later.
+Nobody cited paperwork time as the reason they started looking. It is a benefit they valued later.
 
-Auditing live assets, only the second-site trigger is mentioned, in one case study. Coverage score: 20 percent.
+Auditing live assets, only the second-home trigger is mentioned, in one case study. Coverage score: 20 percent.
 
-Among the lost deals, five of twelve began with a vendor announcing end of support for an old system, a trigger almost absent from wins. Assayline adds it to the matrix as a gap.
+Among the lost deals, five of twelve began with a vendor announcing end of support for an old system, a trigger almost absent from wins. Carefile adds it to the matrix as a gap.
 
-The first new message goes to the biggest uncovered trigger: when the audit report lists record-keeping findings, Assayline is how you close them before the follow-up visit. It becomes an always-on ad, a short guide, and the first slide of the deck. The quarter's goal is coverage above 55 percent.
+The first new message goes to the biggest uncovered trigger: when the inspection report lists record-keeping findings, Carefile is how you close them before the follow-up visit. It becomes an always-on ad, a short guide, and the first slide of the deck. The quarter's goal is coverage above 55 percent.
 
 ## Common Mistakes
 
@@ -119,7 +119,7 @@ Open your five most recent closed-won opportunities. For each, find the sentence
 
 ### Q1. Which of these is written as a category entry point?
 - [ ] "Our platform cuts reporting time in half"
-- [ ] "Buyers want a reliable partner"
+- [ ] "Buyers in our market want a reliable partner they can trust for years"
 - [ ] "Best-in-class security features"
 - [x] "Our biggest customer just told us we need certification by March"
 
@@ -136,7 +136,7 @@ Open your five most recent closed-won opportunities. For each, find the sentence
 ### Q3. A trigger shows up in many lost deals but almost never in wins. What does that most likely mean?
 - [x] Buyers in that situation think of competitors first, so it is an entry point to build
 - [ ] The trigger is irrelevant to your category
-- [ ] Your sales team is recording notes incorrectly
+- [ ] Your sales team records the trigger incorrectly on lost deals, so the pattern is an artifact
 - [ ] Your product cannot serve those buyers
 
 **Why:** If the situation starts searches but you rarely appear early, the link between that cue and your brand is weak. It may also be a product gap, but check recall before assuming so.

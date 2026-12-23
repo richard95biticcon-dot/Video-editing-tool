@@ -31,7 +31,7 @@ Both leave you with a judgment call. Competition and change are always present, 
 
 ## The Upgrade
 
-The additions below are my own working rules, not Trout's or Dunford's. Treat the numbers as starting thresholds.
+The additions below are this lesson's working rules, not Trout's or Dunford's. Treat the numbers as starting thresholds.
 
 ### Four triggers, each with an evidence threshold
 
@@ -125,9 +125,9 @@ Open your last 20 closed deals, won and lost. Beside each write the alternative 
 **Why:** The threshold is met with enough deals, and the evidence shows a component of the position is now wrong. Sharper wording cannot restore a difference that has disappeared.
 
 ### Q3. The relearning ledger shows that 70 percent of revenue comes from customers whose reason for buying is not named in the proposed position, and the trigger evidence suggests the old story is costing a few deals a quarter. What is the sensible reading?
-- [ ] Move immediately, because any trigger outweighs the cost
+- [ ] Move immediately, because a trigger that has met its threshold outweighs any cost
 - [ ] Drop the ledger, because existing customers rarely notice positioning
 - [ ] Double the asset budget so the change lands faster
-- [x] Hold or narrow the change for now, because the move puts more revenue at risk than the old story is losing
+- [x] Hold or narrow the change; moving risks more than staying costs
 
 **Why:** The ledger exists to compare the cost of moving with the cost of staying. When the revenue attached to the old story far exceeds what it is losing, waiting and reviewing is the better decision.

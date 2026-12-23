@@ -82,7 +82,7 @@ The shares are a starting point to adjust. The discipline that matters is one oc
 
 **Saturation.**
 
-- Marginal cost: the first $1,000 a month of marketplace ads brings orders at about $9 each. Raising spend to $1,500 added 25 orders, so those cost $20 each. *Firing.*
+- Marginal cost: the first $1,000 a month of marketplace ads brings orders at about $9 each. Raising spend to $1,500 added 25 orders, so those cost $20 each, and the previous quarter's increase showed the same gap. *Firing.*
 - Response: listing conversion has held near 3 percent for a year. *Not firing.*
 - Coverage: the shop appears on the first page for 14 of its 20 target search terms. Room remains. *Not firing.*
 
@@ -112,7 +112,7 @@ Write down your core channel and its share of new customers from the last 90 day
 ### Q1. A recruiter wins nearly all clients through outbound messages on one professional network. Reply rates are steady, cost per client is flat, and she has contacted roughly a tenth of her target list. She keeps every client's email and phone number. What should she do?
 - [ ] Open a second channel now to spread risk
 - [ ] Split effort evenly across three channels
-- [x] Keep deepening the core channel, with a small experiment slot
+- [x] Keep deepening the core channel
 - [ ] Pause outbound until she has built a content channel
 
 **Why:** No saturation signal is firing and she owns direct contact with clients, so neither reason for a second channel applies yet.
@@ -126,7 +126,7 @@ Write down your core channel and its share of new customers from the last 90 day
 **Why:** The signal only counts when the work is of the same standard; here the likelier cause is weaker execution, which a new channel would not solve.
 
 ### Q3. Which of these is the best choice for a hedge slot when your core is a social platform's feed?
-- [x] An email list of customers and followers that you can reach directly
+- [x] An email list you can reach directly
 - [ ] A second account on the same platform
 - [ ] A higher ad budget on that platform
 - [ ] Whichever new platform is growing fastest this month

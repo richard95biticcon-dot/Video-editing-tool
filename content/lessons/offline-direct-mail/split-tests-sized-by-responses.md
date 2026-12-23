@@ -81,9 +81,9 @@ One row per test: date, list, cell sizes, the single change, responses and reven
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Seeds sells vegetable seed by mail order and has 30,000 lapsed customers. Its control reactivation letter offers free shipping and pulls 2 percent.
+*Hypothetical business; numbers are illustrative.* Calloway Yarns sells knitting yarn by mail order and has 30,000 lapsed customers. Its control reactivation letter offers free shipping and pulls 2 percent.
 
-The owner wants to test a new headline. The arithmetic says no: at 2 percent, 100 responses needs 5,000 names per cell, and a headline rarely moves response by 30 percent. She tests the offer instead: free shipping against a free packet of a new tomato variety.
+The owner wants to test a new headline. The arithmetic says no: at 2 percent, 100 responses needs 5,000 names per cell, and a headline rarely moves response by 30 percent. She tests the offer instead: free shipping against a free printed pattern booklet.
 
 **Test 1** (6,000 names per cell, about 120 responses expected):
 
@@ -95,7 +95,7 @@ The owner wants to test a new headline. The arithmetic says no: at 2 percent, 10
 - Control: 121. Challenger: 143. Gap 22, threshold 32. On its own, not a clear read.
 - Combined: 239 against 299. Gap 60, threshold 46. Passes, and the direction held.
 
-Average order value was within a dollar in both cells, and the seed packet costs less than the postage waived, so profit per thousand favours the challenger too. The free packet becomes the new control for the remaining 6,000 names and next season's mailing. She budgets on the confirming lift of 18 percent, not the 32 percent that first excited her. The log records the headline idea as untested, waiting for a season when the file is larger.
+Average order value was within a dollar in both cells, and the booklet costs less than the postage waived, so profit per thousand favours the challenger too. The free booklet becomes the new control for the remaining 6,000 names and next season's mailing. She budgets on the confirming lift of 18 percent, not the 32 percent that first excited her. The log records the headline idea as untested, waiting for a season when the file is larger.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Take your last mailing's response rate. Work out the cell size needed for 100 re
 ## Quiz
 
 ### Q1. Your two cells of 3,000 pieces returned 31 and 42 orders. What should you conclude?
-- [ ] The challenger won by 35 percent and should be rolled out
+- [ ] The challenger won by 35 percent and should be rolled out to the full file
 - [ ] The test failed because the cells were not exactly equal
 - [x] The gap is inside normal bounce, so you have no winner yet
 - [ ] The control won because it is already proven
@@ -120,7 +120,7 @@ Take your last mailing's response rate. Work out the cell size needed for 100 re
 **Why:** The gap of 11 is smaller than 2 x square root of 73, about 17, so chance alone could explain it.
 
 ### Q2. A mailer with a 1 percent response rate can afford two cells of 4,000 names. Which test makes the best use of them?
-- [x] Two clearly different offers, because only a large difference will be visible at about 40 responses per cell
+- [x] Two clearly different offers
 - [ ] Two versions of the envelope teaser line
 - [ ] A blue reply card against a green one
 - [ ] Four headlines at 2,000 names each

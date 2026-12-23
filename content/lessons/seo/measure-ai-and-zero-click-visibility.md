@@ -110,8 +110,8 @@ Write ten buyer prompts for your category. Run each once in one assistant and re
 **Why:** Mentions reflect what others say about you and are already healthy; a low citation rate points to your own content not being used as a source.
 
 ### Q2. Your mention rate moves from 15 percent to 17 percent in one month on a panel of 120 answers. What do you report?
-- [ ] A confirmed improvement that justifies more budget
-- [x] A change of about two answers, within normal variation, to be watched for a second month
+- [ ] A confirmed improvement in visibility that justifies a larger content budget
+- [x] About two answers of change: noise unless it holds next month
 - [ ] A failure, because the competitor is still ahead
 - [ ] Nothing, because prompt panels cannot measure anything
 
@@ -120,7 +120,7 @@ Write ten buyer prompts for your category. Run each once in one assistant and re
 ### Q3. A query asks for a single fact, the answers name no sources, and the people asking are far from buying. Your page ranks second and gets few clicks. What does the targeting rule say?
 - [ ] Target it, because a high ranking is always worth defending
 - [ ] Maintain it, because one condition is met
-- [x] Drop it and invest nothing new, because depth, credit and proximity all score no
+- [x] Drop it and invest nothing new
 - [ ] Rewrite it to be longer so the summary cannot cover it
 
 **Why:** With zero yes answers there is no visit to earn, no name recognition to gain and no buyer to reach, so effort belongs on queries that pass at least two tests.

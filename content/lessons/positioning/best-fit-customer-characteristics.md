@@ -36,7 +36,7 @@ Every characteristic must fill all three columns, or it is cut.
 
 | Characteristic | Why it makes our value matter more | How to spot it from outside |
 | --- | --- | --- |
-| A trait of the buyer or their situation | The link to one specific differentiator | A signal visible without a conversation |
+| A trait of the buyer or their situation | The link to one specific differentiator (something you offer that the alternatives do not) | A signal visible without a conversation |
 
 For the third column, look in four places:
 
@@ -66,7 +66,7 @@ One boundary: this lesson takes your market as given and sharpens who within it 
 2. **List your fans** from the lesson Start With Your Happiest Customers: A Fan Filter for Finding Your Real Position, and a similar number of customers who bought but never became fans.
 3. **Find the differences.** Note traits common among fans and rare among the rest.
 4. **Fill the table.** For each trait, write the reason it increases your value and one outside signal from the four sources. Delete any row with an empty cell.
-5. **Write the anti-fit list** from the non-fan group and from deals that were slow, discounted or churned.
+5. **Write the anti-fit list** from the non-fan group and from deals that were slow, discounted or ended in an early cancellation.
 6. **Test it on ten strangers.** Pick ten prospects you have never spoken to and score each on your signals using only public information. If you cannot score them, your signals are not observable enough.
 
 ## Worked Example
@@ -116,7 +116,7 @@ Draw the three-column table and write one row for the single trait your best cus
 
 ### Q1. Which of these is a usable best-fit characteristic under the three-column rule?
 - [ ] "Ambitious founders who value great design"
-- [ ] "Companies frustrated with their current agency"
+- [ ] "Companies that are frustrated with their current agency and actively looking for a better one"
 - [ ] "Any business with a website"
 - [x] "Stores that added a second location in the past year, visible from their store-locator page"
 
@@ -131,9 +131,9 @@ Draw the three-column table and write one row for the single trait your best cus
 **Why:** Best-fit characteristics focus your marketing and sales effort; they do not forbid other customers. One off-profile sale is no reason to redraw the target.
 
 ### Q3. Your table has a row reading "Wants reliable service" with the third column empty. What should you do?
-- [ ] Keep it, because every buyer wants reliability
+- [ ] Keep it, because every best-fit buyer wants reliability
 - [ ] Move it to the anti-fit list
-- [x] Replace it with the circumstance that makes reliability critical and a signal that reveals it, or delete the row
+- [x] Tie it to a visible circumstance, or delete the row
 - [ ] Add it to the homepage headline
 
 **Why:** A row with no observable signal cannot be used to find or qualify anyone. Either trace the attitude back to a visible situation or cut it.

@@ -75,7 +75,7 @@ These sizes are working guides from practice, not rules.
 3. **Name the reader's last doubt.** Use the objection you hear most at the point of decision.
 4. **Write the matching ending** and delete the other two if you drafted them.
 5. **Run the standalone test** on one person.
-6. **Cut what follows.** Nothing comes after the action except, on a page, the button.
+6. **Cut what follows.** Nothing comes after the close and its one ending except, on a page, the button.
 
 ## Worked Example
 
@@ -122,13 +122,13 @@ Open the piece of copy that earns you the most money. Copy its last 50 words int
 - [ ] Restate the promise in fresh words
 - [ ] Name the cost of waiting
 - [ ] Add a second offer in case the first does not appeal
-- [x] One more proof, aimed at completion, such as a true fact about how people get through it
+- [x] One more proof, aimed at completion
 
 **Why:** The remaining doubt is whether it will work for them. Proof addresses belief; repeating the promise or pressing on time does not.
 
 ### Q3. A colleague wants to drop the price from the closing section because "it is already in the pricing table further up." What is the best response?
 - [x] Keep it, because the close must work for someone who skipped straight to the end
-- [ ] Drop it, because repeating a price makes it feel higher
+- [ ] Drop it, because repeating a price a second time makes the reader feel it is higher than it is
 - [ ] Drop it and replace it with a countdown timer
 - [ ] Keep it, but only in small grey text below the button
 

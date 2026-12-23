@@ -116,7 +116,7 @@ Open your homepage, cover the name, and mark every non-functional line S for swa
 ## Quiz
 
 ### Q1. A playful snack brand writes its checkout as: "Hand over the dough, cookie monster! (Shipping maybe free? Who knows!)" What does the voice chart say to change?
-- [ ] Nothing; consistency of voice matters more than anything else
+- [ ] Nothing; a voice that goes quiet at the checkout looks fake, so consistency matters more than anything else
 - [ ] Make it funnier so buyers remember the brand
 - [ ] Remove the brand voice from the whole site
 - [x] Move toward serious and matter-of-fact at the ask, and state the price and shipping terms plainly
@@ -134,7 +134,7 @@ Open your homepage, cover the name, and mark every non-functional line S for swa
 ### Q3. Which replacement for "We deliver exceptional customer service" best passes the sameness test for a small accounting firm?
 - [ ] "We deliver truly world-class customer service"
 - [ ] "Customer service is in our DNA"
-- [x] "You get the partner's mobile number, and she answers it until 7 p.m. in tax season"
+- [x] "Your draft accounts arrive by the 10th, with the three figures we would question circled"
 - [ ] "Service so good it should be illegal"
 
 **Why:** It is a true detail about how this firm works that a rival could not publish unchanged. The others are louder versions of a line anyone could run.

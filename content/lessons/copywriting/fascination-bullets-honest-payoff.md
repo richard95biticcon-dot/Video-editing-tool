@@ -98,7 +98,7 @@ The payoff map has six rows, each naming a step of the visit or a section of the
 
 ## Action Step
 
-Take one product or service and list ten things the buyer receives. Pick the six most useful, write one bullet for each using a different pattern, and label each open or blind. Next to every bullet, write its payoff-map row: the deliverable and the locator. Reorder with the mix rule and delete any bullet whose row you cannot fill.
+Take one product or service and list ten things the buyer receives. Pick the three most useful and write one bullet for each in a different pattern: one open, two blind. Next to every bullet, write its payoff-map row: the deliverable and the locator. Put the open bullet first and delete any bullet whose row you cannot fill.
 
 ## Quiz
 
@@ -111,8 +111,8 @@ Take one product or service and list ten things the buyer receives. Pick the six
 **Why:** Open bullets show the reader the withheld answers are worth having. Without them, a wall of teasers reads as clickbait.
 
 ### Q2. You sell project-tracking software and want a Pointer bullet. Which locator fits best?
-- [ ] A page number in the user manual
-- [x] The specific screen or report where the buyer will see the thing the bullet promises
+- [ ] A page number in the printed user manual that ships with the licence
+- [x] The screen or report where the buyer sees it
 - [ ] The name of the engineer who built the feature
 - [ ] A promise that it is somewhere inside the product
 
@@ -121,7 +121,7 @@ Take one product or service and list ten things the buyer receives. Pick the six
 ### Q3. A bullet reads well, but when you fill in the payoff map there is nothing in the product that delivers it. What do you do?
 - [ ] Keep it, because bullets are meant to intrigue, not inform
 - [ ] Soften the wording so it is harder to hold you to it
-- [ ] Keep it but place it in the middle of the list
+- [ ] Keep it but move it to the middle of the list, where fewer readers will notice it
 - [x] Delete it, or add the deliverable to the product before the bullet runs
 
 **Why:** The payoff rule says every bullet maps to something delivered. A bullet with no deliverable is a promise the product breaks.

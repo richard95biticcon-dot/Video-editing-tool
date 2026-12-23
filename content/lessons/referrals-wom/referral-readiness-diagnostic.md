@@ -43,12 +43,14 @@ Hormozi's list tells you what could be improved. It does not tell you whether yo
 
 ```text
 Score 6-8 with no zero  ->  READY. Start asking (module 4 of this track).
+Three rows at 2, and a  ->  READY. Delivery has earned it; the missing
+zero only on referrals      piece is the ask.
 Anything else           ->  NOT YET. Fix the lever behind your lowest row.
 Tie for lowest          ->  Fix the one that comes first for the customer:
                             fit and expectations, then speed, then results.
 ```
 
-The tie-break matters. A customer who was the wrong fit, or was promised too much, cannot be rescued by faster delivery. And if unprompted referrals is your only low row, that is not a delivery problem: you are ready, and nobody has been asking.
+The tie-break matters. A customer who was the wrong fit, or was promised too much, cannot be rescued by faster delivery. The second line exists because a zero on unprompted referrals alone is not a delivery problem: the other three rows show the gap is there, and nobody has been asking.
 
 ## How to Apply It
 
@@ -91,8 +93,8 @@ Draw the four-row table on a sheet of paper and fill in the two numbers you can 
 ### Q1. A cleaning company scores 2, 2, 2 on the first three rows and 0 on unprompted referrals. What is the best reading?
 - [ ] Delivery is weak, so fix results before asking
 - [ ] The diagnostic is contradictory and should be rerun
-- [x] Delivery has earned referrals, but there is a zero only because nobody asks, so start asking
-- [ ] Offer a large cash reward, because customers clearly need paying
+- [x] Delivery has earned referrals; the zero means nobody asks, so start
+- [ ] Offer a large cash reward, because satisfied customers clearly need paying before they will talk
 
 **Why:** The three delivery rows are strong, so the gap exists. A zero on the proof row alone points to the missing ask, not to a delivery lever.
 

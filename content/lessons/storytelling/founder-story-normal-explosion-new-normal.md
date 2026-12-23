@@ -124,8 +124,8 @@ Set a timer for 15 minutes. Answer the three irritation prompts, then write the 
 **Why:** The final third should hand the spotlight to the customer. Achievements can stay as brief context, but the story still needs a new normal that faces the buyer.
 
 ### Q2. An accountant says she has no founder story because she simply left a large firm to work for herself. What should she do?
-- [ ] Skip the founder story and use only customer stories
-- [x] Find the specific moment of irritation that made the old way unacceptable and tell that
+- [ ] Skip the founder story altogether and rely on customer stories, since nothing dramatic happened
+- [x] Tell the specific moment of irritation that made the old way unacceptable
 - [ ] Borrow a more dramatic story from a client and adapt it
 - [ ] Describe her departure as a painful crisis to give the story stakes
 

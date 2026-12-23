@@ -107,7 +107,7 @@ Take your most important page. Write eight sub-questions using the five angles, 
 ### Q1. Your guide ranks third for its main query but never appears among the sources in AI answers on that topic. What is the most useful first move?
 - [ ] Add the main keyword to more headings on the guide
 - [ ] Publish a separate short page for every related phrase you can think of
-- [x] Map the narrower questions the answer would need and check whether your passages answer them on their own
+- [x] Map the narrower questions and check your passages answer them
 - [ ] Block AI crawlers until the answers start citing you
 
 **Why:** Answers are assembled from passages matched to fanned-out searches, so the gap is usually an unanswered or buried sub-question, not the head keyword.
@@ -124,6 +124,6 @@ Take your most important page. Write eight sub-questions using the five angles, 
 - [ ] The sub-question map has been proven correct and can be reused unchanged on every topic
 - [ ] The result is meaningless because the real sub-queries are not published
 - [ ] You can now forecast AI traffic from citation counts
-- [x] It is an encouraging direction from a small sample, so keep running the same prompts before treating it as settled
+- [x] It is an encouraging direction from a small sample; keep running the same prompts
 
 **Why:** The map is an inference and answers vary between runs; a fixed, repeated check is evidence that accumulates, not a proof from two readings.

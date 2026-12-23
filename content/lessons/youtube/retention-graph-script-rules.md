@@ -121,7 +121,7 @@ Open the retention graph for your most recent video with a stable curve. Mark th
 
 ### Q3. You find a tangent dip in one video. A creator in your niche says their tangents never cause dips. What should you do?
 - [x] Note the code, and make it a rule only if it shows up again in another of your own similar-length videos
-- [ ] Ignore your dip, since tangents evidently work in this niche
+- [ ] Ignore your dip, since that creator has shown tangents work for viewers in this niche and yours are the same people
 - [ ] Ban all tangents from every future script immediately
 - [ ] Copy that creator's video length so your curves match
 

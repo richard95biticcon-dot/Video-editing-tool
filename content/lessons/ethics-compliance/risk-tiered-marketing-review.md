@@ -64,7 +64,7 @@ Finally, spot-check green. Each month, pull a small sample of green pieces and c
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marlowe Botanics is a six-person skincare brand. Everything used to go to the founder, with a typical wait of three days, and urgent posts often went out unreviewed.
+*Hypothetical business; numbers are illustrative.* Saltmeadow Botanics is a six-person skincare brand. Everything used to go to the founder, with a typical wait of three days, and urgent posts often went out unreviewed.
 
 The team classifies last month's 40 pieces: 29 green, 9 amber, 2 red. So 29 of 40, about 73%, never needed a queue.
 
@@ -104,7 +104,7 @@ Take the last ten pieces of marketing you published. Next to each, write G, A or
 
 **Why:** Consistently clean work is a sign the pattern can be pre-approved. The change applies only to that type of piece, and the monthly spot-check confirms green stays clean.
 
-### Q3. An experienced copywriter is sure a new line saying a supplement "supports healthy blood pressure" is fine and wants to ship it as green to hit a deadline. What applies?
+### Q3. An experienced copywriter is sure a new line saying a sleep gummy "eases anxiety" is fine and wants to ship it as green to hit a deadline. What applies?
 - [x] It is red: a health claim goes to a lawyer or specialist regardless of how sure the author is
 - [ ] It is green, because the author is senior and takes responsibility
 - [ ] It is amber, because the wording is cautious

@@ -93,7 +93,7 @@ Five brewers from an online trade group see the page for five seconds.
 | --- | --- | --- |
 | What is this? | "A till system for the taproom" (three people), "some brewery app", "inventory software" | 3 |
 | Compare it to? | Two card-payment brands, "our POS", "not sure", "spreadsheets" | 2 |
-| Who is it for? | "Brewery owners" (four), "taproom managers" | 5 |
+| Who is it for? | "Brewery owners" (three), "head brewers", "taproom managers" | 5 |
 
 Nothing in the product is wrong. The taproom photo and a vague headline told three out of five people that this is a point-of-sale tool, which puts Caskline next to payment companies it cannot beat and hides the excise paperwork that brewers would pay for.
 
@@ -123,14 +123,14 @@ Fill in the three-line needed frame for your product. Then send a screenshot of 
 
 ### Q2. Why do you write the needed frame before running the test?
 - [ ] So you can read it to testers if they get stuck
-- [ ] Because testers need to see it next to the page
+- [ ] Because testers answer more precisely when they can see it next to the page
 - [ ] So the test takes less time
-- [x] So you grade answers against a fixed target instead of deciding afterwards that whatever they said was close enough
+- [x] So you grade answers against a fixed target, not a flexible one
 
 **Why:** A target written in advance keeps the scoring honest. Prompting testers with it would destroy the blank slate.
 
 ### Q3. All five outsiders give five completely different answers to "What is this?". What is the most accurate reading?
-- [x] The page supplies no clear frame at all, so each person guessed from a different clue
+- [x] The page supplies no clear frame, so each person guessed
 - [ ] The page is working because it appeals to many types of buyer
 - [ ] The frame is correct but the testers were not paying attention
 - [ ] You should average the answers and use the most common word

@@ -25,13 +25,13 @@ This track has taught you to be meaningfully different. A serious body of work s
 
 Al Ries and Jack Trout argue in *Positioning* that a brand wins by owning one idea in the buyer's mind that sets it apart from rivals. Most of this track descends from that view.
 
-Byron Sharp's *How Brands Grow*, drawing on research from the Ehrenberg-Bass Institute, challenges it. His core claims, as I understand them:
+Byron Sharp's *How Brands Grow*, drawing on research from the Ehrenberg-Bass Institute, challenges it. His core claims, in summary:
 
 - People who buy competing brands tend to describe them in similar terms. Perceived differentiation is weaker than marketers assume, and buyers do not need it in order to buy.
 - Brands grow mainly by reaching more buyers, including light and occasional ones, and by building **mental availability** (coming to mind in buying situations) and **physical availability** (being easy to find and buy).
 - What a brand needs is **distinctiveness**: consistent colours, shapes, names and other assets that make it recognisable as itself. That is different from a claim that it is better.
 
-A fair reading matters here. Sharp does not say products are identical or that what you offer is irrelevant. He says meaningful difference does less of the work than positioning theory claims. He also argues that the patterns he reports hold across many kinds of category, so the rule below is my judgment, not his.
+A fair reading matters here. Sharp does not say products are identical or that what you offer is irrelevant. He says meaningful difference does less of the work than positioning theory claims. He also argues that the patterns he reports hold across many kinds of category, so the rule below is this lesson's judgment, not his.
 
 ## The Upgrade
 
@@ -56,7 +56,7 @@ Score your purchase from the buyer's side: 0 for no, 1 for partly, 2 for yes.
 | 3-5 | 50% | 50% |
 | 6-8 | 80% | 20% |
 
-These percentages are starting points of my own to argue from, not research findings. Adjust them with your results.
+These percentages are this lesson's starting points to argue from, not research findings. Adjust them with your results.
 
 **Difference work** is what most of this track covers: alternatives research, proof, comparison material, sales conversations. **Distinctiveness work** is making and repeating recognisable assets, reaching people who are not yet in the market, and being present wherever the purchase happens.
 
@@ -119,7 +119,7 @@ Score your main purchase on the four questions. Then list last month's marketing
 - [ ] Nothing; more explanation always improves positioning
 - [x] Shift most effort to recognisable packaging, wider reach and presence at the point of purchase
 - [ ] Stop all marketing, since buyers see no differences
-- [ ] Raise the price so the purchase becomes more considered
+- [ ] Raise the price sharply so the purchase becomes more considered and the articles finally get read
 
 **Why:** A low score means buyers recognise more than they compare, so recall and availability do most of the work. A small share of effort still goes to one simple claim.
 
@@ -131,10 +131,10 @@ Score your main purchase on the four questions. Then list last month's marketing
 
 **Why:** This purchase scores high, and the firm is already being recognised and shortlisted. Losing at the comparison stage points to a weak or unproven difference.
 
-### Q3. Which statement represents Byron Sharp's argument most fairly?
-- [ ] Products in a category are identical, so what you sell is irrelevant
-- [ ] Positioning is the single most important driver of growth
-- [x] Buyers perceive less differentiation than marketers assume, and being distinctive and easy to recall and buy does more for growth
-- [ ] Distinctive assets only matter for luxury goods
+### Q3. A colleague reads a summary of Byron Sharp and concludes that buyers see no difference between brands, so what you sell does not matter and only the logo does. Which correction is fairest to his argument?
+- [ ] None; once a brand is recognisable, the offer behind it stops mattering
+- [ ] He is simply wrong, because owning a differentiating idea is the one thing that drives growth in every category
+- [x] He says perceived difference does less of the work than marketers assume, not that the offer is irrelevant
+- [ ] His argument applies only to luxury goods, so it can be set aside everywhere else
 
 **Why:** His claim concerns how much work perceived differentiation does compared with distinctiveness and availability. He does not claim products are the same or that the offer is unimportant.

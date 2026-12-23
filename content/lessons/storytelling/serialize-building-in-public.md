@@ -118,7 +118,7 @@ Fill in the season card for one attempt you will make in the next quarter. Then 
 ## Quiz
 
 ### Q1. Which goal works best as the spine of a season?
-- [ ] Become better known in the local fitness community this year
+- [ ] Become the best-known studio in the local fitness community by the end of this year
 - [ ] Share the daily reality of running a studio
 - [ ] Post every weekday for three months
 - [x] Fill all 40 places in the new morning class before it opens on 1 September
@@ -126,7 +126,7 @@ Fill in the season card for one attempt you will make in the next quarter. Then 
 **Why:** It is measurable, dated and can visibly fail, so there is an ending to wait for. A posting schedule or a vague aim gives followers no outcome to follow.
 
 ### Q2. After four episodes, your reach is climbing but the share of returning readers is falling. What does the decision rule suggest?
-- [x] Strengthen the one-line recap so new viewers can pick up the thread
+- [x] Strengthen the one-line recap for new viewers
 - [ ] End the season early because the story is not working
 - [ ] Invent a setback to raise the stakes
 - [ ] Stop posting the scoreboard number

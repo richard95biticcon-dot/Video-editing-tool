@@ -60,7 +60,7 @@ All-in pricing usually makes the headline number larger, so the first click can 
 | Checkout abandonment | Where fee shock shows up |
 | Refund and cancellation requests | Shock that arrived after payment |
 | Fee-related support contacts | The cost of explaining |
-| **Net completed orders per 1,000 visitors** | The decision metric |
+| **Net completed orders per 10,000 visitors** | The decision metric: completed orders minus refunded ones |
 
 Decide on the last row. If net orders hold or rise, the lower click rate was only measuring how many people you used to disappoint later.
 
@@ -118,7 +118,7 @@ Open your own checkout on your phone and buy your best-selling item up to the pa
 ## Quiz
 
 ### Q1. A yoga studio advertises a class pass at $60 and adds a $5 "booking fee" to every purchase at checkout. Under the fee audit, what should it do?
-- [ ] Keep $60 and mention the booking fee in the terms page
+- [ ] Keep $60 in the advert and explain the booking fee clearly on the terms page
 - [ ] Rename the charge so it sounds like a benefit
 - [x] Advertise the pass at $65, because no buyer can avoid the charge
 - [ ] Show the fee on the checkout page in larger type
@@ -134,9 +134,9 @@ Open your own checkout on your phone and buy your best-selling item up to the pa
 **Why:** A variable charge cannot go into one headline figure honestly, so the buyer gets an early estimate with the method and an exact number before committing to pay.
 
 ### Q3. After moving to all-in prices, product-page click-through falls 10 percent, while checkout abandonment, refunds and fee complaints all drop and net completed orders rise slightly. What is the sound reading?
-- [ ] The change failed, because the first click is the leading indicator
+- [ ] The change failed, because the first click is the leading indicator for everything after it
 - [ ] The result is inconclusive until click-through recovers
 - [ ] Revert the headline price and keep the unticked add-ons
-- [x] The change worked: the lost clicks were mostly buyers who used to drop out or ask for refunds later
+- [x] The change worked: the lost clicks were buyers who used to drop out later
 
 **Why:** The decision metric is net completed orders. A drop in early clicks alongside better completion and fewer refunds means the old price was attracting people it then lost.

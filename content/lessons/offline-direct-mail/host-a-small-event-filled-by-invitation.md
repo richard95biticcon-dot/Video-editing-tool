@@ -91,17 +91,17 @@ The third box matters. It makes the first two a real choice, and guests who feel
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Thornbury Grounds maintains landscapes for business parks and residential estates. It wants more contracts with managing agents.
+*Hypothetical business; all figures are illustrative.* Hollins Grounds maintains landscapes for business parks and residential estates. It wants more contracts with managing agents.
 
 **Purpose:** "This breakfast exists so that property managers responsible for estates with shared grounds can compare how they budget for grounds maintenance, by working through one anonymised budget together." That excludes facilities staff with no budget authority and suppliers.
 
-**Size:** two tables of ten. Six satisfied customers, twelve prospects, two Thornbury staff hosting.
+**Size:** two tables of ten. Six satisfied customers, twelve prospects, two Hollins staff hosting.
 
 **Funnel:** twelve prospect seats. Expected show rate of acceptors, 75 percent: 16 acceptances needed. Expected acceptance from a list of managers the firm has quoted for before, 25 percent: 64 invitations to mail.
 
 A printed card goes to 64 named managers, with a breakfast from 8:00 to 9:30 at a hotel near the business district and a reply-by date. After the email and calls, 15 accept and 11 attend.
 
-At the tables, each guest answers one question: "What line in your grounds budget surprises you most each year?" The customers talk freely, including one who mentions a complaint Thornbury handled slowly and then put right. Nobody presents.
+At the tables, each guest answers one question: "What line in your grounds budget surprises you most each year?" The customers talk freely, including one who mentions a complaint Hollins handled slowly and then put right. Nobody presents.
 
 The card offers a free site walk with a written list of the three largest avoidable costs. Six prospects tick the site walk, two ask for a call, three tick nothing.
 
@@ -125,21 +125,21 @@ Write the purpose sentence for one small event you could host in the next three 
 - [ ] 10
 - [ ] 25
 - [ ] 40
-- [x] About 63
+- [x] 63
 
 **Why:** Ten seats at an 80 percent show rate needs 12.5 acceptances, and at a 20 percent acceptance rate that takes about 63 invitations.
 
 ### Q2. A director wants to close the dinner with a 20-minute presentation of the company's services. What does this lesson recommend instead?
 - [ ] Shorten the presentation to ten minutes
 - [ ] Move the presentation to the start so guests can leave early
-- [x] Describe one modest next step and give each guest a card that includes a "nothing for now" option
+- [x] Describe one modest next step and hand each guest a card
 - [ ] Email the slides to all guests the next morning
 
 **Why:** A pitch from the front breaks the purpose guests came for, while a card with a real option to decline lets interested guests choose a next step without pressure.
 
 ### Q3. Which draft purpose would pass both of the lesson's tests?
-- [ ] A networking evening for local businesses
-- [x] A workshop where owners of independent dental practices rebuild their new-patient welcome sequence together
+- [ ] A relaxed networking evening where local business owners can meet each other and our team
+- [x] A workshop where independent dental practice owners rebuild their welcome sequence
 - [ ] An open house to showcase our new showroom
 - [ ] A customer appreciation dinner
 

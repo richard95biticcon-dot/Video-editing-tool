@@ -66,13 +66,13 @@ Fixes, in order: cut words from the line, split it into two, then hold it longer
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Good Lead Dog Training posts a 35-second video on stopping a dog pulling on the lead. The first version has auto-captions appearing one word at a time in the lower third, each key word in a different colour, and no title.
+*Hypothetical business; details are illustrative.* Second String Guitar Lessons posts a 35-second video on changing a guitar string. The first version has auto-captions appearing one word at a time in the lower third, each key word in a different colour, and no title.
 
-The trainer rebuilds it in tiers. Title, fixed near the top of the central block: "Stop lead pulling: the stop-and-wait drill". Captions move up into the middle-lower part of the safe block in two-line phrases. Correction catches two errors: "heel" had been transcribed as "heal", and "three metres" as "free metres". Emphasis shrinks from fourteen coloured words to three: "stop", "wait" and "slack lead".
+The teacher rebuilds it in tiers. Title, fixed near the top of the central block: "Change a guitar string: the lock-and-wind method". Captions move up into the middle-lower part of the safe block in two-line phrases. Correction catches two errors: "fret" had been transcribed as "threat", and "three turns" as "free turns". Emphasis shrinks from fourteen coloured words to three: "lock", "wind down" and "three turns".
 
 The screenshot check shows the original captions sat directly under one app's description text and the last word of each line ran beneath another app's button column. The new template clears both.
 
-For the read-it-once test, a neighbour watches muted. She gets the drill but misses one caption carrying two instructions at once. The trainer splits it into two captions and lets the footage of the dog waiting run a second longer.
+For the read-it-once test, a neighbour watches muted. She gets the method but misses one caption carrying two instructions at once. The teacher splits it into two captions and lets the close-up of the string locking run a second longer.
 
 ## Common Mistakes
 

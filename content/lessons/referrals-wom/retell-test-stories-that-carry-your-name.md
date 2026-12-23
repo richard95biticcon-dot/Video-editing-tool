@@ -140,7 +140,7 @@ Write one true customer story in the three-sentence template. Say it aloud to on
 
 ### Q1. Your retell scores are: brand 1 of 3, buyer type 3 of 3, benefit 3 of 3. What is the verdict?
 - [ ] Pass, because the total is 7 out of 9
-- [ ] Pass, because buyer type and benefit matter more than the name
+- [ ] Pass, because buyer type and benefit both scored full marks and matter more than the name
 - [x] Fail, because the brand must survive in at least two of three retellings
 - [ ] Inconclusive until you test with colleagues
 
@@ -150,7 +150,7 @@ Write one true customer story in the three-sentence template. Say it aloud to on
 - [x] Move the buyer type into the first five words and make it more concrete
 - [ ] Give the method a name containing your brand
 - [ ] Reduce the result to a single number
-- [ ] Add two more sentences of background about the customer
+- [ ] Add two more sentences of background about the customer so the type is unmistakable
 
 **Why:** The buyer type dropped, so that is the only element to fix. The rule moves it to the opening and makes it specific, and leaves the rest alone.
 

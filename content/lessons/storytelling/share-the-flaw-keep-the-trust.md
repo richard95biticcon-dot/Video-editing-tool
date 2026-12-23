@@ -88,7 +88,7 @@ Write down five real mistakes or weaknesses from your work. Mark each yes or no 
 ## Quiz
 
 ### Q1. A consultant who launched last month, with no case studies yet, wants to post about a big mistake from her first project. What does the filter say?
-- [ ] Post it now, because honesty always builds trust
+- [ ] Post it now, because an honest admission always builds trust with a new audience
 - [ ] Post it, but exaggerate the lesson learned
 - [ ] Never share it under any circumstances
 - [x] Hold it until the audience has seen evidence she can do the work
@@ -99,14 +99,14 @@ Write down five real mistakes or weaknesses from your work. Mark each yes or no 
 - [ ] Useful candour, because it relates to the buyer
 - [x] Staged vulnerability, because admitting it costs him nothing
 - [ ] Oversharing, because it is too personal
-- [ ] Polarity, because it will repel the wrong buyers
+- [ ] Polarity, because it will repel buyers who do not want that level of attention
 
 **Why:** A confession that flatters the teller fails the cost test. It is a boast shaped like a flaw, and skeptical readers recognize it.
 
-### Q3. A copywriter refuses to write for supplement brands and says so on her site. Under the filter, what is this?
+### Q3. A copywriter says on her site that she does not write technical manuals and names a specialist she refers that work to. Under the filter, what is this?
 - [x] A fenced limit that passes the filter and works as polarity
 - [ ] Oversharing that will reduce her enquiries
 - [ ] A flaw that should be hidden until after the sale
 - [ ] An unresolved flaw that fails question 2
 
-**Why:** It is a permanent, stated limit with clear relevance to buyers. It tells the wrong prospects to look elsewhere, which is what polarity is for.
+**Why:** It is a permanent, stated limit with a workaround and clear relevance to buyers. It tells the wrong prospects to look elsewhere, which is what polarity is for.

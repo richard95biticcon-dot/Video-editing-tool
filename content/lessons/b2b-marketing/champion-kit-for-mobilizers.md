@@ -56,13 +56,14 @@ Test: take any two pieces, hand them to two different people, and ask each what 
 Opens and downloads tell you little. The measure is **new roles surfaced**: count the distinct roles from the account that appear in the fourteen days after the kit is sent, such as a new person on a call, a reply-all, a named reviewer on the business case, or a first site visit from a new department.
 
 - **Two or more new roles:** the kit is travelling. Support the next internal meeting.
+- **One:** the kit has reached a single colleague. Ask the champion who else has to agree, and offer the piece written for that role.
 - **None:** ask the champion what happened when they shared it. Either the kit is not forwardable, or your contact is a friendly talker and not a mobilizer. That second answer is worth knowing early.
 
 ## How to Apply It
 
 1. **Check you have a mobilizer.** Ask for something that takes internal effort, such as "who else would need to see this, and could you introduce us?" A mobilizer does it or explains exactly why not.
 2. **Write the problem sentence with them.** Use their terms and their numbers. If they would not say it aloud to their director, rewrite it.
-3. **List the roles in the room** and one likely objection for each. Your champion knows these better than you do. The lesson Map the Buying Center covers the roles in detail.
+3. **List the roles in the room** and one likely objection for each. Your champion knows these better than you do. The lesson Map the Buying Center: Find Everyone Who Can Say Yes, No or Not Yet covers the roles in detail.
 4. **Build the four pieces** from the table above. Keep each one separable.
 5. **Hand it over as theirs.** Send editable files and say plainly: change anything, remove our name if it helps.
 6. **Count new roles at day fourteen** and act on the rule above.
@@ -95,15 +96,15 @@ Pick one open opportunity. Write the problem sentence in the champion's words, n
 ## Quiz
 
 ### Q1. Your contact loves the product, answers every email and takes every call, but in two months has never introduced a colleague. What should you conclude?
-- [ ] They are a strong mobilizer who needs more product detail
-- [x] They may be a friendly talker; test with a request that needs internal effort before building a kit around them
+- [ ] They are a strong mobilizer who simply needs more product detail before introducing anyone
+- [x] They may be a friendly talker; test them with a request that takes internal effort
 - [ ] The buying group has only one member
 - [ ] The kit should be longer
 
 **Why:** Mobilizers are defined by getting colleagues to act, not by being accessible. A small ask that costs internal effort reveals which kind of contact you have.
 
 ### Q2. A team writes one message on cost savings for finance, another on staff morale for HR and a third on security for IT, each presented as the main reason to buy. What is the likely result?
-- [ ] Faster consensus, because everyone hears what they care about
+- [ ] Faster consensus, because each stakeholder hears the reason they personally care about most
 - [ ] No effect either way
 - [ ] Higher email open rates and therefore a shorter cycle
 - [x] The stakeholders compare notes and find they do not agree on what the project is for

@@ -91,7 +91,7 @@ Add a concentration check each quarter: when any one medium supplies more than a
 
 **Step three: radio.** A local station with an older audience, eight weeks at the same offer, with a spoken code word. Radio needs repetition, so the owner commits $7,200, twice the minimum. Result: 42 bookings, or $171 each. Above $144: **stop**, logged with the script and schedule so a future retest changes something specific.
 
-A year on, mail supplies 55 percent of bookings, inserts 25 percent and print 15 percent. A postage increase would now hurt, not threaten.
+A year on, mail supplies 55 percent of bookings, inserts 25 percent and print 15 percent, with the rest from referrals. A postage increase would now hurt, not threaten.
 
 ## Common Mistakes
 
@@ -116,9 +116,9 @@ List where your last 50 new customers came from and work out each medium's share
 **Why:** $215 falls between 80 and 120 percent of $200, the hold band, which calls for one controlled retest.
 
 ### Q2. Mail brings 90 percent of your customers and works well. You have budget for one new test. Which choice fits the expansion order?
-- [x] Run your proven mail offer as an insert in a publication your market reads, with its own tracking
+- [x] Run your proven mail offer as a keyed insert in a publication your market reads
 - [ ] Buy a month of billboards to build awareness
-- [ ] Split the budget equally across radio, print and outdoor
+- [ ] Split the budget equally across radio, print and outdoor so no single medium dominates again
 - [ ] Write a fresh offer for a TV spot
 
 **Why:** Inserts are the next most measurable medium, and keeping the offer fixed isolates the medium as the only change.
@@ -127,6 +127,6 @@ List where your last 50 new customers came from and work out each medium's share
 - [ ] Take it, since any test teaches something
 - [ ] Take it but judge it on how many people mention hearing the ad
 - [ ] Take it and change the offer to suit radio
-- [x] Decline for now, because the budget is far below the roughly $12,000 a meaningful test would need
+- [x] Decline for now; a meaningful test needs roughly $12,000
 
 **Why:** At 30 times the allowable cost, the test needs about $12,000; a quarter of that cannot produce a result you could trust either way.

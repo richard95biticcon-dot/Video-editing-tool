@@ -78,19 +78,19 @@ Implication is only fair when the parts are true and the sum is one you would be
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Northgate Physio is a two-therapist clinic that treats runners. Its Instagram caption about a patient, shared with her permission, originally read:
+*Hypothetical business; details are illustrative.* Slipstream Swim School teaches adults who never learned to swim. Its Instagram caption about a student, shared with her permission, originally read:
 
-> Dana was devastated when knee pain forced her to stop running. She felt like she had lost part of her identity. After eight weeks with us she was overjoyed to be back. It just shows that the right rehab plan changes everything. Thinking about getting help? We'd love to hear from you.
+> Mira was ashamed that she still could not swim at 41. She felt like she was missing part of her children's summers. After eight weeks with us she was overjoyed to be in the water. It just shows that the right teacher changes everything. Thinking about learning? We'd love to hear from you.
 
-The edit pass finds three emotions ("devastated", "lost part of her identity", "overjoyed"), one moral ("it just shows") and an ending that implies the one thing that should be stated.
+The edit pass finds three emotions ("ashamed", "missing part of her children's summers", "overjoyed"), one moral ("it just shows") and an ending that implies the one thing that should be stated.
 
-The therapist, Ife, asks Dana what she actually did during those weeks. The rewrite:
+The teacher, Ife, asks Mira what she actually did before and during those weeks. The rewrite:
 
-> In March, Dana moved her running shoes from the hallway to the top shelf of the wardrobe, so she would stop seeing them. She kept paying for her race entry anyway. Week three with us, she did four minutes on the treadmill and asked to do it again. Week eight, the shoes were back by the door, and there was mud on them.
+> Every summer, Mira sat at the shallow end with the towels on her lap and her sandals on, while her children swam. In March she bought a swimsuit anyway. Week three with us, she floated on her back for four seconds and asked to do it again. Week eight, her sandals were under the changing-room bench, and her hair was wet.
 >
-> If a knee or hip has stopped you running: tap "Book" in our profile and choose "Runner assessment". It is 45 minutes with Ife or Sam, costs $85, and you leave with a written plan whether or not you come back.
+> If you never learned to swim: tap "Book" in our profile and choose "Adult first lesson". It is 45 minutes one-to-one with Ife or Sam, costs $85, and you leave with a written practice plan whether or not you come back.
 
-Ife shows the first paragraph to her neighbour, who says, "She'd given up, and then she hadn't." That is the deleted moral, reached without being told. The second paragraph implies nothing: action, what happens, cost.
+Ife shows the first paragraph to her neighbour, who says, "She'd been sitting it out, and then she got in." That is the deleted moral, reached without being told. The second paragraph implies nothing: action, what happens, cost.
 
 ## Common Mistakes
 
@@ -109,7 +109,7 @@ Choose one customer story of under 150 words. Highlight every feeling word, mora
 ### Q1. After you delete "this proves consistency beats intensity" from a story, an outsider says the takeaway is "the coach seems nice". What should you do?
 - [ ] Put the deleted sentence back so the point is clear
 - [ ] Add a bolder call to action to compensate
-- [x] Add the missing fact or action that would lead a reader to the intended conclusion
+- [x] Add the fact or action the story is missing
 - [ ] Shorten the story further so there is less to misread
 
 **Why:** A failed stranger test means the story is short of a part; restoring the moral hands over the total without fixing the sum.

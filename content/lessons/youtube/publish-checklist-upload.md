@@ -73,7 +73,7 @@ Disclosure rules and platform labels differ by country and change over time. Tre
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerpath is a five-person startup selling payroll software to restaurants. Marketing lead Ines publishes a tutorial, "How to Run Payroll for Tipped Staff," late on a Friday. On Monday she finds that the description link to the free tip-pooling calculator has a typo in the address, the end screen still shows the template's default video, and no pinned comment exists. The video had about 900 views over the weekend and the calculator page recorded none from YouTube.
+*Hypothetical business; numbers are illustrative.* Ledgerpath is a five-person startup selling payroll software to restaurants. Marketing lead Katya publishes a tutorial, "How to Run Payroll for Tipped Staff," late on a Friday. On Monday she finds that the description link to the free tip-pooling calculator has a typo in the address, the end screen still shows the template's default video, and no pinned comment exists. The video had about 900 views over the weekend and the calculator page recorded none from YouTube.
 
 She builds the checklist. From the starting list she removes the playlist line, because her uploads go to a default playlist automatically, and adds one from her own history: "Product screens shown match the current version of the app." That makes thirteen.
 
@@ -94,7 +94,7 @@ Open your most recent video in a signed-out browser window and run the five paus
 ## Quiz
 
 ### Q1. You are deciding whether "select the video language" deserves a line. You set it correctly every time without thinking, and a mistake there has never caused a problem. What should you do?
-- [ ] Add it, because a complete list is safer
+- [ ] Add it, because a complete list that covers every upload field is the safer choice
 - [x] Leave it off, because it fails both tests for earning a line
 - [ ] Add it to the after-live pause point instead
 - [ ] Add it now and review in a year

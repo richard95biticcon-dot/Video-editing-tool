@@ -34,7 +34,7 @@ This lesson is educational, not legal advice. Check the rules in each market you
 
 ## The Upgrade
 
-The laws say clear, express and simple. They do not tell a small team what the screens should look like or how to know if the flow is working. This standard does.
+Clear, express and simple are the legal words. A small team still has to decide what each screen shows and how to tell whether the flow is working. The standard below, this lesson's own, covers both.
 
 ### The renewal-flow standard
 
@@ -62,7 +62,7 @@ Trapped-customer rate =
   / renewal charges in the period
 ```
 
-Each of the three is a customer who wanted out and could not get out by the front door. The formula is this lesson's own convention, not an industry standard; watch the trend.
+Each of the three is a customer who wanted out and could not get out by the front door. One customer can appear in more than one count, so read it as a signal, not a headcount. The formula is this lesson's own convention, not an industry standard; watch the trend.
 
 ## How to Apply It
 
@@ -75,13 +75,13 @@ Each of the three is a customer who wanted out and could not get out by the fron
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Reformer streams pilates classes for $24 a month after a 14-day free trial. Sign-up takes three steps: choose a plan, create an account, enter a card. The renewal terms are behind a terms link. Cancelling means emailing support, answering a reply that asks why, receiving two discount offers in turn, and confirming by email again: five steps, in a different channel.
+*Hypothetical business; numbers are illustrative.* Larkhill Stock is a stock-photo library that charges $24 a month after a 14-day free trial. Sign-up takes three steps: choose a plan, create an account, enter a card. The renewal terms are behind a terms link. Cancelling means emailing support, answering a reply that asks why, receiving two discount offers in turn, and confirming by email again: five steps, in a different channel.
 
 Last month there were 1,000 renewal charges, 9 chargebacks, 41 refund requests within seven days and 63 tickets asking how to cancel.
 
 Trapped-customer rate: (9 + 41 + 63) / 1,000 = 113 / 1,000 = 11.3%.
 
-The owner makes four changes. A line next to the pay button reads: free for 14 days, then $24 a month from the date shown until you cancel, which you can do in account settings. A reminder goes out three days before the trial ends. A cancel button appears in account settings and takes two steps: choose cancel, then confirm. One save offer remains, a pause for a month, with a decline button the same size.
+The owner makes four changes. A line next to the pay button reads: free for 14 days, then $24 a month from the date shown until you cancel, which you can do in account settings. A reminder goes out three days before the trial ends. A cancel button appears in account settings and takes two steps: choose cancel, then confirm. The confirm screen carries the one remaining save offer, a pause for a month, and its decline button is the same size and completes the cancellation.
 
 Two months later, on another 1,000 renewals: 2 chargebacks, 12 refund requests, 8 tickets. Rate: 22 / 1,000 = 2.2%.
 
@@ -120,6 +120,6 @@ Screen-record yourself cancelling your own subscription on a phone, starting fro
 - [ ] 0.5%, so the flow is healthy
 - [ ] 2.5%, so only refunds need attention
 - [ ] 10%, so prices should be lowered
-- [x] 5%, so a meaningful share of renewals reach people who wanted out and the reminder and cancellation path need review
+- [x] 5%, so the reminder and cancellation path need review
 
 **Why:** (10 + 50 + 40) / 2,000 = 100 / 2,000 = 5%, and all three signals point to customers who could not easily leave before being charged.

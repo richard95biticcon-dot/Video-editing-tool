@@ -73,7 +73,7 @@ If high-scoring videos land below median again and again, the fault lies in the 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Saltmarsh Soap Co. sells handmade soap online. Its founder, Noor, mostly posts short educational videos about skin and ingredients. In week two a quick clip of her cutting a marbled loaf into bars, filmed as an afterthought with no hook or point, reaches 210,000 views. Her usual videos reach about 2,000.
+*Hypothetical business; numbers are illustrative.* Marram Soap Co. sells handmade soap online. Its founder, Noor, mostly posts short educational videos about skin and ingredients. In week two a quick clip of her cutting a marbled loaf into bars, filmed as an afterthought with no hook or point, reaches 210,000 views. Her usual videos reach about 2,000.
 
 The tempting conclusion is that education does not work and cutting videos do. She runs the batch review instead.
 
@@ -108,7 +108,7 @@ List your last ten videos with their views. Calculate the median, count how many
 
 ### Q2. Batch one: median 2,000, best video 300,000. Batch two: median 3,100, best video 9,000. Which batch shows stronger evidence of improving skill?
 - [ ] Batch one, because of the viral video
-- [x] Batch two, because the typical video performed better
+- [x] Batch two, because its median is higher
 - [ ] Neither; only total views matter
 - [ ] Batch one, because its average is far higher
 

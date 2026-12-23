@@ -79,18 +79,18 @@ The long version covers her career, why she signed up, how centring clay works, 
 The owner cuts in order. Career and reasons for joining: gone. The explanation of centring: gone. The teaching philosophy and the instructor's name: gone. The line saying she felt proud: gone. The closed-eyes moment stays.
 
 ```text
-For three weeks, every bowl Dana threw folded in on itself.
+For three weeks, every bowl Ruth threw folded in on itself.
 In week four her instructor said, "Close your eyes and stop checking."
 She drinks her coffee from that lopsided mug at her desk every morning.
 ```
 
-First inference test, on the owner's neighbour: he says the change is "she finally made a mug" but cannot say why it matters. Following the rule, one stake detail goes back into the before sentence: "Dana, an accountant who had not made anything by hand since school, watched every bowl fold in on itself for three weeks." A second reader now answers both questions: she stopped controlling it, and it matters because she had decided she was not a person who makes things.
+First inference test, on the owner's neighbour: he says the change is "she finally made a mug" but cannot say why it matters. Following the rule, one stake detail goes back into the before sentence: "Ruth, an accountant who had not made anything by hand since school, watched every bowl fold in on itself for three weeks." A second reader now answers both questions: she stopped controlling it, and it matters because she had decided she was not a person who makes things.
 
 The subject-line version uses the moment alone: *"Close your eyes and stop checking"*.
 
 ## Common Mistakes
 
-- **Summarising instead of compressing.** "Dana struggled at first but succeeded" keeps the outline and loses the moment. Keep one real instant instead of an overview.
+- **Summarising instead of compressing.** "Ruth struggled at first but succeeded" keeps the outline and loses the moment. Keep one real instant instead of an overview.
 - **Cutting the moment to save space.** It is the most expensive-looking sentence, so it gets trimmed first. Protect it and cut backstory instead.
 - **Ending on a moral.** "It shows anyone can learn" tells the reader what to think. End on the action and let them add it up.
 - **Testing on a colleague.** Anyone who knows the long version fills the gaps from memory. Use a person with no context.
@@ -105,14 +105,14 @@ Pick one customer or founder story you already have in long form. Underline the 
 ### Q1. Your three-sentence story must lose 15 more words to fit a slide. What do you cut first?
 - [ ] The spoken line in the moment sentence, because dialogue is long
 - [ ] The after sentence, because the audience can guess the ending
-- [x] Any remaining backstory in the before sentence, such as how long the person has been in their job
+- [x] Any backstory left in the before sentence, such as job tenure
 - [ ] The person, replacing them with "a customer"
 
 **Why:** Backstory is first in the compression order because readers infer a past easily. The moment is never cut, and the after action is what lets them feel the change.
 
 ### Q2. A no-context reader says, "Her bowls stopped collapsing," but shrugs when asked why that matters. What does the decision rule tell you to do?
-- [ ] Add a closing sentence that states the lesson
-- [x] Restore one detail that shows what was at stake for her, then test again with a new reader
+- [ ] Add a closing sentence that states the lesson, so the next reader cannot miss it
+- [x] Restore one detail showing what was at stake, then test on a new reader
 - [ ] Put the paragraph about her background back in
 - [ ] Rewrite the moment sentence to be more dramatic
 

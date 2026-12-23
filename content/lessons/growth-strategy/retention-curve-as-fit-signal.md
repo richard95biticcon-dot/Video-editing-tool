@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Take a group of customers who started in the same period and follow what share of them is still active as time passes. If that line levels off above zero, some people have made you a habit and you have something worth growing. If it keeps sliding toward zero, every new customer is a temporary one, and no amount of acquisition will fix that.
+Take a group of customers who started in the same period, called a cohort, and follow what share of them is still active as time passes. If that line levels off above zero, some people have made you a habit and you have something worth growing. If it keeps sliding toward zero, every new customer is a temporary one, and no amount of acquisition will fix that.
 
 ## The Baseline
 
@@ -28,7 +28,7 @@ He also notes that what counts as good retention depends on the kind of business
 
 ## The Upgrade
 
-Schultz draws on consumer apps that people open daily and that record every visit. A consultant, a store or a subscription box has neither daily use nor an analytics team. Three adjustments make the curve usable anywhere.
+Schultz draws on consumer apps that people open daily and that record every visit. A consultant, a store or a subscription box has neither daily use nor an analytics team. The fixes below cover the interval, the tooling and the reading.
 
 ### 1. Set the interval by natural frequency
 
@@ -36,10 +36,11 @@ Measure in the unit your customers actually live in. Find the typical gap betwee
 
 | Typical gap between purchases or uses | Interval |
 | --- | --- |
-| Days | Week |
-| Three to six weeks | Month |
+| Up to a week | Week |
+| Two to four weeks | Month |
+| Five to seven weeks | Two months |
 | Two to three months | Quarter |
-| Once a year (tax return, annual service) | Year |
+| Longer, up to once a year (tax return, annual service) | Year |
 
 Too short an interval makes loyal customers look gone because they simply were not due yet. If you are unsure, go one size longer.
 
@@ -79,21 +80,21 @@ One more check. If different cohorts have different shapes, ask what changed: us
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Aquatics is an online store selling fish food, filter media and water treatments. The owner has no analytics tool, only an order export.
+*Hypothetical business; numbers are illustrative.* Wagtail Grooming is a dog-grooming salon with two groomers. The owner has no analytics tool, only the appointment export from her booking system.
 
-Among repeat buyers, the middle gap between orders is seven weeks, so she picks two-month periods. She builds three cohorts.
+Among returning clients, the middle gap between appointments is seven weeks, so she picks two-month periods. She builds three cohorts.
 
 | Cohort | Size | Period 1 | Period 2 | Period 3 | Period 4 |
 | --- | --- | --- | --- | --- | --- |
 | January-February | 80 | 34 (43%) | 26 (33%) | 22 (28%) | 21 (26%) |
 | March-April | 95 | 39 (41%) | 30 (32%) | 26 (27%) | — |
-| May-June (40 percent off sale) | 140 | 29 (21%) | 17 (12%) | — | — |
+| May-June (40 percent off voucher) | 140 | 29 (21%) | 17 (12%) | — | — |
 
-The first cohort loses ten points, then five, then two. It is flattening at about a quarter of customers, and the second cohort is tracing the same path. That is a core of buyers who keep a tank and keep coming back.
+The first cohort loses ten points, then five, then two. It is flattening at about a quarter of customers, and the second cohort is tracing the same path. That is a core of clients who have made the salon their regular groomer.
 
-The third cohort is different. It was her biggest ever, brought in by a heavy discount promoted through a deals site, and it is falling roughly twice as fast with only two readings so far. She labels it "too early, but worse".
+The third cohort is different. It was her biggest ever, brought in by a discount voucher promoted through a deals site, and it is keeping half as many clients or fewer at each reading, with only two readings so far. She labels it "too early, but worse".
 
-Her actions: look up what the 21 remaining January customers have in common (most bought a filter on their first order, not just food), keep acquiring at a modest pace through the channels behind the first two cohorts, and hold off on repeating the sale until the May-June line has two more readings.
+Her actions: look up what the 21 remaining January-February clients have in common (most own dogs whose coats need regular clipping, not an occasional wash), keep acquiring at a modest pace through the channels behind the first two cohorts, and hold off on repeating the voucher until the May-June line has two more readings.
 
 ## Common Mistakes
 
@@ -110,12 +111,12 @@ Take your first twenty or more customers from a period at least four intervals a
 ## Quiz
 
 ### Q1. A hair salon charts monthly retention and sees only 30 percent of new clients return in month one, yet the chairs are full of regulars. Clients typically rebook every eight to ten weeks. What is the most likely explanation?
-- [x] The interval is too short, so clients who are not yet due are being counted as lost
+- [x] The interval is shorter than the gap between visits
 - [ ] The salon has no product-market fit
 - [ ] The regulars must come from an earlier cohort that behaves differently
 - [ ] Retention cannot be measured for service businesses
 
-**Why:** The interval should match the natural gap between visits. With an eight-to-ten-week cycle, a quarterly interval would show the returning clients a monthly chart misses.
+**Why:** Clients who are not yet due are being counted as lost. The interval should match the natural gap between visits. With an eight-to-ten-week cycle, a quarterly interval would show the returning clients a monthly chart misses.
 
 ### Q2. A cohort of 120 customers shows 50, 35, 24, 17 and 12 percent active over five periods. What should the owner do?
 - [ ] Increase ad spend, since half the customers came back at first
@@ -123,12 +124,12 @@ Take your first twenty or more customers from a period at least four intervals a
 - [x] Pause paid acquisition and investigate why customers leave and why the few stay
 - [ ] Switch to a longer interval to make the curve look flatter
 
-**Why:** The cohort is large enough and has enough history, and it loses about a third of what remains every period with no sign of levelling. That is the still-falling shape, and acquisition will not repair it.
+**Why:** The cohort is large enough and has enough history, and it loses about three-tenths of what remains every period with no sign of levelling. That is the still-falling shape, and acquisition will not repair it.
 
 ### Q3. Your two oldest cohorts flatten at about 30 percent. A newer, larger cohort from a giveaway promotion is at 9 percent after two periods. What is the best reading?
 - [ ] The business has lost its fit
 - [ ] The newest cohort proves the earlier ones were a fluke
-- [ ] Average the three cohorts to get the true retention rate
-- [x] Fit holds for customers acquired the earlier way; the giveaway is bringing in people who do not stay
+- [ ] Average the three cohorts, weighted by size, to get the true retention rate
+- [x] The giveaway is bringing in people who do not stay
 
-**Why:** When cohorts differ in shape, the usual cause is how they were acquired. Keep them separate and judge the source, not the whole business, by the weak cohort.
+**Why:** When cohorts differ in shape, the usual cause is how they were acquired. Fit still holds for customers acquired the earlier way, so keep the cohorts separate and judge the source, not the whole business, by the weak one.

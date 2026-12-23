@@ -103,7 +103,7 @@ Take your single most-used differentiating claim. Write the four lines of the ma
 - [ ] Locked; keep it as the headline
 - [x] Leaning; use it as a supporting pillar with proof, not as the lead
 - [ ] Copyable; delete it from all materials
-- [ ] It cannot be graded without revenue data
+- [ ] It cannot be graded until you know how much revenue the claim brings in
 
 **Why:** There is a distinct activity but no trade-off, so a rival can match it by spending. It is worth keeping with proof, but it should not carry the position.
 
@@ -117,7 +117,7 @@ Take your single most-used differentiating claim. Write the four lines of the ma
 
 ### Q3. You cannot fill in the activities line for a claim your sales team loves. What is the right response?
 - [x] Treat it as not yet true: either build the activities or stop making the claim
-- [ ] Keep the claim and write stronger copy around it
+- [ ] Keep the claim, since sales relies on it, and ask for stronger, more specific copy around it
 - [ ] Ask an AI tool to generate plausible activities
 - [ ] Move it to the headline so it gets tested
 

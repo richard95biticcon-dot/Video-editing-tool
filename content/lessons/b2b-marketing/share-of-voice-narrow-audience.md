@@ -111,7 +111,7 @@ Write your segment in one sentence with a headcount, choose an exposure assumpti
 ## Quiz
 
 ### Q1. Your budget test returns a cost of presence twice your budget. What should you change?
-- [ ] Halve the exposures per person so the sum fits
+- [ ] Halve the exposures per person per month, so the sum fits inside the budget
 - [ ] Move to cheaper placements outside the segment
 - [ ] Run the plan for six months and stop
 - [x] Halve the segment by tightening its definition
@@ -121,7 +121,7 @@ Write your segment in one sentence with a headcount, choose an exposure assumpti
 ### Q2. Three quarters in, 80 percent of listed accounts are getting planned exposures, but share of search has not moved. What does the decision rule point to?
 - [ ] The segment is too wide
 - [x] Presence is adequate, so review whether the message is memorable and tied to the brand
-- [ ] Share of search is meaningless and should be dropped
+- [ ] Share of search is meaningless for a segment this small and should be dropped from the report
 - [ ] Double the exposures immediately
 
 **Why:** Reach is on target, so the weight is there. Flat brand interest with good presence suggests the creative is not building memory.

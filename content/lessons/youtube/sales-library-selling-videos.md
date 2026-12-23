@@ -118,7 +118,7 @@ Write down the five questions you were asked in your last three sales conversati
 ### Q2. Which planned video is the best candidate for the main upload feed?
 - [x] What makes a kitchen renovation cost more or less than expected
 - [ ] What happens after you submit our enquiry form
-- [ ] Meet Dana, your project manager
+- [ ] Meet Joss, your project manager
 - [ ] Proof behind our on-time completion claim
 
 **Why:** A general cost question is something strangers search for and would choose, so it passes the feed rule; the other three matter only to people already evaluating the company.

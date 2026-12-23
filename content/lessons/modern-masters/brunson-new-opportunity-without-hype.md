@@ -112,7 +112,7 @@ Copy the headline and first screen of your main sales page into a document. Unde
 
 ## Quiz
 
-### Q1. You sell a meal-planning app. Buyers in reviews say they have tried "five apps that all claimed to be a whole new way to eat." Which framing fits best?
+### Q1. You sell a meal-planning app. Buyers in reviews say they have tried "five apps, each with its own secret system, that all claimed to be a whole new way to eat." Which framing fits best?
 - [ ] A bolder claim that this one truly is the new way
 - [ ] A newly coined name for your recipe filter
 - [ ] New-opportunity framing built around a leader and a cause

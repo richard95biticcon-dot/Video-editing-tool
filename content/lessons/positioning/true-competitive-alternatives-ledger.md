@@ -70,7 +70,7 @@ If it shows up in three or more records, it is a bucket. Note what buyers say we
 
 1. **List your last 20 to 30 deals and sign-ups** in a sheet, one row each, won and lost.
 2. **Fill "used before" and "also considered"** from call notes, emails and form answers. Where you have no record, ask: send a two-question message to recent buyers.
-3. **Mark fans.** If you have run the fan filter from Start With Your Happiest Customers, flag those rows; their answers carry the most weight when two buckets are close.
+3. **Mark fans.** If you have run the fan filter from the lesson Start With Your Happiest Customers: A Fan Filter for Finding Your Real Position, flag those rows; their answers carry the most weight when two buckets are close.
 4. **Group into buckets** and tally both columns.
 5. **Apply the keep rules.** Strike anything under three mentions.
 6. **Run the AI assistant check** on the next ten conversations and add the results.
@@ -78,23 +78,23 @@ If it shows up in three or more records, it is a bucket. Note what buyers say we
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Plainpage is a two-person service that writes grant applications for small arts charities at a fixed fee of $1,800 per application. Its website compares it with three larger grant consultancies.
+*Hypothetical business; numbers are illustrative.* Plainpage is a two-person service that writes tender responses for small electrical contractors bidding for public-sector work, at a fixed fee of $1,800 per bid. Its website compares it with three larger bid consultancies.
 
 The founders pull 24 recent enquiries: 15 won, 9 lost. The tally:
 
 | Bucket | Used before | Also considered | Total |
 | --- | --- | --- | --- |
-| Director writes it on evenings and weekends | 13 | 4 | 17 |
-| Skip the fund altogether | 5 | 6 | 11 |
-| Volunteer or board member drafts it | 4 | 3 | 7 |
+| Owner writes it on evenings and weekends | 13 | 4 | 17 |
+| Skip the tender altogether | 5 | 6 | 11 |
+| Office manager or estimator drafts it | 4 | 3 | 7 |
 | Drafting with an AI assistant | 2 | 5 | 7 |
-| Larger grant consultancy | 0 | 2 | 2 |
+| Larger bid consultancy | 0 | 2 | 2 |
 
-The consultancies on the website fall below the three-record line and move to one-offs. The real alternatives are an exhausted director, not applying at all, a volunteer, and an AI draft.
+The consultancies on the website fall below the three-record line and move to one-offs. The real alternatives are an exhausted owner, not bidding at all, a member of office staff, and an AI draft.
 
-The AI bucket only reached seven after the founders started asking the question. The buyers' explanations were consistent: the draft read well but did not match the funder's scoring criteria, and nobody had time to gather the budget and evidence attachments.
+The AI bucket only reached seven after the founders started asking the question. The buyers' explanations were consistent: the draft read well but did not answer the buyer's scoring criteria, and nobody had time to gather the certificates, method statements and references that had to be attached.
 
-That reshapes the comparison. Plainpage stops arguing it is more personal than big consultancies and starts from the director's lost evenings and from the parts of an application a generic draft leaves undone.
+That reshapes the comparison. Plainpage stops arguing it is more personal than big consultancies and starts from the owner's lost evenings and from the parts of a bid a generic draft leaves undone.
 
 ## Common Mistakes
 
@@ -111,7 +111,7 @@ Create a sheet with four columns: deal, won or lost, used before, also considere
 ## Quiz
 
 ### Q1. Your ledger of 25 deals shows "spreadsheet and email" in 16 records and the rival you talk about most in 2. What should your position treat as the primary alternative?
-- [ ] The rival, because it is a real product and a spreadsheet is not
+- [ ] The rival, because it is a real product with a sales team and a spreadsheet is not
 - [x] Spreadsheet and email, because it is what most buyers would actually do
 - [ ] Both equally, to be safe
 - [ ] Neither, until you have 100 deals
@@ -119,10 +119,10 @@ Create a sheet with four columns: deal, won or lost, used before, also considere
 **Why:** The ledger ranks by frequency, and a workaround counts the same as a product. With two mentions the rival does not even meet the three-record rule.
 
 ### Q2. After grouping you have nine buckets, each with two to four mentions. What does this most likely mean?
-- [ ] Your market has nine serious competitors
+- [ ] Your market is fragmented, with nine serious competitors to track
 - [ ] You need to position against all nine
 - [ ] The ledger method does not work for your business
-- [x] Your buckets are too narrow and should be merged by what the buyer is really doing
+- [x] Your buckets are too narrow and should be merged
 
 **Why:** Buckets describe kinds of alternative, not individual tools or brands. Nine thin buckets usually collapse into three to five once you group by behaviour.
 

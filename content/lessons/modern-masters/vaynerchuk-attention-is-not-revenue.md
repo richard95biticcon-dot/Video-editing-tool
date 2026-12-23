@@ -124,16 +124,16 @@ Write down the marketing hours you truly had in each of the last four weeks and 
 **Why:** Four hours times 0.7 is 2.8, divided by two hours per piece is 1.4, rounded down to one. The buffer is what keeps the promise in a bad week.
 
 ### Q2. A fitness studio's views have tripled over three months, while sign-ups, branded searches and content-cited inquiries are unchanged. What should it do?
-- [ ] Double posting frequency to capitalise on momentum
+- [ ] Double posting frequency to capitalise on the momentum while views are rising
 - [ ] Stop publishing, since content clearly does not work
-- [x] Keep the cadence and change the content's subject or its next step so it draws likely customers
+- [x] Keep the cadence and change the content's subject or next step
 - [ ] Add two more platforms
 
 **Why:** Rising views with flat bridges means the attention is not from, or not moving, potential buyers. The rule is to change what the content is about or asks for, not the volume.
 
 ### Q3. Which criticism of the high-output model is most relevant to a camera-shy owner of a two-person repair business?
-- [x] The model was demonstrated with a production team and a personality-led brand, which this business does not have
-- [ ] Patience is never required in marketing
+- [x] It was demonstrated with a production team and a personality-led brand
+- [ ] Patience is never required in marketing, so a slow start means the model has failed
 - [ ] Attention has no value for local businesses
 - [ ] Short video is no longer watched
 

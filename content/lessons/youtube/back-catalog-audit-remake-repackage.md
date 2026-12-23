@@ -72,15 +72,15 @@ Each quarter record two numbers: the share of total views, and the share of tagg
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Spoke and Sprocket is a neighborhood bicycle repair shop that sells tune-up bookings and a mail-order tool kit. Its channel holds 84 videos older than 90 days.
+*Hypothetical business; numbers are illustrative.* Bobbin and Thread is a neighborhood sewing shop that sells machine-servicing bookings and a mail-order starter kit. Its channel holds 84 videos older than 90 days.
 
-The audit sorts them into 11 compounding, 9 decaying, 14 sleepers and 50 dead. Ranking the compounding group shows that two videos, on fixing a slipping chain and adjusting disc brakes, produce more than half of that group's recent views.
+The audit sorts them into 11 compounding, 9 decaying, 14 sleepers and 50 dead. Ranking the compounding group shows that two videos, on fixing skipped stitches and adjusting thread tension, produce more than half of that group's recent views.
 
-Three findings stand out. Both top videos still link to a tool kit the shop stopped selling a year ago. A sleeper on truing a wheel holds viewers well above the channel median but has a thumbnail showing only a wheel in a stand. And a once-popular video on choosing a commuter bike has lost half its views because every model in it has been replaced.
+Three findings stand out. Both top videos still link to a starter kit the shop stopped selling a year ago. A sleeper on hemming jeans holds viewers well above the channel median but has a thumbnail showing only a folded pair of jeans. And a once-popular video on choosing a first sewing machine has lost half its views because every model in it has been replaced.
 
-Actions for the quarter: all 11 compounding videos get new description openings and pinned comments pointing at the current kit with tagged links; the brake video gets a sequel on bleeding hydraulic brakes; the wheel video gets a new thumbnail showing the wobble with a gap gauge; the commuter guide is remade.
+Actions for the quarter: all 11 compounding videos get new description openings and pinned comments pointing at the current kit with tagged links; the tension video gets a sequel on tension for stretch fabrics; the hemming video gets a new thumbnail showing one leg before and one after; the machine guide is remade.
 
-At the next audit, tagged orders from older videos have risen from 6 to 31 for the quarter, and the wheel video's click-through rate has moved above the channel median.
+At the next audit, tagged orders from older videos have risen from 6 to 31 for the quarter, and the hemming video's click-through rate has moved above the channel median.
 
 ## Common Mistakes
 
@@ -99,7 +99,7 @@ Sort your videos by views in the last 90 days and open the top three that are mo
 ### Q1. A two-year-old video holds viewers well above your channel median but its click-through rate is well below it. What should you do?
 - [ ] Remake the whole video from scratch
 - [x] Test a new title or thumbnail, one at a time
-- [ ] Delete it to protect the channel average
+- [ ] Delete it so that it stops pulling down the channel-wide click-through average
 - [ ] Add a longer introduction
 
 **Why:** Strong retention with weak clicks marks a sleeper: the content works and the package is the constraint.

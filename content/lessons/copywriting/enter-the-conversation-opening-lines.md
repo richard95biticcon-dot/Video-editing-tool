@@ -71,7 +71,7 @@ One boundary. Reflect only what the reader knowingly gave you: the words they ty
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Ledgerleaf sells payroll software to independent restaurants at $89 a month. Its landing page opens with: "Ledgerleaf is modern payroll built for hospitality." Every visitor sees it.
+*Ledgerleaf does not exist; its sources and search phrases are invented.* It sells payroll software to independent restaurants at $89 a month. Its landing page opens with: "Ledgerleaf is modern payroll built for hospitality." Every visitor sees it.
 
 The marketer runs the inventory on the two biggest sources.
 

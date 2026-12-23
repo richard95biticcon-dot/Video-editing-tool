@@ -83,9 +83,9 @@ Place your first link *after* the bridge, never before it. Then compare click-th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Security Training sells a 40-minute phishing-awareness workshop to accounting firms with 5 to 30 staff. The founder, Lucia, writes an email that opens with a true incident from a firm she worked with, shared with permission: a bookkeeper received a message that appeared to come from a partner, asking her to update a supplier's bank details before the 3 p.m. payment run. She paused because the message said "kindly", a word that partner never used, and phoned him. He had sent nothing.
+*Hypothetical business; numbers are illustrative.* Portcullis Security Training sells a 40-minute phishing-awareness workshop to accounting firms with 5 to 30 staff. The founder, Lucia, writes an email that opens with a true incident from a firm she worked with, shared with permission: a bookkeeper received a message that appeared to come from a partner, asking her to update a supplier's bank details before the 3 p.m. payment run. She paused because the message said "kindly", a word that partner never used, and phoned him. He had sent nothing.
 
-Lucia's first draft pivots like this: "That is why we created the Kestrel Workshop. Book now."
+Lucia's first draft pivots like this: "That is why we created the Portcullis Workshop. Book now."
 
 She runs the check. Same problem as the offer solves? Yes: spotting a fake request. Would the offer have changed the incident? Yes: the workshop teaches staff to verify payment changes by phone. Does the story stand without the offer? Yes. Three passes.
 
@@ -114,7 +114,7 @@ Find a story-led email or post you sent that ended with an offer. Run the three 
 ## Quiz
 
 ### Q1. A coach opens an email with her grandmother's emigration story and pivots to a discount on a spreadsheet course. Readers unsubscribe at twice her normal rate. What is the fix the lesson points to?
-- [ ] Write a smoother bridge sentence between the two parts
+- [ ] Write a smoother bridge sentence to connect the emigration story to the course
 - [ ] Move the link above the story so readers see the offer first
 - [ ] Shorten the story so the offer arrives sooner
 - [x] Replace the incident with one that demonstrates what the course does

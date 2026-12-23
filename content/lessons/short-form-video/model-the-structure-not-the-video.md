@@ -66,7 +66,7 @@ A structure that every account in your field has already used feels tired to you
 
 When you use a platform's stitch, duet or remix feature, name the creator on screen or in the caption and add something that was not in the original. Reposting content you do not own can also breach platform terms and copyright law, which differs by country.
 
-**The three-source rule:** before you film a modelled video, you should be able to point to a structural element that came from somewhere other than your main source, or from you. One source, fully reproduced, is imitation even if the topic changed.
+**The second-source rule:** before you film a modelled video, you should be able to point to a structural element that came from somewhere other than your main source, or from you. One source, fully reproduced, is imitation even if the topic changed.
 
 ## How to Apply It
 
@@ -111,11 +111,11 @@ Find one outlier from a niche you have never posted about, fill in the five line
 
 ### Q1. Your topic-free summary reads: "A baker tests three hydration levels and shows the crumb." What is wrong with it?
 - [ ] It is too short to be useful
-- [x] It still describes the original's subject, so you have not yet isolated the structure
-- [ ] It leaves out the creator's name
+- [x] It still names the original's subject
+- [ ] It leaves out the creator's name and the view count that made it an outlier
 - [ ] Nothing; it is ready to model
 
-**Why:** The summary must survive with the topic removed; if the subject is still in it, the next step will drift toward imitation.
+**Why:** The summary must survive with the topic removed. With the subject still in it you have not isolated the structure, and the next step will drift toward imitation.
 
 ### Q2. Which of these counts as modelling under the line drawn in this lesson?
 - [ ] Downloading a hit video and re-uploading it with your logo
@@ -128,7 +128,7 @@ Find one outlier from a niche you have never posted about, fill in the five line
 ### Q3. Why does the lesson recommend sourcing most structures from outside your niche?
 - [x] They are still fresh to your audience and the surface cannot transfer by accident
 - [ ] Videos outside your niche always get more views
-- [ ] Platforms penalise accounts that study their own niche
+- [ ] Platforms penalise accounts that study and borrow from videos inside their own niche
 - [ ] It removes any need to give credit
 
 **Why:** A structure common in another field is new to your viewers, and because the subject differs you are forced to transform it.

@@ -77,7 +77,7 @@ A ratio near 1 means opportunities are touched no more often than accounts in ge
 
 *Hypothetical business; numbers are illustrative.* Verity Calibration sells instrument calibration contracts to pharmaceutical and food-testing laboratories. Quarterly pipeline is $4 million. Marketing reports $1.1 million sourced (28 percent) and $3.4 million influenced (85 percent). The sales director replies that reps booked nearly every meeting themselves. The meeting ends where it ended last quarter.
 
-The two leaders change the terms. The shared target becomes $2.5 million of qualified pipeline from pharmaceutical labs and $1.5 million from food labs. Under the new written rules, influenced drops to 61 percent once email opens are excluded. Since 48 percent of all target accounts had a qualifying interaction, the influence ratio is about 1.3: suggestive, nothing more.
+The two leaders change the terms. The shared target becomes $2.5 million of qualified pipeline from pharmaceutical labs and $1.5 million from food labs. Under the new written rules, influenced drops to 61 percent of opportunities once email opens are excluded. Since 48 percent of all target accounts had a qualifying interaction, the influence ratio is about 1.3: suggestive, nothing more.
 
 Then the holdout. Marketing's costliest program is a technical seminar series with a mailed sample-audit kit for food labs. Of 120 target accounts, 40 are randomly withheld for a quarter.
 
@@ -104,7 +104,7 @@ Write your counting rules for sourced and influenced on one page using the templ
 
 ### Q1. Marketing reports that 90 percent of opportunities were influenced. What should you ask before reading anything into it?
 - [ ] Which channel had the most first touches
-- [ ] Whether the sales team agrees with the figure
+- [ ] Whether the sales team agrees with the figure and would sign off on reporting it upward
 - [x] What share of all target accounts had a qualifying interaction in the same period
 - [ ] Whether the figure is higher than last quarter
 
@@ -119,7 +119,7 @@ Write your counting rules for sourced and influenced on one page using the templ
 **Why:** First-touch records capture the order of data entry and miss earlier influence, which is why sourced share works poorly as a target.
 
 ### Q3. You want to hold out accounts from an expensive direct mail program. Which design gives the most trustworthy comparison?
-- [ ] Withhold the accounts sales considers least likely to buy
+- [ ] Withhold the accounts sales considers least likely to buy, so no good prospect misses the mailing
 - [ ] Compare this quarter's accounts with last quarter's
 - [ ] Withhold accounts that did not open recent emails
 - [x] Randomly withhold a share of the list and let sales work both groups as usual

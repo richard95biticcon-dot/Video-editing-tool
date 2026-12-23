@@ -33,7 +33,7 @@ The statement is US guidance, but regulators in many other countries apply a sim
 
 ## The Upgrade
 
-The standard tells you that implied claims matter. It does not tell you how to find yours. Two additions make that possible.
+Implied claims count, but the author of an ad is the last person able to see them. Two additions get them onto paper.
 
 **1. Borrow an explanation from philosophy.** Paul Grice argued that listeners assume a speaker is being cooperative: truthful, relevant, as informative as the moment needs, and clear. So they fill in meaning that was never stated. He called the filled-in meaning conversational implicature. Applied to ads (my extension, not his): readers assume everything in your ad is there for a reason. If a water filter ad shows a baby, the reader concludes the product has something to do with keeping babies safe. Otherwise, why show a baby?
 
@@ -110,7 +110,7 @@ Take your best-performing current ad or your homepage's first screen. Show it to
 
 ### Q1. A skincare ad contains only true sentences, but its side-by-side photos lead most viewers to believe the cream removes deep wrinkles, which it does not. How should you treat the ad?
 - [ ] As compliant, because no sentence in it is false
-- [ ] As compliant if a footnote says results vary
+- [ ] As compliant, provided a footnote under the photos says that results vary
 - [x] As making an unsupported implied claim that needs the layout changed
 - [ ] As a matter of opinion that cannot be assessed
 
@@ -127,7 +127,7 @@ Take your best-performing current ad or your homepage's first screen. Show it to
 ### Q3. Why does the test use outsiders and a ten-second limit instead of a careful review by the marketing team?
 - [ ] Outsiders are better at spotting spelling errors
 - [ ] A short viewing makes the ad seem more persuasive
-- [ ] Regulators require exactly five viewers
-- [x] The team reads its intended meaning into the ad, while real readers glance and infer
+- [ ] Regulators require exactly five viewers and a ten-second viewing
+- [x] The team sees what it meant; real readers glance and infer
 
 **Why:** Authors cannot see their own implied claims, and real audiences form an impression quickly from names, images and layout rather than from fine print.

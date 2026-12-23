@@ -33,7 +33,7 @@ The two approaches share one idea: the reference price must describe what really
 
 ## The Upgrade
 
-The rules tell you what a genuine former price is. They do not give a small business a routine for proving it, or an answer for the product that launched last week. The tools below are my own working standard, set deliberately at the stricter end so one habit works across markets.
+Knowing what counts as a genuine former price still leaves a small business without a routine for proving it, or an answer for the product that launched last week. What follows is a house standard, not a legal one, set deliberately at the stricter end so one habit works across markets.
 
 ### 1. The price-history log
 
@@ -90,7 +90,7 @@ NAMED ALTERNATIVE
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Larkspur Cycle Goods sells bike luggage online. The owner is planning a late-November sale on a pannier bag and wants the banner to read "Was $150, now $90".
+*Hypothetical business; numbers are illustrative.* Emberline Outfitters sells camp cooking gear online. The owner is planning a late-November sale on a two-burner stove and wants the banner to read "Was $150, now $90".
 
 The log tells a different story:
 
@@ -100,11 +100,11 @@ The log tells a different story:
 | 15 June to 30 June | $96 (summer promotion) | 16 |
 | 1 July to 19 November | $120 | 142 |
 
-The $150 figure is the supplier's suggested retail price. Larkspur never charged it, so step 3 rules it out. The lowest price in the 30 days before 20 November is $120, live for 142 consecutive days with steady sales. The honest claim is **"Was $120, now $90. Save $30 (25%)"**. The banner the owner wanted would have claimed a saving of $60, or 40%, twice the real figure.
+The $150 figure is the supplier's suggested retail price. Emberline never charged it, so step 3 rules it out. The lowest price in the 30 days before 20 November is $120, live for 142 consecutive days with steady sales. The honest claim is **"Was $120, now $90. Save $30 (25%)"**. The banner the owner wanted would have claimed a saving of $60, or 40%, twice the real figure.
 
 The owner also wants to leave the sale running to 31 January. From 20 November that is 73 days. Under the sale-length rule the strike-through comes off after 19 December. If $90 stays, it is simply the price.
 
-A second product, a handlebar bag, launches during the sale and has no history. It gets the launch template: "Launch price $70 until 19 December. From 20 December the price is $85." On 20 December the price goes to $85, and the log records it.
+A second product, a folding grill, launches during the sale and has no history. It gets the launch template: "Launch price $70 until 19 December. From 20 December the price is $85." On 20 December the price goes to $85, and the log records it.
 
 ## Common Mistakes
 
@@ -120,7 +120,7 @@ Pick the product you discount most often. From your order export, write its pric
 ## Quiz
 
 ### Q1. A skincare shop sold a serum at $40 for five months, ran it at $32 for the first two weeks of this month, returned it to $40 last week, and now wants a sale at $30 starting tomorrow. Under step 1 of the lesson's decision rule, which is the only price that could be its "was" price?
-- [ ] $40, because that is the regular price
+- [ ] $40, because that is the regular price and it is the price showing today
 - [x] $32, because it is the lowest price of the past 30 days
 - [ ] $36, the average of the two recent prices
 - [ ] Any price, as long as the sale is short
@@ -129,7 +129,7 @@ Pick the product you discount most often. From your order export, write its pric
 
 ### Q2. A sofa has been "50% off" continuously for seven months. What is the honest fix?
 - [ ] Add a countdown timer so the sale looks temporary
-- [ ] Raise the crossed-out price so the discount stays impressive
+- [ ] Raise the crossed-out price each quarter so that the discount stays impressive to new visitors
 - [ ] Rename the promotion every month
 - [x] Relist at the current price with no discount claim, since that is the real price
 

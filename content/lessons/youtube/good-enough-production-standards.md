@@ -47,7 +47,7 @@ Four passes means you publish. A fail means you fix that item before the next re
 
 You upgrade equipment only when **both** conditions are true:
 
-1. **Evidence exists.** Either at least two viewers have independently mentioned the same flaw in comments, or the audience retention graph drops at the same *kind* of moment in three or more videos, for example every time you cut to a screen recording or step outdoors.
+1. **Evidence exists.** Either at least two viewers have independently mentioned the same flaw in comments, or the audience retention graph (the analytics chart showing what share of viewers is still watching at each moment of a video) drops at the same *kind* of moment in three or more videos, for example every time you cut to a screen recording or step outdoors.
 2. **The free fix has been tried.** Moving the microphone closer, changing rooms, facing a window, clearing the background, or zooming the screen recording did not solve it.
 
 ### The upgrade order
@@ -73,13 +73,13 @@ One purchase at a time, so you can tell whether it changed anything.
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Tomas runs Kettle Lane Cycles, a neighborhood bike repair shop, and films repair tutorials on his phone at the workbench. He has a wish list headed by a mirrorless camera.
+*Hypothetical business; details are illustrative.* Rafael runs Kettle Lane Upholstery, a furniture re-upholstery workshop, and films tutorials on his phone at the workbench. He has a wish list headed by a new camera.
 
-His test clip fails two standards. Voice: the phone sits two meters away on a shelf and the workshop's hard walls add echo; on the phone speaker, his words blur whenever he turns toward the bike. Legibility: the torque values he types on screen are too small to read.
+His test clip fails two standards. Voice: the phone sits two meters away on a shelf and the workshop's hard walls add echo; on the phone speaker, his words blur whenever he turns toward the chair he is working on. Legibility: the staple sizes he types on screen are too small to read.
 
-The comment search finds four viewers across three videos saying they could not hear him over the compressor, and one asking what the torque number was. Nobody mentions picture quality. The retention graphs dip each time he walks to the far bench, which is also where his voice gets quietest.
+The comment search finds four viewers across three videos saying they could not hear him over the compressor, and one asking what the staple size was. Nobody mentions picture quality. The retention graphs dip each time he walks to the far bench, which is also where his voice gets quietest.
 
-Free fixes first. He moves the phone to a clamp one meter from the bike, switches the compressor off while recording, and doubles the text size. The voice now passes except when he turns away. That leaves evidence plus a tried free fix, so the order sends him to step one: a small clip-on microphone. The camera stays on the wish list, with no evidence behind it.
+Free fixes first. He moves the phone to a clamp one meter from the chair, switches the compressor off while recording, and doubles the text size. The voice now passes except when he turns away. That leaves evidence plus a tried free fix, so the order sends him to step one: a small clip-on microphone. The camera stays on the wish list, with no evidence behind it.
 
 ## Common Mistakes
 
@@ -96,7 +96,7 @@ Record a thirty-second test clip in your usual setup right now. Watch it once on
 ## Quiz
 
 ### Q1. Your test clip passes all four standards, but you feel your videos look amateur beside larger channels. Comments and retention show no production complaints. What should you do?
-- [ ] Buy a better camera to close the gap
+- [ ] Buy a better camera to close the visible gap with the larger channels
 - [ ] Pause uploads until you can afford a full lighting kit
 - [x] Keep publishing and put the effort into ideas, packaging and scripts
 - [ ] Add more graphics and effects in the edit

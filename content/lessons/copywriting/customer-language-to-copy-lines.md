@@ -82,17 +82,17 @@ One boundary sits above the rules. A tightened line is *your copy* in the custom
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Pipwise is a budgeting app for freelancers with irregular income, priced at $9 a month. The founder has 48 quotes from app-store reviews and eleven onboarding calls.
+*A made-up product; the quotes and counts below are invented to show the method.* Pipwise is a budgeting app for freelancers with irregular income, priced at $9 a month. The founder has 48 quotes from app-store reviews and eleven onboarding calls.
 
-After tagging and merging: Pain 17, Trigger 6, Outcome 12, Objection 9, Vivid phrase 4.
+After tagging, the 48 quotes split into Pain 17, Trigger 6, Outcome 12, Objection 9 and Vivid phrase 4. Merging near-duplicates then shows how many people said each thing.
 
-The most repeated Outcome (seven people) is a version of this, from a call:
+The most repeated Outcome (seven of the twelve) is a version of this, from a call:
 
 > "Honestly I just want to pay myself the same amount every month, like a normal job, even when a client pays late."
 
 Tightened for the headline slot: **Pay yourself the same amount every month, even when a client pays late.** Words were cut and the person shifted from "I" to "you." Nothing was added, and "like a normal job" is saved for a subhead.
 
-The top Trigger (four people) mentions a tax bill arriving with nothing set aside. It becomes the lead: "The tax bill landed and there was nothing set aside for it. If that week is why you are here, start with this."
+The top Trigger (four of the six) mentions a tax bill arriving with nothing set aside. It becomes the lead: "The tax bill landed and there was nothing set aside for it. If that week is why you are here, start with this."
 
 An Objection row, "I've tried three apps and dropped all of them by February," goes next to the proof section and is answered directly with what the first ten minutes of setup involve.
 

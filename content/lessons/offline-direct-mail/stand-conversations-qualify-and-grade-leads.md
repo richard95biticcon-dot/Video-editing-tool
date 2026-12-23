@@ -120,7 +120,7 @@ Write your stand script on one card: your opening question, your three qualifyin
 - [ ] Wait until after the show and ask sales to sort the list
 - [ ] Stop scanning badges for the rest of the show
 - [ ] Tell staff to scan more people tomorrow to make up the numbers
-- [x] Check the figure by person and retrain that evening those who are skipping the questions
+- [x] Check the figure by person and retrain that evening
 
 **Why:** The completeness share is a daily measure precisely so that a training gap can be fixed while the show is still running and memories are fresh.
 
@@ -133,7 +133,7 @@ Write your stand script on one card: your opening question, your three qualifyin
 **Why:** Real need with vague timing and an influencer role fits the B definition, and a B still needs a recorded next step that suits her position.
 
 ### Q3. Why is "What are you using at the moment for stock control?" a stronger opener than "Can I help you?"
-- [x] It cannot be answered with a reflex brush-off, and any answer reveals the visitor's situation
+- [x] Any answer to it reveals the visitor's situation
 - [ ] It is longer, so it holds the visitor at the stand
 - [ ] It lets staff begin the product demonstration sooner
 - [ ] It avoids the need to ask qualifying questions afterwards

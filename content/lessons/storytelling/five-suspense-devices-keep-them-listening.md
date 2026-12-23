@@ -78,7 +78,7 @@ Suspense may only delay what really happened. Run three checks on every device:
 
 *Hypothetical business; details are illustrative.* Tailwind Dog School runs group classes for reactive dogs. The owner, Priya, wants an email about a client named Marcus and his dog, ahead of opening a new six-week class.
 
-Her plain draft: Marcus joined in March, practiced the distance exercises, and by week five could walk past another dog. Accurate, and flat.
+Her plain draft: Marcus joined in March, practiced the distance exercises, and by week four could walk past another dog. Accurate, and flat.
 
 **Elephant (first two lines):** "Marcus had a letter from his landlord: one more complaint about the barking and lunging in the hallway, and the dog had to go. He had four weeks."
 
@@ -123,7 +123,7 @@ Take one story you have already sent or posted. Underline the sentence where thi
 ### Q3. Where should the Hourglass go in an email that ends with an offer?
 - [x] In the sentences just before the moment things changed
 - [ ] In the call to action, to delay the link
-- [ ] In the opening, to slow the reader into the story
+- [ ] In the opening lines, to slow the reader down and ease them into the story
 - [ ] After the offer, as a postscript
 
 **Why:** The Hourglass slows the telling at the moment the audience has been waiting for so the change lands; used anywhere else it only delays.

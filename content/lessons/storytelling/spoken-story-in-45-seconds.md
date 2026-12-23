@@ -79,7 +79,7 @@ Camera, captions, editing and other production choices are covered in the video 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Marisol runs Stride Physio, a two-room physiotherapy clinic for recreational runners. A local running podcast asks every guest, "How did you get into this?" Her usual answer starts with her degree and takes three minutes.
+*Hypothetical business; details are illustrative.* Nadia runs Stride Physio, a two-room physiotherapy clinic for recreational runners. A local running podcast asks every guest, "How did you get into this?" Her usual answer starts with her degree and takes three minutes.
 
 Her scripted version, about 115 words, timed at 44 seconds:
 
@@ -136,7 +136,7 @@ Take one story you usually tell from the beginning. Write its four beats on four
 ### Q3. Your script runs 58 seconds. Following the lesson, where do you cut first?
 - [ ] The closing sentence that states the point
 - [x] The context beat, then the turn if it is still too long
-- [ ] The opening moment, since listeners will catch up
+- [ ] The opening moment, since listeners will catch up once the context arrives
 - [ ] Evenly across all four beats
 
 **Why:** Context is the smallest and most expendable beat, and the turn can lose detail next. The moment earns attention and the final beat carries the change, so both are protected.
