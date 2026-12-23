@@ -32,6 +32,7 @@ export const CLIP_MENU: Known = {
   'Blend with the clip before':['crossfade cross fade sound audio transition', 'Select a sound that touches the one before it first.'],
   Nest: ['compound clip precompose nested sequence', 'Select clips with a picture first.'],
   'Open nested sequence': ['compound clip step inside', 'Select a nested sequence first.'],
+  'Take it apart': ['unnest compound clip decompose ungroup expand flatten nested sequence', 'Select one nested sequence first.'],
   'Show in media library': ['reveal file bin find', 'Select one clip that comes from a file first.'],
   'Edit by transcript': ['words text based editing', 'Select one clip with a transcript first.'],
   'Make the bad seconds again': ['regenerate only part of a clip fix repair glitch artifact morph hand face wrong redo inpaint patch', 'Select one video that is not a still picture first.'],

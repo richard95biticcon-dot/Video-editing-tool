@@ -20,7 +20,7 @@ const numbersIn = (words: TranscriptWord[], length: number): Said[] => {
 };
 
 /** The chart that has been made of it already. By now it may say something else, or stand a little earlier or later. */
-export const chartOf = (seq: Sequence, { number, start, until, card: { at } }: Said): string | undefined => {
+export const chartMade = (seq: Sequence, { number, start, until, card: { at } }: Said): string | undefined => {
   const fps = exactFps(seq.fps);
   const charts = seq.tracks.flatMap((t) => t.clips).filter((c) => c.card && CHARTS.has(c.card.template) && c.start / fps < until && clipEnd(c) / fps > start);
   return (charts.find((c) => cardTexts(c.card!).some((text) => text.includes(number))) ?? charts.find((c) => Math.abs(c.start / fps - at) < 0.1))?.id;
@@ -42,7 +42,7 @@ export function showSaid(): void {
   const { said, missing } = saidNow();
   if (!said.length && missing) {
     openLeft('transcript');
-    return void toast('Get the words of this timeline first.', { detail: 'The numbers in them are offered as graphics then, in the Elements panel.' });
+    return void toast('Not everything that is said here has words yet.', { detail: 'Get them in this panel. The numbers in them are then offered as graphics, in the Elements panel.' });
   }
   if (!said.length) return void toast('Nobody says a number here that a graphic could show.', { detail: 'Amounts, shares, prices and times are found. Years, dates and ages are left out.' });
   setElements({ tab: 'graphics', query: '' });
@@ -62,7 +62,7 @@ export function useSaid(): { all: Element[]; missing: boolean } {
   const length = lengthOf(seq);
   // Moving a title changes the timeline, but nothing about what is said.
   const said = useMemo(() => numbersIn(words, length), [length, words.map((w) => `${w.start} ${w.text}`).join()]);
-  const made = said.map((n) => chartOf(seq, n));
+  const made = said.map((n) => chartMade(seq, n));
   const all = useMemo(() => said.map((n, i) => element(n, made[i])), [said, made.join()]);
   return { all, missing: isMissing(project, seq, transcripts) };
 }

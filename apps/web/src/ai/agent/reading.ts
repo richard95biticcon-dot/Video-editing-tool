@@ -46,7 +46,7 @@ export function describeStudio(project: Project): string {
   }
   const variants = ad.variants.map((v) => `${v.id} "${project.sequences[v.sequenceId]?.name ?? v.name}" ${v.aspect} ${v.sequenceId} (script ${v.scriptId}, hook ${v.hookId ?? "the script's own"})`);
   return [
-    `Step: ${ad.step}. Runs on: ${ad.platforms.join(', ') || 'not chosen'}. Voice: ${ad.voice.voiceId ? `${ad.voice.provider} ${ad.voice.voiceId}, speed ${ad.voice.speed}` : 'not chosen'}. Music: ${ad.musicAssetId ?? 'none'}. Caption style: ${ad.captionPreset}.`,
+    `Step: ${ad.step}. Runs on: ${ad.platforms.join(', ') || 'not chosen'}. Voice: ${ad.voice.voiceId ? `${ad.voice.provider} ${ad.voice.voiceId}, speed ${ad.voice.speed}` : 'not chosen'}. Music: ${ad.musicAssetId ?? 'none'}. Caption style: ${ad.captionStyle ? `a look of its own, which began as ${ad.captionPreset}` : ad.captionPreset}.`,
     describeProduct(project),
     variants.length ? `Ads built:\n${variants.join('\n')}` : 'No ads built yet.',
     ...(ad.results ? [`Results are in for ${new Set(ad.results.rows.map((row) => row.sequenceId).filter(Boolean)).size} of them: read_ad_results.`] : []),

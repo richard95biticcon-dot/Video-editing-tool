@@ -42,8 +42,9 @@ const within = (place: (frame: number) => Place, seq: Sequence) => {
   };
 };
 
-export function pairOf(earlier: Sequence, now: Sequence, project: Pick<Project, 'assets' | 'sequences'>): Pair {
-  const comparison = compare(earlier, now, project);
+/** `from` is the project that `earlier` is in, when it is not the one of today. */
+export function pairOf(earlier: Sequence, now: Sequence, project: Pick<Project, 'assets' | 'sequences'>, from: Pick<Project, 'sequences'> = project): Pair {
+  const comparison = compare(earlier, now, project, earlier, from);
   const then = atRate(earlier, now.fps);
   const back = new Map([...comparison.became].flatMap(([was, is]) => is.map((id): [string, string[]] => [id, [was]])));
   return { comparison, then, places: { then: within(placesIn(footprintOf(then), now, comparison.became), now), now: within(placesIn(footprintOf(now), then, back), then) } };

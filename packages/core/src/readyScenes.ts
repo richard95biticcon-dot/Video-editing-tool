@@ -483,17 +483,16 @@ export interface SceneText {
 }
 
 /** Everything that is written in a nested timeline. */
-export function textsInside(project: Project, seq: Sequence, clip: Clip): SceneText[] {
-  const scene = project.sequences[clip.sequenceId ?? ''];
+export function textsInside({ sequences }: Pick<Project, 'sequences'>, clip: Clip): SceneText[] {
+  const scene = sequences[clip.sequenceId ?? ''];
   if (!scene) return [];
-  const ready = readyScene(scene.scene?.id);
-  const blanks = new Map(ready ? Object.entries(basisOf(project, seq, clip, ready, scene).words) : []);
+  const blanks = new Map(readyScene(scene.scene?.id)?.blanks.map((b) => [b.name, b]));
   const seen = new Map<string, number>();
   return allClips(scene).flatMap(({ clip: { id: pieceId, name, text, card } }): SceneText[] => {
     const nth = (seen.get(name) ?? 0) + 1;
     seen.set(name, nth);
     const key = nth > 1 ? `${name} (${nth})` : name;
-    if (text) return [{ key, pieceId, text: blanks.get(key) ?? text.text }];
+    if (text) return [{ key, pieceId, text: blanks.get(key)?.read?.(text.text) ?? text.text }];
     return ((card && cardTemplate(card.template)?.fields) ?? []).flatMap((field) => {
       const words = card!.fields[field.key];
       return field.type === 'text' && !field.hidden && typeof words === 'string' ? [{ key: `${key}/${field.key}`, pieceId, field: field.key, text: words }] : [];
@@ -502,7 +501,7 @@ export function textsInside(project: Project, seq: Sequence, clip: Clip): SceneT
 }
 
 /** The same for a scene, which is a piece of the timeline it lies on. Nothing for a clip that is none. */
-export const textsOn = (project: Project, seq: Sequence, clip: Clip): SceneText[] => (project.sequences[clip.sequenceId ?? '']?.scene ? textsInside(project, seq, clip) : []);
+export const textsOn = (project: Pick<Project, 'sequences'>, clip: Clip): SceneText[] => (project.sequences[clip.sequenceId ?? '']?.scene ? textsInside(project, clip) : []);
 
 /** Seconds a scene takes until everything on it has come and been read. Null for a clip that is none. */
 export function sceneSeconds(project: Project, seq: Sequence, clip: Clip): number | null {

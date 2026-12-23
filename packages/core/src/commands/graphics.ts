@@ -1,14 +1,14 @@
 /** Titles, shapes, colour cards, adjustment layers and captions. */
 import { z } from 'zod';
 import { sizeInRoom } from '../boxes';
-import { CAPTION_PRESETS, captionFixes, captionPreset, inkOn, pageWords, retimeWords, wordsText } from '../captions';
+import { CAPTION_PRESETS, captionFixes, captionPreset, captionsFor, inkOn, pageWords, retimeWords, wordsText } from '../captions';
 import { changeCard, rewriteCard } from '../cards';
 import { makeClip } from '../defaults';
-import { changeMark, DRAWN, drawnMark } from '../drawn';
+import { changeMark, DRAWN, drawnMark, SHAPE_NAMES } from '../drawn';
 import { dresser, keepEmoji } from '../dress';
 import { nearestWeight } from '../fonts';
 import { refScale } from '../layout';
-import { misfit, motionPreset } from '../motion';
+import { misfit, motionPreset, moveFits } from '../motion';
 import { captionHeight, captionsCovered, keepSafe, safeArea, targetPlatforms } from '../safe';
 import type { SavedTitle } from '../shelf';
 import { DEFAULT_TEXT_STYLE, TITLE_PRESETS, titlePreset } from '../textStyles';
@@ -16,7 +16,8 @@ import { framesToSeconds } from '../time';
 import { clearRange, clipEnd, insertClip, removeClip } from '../timeline';
 import { titleStyles } from '../titleStyles';
 import { timelineWords, type TimelineWord } from '../transcripts';
-import type { CaptionStyle, CaptionWord, Clip, DrawnShape, ShapeContent, TextStyle, TitleStyle, Track, TranscriptWord } from '../types';
+import type { CaptionChoice, CaptionStyle, CaptionWord, Clip, ShapeContent, TextStyle, TitleStyle, Track, TranscriptWord } from '../types';
+import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, textStyle } from './schemas';
@@ -45,6 +46,20 @@ function restyleCaptions(base: CaptionStyle, changes: z.output<typeof captionSty
   if (style.animation === 'highlight' || style.animation === 'pop') style.activeColor = style.accent;
   else if (style.animation === 'box') style.activeColor = inkOn(style.activeBox);
   return style;
+}
+
+/** Shapes with straight outlines, as opposed to marks that look drawn by hand. */
+const PLAIN = ['rect', 'ellipse', 'triangle', 'line', 'arrow', 'star', 'progress'] as const;
+/** These are about as tall as wide, so one of them can take the place of another without changing its box. */
+const FULL = new Set<ShapeContent['shape']>(['rect', 'ellipse', 'triangle', 'star']);
+/** What only marks drawn by hand have. */
+const PEN = ['thickness', 'drawn', 'hand', 'alive'] as const;
+
+/** The height that suits a plain shape of this width, both as fractions of the frame. */
+function heightOf(shape: (typeof PLAIN)[number], width: number, frame: { width: number; height: number }): number {
+  if (shape === 'progress') return 0.008;
+  if (shape === 'line') return 0.006;
+  return Math.min(3, ((width * frame.width) / frame.height) * (shape === 'arrow' ? 0.4 : 1));
 }
 
 const preset = z.enum(TITLE_PRESETS.map((p) => p.id) as [string, ...string[]]);
@@ -82,20 +97,28 @@ function setTrackPreset(track: Track, id: string): void {
   if (old?.speakerColors) track.captionStyle.speakerColors = true;
 }
 
-/** Lifts captions that the app would cover with its own buttons. */
-export function clearCaptions(ctx: CommandContext, track: Track): boolean {
-  const style = track.captionStyle;
+/** Where captions are clear of the app's own buttons, if they would be covered on this timeline. */
+function clearOf(ctx: CommandContext, style: CaptionStyle): number | undefined {
   const area = safeArea(ctx.seq, targetPlatforms(ctx.project));
-  if (!style || !captionsCovered(style, ctx.seq, area)) return false;
-  style.y = Math.round(keepSafe(style.y, captionHeight(style, ctx.seq), area) * 1000) / 1000;
+  return captionsCovered(style, ctx.seq, area) ? Math.round(keepSafe(style.y, captionHeight(style, ctx.seq), area) * 1000) / 1000 : undefined;
+}
+
+/** Lifts captions that the app would cover with its own buttons. */
+export function clearCaptions(ctx: CommandContext, { captionStyle }: Track): boolean {
+  const y = captionStyle && clearOf(ctx, captionStyle);
+  if (y === undefined) return false;
+  captionStyle!.y = y;
   return true;
 }
 
 /** The look new captions get: the wanted one, or what the track has, or the brand's. Moved up when the app's buttons would cover them. */
-export function styleCaptions(ctx: CommandContext, track: Track, preset?: string): CaptionStyle {
-  if (preset) setTrackPreset(track, preset);
-  const style = (track.captionStyle ??= captionPreset(ctx.project.brand.captionPreset));
-  if (style.y === captionPreset(style.preset).y && clearCaptions(ctx, track)) ctx.note('Captions were placed a little higher so the app\'s buttons do not cover them.');
+export function styleCaptions(ctx: CommandContext, track: Track, look?: string | CaptionChoice): CaptionStyle {
+  // Nobody has placed these on this timeline yet.
+  const fresh = typeof look === 'object' || (!look && !track.captionStyle);
+  if (fresh) track.captionStyle = captionsFor(typeof look === 'object' ? look : ctx.project.brand);
+  else if (typeof look === 'string') setTrackPreset(track, look);
+  const style = track.captionStyle!;
+  if ((fresh || style.y === captionPreset(style.preset).y) && clearCaptions(ctx, track)) ctx.note('Captions were placed a little higher so the app\'s buttons do not cover them.');
   return style;
 }
 
@@ -222,7 +245,7 @@ export const graphicsCommands = [
     name: 'add_shape', title: 'Add shape', group: 'text',
     description: 'Adds a shape: rect, ellipse, triangle, line, arrow, star, or progress (a bar that fills over the length of the clip). Width and height are fractions of the frame.',
     input: z.object({
-      shape: z.enum(['rect', 'ellipse', 'triangle', 'line', 'arrow', 'star', 'progress']),
+      shape: z.enum(PLAIN),
       at, duration: z.number().min(0.1).max(3600).default(3),
       x: z.number().min(-2).max(2).default(0), y: z.number().min(-2).max(2).default(0),
       width: z.number().min(0.001).max(3).default(0.4), height: z.number().min(0.001).max(3).optional(),
@@ -232,10 +255,9 @@ export const graphicsCommands = [
       trackId: z.string().optional(),
     }),
     run(ctx, input) {
-      const ratio = ctx.seq.width / ctx.seq.height;
-      const height = input.height ?? (input.shape === 'progress' ? 0.008 : input.shape === 'line' ? 0.006 : input.shape === 'arrow' ? input.width * ratio * 0.4 : input.width * ratio);
+      const height = input.height ?? heightOf(input.shape, input.width, ctx.seq);
       const shape: ShapeContent = { shape: input.shape, width: input.width, height, fill: input.fill, stroke: { color: '#ffffff', width: 0, ...input.stroke }, radius: input.radius, ...(input.fillTo ? { fillTo: input.fillTo } : {}) };
-      const clip = makeClip('shape', { id: ctx.clipId(), name: input.shape, start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), origin: ctx.actor, shape, opacity: input.opacity });
+      const clip = makeClip('shape', { id: ctx.clipId(), name: SHAPE_NAMES[input.shape], start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), origin: ctx.actor, shape, opacity: input.opacity });
       Object.assign(clip.transform, { x: input.x, y: input.y, rotation: input.rotation });
       motions(ctx, clip, input);
       putClip(ctx, clip, { role: 'overlay', mode: 'place', ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
@@ -245,10 +267,10 @@ export const graphicsCommands = [
 
   command({
     name: 'set_shape', title: 'Edit shape', group: 'text',
-    description: 'Changes the size, colours or corners of shape clips, and the pen of marks drawn by hand: which mark it is, its thickness, how much of it is drawn, and which hand drew it.',
+    description: 'Changes the size, colours or corners of shape clips, makes them another shape, and sets the pen of marks drawn by hand: thickness, how much of it is drawn, and which hand drew it.',
     input: z.object({
       clipIds, width: z.number().min(0.001).max(3).optional(), height: z.number().min(0.001).max(3).optional(), fill: hex.optional(), fillTo: hex.nullable().optional(), stroke: stroke.optional(), radius: z.number().min(0).max(999).optional(),
-      shape: z.enum(DRAWN.map((m) => m.id) as [DrawnShape, ...DrawnShape[]]).optional().describe('Makes it this mark, see add_mark.'),
+      shape: z.enum([...PLAIN, ...DRAWN.map((m) => m.id)] as [ShapeContent['shape'], ...ShapeContent['shape'][]]).optional().describe('Makes it this one, see add_shape and add_mark.'),
       thickness: z.number().min(0.5).max(300).optional(), drawn: z.number().min(0).max(1).optional().describe('1 is the whole mark. Keyframes on shape.drawn let it draw itself at your own pace.'),
       hand: z.number().int().min(1).max(9999).optional().describe('Another number draws the same mark a little differently.'), alive: z.boolean().optional().describe('The line trembles, as in a film drawn picture by picture.'),
     }),
@@ -256,11 +278,26 @@ export const graphicsCommands = [
       for (const id of input.clipIds) {
         const { clip } = ctx.clip(id);
         if (!clip.shape) throw new CommandError(`${id} is a ${clip.kind} clip, not a shape.`);
-        if (!input.shape && !drawnMark(clip.shape.shape) && (['thickness', 'drawn', 'hand', 'alive'] as const).some((key) => input[key] !== undefined)) throw new CommandError(`${id} is a plain shape, and only marks drawn by hand have a pen.`, 'Its outline is "stroke". Give "shape" to turn it into a mark.');
-        const named = drawnMark(clip.shape.shape)?.name === clip.name;
-        changeMark(clip.shape, input, ctx.seq.width / ctx.seq.height);
+        const was = clip.shape.shape;
+        const plain = PLAIN.find((s) => s === (input.shape ?? was));
+        if (plain && PEN.some((key) => input[key] !== undefined)) throw new CommandError(`${id} is a plain shape, and only marks drawn by hand have a pen.`, 'Its outline is "stroke". Give "shape" to turn it into a mark.');
+        const named = clip.name === SHAPE_NAMES[was] || clip.name === was;
+        if (!plain) changeMark(clip.shape, input as Parameters<typeof changeMark>[1], ctx.seq.width / ctx.seq.height);
+        else if (plain !== was) {
+          clip.shape.shape = plain;
+          if (!FULL.has(was) || !FULL.has(plain)) clip.shape.height = heightOf(plain, clip.shape.width, ctx.seq);
+          for (const key of PEN) {
+            delete clip.shape[key];
+            delete clip.keyframes[`shape.${key}`];
+          }
+          // No pen, so it cannot draw itself any more either.
+          for (const key of ['motionIn', 'motionOut'] as const) {
+            const def = motionPreset(clip[key]?.id ?? '');
+            if (def && !moveFits(def, clip)) delete clip[key];
+          }
+        }
         // Its name goes along, unless somebody chose one.
-        if (named) clip.name = drawnMark(clip.shape.shape)!.name;
+        if (named) clip.name = SHAPE_NAMES[clip.shape.shape];
         for (const key of ['width', 'height', 'fill', 'radius'] as const) if (input[key] !== undefined) (clip.shape as unknown as Record<string, unknown>)[key] = input[key];
         if (input.fillTo === null) delete clip.shape.fillTo;
         else if (input.fillTo) clip.shape.fillTo = input.fillTo;
@@ -383,6 +420,34 @@ export const graphicsCommands = [
         for (const clip of track.clips) if (clip.caption) clip.caption.style = input.preset ? {} : Object.fromEntries(Object.entries(clip.caption.style).filter(([k]) => !(k in (input.style ?? {}))));
       }
       return { changed: tracks.reduce((n, t) => n + t.clips.length, 0) };
+    },
+  }),
+
+  command({
+    name: 'set_usual_captions', title: 'Look of new captions', group: 'text',
+    description: 'Sets the look that captions are made in from now on: in clips cut from a long recording, in ads, and (brand) wherever else they are added. A style changes the preset and so makes a look of its own. Captions that are there already stay as they are: those are for set_caption_style.',
+    input: z.object({
+      where: z.array(z.enum(['clips', 'ads', 'brand'])).min(1).max(3), preset: captionPresetId.optional(), style: captionStyle.optional(),
+      fromTimeline: z.boolean().default(false).describe('Takes the look the captions of the open timeline have now, and changes that with the style.'),
+    }),
+    run(ctx, input) {
+      const { brand, ad, clip } = ctx.project;
+      const worn = ctx.seq.tracks.find((t) => t.role === 'captions' && t.clips.length)?.captionStyle;
+      if (input.fromTimeline && !worn) throw new CommandError('There are no captions on the open timeline.', 'Give a preset or a style instead.');
+      if (!input.fromTimeline && !input.preset && !input.style) throw new CommandError('Nothing to set.', 'Give a preset, a style or both, or fromTimeline.');
+      if (input.style?.font) input.style.font = ctx.font(input.style.font);
+      const chosen = input.where.map((where) => ({ clips: clip.recipe, ads: ad, brand })[where]);
+      for (const choice of chosen) {
+        const { speakerColors: _people, ...base } = input.fromTimeline ? clone(worn!) : input.preset ? captionPreset(input.preset) : captionsFor(choice);
+        const ready = captionPreset(base.preset);
+        // They were only lifted clear of the buttons of an app, which every timeline does for itself.
+        if (input.fromTimeline && base.y === clearOf(ctx, { ...base, y: ready.y })) base.y = ready.y;
+        const style: CaptionStyle = input.style ? restyleCaptions(base, input.style) : base;
+        choice.captionPreset = base.preset;
+        if (Object.keys({ ...ready, ...style }).every((key) => JSON.stringify(style[key as keyof CaptionStyle]) === JSON.stringify(ready[key as keyof CaptionStyle]))) delete choice.captionStyle;
+        else choice.captionStyle = style;
+      }
+      return { where: input.where, preset: chosen[0]!.captionPreset, own: !!chosen[0]!.captionStyle };
     },
   }),
 

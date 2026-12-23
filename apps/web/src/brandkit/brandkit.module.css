@@ -91,40 +91,6 @@
   color: var(--warn);
 }
 
-.captions {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 8px;
-}
-.caption {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-  text-align: left;
-}
-.caption > span {
-  display: grid;
-  place-items: center;
-  height: 52px;
-  padding: 0 6px;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--bg-3);
-}
-.caption small {
-  color: var(--text-3);
-}
-.caption:hover > span {
-  box-shadow: 0 0 0 1px var(--line-strong);
-}
-.caption:hover small,
-.caption[aria-checked='true'] small {
-  color: var(--text);
-}
-.caption[aria-checked='true'] > span {
-  box-shadow: 0 0 0 2px var(--accent);
-}
-
 .tones {
   display: flex;
   flex-wrap: wrap;

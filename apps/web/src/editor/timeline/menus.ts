@@ -91,6 +91,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     !!clip.groupId && { label: 'Ungroup', run: () => void run('link_clips', { clipIds: ids, action: 'ungroup' }) },
     track.kind === 'video' && { label: many ? 'Nest these clips' : 'Nest', run: () => void run('nest_clips', { clipIds: ids, name: many ? 'Nested clips' : clip.name }) },
     !!clip.sequenceId && { label: 'Open nested sequence', run: () => void run('activate_sequence', { sequenceId: clip.sequenceId! }) },
+    !!clip.sequenceId && !many && { label: 'Take it apart', run: () => { const made = run('unnest_clip', { clipId: clip.id }); if (made) select(made.output.newClipIds); } },
     saveEntry(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),
     'line',
     asset && !many && { label: 'Show this frame in its file', shortcut: 'edit.match', disabled: at < clip.start || at >= clipEnd(clip), why: 'The playhead is not on this clip.', run: matchFrame },

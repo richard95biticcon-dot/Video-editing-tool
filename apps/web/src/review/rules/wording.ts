@@ -1,10 +1,8 @@
 /** Names written right, words the brand does not use, and swearing. */
-import { basisOf, maskWord, mergeRanges, readyScene, sentences, swearingHeard, wordsText, type Clip, type Track } from '@cutroom/core';
+import { maskWord, mergeRanges, sentences, swearingHeard, wordsText, type Clip, type Track } from '@cutroom/core';
 import { clock, plural } from '../../lib/format';
-import type { Edit } from '../../state/project';
 import type { Context, Rule } from '../context';
 import type { Finding } from '../finding';
-import type { Layer } from '../layers';
 import { listed, quote } from '../say';
 import { onScreenText } from './titles';
 
@@ -13,7 +11,6 @@ interface Written {
   clip: Clip;
   track: Track;
   caption: boolean;
-  layer?: Layer;
 }
 
 export const written = (c: Context): Written[] => [
@@ -53,14 +50,6 @@ function nearMiss(text: string, name: string): string | null {
   return null;
 }
 
-/** Find and replace works on the timeline. What stands on a scene is written again there. */
-function rewrite(c: Context, { clip, layer }: Written, find: string, write: string): Edit[] {
-  const { scene, clip: piece } = layer!;
-  const ready = readyScene(scene!.scene!.id);
-  const text = ready ? basisOf(c.project, c.seq, clip, ready, scene!).words[piece.name] : piece.text?.text;
-  return text ? [{ name: 'fill_scene', input: { clipId: clip.id, words: { [piece.name]: text.replace(phrase(find, 'giu'), () => write) } } }] : [];
-}
-
 const misspelled: Rule = (c) => {
   const { name, spellings } = c.project.brand;
   const names = [...new Set([name, ...spellings.map((s) => s.write)].flatMap((n) => (/^\S+$/.test(n.trim()) && n.trim().length >= NAME_LENGTH ? [n.trim()] : [])))];
@@ -79,18 +68,11 @@ const misspelled: Rule = (c) => {
       if (wrong && !spellings.some((s) => s.heard.trim().toLowerCase() === wrong.toLowerCase())) add(wrong, right, use);
     }
   }
-  return [...found].map(([key, { find, write, uses }]): Finding => {
-    const onScenes = uses.filter((use) => use.layer?.scene);
-    const edits: Edit[] = [
-      ...(onScenes.length < uses.length ? [{ name: 'replace_words' as const, input: { find, replace: write, remember: uses.some((use) => use.caption) } }] : []),
-      ...onScenes.flatMap((use) => rewrite(c, use, find, write)),
-    ];
-    return {
-      id: `misspelled:${key}`, severity: 'problem', area: 'text', title: 'A name is misspelled', at: c.seconds(uses[0]!.clip.start), clipIds: [...new Set(uses.map(({ clip }) => clip.id))],
-      detail: `${quote(find)} should be ${quote(write)}. It is written like this ${uses.length === 1 ? 'once' : `in ${plural(uses.length, 'place')}`}.`,
-      ...c.fix(`Write ${quote(write, 24)}`, edits, uses.map(({ track }) => track)),
-    };
-  });
+  return [...found].map(([key, { find, write, uses }]): Finding => ({
+    id: `misspelled:${key}`, severity: 'problem', area: 'text', title: 'A name is misspelled', at: c.seconds(uses[0]!.clip.start), clipIds: [...new Set(uses.map(({ clip }) => clip.id))],
+    detail: `${quote(find)} should be ${quote(write)}. It is written like this ${uses.length === 1 ? 'once' : `in ${plural(uses.length, 'place')}`}.`,
+    ...c.fix(`Write ${quote(write, 24)}`, [{ name: 'replace_words', input: { find, replace: write, remember: uses.some((use) => use.caption) } }], uses.map(({ track }) => track)),
+  }));
 };
 
 const avoided: Rule = (c) => {

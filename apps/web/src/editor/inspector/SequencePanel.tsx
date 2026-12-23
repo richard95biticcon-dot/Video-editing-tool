@@ -23,6 +23,7 @@ import { ChoiceRow, ColorRow, PairRow, SelectRow, SliderRow, plain } from './fie
 import { HeadBar, Name, type Finding } from './Head';
 import css from './inspector.module.css';
 import { SequenceJobs } from './Jobs';
+import { LikeSection } from './Like';
 import { MARKER_KINDS } from './marks';
 import { NotesSection } from './Notes';
 import { Part, Section, foldAll } from './section';
@@ -36,6 +37,7 @@ export function SequencePanel() {
     <>
       <SequenceJobs />
       <LiveCameras />
+      <LikeSection seq={seq} />
       <FrameSection seq={seq} />
       <SoundSection seq={seq} />
       <CoverSection seq={seq} />

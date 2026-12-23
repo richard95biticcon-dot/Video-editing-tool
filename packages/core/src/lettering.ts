@@ -10,11 +10,14 @@ export interface Lettering {
   x: number;
   y: number;
   width: number;
+  height: number;
   /** Height of a capital letter. */
   letter: number;
   lines: number;
   words: number;
   letters: number;
+  /** Brightness of the letters, 0 to 255. */
+  light: number;
 }
 
 /** Something of one colour that may be a letter, or several that touch. */
@@ -24,8 +27,11 @@ interface Shape {
   right: number;
   bottom: number;
   colour: readonly [number, number, number];
+  /** How much of its box it fills, 0 to 1. */
+  full: number;
 }
 
+const lightOf = (r: number, g: number, b: number): number => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 const heightOf = (s: Shape): number => s.bottom - s.top;
 const widthOf = (s: Shape): number => s.right - s.left;
 
@@ -33,6 +39,12 @@ const widthOf = (s: Shape): number => s.right - s.left;
 function at(numbers: readonly number[], share: number): number {
   const sorted = [...numbers].sort((a, b) => a - b);
   return sorted[Math.min(sorted.length - 1, Math.floor(share * sorted.length))] ?? 0;
+}
+
+/** How far numbers lie around their mean, as a share of it. */
+function spread(numbers: readonly number[]): number {
+  const mean = numbers.reduce((a, b) => a + b, 0) / numbers.length;
+  return Math.sqrt(numbers.reduce((sum, n) => sum + (n - mean) ** 2, 0) / numbers.length) / mean;
 }
 
 /** Shares of the short side of a picture between which letters of captions are high. */
@@ -71,7 +83,7 @@ function shapesIn({ width, height, data }: Pixels, light: Float32Array, mean: Fl
   const stands = (i: number): boolean => sign * (light[i]! - mean[i]!) > STANDS_OUT;
   for (let from = 0; from < seen.length; from++) {
     if (seen[from] || !stands(from)) continue;
-    let [size, area, edge, step, sum, squares] = [1, 0, 0, 0, 0, 0];
+    let [size, area, edge, sharp, step, sum, squares] = [1, 0, 0, 0, 0, 0, 0];
     let [left, top, right, bottom] = [width, height, 0, 0];
     const rgb: [number, number, number] = [0, 0, 0];
     stack[0] = from;
@@ -99,18 +111,23 @@ function shapesIn({ width, height, data }: Pixels, light: Float32Array, mean: Fl
             edge++;
             // Two pixels further out the edge is over, however softly the film was compressed.
             const [far, down] = [Math.min(width - 1, Math.max(0, x + 2 * dx)), Math.min(height - 1, Math.max(0, y + 2 * dy))];
-            step += sign * (light[i]! - light[down * width + far]!);
+            const here = sign * (light[i]! - light[down * width + far]!);
+            step += here;
+            if (here > STANDS_OUT) sharp++;
           }
         }
       }
     }
     const [w, h] = [right - left, bottom - top];
     if (h < least || h > most || w > 9 * h || w < 0.08 * h || area < 0.1 * w * h || !edge) continue;
-    if (step / edge < 34 || Math.sqrt(Math.max(0, squares / area - (sum / area) ** 2)) > 42) continue;
+    // The gap between two bright letters is dark, but it is open above and below. And soft edges are half of a small letter, so how even it is
+    // counts beside how far it stands out.
+    const contrast = step / edge;
+    if (sharp < 0.75 * edge || contrast < 34 || Math.sqrt(Math.max(0, squares / area - (sum / area) ** 2)) > 0.36 * contrast) continue;
     // Twice the area by the length of the edge is the width of the stroke.
     const stroke = (2 * area) / edge;
     if (stroke > 0.5 * h || stroke < 0.04 * h) continue;
-    out.push({ left, top, right, bottom, colour: [rgb[0] / area, rgb[1] / area, rgb[2] / area] });
+    out.push({ left, top, right, bottom, colour: [rgb[0] / area, rgb[1] / area, rgb[2] / area], full: area / (w * h) });
   }
   return out;
 }
@@ -156,10 +173,8 @@ function linesOf(shapes: Shape[]): Line[] {
     const share = (fits: (s: Shape) => boolean): number => all.filter(fits).length / all.length;
     if (share((s) => Math.abs(s.bottom - ground) <= Math.max(1.5, 0.1 * letter)) < 0.6) return [];
     if (share((s) => heightOf(s) > 0.6 * letter) < 0.7) return [];
-    // A fence is the same shape again and again.
-    const widths = all.map(widthOf);
-    const mean = widths.reduce((a, b) => a + b, 0) / all.length;
-    if (all.length > 4 && Math.sqrt(widths.reduce((sum, w) => sum + (w - mean) ** 2, 0) / all.length) < 0.12 * mean) return [];
+    // A fence is the same shape again and again. Capitals can be equally wide, but an L never fills its box like an O.
+    if (all.length > 4 && spread(all.map(widthOf)) < 0.12 && spread(all.map((s) => s.full)) < 0.08) return [];
     let words = 1;
     let end = all[0]!.right;
     for (const s of all) {
@@ -174,7 +189,7 @@ function linesOf(shapes: Shape[]): Line[] {
 export function letteringIn(picture: Pixels): Lettering[] {
   const { width, height, data } = picture;
   const light = new Float32Array(width * height);
-  for (let i = 0; i < light.length; i++) light[i] = 0.2126 * data[i * 4]! + 0.7152 * data[i * 4 + 1]! + 0.0722 * data[i * 4 + 2]!;
+  for (let i = 0; i < light.length; i++) light[i] = lightOf(data[i * 4]!, data[i * 4 + 1]!, data[i * 4 + 2]!);
   const mean = around(light, width, height, Math.round(0.05 * Math.min(width, height)));
   return ([1, -1] as const).flatMap((sign) => {
     const lines = linesOf(shapesIn(picture, light, mean, sign)).sort((a, b) => a.bottom - b.bottom);
@@ -191,9 +206,14 @@ export function letteringIn(picture: Pixels): Lettering[] {
     }
     return blocks.map((block): Lettering => {
       const [left, right] = [Math.min(...block.map((l) => l.left)), Math.max(...block.map((l) => l.right))];
-      const letter = at(block.flatMap((l) => l.shapes.map(heightOf)), 0.8);
+      const shapes = block.flatMap((l) => l.shapes);
+      const letter = at(shapes.map(heightOf), 0.8);
+      const [top, bottom] = [block[0]!.bottom - letter, block.at(-1)!.bottom];
       const sum = (of: (l: Line) => number): number => block.reduce((n, l) => n + of(l), 0);
-      return { x: (left + right) / 2, y: (block[0]!.bottom - letter + block.at(-1)!.bottom) / 2, width: right - left, letter, lines: block.length, words: sum((l) => l.words), letters: sum((l) => l.letters) };
+      return {
+        x: (left + right) / 2, y: (top + bottom) / 2, width: right - left, height: bottom - top, letter,
+        lines: block.length, words: sum((l) => l.words), letters: sum((l) => l.letters), light: at(shapes.map((s) => lightOf(...s.colour)), 0.5),
+      };
     });
   });
 }
@@ -219,27 +239,29 @@ const ENOUGH = 0.3;
  * stands on a shelf is never in the same place again. Null when there are no captions.
  */
 export function captionsIn(frames: readonly (readonly Lettering[])[], { width, height }: Pick<Pixels, 'width' | 'height'>): CaptionLook | null {
-  const all = frames.flatMap((blocks, frame) => blocks.map((block) => ({ ...block, frame })));
-  const alike = (a: Lettering, b: Lettering): boolean => Math.abs(Math.log(a.letter / b.letter)) < 0.18 && Math.abs(a.y - b.y) < 1.1 * Math.max(a.letter, b.letter) && Math.abs(a.x - b.x) < 0.12 * width;
-  let best: { found: typeof all; worth: number } | null = null;
+  // Nobody puts them into a corner or right at the edge, but shelves, signs and buttons are there.
+  const inside = (b: Lettering): boolean => Math.abs(b.y / height - 0.5) < 0.42 && Math.abs(b.x / width - 0.5) < 0.25;
+  const all = frames.flatMap((blocks, frame) => blocks.filter(inside).map((block) => ({ ...block, frame })));
+  const left = (b: Lettering): number => b.x - b.width / 2;
+  const beside = (a: Lettering, b: Lettering): boolean => Math.abs(a.x - b.x) < 0.06 * width || Math.abs(left(a) - left(b)) < 0.03 * width;
+  const alike = (a: Lettering, b: Lettering): boolean =>
+    Math.abs(Math.log(a.letter / b.letter)) < 0.18 && Math.abs(a.y - b.y) < 1.1 * Math.max(a.letter, b.letter) && beside(a, b) && Math.abs(a.light - b.light) < 80;
+  const sameText = (a: Lettering, b: Lettering): boolean => Math.abs(a.x - b.x) + Math.abs(a.width - b.width) < 0.3 * a.letter;
+  let best: { found: Lettering[]; worth: number } | null = null;
   for (const one of all) {
-    const byFrame = new Map<number, (typeof all)[number]>();
+    const byFrame = new Map<number, Lettering>();
     for (const other of all) if (alike(one, other) && (byFrame.get(other.frame)?.letters ?? 0) < other.letters) byFrame.set(other.frame, other);
     const found = [...byFrame.values()];
-    if (found.length < Math.max(3, ENOUGH * frames.length) || stays(found)) continue;
-    const worth = found.length + 0.02 * found.reduce((sum, b) => sum + b.letters, 0);
+    const texts = found.filter((b, i) => !found.slice(0, i).some((c) => sameText(b, c))).length;
+    if (found.length < ENOUGH * frames.length || texts < Math.max(3, 0.25 * found.length)) continue;
+    const worth = texts + 0.02 * found.reduce((sum, b) => sum + b.letters, 0);
     if (worth > (best?.worth ?? 0)) best = { found, worth };
   }
   if (!best) return null;
   const { found } = best;
+  const usual = (of: (b: Lettering) => number, share: number): number => at(found.map(of), share);
   return {
-    letter: at(found.map((b) => b.letter), 0.5) / Math.min(width, height), y: at(found.map((b) => b.y), 0.5) / height - 0.5,
-    words: at(found.map((b) => b.words), 0.8), lines: at(found.map((b) => b.lines), 0.8), seen: found.length / frames.length,
+    letter: usual((b) => b.letter, 0.5) / Math.min(width, height), y: usual((b) => b.y, 0.5) / height - 0.5,
+    words: usual((b) => b.words, 0.8), lines: usual((b) => b.lines, 0.8), seen: found.length / frames.length,
   };
-}
-
-/** Whether it is the same text most of the time. */
-function stays(found: readonly Lettering[]): boolean {
-  const [x, width] = [at(found.map((b) => b.x), 0.5), at(found.map((b) => b.width), 0.5)];
-  return found.filter((b) => Math.abs(b.x - x) < 0.1 * b.letter + 1 && Math.abs(b.width - width) < 0.2 * b.letter + 2).length > 0.6 * found.length;
 }

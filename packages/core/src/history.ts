@@ -104,14 +104,27 @@ export function seal(history: History): History {
   return { ...history, past: [...history.past.slice(0, -1), rest] };
 }
 
+/**
+ * The project with a timeline open. Taking back the step that made the open one takes that one away: then the one it lay on is opened,
+ * or the one it was made from.
+ */
+export function withOpen(project: Project, before = project): Project {
+  const { activeSequenceId: gone, sequences } = project;
+  if (sequences[gone]) return project;
+  const under = Object.values(before.sequences).find((s) => s.tracks.some((t) => t.clips.some((c) => c.sequenceId === gone)));
+  const newest = Object.values(sequences).filter((s) => !s.scene).sort((a, b) => b.createdAt - a.createdAt);
+  const next = [sequences[under?.id ?? ''], sequences[before.sequences[gone]?.madeFrom ?? ''], ...newest].find(Boolean);
+  return next ? { ...project, activeSequenceId: next.id } : project;
+}
+
 export function undo(project: Project, history: History): { project: Project; history: History; entry: HistoryEntry } | null {
   const entry = history.past[history.past.length - 1];
   if (!entry) return null;
-  return { project: applyPatches(project, entry.inverse), history: { ...history, past: history.past.slice(0, -1), future: [entry, ...history.future] }, entry };
+  return { project: withOpen(applyPatches(project, entry.inverse), project), history: { ...history, past: history.past.slice(0, -1), future: [entry, ...history.future] }, entry };
 }
 
 export function redo(project: Project, history: History): { project: Project; history: History; entry: HistoryEntry } | null {
   const entry = history.future[0];
   if (!entry) return null;
-  return { project: applyPatches(project, entry.patches), history: { ...history, past: [...history.past, entry], future: history.future.slice(1) }, entry };
+  return { project: withOpen(applyPatches(project, entry.patches), project), history: { ...history, past: [...history.past, entry], future: history.future.slice(1) }, entry };
 }

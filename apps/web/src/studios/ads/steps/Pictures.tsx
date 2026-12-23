@@ -1,4 +1,4 @@
-import type { Asset } from '@cutroom/core';
+import { isMadeByAi, type Asset } from '@cutroom/core';
 import { Film, FolderOpen, ImagePlus, Images, LibraryBig, Star, Trash2, Upload } from 'lucide-react';
 import { useState } from 'react';
 import { pickAssets, Thumb, useDrop } from '../../../kit';
@@ -53,7 +53,7 @@ export function Pictures() {
                 <button type="button" onClick={() => setOpen({ id: asset.id, tab: 'cut' })} aria-label={`${asset.name}: open`} title={asset.name}>
                   <Thumb asset={asset} fit="contain" badge={false} className={css.picture}>
                     {i === 0 && <small>Main</small>}
-                    {asset.ai && <small data-ai>AI</small>}
+                    {isMadeByAi(asset) && <small data-ai>AI</small>}
                   </Thumb>
                 </button>
               </RightClick>

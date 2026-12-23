@@ -1,5 +1,5 @@
 /** Mixes a sequence: clips into tracks, tracks into the master, with nested sequences as sounds of their own. */
-import { clipEnd, heardTracks, soundGroup, talks, transitionWindows, type Clip, type Project, type Sequence, type SoundGroup, type Track } from '@cutroom/core';
+import { clipEnd, heardTracks, soundGroup, talks, transitionDef, transitionWindows, type Clip, type Project, type Sequence, type SoundGroup, type Track } from '@cutroom/core';
 import { Bleeps } from './bleep';
 import { Ducker, type Talker } from './duck';
 import { Rounds } from './round';
@@ -40,7 +40,7 @@ function edgesOf(track: Track, sounds: ReadonlyMap<Clip, Sound>, fps: number): M
     });
   });
   for (const { from, to, start, end, transition } of transitionWindows(track)) {
-    if (from?.enabled === false || to?.enabled === false) continue;
+    if (from?.enabled === false || to?.enabled === false || (from && to && transitionDef(transition.type)?.cutsSound)) continue;
     const blend: Edge = { from: at(start), to: at(end), slow: true, ...(from && to && transition.same && { same: transition.same }) };
     const [leaving, coming] = [from && edges.get(from), to && edges.get(to)];
     if (leaving) leaving.out = blend;

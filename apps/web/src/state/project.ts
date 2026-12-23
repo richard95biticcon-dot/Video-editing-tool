@@ -11,6 +11,7 @@ import {
   runCommand,
   seal,
   undo as undoHistory,
+  withOpen,
   type Actor,
   type Asset,
   type Bin,
@@ -390,7 +391,7 @@ export async function openProject(id: string): Promise<void> {
     rev = opened.rev;
     saved = opened.project;
     setJobs(opened.jobs);
-    set({ status: 'ready', project: opened.project, client: opened.client ?? null, history: emptyHistory(readLog(opened.project.log)), save: 'saved', transcripts: {}, selection: [], focus: null });
+    set({ status: 'ready', project: withOpen(opened.project), client: opened.client ?? null, history: emptyHistory(readLog(opened.project.log)), save: 'saved', transcripts: {}, selection: [], focus: null });
     for (const job of opened.jobs) settleJob(job);
     void loadTranscripts(opened.project);
   } catch (error) {

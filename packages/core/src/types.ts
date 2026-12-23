@@ -1087,7 +1087,15 @@ export interface Spelling {
   write: string;
 }
 
-export interface BrandKit {
+/** The look of captions that are still to be made. */
+export interface CaptionChoice {
+  /** One of the ready-made styles. */
+  captionPreset: string;
+  /** A look of its own. It goes before the preset, which then only says what it began as. */
+  captionStyle?: CaptionStyle;
+}
+
+export interface BrandKit extends CaptionChoice {
   name: string;
   logoAssetId: string | null;
   colors: string[];
@@ -1100,7 +1108,6 @@ export interface BrandKit {
   /** Names the transcriber gets wrong, and how to write them. */
   spellings: Spelling[];
   website: string;
-  captionPreset: string;
   voiceId: string | null;
   /** What somebody corrected or decided. In a project for a client most of it is kept with the client. See lessons.ts. */
   learned?: Lesson[];
@@ -1245,7 +1252,7 @@ export interface AdVariant {
   sequenceId: string;
 }
 
-export interface AdWorkspace {
+export interface AdWorkspace extends CaptionChoice {
   step: 'product' | 'angles' | 'hooks' | 'script' | 'storyboard' | 'variants';
   product: Product;
   angles: AdAngle[];
@@ -1256,7 +1263,6 @@ export interface AdWorkspace {
   platforms: string[];
   voice: { provider: string; voiceId: string; model: string; speed: number };
   musicAssetId: string | null;
-  captionPreset: string;
   /** How the ads did, as far as anybody has said. */
   results?: AdResults;
 }
@@ -1322,12 +1328,11 @@ export interface CameraScreen {
   focus?: { x: number; y: number };
 }
 
-export interface ClipRecipe {
+export interface ClipRecipe extends CaptionChoice {
   aspect: '9:16' | '1:1' | '4:5' | '16:9';
   layout: 'follow' | 'fill' | 'blur' | 'split' | 'letterbox' | 'screen';
   /** For the layout "screen". Absent means the camera on top with two fifths of the frame. */
   camera?: Partial<Pick<CameraScreen, 'side' | 'share' | 'screen'>>;
-  captionPreset: string;
   captions: boolean;
   headline: boolean;
   removeSilences: boolean;
@@ -1335,6 +1340,8 @@ export interface ClipRecipe {
   silenceSeconds: number;
   removeFillers: boolean;
   punchIns: boolean;
+  /** Jumps that no punch-in covers get a smooth cut. */
+  smoothJumps?: boolean;
   progressBar: boolean;
   minSeconds: number;
   maxSeconds: number;

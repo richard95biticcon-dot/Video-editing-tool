@@ -1,6 +1,9 @@
 /** Small pictures of finished clips, drawn one after the other and never while something plays. */
 import type { Sequence } from '@cutroom/core';
 import { useEffect, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
+import { drawnFrom, keptPictures } from '../../lib/drawn';
+import { useProject } from '../../state/project';
 import { getPlayer, useTransport } from '../../state/transport';
 
 /** Halfway through the first caption: that says more about a clip than its very first frame. */
@@ -9,10 +12,9 @@ export function posterOf(seq: Sequence): number {
   return first ? first.start + Math.floor(first.duration / 2) : 0;
 }
 
-/** By tracks, because a sequence also changes when somebody types the text that goes with it. */
-const drawn = new WeakMap<Sequence['tracks'], { width: number; height: number; url: string }>();
-const pictureOf = (seq: Sequence): string | null => {
-  const known = drawn.get(seq.tracks);
+const drawn = keptPictures<{ width: number; height: number; url: string }>();
+const pictureOf = (seq: Sequence, from: Sequence['tracks'][]): string | null => {
+  const known = drawn.get(from);
   return known?.width === seq.width && known.height === seq.height ? known.url : null;
 };
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -20,9 +22,10 @@ let queue: Promise<void> = Promise.resolve();
 
 /** Null until there is one. After an edit the old picture stays until the new one is ready. */
 export function usePicture(seq: Sequence): string | null {
-  const [url, setUrl] = useState(() => pictureOf(seq));
+  const from = useProject(useShallow((p) => drawnFrom(p, seq.tracks)));
+  const [url, setUrl] = useState(() => pictureOf(seq, from));
   useEffect(() => {
-    const known = pictureOf(seq);
+    const known = pictureOf(seq, from);
     if (known) {
       setUrl(known);
       return;
@@ -33,7 +36,7 @@ export function usePicture(seq: Sequence): string | null {
       const [blob] = (wanted && await getPlayer()?.stills([posterOf(seq)], { width: 160, type: 'image/webp', quality: 0.86 }, seq.id)) || [];
       if (!blob) return;
       const url = URL.createObjectURL(blob);
-      drawn.set(seq.tracks, { width: seq.width, height: seq.height, url });
+      drawn.set(from, { width: seq.width, height: seq.height, url });
       if (wanted) setUrl(url);
     };
     // Dragging and typing change a clip many times in a row. Without a picture the recording's own stays in its place.
@@ -42,6 +45,6 @@ export function usePicture(seq: Sequence): string | null {
       wanted = false;
       clearTimeout(timer);
     };
-  }, [seq.tracks, seq.width, seq.height]);
+  }, [from, seq.width, seq.height]);
   return url;
 }

@@ -138,7 +138,7 @@ function trackEntries(): Entry[] {
 
 const TIMELINE_WORDS: [RegExp, string][] = [
   [/^New sequence/, 'create timeline vertical square wide landscape portrait'], [/^Copy into another shape/, 'duplicate resize aspect ratio reformat version'], [/^Duplicate/, 'copy sequence version'],
-  [/^Shorter/, 'cutdown cut down 30 15 6 seconds make it shorter'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'csv spreadsheet batch data template variables fields'], [/^Update/, 'versions variants bring changes'], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change'], [/^Delete/, 'remove sequence'],
+  [/^Shorter/, 'cutdown cut down 30 15 6 seconds make it shorter'], [/^Put another/, 'nest nested compound combine join merge timelines intro outro end card insert sequence'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'csv spreadsheet batch data template variables fields'], [/^Update/, 'versions variants bring changes'], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change'], [/^Delete/, 'remove sequence'],
 ];
 
 function timelineMenu(): Entry[] {
@@ -164,7 +164,7 @@ function timelineMenu(): Entry[] {
 
 const JOBS: [id: string, label: string, words: string][] = [
   ['jobs.pauses', 'Cut out the pauses', 'silence remove delete filler words um uh tighten jump cut'], ['jobs.captions', 'Add captions, or write them again', 'subtitles transcribe automatic'], ['jobs.follow', 'Follow people', 'auto reframe track face crop pan'],
-  ['jobs.punch', 'Punch in', 'zoom jump cuts talking head'], ['jobs.beat', 'Cut on the beat', 'music rhythm sync snap'],
+  ['jobs.punch', 'Punch in', 'zoom jump cuts talking head'], ['jobs.smooth', 'Smooth the jumps', 'morph cut smooth cut hide jump cuts talking head flow'], ['jobs.beat', 'Cut on the beat', 'music rhythm sync snap'],
 ];
 
 const making = (group: string, label: string): string => (/^From /.test(label) ? `Make: ${group} ${label.toLowerCase()}` : `Make: ${label.toLowerCase()}`);

@@ -97,7 +97,7 @@ export function WordsCard({ asset, words }: { asset: Asset; words: SpokenWord[] 
       </header>
       {!words || !transcript ? <GetWords asset={asset} /> : (
         <>
-          <p className={css.heard}><Check size={13} /> {words.length.toLocaleString()} words{people > 1 ? `, ${people} speakers` : ''}{languageName(transcript.language) && `, ${languageName(transcript.language)}`}</p>
+          <p className={css.heard}><Check size={13} /> {words.length.toLocaleString('en')} words{people > 1 ? `, ${people} speakers` : ''}{languageName(transcript.language) && `, ${languageName(transcript.language)}`}</p>
           {doubts.length > 0 && (
             <div className={css.doubts}>
               <p>Not sure about {plural(doubts.length, 'word')}. Click one to hear it and correct it.</p>

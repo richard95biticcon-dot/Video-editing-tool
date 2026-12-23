@@ -153,6 +153,19 @@ describe('the first cut', () => {
     expect(over[0]!.start).toBeGreaterThan(2 * e.seq.fps);
   });
 
+  it('takes a repaired version of a recording for the recording, not for a second take', () => {
+    const plain = editor();
+    const both = new Editor({ transcripts: { ...plain.options.transcripts, ast_clear: transcript('ast_clear', ...WIDE) } });
+    const wide = both.project.assets.ast_wide!;
+    both.project = { ...both.project, assets: { ...both.project.assets, ast_clear: { ...wide, id: 'ast_clear', name: 'Interview, less noise', ai: { provider: 'local', model: 'local/less-noise', capability: 'repair-video', sourceAssetIds: ['ast_wide'], params: { from: 0 } } } } };
+    plain.run('first_cut', { assetIds: ['ast_wide'], build: false });
+    both.run('first_cut', { assetIds: ['ast_clear', 'ast_wide'], build: false });
+    expect(paper(both).map(({ id: _, ...line }) => line)).toEqual(paper(plain).map(({ id: _, ...line }) => line));
+    // Chosen alone, it is a recording like any other.
+    both.run('first_cut', { assetIds: ['ast_clear'], build: false });
+    expect(new Set(paper(both).map((l) => l.assetId))).toEqual(new Set(['ast_clear']));
+  });
+
   it('says which footage found no place', () => {
     const e = editor();
     e.run('first_cut', { assetIds: ['ast_tall', 'ast_still'] });

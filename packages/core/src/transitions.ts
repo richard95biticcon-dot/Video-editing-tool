@@ -9,6 +9,8 @@ export interface TransitionDef {
   /** Seconds. */
   seconds: number;
   params: ParamDef[];
+  /** The sound changes over at the cut itself. What lies beyond it was cut out on purpose and must not be heard again. */
+  cutsSound?: true;
 }
 
 const direction: ParamDef = {
@@ -20,6 +22,7 @@ export const TRANSITIONS: TransitionDef[] = [
   { id: 'dissolve', name: 'Cross dissolve', group: 'Soft', about: 'Time passing or a gentle change of idea.', seconds: 0.5, params: [] },
   { id: 'dip', name: 'Dip to colour', group: 'Soft', about: 'A full stop between sections.', seconds: 0.6, params: [{ key: 'color', label: 'Colour', type: 'color', default: '#000000' }] },
   { id: 'blur', name: 'Blur through', group: 'Soft', about: 'Soft focus change between similar shots.', seconds: 0.4, params: [] },
+  { id: 'smooth', name: 'Smooth cut', group: 'Soft', about: 'Hides a jump inside one shot: whoever moved glides across the cut, and the sound changes at it.', seconds: 0.25, params: [], cutsSound: true },
   { id: 'luma', name: 'Light sweep', group: 'Soft', about: 'Brightest parts of the next shot arrive first.', seconds: 0.6, params: [] },
 
   { id: 'wipe', name: 'Wipe', group: 'Wipe', about: 'A moving edge; the clearest before/after device.', seconds: 0.5, params: [direction, { key: 'softness', label: 'Softness', type: 'number', default: 0.02, min: 0, max: 0.5, step: 0.01 }] },

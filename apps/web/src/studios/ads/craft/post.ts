@@ -115,7 +115,7 @@ export function batchesOf({ ad, assets, sequences }: Pick<Project, 'ad' | 'asset
   for (const { hookId, scriptId, sequenceId } of ad.variants) {
     const seq = sequences[sequenceId];
     if (!seq || !sequenceIds.includes(sequenceId)) continue;
-    const columns = seq.row ? Object.keys(seq.row).filter((name) => !pictureNamed(assets, seq.row![name]!)) : fieldsOf(seq).flatMap((f) => (f.kind === 'text' ? [f.name] : []));
+    const columns = seq.row ? Object.keys(seq.row).filter((name) => !pictureNamed(assets, seq.row![name]!)) : fieldsOf(seq, { sequences }).flatMap((f) => (f.kind === 'text' ? [f.name] : []));
     const key = `${scriptId} ${columns.length > 0}`;
     const batch = batches.get(key) ?? { scriptId, hooks: [], columns: [], ads: [] };
     batches.set(key, batch);
@@ -166,7 +166,7 @@ export function sharedWith({ ad, sequences }: Pick<Project, 'ad' | 'sequences'>,
     const seq = sequences[sequenceId];
     if (!seq || seq === from || scriptId !== script) return [];
     // A price that stands in the text as it is would be wrong in the ad for another product, and a field with nothing to fill it would be seen.
-    const fits = seq.row ? JSON.stringify(seq.row) === JSON.stringify(from.row) || (!from.row && open) : !from.row && (!open || fieldsOf(seq).some((f) => f.kind === 'text'));
+    const fits = seq.row ? JSON.stringify(seq.row) === JSON.stringify(from.row) || (!from.row && open) : !from.row && (!open || fieldsOf(seq, { sequences }).some((f) => f.kind === 'text'));
     const own = posts.map(([id, p]) => [id, filledIn(p, seq)] as const);
     return fits && own.some(([id, p]) => !samePost(p, seq.posts?.[id])) ? [{ sequenceId, posts: Object.fromEntries(own) }] : [];
   });

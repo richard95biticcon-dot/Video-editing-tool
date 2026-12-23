@@ -21,6 +21,9 @@ export function sequenceDuration(seq: Pick<Sequence, 'tracks'>): number {
   return end;
 }
 
+/** The timelines of a project, as a person counts them. A scene is a piece of one, and only among them while it is open itself. */
+export const timelinesOf = ({ sequences }: Pick<Project, 'sequences'>, open?: string | null): Sequence[] => Object.values(sequences).filter((s) => !s.scene || s.id === open);
+
 export interface ClipLocation {
   track: Track;
   clip: Clip;
@@ -293,6 +296,16 @@ export function splitClip(track: Track, clip: Clip, frame: number, fps: number, 
   right.audio.fadeIn = 0;
   track.clips.splice(track.clips.indexOf(clip) + 1, 0, right);
   return right;
+}
+
+/** Whether a sequence shows another one, directly or in one of the sequences in it. */
+export function holdsSequence({ sequences }: Pick<Project, 'sequences'>, seq: Sequence, id: string, seen = new Set<string>()): boolean {
+  if (seen.has(seq.id)) return false;
+  seen.add(seq.id);
+  return allClips(seq).some(({ clip: { sequenceId } }) => {
+    const inner = sequenceId && sequences[sequenceId];
+    return !!inner && (sequenceId === id || holdsSequence({ sequences }, inner, id, seen));
+  });
 }
 
 export function removeClip(track: Track, clipId: string): void {

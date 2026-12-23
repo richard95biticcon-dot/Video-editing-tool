@@ -2,6 +2,7 @@ import { type Project } from '@cutroom/core';
 import { renderStills } from '@cutroom/engine';
 import { useEffect, useRef, useState } from 'react';
 import { mediaUrl } from '../../lib/api';
+import { drawnFrom } from '../../lib/drawn';
 
 export interface Paper {
   /** May hold timelines that exist only here. */
@@ -16,7 +17,7 @@ export function useStill({ project, sequenceId }: Paper, frame: number, width: n
   const [url, setUrl] = useState<string | null>(null);
   const seq = project.sequences[sequenceId]!;
   // Trying a row again gives new objects with the same content.
-  const content = JSON.stringify([seq.tracks, seq.background]);
+  const content = JSON.stringify([drawnFrom(project, seq.tracks), seq.background]);
   const latest = useRef(project);
   latest.current = project;
   useEffect(() => {

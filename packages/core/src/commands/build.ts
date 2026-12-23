@@ -3,11 +3,12 @@
  * The result is an ordinary timeline made with the same commands a person uses, so everything in it can be edited.
  */
 import { z } from 'zod';
-import { captionPreset } from '../captions';
+import { captionsFor } from '../captions';
 import { apart, givenBy, readable } from '../cards';
 import { ASPECTS, makeSequence } from '../defaults';
 import { clipSource, facesKnown, momentRanges } from '../faces';
 import { spokenSeconds, spokenShot, voicePart } from '../filmed';
+import { jumpsOn } from '../jumps';
 import { CAMERA_SCREEN, largestPiece, seamOf, showPiece, turned } from '../pieces';
 import { captionHeight, keepSafe, safeArea, targetPlatforms } from '../safe';
 import { exactFps } from '../time';
@@ -18,7 +19,7 @@ import { freeName } from '../versions';
 import { cardCommands } from './cards';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { editCommands } from './edit';
-import { graphicsCommands, textHeight } from './graphics';
+import { captionTrack, graphicsCommands, styleCaptions, textHeight } from './graphics';
 import { lookCommands } from './look';
 import { pieceCommands } from './pieces';
 import { smartCommands } from './smart';
@@ -168,7 +169,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
   const cutout = ad.product.imageAssetIds.map((id) => assets[id]).find((a) => a && (a.hasAlpha || a.role === 'cutout'));
   const packshot = cutout ?? ad.product.imageAssetIds.map((id) => assets[id]).find(usable);
   // Text on screen stays above the place where the captions will be.
-  const look = captionPreset(ad.captionPreset);
+  const look = captionsFor(ad);
   const floor = opts.captions ? keepSafe(look.y, captionHeight(look, seq), area) - captionHeight(look, seq) / 2 - 0.015 : 0.5;
   let at = 0;
   let shotsNeeded = 0;
@@ -234,13 +235,14 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
       if (cursor + music.duration >= at - 0.1) clip.audio.fadeOut = Math.min(clip.duration, ctx.frames(0.8));
     }
   }
+  if (opts.captions && (spoken.size || unspoken.length)) styleCaptions(ctx, captionTrack(ctx), ad);
   if (opts.captions && spoken.size) {
-    if ([...spoken].some((id) => ctx.transcripts[id]?.words.length)) run(ctx, 'add_captions', { preset: ad.captionPreset, trackIds: seq.tracks.filter((t) => t.role === 'voice' || t.clips.some((c) => c.audio.compress && spoken.has(c.assetId ?? ''))).map((t) => t.id) });
+    if ([...spoken].some((id) => ctx.transcripts[id]?.words.length)) run(ctx, 'add_captions', { trackIds: seq.tracks.filter((t) => t.role === 'voice' || t.clips.some((c) => c.audio.compress && spoken.has(c.assetId ?? ''))).map((t) => t.id) });
     else ctx.note('No word timings for the voiceover yet, so captions were left out. Transcribe it and run add_captions.');
   }
   // What nobody has spoken yet is shown at speaking pace, so that an ad can be read and timed before a cent was spent on voices.
   const written = opts.captions ? unspoken.flatMap((line) => captionPages(line, look.maxWords)) : [];
-  if (written.length) run(ctx, 'write_captions', { lines: written, preset: ad.captionPreset, replace: false });
+  if (written.length) run(ctx, 'write_captions', { lines: written, replace: false });
   const angleId = hook?.angleId ?? script.angleId;
   seq.variant = { scriptId: script.id, aspect, version: Number(seq.name.slice(name.length + 2)) || 1, ...(hook ? { hookId: hook.id } : {}), ...(angleId ? { angleId } : {}) };
   ad.variants.push({ id: ctx.newId('var'), name: seq.name, scriptId: script.id, hookId: hook?.id ?? null, aspect, sequenceId: seq.id });
@@ -296,7 +298,7 @@ function soundPicture(ctx: CommandContext, recipe: ClipRecipe, seconds: number, 
   else if (image) back.color.exposure = DIMMED;
   const accent = image || apart(given.accent, paper) > 0.25 ? given.accent : readable(paper, given);
   const wave = recipe.wave === false ? null : clipOf(ctx, run(ctx, 'add_card', { template: 'wave', ...time, fields: { accent } }));
-  const look = captionPreset(recipe.captionPreset);
+  const look = captionsFor(recipe);
   const captions = recipe.captions ? { ...look, y: keepSafe(look.y, captionHeight(look, seq), safeArea(seq, targetPlatforms(project))) } : null;
   placeSound(project, seq, { headline, captions, back, wave });
 }
@@ -382,6 +384,8 @@ export const buildCommands = [
           if (facesKnown(asset, ranges)) run(ctx, 'auto_reframe', {});
           else ctx.note(`"${candidate.title}": faces have not been located in this video yet, so the crop is centred.`);
         }
+        // Last, because a crop that follows somebody moves the picture as well.
+        if (recipe.smoothJumps && seq.tracks.some((t) => jumpsOn(t, ctx.project.assets, seq.fps).length)) run(ctx, 'smooth_jumps', {});
         const seconds = sequenceDuration(seq) / exactFps(seq.fps);
         const headline = recipe.headline && candidate.headline.trim() ? clipOf(ctx, run(ctx, 'add_text', { text: candidate.headline, at: 0, duration: onlySound ? seconds : Math.min(seconds, 4), preset: 'native', y: keepSafe(-0.29, 0.1, safeArea(seq, targetPlatforms(ctx.project))), style: { size: 62 }, beat: 'hook' })) : null;
         if (onlySound) soundPicture(ctx, recipe, seconds, headline);
@@ -391,9 +395,9 @@ export const buildCommands = [
         if (recipe.progressBar) run(ctx, 'add_shape', { shape: 'progress', at: 0, duration: seconds, y: 0.496, width: 1, height: 0.008, fill: ctx.project.brand.colors[2] ?? '#d7f64a' });
         if (recipe.captions) {
           if (ctx.transcripts[asset.id]?.words.length) {
-            run(ctx, 'add_captions', { preset: recipe.captionPreset });
-            const style = seq.tracks.find((t) => t.captionStyle)?.captionStyle;
-            if (style && seam !== null) style.y = Math.round((seam + captionHeight(style, seq) / 2) * 1000) / 1000;
+            const style = styleCaptions(ctx, captionTrack(ctx), recipe);
+            run(ctx, 'add_captions', {});
+            if (seam !== null) style.y = Math.round((seam + captionHeight(style, seq) / 2) * 1000) / 1000;
           } else ctx.note(`"${candidate.title}": no transcript, so no captions.`);
         }
         candidate.status = 'made';

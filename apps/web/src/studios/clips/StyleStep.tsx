@@ -2,7 +2,7 @@ import { givenBy, type Asset, type ClipCandidate, type ClipRecipe } from '@cutro
 import { getPlacement } from '@cutroom/core/marketing';
 import { ChevronLeft, ChevronRight, CircleAlert, Palette, ScanFace } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { PresetGrid } from '../../editor/panels/captions/PresetGrid';
+import { UsualCaptions } from '../../editor/panels/captions/UsualCaptions';
 import { AssetSlot } from '../../kit';
 import { cx, plural } from '../../lib/format';
 import { listen } from '../../lib/shortcuts';
@@ -53,7 +53,7 @@ export function StyleStep() {
 
 function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidate; moments: ClipCandidate[] }) {
   const recipe = useProject((p) => p.clip.recipe);
-  const { aspect, layout, captions, captionPreset, headline, removeSilences, silenceSeconds, removeFillers, punchIns, progressBar } = recipe;
+  const { aspect, layout, captions, headline, removeSilences, silenceSeconds, removeFillers, punchIns, smoothJumps = false, progressBar } = recipe;
   const words = useMemo(() => moment.hookLine.split(/\s+/).filter(Boolean).slice(0, 10), [moment.hookLine]);
   const onlySound = asset.kind === 'audio';
   const choose = (next: ClipRecipe['layout']) => {
@@ -84,7 +84,7 @@ function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidat
         </Part>
       )}
       <Part title="Captions" on={captions} onToggle={(value) => set({ captions: value })}>
-        {captions && <PresetGrid value={captionPreset} words={words.length > 2 ? words : ['this', 'is', 'how', 'it', 'looks']} onChange={(id) => set({ captionPreset: id })} />}
+        {captions && <UsualCaptions where="clips" choice={recipe} words={words.length > 2 ? words : ['this', 'is', 'how', 'it', 'looks']} />}
       </Part>
       <Part title="Headline" on={headline} onToggle={(value) => set({ headline: value })} about={`On screen ${onlySound ? 'all the time' : 'for the first four seconds'}. Each moment has its own.`} />
       <Part title="Cut out long pauses" on={removeSilences} onToggle={(value) => set({ removeSilences: value })}>
@@ -97,6 +97,7 @@ function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidat
       </Part>
       <Part title="Cut out filler words" on={removeFillers} onToggle={(value) => set({ removeFillers: value })} about="Um, uh, er, and the like." />
       {!onlySound && <Part title="Punch in on strong lines" on={punchIns} onToggle={(value) => set({ punchIns: value })} about="Small zooms from sentence to sentence, so a single camera feels like two." />}
+      {!onlySound && <Part title="Smooth the jumps" on={smoothJumps} onToggle={(value) => set({ smoothJumps: value })} about="Where something was cut out and no zoom covers it, whoever talks glides across." />}
       <Part title="Progress bar" on={progressBar} onToggle={(value) => set({ progressBar: value })} about="A thin line along the bottom that fills up." />
     </section>
   );
@@ -122,7 +123,7 @@ function SoundPicture({ recipe: { backdropAssetId = null, backdropColor, wave = 
 function Part({ title, on, onToggle, about, children }: { title: string; on?: boolean; onToggle?: (on: boolean) => void; about?: string; children?: ReactNode }) {
   return (
     <section className={css.part}>
-      <header><h3>{title}</h3>{onToggle && <Switch label={title} checked={!!on} onChange={onToggle} />}</header>
+      {onToggle ? <label><h3>{title}</h3><Switch label={title} checked={!!on} onChange={onToggle} /></label> : <header><h3>{title}</h3></header>}
       {about && <p className={css.note}>{about}</p>}
       {children}
     </section>

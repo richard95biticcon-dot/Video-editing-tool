@@ -8,7 +8,7 @@ import { setView } from '../../state/view';
 import { nameOfClip } from '../clipRows';
 import { openSection } from '../inspector/section';
 import { openTrim } from '../trim/store';
-import { ClipPicture, levelToY } from './ClipPicture';
+import { ClipPicture, NestedPicture, levelToY, storyOf } from './ClipPicture';
 import { clipLook } from './geometry';
 import { dragFade, dragLevel, dragVolumeKey, pressClip, pressEdge } from './gestures';
 import css from './timeline.module.css';
@@ -42,7 +42,8 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
   const width = clip.duration * ppf;
   const inner = height - 4;
   const narrow = width < NARROW;
-  const slim = height < 40 || !asset;
+  const story = nested && clip.speed !== 0 && !clip.reversed ? storyOf(nested) : undefined;
+  const slim = height < 40 || !(asset ?? story);
   const look = clipLook(clip, track);
   const hasSound = !!asset?.hasAudio && clip.speed !== 0;
   const waiting = clip.pendingJobId;
@@ -66,6 +67,7 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
       onPointerDown={(e) => pressClip(e, clip, track)}
     >
       {asset && !offline && !narrow && inner > 10 && to > from && <ClipPicture clip={clip} asset={asset} fps={fps} ppf={ppf} height={inner} from={from} to={to} />}
+      {story && !narrow && inner > 10 && to > from && <NestedPicture clip={clip} story={story} rate={nested!.fps} fps={fps} ppf={ppf} height={inner} from={from} to={to} />}
       {width - lead > 26 && (
         <div className={css.title} style={from > 0 || lead > 0 ? { left: Math.max(from, lead) } : undefined}>
           {clip.origin === 'ai' && <Sparkles size={11} className={css.made} aria-label="Made by AI" />}

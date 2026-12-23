@@ -120,7 +120,7 @@ export interface Written {
   places: { clipId: string; field?: string }[];
 }
 
-export function writtenOn(seq: Sequence, project?: Project): Written[] {
+export function writtenOn(seq: Sequence, project?: Pick<Project, 'sequences'>): Written[] {
   const found = new Map<string, Written>();
   const add = (text: unknown, place: Written['places'][number]) => {
     if (typeof text !== 'string' || !/\p{L}/u.test(text)) return;
@@ -133,7 +133,7 @@ export function writtenOn(seq: Sequence, project?: Project): Written[] {
     const { id: clipId, text, card } = clip;
     if (text) add(text.text, { clipId });
     for (const field of (card && cardTemplate(card.template)?.fields) ?? []) if (field.type === 'text') add(card!.fields[field.key], { clipId, field: field.key });
-    for (const { key, text: words } of project ? textsOn(project, seq, clip) : []) add(words, { clipId, field: key });
+    for (const { key, text: words } of project ? textsOn(project, clip) : []) add(words, { clipId, field: key });
   }
   return [...found.values()];
 }

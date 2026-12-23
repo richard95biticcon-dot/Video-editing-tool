@@ -56,6 +56,11 @@ const BY_ID = new Map<string, DrawnMark>(DRAWN.map((m) => [m.id, m]));
 /** Undefined for shapes that are not drawn by hand. */
 export const drawnMark = (shape: string | undefined): DrawnMark | undefined => BY_ID.get(shape ?? '');
 
+/** What shapes and marks are called, on the timeline as well. */
+export const SHAPE_NAMES = {
+  rect: 'Rectangle', ellipse: 'Ellipse', triangle: 'Triangle', line: 'Line', arrow: 'Arrow', star: 'Star', progress: 'Progress bar', ...Object.fromEntries(DRAWN.map((m) => [m.id, m.name])),
+} as Record<ShapeContent['shape'], string>;
+
 type Drawn = Pick<ShapeContent, 'shape' | 'thickness' | 'drawn' | 'hand' | 'alive'>;
 
 /**

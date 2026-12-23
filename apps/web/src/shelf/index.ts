@@ -1,4 +1,4 @@
-export { applyCaptionStyle, captionsIn } from './actions';
+export { applyCaptionStyle, captionsIn, setUsualCaptions } from './actions';
 export { itemEntries, saveEntry, versionEntries } from './menus';
 export { ProjectMenu } from './ProjectMenu';
 export { SaveThis } from './SaveThis';

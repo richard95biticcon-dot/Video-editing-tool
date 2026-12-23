@@ -1,5 +1,5 @@
 /** Does the file suit the places it is meant for? */
-import { ASPECTS, aspectOf, placementsFor } from '@cutroom/core';
+import { ASPECTS, aspectOf, placementsFor, timelinesOf } from '@cutroom/core';
 import { PLATFORMS, type Placement, type Platform } from '@cutroom/core/marketing';
 import { clock } from '../../lib/format';
 import { appName, type Context, type Rule } from '../context';
@@ -56,7 +56,7 @@ const shape: Rule = (c) => {
       ...c.fix(`Change it to ${named}`, [{ name: 'set_sequence', input: { sequenceId: seq.id, aspect: named as '9:16' } }]),
     }];
   }
-  const others = Object.values(project.sequences).filter((s) => s.id !== seq.id).map((s) => aspectOf(s.width, s.height));
+  const others = timelinesOf(project).filter((s) => s.id !== seq.id).map((s) => aspectOf(s.width, s.height));
   const homeless = PLATFORMS.filter((p) => platforms.includes(p.id) && !p.placements.some((slot) => slot.aspect === null || slot.aspect === named || others.includes(slot.aspect)));
   if (!homeless.length || c.seq.placement) return [];
   const wanted = homeless[0]!.placements.find((p) => p.aspect)?.aspect;

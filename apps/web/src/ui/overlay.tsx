@@ -1,6 +1,6 @@
 import { Check, ChevronDown, CircleAlert, CircleCheck, Info, Sparkles, X } from 'lucide-react';
 import { ContextMenu, Dialog as RDialog, DropdownMenu, Popover as RPopover, Select as RSelect, Tooltip } from 'radix-ui';
-import { useState, type ReactElement, type ReactNode } from 'react';
+import { Fragment, useState, type ReactElement, type ReactNode } from 'react';
 import { useShownKey } from '../keys/store';
 import { printCombo } from '../lib/shortcuts';
 import { closeToast, useApp } from '../state/app';
@@ -153,6 +153,8 @@ export interface SelectOption {
   label: string;
   about?: string | undefined;
   disabled?: boolean;
+  /** Options of one group stand together under its name. */
+  group?: string;
   /** A small drawing of it. */
   icon?: ReactNode;
   /** Font to preview the option in, or other styling. */
@@ -169,19 +171,22 @@ export function Select({ value, options, onChange, label, placeholder = 'Choose'
       <RSelect.Portal>
         <RSelect.Content className={css.options} position="popper" sideOffset={4} collisionPadding={8}>
           <RSelect.Viewport>
-            {options.map((o) => (
-              <RSelect.Item key={o.value} value={o.value} disabled={o.disabled} className={css.option}>
-                {o.icon}
-                <div>
-                  <RSelect.ItemText>
-                    <span style={o.style}>{o.label}</span>
-                  </RSelect.ItemText>
-                  {o.about && <small>{o.about}</small>}
-                </div>
-                <RSelect.ItemIndicator>
-                  <Check size={13} />
-                </RSelect.ItemIndicator>
-              </RSelect.Item>
+            {options.map((o, i) => (
+              <Fragment key={o.value}>
+                {o.group && o.group !== options[i - 1]?.group && <div className={css.optionGroup}>{o.group}</div>}
+                <RSelect.Item value={o.value} disabled={o.disabled} className={css.option}>
+                  {o.icon}
+                  <div>
+                    <RSelect.ItemText>
+                      <span style={o.style}>{o.label}</span>
+                    </RSelect.ItemText>
+                    {o.about && <small>{o.about}</small>}
+                  </div>
+                  <RSelect.ItemIndicator>
+                    <Check size={13} />
+                  </RSelect.ItemIndicator>
+                </RSelect.Item>
+              </Fragment>
             ))}
           </RSelect.Viewport>
         </RSelect.Content>

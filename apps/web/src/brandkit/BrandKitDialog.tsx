@@ -1,6 +1,7 @@
-import { CAPTION_PRESETS, captionPreset, type BrandKit, type Spelling } from '@cutroom/core';
+import { captionsFor, type BrandKit, type Spelling } from '@cutroom/core';
 import { ArrowRight, Pipette, Plus, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { UsualCaptions } from '../editor/panels/captions/UsualCaptions';
 import { AssetSlot, CaptionSample, FontSelect, TextSample, VoicePicker } from '../kit';
 import { cx } from '../lib/format';
 import { YourBrands } from '../shelf';
@@ -59,9 +60,7 @@ function Kit() {
           </div>
         </Part>
         <Part title="Captions" about="The style new captions start with.">
-          <div className={css.captions} role="radiogroup" aria-label="Caption style">
-            {CAPTION_PRESETS.map((p) => <CaptionChoice key={p.id} preset={p} on={brand.captionPreset === p.id} onPick={() => save({ captionPreset: p.id })} />)}
-          </div>
+          <UsualCaptions where="brand" choice={brand} words={SAMPLE} />
         </Part>
         <Part title="How it talks" about="The AI writes in this tone and never uses the words you rule out.">
           <Field label="Tone of voice">
@@ -151,15 +150,7 @@ function Colours({ brand }: { brand: BrandKit }) {
   );
 }
 
-function CaptionChoice({ preset, on, onPick }: { preset: (typeof CAPTION_PRESETS)[number]; on: boolean; onPick: () => void }) {
-  const [playing, setPlaying] = useState(false);
-  return (
-    <button type="button" role="radio" aria-checked={on} className={css.caption} title={preset.use} onClick={onPick} onPointerEnter={() => setPlaying(true)} onPointerLeave={() => setPlaying(false)}>
-      <span><CaptionSample style={preset.style} scale={0.15} playing={playing} words={['say', 'it', 'like', 'this']} /></span>
-      <small>{preset.name}</small>
-    </button>
-  );
-}
+const SAMPLE = ['say', 'it', 'like', 'this'];
 
 const blank = (): Spelling => ({ heard: '', write: '' });
 
@@ -203,7 +194,7 @@ function Spellings({ value }: { value: Spelling[] }) {
 /** Everything together, the way an end card would use it. */
 function Preview({ brand }: { brand: BrandKit }) {
   const logo = useProject((p) => (brand.logoAssetId ? p.assets[brand.logoAssetId] : undefined));
-  const caption = useMemo(() => captionPreset(brand.captionPreset), [brand.captionPreset]);
+  const caption = useMemo(() => captionsFor(brand), [brand]);
   const [text = '#ffffff', background = '#111111', accent = '#d7f64a'] = brand.colors;
   const headline = brandedTitle('headline', brand);
   const button = brandedTitle('button', brand);

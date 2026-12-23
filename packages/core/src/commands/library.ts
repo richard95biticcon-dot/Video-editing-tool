@@ -151,6 +151,7 @@ export const libraryCommands = [
       }
       if (brand.logoAssetId && ids.has(brand.logoAssetId)) brand.logoAssetId = null;
       for (const key of ['headingFont', 'bodyFont'] as const) if (lost.has(brand[key])) brand[key] = emptyBrand()[key];
+      for (const { captionStyle } of [brand, ad, clips.recipe]) if (captionStyle && lost.has(captionStyle.font)) captionStyle.font = 'Inter';
       if (ad.musicAssetId && ids.has(ad.musicAssetId)) ad.musicAssetId = null;
       ad.product.imageAssetIds = ad.product.imageAssetIds.filter((id) => !ids.has(id));
       for (const item of [...ad.hooks, ...ad.scripts.flatMap((s) => s.beats)]) {
@@ -218,6 +219,7 @@ export const libraryCommands = [
       if (input.logoAssetId) ctx.asset(input.logoAssetId).role = 'logo';
       for (const key of ['headingFont', 'bodyFont'] as const) if (input[key]) input[key] = ctx.font(input[key]);
       for (const [key, value] of Object.entries(input)) if (value !== undefined) (ctx.project.brand as unknown as Record<string, unknown>)[key] = value;
+      if (input.captionPreset) delete ctx.project.brand.captionStyle;
       return { ok: true };
     },
   }),

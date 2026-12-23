@@ -22,7 +22,7 @@ export interface Field {
 const textsOf = (clip: Clip): string[] => [...(clip.text ? [clip.text.text] : []), ...(clip.caption ? [wordsText(clip.caption.words)] : []), ...(clip.card ? cardTexts(clip.card) : [])];
 
 /** Everything in a timeline that a table can fill, in the order it is seen. With the project, also what is written on its scenes. */
-export function fieldsOf(seq: Sequence, project?: Project): Field[] {
+export function fieldsOf(seq: Sequence, project?: Pick<Project, 'sequences'>): Field[] {
   const fields = new Map<string, Field>();
   const add = (name: string, kind: Field['kind'], clipId?: string) => {
     const key = `${kind} ${fieldKey(name)}`;
@@ -32,7 +32,7 @@ export function fieldsOf(seq: Sequence, project?: Project): Field[] {
   };
   const clips = seq.tracks.flatMap((t) => t.clips).sort((a, b) => a.start - b.start);
   for (const clip of clips) {
-    const onScene = project ? textsOn(project, seq, clip).map((t) => t.text) : [];
+    const onScene = project ? textsOn(project, clip).map((t) => t.text) : [];
     for (const text of [...textsOf(clip), ...onScene]) for (const name of namesIn(text)) add(name, 'text', clip.id);
     if (clip.column) add(clip.column, 'picture', clip.id);
   }

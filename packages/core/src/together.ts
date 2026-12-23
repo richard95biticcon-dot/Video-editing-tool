@@ -31,7 +31,15 @@ export function knownMatch(project: Known, a: string, b: string): Pick<Match, 'o
 }
 
 /** Notes in the project that `b` belongs to the event of `a`. What was known to run together with `b` comes along. */
-export function noteTogether(project: Pick<Project, 'together'>, a: string, b: string, { offset, pace }: Pick<Match, 'offset' | 'pace'>, newId: () => string): void {
+export function noteTogether(project: Known, one: string, two: string, { offset: apart, pace }: Pick<Match, 'offset' | 'pace'>, newId: () => string): void {
+  // The recording is what is kept, not a repaired version of it: whatever else was running then is known for that one.
+  const recording = (id: string): { id: string; at: number } => {
+    const origin = project.assets[id] && originOf(project.assets, project.assets[id]);
+    return origin && project.assets[origin.id] ? origin : { id, at: 0 };
+  };
+  const [{ id: a, at: aAt }, { id: b, at: bAt }] = [recording(one), recording(two)];
+  if (a === b) return;
+  const offset = apart + aAt - bAt * pace;
   const all = (project.together ??= []);
   const eventOf = (id: string): Together | undefined => all.find((t) => t.recordings.some((r) => r.assetId === id));
   let event = eventOf(a);

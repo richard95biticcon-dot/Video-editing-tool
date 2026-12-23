@@ -24,7 +24,7 @@ import { at, beat, clipIds, fit, motionLoop, ripple, trackRole } from './schemas
 
 const ROLE_FOR_ASSET: Partial<Record<NonNullable<Asset['role']>, TrackRole>> = { voiceover: 'voice', music: 'music', sfx: 'sfx', logo: 'overlay', cutout: 'overlay' };
 
-const placeMode = z
+export const placeMode = z
   .enum(['place', 'append', 'insert', 'overwrite'])
   .describe('place: use free space, moving to another track if occupied (safest). append: after the last clip on the track. insert: push everything later to the right. overwrite: replace what is there.');
 

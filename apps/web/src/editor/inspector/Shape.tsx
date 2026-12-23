@@ -1,5 +1,5 @@
 /** What shapes, marks drawn by hand and colour cards are made of. */
-import { DRAWN, drawnMark, type Clip, type ShapeContent } from '@cutroom/core';
+import { DRAWN, SHAPE_NAMES, drawnMark, type Clip } from '@cutroom/core';
 import { Dices } from 'lucide-react';
 import { runEdits, useSequence } from '../../state/project';
 import { Button } from '../../ui';
@@ -8,11 +8,8 @@ import { ColorRow, Line, PairRow, SelectRow, SliderRow, ToggleRow, type Source }
 import { Section } from './section';
 import { FillRows } from './TextStyle';
 
-export const SHAPE_NAMES = {
-  rect: 'Rectangle', ellipse: 'Ellipse', triangle: 'Triangle', line: 'Line', arrow: 'Arrow', star: 'Star', progress: 'Progress bar', ...Object.fromEntries(DRAWN.map((m) => [m.id, m.name])),
-} as Record<ShapeContent['shape'], string>;
-
-const PENS = DRAWN.map((m) => ({ value: m.id, label: m.name, about: m.about }));
+const PLAIN = Object.entries(SHAPE_NAMES).filter(([id]) => !drawnMark(id)).map(([value, label]) => ({ value, label, group: 'Plain' }));
+const KINDS = [...PLAIN, ...DRAWN.map((m) => ({ value: m.id as string, label: m.name, about: m.about, group: 'Drawn by hand' }))];
 
 export function ShapeSection({ clips }: { clips: Clip[] }) {
   const width = useSequence((s) => s.width);
@@ -26,7 +23,7 @@ export function ShapeSection({ clips }: { clips: Clip[] }) {
   const again = () => runEdits('Draw it again', clips.map((c) => setProperty([c.id], 'shape.hand', ((c.shape!.hand ?? 1) % 9999) + 1)));
   return (
     <Section id="shape" title={kinds.every((k) => k === kind) ? SHAPE_NAMES[kind!] : drawn ? 'Marks' : 'Shapes'} words="shape" open>
-      {drawn && <SelectRow {...at<string>('shape')} label="Mark" words="kind drawn hand" options={PENS} />}
+      <SelectRow {...at<string>('shape')} label="Shape" words="kind mark drawn hand rectangle ellipse circle triangle line arrow star" options={KINDS} />
       <PairRow label="Size" words="width height" clips={clips} items={[{ path: 'shape.width', prefix: 'W', label: 'Width', scale: width, ...range }, { path: 'shape.height', prefix: 'H', label: 'Height', scale: height, ...range }]} />
       <FillRows fill={at<string>('fill')} fillTo={at<string>('fillTo')} ends={kinds.every((k) => k === 'progress') ? ['left', 'right'] : ['top', 'bottom']} />
       {drawn && (

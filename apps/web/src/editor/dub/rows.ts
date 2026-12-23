@@ -30,7 +30,7 @@ export function rowsOf(project: Project, seq: Sequence, transcripts: Transcripts
       const { text, speaker, at, until, latest } = line;
       return { key: keyOf('said', text), text, at, until, room: latest - at, line, ...(speaker ? { speaker } : {}) };
     }),
-    ...writtenOn(seq).map((written) => ({ key: keyOf('written', written.text), text: written.text, written })),
+    ...writtenOn(seq, project).map((written) => ({ key: keyOf('written', written.text), text: written.text, written })),
   ]);
 }
 

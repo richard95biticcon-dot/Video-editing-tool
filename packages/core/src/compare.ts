@@ -7,6 +7,7 @@ import { cardName, cardTexts } from './cards';
 import { goAlong, mainTrack } from './closed';
 import { conformFps } from './commands/structure';
 import { filmOf, footprintOf, placesIn, storyOf, type Place } from './notes';
+import { textsOn } from './readyScenes';
 import { clockTime, exactFps } from './time';
 import { allClips, clipEnd, positionOfSourceTime, sequenceDuration, sourceSpan } from './timeline';
 import type { Clip, Project, Sequence, Track } from './types';
@@ -46,6 +47,8 @@ export type Remedy =
   | { type: 'pace'; was: string; is: string[] }
   | { type: 'words'; was: string; is: string }
   | { type: 'look'; was: string; is: Piece[]; fields: (keyof Clip)[]; sound: boolean }
+  /** Everything on a scene. */
+  | { type: 'scene'; was: string; is: string }
   /** All of a track, or how it is set. */
   | { type: 'lane'; was: string }
   | { type: 'unlane'; is: string }
@@ -346,10 +349,12 @@ class Comparer {
   private readonly pushed: ReadonlyMap<string, number>;
   private readonly inPlace = new Set<string>();
   private readonly tails: string[] = [];
+  /** Scenes that were compared already. */
+  private readonly met = new Set<string>();
   private carried = 0;
 
-  /** `then` is at the rate of `now`. How it was before that is in `original`. */
-  constructor(private readonly then: Sequence, private readonly now: Sequence, private readonly project: Assets, private readonly original: Sequence) {
+  /** `then` is at the rate of `now`. How it was before that is in `original`, and the scenes on it as they were in `earlier`. */
+  constructor(private readonly then: Sequence, private readonly now: Sequence, private readonly project: Assets, private readonly original: Sequence, private readonly earlier: Pick<Project, 'sequences'>) {
     this.fps = now.fps;
     this.tracks = pairTracks(then, now);
     this.matcher = new Matcher(then, now, this.tracks, placesIn(footprintOf(then), now), this.fps);
@@ -407,10 +412,13 @@ class Comparer {
     return difference;
   }
 
-  /** What would have to come back but cannot, because the library or the project does not have it any more. */
   private missing({ was }: Family, kind: DifferenceKind): string | null {
-    if (kind !== 'gone' && kind !== 'swapped' && kind !== 'trimmed') return null;
-    const gone = was.find(({ clip }) => (clip.assetId && !this.project.assets[clip.assetId]) || (clip.sequenceId && !this.project.sequences[clip.sequenceId]));
+    return kind === 'gone' || kind === 'swapped' || kind === 'trimmed' ? this.lacking(was) : null;
+  }
+
+  /** What would have to come back but cannot, because the library or the project does not have it any more. */
+  private lacking(parts: readonly Placed[]): string | null {
+    const gone = parts.find(({ clip }) => (clip.assetId && !this.project.assets[clip.assetId]) || (clip.sequenceId && !this.project.sequences[clip.sequenceId]));
     return gone ? `"${gone.clip.name}" is not in this project any more. ${gone.clip.sequenceId ? 'Bring back the whole version to get it.' : 'Import the file again, then put it there by hand.'}` : null;
   }
 
@@ -539,7 +547,7 @@ class Comparer {
       return true;
     };
     const file = (clip: Clip) => clip.assetId ?? clip.sequenceId ?? contentOf(clip);
-    if (sortOf(a) === sortOf(b) && (sortOf(a) === 'picture' || sortOf(a) === 'sound') && file(a) !== file(b)) return say('swapped', a.assetId || a.sequenceId ? `is there instead of "${this.nameOf(a)}"` : 'is in the empty place');
+    if (sortOf(a) === sortOf(b) && (sortOf(a) === 'picture' || sortOf(a) === 'sound') && file(a) !== file(b) && !this.scenes(a, b)) return say('swapped', a.assetId || a.sequenceId ? `is there instead of "${this.nameOf(a)}"` : 'is in the empty place');
     if (!filmOf(a) && !filmOf(b)) return false;
     if (was.length > 1 || is.length > 1) return this.paces(family);
     if (!same(paceOf(a), paceOf(b))) return say('trimmed', [paceIn(a, b), ...this.parts(was, is, LESS).map((p) => p.how), ...this.parts(is, was, MORE).map((p) => p.how)].join(', '));
@@ -708,6 +716,7 @@ class Comparer {
   private words(family: Family): void {
     const { was, is } = family;
     if (was[0]!.clip.caption) return this.spoken(family);
+    if (was[0]!.clip.sequenceId) return this.onScene(family);
     is.forEach((part, i) => {
       const [{ clip: a }, { clip: b }] = [this.counterpart(was, part, i), part];
       const says = ({ text, card }: Clip): string | null => text?.text ?? (card ? cardTexts(card).join('\n') : null);
@@ -716,6 +725,31 @@ class Comparer {
       const [own, extra] = [{ was, is: [part] }, i ? `-${b.id}` : ''];
       if (old !== fresh) this.add('words', own, `says ${quote(fresh)} instead of ${quote(old)}`, momentOf(was), momentOf([part]), [{ type: 'words', was: a.id, is: b.id }], extra);
       else if (a.card && b.card && !same(a.card, b.card)) this.add('look', own, 'set differently', momentOf(was), momentOf([part]), [{ type: 'look', was: a.id, is: [{ id: b.id, head: 0, first: true, last: true }], fields: ['card'], sound: false }], `-card${extra}`);
+    });
+  }
+
+  /** The scene that two clips show, then and now, when it is the same one or a copy that was made for another video. */
+  private scenes(a: Clip, b: Clip): [then: Sequence, now: Sequence] | null {
+    const [then, now] = [this.earlier.sequences[a.sequenceId ?? ''], this.project.sequences[b.sequenceId ?? '']];
+    return then?.scene && now?.scene && (then.id === now.id || (then.scene.id === now.scene.id && then.name === now.name)) ? [then, now] : null;
+  }
+
+  /** A scene is a timeline of its own, but what stands on it belongs to the one piece that people see. */
+  private onScene({ was, is }: Family): void {
+    is.forEach((part, i) => {
+      const [{ clip: a }, { clip: b }] = [this.counterpart(was, part, i), part];
+      const [then, now] = this.scenes(a, b) ?? [];
+      // Both halves of one that was cut show the same.
+      if (!then || !now || then === now || this.met.has(`${then.id} ${now.id}`)) return;
+      this.met.add(`${then.id} ${now.id}`);
+      const alike = sameShape(then, now);
+      const parts = is.filter(({ clip }) => clip.sequenceId === now.id);
+      const back: Difference['back'] = alike ? this.lacking(allClips(then)) ?? [{ type: 'scene', was: a.id, is: b.id }] : 'It was laid out for another shape. Change its words in the Inspector.';
+      const say = (kind: 'words' | 'look', how: string, extra = '') => this.add(kind, { was, is: parts }, how, momentOf(was), momentOf(parts), back, `${extra}${i ? `-${b.id}` : ''}`);
+      const [old, fresh] = [textsOn(this.earlier, a), textsOn(this.project, b)];
+      const [gone, come] = [[old, fresh], [fresh, old]].map(([own, others]) => own!.filter((t) => others!.find((o) => o.key === t.key)?.text !== t.text).map((t) => t.text).join(', ')) as [string, string];
+      if (gone || come) say('words', !gone ? `also says ${quote(come)}` : !come ? `does not say ${quote(gone)} any more` : `says ${quote(come)} instead of ${quote(gone)}`);
+      else if (alike && (then.background !== now.background || compare(then, now, this.project, then, this.earlier).differences.some((d) => d.kind !== 'frame'))) say('look', 'set differently', '-scene');
     });
   }
 
@@ -801,5 +835,5 @@ export function atRate(seq: Sequence, fps: number): Sequence {
   return copy;
 }
 
-/** What is different in `now`, seen from `then`. All times are frames at the rate of `now`. `project` is the one of today. */
-export const compare = (then: Sequence, now: Sequence, project: Assets, original = then): Comparison => new Comparer(atRate(then, now.fps), now, project, original).run();
+/** What is different in `now`, seen from `then`. All times are frames at the rate of `now`. `project` is the one of today, and `earlier` the one that `then` is from. */
+export const compare = (then: Sequence, now: Sequence, project: Assets, original = then, earlier: Pick<Project, 'sequences'> = project): Comparison => new Comparer(atRate(then, now.fps), now, project, original, earlier).run();

@@ -110,6 +110,7 @@ const CLIP_PARTS: [id: string, label: string, words: string, fits: (clip: Clip) 
 ];
 const LINE_PARTS: [id: string, label: string, words: string][] = [
   ['seq.frame', 'Frame, size and frame rate', 'resolution aspect ratio fps background colour safe zone'], ['seq.sound', 'Loudness of the whole timeline', 'master volume lufs normalise'],
+  ['seq.like', 'Like another video', 'reference example inspiration competitor style copy match pace shots per minute rhythm captions colours look loudness measure'],
   ['seq.notes', 'Notes', 'feedback comments client review approval'], ['seq.markers', 'All markers', 'notes chapters to do list'], ['seq.versions', 'Versions of this timeline', 'variants formats shapes hooks update'],
 ];
 

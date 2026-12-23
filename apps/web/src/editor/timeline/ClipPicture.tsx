@@ -1,6 +1,7 @@
-import { SILENCE_DB, exactFps, momentIn, roundOf, sourceTimeAt, type Asset, type Clip } from '@cutroom/core';
+import { SILENCE_DB, exactFps, momentIn, roundOf, sourceSpan, sourceTimeAt, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
 import { memo, useEffect, useRef } from 'react';
 import { usePeaks, useSheet } from '../../lib/media';
+import { useProject } from '../../state/project';
 
 interface Props {
   clip: Clip;
@@ -82,6 +83,28 @@ export const ClipPicture = memo(function ClipPicture({ clip, asset, fps, ppf, he
   }, [clip, asset, fps, ppf, height, from, to, width, sheet, peaks]);
 
   return <canvas ref={canvas} aria-hidden style={{ position: 'absolute', left: from, top: 0, width, height }} />;
+});
+
+/** The track of a timeline that shows best what it is about: its story, else the lowest one with footage. */
+export const storyOf = ({ tracks }: Sequence): Track | undefined => {
+  const filmed = tracks.filter((t) => t.kind === 'video' && !t.hidden && t.clips.some((c) => c.assetId));
+  return filmed.find((t) => t.role === 'main') ?? filmed[0];
+};
+
+/** Pixels. Shorter pieces of a nested timeline are left out: nobody would recognise anything in them. */
+const PIECE = 12;
+
+/** What a nested timeline shows, on the clip that holds it. Where that one changes its speed on the way, its pictures stand at about the right places. */
+export const NestedPicture = memo(function NestedPicture({ clip, story, rate, fps, ppf, height, from, to }: Omit<Props, 'asset'> & { story: Track; /** Frame rate of the nested timeline. */ rate: number }) {
+  const assets = useProject((p) => p.assets);
+  const perFrame = (ppf * clip.duration) / (sourceSpan(clip, fps) * exactFps(rate));
+  return story.clips.map((c) => {
+    const asset = assets[c.assetId ?? ''];
+    const [left, width] = [(c.start - clip.sourceIn * exactFps(rate)) * perFrame, c.duration * perFrame];
+    const [a, b] = [Math.max(0, Math.round(from - left)), Math.round(Math.min(width, to - left))];
+    if (!asset || asset.status === 'offline' || asset.status === 'error' || !(width >= PIECE) || b <= a) return null;
+    return <div key={c.id} style={{ position: 'absolute', left, top: 0, width, height, overflow: 'hidden' }}><ClipPicture clip={c} asset={asset} fps={rate} ppf={perFrame} height={height} from={a} to={b} /></div>;
+  });
 });
 
 /** Where a level sits on a clip that is `height` tall: 0 dB at a third from the top, silence at the bottom. */

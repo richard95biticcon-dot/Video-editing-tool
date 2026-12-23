@@ -5,6 +5,7 @@
 import { transitionDef, type Transition } from '@cutroom/core';
 import { blur, streak } from './blur';
 import { parseColor } from './color';
+import { flow } from './flow';
 import { COLOR_GLSL, NOISE_GLSL } from './glsl';
 import type { Gpu, Layer2D, Shader, Texture, Uniforms } from './gpu';
 
@@ -122,6 +123,28 @@ void main() {
   vec4 c = mix(a, b, k);
   // The front of the sweep glows a little, as if the light itself carried the picture in.
   c.rgb = screen(c.rgb, bare(b) * k * (1.0 - k) * 1.1 * c.a);
+  outColor = dithered(vec4(min(c.rgb, c.a), c.a));
+}`);
+
+/** Each picture is bent towards the other along the way things moved, so a head that jumped glides across the cut. */
+const GLIDE = shader('smooth cut', `
+uniform sampler2D uFlow;
+// Four points in each direction in nine reads (Catmull and Rom). Reading between pixels in the simple way would soften the picture for as long as this lasts.
+vec4 sharp(sampler2D tex, vec2 p) {
+  p = clamp(p, vec2(0.5), uSize - 0.5);
+  vec2 mid = floor(p - 0.5) + 0.5, f = p - mid;
+  vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f)), w1 = 1.0 + f * f * (1.5 * f - 2.5), w2 = f * (0.5 + f * (2.0 - 1.5 * f)), w3 = f * f * (0.5 * f - 0.5);
+  vec2 w[3] = vec2[3](w0, w1 + w2, w3), at[3] = vec2[3](mid - 1.0, mid + w2 / (w1 + w2), mid + 2.0);
+  vec4 sum = vec4(0.0);
+  for (int y = 0; y < 3; y++) for (int x = 0; x < 3; x++) sum += textureLod(tex, vec2(at[x].x, at[y].y) / uSize, 0.0) * w[x].x * w[y].y;
+  return clamp(sum, 0.0, 1.0);
+}
+void main() {
+  vec3 moved = textureLod(uFlow, vPos / uSize, 0.0).xyz;
+  vec4 a = sharp(uFrom, vPos - uProgress * moved.xy * uSize), b = sharp(uTo, vPos + (1.0 - uProgress) * moved.xy * uSize);
+  // Where they still differ, one shows something the other does not have. Both at once would be a ghost, so there it changes over within a frame or two.
+  float k = mix(uProgress, smoothstep(0.42, 0.58, uProgress), smoothstep(0.02, 0.1, moved.z));
+  vec4 c = mix(a, b, k);
   outColor = dithered(vec4(min(c.rgb, c.a), c.a));
 }`);
 
@@ -348,6 +371,12 @@ const TRANSITION_PROGRAMS: Record<string, Run> = {
     const guide = side && blur(mix.gpu, side, 7 * mix.px);
     const out = pass(mix, LIGHT_SWEEP, guide ? { uGuide: guide.texture } : {});
     mix.gpu.release(guide);
+    return out;
+  },
+  smooth: (mix) => {
+    const moved = mix.from && mix.to && flow(mix.gpu, mix.from, mix.to, mix.progress);
+    const out = moved ? pass(mix, GLIDE, { uFlow: moved.texture }) : pass(mix, DISSOLVE);
+    mix.gpu.release(moved);
     return out;
   },
 

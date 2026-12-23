@@ -23,6 +23,9 @@ const whole = <T extends { fillTo?: string }>({ fillTo, ...style }: T) => ({ ...
 export function dressCaptions(act: Act, { preset, speakerColors: _people, ...style }: CaptionStyle): void {
   act('set_caption_style', { preset, style: whole(style) });
 }
+export type CaptionPlace = CommandInput<'set_usual_captions'>['where'][number];
+/** Captions that are made from now on look like this. */
+export const wearUsual = (act: Act, { preset, speakerColors: _people, ...style }: CaptionStyle, where: CaptionPlace): void => void act('set_usual_captions', { where: [where], preset, style: whole(style) });
 /** Styles differ in how many words they show at once, so the captions of the open sequence are laid out again when they need it. */
 export function wearCaptions(act: Act, saved: CaptionStyle): void {
   const track = captionTrack(getSequence());
@@ -70,8 +73,9 @@ export function wearEffects(act: Act, clipIds: string[], effects: SavedEffect[])
 export const putPiece = (act: Act, { from, sequences }: SavedPiece, { at, mode = 'place' }: Place): string[] => act('add_piece', { from, sequences, at, mode }).newClipIds;
 
 /** Its logo and fonts have to be in the project. */
-export function wearBrand(act: Act, { name, logoAssetId, colors, headingFont, bodyFont, tone, avoid, spellings, website, captionPreset, voiceId, learned = [] }: BrandKit): void {
+export function wearBrand(act: Act, { name, logoAssetId, colors, headingFont, bodyFont, tone, avoid, spellings, website, captionPreset, captionStyle, voiceId, learned = [] }: BrandKit): void {
   act('set_brand', clone({ name, logoAssetId, colors, headingFont, bodyFont, tone, avoid, spellings, website, captionPreset, voiceId }));
+  if (captionStyle) wearUsual(act, captionStyle, 'brand');
   act('set_learned', { learned: clone(learned) });
 }
 

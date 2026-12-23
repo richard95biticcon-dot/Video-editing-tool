@@ -1,5 +1,5 @@
 /** Earlier versions of a project. One can be looked at while the project stays as it is, brought back, or opened as a project of its own. */
-import { exactFps, sequenceDuration, type Project, type ProjectBackup } from '@cutroom/core';
+import { exactFps, sequenceDuration, timelinesOf, type Project, type ProjectBackup } from '@cutroom/core';
 import { Bookmark, Copy, GitCompareArrows, Pencil, Trash2, Undo2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { openCompare } from '../compare/store';
@@ -111,7 +111,7 @@ function Look({ name, note, shown, now }: { name: string; note: string | undefin
   const [wanted, setWanted] = useState<string | null>(null);
   const sequenceId = shown && (wanted && shown.sequences[wanted] ? wanted : shown.activeSequenceId);
   const draft = useMemo(() => (shown && sequenceId ? { project: shown, sequenceId } : null), [shown, sequenceId]);
-  const sequences = shown ? Object.values(shown.sequences) : [];
+  const sequences = shown ? timelinesOf(shown, sequenceId) : [];
   return (
     <div className={css.look}>
       <div className={css.head}>

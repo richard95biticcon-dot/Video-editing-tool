@@ -5,7 +5,7 @@ import { ASPECTS, aspectOf, makeSequence } from '../defaults';
 import { forgetRemarks, remarksOf } from '../notes';
 import { placementsFor } from '../safe';
 import { exactFps } from '../time';
-import { allClips, clipEnd, openGap, sequenceDuration } from '../timeline';
+import { allClips, clipEnd, holdsSequence, openGap, sequenceDuration } from '../timeline';
 import type { Sequence } from '../types';
 import { clone } from '../util';
 import { freeName, inShape, sameShape } from '../versions';
@@ -350,6 +350,8 @@ export const structureCommands = [
       const found = source.tracks.flatMap((track, i) => track.clips.map((clip, j) => ({ clip, track, originalTrackId: input.from.tracks[i]!.id, joined: j > 0 && clipEnd(track.clips[j - 1]!) === clip.start })));
       if (!found.length) throw new CommandError('There is nothing to paste.', 'Select clips and copy them first.');
       for (const { clip } of found) {
+        const inner = ctx.project.sequences[clip.sequenceId ?? ''];
+        if (inner && (inner.id === ctx.seq.id || holdsSequence(ctx.project, inner, ctx.seq.id))) throw new CommandError(`"${clip.name}" shows this timeline, so it cannot lie in it as well.`, 'Paste it on another one.');
         if ((clip.assetId && !ctx.project.assets[clip.assetId]) || (clip.sequenceId && !ctx.project.sequences[clip.sequenceId])) throw new CommandError(`"${clip.name}" uses media that is not in this project.`, 'Import that file here first, then paste again.');
       }
       const start = Math.min(...found.map(({ clip }) => clip.start));

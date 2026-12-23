@@ -1,5 +1,5 @@
 /** Taking in what came back from a page: a file that is dropped, or a text that is pasted. Shows what it would bring before anything changes. */
-import { lookInto, readNotes, runCommand, type Letter, type Project, type SharedPage, type Taken } from '@cutroom/core';
+import { lookInto, readNotes, runCommand, timelinesOf, type Letter, type Project, type SharedPage, type Taken } from '@cutroom/core';
 import { CircleAlert, CircleCheck, Inbox, TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState, type DragEvent } from 'react';
 import { remember } from '../export/showing';
@@ -96,7 +96,7 @@ function Arrivals({ text }: { text: string }) {
 
 function From({ project, letter, chosen, onChoose }: { project: Project; letter: Letter; chosen: Record<string, string>; onChoose: (videoId: string, sequenceId: string) => void }) {
   const videos = lookInto(project, letter);
-  const timelines = [...Object.values(project.sequences).sort((a, b) => inOrder(a.name, b.name)).map((s) => ({ value: s.id, label: s.name })), { value: LEAVE_OUT, label: 'Leave these out' }];
+  const timelines = [...timelinesOf(project).sort((a, b) => inOrder(a.name, b.name)).map((s) => ({ value: s.id, label: s.name })), { value: LEAVE_OUT, label: 'Leave these out' }];
   return (
     <section className={css.letter}>
       <h3>{letter.by || 'Somebody'}<small title={letter.title}>on "{letter.title}", {ago(letter.at)}</small></h3>

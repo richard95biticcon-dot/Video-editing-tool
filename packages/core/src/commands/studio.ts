@@ -267,6 +267,7 @@ export const studioCommands = [
     run(ctx, { voice, ...v }) {
       if (v.musicAssetId) ctx.asset(v.musicAssetId);
       merge(ctx.project.ad, v);
+      if (v.captionPreset) delete ctx.project.ad.captionStyle;
       if (voice) merge(ctx.project.ad.voice, voice);
       return { ok: true };
     },
@@ -280,7 +281,8 @@ export const studioCommands = [
       recipe: z.object({
         aspect: z.enum(['9:16', '1:1', '4:5', '16:9']), layout: z.enum(['follow', 'fill', 'blur', 'split', 'letterbox', 'screen']).describe('split: two people of a wide shot above each other. screen: for a screen, game or slides with a small camera picture in it; the camera large above the screen. find_camera_picture has to know the recording first.'),
         camera: z.object(cameraLook).partial().describe('For the layout "screen".'), captionPreset: captionPresetId,
-        captions: z.boolean(), headline: z.boolean(), removeSilences: z.boolean(), silenceSeconds: z.number().min(0.2).max(3), removeFillers: z.boolean(), punchIns: z.boolean(), progressBar: z.boolean(),
+        captions: z.boolean(), headline: z.boolean(), removeSilences: z.boolean(), silenceSeconds: z.number().min(0.2).max(3), removeFillers: z.boolean(), punchIns: z.boolean(),
+        smoothJumps: z.boolean().describe('Smooth cuts where something was cut out and no punch-in covers it.'), progressBar: z.boolean(),
         minSeconds: z.number().min(3).max(600), maxSeconds: z.number().min(5).max(900),
         backdropAssetId: z.string().nullable().describe('For recordings that are only sound: an image to show, such as the cover of the podcast.'),
         backdropColor: hex.nullable().describe('For the same: the colour behind the words. null is the background of the brand.'),
@@ -293,6 +295,7 @@ export const studioCommands = [
       if (image && image.kind !== 'image') throw new CommandError(`"${image.name}" is not a picture.`, 'Choose an image to show with the sound.');
       merge(ctx.project.clip, v);
       if (recipe) merge(ctx.project.clip.recipe, recipe.camera ? { ...recipe, camera: { ...ctx.project.clip.recipe.camera, ...recipe.camera } } : recipe);
+      if (recipe?.captionPreset) delete ctx.project.clip.recipe.captionStyle;
       return { ok: true };
     },
   }),

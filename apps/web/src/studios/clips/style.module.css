@@ -16,7 +16,7 @@
   padding: 13px 16px;
   border-bottom: 1px solid var(--line);
 }
-.part > header {
+.part > :is(header, label) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -28,7 +28,7 @@
 .note {
   color: var(--text-3);
 }
-.part > header + .note {
+.part > :is(header, label) + .note {
   margin-top: -5px;
 }
 .tiles {

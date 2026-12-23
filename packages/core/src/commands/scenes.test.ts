@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { overlap, roughBox, upright } from '../boxes';
+import { compare } from '../compare';
+import { findIn, passagesOf } from '../contents';
 import { makeAsset } from '../defaults';
 import { describeSequence } from '../describe';
 import { writtenOn } from '../dub';
@@ -7,8 +9,8 @@ import { makeLayer, nestedFrame } from '../evaluate';
 import { fieldsOf } from '../fill';
 import { undo } from '../history';
 import { clearOf, READY_SCENES, sceneParts, sceneSeconds, textsOn, usualSeconds, type ReadyScene } from '../readyScenes';
-import { clipEnd, sequenceDuration } from '../timeline';
-import type { Clip, Sequence } from '../types';
+import { clipEnd, sequenceDuration, timelinesOf } from '../timeline';
+import type { Clip, Project, Sequence } from '../types';
 import { versionsOf } from '../versions';
 import { Editor } from './testing';
 
@@ -340,6 +342,19 @@ describe('ready scenes', () => {
     expect(e.project.sequences[sequenceId]).toBeUndefined();
   });
 
+  it('are not counted and not found as videos, only their words are', () => {
+    const e = film();
+    const home = e.seq.id;
+    const { sequenceId } = add(e, 'name');
+    const listed = (open?: string) => timelinesOf(e.project, open).map((s) => s.id);
+    expect(listed()).toEqual([home]);
+    // The one that is open belongs in the list, also when it is a scene.
+    expect(listed(sequenceId)).toEqual([home, sequenceId]);
+    e.run('fill_scene', { clipId: e.seq.tracks.flatMap((t) => t.clips).find((c) => c.sequenceId)!.id, words: { Name: 'Mara Lindqvist' } });
+    expect(findIn(passagesOf(e.project), 'Name and role')).toBeNull();
+    expect(findIn(passagesOf(e.project), 'lindqvist')).toEqual([{ where: 'title', text: 'Mara Lindqvist' }]);
+  });
+
   it('goes with the frame when its own size is changed', () => {
     const e = film();
     const { clipId, sequenceId } = add(e, 'chapter');
@@ -356,7 +371,7 @@ describe('ready scenes', () => {
 describe('the words on scenes', () => {
   type Filled = { sequences: { sequenceId: string; name: string; gaps?: string[] }[] };
   const scenes = (seq: Sequence): Clip[] => seq.tracks.flatMap((t) => t.clips).filter((c) => c.sequenceId);
-  const says = (e: Editor, seq = e.seq): Record<string, string> => Object.fromEntries(scenes(seq).flatMap((c) => textsOn(e.project, seq, c)).map((t) => [t.key, t.text]));
+  const says = (e: Editor, seq = e.seq): Record<string, string> => Object.fromEntries(scenes(seq).flatMap((c) => textsOn(e.project, c)).map((t) => [t.key, t.text]));
   /** Cuts one clip in two. Returns the second half. */
   const cutAt = (e: Editor, clipId: string, at: number): string => e.run<{ newClipIds: string[] }>('split_clip', { clipIds: [clipId], at }).newClipIds[0]!;
   const PRICES = { First: 'One *{thing}*', 'First price': '{price}', Second: 'Two', 'Second price': '{price for two}', Last: '', 'Last price': '' };
@@ -490,5 +505,81 @@ describe('the words on scenes', () => {
     expect(says(e)).toEqual({ Name: 'Mira', Role: 'Messermacherin' });
     expect(says(e, original)).toEqual({ Name: 'Mira', Role: 'Knife maker' });
     undone(e, before);
+  });
+});
+
+describe('scenes in a comparison', () => {
+  const sees = (e: Editor, then: Project, id = e.seq.id) => compare(then.sequences[id]!, e.seq, e.project, undefined, then).differences;
+  const lines = (e: Editor, then: Project, id?: string) => sees(e, then, id).map((d) => `${d.what} ${d.how}`);
+  const takeBack = (e: Editor, then: Project, id = e.seq.id) => e.run('take_back', { from: then.sequences[id], sequences: then.sequences, ids: sees(e, then, id).map((d) => d.id) });
+  const ladder = () => {
+    const e = film();
+    return { e, ...e.run<Made>('add_ready_scene', { scene: 'ladder', at: 2, words: { 'First price': '€19', 'Second price': '€29', Last: 'Everything', 'Last price': '€49' } }) };
+  };
+
+  it('are said to have other words, and get their own back', () => {
+    const { e, clipId, sequenceId } = ladder();
+    const then = e.project;
+    expect(lines(e, then)).toEqual([]);
+    e.run('fill_scene', { clipId, words: { 'Second price': '€39', 'Last price': '€59' } });
+    expect(sees(e, then)).toMatchObject([{ kind: 'words', what: 'Price ladder', how: 'says "€39, €59" instead of "€29, €49"', clipIds: [clipId] }]);
+    const before = e.project;
+    takeBack(e, then);
+    expect(e.project.sequences[sequenceId]).toEqual(then.sequences[sequenceId]);
+    undone(e, before);
+  });
+
+  it('are said to have lost words, or to have more', () => {
+    const { e, clipId } = ladder();
+    const then = e.project;
+    e.run('fill_scene', { clipId, words: { Last: '', 'Last price': '' } });
+    expect(lines(e, then)).toEqual(['Price ladder does not say "Everything, €49" any more']);
+    const less = e.project;
+    takeBack(e, then);
+    expect(lines(e, less)).toEqual(['Price ladder also says "Everything, €49"']);
+  });
+
+  it('are said to be set differently when only their looks are others, once for both halves of one that was cut', () => {
+    const { e, clipId, start } = ladder();
+    e.run('split_clip', { clipIds: [clipId], at: start + 1 });
+    const then = e.project;
+    e.run('fill_scene', { clipId, look: { accent: '#e11d48' } });
+    expect(sees(e, then)).toMatchObject([{ kind: 'look', how: 'set differently', clipIds: [clipId] }]);
+    takeBack(e, then);
+    expect(e.project.sequences).toEqual(then.sequences);
+  });
+
+  it('are the same thing in another version, which keeps a scene of its own', () => {
+    const { e, clipId, sequenceId } = ladder();
+    e.run('fill_scene', { clipId, words: { 'Last price': '{price}' } });
+    const home = e.seq.id;
+    const { sequences } = e.run<{ sequences: { sequenceId: string }[] }>('fill_table', { rows: [{ price: '€79' }] });
+    e.run('activate_sequence', { sequenceId: sequences[0]!.sequenceId });
+    expect(lines(e, e.project, home)).toEqual(['Price ladder says "€79" instead of "{price}"']);
+    takeBack(e, e.project, home);
+    const copy = e.seq.tracks.flatMap((t) => t.clips).find((c) => c.sequenceId)!;
+    expect(copy.sequenceId).not.toBe(sequenceId);
+    expect(textsOn(e.project, copy)).toEqual(textsOn(e.project, e.project.sequences[home]!.tracks.flatMap((t) => t.clips).find((c) => c.id === clipId)!));
+  });
+
+  it('are laid out for another shape without being another scene, but cannot go back from there', () => {
+    const { e, sequenceId } = ladder();
+    const home = e.seq.id;
+    e.run('duplicate_sequence', { aspect: '1:1' });
+    expect(sees(e, e.project, home).map((d) => d.kind)).toEqual(['frame']);
+    const copy = e.seq.tracks.flatMap((t) => t.clips).find((c) => c.sequenceId)!;
+    expect(copy.sequenceId).not.toBe(sequenceId);
+    e.run('fill_scene', { clipId: copy.id, words: { 'Last price': '€59' } });
+    expect(sees(e, e.project, home)[1]).toMatchObject({ kind: 'words', how: 'says "€59" instead of "€49"', back: expect.stringContaining('another shape') });
+  });
+
+  it('do not get a picture back that has left the project', () => {
+    const e = film();
+    const { clipId } = e.run<Made>('add_ready_scene', { scene: 'features', at: 2, pictures: { Product: 'ast_bottle' } });
+    const then = e.project;
+    e.run('fill_scene', { clipId, words: { 'Feature 1': 'All of it' } });
+    const { ast_bottle: _gone, ...assets } = e.project.assets;
+    e.project = { ...e.project, assets };
+    expect(sees(e, then)[0]).toMatchObject({ kind: 'words', back: expect.stringContaining('not in this project any more') });
   });
 });

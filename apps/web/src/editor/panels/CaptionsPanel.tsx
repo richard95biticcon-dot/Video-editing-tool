@@ -70,6 +70,9 @@ export function CaptionsPanel() {
   const files = useImport();
   if (!track?.clips.length) return <Begin />;
   const again = () => run('add_captions', { ...(track.captionStyle ? { maxWords: track.captionStyle.maxWords } : {}) });
+  const usual = () => {
+    if (run('set_usual_captions', { where: ['clips', 'ads', 'brand'], fromTimeline: true })) toast('New captions get this look.', { tone: 'ok', detail: 'In both studios, and wherever captions are added in this project. Other timelines keep theirs.', action: { label: 'Undo', run: undo } });
+  };
   const emoji = track.clips.filter((c) => c.caption?.words.some((w) => w.emoji)).length;
   const addEmoji = () => {
     const made = run('add_caption_emoji', {})?.output.emoji;
@@ -84,6 +87,7 @@ export function CaptionsPanel() {
           entries={[
             { label: 'Write them again from the sound', run: again },
             { label: 'Import .srt or .vtt…', run: files.open },
+            { label: 'Make this the look of new captions', run: usual },
             { label: 'Save as .srt', run: () => save('srt') },
             { label: 'Save as .vtt', run: () => save('vtt') },
             'line',
@@ -106,17 +110,20 @@ export function CaptionsPanel() {
 
 /** Before there are any: a look to start with, and one button. */
 function Begin() {
-  const usual = useProject((p) => p.brand.captionPreset);
+  const usual = useProject((p) => p.brand);
   const { assets, missing, loading } = useHeard();
-  const [preset, setPreset] = useState<string>(usual || 'punch');
+  /** Null is the usual look. */
+  const [preset, setPreset] = useState<string | null>(null);
   const yours = useShelf('caption');
   const [ownId, setOwnId] = useState<string | null>(null);
   const own = yours?.find((item) => item.id === ownId);
-  const files = useImport(preset, own);
+  const files = useImport(preset ?? undefined, own);
   const write = () => {
     if (own) void captionsIn(own, 'Add captions', (o, { preset: base, maxWords }) => void run('add_captions', { preset: base, maxWords }, o));
-    else run('add_captions', { preset });
+    else run('add_captions', preset ? { preset } : {});
   };
+  const choose = (id: string | null, item: string | null) => { setPreset(id); setOwnId(item); };
+  const usually = !own && !preset;
   return (
     <Panel>
       <PanelBody>
@@ -127,8 +134,8 @@ function Begin() {
           <Button block variant="ghost" icon={<FileUp size={14} />} onClick={files.open}>Import .srt or .vtt</Button>
           {files.input}
         </Section>
-        <YourCaptions words={SAMPLE} wears={own?.content ?? undefined} use="Click to have the captions written in it." onUse={(item) => setOwnId(item.id === ownId ? null : item.id)} />
-        <Section title={yours?.length ? 'Ready-made' : 'Look'}><PresetGrid value={own ? null : preset} onChange={(id) => { setPreset(id); setOwnId(null); }} words={SAMPLE} /></Section>
+        <YourCaptions words={SAMPLE} wears={own?.content ?? undefined} use="Click to have the captions written in it." onUse={(item) => choose(null, item.id === ownId ? null : item.id)} />
+        <Section title={yours?.length ? 'Ready-made' : 'Look'}><PresetGrid value={own ? null : (preset ?? (usual.captionStyle ? null : usual.captionPreset))} onChange={(id) => choose(id, null)} words={SAMPLE} {...(usual.captionStyle ? { own: { style: usual.captionStyle, on: usually, onPick: () => choose(null, null) } } : {})} /></Section>
       </PanelBody>
     </Panel>
   );

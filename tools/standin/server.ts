@@ -66,6 +66,24 @@ function make(kind: core.ProjectKind, name: string): core.Project {
     const seq = p.sequences[p.activeSequenceId]!;
     run('set_transition', { clipIds: [seq.tracks[0]!.clips[1]!.id], where: 'start', type: 'dissolve', seconds: 0.5 });
   }
+  if (kind === 'clip') {
+    run('set_clip_settings', { sourceAssetId: 'ast_wide', step: 'moments', topic: 'cutting video faster' });
+    const { candidates } = run('add_candidates', { assetId: 'ast_wide', candidates: [
+      { start: 0, end: 9, title: 'Everyone cuts the slow way', headline: 'Stop cutting the slow way', hookLine: 'Most people cut their videos the slow way.', why: 'Opens on a claim people recognise themselves in.', score: 86 },
+      { start: 9, end: 15, title: 'How it finds the best line', headline: 'It finds the line for you', hookLine: 'Here is exactly how it works.', why: 'Shows how it is done, and ends on the result.', score: 71 },
+    ] }, 'ai') as unknown as { candidates: { id: string }[] };
+    run('set_candidate', { candidateId: candidates[0]!.id, status: 'kept' });
+  }
+  if (kind === 'ad') {
+    run('set_product', { name: 'Halden pan', url: 'https://halden.example', price: '$89', offer: '15% off this week', benefits: ['Nothing sticks', 'Lasts for ten years'], imageAssetIds: ['ast_product'] });
+    run('add_hooks', { hooks: [{ verbal: 'Stop scrubbing pans.', onScreen: 'Stop scrubbing' }, { verbal: 'I threw away every pan I own.', onScreen: 'I threw them all away' }] }, 'ai');
+    run('add_script', { title: 'The pan that stays clean', beats: [
+      { role: 'hook', vo: 'Stop scrubbing pans.', overlay: 'Stop scrubbing', seconds: 2.5, visual: 'A burnt pan in the sink', assetId: 'ast_tall' },
+      { role: 'demo', vo: 'Eggs slide right off this one, without any oil.', overlay: 'No oil', seconds: 5, visual: 'An egg slides out of the pan', assetId: 'ast_wide' },
+      { role: 'offer', vo: 'Fifteen percent off, this week only.', overlay: '15% off', seconds: 3.5, visual: 'The pan on a white background', assetId: 'ast_product' },
+    ] }, 'ai');
+    run('set_ad_settings', { platforms: ['tiktok'], step: 'storyboard' });
+  }
   // The commands freeze what they return, so rename on a copy.
   return { ...p, id: `prj_${kind}` };
 }

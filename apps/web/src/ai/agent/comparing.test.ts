@@ -59,6 +59,16 @@ describe('the copilot and what changed', () => {
     await expect(call('take_back_changes', { with: '2-b', ids: [id] }, hands())).rejects.toThrow(/not different any more/);
   });
 
+  it('names the words on a scene as well, and takes them back', async () => {
+    const { clipId, sequenceId } = run('add_ready_scene', { scene: 'ladder', at: 7, words: { 'First price': '€19' } })!.output as { clipId: string; sequenceId: string };
+    then = getProject();
+    run('fill_scene', { clipId, words: { 'First price': '€25' } });
+    const { text } = await call('compare_versions', { with: '2-b' }, hands());
+    expect(text).toContain(`words-${clipId}: Price ladder says "€25" instead of "€19".`);
+    expect((await call('take_back_changes', { with: '2-b', ids: [`words-${clipId}`] }, hands())).text).toBe('Taken back: 1 of 1.\nNothing is different any more.');
+    expect(getProject().sequences[sequenceId]).toEqual(then.sequences[sequenceId]);
+  });
+
   it('compares with another sequence, and goes on with a long list', async () => {
     run('duplicate_sequence', { name: 'Copy', activate: false });
     const copy = Object.values(getProject().sequences).find((s) => s.name === 'Copy')!;

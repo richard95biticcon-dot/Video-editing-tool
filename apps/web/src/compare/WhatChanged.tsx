@@ -1,5 +1,5 @@
 /** What changed: the open timeline beside an earlier version of it, or beside another timeline. Every difference can be looked at and, where there is a way, taken back. */
-import { clockTime, exactFps, type Difference, type DifferenceKind, type Project, type Sequence } from '@cutroom/core';
+import { clockTime, exactFps, timelinesOf, type Difference, type DifferenceKind, type Project, type Sequence } from '@cutroom/core';
 import { ArrowRightToLine, Layers, Minus, MoveHorizontal, Palette, Plus, Ratio, Replace, Scissors, Type, Undo2, Volume2, type LucideIcon } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { keysOf } from '../keys/store';
@@ -70,8 +70,8 @@ function WhatChanged({ first }: { first: Against | null }) {
           choice={
             <>
               <Select label="Compare with" value={against && `${against.type} ${against.id}`} placeholder="Looking for versions" options={options} onChange={choose} />
-              {against?.type === 'version' && from && Object.keys(from.sequences).length > 1 && (
-                <Select label="Timeline in that version" value={thenId} options={Object.values(from.sequences).map((s) => ({ value: s.id, label: s.name, about: s.id === now.id ? 'This timeline, as it was' : 'Another timeline in that version' }))} onChange={setInside} />
+              {against?.type === 'version' && from && timelinesOf(from, thenId).length > 1 && (
+                <Select label="Timeline in that version" value={thenId} options={timelinesOf(from, thenId).map((s) => ({ value: s.id, label: s.name, about: s.id === now.id ? 'This timeline, as it was' : 'Another timeline in that version' }))} onChange={setInside} />
               )}
               {against?.type === 'version' && from && !from.sequences[now.id] && <p className={css.note}>"{now.name}" was not in the project yet.</p>}
             </>
@@ -86,7 +86,7 @@ const ICONS: Record<DifferenceKind, LucideIcon> = { new: Plus, gone: Minus, move
 const canGoBack = ({ back }: Difference): boolean => typeof back !== 'string';
 
 function Comparing({ project, now, from, then, name, other, failed, choice }: { project: Project; now: Sequence; from: Project | null; then: Sequence | null; name: string; other: boolean; failed: boolean; choice: ReactNode }) {
-  const pair = useMemo(() => then && pairOf(then, now, project), [then, now, project.assets]);
+  const pair = useMemo(() => then && from && pairOf(then, now, project, from), [then, now, project.assets, project.sequences]);
   const cuts = useMemo((): Record<Side, Cut> | null => pair && from && {
     then: { project: { ...from, sequences: { ...from.sequences, [pair.then.id]: pair.then } }, seq: pair.then, name },
     now: { project, seq: now, name: other ? now.name : 'Now' },
@@ -133,7 +133,7 @@ function Comparing({ project, now, from, then, name, other, failed, choice }: { 
   const takeBack = (which: Difference[]) => {
     const ids = which.map((d) => d.id);
     next.current = rows.indexOf(which[0]!);
-    if (!run('take_back', { from: then!, ids }, which.length > 1 ? { groupTitle: `Take back ${plural(which.length, 'change')}` } : {})) next.current = null;
+    if (!run('take_back', { from: then!, sequences: from!.sequences, ids }, which.length > 1 ? { groupTitle: `Take back ${plural(which.length, 'change')}` } : {})) next.current = null;
     else made.current.set(useProjectStore.getState().history.past.at(-1)!.id, ids[0]!);
   };
   const undoable = newest !== undefined && made.current.has(newest);

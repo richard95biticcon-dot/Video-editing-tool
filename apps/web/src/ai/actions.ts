@@ -100,6 +100,12 @@ export async function measure(assetId: string, what: AnalysisKind[], signal?: Ab
   return assetOf(assetId);
 }
 
+/** Makes sure that the beats of the music on the open sequence are known. Free. */
+export async function ensureBeats(signal?: AbortSignal): Promise<void> {
+  const music = getSequence().tracks.filter((t) => t.kind === 'audio' && t.role === 'music').flatMap((t) => t.clips.flatMap((c) => c.assetId ?? []));
+  for (const id of new Set(music)) if (!assetOf(id).beats) await measure(id, ['beats'], signal);
+}
+
 /** Media that can be heard on the open sequence, without music. */
 export const spokenAssets = (trackIds?: string[]): string[] => [...new Set(audibleClips(getProject(), getSequence(), trackIds).map((c) => c.asset.id))];
 

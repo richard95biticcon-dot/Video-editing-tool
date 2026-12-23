@@ -65,7 +65,7 @@ export function refitScene(ctx: CommandContext, seq: Sequence, clip: Clip, was: 
 function writeTexts(ctx: CommandContext, clip: Clip, scene: Sequence, given: ReadonlyMap<string, string>, more?: Omit<Change, 'words'>): void {
   const ready = readyScene(scene.scene?.id);
   const blanks = new Set(ready?.blanks.map((b) => b.name));
-  for (const { key, pieceId, field } of textsInside(ctx.project, ctx.seq, clip)) {
+  for (const { key, pieceId, field } of textsInside(ctx.project, clip)) {
     const text = given.get(key);
     if (text === undefined || blanks.has(key)) continue;
     const { clip: piece, track } = findClip(scene, pieceId)!;
@@ -85,7 +85,7 @@ function writeTexts(ctx: CommandContext, clip: Clip, scene: Sequence, given: Rea
  * False when nothing to read would be left: then it stays as it is.
  */
 export function rewriteScene(ctx: CommandContext, clip: Clip, write: (text: string, key: string) => string): boolean {
-  const texts = textsOn(ctx.project, ctx.seq, clip).map((t) => ({ ...t, next: write(t.text, t.key) }));
+  const texts = textsOn(ctx.project, clip).map((t) => ({ ...t, next: write(t.text, t.key) }));
   const changed = texts.filter(({ text, next }) => next !== text);
   if (!changed.length) return true;
   // A quotation mark alone says nothing.
@@ -149,7 +149,7 @@ export const readySceneCommands = [
       const scene = insideOf(ctx, clip);
       const ready = readyScene(scene.scene?.id);
       const media = Object.fromEntries(Object.entries(pictures).map(([name, id]) => [name, ctx.asset(id)]));
-      const having = textsInside(project, seq, clip).filter((t) => !t.field).map((t) => t.key);
+      const having = textsInside(project, clip).filter((t) => !t.field).map((t) => t.key);
       known(words, [...new Set([...(ready?.blanks.map((b) => b.name) ?? []), ...having])], 'text', ready?.name ?? scene.name);
       known(pictures, ready ? ready.pictures.map((p) => p.name) : [...sceneParts(scene)].filter(([, { clip: piece }]) => piece.assetId).map(([name]) => name), 'picture', ready?.name ?? scene.name);
       const given = new Map(Object.entries(words));

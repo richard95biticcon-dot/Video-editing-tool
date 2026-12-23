@@ -60,6 +60,20 @@ export function originOf(assets: Files, asset: Asset): Origin {
   return origin;
 }
 
+/** Leaves out what sounds like another one of these because it was made from it: less noise in the picture changes nothing that is said. */
+export function heardOnce(assets: Files, files: readonly Asset[]): Asset[] {
+  const here = new Set(files.map((f) => f.id));
+  return files.filter((file) => {
+    const seen = new Set<string>();
+    for (let before: Asset | undefined = file; before && KEEPS_SOUND.has(before.ai?.capability ?? '') && !seen.has(before.id); ) {
+      seen.add(before.id);
+      before = assets[stepBack(before)?.id ?? ''];
+      if (before && here.has(before.id)) return before.id === file.id;
+    }
+    return true;
+  });
+}
+
 const wordsIn = (text: string): Set<string> => new Set((text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).flatMap((word) => (UNSPACED.test(word) ? [...word] : word)));
 
 function shared(a: string, b: string): number {

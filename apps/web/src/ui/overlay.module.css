@@ -215,6 +215,12 @@
 .options [data-radix-select-viewport] {
   padding: 5px;
 }
+.optionGroup {
+  padding: 7px 8px 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-3);
+}
 .option {
   display: flex;
   align-items: center;

@@ -1,5 +1,5 @@
-/** Cuts in time: onto the beat of the music, and closer at every other cut of somebody who talks. */
-import { audibleClips, type Clip } from '@cutroom/core';
+/** Cuts in time: onto the beat of the music, closer at every other cut of somebody who talks, and smooth where something was cut out. */
+import { audibleClips, beatFrames, jumpsOn, musicOn, offBeat, smoothable, type Clip } from '@cutroom/core';
 import { Music, Sparkles, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ensureTranscripts } from '../../../ai/actions';
@@ -8,7 +8,6 @@ import { showError, toast } from '../../../state/app';
 import { getSequence, run, undo, useProject, useProjectStore, useSequence } from '../../../state/project';
 import { askCopilot, openLeft } from '../../../state/view';
 import { Button, Row, Segmented, Select, SliderNumber, Toggle } from '../../../ui';
-import { beatFrames, musicOn, offBeat } from '../beats';
 import { findBeats, useListening } from '../listen';
 import { PanelBody, Section } from '../parts';
 import { cutsOf, picturesOf } from './cuts';
@@ -21,6 +20,7 @@ export const Rhythm = () => (
   <PanelBody>
     <Beat />
     <PunchIns />
+    <Jumps />
     <Section title="Pace" about="The copilot watches the edit and says where it drags.">
       <Button variant="aiSoft" icon={<Sparkles size={13} />} onClick={() => askCopilot(PACE, true)}>Ask where it drags</Button>
     </Section>
@@ -120,6 +120,25 @@ function PunchIns() {
         <Button busy={busy} disabled={!talking.length} onClick={() => void punch()}>Punch in</Button>
         {punched.length > 0 && <Button variant="ghost" onClick={() => run('set_motion', { clipIds: punched, loop: null })}>Take them off</Button>}
         <p>{!talking.length ? 'Nobody talks on this timeline yet.' : clips === chosen ? `On ${plural(chosen.length, 'selected clip')}` : `On ${plural(talking.length, 'clip')} with a voice`}</p>
+      </div>
+    </Section>
+  );
+}
+
+function Jumps() {
+  const seq = useSequence((s) => s);
+  const assets = useProject((p) => p.assets);
+  const selection = useProjectStore((s) => s.selection);
+  const all = useMemo(() => smoothable(picturesOf(seq).flatMap((t) => jumpsOn(t, assets, seq.fps))), [assets, seq]);
+  const chosen = all.filter(({ from, to }) => selection.includes(from.id) && selection.includes(to.id));
+  const jumps = chosen.length ? chosen : all;
+  const smooth = all.filter((j) => j.hidden).map(({ to }) => to.id);
+  return (
+    <Section title="Jumps" about="Where a pause or some words were cut out of a shot, whoever talks glides across instead of jumping. Best for calm pictures; in busy ones a punch-in hides more.">
+      <div className={css.go}>
+        <Button disabled={!jumps.length} onClick={() => run('smooth_jumps', chosen.length ? { clipIds: selection } : {})}>Smooth them</Button>
+        {smooth.length > 0 && <Button variant="ghost" onClick={() => run('set_transition', { clipIds: smooth, type: null })}>Take them off</Button>}
+        <p>{!jumps.length ? 'No shot jumps on this timeline.' : `${plural(jumps.length, 'jump')}${chosen.length ? ' in the selection' : ''}${smooth.length ? `, ${smooth.length} smooth` : ''}`}</p>
       </div>
     </Section>
   );

@@ -1,8 +1,11 @@
 /** Edits that would take a person many small steps. They are still plain edits: visible, undoable and adjustable afterwards. */
 import { z } from 'zod';
+import { beatFrames } from '../beats';
 import { clipSource, facesKnown } from '../faces';
+import { jumpsOn, NEAR, smoothable } from '../jumps';
 import { reframe } from '../reframe';
-import { clipEnd, everyRound, handles, splitClip, trimHead, trimTail } from '../timeline';
+import { clipEnd, handles, splitClip, trimHead, trimTail } from '../timeline';
+import { makeTransition } from '../transitions';
 import { audibleClips, fillerRanges, mergeRanges, pauseRanges, sentences, timelineWords } from '../transcripts';
 import type { Clip, Track } from '../types';
 import { command, CommandError } from './define';
@@ -130,21 +133,29 @@ export const smartCommands = [
   }),
 
   command({
+    name: 'smooth_jumps', title: 'Smooth the jumps', group: 'clip',
+    description: 'Puts a smooth cut on every jump inside one shot, where a pause, a filler word or a sentence was cut out of a recording: whoever moved glides across instead of jumping. Finds them by itself and leaves everything else alone: cuts to another shot, cuts with a change of size (punch_ins) and cuts with a transition. Works best where the person and the camera stay in place; for busy, handheld pictures punch_ins is the better choice.',
+    input: z.object({
+      clipIds: z.array(z.string()).optional().describe('Only the jumps between these clips. Omit for the whole timeline.'),
+      seconds: z.number().min(0.08).max(1).default(0.25), within: z.number().min(0.1).max(3600).default(NEAR).describe('Seconds of the recording that may be missing at a jump. After longer, people sit differently and it shows.'),
+    }),
+    run(ctx, input) {
+      const jumps = ctx.editableTracks().filter((t) => t.kind === 'video').flatMap((t) => jumpsOn(t, ctx.project.assets, ctx.fps, Infinity)).filter(({ from, to }) => !input.clipIds || (input.clipIds.includes(from.id) && input.clipIds.includes(to.id)));
+      const near = jumps.filter((j) => j.missing <= input.within);
+      if (!near.length) throw new CommandError(jumps.length ? `More than ${input.within} s of the recording are missing at every jump.` : 'No jumps were found.', jumps.length ? 'Allow more with within, or hide them with punch_ins.' : 'A jump is a cut between two parts of one shot, without a change of size.');
+      const open = smoothable(near);
+      if (!open.length) throw new CommandError('Every jump there has a transition of its own already.', 'Take it off first: set_transition with type null.');
+      for (const { to } of open) to.transitionIn = makeTransition('smooth', Math.max(2, ctx.frames(input.seconds)));
+      return { smoothed: open.length, jumps: jumps.length };
+    },
+  }),
+
+  command({
     name: 'snap_cuts_to_beat', title: 'Cut to the beat', group: 'edit',
     description: 'Nudges the cuts on a track onto the nearest beat of the music. Needs music with detected beats on the timeline. Do not use it on the track that carries speech.',
     input: z.object({ trackId: z.string().optional().describe('Defaults to the B-roll track, else the main track.'), within: z.number().min(0.05).max(1.5).default(0.4).describe('How far a cut may move, seconds.'), every: z.number().int().min(1).max(8).default(1).describe('2 = every other beat.') }),
     run(ctx, input) {
-      const beats: number[] = [];
-      for (const track of ctx.seq.tracks) {
-        for (const clip of track.clips) {
-          const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
-          if (track.kind !== 'audio' || !asset?.beats?.length || clip.speed <= 0) continue;
-          everyRound(clip, asset, asset.beats, ctx.fps).forEach((b, i) => {
-            const frame = clip.start + ctx.frames((b - clip.sourceIn) / clip.speed);
-            if (i % input.every === 0 && frame >= clip.start && frame < clipEnd(clip)) beats.push(frame);
-          });
-        }
-      }
+      const beats = beatFrames(ctx.project, ctx.seq, input.every);
       if (!beats.length) throw new CommandError('No beats found on the timeline.', 'Add music, then run the analyze_media tool on it to detect its beats.');
       const track = input.trackId ? ctx.track(input.trackId) : (ctx.seq.tracks.find((t) => t.role === 'broll' && t.clips.length > 1) ?? ctx.seq.tracks.find((t) => t.role === 'main'));
       if (!track || track.clips.length < 2) throw new CommandError('That track has no cuts to move.');

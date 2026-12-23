@@ -1,4 +1,4 @@
-import { aspectOf, exactFps, sequenceDuration, type AdVariant, type AdWorkspace } from '@cutroom/core';
+import { aspectOf, exactFps, sequenceDuration, timelinesOf, type AdVariant, type AdWorkspace } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
 import { Check, Download, Info, Languages, Layers2, MoreHorizontal, PenLine, RefreshCw, Scissors, Sheet, Trash2, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -157,7 +157,7 @@ const edit = (sequenceId: string): void => {
 function remove({ sequenceId }: AdVariant): void {
   runTogether('Remove an ad', (o) => {
     // A project keeps at least one timeline.
-    if (Object.keys(getProject().sequences).length === 1) run('create_sequence', { name: 'Sequence 1' }, o);
+    if (timelinesOf(getProject()).length === 1) run('create_sequence', { name: 'Sequence 1' }, o);
     run('delete_sequence', { sequenceId }, o);
   });
 }

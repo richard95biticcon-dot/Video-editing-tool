@@ -3,7 +3,7 @@
  * this browser, free and without a key. What comes of it are ordinary colour settings. Buttons and the copilot both use this.
  */
 import { clipSource, look, neutralGrade, overFootage, resolveGrade, type Asset, type Clip, type ColorGrade, type Still } from '@cutroom/core';
-import { balanced, matched, measureColors, renderPixels, type Colors } from '@cutroom/engine';
+import { balanced, matched, measureColors, renderPixels, type Colors, type Measured } from '@cutroom/engine';
 import { tableOf } from '../editor/panels/effects/tables';
 import { ApiFailure, mediaUrl } from '../lib/api';
 import { getProject, getSequence, run, type RunOptions } from '../state/project';
@@ -13,8 +13,9 @@ import { footage } from './seeing';
 
 type Extra = { run?: RunOptions; signal?: AbortSignal };
 
-/** What to look like: another clip as it is graded now, or something from the library. */
-export type Reference = { clipId: string } | { assetId: string };
+type Shown = { clipId: string } | { assetId: string };
+/** What to look like: another clip as it is graded now, something from the library, or what was measured before. */
+export type Reference = Shown | { colours: Measured };
 
 export interface Recolored {
   clipId: string;
@@ -64,7 +65,7 @@ export async function balance(clipIds: string[], { run: how, signal }: Extra = {
 /** Gives clips the brightness, contrast and colour of a reference. Their looks, curves and wheels stay and are counted in. */
 export async function match(clipIds: string[], to: Reference, { run: how, signal }: Extra = {}): Promise<Recolored[] | null> {
   const group: RunOptions = how ?? { group: `match ${Date.now()}`, groupTitle: 'Match the colours' };
-  const wanted = keptColors(to) ?? measureColors(await referenceColors(to, signal));
+  const wanted = 'colours' in to ? to.colours : (keptColors(to) ?? measureColors(await referenceColors(to, signal)));
   const done: Recolored[] = [];
   for (const id of clipIds) {
     const { clip, asset } = footage(id);
@@ -79,7 +80,7 @@ export async function match(clipIds: string[], to: Reference, { run: how, signal
 }
 
 /** A still knows what its footage measured. In its picture the titles would count too. */
-const keptColors = (to: Reference): Still['colors'] => ('assetId' in to ? getProject().assets[to.assetId]?.still?.colors : undefined);
+const keptColors = (to: Shown): Still['colors'] => ('assetId' in to ? getProject().assets[to.assetId]?.still?.colors : undefined);
 
 /** What the footage at a frame of the open sequence measures, without the titles over it. Nothing when hardly any of it shows. */
 export async function footageColors(frame: number): Promise<Still['colors']> {
@@ -89,7 +90,7 @@ export async function footageColors(frame: number): Promise<Still['colors']> {
   return colors.length < LEAST ? undefined : measureColors(colors);
 }
 
-async function referenceColors(to: Reference, signal?: AbortSignal): Promise<Colors> {
+async function referenceColors(to: Shown, signal?: AbortSignal): Promise<Colors> {
   if ('clipId' in to) {
     const { clip, asset } = footage(to.clipId);
     return colorsOf(asset, momentsOf(clip), asDrawn(clip, clip.color), signal);

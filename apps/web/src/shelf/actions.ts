@@ -9,7 +9,7 @@ import { clipUnderPlayhead, currentSeconds } from '../state/transport';
 import { pictureOf } from './picture';
 import { savedAs } from './store';
 import { lacks, take, type Takeable, type Taken } from './take';
-import { dressCaptions, putPiece, putTitle, takeOffEffects, wearBrand, wearCaptions, wearEffects, wearLook, wearProduct, wearsEffects, wearTitle, type Place } from './use';
+import { dressCaptions, putPiece, putTitle, takeOffEffects, wearBrand, wearCaptions, wearEffects, wearLook, wearProduct, wearsEffects, wearTitle, wearUsual, type CaptionPlace, type Place } from './use';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Saving
@@ -110,6 +110,7 @@ async function put<K extends ShelfKind>(item: ShelfItemOf<K>, title: string, wor
 }
 
 export const applyCaptionStyle = (item: ShelfItemOf<'caption'>): Promise<boolean> => put(item, `Caption style "${item.name}"`, wearCaptions);
+export const setUsualCaptions = (item: ShelfItemOf<'caption'>, where: CaptionPlace): Promise<boolean> => put(item, `New captions in "${item.name}"`, (act, style) => wearUsual(act, style, where));
 /** Captions that `write` makes, dressed in the same step. */
 export const captionsIn = (item: ShelfItemOf<'caption'>, title: string, write: (options: RunOptions, style: CaptionStyle) => void): Promise<boolean> =>
   put(item, title, (act, style, options) => {

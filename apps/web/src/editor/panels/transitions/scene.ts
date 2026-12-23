@@ -1,5 +1,5 @@
 /** A transition on a card: two pictures with one cut between them. */
-import { makeClip, makeTrack, makeTransition, type TransitionDef } from '@cutroom/core';
+import { defaultTransform, makeClip, makeTrack, makeTransition, type TransitionDef } from '@cutroom/core';
 import type { Shown } from '../effects/scenes';
 import { RATE, sceneOf, type Still } from '../stage';
 
@@ -15,7 +15,11 @@ export function transitionScene({ id, seconds }: TransitionDef, before: Still, a
   const change = Math.round(seconds * SLOWER * RATE);
   const half = hold + Math.ceil(change / 2);
   const still = (assetId: string, start: number) => makeClip('image', { id: assetId, assetId, start, duration: half, fit: 'cover' });
-  const clips = [still('before', 0), { ...still('after', half), transitionIn: makeTransition(id, change) }];
+  // A smooth cut is one for a single shot: the same picture, a little further along.
+  const aside = (x: number) => ({ transform: { ...defaultTransform(), scale: 1.2, x } });
+  const clips = id === 'smooth'
+    ? [{ ...still('before', 0), ...aside(-0.08) }, { ...still('before', half), ...aside(0.08), transitionIn: makeTransition(id, change) }]
+    : [still('before', 0), { ...still('after', half), transitionIn: makeTransition(id, change) }];
   const from = half - Math.floor(change / 2);
   return { scene: sceneOf([makeTrack('video', { id: 'track', clips })], { before, after }), rest: (from + change * (BEST[id] ?? 0.5)) / RATE, length: (half * 2) / RATE };
 }

@@ -7,11 +7,12 @@ import { atRate, compare, type Comparison, type Piece, type Remedy } from '../co
 import { filmOf, placesIn, storyOf } from '../notes';
 import { exactFps } from '../time';
 import { allClips, clipEnd, closeGap, clearRange, findClip, insertClip, isFree, openGap, removeClip, sourceSpan, trimHead, trimTail } from '../timeline';
-import type { Clip, Sequence, Track } from '../types';
+import type { Clip, Project, Sequence, Track } from '../types';
 import { isSoundPath, keysOn, sameEffects, unlikeClips } from '../unlike';
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
+import { insideOf } from './scenes';
 
 type Step<T extends Remedy['type']> = Extract<Remedy, { type: T }>;
 
@@ -54,11 +55,11 @@ class Back {
   private found!: Comparison;
   private readonly placed = new Set<string>();
 
-  constructor(private readonly ctx: CommandContext, private readonly source: Sequence) {
+  constructor(private readonly ctx: CommandContext, private readonly source: Sequence, private readonly sequences: Project['sequences']) {
     this.then = atRate(source, ctx.fps);
   }
 
-  private look = (): Comparison => compare(this.then, plain(this.ctx.seq), plain(this.ctx.project), this.source);
+  private look = (): Comparison => compare(this.then, plain(this.ctx.seq), plain(this.ctx.project), this.source, { sequences: this.sequences });
 
   /** Several can stand in one another's way, so whatever has no room yet is tried again after the others. */
   all(ids: readonly string[]): string[] {
@@ -110,6 +111,7 @@ class Back {
       case 'pace': return this.pace(step);
       case 'words': return this.words(step);
       case 'look': return this.dress(step);
+      case 'scene': return this.scene(step);
       case 'lane': return this.lane(step);
       case 'unlane': return this.unlane(step);
       case 'track': return this.track(step);
@@ -484,6 +486,11 @@ class Back {
     clip.name = old.name;
   }
 
+  private scene({ was, is }: Step<'scene'>): void {
+    const scene = insideOf(this.ctx, this.ctx.clip(is).clip);
+    Object.assign(scene, clone(this.sequences[this.old(was).clip.sequenceId!]), { id: scene.id });
+  }
+
   private dress({ was, is, fields, sound }: Step<'look'>): void {
     const old = this.old(was).clip;
     for (const piece of is) this.wear(this.ctx.clip(piece.id).clip, old, piece, fields, sound);
@@ -551,13 +558,14 @@ class Back {
 export const compareCommands = [
   command({
     name: 'take_back', title: 'Take back a change', group: 'sequence', ai: false,
-    description: 'Puts single differences between the open sequence and an earlier state of it back to how they were. "from" is that earlier sequence as a whole, "ids" are those that compare() gave the differences.',
+    description: 'Puts single differences between the open sequence and an earlier state of it back to how they were. "from" is that earlier sequence as a whole, "ids" are those that compare() gave the differences. "sequences" are all of the earlier project, for what stood on its scenes; left out, "from" is one of this project.',
     input: z.object({
       from: z.custom<Sequence>((v) => typeof v === 'object' && v !== null && 'tracks' in v && 'fps' in v),
       ids: z.array(z.string()).min(1).max(500),
+      sequences: z.custom<Project['sequences']>((v) => typeof v === 'object' && v !== null).optional(),
     }),
-    run(ctx, { from, ids }) {
-      const done = new Back(ctx, from).all(ids);
+    run(ctx, { from, ids, sequences = plain(ctx.project).sequences }) {
+      const done = new Back(ctx, from, sequences).all(ids);
       if (!done.length) throw new CommandError('That is not different any more.', 'Compare the timelines again.');
       return { takenBack: done };
     },

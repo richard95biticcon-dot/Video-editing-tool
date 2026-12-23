@@ -223,7 +223,7 @@ interface Line {
 
 const linesOf = (project: Project, seq: Sequence): Line[] => clipsOf(seq).flatMap((clip): Line[] => {
   if (clip.text) return [{ id: clip.id, label: 'Text', text: clip.text.text, edit: (text) => ({ name: 'set_text', input: { clipIds: [clip.id], text } }) }];
-  const written = textsOn(project, seq, clip).filter((t) => !t.field && /[\p{L}\p{N}]/u.test(t.text));
+  const written = textsOn(project, clip).filter((t) => !t.field && /[\p{L}\p{N}]/u.test(t.text));
   return written.map(({ key, text }) => ({ id: `${clip.id} ${key}`, label: `${clip.name}: ${key}`, text, edit: (words) => ({ name: 'fill_scene', input: { clipId: clip.id, words: { [key]: words } } }) }));
 });
 

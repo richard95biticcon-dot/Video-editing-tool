@@ -30,7 +30,7 @@ const STEPS = {
 beforeEach(() => {
   contactSheet.mockClear();
   const project = makeProject('Launch', 'edit');
-  useProjectStore.setState({ status: 'ready', project: { ...project, assets: { ast_wide: makeAsset({ id: 'ast_wide', kind: 'video', name: 'wide.mp4', duration: 60, width: 1920, height: 1080 }) } }, client: null, history: emptyHistory(), transcripts: {}, selection: [], focus: null });
+  useProjectStore.setState({ status: 'ready', project: { ...project, assets: { ast_wide: makeAsset({ id: 'ast_wide', kind: 'video', name: 'wide.mp4', duration: 60, width: 1920, height: 1080, hasAudio: true }) } }, client: null, history: emptyHistory(), transcripts: {}, selection: [], focus: null });
   run('set_sequence', { aspect: '9:16' });
   run('add_clip', { assetId: 'ast_wide', at: 0, duration: 10 });
 });
@@ -74,6 +74,38 @@ describe('make_scene', () => {
     await expect(call('make_scene', { at: 1, elements: [headline] }, hands(true))).rejects.toThrow('wants to see a plan');
     expect(clips()).toHaveLength(1);
     expect(titleOf('make_scene', STEPS)).toBe('Building "Two steps"');
+  });
+});
+
+describe('find_numbers', () => {
+  const said = 'So we asked them all again. 78 percent of people sleep better after a week. The price went from 40 dollars to 25 dollars.';
+  const words = said.split(' ').map((text, i) => ({ text, start: 0.4 * i, end: 0.4 * i + 0.35 }));
+  /** Each number with what is said about it, and its chart as the copilot gets it. */
+  const found = async () => {
+    const lines = (await call('find_numbers', {}, hands())).text.split('\n');
+    return lines.flatMap((line, i) => (line.startsWith('At ') ? [{ about: line, card: JSON.parse(lines[i + 1]!) as Record<string, unknown> }] : []));
+  };
+
+  it('gives a chart for every number, and says which of them are there already', async () => {
+    expect((await call('find_numbers', {}, hands())).text).toContain('Not everything that is heard here has a transcript yet');
+    useProjectStore.setState({ transcripts: { ast_wide: { assetId: 'ast_wide', language: 'en', provider: 'test', words } } });
+    const [share, price] = await found();
+    expect(share).toMatchObject({ about: expect.stringContaining('78 percent'), card: { template: 'ring' } });
+    expect(price).toMatchObject({ about: expect.stringContaining('from 40 dollars to 25 dollars'), card: { template: 'bars' } });
+    expect(share!.about + price!.about).not.toContain('already');
+
+    const { clipId } = run('add_card', share!.card as never)!.output as { clipId: string };
+    const there = async () => (await found()).map(({ about }) => /Has a chart already: (\S+)\./.exec(about)?.[1]);
+    expect(await there()).toEqual([clipId, undefined]);
+    // It is still the same one when somebody writes something else on it, and when it comes a little later.
+    run('move_clips', { clipIds: [clipId], by: 0.3 });
+    expect(await there()).toEqual([clipId, undefined]);
+    undo();
+    run('set_card', { clipIds: [clipId], fields: { value: '4 of 5', label: 'sleep better' } });
+    expect(await there()).toEqual([clipId, undefined]);
+    // Somewhere else it says nothing about this moment.
+    run('move_clips', { clipIds: [clipId], to: 9 });
+    expect(await there()).toEqual([undefined, undefined]);
   });
 });
 

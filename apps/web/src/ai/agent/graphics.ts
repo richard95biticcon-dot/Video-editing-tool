@@ -2,7 +2,7 @@
 import { allClips, clearOf, clipEnd, exactFps, findClip, positionOfSourceTime, refScale, sceneElement, secondsToFrames, sequenceDuration, SIGN_OFFS, type SignOff } from '@cutroom/core';
 import { contactSheet } from '@cutroom/engine';
 import { z } from 'zod';
-import { chartOf, saidNow } from '../../editor/panels/elements/said';
+import { chartMade, saidNow } from '../../editor/panels/elements/said';
 import { ApiFailure, mediaUrl } from '../../lib/api';
 import { getProject, getSequence, run as edit } from '../../state/project';
 import { material } from '../claude';
@@ -96,7 +96,7 @@ It looks designed when what belongs together shares an edge (pin "left" or "top-
       const more = missing && 'Not everything that is heard here has a transcript yet: call transcribe for the rest, then this again.';
       if (!said.length) return more || 'Nobody says a number here that a chart could show.';
       const rows = said.map((n) => {
-        const there = chartOf(seq, n);
+        const there = chartMade(seq, n);
         return `At ${n.start.toFixed(2)} s, "${n.said}."${there ? ` Has a chart already: ${there}.` : ''}\n${JSON.stringify(n.card)}`;
       });
       return [material('numbers in the timeline speech', rows.join('\n')), more].filter(Boolean).join('\n');

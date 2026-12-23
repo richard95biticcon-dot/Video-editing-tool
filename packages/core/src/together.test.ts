@@ -32,6 +32,24 @@ describe('what ran together', () => {
     expect(knownMatch(p, 'a', 'c')!.offset).toBeCloseTo(3 + 1 - 7, 9);
   });
 
+  it('knows a repaired version by the recording it was made from', () => {
+    const p = project();
+    const repaired = (id: string, from: string, at: number): void => void (p.assets[id] = { id, ai: { provider: 'local', capability: 'repair-video', sourceAssetIds: [from], params: { from: at } } } as unknown as Asset);
+    noteTogether(p, 'a', 'b', { offset: 5, pace: 1.001 }, newId);
+    repaired('a2', 'a', 10);
+    repaired('c2', 'c', 4);
+    // Second 0 of c2 is second 6 of a2, so second 4 of c is second 16 of a.
+    noteTogether(p, 'a2', 'c2', { offset: 6, pace: 1 }, newId);
+    noteTogether(p, 'c', 'c2', { offset: 4, pace: 1 }, newId);
+    expect(p.together).toHaveLength(1);
+    expect(knownMatch(p, 'a', 'c')!.offset).toBeCloseTo(12, 9);
+    expect(knownMatch(p, 'a2', 'c')!.offset).toBeCloseTo(2, 9);
+    expect(knownMatch(p, 'c2', 'b')!.offset).toBeCloseTo(-11, 9);
+    // The version alone still stands for the recording when that is gone.
+    delete p.assets['a'];
+    expect(ranWith(p, 'a2').map((r) => r.assetId)).toEqual(['a2', 'b', 'c']);
+  });
+
   it('forgets a recording that left the library', () => {
     const p = project();
     noteTogether(p, 'a', 'b', { offset: 3, pace: 1 }, newId);

@@ -1,4 +1,4 @@
-import { DEFAULT_CAPTION_PRESET, captionPreset } from './captions';
+import { DEFAULT_CAPTION_PRESET } from './captions';
 import { makeId } from './ids';
 import { DEFAULT_TEXT_STYLE } from './textStyles';
 import {
@@ -118,7 +118,6 @@ export function makeTrack(kind: Track['kind'], fields: Partial<Track> = {}): Tra
     volume: 0,
     pan: 0,
     duck: { enabled: role === 'music', amount: 14, attack: 0.15, release: 0.45 },
-    ...(role === 'captions' ? { captionStyle: captionPreset(DEFAULT_CAPTION_PRESET) } : {}),
     ...fields,
   };
 }

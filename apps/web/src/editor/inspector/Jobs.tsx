@@ -1,7 +1,7 @@
 /** What the AI can do with the whole sequence in one go. */
-import { CAPTION_PRESETS, sequenceDuration, type CommandInput, type Sequence } from '@cutroom/core';
-import { useState } from 'react';
-import { ensureTranscripts, followPeople, measure, spokenAssets } from '../../ai/actions';
+import { CAPTION_PRESETS, captionPreset, captionsFor, jumpsOn, sequenceDuration, smoothable, type CommandInput, type Sequence } from '@cutroom/core';
+import { useMemo, useState } from 'react';
+import { ensureBeats, ensureTranscripts, followPeople, spokenAssets } from '../../ai/actions';
 import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
 import { getProject, getSequence, run, undo, useProject, useProjectStore, useSequence } from '../../state/project';
@@ -34,6 +34,7 @@ export function SequenceJobs() {
       <Captions why={silent} />
       <Follow why={unseen} />
       <PunchIns why={silent ?? unseen} />
+      <Jumps why={unseen} />
       <Beat why={nothing} />
       <Shorter why={nothing} />
       <Language why={nothing} />
@@ -54,15 +55,20 @@ const listen = (): Promise<boolean> => ensureTranscripts(spokenAssets());
 function Pauses({ why }: { why: string | undefined }) {
   const [maxPause, longer] = useSetting<number>(0.5);
   const [fillers, words] = useSetting<boolean>(true);
+  const [smooth, glide] = useSetting<boolean>(false);
   const work = async () => {
     if (!(await listen())) return;
-    const done = run('tighten_speech', { maxPause, fillers });
-    if (done?.output.removedSeconds) toast(`${done.output.removedSeconds.toFixed(1)} seconds shorter.`, { tone: 'ai', life: 8000, detail: `${plural(done.output.pauses, 'pause')} and ${plural(done.output.fillers, 'filler word')} are gone.`, action: { label: 'Undo', run: undo } });
+    const group = { group: `pauses ${Date.now()}`, groupTitle: 'Cut out the pauses' };
+    const done = run('tighten_speech', { maxPause, fillers }, group);
+    if (!done?.output.removedSeconds) return;
+    if (smooth && jumpsNow().length) run('smooth_jumps', {}, group);
+    toast(`${done.output.removedSeconds.toFixed(1)} seconds shorter.`, { tone: 'ai', life: 8000, detail: `${plural(done.output.pauses, 'pause')} and ${plural(done.output.fillers, 'filler word')} are gone.`, action: { label: 'Undo', run: undo } });
   };
   return (
     <QuickJob id="jobs.pauses" title="Cut out the pauses" words="silence filler um uh tighten speech jump cut" why={why} action="Cut them out" work={work} about={`Takes out dead air and filler words and closes the gaps. Music stays whole.${useUnheard()}`}>
       <SliderRow label="Longer than" words="pause length" min={0.2} max={2} limits={[0.1, 5]} step={0.05} digits={2} unit="s" neutral={0.5} property={longer} />
       <ToggleRow label="Filler words" words="um uh" title="Um, uh and the like" property={words} />
+      <ToggleRow label="Smooth jumps" words="morph cut hide" title="Whoever talks glides across each cut" property={glide} />
     </QuickJob>
   );
 }
@@ -70,19 +76,19 @@ function Pauses({ why }: { why: string | undefined }) {
 const STYLES = CAPTION_PRESETS.map(({ id, name, use }) => ({ value: id, label: name, about: use }));
 
 function Captions({ why }: { why: string | undefined }) {
-  const brand = useProject((p) => p.brand.captionPreset);
+  const brand = useProject((p) => p.brand);
   const current = useSequence((s) => s.tracks.find((t) => t.role === 'captions')?.captionStyle);
   const written = useSequence((s) => s.tracks.some((t) => t.clips.some((c) => c.kind === 'caption')));
   const [style, setStyle] = useState<string | null>(null);
   const [most, setMost] = useState<number | null>(null);
-  const preset = style ?? current?.preset ?? brand;
+  const look = useMemo(() => (style ? captionPreset(style) : (current ?? captionsFor(brand))), [style, current, brand]);
   const work = async () => {
-    if (await listen()) run('add_captions', { ...(style || !current ? { preset } : {}), ...(most ? { maxWords: most } : {}) } as CommandInput<'add_captions'>);
+    if (await listen()) run('add_captions', { ...(style ? { preset: style } : {}), ...(most ? { maxWords: most } : {}) } as CommandInput<'add_captions'>);
   };
   return (
     <QuickJob id="jobs.captions" title={written ? 'Write the captions again' : 'Add captions'} words="subtitles" why={why} action={written ? 'Write them again' : 'Add captions'} work={work} about={`Writes down everything that is said, in time with each word.${useUnheard()}`}>
-      <SelectRow label="Style" words="caption preset" options={STYLES} property={plain<string>(preset, setStyle, still)} />
-      <SliderRow label="Words at once" words="per caption" min={1} max={8} limits={[1, 12]} step={1} property={plain<number>(most ?? (style || !current ? CAPTION_PRESETS.find((p) => p.id === preset)?.style.maxWords : current.maxWords) ?? 3, setMost, still)} />
+      <SelectRow label="Style" words="caption preset" options={STYLES} property={plain<string>(look.preset, setStyle, still)} />
+      <SliderRow label="Words at once" words="per caption" min={1} max={8} limits={[1, 12]} step={1} property={plain<number>(most ?? look.maxWords, setMost, still)} />
     </QuickJob>
   );
 }
@@ -101,6 +107,25 @@ function PunchIns({ why }: { why: string | undefined }) {
   );
 }
 
+const jumpsNow = (seq = getSequence()) => smoothable(seq.tracks.flatMap((t) => (t.locked ? [] : jumpsOn(t, getProject().assets, seq.fps))));
+
+function Jumps({ why }: { why: string | undefined }) {
+  const count = useSequence((s) => jumpsNow(s).length);
+  const [seconds, length] = useSetting<number>(0.25);
+  const work = async () => {
+    const done = run('smooth_jumps', { seconds });
+    if (done) toast(`${plural(done.output.smoothed, 'jump')} smoothed.`, { tone: 'ai', action: { label: 'Undo', run: undo } });
+  };
+  return (
+    <QuickJob
+      id="jobs.smooth" title="Smooth the jumps" words="morph cut smooth cut jump cuts talking head hide" summary="Free" why={why ?? (count ? undefined : 'No shot has a plain cut where something was taken out.')} action="Smooth them" work={work}
+      about={`Where a pause or some words were cut out of a shot, whoever talks glides across instead of jumping.${count ? ` ${plural(count, 'place')} here.` : ''} In busy pictures a punch-in hides more.`}
+    >
+      <SliderRow label="Takes" words="length duration" title="How long the glide lasts" min={0.1} max={0.6} limits={[0.08, 1]} step={0.01} digits={2} unit="s" neutral={0.25} property={length} />
+    </QuickJob>
+  );
+}
+
 const EVERY = [{ value: '1', label: 'Every' }, { value: '2', label: '2nd' }, { value: '4', label: '4th' }];
 
 function Beat({ why }: { why: string | undefined }) {
@@ -108,7 +133,7 @@ function Beat({ why }: { why: string | undefined }) {
   const [every, beats] = useSetting<string>('2');
   const [within, reach] = useSetting<number>(0.4);
   const work = async () => {
-    for (const id of musicOf(getSequence())) if (!getProject().assets[id]?.beats) await measure(id, ['beats']);
+    await ensureBeats();
     const done = run('snap_cuts_to_beat', { every: Number(every), within });
     if (!done) return;
     const { moved } = done.output;

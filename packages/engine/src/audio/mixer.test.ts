@@ -74,6 +74,12 @@ test('a blend between two places of a song that are the same wave gets neither l
   expect(difference(cut({}), whole)).toBeGreaterThan(0.07);
 });
 
+test('a smooth cut does not bring back the sound of what was cut out', () => {
+  const cut = (type: string | null) => mix(project(makeSequence({ id: 'cut', tracks: [makeTrack('video', { clips: [clip(a, 'x', 0, 30, { sourceIn: 1 }), clip(a, 'y', 30, 30, { sourceIn: 4, ...(type && { transitionIn: makeTransition(type, 12) }) })] })] })), 'cut', 0, 2);
+  expect(difference(cut('smooth'), cut(null))).toBe(0);
+  expect(difference(cut('dissolve'), cut(null))).toBeGreaterThan(0.01);
+});
+
 test('a sequence inside itself is silent instead of endless', () => {
   const loop = makeSequence({ id: 'loop', tracks: [makeTrack('video', { clips: [makeClip('sequence', { id: 'n', start: 0, duration: 60, sequenceId: 'loop' })] }), makeTrack('audio', { clips: [clip(a, 'x', 0, 60)] })] });
   const plain = makeSequence({ id: 'plain', tracks: [makeTrack('audio', { clips: [clip(a, 'x', 0, 60)] })] });

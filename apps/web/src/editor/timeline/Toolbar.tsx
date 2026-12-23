@@ -1,4 +1,4 @@
-import { allClips, sequenceDuration } from '@cutroom/core';
+import { allClips, exactFps, holdsSequence, sequenceDuration } from '@cutroom/core';
 import {
   AlignHorizontalJustifyStart, ArrowRightFromLine, ChevronDown, CornerLeftUp, Diamond, Flag, ListVideo, Magnet, Maximize2, MousePointer2, MoveHorizontal, Plus, Rows3, Scissors, SplitSquareHorizontal,
   StretchHorizontal, Trash2, UnfoldHorizontal, ZoomIn, ZoomOut,
@@ -69,6 +69,12 @@ export function Toolbar() {
   );
 }
 
+/** Another timeline as one clip at the playhead. What comes later makes room, so an intro and an end card land where one expects them. */
+function putIn(sequenceId: string): void {
+  const made = run('add_sequence', { sequenceId, at: currentFrame() / exactFps(getSequence().fps), mode: 'insert' });
+  if (made) select([made.output.clipId]);
+}
+
 /** The timelines, and what can be done with the open one. The command search offers the same. */
 export function sequenceEntries(): MenuEntry[] {
   const { sequences, activeSequenceId: activeId, ad: { variants } } = getProject();
@@ -81,6 +87,7 @@ export function sequenceEntries(): MenuEntry[] {
   const ads = all.filter((s) => made.has(s.id)).sort((a, b) => inOrder(a.name, b.name));
   const names = shortNames(ads.map((s) => s.name));
   const others = expected(getProject(), seq).map((v) => v.seq);
+  const inside = plain.filter((s) => s.id !== activeId && allClips(s).length > 0 && !holdsSequence(getProject(), s, activeId));
   return [
     ...plain.slice(0, 30).map((s) => line(s)),
     ads.length > 0 && { label: `Ad versions (${ads.length})`, items: ads.map((s, i) => line(s, names[i])) },
@@ -91,6 +98,7 @@ export function sequenceEntries(): MenuEntry[] {
     { label: 'Shorter version', run: openShorter },
     { label: dubLabel(seq), run: () => openDub() },
     { label: 'Fill from a table', run: () => openTable(seq.id) },
+    inside.length > 0 && { label: 'Put another one in here', items: inside.slice(0, 30).map((s) => ({ label: s.name, run: () => putIn(s.id) })) },
     all.length > 1 && { label: updateLabel(others), run: () => openVersions(seq.id) },
     { label: 'What changed', run: () => openCompare() },
     { label: `Delete "${seq.name}"`, tone: 'danger', disabled: all.length === 1, why: 'A project needs one timeline at least.', run: () => void run('delete_sequence', { sequenceId: seq.id }) },

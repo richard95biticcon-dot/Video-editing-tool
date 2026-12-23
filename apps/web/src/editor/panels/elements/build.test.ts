@@ -1,5 +1,6 @@
 import { makeAsset, makeProject, makeSequence, runCommand, type CommandInput, type CommandName, type CommandOutput, type Project } from '@cutroom/core';
 import { expect, it } from 'vitest';
+import { reviewSequence } from '../../../review/check';
 import { COMBINATIONS, LOGO, SHAPES, type Act } from './build';
 import { GRAPHICS } from './graphics';
 import { MARKS } from './marks';
@@ -32,6 +33,8 @@ for (const [width, height] of [[1080, 1920], [1920, 1080], [1080, 1080]] as cons
       expect(clips.every((c) => c.start >= 30 && c.start + c.duration <= 30 + element.seconds * 30 + 1), element.name).toBe(true);
       const together = ids.filter((id) => clips.find((c) => c.id === id)!.start === 30);
       expect(together.map(layer), element.name).toEqual(together.map(layer).toSorted((a, b) => a - b));
+      // Nothing ready-made may do what the check warns of: words behind the buttons of the apps, on each other, too small or over the edge.
+      expect(reviewSequence(now, 'seq', {}).filter((f) => /^(under-buttons|on-words|too-small|off-frame|cut-off|contrast):/.test(f.id)).map((f) => `${f.title}: ${f.detail}`), element.name).toEqual([]);
     }
   });
 }

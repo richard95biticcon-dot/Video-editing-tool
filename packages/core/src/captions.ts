@@ -1,4 +1,4 @@
-import type { CaptionAnimation, CaptionStyle, CaptionWord, TranscriptWord } from './types';
+import type { CaptionAnimation, CaptionChoice, CaptionStyle, CaptionWord, TranscriptWord } from './types';
 import { clone } from './util';
 
 const base: CaptionStyle = {
@@ -73,6 +73,9 @@ export function inkOn(color: string): string {
 export function captionPreset(id: string): CaptionStyle {
   return clone((CAPTION_PRESETS.find((p) => p.id === id) ?? CAPTION_PRESETS[0]!).style);
 }
+
+/** What captions that are made now look like. */
+export const captionsFor = ({ captionPreset: id, captionStyle }: CaptionChoice): CaptionStyle => (captionStyle ? clone(captionStyle) : captionPreset(id));
 
 export const CAPTION_ANIMATIONS: { id: CaptionAnimation; name: string }[] = [
   { id: 'none', name: 'Static' },

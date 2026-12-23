@@ -64,7 +64,7 @@ function Phone({ hook, score }: { hook: AdHook; score: HookScore }) {
   const picture = usableAsset(assets, hook.assetId);
   const stand = useMemo(() => (picture ? null : (matchFootage({ role: 'hook', visual: hook.visual, vo: hook.verbal, shotId: hook.shotId, seconds: 3 }, { assets }, transcripts)[0] ?? null)), [picture, assets, transcripts, hook.visual, hook.verbal, hook.shotId]);
   const shown = useDeferredValue(hook);
-  const draft = useMemo(() => hookDraft(project, transcripts, shown, stand && { assetId: stand.asset.id, sourceIn: stand.sourceIn }), [shown, stand, assets, brand, ad.voice, ad.platforms, ad.captionPreset, transcripts]);
+  const draft = useMemo(() => hookDraft(project, transcripts, shown, stand && { assetId: stand.asset.id, sourceIn: stand.sourceIn }), [shown, stand, assets, brand, ad.voice, ad.platforms, ad.captionPreset, ad.captionStyle, transcripts]);
   const pace = paceOf(ad.voice.speed);
   const words = countWords(hook.verbal);
   const silent = !hook.voAssetId && canSpeak();

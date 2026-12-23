@@ -1,12 +1,13 @@
-import { CAPTION_PRESETS, type AdScript, type AdWorkspace } from '@cutroom/core';
+import type { AdScript, AdWorkspace } from '@cutroom/core';
 import { Clapperboard, Film, ImagePlus, LibraryBig, Mic, Music, Sparkles, Square, Type, Video, X } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { make } from '../../../ai/generate';
+import { UsualCaptionsSelect } from '../../../editor/panels/captions/UsualCaptions';
 import { pickAsset, Thumb, useModel } from '../../../kit';
 import { plural } from '../../../lib/format';
 import { showError, toast, useApp } from '../../../state/app';
 import { getProject, run, useProject } from '../../../state/project';
-import { Button, Empty, IconButton, Popover, Segmented, Select, Spinner, Tip } from '../../../ui';
+import { Button, Empty, IconButton, Popover, Segmented, Spinner, Tip } from '../../../ui';
 import { SOURCE_NAMES } from '../craft/script';
 import { beatTimes, totalSeconds } from '../craft/timing';
 import { findPictures, makePictures, makeVoices, openCards, silentCards, writeNewScript } from '../flow';
@@ -152,7 +153,7 @@ function Sound({ ad, script, seconds }: { ad: AdWorkspace; script: AdScript; sec
       <MusicChoice ad={ad} seconds={seconds} />
       <div>
         <span>Captions</span>
-        <Select className={css.captions!} label="Caption style" value={ad.captionPreset} options={CAPTION_PRESETS.map((p) => ({ value: p.id, label: p.name, about: p.use }))} onChange={(captionPreset) => run('set_ad_settings', { captionPreset })} />
+        <UsualCaptionsSelect className={css.captions!} where="ads" choice={ad} />
       </div>
     </div>
   );

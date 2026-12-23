@@ -1,5 +1,5 @@
 /** The top of the panel: what is selected, its name, and what can be done with it as a whole. */
-import { clipEnd, exactFps, findClip, isMadeByAi, type Clip } from '@cutroom/core';
+import { SHAPE_NAMES, clipEnd, exactFps, findClip, isMadeByAi, type Clip } from '@cutroom/core';
 import type { BeatRole } from '@cutroom/core/marketing';
 import { AudioLines, Blend, Captions, Clapperboard, Eye, EyeOff, Image, MessageSquareText, MoreHorizontal, Palette, Search, Shapes, SquareStack, Type, Video, X, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -11,7 +11,6 @@ import { IconButton, Input, Menu, Tag, type MenuEntry } from '../../ui';
 import { KIND_NAMES, assetOf } from './clips';
 import css from './head.module.css';
 import { foldAll, openSection } from './section';
-import { SHAPE_NAMES } from './Shape';
 import { Waiting } from './Waiting';
 
 const ICONS: Record<Clip['kind'], LucideIcon> = { video: Video, image: Image, audio: AudioLines, text: Type, shape: Shapes, solid: Palette, adjustment: Blend, caption: Captions, sequence: Clapperboard, card: MessageSquareText };

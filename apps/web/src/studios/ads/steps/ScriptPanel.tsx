@@ -28,7 +28,7 @@ export function AdPhone({ script, hook, from, times, onTime }: { script: AdScrip
   const { ad, assets, brand } = project;
   const shownScript = useDeferredValue(script);
   const shownHook = useDeferredValue(hook);
-  const draft = useMemo(() => adDraft(project, transcripts, shownScript, shownHook), [shownScript, shownHook, assets, brand, ad.product, ad.voice, ad.musicAssetId, ad.platforms, ad.captionPreset, transcripts]);
+  const draft = useMemo(() => adDraft(project, transcripts, shownScript, shownHook), [shownScript, shownHook, assets, brand, ad.product, ad.voice, ad.musicAssetId, ad.platforms, ad.captionPreset, ad.captionStyle, transcripts]);
   const reading = useRef({ on: false, last: '', hush: () => {} });
   const quiet = () => {
     reading.current.hush();

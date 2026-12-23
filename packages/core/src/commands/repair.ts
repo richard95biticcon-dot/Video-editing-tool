@@ -1,6 +1,6 @@
 /** Mending instead of doing it again: words that are spoken anew, and new footage over a stretch that went wrong. */
 import { z } from 'zod';
-import { captionPreset } from '../captions';
+import { captionsFor } from '../captions';
 import { clipAtFrame } from '../evaluate';
 import { readProperty } from '../properties';
 import { fitWords, holeFor, positionOf, spokenPart } from '../repair';
@@ -184,7 +184,7 @@ export function recaption(ctx: CommandContext, old: ReadonlySet<string>, voiceId
         return { text: word.text, start: now(start) / rate, end: now(end) / rate, was: word, ...(speaker ? { speaker } : {}), ...(cut > 0 ? { assetId: word.ref!.slice(0, cut), index: Number(word.ref!.slice(cut + 1)) } : {}) };
       }),
     ].sort((a, b) => a.start - b.start);
-    const style = (track.captionStyle ??= captionPreset(ctx.project.brand.captionPreset));
+    const style = (track.captionStyle ??= captionsFor(ctx.project.brand));
     const next = track.clips.find((c) => c.start / rate > words.at(-1)!.start);
     const made = layCaptions(ctx, track, words, style.maxWords, next?.start).map((id) => findClip(ctx.seq, id)!.clip);
     made.flatMap((clip) => clip.caption!.words).forEach((word, i) => {

@@ -1,6 +1,7 @@
-import { makeAsset, makeClip, makeProject, makeSequence, makeTrack, runCommand } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { beatFrames, offBeat } from './beats';
+import { runCommand } from './commands';
+import { makeAsset, makeClip, makeProject, makeSequence, makeTrack } from './defaults';
 
 const beats = Array.from({ length: 40 }, (_, i) => 0.1 + i * 0.5);
 const video = (id: string, start: number, duration: number) => makeClip('video', { id, start, duration, assetId: 'film', sourceIn: 5 });

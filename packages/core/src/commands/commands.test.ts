@@ -731,6 +731,20 @@ describe('studio housekeeping', () => {
     expect(checkSequence(e.seq, e.project)).toEqual([]);
   });
 
+  it('smooths the jumps that pauses leave behind, where no zoom covers them', () => {
+    const e = new Editor();
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_wide: { ...e.project.assets.ast_wide!, silences: [[13, 15]] } } };
+    const { candidates } = e.run<{ candidates: { id: string }[] }>('add_candidates', { assetId: 'ast_wide', candidates: [{ start: 10, end: 20, title: 'Turn' }] });
+    const cuts = (recipe: object) => {
+      e.run('set_clip_settings', { recipe: { smoothJumps: true, ...recipe } });
+      e.run('build_clips', { candidateIds: [candidates[0]!.id] });
+      return e.track('main').clips.map((c) => c.transitionIn?.type ?? c.motionLoop?.id ?? null);
+    };
+    expect(cuts({ punchIns: false })).toEqual([null, 'smooth']);
+    expect(cuts({ punchIns: true })).toEqual([null, 'punch-in']);
+    expect(cuts({ punchIns: false, smoothJumps: false })).toEqual([null, null]);
+  });
+
   it('keeps the text of a post per platform', () => {
     const e = new Editor();
     e.run('set_sequence', { posts: { tiktok: { text: 'one' }, youtube: { title: 'T', text: 'two' } } });

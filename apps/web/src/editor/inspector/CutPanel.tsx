@@ -54,7 +54,7 @@ export function CutHead({ clipId, where, ...finding }: { clipId: string; where: 
   );
 }
 
-const KINDS = (['Soft', 'Wipe', 'Move', 'Energy'] as const).flatMap((group) => TRANSITIONS.filter((t) => t.group === group).map((t) => ({ value: t.id, label: t.name, about: t.about })));
+const KINDS = (['Soft', 'Wipe', 'Move', 'Energy'] as const).flatMap((group) => TRANSITIONS.filter((t) => t.group === group).map((t) => ({ value: t.id, label: t.name, about: t.about, group })));
 const PLACES = [{ value: 'end' as const, label: 'Before', title: 'Ends at the cut' }, { value: 'center' as const, label: 'Centred', title: 'Half before the cut, half after it' }, { value: 'start' as const, label: 'After', title: 'Starts at the cut' }];
 
 export function CutPanel({ clipId, where }: { clipId: string; where: Where }) {

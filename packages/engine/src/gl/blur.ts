@@ -12,8 +12,8 @@ uniform vec2 uSize;
 void main() { outColor = dithered(textureLod(uTex, floor(vPos) * 2.0 / uSize + 1.0 / uSize, 0.0)); }`,
 };
 
-const GAUSS: Shader = {
-  name: 'gaussian',
+const gauss = (name: string, out: string): Shader => ({
+  name,
   source: `
 uniform sampler2D uTex;
 uniform vec2 uStep, uSize;
@@ -26,9 +26,13 @@ void main() {
     vec2 d = uStep * uTap[i].x / uSize;
     sum += (textureLod(uTex, uv + d, 0.0) + textureLod(uTex, uv - d, 0.0)) * uTap[i].y;
   }
-  outColor = dithered(sum);
+  outColor = ${out};
 }`,
-};
+});
+
+const GAUSS = gauss('gaussian', 'dithered(sum)');
+/** For numbers that are no colours: they may be below nothing and above white. */
+const GAUSS_NUMBERS = gauss('gaussian of numbers', 'sum');
 
 export const SMOOTH_GLSL = `
 // Cubic B-spline in four reads. Enlarging a small blurred copy this way leaves no trace of its pixels.
@@ -86,6 +90,22 @@ function taps(sigma: number): { list: number[]; count: number } {
 /** How many times to halve before blurring. */
 export const halvings = (sigma: number, width: number, height: number): number => Math.max(0, Math.min(Math.floor(Math.log2(sigma / 1.7)), Math.floor(Math.log2(Math.min(width, height) / 8))));
 
+/** Both directions of a blur, drawn at the size of the picture. */
+function twice(gpu: Gpu, shader: Shader, source: Texture, sigma: number): Layer2D {
+  const { list, count } = taps(sigma);
+  let current: Layer2D | null = null;
+  for (const step of [[1, 0], [0, 1]]) {
+    const from: Texture = current?.texture ?? source;
+    const next = gpu.pass(shader, from, { uTex: from, uSize: [from.width, from.height], uStep: step, uTap: list, uTaps: count });
+    gpu.release(current);
+    current = next;
+  }
+  return current!;
+}
+
+/** Blurs a table of numbers, such as movements. The target keeps them only where it is made of half floats. */
+export const blurNumbers = (gpu: Gpu, source: Texture, sigma: number): Layer2D => twice(gpu, GAUSS_NUMBERS, source, sigma);
+
 /** A blurred copy at 1/2^steps of the size. `sigma` is in pixels of the source. */
 export function blurSmall(gpu: Gpu, source: Texture, sigma: number, steps: number): Layer2D {
   let current: Layer2D | null = null;
@@ -99,14 +119,9 @@ export function blurSmall(gpu: Gpu, source: Texture, sigma: number, steps: numbe
   // Halving and enlarging blur a little themselves. Taking that off keeps an animated radius free of jumps between sizes.
   const scale = 2 ** steps;
   const own = (0.25 * (scale * scale - 1)) / 3 + (steps ? (scale * scale) / 3 : 0);
-  const { list, count } = taps(Math.sqrt(Math.max(0.05, sigma * sigma - own)) / scale);
-  for (const step of [[1, 0], [0, 1]]) {
-    const from: Texture = current?.texture ?? source;
-    const next = gpu.pass(GAUSS, from, { uTex: from, uSize: [from.width, from.height], uStep: step, uTap: list, uTaps: count });
-    gpu.release(current);
-    current = next;
-  }
-  return current!;
+  const out = twice(gpu, GAUSS, current?.texture ?? source, Math.sqrt(Math.max(0.05, sigma * sigma - own)) / scale);
+  gpu.release(current);
+  return out;
 }
 
 /** Blurs into a new target of the same size. The source is left alone. */

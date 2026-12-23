@@ -1,5 +1,5 @@
 /** Everything that is written or said in a project, so that it can be found by something a person remembers of it. */
-import { allClips } from './timeline';
+import { allClips, timelinesOf } from './timeline';
 import { correctedWords, sentences } from './transcripts';
 import type { Project, Transcript } from './types';
 import { plain } from './util';
@@ -31,7 +31,7 @@ export function passagesOf(project: Project): Passage[] {
   const clips = sequences.flatMap((seq) => allClips(seq).map((at) => at.clip));
   const each = (where: Where, texts: Iterable<string | undefined>): Passage[] => [...new Set(texts)].flatMap((text) => (text ? passage(where, text) : []));
   return [
-    ...each('video', sequences.map((s) => s.name)),
+    ...each('video', timelinesOf(project).map((s) => s.name)),
     ...each('file', [...Object.values(project.bins).map((b) => b.name), ...Object.values(project.assets).map((a) => [a.name, ...a.tags].join(', '))]),
     ...each('product', [brand.name, product.name, product.callIt, product.category, product.description, product.price, product.offer, ...product.benefits, ...product.features, ...product.proof.map((p) => p.text), ...product.audiences.map((a) => a.name)]),
     ...each('title', clips.flatMap(({ text, card, caption }) => [

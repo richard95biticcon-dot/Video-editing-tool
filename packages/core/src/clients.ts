@@ -4,7 +4,8 @@
  */
 import { emptyBrand, emptyProduct, makeProject } from './defaults';
 import { mediaIn, type ShelfKind } from './shelf';
-import type { BrandKit, LabelColor, Lesson, Product, Project, ProjectKind } from './types';
+import type { BrandKit, CaptionChoice, LabelColor, Lesson, Product, Project, ProjectKind } from './types';
+import { clone } from './util';
 
 export interface Client {
   id: string;
@@ -98,6 +99,7 @@ export function beginFor({ kind, template, clientId, brand, product }: Start): P
     return dressed(project, { ...(brand ? { brand } : {}), ...(product && !project.ad.product.name ? { product } : {}) });
   }
   const project = dressed(makeProject('', kind), { brand, product });
-  const { captionPreset } = project.brand;
-  return brand ? { ...project, ad: { ...project.ad, captionPreset }, clip: { ...project.clip, recipe: { ...project.clip.recipe, captionPreset } } } : project;
+  const { captionPreset, captionStyle } = project.brand;
+  const captions: CaptionChoice = { captionPreset, ...(captionStyle ? { captionStyle: clone(captionStyle) } : {}) };
+  return brand ? { ...project, ad: { ...project.ad, ...captions }, clip: { ...project.clip, recipe: { ...project.clip.recipe, ...captions } } } : project;
 }

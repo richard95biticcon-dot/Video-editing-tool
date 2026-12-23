@@ -1,7 +1,7 @@
 /** Who says it, what nobody should hear, and emoji for captions. */
 import { z } from 'zod';
 import { bleepSpan, findBleeps, isBleeped, NO_BLEEP } from '../bleep';
-import { captionPreset, inkOn } from '../captions';
+import { captionsFor, inkOn } from '../captions';
 import { dresser } from '../dress';
 import { chooseEmoji, emojiIdeas, inColor, isEmoji } from '../emoji';
 import { captionHeight, keepSafe, safeArea, targetPlatforms } from '../safe';
@@ -223,7 +223,7 @@ export const wordCommands = [
         settle(ctx);
       }
       for (const track of tracks) {
-        const style = (track.captionStyle ??= captionPreset(ctx.project.brand.captionPreset));
+        const style = (track.captionStyle ??= captionsFor(ctx.project.brand));
         if (input.on) style.speakerColors = true;
         else delete style.speakerColors;
         // A caption with a look of its own should follow as well.

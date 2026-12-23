@@ -1,5 +1,6 @@
 /** Cutting by the script: lines from the recordings put in order, a first cut from raw footage, and takes that were said twice. */
 import { z } from 'zod';
+import { heardOnce } from '../alternates';
 import { makeSequence, numbered } from '../defaults';
 import { cutaways, cutOf, goodStart, linesIn, piecesOf, repeatsIn, STUMBLE, type Placed } from '../paper';
 import { inOrder, judgeTakes } from '../takes';
@@ -157,7 +158,7 @@ export const paperCommands = [
     description: 'Makes a first draft from raw footage without anybody choosing: the talking parts of the recordings in the order given, without pauses, repeated lines and false starts (the last good take stays), and silent videos and pictures over the longer stretches and over voices without a picture. Recordings need transcripts. It fills the cut on paper, where the lines left out stay on the list with the reason. With build: false it only does that, so that lines can be chosen and moved before build_paper_cut.',
     input: options.omit({ footage: true }).extend({ assetIds: z.array(z.string()).min(1).max(200).describe('Recordings in the order of the story, and other footage.'), build: z.boolean().default(true) }),
     run(ctx, { assetIds, build: make, ...input }) {
-      const assets = [...new Set(assetIds)].map((id) => ctx.asset(id));
+      const assets = heardOnce(ctx.project.assets, [...new Set(assetIds)].map((id) => ctx.asset(id)));
       const spoken = assets.filter((a) => talks(ctx, a));
       const rest = assets.filter((a) => !spoken.includes(a) && (a.kind === 'image' || (a.kind === 'video' && a.duration > 0)));
       const unread = assets.filter((a) => a.hasAudio && !ctx.transcripts[a.id] && a.kind !== 'image');

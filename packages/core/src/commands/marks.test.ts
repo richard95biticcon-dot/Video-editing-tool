@@ -197,6 +197,26 @@ describe('changing a mark', () => {
     expect(e.clip(clipId).shape).toMatchObject({ shape: 'circled', thickness: 20, drawn: 1, hand: 1 });
   });
 
+  it('becomes a plain shape, which has no pen and cannot draw itself', () => {
+    const { id, shape } = mark('underline');
+    e.run('set_motion', { clipIds: [id], in: { id: 'draw' }, out: { id: 'fade' } });
+    e.run('set_keyframes', { clipId: id, path: 'shape.drawn', keys: [{ t: 0, v: 0 }, { t: 1, v: 1 }] });
+    e.run('set_shape', { clipIds: [id], shape: 'star' });
+    const star = e.clip(id);
+    expect(star.name).toBe('Star');
+    expect(star.shape).toEqual({ shape: 'star', width: shape!.width, height: expect.closeTo((shape!.width * e.seq.width) / e.seq.height), fill: shape!.fill, stroke: shape!.stroke, radius: shape!.radius });
+    expect([star.motionIn, star.motionOut?.id, star.keyframes]).toEqual([undefined, 'fade', {}]);
+    expect(() => e.run('set_shape', { clipIds: [id], shape: 'arrow', thickness: 12 })).toThrow(/only marks drawn by hand/);
+  });
+
+  it('keeps the box of a plain shape that becomes one of about the same form', () => {
+    const { clipId } = e.run('add_shape', { shape: 'rect', at: 0, width: 0.6, height: 0.1 });
+    e.run('set_shape', { clipIds: [clipId], shape: 'ellipse' });
+    expect(e.clip(clipId).shape).toMatchObject({ shape: 'ellipse', width: 0.6, height: 0.1 });
+    e.run('set_shape', { clipIds: [clipId], shape: 'line' });
+    expect(e.clip(clipId).shape).toMatchObject({ shape: 'line', width: 0.6, height: 0.006 });
+  });
+
   it('is as large in a copy of another shape as it was', () => {
     const { shape } = mark('circled');
     const { project, output } = runCommand(e.project, 'duplicate_sequence', { sequenceId: e.seq.id, aspect: '1:1' });

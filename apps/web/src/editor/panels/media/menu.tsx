@@ -1,7 +1,7 @@
 /** The menu of whatever is selected in the library. */
 import { LABEL_COLORS, type Asset, type AssetRole, type Bin } from '@cutroom/core';
 import {
-  ArrowRightToLine, AudioLines, Bookmark, Clapperboard, FileText, Film, Folder, FolderInput, FolderPlus, Image, Info, Layers2, ListChecks, ListEnd, Package, Palette, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Star, SwitchCamera, Tag, Trash2, Unplug,
+  ArrowRightToLine, AudioLines, Bookmark, Clapperboard, FileText, Film, Folder, FolderInput, FolderPlus, GitCompareArrows, Image, Info, Layers2, ListChecks, ListEnd, Package, Palette, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Star, SwitchCamera, Tag, Trash2, Unplug,
 } from 'lucide-react';
 import { modelsFor } from '../../../ai/generate';
 import { placeBoth } from '../../../record';
@@ -9,6 +9,7 @@ import { getProject, useProjectStore } from '../../../state/project';
 import { fileTakes } from '../../../takes/entries';
 import type { MenuEntry } from '../../../ui';
 import { openCameras } from '../../cameras/CamerasDialog';
+import { openLike } from '../../inspector/Like';
 import { mayTalk } from '../../paper/lines';
 import { openPaper } from '../../paper/PaperDialog';
 import { showSubclip } from '../../sourceLink';
@@ -102,6 +103,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     single?.kind === 'lut' && { label: 'Use on the selected clips', icon: <Plus size={14} />, run: () => act.add(ids) },
     single && single.status === 'ready' && single.kind !== 'lut' && single.kind !== 'font' && { label: 'Open in the source viewer', icon: <Play size={14} />, shortcut: 'space', run: () => openSource(single.id) },
     fileTakes(files),
+    single?.kind === 'video' && single.status === 'ready' && { label: 'Make this timeline like it…', icon: <GitCompareArrows size={14} />, run: () => openLike(single.id) },
     single?.subclips?.length && single.status === 'ready' ? { label: 'Subclips', icon: <Bookmark size={14} />, items: single.subclips.map((part) => ({ label: part.name, run: () => showSubclip(single.id, part) })) } : null,
     'line',
     visual.length + heard.length > 0 && {

@@ -16,6 +16,7 @@ import { finishingTools } from './finishing';
 import { graphicTools } from './graphics';
 import { layerTools } from './layers';
 import { learningTools } from './learning';
+import { likeTools } from './like';
 import { lookingTools } from './looking';
 import { macroTools } from './macros';
 import { makingTools } from './making';
@@ -32,7 +33,7 @@ import { stillTools } from './stills';
 import { tidyingTools } from './tidying';
 import { planFirst, short, type Answer, type CopilotTool, type Hands } from './tool';
 
-const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...cleaningTools, ...onwardTools, ...ambienceTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools].map((t) => [t.name, t]));
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...cleaningTools, ...onwardTools, ...ambienceTools, ...likeTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
 
 /**
@@ -66,7 +67,7 @@ export function toolbox(kind: ProjectKind): BetaToolUnion[] {
 /** They have their own way of showing plans, and write files themselves. What the person typed to them is not known here, so they cannot ask whether to remember it. */
 const NOT_OUTSIDE = ['propose_plan', 'open_export', 'remember_for_brand'];
 /** Of the tools in this folder, those that leave no trace. */
-const reads = ({ name, changes }: CopilotTool): boolean => !changes && !['check_video', 'transcribe', 'analyze_media', 'export_video', 'make_page', 'save_to_shelf', 'save_macro', 'save_version', 'read_ad_results', 'start_over'].includes(name);
+const reads = ({ name, changes }: CopilotTool): boolean => !changes && !['check_video', 'transcribe', 'analyze_media', 'read_video_style', 'export_video', 'make_page', 'save_to_shelf', 'save_macro', 'save_version', 'read_ad_results', 'start_over'].includes(name);
 
 /** The same tools for assistants outside of the app. */
 export function outsideTools(): OfferedTool[] {

@@ -1,4 +1,4 @@
-import { piecesOf, type CommandInput, type PaperLine } from '@cutroom/core';
+import { heardOnce, piecesOf, type CommandInput, type PaperLine } from '@cutroom/core';
 import { KeyRound, ListChecks, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
@@ -36,14 +36,16 @@ const LENGTHS = [{ value: 'free', label: 'Any length' }, ...[15, 30, 60, 90, 180
 
 /** Which files are recordings of people, and which are pictures to lay over them. */
 function tellApart(ids: string[]): { recordings: string[]; footage: string[] } {
-  const files = ids.flatMap((id) => getProject().assets[id] ?? []).sort(byName);
+  const { assets } = getProject();
+  const files = heardOnce(assets, ids.flatMap((id) => assets[id] ?? [])).sort(byName);
   return { recordings: files.filter(mayTalk).map((a) => a.id), footage: files.filter((a) => !mayTalk(a) && hasPicture(a)).map((a) => a.id) };
 }
 
 /** What there is to choose from when nobody named files: whoever is heard on the timeline, or before there is one, every recording that has been read. */
 function atHand(): string[] {
   const heard = spokenAssets();
-  return heard.length ? heard : Object.values(getProject().assets).flatMap((a) => (a.hasTranscript && mayTalk(a) ? a.id : []));
+  const { assets } = getProject();
+  return heard.length ? heard : heardOnce(assets, Object.values(assets)).flatMap((a) => (a.hasTranscript && mayTalk(a) ? a.id : []));
 }
 
 /** Whether the last edit was about the list. Undo must not reach past it, to things that this window covers. */

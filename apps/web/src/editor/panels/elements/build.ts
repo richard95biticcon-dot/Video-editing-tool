@@ -2,7 +2,7 @@
  * Shapes, and ready combinations of several clips. Each one is a function that only uses commands, so the same function
  * draws the card on a made-up project and puts the thing on the real timeline.
  */
-import { emptyBrand, type BrandKit, type CommandInput, type CommandName, type CommandOutput, type Project } from '@cutroom/core';
+import { emptyBrand, safeArea, targetPlatforms, type BrandKit, type CommandInput, type CommandName, type CommandOutput, type Project } from '@cutroom/core';
 import { readableOn } from '../../../brandkit/colors';
 import { brandStyle, type StyleChanges } from '../../../brandkit/titles';
 
@@ -56,12 +56,15 @@ export interface Element {
   prepare?: () => Promise<Element['build'] | null>;
 }
 
-/** What an element is made to fit: the brand, the product, and the shape of the video. */
-function given({ brand, ad, sequences, activeSequenceId }: Project) {
+/** What an element is made to fit: the brand, the product, the shape of the video, and how far up and down the apps leave it free. */
+function given(project: Project) {
+  const { brand, ad, sequences, activeSequenceId } = project;
   const plain = emptyBrand().colors;
   const [light = plain[0]!, dark = plain[1]!, accent = plain[2]!] = brand.colors;
-  const { width, height } = sequences[activeSequenceId]!;
-  return { brand, product: ad.product, light, dark, accent, width, height, tall: height >= width };
+  const seq = sequences[activeSequenceId]!;
+  const { width, height } = seq;
+  const covered = safeArea(seq, targetPlatforms(project));
+  return { brand, product: ad.product, light, dark, accent, width, height, tall: height >= width, top: (covered?.top ?? 0) - 0.5, bottom: 0.5 - (covered?.bottom ?? 0) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -112,30 +115,35 @@ export const COMBINATIONS: Element[] = [
   {
     id: 'end-card', name: 'End card', about: 'Your logo, one line and a button. For the last seconds.', seconds: 3,
     build(act, spot, project) {
-      const { brand, product, dark } = given(project);
+      const { brand, product, dark, top, bottom } = given(project);
       const ink = readableOn(dark);
+      // In the middle of what the apps leave free, and closer together where that is little.
+      const y = (place: number) => (top + bottom) / 2 + place * Math.min(1, (bottom - top) / 0.7);
       const ids = [act('add_solid', { color: dark, at: spot.at, duration: spot.seconds, role: 'overlay' }).clipId];
       if (brand.logoAssetId && project.assets[brand.logoAssetId]) {
         const { clipId } = act('add_clip', { assetId: brand.logoAssetId, at: spot.at, duration: spot.seconds, role: 'overlay', fit: 'contain' });
-        act('set_clip', { clipIds: [clipId], scale: 0.4, y: -0.2 });
+        act('set_clip', { clipIds: [clipId], scale: 0.4, y: y(-0.2) });
         ids.push(clipId);
-      } else ids.push(write(act, brand, spot, 'headline', brand.name || product.name || 'Your brand', { y: -0.2, style: { size: 96, fill: ink, ...FLAT } }));
-      ids.push(write(act, brand, spot, 'headline', product.offer || 'The one thing to *remember*', { y: 0.02, style: { size: 58, weight: 700, fill: ink, ...FLAT } }));
-      ids.push(write(act, brand, spot, 'button', 'Shop now', { y: 0.2 }));
+      } else ids.push(write(act, brand, spot, 'headline', brand.name || product.name || 'Your brand', { y: y(-0.2), style: { size: 96, fill: ink, ...FLAT } }));
+      ids.push(write(act, brand, spot, 'headline', product.offer || 'The one thing to *remember*', { y: y(0.02), style: { size: 58, weight: 700, fill: ink, ...FLAT } }));
+      ids.push(write(act, brand, spot, 'button', 'Shop now', { y: y(0.2) }));
       const site = brand.website.trim().replace(/^https?:\/\/(www\.)?|\/$/g, '');
-      if (site) ids.push(write(act, brand, spot, 'disclaimer', site, { y: 0.31, style: { size: 34, fill: ink, ...FLAT } }));
+      if (site) ids.push(write(act, brand, spot, 'disclaimer', site, { y: y(0.31), style: { size: 34, fill: ink, ...FLAT } }));
       return ids;
     },
   },
   {
     id: 'offer', name: 'Offer card', about: 'The deal in big letters, and until when.', seconds: 3,
     build(act, spot, project) {
-      const { brand, product, accent, tall } = given(project);
+      const { brand, product, accent, tall, bottom } = given(project);
       const ink = readableOn(accent);
+      const height = tall ? 0.24 : 0.48;
+      // Below the middle, unless the apps write there.
+      const y = Math.min(0.08, bottom - height / 2);
       return [
-        panel(act, spot, { width: tall ? 0.82 : 0.46, height: tall ? 0.24 : 0.48, y: 0.08, fill: accent, radius: 44, in: { id: 'pop' } }),
-        write(act, brand, spot, 'stat', product.offer || '20% off', { y: tall ? 0.055 : 0.03, width: tall ? 0.74 : 0.42, style: { size: (product.offer || '').length > 14 ? 64 : 124, fill: ink, accent: ink, ...BOXLESS } }),
-        write(act, brand, spot, 'disclaimer', product.price ? `Now ${product.price}` : 'Until Sunday', { y: tall ? 0.15 : 0.24, style: { size: 42, weight: 700, fill: ink, ...BOXLESS } }),
+        panel(act, spot, { width: tall ? 0.82 : 0.46, height, y, fill: accent, radius: 44, in: { id: 'pop' } }),
+        write(act, brand, spot, 'stat', product.offer || '20% off', { y: y - (tall ? 0.025 : 0.05), width: tall ? 0.74 : 0.42, style: { size: (product.offer || '').length > 14 ? 64 : 124, fill: ink, accent: ink, ...BOXLESS } }),
+        write(act, brand, spot, 'disclaimer', product.price ? `Now ${product.price}` : 'Until Sunday', { y: y + (tall ? 0.07 : 0.16), style: { size: 42, weight: 700, fill: ink, ...BOXLESS } }),
       ];
     },
   },
@@ -146,13 +154,16 @@ export const COMBINATIONS: Element[] = [
   {
     id: 'countdown-bar', name: 'Running out', about: 'A bar that gets shorter until the offer ends.', seconds: 5, rest: 0.4,
     build(act, spot, project) {
-      const { brand, accent, dark, tall } = given(project);
-      const bar = { y: tall ? -0.3 : -0.36, width: 0.8, height: tall ? 0.014 : 0.026, in: null };
+      const { brand, accent, dark, tall, top } = given(project);
+      const above = tall ? 0.045 : 0.08;
+      // The words over it have to stay below the menu of the apps.
+      const y = Math.max(tall ? -0.3 : -0.36, top + above + (tall ? 0.02 : 0.034));
+      const bar = { y, width: 0.8, height: tall ? 0.014 : 0.026, in: null };
       const track = panel(act, spot, { ...bar, fill: dark });
       const left = panel(act, spot, { ...bar, fill: accent });
       act('set_clip', { clipIds: [left], anchorX: 0 });
       act('set_keyframes', { clipId: left, path: 'transform.scaleX', keys: [{ t: 0, v: 1, ease: 'linear' }, { t: spot.seconds, v: 0 }] });
-      return [track, left, write(act, brand, spot, 'badge', 'Offer ends soon', { y: bar.y - (tall ? 0.045 : 0.08) })];
+      return [track, left, write(act, brand, spot, 'badge', 'Offer ends soon', { y: y - above })];
     },
   },
   {
