@@ -1,5 +1,7 @@
 /** Sound effects and backgrounds made in code: no key, no internet, no licence. Each one is built from filtered noise and falling tones. */
-import { Filter, Room, Saw, TAU, add, between, db, fall, mono, random, rise, samples, stereo, type Random, type Track } from './synth';
+import { BRASS, WOOD, bell, ears, knock, noise, roundOf, type Sound } from './strikes';
+import { Filter, Room, Saw, TAU, add, between, db, fall, mono, random, rise, samples, stereo, type Track } from './synth';
+import { applause, bassDrop, beep, birds, clock, crickets, drumRoll, fire, fryingPan, glitch, heartbeat, match, pour, scratch, sleighBells, sparkle } from './things';
 
 interface Recipe {
   label: string;
@@ -7,33 +9,10 @@ interface Recipe {
   seconds: number;
   /** Words in a description that mean this sound. */
   words: RegExp;
+  /** Ends at full strength, where the cut is, instead of fading. */
+  sharp?: boolean;
   make(sound: Sound): Track;
 }
-
-interface Sound {
-  seconds: number;
-  length: number;
-  /** Factor for frequencies: 1 is neutral, below it is duller, above it is brighter. */
-  tone: number;
-  rng: Random;
-}
-
-const noise = (rng: Random): number => rng() * 2 - 1;
-
-/** One short knock: noise in a narrow band, with an optional tone under it. */
-const knock = (rng: Random, hz: number, time: number, { q = 1.5, thump = 0, thumpHz = 200, seconds = time * 8 } = {}): Track => {
-  const filter = new Filter(hz, q);
-  return mono(samples(seconds), (_, t) => {
-    const strike = rise(t, 0.0004) * (filter.run(noise(rng)).band * fall(t, time) * 1.6);
-    return strike + thump * rise(t, 0.001) * Math.sin(TAU * thumpHz * t) * fall(t, time * 3);
-  });
-};
-
-const bell = (length: number, hz: number, time: number, partials: [ratio: number, gain: number, time: number][]): Track =>
-  mono(length, (_, t) => rise(t, 0.0015) * partials.reduce((sum, [ratio, gain, share]) => (hz * ratio < 20_000 ? sum + gain * Math.sin(TAU * hz * ratio * t) * fall(t, time * share) : sum), 0));
-
-const BRASS: [number, number, number][] = [[1, 1, 1], [2, 0.42, 0.7], [2.76, 0.3, 0.45], [4.1, 0.18, 0.3], [5.4, 0.2, 0.22], [8.9, 0.1, 0.1]];
-const WOOD: [number, number, number][] = [[1, 1, 1], [2, 0.2, 0.6], [3.98, 0.3, 0.18], [9.2, 0.08, 0.06]];
 
 function whoosh({ length, tone, rng }: Sound): Track {
   const out = stereo(length);
@@ -174,21 +153,6 @@ function success({ length, seconds, tone }: Sound): Track {
   return out;
 }
 
-/** Seconds of its end that lie over its beginning when a background goes round. What swells has to stand where it stood then. */
-const OVERLAP = 1;
-const roundOf = (seconds: number): number => Math.max(seconds / 2, seconds - OVERLAP);
-
-/** Noise as two ears hear it: partly the same on both sides. */
-function ears({ length, rng }: Sound): Track {
-  const out = stereo(length);
-  for (let i = 0; i < length; i++) {
-    const both = noise(rng) * 0.6;
-    out.left[i] = both + noise(rng) * 0.8;
-    out.right[i] = both + noise(rng) * 0.8;
-  }
-  return out;
-}
-
 /** Air that stands still, and a trace of the hiss that every quiet recording has. */
 function room(sound: Sound): Track {
   const out = ears(sound);
@@ -271,16 +235,32 @@ export const SOUNDS = {
   click: { label: 'Click', seconds: 0.09, words: /\b(clicks?|mouse|button|tap|tick)\b/i, make: click },
   ding: { label: 'Ding', seconds: 1.4, words: /\b(dings?|bell|chime|notification|alert)\b/i, make: ding },
   cash: { label: 'Cash register', seconds: 1.3, words: /\b(cash|register|money|coins?|ka-?ching|cha-?ching|price|sale)\b/i, make: cash },
-  riser: { label: 'Riser', seconds: 2, words: /\b(risers?|rising|build-?up|tension|suspense|sweep up)\b/i, make: riser },
-  impact: { label: 'Impact', seconds: 1.6, words: /\b(impacts?|boom|hit|thud|slam|punch|bass drop|explosion)\b/i, make: impact },
-  shutter: { label: 'Camera shutter', seconds: 0.32, words: /\b(camera|shutter|photo|snapshot)\b/i, make: shutter },
+  riser: { label: 'Riser', seconds: 2, words: /\b(risers?|rising|build-?up|tension|suspense|sweep up)\b/i, sharp: true, make: riser },
+  impact: { label: 'Impact', seconds: 1.6, words: /\b(impacts?|boom|hit|thud|slam|punch|explosion)\b/i, make: impact },
+  drop: { label: 'Bass drop', seconds: 1.6, words: /\b((bass|sub) ?drop|drop|deep)\b/i, make: bassDrop },
+  glitch: { label: 'Glitch', seconds: 0.5, words: /\b(glitch(es|y)?|static|digital|distort(ed|ion)|interference)\b/i, make: glitch },
+  scratch: { label: 'Scratch', seconds: 0.7, words: /\b((record|vinyl|dj) ?(scratch)?|scratch(es|ing)?|turntable)\b/i, make: scratch },
+  shutter: { label: 'Shutter', seconds: 0.32, words: /\b(camera|shutter|photo|snapshot)\b/i, make: shutter },
   typing: { label: 'Typing', seconds: 2, words: /\b(typing|types?|keyboard|keys)\b/i, make: typing },
   error: { label: 'Error', seconds: 0.55, words: /\b(errors?|wrong|fail(ure)?|buzzer|denied|no)\b/i, make: wrong },
   success: { label: 'Success', seconds: 0.9, words: /\b(success|correct|right|win|yes|complete|achievement|level up)\b/i, make: success },
+  sparkle: { label: 'Sparkle', seconds: 1.6, words: /\b(sparkl(e|es|ing)|shimmer|magic(al)?|glitter|twinkl(e|ing)|fairy)\b/i, make: sparkle },
+  drumroll: { label: 'Drum roll', seconds: 2.6, words: /\b(drum ?rolls?|drums?|reveal|ta-?da)\b/i, make: drumRoll },
+  applause: { label: 'Applause', seconds: 4, words: /\b(applause|clap(s|ping)?|crowd|cheer(s|ing)?|audience|ovation)\b/i, make: applause },
+  heartbeat: { label: 'Heartbeat', seconds: 3.3, words: /\b(heart ?(beat)?s?|pulse|nervous)\b/i, make: heartbeat },
+  clock: { label: 'Ticking clock', seconds: 4, words: /\b(clock|tick(ing)?[- ]?tock|ticking|stopwatch|countdown)\b/i, make: clock },
+  beep: { label: 'Beep', seconds: 0.5, words: /\b(beeps?|bleep|censor(ed)?)\b/i, sharp: true, make: beep },
+  match: { label: 'Match', seconds: 1.8, words: /\b(match(es|stick)?|lighter|ignit(e|es|ing)|light(s|ing)? (a|the) candle)\b/i, make: match },
+  pour: { label: 'Pouring', seconds: 3, words: /\b(pour(s|ed|ing)?|water|drinks?|liquid|splash|filling a glass)\b/i, make: pour },
+  bells: { label: 'Sleigh bells', seconds: 2.6, words: /\b(sleigh|jingles?|bells|christmas|santa|festive)\b/i, make: sleighBells },
   room: { label: 'Quiet room', seconds: 10, words: /\b(room|indoors|office|ambien(ce|t)|atmosphere)\b/i, make: room },
   rain: { label: 'Rain', seconds: 12, words: /\b(rain(y|ing)?|drizzle)\b/i, make: rain },
   wind: { label: 'Wind', seconds: 16, words: /\b(wind(y)?|breeze|gusts?|storm)\b/i, make: wind },
   sea: { label: 'Sea', seconds: 16, words: /\b(sea|ocean|waves?|surf|beach|shore)\b/i, make: sea },
+  fire: { label: 'Open fire', seconds: 16, words: /\b((camp ?)?fire(place|side)?|flames?|crackl(e|es|ing)|candle|burning|cosy|cozy)\b/i, make: fire },
+  pan: { label: 'Frying pan', seconds: 12, words: /\b(sizzl(e|es|ing)|fry(ing)?|pan|grill(ing)?|cook(ing)?|kitchen)\b/i, make: fryingPan },
+  birds: { label: 'Birds', seconds: 20, words: /\b(birds?|birdsong|garden|forest|park|spring|morning)\b/i, make: birds },
+  crickets: { label: 'Crickets', seconds: 12, words: /\b(crickets?|night|cicadas?|awkward)\b/i, make: crickets },
 } satisfies Record<string, Recipe>;
 
 export type SoundName = keyof typeof SOUNDS;
@@ -301,7 +281,7 @@ export function makeSound(name: SoundName, { seconds = 0, brightness = 0.5, seed
   const recipe: Recipe = SOUNDS[name];
   const time = seconds || recipe.seconds;
   const out = recipe.make({ seconds: time, length: samples(time), tone: 2 ** ((brightness - 0.5) * 2.6), rng: random(seed) });
-  finish(out, name === 'riser' ? 0 : Math.min(0.12, time * 0.2));
+  finish(out, recipe.sharp ? 0 : Math.min(0.12, time * 0.2));
   return out;
 }
 

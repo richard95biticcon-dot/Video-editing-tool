@@ -41,6 +41,16 @@ export function clearPlace(project: Where, seq: Sequence, wanted: Wanted, wish: 
   return Math.round((freeHeight(momentsOf(project, seq, wanted, except, [...SEEN, 'hair']), { wish: inside, from, to, cx: wanted.cx }, seq) / seq.height - 0.5) * 1000) / 1000;
 }
 
+/** Two things whose edges only touch are not in each other's way. */
+const TOUCH = 0.03;
+
+/** The first of these places at which it covers as little as possible. They are given as the middle of the thing, in fractions of the frame from its middle. */
+export function clearestOf<P extends { x: number; y: number }>(project: Where, seq: Sequence, wanted: Omit<Wanted, 'cx'>, places: readonly P[], except: ReadonlySet<string> = new Set()): P {
+  const moments = momentsOf(project, seq, { ...wanted, cx: 0 }, except);
+  const tried = places.map((place) => ({ place, on: Math.max(0, covering(moments, (0.5 + place.x) * seq.width, (0.5 + place.y) * seq.height) - TOUCH) }));
+  return tried.reduce((best, one) => (one.on < best.on ? one : best)).place;
+}
+
 /** How much of the time something spends on top of what should be seen, 0 to 1, when it stands at this height. */
 export const inTheWay = (project: Where, seq: Sequence, wanted: Wanted, y: number, except: ReadonlySet<string> = new Set()): number =>
   covering(momentsOf(project, seq, wanted, except), wanted.cx, (0.5 + y) * seq.height);

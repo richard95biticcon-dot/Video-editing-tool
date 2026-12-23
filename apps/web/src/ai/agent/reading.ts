@@ -192,16 +192,17 @@ export const readingTools = [
 
   tool({
     name: 'get_library',
-    description: 'Lists media files with id, kind, role, length, size, tags and description, newest first or best match first.',
+    description: 'Lists media files with id, kind, role, length, size, when they were filmed, tags and description, newest first or best match first.',
     input: z.object({
       query: z.string().max(200).optional().describe('Words from the name, tags, description or the prompt it was made with.'),
       kind: z.enum(['video', 'audio', 'image', 'lut', 'font']).optional(),
       role: z.string().optional().describe('product, cutout, logo, talking-head, broll, testimonial, screen-recording, voiceover, music, sfx, reference.'),
       label: z.enum(LABEL_COLORS).optional().describe('The colour somebody marked files with.'),
+      order: z.enum(['newest', 'filmed']).optional().describe('filmed: first filmed first, for a day or a trip that is told as it went.'),
       limit: z.number().int().min(1).max(200).default(60),
     }),
     title: ({ query, role, kind, label }) => (query ? `Looking for "${short(query, 30)}" in the library` : `Going through the ${label ? `${label} ` : ''}${role ?? kind ?? 'media'} files`),
-    run: ({ query, kind, role, label, limit }) => material('media library', describeLibrary(getProject(), { ...(query ? { query } : {}), ...(kind ? { kind } : {}), ...(role ? { role } : {}), ...(label ? { label } : {}), limit })),
+    run: ({ query, kind, role, label, order, limit }) => material('media library', describeLibrary(getProject(), { ...(query ? { query } : {}), ...(kind ? { kind } : {}), ...(role ? { role } : {}), ...(label ? { label } : {}), ...(order ? { order } : {}), limit })),
   }),
 
   tool({

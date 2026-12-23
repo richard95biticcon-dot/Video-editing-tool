@@ -1,5 +1,5 @@
 /** What the library shows: which files, in which order, in which folder, and where each one is used. */
-import { LABEL_COLORS, cardPictures, isMadeByAi, type Asset, type AssetKind, type AssetRole, type Bin, type Clip, type LabelColor, type MediaFilter, type Project, type SavedSearch } from '@cutroom/core';
+import { LABEL_COLORS, byFilming, cardPictures, isMadeByAi, type Asset, type AssetKind, type AssetRole, type Bin, type Clip, type LabelColor, type MediaFilter, type Project, type SavedSearch } from '@cutroom/core';
 import { matches } from '../match';
 
 export const KINDS: Record<AssetKind, string> = { video: 'Video', image: 'Picture', audio: 'Sound', lut: 'Colour table', font: 'Font' };
@@ -32,8 +32,8 @@ export function filterNames(f: Filters): [keyof Filters, string][] {
   return names.filter((entry): entry is [keyof Filters, string] => Boolean(entry[1]));
 }
 
-export type SortKey = 'newest' | 'oldest' | 'name' | 'length' | 'size' | 'kind' | 'label';
-export const SORTS: Record<SortKey, string> = { newest: 'Newest first', oldest: 'Oldest first', name: 'Name', length: 'Longest first', size: 'Largest first', kind: 'Kind', label: 'Colour' };
+export type SortKey = 'newest' | 'oldest' | 'filmed' | 'name' | 'length' | 'size' | 'kind' | 'label';
+export const SORTS: Record<SortKey, string> = { newest: 'Newest first', oldest: 'Oldest first', filmed: 'When it was filmed', name: 'Name', length: 'Longest first', size: 'Largest first', kind: 'Kind', label: 'Colour' };
 
 export const byName = (a: { name: string }, b: { name: string }): number => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
 const KIND_ORDER = Object.keys(KINDS);
@@ -42,6 +42,7 @@ const labelOrder = ({ label }: Asset): number => (label ? LABEL_COLORS.indexOf(l
 const ORDER: Record<SortKey, (a: Asset, b: Asset) => number> = {
   newest: (a, b) => b.createdAt - a.createdAt || byName(a, b),
   oldest: (a, b) => a.createdAt - b.createdAt || byName(a, b),
+  filmed: (a, b) => byFilming(a, b) || byName(a, b),
   name: byName,
   length: (a, b) => b.duration - a.duration || byName(a, b),
   size: (a, b) => b.sizeBytes - a.sizeBytes || byName(a, b),
@@ -70,9 +71,10 @@ export function binsInside(bins: Bins, binId: string): Set<string> {
 
 const homeOf = (bins: Bins, asset: Asset): string | null => (asset.binId && bins[asset.binId] ? asset.binId : null);
 
-export const filesInside = (project: Project, binIds: readonly string[]): string[] => {
+/** By name, unless the library is in the order of filming: then a folder goes onto the timeline in that order too. */
+export const filesInside = (project: Project, binIds: readonly string[], sort?: SortKey): string[] => {
   const inside = new Set(binIds.flatMap((id) => [...binsInside(project.bins, id)]));
-  return Object.values(project.assets).filter((a) => a.binId && inside.has(a.binId)).sort(byName).map((a) => a.id);
+  return Object.values(project.assets).filter((a) => a.binId && inside.has(a.binId)).sort(sort === 'filmed' ? ORDER.filmed : byName).map((a) => a.id);
 };
 
 /** Whether media may still be used. Rights end at the end of the given day. */

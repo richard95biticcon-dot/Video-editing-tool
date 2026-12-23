@@ -43,7 +43,7 @@ export const local: Vendor = {
   models: [
     {
       ...base, id: 'local/sound-effects', capability: 'sound-effect', name: 'Built-in sounds', isDefault: true, needsPrompt: false, inputs: NOTHING,
-      about: 'Eleven classics for ads and tutorials, ready in a moment: whoosh, pop, click, ding, cash register, riser, impact, camera shutter, typing, error and success. And four quiet backgrounds that can go round: a room, rain, wind and the sea.',
+      about: 'Classics for ads, clips and tutorials, ready in a moment. For cuts: whoosh, click, impact, riser, bass drop, glitch, record scratch. For things: pop, ding, cash register, camera shutter, typing, a match being lit, a drink being poured, a clock, sleigh bells. For what somebody feels: success, error, sparkle, drum roll, applause, heartbeat. A beep. And quiet backgrounds that can go round: a room, rain, wind, the sea, an open fire, a frying pan, birds, crickets.',
       params: [
         oneOf('sound', 'Sound', 'auto', [WHATEVER_FITS, ...SOUND_NAMES]),
         amount('seconds', 'Length (seconds)', 0, 0, 10, 0.05, '0 is the natural length of the sound.'),

@@ -42,7 +42,7 @@ describe.each(Object.keys(SOUNDS) as SoundName[])('the sound of a %s', (name) =>
   });
 });
 
-it.each(['room', 'rain', 'wind', 'sea'] as const)('a background of %s stands at the end of its round where it stood at the beginning', (name) => {
+it.each(['room', 'rain', 'wind', 'sea', 'fire', 'pan', 'crickets'] as const)('a background of %s stands at the end of its round where it stood at the beginning', (name) => {
   const { left } = makeSound(name);
   // The last second lies over the first one when it begins again.
   const at = (seconds: number) => level(left.subarray(Math.round(seconds * RATE), Math.round((seconds + 1) * RATE)));
@@ -52,9 +52,11 @@ it.each(['room', 'rain', 'wind', 'sea'] as const)('a background of %s stands at 
 });
 
 it('finds a sound from a description', () => {
-  expect(['a fast swoosh', 'cha-ching', 'keyboard typing', 'wrong answer buzzer', 'photo being taken'].map(soundFor)).toEqual(['whoosh', 'cash register', 'typing', 'error', 'camera shutter'].map((label) => Object.entries(SOUNDS).find(([key, s]) => key === label || s.label.toLowerCase() === label)?.[0]));
+  expect(['a fast swoosh', 'cha-ching', 'keyboard typing', 'wrong answer buzzer', 'photo being taken'].map(soundFor)).toEqual(['whoosh', 'cash register', 'typing', 'error', 'shutter'].map((label) => Object.entries(SOUNDS).find(([key, s]) => key === label || s.label.toLowerCase() === label)?.[0]));
   expect(soundFor('a whale singing')).toBeNull();
   expect(['Light rain on leaves', 'waves on a beach', 'a breeze', 'the quiet of a room'].map(soundFor)).toEqual(['rain', 'sea', 'wind', 'room']);
+  expect(['a bell', 'Christmas bells', 'a ticking clock', 'mouse tick', 'vinyl scratch', 'bass drop', 'someone lights a candle', 'cosy fireplace', 'water into a glass', 'awkward silence at night'].map(soundFor))
+    .toEqual(['ding', 'bells', 'clock', 'click', 'scratch', 'drop', 'match', 'fire', 'pour', 'crickets']);
 });
 
 describe('built-in music', () => {

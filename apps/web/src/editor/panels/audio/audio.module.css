@@ -231,6 +231,15 @@
   min-width: 0;
 }
 
+.kind + .kind {
+  margin-top: 10px;
+}
+.kind h4 {
+  margin: 0 0 5px;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 500;
+}
 .builtIn {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));

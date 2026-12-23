@@ -11,6 +11,9 @@ const KIND: Record<Asset['kind'], string> = { video: 'video', image: 'picture', 
 
 const times = (c: Context, uses: Use[]): string => listed([...uses].sort((a, b) => a.at - b.at).map((u) => `${clock(c.seconds(u.at))} to ${clock(c.seconds(Math.min(c.end, u.at + u.outer.duration)))}`), 6);
 
+/** Made by the app without a model: its sounds, its music and the scratch voice. */
+const comesWithApp = (asset: Asset): boolean => !!asset.ai && asset.ai.capability !== 'repair-video' && !isMadeByAi(asset);
+
 const section = (title: string, lines: string[]): string => (lines.length ? `\n${title}\n${lines.join('\n')}\n` : '');
 
 /** What belongs beside a video when it is posted: who made what is in it, and that AI made a person or a voice. Empty when nothing has to be said. */
@@ -27,7 +30,8 @@ export function auditRecord(project: Project, sequenceId: string, nameOf: (model
   const media = usedMedia(c);
   const made = media.filter(({ asset }) => isMadeByAi(asset));
   const licensed = media.filter(({ asset }) => !isMadeByAi(asset) && asset.rights?.source);
-  const own = media.filter(({ asset }) => !isMadeByAi(asset) && !asset.rights?.source);
+  const others = media.filter(({ asset }) => !isMadeByAi(asset) && !asset.rights?.source);
+  const [ours, own] = [others.filter(({ asset }) => comesWithApp(asset)), others.filter(({ asset }) => !comesWithApp(asset))];
   const clips = seq.tracks.flatMap((t) => t.clips.filter((clip) => clip.enabled));
   const byAi = clips.filter((clip) => clip.origin === 'ai').length;
   const sentence = disclosure(c);
@@ -47,6 +51,7 @@ export function auditRecord(project: Project, sequenceId: string, nameOf: (model
       ...(asset.rights!.limits ? [`  Limits: ${asset.rights!.limits}`] : []),
       ...(asset.rights!.expires ? [`  May be used until ${asset.rights!.expires}`] : []),
     ].join('\n'))),
+    section(`SOUNDS AND MUSIC OF ${APP_NAME.toUpperCase()}, FREE TO USE`, ours.map(({ asset, uses }) => `- ${asset.name} (${KIND[asset.kind]}), at ${times(c, uses)}`)),
     section('OWN MEDIA, OR MEDIA WITHOUT A NOTED SOURCE', own.map(({ asset, uses }) => `- ${asset.name} (${KIND[asset.kind]}), at ${times(c, uses)}`)),
     section('THE EDIT', [`- ${byAi ? `${byAi} of ${plural(clips.length, 'clip')} were placed or written by AI` : 'Every clip was placed by a person'}`]),
   ].join('');

@@ -1,9 +1,9 @@
 # The full scope
 
-What gets built, how it fits together, in which phases, and when a phase counts as done. Written 22 December 2026.
+What gets built, how it fits together, in which phases, and when a phase counts as done. Written 22 December 2026, with the numbers of 23 December.
 
 - Where every part stands today: [`STATUS.md`](STATUS.md)
-- All 345 features one by one, by hand and with AI: [`FEATURES.md`](FEATURES.md)
+- All 348 features one by one, by hand and with AI: [`FEATURES.md`](FEATURES.md)
 - Facts with sources: [`research/`](research)
 
 ## 1. What it is
@@ -18,7 +18,7 @@ works on that same timeline with the same edits. It never hands over a finished 
 
 Five rules decide every question of design:
 
-1. **Whatever a person can do, the AI can do**, with the same edit and the same undo. There is one list of 87 edits; buttons and AI both use it.
+1. **Whatever a person can do, the AI can do**, with the same edit and the same undo. There is one list of about 200 edits; buttons and AI both use it.
 2. **A person can take over at any moment.** What the AI makes is ordinary clips, texts and sounds.
 3. **No surprise costs.** You bring your own keys. The price is shown before anything paid starts, and a monthly limit holds.
 4. **It works without keys.** Cutting, captions, templates, a rough voice, simple music and free models in the browser. Keys make it better.
@@ -31,7 +31,7 @@ Five rules decide every question of design:
 | Source | Drops in a recording, or picks one | Writes down what is said, finds who is speaking |
 | Moments | Reads the suggestions, changes start and end by clicking words, adds own moments | Finds the strongest moments, scores each on nine points, says why and what is weak |
 | Style | Chooses shape, captions, pace, titles, layout, music | Suggests a style for the kind of recording |
-| Review | Watches the clips side by side, fixes, throws out | Writes titles and post texts, cuts pauses, follows whoever speaks, zooms in between sentences, puts the best line first |
+| Clips | Watches the clips side by side, fixes, throws out | Writes titles and post texts, cuts pauses, follows whoever speaks, zooms in between sentences, puts the best line first |
 | Export | All at once, or opens one in the timeline | Checks length, captions, loudness and safe areas for each platform |
 
 Done when a one-hour recording gives ten clips that need no more than small corrections, without touching the timeline.
@@ -55,8 +55,8 @@ Done when a product address and a folder of footage give twelve different ads th
 
 ## 4. The editor
 
-Seventeen groups of features, measured against Premiere Pro, DaVinci Resolve and CapCut. Today: **253 built, 41 partly built, 38 not yet, 13 left out on
-purpose.** Of the features clips and ads cannot do without, 120 are built, 11 partly, and none is missing.
+Seventeen groups of features, measured against Premiere Pro, DaVinci Resolve and CapCut. Today: **317 built, 8 partly built, 10 not yet, 13 left out on
+purpose.** All 131 features that clips and ads cannot do without are built.
 
 | Group | What it has to do |
 | - | - |
@@ -67,10 +67,10 @@ purpose.** Of the features clips and ads cannot do without, 120 are built, 11 pa
 | Layout | Shapes 9:16, 4:5, 1:1, 16:9, 2:3; follow people; blurred background; safe areas of every platform |
 | Layers | 18 ways of blending, masks, green screen, cut-outs of people and products |
 | Colour | Correction, wheels, curves, eight colour ranges, looks, `.cube` files |
-| Effects and motion | 28 effects, 26 motions, points in time with a curve editor |
-| Cuts | 17 transitions, on one cut or on all |
+| Effects and motion | 33 effects, 27 motions, points in time with a curve editor |
+| Cuts | 18 transitions, on one cut or on all |
 | Text | 15 styles, shapes, badges, buttons, name labels, your own fonts, brand kit |
-| Captions | Word by word, 12 styles, picked-out words, spellings, translation, files in and out |
+| Captions | Word by word, 13 styles, picked-out words, spellings, translation, files in and out |
 | Sound | Levels drawn on the clip, equaliser, evening out, cleaning, music that ducks under speech, −14 LUFS |
 | Export | Ten platforms, H.264, HEVC, ProRes, WebM, GIF, stills, sound, caption files, XML for Premiere and Resolve |
 
@@ -97,6 +97,7 @@ purpose.** Of the features clips and ads cannot do without, 120 are built, 11 pa
 | What is said, word by word | ElevenLabs, OpenAI, Google, fal.ai | A model in the browser |
 | Cutting out people, following faces | fal.ai | A model in the browser |
 | Stock video and pictures | Pexels, Pixabay (free keys) | |
+| Free music and sounds of other people | Openverse | The same, it needs no key |
 
 ### Money
 
@@ -125,7 +126,7 @@ around it. Failures that the vendor does not charge are not counted.
 ```
 Browser (React)                                Local server (Node, 127.0.0.1)              Outside
   Studios, timeline, copilot                     Files, folders, smooth copies                Claude
-  Project document + 87 edits + undo   <----->   Projects, earlier versions          <---->   fal.ai, ElevenLabs, OpenAI,
+  Project document + 200 edits + undo  <----->   Projects, earlier versions          <---->   fal.ai, ElevenLabs, OpenAI,
   Picture and sound engine (WebGL2)              ffmpeg: read, convert, export                Google, HeyGen, Hedra
   Free AI models                                 Keys, prices, limits, AI requests            Pexels, Pixabay
 ```
@@ -145,11 +146,11 @@ Details for whoever builds on it: [`CLAUDE.md`](../CLAUDE.md).
 | 2. Picture and sound | Preview, playback, export | The exported file matches the preview, at −14 LUFS | Done, on Linux |
 | 3. Editing by hand | Timeline, Inspector, panels, shortcuts | A video can be cut, titled, coloured, mixed and exported without AI | Done, see STATUS |
 | 4. AI | Keys, prices, limits, generating, free models, copilot | The copilot edits a real project, asks before spending, and one undo takes it back | Done against stand-ins |
-| 5. Ads studio | Section 3 | A product becomes a set of exported ads | See STATUS |
-| 6. Clips studio | Section 2 | A recording becomes a set of exported clips | See STATUS |
-| 7. The whole way | Real files through every step, handover | Both studios from start to exported file on a fresh copy | See STATUS |
+| 5. Ads studio | Section 3 | A product becomes a set of exported ads | Done with made-up products |
+| 6. Clips studio | Section 2 | A recording becomes a set of exported clips | Done with made-up recordings |
+| 7. The whole way | Real files through every step, handover | Both studios from start to exported file on a fresh copy | Done, on Linux |
 | 8. Your Mac, your keys | First run on the MacBook; each vendor once with its cheapest model | Every row of "What makes what" has worked once with a real key; speed measured | Needs you |
-| 9. The gaps that matter | The 11 "must" features that are partly there, then the 32 "should" ones | In this order: linked variations, saved styles and templates, camera and screen recording, sticker and layout library, changeable shortcuts and a command search, bleep, speaker colours, spreadsheets, fixing a spoken word by typing, tracking for masks | Next |
+| 9. The gaps that matter | The "must" features that were only partly there, then the "should" ones: linked variations, saved styles and templates, camera and screen recording, stickers and scenes, changeable shortcuts and a command search, bleep, speaker colours, spreadsheets, fixing a spoken word by typing, tracking for masks, and what people found who used it | Every "must" feature is built, and a stranger gets from their files to a finished video | Done, but for five "should" features that need accounts or files from other programs |
 | 10. Outside connections | Posting to platforms, sending to ad accounts, results back by themselves, review links, control from other agents | An ad goes from script to ad account and its results come back | Needs accounts and approvals from the platforms |
 | 11. Working together | A hosted version, sign-in, teams, comments, sharing | Two people work on one brand | A separate decision: it changes cost, storage and privacy |
 

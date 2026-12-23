@@ -157,12 +157,13 @@ export function AiSection({ clips }: { clips: Clip[] }) {
     const known = capability ? (models ?? []).filter((m) => m.capability === capability) : [];
     return known.length ? [{ task, capability: capability!, ready: known.some((m) => m.available) }] : [];
   }) : [];
-  const made = asset && isMadeByAi(asset) && asset;
+  // Also the app's own sounds and music, which can be made again in another way.
+  const made = asset?.ai && asset.ai.capability !== 'repair-video' && asset;
   const locked = fitting.filter((f) => !f.ready);
   const filmed = clips.every((c) => c.kind === 'video' && c.assetId);
   const films = models?.some((m) => m.capability === 'image-to-video' && m.available);
   return (
-    <Section id="ai" title="Do it with AI" words="generate copilot" ai summary={made ? 'Made with AI' : undefined}>
+    <Section id="ai" title="Do it with AI" words="generate copilot" ai summary={asset && isMadeByAi(asset) ? 'Made with AI' : undefined}>
       <Ask clips={clips} />
       {clip && made && <Origin key={clip.id} clip={clip} asset={made} />}
       {clip && asset && fitting.map(({ task, capability, ready }) => {

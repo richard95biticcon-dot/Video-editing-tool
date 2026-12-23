@@ -250,7 +250,7 @@ export class Intake {
       const id = makeId('ast');
       const stored = `original.${facts.ext}`;
       const asset = makeAsset({
-        kind: 'video', ...('audio' in facts ? describe(facts, info.size) : { ...facts.asset, sizeBytes: info.size }), id, name, status: 'processing',
+        kind: 'video', ...('audio' in facts ? describe(facts, info.size, { name }) : { ...facts.asset, sizeBytes: info.size }), id, name, status: 'processing',
         binId: bins.at(-1)?.id ?? arrival.binId ?? null, ...(arrival.role ? { role: arrival.role } : {}), ...(linked ? { linkedPath: file } : {}),
         ...(arrival.layer ? { layer: arrival.layer } : {}), ...(arrival.rights ? { rights: arrival.rights } : {}),
       });

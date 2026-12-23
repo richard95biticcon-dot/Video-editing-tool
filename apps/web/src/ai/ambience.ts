@@ -55,7 +55,7 @@ export function backgroundSettings(model: ModelInfo, shots: readonly Clip[], fps
 export const backgroundRequest = (prompt: string, name = calledAfter(prompt)): Pick<MakeRequest, 'capability' | 'name' | 'role'> => ({ capability: 'sound-effect', name: name || 'Background', role: 'sfx' });
 
 /** Backgrounds that this computer makes itself, by the name they have on the server. */
-export const PLACES = { room: 'Quiet room', rain: 'Rain', wind: 'Wind', sea: 'Sea' } as const;
+export const PLACES = { room: 'Quiet room', rain: 'Rain', wind: 'Wind', sea: 'Sea', fire: 'Open fire', pan: 'Frying pan', birds: 'Birds', crickets: 'Crickets' } as const;
 export type PlaceName = keyof typeof PLACES;
 
 type Sound = ({ assetId: string } | { making: { jobId: string; name: string } }) & { volume?: number };

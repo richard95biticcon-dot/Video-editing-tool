@@ -1,5 +1,5 @@
 /** Is everything there? The only area that can stop an export. */
-import { heardTracks, soundTracks, type Asset } from '@cutroom/core';
+import { heardTracks, look, soundTracks, type Asset } from '@cutroom/core';
 import { clock, plural } from '../../lib/format';
 import { tracksOf, type Context, type Placed, type Rule, type Use } from '../context';
 import type { Finding } from '../finding';
@@ -13,9 +13,12 @@ const waiting = (asset: Asset, uses: Use[]): boolean =>
   (asset.status === 'uploading' || asset.status === 'processing') &&
   uses.some((use) => (use.seen && !asset.files.original && !asset.files.mezzanine) || (use.heard && !asset.files.audio));
 
+/** The looks of the app itself are no files. */
+const lookFile = ({ seen, clip }: Use): string | null => (seen && !look(clip.color.lut) ? clip.color.lut : null);
+
 const unusable: Rule = (c) => {
   const byAsset = new Map<string, Use[]>();
-  for (const use of inUse(c)) for (const id of [use.assetId, use.seen ? use.clip.color.lut : null]) if (id) byAsset.set(id, [...(byAsset.get(id) ?? []), use]);
+  for (const use of inUse(c)) for (const id of [use.assetId, lookFile(use)]) if (id) byAsset.set(id, [...(byAsset.get(id) ?? []), use]);
   return [...byAsset].flatMap(([id, uses]): Finding[] => {
     const asset = c.project.assets[id];
     const own = uses.filter((use) => use.outer === use.clip);
@@ -24,6 +27,11 @@ const unusable: Rule = (c) => {
     if (asset && waiting(asset, uses)) return [{ ...base, id: `importing:${id}`, title: 'Media is still being imported', detail: `${quote(asset.name)} is used at ${placesOf(c, uses)}. The export can start as soon as it is ready.` }];
     if (asset && asset.status !== 'error' && asset.status !== 'offline') return [];
     const why = asset?.error ?? (asset ? 'Its file cannot be read.' : 'It is no longer in the project.');
+    if (uses.every((use) => use.assetId !== id)) return [{
+      ...base, id: `missing:${id}`, title: 'The file of a look is missing',
+      detail: `${asset ? quote(asset.name) : 'A look from a file'} colours ${listed(uses.map((use) => quote(use.clip.name)))}. ${why}`,
+      ...(own.length === uses.length ? c.fix('Take the look off', [{ name: 'set_color', input: { clipIds: own.map((use) => use.clip.id), lut: null } }], tracksOf(own)) : {}),
+    }];
     return [{
       ...base, id: `missing:${id}`, title: 'Media is missing',
       detail: `${quote(asset?.name ?? uses[0]!.clip.name)} is used at ${placesOf(c, uses)}. ${why}`,

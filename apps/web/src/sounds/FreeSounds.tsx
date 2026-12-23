@@ -15,7 +15,7 @@ type Spot = Parameters<Extract<DragPayload, { type: 'build' }>['build']>[0];
 /** English, because that is what most of them are described in. */
 const IDEAS: Record<SoundUse, string[]> = {
   music: ['upbeat', 'calm piano', 'acoustic guitar', 'lo-fi', 'cinematic', 'funk', 'tense', 'ambient', 'corporate', 'electronic'],
-  sfx: ['whoosh', 'pop', 'click', 'cash register', 'camera shutter', 'typing', 'applause', 'page turn', 'pouring', 'record scratch'],
+  sfx: ['page turn', 'can opening', 'footsteps', 'door', 'zip', 'coffee machine', 'thunder', 'dog', 'car passing', 'laughing'],
 };
 /** How long typing pauses before it counts as a question. Without an account only a few are allowed each minute. */
 const PAUSE_MS = 900;

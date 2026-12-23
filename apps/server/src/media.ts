@@ -122,7 +122,7 @@ export class MediaService implements Media {
       r.files.original = name;
       if ('audio' in facts) {
         r.facts = facts;
-        Object.assign(r.asset, patch, describe(facts, size), { id: assetId });
+        Object.assign(r.asset, patch, describe(facts, size, { ...r.asset, ...patch }), { id: assetId });
       } else {
         Object.assign(r.asset, patch, facts.asset, { id: assetId, sizeBytes: size });
         settle(r);

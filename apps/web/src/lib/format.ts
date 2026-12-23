@@ -35,6 +35,14 @@ export function ago(at: number, now = Date.now()): string {
   return new Date(at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+/** When something was filmed, 12 Dec, 10:15, from what the clock said there. The year only when it is another one. */
+export function moment(at: string, now = new Date()): string {
+  const [day = '', time] = at.split('T');
+  const date = new Date(`${day}T00:00:00`);
+  const on = date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', ...(date.getFullYear() === now.getFullYear() ? {} : { year: 'numeric' }) });
+  return time ? `${on}, ${time.slice(0, 5)}` : on;
+}
+
 export const plural = (n: number, one: string, many = `${one}s`): string => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
 
 /** Pan, lid and handle */

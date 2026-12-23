@@ -1,4 +1,4 @@
-import type { CommandInput } from '@cutroom/core';
+import { CAPTION_PRESETS, CARDS, EFFECTS, LOOKS, MOTIONS, READY_SCENES, STICKERS, TITLE_PRESETS, TRANSITIONS, type CommandInput } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { Film, speech } from './testing';
 
@@ -37,6 +37,32 @@ describe('what the studios build', () => {
     film.run('add_candidates', { assetId: 'talk', candidates: [{ start: 1, end: 18, title: 'The pan', headline: 'The pan nobody returns' }] });
     film.run('build_clips', { candidateIds: film.project.clip.candidates.map((c) => c.id) });
     expect(summary(film)).toEqual([]);
+  });
+});
+
+describe('what the app offers ready-made', () => {
+  /** What the check has to say about one of these on a finished video. Blanks that somebody has to fill in are no fault. */
+  const said = (change: (film: Film, shot: string, words: string) => void): string[] => {
+    const film = Film.finished('edit');
+    change(film, film.track('main').clips[0]!.id, film.track('overlay').clips[0]!.id);
+    return film.check().filter((f) => f.severity !== 'tip' && !f.title.includes('blank')).map((f) => `${f.title}: ${f.detail}`);
+  };
+  const each = <T extends { id: string }>(all: readonly T[], change: (thing: T) => (film: Film, shot: string, words: string) => void) =>
+    Object.fromEntries(all.map((thing) => [thing.id, said(change(thing))]).filter(([, found]) => found!.length));
+
+  it('never stands in the way of an export', () => {
+    expect(each(LOOKS, ({ id }) => (film, shot) => film.run('set_color', { clipIds: [shot], lut: id }))).toEqual({});
+    expect(each(EFFECTS, ({ id }) => (film, shot) => film.run('add_effect', { clipIds: [shot], type: id }))).toEqual({});
+    expect(each(TRANSITIONS, ({ id }) => (film) => film.run('set_transition', { clipIds: [film.track('main').clips[1]!.id], type: id, seconds: 0.4 }))).toEqual({});
+    expect(each(MOTIONS.filter((m) => m.kind !== 'camera'), ({ id, kind }) => (film, _, words) => film.run('set_motion', { clipIds: [words], [kind === 'loop' ? 'loop' : 'in']: { id } }))).toEqual({});
+    expect(each(CAPTION_PRESETS, ({ id }) => (film) => film.run('set_caption_style', { preset: id }))).toEqual({});
+  });
+
+  it('keeps clear of the captions and of other words', () => {
+    expect(each(STICKERS, ({ id }) => (film) => film.run('add_sticker', { sticker: id, at: 6 }))).toEqual({});
+    expect(each(TITLE_PRESETS, ({ id }) => (film) => film.run('add_text', { text: 'Pan of the year', preset: id, at: 8, duration: 3 }))).toEqual({});
+    expect(each(CARDS, ({ id }) => (film) => film.run('add_card', { template: id, at: 6 }))).toEqual({});
+    expect(each(READY_SCENES.filter((s) => s.id !== 'features'), ({ id }) => (film) => film.run('add_ready_scene', { scene: id, at: 6 }))).toEqual({});
   });
 });
 

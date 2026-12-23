@@ -77,8 +77,8 @@ export function putOnCuts(asset: Asset, lead = 0): void {
   if (done) toast(`"${asset.name}" is on ${plural(places.length, 'cut')}.`, { tone: 'ok' });
 }
 
-/** A whoosh passes over the cut and a riser leads up to it. The others start on it. */
-const LEADING = new Set(['whoosh', 'riser']);
+/** A whoosh passes over the cut, a riser and a drum roll lead up to it. The others start on it. */
+const LEADING = new Set(['whoosh', 'riser', 'drumroll']);
 export const putBuiltInOnCuts = (sound: BuiltIn): void => withFile(sound, async (asset) => putOnCuts(asset, LEADING.has(sound.value) ? await loudestIn(asset) : 0));
 
 /** Built-in music as long as the video, from the start of it. */

@@ -1018,8 +1018,11 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--ai-hover);
+  color: var(--text-2);
   font-weight: 550;
+}
+.madeBy[data-ai] b {
+  color: var(--ai-hover);
 }
 .madeBy blockquote {
   margin: 0;

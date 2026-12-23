@@ -33,10 +33,10 @@ in the environment, never in the repo. Projects are saved in `data/` (or `CUTROO
 
 | Where | What |
 | - | - |
-| `packages/core` | The project document (`types.ts`), every edit as a command (`commands/`), what is on screen at a frame (`evaluate.ts`), captions, looks, transitions, the API contract (`api.ts`), the marketing library (`marketing/`) |
+| `packages/core` | The project document (`types.ts`), every edit as a command (`commands/`), what is on screen at a frame (`evaluate.ts`), captions, looks, transitions, the API contract (`api.ts`), the marketing library (`marketing/`), ready-made graphics (`cards/`), timelines from and for other programs (`timelines/`) |
 | `packages/engine` | WebGL2 picture (`gl/`), text and shapes (`raster/`), decoding (`media/`), sound (`audio/`), playback (`player.ts`), export (`exporter.ts`). Seams in `contract.ts` |
 | `apps/server` | Hono server on 127.0.0.1: files, ffmpeg, jobs, projects, exports; `ai/` holds keys, prices, budget, vendors and the Claude proxy; `outside/` other assistants. Seams in `contracts.ts` |
-| `apps/web` | React 19 + Vite. `editor/` timeline, preview, panels, inspector; `studios/` ads and clips; `ai/` generation and the copilot (`ai/agent/`); `state/`; `ui/` controls; `kit/` media and model controls; `local/` AI that runs in the browser |
+| `apps/web` | React 19 + Vite. `editor/` timeline, preview, panels, inspector; `studios/` ads and clips; `ai/` generation and the copilot (`ai/agent/`); `state/`; `ui/` controls; `kit/` media and model controls; `local/` AI that runs in the browser; `review/` the check; `export/`; `films/` sections drawn ahead; `casting/` people for ads; `repairs/`, `sounds/`, `record/`; `foreign/` timelines of other programs; `shelf/`, `clients/`, `brandkit/` what is kept for every project; `search/`, `keys/`, `macros/` |
 | `tools/standin` | A stand-in server with three filled projects, and `npm run look` for pictures of a page |
 | `docs` | Status, scope, research with sources, and the brief of every part |
 
@@ -47,7 +47,8 @@ in the environment, never in the repo. Projects are saved in `data/` (or `CUTROO
 - **Undo** is a list of patches. A whole AI reply is one step (`group`).
 - **Units.** Clips store frames; people and the AI see seconds. `sourceIn` is seconds in the file. x and y are fractions from the centre, y down. Sizes
   are pixels in a frame whose short side is 1080. All of it is written at the top of `types.ts`.
-- **The browser owns the project** and saves it whole with a revision number. The server owns the facts about files.
+- **The browser owns the project** and saves it whole with a revision number. The server owns the facts about files. Two windows on one project follow each
+  other: what both did is joined in `packages/core/src/reunite.ts`.
 - **Keys stay in the server.** The browser talks to Claude and the vendors only through it.
 - **Money.** `make()` in `apps/web/src/ai/generate.ts` is the only way to start a generation: it prices, asks, respects the budget, then starts.
 - **Other assistants** (Claude Code, the Claude app) start `scripts/mcp.mjs`, which speaks MCP and passes calls to the server. The server hands them to the

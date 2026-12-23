@@ -1,3 +1,4 @@
+import { makeAsset } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { Film } from '../testing';
 
@@ -13,6 +14,18 @@ describe('media', () => {
     expect(found!.detail).toContain('0:04 and 0:09');
     expect(found!.detail).toContain('The drive is not connected.');
     expect(film.fix('missing')).toEqual([]);
+  });
+
+  it('names the look and not the shot when the file of a look is gone, and can take it off', () => {
+    const film = Film.finished();
+    film.run('add_assets', { assets: [makeAsset({ id: 'warm', kind: 'lut', name: 'warm.cube', files: { original: 'x' } })] });
+    const shot = film.track('main').clips[0]!.id;
+    film.run('set_color', { clipIds: [shot], lut: 'warm' });
+    expect(film.check()).toEqual([]);
+    film.asset('warm', { status: 'offline' });
+    expect(film.found('missing')).toMatchObject([{ severity: 'blocker', title: 'The file of a look is missing', detail: '"warm.cube" colours "talk.mp4". Its file cannot be read.', clipIds: [shot] }]);
+    expect(film.fix('missing')).toEqual([]);
+    expect(film.track('main').clips[0]).toMatchObject({ enabled: true, color: { lut: null } });
   });
 
   it('does not care about missing media nobody sees or hears', () => {

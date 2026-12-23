@@ -86,9 +86,9 @@ function nameFor({ prompt, params, model }: Ask, { label, fromWords }: Result, [
 }
 
 /** What is known about some footage and stays true when a part of it is brought into a better state. */
-function knownOf({ description, filmedFor, inset, label, faces, duration }: Asset, { from = 0, to = 0 }: Ask['params']): Partial<Asset> {
+function knownOf({ description, filmedFor, filmedAt, inset, label, faces, duration }: Asset, { from = 0, to = 0 }: Ask['params']): Partial<Asset> {
   return {
-    ...(description && { description }), ...(filmedFor && { filmedFor }), ...(inset && { inset }), ...(label && { label }),
+    ...(description && { description }), ...(filmedFor && { filmedFor }), ...(filmedAt && { filmedAt }), ...(inset && { inset }), ...(label && { label }),
     ...(faces && { faces: facesIn(faces, { start: Number(from), end: Number(to) || duration }) }),
   };
 }

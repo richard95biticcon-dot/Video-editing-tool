@@ -2,6 +2,7 @@
 import { exactFps, frameOfTimecode, type AssetKind } from '@cutroom/core';
 import { ServerError } from './contracts';
 import { fromUs, fromUser, type Ffmpeg } from './ffmpeg';
+import { clockOfFilm, clockOfPhoto, type Clock } from './filmed';
 import { P3, readPhoto, withTiles, type Photo } from './heif';
 import { openLayers } from './layers';
 import { isLargeDesign, readOrientation, type Still } from './still';
@@ -67,6 +68,8 @@ export interface Facts {
   loops?: boolean;
   /** What the clock of the camera or the recorder said at the beginning, in seconds. */
   startsAt?: number;
+  /** The day and time it was filmed or photographed, as far as the file tells. */
+  clock?: Clock;
   /** Browsers can show the file itself. */
   playable: boolean;
 }
@@ -121,6 +124,12 @@ const clock = (text: string | undefined): number | null => {
 };
 
 export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promise<Facts> {
+  if (!still) return look(ffmpeg, path);
+  const [facts, clock] = await Promise.all([look(ffmpeg, path, still), clockOfPhoto(path, still)]);
+  return clock ? { ...facts, clock } : facts;
+}
+
+async function look(ffmpeg: Ffmpeg, path: string, still?: Still): Promise<Facts> {
   if (still?.format === 'heic') return photo(ffmpeg, path);
   if (still?.format === 'psd' && (await isLargeDesign(path))) return largeDesign(ffmpeg, path, still);
   const moving = still ? null : await movingFacts(path);
@@ -149,11 +158,13 @@ export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promis
   const cover = streams.find((s) => s.disposition?.attached_pic && known(s))?.index;
   const fps = video ? await frameRate(picture!, live ? count : (s) => timing(ffmpeg, path, s.index, ['-read_intervals', '%+20']), live) : 0;
   const startsAt = timeOfDay(info, fps);
+  const holders = [info.format ?? {}, ...streams];
+  const clock = clockOfFilm((name) => holders.map((holder) => tag(holder, name)).find(Boolean), holders.flatMap(({ tags }) => Object.values(tags ?? {})).join(' '));
   return {
     kind: video ? 'video' : 'audio',
     ...fileType(container, info.format?.tags?.major_brand, streams.map((s) => s.codec_name ?? ''), Boolean(video)),
     duration, pictureEnd, ownClock, video, audio, fps,
-    ...(startsAt === undefined ? {} : { startsAt }),
+    ...(startsAt === undefined ? {} : { startsAt }), ...(clock ? { clock } : {}),
     ...(audio[0] ? { audioCodec: audio[0].codec, channels: audio.length > 1 ? 2 : sound.find((s) => s.index === audio[0]!.index)!.channels! } : {}),
     ...(cover === undefined ? {} : { cover }),
     ...(live ? { live } : {}),

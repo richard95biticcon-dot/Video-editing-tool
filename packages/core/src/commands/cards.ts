@@ -8,7 +8,7 @@ import { clipEnd, sequenceDuration } from '../timeline';
 import type { Asset, CaptionStyle, CardContent, CardValue, Clip, Sequence } from '../types';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { putClip } from './edit';
-import { motions } from './graphics';
+import { keepOff, motions } from './graphics';
 import { addClip, addShape, addText, linkClips, setClip, setKeyframes } from './pile';
 import { at, beat, clipIds, hex, motionIn, motionLoop } from './schemas';
 
@@ -137,6 +137,7 @@ export const cardCommands = [
       });
       clip.transform.x = input.x;
       clip.transform.y = input.y ?? placeFor(seq, clip, area);
+      if (input.y === undefined) keepOff(ctx, clip);
       motions(ctx, clip, { in: input.in === undefined && template.motionIn ? { id: template.motionIn } : input.in, out: input.out, loop: input.loop });
       putClip(ctx, clip, { role: 'overlay', mode: 'place', ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
       for (const trouble of cardTroubles(card)) ctx.note(trouble);

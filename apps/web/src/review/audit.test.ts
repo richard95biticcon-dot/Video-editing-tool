@@ -20,6 +20,16 @@ describe('the record beside an export', () => {
     expect(text).toContain('15 June 2026');
   });
 
+  it('does not call the sounds of the app itself made with AI', () => {
+    const film = Film.finished();
+    film.asset('music', { name: 'Warm bed', rights: undefined as never, ai: { provider: 'local', model: 'local/music', capability: 'music' } });
+    const text = auditRecord(film.project, film.seq.id);
+    expect(text).toContain('MADE WITH AI\n- No picture, video or sound');
+    expect(text).toMatch(/SOUNDS AND MUSIC OF .+, FREE TO USE\n- Warm bed \(sound\), at 0:00/);
+    expect(film.asset('music', { ai: { provider: 'elevenlabs', model: 'elevenlabs/music', capability: 'music' } }).project.assets.music!.ai!.provider).toBe('elevenlabs');
+    expect(auditRecord(film.project, film.seq.id)).toContain('MADE WITH AI\n- Warm bed (sound), made with elevenlabs/music');
+  });
+
   it('is plain about an edit without AI', () => {
     const film = Film.finished();
     expect(auditRecord(film.project, film.seq.id)).toContain('- No picture, video or sound');

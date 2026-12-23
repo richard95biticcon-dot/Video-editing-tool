@@ -92,12 +92,19 @@ export function turned(from: string, to: string): string {
   return to;
 }
 
-/** Puts the EXIF note into a JPEG that says how it has to be turned. */
-export function oriented(from: string, to: string, orientation: number): string {
+/** Puts the EXIF note into a JPEG that says how it has to be turned, and when it was taken. */
+export function oriented(from: string, to: string, orientation: number, taken?: string): string {
   const bytes = readFileSync(from);
-  const note = Buffer.from([0xff, 0xe1, 0, 34, ...Buffer.from('Exif\0\0', 'latin1'), 0x4d, 0x4d, 0, 42, 0, 0, 0, 8, 0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, orientation, 0, 0, 0, 0, 0, 0]);
-  writeFileSync(to, Buffer.concat([bytes.subarray(0, 2), note, bytes.subarray(2)]));
+  const note = Buffer.concat([Buffer.from('Exif\0\0', 'latin1'), exifBlock(orientation, taken)]);
+  writeFileSync(to, Buffer.concat([bytes.subarray(0, 2), u8(0xff, 0xe1), u16(note.length + 2), note, bytes.subarray(2)]));
   return to;
+}
+
+/** What a camera writes into a photo: how it was held, and in a list of its own when that was, as 2026:12:12 10:15:00. */
+export function exifBlock(orientation: number, taken?: string): Buffer {
+  const held = Buffer.concat([u16(0x0112, 3), u32(1), u16(orientation, 0)]);
+  if (!taken) return Buffer.concat([Buffer.from('MM\0*'), u32(8), u16(1), held, u32(0)]);
+  return Buffer.concat([Buffer.from('MM\0*'), u32(8), u16(2), held, u16(0x8769, 4), u32(1, 38), u32(0), u16(1, 0x9003, 2), u32(20, 56), u32(0), Buffer.from(`${taken}\0`)]);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -122,12 +129,14 @@ export interface PhoneShape {
   colr?: Buffer;
   /** Leaves out what the pictures themselves say about their colours. */
   silent?: boolean;
+  /** What the camera wrote down, see `exifBlock`. */
+  exif?: Buffer;
   /** A colour for each tile, row by row. */
   colours: string[];
 }
 
 /** A photo the way a phone writes it: equal tiles, their shared settings kept apart, and a table of where everything is. */
-export function phonePhoto(path: string, { cols, rows, width, height, irot, imir, colr, silent, colours }: PhoneShape): string {
+export function phonePhoto(path: string, { cols, rows, width, height, irot, imir, colr, silent, exif, colours }: PhoneShape): string {
   const parts = colours.map((c, i) => make(`${path}-${i}.hevc`, '-f', 'lavfi', '-i', `color=${c}:s=128x128,format=gbrp,scale=out_color_matrix=bt601:out_range=pc,format=yuvj420p`, '-frames:v', '1', '-c:v', 'libx265', '-x265-params', `log-level=error:qp=4${silent ? '' : ':range=full:colormatrix=smpte170m'}`, '-f', 'hevc'));
   const units = parts.map((part) => {
     const stream = readFileSync(part);
@@ -142,6 +151,9 @@ export function phonePhoto(path: string, { cols, rows, width, height, irot, imir
   const ids = pictures.map((_, i) => i + 1);
   const grid = ids.length + 1;
   const single = ids.length === 1;
+  // It begins with how far it is to the first word of the block.
+  const note = exif && Buffer.concat([u32(6), Buffer.from('Exif\0\0'), exif]);
+  const items = ids.length + (note ? 2 : 1);
   const properties = [box('ispe', u32(0, 128, 128)), hvcC, box('ispe', u32(0, width, height)), ...(colr ? [box('colr', colr)] : []), ...(irot === undefined ? [] : [box('irot', u8(irot))]), ...(imir === undefined ? [] : [box('imir', u8(imir))])];
   const mine = properties.map((_, i) => i + 1).slice(2);
   const idat = Buffer.concat([u8(0, 0, rows - 1, cols - 1), u16(width, height)]);
@@ -150,18 +162,18 @@ export function phonePhoto(path: string, { cols, rows, width, height, irot, imir
     return box('meta', u32(0),
       box('hdlr', u32(0, 0), Buffer.from('pict'), Buffer.alloc(13)),
       box('pitm', u32(0), u16(single ? 1 : grid)),
-      box('iinf', u32(0), u16(ids.length + 1), ...[...ids, grid].map((id) => box('infe', u32(0x02000000), u16(id, 0), Buffer.from(id === grid ? 'grid\0' : 'hvc1\0')))),
+      box('iinf', u32(0), u16(items), ...[...ids, grid].map((id) => box('infe', u32(0x02000000), u16(id, 0), Buffer.from(id === grid ? 'grid\0' : 'hvc1\0'))), ...(note ? [box('infe', u32(0x02000000), u16(grid + 1, 0), Buffer.from('Exif\0'))] : [])),
       box('iref', u32(0), box('dimg', u16(grid, ids.length, ...ids))),
       box('iprp', box('ipco', ...properties), box('ipma', u32(0, ids.length + 1), ...ids.map((id) => Buffer.concat([u16(id), single ? u8(mine.length + 1, 0x82, ...mine) : u8(2, 0x81, 0x82)])), u16(grid), u8(mine.length, ...mine))),
       box('idat', idat),
-      box('iloc', u32(0x01000000), u8(0x44, 0), u16(ids.length + 1), ...pictures.map((p, i) => {
+      box('iloc', u32(0x01000000), u8(0x44, 0), u16(items), ...pictures.map((p, i) => {
         const place = Buffer.concat([u16(i + 1, 0, 0, 1), u32(from, p.length)]);
         from += p.length;
         return place;
-      }), u16(grid, 1, 0, 1), u32(0, idat.length)));
+      }), u16(grid, 1, 0, 1), u32(0, idat.length), ...(note ? [u16(grid + 1, 0, 0, 1), u32(from, note.length)] : [])));
   };
   const head = box('ftyp', Buffer.from('heic'), u32(0), Buffer.from('mif1heic'));
-  writeFileSync(path, Buffer.concat([head, meta(head.length + meta(0).length + 8), box('mdat', ...pictures)]));
+  writeFileSync(path, Buffer.concat([head, meta(head.length + meta(0).length + 8), box('mdat', ...pictures, ...(note ? [note] : []))]));
   return path;
 }
 

@@ -28,7 +28,7 @@ finished, not at the end.
 1. **Groups in the mixer.** Voice, music, effects, and groups of one's own: every track plays into one. A group has level, balance, mute, solo and a meter, and the repairs, tone and evening
    out that a clip has today (`audio/room.ts`, `filters.ts`, `sound.ts`: reuse them). Preview and export sound the same, and a project without groups sounds as it did before, to the
    sample. Edits, so that the copilot can do it as well.
-2. **Open a timeline from elsewhere.** Premiere and Resolve write XML (`xmeml`; `core/src/xmeml.ts` writes it already), Final Cut and Resolve FCPXML, many programs OpenTimelineIO (JSON),
+2. **Open a timeline from elsewhere.** Premiere and Resolve write XML (`xmeml`; `core/src/timelines/toXmeml.ts` writes it already), Final Cut and Resolve FCPXML, many programs OpenTimelineIO (JSON),
    and everybody an EDL. A file dropped in the library or chosen in the menu becomes a timeline: tracks, cuts, in and out points at odd frame rates, position, size, turn, opacity,
    volume, crossfades, speed, markers, titles as text. Clips look for their files by name, length and timecode in the library, and what is missing is asked for with one folder. A list
    says plainly what could not be carried over; nothing disappears silently. A broken or hostile file ends in a plain message.

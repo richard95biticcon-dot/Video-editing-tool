@@ -23,7 +23,7 @@ const filesOf = (ids: readonly string[]): Asset[] => ids.flatMap((id) => getProj
 const foldersOf = (ids: readonly string[]): string[] => ids.filter((id) => getProject().bins[id]);
 const searchesOf = (ids: readonly string[]): string[] => ids.filter((id) => getProject().searches?.[id]);
 /** The files among these, with everything that lies inside the folders among them. */
-export const allFiles = (ids: readonly string[]): string[] => [...new Set([...filesOf(ids).map((a) => a.id), ...filesInside(getProject(), foldersOf(ids))])];
+export const allFiles = (ids: readonly string[]): string[] => [...new Set([...filesOf(ids).map((a) => a.id), ...filesInside(getProject(), foldersOf(ids), useMedia.getState().sort)])];
 
 /** Opens a window for tidying up. It is about the files that are picked, when there are several, else about all of these. */
 export function tidyUp(type: 'doubles' | 'roles', all: readonly string[] = Object.keys(getProject().assets)): void {

@@ -6,6 +6,7 @@ import { mkdtemp, open, rm, writeFile, type FileHandle } from 'node:fs/promises'
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ServerError } from './contracts';
+import { exifTags, type Exif } from './still';
 
 export interface Photo {
   /** As it is shown, after turning. */
@@ -33,6 +34,7 @@ const MAX_TILES = 4096;
 const MAX_PICTURE = 400e6;
 /** A few bytes can announce a list of any length, and a thousand entries can point at the same long stretch. A photo has some hundred entries in all of its lists. */
 const MAX_ENTRIES = 200_000;
+const MAX_EXIF = 8e6;
 /** How a photo is put together takes a dozen bytes. */
 const MAX_PLAN = 64;
 const START = Buffer.from([0, 0, 0, 1]);
@@ -125,6 +127,7 @@ class Items {
   }
 
   type = (id: number): string => this.types.get(id) ?? '';
+  firstOf = (type: string): number | undefined => [...this.types].find(([, own]) => own === type)?.[0];
   partsOf = (id: number): number[] => this.tiles.get(id) ?? [];
   about = (id: number): Box[] => this.properties.get(id) ?? [];
 
@@ -256,6 +259,20 @@ export async function readPhoto(path: string): Promise<Photo> {
   try {
     const { parts: _parts, ...photo } = await examine(new Items(await readMeta(file), file));
     return photo;
+  } finally {
+    await file.close();
+  }
+}
+
+/** What the camera wrote into an AVIF or HEIC file. The block begins with how far it is to its first word. */
+export async function photoExif(path: string): Promise<Exif | null> {
+  const file = await open(path, 'r');
+  try {
+    const items = new Items(await readMeta(file), file);
+    const id = items.firstOf('Exif');
+    if (id === undefined) return null;
+    const block = await items.bytes(id, MAX_EXIF);
+    return block.length < 4 ? null : exifTags(block.subarray(4 + block.readUInt32BE(0)));
   } finally {
     await file.close();
   }

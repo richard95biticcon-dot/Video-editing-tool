@@ -1,10 +1,10 @@
-import { exactFps, timecode, type Asset, type AssetRole, type Feed, type MediaRights } from '@cutroom/core';
-import { ArrowUpRight, Sparkles, TriangleAlert } from 'lucide-react';
+import { exactFps, isMadeByAi, timecode, type Asset, type AssetRole, type Feed, type MediaRights } from '@cutroom/core';
+import { ArrowUpRight, Sparkles, TriangleAlert, Wrench } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { CAPABILITY_NAMES } from '../../../ai/generate';
 import { Agreement } from '../../../casting/People';
 import { Thumb } from '../../../kit';
-import { ago, bytes, clock, money, plural } from '../../../lib/format';
+import { ago, bytes, clock, moment, money, plural } from '../../../lib/format';
 import { showError } from '../../../state/app';
 import { endLive, liveEdit, run, useProject } from '../../../state/project';
 import { openGenerate, type MakeDraft } from '../../../state/view';
@@ -233,6 +233,7 @@ function Facts({ asset }: { asset: Asset }) {
     ['Shots', asset.scenes && String(asset.scenes.length + 1)],
     ['Pauses', asset.silences && String(asset.silences.length)],
     ['Size', bytes(asset.sizeBytes)],
+    [asset.kind === 'image' ? 'Taken' : asset.kind === 'audio' ? 'Recorded' : 'Filmed', asset.filmedAt && moment(asset.filmedAt)],
     ['Added', ago(asset.createdAt)],
   ];
   return (
@@ -240,9 +241,9 @@ function Facts({ asset }: { asset: Asset }) {
       {(asset.status === 'error' || asset.status === 'offline') && <p className={css.warning}><TriangleAlert size={13} />{asset.error ?? 'This file cannot be used.'}</p>}
       <dl>{lines.map(([name, value]) => value && <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
       {asset.linkedPath && <p className={css.path} title={asset.linkedPath}>Linked, not copied: {asset.linkedPath}</p>}
-      {ai && (
-        <div className={css.madeBy}>
-          <b><Sparkles size={13} /> Made with AI</b>
+      {ai && (isMadeByAi(asset) || ai.capability === 'repair-video') && (
+        <div className={css.madeBy} data-ai={isMadeByAi(asset) || undefined}>
+          <b>{isMadeByAi(asset) ? <><Sparkles size={13} /> Made with AI</> : <><Wrench size={13} /> Repaired</>}</b>
           <span>{[ai.model, ai.costUsd !== undefined && ai.costUsd > 0 && money(ai.costUsd)].filter(Boolean).join(', ')}</span>
           {ai.prompt && <blockquote>{ai.prompt}</blockquote>}
           {ai.prompt && ai.capability in CAPABILITY_NAMES && <Button size="sm" variant="aiSoft" onClick={() => { close(); openGenerate({ capability: ai.capability as MakeDraft['capability'], prompt: ai.prompt! }); }}>Make another like it</Button>}

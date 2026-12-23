@@ -44,6 +44,29 @@ describe('folders', () => {
   });
 });
 
+describe('the order of filming', () => {
+  const trip = (): Project => {
+    const project = library();
+    project.assets = Object.fromEntries([
+      file('ast_drone', { binId: 'bin_a', createdAt: 1, filmedAt: '2026-12-13T08:00:00' }),
+      file('ast_logo', { createdAt: 2 }),
+      file('ast_phone', { binId: 'bin_a', createdAt: 3, filmedAt: '2026-12-12T10:15:00' }),
+      file('ast_sent', { createdAt: 4, filmedAt: '2026-12-13' }),
+      file('ast_card', { createdAt: 5 }),
+    ].map((a) => [a.id, a]));
+    return project;
+  };
+
+  it('is that of the clock, and what has no date comes last as it was added', () => {
+    expect(look(trip(), { sort: 'filmed', query: 'ast' }).files).toEqual(['ast_phone', 'ast_sent', 'ast_drone', 'ast_logo', 'ast_card']);
+  });
+
+  it('is kept when a folder goes onto the timeline, which otherwise goes by name', () => {
+    expect(filesInside(trip(), ['bin_a'], 'filmed')).toEqual(['ast_phone', 'ast_drone']);
+    expect(filesInside(trip(), ['bin_a'], 'newest')).toEqual(['ast_drone', 'ast_phone']);
+  });
+});
+
 describe('searching', () => {
   it('looks at names, tags, descriptions and roles, in all folders below', () => {
     const project = library();

@@ -10,6 +10,7 @@ import { longSide, type Converter, type Size, type Source } from './convert';
 import type { EventHub } from './events';
 import { toServerError } from './errors';
 import type { RunOptions } from './ffmpeg';
+import { filmedAt } from './filmed';
 import { moveInto, tempPath } from './files';
 import { withTiles } from './heif';
 import { isFinished, type JobQueue } from './jobs';
@@ -109,7 +110,7 @@ export class Importer implements MediaCare {
     const { size } = await stat(path);
     return this.library.change(projectId, assetId, (r) => {
       r.facts = facts;
-      Object.assign(r.asset, describe(facts, size));
+      Object.assign(r.asset, describe(facts, size, r.asset));
     });
   }
 
@@ -458,11 +459,13 @@ export class Importer implements MediaCare {
 }
 
 /** The part of an asset that follows from the file. */
-export function describe(facts: NonNullable<AssetRecord['facts']>, sizeBytes: number): Partial<Asset> {
+export function describe(facts: NonNullable<AssetRecord['facts']>, sizeBytes: number, { name, ai }: Pick<Asset, 'name' | 'ai'>): Partial<Asset> {
   const { kind, mime, duration, fps, startsAt, video, audio, audioCodec, channels } = facts;
+  // What a model made was filmed nowhere, whatever its file says.
+  const filmed = ai ? undefined : filmedAt(name, facts.clock);
   return {
     kind, mime, duration, fps, sizeBytes, width: video?.width ?? 0, height: video?.height ?? 0, hasVideo: kind === 'video', hasAudio: audio.length > 0,
-    ...(startsAt === undefined ? {} : { startsAt }), ...(video ? { videoCodec: video.codec } : {}), ...(audioCodec ? { audioCodec } : {}), ...(channels ? { channels } : {}), ...(facts.loops ? { loops: true } : {}),
+    ...(startsAt === undefined ? {} : { startsAt }), ...(filmed ? { filmedAt: filmed } : {}), ...(video ? { videoCodec: video.codec } : {}), ...(audioCodec ? { audioCodec } : {}), ...(channels ? { channels } : {}), ...(facts.loops ? { loops: true } : {}),
   };
 }
 

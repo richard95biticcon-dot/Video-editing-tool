@@ -11,6 +11,7 @@ import { Button, IconButton, Spinner } from '../../../ui';
 import { askBackground, placeNames, putPlace, withShots } from '../../inspector/Background';
 import { PanelBody, Section } from '../parts';
 import css from './audio.module.css';
+import { sorted } from './kinds';
 import { SoundRow } from './SoundRow';
 import { hear, put, putBuiltInOnCuts, putOnCuts, soundsOf, useBuiltIn } from './sounds';
 
@@ -23,20 +24,25 @@ export function Sounds() {
     <PanelBody>
       {model && (
         <Section title="Built in" about="Free. Click one to put it at the playhead, or drag it to where it belongs.">
-          <ul className={css.builtIn}>
-            {choices.filter(({ value }) => !(value in PLACES)).map(({ value, label }) => {
-              const sound = { value, label };
-              return (
-                <li key={value}>
-                  <button type="button" disabled={making[value]} title={`Put ${label.toLowerCase()} at the playhead`} draggable onClick={() => put(sound)} onDragStart={(e) => startDrag(e, { type: 'build', kind: 'audio', seconds: 1, build: (place) => put(sound, place) }, label)} onDragEnd={endDrag}>
-                    {making[value] ? <Spinner size={13} /> : <AudioLines size={13} />}<span>{label}</span>
-                  </button>
-                  <IconButton size="sm" label={`Listen to ${label.toLowerCase()}`} icon={<Play size={12} fill="currentColor" />} disabled={!!making[value]} onClick={() => hear(sound)} />
-                  <IconButton size="sm" label={`${label} on every cut`} icon={<Scissors size={12} />} disabled={!!making[value]} onClick={() => putBuiltInOnCuts(sound)} />
-                </li>
-              );
-            })}
-          </ul>
+          {sorted(choices.filter(({ value }) => !(value in PLACES))).map(({ title, cuts, sounds }) => (
+            <div key={title} className={css.kind}>
+              <h4>{title}</h4>
+              <ul className={css.builtIn}>
+                {sounds.map(({ value, label }) => {
+                  const sound = { value, label };
+                  return (
+                    <li key={value}>
+                      <button type="button" disabled={making[value]} title={`Put ${label.toLowerCase()} at the playhead`} draggable onClick={() => put(sound)} onDragStart={(e) => startDrag(e, { type: 'build', kind: 'audio', seconds: 1, build: (place) => put(sound, place) }, label)} onDragEnd={endDrag}>
+                        {making[value] ? <Spinner size={13} /> : <AudioLines size={13} />}<span>{label}</span>
+                      </button>
+                      <IconButton size="sm" label={`Listen to ${label.toLowerCase()}`} icon={<Play size={12} fill="currentColor" />} disabled={!!making[value]} onClick={() => hear(sound)} />
+                      {cuts && <IconButton size="sm" label={`${label} on every cut`} icon={<Scissors size={12} />} disabled={!!making[value]} onClick={() => putBuiltInOnCuts(sound)} />}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
         </Section>
       )}
       <Section title="In your library" count={own.length} action={<Button size="sm" icon={<Upload size={12} />} onClick={() => void pickAndImport({ accept: 'audio/*', role: 'sfx' }).catch(reportImport)}>Add a file</Button>}>

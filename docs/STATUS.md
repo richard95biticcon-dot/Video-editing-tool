@@ -13,7 +13,7 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 
 | Part | Where | Not tried, or known to be missing |
 | - | - | - |
-| Project document, 191 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
+| Project document, 201 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
 | Marketing library: 79 hooks, 24 angles, 18 structures, 49 shots, 25 calls to action, 17 placements, 65 rules | `packages/core/src/marketing` | Rules and placements are of December 2026 and age |
 | Picture engine, decoding, sound, playback, export | `packages/engine` | Only tried with software graphics, where an export runs at 3 to 11 frames a second. A real graphics card should be far quicker, but nobody has measured it |
 | Media server: files, folders, smooth copies, projects, tasks, exports | `apps/server/src` | macOS and Windows |
@@ -58,9 +58,9 @@ Four parts, described in `docs/briefs/third-round.md`. "Finished" as above.
 | M. A page for the client, notes that come back, what changed, comparing takes, who did what | `server/src/page`, `web/src/{notes,compare,takes}`, `core/src/commands/{notes,compare,alternates}.ts` | Finished. The page was opened as a file at desktop and phone size, not on a real phone |
 | N. Say it differently, make only the bad seconds again, another language, takes for a script | `web/src/ai/{repair,dub}.ts`, `web/src/editor/dub`, `core/src/{repair,dub,recorded}.ts` | Finished, with pretend services |
 
-## Under way: the fourth round
+## The fourth round
 
-Described in `docs/briefs/fourth-round.md`. Its code is in the repository, also what is still being written.
+Described in `docs/briefs/fourth-round.md`.
 
 | Part | Where | State |
 | - | - | - |
@@ -70,7 +70,7 @@ Described in `docs/briefs/fourth-round.md`. Its code is in the repository, also 
 | R. Drawn masks, a clip inside another, something laid on a screen, correcting one place | `core/src/{inside,surface,follow}.ts`, `web/src/local/{plane,planeFilm,snap}.ts`, `web/src/editor/preview/{drawing,mark,place}.ts`, `web/src/editor/inspector/{Mask,Surface}.tsx` | Finished |
 | R. Less noise, no flicker, smooth slow motion; as effects: less noise, smoother skin, a straighter lens | `server/src/ai/local/{noise,steady,repair}.ts`, `web/src/repairs`, `engine/src/gl/effects.ts` | Finished. Tried on films spoiled on purpose, not on real dark or flickering footage |
 
-## Under way: the fifth round
+## The fifth round
 
 Described in `docs/briefs/fifth-round.md`.
 
@@ -86,6 +86,25 @@ Described in `docs/briefs/fifth-round.md`.
 | V. Cutting anything out of a video by clicking on it, correcting it with more clicks, and putting words behind it | `web/src/local/{thing,outline,fit,portrait}.ts`, `web/src/ai/{cutOut,behind}.ts`, `web/src/editor/inspector/{CutOut,Points}.tsx` | Finished, with the real model. On four made-up films whose outlines are known, 1 to 6 % of the thing were wrong on average. No real footage of a hand with a product was tried |
 | W. Somebody in front of the camera, made up or from a photo, who holds, uses or wears the product: compared with the real product, put right, and then saying the lines of the ad. Nobody who exists is shown without having agreed | `web/src/casting`, `web/src/studios/ads/media/{PresenterShot,speaking,card}.ts*`, `web/src/ai/agent/casting.ts`, `core/src/filmed.ts` | Finished, with pretend services: a person, three spoken lines, the ad and its exported file. Not known: how well real models keep a label and draw hands, and what they refuse |
 | W. A review of the server and the copilot against hostile files, pages and names. Ten findings, each fixed and with a test: names that posed as messages of the app, small sums that added up without a question, addresses nobody had named, playlists and huge tables inside media files, addresses in another spelling, and what the developer mode handed out | `server/src/{guard,ffmpeg,fontfile,heif,remover,pack}.ts`, `web/src/ai/{generate,claude}.ts`, `web/src/ai/agent/{addresses,showing,reading}.ts`, `core/src/describe.ts` | Finished. Whether the real Claude would obey a text hidden in a file was not tried; the prices and the questions hold either way |
+
+## The sixth round: used for real jobs
+
+Two people who had never seen the app made something with it from start to finish: ads for a bottle out of two photos and two films, and clips out of an episode of a
+podcast. What stopped them, or came out wrong, became the parts V to Z in `docs/briefs/sixth-round.md`. After that a pretend Claude did seven jobs in the copilot, twice,
+and one timeline was cut only by hand, the way somebody from Premiere would.
+
+| Part | Where | State |
+| - | - | - |
+| V. Laughs stay when pauses go, cuts land on changes of camera, moments end after the laugh. Who is who: say once whose face it is, and framing and labels go by it. "Split" fills the frame when one person is shown alone. Clips without a key: own transcripts, moments by hand | `core/src/{reactions,glimpses,who,floor}.ts`, `web/src/editor/who`, `web/src/studios/clips/WhoSpeaks.tsx` | Finished, on made-up people |
+| W. One look for all clips in the colours of the brand, and handing it on to finished ones. "Make again" names what would be lost. Subtitle files for reading. Chapters in the file. Even voices from one passage to the next. "Cut on paper" keeps shape and length | `core/src/{headlines,clipWork,subtitleLines,chapters,levels}.ts`, `core/src/commands/{headline,clipLook,renewClips}.ts`, `web/src/studios/clips` | Finished. YouTube's rule for chapters is noted with its source; no video was uploaded |
+| X. The ads page: what is out of date is renewed in its place, work by hand is asked about first, prices stand on every button behind which Claude writes, a dropped folder is sorted, waiting has a reason | `core/src/built.ts`, `core/src/commands/renew.ts`, `web/src/studios/ads`, `web/src/state/tasks.ts` | Finished |
+| Y. Picture and timeline as everybody knows them: double clicks, handles beside small things, replacing a clip, undo on the open timeline, places the apps cover, messages that stay out of the way, windows of 1280x720 | `web/src/editor`, `core/src/{pairs,waiting,again}.ts`, `core/src/history.ts` | Finished |
+| Z. Everything can be read: what a picture looks like is measured, and letters, buttons, logos and captions go by it. Product shots and closing cards are arranged by one rule in every shape | `core/src/{tones,contrast,legible,boxes,stage,standing,clearPlace,captionSeat}.ts`, `web/src/review/rules/place.ts` | Finished. The rules were measured on few pictures |
+| The copilot on seven jobs: 86 questions to Claude became 66, 329 calls of tools 138, 11 failed calls 1, and what was sent 42 % less. It changes many timelines in one go and goes on after a reload | `web/src/ai/agent` | Finished, with a pretend Claude. Tokens are estimated, and the search for tools is an imitation |
+| Cut by hand: J and L cuts, a shot and its detached sound that stay in step, points on the volume line, pasting parts of a look, keys of other programs, double clicks on nests and titles | `web/src/editor/{actions,pairs,openClip}.ts`, `web/src/editor/timeline` | Finished. Not on a Mac |
+| Free music and sounds from the web with licence and credit, and quiet music under every clip | `server/src/ai/stock.ts`, `web/src/sounds`, `web/src/studios/MusicChoice.tsx`, `core/src/bed.ts` | Finished. Openverse was only tried with a pretend server |
+| Translated ads and clips say when their original has changed, and only what is new is translated and spoken again. The sentence that something was made with AI is in the language of the video | `core/src/{again,heardAgain}.ts`, `web/src/ai/dub.ts`, `web/src/review/openness.ts` | Finished. Nobody who speaks these languages has read the sentences |
+| One project in two windows: what is done in one arrives in the other | `core/src/reunite.ts`, `web/src/state/project.ts` | Finished |
 
 ## Next, in this order
 
@@ -114,8 +133,7 @@ On Linux, without a graphics card and without real keys:
 - A smooth cut bends the two pictures towards each other. Where somebody has moved a lot in between, one picture in the middle shows both; a busy picture from a
   moving hand is better off with a punch in.
 - Undo takes a recorded voice off the timeline; the file stays in the library. A picture or voice that arrives on an empty ad card is outside undo.
-- Changing a script does not change ads that were built from it. "Build it again" does.
-- A result of the AI goes into its clip only while the page stays open. Otherwise it is in the library.
+- Changing a script does not change ads that were built from it. They say that they are out of date, and one button renews them.
 - The free transcription listens to a whole file, also when the clip uses a part of it. Cutting out and finding people look at the part that is needed.
 - Cutting out by click takes about 40 seconds here for every second of film, without a graphics card. What passes quickly in front of the thing leaves pieces for some
   pictures. A click in one of them puts that one right, not always those beside it.
@@ -123,6 +141,9 @@ On Linux, without a graphics card and without real keys:
   late. Beat markers stay where the music has them when the pace of a video changes.
 - The camera picture of a stream is found by its straight edges. A round one, and one without a border in a game, needs the free face model, or two drags.
 - The script panel reads the timeline, not single library files.
+- A title that follows something stays where it is when its clip is made wider by hand.
+- Where a moment begins and ends well is judged by English words. Other languages get the rules that need no words: pauses, laughs, camera changes.
+- In a timeline with gaps, moving a shot that has a J cut keeps the lead of its sound over the empty stretch, as in Premiere.
 - Playing backwards and faster than four times is silent.
 
 **Following, masks and surfaces**
@@ -159,6 +180,7 @@ On Linux, without a graphics card and without real keys:
 - An EDL holds one track of pictures and two of sound. XML, FCPXML and OpenTimelineIO hold more, but no outlines of titles and no ducked music. The export window
   lists what is lost before the file is written.
 - When a timeline comes back from another program while the own one is open, its changes are listed there, not taken over.
+- Finished videos are copied out of their folder one by one or together with it; there is no button that downloads all of them. The table of files is a CSV file, no .xlsx.
 
 **AI and money**
 - Hedra and HeyGen have models without a published price. The app always asks before using them.
@@ -166,6 +188,8 @@ On Linux, without a graphics card and without real keys:
 - Deleting a clip that is still being made does not stop the work or its cost. Cancel it in the task list.
 - If the server stops while a service is answering, the task ends as "unknown" and the money is not in the list of costs.
 - Requests to the services ignore a proxy set in the environment.
+- The copilot has no tool that draws a map.
+- Keys of other programs come from published lists. Two could not be confirmed, see the notes in `web/src/keys/sets.ts`.
 - A recording of more than six minutes cannot be taken apart in one go. Of parts that came back too short nothing goes on the timeline; they are in the library.
 - Telling speakers apart by itself needs ElevenLabs. Without it the names are set by hand.
 - Without a key, the parts of an ad that is copied are told by English words only.

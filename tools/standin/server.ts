@@ -9,6 +9,7 @@ import { dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
+import { SOUNDS } from '../../apps/server/src/ai/local/sounds';
 import { Ffmpeg } from '../../apps/server/src/ffmpeg';
 import { Films } from '../../apps/server/src/films';
 import { findTools } from '../../apps/server/src/locate';
@@ -136,7 +137,7 @@ const MODELS: core.ModelInfo[] = [
   m('fal/chatterbox-hd-voice-changer', 'change-voice', 'Chatterbox HD', 'Says the same thing in one of nine voices, for two cents a minute', { unit: 'minute', usd: 0.02 }, { ...listens, tier: 'fast', params: [{ key: 'voice', label: 'Voice', type: 'select', default: 'Aurora', options: ['Aurora', 'Blade', 'Britney', 'Carl', 'Cliff', 'Richard', 'Rico', 'Siobhan', 'Vicky'].map((v) => ({ value: v, label: v })) }] }),
   m('fal/seed-audio-1.5-split', 'split-sound', 'Seed Audio 1.5', 'Takes a recording apart into the voice, the music and the effects, each in a file of its own', { unit: 'minute and part', usd: 0.05 }, { ...listens, tier: 'best', isDefault: true, limits: { length: [2, 360] } }),
   m('elevenlabs/sfx', 'sound-effect', 'ElevenLabs sound effects', 'Any sound you can describe', { unit: 'item', usd: 0.08 }, { isDefault: true, params: [seconds(2, 22)] }),
-  m('local/sound', 'sound-effect', 'Built-in sounds', 'Whooshes, pops, clicks and hits', null, { free: true, needsPrompt: false, params: [{ key: 'sound', label: 'Sound', type: 'select', default: 'whoosh', options: ['whoosh', 'pop', 'click', 'ding', 'riser', 'impact', 'room', 'rain', 'wind', 'sea'].map((v) => ({ value: v, label: v })) }] }),
+  m('local/sound', 'sound-effect', 'Built-in sounds', 'Whooshes, pops, clicks and hits', null, { free: true, needsPrompt: false, params: [{ key: 'sound', label: 'Sound', type: 'select', default: 'whoosh', options: Object.entries(SOUNDS).map(([value, { label }]) => ({ value, label })) }] }),
   m('elevenlabs/music', 'music', 'Eleven Music', 'Full tracks from a description', { unit: 'minute', usd: 0.5 }, { isDefault: true, params: [seconds(30, 300)] }),
   m('local/music', 'music', 'Built-in beds', 'Simple, free background beds', null, { free: true, needsPrompt: false, params: [{ key: 'mood', label: 'Mood', type: 'select', default: 'upbeat', options: ['upbeat', 'chill', 'driving', 'warm', 'tense'].map((v) => ({ value: v, label: v })) }, seconds(30, 300)] }),
   m('fal/avatar-6', 'avatar', 'Avatar 6', 'Makes the person in a picture say a recording', { unit: 'second', usd: 0.1 }, { tier: 'best', isDefault: true, needsPrompt: false, inputs: { required: ['image', 'audio'], optional: [] }, params: [quality] }),

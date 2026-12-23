@@ -101,6 +101,8 @@ export interface Asset {
   fps: number;
   /** What the timecode of the camera or the recorder says at its beginning, in seconds. Left out when the file has none. */
   startsAt?: number;
+  /** What the clock said where it was filmed or photographed: 2026-12-12T10:15:00, or only the day. Left out when neither the file nor its name tells. */
+  filmedAt?: string;
   hasVideo: boolean;
   hasAudio: boolean;
   /** How many channels its sound has. Left out when that is not known, as for files added before it was kept; those count as stereo. */
@@ -1283,6 +1285,8 @@ export interface Product {
   description: string;
   price: string;
   offer: string;
+  /** What people buy it for on a date, and until when they can order: "Christmas, last orders 18 December". */
+  occasion?: string;
   benefits: string[];
   features: string[];
   objections: string[];

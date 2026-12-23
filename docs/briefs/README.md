@@ -17,3 +17,5 @@ anything on screen, then the part itself. `docs/STATUS.md` says which parts are 
 | second-round.md | The features after the first build: graphics, recording, saved styles, keys, words, following, ad versions, sound |
 | third-round.md | Layered files and kept products, linked titles and music that fits, notes from clients and comparing, repairing single words and shots |
 | fourth-round.md | Masks and surfaces, what generation can still do, stickers and drawn graphics, the working environment |
+| fifth-round.md | Exports that survive a closed page, sound groups, timelines from other programs, colours that stay true |
+| sixth-round.md | What two people found who used it for a real job: who is who, one look for all clips, the ads page, the picture and the timeline, everything readable |

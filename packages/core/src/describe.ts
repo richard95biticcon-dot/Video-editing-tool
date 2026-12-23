@@ -320,20 +320,26 @@ export function describeClip(clip: Clip, fps: number): Record<string, unknown> {
 
 export function describeAsset(asset: Asset): string {
   const size = asset.width ? `${asset.width}x${asset.height}` : '';
-  const facts = [asset.kind, asset.font ? `family ${quote(asset.font.family, 80)}` : '', asset.role, asset.label ? `${asset.label} label` : '', asset.duration ? `${num(asset.duration)}s` : '', size, asset.kind === 'video' && !asset.hasAudio ? 'no sound' : '', asset.hasAlpha ? 'transparent' : '', asset.loops ? 'goes round, so a clip of it can be any length' : '', asset.mime === 'image/psd' ? 'Photoshop file' : '', asset.layer ? `layer of ${asset.layer.fileId}` : '', asset.still ? 'reference still' : '', asset.hasTranscript ? 'transcript' : '', asset.faces ? 'faces located' : '', asset.inset ? `small camera picture at x ${num(asset.inset.x)}, y ${num(asset.inset.y)}, ${num(asset.inset.width)} wide, ${num(asset.inset.height)} high` : '', asset.bpm ? `${Math.round(asset.bpm)}bpm` : '', asset.repeats ? 'ready for fit_music' : '', isMadeByAi(asset) ? 'AI made' : asset.ai ? 'repaired' : '', asset.status !== 'ready' ? asset.status.toUpperCase() : ''];
+  const facts = [asset.kind, asset.font ? `family ${quote(asset.font.family, 80)}` : '', asset.role, asset.label ? `${asset.label} label` : '', asset.duration ? `${num(asset.duration)}s` : '', size, asset.filmedAt ? `filmed ${asset.filmedAt.slice(0, 16).replace('T', ' ')}` : '', asset.kind === 'video' && !asset.hasAudio ? 'no sound' : '', asset.hasAlpha ? 'transparent' : '', asset.loops ? 'goes round, so a clip of it can be any length' : '', asset.mime === 'image/psd' ? 'Photoshop file' : '', asset.layer ? `layer of ${asset.layer.fileId}` : '', asset.still ? 'reference still' : '', asset.hasTranscript ? 'transcript' : '', asset.faces ? 'faces located' : '', asset.inset ? `small camera picture at x ${num(asset.inset.x)}, y ${num(asset.inset.y)}, ${num(asset.inset.width)} wide, ${num(asset.inset.height)} high` : '', asset.bpm ? `${Math.round(asset.bpm)}bpm` : '', asset.repeats ? 'ready for fit_music' : '', isMadeByAi(asset) ? 'AI made' : asset.ai?.capability === 'repair-video' ? 'repaired' : asset.ai ? 'made by the app itself, without AI' : '', asset.status !== 'ready' ? asset.status.toUpperCase() : ''];
   const parts = asset.subclips ?? [];
   const named = parts.slice(0, 12).map((s) => `${s.id} ${quote(s.name, 50)} ${num(s.in)}-${num(s.out)}`);
   return told([`${asset.id} ${quote(asset.name, 60)} (${facts.filter(Boolean).join(', ')})${asset.tags.length ? ` tags: ${asset.tags.join(', ')}` : ''}${asset.description ? ` - ${asset.description.slice(0, 300)}` : ''}${named.length ? ` subclips: ${named.join('; ')}${parts.length > named.length ? `; and ${parts.length - named.length} more` : ''}` : ''}`]);
 }
 
-export function describeLibrary(project: Project, filter: { role?: string; kind?: string; label?: string; query?: string; limit?: number } = {}): string {
+/** First filmed first, as a day or a trip went. What has no date comes after that, in the order it was added. */
+export const byFilming = (a: Asset, b: Asset): number => {
+  if (!a.filmedAt || !b.filmedAt) return Number(!a.filmedAt) - Number(!b.filmedAt) || a.createdAt - b.createdAt;
+  return a.filmedAt < b.filmedAt ? -1 : a.filmedAt > b.filmedAt ? 1 : a.createdAt - b.createdAt;
+};
+
+export function describeLibrary(project: Project, filter: { role?: string; kind?: string; label?: string; query?: string; order?: 'newest' | 'filmed'; limit?: number } = {}): string {
   const { limit = 80 } = filter;
   const q = filter.query?.toLowerCase().split(/\s+/).filter(Boolean) ?? [];
   const list = Object.values(project.assets)
     .filter((a) => (!filter.role || a.role === filter.role) && (!filter.kind || a.kind === filter.kind) && (!filter.label || a.label === filter.label))
     .map((a) => ({ a, hits: q.filter((w) => `${a.name} ${a.tags.join(' ')} ${a.description ?? ''} ${a.role ?? ''} ${a.ai?.prompt ?? ''} ${a.subclips?.map((s) => s.name).join(' ') ?? ''}`.toLowerCase().includes(w)).length }))
     .filter(({ hits }) => !q.length || hits > 0)
-    .sort((x, y) => y.hits - x.hits || y.a.createdAt - x.a.createdAt);
+    .sort((x, y) => (filter.order === 'filmed' ? byFilming(x.a, y.a) : y.hits - x.hits || y.a.createdAt - x.a.createdAt));
   if (!list.length) return Object.keys(project.assets).length ? 'No media matches.' : 'The media library is empty.';
   return [...list.slice(0, limit).map(({ a }) => describeAsset(a)), ...(list.length > limit ? [`…and ${list.length - limit} more; narrow it with a query.`] : [])].join('\n');
 }

@@ -91,7 +91,7 @@ function JobLine({ job }: { job: Job }) {
   const bad = job.status === 'failed' || job.status === 'unknown';
   // What came to nothing did not cost what was estimated.
   const cost = job.costUsd ?? (active(job) || job.status === 'done' ? job.estimateUsd : undefined);
-  const byAi = isMaking(job) && isMadeByAi({ ai: job.request });
+  const byAi = isMaking(job) && isMadeByAi({ ai: job.request && { capability: job.request.capability, model: job.request.modelId } });
   return (
     <article>
       <div>

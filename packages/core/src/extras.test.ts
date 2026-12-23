@@ -49,6 +49,9 @@ describe('what the AI reads', () => {
     expect(text).toContain('"Big *claim*"');
     expect(text).toContain('style punch');
     expect(describeLibrary(project, { query: 'founder' })).toContain('ast_talk');
+    const trip = { ...project, assets: { ...project.assets, ast_late: makeAsset({ id: 'ast_late', name: 'dinner.mp4', kind: 'video', createdAt: 1, filmedAt: '2026-12-12T20:40:10' }), ast_early: makeAsset({ id: 'ast_early', name: 'harbour.mp4', kind: 'video', createdAt: 2, filmedAt: '2026-12-12T08:05:00' }) } };
+    expect(describeLibrary(trip, { order: 'filmed' }).match(/ast_\w+/g)!.slice(0, 2)).toEqual(['ast_early', 'ast_late']);
+    expect(describeLibrary(trip, { query: 'dinner' })).toContain('filmed 2026-12-12 20:40');
     expect(describeSpoken(project, Object.values(project.sequences)[0]!, transcripts, { wordNumbers: true })).toContain('w0-1: 0:Hello 1:there.');
   });
 });

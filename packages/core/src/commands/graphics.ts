@@ -239,7 +239,7 @@ function beRead(ctx: CommandContext, { clip, track }: { clip: Clip; track: Track
 }
 
 /** Moves new words off the faces, captions and other words that are there while they are shown. */
-function keepOff(ctx: CommandContext, clip: Clip): void {
+export function keepOff(ctx: CommandContext, clip: Clip): void {
   const taken = takenBy(ctx.project, ctx.seq, clip);
   if (taken) clip.transform.y += clearPlace(ctx.project, ctx.seq, taken, taken.y, new Set([clip.id])) - taken.y;
 }

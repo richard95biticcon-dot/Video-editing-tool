@@ -4,7 +4,7 @@ import { Clock3, Folder, FolderSearch, Play, Plus, Sparkles, Star } from 'lucide
 import { memo, type DragEvent, type MouseEvent, type PointerEvent } from 'react';
 import { Thumb } from '../../../kit';
 import { endDrag, startDrag } from '../../../lib/drag';
-import { ago, bytes, clock, plural } from '../../../lib/format';
+import { ago, bytes, clock, moment, plural } from '../../../lib/format';
 import { getProject } from '../../../state/project';
 import { Input, Tip } from '../../../ui';
 import { showSource } from '../../sourceLink';
@@ -85,10 +85,11 @@ export function NameField({ id, name }: { id: string; name: string }) {
   );
 }
 
-export const FileTile = memo(function FileTile({ asset, used, list, folder, domId, box, picked, lead, renaming, onPick }: TileProps & { asset: Asset; used: boolean; list: boolean; /** Named when the list shows files from several folders. */ folder: string | undefined }) {
+export const FileTile = memo(function FileTile({ asset, used, list, dated, folder, domId, box, picked, lead, renaming, onPick }: TileProps & { asset: Asset; used: boolean; list: boolean; /** The library is in the order of filming, so it says when that was. */ dated: boolean; /** Named when the list shows files from several folders. */ folder: string | undefined }) {
   const rights = rightsState(asset);
   const viewable = asset.status === 'ready' && asset.kind !== 'lut' && asset.kind !== 'font';
-  const about = [folder, asset.role ? ROLES[asset.role] : KINDS[asset.kind], asset.loops && 'loops', used && 'used', asset.subclips?.length && plural(asset.subclips.length, 'subclip')].filter(Boolean).join(' · ');
+  const filmed = dated && asset.filmedAt ? moment(asset.filmedAt) : null;
+  const about = [!list && filmed, folder, asset.role ? ROLES[asset.role] : KINDS[asset.kind], asset.loops && 'loops', used && 'used', asset.subclips?.length && plural(asset.subclips.length, 'subclip')].filter(Boolean).join(' · ');
   return (
     <div
       id={domId}
@@ -125,7 +126,7 @@ export const FileTile = memo(function FileTile({ asset, used, list, folder, domI
             {isMadeByAi(asset) && <Sparkles data-ai aria-label="Made with AI" />}
             {asset.favorite && <Star data-star aria-label="Favourite" />}
           </span>
-          <span className={css.cell} data-wide>{ago(asset.createdAt)}</span>
+          <span className={css.cell} data-wide>{dated ? filmed : ago(asset.createdAt)}</span>
           <span className={css.cell} data-wide>{bytes(asset.sizeBytes)}</span>
           <span className={css.cell}>{asset.duration > 0 ? clock(asset.duration) : asset.width ? `${asset.width}×${asset.height}` : ''}</span>
         </>

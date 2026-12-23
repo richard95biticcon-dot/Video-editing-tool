@@ -1,11 +1,11 @@
 /** Stickers: putting one on the picture, on the corner of a thing or beside it, and turning one into another. What there is, is in cards/stickers.ts. */
 import { z } from 'zod';
-import { overlap, roughBox } from '../boxes';
+import { roughBox, upright } from '../boxes';
 import { STICKERS, STICKER_MOVES, cardName, cardSize, cardTemplate, cardWidth, changeCard, changeSticker, givenBy, startValues, stickerColors, stickerOf, stickerTemplate, type Sticker, type StickerMove } from '../cards';
+import { clearestOf } from '../clearPlace';
 import { makeClip } from '../defaults';
 import type { Size } from '../layout';
 import { areaFor, keepSafe, type SafeArea } from '../safe';
-import { clipEnd } from '../timeline';
 import type { CardContent, Clip } from '../types';
 import { fields, filled, placeFor } from './cards';
 import { command, CommandError, type CommandContext } from './define';
@@ -62,18 +62,15 @@ export function placeSticker({ spot, tip = [0.5, 0.5] }: Sticker, size: Size, th
 const STEPS = Array.from({ length: 13 }, (_, i) => (i - 6) * 0.36);
 const ELSEWHERE = STEPS.flatMap((y) => STEPS.map((x) => ({ x, y }))).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
 
-/** Where a sticker goes when nobody says where: its usual place, or the nearest one that titles and other graphics leave free meanwhile. */
+/** Where a sticker goes when nobody says where: its usual place, or the nearest one that faces, the product, captions, titles and other graphics leave free meanwhile. */
 function freePlace(ctx: CommandContext, clip: Clip, area: SafeArea | null): { x: number; y: number } {
   const { seq } = ctx;
   const usual = placeFor(seq, clip, area);
-  const mine = roughBox(ctx.project, seq, clip)!;
-  const taken = seq.tracks.filter((t) => !t.hidden).flatMap((t) => t.clips).filter((c) => (c.text || c.card) && c.start < clipEnd(clip) && clipEnd(c) > clip.start).flatMap((c) => roughBox(ctx.project, seq, c) ?? []);
-  const [w, h] = [mine.width / seq.width, mine.height / seq.height];
+  const { width, height } = upright(roughBox(ctx.project, seq, clip)!);
+  const [w, h] = [width / seq.width, height / seq.height];
   const most = Math.max(0, 0.48 - w / 2);
   const places = ELSEWHERE.map(({ x, y }) => ({ x: limit(x * w, -most, most), y: limit(keepSafe(usual + y * h, h, area), h / 2 - 0.48, 0.48 - h / 2) }));
-  const lies = ({ x, y }: { x: number; y: number }) => taken.reduce((sum, box) => sum + Math.max(0, overlap({ ...mine, cx: seq.width * (0.5 + x), cy: seq.height * (0.5 + y) }, box) - 0.05), 0);
-  const [best] = places.map((place) => ({ place, on: lies(place) })).sort((a, b) => a.on - b.on);
-  return best!.place;
+  return clearestOf(ctx.project, seq, { start: clip.start, duration: clip.duration, width, height }, places);
 }
 
 const id = z.enum(STICKERS.map((s) => s.id) as [string, ...string[]]);
@@ -118,12 +115,13 @@ export const stickerCommands = [
         id: ctx.clipId(), name: cardName(card), start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), origin: ctx.actor, card,
         shadow: { enabled: true, color: '#00000050', blur: 26, x: 0, y: 10 }, ...(input.beat ? { beat: input.beat } : {}),
       });
+      clip.transform.rotation = sticker.tilt ?? 0;
       const size = cardSize(card, seq);
       const place = input.on && placeSticker(sticker, { width: size.width / seq.width, height: size.height / seq.height }, input.on, seq, area);
       if (place && input.width === undefined) card.width = Math.round(card.width * place.grow * 1000) / 1000;
       const round = (v: number) => Math.round(v * 10000) / 10000;
       const { x, y } = place ?? (input.x === undefined && input.y === undefined ? freePlace(ctx, clip, area) : { x: input.x ?? 0, y: input.y ?? placeFor(seq, clip, area) });
-      Object.assign(clip.transform, { x: round(x), y: round(y), rotation: sticker.tilt ?? 0, flipX: place?.flipX ?? false });
+      Object.assign(clip.transform, { x: round(x), y: round(y), flipX: place?.flipX ?? false });
       motions(ctx, clip, { in: input.in === undefined ? { id: template.motionIn! } : input.in, out: input.out, loop: STICKER_MOVES[input.move ?? sticker.move] });
       putClip(ctx, clip, { role: 'overlay', mode: 'place', ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
       return ctx.describe(clip.id);

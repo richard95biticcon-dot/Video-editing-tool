@@ -14,8 +14,11 @@ export const isPictured = ({ kind }: Pick<Asset, 'kind'>): boolean => kind === '
 /** Whether a file can take the place of a sound, or else of a picture. What is heard in a video is a sound as well. */
 export const canReplace = (file: Pick<Asset, 'kind' | 'hasAudio'>, sound: boolean): boolean => (sound ? file.kind === 'audio' || file.hasAudio : isPictured(file));
 
-/** Repairs of this computer clean up what was filmed. Nothing in them was thought up. */
-export const isMadeByAi = ({ ai }: { ai?: { capability: string } | undefined }): boolean => !!ai && ai.capability !== ('repair-video' satisfies Capability);
+/** The sounds, the music and the scratch voice that come with the app follow rules. */
+const BY_RULES = new Set<string>(['local/sound-effects', 'local/music', 'local/scratch-voice']);
+/** Repairs of this computer clean up what was filmed. Nothing in them, or in what comes with the app, was thought up by a model. */
+export const isMadeByAi = ({ ai }: { ai?: { capability: string; model?: string | undefined } | undefined }): boolean =>
+  !!ai && ai.capability !== ('repair-video' satisfies Capability) && !BY_RULES.has(ai.model ?? '');
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Which files are takes of the same shot

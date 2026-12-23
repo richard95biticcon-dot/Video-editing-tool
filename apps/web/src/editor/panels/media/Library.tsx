@@ -202,7 +202,7 @@ function useScroll(ref: RefObject<HTMLElement | null>): number {
 function List({ shown }: { shown: Shown }) {
   const { ids, bins, searches, assets, used, deep, binId, allBins, counts, total } = shown;
   const first = bins.length + searches.length;
-  const { layout, size, picked, lead, renaming, query } = useMedia();
+  const { layout, size, sort, picked, lead, renaming, query } = useMedia();
   const scroller = useRef<HTMLDivElement>(null);
   const view = useSize(scroller);
   const top = useScroll(scroller);
@@ -302,7 +302,7 @@ function List({ shown }: { shown: Shown }) {
               const search = searches[i - bins.length];
               if (search) return <SearchTile key={id} search={search} count={counts.get(id) ?? 0} {...common} />;
               const asset = assets[i - first]!;
-              return <FileTile key={id} asset={asset} used={used.has(id)} list={layout === 'list'} folder={deep && asset.binId && asset.binId !== binId ? allBins[asset.binId]?.name : undefined} {...common} />;
+              return <FileTile key={id} asset={asset} used={used.has(id)} list={layout === 'list'} dated={sort === 'filmed'} folder={deep && asset.binId && asset.binId !== binId ? allBins[asset.binId]?.name : undefined} {...common} />;
             })}
             {band && <i className={css.band} style={{ transform: `translate(${band.x}px, ${band.y}px)`, width: band.width, height: band.height }} />}
           </div>

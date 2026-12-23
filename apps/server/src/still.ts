@@ -21,13 +21,22 @@ async function head(path: string, length = HEAD): Promise<Buffer> {
 /** Photoshop has a second format for very large files (PSB). It begins like the usual one, and ffmpeg does not know it. */
 export const isLargeDesign = async (path: string): Promise<boolean> => (await head(path, 6)).toString('latin1') === '8BPS\0\x02';
 
-/** The EXIF number for how a picture has to be turned: 1 = as it is, 2..8 = mirrored or rotated, 5 and up swap width and height. */
-export async function readOrientation(path: string, { format }: Pick<Still, 'format'>): Promise<number> {
+/** What a camera writes into its pictures. */
+export interface Exif {
+  /** 1 = as it is, 2..8 = mirrored or rotated, 5 and up swap width and height. */
+  orientation: number;
+  /** 2026:12:12 10:15:00, by the clock of the camera. */
+  taken?: string;
+}
+
+export async function readExif(path: string, format: string): Promise<Exif | null> {
   const bytes = await head(path);
   const exif = format === 'jpeg' ? jpegExif(bytes) : format === 'webp' ? webpExif(bytes) : format === 'png' ? pngExif(bytes) : format === 'tiff' ? bytes : null;
-  const value = exif ? orientationTag(exif) : 1;
-  return value >= 1 && value <= 8 ? value : 1;
+  return exif && exifTags(exif);
 }
+
+/** How a picture has to be turned. */
+export const readOrientation = async (path: string, { format }: Pick<Still, 'format'>): Promise<number> => (await readExif(path, format))?.orientation ?? 1;
 
 function jpegExif(b: Buffer): Buffer | null {
   for (let at = 2; at + 10 < b.length && b[at] === 0xff; ) {
@@ -61,13 +70,24 @@ function pngExif(b: Buffer): Buffer | null {
   return null;
 }
 
-function orientationTag(tiff: Buffer): number {
+/** The block may be cut short or damaged: whatever is missing reads as 0. */
+export function exifTags(tiff: Buffer): Exif {
   const little = tiff.toString('latin1', 0, 2) === 'II';
-  if (tiff.length < 8 || (!little && tiff.toString('latin1', 0, 2) !== 'MM')) return 1;
+  if (tiff.length < 8 || (!little && tiff.toString('latin1', 0, 2) !== 'MM')) return { orientation: 1 };
   const u16 = (at: number) => (at + 2 > tiff.length ? 0 : little ? tiff.readUInt16LE(at) : tiff.readUInt16BE(at));
-  const first = little ? tiff.readUInt32LE(4) : tiff.readUInt32BE(4);
-  for (let i = 0, count = u16(first); i < count; i++) if (u16(first + 2 + i * 12) === 0x0112) return u16(first + 2 + i * 12 + 8);
-  return 1;
+  const u32 = (at: number) => (at + 4 > tiff.length ? 0 : little ? tiff.readUInt32LE(at) : tiff.readUInt32BE(at));
+  /** Where the value of a tag stands in a list. */
+  const find = (list: number, tag: number): number | null => {
+    if (list) for (let i = 0, count = u16(list); i < count; i++) if (u16(list + 2 + i * 12) === tag) return list + 2 + i * 12 + 8;
+    return null;
+  };
+  const text = (at: number | null) => (at === null ? '' : tiff.toString('latin1', u32(at), u32(at) + 19));
+  const first = u32(4);
+  const [turn, more] = [find(first, 0x0112), find(first, 0x8769)];
+  const orientation = turn === null ? 1 : u16(turn);
+  // The moment it was taken, or for pictures from a scanner the moment they were read in.
+  const taken = more === null ? '' : [0x9003, 0x9004].map((tag) => text(find(u32(more), tag))).find((value) => /^\d{4}:/.test(value));
+  return { orientation: orientation >= 1 && orientation <= 8 ? orientation : 1, ...(taken ? { taken } : {}) };
 }
 
 /** Filters that turn a picture upright. */
