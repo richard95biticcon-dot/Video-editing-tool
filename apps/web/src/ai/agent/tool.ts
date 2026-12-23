@@ -37,6 +37,8 @@ export interface Hands {
   how: RunOptions;
   /** Asks about a price inside the chat. */
   approve: Approve;
+  /** Only in the chat: shows how far a long wait is, see waiting.ts. */
+  say?: (how: string) => void;
   /** Only in the chat: asks whether addresses may be opened that nobody has named, see addresses.ts. */
   mayOpen?: (addresses: string[]) => Promise<boolean>;
   /** Shows a plan inside the chat and waits. `wish` is what the person wrote instead of agreeing. */

@@ -9,6 +9,7 @@ import { clipAtFrame } from '../evaluate';
 import { bringsVoice } from '../filmed';
 import { keepOnFilm } from '../follow';
 import { headlineOf } from '../headlines';
+import { inkNew } from '../legible';
 import { motionPreset } from '../motion';
 import { RAMPS } from '../properties';
 import { rampMoment, rampOnto } from '../ramps';
@@ -180,6 +181,31 @@ function refuseBroken(asset: Asset): void {
   if (asset.status === 'error' || asset.status === 'offline') throw new CommandError(`"${asset.name}" cannot be used: ${(asset.error ?? asset.status).replace(/\.$/, '')}.`, 'Import the file again or pick other media.');
 }
 
+/** Words that can hardly be told from what is behind them. */
+function isLost(ctx: CommandContext, seq: Sequence, track: Track, title: Clip): boolean {
+  if (!title.text || !title.enabled || title.note) return false;
+  const ink = inkNew(ctx.project, seq, title, track);
+  return ink !== null && (ink.fill !== title.text.style.fill || !!ink.stroke || !!ink.box);
+}
+
+/** The AI does not see what a new picture does to the words over it, so the answer names those that are hard to read now. */
+function tellLost(ctx: CommandContext, pictures: readonly { seq: Sequence; clip: Clip }[]): void {
+  if (ctx.actor !== 'ai') return;
+  const lost = new Map<string, string>();
+  const on = new Set<string>();
+  for (const { seq, clip } of pictures) {
+    const level = seq.tracks.findIndex((t) => t.clips.some((c) => c.id === clip.id));
+    for (const track of seq.tracks.slice(level + 1)) {
+      for (const title of track.clips) {
+        if (title.start >= clipEnd(clip) || clipEnd(title) <= clip.start || !isLost(ctx, seq, track, title)) continue;
+        lost.set(title.id, `${title.id} "${title.text!.text.replaceAll('*', '')}"`);
+        on.add(seq.id);
+      }
+    }
+  }
+  if (lost.size) ctx.note(`Hard to read on it: ${[...lost.values()].join(', ')}. make_readable mends that${on.size > 1 ? ', through edit_sequences on all of these timelines at once' : ''}.`);
+}
+
 /** Another file in a clip. Its timing, position, effects and animation stay. */
 function replaceIn(ctx: CommandContext, seq: Sequence, { clip, track }: ClipLocation, asset: Asset, from: number): void {
   const before = ctx.project.assets[clip.assetId ?? ''];
@@ -231,6 +257,7 @@ function replaceFile(ctx: CommandContext, old: Asset, asset: Asset, only: readon
   ctx.note(`${able.length === 1 ? 'One clip has' : `${able.length} clips have`} "${asset.name}" now, on ${on === 1 ? 'one timeline' : `${on} timelines`}.${left ? ` ${left} still have "${old.name}": they are ${why}.` : ''}`);
   const planned = [...ad.hooks, ...ad.scripts.flatMap((s) => s.beats)].filter((idea) => idea.assetId === old.id).map((idea) => idea.id);
   if (planned.length && ctx.actor === 'ai') ctx.note(`Ads that are built later still get the old one, because the plan names it for ${planned.join(', ')}. set_beat and set_hook change that.`);
+  tellLost(ctx, able.map(({ seq, place }) => ({ seq, clip: place.clip })));
   return able.map(({ place }) => place.clip.id);
 }
 
@@ -362,6 +389,7 @@ export const editCommands = [
       const role = input.role ?? laneFor(asset) ?? (clip.kind === 'audio' ? 'voice' : 'main');
       if (role === 'music' && input.to === undefined && input.duration === undefined) endWithPicture(ctx, clip);
       putClip(ctx, clip, { role, mode: input.at === undefined && input.mode === 'place' ? 'append' : input.mode, ...receiver(ctx, clip, input) });
+      if (clip.kind !== 'audio') tellLost(ctx, [{ seq: ctx.seq, clip }]);
       return ctx.describe(clip.id);
     },
   }),
@@ -795,7 +823,7 @@ export const editCommands = [
 
   command({
     name: 'replace_media', title: 'Replace media', group: 'edit',
-    description: 'Puts another file into clips and keeps their timing, effects, animation and position: a different shot, picture or voiceover take. With insteadOf in place of clipIds: wherever a file is shown, in all ads, clips and versions at once.',
+    description: 'Puts another file into clips, to swap a shot, a picture, b-roll or a voiceover take. Timing, effects, animation and position stay. With insteadOf in place of clipIds: wherever a file is shown, in all ads, clips and versions at once.',
     input: z.object({
       clipIds: clipIds.optional(), insteadOf: z.string().optional().describe('Media id: every clip that shows it, on all timelines.'), sequenceIds: z.array(z.string()).min(1).optional().describe('With insteadOf: only on these.'),
       assetId: z.string().describe('The file to show.'), from: z.number().min(0).optional().describe('Where to start in it, seconds. Left out: at its start; with insteadOf where each clip was.'),
@@ -807,6 +835,7 @@ export const editCommands = [
       if (insteadOf) return { replaced: replaceFile(ctx, ctx.asset(insteadOf), asset, sequenceIds, from) };
       if (!clipIds.length) throw new CommandError('Nothing was named in whose place it goes.', 'Give clipIds, or in insteadOf the file whose place it takes.');
       for (const id of clipIds) replaceIn(ctx, ctx.seq, ctx.clip(id), asset, from ?? 0);
+      tellLost(ctx, clipIds.map((id) => ({ seq: ctx.seq, clip: ctx.clip(id).clip })));
       return { replaced: clipIds };
     },
   }),

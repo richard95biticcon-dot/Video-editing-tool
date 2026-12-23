@@ -86,14 +86,25 @@ const tenth = (seconds: number) => Math.round(seconds * 10) / 10;
 const timesOf = ({ project }: CommandContext, s: AdScript) => beatTimes(project.ad, project.assets, s, null);
 const total = (ctx: CommandContext, s: AdScript) => tenth(totalSeconds(timesOf(ctx, s)));
 
+/** A line has lost its voice. A person sees that on its card. */
+function tellSilent(ctx: CommandContext, { voAssetId, sourceIn, sourceOut }: AdHook | ScriptBeat, newWords: boolean): void {
+  const shot = ctx.project.assets[voAssetId ?? ''];
+  if (ctx.actor !== 'ai' || !shot) return;
+  const part = JSON.stringify({ assetId: shot.id, start: sourceIn, end: sourceOut ?? shot.duration });
+  ctx.note(newWords ? 'It has no voice now: what was recorded says the old words.' : `It has no voice now, because the shot that was there said the line. To hear that voice under the new picture, call this again with voAssetId "${shot.id}" and voPart ${part}.`);
+}
+
 /**
  * What was recorded for a hook or beat before a change. New words need a new voice, unless the line was filmed: then the shot
  * says the old words either way. A new shot takes the voice of the old one with it.
  */
-const keepRecording = (idea: AdHook | ScriptBeat, v: { assetId?: string | null | undefined; sourceOut?: number | null | undefined; sourceNext?: number | null | undefined; voAssetId?: string | null | undefined; voPart?: object | null | undefined; jobId?: string | null | undefined }, newWords: boolean) => {
+const keepRecording = (ctx: CommandContext, idea: AdHook | ScriptBeat, v: { assetId?: string | null | undefined; sourceOut?: number | null | undefined; sourceNext?: number | null | undefined; voAssetId?: string | null | undefined; voPart?: object | null | undefined; jobId?: string | null | undefined }, newWords: boolean) => {
   const filmed = isSpokenInShot(idea);
   const newShot = v.assetId !== undefined && v.assetId !== idea.assetId;
-  if (v.voAssetId === undefined && (filmed ? newShot : newWords)) idea.voAssetId = null;
+  if (v.voAssetId === undefined && (filmed ? newShot : newWords)) {
+    tellSilent(ctx, idea, newWords);
+    idea.voAssetId = null;
+  }
   if (newShot && v.sourceOut === undefined) delete idea.sourceOut;
   if ((newShot || v.sourceOut !== undefined) && v.sourceNext === undefined) delete idea.sourceNext;
   if (v.voAssetId !== undefined && v.voPart === undefined) delete idea.voPart;
@@ -216,7 +227,7 @@ export const studioCommands = [
 
   command({
     name: 'set_hook', title: 'Edit hook', group: 'ads',
-    description: `Changes a hook, picks it for the variants, or gives it its own opening shot and voice take. ${FILMED}`,
+    description: `Changes a hook: its words, its opening shot and first frame, its voice take, or whether it is picked for the variants. ${FILMED}`,
     input: z.object({ hookId: z.string(), assetId: z.string().nullable().optional(), sourceIn: z.number().min(0).optional(), ...recorded, jobId: z.string().nullable().optional(), angleId: z.string().nullable().optional(), patternId: z.string().nullable().optional(), verbal: text(600).optional(), onScreen: text(200).optional(), visual: text(1000).optional(), shotId: z.string().nullable().optional(), score: z.number().min(0).max(100).nullable().optional(), scoreNote: text(600).optional(), picked: z.boolean().optional() }),
     run(ctx, { hookId, ...v }) {
       const hook = ctx.project.ad.hooks.find((h) => h.id === hookId);
@@ -224,7 +235,7 @@ export const studioCommands = [
       if (v.assetId) ctx.asset(v.assetId);
       if (v.voAssetId) ctx.asset(v.voAssetId);
       if (v.angleId && !ctx.project.ad.angles.some((a) => a.id === v.angleId)) throw new CommandError(`No angle "${v.angleId}".`, `Angles: ${ctx.project.ad.angles.map((a) => a.id).join(', ') || 'none yet; use add_angles'}.`);
-      keepRecording(hook, v, v.verbal !== undefined && v.verbal !== hook.verbal);
+      keepRecording(ctx, hook, v, v.verbal !== undefined && v.verbal !== hook.verbal);
       merge(hook, v);
       return { hookId };
     },
@@ -280,7 +291,7 @@ export const studioCommands = [
       const b = scriptBeat(s, beatId);
       if (v.assetId) ctx.asset(v.assetId);
       if (v.voAssetId) ctx.asset(v.voAssetId);
-      keepRecording(b, v, v.vo !== undefined && v.vo !== b.vo);
+      keepRecording(ctx, b, v, v.vo !== undefined && v.vo !== b.vo);
       merge(b, v);
       const time = timesOf(ctx, s).find((t) => t.id === beatId)!;
       s.seconds = total(ctx, s);

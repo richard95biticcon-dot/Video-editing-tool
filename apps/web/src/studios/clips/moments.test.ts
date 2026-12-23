@@ -1,6 +1,6 @@
-import type { ClipCandidate } from '@cutroom/core';
+import { lineEnd, type ClipCandidate } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { endAt, fromHere, fromPicked, halvesAt, lengthOf, lineEnd, linesIn, linesOf, overlap, partsOf, placesOf, rangesOf, replaces, snapTo, stepEdge, stretchOf, wholeLines, type Found, type Line, type Picked } from './moments';
+import { endAt, fromHere, fromPicked, halvesAt, lengthOf, linesIn, linesOf, overlap, partsOf, placesOf, rangesOf, replaces, snapTo, stepEdge, stretchOf, wholeLines, type Found, type Line, type Picked } from './moments';
 
 const line = (start: number, end: number, more: Partial<Line> = {}): Line => ({ text: `Line at ${start}.`, start, end, speaker: undefined, words: 8, gap: 0.2, level: null, reaction: null, ...more });
 const row = (count: number, each = 5): Line[] => Array.from({ length: count }, (_, i) => line(i * each, i * each + each - 0.3));

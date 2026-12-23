@@ -1,6 +1,6 @@
-import { makeAsset, makeProject, type PaperLine } from '@cutroom/core';
+import { makeAsset, makeProject, makeSequence, type Asset, type PaperLine, type ProjectKind } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { fatesOf, heardIn, keepRows, marksOf, mayTalk, newEntry, rowsOf, runsOf, scriptOf, textOfLine, weave, withMoved, withNew, withWords, wordsTouched, type Script } from './lines';
+import { fatesOf, keepRows, marksOf, mayTalk, newEntry, rowsOf, runsOf, scriptOf, textOfLine, usualShape, weave, whatCame, whyNot, withMoved, withNew, withRest, withWords, wordsTouched, type Script } from './lines';
 
 const asset = makeAsset({ id: 'talk', kind: 'video', name: 'talk.mp4', duration: 60, hasAudio: true });
 const words = 'It took years. Then, one day, it was done. Nobody knew.'.split(' ').map((text, i) => ({ text, start: i, end: i + 0.8 }));
@@ -57,10 +57,29 @@ describe('what is used', () => {
     expect(ids(withMoved(paper, 'b', 'b'))).toBe('abc');
   });
 
-  it('knows which line is heard when, also where several run on without a cut', () => {
-    expect(heardIn([{ assetId: 'talk', start: 0.2, end: 1.9, lines: ['a', 'b'] }, { assetId: 'talk', start: 2.1, end: 3, lines: ['c'] }], paper)).toEqual([
-      { id: 'a', assetId: 'talk', start: 0.2, end: 1 }, { id: 'b', assetId: 'talk', start: 1, end: 1.9 }, { id: 'c', assetId: 'talk', start: 2.1, end: 3 },
-    ]);
+  it('shows a line there was only no room for as free, and takes it back to its place', () => {
+    const list = [line('a', 0, 2.8, { out: 'No room for it' }), line('b', 3, 8.8)];
+    expect(fatesOf(script, list).map(whyNot)).toEqual([undefined, undefined, undefined]);
+    expect(whyNot({ used: [], out: line('a', 0, 2.8, { out: 'False start' }) })).toBe('False start');
+    expect(withRest(list, script)).toEqual([{ id: 'a', out: null }, { id: 'b' }, { assetId: 'talk', from: 9, to: 10 }]);
+    expect(withRest([line('a', 0, 2.8, { out: 'False start' }), line('b', 3, 8.8), line('c', 9, 10.8)], script)).toEqual([{ id: 'a' }, { id: 'b' }, { id: 'c' }]);
+  });
+
+  it('tells what a suggestion came to, with and without a length', () => {
+    expect(whatCame({ lines: 131, leftOut: 1, seconds: 419 })).toBe('131 lines in the order they were recorded. 1 line left out, with the reason. Take back what you need.');
+    expect(whatCame({ lines: 16, leftOut: 116, noRoom: 115, seconds: 54.1 })).toMatch(/^Whole stretches that say the most.* Click a line on the left/);
+    expect(whatCame({ lines: 4, leftOut: 0, noRoom: 0, seconds: 12 })).toBe('There is room for all of it: 4 lines, 0:12. Nothing was said twice.');
+  });
+
+  it('says beforehand which shape the timeline will have', () => {
+    const open = makeSequence({ width: 1080, height: 1920 });
+    const shape = (more: Partial<Asset>, kind: ProjectKind = 'clip', lines = paper) => usualShape({ kind, assets: { talk: { ...asset, ...more } } }, lines, [script], open);
+    expect(shape({ width: 1280, height: 720 })).toBe('As recorded, 16:9');
+    expect(shape({ width: 2560, height: 1080 })).toBe('As recorded, 2560 × 1080');
+    expect(shape({ width: 1280, height: 720 }, 'ad')).toBe('As the open timeline, 9:16');
+    expect(shape({ kind: 'audio' })).toBe('As the open timeline, 9:16');
+    // Nothing chosen yet: whatever stands on the left.
+    expect(shape({ width: 1280, height: 720 }, 'clip', [])).toBe('As recorded, 16:9');
   });
 
   it('is shown with numbers for the used lines, a name where somebody else goes on, and without the words that nobody will hear', () => {

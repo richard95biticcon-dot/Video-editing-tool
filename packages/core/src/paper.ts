@@ -4,9 +4,11 @@
  */
 import { isFiller } from './captions';
 import type { Transcripts } from './commands/define';
+import { gistOf } from './gist';
 import { essence, judgeTakes, restartsIn, TO_THE_CREW, type Take, type TakeWord } from './takes';
 import { correctedWords, sentences, wordFinder, type Range } from './transcripts';
 import type { Asset, PaperLine, Project, TranscriptWord } from './types';
+import { readLines, type SaidLine } from './wording';
 
 type Spoken = Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>;
 
@@ -69,6 +71,26 @@ export function piecesOf(project: Spoken, transcripts: Transcripts, lines: reado
     });
   }
   return out.map(({ last: _, ...piece }) => piece);
+}
+
+/** What is heard of each line. A piece without a cut in it can carry several lines. */
+export function heardLines(pieces: readonly Piece[], lines: readonly PaperLine[]): { id: string; assetId: string; start: number; end: number }[] {
+  const begins = new Map(lines.map((l) => [l.id, l.start]));
+  return pieces.flatMap(({ assetId, start, end, lines: ids }) => ids.map((id, i) => ({ id, assetId, start: i ? begins.get(id)! : start, end: i < ids.length - 1 ? begins.get(ids[i + 1]!)! : end })));
+}
+
+export const NO_ROOM = 'No room for it';
+export const ASIDE = 'A greeting or an advert';
+
+/** The list with only as many lines in use as there is time for. The others stay on it with the reason. `said`: the lines as they were said, in the same order. */
+export function fitted(project: Spoken & Pick<Project, 'kind'>, transcripts: Transcripts, lines: readonly PaperLine[], said: readonly SaidLine[], seconds: number, trim: Trim): PaperLine[] {
+  const takes = new Map<string, number>();
+  for (const { id, start, end } of heardLines(piecesOf(project, transcripts, lines, trim), lines)) takes.set(id, (takes.get(id) ?? 0) + end - start);
+  const choices = lines.flatMap((line, i) => (line.out === undefined ? [{ ...said[i]!, id: line.id, assetId: line.assetId, takes: takes.get(line.id) ?? 0 }] : []));
+  const keep = gistOf(choices, seconds, project.kind);
+  const marks = readLines(choices);
+  const out = new Map(choices.flatMap(({ id }, i) => (keep[i] ? [] : [[id, marks[i]!.chores ? ASIDE : NO_ROOM]])));
+  return lines.map((line) => (out.has(line.id) ? { ...line, out: out.get(line.id)! } : line));
 }
 
 /** A line as it lies on the new timeline, in seconds. */

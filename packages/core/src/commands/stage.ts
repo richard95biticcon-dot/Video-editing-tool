@@ -67,10 +67,12 @@ function logoOnCard(clip: Clip): void {
   clip.shadow.enabled = false;
 }
 
-/** Changes the look of words. What stands on nothing it could be read on gets an outline. */
+/** Changes the look of words. What stands on nothing it could be read on gets an outline. Says whether that can be seen: the second colour is only for words between asterisks. */
 export function applyInk(clip: Clip, ink: Ink | null): boolean {
-  if (ink) clip.text!.style = mergeStyle(clip.text!.style, ink);
-  return !!ink;
+  if (!ink) return false;
+  const { style, text } = clip.text!;
+  clip.text!.style = mergeStyle(style, ink);
+  return ink.fill !== style.fill || !!ink.stroke || !!ink.box || text.includes('*');
 }
 
 /** Colours first, because the words on a card go by it, then the places. */

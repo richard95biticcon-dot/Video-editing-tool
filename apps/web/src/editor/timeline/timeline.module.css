@@ -431,8 +431,16 @@ button.receive:hover {
   border-radius: 50%;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
 }
-.volumeKey:hover::before {
+.volumeKey:hover::before,
+.volumeKey[data-on]::before {
   background: var(--accent);
+}
+.volumeKey[data-on]::before {
+  inset: 1px;
+}
+.line {
+  pointer-events: stroke;
+  cursor: ns-resize;
 }
 .keys {
   position: absolute;

@@ -138,7 +138,7 @@ export const api = {
   projects: () => call<ProjectSummary[]>('GET', '/api/projects'),
   createProject: (body: CreateProjectBody) => call<OpenProject>('POST', '/api/projects', body),
   openProject: (id: string) => call<OpenProject>('GET', p(id)),
-  saveProject: (project: Project, rev: number, keepalive = false) => call<{ rev: number }>('PUT', p(project.id), { project, rev }, { keepalive }),
+  saveProject: (project: Project, rev: number) => call<{ rev: number }>('PUT', p(project.id), { project, rev }),
   deleteProject: (id: string) => call<unknown>('DELETE', p(id)),
   /** With a version, the copy is of the project as it was then. */
   duplicateProject: (id: string, backup?: string) => call<OpenProject>('POST', `${p(id)}/duplicate`, backup ? { backup } : {}),

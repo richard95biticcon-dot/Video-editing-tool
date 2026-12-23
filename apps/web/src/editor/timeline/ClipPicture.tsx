@@ -1,4 +1,4 @@
-import { SILENCE_DB, evenedAt, exactFps, momentIn, roundOf, sourceSpan, sourceTimeAt, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
+import { SILENCE_DB, evenedAt, exactFps, momentIn, roundOf, sampleKeyframes, sourceSpan, sourceTimeAt, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
 import { memo, useEffect, useRef } from 'react';
 import { usePeaks, useSheet } from '../../lib/media';
 import { getProject, useProject } from '../../state/project';
@@ -52,7 +52,9 @@ export const ClipPicture = memo(function ClipPicture({ clip, asset, fps, ppf, he
       if (!peaks) return;
       const perSecond = peaks.sampleRate / peaks.bucket;
       const { assets } = getProject();
-      const volume = clip.audio.volume <= SILENCE_DB ? 0 : 10 ** (clip.audio.volume / 20);
+      const drawn = clip.keyframes['audio.volume'];
+      const gain = (db: number): number => (db <= SILENCE_DB ? 0 : 10 ** (db / 20));
+      const flat = gain(clip.audio.volume);
       if (overPicture) {
         c.fillStyle = 'rgb(8 10 14 / 0.62)';
         c.fillRect(0, top, width, h);
@@ -76,6 +78,7 @@ export const ClipPicture = memo(function ClipPicture({ clip, asset, fps, ppf, he
         for (let i = Math.max(0, a); i < b && i < peaks.data.length; i++) if (peaks.data[i]! > peak) peak = peaks.data[i]!;
         const fade = Math.min(1, clip.audio.fadeIn ? frame / clip.audio.fadeIn : 1, clip.audio.fadeOut ? (clip.duration - frame) / clip.audio.fadeOut : 1);
         const even = 10 ** (evenedAt(assets, clip, at) / 20);
+        const volume = drawn?.length ? gain(sampleKeyframes(drawn, frame, clip.audio.volume)) : flat;
         // Stored on a square-root scale; gain works on amplitude, so its square root applies here.
         const size = Math.min(1, (peak / 255) * Math.sqrt(volume * even * Math.max(0, fade))) * reach;
         if (overPicture) c.fillRect(x, middle - size, 1, size);

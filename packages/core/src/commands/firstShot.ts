@@ -10,7 +10,7 @@ import { conformFps } from './structure';
 const even = (n: number): number => Math.round(n / 2) * 2;
 
 /** The shape of a shot, in the sizes of this program. */
-function sizeFor({ width, height }: Asset): { width: number; height: number } {
+export function sizeFor({ width, height }: Pick<Asset, 'width' | 'height'>): { width: number; height: number } {
   const ratio = width / height;
   const known = Object.values(ASPECTS).find((a) => Math.abs(Math.log((a.width / a.height) / ratio)) < 0.01);
   if (known) return { width: known.width, height: known.height };
@@ -19,7 +19,7 @@ function sizeFor({ width, height }: Asset): { width: number; height: number } {
 
 /** Footage with 50 or 60 pictures per second gives half of them, which is plenty for a short video and exports twice as fast. */
 const HALVES: Record<number, number> = { 50: 25, 59.94: 29.97, 60: 30 };
-function rateFor({ fps }: Asset): number | undefined {
+export function rateFor({ fps }: Pick<Asset, 'fps'>): number | undefined {
   const near = fpsNear(fps);
   const rate = near && (HALVES[near] ?? near);
   return rate && [23.976, 24, 25, 29.97, 30].includes(rate) ? rate : undefined;

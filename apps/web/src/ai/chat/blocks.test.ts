@@ -17,6 +17,15 @@ describe('what the copilot writes', () => {
     expect(blocks('- one\n\n- two\n    - deeper')).toEqual([{ type: 'list', ordered: false, from: 1, items: [{ text: 'one', deep: false }, { text: 'two', deep: false }, { text: 'deeper', deep: true }] }]);
   });
 
+  it('keeps what is quoted together, such as the text of a post', () => {
+    expect(blocks('For TikTok:\n> Eleven pounds in the bank.\n>\n> #bakery\nUpload it there.\n\n>and this')).toEqual([
+      { type: 'text', lines: ['For TikTok:'] },
+      { type: 'quote', lines: ['Eleven pounds in the bank.', '', '#bakery'] },
+      { type: 'text', lines: ['Upload it there.'] },
+      { type: 'quote', lines: ['and this'] },
+    ]);
+  });
+
   it('survives text that stops in the middle, as it does while it arrives', () => {
     expect(blocks('Look:\n```\nhalf')).toEqual([{ type: 'text', lines: ['Look:'] }, { type: 'code', lines: ['half'] }]);
   });

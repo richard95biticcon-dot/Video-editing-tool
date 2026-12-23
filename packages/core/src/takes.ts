@@ -76,7 +76,7 @@ const TRAILS_OFF = /(?:[-–—,]|\.\.\.|…)["”’)]*$/;
 const finished = (take: Take): boolean => FINISHED.test(take.text) && !TRAILS_OFF.test(take.text);
 
 const CREW = [
-  /^(?:(?:ok(?:ay)?|alright|right|sorry|wait|no|hold on|one second)\s)*(?:let me|let us|i will|can i|i am going to|gonna|shall we|we will)?\s?(?:start|try|do|say|take|go|run)\s(?:that|this|it|the line)?\s?(?:over|again|from the top|one more time|once more)$/,
+  /^(?:(?:ok(?:ay)?|alright|right|sorry|wait|no|hold on|one second)\s)*(?:let (?:me|us|is)|i will|(?:can|could) (?:i|we)|i am going to|gonna|shall we|we will)?\s?(?:start|try|do|say|take|go|run)\s(?:(?:that|this)(?: one)?|it|the line)?\s?(?:over|again|from the top|one more time|once more)$/,
   /^(?:ok(?:ay)?\s)?take\s(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)$/,
   /^(?:sorry\s)?(?:scratch|cut|forget|delete)\s(?:that|this|it)(?:\sout)?$/,
   /^(?:and\s)?(?:is|are)\s(?:it|this|we|you)\s(?:recording|rolling|on|filming)$/,

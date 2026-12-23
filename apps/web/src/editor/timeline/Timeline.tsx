@@ -270,7 +270,7 @@ function Feedback({ ppf }: { ppf: number }) {
       {guide !== null && <div className={css.guide} style={{ transform: `translateX(${guide * ppf}px)` }} />}
       {marquee && <div className={css.marquee} style={{ left: marquee.x, top: marquee.y, width: marquee.width, height: marquee.height }} />}
       {/* Close to the right edge of the window it stands on the other side of the pointer. */}
-      {hint && <div className={css.hint} style={{ ...(hint.x > innerWidth - 300 ? { right: innerWidth - hint.x + 10 } : { left: hint.x + 14 }), top: hint.y + 18 }}>{hint.text}{hint.keys && <small>{hint.keys}</small>}</div>}
+      {hint && <div className={css.hint} style={{ ...(hint.x > innerWidth - 300 ? { right: innerWidth - hint.x + 10 } : { left: hint.x + 14 }), ...(hint.y > innerHeight - 64 ? { bottom: innerHeight - hint.y + 12 } : { top: hint.y + 18 }) }}>{hint.text}{hint.keys && <small>{hint.keys}</small>}</div>}
     </>
   );
 }

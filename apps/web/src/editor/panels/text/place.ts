@@ -3,13 +3,17 @@ import { brandStyle } from '@cutroom/core';
 import type { DragPayload } from '../../../lib/drag';
 import { getProject, run, select } from '../../../state/project';
 import { currentSeconds } from '../../../state/transport';
+import { showGraphic } from '../../inspector/Graphic';
 import { secondsFor } from './words';
 
 /** `look` is a preset, or the id of a style of this project, which the title follows from then on. */
-export function addTitle(text: string, look: string, { at, trackId }: { at: number; trackId?: string } = { at: currentSeconds() }): void {
+export function addTitle(text: string, look: string, place?: { at: number; trackId?: string }): void {
   const { textStyles, brand } = getProject();
+  const { at, trackId } = place ?? { at: currentSeconds() };
   const made = run('add_text', { text, at, duration: secondsFor(text), ...(textStyles?.[look] ? { follows: look } : { preset: look, style: brandStyle(look, brand), readable: true }), ...(trackId ? { trackId } : {}) });
-  if (made) select([made.output.clipId]);
+  if (!made) return;
+  select([made.output.clipId]);
+  if (!place) showGraphic(made.output.clipId);
 }
 
 export const titleDrag = (text: string, look: string): DragPayload => ({ type: 'build', kind: 'video', seconds: secondsFor(text), build: (place) => addTitle(text, look, place) });

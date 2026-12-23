@@ -1,5 +1,6 @@
 /** How clips look, move and sound. */
 import { z } from 'zod';
+import { soundsOf } from '../alternates';
 import { neutralGrade } from '../defaults';
 import { sampleKeyframes } from '../ease';
 import { EFFECTS, defaultParams, effectDef, sanitizeParams } from '../effects';
@@ -7,9 +8,9 @@ import { spokenLevels, unevenIn } from '../levels';
 import { LOOKS } from '../looks';
 import { misfit, motionPreset } from '../motion';
 import { ANIMATABLE, animatable, readProperty, writeProperty } from '../properties';
-import { clipEnd, handles } from '../timeline';
+import { clipEnd, findClip, handles, type ClipLocation } from '../timeline';
 import { makeTransition, TRANSITIONS, transitionDef } from '../transitions';
-import type { Clip, Ease, Keyframe, MotionRef } from '../types';
+import { SILENCE_DB, type Clip, type Ease, type Keyframe, type MotionRef } from '../types';
 import { clone } from '../util';
 import { closest, command, CommandError, type CommandContext } from './define';
 import { beat, blend, clipIds, ease, fit, grade, hex, motionIn, motionLoop, shadow, stroke } from './schemas';
@@ -54,6 +55,15 @@ function motionRef(ctx: CommandContext, clip: Clip, input: { id: string; seconds
   if (wrong) ctx.note(wrong);
   const frames = Math.max(1, ctx.frames(input.seconds ?? preset.seconds));
   return { id: input.id, duration: preset.kind === 'inout' ? Math.min(frames, clip.duration) : preset.kind === 'camera' ? clip.duration : frames, strength: input.strength ?? 1 };
+}
+
+/** dB. The volume of a clip goes no higher. */
+const LOUDEST = 12;
+
+/** Where a clip is heard: in the sounds beside it once they were parted, else in itself. */
+function heardIn(ctx: CommandContext, place: ClipLocation): ClipLocation[] {
+  const beside = place.clip.audio.muted ? soundsOf(ctx.seq, ctx.project.assets, place.clip) : [];
+  return beside.length ? beside : [place];
 }
 
 export const lookCommands = [
@@ -143,6 +153,7 @@ export const lookCommands = [
     input: z.object({
       clipIds,
       volume: z.number().min(-60).max(12).optional(),
+      volumeBy: z.number().min(-60).max(60).optional().describe('dB louder or quieter than now: every clip from its own volume, and with every point of a volume that was animated. Instead of volume.'),
       pan: z.number().min(-1).max(1).optional(),
       channels: z.enum(['stereo', 'left', 'right', 'mono']).optional().describe('left or right plays that one side in both ears, for a voice heard in only one. mono mixes both.'),
       muted: z.boolean().optional(),
@@ -160,12 +171,22 @@ export const lookCommands = [
       deReverb: fraction.optional().describe('Less echo of the room: turns down what rings on after words, 0.3 to 0.7. The echo within words stays; only clean-voice (generate) takes that away.'),
       deNoise: fraction.optional().describe('Less of a steady noise such as hiss, a fan or air conditioning: 24 dB at 1, 0.3 to 0.7 sounds natural. Works once the recording was listened to (analyze_media with "voice").'),
     }),
-    run(ctx, { clipIds: ids, fadeIn, fadeOut, ...v }) {
+    run(ctx, { clipIds: ids, fadeIn, fadeOut, volumeBy, ...v }) {
+      if (volumeBy !== undefined && v.volume !== undefined) throw new CommandError('volume and volumeBy were both given.', 'volume sets a level, volumeBy changes the one that is there. Give one of them.');
+      const full: string[] = [];
       for (const id of ids) {
         const { clip } = ctx.clip(id);
         const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
         if (!(clip.kind === 'sequence' || asset?.hasAudio)) throw new CommandError(`${id} (${clip.name}) has no sound.`);
         patch(clip.audio, v);
+        if (volumeBy !== undefined) {
+          const points = clip.keyframes['audio.volume'] ?? [];
+          if (Math.max(clip.audio.volume, ...points.map((k) => k.v)) + volumeBy > LOUDEST) full.push(clip.name);
+          // What is silent stays silent.
+          const moved = (db: number) => (db <= SILENCE_DB ? db : Math.min(LOUDEST, Math.max(SILENCE_DB, db + volumeBy)));
+          clip.audio.volume = moved(clip.audio.volume);
+          for (const point of points) point.v = moved(point.v);
+        }
         if (!clip.audio.even) delete clip.audio.even;
         if (v.deNoise && asset && !asset.voice) ctx.note(`Nobody has listened to "${asset.name}" yet, so its noise stays until ${ctx.actor === 'ai' ? 'analyze_media has measured it ("voice")' : 'it is measured'}.`);
         if (fadeIn !== undefined) clip.audio.fadeIn = Math.min(clip.duration, ctx.frames(fadeIn));
@@ -173,6 +194,7 @@ export const lookCommands = [
         dropAnimation(ctx, clip, [...(v.volume !== undefined ? ['audio.volume'] : []), ...(v.pan !== undefined ? ['audio.pan'] : [])]);
       }
       if (v.even) sayIfEven(ctx, ids);
+      if (full.length) ctx.note(`${full.length > 1 ? `${full.length} clips are` : `"${full[0]}" is`} at +${LOUDEST} dB now, which is as loud as a clip can be.`);
       return { changed: ids };
     },
   }),
@@ -361,18 +383,33 @@ export const lookCommands = [
 
   command({
     name: 'paste_attributes', title: 'Paste attributes', group: 'clip',
-    description: 'Copies the look of one clip onto others: useful to give a whole scene the same grade, framing or animation.',
+    description: 'Copies the look of one clip onto others: useful to give a whole scene the same grade, framing or animation. "audio" is how it sounds, from the sound of the one shot to that of the other, also where it lies beside the picture. What is muted stays muted.',
     input: z.object({
       fromClipId: z.string(),
       clipIds,
       what: z.array(z.enum(['frame', 'crop', 'color', 'effects', 'motion', 'keyframes', 'audio', 'style', 'mask'])).min(1).default(['frame', 'crop', 'color', 'effects', 'motion', 'audio', 'style', 'mask']),
     }),
     run(ctx, input) {
-      const source = clone(ctx.clip(input.fromClipId).clip);
+      const from = findClip(ctx.seq, input.fromClipId) ?? ctx.clip(input.fromClipId);
+      const source = clone(from.clip);
+      const sound = clone(heardIn(ctx, from)[0]!.clip);
       const has = (w: (typeof input.what)[number]) => input.what.includes(w);
+      const animate = (clip: Clip, like: Clip, which: (path: string) => boolean) => {
+        for (const [path, keys] of Object.entries(like.keyframes)) if (which(path) && readProperty(clip, path) !== undefined) clip.keyframes[path] = clone(keys);
+      };
       for (const id of input.clipIds) {
         if (id === source.id) continue;
-        const { clip } = ctx.clip(id);
+        const place = ctx.clip(id);
+        const { clip } = place;
+        for (const { clip: heard, track } of has('audio') || has('keyframes') ? heardIn(ctx, place) : []) {
+          if (!ctx.canEdit(track)) ctx.note(`The sound of "${clip.name}" stayed as it is, because "${track.name}" is locked.`);
+          else {
+            if (has('audio')) heard.audio = { ...clone(sound.audio), muted: heard.audio.muted, fadeIn: Math.min(sound.audio.fadeIn, heard.duration), fadeOut: Math.min(sound.audio.fadeOut, heard.duration) };
+            if (has('keyframes')) animate(heard, sound, (path) => path.startsWith('audio.'));
+          }
+        }
+        // Nothing is seen of a sound, so it has no look to give or to take.
+        if (source.kind === 'audio' || clip.kind === 'audio') continue;
         if (has('frame')) Object.assign(clip, clone({ fit: source.fit, transform: source.transform, opacity: source.opacity, blend: source.blend, backdrop: source.backdrop }));
         if (has('crop')) clip.crop = clone(source.crop);
         if (has('mask')) Object.assign(clip, clone({ mask: source.mask, key: source.key }));
@@ -382,7 +419,6 @@ export const lookCommands = [
           if (clip.text && source.text) clip.text.style = clone(source.text.style);
           if (clip.caption && source.caption) clip.caption.style = clone(source.caption.style);
         }
-        if (has('audio')) clip.audio = clone(source.audio);
         if (has('motion')) {
           for (const key of ['motionIn', 'motionOut', 'motionLoop'] as const) {
             const ref = source[key];
@@ -398,7 +434,7 @@ export const lookCommands = [
             return copy;
           });
         }
-        if (has('keyframes')) for (const [path, keys] of Object.entries(source.keyframes)) if (!path.startsWith('effects.') && readProperty(clip, path) !== undefined) clip.keyframes[path] = clone(keys);
+        if (has('keyframes')) animate(clip, source, (path) => !path.startsWith('effects.') && !path.startsWith('audio.'));
       }
       return { changed: input.clipIds };
     },

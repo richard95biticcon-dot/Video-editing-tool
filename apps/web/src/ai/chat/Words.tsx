@@ -24,14 +24,17 @@ function inline(text: string): ReactNode[] {
   });
 }
 
-/** What the copilot writes: paragraphs, lists, bold and code, and places on the timeline that can be clicked. */
+const under = (lines: string[]): ReactNode[] => lines.map((line, i) => <span key={i}>{i > 0 && <br />}{inline(line)}</span>);
+
+/** What the copilot writes: paragraphs, quotes, lists, bold and code, and places on the timeline that can be clicked. */
 export const Words = memo(function Words({ text }: { text: string }) {
   return (
     <div className={css.words}>
       {blocks(text).map((block, i) => {
         if (block.type === 'code') return <pre key={i}>{block.lines.join('\n')}</pre>;
         if (block.type === 'title') return <h4 key={i}>{inline(block.lines[0]!)}</h4>;
-        if (block.type === 'text') return <p key={i}>{block.lines.map((line, j) => <span key={j}>{j > 0 && <br />}{inline(line)}</span>)}</p>;
+        if (block.type === 'quote') return <blockquote key={i}>{under(block.lines)}</blockquote>;
+        if (block.type === 'text') return <p key={i}>{under(block.lines)}</p>;
         const items = block.items.map((item, j) => <li key={j} data-deep={item.deep || undefined}>{inline(item.text)}</li>);
         return block.ordered ? <ol key={i} start={block.from}>{items}</ol> : <ul key={i}>{items}</ul>;
       })}

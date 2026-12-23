@@ -1,4 +1,4 @@
-import { clipEnd, coveredWords, cutOf, exactFps, fillerRanges, pauseRanges, repeatsIn, timelineReactions, type Project, type Range } from '@cutroom/core';
+import { chapterTitle, clipEnd, coveredWords, cutOf, exactFps, fillerRanges, pauseRanges, repeatsIn, timelineReactions, type Project, type Range } from '@cutroom/core';
 import { Ellipsis, Eraser, ListOrdered, Play, TextSelect, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cleanly, useShots } from '../../ai/shots';
@@ -121,7 +121,7 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
       'line',
       { label: 'Split into its own clip', run: () => splitOut(start, end) },
       { label: 'Add a marker', run: () => void run('add_marker', { at: start, name: text.slice(0, 120), duration: end - start }) },
-      { label: 'Begin a chapter here', run: () => addChapter(start, text.replace(/^(.{1,60})(?:\s.*)?$/su, '$1').replace(/[\s.,;:!?…]+$/, '')) },
+      { label: 'Begin a chapter here', run: () => addChapter(start, chapterTitle(textOf(words, { from: span.from, to: Math.min(span.from + 24, words.length - 1) }))) },
       { label: 'Show as text on screen', disabled: !short, run: () => void run('add_text', { text: text.replace(/[.,;:]+$/, ''), at: start, duration: Math.max(1, end - start), preset: 'headline' }) },
       { label: 'Keep as a clip idea', disabled: !sourceOf(words, span), run: () => clipIdea(words, span) },
       'line',

@@ -3,14 +3,14 @@ import { CornerRightUp, Diamond, Gauge, Layers2, Link2, PersonStanding, Snowflak
 import { memo, type CSSProperties } from 'react';
 import { withKeys } from '../../lib/shortcuts';
 import { useApp } from '../../state/app';
-import { select, useProject, useSequence } from '../../state/project';
+import { select, useProject, useProjectStore, useSequence } from '../../state/project';
 import { setView } from '../../state/view';
 import { nameOfClip } from '../clipRows';
 import { openSection } from '../inspector/section';
 import { openTrim } from '../trim/store';
 import { ClipPicture, NestedPicture, levelToY, storyOf } from './ClipPicture';
 import { clipLook } from './geometry';
-import { dragFade, dragLevel, dragVolumeKey, pressClip, pressEdge } from './gestures';
+import { doubleClick, dragFade, dragLevel, pressClip, pressEdge, pressPoint } from './gestures';
 import { bringIntoStep, sayStep, stepsOf } from './leads';
 import css from './timeline.module.css';
 
@@ -46,7 +46,8 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
   const story = nested && clip.speed !== 0 && !clip.reversed ? storyOf(nested) : undefined;
   const slim = height < 40 || !(asset ?? story);
   const look = clipLook(clip, track);
-  const hasSound = !!asset?.hasAudio && clip.speed !== 0;
+  const soundInside = useProject((p) => !!nested?.tracks.some((t) => t.clips.some((c) => c.sequenceId ?? p.assets[c.assetId ?? '']?.hasAudio)));
+  const hasSound = (!!asset?.hasAudio || soundInside) && clip.speed !== 0;
   const waiting = clip.pendingJobId;
   const missing = !waiting && !asset && !nested && (clip.kind === 'video' || clip.kind === 'image' || clip.kind === 'audio');
   const offline = asset?.status === 'offline' || asset?.status === 'error';
@@ -66,11 +67,13 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
       data-offline={offline || undefined}
       style={{ left: clip.start * ppf, width: Math.max(2, width), '--c': `var(--clip-${look})` } as CSSProperties}
       onPointerDown={(e) => pressClip(e, clip, track)}
+      onDoubleClick={(e) => doubleClick(e, clip)}
     >
       {asset && !offline && !narrow && inner > 10 && to > from && <ClipPicture clip={clip} asset={asset} fps={fps} ppf={ppf} height={inner} from={from} to={to} />}
       {story && !narrow && inner > 10 && to > from && <NestedPicture clip={clip} story={story} rate={nested!.fps} fps={fps} ppf={ppf} height={inner} from={from} to={to} />}
       {width - lead > 26 && (
-        <div className={css.title} style={from > 0 || lead > 0 ? { left: Math.max(from, lead) } : undefined}>
+        // The first letter would lie below the handle of the fade.
+        <div className={css.title} style={from > 0 || lead > 0 ? { left: Math.max(from, lead) } : showLevel ? { paddingLeft: 14 } : undefined}>
           {clip.origin === 'ai' && <Sparkles size={11} className={css.made} aria-label="Made by AI" />}
           {waiting ? <PendingLabel jobId={waiting} name={clip.name} /> : <span>{missing ? `Needs media: ${clip.name}` : offline ? `Missing: ${clip.name}` : nameOfClip(clip, nested)}</span>}
           {clip.speed === 0 && <Snowflake size={11} aria-label="Frozen" />}
@@ -102,6 +105,7 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
 function Level({ clip, width, height, ppf }: { clip: Clip; width: number; height: number; ppf: number }) {
   const { volume, fadeIn, fadeOut } = clip.audio;
   const keys = clip.keyframes['audio.volume'];
+  const held = useProjectStore((s) => (s.focus?.type === 'key' && s.focus.clipId === clip.id ? s.focus.t : null));
   const y = levelToY(volume, height);
   const inX = fadeIn * ppf;
   const outX = width - fadeOut * ppf;
@@ -117,14 +121,19 @@ function Level({ clip, width, height, ppf }: { clip: Clip; width: number; height
         {fadeIn > 0 && <path d={`M0 0H${inX}L0 ${height}Z`} fill="rgb(0 0 0 / 0.45)" />}
         {fadeOut > 0 && <path d={`M${width} 0H${outX}L${width} ${height}Z`} fill="rgb(0 0 0 / 0.45)" />}
         {points.length > 0 && <polyline points={points.join(' ')} fill="none" stroke="rgb(255 255 255 / 0.75)" strokeWidth={1.2} />}
+        {points.length > 0 && (
+          <polyline className={css.line} points={points.join(' ')} fill="none" stroke="transparent" strokeWidth={8} onPointerDown={(e) => dragLevel(e, clip, height)}>
+            <title>Drag to move this part up or down. Alt+click adds a point.</title>
+          </polyline>
+        )}
       </svg>
       {keys?.length ? (
-        keys.map((k, i) => <div key={k.t} className={css.volumeKey} style={{ left: k.t * ppf, top: levelToY(k.v, height) }} onPointerDown={(e) => dragVolumeKey(e, clip, i, height)} />)
+        keys.map((k, i) => <div key={k.t} className={css.volumeKey} data-point data-on={k.t === held || undefined} style={{ left: k.t * ppf, top: levelToY(k.v, height) }} title="Drag to move this point. Click it and press Delete to take it out." onPointerDown={(e) => pressPoint(e, clip, i, height)} />)
       ) : (
-        <div className={css.level} style={{ top: volume <= SILENCE_DB ? height - 3 : y }} title="Drag to change the volume" onPointerDown={(e) => dragLevel(e, clip, height)} />
+        <div className={css.level} style={{ top: volume <= SILENCE_DB ? height - 3 : y }} title="Drag to change the volume. Alt+click adds a point." onPointerDown={(e) => dragLevel(e, clip, height)} />
       )}
-      <div className={css.fade} style={{ left: Math.max(7, inX) }} title="Fade in" onPointerDown={(e) => dragFade(e, clip, 'in')} />
-      <div className={css.fade} style={{ left: Math.min(width - 7, outX) }} title="Fade out" onPointerDown={(e) => dragFade(e, clip, 'out')} />
+      <div className={css.fade} data-point style={{ left: Math.max(7, inX) }} title="Fade in" onPointerDown={(e) => dragFade(e, clip, 'in')} />
+      <div className={css.fade} data-point style={{ left: Math.min(width - 7, outX) }} title="Fade out" onPointerDown={(e) => dragFade(e, clip, 'out')} />
     </>
   );
 }

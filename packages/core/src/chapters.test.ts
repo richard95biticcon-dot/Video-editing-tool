@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chapterList, chaptersOf, chaptersUnseen } from './chapters';
+import { chapterList, chaptersOf, chaptersUnseen, chapterTitle } from './chapters';
 import { Editor } from './commands/testing';
 
 /** A minute of video with chapters at these seconds. */
@@ -43,6 +43,15 @@ describe('chapters', () => {
     expect(why(60, [0, 'A'], [20, 'B'], [40, 'C'])).toBeNull();
     expect(why(60, [0, 'A'], [20, 'B'], [29, 'C'])).toMatch(/shorter than 10 seconds, like "B"/);
     expect(why(45, [0, 'A'], [20, 'B'], [40, 'C'])).toMatch(/like "C"/);
+  });
+
+  it('are named after the first sentence that is said there', () => {
+    expect(chapterTitle('And nobody left. Not one of them.')).toBe('And nobody left');
+    expect(chapterTitle('What would you tell yourself back then? I would ask one question')).toBe('What would you tell yourself back then?');
+    expect(chapterTitle('That was the moment I realised that I had been hiding the numbers from the only people who could help me')).toBe('That was the moment I realised that I had been hiding the');
+    expect(chapterTitle('It cost 84.5 thousand pounds, and')).toBe('It cost 84.5 thousand pounds, and');
+    expect(chapterTitle('a'.repeat(80))).toHaveLength(60);
+    expect(chapterTitle('')).toBe('');
   });
 
   it('name full seconds: one that begins a frame before counts as that second', () => {

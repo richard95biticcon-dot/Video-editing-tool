@@ -41,6 +41,7 @@ describe('takes', () => {
 
   it('hears what is meant for the people behind the camera', () => {
     expect(verdicts(takes('a', 'Okay, take two.', 'Sorry, let me start again.', 'Let me start with the price.', 'Is it recording?'))).toEqual([TO_THE_CREW, TO_THE_CREW, 'keep', TO_THE_CREW]);
+    expect(verdicts(takes('a', 'Can we do that one again?', 'I would buy it again.', 'Let\'s try that again.', 'Would you do it again?'))).toEqual([TO_THE_CREW, 'keep', TO_THE_CREW, 'keep']);
   });
 
   it('does not mix up two people, short answers, or a line that comes back much later', () => {

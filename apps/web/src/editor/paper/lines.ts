@@ -1,5 +1,6 @@
 /** The two lists of the paper cut: what was said on the recordings, and what is used of it. */
-import { linesIn, wordFinder, type Asset, type CommandInput, type PaperLine, type Piece, type Project, type Take, type Transcripts } from '@cutroom/core';
+import { ASPECTS, linesIn, NO_ROOM, paperShape, wordFinder, type Asset, type CommandInput, type CommandOutput, type PaperLine, type Project, type Sequence, type Take, type Transcripts } from '@cutroom/core';
+import { clock, plural } from '../../lib/format';
 
 /** A line the way `set_paper_cut` takes it: by its id when it is on the list, else by its words. */
 export type Entry = CommandInput<'set_paper_cut'>['lines'][number];
@@ -73,6 +74,16 @@ export function withNew(paper: readonly PaperLine[], entries: readonly Entry[], 
   return asTheyAre(paper).toSpliced(at < 0 ? paper.length : at + 1, 0, ...entries);
 }
 
+/** Why a line is not used. That there was no room for it says nothing against it, so it stands there like any other that is free. */
+export const whyNot = ({ used, out }: Fate): string | undefined => (used.length || out?.out === NO_ROOM ? undefined : out?.out);
+
+/** Uses all of a recording but for what was left out for a reason. What there was only no room for goes back to its place, the rest to the end. */
+export function withRest(paper: readonly PaperLine[], script: Pick<Script, 'asset' | 'lines'>): Entry[] {
+  const fates = fatesOf(script, paper);
+  const back = paper.map(({ id, assetId, out }): Entry => (assetId === script.asset.id && out === NO_ROOM ? { id, out: null } : { id }));
+  return [...back, ...script.lines.filter((_, i) => !fates[i]!.used.length && !fates[i]!.out).map((line) => newEntry(line))];
+}
+
 /** Puts marked words to use. Those of a line that is used already become what is used of it, others are new on the list. */
 export function withWords(paper: readonly PaperLine[], marked: readonly { entry: Entry; start: number; end: number }[], after: string | null): Entry[] {
   const fresh: Entry[] = [];
@@ -113,6 +124,21 @@ export function wordsTouched(line: Take, from: number, to: number): { from: numb
 
 export const textOfLine = (line: Pick<Take, 'words'>): string => line.words.map((w) => w.text.trim()).join(' ');
 
+/** What the timeline will look like when nobody chooses a shape. As long as no line is chosen, all recordings on the left count. */
+export function usualShape(project: Pick<Project, 'assets' | 'kind'>, paper: readonly PaperLine[], scripts: readonly Script[], open: Sequence): string {
+  const used = paper.filter(isUsed);
+  const { width, height, recorded } = paperShape(project, used.length ? used : scripts.map(({ asset }) => ({ id: asset.id, assetId: asset.id, start: 0, end: asset.duration })), open);
+  const named = Object.entries(ASPECTS).find(([, a]) => a.width * height === a.height * width)?.[0];
+  return `${recorded ? 'As recorded' : 'As the open timeline'}, ${named ?? `${width} × ${height}`}`;
+}
+
+/** What the rules did, in words. */
+export function whatCame({ lines, leftOut, noRoom, seconds }: Pick<CommandOutput<'first_cut'>, 'lines' | 'leftOut' | 'noRoom' | 'seconds'>): string {
+  if (noRoom) return 'Whole stretches that say the most, going by their wording, in the order they were recorded. Click a line on the left to take it in as well.';
+  const told = noRoom === undefined ? `${plural(lines, 'line')} in the order they were recorded.` : `There is room for all of it: ${plural(lines, 'line')}, ${clock(seconds)}.`;
+  return `${told} ${leftOut ? `${plural(leftOut, 'line')} left out, with the reason. Take back what you need.` : 'Nothing was said twice.'}`;
+}
+
 /** Lines that were left out go behind the used line that comes before them in the same recording, so that they can be judged and taken back there. */
 export function weave<T extends { assetId: string; start: number }>(used: readonly T[], left: readonly T[]): T[] {
   const out = [...used];
@@ -121,12 +147,6 @@ export function weave<T extends { assetId: string; start: number }>(used: readon
     out.splice(before ? out.indexOf(before) + 1 : 0, 0, line);
   }
   return out;
-}
-
-/** What is heard of each line, for showing which one is on. A piece without a cut in it can carry several lines. */
-export function heardIn(pieces: readonly Piece[], paper: readonly PaperLine[]): { id: string; assetId: string; start: number; end: number }[] {
-  const begins = new Map(paper.map((l) => [l.id, l.start]));
-  return pieces.flatMap(({ assetId, start, end, lines }) => lines.map((id, i) => ({ id, assetId, start: i ? begins.get(id)! : start, end: i < lines.length - 1 ? begins.get(lines[i + 1]!)! : end })));
 }
 
 export interface Row {

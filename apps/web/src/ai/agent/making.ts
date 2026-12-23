@@ -20,6 +20,7 @@ import { lookForPeople, severalSpeak, whoNow } from '../who';
 import { ledTo, mustBeKnown } from './addresses';
 import { episodeList } from './podcast';
 import { id, short, tool, type Hands } from './tool';
+import { telling } from './waiting';
 
 const CAPABILITIES = Object.keys(CAPABILITY_NAMES) as [Capability, ...Capability[]];
 const capability = z.enum(CAPABILITIES);
@@ -267,7 +268,7 @@ export const makingTools = [
     description: 'Waits until media that is being made is ready, and says how each one turned out. Only wait when you need the result to go on; placeholders fill themselves.',
     input: z.object({ jobIds: z.array(id).max(40).optional().describe('Leave out for everything being made in this project.'), seconds: z.number().min(5).max(900).default(300) }),
     title: () => 'Waiting for media',
-    async run({ jobIds, seconds }, { signal }) {
+    async run({ jobIds, seconds }, { signal, say }) {
       const { id: projectId } = getProject();
       const jobs = () => useApp.getState().jobs;
       const ids = jobIds ?? Object.values(jobs()).filter((j) => j.projectId === projectId && (j.status === 'queued' || j.status === 'running') && j.kind !== 'export').map((j) => j.id);
@@ -275,7 +276,7 @@ export const makingTools = [
       const unknown = ids.find((jobId) => !jobs()[jobId]);
       if (unknown) throw new ApiFailure('not_found', `There is no job "${unknown}".`, undefined, 404);
       const enough = AbortSignal.any([signal, AbortSignal.timeout(seconds * 1000)]);
-      await Promise.allSettled(ids.map((jobId) => jobDone(jobId, enough)));
+      await telling(say, () => Promise.allSettled(ids.map((jobId) => jobDone(jobId, enough))), () => ids.map((jobId) => jobs()[jobId]));
       signal.throwIfAborted();
       await Promise.allSettled(ids.map(async (jobId) => {
         const { assetId, assetIds = assetId ? [assetId] : [], status } = jobs()[jobId]!;

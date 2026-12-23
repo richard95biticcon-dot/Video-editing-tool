@@ -161,6 +161,11 @@
 .words strong {
   font-weight: 650;
 }
+.words blockquote {
+  margin: 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--line-strong);
+}
 .words code,
 .words pre {
   font-family: var(--mono);

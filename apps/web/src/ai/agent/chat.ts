@@ -20,6 +20,7 @@ import { abilityNews, clientBlock, editorBlock, NOTHING_SEEN, rulesNews, seenAft
 import { describeFile } from './reading';
 import { inSentences, planFirst, short, type Hands, type Plan, type Suggestion } from './tool';
 import { call, titleOf, toolbox } from './toolbox';
+import { telling } from './waiting';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // What the person sees
@@ -122,13 +123,14 @@ function recap(items: Item[]): string {
     if (item.type === 'pause') return ['(You were interrupted here, before you were done.)'];
     if (item.type === 'plan') return [`(Your plan, ${item.answer === 'yes' ? 'agreed' : 'not agreed'}: ${item.plan.title}. ${item.plan.steps.join(' ')})`];
     if (item.type === 'lesson') return [`(You asked whether to remember "${item.rule}" for the brand. ${{ open: 'Not answered yet.', yes: 'They said yes.', no: 'They said no.' }[item.answer]})`];
-    return item.type === 'step' && item.state === 'ok' ? [`(You did: ${item.title})`] : [];
+    if (item.type !== 'step') return [];
+    return item.state === 'ok' ? [`(You did: ${item.title})`] : item.state === 'stopped' ? [`(Not finished: ${item.title})`] : [];
   });
   const text = unmarked(lines.join('\n'));
   return text.length > 7000 ? `…${text.slice(-7000)}` : text;
 }
 const earlier = (said: string): string => said && `<earlier_chat>\nThis conversation was continued after a break. What was said before, for reference:\n${said}\n</earlier_chat>`;
-const begun = (done: string): string => done && `<begun>\nYou were interrupted while you worked on this. It is done already, so look at how far it got and go on from there:\n${done}\n</begun>`;
+const begun = (done: string): string => done && `<begun>\nYou were interrupted while you worked on this. Look at how far it got and go on from there, so that nothing is made or paid for twice:\n${done}\n</begun>`;
 
 // ---------------------------------------------------------------------------------------------------------------------
 // What Claude has seen
@@ -483,10 +485,13 @@ async function act(calls: BetaToolUseBlock[], steps: Map<string, number>, hands:
       continue;
     }
     const title = titleOf(name, input);
+    const say = (how: string) => set({ doing: `${title}, ${how}` });
     change(step, { state: 'busy' });
     set({ doing: title });
+    // When the page is loaded again in the middle of this, Claude has to know what was done before it.
+    keep();
     try {
-      const { text, pictures = [], clipIds, at, sequenceId = getSequence().id } = await call(name, input, hands);
+      const { text, pictures = [], clipIds, at, sequenceId = getSequence().id } = await telling(say, () => call(name, input, { ...hands, say }));
       const images = await Promise.all(pictures.map(picture));
       mind!.seen = seenAfter(mind!.seen, name, input);
       results.push({ type: 'tool_result', tool_use_id, content: [{ type: 'text', text }, ...images] });

@@ -23,9 +23,15 @@ export function chaptersOf(seq: Sequence, { from, to }: { from: number; to: numb
   // Of two on the same frame the one with a name counts.
   const marks = seq.markers.filter((m) => m.kind === 'chapter' && m.at < to).sort((a, b) => a.at - b.at || a.name.length - b.name.length).filter((m, i, all) => m.at !== all[i + 1]?.at);
   // One that had begun before the stretch goes on in it.
-  const [first, ...rest] = marks.map((m, i): Chapter => ({ start: Math.max(0, m.at - from) / rate, title: m.name.trim() || `Chapter ${i + 1}` })).filter((_, i, all) => all[i + 1]?.start !== 0);
+  const [first, ...rest] = marks.map((m, i): Chapter => ({ start: Math.max(0, m.at - from) / rate, title: m.name.replace(/\s+/g, ' ').trim() || `Chapter ${i + 1}` })).filter((_, i, all) => all[i + 1]?.start !== 0);
   if (!first) return [];
   return first.start < AT_ONCE ? [{ ...first, start: 0 }, ...rest] : [{ start: 0, title: OPENING }, first, ...rest];
+}
+
+/** A first name for one that begins where this is said: the first sentence, as far as a line holds it. */
+export function chapterTitle(said: string): string {
+  const sentence = /^.*?[.!?…](?=\s|$)/su.exec(said)?.[0] ?? said;
+  return (/^.{1,60}(?=\s|$)/su.exec(sentence)?.[0] ?? sentence.slice(0, 60)).replace(/[\s.,;:!…–—-]+$/u, '');
 }
 
 /** The second that is named for it. A frame or two before a full second still counts as that one. */

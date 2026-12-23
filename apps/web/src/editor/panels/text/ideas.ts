@@ -1,12 +1,11 @@
 /** Words for titles that are one click away without any AI: from what is said in the video, from the product, and from the marketing library. */
-import { sentences, timelineReactions, timelineWords, type ClipCandidate, type Project, type Sequence, type Transcripts } from '@cutroom/core';
+import { saidLines, sentences, timelineReactions, timelineWords, type ClipCandidate, type Project, type SaidLine, type Sequence, type Transcripts } from '@cutroom/core';
 import { CLIP_CTAS, CTAS, checkCompliance, fillSlots, hooksFor } from '@cutroom/core/marketing';
 import { factsOf, type Facts } from '../../../studios/ads/craft/facts';
 import { libraryLines } from '../../../studios/ads/craft/hooks';
 import { endings } from '../../../studios/ads/craft/script';
 import { countWords, sameLine, upper } from '../../../studios/ads/craft/wording';
 import { headlinesFrom } from '../../../studios/clips/finder';
-import { reactionBetween, type Line } from '../../../studios/clips/moments';
 
 export type Purpose = 'hook' | 'offer' | 'cta';
 
@@ -42,16 +41,11 @@ function distinct(ideas: Idea[], limit: number): Idea[] {
 }
 
 /** Everything said on the timeline, sentence by sentence. */
-export function spokenLines(project: Project, seq: Sequence, transcripts: Transcripts): Line[] {
-  const reactions = timelineReactions(project, seq, transcripts);
-  return sentences(timelineWords(project, seq, transcripts)).map((s, i, all) => ({
-    text: s.text, start: s.start, end: s.end, speaker: s.speaker, words: s.words.length, gap: i ? Math.max(0, s.start - all[i - 1]!.end) : s.start, level: null,
-    reaction: reactionBetween(reactions, s, all[i + 1]),
-  }));
-}
+export const spokenLines = (project: Project, seq: Sequence, transcripts: Transcripts): SaidLine[] =>
+  saidLines(sentences(timelineWords(project, seq, transcripts)), timelineReactions(project, seq, transcripts));
 
 /** Headlines of the clip that is open, then of the moments found so far, then lines from the timeline itself. */
-function fromVideo(candidates: ClipCandidate[], sequenceId: string, lines: Line[]): Idea[] {
+function fromVideo(candidates: ClipCandidate[], sequenceId: string, lines: SaidLine[]): Idea[] {
   const open = candidates.filter((c) => c.sequenceId === sequenceId);
   const kept = candidates.filter((c) => !open.includes(c) && c.status !== 'rejected').sort((a, b) => b.score - a.score).slice(0, 5);
   const said = lines.length ? headlinesFrom(lines, { from: 0, to: lines.length - 1 }, 6) : [];
@@ -123,7 +117,7 @@ const clipAsks = (): Idea[] => distinct(CTAS.filter((c) => CLIP_CTAS.includes(c.
 export type About = Pick<Project, 'kind' | 'ad' | 'clip' | 'activeSequenceId'>;
 
 /** Ideas for one purpose, in groups that say where they come from. `typed` is what the person said it is about. */
-export function localIdeas(purpose: Purpose, { kind, ad, clip, activeSequenceId }: About, lines: Line[], typed = ''): IdeaGroup[] {
+export function localIdeas(purpose: Purpose, { kind, ad, clip, activeSequenceId }: About, lines: SaidLine[], typed = ''): IdeaGroup[] {
   const facts = factsOf(ad.product);
   const known = facts.slots.product.length > 0;
   const selling = kind === 'ad' || known;

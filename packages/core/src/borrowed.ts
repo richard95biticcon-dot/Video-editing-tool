@@ -94,6 +94,8 @@ const CUES: [role: BeatRole, signs: RegExp][] = [
   ['benefit', /^(?:number )?(?:one|two|three|four|five)[.,:]|\b(?:finally|no more|not \w+ (?:any ?more)|any ?more|without|so you (?:can|wake|never|get)|now (?:my|i|you)|you can|feels?|easier|faster|softer|lighter|tastes?|rested|was gone|is gone|nothing left|mine again|straight|small enough)\b/gi],
 ];
 const ASKS = /\b(?:tap|click|swipe|shop|order|get yours|link|sign up|download|visit|website|below|bio|check(?: it)? out|checkout|have a look|try (?:it|them)|pick your|start your|learn more|\w+\.(?:com|co|shop))\b/i;
+/** Whether a line asks the viewer to do something, the way ads end. Only a sign near the end of what is said. */
+export const asksForIt = (text: string): boolean => ASKS.test(text);
 
 /** In which part of a film a role usually stands. A sign of it elsewhere counts for less. */
 const USUAL: Partial<Record<BeatRole, [from: number, to: number]>> = { problem: [0, 0.5], agitate: [0.05, 0.55], story: [0, 0.55], turn: [0.1, 0.6], proof: [0.35, 1], offer: [0.4, 1], benefit: [0.25, 1] };

@@ -92,6 +92,7 @@ export function remove(ripple: boolean): void {
   const { selection, focus } = useProjectStore.getState();
   if (focus?.type === 'transition') run('set_transition', { clipIds: [focus.clipId], type: null, where: focus.where });
   else if (focus?.type === 'marker') run('remove_markers', { markerIds: [focus.id] });
+  else if (focus?.type === 'key') run('remove_keyframes', { clipId: focus.clipId, path: focus.path, at: seconds(focus.t) });
   else if (selection.length) run('delete_clips', { clipIds: selection, ripple: ripple ? 'all' : 'none', ...alone() });
   else {
     const seq = getSequence();
@@ -130,7 +131,9 @@ export function duplicate(): void {
 let clipboard: { from: Sequence; sequences: Record<string, Sequence> } | null = null;
 
 export const canPaste = (): boolean => clipboard !== null;
-export const copiedClips = (): Clip[] => clipboard?.from.tracks.flatMap((t) => t.clips) ?? [];
+const copiedClips = (): Clip[] => clipboard?.from.tracks.flatMap((t) => t.clips) ?? [];
+/** The copied clip whose look can be given to others: the picture of a shot, and not its sound, where there is one. */
+export const copiedLook = (): Clip | undefined => copiedClips().find((c) => c.kind !== 'audio') ?? copiedClips()[0];
 
 function keep(project: Project, seq: Sequence, which: (clip: Clip) => boolean): void {
   const from = { ...seq, markers: [], tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter(which) })) };
@@ -168,7 +171,7 @@ export function paste(mode: 'place' | 'insert' | 'overwrite' = 'place'): void {
 }
 
 export function pasteAttributes(what?: CommandInput<'paste_attributes'>['what']): void {
-  const source = copiedClips()[0];
+  const source = copiedLook();
   const clipIds = selectedIds();
   if (!source || !clipIds.length || !findClip(getSequence(), source.id)) {
     toast('Copy one clip on this timeline, select the others, then paste its look.');
@@ -255,6 +258,41 @@ export function toggleEnabled(): void {
 export function toggleMuted(): void {
   const sounds = meantNow().heard.flat();
   if (sounds.length) run('set_audio', { clipIds: sounds.map((c) => c.id), muted: !sounds[0]!.audio.muted });
+}
+
+/** Louder or quieter than now, every sound from where it is. */
+export function louder(by: number): void {
+  const sounds = meantNow().heard.flat();
+  if (sounds.length) run('set_audio', { clipIds: sounds.map((c) => c.id), volumeBy: by }, { coalesce: 'louder' });
+  else toast('Nothing is heard here. Select a clip with sound first.');
+}
+
+export function group(): void {
+  const { selection } = useProjectStore.getState();
+  if (selection.length < 2) toast('Select two clips or more to group them.');
+  else if (run('link_clips', { clipIds: selection, action: 'group' })) toast(`${selection.length} clips are one group now. They are selected and moved together.`);
+}
+
+export function ungroup(): void {
+  const ids = selectedIds();
+  if (ids.some((id) => findClip(getSequence(), id)!.clip.groupId)) run('link_clips', { clipIds: ids, action: 'ungroup' });
+  else toast('Select a clip of a group first.');
+}
+
+/** Ties clips together, such as a picture and its sound, or releases those that are. */
+export function toggleLink(): void {
+  const ids = selectedIds();
+  const tied = ids.some((id) => findClip(getSequence(), id)!.clip.linkId);
+  if (tied || ids.length > 1) run('link_clips', { clipIds: ids, action: tied ? 'unlink' : 'link' });
+  else toast('Select two clips or more to link them.');
+}
+
+export function nest(): void {
+  const [clipIds, seq] = [selectedIds(), getSequence()];
+  const pictures = clipIds.map((id) => findClip(seq, id)!.clip).filter((c) => c.kind !== 'audio');
+  if (!pictures.length) return void toast('Select clips with a picture first.');
+  const made = run('nest_clips', { clipIds, name: pictures.length > 1 ? 'Nested clips' : pictures[0]!.name });
+  if (made) select([made.output.clipId]);
 }
 
 /** Adds a plain dissolve at the cut nearest to the playhead, or at the start of the selected clips. */

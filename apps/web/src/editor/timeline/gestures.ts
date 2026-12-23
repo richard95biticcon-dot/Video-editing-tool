@@ -1,6 +1,7 @@
 /** Everything the mouse can do on the timeline. Each drag previews by running the real command, so letting go never surprises. */
-import { allClips, clipEnd, findClip, isKeptClosed, sourceSpan, withPartners, type Clip, type Track } from '@cutroom/core';
-import type { PointerEvent as ReactPointerEvent } from 'react';
+import { allClips, clipEnd, findClip, isKeptClosed, sampleKeyframes, sourceSpan, withPartners, type Clip, type Keyframe, type Track } from '@cutroom/core';
+import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
+import { useKeyChoice } from '../../keys/store';
 import { dragPointer, type Handlers } from '../../lib/pointer';
 import { printCombo } from '../../lib/shortcuts';
 import { toast } from '../../state/app';
@@ -8,6 +9,7 @@ import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, re
 import { currentFrame, seek } from '../../state/transport';
 import { useView } from '../../state/view';
 import { selectForward } from '../actions';
+import { openClip } from '../openClip';
 import { meant, pickedWith } from '../pairs';
 import { edgeOf, joined } from '../panels/transitions/cuts';
 import { canPart, cutAt, leadAt, trimEdit, type Side, type Subject } from '../trim/cut';
@@ -16,7 +18,7 @@ import { yToLevel } from './ClipPicture';
 import { snap, snapPoints } from './geometry';
 import { clearDragUi, contentY, edgeScroll, frameAt, laneX, ppf, secondsOf, signed, trackAt, useDragUi } from './view';
 
-type Down = ReactPointerEvent<HTMLElement>;
+type Down = ReactPointerEvent<HTMLElement | SVGElement>;
 
 /** How close, in pixels, an edge has to come before it sticks. */
 const REACH = 9;
@@ -53,6 +55,12 @@ export function pressClip(e: Down, clip: Clip, track: Track): void {
   if (tool === 'slide') return slide(e, clip);
   if (tool === 'roll') return moveCut(e, clip, laneX(e.clientX) / ppf() - clip.start < clip.duration / 2 ? 'start' : 'end', true);
   moveClips(e, clip, track, true);
+}
+
+/** On the body of a clip. Its ends open the trimming view, and what else can be taken hold of there means something of its own. */
+export function doubleClick(e: ReactMouseEvent<HTMLElement>, clip: Clip): void {
+  const handle = (e.target as Element).closest('[data-part], [data-point], button');
+  if (!handle && useView.getState().tool === 'select' && !e.shiftKey && !e.altKey && !command(e)) openClip(clip, frameAt(e.clientX));
 }
 
 const moveClips = (e: Down, clip: Clip, track: Track, choose: boolean): void => dragPointer(e, movingClips(e, clip, track, choose));
@@ -279,24 +287,37 @@ function blade(e: Down, clip: Clip, track: Track): void {
 // ---------------------------------------------------------------------------------------------------------------------
 // Sound
 
+const VOLUME = 'audio.volume';
+const half = (db: number): number => Math.round(db * 2) / 2;
+const inRange = (db: number): number => Math.min(12, Math.max(-60, db));
+const spoken = (db: number): string => (db <= -60 ? 'Silent' : `${db > 0 ? '+' : ''}${db.toFixed(1)} dB`);
+const topOf = (e: Down): number => e.currentTarget.closest('[data-clip]')!.getBoundingClientRect().top;
+/** Alt adds a point, as in Resolve and Final Cut. Hands that know Premiere hold Ctrl or Command. */
+const addsPoint = (e: Down): boolean => e.altKey || (command(e) && useKeyChoice.getState().set === 'premiere');
+
+/** On the volume line of a clip. */
 export function dragLevel(e: Down, clip: Clip, height: number): void {
   if (e.button !== 0) return;
   const { track } = findClip(getSequence(), clip.id)!;
+  const { tool } = useView.getState();
+  const adds = tool === 'select' && addsPoint(e);
   // With a key held the press means "this one too", not the volume. With another tool it means what the tool does.
-  if (e.shiftKey || command(e) || useView.getState().tool !== 'select') return pressClip(e, clip, track);
+  if (!adds && (e.shiftKey || command(e) || tool !== 'select')) return pressClip(e, clip, track);
   e.stopPropagation();
   if (refuseLocked(track)) return;
   const own = pickedWith(getProject(), clip);
   if (!useProjectStore.getState().selection.includes(clip.id)) select(own.ids, 'replace', own.apart);
-  const top = (e.currentTarget.closest('[data-clip]') as HTMLElement).getBoundingClientRect().top;
+  if (adds) return addPoint(e, clip, height);
+  if (clip.keyframes[VOLUME]?.length) return dragPart(e, clip, track, height);
+  const top = topOf(e);
   const { selection, apart } = useProjectStore.getState();
   const ids = meant(getProject(), selection, apart).heard.flat().map((c) => c.id);
   const level = replaying(({ x, y }) => {
-    const db = Math.round(yToLevel(y - top, height) * 2) / 2;
+    const db = half(yToLevel(y - top, height));
     // Zero is where most clips belong, so it is a little sticky.
     const volume = Math.abs(db) < 0.8 ? 0 : db;
     updateGesture('set_audio', { clipIds: ids.includes(clip.id) ? ids : [clip.id], volume });
-    ui({ hint: { x, y, text: volume <= -60 ? 'Silent' : `${volume > 0 ? '+' : ''}${volume.toFixed(1)} dB` } });
+    ui({ hint: { x, y, text: spoken(volume) } });
   });
   // The line lies where one takes hold of a clip. Up and down is the volume, sideways is the clip.
   dragPointer(e, { ...level, start: (m) => (Math.abs(m.dx) > Math.abs(m.dy) ? movingClips(e, clip, track, false) : level.start?.(m)) });
@@ -315,22 +336,63 @@ export function dragFade(e: Down, clip: Clip, side: 'in' | 'out'): void {
   });
 }
 
-/** Drags one point of a drawn volume line. */
-export function dragVolumeKey(e: Down, clip: Clip, index: number, height: number): void {
+const draw = (clip: Clip, keys: readonly Keyframe[]) => ({ clipId: clip.id, path: VOLUME, keys: keys.map((k) => ({ ...k, t: secondsOf(k.t) })) });
+const focusPoint = (clip: Clip, t: number): void => setFocus({ type: 'key', clipId: clip.id, path: VOLUME, t });
+
+/** Pulls one of these points of the volume line to another place. With Shift it keeps its time or its volume, whichever it is moved less in. */
+function pullPoint(e: Down, clip: Clip, keys: readonly Keyframe[], index: number, height: number, click: () => void): void {
+  const key = keys[index]!;
+  const top = topOf(e);
+  const moved = travel(e);
+  gesture(e, ({ x, y, dx, dy, event }) => {
+    const sideways = Math.abs(dx) > Math.abs(dy);
+    const t = event.shiftKey && !sideways ? key.t : Math.min((keys[index + 1]?.t ?? clip.duration) - 1, Math.max((keys[index - 1]?.t ?? -1) + 1, key.t + moved(x)));
+    const v = event.shiftKey && sideways ? key.v : half(yToLevel(y - top, height));
+    updateGesture('set_keyframes', draw(clip, keys.map((k, i) => (i === index ? { ...k, t, v } : k))));
+    focusPoint(clip, t);
+    ui({ hint: { x, y, text: spoken(v) } });
+  }, click);
+}
+
+/** Presses on a point of the volume line. A click brings the playhead there, and Delete then takes out the point, not the clip. */
+export function pressPoint(e: Down, clip: Clip, index: number, height: number): void {
   if (e.button !== 0) return;
   e.stopPropagation();
-  const keys = clip.keyframes['audio.volume']!;
-  const key = keys[index]!;
-  const top = (e.currentTarget.closest('[data-clip]') as HTMLElement).getBoundingClientRect().top;
-  const moved = travel(e);
-  gesture(e, ({ x, y }) => {
-    const t = Math.min((keys[index + 1]?.t ?? clip.duration) - 1, Math.max((keys[index - 1]?.t ?? -1) + 1, key.t + moved(x)));
-    const v = Math.round(yToLevel(y - top, height) * 2) / 2;
-    updateGesture('set_keyframes', {
-      clipId: clip.id, path: 'audio.volume', keys: keys.map((k, i) => ({ t: secondsOf(i === index ? t : k.t), v: i === index ? v : k.v, ease: k.ease })),
-    });
-    ui({ hint: { x, y, text: `${v.toFixed(1)} dB` } });
-  }, () => seek(clip.start + key.t));
+  if (refuseLocked(findClip(getSequence(), clip.id)!.track)) return;
+  const keys = clip.keyframes[VOLUME]!;
+  const own = pickedWith(getProject(), clip);
+  if (!useProjectStore.getState().selection.includes(clip.id)) select(own.ids, 'replace', own.apart);
+  pullPoint(e, clip, keys, index, height, () => {
+    seek(clip.start + keys[index]!.t);
+    focusPoint(clip, keys[index]!.t);
+  });
+}
+
+/** A new point where the line was pressed, at the volume it has there. Held on to, it can be pulled to its place at once. */
+function addPoint(e: Down, clip: Clip, height: number): void {
+  const t = Math.min(clip.duration - 1, Math.max(0, Math.round(laneX(e.clientX) / ppf()) - clip.start));
+  const drawn = clip.keyframes[VOLUME] ?? [];
+  const point: Keyframe = { t, v: Math.round(sampleKeyframes(drawn, t, clip.audio.volume) * 10) / 10, ease: 'inOut' };
+  const keys = [...drawn.filter((k) => k.t !== t), point].sort((a, b) => a.t - b.t);
+  pullPoint(e, clip, keys, keys.indexOf(point), height, () => {
+    if (run('set_keyframes', draw(clip, keys))) focusPoint(clip, t);
+  });
+}
+
+/** Pulls the volume line up or down between two points, and both points with it. */
+function dragPart(e: Down, clip: Clip, track: Track, height: number): void {
+  const keys = clip.keyframes[VOLUME]!;
+  const at = laneX(e.clientX) / ppf() - clip.start;
+  const next = keys.findIndex((k) => k.t > at);
+  const held = next < 0 ? [keys.length - 1] : next === 0 ? [0] : [next - 1, next];
+  const top = topOf(e);
+  const from = yToLevel(e.clientY - top, height);
+  const pull = replaying(({ x, y }) => {
+    const by = half(yToLevel(y - top, height) - from);
+    updateGesture('set_keyframes', draw(clip, keys.map((k, i) => (held.includes(i) ? { ...k, v: inRange(k.v + by) } : k))));
+    ui({ hint: { x, y, text: held.length > 1 ? `${by > 0 ? '+' : ''}${by.toFixed(1)} dB on both points` : spoken(inRange(keys[held[0]!]!.v + by)) } });
+  });
+  dragPointer(e, { ...pull, start: (m) => (Math.abs(m.dx) > Math.abs(m.dy) ? movingClips(e, clip, track, false) : pull.start?.(m)) });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

@@ -190,6 +190,125 @@ describe('the first cut', () => {
   });
 });
 
+describe('the shape of a cut on paper', () => {
+  const frame = ({ seq }: Editor) => [seq.width, seq.height, seq.fps];
+  const lines = (...of: [string, string[], number][]) => ({ lines: of.map(([assetId, all, i]) => ({ assetId, ...range(all, i) })) });
+  const at25 = (e: Editor) => (e.project = { ...e.project, assets: { ...e.project.assets, ast_wide: { ...e.project.assets.ast_wide!, width: 1280, height: 720, fps: 25 } } });
+
+  it('is that of the recording, also when an upright clip is open', () => {
+    const e = editor();
+    at25(e);
+    e.run('add_clip', { assetId: 'ast_tall' });
+    e.run('set_sequence', { placement: 'ig-reels' });
+    e.run('set_paper_cut', lines(['ast_wide', WIDE, 1], ['ast_wide', WIDE, 2]));
+    const built = e.run<{ width: number; height: number; fps: number }>('build_paper_cut', {});
+    expect(frame(e)).toEqual([1920, 1080, 25]);
+    expect(built).toMatchObject({ width: 1920, height: 1080, fps: 25 });
+    expect(e.seq.placement).toBeUndefined();
+    expect(e.track('main').clips.every((c) => c.fit === 'cover')).toBe(true);
+  });
+
+  it('is another one when somebody chooses it, and keeps the place it runs in when that takes it', () => {
+    const e = editor();
+    at25(e);
+    e.run('add_clip', { assetId: 'ast_tall' });
+    e.run('set_sequence', { placement: 'ig-reels' });
+    e.run('set_paper_cut', lines(['ast_wide', WIDE, 1]));
+    e.run('build_paper_cut', { aspect: '9:16' });
+    expect(frame(e)).toEqual([1080, 1920, 25]);
+    expect(e.seq.placement).toBe('ig-reels');
+    e.run('build_paper_cut', { aspect: '1:1' });
+    expect(frame(e)).toEqual([1080, 1080, 25]);
+  });
+
+  it('goes for an empty timeline that is filled as well, and is decided then', () => {
+    const e = editor();
+    at25(e);
+    e.project = { ...e.project, sequences: { [e.seq.id]: { ...e.seq, asShot: true, placement: 'ig-reels' } } };
+    expect(frame(e)).toEqual([1080, 1920, 30]);
+    e.run('set_paper_cut', lines(['ast_wide', WIDE, 1], ['ast_tall', TALL, 0]));
+    e.run('build_paper_cut', {});
+    expect(Object.keys(e.project.sequences)).toHaveLength(1);
+    expect(frame(e)).toEqual([1920, 1080, 25]);
+    expect([e.seq.asShot, e.seq.placement]).toEqual([undefined, undefined]);
+  });
+
+  it('is that of the recording that is heard the most', () => {
+    const e = editor();
+    e.run('set_paper_cut', lines(['ast_wide', WIDE, 2], ['ast_tall', TALL, 0], ['ast_tall', TALL, 1]));
+    e.run('build_paper_cut', {});
+    expect(frame(e)).toEqual([1080, 1920, 30]);
+    const [first, ...others] = paper(e).map((l) => l.id);
+    e.run('set_paper_cut', { lines: [{ id: first }, ...others.map((id) => ({ id, out: 'Too slow' }))] });
+    e.run('build_paper_cut', {});
+    expect(frame(e)).toEqual([1920, 1080, 30]);
+  });
+
+  it('stays as it is for an ad and for a voice without a picture', () => {
+    const ad = editor();
+    ad.project = { ...ad.project, kind: 'ad' };
+    ad.run('set_paper_cut', lines(['ast_wide', WIDE, 1]));
+    ad.run('build_paper_cut', {});
+    expect(frame(ad)).toEqual([1080, 1920, 30]);
+    const voice = new Editor({ transcripts: { ast_voice: transcript('ast_voice', ...TALL) } });
+    voice.run('set_sequence', { aspect: '4:5' });
+    voice.run('first_cut', { assetIds: ['ast_voice', 'ast_still'] });
+    expect(frame(voice)).toEqual([1080, 1350, 30]);
+  });
+});
+
+describe('a first cut of a certain length', () => {
+  const TALK = [
+    'Welcome back to the show and thanks for listening again today.', 'We sell rolls and buns and also some cakes on a Saturday.', 'The van is parked behind the house next to the two bins.',
+    'I had eleven pounds in the bank', 'I had eleven pounds in the bank and four people to pay.', 'I sat all of them down at six in the morning.', 'Nobody left, not one of them.',
+    'The shop has a door and a small window at the side.', 'There is a tree in front of the van and also a bench.', 'The bench is made of wood and it stands in the sun.',
+  ];
+  const talk = (kind: 'clip' | 'ad' = 'clip') => {
+    const e = new Editor({ transcripts: { ast_wide: transcript('ast_wide', ...TALK) } });
+    e.project = { ...e.project, kind };
+    return e;
+  };
+  type Cut = { lines: number; leftOut: number; noRoom?: number; seconds: number; dropped: { text: string; why: string }[] };
+
+  it('keeps what says the most, and the rest stays on the list with the reason', () => {
+    const e = talk();
+    const before = e.project.paper;
+    const cut = e.run<Cut>('first_cut', { assetIds: ['ast_wide'], seconds: 10, build: false });
+    expect(cut.seconds).toBeLessThanOrEqual(10);
+    expect(cut).toMatchObject({ lines: 3, leftOut: 7, noRoom: 6, dropped: [{ text: 'I had eleven pounds in the bank', why: 'False start' }] });
+    expect(paper(e).map((l) => l.out ?? 'used')).toEqual(['A greeting or an advert', 'No room for it', 'No room for it', 'False start', 'used', 'used', 'used', 'No room for it', 'No room for it', 'No room for it']);
+    expect(undo(e.project, e.history)!.project.paper).toEqual(before);
+    e.run('build_paper_cut', {});
+    expect(said(e)).toBe(TALK.slice(4, 7).join(' '));
+    expect(sequenceDuration(e.seq) / 30).toBeCloseTo(cut.seconds, 0);
+  });
+
+  it('counts what is heard, without pauses and stumbles, and takes everything when there is room', () => {
+    const e = talk();
+    const all = e.run<Cut>('first_cut', { assetIds: ['ast_wide'], build: false });
+    expect(all.noRoom).toBeUndefined();
+    expect(e.run<Cut>('first_cut', { assetIds: ['ast_wide'], seconds: Math.ceil(all.seconds), build: false })).toMatchObject({ lines: all.lines, noRoom: 0, seconds: all.seconds });
+    // With every pause kept, fewer lines fit into the same time.
+    const [tight, loose] = [0.1, null].map((maxPause) => e.run<Cut>('first_cut', { assetIds: ['ast_wide'], seconds: 20, maxPause, build: false }));
+    expect(tight!.lines).toBeGreaterThan(loose!.lines);
+    expect(loose!.seconds).toBeLessThanOrEqual(20);
+  });
+
+  it('builds the timeline in the same step', () => {
+    const e = talk();
+    const cut = e.run<Cut & { width: number }>('first_cut', { assetIds: ['ast_wide'], seconds: 10 });
+    expect(cut).toMatchObject({ lines: 3, width: 1920 });
+    expect(sequenceDuration(e.seq) / 30).toBeLessThanOrEqual(10);
+    expect(e.history.past).toHaveLength(1);
+  });
+
+  it('names a button for a person and a tool for the AI', () => {
+    const hint = (actor: 'ai' | 'human') => { try { talk().run('build_paper_cut', {}, { actor }); } catch (error) { return (error as CommandError).hint; } };
+    expect(hint('human')).toContain('"Suggest a first cut"');
+    expect(hint('ai')).toContain('set_paper_cut');
+  });
+});
+
 describe('repeats on the timeline', () => {
   it('go, and everything behind them closes up', () => {
     const e = editor();

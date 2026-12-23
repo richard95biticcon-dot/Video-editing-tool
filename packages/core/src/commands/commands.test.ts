@@ -327,6 +327,41 @@ describe('putting something else in a clip', () => {
     e.run('replace_media', { insteadOf: 'ast_wide', assetId: 'ast_tall' }, { actor: 'ai' });
     expect(e.lastNotes.join(' ')).toContain(`the plan names it for ${beats[0]!.id}`);
   });
+
+  it('tells the AI which words nobody can read on the new picture', () => {
+    const plain = (color: string) => ({ colors: color.repeat(64), busy: '0'.repeat(64) });
+    const e = new Editor();
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_still: { ...e.project.assets.ast_still!, tones: plain('1d3b2a') }, ast_pale: { ...e.project.assets.ast_still!, id: 'ast_pale', name: 'pale.png', tones: plain('e8eef2') } } };
+    const { clipId: shot } = e.run('add_clip', { assetId: 'ast_still', duration: 4 });
+    const title = (text: string, at: number, style = {}) => e.run('add_text', { text, at, duration: 1, preset: 'headline', style: { fill: '#ffffff', ...style } }).clipId;
+    const [lost] = [title('warm by *noon*', 0), title('on a label', 1, { box: { mode: 'line', color: '#101010' } }), title('later', 8)];
+
+    e.run('replace_media', { clipIds: [shot], assetId: 'ast_pale' }, { actor: 'ai' });
+    expect(e.lastNotes).toEqual([`Hard to read on it: ${lost} "warm by noon". make_readable mends that.`]);
+    e.run('make_readable', { clipIds: [lost] }, { actor: 'ai' });
+    e.run('replace_media', { clipIds: [shot], assetId: 'ast_pale' }, { actor: 'ai' });
+    expect(e.lastNotes).toEqual([]);
+  });
+
+  it('says the same of a picture that is laid under words, and nothing to a person, who sees it', () => {
+    const e = new Editor();
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_still: { ...e.project.assets.ast_still!, tones: { colors: 'e8eef2'.repeat(64), busy: '0'.repeat(64) } } } };
+    e.run('add_clip', { assetId: 'ast_wide', to: 4 });
+    e.run('add_text', { text: 'warm by noon', at: 0, duration: 2, preset: 'headline', style: { fill: '#ffffff' } });
+    const lay = (actor: 'human' | 'ai') => (e.run('add_clip', { assetId: 'ast_still', at: 0, duration: 4, role: 'broll' }, { actor }), e.lastNotes.join(' '));
+    expect(lay('human')).not.toContain('read');
+    expect(lay('ai')).toContain('"warm by noon". make_readable mends that.');
+  });
+
+  it('counts words as changed only when that can be seen: the second colour is for words between asterisks', () => {
+    const e = new Editor();
+    const style = { fill: '#101010', accent: '#f0f0f0', box: { mode: 'line', color: '#ffffff' } };
+    const [plain, picked] = ['Get yours', 'Get *yours*'].map((text, i) => e.run('add_text', { text, at: i, duration: 1, preset: 'headline', style }).clipId);
+    expect(e.run('make_readable', {})).toEqual({ changed: [picked], captions: false });
+    expect(e.clip(plain!).text!.style.accent).toBe('#101010');
+    e.run('make_readable', {});
+    expect(e.lastNotes).toEqual(['All of it can be read already.']);
+  });
 });
 
 describe('animation', () => {

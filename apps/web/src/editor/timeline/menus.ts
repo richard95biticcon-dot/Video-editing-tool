@@ -1,4 +1,4 @@
-import { TRANSITIONS, clipEnd, findClip, soundWithin, touching, type Asset, type Clip, type Track, type Transition } from '@cutroom/core';
+import { TRANSITIONS, clipEnd, findClip, soundWithin, touching, type Asset, type Clip, type CommandInput, type Track, type Transition } from '@cutroom/core';
 import { canMake } from '../../ai/generate';
 import { findMissing } from '../../foreign/store';
 import { againEntries } from '../../macros';
@@ -24,9 +24,10 @@ import { markFlaw } from '../inspector/BadSeconds';
 import { isMedia } from '../inspector/clips';
 import { changeEntries, voiceEntries } from '../inspector/doors';
 import { askNext } from '../inspector/NextShot';
+import { typeSpeed } from '../inspector/typeInto';
 import { musicEntries } from '../musicFit';
 import { studioEntries } from '../studioVoice';
-import { addChapter, addMarker, canPaste, copiedClips, copy, cut, duplicate, extendToPlayhead, freeze, markRange, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted } from '../actions';
+import { addChapter, addMarker, canPaste, copiedLook, copy, cut, duplicate, extendToPlayhead, freeze, group, markRange, nest, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted, ungroup } from '../actions';
 import { meant, pickedWith } from '../pairs';
 import { askReplacement, isReplaceable } from '../replace';
 import { fitInto, matchFrame, partFor } from '../sourceLink';
@@ -38,6 +39,10 @@ import { leadEntries, stepEntries } from './leads';
 import { nameMarker } from './naming';
 import { frameAt, secondsOf } from './view';
 
+/** What can be taken over of the look of another clip on its own. */
+const LOOK: [label: string, what: CommandInput<'paste_attributes'>['what']][] = [
+  ['Colour', ['color']], ['Place and size', ['frame', 'crop']], ['Effects', ['effects']], ['Motion', ['motion']], ['Keyframes', ['keyframes']], ['Mask', ['mask']], ['Border, shadow and letters', ['style']], ['Sound', ['audio']],
+];
 const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 4];
 
 export const transitionEntries = (choose: (id: string) => void, current?: string): MenuEntry[] =>
@@ -79,7 +84,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
   const { index } = findClip(getSequence(), clip.id)!;
   const previous = track.clips[index - 1];
   const joined = !!previous && clipEnd(previous) === clip.start;
-  const copied = copiedClips()[0];
+  const copied = copiedLook();
   const takes = [
     !!clip.takes && { label: 'Next take', shortcut: 'edit.take-on', run: () => switchTake() },
     !!clip.takes && { label: 'Previous take', shortcut: 'edit.take-back', run: () => switchTake(true) },
@@ -96,7 +101,10 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     { label: 'Cut', shortcut: 'edit.cut', run: cut },
     { label: 'Duplicate', shortcut: 'edit.duplicate', run: duplicate },
     isReplaceable(clip) && { label: 'Replace…', run: () => void askReplacement([clip.id, ...ids.filter((id) => id !== clip.id)]) },
-    { label: 'Paste look', shortcut: 'edit.paste-look', disabled: !copied || ids.includes(copied.id), why: 'Copy another clip first.', run: () => pasteAttributes() },
+    !copied || ids.includes(copied.id) ? { label: 'Paste look', shortcut: 'edit.paste-look', disabled: true, why: 'Copy another clip first.', run() {} } : { label: 'Paste look', items: [
+      { label: 'All of it', shortcut: 'edit.paste-look', run: () => pasteAttributes() }, 'line',
+      ...LOOK.map(([label, what]) => ({ label, run: () => pasteAttributes(what) })),
+    ] },
     ...againEntries(),
     'line',
     { label: 'With AI', tone: 'ai', clear: true, items: [...(many ? [] : aiEntries(clip, track, asset)), isMedia(clip) && { label: 'Background sound', tone: 'ai', run: () => askBackground(own) }, { label: 'Ask the AI about this clip', tone: 'ai', run: () => askCopilot('') }] },
@@ -104,7 +112,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
       ...SPEEDS.map((s): MenuEntry => ({ label: `${s * 100}%`, checked: !clip.ramp && clip.speed === s, run: () => void run('set_speed', { clipId: clip.id, speed: s }) })),
       'line',
       { label: 'Reverse', checked: clip.reversed, run: () => void run('set_speed', { clipId: clip.id, reversed: !clip.reversed }) },
-      { label: 'More speed settings', run: () => setView({ rightTab: 'inspector' }) },
+      { label: 'Type it in', shortcut: 'edit.speed', run: typeSpeed },
     ] },
     clip.kind === 'video' && !many && { label: 'Freeze this frame', shortcut: 'edit.freeze', disabled: !inside, why: 'The playhead is not inside this clip.', run: freeze },
     soundWithin(clip, project.assets) && !many && { label: 'Detach audio', shortcut: 'edit.detach', run: () => void run('detach_audio', { clipId: clip.id }) },
@@ -120,11 +128,11 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     ...studioEntries(spoken),
     ...musicEntries(spoken),
     'line',
-    many && { label: 'Group', run: () => void run('link_clips', { clipIds: ids, action: 'group' }) },
-    many && { label: 'Link', run: () => void run('link_clips', { clipIds: ids, action: 'link' }) },
-    !!clip.linkId && { label: 'Unlink', run: () => void run('link_clips', { clipIds: ids, action: 'unlink' }) },
-    !!clip.groupId && { label: 'Ungroup', run: () => void run('link_clips', { clipIds: ids, action: 'ungroup' }) },
-    track.kind === 'video' && { label: many ? 'Nest these clips' : 'Nest', run: () => void run('nest_clips', { clipIds: ids, name: many ? 'Nested clips' : clip.name }) },
+    many && { label: 'Group', shortcut: 'edit.group', run: group },
+    many && { label: 'Link', shortcut: 'edit.link', run: () => void run('link_clips', { clipIds: ids, action: 'link' }) },
+    !!clip.linkId && { label: 'Unlink', shortcut: 'edit.link', run: () => void run('link_clips', { clipIds: ids, action: 'unlink' }) },
+    !!clip.groupId && { label: 'Ungroup', shortcut: 'edit.ungroup', run: ungroup },
+    track.kind === 'video' && { label: many ? 'Nest these clips' : 'Nest', shortcut: 'edit.nest', run: nest },
     !!clip.sequenceId && { label: 'Open nested sequence', run: () => void run('activate_sequence', { sequenceId: clip.sequenceId! }) },
     !!clip.sequenceId && !many && { label: 'Take it apart', run: () => { const made = run('unnest_clip', { clipId: clip.id }); if (made) select(made.output.newClipIds); } },
     saveEntry(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),

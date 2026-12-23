@@ -4,7 +4,7 @@ import { Fragment, memo, useMemo, useState, type CSSProperties, type KeyboardEve
 import { clock, plural } from '../../lib/format';
 import { Button, Empty, IconButton, Input, Menu } from '../../ui';
 import { search } from '../panels/transcript/text';
-import { asTheyAre, fatesOf, marksOf, newEntry, runsOf, withNew, withWords, wordsTouched, type Entry, type Script } from './lines';
+import { asTheyAre, fatesOf, marksOf, newEntry, runsOf, whyNot, withNew, withRest, withWords, wordsTouched, type Entry, type Script } from './lines';
 import { hear, stopHearing, useHearing } from './listening';
 import css from './paper.module.css';
 
@@ -86,14 +86,14 @@ function Recording({ script, paper, colors, query, reading, onWrite, onForget }:
   const fates = useMemo(() => fatesOf(script, paper), [script, paper]);
   const found = useMemo(() => (query.trim() ? new Set(search(script.words, query).flatMap(({ from, to }) => script.words.slice(from, to + 1).map((w) => w.index))) : null), [script, query]);
   const shown = lines.flatMap((line, i) => (!found || line.words.some((w) => found.has(w.index)) ? [i] : []));
-  const rest = lines.filter((_, i) => !fates[i]!.used.length && !fates[i]!.out);
+  const rest = lines.filter((_, i) => !fates[i]!.used.length && !whyNot(fates[i]!));
   return (
     <section>
       <h4>
         <span title={asset.name}>{asset.name}</span>
         <small>{clock(asset.duration)}{lines.length > 0 && `, ${plural(lines.length, 'line')}`}</small>
         <Menu align="end" trigger={<IconButton size="sm" label={`More for ${asset.name}`} icon={<Ellipsis size={14} />} />} entries={[
-          { label: rest.length === lines.length ? 'Use all of it' : 'Use the rest of it too', disabled: !rest.length, why: 'All of it is on the list already.', run: () => onWrite([...asTheyAre(paper), ...rest.map((line) => newEntry(line))]) },
+          { label: rest.length === lines.length ? 'Use all of it' : 'Use the rest of it too', disabled: !rest.length, why: 'All of it is on the list already.', run: () => onWrite(withRest(paper, script)) },
           { label: 'Use nothing of it', disabled: rest.length === lines.length, why: 'Nothing of it is on the list.', run: () => onWrite(asTheyAre(paper.filter((l) => l.assetId !== asset.id))) },
           'line',
           { label: 'Take the recording off this list', disabled: rest.length < lines.length, why: 'Some of its lines are in the cut.', run: () => onForget(asset.id) },
@@ -104,8 +104,8 @@ function Recording({ script, paper, colors, query, reading, onWrite, onForget }:
       <ol>
         {shown.map((i) => {
           const line = lines[i]!;
-          const { used, out } = fates[i]!;
-          return <Line key={line.words[0]!.index} id={keyOf(line)} line={line} marks={used.length ? marksOf(line.words, used) : ''} why={used.length ? undefined : out?.out} speaker={line.speaker !== lines[i - 1]?.speaker || found ? line.speaker : undefined} color={line.speaker && colors.get(line.speaker)} />;
+          const { used } = fates[i]!;
+          return <Line key={line.words[0]!.index} id={keyOf(line)} line={line} marks={used.length ? marksOf(line.words, used) : ''} why={whyNot(fates[i]!)} speaker={line.speaker !== lines[i - 1]?.speaker || found ? line.speaker : undefined} color={line.speaker && colors.get(line.speaker)} />;
         })}
       </ol>
     </section>

@@ -103,12 +103,12 @@ function PictureRow({ clips, field }: { clips: Clip[]; field: CardField }) {
   return <Part words={`${field.name} picture photo image`} className={css.write}><AssetSlot label={field.name} hint={field.hint ?? 'Without one, their initials are drawn'} kinds={['image']} value={value} onChange={change} /></Part>;
 }
 
-/** Moves the playhead to where a graphic or a scene, or one thing written on it, can be seen, if it cannot be seen where the playhead is. */
+/** Moves the playhead to where a title, a graphic or a scene, or one thing written on it, can be seen, if it cannot be seen where the playhead is. */
 export function showGraphic(clipId: string, what?: CardField | string): void {
   const { clip } = findClip(getSequence(), clipId) ?? {};
   const scene = getProject().sequences[clip?.sequenceId ?? ''];
   // On its first frame a mark drawn by hand is no more than a dot.
-  if (!clip || !(clip.card ?? drawnMark(clip.shape?.shape) ?? scene?.scene)) return;
+  if (!clip || !(clip.text ?? clip.card ?? drawnMark(clip.shape?.shape) ?? scene?.scene)) return;
   const last = clipEnd(clip) - 1 - (clip.motionOut?.duration ?? 0);
   const since = scene ? arrival(scene, typeof what === 'string' ? what : undefined) : clip.card && typeof what === 'object' ? what.appears?.(cardFields(clip.card)) : 0;
   const appears = positionOfSourceTime(clip, since ?? 0, getSequence().fps);

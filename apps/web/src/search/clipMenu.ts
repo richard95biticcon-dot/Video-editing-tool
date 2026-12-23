@@ -4,9 +4,10 @@
  */
 export type Known = Readonly<Record<string, readonly [words: string, needs: string]>>;
 
-const TIMED ='Select one video, sound or nested sequence first.';
+const TIMED = 'Select one video, sound or nested sequence first.';
 const SCREEN = 'Select a clip of a recording that shows a screen and a small camera picture first.';
 const HEARD = 'Select a shot in which somebody is heard, or its sound, first.';
+const COPIED = 'Copy a clip first, then select the others that should get its look.';
 
 export const CLIP_MENU: Known = {
   'Speed: 50%': ['half slow motion slower retime', TIMED],
@@ -15,6 +16,14 @@ export const CLIP_MENU: Known = {
   'J cut (heard before it is seen)': ['split edit audio sound lead leads overlap overlapping dialogue interview earlier', HEARD],
   'L cut (still heard over the next shot)': ['split edit audio sound lag trail trails overlap overlapping dialogue interview later reaction', HEARD],
   'Bring the sound back into step': ['sync synchronise synchronize out of sync lips align frames offset drift', 'Select a sound that is out of step with its picture first.'],
+  'Paste look: Colour': ['attributes grade color correction same copy', COPIED],
+  'Paste look: Place and size': ['attributes position scale rotation crop framing transform same copy', COPIED],
+  'Paste look: Effects': ['attributes filter blur same copy', COPIED],
+  'Paste look: Motion': ['attributes entrance exit animation move same copy', COPIED],
+  'Paste look: Keyframes': ['attributes animation curve same copy', COPIED],
+  'Paste look: Mask': ['attributes window shape chroma key green screen same copy', COPIED],
+  'Paste look: Border, shadow and letters': ['attributes style font corners outline stroke same copy', COPIED],
+  'Paste look: Sound': ['attributes volume equalizer eq fade studio voice same copy', COPIED],
   Replace: ['swap change exchange switch other another different file media footage shot take picture sound', 'Select one video, picture, sound or colour card first.'],
   Group: ['together join', 'Select two clips or more first.'],
   Link: ['join sync picture and sound', 'Select two clips or more first.'],
@@ -38,7 +47,7 @@ export const CLIP_MENU: Known = {
   'Studio voice': ['enhance speech improve voice clean up noise hiss fan hum rumble echo reverb room sibilance even loudness podcast phone microphone denoise one click', 'Select a clip in which somebody speaks first.'],
   'Cut it to fit the video': ['music end ending length shorter longer loop repeat fit song outro', 'Select a piece of music first.'],
   Loop: ['sound repeat endless begin again round and round seamless background draw out longer', 'Select a sound first.'],
-  'Blend with the clip before':['crossfade cross fade sound audio transition', 'Select a sound that touches the one before it first.'],
+  'Blend with the clip before': ['crossfade cross fade sound audio transition', 'Select a sound that touches the one before it first.'],
   Nest: ['compound clip precompose nested sequence', 'Select clips with a picture first.'],
   'Open nested sequence': ['compound clip step inside', 'Select a nested sequence first.'],
   'Take it apart': ['unnest compound clip decompose ungroup expand flatten nested sequence', 'Select one nested sequence first.'],
@@ -53,7 +62,7 @@ export const CLIP_MENU: Known = {
   'Clean up this voice': ['noise wind traffic echo hum isolate denoise restore speech', 'Select a clip in which somebody speaks first.'],
   'Say it in another voice': ['voice changer conversion convert speech to speech swap speaker narrator anonymous disguise', 'Select a clip in which somebody speaks first.'],
   'Split voice, music and effects': ['separate stems take apart unmix isolate vocals instrumental karaoke remove music dialogue background speakers', 'Select a clip with sound first.'],
-  'Say this line differently':['translation dub correct change words again', 'Select a line on the voice track of a translated timeline first.'],
+  'Say this line differently': ['translation dub correct change words again', 'Select a line on the voice track of a translated timeline first.'],
   'Ask the AI about this clip': ['copilot chat', 'Select a clip first.'],
   'Select everything after': ['forward later right', 'Select a clip first.'],
 };

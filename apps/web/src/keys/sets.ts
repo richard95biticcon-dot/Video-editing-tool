@@ -19,7 +19,7 @@ const DISSOLVE = 'mod+t alt+t';
 
 export const KEY_SETS: readonly KeySet[] = [
   {
-    // V, A, B, U, R, \ and the key of the keyboard window were not in what Adobe's page showed. They come from other people's lists of its defaults.
+    // V, A, B, U, R, G, \, [, ] and the key of the keyboard window were not in what Adobe's page showed. They come from other people's lists of its defaults.
     id: 'premiere', name: 'Premiere Pro', source: 'https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html',
     keys: {
       'edit.split': 'mod+k', 'edit.split-all': 'mod+shift+k', 'edit.trim-start': 'q', 'edit.trim-end': 'w', 'edit.extend': 'e',
@@ -30,6 +30,7 @@ export const KEY_SETS: readonly KeySet[] = [
       'edit.slip-back': 'mod+alt+left', 'edit.slip-on': 'mod+alt+right', 'edit.enable': { mac: 'mod+shift+e', other: 'shift+e' },
       'edit.match': 'f', 'edit.match-back': 'shift+r', 'edit.clips': 'mod+f',
       'edit.tool-select': 'v', 'edit.tool-blade': 'c', 'edit.tool-forward': 'a', 'edit.tool-roll': 'n', 'edit.tool-slip': 'y', 'edit.tool-slide': 'u', 'edit.tool-stretch': 'r',
+      'edit.speed': 'mod+r', 'edit.volume': 'g', 'edit.louder': ']', 'edit.quieter': '[', 'edit.link': 'mod+l', 'edit.group': 'mod+g', 'edit.ungroup': 'mod+shift+g',
       'edit.ripple': 'b', 'edit.snapping': 's',
       'edit.marker': 'm', 'edit.mark-in': 'i', 'edit.mark-out': 'o', 'edit.mark-clip': 'x', 'edit.mark-clear': { mac: 'alt+x', other: 'mod+shift+x' }, 'edit.go-in': 'shift+i', 'edit.go-out': 'shift+o',
       'edit.zoom-in': '= +', 'edit.zoom-out': '-', 'edit.zoom-fit': '\\',
@@ -46,6 +47,8 @@ export const KEY_SETS: readonly KeySet[] = [
       'edit.paste-insert': 'mod+shift+v', 'edit.paste-look': 'alt+v', 'edit.select-on': 'alt+y',
       'edit.nudge-back': ',', 'edit.nudge-on': '.', 'edit.nudge-back-ten': '<', 'edit.nudge-on-ten': '>', 'edit.enable': 'd', 'edit.match': 'f',
       'edit.tool-select': 'a', 'edit.tool-blade': 'b', 'edit.tool-forward': 'y', 'edit.ripple': 't', 'edit.snapping': 'n',
+      // R is from other people's lists.
+      'edit.speed': 'r mod+r', 'edit.link': 'mod+alt+l',
       'edit.marker': 'm', 'edit.mark-in': 'i', 'edit.mark-out': 'o', 'edit.mark-clip': 'x', 'edit.mark-clear': 'alt+x',
       'edit.loop': 'mod+/', 'edit.zoom-in': 'mod+= =', 'edit.zoom-out': 'mod+- -', 'edit.zoom-fit': 'shift+z',
       'viewer.insert': 'f9', 'viewer.overwrite': 'f10', 'viewer.top': 'f12', 'viewer.fit': 'shift+f11', 'viewer.append': 'shift+f12',
@@ -61,6 +64,7 @@ export const KEY_SETS: readonly KeySet[] = [
       'edit.clips': 'mod+f', 'edit.match': 'shift+f', 'edit.enable': 'v',
       'edit.nudge-back': ',', 'edit.nudge-on': '.', 'edit.nudge-back-ten': '<', 'edit.nudge-on-ten': '>',
       'edit.cut-back': 'up ;', 'edit.cut-on': "down '", 'edit.loop': 'mod+l',
+      'edit.speed': 'mod+r', 'edit.louder': { mac: 'ctrl+=', other: 'alt+=' }, 'edit.quieter': { mac: 'ctrl+-', other: 'alt+-' }, 'edit.nest': 'alt+g',
       'edit.tool-select': 'a', 'edit.tool-blade': 'b', 'edit.tool-roll': 't', 'edit.closed-up': 'p', 'edit.snapping': 'n',
       'edit.mark-in': 'i', 'edit.mark-out': 'o', 'edit.mark-clip': 'x', 'edit.mark-clear': 'alt+x',
       'edit.zoom-in': 'mod+= =', 'edit.zoom-out': 'mod+- -', 'edit.zoom-fit': 'shift+z',

@@ -1,6 +1,7 @@
-export type Block = { type: 'text'; lines: string[] } | { type: 'title'; lines: string[] } | { type: 'list'; ordered: boolean; from: number; items: { text: string; deep: boolean }[] } | { type: 'code'; lines: string[] };
+export type Block = { type: 'text'; lines: string[] } | { type: 'title'; lines: string[] } | { type: 'quote'; lines: string[] } | { type: 'list'; ordered: boolean; from: number; items: { text: string; deep: boolean }[] } | { type: 'code'; lines: string[] };
 
 const ITEM = /^(\s*)(?:[-*•]|(\d+)[.)])\s+(.*)$/;
+const QUOTE = /^\s*>\s?(.*)$/;
 
 /** The few parts of Markdown that make sense in a narrow chat. Also takes text that is still arriving. */
 export function blocks(text: string): Block[] {
@@ -15,8 +16,11 @@ export function blocks(text: string): Block[] {
       continue;
     }
     const item = ITEM.exec(line);
+    const quoted = QUOTE.exec(line)?.[1];
     if (/^\s*```/.test(line)) start({ type: 'code', lines: [] });
     else if (!line.trim()) open = now?.type === 'list' ? now : null;
+    else if (quoted !== undefined && now?.type === 'quote') now.lines.push(quoted);
+    else if (quoted !== undefined) start({ type: 'quote', lines: [quoted] });
     else if (/^#{1,6}\s/.test(line)) {
       start({ type: 'title', lines: [line.replace(/^#+\s+/, '')] });
       open = null;

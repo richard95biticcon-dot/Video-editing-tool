@@ -1,6 +1,6 @@
 /** Why an action of keys/catalog.ts cannot be done right now, in words that say what has to be there first. */
 import { allClips, clipEnd, sequenceDuration } from '@cutroom/core';
-import { canPaste, copiedClips, selectedIds, targets } from '../editor/actions';
+import { canPaste, copiedLook, selectedIds, targets } from '../editor/actions';
 import { openPart } from '../editor/sourceLink';
 import { shownAt } from '../editor/where';
 import { whyNotAgain } from '../macros';
@@ -34,9 +34,10 @@ const NEEDS: Record<string, Need> = {
   'edit.extend': footage, 'edit.trim': footage, 'edit.transition': footage, 'edit.select-all': footage, 'edit.select-on': footage, 'edit.clips': footage, 'edit.zoom-fit': footage, 'edit.still': footage,
   'edit.delete': anything, 'edit.ripple-delete': anything, 'edit.select-none': anything,
   'edit.copy': chosen, 'edit.cut': chosen, 'edit.duplicate': chosen, 'edit.nudge-back': chosen, 'edit.nudge-on': chosen, 'edit.nudge-back-ten': chosen, 'edit.nudge-on-ten': chosen,
+  'edit.group': chosen, 'edit.ungroup': chosen, 'edit.link': chosen, 'edit.nest': chosen, 'edit.louder': here, 'edit.quieter': here, 'edit.volume': here, 'edit.speed': here,
   'edit.slip-back': chosen, 'edit.slip-on': chosen, 'edit.take-on': here, 'edit.take-back': here, 'edit.enable': here, 'edit.mute': here, 'edit.detach': here, 'edit.mark-clip': here,
   'edit.paste': copied, 'edit.paste-insert': copied, 'edit.again': () => whyNotAgain() ?? false,
-  'edit.paste-look': () => (copiedClips().length !== 1 && 'Copy one clip first, whose look the others should get.') || chosen(),
+  'edit.paste-look': () => (!copiedLook() && 'Copy a clip first, whose look the others should get.') || chosen(),
   'edit.match': () => footage() || (!shownAt(getSequence(), currentFrame(), selectedIds()) && 'Put the playhead on a shot, a picture or a sound first.'),
   'edit.mark-clear': () => Boolean(mark('inPoint', 'in')() && mark('outPoint', 'out')()) && 'Neither is set.',
   'edit.go-in': mark('inPoint', 'in'), 'edit.go-out': mark('outPoint', 'out'),

@@ -44,12 +44,14 @@ export function Cut({ paper, rows, colors, seconds, after, footage, note, back, 
   /** The line that is being dragged, and the one it would land in front of: null is the end. */
   const [drag, setDrag] = useState<{ id: string; before: string | null } | null>(null);
   const listening = useHearing((s) => s.whole);
-  const before = useRef(used.length);
+  const before = useRef(used);
   useEffect(() => {
-    // A line that was just added at the end should be seen.
-    if (used.length === before.current + 1 && !after) list.current?.scrollTo({ top: list.current.scrollHeight });
-    before.current = used.length;
-  }, [used.length, after]);
+    const fresh = used.filter((l) => !before.current.some((was) => was.id === l.id));
+    before.current = used;
+    // A line that was just taken in should be seen, wherever its place is, and of a new list the beginning.
+    if (fresh.length === 1) list.current?.querySelector(`[data-id="${fresh[0]!.id}"]`)?.scrollIntoView({ block: 'nearest' });
+    else if (fresh.length === used.length) list.current?.scrollTo({ top: 0 });
+  }, [paper]);
 
   const lift = (id: string, down: PointerEvent) => {
     const box = list.current!;

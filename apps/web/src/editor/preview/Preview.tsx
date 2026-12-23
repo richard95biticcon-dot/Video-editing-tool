@@ -18,6 +18,7 @@ import { attachPlayer, currentFrame, currentSeconds, getPlayer, jumpToEdit, seek
 import { filesFromDrop } from '../../state/uploads';
 import { finishPick, pickedAsFilmed, setView, useView } from '../../state/view';
 import { addToTimeline } from '../actions';
+import { showGraphic } from '../inspector/Graphic';
 import { openSection } from '../inspector/section';
 import { StillBar } from '../stills/StillBar';
 import { closeStills, openStills, useStills } from '../stills/store';
@@ -35,13 +36,14 @@ import css from './preview.module.css';
 import { SafeZones } from './SafeZones';
 import { Scopes, toggleScope } from './Scopes';
 import { saveStill } from './still';
+import { typeWords, useTyping } from './typing';
 
 export function Preview() {
   const area = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [room, setRoom] = useState({ width: 0, height: 0 });
   const [player, setPlayer] = useState<Player | null>(null);
-  const [editing, setEditing] = useState<string | null>(null);
+  const typing = useTyping((s) => s.clipId);
   const width = useSequence((s) => s.width);
   const height = useSequence((s) => s.height);
   const quality = useView((s) => s.quality);
@@ -107,12 +109,12 @@ export function Preview() {
           <StillView />
           {guides && <div className={css.guides} />}
           {safeZones && <SafeZones />}
-          {shown.width > 0 && overlay !== 'pick' && overlay !== 'mark' && overlay !== 'draw' && <Handles width={shown.width} height={shown.height} k={shown.width / pixels.width} onEditText={setEditing} />}
+          {shown.width > 0 && overlay !== 'pick' && overlay !== 'mark' && overlay !== 'draw' && <Handles width={shown.width} height={shown.height} k={shown.width / pixels.width} onEditText={typeWords} />}
           {overlay === 'pick' && <Picker canvas={canvas} />}
           {shown.width > 0 && overlay === 'mark' && <Marker width={shown.width} height={shown.height} />}
           {shown.width > 0 && overlay === 'draw' && <OutlinePen width={shown.width} height={shown.height} k={shown.width / pixels.width} />}
           {notes && overlay === 'transform' && <Pins />}
-          {editing && <TextEditor clipId={editing} onClose={() => setEditing(null)} />}
+          {typing && <TextEditor clipId={typing} onClose={() => typeWords(null)} />}
           {empty && <div className={css.empty}>Your video appears here</div>}
         </div>
         <TrimView room={room} stage={canvas} />
@@ -196,6 +198,7 @@ function TextEditor({ clipId, onClose }: { clipId: string; onClose: () => void }
   const layer = useTransport((s) => s.layers.find((l) => l.clipId === clipId));
   const field = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
+    showGraphic(clipId);
     field.current?.focus();
     field.current?.select();
   }, [clipId]);

@@ -12,10 +12,11 @@ import { openExport, setView, useView } from '../state/view';
 import { switchTake } from '../takes/clip';
 import {
   addMarker, addTransition, copy, cut, detachAudio, duplicate, extendToPlayhead, freeze, goToMark, markRange, nudge, paste, pasteAttributes, remove, selectAll, selectFromPlayhead,
-  slip, split, toggleClosedUp, toggleEnabled, toggleMuted, trimToPlayhead, zoomToFit,
+  group, louder, nest, slip, split, toggleClosedUp, toggleEnabled, toggleLink, toggleMuted, trimToPlayhead, ungroup, zoomToFit,
 } from './actions';
 import { findOnTimeline } from './goTo';
 import { fromViewer } from './hands';
+import { typeSpeed, typeVolume } from './inspector/typeInto';
 import { chooseLayout, chooseOwn } from './layouts/store';
 import { matchBack, matchFrame } from './sourceLink';
 import { saveStill } from './preview/still';
@@ -88,6 +89,14 @@ export const EDITOR_SHORTCUTS: Shortcut[] = [
   { id: 'edit.enable', run: toggleEnabled },
   { id: 'edit.mute', run: toggleMuted },
   { id: 'edit.detach', run: detachAudio },
+  { id: 'edit.volume', run: typeVolume },
+  { id: 'edit.louder', run: () => louder(1) },
+  { id: 'edit.quieter', run: () => louder(-1) },
+  { id: 'edit.speed', run: typeSpeed },
+  { id: 'edit.group', run: group },
+  { id: 'edit.ungroup', run: ungroup },
+  { id: 'edit.link', run: toggleLink },
+  { id: 'edit.nest', run: nest },
 
   { id: 'edit.again', run: doAgain },
   { id: 'edit.macro-1', run: () => void runNumber(1) },

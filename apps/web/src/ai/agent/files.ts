@@ -16,6 +16,7 @@ import { getProject, importAssets, useProjectStore } from '../../state/project';
 import { whenUsable } from '../../state/uploads';
 import { describeFile } from './reading';
 import { id, tool, type Hands } from './tool';
+import { telling } from './waiting';
 
 /** Long enough to learn the lengths of a few files. Large folders go on by themselves. */
 const LOOK_MS = 20_000;
@@ -146,8 +147,8 @@ export const fileTools = [
     description: 'Lists the exported files of this project with their ids, place on the disk, length, size and age, how much room all of them take, those that are being written, and those that have stopped or failed with the reason. manage_exports carries on with them, ends or deletes them.',
     input: z.object({ wait: z.boolean().optional().describe('Answer only when everything that is being written is done. That can take minutes.') }),
     title: ({ wait }) => (wait ? 'Waiting for the export' : 'Looking at the exports'),
-    async run({ wait }, { signal }) {
-      if (wait) await allWritten(signal);
+    async run({ wait }, { signal, say }) {
+      if (wait) await telling(say, () => allWritten(signal), () => unfinished().map(({ job }) => job));
       return describeExports();
     },
   }),

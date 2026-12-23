@@ -21,7 +21,7 @@ import { bringScenes } from './readyScenes';
 import { refit } from './reshape';
 import { at, hex, trackRole } from './schemas';
 
-const aspect = z.enum(Object.keys(ASPECTS) as [string, ...string[]]).describe('9:16 Reels/TikTok/Shorts, 4:5 and 1:1 feed, 16:9 YouTube, 2:3 Pinterest.');
+export const aspect = z.enum(Object.keys(ASPECTS) as [string, ...string[]]).describe('9:16 Reels/TikTok/Shorts, 4:5 and 1:1 feed, 16:9 YouTube, 2:3 Pinterest.');
 const frameSize = z.number().int().min(16).max(8192);
 const fps = z.union([z.literal(23.976), z.literal(24), z.literal(25), z.literal(29.97), z.literal(30), z.literal(50), z.literal(59.94), z.literal(60)]);
 const MARKER_COLORS: Record<Marker['kind'], string> = { note: '#5aa9ff', chapter: '#2fcfc0', beat: '#ff7ab8', todo: '#ffb020', feedback: NOTE_COLOR };

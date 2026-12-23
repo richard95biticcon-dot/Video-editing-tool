@@ -30,3 +30,38 @@ describe('ideas for an ad', () => {
     expect(failure(() => new Editor().run('set_angle', { angleId: 'ang_gone', picked: true })).hint).toContain('none yet; use add_angles');
   });
 });
+
+describe('a line that was said in its own shot', () => {
+  const filmed = (e: Editor): string => {
+    e.run('add_hooks', { hooks: [HOOK] });
+    const { id } = e.project.ad.hooks[0]!;
+    e.run('set_hook', { hookId: id, assetId: 'ast_wide', voAssetId: 'ast_wide', sourceIn: 2, sourceOut: 5.5 });
+    return id;
+  };
+
+  it('loses its voice to another picture, and the AI hears how to keep it', () => {
+    const e = new Editor({ actor: 'ai' });
+    const hookId = filmed(e);
+    expect(e.lastNotes).toEqual([]);
+    e.run('set_hook', { hookId, assetId: 'ast_still' });
+    expect(e.project.ad.hooks[0]).toMatchObject({ assetId: 'ast_still', voAssetId: null });
+    const [, voAssetId, voPart] = /voAssetId "(\w+)" and voPart (\{.*\})/.exec(e.lastNotes.join(' '))!;
+    e.run('set_hook', { hookId, voAssetId, voPart: JSON.parse(voPart!) });
+    expect(e.project.ad.hooks[0]).toMatchObject({ assetId: 'ast_still', voAssetId: 'ast_wide', voPart: { assetId: 'ast_wide', start: 2, end: 5.5 } });
+    expect(e.lastNotes).toEqual([]);
+  });
+
+  it('is no longer said when its words change, which holds for every recording', () => {
+    const e = new Editor({ actor: 'ai' });
+    const { scriptId, beats } = e.run<{ scriptId: string; beats: { id: string }[] }>('add_script', { title: 'PAS', beats: [{ role: 'demo', vo: 'Look.', seconds: 2 }] });
+    e.run('set_beat', { scriptId, beatId: beats[0]!.id, voAssetId: 'ast_voice' });
+    e.run('set_beat', { scriptId, beatId: beats[0]!.id, vo: 'Look at this.' });
+    expect(e.lastNotes).toEqual(['It has no voice now: what was recorded says the old words.']);
+  });
+
+  it('is seen without a voice by a person, who is told nothing', () => {
+    const e = new Editor();
+    e.run('set_hook', { hookId: filmed(e), assetId: 'ast_still' });
+    expect(e.lastNotes).toEqual([]);
+  });
+});

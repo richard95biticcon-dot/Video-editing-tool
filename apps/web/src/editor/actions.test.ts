@@ -6,10 +6,10 @@ vi.hoisted(() => {
 });
 vi.mock('../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connect() {} }));
 
-const { getProject, getSequence, run, select, useProjectStore } = await import('../state/project');
+const { getProject, getSequence, run, select, setFocus, useProjectStore } = await import('../state/project');
 const { currentFrame, seek } = await import('../state/transport');
 const { useApp } = await import('../state/app');
-const { deleteTimeline, extendToPlayhead, nudge, remove, split, toggleEnabled, toggleMuted, trimToPlayhead } = await import('./actions');
+const { deleteTimeline, extendToPlayhead, group, louder, nest, nudge, remove, split, toggleEnabled, toggleLink, toggleMuted, trimToPlayhead, ungroup } = await import('./actions');
 
 const main = () => getSequence().tracks.find((t) => t.role === 'main')!.clips.map((c) => [c.start, clipEnd(c)]);
 const messages = () => useApp.getState().toasts.map((t) => t.title);
@@ -58,6 +58,25 @@ describe('cutting away up to the playhead', () => {
     seek(400);
     split();
     expect(messages()).toEqual(['There is nothing to cut at 13.333 s.']);
+  });
+});
+
+describe('a point of an animation', () => {
+  it('goes with Delete once it was clicked, and its clip stays', () => {
+    run('set_keyframes', { clipId: title, path: 'opacity', keys: [{ t: 0, v: 0 }, { t: 1, v: 1 }] });
+    const state = () => ({ points: getSequence().tracks.flatMap((t) => t.clips).find((c) => c.id === title)?.keyframes.opacity?.map((k) => k.t), focus: useProjectStore.getState().focus });
+    select([title]);
+    const point = { type: 'key' as const, clipId: title, path: 'opacity', t: 30 };
+    setFocus(point);
+    expect(useProjectStore.getState().selection).toEqual([title]);
+    remove(false);
+    expect(state()).toEqual({ points: [0], focus: null });
+    // What is clicked next is what counts.
+    setFocus({ ...point, t: 0 });
+    select([title]);
+    remove(false);
+    expect(state().points).toBeUndefined();
+    expect(getSequence().tracks.flatMap((t) => t.clips).some((c) => c.id === title)).toBe(false);
   });
 });
 
@@ -113,6 +132,26 @@ describe('a shot and the sound beside it', () => {
     expect([shot, sound].map((id) => all().find((c) => c.id === id)!.enabled)).toEqual([false, false]);
   });
 
+  it('get louder where they are heard, by one step in the history for a row of presses', () => {
+    const volume = () => [shot, sound].map((id) => all().find((c) => c.id === id)!.audio.volume);
+    select([shot, sound]);
+    const before = useProjectStore.getState().history.past.length;
+    for (const by of [1, 1, -1]) louder(by);
+    expect([volume(), useProjectStore.getState().history.past.length - before]).toEqual([[0, 1], 1]);
+    select([title]);
+    louder(1);
+    expect(messages()).toEqual(['Nothing is heard here. Select a clip with sound first.']);
+  });
+
+  it('are released from each other with the key that ties clips, and tied again', () => {
+    const tied = () => new Set([shot, sound].map((id) => all().find((c) => c.id === id)!.linkId)).size === 1 && !!all().find((c) => c.id === shot)!.linkId;
+    select([shot, sound]);
+    toggleLink();
+    expect(tied()).toBe(false);
+    toggleLink();
+    expect(tied()).toBe(true);
+  });
+
   it('lose a cough: the sound is cut in two places and its middle goes, while the picture runs on', () => {
     select([sound], 'replace', true);
     for (const at of [270, 285]) {
@@ -143,6 +182,22 @@ describe('a shot and the sound beside it', () => {
     trimToPlayhead('start');
     expect([main().slice(-2), spans('voice'), currentFrame()]).toEqual([[[120, 252], [264, 360]], [[240, 360]], 264]);
   });
+});
+
+it('makes a group of what is selected, takes it apart, and folds it into one clip', () => {
+  const of = (id: string) => getSequence().tracks.flatMap((t) => t.clips).find((c) => c.id === id);
+  const [first] = getSequence().tracks.find((t) => t.role === 'main')!.clips;
+  select([title]);
+  group();
+  ungroup();
+  expect(messages()).toEqual(['Select two clips or more to group them.', 'Select a clip of a group first.']);
+  select([title, first!.id]);
+  group();
+  expect([of(title)!.groupId, messages().at(-1)]).toEqual([of(first!.id)!.groupId, '2 clips are one group now. They are selected and moved together.']);
+  ungroup();
+  expect(of(title)!.groupId).toBeUndefined();
+  nest();
+  expect([of(title), getSequence().tracks.flatMap((t) => t.clips).map((c) => c.name)]).toEqual([undefined, expect.arrayContaining(['Nested clips'])]);
 });
 
 it('says which timeline was deleted, and brings it back', () => {

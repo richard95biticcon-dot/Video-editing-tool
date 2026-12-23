@@ -1,5 +1,5 @@
 /** What keys, menus and the search do between the timeline and the source viewer. */
-import { exactFps, findClip, makeLayer, nestedFrame, type Subclip, type Track } from '@cutroom/core';
+import { exactFps, findClip, makeLayer, nestedFrame, type Clip, type Subclip, type Track } from '@cutroom/core';
 import { toast } from '../state/app';
 import { getProject, getSequence, run, runTogether, select } from '../state/project';
 import { currentFrame, seek } from '../state/transport';
@@ -63,19 +63,24 @@ export function fitInto(slot: Slot, { assetId, from, to, use = 'both' }: Part): 
   seek(slot.end);
 }
 
-/** Opens the file of what is seen at the playhead, at exactly that picture. A nested sequence opens at that frame. */
-export function matchFrame(): void {
+/** Opens the file of a clip at what it shows at a frame of the timeline. A nested sequence opens at that frame. False when there is nothing to open. */
+export function openAt(clip: Clip, at: number): boolean {
   const seq = getSequence();
-  const at = currentFrame();
   const { assets, sequences } = getProject();
-  const clip = shownAt(seq, at, selectedIds());
-  const nested = clip?.sequenceId ? sequences[clip.sequenceId] : undefined;
-  const asset = clip?.assetId ? assets[clip.assetId] : undefined;
-  if (clip && nested) {
+  const nested = sequences[clip.sequenceId ?? ''];
+  const asset = assets[clip.assetId ?? ''];
+  if (nested) {
     const frame = nestedFrame(makeLayer(clip, findClip(seq, clip.id)!.track, at, seq.fps), nested);
     if (run('activate_sequence', { sequenceId: nested.id })) seek(frame);
-  } else if (clip && asset) showSource(asset.id, asset.kind === 'image' ? 0 : momentAt(clip, at, seq.fps));
-  else toast('No footage at the playhead.', { detail: 'Put the playhead on a shot, a picture or a sound to see it in its file.' });
+  } else if (asset) showSource(asset.id, asset.kind === 'image' ? 0 : momentAt(clip, at, seq.fps));
+  return !!(nested ?? asset);
+}
+
+/** The same for what is seen at the playhead. */
+export function matchFrame(): void {
+  const at = currentFrame();
+  const clip = shownAt(getSequence(), at, selectedIds());
+  if (!clip || !openAt(clip, at)) toast('No footage at the playhead.', { detail: 'Put the playhead on a shot, a picture or a sound to see it in its file.' });
 }
 
 /** The other way: goes to where the timeline shows the frame that is open in the source viewer. */

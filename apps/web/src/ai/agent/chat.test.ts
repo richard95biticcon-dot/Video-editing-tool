@@ -136,6 +136,20 @@ describe('what Claude is told', () => {
   });
 });
 
+describe('what the person sees while it works', () => {
+  it('says how far a thing is that is waited for', async () => {
+    const shot = (fields: object) => page.useApp.setState({ jobs: { job_shot: { id: 'job_shot', projectId: project.id, kind: 'generate', title: 'Desk, morning', status: 'running', progress: 0.4, createdAt: 1, updatedAt: 1, ...fields } as never } });
+    shot({});
+    script = [[['wait_for_media', {}]]];
+    page.send('Is the shot there?');
+    await vi.waitFor(() => expect(page.now().doing).toBe('Waiting for media, 40%'));
+    shot({ status: 'done', progress: 1 });
+    await page.done();
+    expect(newest()).toContain('"Desk, morning": ready');
+    expect(page.now().doing).toBeNull();
+  });
+});
+
 describe('a reply that broke off', () => {
   it('leaves its buttons in reach when something was changed before', async () => {
     await ask('Another title', [['set_text', { clipIds: [title(first).id], text: 'No more eggs' }]], 'broken');
@@ -171,6 +185,19 @@ describe('a reply that broke off', () => {
     // It was finished this time.
     page = await loadPage();
     expect(page.kinds()).toEqual(['person', 'step', 'text']);
+  });
+
+  it('in the middle of several calls tells Claude which were done and which not, so that nothing is made or paid for twice', async () => {
+    page.useApp.setState({ jobs: { job_shot: { id: 'job_shot', projectId: project.id, kind: 'generate', title: 'Desk, morning', status: 'running', progress: 0.4, createdAt: 1, updatedAt: 1 } as never } });
+    script = [[['set_text', { clipIds: [title(first).id], text: 'No more eggs' }], ['wait_for_media', {}], ['get_library', {}]]];
+    page.send('Another title, and wait for the shot');
+    await vi.waitFor(() => expect(page.now().doing).toBe('Waiting for media, 40%'));
+    ({ project } = page.store.getState() as { project: Project });
+    page = await loadPage();
+    expect(page.now().items.map((item) => (item.type === 'step' ? item.state : item.type))).toEqual(['person', 'ok', 'stopped', 'stopped', 'pause']);
+    page.resume();
+    await page.done();
+    expect(newest()).toMatch(/<begun>\n[^\n]*\n\(You did: [^\n]*\)\n\(Not finished: Waiting for media\)\n\(Not finished: [^\n]*\)\n<\/begun>/);
   });
 
   it('is known to Claude when the person writes something else instead', async () => {

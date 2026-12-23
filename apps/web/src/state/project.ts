@@ -42,7 +42,12 @@ import { setJobs, showError, toast, useApp } from './app';
 export type SaveState = 'saved' | 'dirty' | 'saving' | 'retrying' | 'conflict';
 
 /** A single thing in the timeline, other than clips, whose settings are open. */
-export type Focus = { type: 'transition'; clipId: string; where: 'start' | 'end' } | { type: 'marker'; id: string } | null;
+export type Focus =
+  | { type: 'transition'; clipId: string; where: 'start' | 'end' }
+  | { type: 'marker'; id: string }
+  /** One point of an animation of a clip. The clip stays selected beside it. */
+  | { type: 'key'; clipId: string; path: string; t: number }
+  | null;
 
 interface ProjectState {
   status: 'idle' | 'loading' | 'ready' | 'error';
@@ -424,7 +429,14 @@ export function select(ids: string[], mode: 'replace' | 'toggle' | 'add' = 'repl
   });
 }
 
-export const setFocus = (focus: Focus): void => set({ focus, selection: [], apart: false });
+export const setFocus = (focus: Focus): void => set(focus?.type === 'key' ? { focus } : { focus, selection: [], apart: false });
+
+/** Whether what is in focus is still there. */
+function isThere(focus: NonNullable<Focus>, seq: Sequence): boolean {
+  if (focus.type === 'marker') return seq.markers.some((m) => m.id === focus.id);
+  const clip = findClip(seq, focus.clipId)?.clip;
+  return focus.type === 'key' ? !!clip?.keyframes[focus.path]?.some((k) => k.t === focus.t) : !!clip?.[focus.where === 'start' ? 'transitionIn' : 'transitionOut'];
+}
 
 function tidySelection(): void {
   const { project, selection, focus } = get();
@@ -432,7 +444,7 @@ function tidySelection(): void {
   const seq = activeSequence(project);
   const ids = new Set(allClips(seq).map((c) => c.clip.id));
   const kept = selection.filter((id) => ids.has(id));
-  const focusGone = focus && (focus.type === 'transition' ? !findClip(seq, focus.clipId)?.clip[focus.where === 'start' ? 'transitionIn' : 'transitionOut'] : !seq.markers.some((m) => m.id === focus.id));
+  const focusGone = focus && !isThere(focus, seq);
   if (kept.length !== selection.length || focusGone) set({ selection: kept, ...(focusGone ? { focus: null } : {}) });
 }
 

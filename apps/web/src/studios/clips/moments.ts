@@ -2,51 +2,13 @@
  * The transcript as numbered lines, and moments as line numbers. Whoever looks for clips, Claude or the finder on this
  * computer, points at lines and never at times, so no clip can start or end anywhere but at a sentence that was spoken.
  */
-import { correctedWords, sentences, withReaction, type ClipCandidate, type Peaks, type Project, type Range, type Transcript } from '@cutroom/core';
+import { correctedWords, lineEnd, saidLines, sentences, type ClipCandidate, type Peaks, type Project, type Range, type SaidLine as Line, type Transcript } from '@cutroom/core';
 import { CLIP_CRITERIA, totalScore } from '@cutroom/core/marketing';
 
-export interface Line {
-  text: string;
-  start: number;
-  end: number;
-  speaker: string | undefined;
-  words: number;
-  /** Silence before it, in seconds. */
-  gap: number;
-  /** Loudness against the usual line of this recording: 1 is average. Null without a waveform. */
-  level: number | null;
-  /** Something loud that is not speech, heard before the next line: laughter, applause, a cheer. */
-  reaction: Range | null;
-}
+export type { Line };
 
-const mean = (data: Uint8Array, from: number, to: number): number => {
-  let sum = 0;
-  for (let i = from; i < to; i++) sum += data[i]!;
-  return to > from ? sum / (to - from) : 0;
-};
-const median = (values: number[]): number => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0;
-
-/** What is heard after a line and before the next one. */
-export const reactionBetween = (reactions: readonly Range[], { end }: Pick<Range, 'end'>, next: Pick<Range, 'start'> | undefined): Range | null =>
-  reactions.find((r) => r.start >= end && r.start < (next?.start ?? Infinity)) ?? null;
-
-export function linesOf(project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, { assetId, words, reactions = [] }: Pick<Transcript, 'assetId' | 'words' | 'reactions'>, peaks: Peaks | null = null): Line[] {
-  const spoken = sentences(correctedWords(project, assetId, words));
-  const at = (seconds: number) => Math.min(peaks!.data.length, Math.round((seconds * peaks!.sampleRate) / peaks!.bucket));
-  const levels = peaks && spoken.map((s) => mean(peaks.data, at(s.start), at(s.end)));
-  const usual = levels ? median(levels) : 0;
-  return spoken.map((s, i) => {
-    return {
-      text: s.text, start: s.start, end: s.end, speaker: s.speaker, words: s.words.length,
-      gap: i ? Math.max(0, s.start - spoken[i - 1]!.end) : s.start,
-      level: levels && usual ? levels[i]! / usual : null,
-      reaction: reactionBetween(reactions, s, spoken[i + 1]),
-    };
-  });
-}
-
-/** Where a moment ends whose last line this is: after the laugh the line gets. */
-export const lineEnd = ({ end, reaction }: Pick<Line, 'end' | 'reaction'>): number => withReaction(end, reaction ? [reaction] : []);
+export const linesOf = (project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, { assetId, words, reactions }: Pick<Transcript, 'assetId' | 'words' | 'reactions'>, peaks: Peaks | null = null): Line[] =>
+  saidLines(sentences(correctedWords(project, assetId, words)), reactions, peaks);
 
 /** The same for an end that was chosen by a word. In the middle of a line it stays where it is. */
 export const endAt = (lines: readonly Line[], seconds: number): number => {

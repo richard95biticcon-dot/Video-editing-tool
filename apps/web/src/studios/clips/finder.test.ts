@@ -1,6 +1,7 @@
+import { closing, lineEnd } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { closing, findLocally, headlinesFrom, judge, keywords, openingsFrom, titleFrom, usualCount } from './finder';
-import { lineEnd, overlap, type Line } from './moments';
+import { findLocally, headlinesFrom, judge, keywords, openingsFrom, titleFrom, usualCount } from './finder';
+import { overlap, type Line } from './moments';
 
 /** "M: text" lines at two and a half words a second. `[laugh]` marks a loud reaction after the line. */
 function talk(script: string): Line[] {

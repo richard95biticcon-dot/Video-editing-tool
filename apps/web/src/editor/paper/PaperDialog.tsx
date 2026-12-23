@@ -1,4 +1,4 @@
-import { heardOnce, piecesOf, type CommandInput, type PaperLine } from '@cutroom/core';
+import { ASPECTS, heardLines, heardOnce, piecesOf, type CommandInput, type PaperLine } from '@cutroom/core';
 import { KeyRound, ListChecks, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
@@ -8,14 +8,14 @@ import { pickAssets } from '../../kit';
 import { clock, plural } from '../../lib/format';
 import { comboOf } from '../../lib/shortcuts';
 import { openSettings, showError, toast, useApp } from '../../state/app';
-import { getProject, redo, run, undo, useProject, useProjectStore } from '../../state/project';
+import { getProject, redo, run, undo, useProject, useProjectStore, useSequence } from '../../state/project';
 import { seek } from '../../state/transport';
 import { Button, Dialog, IconButton, Input, NumberField, Select, Spinner, Toggle } from '../../ui';
 import { byName } from '../panels/media/listing';
 import { voicesIn } from '../panels/transcript/voices';
 import { chooseLines } from './choose';
 import { Cut } from './Cut';
-import { hasPicture, heardIn, isUsed, keepRows, mayTalk, rowsOf, scriptOf, type Entry, type Row } from './lines';
+import { hasPicture, isUsed, keepRows, mayTalk, rowsOf, scriptOf, usualShape, whatCame, type Entry, type Row } from './lines';
 import { hear, stopHearing } from './listening';
 import css from './paper.module.css';
 import { Said } from './Said';
@@ -33,6 +33,11 @@ export function PaperHost() {
 
 const NONE: PaperLine[] = [];
 const LENGTHS = [{ value: 'free', label: 'Any length' }, ...[15, 30, 60, 90, 180, 300, 600].map((n) => ({ value: String(n), label: n < 120 ? `About ${n} s` : `About ${n / 60} min` }))];
+const SHAPES = Object.entries(ASPECTS).map(([value, { label }]) => ({ value, label: `${value} ${label}` }));
+
+const USUAL = { length: 'free', shape: 'usual', maxPause: 0.5, stumbles: true, captions: false };
+/** What was chosen for a project the last time: whoever builds again wants the same timeline with other lines. */
+const chosenFor = new Map<string, typeof USUAL>();
 
 /** Which files are recordings of people, and which are pictures to lay over them. */
 function tellApart(ids: string[]): { recordings: string[]; footage: string[] } {
@@ -53,6 +58,7 @@ const aboutPaper = (patches: { path: (string | number)[] }[] | undefined): boole
 
 function PaperDialog({ ids }: { ids: string[] }) {
   const project = useProject((p) => p);
+  const open = useSequence((s) => s);
   const history = useProjectStore((s) => s.history);
   const transcripts = useProjectStore((s) => s.transcripts);
   const ready = useApp((s) => s.settings?.providers.some((p) => p.id === 'anthropic' && p.hasKey) ?? false);
@@ -69,15 +75,20 @@ function PaperDialog({ ids }: { ids: string[] }) {
   const [chosen, setAfter] = useState<string | null>(null);
   /** New lines go behind this one. Null: to the end. */
   const after = used.some((l) => l.id === chosen) ? chosen : null;
-  const [how, setHow] = useState({ maxPause: 0.5, stumbles: true, captions: false });
+  const [how, setHow] = useState(chosenFor.get(project.id) ?? USUAL);
+  const change = (more: Partial<typeof USUAL>) => {
+    const next = { ...how, ...more };
+    chosenFor.set(project.id, next);
+    setHow(next);
+  };
+  const limit = how.length === 'free' ? null : Number(how.length);
   const [wish, setWish] = useState('');
-  const [length, setLength] = useState('free');
   const [note, setNote] = useState<{ text: string; ai?: boolean } | null>(null);
   const [work, setWork] = useState<'words' | 'claude' | null>(null);
   const stop = useRef<AbortController | null>(null);
   const pieces = useMemo(() => piecesOf(project, transcripts, paper, how), [paper, transcripts, fixes, brand.spellings, how.maxPause, how.stumbles]);
   const seconds = pieces.reduce((sum, p) => sum + p.end - p.start, 0);
-  const heard = useMemo(() => heardIn(pieces, paper), [pieces, paper]);
+  const heard = useMemo(() => heardLines(pieces, paper), [pieces, paper]);
   const drawn = useRef<Row[]>([]);
   const rows = useMemo(() => (drawn.current = keepRows(drawn.current, rowsOf(paper, scripts, heard))), [paper, scripts, heard]);
   const lines = scripts.reduce((n, s) => n + s.lines.length, 0);
@@ -91,13 +102,12 @@ function PaperDialog({ ids }: { ids: string[] }) {
     if (after && fresh.length) setAfter(fresh.at(-1)!);
   };
   const suggest = (from = scripts) => {
-    const done = run('first_cut', { assetIds: from.filter((s) => s.lines.length).map((s) => s.asset.id), build: false });
+    const done = run('first_cut', { assetIds: from.filter((s) => s.lines.length).map((s) => s.asset.id), maxPause: how.maxPause, stumbles: how.stumbles, build: false, ...(limit ? { seconds: limit } : {}) });
     if (!done) return;
-    const { lines: used, leftOut } = done.output;
     const silent = scripts.filter((s) => s.read && !s.lines.length && hasPicture(s.asset)).map((s) => s.asset.id);
     setAfter(null);
     setFiles((f) => ({ recordings: f.recordings.filter((id) => !silent.includes(id)), footage: [...new Set([...f.footage, ...silent])] }));
-    setNote({ text: `${plural(used, 'line')} in the order they were recorded. ${leftOut ? `${plural(leftOut, 'line')} left out, with the reason. Take back what you need.` : 'Nothing was said twice.'}${paper.length ? ' Undo brings back the list you had before.' : ''}` });
+    setNote({ text: `${whatCame(done.output)}${paper.length ? ' Undo brings back the list you had before.' : ''}` });
   };
 
   const begin = async (kind: 'words' | 'claude', job: (signal: AbortSignal) => Promise<void>) => {
@@ -112,7 +122,7 @@ function PaperDialog({ ids }: { ids: string[] }) {
   };
   const read = () => begin('words', async (signal) => void (await ensureTranscripts(unread.map((s) => s.asset.id), { signal })));
   const askClaude = () => begin('claude', async (signal) => {
-    const made = await chooseLines(scripts.filter((s) => s.lines.length), footage, { wish: wish.trim(), seconds: length === 'free' ? null : Number(length) }, signal);
+    const made = await chooseLines(scripts.filter((s) => s.lines.length), footage, { wish: wish.trim(), seconds: limit }, signal);
     if (signal.aborted || !write(made.entries)) return;
     setAfter(null);
     setNote({ text: made.why, ai: true });
@@ -155,7 +165,8 @@ function PaperDialog({ ids }: { ids: string[] }) {
     setFiles((f) => ({ ...f, footage: [...new Set([...f.footage, ...more])] }));
   };
   const make = () => {
-    const input: CommandInput<'build_paper_cut'> = { ...how, footage: files.footage };
+    const { maxPause, stumbles, captions, shape } = how;
+    const input: CommandInput<'build_paper_cut'> = { maxPause, stumbles, captions, footage: files.footage, ...(shape === 'usual' ? {} : { aspect: shape }) };
     const done = run('build_paper_cut', input);
     if (!done) return;
     const { name, clips, cutaways } = done.output;
@@ -170,9 +181,10 @@ function PaperDialog({ ids }: { ids: string[] }) {
       footer={
         <>
           <div className={css.how}>
-            <Toggle checked={how.stumbles} onChange={(stumbles) => setHow({ ...how, stumbles })} label={'Leave out "um" and doubled words'} />
-            <Toggle checked={how.captions} onChange={(captions) => setHow({ ...how, captions })} label="Add captions" />
-            <span>Pauses up to <NumberField label="Longest pause that stays" value={how.maxPause} min={0.1} max={5} step={0.1} unit="s" onChange={(maxPause) => setHow({ ...how, maxPause })} /></span>
+            <span>Shape <Select label="Shape" className={css.shape} value={how.shape} options={[{ value: 'usual', label: usualShape(project, paper, scripts, open) }, ...SHAPES]} onChange={(shape) => change({ shape })} /></span>
+            <span>Pauses up to <NumberField label="Longest pause that stays" value={how.maxPause} min={0.1} max={5} step={0.1} unit="s" onChange={(maxPause) => change({ maxPause })} /></span>
+            <Toggle checked={how.stumbles} onChange={(stumbles) => change({ stumbles })} label={'Leave out "um" and doubled words'} />
+            <Toggle checked={how.captions} onChange={(captions) => change({ captions })} label="Add captions" />
           </div>
           <Button onClick={close}>Close</Button>
           <Button variant="primary" disabled={!used.length || Boolean(work)} title={used.length ? undefined : 'Choose a line first'} onClick={make}>Make the timeline</Button>
@@ -180,14 +192,14 @@ function PaperDialog({ ids }: { ids: string[] }) {
       }
     >
       <div className={css.top}>
-        <Button icon={<ListChecks size={14} />} disabled={!lines || Boolean(work)} title="By simple rules, for free: everything that was said, without repeats and false starts" onClick={() => suggest()}>Suggest a first cut</Button>
+        <Select label="Length" className={css.length} value={how.length} options={LENGTHS} onChange={(length) => change({ length })} />
+        <Button icon={<ListChecks size={14} />} disabled={!lines || Boolean(work)} title={`By simple rules, for free: ${limit ? 'whole stretches that say the most, going by their wording' : 'everything that was said, without repeats and false starts'}`} onClick={() => suggest()}>Suggest a first cut</Button>
         {ready ? (
           <>
             <Input value={wish} aria-label="What the video should be about" placeholder="What should it be about, and for whom?" onChange={(e) => setWish(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !work && lines) void askClaude(); }} />
-            <Select label="Length" className={css.length} value={length} options={LENGTHS} onChange={setLength} />
             {work === 'claude' ? <Button onClick={() => stop.current?.abort()}>Stop</Button> : <Button variant="ai" icon={<Sparkles size={14} />} disabled={!lines || Boolean(work)} onClick={() => void askClaude()}>Let Claude choose</Button>}
           </>
-        ) : <p>Rules only know what was said twice. Claude reads for the meaning. <Button size="sm" icon={<KeyRound size={13} />} onClick={() => openSettings('keys')}>Connect Claude</Button></p>}
+        ) : <p>Rules go by how it is worded. Claude reads for the meaning. <Button size="sm" icon={<KeyRound size={13} />} onClick={() => openSettings('keys')}>Connect Claude</Button></p>}
       </div>
       <div className={css.desk} inert={work === 'claude'}>
         <Said

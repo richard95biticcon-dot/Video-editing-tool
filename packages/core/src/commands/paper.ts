@@ -1,17 +1,21 @@
 /** Cutting by the script: lines from the recordings put in order, a first cut from raw footage, and takes that were said twice. */
 import { z } from 'zod';
 import { heardOnce } from '../alternates';
-import { makeSequence, numbered } from '../defaults';
+import { ASPECTS, makeSequence, numbered } from '../defaults';
 import { withoutGlimpses } from '../glimpses';
-import { cutaways, cutOf, goodStart, linesIn, piecesOf, repeatsIn, STUMBLE, type Placed } from '../paper';
+import { cutaways, cutOf, fitted, goodStart, linesIn, piecesOf, repeatsIn, STUMBLE, type Placed } from '../paper';
+import { placementsFor } from '../safe';
 import { inOrder, judgeTakes } from '../takes';
 import { exactFps } from '../time';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
 import { correctedWords, subtractRanges, timelineWords, wordFinder } from '../transcripts';
-import type { Asset, PaperLine, Sequence } from '../types';
+import type { Asset, PaperLine, Project, Sequence } from '../types';
+import { saidLines } from '../wording';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { cutTime, editCommands } from './edit';
+import { rateFor, sizeFor } from './firstShot';
 import { graphicsCommands } from './graphics';
+import { aspect, conformFps } from './structure';
 
 const run = (ctx: CommandContext, name: string, input: Record<string, unknown>): Record<string, unknown> => {
   const def = [...editCommands, ...graphicsCommands].find((c) => c.name === name)!;
@@ -23,6 +27,7 @@ const run = (ctx: CommandContext, name: string, input: Record<string, unknown>):
 
 const how = {
   name: z.string().trim().min(1).max(120).optional().describe('Name of the new sequence.'),
+  aspect: aspect.optional().describe('Shape of the timeline. Left out, it gets the shape of the recording that is heard the most. In an ad project, and for voices without a picture, it is the shape of the open timeline.'),
   maxPause: z.number().min(0.1).max(5).nullable().default(0.5).describe('Pauses longer than this are cut, seconds. null keeps every pause.'),
   stumbles: z.boolean().default(true).describe('Leave out "um" and the first go of a phrase that was started twice.'),
   footage: z.array(z.string()).max(200).default([]).describe('Videos and pictures to lay over the cut: first where a voice was recorded without a picture, then over lines that mention what they show, and else over the longest stretches, in the order given.'),
@@ -34,14 +39,34 @@ const options = z.object(how);
 const TALKING = 4;
 const talks = (ctx: CommandContext, asset: Asset): boolean => (ctx.transcripts[asset.id]?.words.length ?? 0) >= TALKING;
 
+type Shape = Pick<Sequence, 'width' | 'height' | 'fps'>;
+
+/**
+ * The shape of a cut nobody chose one for: that of the recording that is heard the most, whatever timeline is open. A conversation that was filmed
+ * wide does not become upright by itself. An ad keeps the shape it is made in, because that is where it runs, and so do voices without a picture.
+ * `recorded` says which of the two it is.
+ */
+export function paperShape(project: Pick<Project, 'assets' | 'kind'>, lines: readonly PaperLine[], open: Shape): Shape & { recorded: boolean } {
+  const heard = new Map<string, number>();
+  for (const { assetId, start, end, out } of lines) if (out === undefined) heard.set(assetId, (heard.get(assetId) ?? 0) + end - start);
+  const filmed = [...heard].flatMap(([id, seconds]) => { const asset = project.assets[id]; return asset?.kind === 'video' && asset.width && asset.height ? [{ asset, seconds }] : []; });
+  if (project.kind === 'ad' || !filmed.length) return { width: open.width, height: open.height, fps: open.fps, recorded: false };
+  const { asset } = filmed.reduce((a, b) => (b.seconds > a.seconds ? b : a));
+  return { ...sizeFor(asset), fps: rateFor(asset) ?? open.fps, recorded: true };
+}
+
 /** An empty sequence that is open is used, so that a new project does not end up with one that nobody needs. */
-function sequenceFor(ctx: CommandContext, name: string): Sequence {
+function sequenceFor(ctx: CommandContext, name: string, { width, height, fps }: Shape): Sequence {
   const { project, seq: open } = ctx;
+  const placement = placementsFor({ width, height }).find((p) => p.id === open.placement)?.id;
   if (!sequenceDuration(open) && !open.tracks.some((t) => t.locked || t.aiLocked)) {
-    open.name = name;
+    Object.assign(open, { name, width, height });
+    conformFps(open, fps);
+    delete open.asShot;
+    if (!placement) delete open.placement;
     return open;
   }
-  const seq = makeSequence({ id: ctx.newId('seq'), name: numbered(name, Object.values(project.sequences)), width: open.width, height: open.height, fps: open.fps, createdAt: ctx.now, ...(open.placement ? { placement: open.placement } : {}) });
+  const seq = makeSequence({ id: ctx.newId('seq'), name: numbered(name, Object.values(project.sequences)), width, height, fps, createdAt: ctx.now, ...(placement ? { placement } : {}) });
   for (const track of seq.tracks) track.id = ctx.newId('trk');
   project.sequences[seq.id] = seq;
   project.activeSequenceId = seq.id;
@@ -51,12 +76,12 @@ function sequenceFor(ctx: CommandContext, name: string): Sequence {
 function build(ctx: CommandContext, input: z.output<typeof options>, name: string) {
   const { project } = ctx;
   const lines = (project.paper ?? []).filter((l) => l.out === undefined && project.assets[l.assetId]);
-  if (!lines.length) throw new CommandError('No lines are chosen yet.', 'Put lines on the list with set_paper_cut, or let first_cut choose them.');
+  if (!lines.length) throw new CommandError('No lines are chosen yet.', ctx.actor === 'ai' ? 'Put lines on the list with set_paper_cut, or let first_cut choose them.' : 'Choose lines on the left, or press "Suggest a first cut".');
   const footage = [...new Set([...input.footage, ...lines.flatMap((l) => l.over ?? [])])].map((id) => ctx.asset(id));
   const wrong = footage.find((a) => (a.kind !== 'video' && a.kind !== 'image') || (a.kind === 'video' && !a.duration));
   if (wrong) throw new CommandError(`"${wrong.name}" has no picture to show over the lines.`, 'Choose videos or pictures.');
   const pieces = piecesOf(project, ctx.transcripts, lines, input);
-  const seq = sequenceFor(ctx, input.name ?? name);
+  const seq = sequenceFor(ctx, input.name ?? name, { ...paperShape(project, lines, ctx.seq), ...(input.aspect ? sizeFor(ASPECTS[input.aspect]!) : {}) });
   const rate = exactFps(seq.fps);
   const spots = new Map<string, { start: number; end: number }>();
   let at = 0;
@@ -97,7 +122,7 @@ function build(ctx: CommandContext, input: z.output<typeof options>, name: strin
     const blind = [...new Set(lines.map((l) => project.assets[l.assetId]!))].filter((a) => a.kind === 'audio');
     ctx.note(`The video is black for ${black.toFixed(1)} seconds, because ${blind.length === 1 ? `"${blind[0]!.name}" has` : 'some of these recordings have'} no picture. Add other footage and build it again, or lay something over it.`);
   }
-  return { sequenceId: seq.id, name: seq.name, seconds: ctx.seconds(sequenceDuration(seq)), clips: pieces.length, cutaways: over.length };
+  return { sequenceId: seq.id, name: seq.name, width: seq.width, height: seq.height, fps: seq.fps, seconds: ctx.seconds(sequenceDuration(seq)), clips: pieces.length, cutaways: over.length };
 }
 
 /** Where a line lies on the new timeline, from the clips that play it. Everything is in seconds. */
@@ -149,31 +174,44 @@ export const paperCommands = [
 
   command({
     name: 'build_paper_cut', title: 'Build the paper cut', group: 'clips',
-    description: 'Turns the cut on paper into a timeline: the chosen lines one after another, without long pauses and stumbles, and other footage over the longer stretches. It becomes a new sequence, or fills the open one when that is empty. Everything in it is an ordinary clip.',
+    description: 'Turns the cut on paper into a timeline: the chosen lines one after another, without long pauses and stumbles, and other footage over the longer stretches. It becomes a new sequence, or fills the open one when that is empty, and has the shape and the frame rate of the recording. Everything in it is an ordinary clip.',
     input: options,
     run: (ctx, input) => build(ctx, input, 'Paper cut'),
   }),
 
   command({
     name: 'first_cut', title: 'First cut', group: 'clips',
-    description: 'Makes a first draft from raw footage without anybody choosing: the talking parts of the recordings in the order given, without pauses, repeated lines and false starts (the last good take stays), and silent videos and pictures over the longer stretches and over voices without a picture. Recordings need transcripts. It fills the cut on paper, where the lines left out stay on the list with the reason. With build: false it only does that, so that lines can be chosen and moved before build_paper_cut.',
-    input: options.omit({ footage: true }).extend({ assetIds: z.array(z.string()).min(1).max(200).describe('Recordings in the order of the story, and other footage.'), build: z.boolean().default(true) }),
-    run(ctx, { assetIds, build: make, ...input }) {
+    description: 'Makes a first draft from raw footage without anybody choosing: the talking parts of the recordings in the order given, without pauses, repeated lines and false starts (the last good take stays), and silent videos and pictures over the longer stretches and over voices without a picture. Recordings need transcripts. It fills the cut on paper, where the lines left out stay on the list with the reason. With build: false it only does that, so that lines can be chosen and moved before build_paper_cut. With seconds it keeps only a few whole stretches, chosen by simple rules about the wording. You understand what is said and the rules do not, so for a short version that has to be good, read get_transcript and choose the lines with set_paper_cut.',
+    input: options.omit({ footage: true }).extend({
+      assetIds: z.array(z.string()).min(1).max(200).describe('Recordings in the order of the story, and other footage.'),
+      seconds: z.number().min(5).max(7200).optional().describe('How long the cut may get. Left out, everything that was said well is used.'),
+      build: z.boolean().default(true),
+    }),
+    run(ctx, { assetIds, seconds, build: make, ...input }) {
       const assets = heardOnce(ctx.project.assets, [...new Set(assetIds)].map((id) => ctx.asset(id)));
       const spoken = assets.filter((a) => talks(ctx, a));
       const rest = assets.filter((a) => !spoken.includes(a) && (a.kind === 'image' || (a.kind === 'video' && a.duration > 0)));
       const unread = assets.filter((a) => a.hasAudio && !ctx.transcripts[a.id] && a.kind !== 'image');
       if (!spoken.length) throw new CommandError(unread.length ? 'Nobody has read yet what is said in these files.' : 'Nobody speaks in these files, so there is no order to cut them by.', unread.length ? 'Transcribe them first.' : 'Choose a recording with speech, or put the clips on the timeline by hand.');
       if (unread.length) ctx.note(`${unread.map((a) => `"${a.name}"`).slice(0, 3).join(', ')} ${unread.length > 1 ? 'have' : 'has'} no transcript, so ${unread.length > 1 ? 'they count' : 'it counts'} as footage without words.`);
-      const judged = judgeTakes(spoken.flatMap((a) => linesIn(ctx.project, a.id, ctx.transcripts[a.id]!.words)));
-      ctx.project.paper = inOrder(judged).map((i): PaperLine => {
+      const takes = spoken.map((a) => linesIn(ctx.project, a.id, ctx.transcripts[a.id]!.words));
+      const judged = judgeTakes(takes.flat());
+      const dropped = judged.filter((l) => l.out !== undefined).map((l) => ({ text: l.text.slice(0, 160), why: l.out! }));
+      if (dropped.length === judged.length) throw new CommandError('Every line looked like a false start.', ctx.actor === 'ai' ? 'Choose the lines yourself with set_paper_cut.' : 'Choose the lines yourself, on the left.');
+      const order = inOrder(judged);
+      const list = order.map((i): PaperLine => {
         const { assetId, start, end, out } = judged[i]!;
         return { id: ctx.newId('lin'), assetId, start, end, ...(out === undefined ? {} : { out }) };
       });
-      const dropped = judged.filter((l) => l.out !== undefined).map((l) => ({ text: l.text.slice(0, 160), why: l.out! }));
-      const used = judged.length - dropped.length;
-      if (!used) throw new CommandError('Every line looked like a false start.', 'Choose the lines yourself with set_paper_cut.');
-      return { lines: used, leftOut: dropped.length, dropped: dropped.slice(0, 60), footage: rest.map((a) => a.id), ...(make ? build(ctx, { ...input, footage: rest.map((a) => a.id) }, 'First cut') : {}) };
+      const said = takes.flatMap((lines, i) => saidLines(lines, ctx.transcripts[spoken[i]!.id]!.reactions));
+      const paper = (ctx.project.paper = seconds === undefined ? list : fitted(ctx.project, ctx.transcripts, list, order.map((i) => said[i]!), seconds, input));
+      const used = paper.filter((l) => l.out === undefined).length;
+      const heard = piecesOf(ctx.project, ctx.transcripts, paper, input).reduce((sum, p) => sum + p.end - p.start, 0);
+      const footage = rest.map((a) => a.id);
+      return {
+        lines: used, leftOut: judged.length - used, dropped: dropped.slice(0, 60), ...(seconds === undefined ? {} : { noRoom: judged.length - dropped.length - used }), seconds: Math.round(heard * 10) / 10, footage,
+        ...(make ? build(ctx, { ...input, footage }, 'First cut') : {}),
+      };
     },
   }),
 
