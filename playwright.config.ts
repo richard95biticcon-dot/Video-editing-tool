@@ -68,6 +68,8 @@ export default defineConfig({
     url: `http://localhost:${target.port}/api/health`,
     reuseExistingServer: false,
     timeout: 60_000,
+    // SIGTERM lets the server close its database and delete its temporary folder.
+    gracefulShutdown: { signal: 'SIGTERM' as const, timeout: 5_000 },
     stdout: 'ignore' as const,
     stderr: 'pipe' as const,
     env: { E2E_PORT: String(target.port) },
