@@ -364,8 +364,10 @@ describe('system notifications', () => {
     // The system notification stands in for the toast.
     expect(screen.queryByText('New message from Grace Hopper')).not.toBeInTheDocument();
 
-    // Clicking it opens what it is about and marks it read.
+    // Clicking it brings the app to the front, opens what it is about and marks it read.
+    const focus = vi.spyOn(window, 'focus').mockImplementation(() => undefined);
     act(() => shown[1]?.onclick?.());
+    expect(focus).toHaveBeenCalled();
     await waitFor(() => expect(router.state.location.pathname).toBe('/community/post/p9'));
     expect(shown[1]?.close).toHaveBeenCalled();
     await waitFor(() => expect(requestsTo(fetchMock, 'POST /api/messaging/notifications/n7/read')).toHaveLength(1));

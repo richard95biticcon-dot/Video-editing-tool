@@ -272,9 +272,10 @@ export function registerPlatformRoutes(app: App, ctx: Ctx, tools: AdminTools): v
     return ok(c, body);
   });
 
-  app.post('/api/admin/content/reload', adminOnly, ctx.rateLimit({ name: 'admin.content_reload', limit: 12, windowMs: 60_000 }), (c) => {
+  app.post('/api/admin/content/reload', adminOnly, ctx.rateLimit({ name: 'admin.content_reload', limit: 12, windowMs: 60_000 }), async (c) => {
     const me = authUser(c);
-    const result: ContentReloadResult = content.reload();
+    // Track by track, yielding to other requests in between: a full library takes a while to parse.
+    const result: ContentReloadResult = await content.reloadAsync();
     tools.audit(
       me,
       'content_reloaded',

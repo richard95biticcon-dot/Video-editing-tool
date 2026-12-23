@@ -72,6 +72,19 @@ export const migrations: Migration[] = [
       );
     `,
   },
+  {
+    // Renames that have been followed (see renames.ts). applied_at is NULL only inside the transaction that
+    // applies a rename.
+    id: 'learning-004-renames',
+    sql: `
+      CREATE TABLE learning_lesson_renames (
+        former_id  TEXT PRIMARY KEY,
+        lesson_id  TEXT NOT NULL,
+        track_id   TEXT NOT NULL,
+        applied_at TEXT
+      ) WITHOUT ROWID;
+    `,
+  },
 ];
 
 export interface ProgressRow {

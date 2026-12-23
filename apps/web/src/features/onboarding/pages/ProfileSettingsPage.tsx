@@ -110,7 +110,8 @@ export default function ProfileSettingsPage() {
     }
   }
 
-  let pictureHint: ReactNode = 'A link to a square picture that starts with https://. Leave it empty to use your initials.';
+  let pictureHint: ReactNode =
+    'Pictures are added by link: there is no upload from your phone or computer. Paste the https:// address of a square image that is already online, or leave this empty to show your initials.';
   if (picture === 'failed') pictureHint = <span className="font-medium text-warning-text">We could not load a picture from that link. Check that it points straight at an image file.</span>;
   else if (picture === 'loaded') pictureHint = <span className="font-medium text-success-text">Picture found. This is how it will look.</span>;
 

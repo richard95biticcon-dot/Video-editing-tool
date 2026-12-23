@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { LogOut } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { LogOut, Trash2 } from 'lucide-react';
 import { BRAND, planFor } from '@guild/shared';
 import { useSignOut } from '@/app/shell/AvatarMenu.tsx';
 import { PASSWORD_MIN_LENGTH } from '@/app/auth/validation.ts';
 import { api, errorMessage } from '@/lib/api.ts';
 import { useMe } from '@/lib/auth.tsx';
-import { Badge, Button, Field, Input, PasswordInput, formatDate, useToast } from '@/ui';
+import { Alert, Badge, Button, Dialog, Field, Input, PasswordInput, formatDate, useToast } from '@/ui';
 import { SettingsCard } from '../components/SettingsCard.tsx';
-import { focusFirstInvalid } from '../lib/hooks.ts';
+import { focusFirstInvalid, useSupportEmail } from '../lib/hooks.ts';
 import { serverFieldErrors, validatePasswordChange, type FieldErrors, type PasswordValues } from '../lib/validation.ts';
 
 const EMPTY: PasswordValues = { currentPassword: '', newPassword: '', confirmPassword: '' };
@@ -88,10 +88,134 @@ function PasswordCard() {
   );
 }
 
-/** /settings/account — the sign-in details: the email on the account, the password, and signing out. */
+/** What closing an account erases. Each line is something the server does when DELETE /api/me succeeds. */
+const REMOVED: ReadonlyArray<string> = [
+  'Your name, handle, email address, picture, headline, bio and business profile are erased. Where you appeared, people see "Deleted member".',
+  'Your conversations with the AI coach, and the API key you connected if you connected one, are deleted.',
+  'You are signed out on every device and this account can never be signed in to again.',
+  'A plan you pay for by card is cancelled, so nothing further is charged.',
+];
+
+/** What is kept, and how it looks afterwards. */
+const KEPT: ReadonlyArray<string> = [
+  'Messages you sent stay in the conversations of the people you wrote to, marked as from "Deleted member".',
+  'Your posts and comments are hidden from other members. They stay on record for the moderators, attributed to "Deleted member".',
+  'Your lesson progress, points and badges stay on record with the anonymous account and are no longer shown to members.',
+];
+
+/** Closing the account for good: what goes, what stays, then the password as confirmation. */
+function CloseAccountCard() {
+  const signOut = useSignOut();
+  const toast = useToast();
+  const user = useMe();
+  const [open, setOpen] = useState(false);
+  const [password, setPassword] = useState('');
+  const [fieldError, setFieldError] = useState<string | undefined>(undefined);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [closing, setClosing] = useState(false);
+
+  const cancel = () => {
+    if (closing) return;
+    setOpen(false);
+    setPassword('');
+    setFieldError(undefined);
+    setFormError(null);
+  };
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (closing) return;
+    setFormError(null);
+    if (password === '') {
+      setFieldError('Enter your password to confirm');
+      return;
+    }
+    setClosing(true);
+    try {
+      await api.delete<unknown>('/me', { body: { password } });
+    } catch (error) {
+      const field = serverFieldErrors(error, ['password'] as const).password;
+      if (field) setFieldError(field);
+      else setFormError(errorMessage(error));
+      setClosing(false);
+      return;
+    }
+    // The server has already ended every session; this clears what the device still holds and leaves the app.
+    await signOut();
+    toast.success('Your account is closed', 'You have been signed out.');
+  };
+
+  return (
+    <SettingsCard
+      title="Close my account"
+      description={`Closes your ${BRAND.name} account for good and erases what identifies you. This cannot be undone.`}
+    >
+      <Button variant="danger" icon={Trash2} onClick={() => setOpen(true)}>
+        Close my account
+      </Button>
+      <Dialog
+        open={open}
+        onClose={cancel}
+        title="Close your account?"
+        description="This cannot be undone, by you or by the team. Read what happens first."
+        dismissable={!closing}
+        footer={
+          <>
+            <Button variant="ghost" onClick={cancel} disabled={closing}>
+              Keep my account
+            </Button>
+            <Button type="submit" form="close-account-form" variant="danger" loading={closing}>
+              Close my account for good
+            </Button>
+          </>
+        }
+      >
+        <form id="close-account-form" onSubmit={(event) => void submit(event)} noValidate className="flex flex-col gap-5">
+          {formError ? <Alert tone="danger">{formError}</Alert> : null}
+          <section aria-labelledby="close-removed-title">
+            <h3 id="close-removed-title" className="text-subheading text-fg">
+              What is removed
+            </h3>
+            <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-sm text-muted">
+              {REMOVED.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </section>
+          <section aria-labelledby="close-kept-title">
+            <h3 id="close-kept-title" className="text-subheading text-fg">
+              What stays
+            </h3>
+            <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-sm text-muted">
+              {KEPT.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </section>
+          {/* Lets a password manager offer the right password. */}
+          <input type="email" name="username" autoComplete="username" value={user.email} readOnly hidden />
+          <Field label="Your password" error={fieldError} hint="Enter it to confirm that it is you.">
+            <PasswordInput
+              name="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(event) => {
+                setPassword(event.target.value);
+                setFieldError(undefined);
+              }}
+            />
+          </Field>
+        </form>
+      </Dialog>
+    </SettingsCard>
+  );
+}
+
+/** /settings/account — the sign-in details: the email on the account, the password, signing out, and closing the account. */
 export default function AccountSettingsPage() {
   const user = useMe();
   const signOut = useSignOut();
+  const supportEmail = useSupportEmail();
   const [signingOut, setSigningOut] = useState(false);
   const plan = planFor(user.tier);
 
@@ -103,11 +227,11 @@ export default function AccountSettingsPage() {
             label="Email address"
             hint={
               <>
-                To change the address on your account, or to close your account, write to{' '}
-                <a className={LINK} href={`mailto:${BRAND.supportEmail}`}>
-                  {BRAND.supportEmail}
+                You cannot change this address yourself: an admin of the community does it for you. Write to{' '}
+                <a className={LINK} href={`mailto:${supportEmail}`}>
+                  {supportEmail}
                 </a>{' '}
-                from this address.
+                from this address and say which one you want to use.
               </>
             }
           >
@@ -147,6 +271,8 @@ export default function AccountSettingsPage() {
           Sign out
         </Button>
       </SettingsCard>
+
+      <CloseAccountCard />
     </div>
   );
 }

@@ -33,6 +33,8 @@ export interface FakeReply {
   error?: unknown;
   /** after the text has been sent, wait until the request is aborted instead of finishing */
   hang?: boolean;
+  /** after the text has been sent, wait for this before finishing (to hold a request open while others arrive) */
+  until?: Promise<unknown>;
 }
 
 export interface FakeCall {
@@ -130,6 +132,10 @@ export function createFakeAnthropic(): FakeAnthropic {
           else abortController.signal.addEventListener('abort', () => resolve(), { once: true });
         });
         throw new Anthropic.APIUserAbortError();
+      }
+      if (reply.until) {
+        await Promise.race([reply.until, new Promise<void>((resolve) => abortController.signal.addEventListener('abort', () => resolve(), { once: true }))]);
+        if (abortController.signal.aborted) throw new Anthropic.APIUserAbortError();
       }
       if (chunks.length > 0) yield emit({ type: 'content_block_stop', index: 0 });
       yield emit({ type: 'message_delta', delta: { stop_reason: stopReason, stop_sequence: null, stop_details: message.stop_details }, usage: { ...usage, input_tokens: null, cache_read_input_tokens: null, cache_creation_input_tokens: null } });

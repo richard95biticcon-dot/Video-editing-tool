@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import type { PublicUser } from '@guild/shared';
+import { BRAND, type PublicUser } from '@guild/shared';
 import { api, isApiError } from '@/lib/api.ts';
+import { useConfig } from '@/lib/config.ts';
 import { validateAvatarUrl, validateHandle } from './validation.ts';
 
 /** The value, once it has stopped changing for `delayMs`. */
@@ -12,6 +13,11 @@ export function useDebounced<T>(value: T, delayMs: number): T {
     return () => clearTimeout(timer);
   }, [value, delayMs]);
   return settled;
+}
+
+/** Where members write for help: the address the operator set, or the one in BRAND until the configuration has loaded. */
+export function useSupportEmail(): string {
+  return useConfig().data?.supportEmail || BRAND.supportEmail;
 }
 
 export type HandleAvailability = 'idle' | 'checking' | 'available' | 'taken' | 'unknown';

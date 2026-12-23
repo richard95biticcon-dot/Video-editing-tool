@@ -56,6 +56,12 @@ export function readLesson(
   file: string,
   opts?: { trackIds?: Iterable<string>; curriculum?: Curriculum },
 ): { file: string; errors: string[]; lesson: LoadedLesson };
+/** One track with its curriculum and valid lessons; `loadContent` is this for every track of tracks.json. */
+export function loadTrack(
+  contentDir: string,
+  track: TrackDefinition,
+  trackIds: Iterable<string>,
+): { track: LoadedTrack; problems: ContentProblem[] };
 export function loadContent(contentDir: string): {
   categories: TrackCategory[];
   tracks: LoadedTrack[];

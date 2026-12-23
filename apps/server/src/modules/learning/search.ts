@@ -59,6 +59,8 @@ export interface SearchIndex {
   find(terms: string[], filters: { trackId?: string; level?: LessonLevel; limit: number }): LessonMatch[];
   /** Lessons in the index. */
   size(): number;
+  /** The ids of the lessons in the index: the published lessons of the library it was last built from. */
+  lessonIds(): string[];
 }
 
 export function createSearchIndex(ctx: Ctx): SearchIndex {
@@ -123,5 +125,7 @@ export function createSearchIndex(ctx: Ctx): SearchIndex {
     },
 
     size: () => db.get<{ n: number }>('SELECT COUNT(*) AS n FROM learning_search')?.n ?? 0,
+
+    lessonIds: () => db.all<{ lesson_id: string }>('SELECT lesson_id FROM learning_search').map((row) => row.lesson_id),
   };
 }

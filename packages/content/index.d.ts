@@ -22,6 +22,8 @@ export interface QuizQuestion {
 export interface LessonSection {
   title: string;
   content: string;
+  /** word count of `content`, set by parseLesson for every section except the quiz */
+  words?: number;
 }
 
 export interface ParsedLesson {

@@ -1,4 +1,5 @@
 import { LeaderboardQuerySchema, UserIdParamSchema } from '@guild/shared/gamification';
+import { lessonRenames } from '@guild/shared/learning';
 import { AppError, PageQuerySchema, authUser, defineModule, ok, parseParams, parseQuery, requireAuth } from '../../core/index.ts';
 import { createEngine } from './engine.ts';
 import { seedDemoProgress } from './seed.ts';
@@ -69,6 +70,18 @@ export default defineModule({
         DROP INDEX gamification_xp_by_time;
       `,
     },
+    {
+      // Lesson renames that have been followed (engine.followLessonRenames). applied_at is NULL only inside the
+      // transaction that applies a rename.
+      id: 'gamification-003-lesson-renames',
+      sql: `
+        CREATE TABLE gamification_lesson_renames (
+          former_id  TEXT PRIMARY KEY,
+          lesson_id  TEXT NOT NULL,
+          applied_at TEXT
+        ) WITHOUT ROWID;
+      `,
+    },
   ],
 
   register(app, ctx) {
@@ -119,6 +132,21 @@ export default defineModule({
       engine.award({ userId: targetAuthorId, reason: 'reaction', sourceKey: `reaction:${targetType}:${targetId}:${userId}` });
       engine.evaluateBadges(targetAuthorId);
     });
+
+    // --- renamed lessons --------------------------------------------------------------------------------------
+    // XP is keyed by lesson id. When the library says a lesson used to have another id, its awards and lesson
+    // days follow it, at start-up and after every content reload, so a rename can never pay a lesson twice.
+
+    const followRenames = (): void => {
+      try {
+        engine.followLessonRenames(lessonRenames(ctx.content.tracks).renames);
+      } catch (err) {
+        // Never a reason to refuse to start: it is reported, and the next load tries again.
+        log.error('Following renamed lessons failed', { error: err });
+      }
+    };
+    followRenames();
+    ctx.onClose(ctx.content.onReload(followRenames));
 
     // --- routes -----------------------------------------------------------------------------------------------
 

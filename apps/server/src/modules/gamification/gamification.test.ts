@@ -1,3 +1,5 @@
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join as joinPath } from 'node:path';
 import type { DomainEvents, Page } from '@guild/shared';
 import {
   ACTIVITY_WEEKS,
@@ -24,6 +26,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type SignUpOptions, type TestApp, type TestMember, FIXTURE, createTestApp } from '../../testing.ts';
 import { PERIOD_RANKING_SQL, createEngine } from './engine.ts';
+import learning from '../learning/index.ts';
 import gamification from './index.ts';
 
 /** A Wednesday, so the week (Monday to Sunday) has room on both sides. Only `Date` is faked: timers stay real. */
@@ -532,6 +535,92 @@ describe('leaderboards', () => {
     expect(badPeriod.error?.details).toEqual([expect.objectContaining({ path: ['period'] })]);
     expect((await ada.get('/api/gamification/leaderboard', { query: { limit: 500 } })).error?.code).toBe('bad_request');
     expect((await ada.get('/api/gamification/xp', { query: { cursor: 'not-a-cursor' } })).error?.code).toBe('bad_request');
+  });
+});
+
+describe('a renamed lesson', () => {
+  const OLD = FIXTURE.freeLesson;
+  const NEW = 'offers/write-your-offer-statement';
+  const xpRows = (member: TestMember): [string, number][] =>
+    t.ctx.db
+      .all<{ source_key: string; amount: number }>('SELECT source_key, amount FROM gamification_xp_ledger WHERE user_id = ? ORDER BY source_key', member.id)
+      .map((row) => [row.source_key, row.amount]);
+
+  it('is never paid twice: its XP awards and lesson days follow it to the new id', async () => {
+    await t.close();
+    t = createTestApp({ modules: [learning, gamification], writableContent: true });
+    const ada = await join();
+    await ada.post(`/api/learning/lessons/${OLD}/complete`);
+    await ada.post(`/api/learning/lessons/${OLD}/quiz`, { answers: FIXTURE.quizAnswers });
+    expect(ada.fresh().xp).toBe(80);
+
+    // An editor gives the lesson a new slug and says what it used to be called.
+    const contentDir = t.ctx.config.contentDir;
+    const curriculumFile = joinPath(contentDir, 'curriculum', 'offers.json');
+    const curriculum = JSON.parse(readFileSync(curriculumFile, 'utf8')) as { modules: { lessons: { slug: string; formerSlugs?: string[] }[] }[] };
+    const entry = curriculum.modules.flatMap((module) => module.lessons).find((lesson) => `offers/${lesson.slug}` === OLD);
+    if (!entry) throw new Error('The fixture curriculum no longer plans this lesson');
+    entry.formerSlugs = [entry.slug];
+    entry.slug = NEW.split('/')[1] ?? '';
+    writeFileSync(curriculumFile, JSON.stringify(curriculum));
+    writeFileSync(joinPath(contentDir, 'lessons', `${NEW}.md`), readFileSync(joinPath(contentDir, 'lessons', `${OLD}.md`), 'utf8').replace(`id: "${OLD}"`, `id: "${NEW}"`));
+    rmSync(joinPath(contentDir, 'lessons', `${OLD}.md`));
+    expect(t.ctx.content.reload().ok).toBe(true);
+
+    expect(xpRows(ada)).toEqual([
+      [`lesson:${NEW}`, 50],
+      [`quiz-perfect:${NEW}`, 10],
+      [`quiz:${NEW}`, 20],
+    ]);
+    expect(t.ctx.db.all('SELECT lesson_id FROM gamification_lesson_days WHERE user_id = ?', ada.id)).toEqual([{ lesson_id: NEW }]);
+
+    // Doing the renamed lesson again earns nothing and counts as the same lesson.
+    const awards: DomainEvents['xp.awarded'][] = [];
+    t.ctx.bus.on('xp.awarded', (event) => void awards.push(event));
+    await ada.post(`/api/learning/lessons/${NEW}/complete`);
+    await ada.post(`/api/learning/lessons/${NEW}/quiz`, { answers: FIXTURE.quizAnswers });
+    // Even an announcement that claims a first time (a replay, a module that lost its own record) is not paid.
+    await completeLesson(ada, NEW);
+    await passQuiz(ada, NEW, 3);
+    expect(awards).toEqual([]);
+    expect(ada.fresh().xp).toBe(80);
+    expect(xpRows(ada)).toHaveLength(3);
+    const badges = (await ada.get<BadgeList>('/api/gamification/badges')).data.badges;
+    expect(badges.find((badge) => badge.id === 'lessons-10')?.progress.current).toBe(1);
+    expect((await ada.get<GamificationSummary>('/api/gamification/me')).data.weeklyGoal.completed).toBe(1);
+  });
+
+  it('takes back the second payment when a rename is declared after members redid the lesson', async () => {
+    const ada = await join();
+    const grace = await join();
+    await completeLesson(ada, OLD);
+    await passQuiz(ada, OLD, 2);
+    await completeLesson(grace, FIXTURE.lessons[1]);
+    advanceDays(1);
+    // The rename was not declared, so the lesson looked new and was paid again, this time with full marks.
+    await completeLesson(ada, NEW);
+    await passQuiz(ada, NEW, 3);
+    expect(ada.fresh()).toMatchObject({ xp: 150, level: 2 });
+
+    const engine = createEngine(t.ctx);
+    const rename = { formerId: OLD, lessonId: NEW, trackId: 'offers' };
+    expect(engine.followLessonRenames([rename])).toEqual({ renames: 1, awards: 0, days: 1, corrected: 1 });
+    expect(xpRows(ada)).toEqual([
+      [`lesson:${NEW}`, 50],
+      [`quiz-perfect:${NEW}`, 10],
+      [`quiz:${NEW}`, 20],
+    ]);
+    expect(ada.fresh()).toMatchObject({ xp: 80, level: 1 });
+    expect(t.ctx.db.all('SELECT day, lesson_id FROM gamification_lesson_days WHERE user_id = ? ORDER BY day', ada.id)).toEqual([
+      { day: '2027-03-10', lesson_id: NEW },
+      { day: '2027-03-11', lesson_id: NEW },
+    ]);
+    expect(grace.fresh().xp).toBe(50);
+    expect((await ada.get<Leaderboard>('/api/gamification/leaderboard')).data.me).toMatchObject({ xp: 80 });
+
+    // A rename is applied once.
+    expect(engine.followLessonRenames([rename])).toEqual({ renames: 0, awards: 0, days: 0, corrected: 0 });
+    expect(createEngine(t.ctx).followLessonRenames([rename])).toEqual({ renames: 0, awards: 0, days: 0, corrected: 0 });
   });
 });
 

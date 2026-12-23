@@ -192,7 +192,17 @@ export function registerReportRoutes(app: App, ctx: Ctx, tools: AdminTools): voi
     const me = authUser(c);
     const row = requireReport(id);
     const input = await parseBody(c, CloseReportSchema);
-    if (row.status !== 'open') throw AppError.conflict('This report is already closed');
+    if (row.status !== 'open') {
+      // Deleting a reported post or comment resolves its reports by itself (see closeOpenReports). A moderator
+      // who removed it and then records "content removed" is stating the outcome the report already has: that
+      // is a success, not a conflict, and their note is kept. Any other second decision is refused.
+      const sameOutcome = status === 'resolved' && row.status === 'resolved' && row.action === 'content_removed' && input.action === 'content_removed';
+      if (!sameOutcome) throw AppError.conflict('This report is already closed');
+      if (input.note !== '' && !row.note.includes(input.note)) {
+        db.run(`UPDATE admin_reports SET note = CASE WHEN note = '' THEN :note ELSE note || char(10) || :note END WHERE id = :id`, { note: input.note, id: row.id });
+      }
+      return ok(c, one(row.id));
+    }
 
     const action: ReportAction | null = status === 'resolved' ? input.action : null;
     const closed = db.run(

@@ -10,9 +10,10 @@ import {
   SetModelSchema,
   SetOwnModelSchema,
   UsageQuerySchema,
+  aiModel,
 } from '@guild/shared/ai';
 import { z } from 'zod';
-import { type App, type Ctx, AppError, PageQuerySchema, authUser, decodeCursor, ok, parseBody, parseQuery, requireAuth, requireRole, toPage } from '../../core/index.ts';
+import { type App, type Ctx, type User, AppError, PageQuerySchema, authUser, decodeCursor, ok, parseBody, parseQuery, requireAuth, requireRole, toPage } from '../../core/index.ts';
 import type { AiService } from './service.ts';
 
 interface LedgerRow {
@@ -130,28 +131,46 @@ export function registerAccountRoutes(app: App, ctx: Ctx, service: AiService): v
 
   app.get('/api/ai/admin/connection', requireRole('admin'), (c) => ok(c, service.adminConnection()));
 
+  /** Staff actions on the connection and on credits belong in the audit log. The summary never contains a key. */
+  const audit = (actor: User, action: string, summary: string, target: { type: string; id: string } | null = null): void => {
+    ctx.bus.emit('admin.action', { actorId: actor.id, action: `ai.${action}`, targetType: target?.type ?? null, targetId: target?.id ?? null, summary });
+  };
+  const who = (user: User): string => `${user.name} (@${user.handle})`;
+
   app.put('/api/ai/admin/connection', requireRole('admin'), adminKeyLimit, async (c) => {
+    const me = authUser(c);
     const { apiKey } = await parseBody(c, SaveAiKeySchema);
     await service.savePlatformKey(apiKey);
+    service.log.info('platform AI key saved', { by: me.id });
+    audit(me, 'platform_key_saved', `${who(me)} saved a new API key for the community AI connection`);
     return ok(c, service.adminConnection());
   });
 
   app.post('/api/ai/admin/connection/test', requireRole('admin'), adminKeyLimit, async (c) => ok(c, await service.testPlatformKey()));
 
   app.delete('/api/ai/admin/connection', requireRole('admin'), (c) => {
-    service.removePlatformKey();
-    service.log.info('platform AI key removed', { by: authUser(c).id });
+    const me = authUser(c);
+    if (service.removePlatformKey()) {
+      service.log.info('platform AI key removed', { by: me.id });
+      const after = service.adminConnection();
+      audit(me, 'platform_key_removed', `${who(me)} removed the saved API key of the community AI connection${after.connected ? '; the key from the server environment is in use again' : '; no key is connected now'}`);
+    }
     return ok(c, service.adminConnection());
   });
 
   app.put('/api/ai/admin/model', requireRole('admin'), async (c) => {
+    const me = authUser(c);
     const { model } = await parseBody(c, SetModelSchema);
-    service.setPlatformModel(model);
-    service.log.info('platform AI model changed', { model, by: authUser(c).id });
+    const before = service.setPlatformModel(model);
+    if (before !== model) {
+      service.log.info('platform AI model changed', { from: before, to: model, by: me.id });
+      audit(me, 'model_changed', `${who(me)} changed the community AI model from ${aiModel(before).name} to ${aiModel(model).name}`);
+    }
     return ok(c, service.adminConnection());
   });
 
   app.post('/api/ai/admin/credits', requireRole('admin'), async (c) => {
+    const me = authUser(c);
     const input = await parseBody(c, GrantCreditsSchema);
     const lookup = input.member.replace(/^@/, '');
     const member = lookup.includes('@') ? users.getByEmail(lookup) : users.getByHandle(lookup);
@@ -160,7 +179,13 @@ export function registerAccountRoutes(app: App, ctx: Ctx, service: AiService): v
       throw new AppError('not_found', message, { field: 'member', fields: { member: message } });
     }
     const balance = service.grant(member, input.amount, input.note);
-    service.log.info('AI credits granted', { to: member.id, amount: input.amount, by: authUser(c).id });
+    service.log.info('AI credits granted', { to: member.id, amount: input.amount, by: me.id });
+    audit(
+      me,
+      'credits_granted',
+      `${who(me)} granted ${input.amount.toLocaleString('en-US')} AI credits to ${who(member)}${input.note ? ` (${input.note})` : ''}; the balance is now ${balance.toLocaleString('en-US')}`,
+      { type: 'user', id: member.id },
+    );
     const body: GrantCreditsResult = { handle: member.handle, name: member.name, granted: input.amount, balance };
     return ok(c, body);
   });

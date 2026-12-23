@@ -64,7 +64,7 @@ describe('registration', () => {
   });
 
   it('marks the cookie Secure in production', async () => {
-    t = createTestApp({ env: 'production', publicUrl: 'https://guild.example.com' });
+    t = createTestApp({ env: 'production', publicUrl: 'https://guild.example.com', adminEmail: 'ada@example.com' });
     const res = await t.anon.post<AuthResult>('/api/auth/register', registration());
     expect(res.headers.get('set-cookie')).toContain('Secure');
     expect(res.headers.get('strict-transport-security')).toContain('max-age=');

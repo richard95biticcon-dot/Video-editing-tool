@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import type { PublicUser } from '@guild/shared';
-import { fail, makeUser, ok, requestsTo } from '@/test/utils.tsx';
+import { fail, makeConfig, makeUser, ok, requestsTo } from '@/test/utils.tsx';
 import { mockMemberApi, renderMemberPage } from '../test/fixtures.tsx';
 import AccountSettingsPage from './AccountSettingsPage.tsx';
 import AppearanceSettingsPage from './AppearanceSettingsPage.tsx';
@@ -117,6 +117,16 @@ describe('/settings/profile', () => {
     await waitFor(() => expect(handle).toHaveFocus());
   });
 
+  it('says plainly that a picture is added by link, because nothing can be uploaded', async () => {
+    mockMemberApi(ada);
+    renderMemberPage(<ProfileSettingsPage />, { path: '/settings/profile' });
+
+    const field = await screen.findByLabelText(/Picture link/);
+    expect(field).toHaveAccessibleDescription(/Pictures are added by link: there is no upload from your phone or computer/);
+    expect(field).toHaveAttribute('type', 'url');
+    expect(document.querySelector('input[type="file"]')).toBeNull();
+  });
+
   it('links to the settings other teams own', async () => {
     mockMemberApi(ada);
     renderMemberPage(<ProfileSettingsPage />, { path: '/settings/profile' });
@@ -188,6 +198,71 @@ describe('/settings/account', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Sign out' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'));
     expect(requestsTo(fetchMock, 'POST /api/auth/logout')).toHaveLength(1);
+  });
+});
+
+describe('closing the account', () => {
+  const open = async () => {
+    await userEvent.click(await screen.findByRole('button', { name: 'Close my account' }));
+    return screen.findByRole('dialog', { name: 'Close your account?' });
+  };
+
+  it('says what is removed and what stays, asks for the password, then closes the account and signs out', async () => {
+    const { fetchMock } = mockMemberApi(ada, { 'DELETE /api/me': ok({}), 'POST /api/auth/logout': ok({}) });
+    const { router } = renderMemberPage(<AccountSettingsPage />, { path: '/settings/account', routes: [{ path: '/login', element: <p>sign-in page</p> }] });
+
+    const dialog = await open();
+    const removed = within(dialog).getByRole('region', { name: 'What is removed' });
+    expect(within(removed).getByText(/Your name, handle, email address, picture, headline, bio and business profile are erased/)).toBeInTheDocument();
+    expect(within(removed).getByText(/this account can never be signed in to again/)).toBeInTheDocument();
+    const kept = within(dialog).getByRole('region', { name: 'What stays' });
+    expect(within(kept).getByText(/Messages you sent stay in the conversations of the people you wrote to, marked as from "Deleted member"/)).toBeInTheDocument();
+    expect(within(kept).getByText(/Your posts and comments are hidden from other members/)).toBeInTheDocument();
+
+    // Nothing is sent without the password.
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Close my account for good' }));
+    expect(within(dialog).getByText('Enter your password to confirm')).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'DELETE /api/me')).toHaveLength(0);
+
+    await userEvent.type(within(dialog).getByLabelText('Your password'), 'my-secret-1');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Close my account for good' }));
+
+    await waitFor(() => expect(router.state.location.pathname).toBe('/login'));
+    expect(requestsTo(fetchMock, 'DELETE /api/me').map((request) => request.body)).toEqual([{ password: 'my-secret-1' }]);
+    expect(await screen.findByText('Your account is closed')).toBeInTheDocument();
+  });
+
+  it('keeps the account when the password is wrong, when the server refuses, or when the member backs out', async () => {
+    let answer = fail(400, 'bad_request', 'password: That is not your password', [{ path: ['password'], message: 'That is not your password', code: 'custom' }]);
+    const { fetchMock } = mockMemberApi(ada, { 'DELETE /api/me': () => answer.clone() });
+    const { router } = renderMemberPage(<AccountSettingsPage />, { path: '/settings/account', routes: [{ path: '/login', element: <p>sign-in page</p> }] });
+
+    let dialog = await open();
+    await userEvent.type(within(dialog).getByLabelText('Your password'), 'wrong-secret');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Close my account for good' }));
+    expect(await within(dialog).findByText('That is not your password')).toBeInTheDocument();
+
+    answer = fail(409, 'conflict', 'You are the only admin. Make another member an admin before you close this account.');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Close my account for good' }));
+    expect(await within(dialog).findByText(/You are the only admin/)).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/settings/account');
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Keep my account' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(requestsTo(fetchMock, 'DELETE /api/me')).toHaveLength(2);
+
+    // Opening it again starts clean.
+    dialog = await open();
+    expect(within(dialog).getByLabelText('Your password')).toHaveValue('');
+    expect(within(dialog).queryByText(/You are the only admin/)).not.toBeInTheDocument();
+  });
+
+  it('says who can change the email address, using the support address the operator set', async () => {
+    mockMemberApi(ada, { 'GET /api/config': ok(makeConfig({ supportEmail: 'help@guild.example' })) });
+    renderMemberPage(<AccountSettingsPage />, { path: '/settings/account' });
+
+    expect(await screen.findByText(/You cannot change this address yourself: an admin of the community does it for you/)).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'help@guild.example' })).toHaveAttribute('href', 'mailto:help@guild.example');
   });
 });
 

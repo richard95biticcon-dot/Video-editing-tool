@@ -171,6 +171,15 @@ export default defineModule({
       return ok(c, community.search(authUser(c), q, limit));
     });
 
+    // --- members who stop or start being active ----------------------------------------------------------------
+    // There is no event for a suspension as such: the admin console announces what it did to a member as an
+    // audit entry, and the core announces a closed account. Either may have changed whether the member's
+    // writing is shown, and the counters that leave hidden writing out follow.
+    ctx.bus.on('admin.action', ({ targetType, targetId }) => {
+      if (targetType === 'user' && targetId !== null) community.syncMember(targetId);
+    });
+    ctx.bus.on('user.deleted', ({ userId }) => community.syncMember(userId));
+
     ctx.stats.register('community', community.stats);
   },
 

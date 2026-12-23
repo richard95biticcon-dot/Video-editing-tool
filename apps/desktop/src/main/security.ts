@@ -42,8 +42,12 @@ export function decideNavigation(targetUrl: string, allowedOrigins: readonly str
   return isExternalUrl(targetUrl) ? 'external' : 'deny';
 }
 
-/** Permissions a page may be granted. Everything else (camera, microphone, location, MIDI, ...) is refused. */
-const GRANTED_PERMISSIONS = new Set(['clipboard-sanitized-write', 'fullscreen']);
+/**
+ * Permissions a page may be granted. Everything else (camera, microphone, location, MIDI, ...) is refused.
+ * `notifications` backs the member's opt-in "System notifications" switch: the page still shows nothing until
+ * the member turns that on in their notification preferences.
+ */
+const GRANTED_PERMISSIONS = new Set(['clipboard-sanitized-write', 'fullscreen', 'notifications']);
 
 export function isPermissionGranted(permission: string, requestingUrl: string, allowedOrigins: readonly string[]): boolean {
   const origin = originOf(requestingUrl);

@@ -114,7 +114,9 @@ environment variables (they win over the file). Relative paths are resolved from
 | `GUILD_APP_ID` | desktop and mobile builds | Application id under a domain you own. Set it before the first release; it can never change. |
 | `GUILD_HOMEPAGE` | desktop build | Homepage written into the installers. |
 | `GUILD_MOBILE_CLEARTEXT` | mobile build | Allows an `http://` server address for local testing. |
-| `GUILD_DESKTOP_SERVER_BUNDLE`, `GUILD_DESKTOP_WEB_DIST`, `GUILD_DESKTOP_CONTENT_DIR` | desktop app | Point the shell at builds outside the default locations. |
+| `GUILD_DESKTOP_SERVER_URL` | desktop build | Ties the community edition to one community: the app opens it directly and offers no other connection. |
+| `GUILD_DESKTOP_EDITION` | desktop build | `local` builds the owner's local edition (bundled server and library) instead of the community edition; the same as `node build.mjs --edition=local`. |
+| `GUILD_DESKTOP_SERVER_BUNDLE`, `GUILD_DESKTOP_WEB_DIST`, `GUILD_DESKTOP_CONTENT_DIR` | desktop app, local edition | Point the shell at builds outside the default locations. |
 | `GUILD_DESKTOP_DEVTOOLS`, `GUILD_DESKTOP_NO_SANDBOX`, `GUILD_DESKTOP_DISABLE_GPU` | desktop app | Debugging and CI switches (see `apps/desktop/README.md`). |
 | `E2E_PORT` | `npm run e2e` | Port of the first throwaway server the end-to-end tests start; the phone project uses the next one (default `8791` and `8792`). |
 | `E2E_SCREENSHOTS`, `E2E_SCREENS_DIR` | `npm run e2e` | `E2E_SCREENSHOTS=1 npx playwright test screens` also photographs every main screen in both themes and both sizes, with a list of measured problems, into `e2e/test-results/screens` or the folder named. |
@@ -239,15 +241,18 @@ version waits for the member to accept it.
 ### Desktop (Electron)
 
 ```bash
-npm ci && npm run build
-npm run start -w @guild/desktop          # run it
+npm ci
+npm run start -w @guild/desktop          # run it (the community edition)
 npm run dist -w @guild/desktop           # installers for the platform you are on, in apps/desktop/release/
-xvfb-run -a npm run smoke -w @guild/desktop   # the end-to-end smoke test (Linux without a display)
+npm run build && xvfb-run -a npm run smoke -w @guild/desktop   # the end-to-end smoke test (Linux without a display)
 ```
 
-On first run the app asks whether to **use this computer** (it starts the same server bundle inside the app on a
-loopback port, with the database in the user data folder and the library shipped inside the app) or to **connect
-to a community** someone hosts. Details, signing and command-line switches: `apps/desktop/README.md`.
+The installers this builds are the **community edition**, the one to hand to members: a hardened window onto the
+community you host, containing no server and no lessons. It asks for the community's address on first run, or is
+built for one community with `GUILD_DESKTOP_SERVER_URL=https://guild.example.com` and opens it directly. The
+**local edition** (`npm run dist:local -w @guild/desktop`) is the owner's own copy: it ships the server bundle and
+the whole library inside the app and runs them on one computer, for one person. It is only built on request and
+must not be distributed. Details, signing and command-line switches: `apps/desktop/README.md`.
 
 ### Mobile (Capacitor)
 

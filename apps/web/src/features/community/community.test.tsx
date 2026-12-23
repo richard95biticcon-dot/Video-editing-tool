@@ -1,8 +1,9 @@
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Page, PublicUser } from '@guild/shared';
 import { type Comment, type MemberProfile, type MemberSummary, type Post, type PostSummary, type Space, emptyReactions } from '@guild/shared/community';
+import { setPublicUrl, shareUrl } from '@/lib/links.ts';
 import { realtime } from '@/lib/realtime.ts';
 import type { ReactElement } from 'react';
 import { RequireAuth } from '@/lib/auth.tsx';
@@ -14,6 +15,12 @@ import PostPage from './pages/PostPage.tsx';
 import ProfilePage from './pages/ProfilePage.tsx';
 import SpacePage from './pages/SpacePage.tsx';
 import LatestPosts from './widgets/LatestPosts.tsx';
+
+// The real helper, wrapped so one test can stand in for a shell that knows no public address.
+vi.mock('@/lib/links.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/links.ts')>();
+  return { ...actual, shareUrl: vi.fn(actual.shareUrl) };
+});
 
 const me = makeUser({ id: 'u_me', handle: 'ada', name: 'Ada Lovelace' });
 
@@ -345,6 +352,64 @@ describe('PostPage', () => {
       reason: 'Harassment or disrespect: Personal attack in the second paragraph',
     });
     expect(await screen.findByText('Report sent')).toBeInTheDocument();
+  });
+
+  describe('Copy link', () => {
+    afterEach(() => {
+      setPublicUrl(null);
+      vi.mocked(shareUrl).mockClear();
+    });
+
+    const copy = async (user: ReturnType<typeof userEvent.setup>) => {
+      await user.click(await screen.findByRole('button', { name: 'Post actions' }));
+      await user.click(screen.getByRole('menuitem', { name: 'Copy link' }));
+      expect(await screen.findByText('Link copied')).toBeInTheDocument();
+      return navigator.clipboard.readText();
+    };
+
+    it("copies the post's address on the community's public address, not the address of the shell", async () => {
+      const user = userEvent.setup();
+      setPublicUrl('https://community.example.com/');
+      routes();
+      renderApp(<PostPage />, { path: '/community/post/p1?from=feed#comment-c1', route: '/community/post/:postId' });
+
+      expect(await copy(user)).toBe('https://community.example.com/community/post/p1');
+    });
+
+    it('falls back to the page origin in a browser', async () => {
+      const user = userEvent.setup();
+      routes();
+      renderApp(<PostPage />, { path: '/community/post/p1', route: '/community/post/:postId' });
+
+      expect(await copy(user)).toBe(`${window.location.origin}/community/post/p1`);
+    });
+
+    it('is not offered where no address would work for anyone else', async () => {
+      const user = userEvent.setup();
+      // What shareUrl returns inside a shell without a public address: the path alone.
+      vi.mocked(shareUrl).mockImplementation((path) => path);
+      routes();
+      renderApp(<PostPage />, { path: '/community/post/p1', route: '/community/post/:postId' });
+
+      await user.click(await screen.findByRole('button', { name: 'Post actions' }));
+      expect(screen.getByRole('menuitem', { name: 'Report' })).toBeInTheDocument();
+      expect(screen.queryByRole('menuitem', { name: 'Copy link' })).not.toBeInTheDocument();
+      vi.mocked(shareUrl).mockRestore();
+    });
+
+    it('shows the link when the clipboard refuses, instead of pointing at an address bar the apps do not have', async () => {
+      const user = userEvent.setup();
+      setPublicUrl('https://community.example.com');
+      vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('denied'));
+      routes();
+      renderApp(<PostPage />, { path: '/community/post/p1', route: '/community/post/:postId' });
+
+      await user.click(await screen.findByRole('button', { name: 'Post actions' }));
+      await user.click(screen.getByRole('menuitem', { name: 'Copy link' }));
+      expect(await screen.findByText('Could not copy the link')).toBeInTheDocument();
+      expect(screen.getByText('https://community.example.com/community/post/p1')).toBeInTheDocument();
+      expect(screen.queryByText(/address bar/)).not.toBeInTheDocument();
+    });
   });
 
   it('lets a moderator lock and delete, and leaves for the space after deleting', async () => {

@@ -9,6 +9,7 @@ import {
   type HookLabInput,
   type LessonActionPlanInput,
   type OfferGraderInput,
+  type ToolStartEvent,
   AI_TOOLS_TIER,
   AI_TOOL_SCHEMAS,
   COPY_FORMATS,
@@ -26,6 +27,7 @@ import { type App, type Ctx, type LoadedLesson, AppError, PageQuerySchema, authU
 import { runModel } from './anthropic.ts';
 import { buildSystem, estimateTokens } from './prompts.ts';
 import type { AiService } from './service.ts';
+import { sseResponse } from './stream.ts';
 
 /** Structured results stream in larger pieces and thinking counts towards the limit: leave generous room. */
 const TOOL_MAX_TOKENS = 16_000;
@@ -105,7 +107,7 @@ function toRun(row: ToolRunRow): AiToolRun {
 
 const RUN_COLUMNS = 'id, user_id, tool_id, input, output, subject, credits, demo, created_at';
 
-export function registerToolRoutes(app: App, ctx: Ctx, service: AiService): void {
+export function registerToolRoutes(app: App, ctx: Ctx, service: AiService, options: { keepAliveMs: number }): void {
   const { db, content } = ctx;
   const toolLimit = ctx.rateLimit({ name: 'ai.tools', limit: 10, windowMs: 60_000, message: 'You are running tools very quickly. Wait a moment and try again.' });
 
@@ -137,81 +139,102 @@ export function registerToolRoutes(app: App, ctx: Ctx, service: AiService): void
     const system = buildSystem({ role: toolId, lesson: lesson ? { lesson, track: content.getTrack(lesson.track) } : null, member: me });
     const request = requestFor(toolId, input);
     const promptTokens = estimateTokens(system.map((block) => block.text).join('') + request);
-    const budget = service.budget(me, connection, promptTokens, TOOL_MAX_TOKENS, TOOL_MIN_TOKENS);
+    // The last thing that can refuse the request: from here on the credits for the result are held.
+    const budget = service.reserve(me, connection, promptTokens, TOOL_MAX_TOKENS, TOOL_MIN_TOKENS);
 
-    const started = performance.now();
-    let result;
-    try {
-      result = await runModel({
-        client: connection.client,
-        model: connection.model,
-        maxTokens: budget.maxTokens,
-        effort: 'medium',
-        system,
-        messages: [{ role: 'user', content: request }],
-        jsonSchema: jsonSchemaOf(toolId),
-        // If the member leaves while the tool is working, the request to the model is cancelled too.
-        signal: c.req.raw.signal,
-        connection: connection.kind,
-      });
-    } catch (error) {
-      service.noteFailure(me, connection, error);
-      throw error;
-    }
+    // A structured result arrives in one piece after a long silence, so the answer is a stream: `start`,
+    // keep-alive comments while the model works, then `done` or `error`.
+    return sseResponse(c, { keepAliveMs: options.keepAliveMs, log: service.log, what: `The ${tool.name} run` }, async (channel) => {
+      const upstream = new AbortController();
+      // If the member leaves while the tool is working, the request to the model is cancelled too.
+      channel.onAbort(() => upstream.abort());
+      const fail = (error: AppError): Promise<void> => channel.send('error', { code: error.code, message: error.message, details: error.details });
 
-    // The API billed these tokens whatever the reply turned out to be worth.
-    const settlement = service.settle({ user: me, feature: toolId, label: tool.name, connection, result, durationMs: performance.now() - started });
-    const fail = (reason: AiErrorDetails['reason'], message: string): AppError =>
-      new AppError('ai_error', message, { reason, connection: connection.kind, charged: settlement.charged, balance: settlement.balance });
+      try {
+        const start: ToolStartEvent = { toolId, connection: connection.kind, model: connection.model };
+        await channel.send('start', start);
 
-    // Check stop_reason before trusting the content: only a normal end carries a complete result.
-    if (result.cancelled) throw fail('provider', 'The request was cancelled before the result was ready.');
-    if (result.stopReason === 'refusal') throw fail('refused', 'The AI model declined this request. Rephrase it and try again.');
-    if (result.stopReason === 'max_tokens' || result.stopReason === 'model_context_window_exceeded') {
-      throw fail(
-        'truncated',
-        budget.capped
-          ? 'Your credit balance was too low to finish this result. Add credits or connect your own API key, then run it again.'
-          : 'The result was too long to finish. Shorten the input and try again.',
-      );
-    }
-    if (result.stopReason !== 'end_turn') throw fail('invalid_output', 'The AI model could not produce a valid result this time. Please run it again.');
+        const started = performance.now();
+        let result;
+        try {
+          result = await runModel({
+            client: connection.client,
+            model: connection.model,
+            maxTokens: budget.maxTokens,
+            effort: 'medium',
+            system,
+            messages: [{ role: 'user', content: request }],
+            jsonSchema: jsonSchemaOf(toolId),
+            signal: upstream.signal,
+            connection: connection.kind,
+          });
+        } catch (error) {
+          service.noteFailure(me, connection, error);
+          if (!(error instanceof AppError)) throw error;
+          await fail(error);
+          return;
+        }
 
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(result.text);
-    } catch {
-      throw fail('invalid_output', 'The AI model returned a result that could not be read. Please run it again.');
-    }
-    const checked = AI_TOOL_SCHEMAS[toolId].output.safeParse(parsed);
-    if (!checked.success || !checkOutput(toolId, checked.data)) {
-      service.log.warn('tool output failed validation', { toolId, model: result.model });
-      throw fail('invalid_output', 'The AI model returned an incomplete result. Please run it again.');
-    }
+        // The API billed these tokens whatever the reply turned out to be worth.
+        const settlement = service.settle({ user: me, feature: toolId, label: tool.name, connection, budget, result, durationMs: performance.now() - started });
+        const charged = (reason: AiErrorDetails['reason'], message: string): AppError =>
+          new AppError('ai_error', message, { reason, connection: connection.kind, charged: settlement.charged, balance: settlement.balance } satisfies AiErrorDetails);
 
-    const row: ToolRunRow = {
-      id: newId(),
-      user_id: me.id,
-      tool_id: toolId,
-      input: JSON.stringify(input),
-      output: JSON.stringify(checked.data),
-      subject: lesson?.title ?? '',
-      credits: settlement.charged,
-      demo: 0,
-      created_at: nowIso(),
-    };
-    db.run(
-      `INSERT INTO ai_tool_runs (${RUN_COLUMNS}) VALUES (:id, :user_id, :tool_id, :input, :output, :subject, :credits, :demo, :created_at)`,
-      { ...row },
-    );
-    const body: AiToolRunResult = {
-      run: toRun(row),
-      usage: result.usage,
-      credits: { charged: settlement.charged, balance: settlement.balance },
-      connection: connection.kind,
-      model: result.model,
-    };
-    return ok(c, body, 201);
+        // Check stop_reason before trusting the content: only a normal end carries a complete result.
+        if (result.cancelled) return;
+        if (result.stopReason === 'refusal') return await fail(charged('refused', 'The AI model declined this request. Rephrase it and try again.'));
+        if (result.stopReason === 'max_tokens' || result.stopReason === 'model_context_window_exceeded') {
+          return await fail(
+            charged(
+              'truncated',
+              budget.capped
+                ? 'Your credit balance was too low to finish this result. Add credits or connect your own API key, then run it again.'
+                : 'The result was too long to finish. Shorten the input and try again.',
+            ),
+          );
+        }
+        if (result.stopReason !== 'end_turn') return await fail(charged('invalid_output', 'The AI model could not produce a valid result this time. Please run it again.'));
+
+        let parsed: unknown;
+        try {
+          parsed = JSON.parse(result.text);
+        } catch {
+          return await fail(charged('invalid_output', 'The AI model returned a result that could not be read. Please run it again.'));
+        }
+        const checked = AI_TOOL_SCHEMAS[toolId].output.safeParse(parsed);
+        if (!checked.success || !checkOutput(toolId, checked.data)) {
+          service.log.warn('tool output failed validation', { toolId, model: result.model });
+          return await fail(charged('invalid_output', 'The AI model returned an incomplete result. Please run it again.'));
+        }
+
+        const row: ToolRunRow = {
+          id: newId(),
+          user_id: me.id,
+          tool_id: toolId,
+          input: JSON.stringify(input),
+          output: JSON.stringify(checked.data),
+          subject: lesson?.title ?? '',
+          credits: settlement.charged,
+          demo: 0,
+          created_at: nowIso(),
+        };
+        db.run(
+          `INSERT INTO ai_tool_runs (${RUN_COLUMNS}) VALUES (:id, :user_id, :tool_id, :input, :output, :subject, :credits, :demo, :created_at)`,
+          { ...row },
+        );
+        const body: AiToolRunResult = {
+          run: toRun(row),
+          usage: result.usage,
+          credits: { charged: settlement.charged, balance: settlement.balance },
+          connection: connection.kind,
+          model: result.model,
+        };
+        await channel.send('done', body);
+      } finally {
+        // Whatever happened, a hold that was not settled goes back to the member.
+        service.release(budget);
+      }
+    });
   });
 
   // The lesson picker of the action plan tool: the published lessons of one track, in reading order.

@@ -41,7 +41,7 @@ describe('the modules working together', () => {
     const tables = t.ctx.db.all<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'table'").map((row) => row.name);
     // Every module's tables carry its prefix, so two modules can never claim the same name.
     const foreign = tables.filter(
-      (name) => !/^(learning|community|messaging|gamification|ai|billing|admin)_/.test(name) && !['users', 'sessions', 'settings', '_migrations'].includes(name) && !name.startsWith('sqlite_'),
+      (name) => !/^(learning|community|messaging|gamification|ai|billing|admin)_/.test(name) && !['users', 'sessions', 'settings', 'password_resets', '_migrations'].includes(name) && !name.startsWith('sqlite_'),
     );
     expect(foreign).toEqual([]);
   });

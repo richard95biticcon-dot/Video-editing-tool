@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Catalog, PublicConfig } from '@guild/shared';
+import { BRAND, type Catalog, type PublicConfig } from '@guild/shared';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ConfigError, findRepoRoot, loadConfig } from '../src/core/config.ts';
 import { type TestApp, FIXTURE, FIXTURE_CONTENT_DIR, createTestApp } from '../src/testing.ts';
@@ -36,7 +36,15 @@ describe('GET /api/config', () => {
       inviteOnly: false,
       features: { ai: false, billing: false },
       library: { tracks: 2, lessons: 6 },
+      publicUrl: 'http://localhost',
+      supportEmail: BRAND.supportEmail,
+      legal: { terms: false, privacy: false },
     });
+  });
+
+  it('gives no public address when the operator has not set one', async () => {
+    t = createTestApp({ publicUrl: undefined });
+    expect((await t.anon.get<PublicConfig>('/api/config')).data.publicUrl).toBeNull();
   });
 
   it('reflects feature flags set by modules, including ones that change at runtime', async () => {

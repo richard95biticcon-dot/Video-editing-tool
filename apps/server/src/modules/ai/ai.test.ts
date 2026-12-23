@@ -5,6 +5,7 @@ import {
   type AiKeyTestResult,
   type AiLessonOption,
   type AiStatus,
+  type AiToolId,
   type AiToolRun,
   type AiToolRunResult,
   type AiUsageSummary,
@@ -21,12 +22,15 @@ import {
   affordableOutputTokens,
   creditsForCost,
   creditsForUsage,
+  worstCaseNanoUsd,
 } from '@guild/shared/ai';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import type { DomainEvents } from '@guild/shared';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type TestApp, type TestClient, FIXTURE, createTestApp } from '../../testing.ts';
-import { accountUsage } from './anthropic.ts';
-import { type FakeAnthropic, createFakeAnthropic, fakeErrors } from './fake-anthropic.ts';
+import { CANCELLED_TOKENS_PER_SECOND, accountUsage, runModel } from './anthropic.ts';
+import { type FakeAnthropic, type FakeCall, type FakeReply, createFakeAnthropic, fakeErrors } from './fake-anthropic.ts';
 import { createAiModule } from './index.ts';
+import { estimateTokens } from './prompts.ts';
 import { toApiMessages } from './routes-coach.ts';
 import { periodOf } from './service.ts';
 
@@ -44,6 +48,7 @@ function start(options: Parameters<typeof createTestApp>[0] = {}): void {
 
 beforeEach(() => start());
 afterEach(async () => {
+  vi.restoreAllMocks();
   await t.close();
 });
 
@@ -56,7 +61,8 @@ interface SseEvent {
 function parseSse(text: string): SseEvent[] {
   return text
     .split('\n\n')
-    .filter((frame) => frame.trim() !== '')
+    // A frame without data is a comment (the keep-alive ping), not an event.
+    .filter((frame) => frame.split('\n').some((line) => line.startsWith('data: ')))
     .map((frame) => {
       const lines = frame.split('\n');
       const event = lines.find((line) => line.startsWith('event: '))?.slice(7) ?? 'message';
@@ -74,6 +80,54 @@ async function chat(client: TestClient, body: { message: string; conversationId?
   const text = await res.text();
   const streaming = res.headers.get('content-type')?.includes('text/event-stream') ?? false;
   return { status: res.status, events: streaming ? parseSse(text) : [], text };
+}
+
+interface ToolOutcome<T extends AiToolId> {
+  status: number;
+  events: SseEvent[];
+  /** the stored result, when the run ended with `done` */
+  result: AiToolRunResult<T> | null;
+  /** the failure, whether it was refused before the stream opened or ended the stream */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- error details differ per failure; tests read them loosely
+  error: { code: string; message: string; details?: any } | null;
+  text: string;
+  headers: Headers;
+}
+
+/** Runs a tool and reads the whole stream. */
+async function runTool<T extends AiToolId = AiToolId>(client: TestClient, toolId: string, input: unknown): Promise<ToolOutcome<T>> {
+  const res = await client.raw('POST', `/api/ai/tools/${toolId}/run`, { body: input });
+  const text = await res.text();
+  if (!(res.headers.get('content-type')?.includes('text/event-stream') ?? false)) {
+    const envelope = JSON.parse(text) as { error?: ToolOutcome<T>['error'] };
+    return { status: res.status, events: [], result: null, error: envelope.error ?? null, text, headers: res.headers };
+  }
+  const events = parseSse(text);
+  const result = (events.find((event) => event.event === 'done')?.data as AiToolRunResult<T> | undefined) ?? null;
+  const error = (events.find((event) => event.event === 'error')?.data as ToolOutcome<T>['error'] | undefined) ?? null;
+  return { status: res.status, events, result, error, text, headers: res.headers };
+}
+
+/** The stored result of a run that must have succeeded. */
+async function toolResult<T extends AiToolId = AiToolId>(client: TestClient, toolId: T, input: unknown): Promise<AiToolRunResult<T>> {
+  const outcome = await runTool<T>(client, toolId, input);
+  if (!outcome.result) throw new Error(`The tool run did not finish: ${outcome.text}`);
+  return outcome.result;
+}
+
+/** A promise and the function that resolves it, to hold fake replies open while other requests arrive. */
+function gate(): { opened: Promise<void>; open: () => void } {
+  let open: () => void = () => undefined;
+  const opened = new Promise<void>((resolve) => {
+    open = resolve;
+  });
+  return { opened, open };
+}
+
+/** Waits until `check` holds (for work that finishes just after a response has ended). */
+async function eventually(check: () => boolean): Promise<void> {
+  for (let attempt = 0; attempt < 200 && !check(); attempt++) await new Promise((resolve) => setTimeout(resolve, 5));
+  expect(check()).toBe(true);
 }
 
 const doneOf = (events: SseEvent[]): CoachDoneEvent => {
@@ -751,39 +805,119 @@ describe('credits', () => {
     expect((await ada.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items).toEqual([]);
   });
 
-  it('tops up at once when the plan changes', async () => {
+  it('adds the rest of the new allowance at once when the plan goes up, and nothing when it goes down', async () => {
     const ada = await t.signUp({ aiCredits: 3 });
     t.ctx.users.setTier(ada.id, 'pro', { source: 'billing' });
     await t.settled();
-    expect(ada.fresh().aiCredits).toBe(600);
+    // Free gave 25 this month; Pro gives 600: the other 575 arrive now, whatever is left of the 25.
+    expect(ada.fresh().aiCredits).toBe(578);
     const ledger = (await ada.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items;
-    expect(ledger).toMatchObject([{ kind: 'plan_change', delta: 597, balanceAfter: 600 }]);
+    expect(ledger).toMatchObject([{ kind: 'plan_change', delta: 575, balanceAfter: 578, note: 'Plan changed to Pro: 575 credits added' }]);
     expect((await ada.get<AiStatus>('/api/ai/status')).data).toMatchObject({ toolsAccess: true, tier: 'pro' });
 
-    // A downgrade takes nothing away.
+    // A downgrade takes nothing away and adds nothing.
     t.ctx.users.setTier(ada.id, 'free', { source: 'billing' });
     await t.settled();
-    expect(ada.fresh().aiCredits).toBe(600);
+    expect(ada.fresh().aiCredits).toBe(578);
+    expect((await ada.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items).toHaveLength(1);
   });
 
-  it('writes balance changes made by other modules into the ledger', async () => {
+  it('does not add credits twice when a member switches plans back and forth within a month', async () => {
+    const ada = await t.signUp({ tier: 'pro' });
+    await ada.get('/api/ai/status');
+    const spendAll = (): void => void t.ctx.users.setCredits(ada.id, 0);
+    const move = async (tier: 'free' | 'pro' | 'elite'): Promise<number> => {
+      t.ctx.users.setTier(ada.id, tier, { source: 'billing' });
+      await t.settled();
+      return ada.fresh().aiCredits;
+    };
+
+    spendAll();
+    expect(await move('elite')).toBe(2400);
+    // Round trips through the billing portal: every one of them used to refill the balance.
+    for (let round = 0; round < 3; round++) {
+      spendAll();
+      expect(await move('pro')).toBe(0);
+      expect(await move('elite')).toBe(0);
+    }
+    expect(await move('free')).toBe(0);
+    expect(await move('elite')).toBe(0);
+
+    // In all, the month gave this member the Elite allowance once: 600 with Pro, 2,400 more with Elite.
+    const ledger = (await ada.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items;
+    expect(ledger.map((entry) => [entry.kind, entry.delta])).toEqual([['plan_change', 2400]]);
+
+    // The next month starts from the plan they are on then.
+    t.ctx.db.run("UPDATE ai_credit_periods SET period = '2020-01' WHERE user_id = ?", ada.id);
+    expect((await ada.get<AiStatus>('/api/ai/status')).data.credits.balance).toBe(3000);
+    spendAll();
+    expect(await move('pro')).toBe(0);
+    expect(await move('elite')).toBe(0);
+  });
+
+  it('decides alone what a plan change adds, even when the module that changed the plan wrote the allowance itself', async () => {
+    const ada = await t.signUp({ tier: 'pro' });
+    await ada.get('/api/ai/status');
+    /** What billing and the admin area do on a move up: the tier and max(balance, allowance) in one write, then the announcement. */
+    const outsideUpgrade = async (tier: 'pro' | 'elite'): Promise<number> => {
+      const before = t.ctx.users.getById(ada.id)?.aiCredits ?? 0;
+      const allowance = planFor(tier).monthlyAiCredits;
+      const after = t.ctx.users.setTier(ada.id, tier, { source: 'billing', aiCredits: Math.max(before, allowance) }).aiCredits;
+      if (after !== before) t.ctx.bus.emit('credits.adjusted', { userId: ada.id, delta: after - before, balance: after, reason: 'plan_change', note: `Plan changed: topped up to ${allowance}` });
+      await t.settled();
+      return ada.fresh().aiCredits;
+    };
+
+    t.ctx.users.setCredits(ada.id, 100);
+    // Not 3,000 (the outside write) and not 3,000 + 2,400 (both): the 100 left plus the 2,400 Elite adds to Pro.
+    expect(await outsideUpgrade('elite')).toBe(2500);
+    t.ctx.users.setCredits(ada.id, 0);
+    t.ctx.users.setTier(ada.id, 'pro', { source: 'billing' });
+    await t.settled();
+    expect(await outsideUpgrade('elite')).toBe(0);
+    expect(await outsideUpgrade('elite')).toBe(0);
+
+    const ledger = (await ada.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items;
+    expect(ledger).toMatchObject([{ kind: 'plan_change', delta: 2400, balanceAfter: 2500, note: 'Plan changed to Elite: 2,400 credits added' }]);
+  });
+
+  it('gives a member who changes plan before their first AI request the difference between the two plans', async () => {
+    const ada = await t.signUp();
+    t.ctx.users.setTier(ada.id, 'elite', { source: 'admin' });
+    await t.settled();
+    expect(ada.fresh().aiCredits).toBe(3000);
+    expect(t.ctx.db.get('SELECT period, granted FROM ai_credit_periods WHERE user_id = ?', ada.id)).toEqual({ period: periodOf(new Date()), granted: 3000 });
+  });
+
+  it('applies the monthly top-up when the plan changes before the first AI request of a new month', async () => {
+    const ada = await t.signUp({ tier: 'pro', aiCredits: 40 });
+    await ada.get('/api/ai/status');
+    t.ctx.db.run("UPDATE ai_credit_periods SET period = '2020-01' WHERE user_id = ?", ada.id);
+    t.ctx.users.setTier(ada.id, 'elite', { source: 'billing' });
+    await t.settled();
+    expect(ada.fresh().aiCredits).toBe(3000);
+    expect((await ada.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items).toMatchObject([{ kind: 'monthly_topup', delta: 2960, balanceAfter: 3000 }]);
+
+    // A row written before the month's grant was remembered: the plan held until now stands in for it.
+    const bo = await t.signUp({ tier: 'pro', aiCredits: 10 });
+    await bo.get('/api/ai/status');
+    t.ctx.db.run('UPDATE ai_credit_periods SET granted = NULL WHERE user_id = ?', bo.id);
+    t.ctx.users.setTier(bo.id, 'elite', { source: 'billing' });
+    await t.settled();
+    expect(bo.fresh().aiCredits).toBe(2410);
+  });
+
+  it('writes an admin correction of a balance into the ledger', async () => {
     const ada = await t.signUp({ aiCredits: 25 });
-    // What billing or an admin does on an upgrade: the tier and the new allowance in one write, then the announcement.
-    t.ctx.users.setTier(ada.id, 'pro', { source: 'billing', aiCredits: 600 });
-    t.ctx.bus.emit('credits.adjusted', { userId: ada.id, delta: 575, balance: 600, reason: 'plan_change', note: 'Plan changed to Pro: topped up to 600' });
-    // An admin correcting the balance.
     t.ctx.users.setCredits(ada.id, 150);
-    t.ctx.bus.emit('credits.adjusted', { userId: ada.id, delta: -450, balance: 150, reason: 'admin', note: 'Balance set to 150 by an admin' });
+    t.ctx.bus.emit('credits.adjusted', { userId: ada.id, delta: 125, balance: 150, reason: 'admin', note: 'Balance set to 150 by an admin' });
     // Nothing changed, or nobody there: nothing is written.
     t.ctx.bus.emit('credits.adjusted', { userId: ada.id, delta: 0, balance: 150, reason: 'admin', note: 'No change' });
     t.ctx.bus.emit('credits.adjusted', { userId: 'nobody', delta: 5, balance: 5, reason: 'admin', note: 'No member' });
     await t.settled();
 
     const ledger = (await ada.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items;
-    expect(ledger).toMatchObject([
-      { kind: 'admin_grant', delta: -450, balanceAfter: 150, note: 'Balance set to 150 by an admin' },
-      { kind: 'plan_change', delta: 575, balanceAfter: 600, note: 'Plan changed to Pro: topped up to 600' },
-    ]);
+    expect(ledger).toMatchObject([{ kind: 'admin_grant', delta: 125, balanceAfter: 150, note: 'Balance set to 150 by an admin' }]);
     expect(ada.fresh().aiCredits).toBe(150);
   });
 
@@ -812,7 +946,7 @@ describe('credits', () => {
     fake.reply({ text: 'One.', usage: { input: 1000, output: 500 } });
     await chat(ada, { message: 'First' });
     fake.reply({ text: JSON.stringify(GOOD_OFFER), usage: { input: 2000, output: 1000 } });
-    await ada.post('/api/ai/tools/offer-grader/run', OFFER_INPUT);
+    await toolResult(ada, 'offer-grader', OFFER_INPUT);
 
     const usage = (await ada.get<AiUsageSummary>('/api/ai/usage', { query: { days: 7 } })).data;
     expect(usage.days).toHaveLength(7);
@@ -826,12 +960,313 @@ describe('credits', () => {
   });
 });
 
+describe('reservations', () => {
+  const opus = aiModel('claude-opus-5-6');
+  /** A reply that uses every token it was allowed, and stays open until the gate opens. */
+  const greedy =
+    (until: Promise<void>) =>
+    (call: FakeCall): FakeReply => ({ text: 'A very long answer', stopReason: 'max_tokens', usage: { input: 900, output: call.body.max_tokens }, until });
+  /** What the API billed for one greedy call, in credits. */
+  const billed = (call: FakeCall): number => creditsForUsage({ inputTokens: 900, outputTokens: call.body.max_tokens, cacheReadTokens: 0, cacheWriteTokens: 0 }, opus);
+
+  it('lets parallel requests spend a balance only once', async () => {
+    const ada = await t.signUp({ aiCredits: 25 });
+    const hold = gate();
+    for (let n = 0; n < 10; n++) fake.reply(greedy(hold.opened));
+
+    // Ten new conversations at once: no conversation lock applies, each would get the whole balance as its budget.
+    const pending = Array.from({ length: 10 }, (_, n) => chat(ada, { message: `Write me a very long launch plan, version ${n}` }));
+    await eventually(() => fake.calls.length >= 1);
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    hold.open();
+    const results = await Promise.all(pending);
+
+    // One request reached the API; the balance was set aside for it, so the others were turned away.
+    expect(fake.calls).toHaveLength(1);
+    const refused = results.filter((result) => result.status !== 200);
+    expect(refused).toHaveLength(9);
+    for (const result of refused) {
+      expect(result.status).toBe(409);
+      expect(JSON.parse(result.text)).toMatchObject({ ok: false, error: { code: 'conflict', details: { balance: 25 } } });
+    }
+    const done = doneOf(results.find((result) => result.status === 200)?.events ?? []);
+    const cost = billed(fake.calls[0] as FakeCall);
+    expect(cost).toBeLessThanOrEqual(25);
+    expect(done.credits).toEqual({ charged: cost, balance: 25 - cost });
+    expect(ada.fresh().aiCredits).toBe(25 - cost);
+    // Only the one accepted turn was stored.
+    expect((await ada.get<Page<CoachConversation>>('/api/ai/conversations')).data.items).toHaveLength(1);
+    // Nothing is held any more: what is refused now is refused for the balance, not for a reservation.
+    expect((await chat(ada, { message: 'One more' })).status).toBe(402);
+  });
+
+  it('charges every accepted parallel request in full and never more than the balance in all', async () => {
+    const ada = await t.signUp({ tier: 'pro', aiCredits: 100 });
+    const hold = gate();
+    for (let n = 0; n < 10; n++) fake.reply(greedy(hold.opened));
+
+    const pending = Array.from({ length: 10 }, (_, n) => chat(ada, { message: `Write me a very long launch plan, version ${n}` }));
+    await eventually(() => fake.calls.length >= 2);
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    hold.open();
+    const results = await Promise.all(pending);
+
+    const accepted = results.filter((result) => result.status === 200).map((result) => doneOf(result.events));
+    expect(accepted.length).toBe(fake.calls.length);
+    expect(accepted.length).toBeGreaterThanOrEqual(2);
+    expect(accepted.length).toBeLessThan(10);
+    // What the API billed is what was charged: nothing was written off, and the balance covered all of it.
+    const total = fake.calls.reduce((sum, call) => sum + billed(call), 0);
+    expect(total).toBeLessThanOrEqual(100);
+    expect(accepted.reduce((sum, done) => sum + done.credits.charged, 0)).toBe(total);
+    expect(ada.fresh().aiCredits).toBe(100 - total);
+    // Each budget was sized from what the earlier requests had left free.
+    const worst = fake.calls.reduce((sum, call) => sum + creditsForCost(worstCaseNanoUsd(0, call.body.max_tokens, opus)), 0);
+    expect(worst).toBeLessThanOrEqual(100);
+  });
+
+  it('counts a tool run in flight against the coach, and the other way round', async () => {
+    const ada = await t.signUp({ tier: 'pro', aiCredits: 34 });
+    const hold = gate();
+    fake.reply({ text: JSON.stringify(GOOD_OFFER), usage: { input: 2000, output: 1000 }, until: hold.opened });
+    const tool = runTool(ada, 'offer-grader', OFFER_INPUT);
+    await eventually(() => fake.calls.length === 1);
+
+    const blocked = await chat(ada, { message: 'Meanwhile, a question' });
+    expect(blocked.status).toBe(409);
+    expect(JSON.parse(blocked.text).error.message).toMatch(/still running/);
+    expect((await runTool(ada, 'hook-lab', { topic: 'Why welcome emails waste attention', platform: 'email_subject' })).status).toBe(409);
+    expect(fake.calls).toHaveLength(1);
+
+    hold.open();
+    expect((await tool).result?.credits).toEqual({ charged: 3, balance: 31 });
+    fake.reply({ text: 'Now there is room.' });
+    expect(doneOf((await chat(ada, { message: 'Meanwhile, a question' })).events).message.content).toBe('Now there is room.');
+  });
+
+  it('gives the hold back when the request fails, is stopped or breaks', async () => {
+    const ada = await t.signUp({ aiCredits: 25 });
+    const maxTokensOfNextChat = async (reply: Parameters<FakeAnthropic['reply']>[0]): Promise<number> => {
+      fake.reply(reply);
+      await chat(ada, { message: 'Hello' });
+      return fake.calls.at(-1)?.body.max_tokens ?? 0;
+    };
+    const full = await maxTokensOfNextChat({ error: fakeErrors.overloaded() });
+    expect(full).toBeGreaterThan(10_000);
+    // The API failed, then our own code did: each time the next request gets the whole balance again.
+    expect(await maxTokensOfNextChat({ error: new Error('a bug on our side') })).toBe(full);
+    expect(await maxTokensOfNextChat({ error: fakeErrors.connection() })).toBe(full);
+    expect(ada.fresh().aiCredits).toBe(25);
+
+    // A reply the member stops is settled for what it used, and the rest of the hold is free again.
+    fake.reply({ text: ['Part of an answer'], hang: true, usage: { input: 1000 } });
+    const res = await ada.raw('POST', '/api/ai/chat', { body: { message: 'Tell me everything' } });
+    const reader = res.body?.getReader();
+    if (!reader) throw new Error('expected a stream');
+    const decoder = new TextDecoder();
+    let received = '';
+    while (!received.includes('event: delta')) received += decoder.decode((await reader.read()).value, { stream: true });
+    await reader.cancel();
+    await fake.untilAborted();
+    await eventually(() => ada.fresh().aiCredits === 24);
+    fake.reply({ text: 'Carrying on.' });
+    const next = await chat(ada, { message: 'Hello again' });
+    expect(doneOf(next.events).message.content).toBe('Carrying on.');
+    expect(fake.calls.at(-1)?.body.max_tokens).toBeGreaterThan(10_000);
+  });
+
+  it('charges a reply stopped while the model was still thinking for the time it spent generating', async () => {
+    let clock = 1_000;
+    vi.spyOn(performance, 'now').mockImplementation(() => clock);
+    const stoppedAfter = async (seconds: number): Promise<Awaited<ReturnType<typeof runModel>>> => {
+      const controller = new AbortController();
+      // No text at all: the model is reasoning, which the API bills as output tokens but reports only at the end.
+      fake.reply({ hang: true, usage: { input: 2000 } });
+      const pending = runModel({
+        client: fake.factory(PLATFORM_KEY),
+        model: 'claude-opus-5-6',
+        maxTokens: 16_000,
+        effort: 'medium',
+        system: [{ type: 'text', text: 'You are a coach.' }],
+        messages: [{ role: 'user', content: 'Think hard about this.' }],
+        signal: controller.signal,
+        connection: 'platform',
+      });
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      clock += seconds * 1000;
+      controller.abort();
+      return pending;
+    };
+
+    const result = await stoppedAfter(30);
+    expect(result).toMatchObject({ cancelled: true, stopReason: 'cancelled', text: '', usage: { inputTokens: 2000, outputTokens: 30 * CANCELLED_TOKENS_PER_SECOND } });
+    // 2,000 prompt tokens (0.8 cents) and 3,000 estimated reply tokens (6 cents): 7 credits, where it used to be 1.
+    expect(creditsForCost(result.costNanoUsd)).toBe(7);
+    // The estimate never exceeds what the request was allowed to generate.
+    expect((await stoppedAfter(3600)).usage.outputTokens).toBe(16_000);
+  });
+
+  it('estimates dense scripts high enough to keep a reply inside the balance', async () => {
+    expect(estimateTokens('a'.repeat(300))).toBe(100);
+    expect(estimateTokens('ж'.repeat(100))).toBe(100);
+    expect(estimateTokens('あ'.repeat(100))).toBe(200);
+    expect(estimateTokens('漢字 and text')).toBe(4 + 3);
+
+    // 6,000 Japanese characters are about 9,000 prompt tokens: more than 5 credits can pay for on Opus.
+    const ada = await t.signUp({ aiCredits: 5 });
+    const res = await chat(ada, { message: 'あ'.repeat(6000) });
+    expect(res.status).toBe(402);
+    expect(fake.calls).toHaveLength(0);
+    // The same length in English fits.
+    fake.reply({ text: 'Fine.' });
+    expect((await chat(ada, { message: 'a'.repeat(6000) })).status).toBe(200);
+  });
+});
+
+describe('streams', () => {
+  it('keeps the connection alive while the model is silent, for the coach and for tools', async () => {
+    await t.close();
+    fake = createFakeAnthropic();
+    t = createTestApp({ modules: [createAiModule({ clientFactory: fake.factory, keepAliveMs: 5 })], anthropicApiKey: PLATFORM_KEY });
+    const ada = await t.signUp({ tier: 'pro' });
+    const quiet = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 60));
+
+    fake.reply({ text: 'Done thinking.', until: quiet() });
+    const coach = await ada.raw('POST', '/api/ai/chat', { body: { message: 'Take your time' } });
+    expect(coach.headers.get('x-accel-buffering')).toBe('no');
+    const coachText = await coach.text();
+    // Comment lines between the start event and the reply: what an idle timeout of a proxy needs to see.
+    expect(coachText).toMatch(/event: start[\s\S]*\n: ping\n\n[\s\S]*event: delta|event: start[\s\S]*event: delta[\s\S]*\n: ping\n\n[\s\S]*event: done/);
+    expect(parseSse(coachText).map((event) => event.event)).toEqual(['start', 'delta', 'done']);
+
+    fake.reply({ text: JSON.stringify(GOOD_OFFER), until: quiet() });
+    const tool = await runTool(ada, 'offer-grader', OFFER_INPUT);
+    expect(tool.headers.get('x-accel-buffering')).toBe('no');
+    expect(tool.text).toMatch(/event: start[\s\S]*\n: ping\n\n[\s\S]*event: done/);
+    expect(tool.result?.run.output).toEqual(GOOD_OFFER);
+  });
+
+  it('never puts the text of an internal failure on the wire', async () => {
+    const ada = await t.signUp({ tier: 'pro' });
+    fake.reply({ error: new Error('SQLITE_CONSTRAINT: FOREIGN KEY constraint failed at /srv/data/guild.db') });
+    const coach = await chat(ada, { message: 'Hello' });
+    expect(coach.text).not.toMatch(/SQLITE|guild\.db/);
+    expect(coach.events.map((event) => event.event)).toEqual(['start', 'error']);
+    expect(coach.events[1]?.data).toEqual({ code: 'internal', message: 'Something went wrong on our side. Please try again.' });
+    // The turn was taken out again and nothing was charged.
+    expect((await ada.get<Page<CoachConversation>>('/api/ai/conversations')).data.items).toEqual([]);
+    expect(ada.fresh().aiCredits).toBe(600);
+
+    fake.reply({ error: new TypeError('Cannot read properties of undefined (reading "secret")') });
+    const tool = await runTool(ada, 'offer-grader', OFFER_INPUT);
+    expect(tool.text).not.toMatch(/Cannot read|secret/);
+    expect(tool.events.map((event) => event.event)).toEqual(['start', 'error']);
+    expect(tool.error).toEqual({ code: 'internal', message: 'Something went wrong on our side. Please try again.' });
+  });
+
+  it('tells the member what an empty reply cost instead of charging it silently', async () => {
+    const ada = await t.signUp({ tier: 'pro' });
+    // The model thought (800 billed output tokens) and wrote nothing.
+    fake.reply({ usage: { input: 1000, output: 800 } });
+    const res = await chat(ada, { message: 'Hello?' });
+    expect(res.events.map((event) => event.event)).toEqual(['start', 'error']);
+    expect(res.events[1]?.data).toEqual({
+      code: 'ai_error',
+      message: 'The coach came back with an empty reply. The attempt used 2 AI credits. Please try again.',
+      details: { reason: 'provider', connection: 'platform', charged: 2, balance: 598 },
+    });
+    expect(ada.fresh().aiCredits).toBe(598);
+    expect((await ada.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items).toMatchObject([{ kind: 'usage', delta: -2, balanceAfter: 598 }]);
+    expect((await ada.get<Page<CoachConversation>>('/api/ai/conversations')).data.items).toEqual([]);
+
+    // On an own key nothing was charged, and the message does not claim otherwise.
+    const bo = await t.signUp();
+    await bo.put('/api/ai/key', { apiKey: OWN_KEY });
+    fake.reply({ text: '   ' });
+    const own = await chat(bo, { message: 'Hello?' });
+    expect(own.events.at(-1)).toMatchObject({ event: 'error', data: { message: 'The coach came back with an empty reply. Please try again.', details: { charged: 0 } } });
+  });
+});
+
+describe('the audit trail', () => {
+  it('announces credit grants and changes to the community key and model as staff actions, without the key', async () => {
+    const actions: DomainEvents['admin.action'][] = [];
+    t.ctx.bus.on('admin.action', (event) => void actions.push(event));
+    const admin = await t.signUp({ role: 'admin', name: 'Boss', handle: 'boss' });
+    const ada = await t.signUp({ name: 'Ada', handle: 'ada', aiCredits: 5 });
+
+    await admin.put('/api/ai/admin/connection', { apiKey: OWN_KEY });
+    await admin.put('/api/ai/admin/model', { model: 'claude-fable-5-2' });
+    // Saving the model that is already in use changes nothing and is not an action.
+    await admin.put('/api/ai/admin/model', { model: 'claude-fable-5-2' });
+    await admin.post('/api/ai/admin/credits', { member: '@ada', amount: 1500, note: 'Workshop prize' });
+    await admin.delete('/api/ai/admin/connection');
+    // Nothing saved any more: removing again is not an action either.
+    await admin.delete('/api/ai/admin/connection');
+
+    expect(actions).toEqual([
+      { actorId: admin.id, action: 'ai.platform_key_saved', targetType: null, targetId: null, summary: 'Boss (@boss) saved a new API key for the community AI connection' },
+      { actorId: admin.id, action: 'ai.model_changed', targetType: null, targetId: null, summary: 'Boss (@boss) changed the community AI model from Claude Opus 5.6 to Claude Fable 5.2' },
+      {
+        actorId: admin.id,
+        action: 'ai.credits_granted',
+        targetType: 'user',
+        targetId: ada.id,
+        summary: 'Boss (@boss) granted 1,500 AI credits to Ada (@ada) (Workshop prize); the balance is now 1,505',
+      },
+      {
+        actorId: admin.id,
+        action: 'ai.platform_key_removed',
+        targetType: null,
+        targetId: null,
+        summary: 'Boss (@boss) removed the saved API key of the community AI connection; the key from the server environment is in use again',
+      },
+    ]);
+    expect(JSON.stringify(actions)).not.toMatch(/sk-ant|OWNK/);
+
+    // A refused request is not an action: a member cannot grant, and a rejected key is not saved.
+    fake.rejectKey(BAD_KEY);
+    await admin.put('/api/ai/admin/connection', { apiKey: BAD_KEY });
+    await ada.post('/api/ai/admin/credits', { member: '@ada', amount: 5 });
+    await admin.post('/api/ai/admin/credits', { member: '@nobody_here', amount: 5 });
+    expect(actions).toHaveLength(4);
+  });
+});
+
+describe('a closed account', () => {
+  it("keeps none of the member's own AI data", async () => {
+    const ada = await t.signUp({ tier: 'pro' });
+    const bo = await t.signUp({ tier: 'pro' });
+    for (const member of [ada, bo]) {
+      await member.put('/api/ai/key', { apiKey: OWN_KEY });
+      fake.reply({ text: 'An answer.' });
+      await chat(member, { message: 'A question about my business' });
+      fake.reply({ text: JSON.stringify(GOOD_OFFER) });
+      await toolResult(member, 'offer-grader', OFFER_INPUT);
+    }
+    const count = (table: string, userId: string): number => t.ctx.db.get<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table} WHERE user_id = ?`, userId)?.n ?? 0;
+
+    t.ctx.bus.emit('user.deleted', { userId: ada.id });
+    await t.settled();
+    expect([count('ai_user_keys', ada.id), count('ai_conversations', ada.id), count('ai_tool_runs', ada.id)]).toEqual([0, 0, 0]);
+    // The community's own records of what was used stay, and nobody else is touched.
+    expect(count('ai_usage', ada.id)).toBe(2);
+    expect([count('ai_user_keys', bo.id), count('ai_conversations', bo.id), count('ai_tool_runs', bo.id)]).toEqual([1, 1, 1]);
+  });
+});
+
 describe('tools', () => {
   it('returns a validated, structured result and stores the run', async () => {
     const ada = await t.signUp({ tier: 'pro' });
     fake.reply({ text: JSON.stringify(GOOD_OFFER), usage: { input: 2000, output: 1000 } });
-    const res = await ada.post<AiToolRunResult<'offer-grader'>>('/api/ai/tools/offer-grader/run', OFFER_INPUT);
-    expect(res.status).toBe(201);
+    const run = await runTool<'offer-grader'>(ada, 'offer-grader', OFFER_INPUT);
+    // The answer is a stream that proxies pass on as it is written: a start event, then the stored result.
+    expect(run.status).toBe(200);
+    expect(run.headers.get('content-type')).toContain('text/event-stream');
+    expect(run.headers.get('x-accel-buffering')).toBe('no');
+    expect(run.events.map((event) => event.event)).toEqual(['start', 'done']);
+    expect(run.events[0]?.data).toEqual({ toolId: 'offer-grader', connection: 'platform', model: 'claude-opus-5-6' });
+    const res = { data: run.result as AiToolRunResult<'offer-grader'> };
     expect(res.data).toMatchObject({
       connection: 'platform',
       model: 'claude-opus-5-6',
@@ -871,9 +1306,8 @@ describe('tools', () => {
 
     await free.put('/api/ai/key', { apiKey: OWN_KEY });
     fake.reply({ text: JSON.stringify(GOOD_OFFER) });
-    const own = await free.post<AiToolRunResult>('/api/ai/tools/offer-grader/run', OFFER_INPUT);
-    expect(own.status).toBe(201);
-    expect(own.data).toMatchObject({ connection: 'own', credits: { charged: 0 } });
+    const own = await toolResult(free, 'offer-grader', OFFER_INPUT);
+    expect(own).toMatchObject({ connection: 'own', credits: { charged: 0 } });
     expect(free.fresh().aiCredits).toBe(planFor('free').monthlyAiCredits);
   });
 
@@ -906,9 +1340,11 @@ describe('tools', () => {
     ];
     for (const [reply, reason] of attempts) {
       fake.reply(reply);
-      const res = await ada.post('/api/ai/tools/offer-grader/run', OFFER_INPUT);
-      expect(res.status, reason).toBe(502);
-      expect(res.error).toMatchObject({ code: 'ai_error', details: { reason, connection: 'platform' } });
+      const before = ada.fresh().aiCredits;
+      const res = await runTool(ada, 'offer-grader', OFFER_INPUT);
+      expect(res.events.map((event) => event.event), reason).toEqual(['start', 'error']);
+      // The failure says what the attempt cost, so the member is not surprised by the charge.
+      expect(res.error).toMatchObject({ code: 'ai_error', details: { reason, connection: 'platform', charged: 2, balance: before - 2 } });
     }
     expect((await ada.get<Page<AiToolRun>>('/api/ai/tools/offer-grader/runs')).data.items).toEqual([]);
     // The API billed for every attempt, so every attempt was charged and logged.
@@ -916,9 +1352,13 @@ describe('tools', () => {
     expect(ada.fresh().aiCredits).toBe(600 - attempts.length * 2);
 
     fake.reply({ error: fakeErrors.rateLimit() });
-    const limited = await ada.post('/api/ai/tools/offer-grader/run', OFFER_INPUT);
-    expect(limited.status).toBe(429);
-    expect(limited.headers.get('retry-after')).toBe('7');
+    const limited = await runTool(ada, 'offer-grader', OFFER_INPUT);
+    expect(limited.error).toMatchObject({ code: 'rate_limited', details: { reason: 'provider', retryAfterSeconds: 7 } });
+    // A failed request costs nothing and holds nothing back.
+    expect(ada.fresh().aiCredits).toBe(600 - attempts.length * 2);
+    fake.reply({ text: JSON.stringify(GOOD_OFFER) });
+    expect((await toolResult(ada, 'offer-grader', OFFER_INPUT)).run.output).toEqual(GOOD_OFFER);
+    expect(fake.calls.at(-1)?.body.max_tokens).toBe(16_000);
   });
 
   it('runs Hook Lab and Copy Critique with their own schemas and instructions', async () => {
@@ -929,8 +1369,7 @@ describe('tools', () => {
       testingTip: 'Split the list in two.',
     };
     fake.reply({ text: JSON.stringify(hooks) });
-    const hookRun = await ada.post<AiToolRunResult<'hook-lab'>>('/api/ai/tools/hook-lab/run', { topic: 'Why welcome emails waste attention', platform: 'email_subject' });
-    expect(hookRun.status).toBe(201);
+    const hookRun = { data: await toolResult(ada, 'hook-lab', { topic: 'Why welcome emails waste attention', platform: 'email_subject' }) };
     expect(hookRun.data.run).toMatchObject({ toolId: 'hook-lab', output: hooks, input: { tone: 'plain', audience: '' } });
     expect(systemTexts(0)[1]).toMatch(/write hooks/i);
     expect(fake.calls[0]?.body.messages[0]?.content).toContain('Platform: Email subject line');
@@ -943,11 +1382,9 @@ describe('tools', () => {
       changes: ['Replaced the superlative with a fact to fill in.'],
     };
     fake.reply({ text: JSON.stringify(critique) });
-    const critiqueRun = await ada.post<AiToolRunResult<'copy-critique'>>('/api/ai/tools/copy-critique/run', {
-      copy: 'We sell the best coffee in the world. Sign up today and never run out again.',
-      format: 'landing_page',
-    });
-    expect(critiqueRun.status).toBe(201);
+    const critiqueRun = {
+      data: await toolResult(ada, 'copy-critique', { copy: 'We sell the best coffee in the world. Sign up today and never run out again.', format: 'landing_page' }),
+    };
     expect(critiqueRun.data.run.output).toEqual(critique);
     const format = fake.calls[1]?.body.output_config?.format as { schema: { properties: Record<string, unknown> } } | undefined;
     expect(Object.keys(format?.schema.properties ?? {})).toEqual(['verdict', 'strengths', 'notes', 'rewrite', 'changes']);
@@ -981,8 +1418,7 @@ describe('tools', () => {
     expect((await t.anon.get('/api/ai/lessons', { query: { trackId: 'offers' } })).status).toBe(401);
 
     fake.reply({ text: JSON.stringify(plan) });
-    const res = await pro.post<AiToolRunResult<'lesson-action-plan'>>('/api/ai/tools/lesson-action-plan/run', { lessonId: FIXTURE.proLesson, timeframe: 'two_weeks' });
-    expect(res.status).toBe(201);
+    const res = { data: await toolResult(pro, 'lesson-action-plan', { lessonId: FIXTURE.proLesson, timeframe: 'two_weeks' }) };
     const lesson = t.ctx.content.getLesson(FIXTURE.proLesson);
     expect(res.data.run).toMatchObject({ subject: lesson?.title, output: plan, input: { lessonId: FIXTURE.proLesson, timeframe: 'two_weeks', focus: '' } });
     const blocks = systemTexts(fake.calls.length - 1);

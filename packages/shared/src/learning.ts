@@ -60,6 +60,71 @@ export const lessonPath = (lessonId: string): string => `/learn/${lessonId}`;
 export const trackPath = (trackId: string): string => `/learn/${trackId}`;
 
 // ---------------------------------------------------------------------------
+// Renamed lessons
+// ---------------------------------------------------------------------------
+
+/**
+ * A lesson's id is its identity: progress, notes, bookmarks, XP and streak days are stored under it. A lesson
+ * whose slug has to change therefore says which slugs it used to have, on its entry in
+ * content/curriculum/<track>.json:
+ *
+ *   { "slug": "write-your-offer-statement", "formerSlugs": ["offer-statement-basics"], "title": ... }
+ *
+ * When the library loads, every module that stores something under a lesson id moves it from the former id to
+ * the current one, so members keep what they had and the lesson cannot be paid for twice.
+ */
+export interface LessonRename {
+  /** the id the lesson used to have */
+  formerId: string;
+  /** the id it has now */
+  lessonId: string;
+  trackId: string;
+}
+
+/** A track as the content loader returns it, reduced to what renames are read from. */
+export interface TrackWithPlannedLessons {
+  id: string;
+  planned: readonly { slug: string; formerSlugs?: unknown }[];
+}
+
+const LESSON_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/**
+ * The renames a library declares. A former slug that cannot be followed safely is left out and explained in
+ * `problems`: one that is not a slug, one that a lesson of the track still uses (its members' progress would be
+ * taken away), and one that a second lesson claims as well.
+ */
+export function lessonRenames(tracks: readonly TrackWithPlannedLessons[]): { renames: LessonRename[]; problems: string[] } {
+  const renames: LessonRename[] = [];
+  const problems: string[] = [];
+  for (const track of tracks) {
+    const current = new Set(track.planned.map((entry) => entry.slug));
+    const claimed = new Map<string, string>();
+    for (const entry of track.planned) {
+      if (entry.formerSlugs === undefined) continue;
+      const where = `content/curriculum/${track.id}.json, lesson "${entry.slug}"`;
+      if (!Array.isArray(entry.formerSlugs)) {
+        problems.push(`${where}: "formerSlugs" must be a list of slugs`);
+        continue;
+      }
+      for (const former of entry.formerSlugs as unknown[]) {
+        if (typeof former !== 'string' || !LESSON_SLUG.test(former)) {
+          problems.push(`${where}: the former slug ${JSON.stringify(former)} is not a lowercase kebab-case slug`);
+        } else if (current.has(former)) {
+          problems.push(`${where}: the former slug "${former}" is the slug of a lesson in this track`);
+        } else if (claimed.has(former)) {
+          problems.push(`${where}: the former slug "${former}" is already listed by lesson "${claimed.get(former)}"`);
+        } else {
+          claimed.set(former, entry.slug);
+          renames.push({ formerId: lessonIdOf(track.id, former), lessonId: lessonIdOf(track.id, entry.slug), trackId: track.id });
+        }
+      }
+    }
+  }
+  return { renames, problems };
+}
+
+// ---------------------------------------------------------------------------
 // Progress
 // ---------------------------------------------------------------------------
 

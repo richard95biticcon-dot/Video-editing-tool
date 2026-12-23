@@ -5,6 +5,7 @@ import { BRAND, planFor } from '@guild/shared';
 import type { Membership } from '@guild/shared/billing';
 import { errorMessage } from '@/lib/api.ts';
 import { useMe } from '@/lib/auth.tsx';
+import { useConfig } from '@/lib/config.ts';
 import { Alert, Badge, Button, Card, ErrorState, Section, Skeleton, SkeletonGroup, SkeletonText, formatDate, formatNumber, useToast } from '@/ui';
 import { useConfirmCheckout, useMembership, usePortal } from '../api.ts';
 import { RedeemCodeForm } from '../components/RedeemCodeForm.tsx';
@@ -82,6 +83,7 @@ function PlanSkeleton() {
 /** /settings/billing — the current plan, when it renews or ends, the billing portal and code redemption. */
 export default function BillingSettingsPage() {
   const me = useMe();
+  const supportEmail = useConfig().data?.supportEmail ?? BRAND.supportEmail;
   const toast = useToast();
   const membership = useMembership();
   const portal = usePortal();
@@ -185,8 +187,8 @@ export default function BillingSettingsPage() {
           <Alert tone="neutral" title="Card payments are not switched on here">
             This community has not connected a payment provider, so plans cannot be bought with a card yet and nothing here will charge you. A code from
             the team unlocks a plan in the meantime. Questions go to{' '}
-            <a className="font-semibold underline underline-offset-2" href={`mailto:${BRAND.supportEmail}`}>
-              {BRAND.supportEmail}
+            <a className="font-semibold underline underline-offset-2" href={`mailto:${supportEmail}`}>
+              {supportEmail}
             </a>
             .
           </Alert>

@@ -12,12 +12,12 @@ import {
   RenameConversationSchema,
 } from '@guild/shared/ai';
 import type Anthropic from '@anthropic-ai/sdk';
-import { streamSSE } from 'hono/streaming';
 import { z } from 'zod';
 import { type App, type Ctx, type LoadedLesson, AppError, authUser, decodeCursor, newId, nowIso, ok, parseBody, parseQuery, requireAuth, toPage } from '../../core/index.ts';
 import { runModel } from './anthropic.ts';
 import { buildSystem, estimateTokens } from './prompts.ts';
 import type { AiService } from './service.ts';
+import { sseResponse } from './stream.ts';
 
 /** Room for a thorough answer; thinking counts towards it. The member's balance can lower it. */
 const COACH_MAX_TOKENS = 16_000;
@@ -100,7 +100,7 @@ export function toApiMessages(rows: ReadonlyArray<Pick<MessageRow, 'role' | 'con
   return usable.slice(start).map((row) => ({ role: row.role, content: row.content }));
 }
 
-export function registerCoachRoutes(app: App, ctx: Ctx, service: AiService): void {
+export function registerCoachRoutes(app: App, ctx: Ctx, service: AiService, options: { keepAliveMs: number }): void {
   const { db, content } = ctx;
   /** Conversations with a reply in flight: a second message has to wait for the first reply. */
   const replying = new Set<string>();
@@ -206,29 +206,35 @@ export function registerCoachRoutes(app: App, ctx: Ctx, service: AiService): voi
     const promptTokens =
       estimateTokens(system.map((block) => block.text).join('')) +
       messages.reduce((sum, message) => sum + estimateTokens(typeof message.content === 'string' ? message.content : input.message), 0);
-    const budget = service.budget(me, connection, promptTokens, COACH_MAX_TOKENS, COACH_MIN_TOKENS);
+    // The last thing that can refuse the request. From here on the credits for the reply are held, and every
+    // path below ends by settling the hold or giving it back.
+    const budget = service.reserve(me, connection, promptTokens, COACH_MAX_TOKENS, COACH_MIN_TOKENS);
 
-    // Everything that can refuse the request has passed: persist the turn, then stream.
     const now = nowIso();
     const conversationId = existing?.id ?? newId();
     const userMessage: MessageRow = { id: newId(), conversation_id: conversationId, role: 'user', content: input.message, status: 'complete', credits: 0, created_at: now };
     const assistantMessageId = newId();
-    db.transaction(() => {
-      if (!existing) {
-        db.run(
-          'INSERT INTO ai_conversations (id, user_id, title, lesson_id, demo, created_at, updated_at) VALUES (?, ?, ?, ?, 0, ?, ?)',
-          conversationId,
-          me.id,
-          titleFrom(input.message),
-          lessonId,
-          now,
-          now,
-        );
-      } else {
-        db.run('UPDATE ai_conversations SET updated_at = ? WHERE id = ?', now, conversationId);
-      }
-      insertMessage(userMessage);
-    });
+    try {
+      db.transaction(() => {
+        if (!existing) {
+          db.run(
+            'INSERT INTO ai_conversations (id, user_id, title, lesson_id, demo, created_at, updated_at) VALUES (?, ?, ?, ?, 0, ?, ?)',
+            conversationId,
+            me.id,
+            titleFrom(input.message),
+            lessonId,
+            now,
+            now,
+          );
+        } else {
+          db.run('UPDATE ai_conversations SET updated_at = ? WHERE id = ?', now, conversationId);
+        }
+        insertMessage(userMessage);
+      });
+    } catch (error) {
+      service.release(budget);
+      throw error;
+    }
     replying.add(conversationId);
 
     /** Nothing usable came back: take the turn out again so the member can simply retry. */
@@ -238,100 +244,98 @@ export function registerCoachRoutes(app: App, ctx: Ctx, service: AiService): voi
     };
 
     const feature = lessonId ? 'lesson_coach' : 'coach';
-    return streamSSE(
-      c,
-      async (stream) => {
-        const upstream = new AbortController();
-        // The member closed the page or pressed stop: cancel the request to the model as well.
-        stream.onAbort(() => upstream.abort());
-        const send = (event: string, data: unknown): Promise<void> => stream.writeSSE({ event, data: JSON.stringify(data) });
+    return sseResponse(c, { keepAliveMs: options.keepAliveMs, log: service.log, what: 'The coach stream' }, async (channel) => {
+      const upstream = new AbortController();
+      // The member closed the page or pressed stop: cancel the request to the model as well.
+      channel.onAbort(() => upstream.abort());
 
+      try {
+        const start: CoachStartEvent = {
+          conversation: toConversation(ownConversation(conversationId, me.id)),
+          userMessage: toMessage(userMessage),
+          assistantMessageId,
+          created: !existing,
+          connection: connection.kind,
+          model: connection.model,
+        };
+        await channel.send('start', start);
+
+        const started = performance.now();
+        let result;
         try {
-          const start: CoachStartEvent = {
-            conversation: toConversation(ownConversation(conversationId, me.id)),
-            userMessage: toMessage(userMessage),
-            assistantMessageId,
-            created: !existing,
-            connection: connection.kind,
+          result = await runModel({
+            client: connection.client,
             model: connection.model,
-          };
-          await send('start', start);
-
-          const started = performance.now();
-          let result;
-          try {
-            result = await runModel({
-              client: connection.client,
-              model: connection.model,
-              maxTokens: budget.maxTokens,
-              effort: 'medium',
-              system,
-              messages,
-              signal: upstream.signal,
-              connection: connection.kind,
-              onText: (text) => send('delta', { text }),
-            });
-          } catch (error) {
-            undoTurn();
-            service.noteFailure(me, connection, error);
-            if (!(error instanceof AppError)) throw error;
-            await send('error', { code: error.code, message: error.message, details: error.details });
-            return;
-          }
-
-          const settlement = service.settle({
-            user: me,
-            feature,
-            label: lessonId ? 'Lesson coach reply' : 'Coach reply',
-            connection,
-            result,
-            durationMs: performance.now() - started,
-          });
-
-          // stop_reason decides what the text is worth, before anything is stored or shown as an answer.
-          let status: CoachMessageStatus = 'complete';
-          let text = result.text;
-          if (result.cancelled) status = 'stopped';
-          else if (result.stopReason === 'refusal') {
-            // A declined reply can stop mid-sentence: whatever was streamed is discarded, not kept as an answer.
-            status = 'refused';
-            text = '';
-          } else if (result.stopReason === 'max_tokens' || result.stopReason === 'model_context_window_exceeded') status = 'truncated';
-          else if (text.trim() === '') {
-            undoTurn();
-            const details: AiErrorDetails = { reason: 'provider', connection: connection.kind };
-            await send('error', { code: 'ai_error', message: 'The coach came back with an empty reply. Please try again.', details });
-            return;
-          }
-
-          const finishedAt = nowIso();
-          const reply: MessageRow = { id: assistantMessageId, conversation_id: conversationId, role: 'assistant', content: text, status, credits: settlement.charged, created_at: finishedAt };
-          db.transaction(() => {
-            insertMessage(reply);
-            db.run('UPDATE ai_conversations SET updated_at = ? WHERE id = ?', finishedAt, conversationId);
-          });
-          if (result.cancelled) return;
-
-          const done: CoachDoneEvent = {
-            conversation: toConversation(ownConversation(conversationId, me.id)),
-            message: toMessage(reply),
-            stopReason: result.stopReason,
-            truncatedBy: status === 'truncated' ? (budget.capped ? 'credits' : 'length') : null,
-            usage: result.usage,
-            credits: { charged: settlement.charged, balance: settlement.balance },
+            maxTokens: budget.maxTokens,
+            effort: 'medium',
+            system,
+            messages,
+            signal: upstream.signal,
             connection: connection.kind,
-            model: result.model,
-          };
-          await send('done', done);
-        } finally {
-          replying.delete(conversationId);
+            onText: (text) => channel.send('delta', { text }),
+          });
+        } catch (error) {
+          undoTurn();
+          service.noteFailure(me, connection, error);
+          if (!(error instanceof AppError)) throw error;
+          await channel.send('error', { code: error.code, message: error.message, details: error.details });
+          return;
         }
-      },
-      async (error, stream) => {
-        // A bug on our side while the stream was open: log it, and end the stream with an error the client understands.
-        service.log.error('The coach stream failed', { error });
-        await stream.writeSSE({ event: 'error', data: JSON.stringify({ code: 'internal', message: 'Something went wrong on our side. Please try again.' }) });
-      },
-    );
+
+        // The API billed these tokens whatever the reply turns out to be worth.
+        const settlement = service.settle({
+          user: me,
+          feature,
+          label: lessonId ? 'Lesson coach reply' : 'Coach reply',
+          connection,
+          budget,
+          result,
+          durationMs: performance.now() - started,
+        });
+
+        // stop_reason decides what the text is worth, before anything is stored or shown as an answer.
+        let status: CoachMessageStatus = 'complete';
+        let text = result.text;
+        if (result.cancelled) status = 'stopped';
+        else if (result.stopReason === 'refusal') {
+          // A declined reply can stop mid-sentence: whatever was streamed is discarded, not kept as an answer.
+          status = 'refused';
+          text = '';
+        } else if (result.stopReason === 'max_tokens' || result.stopReason === 'model_context_window_exceeded') status = 'truncated';
+        else if (text.trim() === '') {
+          // The model thought and wrote nothing. The turn is taken out again, and because the attempt was
+          // billed all the same, the member is told what it cost instead of finding a charge with no reply.
+          undoTurn();
+          const details: AiErrorDetails = { reason: 'provider', connection: connection.kind, charged: settlement.charged, balance: settlement.balance };
+          const cost = settlement.charged > 0 ? ` The attempt used ${settlement.charged} AI ${settlement.charged === 1 ? 'credit' : 'credits'}.` : '';
+          await channel.send('error', { code: 'ai_error', message: `The coach came back with an empty reply.${cost} Please try again.`, details });
+          return;
+        }
+
+        const finishedAt = nowIso();
+        const reply: MessageRow = { id: assistantMessageId, conversation_id: conversationId, role: 'assistant', content: text, status, credits: settlement.charged, created_at: finishedAt };
+        db.transaction(() => {
+          insertMessage(reply);
+          db.run('UPDATE ai_conversations SET updated_at = ? WHERE id = ?', finishedAt, conversationId);
+        });
+        if (result.cancelled) return;
+
+        const done: CoachDoneEvent = {
+          conversation: toConversation(ownConversation(conversationId, me.id)),
+          message: toMessage(reply),
+          stopReason: result.stopReason,
+          truncatedBy: status === 'truncated' ? (budget.capped ? 'credits' : 'length') : null,
+          usage: result.usage,
+          credits: { charged: settlement.charged, balance: settlement.balance },
+          connection: connection.kind,
+          model: result.model,
+        };
+        await channel.send('done', done);
+      } finally {
+        // Whatever happened, a hold that was not settled goes back to the member.
+        service.release(budget);
+        replying.delete(conversationId);
+      }
+    });
   });
 }

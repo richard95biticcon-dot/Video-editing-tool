@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, CreditCard, Sparkles, Ticket } from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
-import { BRAND, CURRENCY, FREE_MODULES, PLANS, type Plan, tierRank } from '@guild/shared';
-import { type BillingInterval, type Membership, isPaidTier } from '@guild/shared/billing';
+import { Link, useSearchParams } from 'react-router-dom';
+import { BRAND, FREE_MODULES, PLANS, type Plan, tierRank } from '@guild/shared';
+import { type BillingAvailability, type BillingInterval, type Membership, PAID_TIERS, isPaidTier } from '@guild/shared/billing';
 import { errorMessage } from '@/lib/api.ts';
 import { useMe } from '@/lib/auth.tsx';
 import { cn } from '@/lib/cn.ts';
+import { useConfig } from '@/lib/config.ts';
 import {
   Alert,
   Badge,
@@ -26,16 +27,27 @@ import {
 import { useCheckout, useMembership, usePortal } from '../api.ts';
 import { planName } from '../copy.ts';
 
-/** The largest share a member saves by paying yearly instead of twelve monthly payments, across the paid plans. */
-function bestYearlySaving(): number {
-  return PLANS.reduce((best, plan) => {
-    const twelveMonths = plan.priceMonthly * 12;
-    return twelveMonths > 0 && plan.priceYearly < twelveMonths ? Math.max(best, 1 - plan.priceYearly / twelveMonths) : best;
+type Amounts = BillingAvailability['amounts'];
+
+/**
+ * The largest share a member saves by paying yearly instead of twelve monthly payments, across the paid plans.
+ * Worked out from the amounts on the cards, so the claim always matches what is shown.
+ */
+function bestYearlySaving(amounts: Amounts): number {
+  return PAID_TIERS.reduce((best, tier) => {
+    const { month, year } = amounts[tier];
+    if (!month || !year || month.currency !== year.currency) return best;
+    const twelveMonths = month.amount * 12;
+    return twelveMonths > 0 && year.amount < twelveMonths ? Math.max(best, 1 - year.amount / twelveMonths) : best;
   }, 0);
 }
 
-function PlanPrice({ plan, interval }: { plan: Plan; interval: BillingInterval }) {
-  if (plan.priceMonthly === 0) {
+/**
+ * The price on a plan card. The amounts come from the server: for a plan that can be bought they are the ones
+ * the payment provider charges, so this is never a figure the checkout could contradict.
+ */
+function PlanPrice({ plan, interval, amounts }: { plan: Plan; interval: BillingInterval; amounts: Amounts }) {
+  if (!isPaidTier(plan.tier)) {
     return (
       <p className="mt-5">
         <span className="font-display text-4xl font-semibold text-fg">Free</span>
@@ -44,15 +56,28 @@ function PlanPrice({ plan, interval }: { plan: Plan; interval: BillingInterval }
     );
   }
   const yearly = interval === 'year';
-  const amount = yearly ? plan.priceYearly : plan.priceMonthly;
+  const price = amounts[plan.tier][interval];
+  if (!price) {
+    return (
+      <p className="mt-5">
+        <span className="font-display text-2xl font-semibold text-fg">Price shown at checkout</span>
+        <span className="mt-1 block text-sm text-muted">
+          The payment provider could not be asked for this price just now. The checkout page shows the exact amount before you pay.
+        </span>
+      </p>
+    );
+  }
+  const yearlyPrice = amounts[plan.tier].year;
   return (
     <p className="mt-5">
-      <span className="font-display text-4xl font-semibold text-fg">{formatMoney(amount, CURRENCY)}</span>
+      <span className="font-display text-4xl font-semibold text-fg">{formatMoney(price.amount, price.currency)}</span>
       <span className="ml-1.5 text-sm text-muted">{yearly ? 'a year' : 'a month'}</span>
       <span className="mt-1 block text-sm text-muted">
         {yearly
-          ? `Works out to ${formatMoney(Math.round((plan.priceYearly / 12) * 100) / 100, CURRENCY)} a month, paid once a year.`
-          : `Or ${formatMoney(plan.priceYearly, CURRENCY)} a year with yearly billing.`}
+          ? `Works out to ${formatMoney(Math.round((price.amount / 12) * 100) / 100, price.currency)} a month, paid once a year.`
+          : yearlyPrice
+            ? `Or ${formatMoney(yearlyPrice.amount, yearlyPrice.currency)} a year with yearly billing.`
+            : 'Billed every month.'}
       </span>
     </p>
   );
@@ -130,7 +155,7 @@ function PlanAction({ plan, interval, membership, busy, onCheckout, onPortal, po
       <Button variant={plan.highlighted ? 'primary' : 'inverse'} fullWidth loading={busy} onClick={onCheckout}>
         {upgrade ? `Upgrade to ${plan.name}` : `Subscribe to ${plan.name}`}
       </Button>
-      <p className="mt-2 text-caption text-muted">You review the exact price on the secure checkout page before you pay.</p>
+      <p className="mt-2 text-caption text-muted">You pay on the payment provider’s secure checkout page, which shows the total before you confirm.</p>
     </>
   );
 }
@@ -158,6 +183,7 @@ function PlansSkeleton() {
 /** /upgrade — compare the plans built from PLANS and start a checkout, when checkout exists on this server. */
 export default function UpgradePage() {
   const me = useMe();
+  const supportEmail = useConfig().data?.supportEmail ?? BRAND.supportEmail;
   const toast = useToast();
   const membership = useMembership();
   const checkout = useCheckout();
@@ -174,7 +200,8 @@ export default function UpgradePage() {
     if (loaded && wanted) wantedCard.current?.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
   }, [loaded, wanted]);
 
-  const saving = bestYearlySaving();
+  const saving = membership.data ? bestYearlySaving(membership.data.billing.amounts) : 0;
+  const selling = membership.data?.billing.configured === true;
   const startCheckout = (plan: Plan): void => {
     if (!isPaidTier(plan.tier)) return;
     checkout.mutate({ tier: plan.tier, interval }, { onError: (error) => toast.error('Checkout did not start', errorMessage(error)) });
@@ -226,8 +253,8 @@ export default function UpgradePage() {
             <p>
               Card payments are not switched on for this community, so nothing on this page will charge you. If the team gave you an upgrade code, redeem
               it in your billing settings. Otherwise write to{' '}
-              <a className="font-semibold underline underline-offset-2" href={`mailto:${BRAND.supportEmail}`}>
-                {BRAND.supportEmail}
+              <a className="font-semibold underline underline-offset-2" href={`mailto:${supportEmail}`}>
+                {supportEmail}
               </a>
               .
             </p>
@@ -272,7 +299,7 @@ export default function UpgradePage() {
                     ) : null}
                   </div>
                   <p className="mt-1.5 text-sm text-muted">{plan.tagline}</p>
-                  <PlanPrice plan={plan} interval={interval} />
+                  <PlanPrice plan={plan} interval={interval} amounts={membership.data.billing.amounts} />
 
                   <div className="mt-6">
                     <PlanAction
@@ -305,10 +332,17 @@ export default function UpgradePage() {
       <Section title="Before you decide">
         <Card variant="sunken" padding="lg">
           <ul className="grid gap-3 text-[0.9375rem] text-fg sm:grid-cols-2">
-            <li>
-              <strong className="font-semibold">Prices are placeholders.</strong> The owner of this community has not confirmed final pricing. What you
-              pay is always the amount shown on the checkout page before you confirm.
-            </li>
+            {selling ? (
+              <li>
+                <strong className="font-semibold">The price here is the price at checkout.</strong> The amounts on this page are read from the payment
+                provider that takes the payment. Tax, where it applies, and any promotion code are added on the checkout page, before you confirm.
+              </li>
+            ) : (
+              <li>
+                <strong className="font-semibold">Nothing on this page can charge you.</strong> Card payments are not switched on for this community, so
+                the amounts above are the plans’ list prices and no button here takes a payment.
+              </li>
+            )}
             <li>
               <strong className="font-semibold">Cancel whenever you like.</strong> A cancelled subscription keeps its plan until the end of the period
               you paid for, then your account moves to {planName('free')}.
@@ -325,6 +359,26 @@ export default function UpgradePage() {
             </li>
           </ul>
         </Card>
+        {me.role === 'admin' ? (
+          <Alert tone="info" title="Only admins see this note" className="mt-4">
+            {selling ? (
+              <>
+                Members are shown the amounts of the Stripe prices this server is configured with. The public pricing page shows the list prices built into
+                the app.{' '}
+              </>
+            ) : (
+              <>
+                The amounts above are the list prices built into the app; set your own before launch. Once the{' '}
+                <code className="font-mono text-[0.8125rem]">STRIPE_PRICE_…</code> variables are set, this page shows the amounts of those Stripe prices
+                instead.{' '}
+              </>
+            )}
+            <Link to="/admin/settings" className="font-semibold underline underline-offset-2">
+              Admin, Settings
+            </Link>{' '}
+            compares the two and warns when they differ.
+          </Alert>
+        ) : null}
       </Section>
     </>
   );

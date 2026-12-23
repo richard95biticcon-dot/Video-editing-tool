@@ -240,6 +240,15 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
     db.run('DELETE FROM ai_user_keys WHERE user_id = ?', userId);
   }
 
+  /** The account was closed: nothing that was the member's own stays behind. */
+  function forgetMember(userId: string): void {
+    db.transaction(() => {
+      db.run('DELETE FROM ai_user_keys WHERE user_id = ?', userId);
+      db.run('DELETE FROM ai_conversations WHERE user_id = ?', userId);
+      db.run('DELETE FROM ai_tool_runs WHERE user_id = ?', userId);
+    });
+  }
+
   function setOwnModel(userId: string, model: AiModelId | null): void {
     const changed = db.run('UPDATE ai_user_keys SET model = ?, updated_at = ? WHERE user_id = ?', model, nowIso(), userId);
     if (changed.changes === 0) throw AppError.notFound('Connect your own API key first');
@@ -249,7 +258,6 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
     await verifyNewKey(apiKey, 'platform');
     savedKey.set({ sealed: secrets.encrypt(apiKey), masked: secrets.mask(apiKey), savedAt: nowIso() });
     warnedUnreadableKey = false;
-    log.info('platform AI key saved');
   }
 
   async function testPlatformKey(): Promise<AiKeyTestResult> {
@@ -384,40 +392,83 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
     });
   }
 
+  // --- reservations ----------------------------------------------------------------------------------------
+
   /**
-   * Decides how long a reply may be. On the platform connection the member pays, so `max_tokens` is capped at
-   * what the balance can cover after the prompt (priced at the worst case), and the request is refused before
-   * any API call when even a short reply would not fit. A member's own key is never limited by credits.
+   * Credits held by requests that are in flight, per member. A hold is not written to the balance: it lives
+   * exactly as long as its request, in the one server process that owns the database, so a crash can never
+   * leave credits locked. Reserving, settling and releasing are synchronous, which is what makes them atomic:
+   * no other request can read the balance between the check and the hold.
    */
-  function budget(user: User, connection: Connection, promptTokens: number, wanted: number, minimum: number): Budget {
-    if (connection.kind === 'own') return { maxTokens: wanted, capped: false };
+  const heldCredits = new Map<string, number>();
+  const openHolds = new Map<Budget, string>();
+
+  /** Gives a hold back. Returns what it held: 0 when the budget had none, or it was already settled or released. */
+  function release(budget: Budget): number {
+    const userId = openHolds.get(budget);
+    if (userId === undefined) return 0;
+    openHolds.delete(budget);
+    const left = (heldCredits.get(userId) ?? 0) - budget.hold;
+    if (left > 0) heldCredits.set(userId, left);
+    else heldCredits.delete(userId);
+    return budget.hold;
+  }
+
+  /**
+   * Decides how long a reply may be, and sets the credits for it aside. On the platform connection the member
+   * pays, so `max_tokens` is capped at what their free balance (the balance minus what their other requests
+   * in flight are holding) can cover after the prompt, priced at the worst case, and that worst case is held
+   * until the request is settled. The request is refused before any API call when even a short reply would
+   * not fit. A member's own key is never limited by credits.
+   *
+   * Every budget returned here must end in `settle` or `release`.
+   */
+  function reserve(user: User, connection: Connection, promptTokens: number, wanted: number, minimum: number): Budget {
+    if (connection.kind === 'own') return { maxTokens: wanted, capped: false, hold: 0 };
     const price = aiModel(connection.model);
-    const affordable = affordableOutputTokens(user.aiCredits, promptTokens, price);
+    const balance = users.getById(user.id)?.aiCredits ?? 0;
+    const held = heldCredits.get(user.id) ?? 0;
+    const free = Math.max(0, balance - held);
+    const affordable = affordableOutputTokens(free, promptTokens, price);
     if (affordable < minimum) {
       const required = creditsForCost(worstCaseNanoUsd(promptTokens, minimum, price));
+      if (held > 0 && affordableOutputTokens(balance, promptTokens, price) >= minimum) {
+        throw AppError.conflict('Your AI credits are set aside for another AI request of yours that is still running. Wait for it to finish, or stop it, then try again.', {
+          balance,
+          reserved: held,
+          required,
+        });
+      }
       throw AppError.insufficientCredits(
-        user.aiCredits === 0
+        balance === 0
           ? 'You are out of AI credits. They top up at the start of next month, or you can connect your own API key.'
-          : `This needs about ${required} AI credits and you have ${user.aiCredits}. Credits top up at the start of next month, or you can connect your own API key.`,
-        { balance: user.aiCredits, required },
+          : `This needs about ${required} AI credits and you have ${balance}. Credits top up at the start of next month, or you can connect your own API key.`,
+        { balance, required },
       );
     }
-    return { maxTokens: Math.min(wanted, affordable), capped: affordable < wanted };
+    const maxTokens = Math.min(wanted, affordable);
+    const budget: Budget = { maxTokens, capped: affordable < wanted, hold: Math.min(free, creditsForCost(worstCaseNanoUsd(promptTokens, maxTokens, price))) };
+    heldCredits.set(user.id, held + budget.hold);
+    openHolds.set(budget, user.id);
+    return budget;
   }
 
   /**
    * Records one finished model request: the usage row, the credit charge (platform connection only) with its
-   * ledger entry, and the `ai.used` event. The charge is the real list-price cost of the tokens the API
-   * reported, rounded up to whole credits; it can never push a balance below zero.
+   * ledger entry, and the `ai.used` event, and gives the request's hold back. The charge is the real
+   * list-price cost of the tokens the API reported, rounded up to whole credits. It can never push a balance
+   * below zero, and it never takes credits that another request of the same member is still holding.
    */
-  function settle(args: { user: User; feature: string; label: string; connection: Connection; result: ModelResult; durationMs: number }): Settlement {
+  function settle(args: { user: User; feature: string; label: string; connection: Connection; budget: Budget; result: ModelResult; durationMs: number }): Settlement {
     const { user, feature, connection, result } = args;
     const usageId = newId();
     const usage: AiTokenUsage = result.usage;
+    const held = release(args.budget);
     const outcome = db.transaction(() => {
       const current = users.getById(user.id)?.aiCredits ?? 0;
       const cost = connection.kind === 'platform' ? creditsForCost(result.costNanoUsd) : 0;
-      const charged = Math.min(cost, current);
+      const heldByOthers = heldCredits.get(user.id) ?? 0;
+      const charged = Math.min(cost, current, Math.max(held, current - heldByOthers));
       let balance = current;
       if (charged > 0) {
         balance = users.adjustCredits(user.id, -charged);
@@ -469,10 +520,20 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
     log,
     platformKey,
     platformModel,
-    setPlatformModel: (model: AiModelId) => modelSetting.set(model),
+    /** Returns the model that was in use before, so the caller can tell whether anything changed. */
+    setPlatformModel(model: AiModelId): AiModelId {
+      const before = modelSetting.get();
+      modelSetting.set(model);
+      return before;
+    },
     adminConnection,
     savePlatformKey,
-    removePlatformKey: () => savedKey.reset(),
+    /** Returns false when there was no saved key to remove. */
+    removePlatformKey(): boolean {
+      if (savedKey.get() === null) return false;
+      savedKey.reset();
+      return true;
+    },
     testPlatformKey,
     ownKeyRow,
     hasToolsAccess,
@@ -481,12 +542,14 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
     saveOwnKey,
     testOwnKey,
     removeOwnKey,
+    forgetMember,
     setOwnModel,
     withCurrentCredits,
     onTierChanged,
     recordOutsideChange,
     grant,
-    budget,
+    reserve,
+    release,
     settle,
     noteFailure,
   };

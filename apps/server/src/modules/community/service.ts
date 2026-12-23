@@ -87,6 +87,14 @@ interface CommentRow {
   created_at: string;
 }
 
+/** A post found by search: what a result line shows. */
+interface PostHit {
+  id: string;
+  title: string;
+  space_name: string;
+  user_id: string;
+}
+
 const SPACE_COLUMNS = 'id, slug, name, description, icon, min_tier, position, post_count';
 
 const postSelect = (withBody: boolean): string => `
@@ -103,12 +111,12 @@ const COMMENT_COLUMNS = 'id, post_id, user_id, parent_id, body, mentions, edited
 const KeysetCursor = z.object({ k: z.union([z.number(), z.string()]).nullable(), id: z.string() });
 const IdCursor = z.object({ id: z.string() });
 
-/** The posts members can see in a space: the ones whose author is active. */
+/**
+ * The posts members can see in a space: the ones whose author is active. Writes keep the stored count in step
+ * one post at a time; this recounts it from the rows.
+ */
 const ACTIVE_POSTS_OF_SPACE = `(SELECT COUNT(*) FROM community_posts p JOIN users u ON u.id = p.user_id
                                  WHERE p.space_id = community_spaces.id AND u.status = 'active')`;
-
-/** Brings the stored post count of every space back in line with its rows (for writes that bypass the service, such as the seed). */
-export const RECOUNT_SPACES_SQL = `UPDATE community_spaces SET post_count = ${ACTIVE_POSTS_OF_SPACE}`;
 
 /**
  * What a post's ranking is made of: one point per reaction to the post and two per comment, from active members
@@ -307,24 +315,44 @@ export function createCommunity(ctx: Ctx) {
 
   const audienceOf = (row: PostRow): Audience => ({ min_tier: row.space_min_tier, lesson_id: row.lesson_id });
 
-  /** The ids of the lessons each tier cannot open, as JSON, for the library revision they were computed from. */
-  let lockedLessons: { revision: number; byTier: Map<Tier, string | null> } = { revision: content.revision, byTier: new Map() };
+  // List queries apply the same rule in SQL. Which lessons a tier cannot open is derived from the library, so it
+  // lives in a temporary table of this connection: rebuilt at every start and after every reload, never stored.
+  db.exec(`CREATE TEMP TABLE IF NOT EXISTS community_locked_lessons (
+    tier      TEXT NOT NULL,
+    lesson_id TEXT NOT NULL,
+    PRIMARY KEY (tier, lesson_id)
+  ) WITHOUT ROWID`);
+
+  /** the tiers that have at least one locked lesson: nobody else needs the condition */
+  const tiersWithLockedLessons = new Set<Tier>();
+
+  function indexLockedLessons(): void {
+    db.transaction(() => {
+      db.run('DELETE FROM temp.community_locked_lessons');
+      tiersWithLockedLessons.clear();
+      for (const tier of TIERS) {
+        for (const lesson of content.lessons) {
+          if (canAccessLesson(tier, lesson)) continue;
+          db.run('INSERT INTO temp.community_locked_lessons (tier, lesson_id) VALUES (?, ?)', tier, lesson.id);
+          tiersWithLockedLessons.add(tier);
+        }
+      }
+    });
+  }
+  indexLockedLessons();
+  content.onReload(indexLockedLessons);
 
   /**
-   * The same rule for queries that list posts (aliased `p`): a condition that drops the discussions of lessons
-   * the member cannot open, with its one parameter, or null when no lesson is locked for them.
+   * The rule for queries that list posts (aliased `p`): a condition that drops the discussions of lessons the
+   * member cannot open, with its one parameter, or null when no lesson is locked for them.
    */
-  function lessonGate(viewer: Reader): { sql: string; param: string } | null {
-    if (isStaff(viewer)) return null;
-    if (lockedLessons.revision !== content.revision) lockedLessons = { revision: content.revision, byTier: new Map() };
-    let ids = lockedLessons.byTier.get(viewer.tier);
-    if (ids === undefined) {
-      const locked = content.lessons.filter((lesson) => !canAccessLesson(viewer.tier, lesson)).map((lesson) => lesson.id);
-      ids = locked.length > 0 ? JSON.stringify(locked) : null;
-      lockedLessons.byTier.set(viewer.tier, ids);
-    }
-    return ids === null ? null : { sql: '(p.lesson_id IS NULL OR p.lesson_id NOT IN (SELECT value FROM json_each(?)))', param: ids };
-  }
+  const lessonGate = (viewer: Reader): { sql: string; param: Tier } | null =>
+    isStaff(viewer) || !tiersWithLockedLessons.has(viewer.tier)
+      ? null
+      : {
+          sql: '(p.lesson_id IS NULL OR NOT EXISTS (SELECT 1 FROM temp.community_locked_lessons l WHERE l.tier = ? AND l.lesson_id = p.lesson_id))',
+          param: viewer.tier,
+        };
 
   // -------------------------------------------------------------------------
   // Shared pieces: reactions, mentions, "only once" events, realtime
@@ -369,6 +397,12 @@ export function createCommunity(ctx: Ctx) {
     }
     return { handles, notifyIds };
   }
+
+  /**
+   * Is what this member wrote part of the stored counters (space post counts, post scores)? Not while they are
+   * suspended: `syncMember` counts their writing out and records them here, and counts it back in on the way back.
+   */
+  const isCounted = (userId: string): boolean => db.get('SELECT 1 AS yes FROM community_hidden_members WHERE user_id = ?', userId) === undefined;
 
   /** True the first time `actor` does `kind` to `target`; false on every repeat. */
   const firstTime = (kind: 'reaction' | 'follow', actorId: string, targetId: string): boolean =>
@@ -630,7 +664,7 @@ export function createCommunity(ctx: Ctx) {
       // Comments and every reaction under the post go with it (foreign keys).
       db.run('DELETE FROM community_posts WHERE id = ?', id);
       // A suspended author's post was counted out of its space when they were suspended.
-      if (row.author_status === 'active') db.run('UPDATE community_spaces SET post_count = MAX(0, post_count - 1) WHERE id = ?', row.space_id);
+      if (isCounted(row.user_id)) db.run('UPDATE community_spaces SET post_count = MAX(0, post_count - 1) WHERE id = ?', row.space_id);
       return gone;
     });
 
@@ -832,8 +866,6 @@ export function createCommunity(ctx: Ctx) {
   function deleteComment(viewer: User, id: string): void {
     const { comment } = loadComment(viewer, id);
     if (comment.user_id !== viewer.id && !isStaff(viewer)) throw AppError.forbidden('You can only delete your own comments');
-    // A suspended author's comment stopped counting towards the ranking when they were suspended.
-    const ranked = users.getById(comment.user_id)?.status === 'active';
     db.transaction(() => {
       db.run("DELETE FROM community_reactions WHERE target_type = 'comment' AND target_id = ?", id);
       const hasReplies = db.get<{ n: number }>('SELECT COUNT(*) AS n FROM community_comments WHERE parent_id = ?', id)?.n ?? 0;
@@ -852,6 +884,8 @@ export function createCommunity(ctx: Ctx) {
           );
         }
       }
+      // A suspended author's comment stopped counting towards the ranking when they were suspended.
+      const ranked = isCounted(comment.user_id);
       db.run('UPDATE community_posts SET comment_count = MAX(0, comment_count - 1), score = MAX(0, score - ?) WHERE id = ?', ranked ? 2 : 0, comment.post_id);
     });
 
@@ -1115,13 +1149,6 @@ export function createCommunity(ctx: Ctx) {
   // Search
   // -------------------------------------------------------------------------
 
-  interface PostHit {
-    id: string;
-    title: string;
-    space_name: string;
-    user_id: string;
-  }
-
   /**
    * The best matches the member may read, best first. Ranking happens inside the full-text index and only a
    * bounded window of the best matches is then read from the posts, their spaces and their authors: a word
@@ -1251,7 +1278,10 @@ export function createCommunity(ctx: Ctx) {
         ? db.run('INSERT OR IGNORE INTO community_hidden_members (user_id) VALUES (?)', userId).changes > 0
         : db.run('DELETE FROM community_hidden_members WHERE user_id = ?', userId).changes > 0;
       if (!changed) return;
-      db.run(`${RECOUNT_SPACES_SQL} WHERE id IN (SELECT space_id FROM community_posts WHERE user_id = ?)`, userId);
+      db.run(
+        `UPDATE community_spaces SET post_count = ${ACTIVE_POSTS_OF_SPACE} WHERE id IN (SELECT space_id FROM community_posts WHERE user_id = ?)`,
+        userId,
+      );
       db.run(
         `UPDATE community_posts SET score = ${ACTIVE_SCORE_OF_POST}
           WHERE id IN (SELECT post_id FROM community_comments WHERE user_id = ?

@@ -17,6 +17,7 @@ import {
   SubmitQuizSchema,
   lessonIdOf,
   lessonPath,
+  lessonRenames,
   trackPath,
 } from '@guild/shared/learning';
 import { z } from 'zod';
@@ -39,6 +40,7 @@ import {
 } from '../../core/index.ts';
 import { LEARNING_PATHS } from './paths.ts';
 import { continueLearning, recommend, weekStartIso } from './recommend.ts';
+import { followLessonRenames, lessonsWithProgress } from './renames.ts';
 import { createSearchIndex, searchTerms } from './search.ts';
 import { seedLearning } from './seed.ts';
 import { type ProgressRow, createStore, migrations } from './store.ts';
@@ -59,6 +61,8 @@ import {
 
 const WEEK_MS = 7 * 24 * 60 * 60_000;
 const MAX_TRACK_HITS = 3;
+/** How many departed lessons one warning names. */
+const MAX_DEPARTED_LISTED = 20;
 
 export default defineModule({
   name: 'learning',
@@ -66,12 +70,54 @@ export default defineModule({
 
   register(app, ctx) {
     const { bus, content, realtime, users } = ctx;
+    const log = ctx.log.child('learning');
     const store = createStore(ctx.db);
     const search = createSearchIndex(ctx);
 
-    // The search index follows the library: built at start-up if it is stale, rebuilt when content reloads.
-    search.sync();
-    ctx.onClose(content.onReload(() => void search.sync()));
+    /**
+     * Brings what is stored per lesson in line with the library that was just loaded:
+     *   1. a lesson that was renamed keeps its members' progress, notes and bookmarks (renames.ts);
+     *   2. a lesson that left the library while members have progress on it is named in the log, because a
+     *      rename that was not declared looks exactly like that and costs those members their progress.
+     * It runs before the search index is rebuilt: the index still lists the lessons of the previous library,
+     * which is how step 2 knows what left.
+     */
+    const keepProgress = (): void => {
+      const { renames, problems } = lessonRenames(content.tracks);
+      for (const problem of problems) log.warn('A lesson rename in the curriculum was ignored', { problem });
+      const followed = followLessonRenames(ctx.db, renames, nowIso());
+      if (followed.renames > 0) log.info('Renamed lessons kept their progress, notes and bookmarks', { ...followed });
+
+      const renamed = new Set(renames.map((rename) => rename.formerId));
+      const departed = lessonsWithProgress(
+        ctx.db,
+        search.lessonIds().filter((lessonId) => !content.getLesson(lessonId) && !renamed.has(lessonId)),
+      );
+      if (departed.length > 0) {
+        log.warn('Lessons that members have progress on are no longer in the library', {
+          lessons: departed.length,
+          listed: departed.slice(0, MAX_DEPARTED_LISTED),
+          note:
+            'They were removed, renamed, or no longer pass validation. If a lesson was renamed, list its old slug under ' +
+            '"formerSlugs" on its entry in content/curriculum/<track>.json and reload the library: members then keep their ' +
+            'progress, notes and bookmarks on it. Until then the renamed lesson is a new lesson to them, and completing it ' +
+            'earns its XP a second time.',
+        });
+      }
+    };
+
+    // At start-up and after every content reload. The search index is rebuilt only if the library changed.
+    const followLibrary = (): void => {
+      try {
+        keepProgress();
+      } catch (err) {
+        // Never a reason to stop serving the library: it is reported, and the next load tries again.
+        log.error('Following renamed lessons failed', { error: err });
+      }
+      search.sync();
+    };
+    followLibrary();
+    ctx.onClose(content.onReload(followLibrary));
 
     const interestsOf = (user: User): Set<string> => new Set(user.settings.interests);
 

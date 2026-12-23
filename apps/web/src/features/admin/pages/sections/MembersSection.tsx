@@ -89,7 +89,8 @@ function MemberList() {
         </Link>
       ),
     },
-    { key: 'email', header: 'Email', cell: (member) => <span className="text-muted">{member.email}</span> },
+    // A closed account has no address any more; what the server keeps in its place means nothing to a reader.
+    { key: 'email', header: 'Email', cell: (member) => <span className="text-muted">{member.status === 'deleted' ? 'Removed' : member.email}</span> },
     { key: 'plan', header: 'Plan', cell: (member) => <TierBadge tier={member.tier} /> },
     { key: 'role', header: 'Role', cell: (member) => <RoleBadge role={member.role} /> },
     { key: 'status', header: 'Status', cell: (member) => <StatusBadge status={member.status} /> },
@@ -105,6 +106,10 @@ function MemberList() {
       align: 'right',
       cell: (member) => {
         const self = member.id === me.id;
+        // A closed account cannot be changed: the only thing left to do is look at it.
+        if (member.status === 'deleted') {
+          return <IconButton icon={Eye} label="Open the closed account" to={`/admin/members/${member.id}`} />;
+        }
         return (
           <DropdownMenu trigger={<IconButton icon={Ellipsis} label={`Actions for ${member.name}`} />} align="end" minWidth={14}>
             <DropdownMenuItem icon={Eye} to={`/admin/members/${member.id}`}>
@@ -180,6 +185,7 @@ function MemberList() {
             <option value="">Any status</option>
             <option value="active">Active</option>
             <option value="suspended">Suspended</option>
+            <option value="deleted">Closed by the member</option>
           </Select>
         </Field>
         <Field label="Sort" hideLabel>

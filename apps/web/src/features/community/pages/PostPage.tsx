@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { type Post, linkMentions } from '@guild/shared/community';
 import { errorMessage, isApiError } from '@/lib/api.ts';
 import { useMe } from '@/lib/auth.tsx';
+import { shareUrl } from '@/lib/links.ts';
 import { useRealtime, useRealtimeReconnect } from '@/lib/realtime.ts';
 import { useDocumentTitle } from '@/lib/title.ts';
 import {
@@ -56,12 +57,17 @@ function PostActions({ post }: { post: Post }) {
       onError: (error) => toast.error('That did not work', errorMessage(error)),
     });
 
+  // The address of this post for someone outside this window: inside the desktop and mobile apps the page's own
+  // address is internal. Without an address that works elsewhere there is nothing worth copying.
+  const link = shareUrl(`/community/post/${post.id}`);
+  const canShare = /^https?:\/\//.test(link);
+
   const copyLink = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href.split('#')[0] ?? window.location.href);
+      await navigator.clipboard.writeText(link);
       toast.success('Link copied');
     } catch {
-      toast.error('Could not copy the link', 'Copy it from the address bar instead.');
+      toast.error('Could not copy the link', link);
     }
   };
 
@@ -73,9 +79,11 @@ function PostActions({ post }: { post: Post }) {
             Edit
           </DropdownMenuItem>
         ) : null}
-        <DropdownMenuItem icon={Link2} onSelect={() => void copyLink()}>
-          Copy link
-        </DropdownMenuItem>
+        {canShare ? (
+          <DropdownMenuItem icon={Link2} onSelect={() => void copyLink()}>
+            Copy link
+          </DropdownMenuItem>
+        ) : null}
         {post.viewer.canModerate ? (
           <>
             <DropdownMenuSeparator />

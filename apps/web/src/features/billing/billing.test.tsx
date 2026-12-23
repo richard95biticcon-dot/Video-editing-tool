@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { BRAND, PLANS } from '@guild/shared';
 import type { Membership } from '@guild/shared/billing';
 import { RequireAuth } from '@/lib/auth.tsx';
-import { fail, makeUser, mockApi, ok, renderApp, requestsTo } from '@/test/utils.tsx';
+import { fail, makeConfig, makeUser, mockApi, ok, renderApp, requestsTo } from '@/test/utils.tsx';
 import { leaveTo } from './navigate.ts';
 import BillingSettingsPage from './pages/BillingSettingsPage.tsx';
 import UpgradePage from './pages/UpgradePage.tsx';
@@ -25,12 +25,23 @@ function makeMembership(overrides: Partial<Membership> = {}): Membership {
     endsAt: null,
     tierAfterEnd: null,
     paymentIssue: false,
-    billing: { configured: false, prices: { pro: { month: false, year: false }, elite: { month: false, year: false } }, portal: false },
+    billing: { configured: false, prices: { pro: { month: false, year: false }, elite: { month: false, year: false } }, amounts: LIST_AMOUNTS, portal: false },
     ...overrides,
   };
 }
 
-const SELLING: Membership['billing'] = { configured: true, prices: { pro: { month: true, year: true }, elite: { month: true, year: false } }, portal: false };
+/** What the server sends when nothing differs from the list prices in PLANS. */
+const LIST_AMOUNTS: Membership['billing']['amounts'] = {
+  pro: { month: { amount: 49, currency: 'usd' }, year: { amount: 468, currency: 'usd' } },
+  elite: { month: { amount: 149, currency: 'usd' }, year: { amount: 1428, currency: 'usd' } },
+};
+
+const SELLING: Membership['billing'] = {
+  configured: true,
+  prices: { pro: { month: true, year: true }, elite: { month: true, year: false } },
+  amounts: LIST_AMOUNTS,
+  portal: false,
+};
 
 // Pages render inside the authenticated shell, where the member is always known.
 const upgradePage = (
@@ -73,8 +84,49 @@ describe('/upgrade', () => {
     for (const name of ['Pro', 'Elite']) {
       expect(within(planCard(name)).getByRole('button', { name: 'Not available to buy yet' })).toBeDisabled();
     }
-    expect(screen.getByText(/Prices are placeholders/)).toBeInTheDocument();
+    // A buyer is never told the prices are provisional; they are told, truthfully, that nothing here charges them.
+    expect(screen.queryByText(/placeholder/i)).not.toBeInTheDocument();
+    expect(screen.getByText('Nothing on this page can charge you.')).toBeInTheDocument();
+    expect(screen.queryByText('Only admins see this note')).not.toBeInTheDocument();
     expect(requestsTo(fetchMock, 'POST /api/billing/checkout')).toHaveLength(0);
+  });
+
+  it('shows the amounts the payment provider charges, and says where they come from', async () => {
+    mockApi({
+      'GET /api/auth/me': ok(makeUser()),
+      // The operator sells Pro at 59 a month and 590 a year in Stripe; Elite monthly could not be read just now.
+      'GET /api/billing/membership': ok(
+        makeMembership({
+          billing: {
+            ...SELLING,
+            amounts: {
+              pro: { month: { amount: 59, currency: 'usd' }, year: { amount: 590, currency: 'usd' } },
+              elite: { month: null, year: { amount: 1428, currency: 'usd' } },
+            },
+          },
+        }),
+      ),
+    });
+    const user = userEvent.setup();
+    renderApp(upgradePage, { path: '/upgrade' });
+
+    const pro = await screen.findByRole('article', { name: 'Pro' });
+    expect(within(pro).getByText('$59')).toBeInTheDocument();
+    expect(within(pro).getByText('Or $590 a year with yearly billing.')).toBeInTheDocument();
+    expect(within(pro).queryByText('$49')).not.toBeInTheDocument();
+    // No figure is better than a guess: the card says the amount is on the checkout page.
+    expect(within(planCard('Elite')).getByText('Price shown at checkout')).toBeInTheDocument();
+    expect(within(planCard('Elite')).queryByText('$149')).not.toBeInTheDocument();
+    expect(within(planCard('Elite')).getByRole('button', { name: 'Upgrade to Elite' })).toBeEnabled();
+
+    expect(screen.getByText('The price here is the price at checkout.')).toBeInTheDocument();
+    expect(screen.queryByText(/placeholder/i)).not.toBeInTheDocument();
+    // The saving is worked out from the amounts on the cards: 590 against twelve times 59.
+    expect(screen.getByText('Yearly billing saves up to 17%.')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('radio', { name: 'Yearly' }));
+    expect(within(planCard('Pro')).getByText('$590')).toBeInTheDocument();
+    expect(within(planCard('Pro')).getByText(/Works out to \$49\.17 a month/)).toBeInTheDocument();
   });
 
   it('tells an admin how to switch payments on', async () => {
@@ -85,6 +137,21 @@ describe('/upgrade', () => {
     renderApp(upgradePage, { path: '/upgrade' });
     expect(await screen.findByText(/STRIPE_SECRET_KEY/)).toBeInTheDocument();
     expect(within(planCard('Elite')).getByRole('button', { name: 'Your current plan' })).toBeDisabled();
+    // Where the amounts come from is the operator's business: only an admin is told, with a way to check them.
+    const note = screen.getByText('Only admins see this note').closest<HTMLElement>('[role="status"]');
+    expect(within(note ?? document.body).getByText(/list prices built into the app; set your own before launch/)).toBeInTheDocument();
+    expect(within(note ?? document.body).getByRole('link', { name: 'Admin, Settings' })).toHaveAttribute('href', '/admin/settings');
+  });
+
+  it('reads the support address from the site settings', async () => {
+    mockApi({
+      'GET /api/auth/me': ok(makeUser()),
+      'GET /api/config': ok(makeConfig({ supportEmail: 'help@guild.test' })),
+      'GET /api/billing/membership': ok(makeMembership()),
+    });
+    renderApp(upgradePage, { path: '/upgrade' });
+    expect(await screen.findByRole('link', { name: 'help@guild.test' })).toHaveAttribute('href', 'mailto:help@guild.test');
+    expect(screen.queryByRole('link', { name: BRAND.supportEmail })).not.toBeInTheDocument();
   });
 
   it('starts a checkout for the chosen plan and billing period, and leaves for the payment page', async () => {

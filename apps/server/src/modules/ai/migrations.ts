@@ -92,4 +92,12 @@ export const migrations: Migration[] = [
       CREATE INDEX ai_tool_runs_by_user ON ai_tool_runs (user_id, tool_id, id);
     `,
   },
+  {
+    id: 'ai-002-period-grants',
+    sql: `
+      -- The highest plan allowance the member was given in "period", so that a plan change adds only what the
+      -- month has not given yet. NULL on rows written before this column: the plan held at the time is assumed.
+      ALTER TABLE ai_credit_periods ADD COLUMN granted INTEGER;
+    `,
+  },
 ];

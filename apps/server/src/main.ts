@@ -83,6 +83,14 @@ export function startServer(options: CreateAppOptions = {}): Promise<RunningServ
             'may be refused when the server sits behind a proxy that rewrites the Host header.',
         );
       }
+      if (config.isProduction && !config.standalone && config.trustProxy === 0 && config.publicUrl.startsWith('https://')) {
+        // This server only speaks plain HTTP, so an https:// address means a proxy terminates TLS in front of it.
+        log.warn(
+          'PUBLIC_URL is an https:// address, so a proxy is in front of this server, but TRUST_PROXY is 0: every ' +
+            'member is seen as the proxy and they all share one sign-in and sign-up rate limit. Set TRUST_PROXY to ' +
+            'the number of proxies in front of the server (usually 1).',
+        );
+      }
       if (!webBuildExists(config)) {
         log.info(
           config.isProduction
@@ -93,6 +101,13 @@ export function startServer(options: CreateAppOptions = {}): Promise<RunningServ
       resolve({ ...guild, server, port: info.port, url, stop });
     });
     server.once('error', onStartupError);
+    // Node closes an idle keep-alive connection after 5 seconds by default. A proxy in front keeps its upstream
+    // connections for a minute or more and reuses them: a request sent just as Node closes one fails with a
+    // reset, which the proxy does not retry for a POST. Outlive the proxy instead.
+    if ('keepAliveTimeout' in server) {
+      server.keepAliveTimeout = config.keepAliveTimeoutMs;
+      server.headersTimeout = config.keepAliveTimeoutMs + 1000;
+    }
   });
 }
 

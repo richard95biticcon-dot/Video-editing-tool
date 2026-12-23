@@ -1,6 +1,6 @@
 import { type FSWatcher, existsSync, watch } from 'node:fs';
 import { join } from 'node:path';
-import { type ContentProblem, type LoadedLesson, type LoadedTrack, type TrackCategory, loadContent } from '@guild/content/node';
+import { type ContentProblem, type LoadedLesson, type LoadedTrack, type TrackCategory, loadContent, loadTrack, readTracks } from '@guild/content/node';
 import type { Catalog } from '@guild/shared';
 import { nowIso } from './ids.ts';
 import type { Logger } from './logger.ts';
@@ -41,11 +41,30 @@ export interface ContentService {
   /**
    * Reads the library from disk again. If the directory is unreadable (for example tracks.json is being
    * rewritten) the previous library stays in place and the failure is reported in the result.
+   *
+   * This blocks the process for as long as the whole library takes to parse (a few hundred milliseconds for
+   * 1,900 lessons): fine in a script or a test, not in a request handler — use `reloadAsync` there.
    */
-  reload(): { ok: boolean; tracks: number; lessons: number; problems: number; error: string | null };
+  reload(): ContentReloadOutcome;
+  /**
+   * The same reload, done one track at a time with a pause for the event loop between tracks, so requests and
+   * realtime heartbeats keep flowing while it runs. Calls that arrive while a reload is running share the
+   * next one: at most one runs at a time.
+   */
+  reloadAsync(): Promise<ContentReloadOutcome>;
   /** Calls `listener` after every successful reload (not for the initial load). Returns an unsubscribe function. */
   onReload(listener: () => void): () => void;
 }
+
+export interface ContentReloadOutcome {
+  ok: boolean;
+  tracks: number;
+  lessons: number;
+  problems: number;
+  error: string | null;
+}
+
+type Loaded = ReturnType<typeof loadContent>;
 
 interface Snapshot {
   categories: TrackCategory[];
@@ -59,7 +78,7 @@ interface Snapshot {
   loadedAt: string;
 }
 
-function snapshotOf(loaded: ReturnType<typeof loadContent>): Snapshot {
+function snapshotOf(loaded: Loaded): Snapshot {
   const lessonsById = new Map(loaded.lessons.map((lesson) => [lesson.id, lesson]));
   const tracksById = new Map(loaded.tracks.map((track) => [track.id, track]));
   const catalogTracks = loaded.tracks.map((track) => ({
@@ -93,13 +112,34 @@ function snapshotOf(loaded: ReturnType<typeof loadContent>): Snapshot {
   };
 }
 
-const EMPTY = { categories: [], tracks: [], lessons: [], problems: [] } satisfies ReturnType<typeof loadContent>;
+const EMPTY = { categories: [], tracks: [], lessons: [], problems: [] } satisfies Loaded;
+const BAD_INDEX = 'tracks.json must contain "categories" and "tracks" lists';
 
-function readLibrary(contentDir: string): { loaded: ReturnType<typeof loadContent>; error: string | null } {
+function readLibrary(contentDir: string): { loaded: Loaded; error: string | null } {
   try {
     const loaded = loadContent(contentDir);
-    if (!Array.isArray(loaded.tracks) || !Array.isArray(loaded.categories)) {
-      return { loaded: EMPTY, error: 'tracks.json must contain "categories" and "tracks" lists' };
+    if (!Array.isArray(loaded.tracks) || !Array.isArray(loaded.categories)) return { loaded: EMPTY, error: BAD_INDEX };
+    return { loaded, error: null };
+  } catch (err) {
+    return { loaded: EMPTY, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+const nextTick = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
+
+/** `readLibrary` in slices: one track, then everything else that is waiting on the event loop, then the next track. */
+async function readLibraryInSlices(contentDir: string): Promise<{ loaded: Loaded; error: string | null }> {
+  try {
+    const index = readTracks(contentDir);
+    if (!Array.isArray(index.tracks) || !Array.isArray(index.categories)) return { loaded: EMPTY, error: BAD_INDEX };
+    const trackIds = index.tracks.map((track) => track.id);
+    const loaded: Loaded = { categories: index.categories, tracks: [], lessons: [], problems: [] };
+    for (const definition of index.tracks) {
+      const { track, problems } = loadTrack(contentDir, definition, trackIds);
+      loaded.tracks.push(track);
+      loaded.lessons.push(...track.lessons);
+      loaded.problems.push(...problems);
+      await nextTick();
     }
     return { loaded, error: null };
   } catch (err) {
@@ -131,6 +171,49 @@ export function createContentService(contentDir: string, log: Logger, options: {
     });
   }
 
+  /** Puts a freshly read library in place (or keeps the previous one when the read failed) and tells the listeners. */
+  const adopt = (next: { loaded: Loaded; error: string | null }): ContentReloadOutcome => {
+    if (next.error) {
+      log.warn('Reloading the lesson library failed; keeping the previous one', { error: next.error });
+      return {
+        ok: false,
+        tracks: snapshot.totals.tracks,
+        lessons: snapshot.totals.lessons,
+        problems: snapshot.problems.length,
+        error: next.error,
+      };
+    }
+    snapshot = snapshotOf(next.loaded);
+    revision += 1;
+    log.info('Lesson library reloaded', {
+      tracks: snapshot.totals.tracks,
+      lessons: snapshot.totals.lessons,
+      problems: snapshot.problems.length,
+    });
+    for (const listener of [...listeners]) {
+      try {
+        listener();
+      } catch (err) {
+        log.error('A content reload listener failed', { error: err });
+      }
+    }
+    return { ok: true, tracks: snapshot.totals.tracks, lessons: snapshot.totals.lessons, problems: snapshot.problems.length, error: null };
+  };
+
+  let stopped = false;
+  let running: Promise<ContentReloadOutcome> | null = null;
+  let queued: Promise<ContentReloadOutcome> | null = null;
+  const run = async (): Promise<ContentReloadOutcome> => {
+    try {
+      const next = await readLibraryInSlices(contentDir);
+      // The app closed while the files were being read: there is nobody left to tell.
+      if (stopped) return { ok: false, tracks: snapshot.totals.tracks, lessons: snapshot.totals.lessons, problems: snapshot.problems.length, error: 'The server is shutting down' };
+      return adopt(next);
+    } finally {
+      running = null;
+    }
+  };
+
   const service: ContentServiceHandle = {
     get categories() {
       return snapshot.categories;
@@ -157,33 +240,22 @@ export function createContentService(contentDir: string, log: Logger, options: {
     getTrack: (id) => snapshot.tracksById.get(id),
     lessonsOfTrack: (trackId) => snapshot.tracksById.get(trackId)?.lessons ?? [],
     catalog: () => snapshot.catalog,
-    reload() {
-      const next = readLibrary(contentDir);
-      if (next.error) {
-        log.warn('Reloading the lesson library failed; keeping the previous one', { error: next.error });
-        return {
-          ok: false,
-          tracks: snapshot.totals.tracks,
-          lessons: snapshot.totals.lessons,
-          problems: snapshot.problems.length,
-          error: next.error,
-        };
+    reload: () => adopt(readLibrary(contentDir)),
+    reloadAsync() {
+      if (queued) return queued;
+      if (!running) {
+        running = run();
+        return running;
       }
-      snapshot = snapshotOf(next.loaded);
-      revision += 1;
-      log.info('Lesson library reloaded', {
-        tracks: snapshot.totals.tracks,
-        lessons: snapshot.totals.lessons,
-        problems: snapshot.problems.length,
-      });
-      for (const listener of [...listeners]) {
-        try {
-          listener();
-        } catch (err) {
-          log.error('A content reload listener failed', { error: err });
-        }
-      }
-      return { ok: true, tracks: snapshot.totals.tracks, lessons: snapshot.totals.lessons, problems: snapshot.problems.length, error: null };
+      // One is running and may already have read the files that changed since: line up one more behind it,
+      // shared by everyone who asks in the meantime.
+      const startNext = (): Promise<ContentReloadOutcome> => {
+        queued = null;
+        running = run();
+        return running;
+      };
+      queued = running.then(startNext, startNext);
+      return queued;
     },
     onReload(listener) {
       listeners.add(listener);
@@ -192,6 +264,7 @@ export function createContentService(contentDir: string, log: Logger, options: {
       };
     },
     stop() {
+      stopped = true;
       if (timer) clearTimeout(timer);
       timer = null;
       watcher?.close();
@@ -208,7 +281,7 @@ export function createContentService(contentDir: string, log: Logger, options: {
         if (timer) clearTimeout(timer);
         timer = setTimeout(() => {
           timer = null;
-          service.reload();
+          void service.reloadAsync();
         }, WATCH_DEBOUNCE_MS);
         timer.unref();
       });

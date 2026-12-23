@@ -175,6 +175,77 @@ describe('reports and the moderation queue', () => {
     expect(closed.data).toMatchObject({ status: 'dismissed', reportsOnTarget: 2, openOnTarget: 1 });
   });
 
+  it('resolves the open reports about a post or comment as soon as it is deleted, whoever deleted it', async () => {
+    t = createTestApp({ modules: [admin] });
+    const mod = await t.signUp({ role: 'moderator', name: 'Mo Derator' });
+    const author = await t.signUp({ name: 'Author' });
+    const ada = await t.signUp({ name: 'Ada' });
+    const grace = await t.signUp({ name: 'Grace' });
+    const inbox = await mod.listen();
+
+    await ada.post('/api/reports', { targetType: 'post', targetId: 'post_1', reason: 'Advert' });
+    await grace.post('/api/reports', { targetType: 'post', targetId: 'post_1', reason: 'Spam link' });
+    await ada.post('/api/reports', { targetType: 'comment', targetId: 'comment_9', reason: 'Insult' });
+    const untouched = (await ada.post<ReportReceipt>('/api/reports', { targetType: 'post', targetId: 'post_2', reason: 'Off topic' })).data;
+    // One of the reports about the post was dismissed earlier; a deletion does not rewrite that decision.
+    const [dismissedEarlier] = (await mod.get<Page<Report>>('/api/admin/reports', { query: { targetType: 'post' } })).data.items.filter((report) => report.reason === 'Advert');
+    await mod.post(`/api/admin/reports/${dismissedEarlier?.id}/dismiss`, { note: 'Looked fine to me', applyToTarget: false });
+    expect((await mod.get<ReportCounts>('/api/admin/reports/counts')).data).toEqual({ open: 3, resolved: 0, dismissed: 1 });
+
+    // The community module announces deletions; here the author deletes their comment and a moderator removes the post.
+    t.ctx.bus.emit('comment.deleted', { commentId: 'comment_9', postId: 'post_1', authorId: author.id, deletedBy: author.id });
+    t.ctx.bus.emit('post.deleted', { postId: 'post_1', authorId: author.id, deletedBy: mod.id });
+    await t.settled();
+
+    const open = (await mod.get<Page<Report>>('/api/admin/reports')).data.items;
+    expect(open.map((report) => report.id)).toEqual([untouched.id]);
+    expect((await mod.get<ReportCounts>('/api/admin/reports/counts')).data).toEqual({ open: 1, resolved: 2, dismissed: 1 });
+    expect((await inbox.next<{ status: string }>('admin.report_updated')).data).toMatchObject({ status: 'dismissed' });
+    expect((await inbox.next<{ targetType: string; targetId: string }>('admin.report_updated')).data).toMatchObject({ targetType: 'comment', targetId: 'comment_9', status: 'resolved' });
+
+    const resolved = (await mod.get<Page<Report>>('/api/admin/reports', { query: { status: 'resolved' } })).data.items;
+    expect(resolved.map((report) => `${report.targetType}:${report.targetId}`)).toEqual(['comment:comment_9', 'post:post_1']);
+    expect(resolved[0]).toMatchObject({ action: 'content_removed', closedBy: null, note: 'Closed automatically: the author deleted the comment.' });
+    expect(resolved[1]).toMatchObject({ action: 'content_removed', closedBy: { id: mod.id }, note: 'Closed automatically: Mo Derator removed the post.', reason: 'Spam link' });
+    expect(resolved[1]?.closedAt).not.toBeNull();
+
+    const boss = await t.signUp({ role: 'admin' });
+    const log = (await auditOf(boss, { action: 'admin.report_resolved' })).map((entry) => `${entry.actorName}: ${entry.summary}`);
+    expect(log).toEqual([
+      'Mo Derator: Resolved a report about the post post_1: Mo Derator removed the post',
+      'System: Resolved a report about the comment comment_9: the author deleted the comment',
+    ]);
+
+    // The moderator who removed the post then records the outcome, as the queue does: it is the outcome the
+    // report already has, so it succeeds and their note is added. A different decision is still a conflict.
+    const postReport = resolved[1]?.id ?? '';
+    const confirmed = await mod.post<Report>(`/api/admin/reports/${postReport}/resolve`, { action: 'content_removed', note: 'Removed from the moderation queue.' });
+    expect(confirmed.status).toBe(200);
+    expect(confirmed.data).toMatchObject({ status: 'resolved', action: 'content_removed', note: 'Closed automatically: Mo Derator removed the post.\nRemoved from the moderation queue.' });
+    expect((await mod.post(`/api/admin/reports/${postReport}/resolve`, { action: 'member_warned' })).status).toBe(409);
+    expect((await mod.post(`/api/admin/reports/${postReport}/dismiss`, {})).status).toBe(409);
+
+    // Deleting something nobody reported, or reported and already closed, writes nothing.
+    t.ctx.bus.emit('post.deleted', { postId: 'post_1', authorId: author.id, deletedBy: mod.id });
+    t.ctx.bus.emit('post.deleted', { postId: 'post_77', authorId: author.id, deletedBy: author.id });
+    expect(await auditOf(boss, { action: 'admin.report_resolved' })).toHaveLength(2);
+  });
+
+  it('resolves the reports about a member who closes their account', async () => {
+    t = createTestApp({ modules: [admin] });
+    const boss = await t.signUp({ role: 'admin' });
+    const ada = await t.signUp();
+    const leaving = await t.signUp({ name: 'Leaving', handle: 'leaving' });
+    await ada.post('/api/reports', { targetType: 'user', targetId: leaving.id, reason: 'Unfinished profile' });
+
+    t.ctx.users.close(leaving.id);
+    await t.settled();
+
+    expect((await boss.get<ReportCounts>('/api/admin/reports/counts')).data).toEqual({ open: 0, resolved: 1, dismissed: 0 });
+    const [report] = (await boss.get<Page<Report>>('/api/admin/reports', { query: { status: 'resolved' } })).data.items;
+    expect(report).toMatchObject({ action: 'none', closedBy: null, note: 'Closed automatically: the member closed their account.', targetUser: { id: leaving.id, status: 'deleted' } });
+  });
+
   it('limits how many reports one member can send', async () => {
     t = createTestApp({ modules: [admin], rateLimits: true });
     const ada = await t.signUp();
@@ -326,6 +397,38 @@ describe('members', () => {
       'Suspended Ada (@ada): Repeated spam',
       'Signed Ada (@ada) out of 2 sessions',
     ]);
+  });
+});
+
+describe('accounts their owners closed', () => {
+  it('lists them apart, counts them apart and refuses to change or reopen them', async () => {
+    t = createTestApp({ modules: [admin] });
+    const boss = await t.signUp({ role: 'admin' });
+    await t.signUp({ tier: 'pro' });
+    const gone = await t.signUp({ name: 'Gone Soon', tier: 'pro' });
+    t.ctx.users.close(gone.id);
+
+    const closed = (await boss.get<Page<AdminMember>>('/api/admin/members', { query: { status: 'deleted' } })).data.items;
+    expect(closed).toMatchObject([{ id: gone.id, status: 'deleted', name: 'Deleted member' }]);
+    expect((await boss.get<Page<AdminMember>>('/api/admin/members', { query: { status: 'active' } })).data.items).toHaveLength(2);
+    expect((await boss.get<AdminMemberDetail>(`/api/admin/members/${gone.id}`)).data).toMatchObject({ status: 'deleted', sessions: [] });
+
+    const attempts = [
+      await boss.patch(`/api/admin/members/${gone.id}/role`, { role: 'moderator' }),
+      await boss.patch(`/api/admin/members/${gone.id}/tier`, { tier: 'elite' }),
+      await boss.patch(`/api/admin/members/${gone.id}/credits`, { aiCredits: 5 }),
+      await boss.post(`/api/admin/members/${gone.id}/suspend`, {}),
+      await boss.post(`/api/admin/members/${gone.id}/reinstate`),
+    ];
+    for (const res of attempts) {
+      expect(res.status).toBe(409);
+      expect(res.error?.message).toBe('This account was closed by its owner. It cannot be changed or reopened.');
+    }
+    expect(t.ctx.users.getById(gone.id)).toMatchObject({ status: 'deleted', role: 'member', tier: 'pro' });
+    expect(await auditOf(boss, { targetId: gone.id })).toEqual([]);
+
+    const overview = (await boss.get<AdminOverview>('/api/admin/overview')).data;
+    expect(overview.members).toMatchObject({ total: 2, closed: 1, suspended: 0, byTier: { free: 1, pro: 1, elite: 0 }, byRole: { member: 1, admin: 1 } });
   });
 });
 

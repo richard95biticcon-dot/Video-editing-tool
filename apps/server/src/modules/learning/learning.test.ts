@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { DomainEvents, Page, SearchHit } from '@guild/shared';
 import type {
@@ -19,6 +19,7 @@ import type {
   SavedNote,
   TrackDetail,
 } from '@guild/shared/learning';
+import { lessonRenames } from '@guild/shared/learning';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { type TestApp, type TestMember, FIXTURE, FIXTURE_CONTENT_DIR, createTestApp } from '../../testing.ts';
 import learning from './index.ts';
@@ -44,6 +45,22 @@ function record<K extends keyof DomainEvents>(event: K): DomainEvents[K][] {
   const seen: DomainEvents[K][] = [];
   t.ctx.bus.on(event, (payload) => void seen.push(payload));
   return seen;
+}
+
+/** Gives a fixture lesson a new slug on disk the way an editor would: the curriculum entry, the file and its id. */
+function renameLessonOnDisk(contentDir: string, trackId: string, from: string, to: string, formerSlugs?: unknown): void {
+  const curriculumFile = join(contentDir, 'curriculum', `${trackId}.json`);
+  const curriculum = JSON.parse(readFileSync(curriculumFile, 'utf8')) as { modules: { lessons: { slug: string; formerSlugs?: unknown }[] }[] };
+  for (const entry of curriculum.modules.flatMap((module) => module.lessons)) {
+    if (entry.slug !== from && entry.slug !== to) continue;
+    entry.slug = to;
+    if (formerSlugs !== undefined) entry.formerSlugs = formerSlugs;
+  }
+  writeFileSync(curriculumFile, JSON.stringify(curriculum, null, 2));
+  if (from === to) return;
+  const directory = join(contentDir, 'lessons', trackId);
+  writeFileSync(join(directory, `${to}.md`), readFileSync(join(directory, `${from}.md`), 'utf8').replace(`id: "${trackId}/${from}"`, `id: "${trackId}/${to}"`));
+  rmSync(join(directory, `${from}.md`));
 }
 
 async function completeAll(member: TestMember, lessonIds: readonly string[]): Promise<CompleteLessonResult[]> {
@@ -792,5 +809,171 @@ describe('stats and seed', () => {
     expect((await ada.delete(api('offers/find-the-weakest-lever', 'note'))).status).toBe(200);
     expect((await ada.get<Page<SavedBookmark>>('/api/learning/bookmarks')).data.items).toEqual([]);
     expect((await ada.get<MyLearningStats>('/api/learning/stats')).data).toMatchObject({ lessonsCompleted: 1, lessonsInProgress: 1 });
+  });
+});
+
+describe('a renamed lesson', () => {
+  const OLD = FIXTURE.freeLesson;
+  const NEW = 'offers/write-your-offer-statement';
+  const slugOf = (lessonId: string): string => lessonId.split('/')[1] ?? '';
+  let lines: string[];
+
+  beforeEach(async () => {
+    await t.close();
+    lines = [];
+    t = createTestApp({ modules: [learning], writableContent: true, logLevel: 'info', logSink: (_level, line) => void lines.push(line) });
+  });
+
+  it('keeps every member’s progress, quiz result, note and bookmark, and is not a first time again', async () => {
+    const ada = await t.signUp();
+    const grace = await t.signUp();
+    await completeAll(ada, [OLD]);
+    await ada.post(api(OLD, 'quiz'), { answers: FIXTURE.quizAnswers });
+    await ada.put(api(OLD, 'note'), { body: 'Lead with the outcome.' });
+    await ada.put(api(OLD, 'bookmark'));
+    await grace.post(api(OLD, 'start'));
+    const before = (await ada.get<MyLearningStats>('/api/learning/stats')).data;
+    expect(before).toMatchObject({ lessonsCompleted: 1, quizzesPassed: 1, bookmarks: 1, notes: 1 });
+
+    renameLessonOnDisk(t.ctx.config.contentDir, 'offers', slugOf(OLD), slugOf(NEW), [slugOf(OLD)]);
+    expect(t.ctx.content.reload()).toMatchObject({ ok: true, lessons: FIXTURE.lessons.length });
+    expect(lines.some((line) => line.includes('Renamed lessons kept their progress, notes and bookmarks') && line.includes('"progress":2'))).toBe(true);
+    expect(lines.some((line) => line.includes('no longer in the library'))).toBe(false);
+
+    expect((await ada.get(api(OLD))).status).toBe(404);
+    const detail = (await ada.get<LessonDetail>(api(NEW))).data;
+    expect(detail.lesson).toMatchObject({ id: NEW, state: 'completed', quizPassed: true });
+    expect(detail.lastQuiz).toMatchObject({ score: 3, passed: true, attempts: 1 });
+    expect(detail.note).toMatchObject({ lessonId: NEW, body: 'Lead with the outcome.' });
+    expect(detail.bookmarked).toBe(true);
+    expect((await grace.get<LessonDetail>(api(NEW))).data.lesson.state).toBe('started');
+    expect((await ada.get<TrackDetail>('/api/learning/tracks/offers')).data.progress).toMatchObject({ completed: 1, started: 0 });
+    expect((await ada.get<Page<SavedBookmark>>('/api/learning/bookmarks')).data.items).toEqual([
+      expect.objectContaining({ lessonId: NEW, lesson: expect.objectContaining({ id: NEW }) }),
+    ]);
+    expect((await ada.get<Page<SavedNote>>('/api/learning/notes')).data.items).toEqual([
+      expect.objectContaining({ lessonId: NEW, body: 'Lead with the outcome.', lesson: expect.objectContaining({ id: NEW }) }),
+    ]);
+
+    // Doing it again is a revisit: nothing is announced as a first time, so nothing is paid or counted twice.
+    const completions = record('lesson.completed');
+    const passes = record('quiz.passed');
+    expect((await ada.post<CompleteLessonResult>(api(NEW, 'complete'))).data.firstTime).toBe(false);
+    expect((await ada.post<QuizResult>(api(NEW, 'quiz'), { answers: FIXTURE.quizAnswers })).data.firstPass).toBe(false);
+    expect(completions).toEqual([{ userId: ada.id, lessonId: NEW, trackId: 'offers', firstTime: false }]);
+    expect(passes).toEqual([expect.objectContaining({ lessonId: NEW, firstTime: false })]);
+    expect((await ada.get<MyLearningStats>('/api/learning/stats')).data).toEqual(before);
+
+    // A restart finds nothing left to move.
+    lines.length = 0;
+    const again = createTestApp({
+      modules: [learning],
+      dataDir: t.dataDir,
+      contentDir: t.ctx.config.contentDir,
+      logLevel: 'info',
+      logSink: (_level, line) => void lines.push(line),
+    });
+    try {
+      expect(lines.some((line) => line.includes('Renamed lessons kept'))).toBe(false);
+      expect(again.ctx.db.get<{ n: number }>('SELECT COUNT(*) AS n FROM learning_progress WHERE lesson_id = ?', NEW)?.n).toBe(2);
+    } finally {
+      await again.close();
+    }
+  });
+
+  it('tells the operator what a rename that was not declared costs, and repairs it once it is declared', async () => {
+    const ada = await t.signUp();
+    const grace = await t.signUp();
+    await completeAll(ada, [OLD]);
+    await ada.post(api(OLD, 'quiz'), { answers: TWO_OF_THREE });
+    await ada.put(api(OLD, 'note'), { body: 'Written before the rename.' });
+    await ada.put(api(OLD, 'bookmark'));
+    await completeAll(grace, [OLD]);
+    const firstCompletion = t.ctx.db.get<{ at: string }>('SELECT completed_at AS at FROM learning_progress WHERE user_id = ? AND lesson_id = ?', ada.id, OLD)?.at;
+
+    renameLessonOnDisk(t.ctx.config.contentDir, 'offers', slugOf(OLD), slugOf(NEW));
+    expect(t.ctx.content.reload().ok).toBe(true);
+    const warning = lines.find((line) => line.includes('Lessons that members have progress on are no longer in the library'));
+    expect(warning).toContain(`"listed":[{"lessonId":"${OLD}","members":2}]`);
+    expect(warning).toContain('formerSlugs');
+    expect(warning).toContain('earns its XP a second time');
+    // Said once, when it happens: the next load has nothing new to report.
+    lines.length = 0;
+    expect(t.ctx.content.reload().ok).toBe(true);
+    expect(lines.some((line) => line.includes('no longer in the library'))).toBe(false);
+
+    // Meanwhile the renamed lesson is a new lesson to Ada: she does it again and saves it again.
+    expect((await ada.get<LessonDetail>(api(NEW))).data).toMatchObject({ lesson: { state: 'available' }, note: null, bookmarked: false });
+    expect((await ada.post<CompleteLessonResult>(api(NEW, 'complete'))).data.firstTime).toBe(true);
+    await ada.post(api(NEW, 'quiz'), { answers: FIXTURE.quizAnswers });
+    await ada.put(api(NEW, 'note'), { body: 'Written after the rename.' });
+    await ada.put(api(NEW, 'bookmark'));
+    expect((await ada.get<MyLearningStats>('/api/learning/stats')).data).toMatchObject({ lessonsCompleted: 2, quizzesPassed: 2 });
+
+    // The operator declares the rename: one lesson again, with the best of both rows.
+    renameLessonOnDisk(t.ctx.config.contentDir, 'offers', slugOf(NEW), slugOf(NEW), [slugOf(OLD)]);
+    expect(t.ctx.content.reload().ok).toBe(true);
+    const stats = (await ada.get<MyLearningStats>('/api/learning/stats')).data;
+    expect(stats).toMatchObject({ lessonsCompleted: 1, quizzesPassed: 1, averageQuizScore: 100, bookmarks: 1 });
+    expect(stats.minutesLearned).toBe(t.ctx.content.getLesson(NEW)?.minutes);
+    const row = t.ctx.db.get<{ completed_at: string; quiz_attempts: number; quiz_best_score: number }>(
+      'SELECT completed_at, quiz_attempts, quiz_best_score FROM learning_progress WHERE user_id = ? AND lesson_id = ?',
+      ada.id,
+      NEW,
+    );
+    expect(row).toEqual({ completed_at: firstCompletion, quiz_attempts: 2, quiz_best_score: 3 });
+    expect(t.ctx.db.get<{ n: number }>('SELECT COUNT(*) AS n FROM learning_progress WHERE lesson_id = ?', OLD)?.n).toBe(0);
+    expect((await grace.get<LessonDetail>(api(NEW))).data.lesson.state).toBe('completed');
+    // Neither note is thrown away: the newer one is on the lesson, the older one stays in her saved notes.
+    expect((await ada.get<LessonDetail>(api(NEW))).data.note?.body).toBe('Written after the rename.');
+    expect((await ada.get<Page<SavedNote>>('/api/learning/notes')).data.items.map((note) => [note.lessonId, note.body, note.lesson?.id ?? null])).toEqual(
+      expect.arrayContaining([
+        [NEW, 'Written after the rename.', NEW],
+        [OLD, 'Written before the rename.', null],
+      ]),
+    );
+    expect((await ada.post<CompleteLessonResult>(api(NEW, 'complete'))).data.firstTime).toBe(false);
+  });
+
+  it('never moves progress away from a lesson that is still in the library', async () => {
+    const ada = await t.signUp();
+    await completeAll(ada, [OLD, 'offers/find-the-weakest-lever']);
+
+    // A mistake in the curriculum: the "former" slug is a lesson that still exists.
+    renameLessonOnDisk(t.ctx.config.contentDir, 'offers', 'find-the-weakest-lever', 'find-the-weakest-lever', [slugOf(OLD)]);
+    expect(t.ctx.content.reload().ok).toBe(true);
+    expect(lines.some((line) => line.includes('A lesson rename in the curriculum was ignored') && line.includes(`\\"${slugOf(OLD)}\\" is the slug of a lesson in this track`))).toBe(true);
+    expect((await ada.get<LessonDetail>(api(OLD))).data.lesson.state).toBe('completed');
+    expect((await ada.get<MyLearningStats>('/api/learning/stats')).data.lessonsCompleted).toBe(2);
+  });
+
+  it('reads the renames a curriculum declares and refuses the ones it cannot follow safely', () => {
+    const tracks = [
+      {
+        id: 'offers',
+        planned: [
+          { slug: 'write-your-offer', formerSlugs: ['offer-basics', 'offer-statement'] },
+          { slug: 'weakest-lever', formerSlugs: ['write-your-offer', 'offer-basics', 'Not A Slug', 7] },
+          { slug: 'proof-first', formerSlugs: 'proof' },
+          { slug: 'guarantees' },
+        ],
+      },
+      { id: 'email', planned: [{ slug: 'welcome', formerSlugs: ['offer-basics'] }] },
+    ];
+    const { renames, problems } = lessonRenames(tracks);
+    expect(renames).toEqual([
+      { formerId: 'offers/offer-basics', lessonId: 'offers/write-your-offer', trackId: 'offers' },
+      { formerId: 'offers/offer-statement', lessonId: 'offers/write-your-offer', trackId: 'offers' },
+      // The same slug in another track is another lesson.
+      { formerId: 'email/offer-basics', lessonId: 'email/welcome', trackId: 'email' },
+    ]);
+    expect(problems).toEqual([
+      'content/curriculum/offers.json, lesson "weakest-lever": the former slug "write-your-offer" is the slug of a lesson in this track',
+      'content/curriculum/offers.json, lesson "weakest-lever": the former slug "offer-basics" is already listed by lesson "write-your-offer"',
+      'content/curriculum/offers.json, lesson "weakest-lever": the former slug "Not A Slug" is not a lowercase kebab-case slug',
+      'content/curriculum/offers.json, lesson "weakest-lever": the former slug 7 is not a lowercase kebab-case slug',
+      'content/curriculum/offers.json, lesson "proof-first": "formerSlugs" must be a list of slugs',
+    ]);
+    expect(lessonRenames(t.ctx.content.tracks)).toEqual({ renames: [], problems: [] });
   });
 });

@@ -55,7 +55,7 @@ describe('the smoke test and the CI job', () => {
   });
 
   it('uploads the folder the smoke test keeps them in', () => {
-    const folder = /GUILD_SMOKE_ARTIFACTS: (\S+)/.exec(ci)?.[1];
+    const folder = /GUILD_SMOKE_ARTIFACTS: (.+)$/m.exec(ci)?.[1];
     expect(folder).toBeTruthy();
     const upload = ci.slice(ci.indexOf("Keep the app's logs"));
     expect(upload).toContain(`path: ${folder}`);

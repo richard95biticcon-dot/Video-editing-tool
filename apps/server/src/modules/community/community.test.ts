@@ -1,3 +1,5 @@
+import { rmSync } from 'node:fs';
+import { join } from 'node:path';
 import type { DomainEvents, Page, SearchHit } from '@guild/shared';
 import type { Comment, FollowState, MemberProfile, MemberSummary, Post, PostSummary, ReactionSummary, Space } from '@guild/shared/community';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -32,17 +34,16 @@ async function comment(member: TestMember, postId: string, body: string, parentI
   return res.data;
 }
 
-/** Every SQL statement the app reads with from now on. */
-function watchReads(): string[] {
-  const seen: string[] = [];
-  for (const method of ['get', 'all'] as const) {
-    const original = t.ctx.db[method].bind(t.ctx.db);
-    vi.spyOn(t.ctx.db, method).mockImplementation((sql: string, ...params: never[]) => {
-      seen.push(sql);
-      return original(sql, ...params) as never;
-    });
-  }
-  return seen;
+/** Starts recording the SQL the app reads with; call the result to stop and get the statements. */
+function watchReads(): () => string[] {
+  const get = vi.spyOn(t.ctx.db, 'get');
+  const all = vi.spyOn(t.ctx.db, 'all');
+  return () => {
+    const seen = [...get.mock.calls, ...all.mock.calls].map((call) => call[0]);
+    get.mockRestore();
+    all.mockRestore();
+    return seen;
+  };
 }
 
 /** What the admin console does when it suspends or reinstates a member: the status change, then its audit entry. */
@@ -813,15 +814,22 @@ describe('lesson discussions of a locked lesson', () => {
     expect(await found(free, 'refund window')).toEqual([gated.id]);
   });
 
-  it('leaves a discussion open when its lesson is free or no longer in the library', async () => {
+  it('leaves a discussion open when its lesson is free, and follows the library when a lesson leaves it', async () => {
+    await t.close();
+    t = createTestApp({ modules: [community], writableContent: true });
     const free = await t.signUp();
     const pro = await t.signUp({ tier: 'pro' });
     const onFree = await post(pro, { lessonId: FIXTURE.freeLesson, title: 'About the first lesson' });
-    const orphan = await post(pro, { lessonId: FIXTURE.proLesson, title: 'About a lesson that was withdrawn' });
-    t.ctx.db.run("UPDATE community_posts SET lesson_id = 'offers/withdrawn-lesson' WHERE id = ?", orphan.id);
+    const onPro = await post(pro, { lessonId: FIXTURE.proLesson, title: 'About a lesson that will be withdrawn' });
+    const feed = async () => (await free.get<Page<PostSummary>>('/api/posts')).data.items.map((item) => item.id);
+    expect(await feed()).toEqual([onFree.id]);
 
-    expect((await free.get<Page<PostSummary>>('/api/posts')).data.items.map((item) => item.id)).toEqual([orphan.id, onFree.id]);
-    expect((await free.get<Post>(`/api/posts/${orphan.id}`)).data.lesson).toMatchObject({ id: 'offers/withdrawn-lesson', title: null });
+    // A lesson that is no longer in the library locks nothing: there is nothing left to protect.
+    rmSync(join(t.ctx.config.contentDir, 'lessons', `${FIXTURE.proLesson}.md`));
+    expect(t.ctx.content.reload().ok).toBe(true);
+    expect(t.ctx.content.getLesson(FIXTURE.proLesson)).toBeUndefined();
+    expect(await feed()).toEqual([onPro.id, onFree.id]);
+    expect((await free.get<Post>(`/api/posts/${onPro.id}`)).data.lesson).toMatchObject({ id: FIXTURE.proLesson, title: null });
   });
 });
 
@@ -941,7 +949,7 @@ describe('space post counts', () => {
     const first = await post(ada, { space: 'wins' });
     await post(ada, { space: 'wins' });
     const spam = await post(spammer, { space: 'wins' });
-    await post(spammer, { space: 'sales' });
+    const pitch = await post(spammer, { space: 'sales' });
 
     const counts = async () => {
       const spaces = (await ada.get<Space[]>('/api/spaces')).data;
@@ -951,10 +959,10 @@ describe('space post counts', () => {
     };
     expect(await counts()).toEqual({ wins: 3, sales: 1, questions: 0 });
 
-    const reads = watchReads();
+    const stop = watchReads();
     await ada.get('/api/spaces');
     await ada.get('/api/spaces/wins');
-    vi.restoreAllMocks();
+    const reads = stop();
     expect(reads.some((sql) => sql.includes('community_spaces'))).toBe(true);
     expect(reads.filter((sql) => sql.includes('community_posts'))).toEqual([]);
 
@@ -968,6 +976,13 @@ describe('space post counts', () => {
     expect(await counts()).toEqual({ wins: 1, sales: 0, questions: 0 });
     setStatus(spammer, 'active');
     expect(await counts()).toEqual({ wins: 1, sales: 1, questions: 0 });
+
+    // A status change nobody announced leaves the counter alone, and deleting the post still takes it out once.
+    spammer.update({ status: 'suspended' });
+    expect((await moderator.delete(`/api/posts/${pitch.id}`)).status).toBe(200);
+    expect(await counts()).toEqual({ wins: 1, sales: 0, questions: 0 });
+    setStatus(spammer, 'suspended');
+    expect(await counts()).toEqual({ wins: 1, sales: 0, questions: 0 });
   });
 });
 
@@ -1093,9 +1108,9 @@ describe('search', () => {
     const ada = await t.signUp();
     await post(ada, { title: 'Marketing a workshop', body: 'Marketing, marketing, marketing.' });
 
-    const reads = watchReads();
+    const stop = watchReads();
     const hits = (await ada.get<SearchHit[]>('/api/search/community', { query: { q: 'marketing' } })).data;
-    vi.restoreAllMocks();
+    const reads = stop();
     expect(hits.filter((hit) => hit.kind === 'post')).toHaveLength(1);
     const ranking = reads.filter((sql) => sql.includes('MATCH'));
     expect(ranking).toHaveLength(1);

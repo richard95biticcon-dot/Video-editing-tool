@@ -13,7 +13,14 @@ export interface AiModuleOptions {
    * nothing ever leaves the process.
    */
   clientFactory?: AiClientFactory;
+  /**
+   * How often a streaming reply writes a keep-alive comment while the model is silent. The default stays well
+   * under the 60-second idle timeout that reverse proxies and load balancers commonly apply.
+   */
+  keepAliveMs?: number;
 }
+
+const KEEP_ALIVE_MS = 15_000;
 
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -34,10 +41,19 @@ export function createAiModule(options: AiModuleOptions = {}): ServerModule {
 
       ctx.features.set('ai', () => service.platformKey() !== null);
 
-      // A new plan applies at once: the balance is topped up to the new allowance.
-      ctx.bus.on('tier.changed', ({ userId }) => service.onTierChanged(userId));
-      // A balance changed by another module (billing or an admin) still belongs in the member's ledger.
+      // A new plan applies at once, and this module alone decides what it adds to the balance. It does so one
+      // step after the event, when the module that changed the plan has finished what it was doing: whatever
+      // that module wrote to the balance itself has then been announced below and taken back.
+      ctx.bus.on('tier.changed', async ({ userId, from }) => {
+        await Promise.resolve();
+        service.onTierChanged(userId, from);
+      });
+      // A balance changed by another module: an admin's correction goes into the member's ledger, credits
+      // added along with a plan change are taken back (see `recordOutsideChange`).
       ctx.bus.on('credits.adjusted', (event) => service.recordOutsideChange(event));
+      // A closed account keeps nothing that was the member's own: their API key, their conversations with
+      // the coach and their tool results go. Usage and ledger rows stay; they are the community's accounts.
+      ctx.bus.on('user.deleted', ({ userId }) => service.forgetMember(userId));
 
       ctx.stats.register('ai', () => {
         const since = new Date(Date.now() - THIRTY_DAYS_MS).toISOString();
@@ -51,9 +67,10 @@ export function createAiModule(options: AiModuleOptions = {}): ServerModule {
         };
       });
 
+      const streaming = { keepAliveMs: options.keepAliveMs ?? KEEP_ALIVE_MS };
       registerAccountRoutes(app, ctx, service);
-      registerCoachRoutes(app, ctx, service);
-      registerToolRoutes(app, ctx, service);
+      registerCoachRoutes(app, ctx, service, streaming);
+      registerToolRoutes(app, ctx, service, streaming);
     },
     seed: seedAi,
   });

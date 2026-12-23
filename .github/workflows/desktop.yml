@@ -3,15 +3,34 @@ name: Desktop installers
 # Builds the installers of the desktop app on each operating system.
 # Run it by hand, or push a tag such as "desktop-v1.2.0". The installers are attached to the run as artifacts.
 #
+# What it builds is the community edition: the installer for members, a client of the community you host that
+# contains no server and no lessons. Set the repository variable GUILD_DESKTOP_SERVER_URL to your community's
+# address and the app opens it directly; without it the app asks for the address on first run.
+# The local edition (the bundled server and the whole lesson library, for the owner's own computer) is built only
+# when the workflow is started by hand with the edition "local". Its artifacts are named "desktop-local-...".
+# Do not hand them to members.
+#
 # Without signing secrets the builds are unsigned (fine for testing; macOS and Windows warn on first start).
 # To sign, add these repository secrets, which electron-builder reads:
 #   macOS    CSC_LINK, CSC_KEY_PASSWORD (Developer ID certificate), APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID
 #   Windows  WIN_CSC_LINK, WIN_CSC_KEY_PASSWORD
+# A secret or variable that does not exist arrives as an empty string; the packaging config treats that as not set.
 
 on:
   workflow_dispatch:
+    inputs:
+      edition:
+        description: 'community: the installer for members. local: your own copy with the server and the whole library inside (never distribute it).'
+        type: choice
+        options: [community, local]
+        default: community
   push:
     tags: ['desktop-v*']
+
+env:
+  # A tag push has no inputs: it always builds the community edition.
+  EDITION: ${{ inputs.edition == 'local' && 'local' || 'community' }}
+  RELEASE_DIR: apps/desktop/${{ inputs.edition == 'local' && 'release/local' || 'release' }}
 
 permissions:
   contents: read
@@ -21,13 +40,17 @@ jobs:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    # The same shell on every runner, so "npm run ... -- --win" passes its flag on Windows too.
+    defaults:
+      run:
+        shell: bash
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: macOS, os: macos-latest, script: 'dist:mac' }
-          - { name: Windows, os: windows-latest, script: 'dist:win' }
-          - { name: Linux, os: ubuntu-latest, script: 'dist:linux' }
+          - { name: macOS, os: macos-latest, platform: '--mac' }
+          - { name: Windows, os: windows-latest, platform: '--win' }
+          - { name: Linux, os: ubuntu-latest, platform: '--linux' }
     steps:
       - uses: actions/checkout@v4
 
@@ -39,12 +62,29 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Validate the lesson library the app will ship
+      # Compiles the shell and packages it for this platform. Nothing else goes into this installer.
+      - name: Build installers (community edition)
+        if: ${{ env.EDITION == 'community' }}
+        run: npm run dist -w @guild/desktop -- ${{ matrix.platform }}
+        env:
+          GUILD_APP_ID: ${{ vars.GUILD_APP_ID }}
+          GUILD_DESKTOP_SERVER_URL: ${{ vars.GUILD_DESKTOP_SERVER_URL }}
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+
+      - name: Validate the lesson library the local edition will ship
+        if: ${{ env.EDITION == 'local' }}
         run: npm run content:validate
 
-      # Builds the web app and the server, compiles the shell, then packages everything for this platform.
-      - name: Build installers
-        run: npm run ${{ matrix.script }} -w @guild/desktop
+      # Builds the web app and the server, compiles the shell, then packages all of it for this platform.
+      - name: Build installers (local edition)
+        if: ${{ env.EDITION == 'local' }}
+        run: npm run dist:local -w @guild/desktop -- ${{ matrix.platform }}
         env:
           GUILD_APP_ID: ${{ vars.GUILD_APP_ID }}
           CSC_LINK: ${{ secrets.CSC_LINK }}
@@ -57,13 +97,13 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: desktop-${{ matrix.name }}
+          name: desktop-${{ env.EDITION == 'local' && 'local-' || '' }}${{ matrix.name }}
           path: |
-            apps/desktop/release/*.dmg
-            apps/desktop/release/*.zip
-            apps/desktop/release/*.exe
-            apps/desktop/release/*.AppImage
-            apps/desktop/release/*.deb
-            apps/desktop/release/*.tar.gz
+            ${{ env.RELEASE_DIR }}/*.dmg
+            ${{ env.RELEASE_DIR }}/*.zip
+            ${{ env.RELEASE_DIR }}/*.exe
+            ${{ env.RELEASE_DIR }}/*.AppImage
+            ${{ env.RELEASE_DIR }}/*.deb
+            ${{ env.RELEASE_DIR }}/*.tar.gz
           if-no-files-found: error
           retention-days: 14

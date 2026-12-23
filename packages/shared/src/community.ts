@@ -36,6 +36,14 @@ import { HANDLE_RE, type PublicUser, ROLES, TIERS, type Tier } from './core.ts';
  *
  * Realtime hints (refetch, never the only copy): `community.post.created` { postId, spaceId, spaceSlug, authorId },
  * `community.comment.created` { postId, commentId, authorId }.
+ *
+ * Who may open a post: members at or above the tier of its space and, when the post discusses a lesson
+ * (`PostSummary.lesson`), with access to that lesson. Everyone else never receives it in a list, a profile, a
+ * search result, a mention or a realtime hint, and every route under /api/posts/:id and /api/comments/:id
+ * answers 402 `upgrade_required` with the tier that opens it. Moderators and admins open everything.
+ *
+ * Domain events: `post.created`, `comment.created`, `reaction.added`, `user.followed`, and after a delete has
+ * committed `post.deleted` and `comment.deleted` (one for every comment that went with a deleted post, too).
  */
 
 // ---------------------------------------------------------------------------
@@ -91,6 +99,7 @@ export interface Space {
   icon: SpaceIcon;
   /** the lowest tier that may read and write here */
   minTier: Tier;
+  /** posts by active members (a suspended member's posts are hidden, so they are not counted) */
   postCount: number;
   /** true when the viewer's plan does not include this space */
   locked: boolean;
@@ -223,7 +232,9 @@ export interface PostSummary {
   locked: boolean;
   edited: boolean;
   editedAt: string | null;
+  /** the comments the viewer can read: those of suspended members are counted for staff only */
   commentCount: number;
+  /** reactions of active members */
   reactions: ReactionSummary;
   createdAt: string;
   lastActivityAt: string;
@@ -418,6 +429,10 @@ export const HandleParamSchema = z.object({
 // Search
 // ---------------------------------------------------------------------------
 
+/**
+ * Posts match when they contain every word; the last word also matches as the start of a longer one once it has
+ * three characters ("pri" finds "pricing", "pr" only the word "pr").
+ */
 export const CommunitySearchQuerySchema = z.object({
   q: z.string().trim().max(COMMUNITY_LIMITS.searchQueryMax).default(''),
   /** most hits of each kind */

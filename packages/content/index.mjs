@@ -151,7 +151,7 @@ export function splitSections(body) {
     preamble: preamble.join('\n').trim(),
     hasH1,
     unclosedFence: inFence,
-    sections: sections.map((s) => ({ title: s.title, content: s.lines.join('\n').trim() })),
+    sections: sections.map((s) => /** @type {{ title: string, content: string, words?: number }} */ ({ title: s.title, content: s.lines.join('\n').trim() })),
   };
 }
 
@@ -203,14 +203,66 @@ export function parseQuiz(content, errors = []) {
   return questions;
 }
 
+// Word counting runs over every lesson and every section each time the library loads, so it is written as one
+// pass over the characters instead of a Unicode regular expression that builds an array of every word.
+// A word starts with a letter or a digit and continues through letters, digits and  ' ’ $ % . , / : + × ÷ = -
+// ("don't", "$1,200", "3:1", "a/b" are one word each). Everything else separates words.
+const WORD_START = new Uint8Array(128);
+const WORD_PART = new Uint8Array(128);
+for (let code = 0; code < 128; code++) {
+  const alphanumeric = (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+  WORD_START[code] = alphanumeric ? 1 : 0;
+  WORD_PART[code] = alphanumeric || "'$%.,/:+=-".includes(String.fromCharCode(code)) ? 1 : 0;
+}
+const LETTER_OR_NUMBER = /^[\p{L}\p{N}]$/u;
+/** @type {Map<number, boolean>} letters and numbers outside ASCII, remembered per code point */
+const wideStarts = new Map();
+/** @param {number} codePoint */
+function isWideStart(codePoint) {
+  let known = wideStarts.get(codePoint);
+  if (known === undefined) {
+    known = LETTER_OR_NUMBER.test(String.fromCodePoint(codePoint));
+    wideStarts.set(codePoint, known);
+  }
+  return known;
+}
+
 /** @param {string} markdown */
 export function countWords(markdown) {
-  const text = String(markdown)
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[#>*_`|~]+/g, ' ');
-  const m = text.match(/[\p{L}\p{N}][\p{L}\p{N}'’$%.,/:+×÷=-]*/gu);
-  return m ? m.length : 0;
+  let text = String(markdown);
+  // Images count for nothing and a link counts as its text. Neither can occur without "](".
+  if (text.includes('](')) {
+    text = text.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
+  }
+  let words = 0;
+  let inWord = false;
+  for (let i = 0; i < text.length; i++) {
+    let code = text.charCodeAt(i);
+    if (code < 128) {
+      if (inWord) inWord = WORD_PART[code] === 1;
+      else if (WORD_START[code] === 1) {
+        inWord = true;
+        words += 1;
+      }
+      continue;
+    }
+    if (code >= 0xd800 && code <= 0xdbff && i + 1 < text.length) {
+      const low = text.charCodeAt(i + 1);
+      if (low >= 0xdc00 && low <= 0xdfff) {
+        code = (code - 0xd800) * 0x400 + (low - 0xdc00) + 0x10000;
+        i += 1;
+      }
+    }
+    if (isWideStart(code)) {
+      if (!inWord) {
+        inWord = true;
+        words += 1;
+      }
+    } else if (inWord) {
+      inWord = code === 0x2019 || code === 0xd7 || code === 0xf7;
+    }
+  }
+  return words;
 }
 
 /** @param {string} text */
@@ -226,7 +278,15 @@ export function parseLesson(text) {
     .map((s) => `## ${s.title}\n\n${s.content}`)
     .join('\n\n')
     .trim();
-  const wordCount = countWords(markdown);
+  // Each section is counted once, here; validation reads the same numbers. Headings and sections are separated
+  // by line breaks, so the body's count is their sum — unless the text holds a link, whose brackets could in
+  // principle span a heading: then the body is counted as a whole, exactly as it reads.
+  let wordCount = 0;
+  for (const s of contentSections) {
+    s.words = countWords(s.content);
+    wordCount += countWords(s.title) + s.words;
+  }
+  if (markdown.includes('](')) wordCount = countWords(markdown);
   return {
     meta,
     markdown,
@@ -324,7 +384,7 @@ export function validateLesson(lesson, opts = {}) {
   } else {
     for (const s of lesson.sections) {
       if (s.title === 'Quiz') continue;
-      const words = countWords(s.content);
+      const words = s.words ?? countWords(s.content);
       const min = s.title === 'Action Step' || s.title === 'The Core Idea' ? 30 : 50;
       if (words < min) errors.push(`section "## ${s.title}" is too thin (${words} words, minimum ${min})`);
     }

@@ -76,6 +76,42 @@ export function readLesson(file, opts = {}) {
 }
 
 /**
+ * Loads one track: its curriculum and every lesson file. Invalid lessons are left out of `lessons` and
+ * reported in `problems`. A caller that must stay responsive (a server reloading the library while it serves
+ * requests) loads track by track and yields in between; `loadContent` does all of them in one go.
+ * @param {string} contentDir
+ * @param {any} track one entry of tracks.json
+ * @param {Iterable<string>} trackIds
+ */
+export function loadTrack(contentDir, track, trackIds) {
+  /** @type {{ file: string, errors: string[] }[]} */
+  const problems = [];
+  const cur = readCurriculum(contentDir, track.id);
+  if (cur.errors.length) problems.push({ file: join(contentDir, 'curriculum', `${track.id}.json`), errors: cur.errors });
+  /** @type {ReturnType<typeof readLesson>['lesson'][]} */
+  const lessons = [];
+  for (const file of listLessonFiles(contentDir, track.id)) {
+    try {
+      const res = readLesson(file, { trackIds, curriculum: cur.curriculum ?? undefined });
+      if (res.errors.length) problems.push({ file, errors: res.errors });
+      else lessons.push(res.lesson);
+    } catch (err) {
+      problems.push({ file, errors: [`unreadable: ${/** @type {Error} */ (err).message}`] });
+    }
+  }
+  lessons.sort((a, b) => a.module - b.module || a.order - b.order || a.slug.localeCompare(b.slug));
+  return {
+    track: {
+      ...track,
+      curriculum: cur.curriculum,
+      planned: cur.curriculum ? plannedLessons(cur.curriculum) : [],
+      lessons,
+    },
+    problems,
+  };
+}
+
+/**
  * Loads the whole library. Invalid lessons are left out of `lessons` and reported in `problems`,
  * so the app never serves a broken lesson.
  * @param {string} contentDir
@@ -88,27 +124,10 @@ export function loadContent(contentDir) {
   /** @type {ReturnType<typeof readLesson>['lesson'][]} */
   const lessons = [];
   const outTracks = tracks.map((/** @type {any} */ track) => {
-    const cur = readCurriculum(contentDir, track.id);
-    if (cur.errors.length) problems.push({ file: join(contentDir, 'curriculum', `${track.id}.json`), errors: cur.errors });
-    /** @type {ReturnType<typeof readLesson>['lesson'][]} */
-    const trackLessons = [];
-    for (const file of listLessonFiles(contentDir, track.id)) {
-      try {
-        const res = readLesson(file, { trackIds, curriculum: cur.curriculum ?? undefined });
-        if (res.errors.length) problems.push({ file, errors: res.errors });
-        else trackLessons.push(res.lesson);
-      } catch (err) {
-        problems.push({ file, errors: [`unreadable: ${/** @type {Error} */ (err).message}`] });
-      }
-    }
-    trackLessons.sort((a, b) => a.module - b.module || a.order - b.order || a.slug.localeCompare(b.slug));
-    lessons.push(...trackLessons);
-    return {
-      ...track,
-      curriculum: cur.curriculum,
-      planned: cur.curriculum ? plannedLessons(cur.curriculum) : [],
-      lessons: trackLessons,
-    };
+    const loaded = loadTrack(contentDir, track, trackIds);
+    problems.push(...loaded.problems);
+    lessons.push(...loaded.track.lessons);
+    return loaded.track;
   });
   return { categories, tracks: outTracks, lessons, problems };
 }

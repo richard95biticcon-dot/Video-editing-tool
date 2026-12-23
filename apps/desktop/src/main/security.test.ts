@@ -50,12 +50,16 @@ describe('isExternalUrl', () => {
 });
 
 describe('isPermissionGranted', () => {
-  it('grants copy and full screen to the product, nothing else and nobody else', () => {
+  it('grants copy, full screen and system notifications to the product, nothing else and nobody else', () => {
     expect(isPermissionGranted('clipboard-sanitized-write', 'app://guild/learn', STANDALONE)).toBe(true);
     expect(isPermissionGranted('fullscreen', 'https://guild.example.com/learn', HOSTED)).toBe(true);
-    for (const permission of ['media', 'geolocation', 'notifications', 'clipboard-read', 'openExternal', 'midi', 'pointerLock']) {
+    // The member's opt-in "System notifications" switch (notification preferences) needs the Notification API.
+    expect(isPermissionGranted('notifications', 'app://guild/notifications', STANDALONE)).toBe(true);
+    expect(isPermissionGranted('notifications', 'https://guild.example.com/notifications', HOSTED)).toBe(true);
+    for (const permission of ['media', 'geolocation', 'clipboard-read', 'openExternal', 'midi', 'pointerLock']) {
       expect(isPermissionGranted(permission, 'app://guild/learn', STANDALONE), permission).toBe(false);
     }
+    expect(isPermissionGranted('notifications', 'https://video.example.com/embed', STANDALONE)).toBe(false);
     expect(isPermissionGranted('fullscreen', 'https://video.example.com/embed', STANDALONE)).toBe(false);
     expect(isPermissionGranted('fullscreen', '', STANDALONE)).toBe(false);
   });

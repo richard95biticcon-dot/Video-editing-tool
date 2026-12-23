@@ -11,10 +11,13 @@ export function RoleBadge({ role }: { role: Role }) {
   return <Badge tone={ROLE_TONES[role]}>{ROLE_LABELS[role]}</Badge>;
 }
 
+const STATUS_LABELS: Record<MemberStatus, string> = { active: 'Active', suspended: 'Suspended', deleted: 'Closed' };
+const STATUS_TONES = { active: 'success', suspended: 'danger', deleted: 'neutral' } as const;
+
 export function StatusBadge({ status }: { status: MemberStatus }) {
   return (
-    <Badge tone={status === 'active' ? 'success' : 'danger'} dot>
-      {status === 'active' ? 'Active' : 'Suspended'}
+    <Badge tone={STATUS_TONES[status]} dot>
+      {STATUS_LABELS[status]}
     </Badge>
   );
 }

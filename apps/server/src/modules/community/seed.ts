@@ -409,6 +409,7 @@ export function seedCommunity(ctx: Ctx): void {
         new Date(postedAt).toISOString(),
       );
       db.run('INSERT INTO community_posts_fts (post_id, title, body) VALUES (?, ?, ?)', postId, post.title, post.body);
+      db.run('UPDATE community_spaces SET post_count = post_count + 1 WHERE id = ?', spaceId);
       for (const insert of inserts) insert();
       reactions.forEach(([handle, reaction], index) => {
         db.run(

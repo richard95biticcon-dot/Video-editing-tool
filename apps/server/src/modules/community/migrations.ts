@@ -204,4 +204,34 @@ export const migrations: Migration[] = [
       });
     },
   },
+  {
+    // Counters instead of counting on read, and the bookkeeping that keeps them honest when a member is suspended:
+    // what a member who is not active wrote is hidden, so it is counted out of space post counts and post scores.
+    id: 'community-003-stored-counts',
+    sql: `
+      ALTER TABLE community_spaces ADD COLUMN post_count INTEGER NOT NULL DEFAULT 0;
+      UPDATE community_spaces SET post_count = (
+        SELECT COUNT(*) FROM community_posts p JOIN users u ON u.id = p.user_id
+         WHERE p.space_id = community_spaces.id AND u.status = 'active'
+      );
+
+      -- The members whose writing is currently counted out.
+      CREATE TABLE community_hidden_members (
+        user_id TEXT PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE
+      ) WITHOUT ROWID;
+      INSERT INTO community_hidden_members (user_id) SELECT id FROM users WHERE status <> 'active';
+      UPDATE community_posts SET score = (
+          (SELECT COUNT(*) FROM community_reactions r JOIN users u ON u.id = r.user_id
+            WHERE r.target_type = 'post' AND r.target_id = community_posts.id AND u.status = 'active')
+          + 2 * (SELECT COUNT(*) FROM community_comments c JOIN users u ON u.id = c.user_id
+                  WHERE c.post_id = community_posts.id AND c.deleted_at IS NULL AND u.status = 'active'))
+       WHERE id IN (SELECT c.post_id FROM community_comments c JOIN community_hidden_members h ON h.user_id = c.user_id
+                     UNION
+                    SELECT r.target_id FROM community_reactions r JOIN community_hidden_members h ON h.user_id = r.user_id
+                     WHERE r.target_type = 'post');
+
+      -- Counts the comments of a post that are still there, by author, without reading the comments themselves.
+      CREATE INDEX community_comments_live_by_post ON community_comments (post_id, user_id) WHERE deleted_at IS NULL;
+    `,
+  },
 ];

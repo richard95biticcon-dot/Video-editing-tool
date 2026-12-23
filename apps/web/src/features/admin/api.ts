@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQuery, useQueryClient, type InfiniteData, type QueryClient, type UseInfiniteQueryResult, type UseQueryResult } from '@tanstack/react-query';
-import type { Page } from '@guild/shared';
+import type { Page, SiteSettings } from '@guild/shared';
 import type {
   AdminMember,
   AdminMemberDetail,
@@ -15,7 +15,7 @@ import type {
   ReportCounts,
   ReportListQuery,
 } from '@guild/shared/admin';
-import type { AdminMembership, CodeListQuery, CodeRedemption, InviteCode } from '@guild/shared/billing';
+import type { AdminMembership, CodeListQuery, CodeRedemption, InviteCode, PriceReport } from '@guild/shared/billing';
 import { api, type ApiError, type QueryParams } from '@/lib/api.ts';
 import { useRealtime, useRealtimeReconnect } from '@/lib/realtime.ts';
 
@@ -37,6 +37,8 @@ export const adminKeys = {
   redemptions: (id: string) => ['admin', 'codes', 'redemptions', id] as const,
   content: ['admin', 'content'] as const,
   settings: ['admin', 'settings'] as const,
+  site: ['admin', 'site'] as const,
+  prices: ['admin', 'prices'] as const,
   announcements: ['admin', 'announcements'] as const,
   audit: ['admin', 'audit'] as const,
   auditList: (query: AuditListQuery) => ['admin', 'audit', 'list', query] as const,
@@ -125,6 +127,23 @@ export function usePlatformSettings(): UseQueryResult<PlatformSettings, ApiError
   return useQuery<PlatformSettings, ApiError>({
     queryKey: adminKeys.settings,
     queryFn: ({ signal }) => api.get<PlatformSettings>('/admin/settings', { signal }),
+  });
+}
+
+/** The support address and the two legal documents the operator publishes (GET /api/site, a core endpoint). */
+export function useSiteSettings(): UseQueryResult<SiteSettings, ApiError> {
+  return useQuery<SiteSettings, ApiError>({
+    queryKey: adminKeys.site,
+    queryFn: ({ signal }) => api.get<SiteSettings>('/site', { signal }),
+  });
+}
+
+/** The list prices the pricing pages show next to what Stripe charges for each plan (GET /api/billing/prices). */
+export function usePriceReport(enabled = true): UseQueryResult<PriceReport, ApiError> {
+  return useQuery<PriceReport, ApiError>({
+    queryKey: adminKeys.prices,
+    queryFn: ({ signal }) => api.get<PriceReport>('/billing/prices', { signal }),
+    enabled,
   });
 }
 

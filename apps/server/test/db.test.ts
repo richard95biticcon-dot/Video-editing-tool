@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { type Db, type MigrationSet, openDatabase, runMigrations } from '../src/core/db.ts';
 import type { ServerModule } from '../src/core/index.ts';
 import { createLogger } from '../src/core/logger.ts';
+import { coreMigrations } from '../src/core/migrations.ts';
 import { createTestApp } from '../src/testing.ts';
 
 const dirs: string[] = [];
@@ -195,7 +196,7 @@ describe('migration runner', () => {
     try {
       expect(calls).toEqual(['alpha-001', 'beta-001', 'alpha.register', 'beta.register']);
       const ids = t.ctx.db.all<{ id: string }>('SELECT id FROM _migrations ORDER BY rowid').map((row) => row.id);
-      expect(ids).toEqual(['core-001-users', 'core-002-sessions', 'core-003-settings', 'alpha-001-init', 'beta-001-init']);
+      expect(ids).toEqual([...coreMigrations.map((migration) => migration.id), 'alpha-001-init', 'beta-001-init']);
       const tables = t.ctx.db.all<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'table'").map((row) => row.name);
       expect(tables).toEqual(expect.arrayContaining(['users', 'sessions', 'settings', 'alpha_items']));
     } finally {

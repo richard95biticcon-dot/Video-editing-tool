@@ -35,6 +35,7 @@ import {
   GAMIFICATION_REALTIME,
 } from '@guild/shared/gamification';
 import type { Page } from '@guild/shared';
+import type { LessonRename } from '@guild/shared/learning';
 import { z } from 'zod';
 import { type Ctx, type PageQuery, type User, decodeCursor, newId, toPage } from '../../core/index.ts';
 
@@ -50,6 +51,7 @@ import { type Ctx, type PageQuery, type User, decodeCursor, newId, toPage } from
  *                             streaks, the weekly goal and the activity calendar.
  *   gamification_streaks      the materialized streak of each member.
  *   gamification_badges       badges earned.
+ *   gamification_lesson_renames  lesson renames that have been followed (see followLessonRenames).
  *
  * users.xp is always the sum of the member's ledger, users.level follows from it through the shared level
  * curve, and users.streak mirrors gamification_streaks.current. All three are written through ctx.users.
@@ -641,6 +643,83 @@ export function createEngine(ctx: Ctx, options: EngineOptions = {}) {
     return report;
   }
 
+  // --- renamed lessons --------------------------------------------------------------------------------------
+
+  /**
+   * Moves what is stored under a lesson's former id to its current one: the ledger keys of its lesson, quiz and
+   * perfect-quiz awards, and its lesson days. This is what keeps the ledger's promise across a rename: the
+   * lesson was paid under the old key, so the new key is already taken and it cannot be paid again.
+   *
+   * A member who was paid under both ids (they redid the lesson before the rename was declared) keeps one award,
+   * the larger, and their XP is brought back in line. Each rename is applied once: nothing is announced under a
+   * former id afterwards. Returns the number of ledger rows and lesson days that moved.
+   */
+  function followLessonRenames(renames: readonly LessonRename[]): { renames: number; awards: number; days: number; corrected: number } {
+    const result = { renames: 0, awards: 0, days: 0, corrected: 0 };
+    if (renames.length === 0) return result;
+    const applied = new Map(
+      db
+        .all<{ former_id: string; lesson_id: string }>('SELECT former_id, lesson_id FROM gamification_lesson_renames')
+        .map((row) => [row.former_id, row.lesson_id]),
+    );
+    const pending = renames.filter((rename) => applied.get(rename.formerId) !== rename.lessonId);
+    if (pending.length === 0) return result;
+    result.renames = pending.length;
+
+    const overpaid = new Set<string>();
+    db.transaction(() => {
+      for (const rename of pending) {
+        db.run(
+          `INSERT INTO gamification_lesson_renames (former_id, lesson_id, applied_at) VALUES (?, ?, NULL)
+           ON CONFLICT (former_id) DO UPDATE SET lesson_id = excluded.lesson_id, applied_at = NULL`,
+          rename.formerId,
+          rename.lessonId,
+        );
+      }
+
+      // One pass over the ledger finds every award of a renamed lesson. Their keys are "<kind>:<lesson id>".
+      const awards = db.all<{ id: string; user_id: string; amount: number; source_key: string; lesson_id: string }>(
+        `SELECT l.id, l.user_id, l.amount, l.source_key, r.lesson_id
+           FROM gamification_xp_ledger l
+           CROSS JOIN gamification_lesson_renames r ON r.former_id = substr(l.source_key, instr(l.source_key, ':') + 1)
+          WHERE l.reason IN ('lesson', 'quiz', 'quiz_perfect') AND r.applied_at IS NULL
+          ORDER BY l.id`,
+      );
+      for (const award of awards) {
+        const key = `${award.source_key.slice(0, award.source_key.indexOf(':') + 1)}${award.lesson_id}`;
+        const taken = db.get<{ id: string; amount: number }>(
+          'SELECT id, amount FROM gamification_xp_ledger WHERE user_id = ? AND source_key = ?',
+          award.user_id,
+          key,
+        );
+        if (taken) {
+          overpaid.add(award.user_id);
+          db.run('DELETE FROM gamification_xp_ledger WHERE id = ?', taken.amount >= award.amount ? award.id : taken.id);
+          if (taken.amount >= award.amount) continue;
+        }
+        db.run('UPDATE gamification_xp_ledger SET source_key = ? WHERE id = ?', key, award.id);
+        result.awards += 1;
+      }
+
+      const pendingIds = 'SELECT former_id FROM gamification_lesson_renames WHERE applied_at IS NULL';
+      result.days = db.run(
+        `UPDATE OR IGNORE gamification_lesson_days
+            SET lesson_id = (SELECT r.lesson_id FROM gamification_lesson_renames r WHERE r.former_id = gamification_lesson_days.lesson_id)
+          WHERE lesson_id IN (${pendingIds})`,
+      ).changes;
+      // What is left is the same lesson on the same day under its old id.
+      db.run(`DELETE FROM gamification_lesson_days WHERE lesson_id IN (${pendingIds})`);
+
+      db.run('UPDATE gamification_lesson_renames SET applied_at = ? WHERE applied_at IS NULL', new Date().toISOString());
+    });
+
+    for (const userId of overpaid) syncXp(userId);
+    result.corrected = overpaid.size;
+    if (overpaid.size > 0) rankings.clear();
+    log.info('Renamed lessons kept their XP awards and lesson days', { ...result });
+    return result;
+  }
+
   // --- admin counters ---------------------------------------------------------------------------------------
 
   function stats(now: Date = new Date()): Record<string, number> {
@@ -685,6 +764,7 @@ export function createEngine(ctx: Ctx, options: EngineOptions = {}) {
     xpHistory,
     leaderboard,
     runMaintenance,
+    followLessonRenames,
     stats,
     refreshMember,
   };
