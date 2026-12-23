@@ -9,8 +9,9 @@ import { cardTexts } from './cards/table';
 import { workOn } from './clipWork';
 import { ASPECTS, aspectOf } from './defaults';
 import { voicePart } from './filmed';
+import { reviewCard, reviewOf } from './reviews';
 import { clipEnd } from './timeline';
-import type { AdHook, AdScript, Asset, Built, BuiltFrom, BuiltPart, Clip, Project, ScriptBeat, Sequence, VariantTag } from './types';
+import type { AdHook, AdScript, Asset, Built, BuiltFrom, BuiltPart, Clip, Product, Project, ProofPoint, ScriptBeat, Sequence, VariantTag } from './types';
 import { clone, digest } from './util';
 import { openingEnd, sameShape } from './versions';
 
@@ -20,17 +21,21 @@ type Part = (typeof PARTS)[number];
 // ---------------------------------------------------------------------------------------------------------------------
 // Somebody's work
 
+/** Without what only copies that are filled from a table get. */
+const asShown = ({ column: _, ...clip }: Clip): Omit<Clip, 'column'> => (clip.text?.pattern === undefined ? clip : { ...clip, text: { ...clip.text, pattern: undefined } });
+
 /** What is seen and heard of one part. Places in the body count from where the opening ends, so that a longer opening changes nothing after it. */
-function contentOf(seq: Sequence, part: Part): string {
-  const cut = openingEnd(seq);
+function contentOf({ tracks: all, ...seq }: Sequence, part: Part): string {
+  const cut = openingEnd({ tracks: all });
+  const shown = all.map((t) => ({ ...t, clips: t.clips.map(asShown) }));
   if (part === 'opening') {
-    const told = ({ duration, ...clip }: Clip) => (clip.start + duration > cut ? clip : { ...clip, duration });
-    return JSON.stringify([seq.tracks.map((t) => t.clips.filter((c) => c.start < cut).map(told)), seq.markers.filter((m) => m.at < cut && !m.feedback)]);
+    const told = ({ duration, ...clip }: Omit<Clip, 'column'>) => (clip.start + duration > cut ? clip : { ...clip, duration });
+    return JSON.stringify([shown.map((t) => t.clips.filter((c) => c.start < cut).map(told)), seq.markers.filter((m) => m.at < cut && !m.feedback)]);
   }
-  const told = ({ start, duration, sourceIn, ...clip }: Clip) => ({ ...clip, ...(start < cut ? {} : { start: start - cut, sourceIn }), end: start + duration - cut });
+  const told = ({ start, duration, sourceIn, ...clip }: Omit<Clip, 'column'>) => ({ ...clip, ...(start < cut ? {} : { start: start - cut, sourceIn }), end: start + duration - cut });
   const { width, height, fps, background, loudness, masterVolume, buses, markers } = seq;
   // How tall a track is drawn, or that it is locked, is no work on the video.
-  const tracks = seq.tracks.map(({ id, kind, role, muted, hidden, volume, pan, duck, bus, captionStyle, clips }) => [id, kind, role, muted, hidden, volume, pan, duck, bus, captionStyle, clips.filter((c) => clipEnd(c) > cut).map(told)]);
+  const tracks = shown.map(({ id, kind, role, muted, hidden, volume, pan, duck, bus, captionStyle, clips }) => [id, kind, role, muted, hidden, volume, pan, duck, bus, captionStyle, clips.filter((c) => clipEnd(c) > cut).map(told)]);
   return JSON.stringify([tracks, width, height, fps, background, loudness, masterVolume, buses, markers.filter((m) => m.at >= cut && !m.feedback).map((m) => ({ ...m, at: m.at - cut }))]);
 }
 
@@ -90,8 +95,12 @@ export const takesPackshot = ({ source, role }: Pick<ScriptBeat, 'source' | 'rol
 /** The first beat with a hook in its place. A hook without a shot of its own borrows the one of the script. */
 export function withHook(beat: ScriptBeat, hook: AdHook): ScriptBeat {
   const { assetId, sourceIn, sourceOut = null, sourceNext = null } = hook.assetId ? hook : beat;
-  return { ...beat, vo: hook.verbal, overlay: hook.onScreen, visual: hook.visual || beat.visual, assetId, sourceIn, sourceOut, sourceNext, voAssetId: hook.voAssetId, voPart: hook.voPart ?? null };
+  return { ...beat, vo: hook.verbal, overlay: hook.onScreen, visual: hook.visual || beat.visual, assetId, sourceIn, sourceOut, sourceNext, voAssetId: hook.voAssetId, voPart: hook.voPart ?? null, review: null };
 }
+
+/** The review that a beat shows on a card. The opening and the closing card have words of their own. */
+export const shownReview = ({ review, role }: Pick<ScriptBeat, 'review' | 'role'>, product: Pick<Product, 'proof'>): ProofPoint | undefined =>
+  (role === 'hook' || role === 'cta' ? undefined : reviewOf(product, review));
 
 /** The beats of an ad with its hook in front, and the script they are from. Null when one of the two is gone. */
 export function plannedFor({ ad }: Pick<Project, 'ad'>, { scriptId, hookId }: Pick<VariantTag, 'scriptId' | 'hookId'>): { script: AdScript; beats: ScriptBeat[] } | null {
@@ -101,7 +110,13 @@ export function plannedFor({ ad }: Pick<Project, 'ad'>, { scriptId, hookId }: Pi
 }
 
 /** What is written in the picture while a beat is shown. */
-const writtenIn = (beat: ScriptBeat, script: AdScript, { ad, brand }: Pick<Project, 'ad' | 'brand'>) => (beat.role === 'cta' ? closingWords(beat, script, { product: ad.product, brand }) : beat.overlay.trim());
+function writtenIn(beat: ScriptBeat, script: AdScript, { ad: { product }, brand }: Pick<Project, 'ad' | 'brand'>) {
+  if (beat.role === 'cta') return closingWords(beat, script, { product, brand });
+  const review = shownReview(beat, product);
+  if (!review) return beat.overlay.trim();
+  const { text, name, about } = reviewCard(review, beat.overlay);
+  return { text, name, about };
+}
 
 /** The order in which fields were filled in says nothing. */
 const inOrder = (_: string, value: unknown): unknown =>
@@ -156,7 +171,7 @@ function holdsAlready(project: Project, { tracks }: Pick<Sequence, 'tracks'>, sc
     return beats.every((beat) => {
       const said = writtenIn(beat, script, project);
       const [silent, unseen] = [!usable(assets[beat.voAssetId ?? '']) && beat.vo.trim(), !usable(assets[beat.assetId ?? '']) && beat.visual.trim()];
-      return !silent && !unseen && (typeof said === 'string' ? [said] : [said.line, said.button]).every((text) => !text || written.has(plain(text)));
+      return !silent && !unseen && (typeof said === 'string' ? [said] : Object.values(said)).every((text) => !text || written.has(plain(text)));
     });
   }
   return beats.every((beat) => {

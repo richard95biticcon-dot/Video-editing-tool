@@ -23,12 +23,12 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Titles and graphics](#titles-and-graphics) | 24 | 0 | 0 | 0 |
 | [Captions](#captions) | 17 | 0 | 0 | 0 |
 | [Audio](#audio) | 27 | 2 | 0 | 3 |
-| [AI assist](#ai-assist) | 31 | 0 | 1 | 0 |
+| [AI assist](#ai-assist) | 32 | 0 | 1 | 0 |
 | [Generative](#generative) | 19 | 1 | 0 | 0 |
 | [Export and delivery](#export-and-delivery) | 17 | 2 | 2 | 1 |
 | [Project and workflow](#project-and-workflow) | 15 | 1 | 4 | 0 |
 | [Shortcuts](#shortcuts) | 9 | 0 | 0 | 0 |
-| **All 352** | **321** | **9** | **9** | **13** |
+| **All 353** | **322** | **9** | **9** | **13** |
 
 ## Media and ingest
 
@@ -361,6 +361,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | AI-made B-roll | Fills in missing shots | Per line of the storyboard | text-to-video, image-to-video | should | Built |
 | Variant matrix | Hooks x bodies x calls to action x shapes | Hooks, scripts, voices and shapes, then all at once. What is out of date is named and renewed in its place; what somebody has changed by hand is asked about first | `build_ads`, `renew_ads` | must | Built |
 | Angle, brief and script writer | From product facts to scripts | Ads studio | Same | must | Built |
+| Bring a finished script | Agencies and clients write in Word, Google Docs or a sheet | Script, "A script you have…": pasted with its table, or a Word, PDF, Excel or text file. Read into beats with voice, text on screen, picture and times, looked through first; several scripts and other openings at once | `add_script`, `add_hooks` after `read_document` | should | Built |
 | Borrow a reference ad's structure | Its timing and beats, not its content | Script, "Built like an ad you have…": its beats with length, shots and words, to fill in or to write on. Without a key the roles are guessed, and it says so | `borrow_structure`, `keep_structure`; 18 ready structures | should | Built |
 | Pattern interrupts | Something changes every few seconds | Rhythm check marks stretches where nothing changes | Same | should | Built |
 | Titles, descriptions, hashtags | Post copy | Post texts per clip and per ad, for every platform it runs on | Same | should | Built |

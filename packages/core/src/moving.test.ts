@@ -46,6 +46,13 @@ describe('what moves in a film', () => {
     expect(wayOfWhatMoves(all(asset), asset, UPRIGHT)!.from).toBeCloseTo(0.79, 1);
   });
 
+  it('is where it was a moment before when it stands still in the clip, but not across a cut in the film', () => {
+    const asset = film([...repeat(12, () => 20), ...repeat(8, () => null)]);
+    const resting = all(asset, { sourceIn: 3.25, duration: 45 });
+    expect(wayOfWhatMoves(resting, asset, UPRIGHT)!.from).toBeCloseTo(0.95, 1);
+    expect(wayOfWhatMoves(resting, { ...asset, scenes: [3.1] }, UPRIGHT)).toBeNull();
+  });
+
   it('does not count when it is hardly seen, or now here and now there, or when all of the picture is in the frame', () => {
     const odd = film(repeat(16, (i) => (i % 3 ? null : 20)));
     const jumping = film(repeat(16, (i) => (i % 2 ? 15 : 85)));

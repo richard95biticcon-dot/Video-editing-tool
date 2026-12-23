@@ -11,7 +11,7 @@ import { keepOnFilm } from '../follow';
 import { withoutGlimpses } from '../glimpses';
 import { headlineOf } from '../headlines';
 import { inkNew } from '../legible';
-import { motionPreset } from '../motion';
+import { alongMove, motionPreset, travels } from '../motion';
 import { stopMusic } from '../musicFit';
 import { RAMPS } from '../properties';
 import { rampMoment, rampOnto } from '../ramps';
@@ -895,6 +895,10 @@ export const editCommands = [
       const length = Math.max(1, ctx.frames(input.seconds));
       // Everything that was moving stops where it is.
       const still = clone(clipAtFrame(clip, shown));
+      if (travels(still.motionLoop) && !clip.front) {
+        const [along, seconds] = [alongMove(clip, shown), still.motionLoop.part?.seconds ?? clip.duration / ctx.fps];
+        still.motionLoop.part = { from: along, to: along, seconds };
+      }
       makeRoom(ctx, [track], from, length);
       Object.assign(still, { id: ctx.clipId(), name: `${clip.name} (freeze)`, start: from, duration: length, sourceIn: time, speed: 0, reversed: false, keyframes: {}, origin: ctx.actor });
       for (const key of ['ramp', 'linkId', 'transitionIn', 'transitionOut', 'motionIn', 'motionOut'] as const) delete still[key];

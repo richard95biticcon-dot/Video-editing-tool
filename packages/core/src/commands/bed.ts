@@ -12,7 +12,7 @@ import { addClip } from './pile';
 const FADE = 0.8;
 
 /** Up to second `end` of the open timeline, again and again where it is too short. */
-export function layMusic(ctx: CommandContext, music: Asset, end: number, voices: readonly Asset[]): void {
+export function layMusic(ctx: CommandContext, music: Asset, end: number, voices: readonly Pick<Asset, 'loudness'>[]): void {
   const notes = ctx.notes.length;
   for (let at = 0; at < end - 0.1; at += music.duration) {
     const { clipId } = invoke(ctx, addClip, { assetId: music.id, at, duration: Math.min(music.duration, end - at), role: 'music', mode: 'overwrite' });

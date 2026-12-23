@@ -101,7 +101,7 @@ function wornBy(s: CaptionStyle): string {
 function clipLine(clip: Clip, seq: Sequence, project: Project, windows: ReadonlyMap<string, string>, named: Set<string>): string {
   const s = (frame: number) => num(frame / exactFps(seq.fps));
   const parts = [`  ${clip.id} [${s(clip.start)}-${s(clipEnd(clip))}] ${clip.kind}`];
-  if (clip.text) parts.push(quote(clip.text.text.replace(/\n/g, ' / ')));
+  if (clip.text) parts.push(quote(clip.text.text.replace(/\n/g, ' / ')), ...(clip.text.pattern ? [`from a table: ${quote(clip.text.pattern.replace(/\n/g, ' / '))}`] : []));
   else if (clip.caption) parts.push(quote(captionWords(clip)));
   else if (clip.shape) parts.push(clip.shape.route ? `route, ${clip.shape.route.places.length} places` : clip.shape.shape);
   else if (clip.card) parts.push(clip.card.template, quote(cardTexts(clip.card).join('\n').replace(/\n/g, ' / '), 160));

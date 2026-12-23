@@ -7,7 +7,7 @@ import { cx } from '../lib/format';
 import { dragPointer } from '../lib/pointer';
 import { listen } from '../lib/shortcuts';
 import { getProject } from '../state/project';
-import { cutoutName, importFiles } from '../state/uploads';
+import { addCutout } from '../state/uploads';
 import { Button, Dialog, IconButton, Progress, Row, Segmented, SliderNumber, Toggle } from '../ui';
 import css from './cutout.module.css';
 import type { Problem } from './flat';
@@ -161,7 +161,7 @@ export default function CutOutDialog({ assetId, onDone, onClose }: { assetId: st
     setSaving(true);
     try {
       const blob = await remote.current!.call('save', [how ?? { by: 'flat', options: flat }, edit.strokes], tell);
-      const [made] = await importFiles([{ file: new File([blob], `${cutoutName(asset)}.png`, { type: 'image/png' }) }], { role: 'cutout', binId: asset.binId });
+      const made = await addCutout(asset, blob, { model: how?.by === 'points' ? 'local/magic-cut' : 'local/flat-background' });
       if (made) onDone(made);
     } catch (error) {
       fail(error);

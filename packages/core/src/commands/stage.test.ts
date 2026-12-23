@@ -62,6 +62,27 @@ function seen(e: Editor, clip: Clip): Box {
   return { ...box, cx: box.cx + (part.x + part.width / 2 - 0.5) * box.width, cy: box.cy + (part.y + part.height / 2 - 0.5) * box.height, width: part.width * box.width, height: part.height * box.height };
 }
 
+/** A photo of a table at night: one thing on its right, and nothing to see beside it. */
+const TABLE = picture('table', 1600, 1000, null, '#4a2f1c', { x: 0, y: 0, w: 1, h: 1 }, {
+  hasAlpha: false, tones: { colors: '4a2f1c'.repeat(64), busy: Array.from({ length: 64 }, (_, i) => (i > 15 && i % 8 > 3 && i % 8 < 6 ? '8' : '0')).join(''), main: { x: 0.52, y: 0.25, width: 0.2, height: 0.65 } },
+});
+const CABIN = 'My whole flat smells like a cabin.';
+
+/** An ad in which a customer is quoted in front of a picture. */
+function quoting(product: Asset, aspect: string): { e: Editor; card: Clip; ground: Clip } {
+  const e = new Editor();
+  e.run('add_assets', { assets: [product] });
+  e.run('set_product', { name: 'Halden candle', price: '£28', imageAssetIds: [product.id], proof: [{ kind: 'testimonial', text: CABIN, source: 'Priya' }] });
+  const { scriptId } = e.run('add_script', { title: 'Cabin', beats: [
+    { role: 'hook', vo: 'Still looking for a present?', overlay: 'A present', source: 'product', assetId: product.id, seconds: 3 },
+    { role: 'proof', vo: `"${CABIN}" That's Priya.`, overlay: '4.9 out of 5', source: 'product', assetId: product.id, seconds: 4, review: CABIN },
+    { role: 'cta', vo: 'Have a look.', overlay: '', source: 'product', assetId: product.id, seconds: 3 },
+  ] }) as { scriptId: string };
+  e.run('build_ads', { scriptIds: [scriptId], hookIds: [], aspects: [aspect] });
+  const card = e.seq.tracks.flatMap((t) => t.clips).find((c) => c.card)!;
+  return { e, card, ground: e.track('main').clips.find((c) => c.start === card.start)! };
+}
+
 const closing = (e: Editor) => shotAt(e.project, e.seq, e.seq.tracks.flatMap((t) => t.clips).reduce((last, c) => Math.max(last, clipEnd(c)), 0) - 20)!;
 
 describe('a closing card', () => {
@@ -324,6 +345,34 @@ describe('a closing film', () => {
     e.run('add_solid', { color: CREAM, at: 6, duration: 4, role: 'main', mode: 'overwrite' });
     e.run('arrange_shot', { at: 8 });
     expect(logo()).toMatchObject({ effects: [], shadow: { enabled: false } });
+  });
+});
+
+describe('a review', () => {
+  for (const aspect of ['9:16', '4:5', '1:1', '16:9']) {
+    for (const [what, product] of [['a bottle', BOTTLE], ['a photo that has nothing to spare', DESK], ['a thing on one side of a photo', TABLE]] as const) {
+      it(`stands beside what is shown and can be told from what it stands on: ${what}, ${aspect}`, () => {
+        const { e, card, ground } = quoting(product, aspect);
+        expect(card.card!.fields).toMatchObject({ text: CABIN, name: 'Priya', about: '4.9 out of 5', stars: 4.9 });
+        // One caption more would say the same words once more.
+        expect(e.track('captions').clips.some((c) => c.start < clipEnd(card) && clipEnd(c) > card.start)).toBe(false);
+        expect(ground.kind).toBe(product === TABLE && aspect === '16:9' ? 'image' : 'solid');
+        const box = roughBox(e.project, e.seq, card)!;
+        if (ground.kind === 'solid') {
+          expect(contrast(String(card.card!.fields.background), ground.fill!)).toBeGreaterThan(1.2);
+          expect(overlap(box, seen(e, shotAt(e.project, e.seq, card.start)!.product!))).toBeLessThan(0.02);
+        } else expect((box.cx + box.width / 2) / e.seq.width).toBeLessThan(0.5);
+      });
+    }
+  }
+
+  it('goes along into another shape, and is a clip like any other', () => {
+    const { e, card } = quoting(BOTTLE, '9:16');
+    const { sequenceId } = e.run<{ sequenceId: string }>('duplicate_sequence', { aspect: '16:9' });
+    e.run('activate_sequence', { sequenceId });
+    const copy = e.seq.tracks.flatMap((t) => t.clips).find((c) => c.card)!;
+    expect(overlap(roughBox(e.project, e.seq, copy)!, seen(e, shotAt(e.project, e.seq, copy.start)!.product!))).toBeLessThan(0.02);
+    expect(card.beat).toBe('proof');
   });
 });
 

@@ -99,12 +99,12 @@ const PLAIN = makeClip('video', { id: '', start: 0, duration: 1 });
 function frontOf(below: Below, cut: CutOut, asset: Asset, fps: number): Clip {
   const { clip: base } = below;
   const { linkId: _link, groupId: _group, pendingJobId: _job, beat: _beat, column: _column, note: _note, transitionIn: _in, transitionOut: _out, motionIn: _enter, motionOut: _leave, ...part } = partOf(below, fps);
-  const { motionIn, motionOut, steady } = base;
+  const { motionIn, motionOut, motionLoop, steady } = base;
   return {
     ...part,
     // An outline and a shadow would run around the person, and what fills the frame behind the picture would hide the words.
     ...clone({ stroke: PLAIN.stroke, shadow: PLAIN.shadow, backdrop: PLAIN.backdrop }),
-    ...clone({ ...(motionIn ? { motionIn } : {}), ...(motionOut ? { motionOut } : {}) }),
+    ...clone({ ...(motionIn ? { motionIn } : {}), ...(motionOut ? { motionOut } : {}), ...(motionLoop ? { motionLoop } : {}) }),
     ...(steady ? { steady: { ...clone(steady), assetId: steady.assetId === base.assetId ? asset.id : steady.assetId, shake: { ...clone(steady.shake), times: steady.shake.times.map((t) => t - cut.at) } } } : {}),
     id: '', name: asset.name, assetId: asset.id, sourceIn: part.kind === 'image' ? 0 : Math.max(0, part.sourceIn - cut.at),
     audio: { ...clone(PLAIN.audio), muted: true }, front: { into: below.start - base.start, length: base.duration },

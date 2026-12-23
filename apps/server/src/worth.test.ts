@@ -73,6 +73,8 @@ describe('scores', () => {
     expect(place(strips({ 9: 4, 10: 6, 11: 4 }))).toBe(26);
     // Waves all over the picture, and somebody in front of them.
     expect(place(strips({ 9: 6, 10: 8, 11: 6 }, 3))).toBe(26);
+    // A flag far away from somebody who dances.
+    expect(place(strips({ 9: 8, 10: 12, 11: 8, 37: 2, 38: 3, 39: 2 }))).toBe(26);
     // Nothing, a cloud, two people at two sides.
     expect([strips({}), strips({ 30: 1 }), strips({ 3: 6, 36: 6 })].map(place)).toEqual([null, null, null]);
   });

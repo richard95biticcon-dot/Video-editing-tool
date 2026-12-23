@@ -72,6 +72,21 @@ describe('cards', () => {
     expect(low! - high!).toBeCloseTo(0.1);
   });
 
+  it('may show a review in the place of a title', () => {
+    const film = new Film('ad').asset('still', { width: 3000, height: 2000, role: 'product' });
+    film.run('set_product', { name: 'Fig & Cedar candle', imageAssetIds: ['still'], proof: [{ kind: 'testimonial', text: 'My whole flat smells like a cabin.', source: 'Priya' }] });
+    const [review] = film.project.ad.product.proof;
+    const beat = { role: 'proof' as const, vo: '"My whole flat smells like a cabin."', assetId: 'still', review: review!.id, seconds: 4 };
+    const { scriptId } = film.run('add_script', { title: 'Photos', beats: [{ role: 'hook', overlay: 'Christmas', seconds: 3 }, beat] }) as { scriptId: string };
+    film.run('build_ads', { scriptIds: [scriptId], aspects: ['9:16'] });
+    const told = film.seq.tracks.flatMap((t) => t.clips).find((c) => c.card?.template === 'review')!;
+    expect(told.seat).toBeDefined();
+    expect(about(film)).toEqual([]);
+    const { x, y } = shotAt(film.project, film.seq, told.start)!.product!.transform;
+    film.run('set_clip', { clipIds: [told.id], x, y });
+    expect(film.found('crowded')[0]!.detail).toMatch(/^On this card "Review: My whole flat .*" and the product are in the same place\.$/);
+  });
+
   it('are left alone on a locked track', () => {
     const { film, logo } = card();
     film.run('set_clip', { clipIds: [logo], y: -0.45 });

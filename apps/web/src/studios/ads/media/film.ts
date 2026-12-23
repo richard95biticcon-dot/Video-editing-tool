@@ -40,7 +40,7 @@ export function chooseTake(card: Card, asset: Asset): void {
 }
 
 /** Waits until the pauses in its sound are known. Without them, after half a minute, the whole take is used. */
-function measured(assetId: string): Promise<Asset | null> {
+export function measured(assetId: string): Promise<Asset | null> {
   const now = () => useProjectStore.getState().project?.assets[assetId] ?? null;
   const ready = (asset: Asset | null) => !asset || asset.silences !== undefined || asset.status !== 'processing';
   return new Promise((resolve) => {

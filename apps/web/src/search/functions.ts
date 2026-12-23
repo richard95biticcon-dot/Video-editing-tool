@@ -55,7 +55,7 @@ import { askCopilot, openExport, openGenerate, openLeft, setView, useView } from
 import { outOfDate } from '../studios/ads/craft/due';
 import { buildAds, framesNow, openWithFiles } from '../studios/ads/flow';
 import { lacksTakes, putTakes } from '../studios/ads/media/recorded';
-import { goTo, useOpen, writeLike } from '../studios/ads/state';
+import { bringScript, goTo, useOpen, writeLike } from '../studios/ads/state';
 import { askAgain } from '../studios/clips/Again';
 import { handOn } from '../studios/clips/looks';
 import { showStyle, showTab, sourceOf } from '../studios/clips/state';
@@ -238,6 +238,7 @@ const ai = (mode: Mode): Entry[] => [
     { id: 'cut.who', label: 'Who is who', detail: 'Which face goes with which voice. Following, showing both people and name labels go by it.', words: 'faces people speakers names identify recognise recognize wrong person shown follow both podcast interview guest host', icon: Users, blocked: !talkOf(mode) && 'No video here has words that tell several voices apart.', run: () => openWho(talkOf(mode)!) },
     { id: 'cut.takes', label: 'Find the takes of a script', detail: 'Every line of the ad gets the recording in which it is said best.', words: 'match lines recordings footage filmed best take select selects voice storyboard', icon: ListChecks, blocked: lacksTakes(getProject(), useProjectStore.getState().transcripts, useOpen.getState().scriptId) ?? false, run: () => on('ads', () => { goTo('storyboard'); putTakes(); }) },
     { id: 'cut.like', label: 'Write a script built like another ad', detail: 'Its beats, by its shots and words, to fill in. Nothing that it says or shows.', words: 'structure borrow reference example competitor inspiration swipe file template breakdown teardown analyse analyze copy beats advert', icon: Megaphone, run: () => writeLike() },
+    { id: 'cut.ready', label: 'Use a script you have', detail: 'Pasted, or from a Word, PDF or Excel file. It is taken apart into its beats, with the openings to test.', words: 'bring import paste own finished written document docx table columns voiceover vo storyboard text', icon: FileText, run: () => bringScript() },
   ]),
   ...under('With AI', Sparkles, [
     { id: 'ai.ask', label: 'Write to the copilot', words: 'chat assistant claude help question', ai: true, run: () => askCopilot('') },

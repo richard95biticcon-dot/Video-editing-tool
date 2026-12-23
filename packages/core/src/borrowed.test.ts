@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beatsOf, readBeats, repeated, type Film } from './borrowed';
+import { beatsOf, readBeats, repeated, rolesOfLines, type Film } from './borrowed';
 import type { TranscriptWord } from './types';
 
 /** Sentences that follow one another, each word a third of a second long. A number is a pause in seconds. */
@@ -88,5 +88,19 @@ describe('what a text has from a film', () => {
     expect(repeated('This is why the viewer stays. Set it on a Monday, I would say.', words)).toBeNull();
     expect(repeated('', words)).toBeNull();
     expect(repeated('Name the Halden once.', [])).toBeNull();
+  });
+});
+
+describe('lines that are only written', () => {
+  it('get the role that their words speak of', () => {
+    expect(rolesOfLines(['My coffee was cold by nine.', 'I poured it away.', 'It hurts to see.', 'Then a friend gave me this bottle.', '12,000 people use one already.', 'It costs less than ten coffees.', 'Tap below and get yours.', 'Until Sunday.']))
+      .toEqual(['hook', 'problem', 'problem', 'story', 'proof', 'offer', 'cta', 'cta']);
+    expect(rolesOfLines(['Get yours today.', 'It keeps tea hot.', 'For a whole day.'])[0]).toBe('hook');
+    expect(rolesOfLines([])).toEqual([]);
+  });
+
+  it('are only told by their place in another language', () => {
+    expect(rolesOfLines(['Dein Kaffee ist kalt?', 'Diese Flasche hält ihn heiß.', 'Zwölf Stunden.', 'Jetzt bestellen.'], false)).toEqual(['hook', 'demo', 'demo', 'cta']);
+    expect(rolesOfLines(['Nur ein Satz.'], false)).toEqual(['hook']);
   });
 });

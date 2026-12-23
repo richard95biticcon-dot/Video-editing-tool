@@ -18,7 +18,7 @@ import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraf
 import { EFFORT, framesFrom, needOf, type Frame, type Need } from './craft/makeable';
 import { fillPictures, onlyStills } from './craft/match';
 import { angleOfMost, leadingShape } from './craft/plan';
-import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, secondsFor, sourceForShot, writeScript, type StructureFit } from './craft/script';
+import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, reviewShown, secondsFor, sourceForShot, writeScript, type BeatDraft, type StructureFit } from './craft/script';
 import type { fitTo } from './craft/timing';
 import { isEarlierVoice } from './craft/voices';
 import { cardOfBeat, cardOfHook, follow, isBeingSpoken, isMaking, setCard, type Card as StoryCard } from './media/card';
@@ -322,7 +322,8 @@ export async function writeNewScript({ empty = false, by = empty ? 'library' : b
   suggestHooks(step);
   const wish = scriptWish(order);
   const { angle, facts, awareness, structure: shape, seconds, pace, hooks, project: { ad } } = wish;
-  const keep = (title: string, beats: Parameters<typeof run<'add_script'>>[1]['beats']) => {
+  const keep = (title: string, drafts: readonly BeatDraft[]) => {
+    const beats = drafts.map((b) => ({ ...b, ...reviewShown(ad.product, b) }));
     if (scriptId) run('set_script', { scriptId, title, structureId: shape.id, angleId: angle?.id ?? null, beats }, step);
     else setOpen({ scriptId: run('add_script', { title, structureId: shape.id, angleId: angle?.id ?? null, beats }, step)?.output.scriptId ?? null });
     // Somebody who has photos and no film gets a script that they can carry, so each line has its picture right away.
@@ -379,7 +380,7 @@ export async function rewriteBeat(script: AdScript, beat: ScriptBeat, title: str
 /** Puts another version into a beat, with the time it takes to say it. */
 export function takeVersion(script: AdScript, beat: ScriptBeat, { vo, overlay, visual, shotId }: Version): void {
   const needs = secondsFor(vo, paceOf(getAd().voice.speed));
-  run('set_beat', { scriptId: script.id, beatId: beat.id, vo, overlay, ...(visual ? { visual, ...(shotId ? { shotId } : {}) } : {}), ...(needs > beat.seconds ? { seconds: needs } : {}) }, oneStep('Use another version'));
+  run('set_beat', { scriptId: script.id, beatId: beat.id, vo, overlay, ...reviewShown(getAd().product, { ...beat, vo }, beat.vo), ...(visual ? { visual, ...(shotId ? { shotId } : {}) } : {}), ...(needs > beat.seconds ? { seconds: needs } : {}) }, oneStep('Use another version'));
 }
 
 /** Gives the beats the times that bring the script to a length, see `fitTo`. */
@@ -406,7 +407,7 @@ export function openCards(ad: AdWorkspace, script: AdScript | null, withWords = 
 }
 
 /** Puts pictures out of the library on the open cards of a test. Returns how many got one. */
-function choosePictures(script: AdScript | null, options: RunOptions): number {
+export function choosePictures(script: AdScript | null, options: RunOptions): number {
   const { ad } = getProject();
   const { hooks, beats } = cardsOf(ad, script);
   const [first] = beats;

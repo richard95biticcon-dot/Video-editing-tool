@@ -143,8 +143,8 @@ export function unlikeClips(was: Clip, is: Clip, { head, first, last, reshaped }
   const [look, heard]: [Unlike<Clip>[], Unlike<Clip>[]] = [[], []];
   const add = (to: Unlike<Clip>[], field: keyof Clip, says: string) => says && to.push({ field, says });
   const skip = new Set<string>([...ELSEWHERE, ...(first ? [] : ['motionIn', 'transitionIn']), ...(last ? [] : ['motionOut', 'transitionOut']), ...(reshaped ? ['transform', 'fit', 'crop', 'corners', 'backdrop'] : [])]);
-  // An entrance that had to become shorter with its clip is still the same one.
-  const held = (field: 'motionIn' | 'motionOut' | 'motionLoop') => was[field] && is[field] && was[field].id === is[field].id && was[field].strength === is[field].strength && is[field].duration === Math.min(was[field].duration, is.duration);
+  // An entrance that had to become shorter with its clip is still the same one, and so is a camera move that goes on in a piece of it.
+  const held = (field: 'motionIn' | 'motionOut' | 'motionLoop') => was[field] && is[field] && was[field].id === is[field].id && was[field].strength === is[field].strength && [Math.min(was[field].duration, is.duration), ...(is[field].part ? [was[field].duration] : [])].includes(is[field].duration);
   for (const field of new Set([...Object.keys(was), ...Object.keys(is)]) as Set<keyof Clip>) {
     if (skip.has(field) || same(was[field], is[field])) continue;
     if ((field === 'motionIn' || field === 'motionOut' || field === 'motionLoop') && held(field)) continue;

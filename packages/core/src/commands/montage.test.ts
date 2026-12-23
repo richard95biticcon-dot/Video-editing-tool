@@ -171,6 +171,23 @@ describe('shots onto the beat of a song', () => {
     expect(() => e.run('cut_to_music', { shots: shots('b') })).toThrow('The music is over where the pictures end.');
   });
 
+  it('lets it go on as well when longer pictures take the place of those with which it ended', () => {
+    const e = editor();
+    e.run('add_clip', { assetId: 'song', at: 0 });
+    e.run('cut_to_music', { shots: shots('a', 'b') });
+    e.run('cut_to_music', { shots: shots('a', 'b', 'c'), seconds: 20, replace: true });
+    expect(clipEnd(e.track('main').clips.at(-1)!)).toBe(600);
+    expect(clipEnd(e.track('music').clips.at(-1)!)).toBe(600);
+    // A title that is seen for longer still has music under it.
+    e.run('add_text', { text: 'Lisbon', at: 15, duration: 10 });
+    e.run('cut_to_music', { shots: shots('a', 'b'), replace: true });
+    expect([e.track('main'), e.track('music')].map((t) => clipEnd(t.clips.at(-1)!))).toEqual([240, 750]);
+    // The song itself is no longer than 48 seconds.
+    e.run('cut_to_music', { shots: shots('a', 'b', 'c'), seconds: 60, replace: true });
+    expect(clipEnd(e.track('main').clips.at(-1)!)).toBe(48 * 30);
+    expect(e.lastNotes).toEqual(['The music is over after 48.0 s, so the cut gets no longer than that.']);
+  });
+
   it('knows the best stretches of a film, which do not overlap', () => {
     const film = makeAsset({ id: 'x', kind: 'video', name: 'x.mp4', duration: 6, worth: { step: 0.5, scores: [20, 20, 90, 90, 90, 90, 30, 30, 70, 70, 70, 70] } });
     expect(bestStretches(film, 2, 2)).toEqual([{ from: 1, to: 3, score: 90 }, { from: 4, to: 6, score: 70 }]);

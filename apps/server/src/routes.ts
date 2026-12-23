@@ -21,6 +21,8 @@ const ROLES: Record<AssetRole, true> = {
 };
 const role = z.enum(Object.keys(ROLES) as [AssetRole, ...AssetRole[]]);
 const binId = z.string().max(40).nullable();
+/** What cut something out in the browser, and where somebody clicked for it. */
+const madeBy = z.object({ model: z.string().max(100).optional(), points: z.string().max(4000).optional() });
 const seconds = z.number().min(0);
 const share = z.number().min(-10).max(10);
 
@@ -91,8 +93,11 @@ export function apiRoutes({ projects, clients, packer, media, intake, layers, im
   app.post('/projects/:id/restore', async (c) => c.json(await projects.restore(c.req.param('id'), (await read(c, z.object({ backup: z.string() }))).backup)));
 
   app.post('/projects/:id/assets', async (c) => {
-    const { name = '', path, ...rest } = c.req.query();
-    const arrival = { name, ...(path ? { path } : {}), ...z.object({ role: role.optional(), binId: binId.optional() }).parse(rest) };
+    const { name = '', path, cutOf, ...rest } = c.req.query();
+    const arrival = {
+      name, ...(path ? { path } : {}), ...z.object({ role: role.optional(), binId: binId.optional() }).parse(rest),
+      ...(cutOf ? { cutOut: { of: z.string().max(40).parse(cutOf), ...madeBy.parse(rest) } } : {}),
+    };
     return c.json(await heard(c.env.incoming, intake.upload(c.req.param('id'), c.env.incoming, arrival)));
   });
   app.post('/projects/:id/assets/url', async (c) => c.json(await intake.url(c.req.param('id'), await read(c, download))));
@@ -118,7 +123,7 @@ export function apiRoutes({ projects, clients, packer, media, intake, layers, im
   app.post(`${one}/cutout`, async (c) => {
     const { name, from, to, ...made } = c.req.query();
     const part = to === undefined ? undefined : z.object({ from: z.coerce.number().min(0), to: z.coerce.number() }).refine((p) => p.to > p.from).parse({ from, to });
-    return c.json(await heard(c.env.incoming, intake.cutout(...ids(c), c.env.incoming, name, part, z.object({ model: z.string().max(100).optional(), points: z.string().max(4000).optional() }).parse(made))));
+    return c.json(await heard(c.env.incoming, intake.cutout(...ids(c), c.env.incoming, name, part, madeBy.parse(made))));
   });
   app.get(`${one}/layers`, async (c) => c.json(await layers.list(...ids(c))));
   app.get(`${one}/layers/:layer`, async (c) => {

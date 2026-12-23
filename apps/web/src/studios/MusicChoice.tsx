@@ -1,12 +1,14 @@
 /** The music under everything that a studio makes: built in, composed, from the library or from the web. */
-import { Globe, LibraryBig, Music, X } from 'lucide-react';
+import type { Asset } from '@cutroom/core';
+import { Check, Globe, LibraryBig, Music, Play, X } from 'lucide-react';
 import { useState } from 'react';
 import { make, type MakeOptions } from '../ai/generate';
 import { pickAsset, PlayAsset, PricedButton, useModel } from '../kit';
 import { showError } from '../state/app';
+import { audition } from '../state/audition';
 import { getProject, useProject } from '../state/project';
-import { Button, IconButton, Popover } from '../ui';
-import { MOODS, musicRequest, type Mood } from './music';
+import { Button, IconButton, Popover, Spinner } from '../ui';
+import { builtIn, moodOf, MOODS, musicRequest, type Mood } from './music';
 import css from './musicChoice.module.css';
 
 const RIGHTS = {
@@ -25,32 +27,50 @@ export function MusicChoice({ use, value, seconds, onChange }: { use: 'ad' | 'cl
     setOpen(false);
   };
   const choose = (from: 'library' | 'web') => void pickAsset({ title: `Music for the ${use}s`, kinds: ['audio'], role: 'music', from }).then((id) => id && set(id));
-  const compose = async (mood: Mood, modelId: string, agreed: Pick<MakeOptions, 'approvedUsd'> = {}) => {
+  const compose = async (mood: Mood, modelId: string, then: (track: Asset) => void, agreed: Pick<MakeOptions, 'approvedUsd'> = {}) => {
     setBusy(`${mood} ${modelId}`);
     try {
       const { id } = getProject();
       const made = await make(musicRequest(mood, seconds + 1, modelId, use), { ...agreed, quiet: true });
       if (!made) return;
       const track = await made.done;
-      if (getProject().id === id) set(track.id);
+      if (getProject().id === id) then(track);
     } catch (error) {
       showError(error);
     } finally {
       setBusy(null);
     }
   };
-  const row = (mood: (typeof MOODS)[number]) => (
-    <li key={mood.id}>
-      <div><b>{mood.name}</b><small>{mood.about}</small></div>
-      {free && <Button size="sm" busy={busy === `${mood.id} ${free.id}`} disabled={!!busy} onClick={() => void compose(mood.id, free.id)}>Built in</Button>}
-      {composer && composer.id !== free?.id && <PricedButton size="sm" variant="aiSoft" requests={[musicRequest(mood.id, seconds + 1, composer.id, use)]} disabled={!!busy} start={(agreed) => compose(mood.id, composer.id, agreed)}>Compose</PricedButton>}
-    </li>
-  );
+  /** Takes the built-in piece and plays it. The list stays open, so that the next one is a click away. */
+  const hear = (track: Asset) => {
+    if (track.id !== value) onChange(track.id);
+    audition(track);
+  };
+  const row = ({ id: mood, name, about }: (typeof MOODS)[number]) => {
+    const chosen = moodOf(asset) === mood;
+    const making = busy === `${mood} ${free?.id}`;
+    return (
+      <li key={mood}>
+        {free && (
+          <button type="button" aria-pressed={chosen} disabled={!!busy} title={chosen ? 'This one is used. Click to hear it.' : 'Takes this one and plays it'} onClick={() => {
+            const there = builtIn(getProject().assets, mood, seconds + 1);
+            if (there) hear(there);
+            else void compose(mood, free.id, hear);
+          }}>
+            <span><b>{name}</b><small>{about}</small></span>
+            {making ? <Spinner size={13} /> : chosen ? <Check size={14} /> : <Play size={12} fill="currentColor" />}
+          </button>
+        )}
+        {composer && composer.id !== free?.id && <PricedButton size="sm" variant="aiSoft" requests={[musicRequest(mood, seconds + 1, composer.id, use)]} disabled={!!busy} start={(agreed) => compose(mood, composer.id, ({ id }) => set(id), agreed)}>Compose</PricedButton>}
+      </li>
+    );
+  };
   return (
     <>
       {asset && <PlayAsset asset={asset} />}
       <Popover open={open} onOpenChange={setOpen} width={380} trigger={<button type="button" className={css.music} aria-label={`Music: ${asset?.name ?? 'none'}`}><Music size={13} /><span>{asset?.name ?? 'None'}</span></button>}>
         <div className={css.moods}>
+          <p>Built in and free. The one you click plays, and is used.</p>
           <ul>{MOODS.map(row)}</ul>
           <div>
             <Button size="sm" icon={<LibraryBig size={13} />} onClick={() => choose('library')}>Library or upload</Button>

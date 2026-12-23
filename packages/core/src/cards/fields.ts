@@ -1,6 +1,7 @@
 /** What can be written on a ready-made graphic. The Inspector makes its rows from these descriptions and the AI reads them. */
 import { inkOn } from '../captions';
 import { emptyBrand, emptyProduct } from '../defaults';
+import { authorIn } from '../reviews';
 import type { BrandKit, CardValue, Project } from '../types';
 
 /** What a new card takes over from the project. */
@@ -17,8 +18,8 @@ export interface Given {
   logo: string | null;
   price: string;
   benefits: string[];
-  /** Something a customer really said, and where. */
-  review: { text: string; source: string };
+  /** Something a customer really said, who that is when it is known, and where. */
+  review: { text: string; name: string | null; source: string };
 }
 
 /** What a new card starts with. */
@@ -71,7 +72,7 @@ export function givenBy({ brand, ad: { product } }: Pick<Project, 'brand' | 'ad'
   return {
     ...tonesOfBrand(brand),
     heading: brand.headingFont, body: brand.bodyFont, brand: brand.name.trim() || product.name.trim(), logo: brand.logoAssetId,
-    price: product.price.trim(), benefits: product.benefits, review: { text: said?.text.trim() ?? '', source: said?.source.trim() ?? '' },
+    price: product.price.trim(), benefits: product.benefits, review: { text: said?.text.trim() ?? '', name: said ? (authorIn(said.source)?.slice(0, 40) ?? '') : null, source: said?.source.trim() ?? '' },
   };
 }
 

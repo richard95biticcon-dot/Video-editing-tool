@@ -1,6 +1,6 @@
 /** Captions: there when someone speaks, in step with the voice, and readable. */
 import {
-  captionHeight, captionPlace, captionsCovered, captionsInTheWay, clipEnd, contrast, keepSafe, mergeRanges, readableOn, subtractRanges, type Asset, type CaptionStyle, type Clip, type Track,
+  captionHeight, captionPlace, captionsCovered, captionsInTheWay, cardTexts, clipEnd, contrast, keepSafe, mergeRanges, readableOn, subtractRanges, type Asset, type CaptionStyle, type Clip, type Track,
 } from '@cutroom/core';
 import { plural } from '../../lib/format';
 import { atEdge, drawnThere } from '../clear';
@@ -13,13 +13,22 @@ const captions = (c: Context): Placed[] => c.shown.filter(({ clip }) => clip.cap
 /** Voices whose words nobody has written down yet. */
 const unheard = (c: Context): (Placed & { asset: Asset })[] => c.heard.filter((p) => isVoice(p) && !c.transcripts[p.asset.id]);
 
+const wordsIn = (text: string): string[] => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+/** A graphic with the words that are said meanwhile, such as a review that is read out, does the work of captions. */
+const readOut = (c: Context): Placed[] => c.shown.filter(({ clip }) => {
+  if (!clip.card) return false;
+  const written = new Set(wordsIn(cardTexts(clip.card).join(' ')));
+  const said = c.words.filter((w) => w.start < clipEnd(clip) / c.rate && w.end > clip.start / c.rate).flatMap((w) => wordsIn(w.text));
+  return said.filter((w) => written.has(w)).length >= Math.max(3, said.length / 2);
+});
+
 /** The id is known to the list, which offers to write the captions where that needs a transcript first. */
 export const NO_CAPTIONS = 'no-captions';
 
 const missing: Rule = (c) => {
   const shown = captions(c);
   const speech = mergeRanges(c.words.map((w) => ({ start: w.start, end: w.end })), 0.6);
-  const silent = subtractRanges(speech, shown.map(({ clip }) => ({ start: clip.start / c.rate - 0.15, end: clipEnd(clip) / c.rate + 0.15 }))).filter((r) => r.end - r.start > 0.3);
+  const silent = subtractRanges(speech, [...shown, ...readOut(c)].map(({ clip }) => ({ start: clip.start / c.rate - 0.15, end: clipEnd(clip) / c.rate + 0.15 }))).filter((r) => r.end - r.start > 0.3);
   const spoken = speech.reduce((n, r) => n + r.end - r.start, 0);
   const without = silent.reduce((n, r) => n + r.end - r.start, 0);
   const unwritten = shown.length ? [] : unheard(c);

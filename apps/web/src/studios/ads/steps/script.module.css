@@ -588,6 +588,13 @@
   flex-direction: column;
   gap: 10px;
 }
+.own {
+  display: flex;
+  gap: 6px;
+}
+.own > * {
+  flex: 1 1 auto;
+}
 .argues {
   display: flex;
   align-items: center;

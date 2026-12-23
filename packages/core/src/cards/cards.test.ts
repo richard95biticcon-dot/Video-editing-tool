@@ -27,7 +27,10 @@ describe('the table of cards', () => {
     expect(given).toMatchObject({ light: '#fdf6ec', dark: '#1a1a2e', ground: '#fdf6ec' });
     const review = startValues(cardTemplate('review')!.fields, given);
     // A dark blue accent cannot be seen on the dark colour, so the light one is behind it.
-    expect(review).toMatchObject({ text: 'Kept its heat for hours.', source: 'Order 1042', background: '#fdf6ec', ink: '#1a1a2e', accent: '#0f3460', font: 'Poppins' });
+    expect(review).toMatchObject({ text: 'Kept its heat for hours.', name: '', source: 'Order 1042', background: '#fdf6ec', ink: '#1a1a2e', accent: '#0f3460', font: 'Poppins' });
+    const signed = givenBy({ brand, ad: { ...ad, product: { ...ad.product, proof: [{ id: 'p', kind: 'testimonial', text: 'Kept its heat for hours.', source: 'Priya' }] } } });
+    expect(startValues(cardTemplate('review')!.fields, signed).name).toBe('Priya');
+    expect(startValues(cardTemplate('review')!.fields, givenBy({ brand, ad })).name).toBe('[Their name]');
     expect(startValues(cardTemplate('price')!.fields, given).now).toBe('€49');
   });
 

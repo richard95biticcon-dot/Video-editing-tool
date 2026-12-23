@@ -204,6 +204,7 @@ export interface ShelfUse {
 //
 // POST   /api/projects/:id/assets?name=&path=&role=&binId=   raw file body -> ImportResult
 //        "path" is the relative folder path of a dropped folder; bins are created to match it.
+//        &cutOf=&model=&points=: the picture that this one was cut out of in the browser, what did it, and where somebody clicked
 // POST   /api/projects/:id/assets/url    { url, name?, role?, binId? } -> ImportResult       a file, a sharing link, or the feed of a podcast
 // POST   /api/projects/:id/assets/link   { path, into? } -> ImportResult links a file or folder on this computer without copying it.
 //        "into" names a folder of the library, which is made when there is none
@@ -636,8 +637,23 @@ export interface ProductPage {
   images: string[];
   rating: string;
   reviews: string[];
+  /** Who wrote a review, by its words. Only where a name stands beside it. */
+  reviewers?: Record<string, string>;
   /** Readable text of the page, at most 20 000 characters, for the AI to work from. */
   text: string;
+  /** Lines of the text that are headings, such as "What people say". They say nothing about the product. */
+  headings?: string[];
+  look?: PageLook;
+}
+
+/** How a shop looks, as far as its page says so. Colours are #rrggbb. Typefaces are written as in a style sheet: the first choice, then what stands in for it. */
+export interface PageLook {
+  text?: string;
+  ground?: string;
+  /** Of its buttons. */
+  accent?: string;
+  headingFont?: string;
+  bodyFont?: string;
 }
 
 /**

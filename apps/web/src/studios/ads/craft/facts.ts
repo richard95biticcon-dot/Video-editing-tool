@@ -1,8 +1,8 @@
 /** What is known about the product, in the shapes the templates can use. Anything not known stays empty, so no line claims it. */
-import type { Product, ProofPoint } from '@cutroom/core';
+import { authorIn, type Product, type ProofPoint } from '@cutroom/core';
 import { fillSlots, type Awareness } from '@cutroom/core/marketing';
 import { inBritish } from './english';
-import { authorIn, crowdIn, isBritish, knownOf, makingIn, type Known } from './known';
+import { crowdIn, isBritish, knownOf, makingIn, type Known } from './known';
 import { aboutMany, asDoubt, asOutcome, asPain, asPeople, asPrice, asRival, asSentence, countWords, isPlural, several, spokenName, thingIn } from './wording';
 
 export type ProductKind = 'thing' | 'consumable' | 'software' | 'service';

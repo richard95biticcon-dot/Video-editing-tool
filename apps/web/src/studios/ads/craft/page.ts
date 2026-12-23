@@ -1,6 +1,6 @@
 /** Reads a shop page without AI: what can be recognised by its shape. Everything found is shown for the person to confirm. */
 import type { ProductPage, ProofPoint } from '@cutroom/core';
-import { asOutcome, asPain, asPrice, asRival, countWords, overlap, sameLine, spokenName, upper } from './wording';
+import { asOutcome, asPain, asPrice, asRival, countWords, lower, overlap, sameLine, spokenName, upper } from './wording';
 
 export interface Found {
   name: string;
@@ -37,11 +37,14 @@ export function asLink(typed: string): string | null {
   }
 }
 
-const GUARANTEE = /\b(?:returns?|refunds?|money.back|guarantee[ds]?|warranty|free trial|risk.free|send it back|\d+ (?:nights?|days?) to try)\b/i;
-const OFFER = /\b(?:\d+\s?% off|save (?:[$€£]\s?)?\d+|half price|buy \w+,? get \w+|free (?:shipping|delivery) (?:on|over|with|until|this)|use code \w+|code [A-Z0-9]{4,}|today only|ends (?:on )?\w+|black friday|while (?:stocks?|supplies) last)\b/i;
+const GUARANTEE = /\b(?:returns?|refunds?|money.back|guarantee[ds]?|warranty|free trial|risk.free|send it back|\d+ (?:nights?|days?) to try|arrives? (?:broken|damaged))\b/i;
+/** "£28 or three for £72" holds an offer: "Three for £72". */
+const SEVERAL = /\b(?:\d{1,2}|two|three|four|five|six|ten) for (?:only |just )?[$€£]\s?\d+(?:[.,]\d{2})?(?!\d)/i;
+const SENT = /\b(?:sent|ships?|shipped|dispatched|delivered|delivery|posted)\b.*\b(?:days?|hours?|tomorrow)\b/i;
+const OFFER = /\b(?:\d+\s?% off|save (?:[$€£]\s?)?\d+|half price|buy \w+,? get \w+|free (?:\w+ )?(?:shipping|delivery) (?:on|over|with|until|this)|use code \w+|code [A-Z0-9]{4,}|today only|ends (?:on )?\w+|black friday|while (?:stocks?|supplies) last)\b/i;
 const NOISE = /\b(?:cookies?|privacy|terms|sign (?:in|up)|log ?in|newsletter|subscribe|add to (?:cart|bag|basket)|checkout|quantity|copyright|all rights|skip to|menu|search|facebook|instagram|tiktok|javascript|sold out|in stock|sku|share|write a review|read more|view all|customer service|wishlist)\b/i;
 const MEASURE = /\d+(?:[.,]\d+)?\s?(?:cm|mm|m|in|inch(?:es)?|ft|g|kg|oz|lbs?|ml|l|w|v|mah|gb|tb|°\s?[cf]|°|%|hours?|hrs?|h|minutes?|mins?|years?|pieces?|layers?|watts?)\b/i;
-const MADE = /\b(?:made (?:of|from|with|in)|pre-?\w+ed|stainless|steel|cotton|leather|wood|glass|ceramic|organic|waterproof|dishwasher|compatible|recyclable|vegan|handmade|patented|removable|adjustable)\b/i;
+const MADE = /\b(?:made (?:of|from|with|in)|hand[- ]?(?:made|poured|sewn|crafted|painted|woven|knitted|cut)|pre-?\w+ed|stainless|steel|cotton|linen|wool|silk|bamboo|(?:soy |bees)wax|recycled|leather|wood|glass|ceramic|organic|waterproof|dishwasher|compatible|recyclable|vegan|handmade|patented|removable|adjustable)\b/i;
 
 /** Splits running text and bullet lists into short claims. */
 export function claims(text: string): string[] {
@@ -85,29 +88,51 @@ function claimsOf(sentence: string): string[] {
 /** "4.8 out of 5, 2,140 reviews" is proof, which is read from the rating. It is not something the product does. */
 const RATING = /\d\s*(?:\/\s*5\b|out of 5\b|stars?\b)|\d\s*(?:reviews?|ratings?)\b/i;
 
+/** Headings that ask what it smells or tastes like. The line under them is the answer, and often the best one on the page. */
+const SENSE = /\b(smell|taste)s?\s+like\b|^(?:the )?(scent|fragrance|flavou?r)$/i;
+
+/** The text without its headings, and what stands under one about the scent or the taste as a claim of its own. */
+function underHeadings({ text, headings = [] }: ProductPage): { text: string; sensed: string[] } {
+  const known = new Set(headings.map(sameLine));
+  const [kept, sensed]: [string[], string[]] = [[], []];
+  let asked: string | null = null;
+  for (const line of text.split('\n')) {
+    if (known.has(sameLine(line))) {
+      const [found, verb] = SENSE.exec(line.trim()) ?? [];
+      asked = found ? (/taste|flavou?r/i.test(verb ?? found) ? 'Tastes' : 'Smells') : null;
+    } else if (asked && countWords(line) <= 24 && !/\b(?:smell|taste)/i.test(line)) {
+      sensed.push(`${asked} of ${lower(line.trim().replace(/[.\s]+$/, ''))}`);
+      asked = null;
+    } else kept.push(line);
+  }
+  return { text: kept.join('\n'), sensed };
+}
+
 export function readPage(page: ProductPage): Found {
   const source = hostOf(page.url);
   const name = page.title.split(/\s[|–—]\s/)[0]!.trim();
   const reviews = page.reviews.map((r) => r.replace(/\s+/g, ' ').trim()).filter((r) => r && countWords(r) <= 60);
-  const all = claims(`${page.text}\n${page.description}`).filter((c) => overlap(c, name) < 0.99 && !reviews.some((r) => sameLine(r) === sameLine(c)) && sameLine(c) !== sameLine(name));
+  const { text, sensed } = underHeadings(page);
+  const all = claims(`${text}\n${page.description}`).filter((c) => overlap(c, name) < 0.99 && !reviews.some((r) => ` ${sameLine(r)} `.includes(` ${sameLine(c)} `)) && sameLine(c) !== sameLine(name));
   const guarantee = all.filter((c) => GUARANTEE.test(c)).slice(0, 2);
-  const offers = all.filter((c) => OFFER.test(c) && !guarantee.includes(c));
-  const rest = all.filter((c) => !guarantee.includes(c) && !offers.includes(c) && !/^[$€£]?\s?\d+(?:[.,]\d+)?\s?[$€£]?$/.test(c) && !RATING.test(c));
-  const features = rest.filter((c) => MEASURE.test(c) || MADE.test(c)).slice(0, 8);
-  const benefits = [...new Set([...page.description.split(/(?<=[.!?])\s+/).flatMap(claimsOf), ...rest.filter((c) => !features.includes(c) && !claimsOf(c).length && countWords(c) <= 9)])].slice(0, 8);
+  const isOffer = (c: string) => !guarantee.includes(c) && (SEVERAL.test(c) || OFFER.test(c));
+  const [offer = '', ...others] = all.filter(isOffer).map((c) => upper(SEVERAL.exec(c)?.[0] ?? c));
+  const rest = all.filter((c) => !guarantee.includes(c) && !isOffer(c) && !/^[$€£]?\s?\d+(?:[.,]\d+)?\s?[$€£]?$/.test(c) && !RATING.test(c));
+  const features = [...rest.filter((c) => MEASURE.test(c) || MADE.test(c) || SENT.test(c)), ...others].slice(0, 8);
+  const benefits = [...new Set([...sensed, ...page.description.split(/(?<=[.!?])\s+/).flatMap(claimsOf), ...rest.filter((c) => !features.includes(c) && !claimsOf(c).length && countWords(c) <= 9)])].slice(0, 8);
   const rating = page.rating.trim();
   const [stars, count] = [/\d(?:[.,]\d)?/.exec(rating)?.[0], /(\d[\d.,]{1,}|\d+)\s*(?:reviews?|ratings?)/i.exec(rating)?.[1]];
   return {
     name, callIt: spokenName(name), brand: page.brand.trim(),
     price: asPrice(page.price) ?? page.price.trim(),
-    offer: offers[0] ?? '',
+    offer,
     description: page.description.trim(),
     benefits, features,
     competitors: rivalsIn([page.description, page.text, ...reviews].join('. ')).slice(0, 4),
     proof: [
       ...(stars ? [{ kind: 'stat' as const, text: `${stars.replace(',', '.')} out of 5${count ? ` from ${count} reviews` : ''}`, source }] : []),
       ...guarantee.map((text) => ({ kind: 'guarantee' as const, text, source })),
-      ...reviews.slice(0, 12).map((text) => ({ kind: 'testimonial' as const, text, source: `Review on ${source}` })),
+      ...reviews.slice(0, 12).map((text) => ({ kind: 'testimonial' as const, text, source: `Review ${page.reviewers?.[text] ? `by ${page.reviewers[text]} ` : ''}on ${source}` })),
     ],
     pains: painsIn([...reviews, page.text]),
     desires: [...new Set(reviews.flatMap((r) => r.split(/(?<=[.!?])\s+/)).filter((s) => /^(?:my|the|our)\s/i.test(s) && countWords(s) <= 10).map((s) => asOutcome(s)).filter((s): s is string => !!s))].slice(0, 4),

@@ -501,8 +501,17 @@ async function setPage(file: Pdf, content: string, resources: Dict, around: Matr
 }
 
 type Span = Pick<Line, 'text' | 'start' | 'end'>;
+interface Cell {
+  text: string;
+  start: number;
+  end: number;
+}
 interface Line extends Omit<Piece, 'along'> {
   start: number;
+  /** What stands beside each other with a wide room between. */
+  cells: Cell[];
+  /** Where it ends, when it is a whole table. */
+  low?: number;
 }
 
 /** A bullet or a number in front of an item. */
@@ -512,7 +521,7 @@ const ITEM = new RegExp(`^${MARK}\\s`);
 
 /** Words and lines out of pieces. Many programs leave out the spaces and only move on. */
 function linesOf(pieces: readonly Piece[]): Line[] {
-  const lines: (Line & { spans: Span[] })[] = [];
+  const lines: (Omit<Line, 'cells'> & { spans: Span[] })[] = [];
   let last: Piece | undefined;
   for (const piece of pieces) {
     if (!piece.text) continue;
@@ -537,11 +546,24 @@ function linesOf(pieces: readonly Piece[]): Line[] {
   }
   for (const line of lines) line.spans = closed(line.spans.filter(({ text }) => text.trim()));
   const rooms = lines.map(roomsIn);
+  // Cells with several lines: the next one begins at the top again, to the right. Where that happens often there is a column.
+  const columns = lines.flatMap((line, i) => {
+    const before = lines[i - 1];
+    const up = before && Math.abs(before.way - line.way) < 0.1 && line.across - before.across > line.size * 0.3 && line.start > before.start + line.size;
+    return [...(up ? [line.start] : []), ...rooms[i]!.filter((r) => r.sure).map((r) => r.to)];
+  });
   return lines.map(({ spans, ...line }, i) => {
     const beside = [i - 1, i + 1].filter((n) => lines[n] && Math.abs(lines[n].way - line.way) < 0.1 && Math.abs(lines[n].across - line.across) < line.size * 4).flatMap((n) => rooms[n]!);
     // A small room is one between two columns when it goes on in the row above or below.
-    const parted = (n: number) => rooms[i]!.find((r) => r.after === n && (r.sure || beside.some((b) => Math.max(b.from, r.from) < Math.min(b.to, r.to))));
-    return { ...line, text: tidy(spans.reduce((text, s, n) => (n ? text + (parted(n) ? '\t' : ' ') : '') + s.text, '')) };
+    const parted = (n: number) => rooms[i]!.some((r) => r.after === n && (r.sure || beside.some((b) => Math.max(b.from, r.from) < Math.min(b.to, r.to)) || columns.filter((at) => Math.abs(at - r.to) < line.size * 0.2).length > 1));
+    const cells: Cell[] = [];
+    spans.forEach(({ text, start, end }, n) => {
+      const cell = cells.at(-1);
+      if (!cell || parted(n)) cells.push({ text, start, end });
+      else Object.assign(cell, { text: `${cell.text} ${text}`, end: Math.max(cell.end, end) });
+    });
+    const said = cells.map((cell) => ({ ...cell, text: tidy(cell.text) })).filter((cell) => cell.text);
+    return { ...line, cells: said, text: said.map((cell) => cell.text).join('\t') };
   }).filter((line) => line.text);
 }
 
@@ -566,21 +588,117 @@ interface Room {
   after: number;
   from: number;
   to: number;
-  /** Nobody leaves that much between two words. */
   sure: boolean;
 }
+/** Nobody leaves that much between two words, not even in a line that was stretched to the edge. */
+const COLUMN = 2.5;
 /** Where there is more between two words of a line than between the others. */
 function roomsIn({ spans, size }: { spans: readonly Span[]; size: number }): Room[] {
   const gaps = gapsIn(spans);
-  // In a line that was stretched to the edge all of them are wide.
-  const usual = gaps.length > 2 ? middle(gaps) : 0;
-  return gaps.flatMap((gap, i) => (gap > Math.max(size * 0.36, usual * 1.3) && !(i === 0 && ONLY_MARK.test(spans[0]!.text.trim())) ? [{ after: i + 1, from: spans[i]!.end, to: spans[i + 1]!.start, sure: gap > size * 1.8 }] : []));
+  // In a line that was stretched to the edge all of them are wide. What is clearly a column does not count for that.
+  const small = gaps.filter((gap) => gap < size * 1.8);
+  const usual = small.length > 2 ? middle(small) : 0;
+  return gaps.flatMap((gap, i) => ((gap > Math.max(size * 0.36, usual * 1.3) || gap > size * COLUMN) && !(i === 0 && ONLY_MARK.test(spans[0]!.text.trim())) ? [{ after: i + 1, from: spans[i]!.end, to: spans[i + 1]!.start, sure: gap > size * 1.8 }] : []));
 }
 
 const tidy = (text: string): string => text.replace(/[\ufb00-\ufb06]/g, (joined) => joined.normalize('NFKC')).replace(/[\u00a0\u2000-\u200a]/g, ' ').replace(/(?![\t\n])\p{Cc}/gu, '').replace(/ {2,}/g, ' ').replace(/ ?\t ?/g, '\t').trim();
 
+// ---------------------------------------------------------------------------------------------------------------------
+// Tables whose cells have several lines
+
+interface Row {
+  lines: Line[];
+  /** For each cell its lines. */
+  cells: Cell[][];
+  top: number;
+  low: number;
+  /** One of its cells began at the top again: they come one after the other, and none goes on later. */
+  jumped: boolean;
+}
+
+/** Begins, is centred or ends at the same place. */
+const under = (a: Cell, b: Cell, size: number): boolean => Math.abs(a.start - b.start) < size || Math.abs(a.start + a.end - b.start - b.end) < size || Math.abs(a.end - b.end) < size * 0.3;
+
+function rowsIn(lines: readonly Line[]): Row[] {
+  const rows: Row[] = [];
+  lines.forEach((line, i) => {
+    const [row, before] = [rows.at(-1), lines[i - 1]];
+    if (row && before && Math.abs(before.way - line.way) < 0.1 && Math.abs(before.size - line.size) < line.size * 0.4) {
+      const step = before.across - line.across;
+      const last = row.cells.at(-1)!;
+      const below = line.cells.map((cell) => row.cells.findIndex((lines) => under(lines.at(-1)!, cell, line.size)));
+      const next = step < -line.size * 0.3 && line.start > last[0]!.start + line.size && line.across < Math.min(row.top + line.size * 8, rows.at(-2)?.low ?? Infinity);
+      const more = step > 0 && step < line.size * 1.9 && line.cells.length === 1 && under(last.at(-1)!, line.cells[0]!, line.size);
+      // The other order: first the first line of every cell, then the second one of those that have one.
+      const across = step > 0 && step < line.size * 1.4 && !row.jumped && below.every((n) => n > 0);
+      if (next || more || across) {
+        if (next) row.cells.push(...line.cells.map((cell) => [cell]));
+        else line.cells.forEach((cell, n) => (more ? last : row.cells[below[n]!]!).push(cell));
+        row.lines.push(line);
+        Object.assign(row, { top: Math.max(row.top, line.across), low: Math.min(row.low, line.across), jumped: row.jumped || next });
+        return;
+      }
+    }
+    rows.push({ lines: [line], cells: line.cells.map((cell) => [cell]), top: line.across, low: line.across, jumped: false });
+  });
+  return rows;
+}
+
+const reach = (cell: readonly Cell[]): Omit<Cell, 'text'> => ({ start: Math.min(...cell.map((c) => c.start)), end: Math.max(...cell.map((c) => c.end)) });
+const shared = (a: Omit<Cell, 'text'>, b: Omit<Cell, 'text'>): number => Math.min(a.end, b.end) - Math.max(a.start, b.start);
+
+/** One line for the whole table, with a line for each of its rows in it. */
+function asTable(rows: readonly Row[]): Line {
+  const [first] = rows[0]!.lines;
+  const all = rows.map((row) => row.cells.map(reach));
+  const columns: Omit<Cell, 'text'>[] = [];
+  // A cell that runs over two columns says nothing about where they are.
+  for (const cell of all.flat().filter((c) => all.every((cells) => cells.filter((d) => shared(c, d) > 0).length < 2)).sort((a, b) => a.start - b.start)) {
+    const last = columns.at(-1);
+    if (last && shared(last, cell) > 0) last.end = Math.max(last.end, cell.end);
+    else columns.push({ ...cell });
+  }
+  const text = rows.map((row, r) => {
+    const cells = columns.map(() => '');
+    row.cells.forEach((lines, c) => {
+      const at = columns.map((column) => shared(column, all[r]![c]!)).reduce((best, much, i, each) => (much > each[best]! ? i : best), 0);
+      // Its column is at least as wide as the longest line in it, and may go on until the next one begins.
+      const { start, end } = columns[at] ?? all[r]![c]!;
+      const most = (columns[at + 1]?.start ?? Infinity) - first!.size * 1.1 - start;
+      const said = lines.reduce((sum, line, i) => {
+        const before = lines[i - 1];
+        const needs = before ? before.end - before.start + first!.size * 0.25 + firstWord(line) : 0;
+        // The next word would have had room: somebody has begun a new line here.
+        const own = before && (ITEM.test(line.text) || needs <= end - start || (needs <= most && (/[.!?:"”)]$/.test(before.text) || /^[\p{L} /-]{2,20}:/u.test(line.text))));
+        return !before ? line.text : own ? `${sum}\v${line.text}` : /[\u00ad\u2010]$/.test(sum) ? sum.slice(0, -1) + line.text : `${sum}${sum.endsWith('-') ? '' : ' '}${line.text}`;
+      }, '');
+      cells[at] = [cells[at], said].filter(Boolean).join(' ');
+    });
+    return cells.join('\t');
+  });
+  return { ...first!, ...reach(rows.flatMap((row) => row.cells.flat())), text: text.join('\n'), across: rows[0]!.top, low: rows.at(-1)!.low };
+}
+
+/** Rows below each other with the same columns become a table. Everything else stays as it is. */
+function withTables(lines: readonly Line[]): Line[] {
+  const rows = rowsIn(lines);
+  const reaches = rows.map((row) => row.cells.map(reach));
+  const goesOn = (i: number) => {
+    const [above, row] = [rows[i - 1], rows[i]];
+    if (!above || !row || above.cells.length < 2 || row.cells.length < 2 || Math.abs(above.lines[0]!.way - row.lines[0]!.way) > 0.1) return false;
+    const step = above.low - row.top;
+    return step > 0 && step < row.lines[0]!.size * 5 && reaches[i]!.filter((cell) => reaches[i - 1]!.some((other) => shared(cell, other) > 0)).length > 1;
+  };
+  const out: Line[] = [];
+  for (let from = 0, to = 1; from < rows.length; from = to++) {
+    while (goesOn(to)) to++;
+    out.push(...(to - from > 1 ? [asTable(rows.slice(from, to))] : rows[from]!.lines));
+  }
+  return out;
+}
+
 const alike = (a: Line, b: Line): boolean => Math.abs(a.way - b.way) < 0.1 && Math.abs(a.size - b.size) < b.size * 0.05;
-const firstWord = ({ text, start, end }: Line): number => (/^\S+/.exec(text)![0].length / text.length) * (end - start);
+const firstWord = ({ text, start, end }: Cell): number => (/^\S+/.exec(text)![0].length / text.length) * (end - start);
 
 /** Which lines go on in the same paragraph as the line before: that one was broken off because their first word had no room in it any more. */
 function goingOn(lines: readonly Line[]): boolean[] {
@@ -616,7 +734,7 @@ function flowing(lines: readonly Line[], usual: number): string {
   let out = '';
   lines.forEach((line, i) => {
     const before = lines[i - 1];
-    const step = before ? before.across - line.across : 0;
+    const step = before ? (before.low ?? before.across) - line.across : 0;
     // These two hyphens are only there because the line ends.
     if (joins[i] && /[\u00ad\u2010]$/.test(out)) out = out.slice(0, -1);
     else if (joins[i]) out += out.endsWith('-') ? '' : ' ';
@@ -643,7 +761,7 @@ export async function wordsOfPdf(bytes: Uint8Array<ArrayBuffer>): Promise<string
       for (const part of all) content.push(await file.unpacked(part));
       const set: Page = { pieces: [], unknown: 0 };
       await setPage(file, content.join('\n'), resources, STILL, set);
-      pages.push({ lines: linesOf(set.pieces), unknown: set.unknown });
+      pages.push({ lines: withTables(linesOf(set.pieces)), unknown: set.unknown });
     }
     if (!pages.length) throw damaged();
     const usual = usualSize(pages.flatMap((p) => p.lines));

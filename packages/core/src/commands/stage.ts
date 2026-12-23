@@ -112,7 +112,8 @@ function seat(project: Project, seq: Sequence, shot: Shot): void {
     Object.assign(clip.transform, { x, y, ...(scale === undefined ? {} : { scale }) });
     if (clip.text && width !== undefined) clip.text.width = width;
     if (clip.text && size !== undefined) clip.text.style.size = size;
-    clip.seat = { x, y, scale: clip.transform.scale, ...(clip.text ? { width: clip.text.width, size: given ?? clip.text.style.size } : {}) };
+    if (clip.card && width !== undefined) clip.card.width = width;
+    clip.seat = { x, y, scale: clip.transform.scale, ...(clip.text ? { width: clip.text.width, size: given ?? clip.text.style.size } : clip.card ? { width: clip.card.width } : {}) };
   }
 }
 
@@ -223,7 +224,7 @@ export const stageCommands = [
       const wanted = shots.filter((s) => s.product || s.logo || s.button || s.lines.length);
       if (!wanted.length) throw new CommandError(all ? 'There is no product shot or closing card with something on it.' : 'There is nothing to arrange at this moment.', 'It works on a logo, titles, a button and the picture of a product that lie on a colour card, a photo or a film.');
       for (const { ground, product, logo, button, lines } of wanted) for (const c of [ground, product, logo, button, ...lines]) if (c) ctx.assertEditable(ctx.clip(c.id).track);
-      const partsNow = () => JSON.stringify(wanted.map((s) => shotParts(s).map((c) => [c.transform, c.keyframes, c.text?.style, c.text?.width])), (_, v: unknown) => (typeof v === 'number' ? Math.round(v * 1000) : v));
+      const partsNow = () => JSON.stringify(wanted.map((s) => shotParts(s).map((c) => [c.transform, c.keyframes, c.text?.style, c.text?.width, c.card?.width])), (_, v: unknown) => (typeof v === 'number' ? Math.round(v * 1000) : v));
       const before = partsNow();
       for (const shot of wanted) arrange(ctx, shot);
       inkTitles(ctx, new Set(wanted.flatMap((s) => [...s.lines, ...(s.button ? [s.button] : [])].map((c) => c.id))));

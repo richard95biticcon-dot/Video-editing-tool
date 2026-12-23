@@ -1,5 +1,5 @@
 /** Scripts without AI: a structure from the library, filled with lines that this product's facts can carry. */
-import type { AdAngle, BeatSource, ScriptBeat } from '@cutroom/core';
+import { reviewIn, type AdAngle, type BeatSource, type Product, type ScriptBeat } from '@cutroom/core';
 import { beatsToTimeline, CLIP_CTAS, CTAS, getAngle, getShot, getStructure, ROLE_CRAFT, STRUCTURES, type AdStructure, type Awareness, type BeatRole, type TimedBeat } from '@cutroom/core/marketing';
 import { plural } from '../../../lib/format';
 import { labelFor, sayFor, type Facts } from './facts';
@@ -8,9 +8,16 @@ import { senseIn } from './known';
 import { BY_ANGLE, BY_ROLE, BY_STRUCTURE, DETAIL, NEEDS_FILM, NEEDS_REAL, OWN_ENDINGS, SAYS_WHAT_IT_CAN, type Version } from './lines';
 import { countWords, keywords, lower, oneOf, overlap, sameLine, secondsToSay, upper } from './wording';
 
-export type BeatDraft = Pick<ScriptBeat, 'role' | 'name' | 'vo' | 'overlay' | 'button' | 'visual' | 'shotId' | 'seconds' | 'source'>;
+export type BeatDraft = Pick<ScriptBeat, 'role' | 'name' | 'vo' | 'overlay' | 'button' | 'review' | 'visual' | 'shotId' | 'seconds' | 'source'>;
 /** What a copy of a beat takes along: the plan, without picture and voice. */
-export const planOf = ({ role, name, vo, overlay, button, visual, shotId, seconds, source }: ScriptBeat): BeatDraft => ({ role, name, vo, overlay, button, visual, shotId, seconds, source });
+export const planOf = ({ role, name, vo, overlay, button, review, visual, shotId, seconds, source }: ScriptBeat): BeatDraft => ({ role, name, vo, overlay, button, review, visual, shotId, seconds, source });
+
+/** A review that a line reads out also stands on a card, and goes when another line takes its place. One that somebody chose for another line stays. */
+export function reviewShown(product: Pick<Product, 'proof'>, { role, vo, review }: Pick<ScriptBeat, 'role' | 'vo' | 'review'>, before = ''): Pick<ScriptBeat, 'review'> {
+  if (role === 'hook' || role === 'cta') return {};
+  const read = reviewIn(product, vo);
+  return read ? { review: read.id } : review && reviewIn(product, before)?.id === review ? { review: null } : {};
+}
 
 export const LENGTHS = [15, 20, 30, 45, 60] as const;
 export const ROLE_NAMES = Object.fromEntries(Object.entries(ROLE_CRAFT).map(([role, { name }]) => [role, name])) as Record<BeatRole, string>;

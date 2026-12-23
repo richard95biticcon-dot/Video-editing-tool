@@ -4,6 +4,11 @@ import { onlyQuiet, spokenPart } from './spoken';
 it('leaves out the quiet before the first and after the last word, but not the pauses between', () => {
   expect(spokenPart(8, [[0, 1.2], [3, 3.6], [6.5, 8]])).toEqual({ start: 1.08, end: 6.7 });
 });
+it('leaves out the clicks that started and stopped it as well', () => {
+  expect(spokenPart(8, [[0.15, 1.2], [6.5, 7.85]])).toEqual({ start: 1.08, end: 6.7 });
+  // A short word after a breath is no click.
+  expect(spokenPart(8, [[0, 1.2], [7.4, 7.75]])).toEqual({ start: 1.08, end: 8 });
+});
 it('keeps a take that begins and ends with words', () => {
   expect(spokenPart(5, [[2, 2.5]])).toEqual({ start: 0, end: 5 });
 });

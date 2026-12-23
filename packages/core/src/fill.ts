@@ -19,7 +19,34 @@ export interface Field {
   clipIds: string[];
 }
 
-const textsOf = (clip: Clip): string[] => [...(clip.text ? [clip.text.text] : []), ...(clip.caption ? [wordsText(clip.caption.words)] : []), ...(clip.card ? cardTexts(clip.card) : [])];
+export const hasField = (text: string): boolean => namesIn(text).length > 0;
+
+const literally = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+/** What stands in a text where its pattern has fields: "£28" for "Only {Price}" and "Only £28". Null when it says something else. */
+function valuesIn(pattern: string, text: string): { field: string; value: string }[] | null {
+  const parts = pattern.trim().split(/(\{[^{}\n]{1,60}\})/);
+  const found = new RegExp(`^${parts.map((part, i) => (i % 2 ? '([^]+?)' : literally(part))).join('')}$`).exec(text.trim());
+  return found && found.slice(1).map((value, i) => ({ field: parts[i * 2 + 1]!, value }));
+}
+
+/**
+ * The pattern of a title that somebody has given other words. It is made of the new ones where the values are still in them, so that they reach the
+ * copies. Where a value was changed, or the copies had words of their own anyway, it stays as it is.
+ */
+export function patternAfter(pattern: string, before: string, after: string): string {
+  const values = (valuesIn(pattern, before) ?? []).map(({ field, value }) => ({ field, there: new RegExp(`(?<![\\p{L}\\p{N}])${literally(value)}(?![\\p{L}\\p{N}])`, 'u') }));
+  return values.length && values.every(({ there }) => there.test(after)) ? values.reduce((text, { field, there }) => text.replace(there, () => field), after) : pattern;
+}
+
+const textsOf = (clip: Clip): string[] => [...(clip.text ? [clip.text.pattern ?? clip.text.text] : []), ...(clip.caption ? [wordsText(clip.caption.words)] : []), ...(clip.card ? cardTexts(clip.card) : [])];
+
+/** Values of the pattern that are said in it as well, such as "£28". Every copy says them too, whatever stands in its row. */
+export function spokenValues({ tracks }: Pick<Sequence, 'tracks'>): string[] {
+  const clips = tracks.flatMap((t) => t.clips);
+  const said = clips.flatMap((c) => (c.caption ? [wordsText(c.caption.words)] : [])).join(' ').toLowerCase();
+  const values = clips.flatMap((c) => (c.text?.pattern ? (valuesIn(c.text.pattern, c.text.text) ?? []) : [])).map((v) => v.value);
+  return [...new Set(values)].filter((value) => new RegExp(`(?<![\\p{L}\\p{N}])${literally(value.toLowerCase())}(?![\\p{L}\\p{N}])`, 'u').test(said));
+}
 
 /** Everything in a timeline that a table can fill, in the order it is seen. With the project, also what is on its scenes. */
 export function fieldsOf(seq: Sequence, project?: Pick<Project, 'sequences'>): Field[] {

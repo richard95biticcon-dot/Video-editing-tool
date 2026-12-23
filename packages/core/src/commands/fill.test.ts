@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fieldsOf, isAddress, pictureNamed } from '../fill';
+import { fieldsOf, isAddress, patternAfter, pictureNamed, spokenValues } from '../fill';
 import { undo } from '../history';
 import { checkSequence } from '../timeline';
 import type { Sequence } from '../types';
@@ -132,6 +132,87 @@ describe('one timeline per row', () => {
     expect(texts(seq(sequences[1]!.sequenceId))).toEqual(['Say hello to Lumen 40', 'Only 120 until Sunday']);
     expect(pictures(seq(sequences[1]!.sequenceId))).toEqual(['ast_b']);
     expect(seq(sequences[0]!.sequenceId)).toMatchObject({ name: 'Halden, final', row: { price: '$79' }, posts: { instagram: { text: 'The Halden 28 is here.\nOnly $79.' } } });
+  });
+});
+
+describe('an ad that is one of the versions itself', () => {
+  /** The ad with the candle for £28, which also serves as the pattern of the others. */
+  function candle(text = 'Fig & Cedar, £28') {
+    const e = new Editor();
+    const price = e.run('add_text', { text, at: 0, duration: 3 }).clipId;
+    e.run('set_text', { clipIds: [price], pattern: text.replace('£28', '{Price}') });
+    const original = e.seq.id;
+    const own = () => e.project.sequences[original]!;
+    const made = (): Sequence => {
+      const { sequences } = e.run<Made>('fill_table', { sequenceId: original, rows: [{ Price: 'three for £72' }] });
+      return e.project.sequences[sequences[0]!.sequenceId]!;
+    };
+    const updated = (copy: Sequence): Sequence => {
+      e.run('update_versions', { from: original, to: [copy.id], part: 'all' });
+      return e.project.sequences[copy.id]!;
+    };
+    return { e, price, own, made, updated };
+  }
+
+  it('goes on showing its own price, while every copy gets that of its row', () => {
+    const { own, made } = candle();
+    const copy = made();
+    expect(texts(own())).toEqual(['Fig & Cedar, £28']);
+    expect(texts(copy)).toEqual(['Fig & Cedar, three for £72']);
+    expect(copy.tracks.flatMap((t) => t.clips)[0]!.text).not.toHaveProperty('pattern');
+  });
+
+  it('keeps the price of the copy when its other words change', () => {
+    const { e, price, own, made, updated } = candle();
+    const copy = made();
+    e.run('set_text', { clipIds: [price], text: 'Poured in Leeds, £28' });
+    expect(texts(own())).toEqual(['Poured in Leeds, £28']);
+    expect(texts(updated(copy))).toEqual(['Poured in Leeds, three for £72']);
+  });
+
+  it('keeps the price of the copy when its own becomes another, or goes', () => {
+    const { e, price, made, updated } = candle();
+    const copy = made();
+    for (const text of ['Fig & Cedar, £30', 'Fig & Cedar']) {
+      e.run('set_text', { clipIds: [price], text });
+      expect(texts(updated(copy))).toEqual(['Fig & Cedar, three for £72']);
+    }
+  });
+
+  it('is not updated into a copy whose words it has no place for any more', () => {
+    const { e, price, own, made } = candle();
+    const copy = made();
+    e.run('set_text', { clipIds: [price], pattern: null });
+    expect(() => e.run('update_versions', { from: own().id, to: [copy.id], part: 'all' })).toThrow('"three for £72" would be lost');
+    expect(texts(e.project.sequences[copy.id]!)).toEqual(['Fig & Cedar, three for £72']);
+  });
+
+  it('says so when the voice names what the table changes', () => {
+    const { e, own, made } = candle();
+    made();
+    expect(e.lastNotes).toEqual([]);
+    e.run('write_captions', { lines: [{ text: 'It is £28.', start: 0, end: 2 }] });
+    expect(spokenValues(own())).toEqual(['£28']);
+    made();
+    expect(e.lastNotes).toEqual(['The voice says "£28" in it too. Give that line another voice there, or take it out.']);
+    e.run('write_captions', { lines: [{ text: 'It was £280.', start: 0, end: 2 }] });
+    expect(spokenValues(own())).toEqual([]);
+  });
+
+  it('takes a pattern only with a field in it', () => {
+    const { e, price } = candle();
+    expect(() => e.run('set_text', { clipIds: [price], pattern: 'Only today' })).toThrow('"Only today" has no field.');
+  });
+});
+
+describe('the pattern of a title that gets other words', () => {
+  it('goes along with them where the values are still in them, and else stays', () => {
+    expect(patternAfter('Only {Price}', 'Only £28', 'Now only £28')).toBe('Now only {Price}');
+    expect(patternAfter('{Name} for {Price}', 'Fig for £28', '£28 for Fig')).toBe('{Price} for {Name}');
+    expect(patternAfter('Only {Price}', 'Only £28', 'Only £30')).toBe('Only {Price}');
+    expect(patternAfter('Only {Price}', 'A gift', 'A present')).toBe('Only {Price}');
+    // 2 is not what stands in 28.
+    expect(patternAfter('{Count} left', '2 left', 'Only 28 left')).toBe('{Count} left');
   });
 });
 

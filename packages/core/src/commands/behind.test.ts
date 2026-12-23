@@ -74,6 +74,15 @@ describe('words behind the person', () => {
     }
   });
 
+  it('match a slow zoom that runs on over a cut', () => {
+    const { e, base, put, front } = scene({ from: 20, to: 30 });
+    e.run('set_motion', { clipIds: [base], loop: { id: 'push-in' } });
+    put();
+    e.run('split_clip', { clipIds: [base], at: 3.2 });
+    expect(front()).toHaveLength(2);
+    expectInStep(e);
+  });
+
   it('stay behind when they are moved or trimmed, and one step of undo takes back both', () => {
     const { e, text, put, front, times } = scene();
     put();

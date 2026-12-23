@@ -1,6 +1,7 @@
 /** What the window for cutting to music works out: which files are meant and in which order, what is asked for, and what would come of it. */
 import { byFilming, clipEnd, CommandError, mainTrack, runCommand, secondAt, type Asset, type CommandInput, type CommandOutput, type MontagePace, type Project, type Track } from '@cutroom/core';
 import { byName, listLibrary, type Look } from '../panels/media/listing';
+import { guessRole } from '../panels/media/tidy/guess';
 
 /** `given`: as they were marked. `own`: as they were dragged in the window. */
 export type Order = 'given' | 'filmed' | 'name' | 'own';
@@ -31,14 +32,21 @@ type Assets = Project['assets'];
 const NO_SHOT: ReadonlySet<string> = new Set(['logo', 'cutout', 'reference', 'export']);
 const isFilmed = ({ role, layer, still }: Asset): boolean => !NO_SHOT.has(role ?? '') && !layer && !still;
 
-/** The films and pictures among these files. Whoever marks a whole folder does not mean the logos and cut-outs in it. */
-export function shotsIn(assets: Assets, ids: readonly string[]): string[] {
+/** In a folder from a phone that is a map or a ticket. */
+const showsScreen = (asset: Asset): boolean => (asset.role ?? guessRole(asset)?.role) === 'screen-recording';
+
+/**
+ * The films and pictures among these files. Whoever marks a whole folder does not mean the logos and cut-outs in it, nor the screenshots: those only come
+ * along when they were marked themselves, as `picked` says.
+ */
+export function shotsIn(assets: Assets, ids: readonly string[], picked: readonly string[] = ids): string[] {
   const seen = ids.filter((id) => assets[id]?.status === 'ready' && (assets[id].kind === 'video' || assets[id].kind === 'image'));
-  const filmed = seen.filter((id) => isFilmed(assets[id]!));
+  const own = new Set(picked);
+  const filmed = seen.filter((id) => isFilmed(assets[id]!) && (own.has(id) || !showsScreen(assets[id]!)));
   return filmed.length ? filmed : seen;
 }
 /** What is meant when nobody has marked anything: all that was filmed and photographed. */
-export const allShots = (assets: Assets): string[] => shotsIn(assets, Object.keys(assets)).filter((id) => isFilmed(assets[id]!));
+export const allShots = (assets: Assets): string[] => shotsIn(assets, Object.keys(assets), []).filter((id) => isFilmed(assets[id]!));
 
 /** Whether files were marked in an order of their own. Marked with one drag or as a folder, they come as the library shows them, and nobody meant anything by that. */
 export function markedOneByOne(project: Pick<Project, 'assets' | 'bins'>, ids: readonly string[], look: Look): boolean {

@@ -10,6 +10,7 @@ import { contrast } from '../contrast';
 import { makeClip } from '../defaults';
 import { changeMark, DRAWN, drawnMark, SHAPE_NAMES } from '../drawn';
 import { dresser, keepWords } from '../dress';
+import { hasField, patternAfter } from '../fill';
 import { shotStarts } from '../glimpses';
 import { refScale } from '../layout';
 import { inkNew } from '../legible';
@@ -260,6 +261,8 @@ export function reword(ctx: CommandContext, clip: Clip, text: string, heard = tr
 
 /** Gives a title other words. It is called by them, and stays in the room it was given. */
 function retitle({ seq }: CommandContext, clip: Clip, text: string): void {
+  const { pattern, text: before } = clip.text!;
+  if (pattern) clip.text!.pattern = patternAfter(pattern, before, text);
   clip.text!.text = text;
   clip.text!.style.size = sizeInRoom(clip.text!, seq);
   // The words on a small moving graphic are filled in by the name of their piece, so that name stays.
@@ -310,14 +313,20 @@ export const graphicsCommands = [
   command({
     name: 'set_text', title: 'Edit text', group: 'text',
     description: 'Changes the wording, preset, style or wrap width of text clips. Move or resize them with set_clip.',
-    input: z.object({ clipIds, text: z.string().min(1).max(1000).optional(), preset: preset.optional(), width: z.number().min(0.05).max(1).optional(), style: textStyle.optional(), readable }),
+    input: z.object({
+      clipIds, text: z.string().min(1).max(1000).optional(), preset: preset.optional(), width: z.number().min(0.05).max(1).optional(), style: textStyle.optional(), readable,
+      pattern: z.string().max(1000).nullable().optional().describe('What fill_table writes here for every row, with the names of columns in curly brackets: "Only {price}". The title itself keeps its words. null takes it away.'),
+    }),
     run(ctx, input) {
       if (input.style?.font) input.style.font = ctx.font(input.style.font);
+      if (input.pattern && !hasField(input.pattern)) throw new CommandError(`"${input.pattern}" has no field.`, 'Write the name of a column in curly brackets, such as "Only {price}".');
       for (const id of input.clipIds) {
         const { clip, track } = ctx.clip(id);
         if (!clip.text) throw new CommandError(`${id} is a ${clip.kind} clip, not text.`, clip.kind === 'caption' ? 'Use edit_caption for captions.' : '');
         if (input.preset) clip.text.style = mergeStyle(DEFAULT_TEXT_STYLE, titlePreset(input.preset).style);
         if (input.text !== undefined) retitle(ctx, clip, input.text);
+        if (input.pattern) clip.text.pattern = input.pattern;
+        else if (input.pattern === null) delete clip.text.pattern;
         if (input.width !== undefined) clip.text.width = input.width;
         if (input.style) clip.text.style = mergeStyle(clip.text.style, input.style);
         // A size that was asked for holds. Otherwise the words stay in the room they were given.

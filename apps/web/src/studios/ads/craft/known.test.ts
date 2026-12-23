@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { inBritish } from './english';
 import { examplesOf } from './examples';
 import { factsOf } from './facts';
-import { asLines, asTerms, authorIn, bundleIn, isBritish, isInside, makingIn, money, occasionOf, perUse, senseIn } from './known';
+import { asLines, asTerms, bundleIn, isBritish, isInside, makingIn, money, occasionOf, perUse, senseIn } from './known';
 import { MUCH } from './testing';
 
 const product = (over: Partial<Product>): Product => ({ ...emptyProduct(), ...over });
@@ -82,11 +82,6 @@ it('says the terms to somebody', () => {
   expect(asTerms('Free returns for 100 days')).toBe("You've got 100 days to send it back, and that's free.");
   expect(asTerms('Cancel any time in the app')).toBe('Cancel any time in the app.');
   expect(factsOf(product({ name: 'Linen bed sheets', proof: [{ id: 'g', kind: 'guarantee', text: 'Returns within 30 days', source: '' }] })).known.terms).toEqual(["You've got 30 days to send them back."]);
-});
-
-it('names a customer, and never the place where the review was', () => {
-  expect(['Priya', 'Review by Anna, March 2026', 'Sam, about Biscuit', 'Anna K.', 'a review from Tom'].map(authorIn)).toEqual(['Priya', 'Anna', 'Sam', 'Anna K.', 'Tom']);
-  expect(['App Store', 'Trustpilot', 'page', 'Review', ''].map(authorIn)).toEqual([null, null, null, null, null]);
 });
 
 it('keeps short words of the owner short, and a sentence whole', () => {

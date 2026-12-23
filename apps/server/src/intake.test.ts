@@ -390,6 +390,17 @@ describe('a cut-out', () => {
   });
 });
 
+describe('a picture that was cut out in the browser', () => {
+  it('knows what it was cut out of, and how', async () => {
+    const clear = make(at('mug.png'), '-f', 'lavfi', '-i', 'color=c=black@0:s=80x60,format=rgba,drawbox=x=30:y=10:w=20:h=40:c=red@1:t=fill:replace=1', '-frames:v', '1');
+    const { assets: [cut] } = await upload(clear, { role: 'cutout', cutOut: { of: 'ast_photo00001', model: 'local/magic-cut', points: '0.5,0.5' } });
+    const ai = { provider: 'local', model: 'local/magic-cut', capability: 'remove-background', params: { points: '0.5,0.5' }, sourceAssetIds: ['ast_photo00001'] };
+    expect(cut).toMatchObject({ kind: 'image', role: 'cutout', ai });
+    await settled();
+    expect(await asset(cut!.id)).toMatchObject({ status: 'ready', hasAlpha: true, ai });
+  });
+});
+
 describe('when something goes wrong on the way', () => {
   it('a file that ends early is used as far as it goes, and says so', async () => {
     const whole = make(at('whole.mp4'), ...numbered(75), ...beep(0, 2.5), '-c:v', 'libx264', '-x264-params', 'keyint=10', '-c:a', 'aac', '-movflags', '+faststart');

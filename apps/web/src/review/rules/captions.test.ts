@@ -18,6 +18,17 @@ describe('captions', () => {
     expect(film.fix('no-captions')).toEqual([]);
   });
 
+  it('does without them where a card shows the words that are read out', () => {
+    const film = Film.finished();
+    const [from, to] = [4, 10];
+    const said = film.transcripts.talk!.words.filter((w) => w.end > from && w.start < to + 1).map((w) => w.text).join(' ');
+    film.run('delete_clips', { clipIds: film.track('captions').clips.filter((c) => c.start > from * 30 && c.start < to * 30).map((c) => c.id) });
+    film.run('add_card', { template: 'review', at: from, duration: to - from + 0.5, fields: { text: 'Something else entirely.' } });
+    expect(film.found('no-captions')).toHaveLength(1);
+    film.run('add_card', { template: 'review', at: from, duration: to - from + 0.5, fields: { text: said } });
+    expect(film.found('no-captions')).toEqual([]);
+  });
+
   it('cannot offer them before there is a transcript, and is less sure when nobody may speak', () => {
     const film = Film.finished();
     film.run('delete_clips', { clipIds: film.track('captions').clips.map((c) => c.id) });

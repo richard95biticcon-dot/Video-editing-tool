@@ -1,10 +1,10 @@
 /** Makes one timeline for every row of a table, and shows the first ones filled in before anything is made. */
-import { fieldKey, fieldsOf, picturesOn, textsOn, type Clip, type Project, type Sequence } from '@cutroom/core';
+import { fieldKey, fieldsOf, hasField, picturesOn, spokenValues, textsOn, type Clip, type Project, type Sequence } from '@cutroom/core';
 import { Check, ChevronLeft, ChevronRight, FileSpreadsheet, ImagePlus, TriangleAlert } from 'lucide-react';
 import { useDeferredValue, useMemo, useRef, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
 import { TakeTable, Thumb, useTableDrop } from '../../kit';
-import { plural } from '../../lib/format';
+import { list, plural } from '../../lib/format';
 import { readTable, type Table } from '../../lib/table';
 import { showError, toast } from '../../state/app';
 import { endLive, getProject, liveEdit, run, runTogether, useProject, type Edit } from '../../state/project';
@@ -217,40 +217,52 @@ const clipsOf = (seq: Sequence): Clip[] => seq.tracks.flatMap((t) => t.clips).so
 interface Line {
   id: string;
   label: string;
+  /** What the rows are written into. */
   text: string;
-  edit: (text: string) => Edit;
+  /** What the pattern itself shows. */
+  own: string;
+  /** `own` as it was before anybody typed: a title with a column in it goes on showing that. */
+  edit: (text: string, own: string) => Edit;
 }
 
 const linesOf = (project: Project, seq: Sequence): Line[] => clipsOf(seq).flatMap((clip): Line[] => {
-  if (clip.text) return [{ id: clip.id, label: 'Text', text: clip.text.text, edit: (text) => ({ name: 'set_text', input: { clipIds: [clip.id], text } }) }];
+  if (clip.text) {
+    const { text: own, pattern } = clip.text;
+    return [{ id: clip.id, label: 'Text', text: pattern ?? own, own, edit: (text, before) => ({ name: 'set_text', input: { clipIds: [clip.id], ...(hasField(text) && !hasField(before) ? { text: before, pattern: text } : { text, pattern: null }) } }) }];
+  }
   const written = textsOn(project, clip).filter((t) => !t.field && /[\p{L}\p{N}]/u.test(t.text));
-  return written.map(({ key, text }) => ({ id: `${clip.id} ${key}`, label: `${clip.name}: ${key}`, text, edit: (words) => ({ name: 'fill_scene', input: { clipId: clip.id, words: { [key]: words } } }) }));
+  return written.map(({ key, text }) => ({ id: `${clip.id} ${key}`, label: `${clip.name}: ${key}`, text, own: text, edit: (words) => ({ name: 'fill_scene', input: { clipId: clip.id, words: { [key]: words } } }) }));
 });
 
 function Texts({ seq, columns, onLook }: { seq: Sequence; columns: string[]; onLook: (field: string | null) => void }) {
   const project = useProject((p) => p);
   const lines = linesOf(project, seq);
+  /** The one that was clicked into last. Its columns stay when it is left, else everything below them would move away from under the pointer. */
+  const [open, setOpen] = useState<string | null>(null);
   if (!lines.length) return null;
   const spoken = seq.tracks.some((t) => (t.role === 'voice' || t.role === 'captions') && t.clips.length);
+  const said = spokenValues(seq).map((value) => `"${value}"`);
   return (
     <section className={css.part}>
       <h3>Texts</h3>
-      {lines.map((line) => <TextLine key={line.id} line={line} columns={columns.filter((c) => /^[^{}\n]{1,60}$/.test(c))} onLook={onLook} />)}
-      {spoken && <p>The voice says the same in all of them, so no price or name should be in what it says.</p>}
+      {lines.map((line) => <TextLine key={line.id} line={line} on={open === line.id} columns={columns.filter((c) => /^[^{}\n]{1,60}$/.test(c))} onOpen={() => setOpen(line.id)} onLook={onLook} />)}
+      {said.length > 0 ? <Notice action={null}>The voice says {list(said)}, and it will say so in every one of them. Take that line out there, or give it another voice.</Notice>
+        : spoken && <p>The voice says the same in all of them, so no price or name should be in what it says.</p>}
     </section>
   );
 }
 
-function TextLine({ line, columns, onLook }: { line: Line; columns: string[]; onLook: (field: string | null) => void }) {
+function TextLine({ line, on, columns, onOpen, onLook }: { line: Line; on: boolean; columns: string[]; onOpen: () => void; onLook: (field: string | null) => void }) {
   const field = useRef<HTMLTextAreaElement>(null);
+  const own = useRef(line.own);
   const [draft, setDraft] = useState<string | null>(null);
-  const [on, setOn] = useState(false);
   const write = (text: string) => {
     // As it was typed. An empty text cannot be shown, so it waits for its first letter.
     setDraft(text);
-    if (text.trim()) liveEdit(`table ${line.id}`, [line.edit(text)]);
+    if (text.trim()) liveEdit(`table ${line.id}`, [line.edit(text, own.current)]);
   };
   const put = (column: string) => {
+    field.current!.focus();
     const { selectionStart, selectionEnd, value } = field.current!;
     const caret = selectionStart + column.length + 2;
     write(`${value.slice(0, selectionStart)}{${column}}${value.slice(selectionEnd)}`);
@@ -259,10 +271,12 @@ function TextLine({ line, columns, onLook }: { line: Line; columns: string[]; on
   };
   return (
     <div className={css.text} data-on={on || undefined}>
-      <TextArea ref={field} rows={1} aria-label={line.label} title={line.label === 'Text' ? undefined : line.label} value={draft ?? line.text} onFocus={() => setOn(true)} onBlur={() => {
+      <TextArea ref={field} rows={1} aria-label={line.label} title={line.label === 'Text' ? undefined : line.label} value={draft ?? line.text} onFocus={() => {
+        own.current = line.own;
+        onOpen();
+      }} onBlur={() => {
         endLive();
         setDraft(null);
-        setOn(false);
       }} onChange={(e) => write(e.target.value)} />
       {/* Pressing one must not take the cursor out of the text. */}
       {on && <div className={css.chips} onPointerDown={(e) => e.preventDefault()}>{columns.map((c) => <button key={c} type="button" title={`Puts {${c}} where the cursor is, or in place of the marked words`} onClick={() => put(c)}>{c}</button>)}</div>}

@@ -2,7 +2,7 @@
 import { isFootage, numbered, type Asset, type AssetRole, type Feed } from '@cutroom/core';
 import { create } from 'zustand';
 import { openTimelines, timelineIn } from '../foreign/store';
-import { api, ApiFailure } from '../lib/api';
+import { api, ApiFailure, type UploadOptions } from '../lib/api';
 import { DOCS } from '../lib/docs';
 import { list, plural } from '../lib/format';
 import { notesIn, openArrivals } from '../notes/store';
@@ -43,6 +43,8 @@ export interface PickedFile {
 interface ImportOptions {
   role?: AssetRole;
   binId?: string | null;
+  /** The picture that this one was cut out of here, so that it is known as a cut-out of that. */
+  cutOut?: UploadOptions['cutOut'];
   /** The recording that a transcript belongs to when it comes alone and none has the name of its file. */
   wordsFor?: string | undefined;
 }
@@ -200,6 +202,12 @@ export async function importFiles(files: PickedFile[], { wordsFor, ...options }:
   tellLeftOut(skipped, wanted.map(({ file }) => file));
   if (useProjectStore.getState().project?.id === projectId) void tellWords(given, then).catch(showError);
   return results.flat();
+}
+
+/** Adds a picture that was cut out of another one in this browser. Resolves when it is known where it is see-through. Null when it could not be saved, which has been said then. */
+export async function addCutout(of: Asset, picture: Blob, by: { model: string; points?: string }, { name = cutoutName(of), signal, ...options }: ImportOptions & { name?: string | undefined; signal?: AbortSignal } = {}): Promise<Asset | null> {
+  const [made] = await importFiles([{ file: new File([picture], `${name}.png`, { type: 'image/png' }) }], { role: 'cutout', binId: of.binId, ...options, cutOut: { of: of.id, ...by } });
+  return made ? whenUsable(made.id, signal, ({ status }) => status === 'ready') : null;
 }
 
 /** The address was the feed of a podcast, and nobody has said yet which episode is wanted. */

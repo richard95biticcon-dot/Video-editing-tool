@@ -58,6 +58,9 @@ function motionRef(ctx: CommandContext, clip: Clip, input: { id: string; seconds
   return { id: input.id, duration: preset.kind === 'inout' ? Math.min(frames, clip.duration) : preset.kind === 'camera' ? clip.duration : frames, strength: input.strength ?? 1 };
 }
 
+/** The camera move of a piece that was cut, set anew: it still goes on from the piece before. */
+const goingOn = (now: MotionRef | undefined, next: MotionRef): MotionRef => (now?.part && now.id === next.id ? { ...next, duration: now.duration, part: now.part } : next);
+
 /** dB. The volume of a clip goes no higher. */
 const LOUDEST = 12;
 
@@ -262,14 +265,17 @@ export const lookCommands = [
 
   command({
     name: 'set_motion', title: 'Animate', group: 'clip',
-    description: 'Animates clips: an entrance (a title also word by word), an exit, and a loop or camera move such as a slow zoom. This is the quick way to bring stills, text and cut-outs to life; use set_keyframes for anything custom. Pass null to remove one.',
-    input: z.object({ clipIds, in: motionIn.nullable().optional(), out: motionIn.nullable().optional(), loop: motionLoop.nullable().optional() }),
+    description: 'Animates clips: an entrance (a title also word by word), an exit, and a loop or camera move such as a slow zoom. This is the quick way to bring stills, text and cut-outs to life; use set_keyframes for anything custom. Pass null to remove one. The pieces of a clip that was cut go on with one camera move, so nothing jumps at the cut.',
+    input: z.object({
+      clipIds, in: motionIn.nullable().optional(), out: motionIn.nullable().optional(), loop: motionLoop.nullable().optional(),
+      afresh: z.boolean().optional().describe('For pieces of a clip that was cut: the camera move begins and ends with each of them.'),
+    }),
     run(ctx, input) {
       for (const id of input.clipIds) {
         const { clip } = ctx.clip(id);
         for (const [key, value] of [['motionIn', input.in], ['motionOut', input.out], ['motionLoop', input.loop]] as const) {
           if (value === null) delete clip[key];
-          else if (value) clip[key] = motionRef(ctx, clip, value);
+          else if (value) clip[key] = input.afresh ? motionRef(ctx, clip, value) : goingOn(clip[key], motionRef(ctx, clip, value));
         }
       }
       return { changed: input.clipIds };
@@ -424,7 +430,8 @@ export const lookCommands = [
         if (has('motion')) {
           for (const key of ['motionIn', 'motionOut', 'motionLoop'] as const) {
             const ref = source[key];
-            if (ref) clip[key] = { ...ref, duration: Math.min(ref.duration, motionPreset(ref.id)?.kind === 'inout' ? clip.duration : Infinity) };
+            // On another clip a camera move is whole again, even if it was taken from a piece.
+            if (ref) clip[key] = { id: ref.id, strength: ref.strength, duration: Math.min(ref.duration, motionPreset(ref.id)?.kind === 'inout' ? clip.duration : Infinity) };
             else delete clip[key];
           }
         }

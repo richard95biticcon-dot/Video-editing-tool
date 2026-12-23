@@ -1,6 +1,6 @@
 import type { AdScript } from '@cutroom/core';
 import { beatsToTimeline, ROLE_CRAFT, type AdStructure, type BeatRole } from '@cutroom/core/marketing';
-import { Film, FileVideo, Square, Trash2, TriangleAlert, Wand2 } from 'lucide-react';
+import { FileText, Film, FileVideo, Square, Trash2, TriangleAlert, Wand2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { ClaudeButton } from '../../../kit';
 import { plural } from '../../../lib/format';
@@ -11,7 +11,7 @@ import { lengthFor, lengthsOf, paceOf, ROLE_NAMES, wordBudget } from '../craft/s
 import { scriptAngle, scriptPrice, structuresFor, writeNewScript, type ScriptOrder } from '../flow';
 import { BeatBar, TONES } from '../parts/BeatBar';
 import { EditText } from '../parts/EditText';
-import { angleOf, contextFor, oneStep, pickedAngles, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen, type Doing } from '../state';
+import { angleOf, bringScript, contextFor, oneStep, pickedAngles, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen, type Doing } from '../state';
 import css from './script.module.css';
 
 /** What is being written or read, and a way to stop it. */
@@ -80,7 +80,12 @@ export function ScriptMaker({ replace, onClose }: { replace: AdScript | null; on
               />
             </label>
           )}
-          {reading ? <Working of={reading} /> : <Button icon={<FileVideo size={14} />} onClick={() => void chooseAd()}>Built like an ad you have…</Button>}
+          {reading ? <Working of={reading} /> : (
+            <div className={css.own}>
+              <Button icon={<FileVideo size={14} />} onClick={() => void chooseAd()}>Like an ad you have…</Button>
+              {!replace && <Button icon={<FileText size={14} />} onClick={() => { onClose(); bringScript(); }}>A script you have…</Button>}
+            </div>
+          )}
           <ul role="radiogroup" aria-label="Structure">
             {fits.map((f) => (
               <li key={f.structure.id}>
@@ -115,7 +120,8 @@ export function ScriptMaker({ replace, onClose }: { replace: AdScript | null; on
 }
 
 const inTest = (hooks: number): string => (hooks ? `${plural(hooks, 'hook')} in the test` : 'No hook in the test');
-const ROLES = Object.entries(ROLE_CRAFT).filter(([role]) => role !== 'hook').map(([value, { name, goal }]) => ({ value, label: name, about: goal }));
+/** What a beat can be there for, after the hook. */
+export const ROLES = Object.entries(ROLE_CRAFT).filter(([role]) => role !== 'hook').map(([value, { name, goal }]) => ({ value, label: name, about: goal }));
 
 /** The name of a structure that was read from an ad. */
 function OwnHead({ structure }: { structure: AdStructure }) {

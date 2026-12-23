@@ -3,7 +3,7 @@
  * of, what an hour of it costs, who made it and where, whether it is a present. Whatever is not sure stays out, so that
  * a line which needs it is not written at all.
  */
-import type { Product, ProofPoint } from '@cutroom/core';
+import { ratingIn, type Product, type ProofPoint } from '@cutroom/core';
 import { openingsFor, SHOP_KINDS } from '@cutroom/core/marketing';
 import { aboutMany, asDoubt, asPrice, asQuestion, asRivals, asSaid, asSentence, countWords, does, isWhole, keywords, lower, oneOf, PARTICIPLE, thingIn, upper } from './wording';
 
@@ -228,16 +228,7 @@ export function asTerms(typed: string): string {
 // ---------------------------------------------------------------------------------------------------------------------
 // What others say
 
-const RATING = /\b([1-5](?:[.,]\d)?)\s*(?:\/\s*5|out of (?:5|five)|stars?|★)/i;
 const REVIEWS = /(\d[\d.,]*\+?(?:\s?k\+?)?)\s*(?:verified |customer |five-star |5-star )?(reviews?|ratings?)/i;
-const NO_NAME = /^(?:app|google|trustpilot|amazon|etsy|ebay|instagram|facebook|tiktok|review|product|page|email|website|web|shop|store|customer|buyer|the|our|a|an|from|on)$/i;
-
-/** Who said it, when a person is named: "Review by Anna, March 2026" is Anna's. */
-export function authorIn(source: string): string | null {
-  const bareName = source.trim().replace(/^(?:an? )?(?:review|quote|e-?mail|comment|message)\s+(?:by|from)\s+/i, '');
-  const name = /^(\p{Lu}[\p{L}'’-]+(?:\s\p{Lu}\.?)?)(?=$|[,(]|\s(?:in|from|on|about)\b)/u.exec(bareName)?.[1];
-  return name && !NO_NAME.test(name) ? name : null;
-}
 
 export interface Crowd {
   /** Out of five. */
@@ -254,7 +245,7 @@ export function crowdIn(proof: readonly ProofPoint[]): Crowd {
   const stats = proof.filter((p) => p.kind === 'stat' && p.text.trim()).map((p) => bare(p.text));
   const numbers = stats.join(' · ');
   const [, reviews, noun] = REVIEWS.exec(numbers) ?? [];
-  return { rating: RATING.exec(numbers)?.[1]?.replace(',', '.') ?? null, reviews: reviews ?? null, crowd: reviews ? `${reviews} ${noun!.toLowerCase()}` : null, others: stats.filter((s) => !RATING.test(s) && !REVIEWS.test(s)) };
+  return { rating: ratingIn(numbers), reviews: reviews ?? null, crowd: reviews ? `${reviews} ${noun!.toLowerCase()}` : null, others: stats.filter((s) => !ratingIn(s) && !REVIEWS.test(s)) };
 }
 
 /** Bought over and over, so that paying once is an answer. */

@@ -52,7 +52,7 @@ const crowded: Rule = (c) => cards(c).flatMap(({ shot, clip }): Finding[] => {
   const { product, logo, lines, button } = shot;
   const things = [
     ...(product ? [{ name: 'the product', clip: product }] : []), ...(logo ? [{ name: 'the logo', clip: logo }] : []),
-    ...[...lines, ...(button ? [button] : [])].map((words) => ({ name: quote(words.text!.text, 32), clip: words })),
+    ...[...lines, ...(button ? [button] : [])].map((words) => ({ name: quote(words.text?.text ?? words.name, 32), clip: words })),
   ];
   const touch = (one: Clip, other: Clip, frame: number) => {
     const [a, b] = [boxOf(c, one, frame), boxOf(c, other, frame)];

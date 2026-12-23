@@ -85,7 +85,7 @@ const CUES: [role: BeatRole, signs: RegExp][] = [
   ['proof', /\b(?:reviews?|stars?|rated|tested|proven|stud(?:y|ies)|doctors?|vets?|dermatologists?|dentists?|experts?|scientists?|award|guarantee|certified|clinically|recommends?|customers|sold|magazines?|million|thousands?|\d{1,3}(?:[,.]\d{3})+|\d+(?:[.,]\d+)? ?(?:%|percent)|out of (?:five|ten|5|10)|percent of|(?:people|everyone|everybody|half of \w+(?: \w+)?) (?:already |now )?(?:use|cook|wear|swear|love|have)s?)\b/gi],
   ['objection', /\b(?:i (?:thought|nearly|almost)|scam|sceptical|skeptical|you (?:might|may|probably|are probably) (?:think|thinking|wonder|wondering)|too good to be true|is it (?:loud|safe|worth|hard|heavy|expensive)|does it (?:really|hurt|rust|last)|what if|a risk|money back|send it back|return it|not (?:for everyone|sure)|honest(?:ly)?|did not want to|didn't want to|worried)\b/gi],
   ['comparison', /\b(?:the usual (?:one|way|\w+ \w+)|the other (?:one|brand)|unlike|compared (?:to|with)|versus|side by side|same (?:height|job|test|time|person|price)|on the (?:left|right)|now ours|our(?:s| one)|theirs|the (?:old|new) one|better than the)\b/gi],
-  ['turn', /\b(?:then i (?:found|tried|saw|heard|got|switched)|until (?:i|we) (?:found|tried)|meet (?:the|our|[a-z]+)|introducing|this is (?:the one|[A-Z]\w+)|that(?: i|')s why (?:we|i)|so (?:i|we) (?:built|made|created|invented|started)|(?:everything|one thing) changed|finally found)\b/gi],
+  ['turn', /\b(?:then i (?:found|tried|saw|heard|got|switched)|until (?:i|we) (?:found|tried)|meet (?:the|our|[a-z]+)|introducing|this is (?:the one|[A-Z]\w+)|that(?: i|')s why (?:we|i)|so (?:i|we) (?:built|made|created|invented|started)|(?:everything|one thing) changed|finally found|this (?:one|little \w+|\w+) (?:keeps|holds|makes|does|fixes|solves|stops|turns|takes|cleans|works|stays))\b/gi],
   ['agitate', /\b(?:adds up|(?:a|every|per) year|years? later|over the years|over (?:and|the) over|all over again|starts? again|gets? worse|and the next day|a fortune|cost(?:s|ing)? you|evenings|hours a)\b/gi],
   ['story', /\b(?:(?:years?|months?|weeks?|days?) (?:ago|before)|last (?:year|summer|winter|spring|month)|one (?:day|evening|night|morning)|my (?:mom|mum|dad|wife|husband|son|daughter|sister|brother|friend|boss|kids?|grandmother)|a friend|i (?:was|am a|used to|grew up|remember|quit|got fired|ordered)|when i|it (?:all )?started (?:with|when|because)|the first (?:version|time i))\b/gi],
   ['problem', /\b(?:stick(?:s|ing)?|stuck|leak(?:s|ed)?|itch(?:es|y)?|burn(?:s|ing|ed)?|hurts?|pain(?:ful)?|sore|bumps?|red|broken?|breaks?|fail(?:s|ed)?|hate|tired|sick of|annoy(?:ing|ed)|struggle|worst|mess|mouldy|moldy|flat|ruin(?:s|ed)?|too \w+|every (?:single )?(?:time|morning|day|night)|stays? behind|before they|never (?:works|lasts|fits)|put up with|suddenly|you (?:open|look for|wait|lie awake)|spend)\b/gi],
@@ -117,6 +117,20 @@ function guess(text: string, place: number): Guess | null {
 /** What a sentence without any sign is there for, after one with a sign: a turn is over quickly, and nobody talks about trouble until the end. */
 const goesOn = (role: BeatRole | null, place: number): BeatRole =>
   !role ? 'problem' : role === 'turn' || (place > 0.55 && ['problem', 'agitate', 'story'].includes(role)) ? 'demo' : role;
+
+/** The same guess for words that are only written. In another language than English the first line opens it, and the last one ends it. */
+export function rolesOfLines(lines: readonly string[], english = true): BeatRole[] {
+  const last = lines.length - 1;
+  const asks = english ? lines.findLastIndex((line) => ASKS.test(line)) : last;
+  const ending = asks > 0 && asks >= 0.6 * last ? asks : lines.length;
+  let before: BeatRole | null = null;
+  return lines.map((line, i) => {
+    const place = i / Math.max(1, last);
+    if (!i || i >= ending) return i ? 'cta' : 'hook';
+    before = english ? (guess(line, place)?.role ?? goesOn(before, place)) : 'demo';
+    return before;
+  });
+}
 
 /** Seconds without a word that are a part of their own. */
 const QUIET = 2.5;

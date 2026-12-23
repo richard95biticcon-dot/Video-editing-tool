@@ -96,6 +96,9 @@ export const MOTIONS: MotionPreset[] = [
 
 export const motionPreset = (id: string): MotionPreset | undefined => MOTIONS.find((m) => m.id === id);
 
+/** Whether a clip slowly gets nearer, further away or across for all of its time. A punch in is only nearer. */
+export const travels = (ref: Pick<MotionRef, 'id'> | undefined): ref is MotionRef => !!ref && ref.id !== 'punch-in' && motionPreset(ref.id)?.kind === 'camera';
+
 export const moveFits = ({ needs }: MotionPreset, clip: Pick<Clip, 'text' | 'caption' | 'shape'>): boolean => !needs || (needs === 'letters' ? !!(clip.text ?? clip.caption) : drawsItself(clip.shape?.shape));
 /** What to say about a move that cannot be seen on a clip. */
 export const misfit = (preset: MotionPreset, clip: Clip): string | null => (moveFits(preset, clip) ? null : `"${preset.name}" cannot be seen on ${clip.id}, because it only works on ${preset.needs === 'letters' ? 'text' : 'marks drawn by hand (add_mark)'}. Use another one there, such as fade or pop.`);
@@ -117,13 +120,19 @@ export function combineMotion(a: MotionState, b: Partial<MotionState>): MotionSt
   };
 }
 
+/** How far a camera move has come at a frame of its clip, from 0 to 1. */
+export function alongMove({ duration, motionLoop }: Pick<Clip, 'duration'> & { motionLoop?: MotionRef }, frame: number): number {
+  const { from, to } = motionLoop?.part ?? { from: 0, to: 1 };
+  return Math.min(1, Math.max(0, from + (to - from) * (duration > 1 ? frame / (duration - 1) : 0)));
+}
+
 /** Combined entrance, exit and loop for a clip at `frame` (0-based inside the clip). */
 export function motionState(clip: { duration: number; motionIn?: MotionRef; motionOut?: MotionRef; motionLoop?: MotionRef }, frame: number, fps = 30): MotionState {
   let state: MotionState = { ...STILL };
   const { motionIn, motionOut, motionLoop, duration } = clip;
   if (motionLoop) {
     const preset = motionPreset(motionLoop.id);
-    if (preset?.kind === 'camera') state = combineMotion(state, preset.at(duration > 1 ? Math.min(1, Math.max(0, frame / (duration - 1))) : 0, motionLoop.strength, duration / fps));
+    if (preset?.kind === 'camera') state = combineMotion(state, preset.at(alongMove(clip, frame), motionLoop.strength, motionLoop.part?.seconds ?? duration / fps));
     else if (preset) state = combineMotion(state, preset.at((((frame / Math.max(1, motionLoop.duration)) % 1) + 1) % 1, motionLoop.strength));
   }
   if (motionIn && frame < motionIn.duration) {

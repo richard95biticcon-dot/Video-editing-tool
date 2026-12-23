@@ -9,11 +9,13 @@ import { Button, IconButton, Menu, Tip } from '../../../ui';
 import { concernsIn } from '../craft/check';
 import { lengthsOf, paceOf, planOf, structureOf } from '../craft/script';
 import { fitTo, wordFit } from '../craft/timing';
+import { useReady } from '../ready';
 import { fitTimes, scriptAngle, scriptPrice, structuresFor, versionsPrice, writeNewScript } from '../flow';
 import { BeatBar } from '../parts/BeatBar';
 import { EditText, typing } from '../parts/EditText';
-import { goTo, oneStep, openMaker, openScript, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
+import { bringScript, goTo, oneStep, openMaker, openScript, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
 import { BeatRow } from './BeatRow';
+import { ReadyScript } from './ReadyScript';
 import { ScriptMaker, Working } from './ScriptMaker';
 import { ScriptPanel, useTimes } from './ScriptPanel';
 import css from './script.module.css';
@@ -24,6 +26,7 @@ export function ScriptStep() {
   const writing = useDoing((s) => s.script);
   const reading = useDoing((s) => s.structure);
   const maker = useOpen((s) => s.maker);
+  const ready = useReady((s) => s.open);
   const close = () => setOpen({ maker: null });
   useEffect(() => close, []);
   return (
@@ -32,6 +35,7 @@ export function ScriptStep() {
       {reading && !maker && <Working of={reading} />}
       {script ? <Editor ad={ad} script={script} /> : !writing && <NoScript />}
       {maker && <ScriptMaker replace={ad.scripts.find((s) => s.id === maker.again) ?? null} onClose={close} />}
+      {ready && <ReadyScript />}
     </div>
   );
 }
@@ -59,7 +63,7 @@ function NoScript() {
             </article>
           ))}
         </div>
-        <small><button type="button" onClick={() => openMaker()}>All structures and lengths</button> · <button type="button" onClick={() => openMaker({ choose: true })}>Built like an ad you have…</button>{!ad.product.name && <> The lines stay general until the product is filled in. <button type="button" onClick={() => goTo('product')}>Add your product</button></>}{!claude && <> Written from proven lines with your facts. With a Claude key it is written for you. <button type="button" onClick={() => openSettings('keys')}>Add a key</button></>}</small>
+        <small><button type="button" onClick={() => openMaker()}>All structures and lengths</button> · <button type="button" onClick={() => openMaker({ choose: true })}>Built like an ad you have…</button> · <button type="button" onClick={() => bringScript()}>A script you have…</button>{!ad.product.name && <> The lines stay general until the product is filled in. <button type="button" onClick={() => goTo('product')}>Add your product</button></>}{!claude && <> Written from proven lines with your facts. With a Claude key it is written for you. <button type="button" onClick={() => openSettings('keys')}>Add a key</button></>}</small>
       </div>
     </div>
   );

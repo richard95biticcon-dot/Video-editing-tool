@@ -1,12 +1,13 @@
 /** What is written in a brief, a script or a table, without leaving the project. */
 import { endingOf, type Asset } from '@cutroom/core';
-import { Check, Copy, Download, ExternalLink, FileWarning, Images, Sparkles } from 'lucide-react';
+import { Check, Clapperboard, Copy, Download, ExternalLink, FileWarning, Images, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { mediaUrl, type ApiFailure } from '../lib/api';
 import type { Block, Written } from '../lib/docs';
 import { bytes, plural } from '../lib/format';
 import { toast } from '../state/app';
 import { useProject } from '../state/project';
+import { bringScript } from '../studios/ads/state';
 import { Button, Dialog, Empty, Spinner } from '../ui';
 import css from './documents.module.css';
 import { giveToCopilot, openDocument, picturesOf, takeOut, useOpenDocument, wordsOf } from './store';
@@ -38,6 +39,7 @@ function DocumentWindow({ asset }: { asset: Asset }) {
   }, [asset.id, asset.status, asset.sizeBytes]);
 
   const ending = endingOf(asset);
+  const ads = useProject((p) => p.kind === 'ad');
   const url = mediaUrl(asset, 'original');
   const words = useMemo(() => written?.text.match(/[\p{L}\p{N}][\p{L}\p{N}'’.,-]*/gu)?.length ?? 0, [written]);
   const slides = ending === 'pptx' || ending === 'odp';
@@ -60,6 +62,7 @@ function DocumentWindow({ asset }: { asset: Asset }) {
             <Button variant="ghost" icon={copied ? <Check size={14} /> : <Copy size={14} />} disabled={!written?.text} onClick={copy}>{copied ? 'Copied' : 'Copy the text'}</Button>
             {url && <Original url={url} name={asset.name} ending={ending} />}
             {pictures.length > 0 && <Button variant="ghost" icon={<Images size={14} />} onClick={() => { close(); void takeOut(asset, pictures); }}>Put its {pictures.length === 1 ? 'picture' : `${pictures.length} pictures`} into the library</Button>}
+            {ads && !!written?.text && <Button variant="ghost" icon={<Clapperboard size={14} />} onClick={() => { close(); bringScript(asset.id); }}>Use it as a script</Button>}
           </span>
           <Button variant="ai" icon={<Sparkles size={14} />} disabled={!!failed} onClick={() => { close(); giveToCopilot([asset.id]); }}>Give it to the copilot</Button>
         </>

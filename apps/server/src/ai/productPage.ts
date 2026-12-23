@@ -5,6 +5,7 @@
 import type { ProductPage } from '@cutroom/core';
 import { ServerError, type SafeFetch } from '../contracts';
 import { decode, plainText, tidy } from './html';
+import { lookOf } from './look';
 import { readPage, type Item, type Page, type Picture } from './page';
 
 type Json = Record<string, unknown>;
@@ -17,7 +18,7 @@ interface Facts {
   price: string;
   currency: string;
   rating: string;
-  reviews: string[];
+  reviews: Page['quotes'];
   images: Picture[];
 }
 const NOTHING: Facts = { title: '', description: '', brand: '', price: '', currency: '', rating: '', reviews: [], images: [] };
@@ -139,7 +140,7 @@ function fromJson(product: Json): Facts {
     brand: textOf(product.brand) || textOf(product.manufacturer),
     ...offerPrice(offers),
     rating: rating ? ratingText(textOf(rating.ratingValue), textOf(rating.bestRating), textOf(rating.reviewCount) || textOf(rating.ratingCount)) : '',
-    reviews: [...list(product.review), ...list(product.reviews)].filter(isObject).map((r) => textOf(r.reviewBody) || textOf(r.description)),
+    reviews: [...list(product.review), ...list(product.reviews)].filter(isObject).map((r) => ({ text: textOf(r.reviewBody) || textOf(r.description), by: textOf(r.author) })),
     images: [...imageOf(product.image), ...variants.flatMap((v) => imageOf(v.image))],
   };
 }
@@ -180,7 +181,7 @@ function fromMicrodata(items: Item[]): Facts | null {
     price: prices(amounts, currency),
     currency,
     rating: rating ? ratingText(text(rating, 'ratingValue'), text(rating, 'bestRating'), text(rating, 'reviewCount') || text(rating, 'ratingCount')) : '',
-    reviews: [...things('review'), ...things('reviews')].map((r) => text(r, 'reviewBody') || text(r, 'description')),
+    reviews: [...things('review'), ...things('reviews')].map((r) => ({ text: text(r, 'reviewBody') || text(r, 'description'), by: text(r, 'author') })),
     images: all(product, 'image').flatMap((v) => (typeof v === 'string' ? [{ url: v, width: 0, height: 0 }] : [{ url: text(v, 'url') || text(v, 'contentUrl'), width: 0, height: 0 }])),
   };
 }
@@ -356,11 +357,19 @@ export async function readProductPage(fetch: SafeFetch, typed: string): Promise<
   const main = choosePictures([...facts.images, ...tags.images], base);
   const others = page.pictures.filter((p) => !DECORATION.test(p.url.split(/[?#]/)[0]!.split('/').at(-1)!));
   const images = main.length >= 4 ? main : [...new Set([...main, ...choosePictures([...facts.images, ...tags.images, ...others], base)])].slice(0, MAX_IMAGES);
-  const reviews = [...new Set(facts.reviews.map((r) => cut(clean(r), MAX_REVIEW)).filter(Boolean))].slice(0, MAX_REVIEWS);
+  // What is written for search engines says who a review is from more often than the page itself does, but small shops only have the page.
+  const said = (facts.reviews.some((r) => r.text) ? facts.reviews : page.quotes).map(({ text, by }) => ({ text: cut(clean(text), MAX_REVIEW), by: cut(clean(by), 60) }));
+  const reviews = [...new Set(said.map((r) => r.text).filter(Boolean))].slice(0, MAX_REVIEWS);
+  const reviewers = Object.fromEntries(said.filter((r) => r.by && reviews.includes(r.text)).map((r) => [r.text, r.by]));
+  const headings = [...new Set(page.headings)];
+  const look = lookOf(page.styles, page.meta.get('theme-color')?.[0]);
   const text = cut([...new Set(page.text.split('\n'))].join('\n'), MAX_TEXT);
   const title = clean(facts.title || tags.title);
   const description = cut(tidy(facts.description || decode(tags.description)), MAX_DESCRIPTION);
   if (!title && !text && !description) throw new ServerError('unsupported', 'This page is empty until a browser runs its programs, so it cannot be read from here.', BY_HAND, 422);
   const canonical = URL.canParse(page.canonical, base) ? new URL(page.canonical, base) : url;
-  return { url: canonical.hostname === url.hostname ? canonical.href : url.href, title, description, brand: clean(facts.brand || tags.brand), price: facts.price || tags.price, images, rating: facts.rating, reviews, text };
+  return {
+    url: canonical.hostname === url.hostname ? canonical.href : url.href, title, description, brand: clean(facts.brand || tags.brand), price: facts.price || tags.price, images, rating: facts.rating, reviews, text,
+    ...(Object.keys(reviewers).length ? { reviewers } : {}), ...(headings.length ? { headings } : {}), ...(Object.keys(look).length ? { look } : {}),
+  };
 }

@@ -94,7 +94,7 @@ export const CARDS: readonly CardTemplate[] = [
   {
     id: 'review', name: 'Review', use: 'A testimonial: a customer\'s own words with stars and their name, as proof. Only a review that exists, copied as it was written.', title: 'text',
     fields: [
-      amount('stars', 'Stars', 5, 0, 5, 0.5, { hint: '0 leaves them out.' }), words('text', 'Review', ({ review }) => review.text || '[What the customer wrote]', 500), words('name', 'Name', '[Their name]', 40),
+      amount('stars', 'Stars', 5, 0, 5, 0.5, { hint: '0 leaves them out.' }), words('text', 'Review', ({ review }) => review.text || '[What the customer wrote]', 500), words('name', 'Name', ({ review }) => review.name ?? '[Their name]', 40),
       words('about', 'Below it', '', 60, { hint: 'Under the name: what they bought, or where they live.' }), face(), { ...SOURCE, start: ({ review }) => review.source } as CardField, ...look('ground', 'body'),
     ],
     width: 860, y: 0.04, motionIn: 'slide-up', lifted: true,

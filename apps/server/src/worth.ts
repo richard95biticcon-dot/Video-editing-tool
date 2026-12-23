@@ -143,8 +143,10 @@ const middle = (values: readonly number[]): number => [...values].sort((a, b) =>
 function placeOf(strips: readonly number[]): number | null {
   // Waves and leaves move everywhere, one strip a little more than the next. Somebody who walks past them stands out from that.
   const usual = middle(strips);
-  if (Math.max(...strips) < usual + PLAIN) return null;
-  const most = usual + 4 * middle(strips.map((v) => Math.abs(v - usual))) + FAINT;
+  const top = Math.max(...strips) - usual;
+  if (top < PLAIN) return null;
+  // What moves far less than the liveliest thing does not pull the frame away from it.
+  const most = usual + Math.max(4 * middle(strips.map((v) => Math.abs(v - usual))) + FAINT, top / 4);
   const more = strips.map((v) => Math.max(0, v - most));
   const all = more.reduce((sum, v) => sum + v, 0);
   if (!all) return null;

@@ -5,8 +5,9 @@ import { CAPTION_PRESETS } from '../captions';
 import { ASPECTS } from '../defaults';
 import { isSpokenInShot } from '../filmed';
 import { totalScore } from '../marketing/clips';
+import { reviewOf } from '../reviews';
 import { correctedWords, lineFrom, snapToSentences } from '../transcripts';
-import type { AdHook, AdScript, ClipCandidate, Project, ScriptBeat, Transcript } from '../types';
+import type { AdHook, AdScript, ClipCandidate, Project, ProofPoint, ScriptBeat, Transcript } from '../types';
 import { listenerFirst, whoIsIn } from '../who';
 import { finishedClips } from './clipLook';
 import { command, CommandError, type CommandContext } from './define';
@@ -30,6 +31,7 @@ const beatFields = {
   vo: text(2000).describe('What the voice says, word for word.'),
   overlay: text(300).describe('On-screen text, 9 words or fewer. Empty for none.'),
   button: text(40).optional().describe('Only for the last beat: the words on its button, such as "Shop now". Left out, they are chosen from the offer and the language. Empty for no button.'),
+  review: text(1000).nullable().optional().describe('Shows a review on a card for as long as the beat lasts: the id of a testimonial in the product\'s proof, or its exact words. overlay is then the small line under the name. Not for the hook and the last beat. null for no card.'),
   visual: text(1500).describe('What we see, concrete enough to film or generate.'),
   shotId: z.string().nullable(),
   seconds: z.number().min(0.3).max(120).describe('How long it is planned to last. Once the line is recorded or filmed, the recording decides instead.'),
@@ -77,10 +79,28 @@ const scriptBeat = (s: AdScript, id: string): ScriptBeat => {
   return found;
 };
 
+/** A card says that a customer wrote this, so it only takes what is there. */
+const reviewFor = (ctx: CommandContext, wanted: string | null | undefined): { review?: string | null } => {
+  if (!wanted) return wanted === undefined ? {} : { review: null };
+  const { product } = ctx.project.ad;
+  const found = reviewOf(product, wanted);
+  if (found) return { review: found.id };
+  const all = product.proof.filter((p) => p.kind === 'testimonial');
+  throw new CommandError('The product has no such review.', all.length ? `Reviews: ${all.map((p) => `${p.id} ("${p.text.slice(0, 60)}")`).join(', ')}.` : 'It has none yet. Only a customer can write one.');
+};
+
 const makeBeat = (ctx: CommandContext, input: z.output<typeof beatInput>): ScriptBeat => {
   if (input.assetId) ctx.asset(input.assetId);
-  return { ...input, id: ctx.newId('bea'), voAssetId: null, jobId: null };
+  return { ...input, ...reviewFor(ctx, input.review), id: ctx.newId('bea'), voAssetId: null, jobId: null };
 };
+
+/** What is typed about a product is sent whole at every change. A review that is still there, or was only corrected, keeps its id, because scripts show it. */
+function sameProof(ctx: CommandContext, old: readonly ProofPoint[], proof: readonly Omit<ProofPoint, 'id'>[]): ProofPoint[] {
+  const free = new Set(old);
+  const take = (found: ProofPoint | undefined) => { if (found) free.delete(found); return found?.id; };
+  const exact = proof.map((p) => take([...free].find((o) => o.kind === p.kind && o.text === p.text)));
+  return proof.map((p, i) => ({ ...p, id: exact[i] ?? take(old.length === proof.length && free.has(old[i]!) && old[i]!.kind === p.kind ? old[i] : undefined) ?? ctx.newId('prf') }));
+}
 
 const tenth = (seconds: number) => Math.round(seconds * 10) / 10;
 const timesOf = ({ project }: CommandContext, s: AdScript) => beatTimes(project.ad, project.assets, s, null);
@@ -176,7 +196,7 @@ export const studioCommands = [
     run(ctx, { proof, audiences, imageAssetIds, ...v }) {
       const { product } = ctx.project.ad;
       merge(product, v);
-      if (proof) product.proof = proof.map((p) => ({ ...p, id: ctx.newId('prf') }));
+      if (proof) product.proof = sameProof(ctx, product.proof, proof);
       if (audiences) product.audiences = audiences.map((a) => ({ ...a, id: product.audiences.find((old) => old.name === a.name)?.id ?? ctx.newId('aud') }));
       if (imageAssetIds) {
         const film = imageAssetIds.map((id) => ctx.asset(id)).find((a) => a.kind !== 'image' && !product.imageAssetIds.includes(a.id));
@@ -293,7 +313,7 @@ export const studioCommands = [
       if (v.assetId) ctx.asset(v.assetId);
       if (v.voAssetId) ctx.asset(v.voAssetId);
       keepRecording(ctx, b, v, v.vo !== undefined && v.vo !== b.vo);
-      merge(b, v);
+      merge(b, { ...v, ...reviewFor(ctx, v.review) });
       const time = timesOf(ctx, s).find((t) => t.id === beatId)!;
       s.seconds = total(ctx, s);
       return { beatId, seconds: s.seconds, ...(v.seconds !== undefined && time.recorded ? { note: `Its recording decides how long it lasts: ${tenth(time.seconds)} s.` } : {}) };

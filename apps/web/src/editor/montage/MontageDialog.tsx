@@ -31,9 +31,9 @@ const LENGTHS = [15, 30, 45, 60];
 /** Which shots are meant, and in which order. */
 function shotsFor(project: Project, asked: readonly string[] | undefined): { ids: string[]; order: Order } {
   const { assets } = project;
-  const marked = shotsIn(assets, asked ?? allFiles(useMedia.getState().picked));
+  const { picked, binId, query, filters, sort } = useMedia.getState();
+  const marked = shotsIn(assets, asked ?? allFiles(picked), picked);
   const ids = asked || marked.length > 1 ? marked : allShots(assets);
-  const { binId, query, filters, sort } = useMedia.getState();
   if (ids === marked && markedOneByOne(project, ids, { binId, query, filters, sort })) return { ids, order: 'given' };
   return { ids, order: ids.some((id) => assets[id]!.filmedAt) ? 'filmed' : 'name' };
 }
@@ -72,6 +72,7 @@ function MontageDialog(asked: Asked) {
   const input = useMemo(() => inputOf(ids, song, { ...wishes, replace: occupied && wishes.replace }), [ids, song, wishes, occupied]);
   const plan = useMemo(() => (ids.length && tune?.beats ? planOf(project, input) : null), [project, input, tune?.beats]);
   const made = plan instanceof CommandError ? null : plan;
+  const long = made ? (made.end - made.start) / exactFps(made.fps) : 0;
   const left = useMemo(() => new Set(made?.left), [made]);
 
   const [looking, setLooking] = useState(0);
@@ -109,7 +110,8 @@ function MontageDialog(asked: Asked) {
       footer={
         <>
           <p className={css.total}>
-            {made && <b>{plural(made.cuts.length, 'shot')} in {((made.end - made.start) / exactFps(made.fps)).toFixed(1)} s</b>}
+            {made && <b>{plural(made.cuts.length, 'shot')} in {long.toFixed(1)} s</b>}
+            {made && input.seconds !== undefined && long < input.seconds - 1 && <span>The music is over then</span>}
             {made && input.replace && <span>In place of what is there</span>}
             {looking > 0 && <span><Spinner size={12} />{listening ? 'Listening for the beat' : `Looking for the best seconds, ${plural(looking, 'file')} to go`}</span>}
           </p>

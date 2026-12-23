@@ -5,6 +5,7 @@ import { isKeptClosed, mainTrack } from '../closed';
 import { scenesOf } from '../floor';
 import { MONTAGE_PACES, planMontage, pulsesOn } from '../montage';
 import { cutsHard } from '../reframe';
+import { exactFps } from '../time';
 import { clearRange, clipEnd, handles, insertClip, isFree, removeClip, trimTail, withPartners } from '../timeline';
 import type { Asset, Clip, Track } from '../types';
 import { command, CommandError, type CommandContext } from './define';
@@ -22,7 +23,7 @@ export const montageCommands = [
   command({
     name: 'cut_to_music', title: 'Cut shots to the music', group: 'edit',
     description:
-      'Makes a first cut to music in one go, for a travel reel, a montage or a product film without words: puts shots onto the main track so that every cut lies on a beat. Quiet parts of the song get long shots, full parts short ones, and where the music changes there is a cut. Of each film the best seconds are taken (its marked parts, else what is sharp, calm and moves), films with many pictures a second play in slow motion, photos move slowly. It uses the music on the timeline or lays songId under the shots. Give the shots in the order in which they tell the story. The beats of the song and the best seconds of the films are found out first when nobody has yet, which is free and takes a while with many films. For cuts that are there already use snap_cuts_to_beat.',
+      'Makes a first cut to music in one go, for a travel reel, a montage or a product film without words: puts shots onto the main track so that every cut lies on a beat. Quiet parts of the song get long shots, full parts short ones, and where the music changes there is a cut. Of each film the best seconds are taken (its marked parts, else what is sharp, calm and moves), films with many pictures a second play in slow motion, photos move slowly, and a frame that shows only a part of a film goes with what moves in it. It uses the music on the timeline or lays songId under the shots. Give the shots in the order in which they tell the story. The beats of the song and the best seconds of the films are found out first when nobody has yet, which is free and takes a while with many films. For cuts that are there already use snap_cuts_to_beat.',
     input: z.object({
       shots: z.array(z.object({ assetId: z.string().describe('A film or a picture.'), from: z.number().min(0).optional().describe('Second of the file from which on it may be seen.'), to: z.number().min(0).optional() })).min(1).max(400).describe('What is seen, in this order.'),
       songId: z.string().optional().describe('A song from the library to lay under it. It takes the place of the music that lies there. Left out: the music on the timeline.'),
@@ -45,7 +46,7 @@ export const montageCommands = [
 
       const full = main.clips.length ? clipEnd(main.clips.at(-1)!) : 0;
       const wanted = input.at !== undefined ? ctx.frames(input.at) : input.replace ? 0 : full;
-      if (!input.songId) goOn(ctx, wanted, input.seconds);
+      const goesOn = !input.songId && goOn(ctx, input.replace ? [full, storyEnd(ctx.seq)] : [wanted]);
       const track = input.songId ? laySong(ctx, ctx.asset(input.songId), wanted, input.songFrom) : songTrack(ctx, wanted);
       const known = track.clips.filter((c) => ctx.project.assets[c.assetId ?? '']?.beats?.length);
       const [begins, ends] = [known[0]!.start, clipEnd(known.at(-1)!)];
@@ -76,7 +77,9 @@ export const montageCommands = [
         insertClip(main, clip);
         return { clipId: clip.id, shot: cut.shot, assetId: asset.id, start: ctx.seconds(cut.start), seconds: ctx.seconds(frames), from: cut.from, speed: cut.speed };
       });
-      if (input.endMusic && stop === storyEnd(ctx.seq) && ends > stop + 1 && ctx.canEdit(track)) endMusicAt(ctx, track, stop);
+      const over = storyEnd(ctx.seq);
+      if (input.endMusic && (stop === over || goesOn) && ends > over + 1 && ctx.canEdit(track)) endMusicAt(ctx, track, over);
+      if (limit > ends + ctx.frames(HOLE)) ctx.note(`The music is over after ${((ends - start) / exactFps(ctx.fps)).toFixed(1)} s, so the cut gets no longer than that.`);
 
       if (left.length) {
         const one = left.length === 1;
@@ -110,14 +113,17 @@ const unheard = ({ actor }: CommandContext, asset: Pick<Asset, 'id' | 'name' | '
   asset.beats ? new CommandError(`No steady beat was found in "${asset.name}".`, 'Take music with drums.')
     : new CommandError(`The beats of "${asset.name}" are not known yet.`, actor === 'ai' ? `Run analyze_media with "beats" and "repeats" on ${asset.id} first.` : 'Choose "Find the beats" beside it in the Audio panel.');
 
-/** Music that was cut off with the last picture goes on again when more pictures follow it. */
-function goOn(ctx: CommandContext, from: number, seconds = 0): void {
+/** Music that was cut off where the pictures end goes on to the end of its file again. False when there is none. */
+function goOn(ctx: CommandContext, cutOffAt: readonly number[]): boolean {
+  let any = false;
   for (const track of ctx.editableTracks()) {
     const last = track.role === 'music' ? track.clips.at(-1) : undefined;
     const asset = ctx.project.assets[last?.assetId ?? ''];
-    if (!last || !asset || Math.abs(clipEnd(last) - from) > ctx.frames(HOLE)) continue;
-    trimTail(last, Math.min(handles(last, asset, ctx.fps).tail, ctx.frames(Math.max(seconds + HOLE, asset.duration))), ctx.fps);
+    if (!last || !asset || !cutOffAt.some((frame) => Math.abs(clipEnd(last) - frame) <= ctx.frames(HOLE))) continue;
+    trimTail(last, Math.min(handles(last, asset, ctx.fps).tail, ctx.frames(asset.duration)), ctx.fps);
+    any = true;
   }
+  return any;
 }
 
 /** The track with the music that goes on after a frame. */

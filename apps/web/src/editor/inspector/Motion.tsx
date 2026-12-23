@@ -1,6 +1,6 @@
 /** Ready-made movement: how clips come in, go out, and what they do in between. */
 import { MOTIONS, clipEnd, exactFps, motionPreset, moveFits, type Clip, type CommandInput, type MotionRef } from '@cutroom/core';
-import { Play } from 'lucide-react';
+import { Play, UnfoldHorizontal } from 'lucide-react';
 import { liveEdit, run, useSequence, type Edit } from '../../state/project';
 import { play, seek } from '../../state/transport';
 import { IconButton } from '../../ui';
@@ -43,6 +43,8 @@ function Move({ clips, slot, label, words }: { clips: Clip[]; slot: Slot; label:
     const ref = refs[i];
     return ref ? [{ name: 'set_motion', input: { clipIds: [clip.id], [slot]: { id: ref.id, seconds: ref.duration / fps, strength: ref.strength, [key]: value } } as CommandInput<'set_motion'> }] : [];
   }));
+  const cut = slot === 'loop' && preset?.kind === 'camera' && refs.some((r) => r?.part);
+  const begin = () => run('set_motion', { clipIds: clips.map((c) => c.id), loop: { id: preset!.id, strength: refs[0]!.strength }, afresh: true });
   const show = () => {
     const [clip] = clips;
     const from = slot === 'out' ? clipEnd(clip!) - (clip!.motionOut?.duration ?? 0) - Math.round(fps / 3) : clip!.start;
@@ -53,6 +55,7 @@ function Move({ clips, slot, label, words }: { clips: Clip[]; slot: Slot; label:
   return (
     <div className={css.slot}>
       <SelectRow label={label} words={words} options={options} property={plain(id, choose, () => {})} onReset={() => choose('none')}>
+        {cut && <IconButton size="sm" label="It runs on over the cut. Let it begin and end with this clip instead" icon={<UnfoldHorizontal size={12} />} onClick={begin} />}
         <IconButton size="sm" label="Play it" icon={<Play size={12} />} disabled={!preset} onClick={show} />
       </SelectRow>
       {preset && preset.kind !== 'camera' && (

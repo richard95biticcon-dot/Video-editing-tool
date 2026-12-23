@@ -27,9 +27,10 @@ export function ProductStep() {
   const { product } = ad;
   const [typed, setTyped] = useState(() => useOpen.getState().field !== null);
   const known = product.imageAssetIds.length || (['name', 'description', 'benefits', 'people', 'pains'] as const).some((field) => textsIn(product, field).length);
+  const { over, target } = useDrop({ kinds: EVERYTHING, onAssets: sortIn });
   if (!known && !typed) return <Start onType={() => setTyped(true)} />;
   return (
-    <div className={css.page}>
+    <div className={cx(css.page, over && css.over)} {...target}>
       <div className={css.form}>
         <LinkBar product={product} />
         <Facts product={product} />

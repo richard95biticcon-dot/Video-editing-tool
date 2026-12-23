@@ -11,7 +11,7 @@ import { cutOutFlat, cutOutObject, mattePerson, matteThing, transcribeHere, type
 import { jobDone, setJobs, useApp } from '../state/app';
 import { fetchTranscript, getProject, importAssets, run } from '../state/project';
 import { expectNumber, isLong, ownFailures, quietJobs, runTask, type Work } from '../state/tasks';
-import { cutoutName, importFiles, whenUsable } from '../state/uploads';
+import { addCutout, cutoutName, whenUsable } from '../state/uploads';
 
 export type MakeRequest = Omit<EstimateRequest, 'projectId' | 'approvedUsd'>;
 
@@ -255,9 +255,9 @@ function source(request: MakeRequest): Asset {
 function makeHere(modelId: string, request: MakeRequest, title: string, signal?: AbortSignal): Pick<Made, 'jobId' | 'done'> {
   const asset = source(request);
   const { params = {} } = request;
-  const keepPicture = async (blob: Blob): Promise<Asset> => {
-    const name = request.name ?? cutoutName(asset);
-    const [made] = await importFiles([{ file: new File([blob], `${name}.png`, { type: 'image/png' }) }], { role: request.role ?? 'cutout', binId: request.binId ?? asset.binId });
+  const keepPicture = async (picture: Blob, { signal }: Work): Promise<Asset> => {
+    const by = { model: modelId, ...(params.points ? { points: String(params.points) } : {}) };
+    const made = await addCutout(asset, picture, by, { name: request.name, role: request.role ?? 'cutout', binId: request.binId ?? asset.binId, signal });
     if (!made) throw new ApiFailure('browser', 'The cutout could not be saved.', undefined, 0);
     return made;
   };
@@ -270,9 +270,9 @@ function makeHere(modelId: string, request: MakeRequest, title: string, signal?:
         return getProject().assets[asset.id] ?? asset;
       }
       case 'local/flat-background':
-        return keepPicture(await cutOutFlat(asset, params.tolerance === undefined ? {} : { tolerance: Number(params.tolerance) }, tools));
+        return keepPicture(await cutOutFlat(asset, params.tolerance === undefined ? {} : { tolerance: Number(params.tolerance) }, tools), tools);
       case 'local/magic-cut':
-        return keepPicture(await cutOutObject(asset, parsePoints(String(params.points ?? '0.5,0.5')), tools));
+        return keepPicture(await cutOutObject(asset, parsePoints(String(params.points ?? '0.5,0.5')), tools), tools);
       case 'local/person-matte':
       case 'local/thing-matte': {
         // The file is as long as the whole video either way. With a part asked for it is empty beyond that.

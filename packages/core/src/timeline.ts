@@ -6,6 +6,7 @@
  */
 import { busOf } from './buses';
 import { wordsText } from './captions';
+import { travels } from './motion';
 import { makeTransition } from './transitions';
 import { exactFps, secondsToFrames } from './time';
 import { clone } from './util';
@@ -257,6 +258,14 @@ export function fitExtras(clip: Clip): void {
   clip.audio.fadeOut = Math.min(clip.audio.fadeOut, clip.duration - Math.min(clip.audio.fadeIn, clip.duration));
 }
 
+/** A piece of a camera move goes on just as fast when its first and its last frame come this many frames later. */
+function shiftMove({ motionLoop, duration, front }: Clip, first: number, last: number): void {
+  if (!motionLoop?.part || front) return;
+  const { from, to, seconds } = motionLoop.part;
+  const step = (to - from) / Math.max(1, duration - 1);
+  motionLoop.part = { from: from + first * step, to: to + last * step, seconds };
+}
+
 /** Moves the left edge by `delta` frames (positive trims, negative extends). The right edge stays put. */
 export function trimHead(clip: Clip, delta: number, fps: number): void {
   if (!delta) return;
@@ -264,6 +273,7 @@ export function trimHead(clip: Clip, delta: number, fps: number): void {
   const duration = oldDuration - delta;
   if (!clip.reversed) clip.sourceIn = Math.max(0, clip.sourceIn + consumed(clip, delta, fps));
   if (clip.ramp?.length) clip.ramp = sliceRamp(clip.ramp, delta / oldDuration, 1);
+  shiftMove(clip, delta, 0);
   clip.start += delta;
   clip.duration = duration;
   rebase(clip, delta, fps);
@@ -277,6 +287,7 @@ export function trimTail(clip: Clip, delta: number, fps: number): void {
   const duration = oldDuration + delta;
   if (clip.reversed) clip.sourceIn = Math.max(0, clip.sourceIn + sourceSpan(clip, fps) - consumed(clip, duration, fps));
   if (clip.ramp?.length) clip.ramp = sliceRamp(clip.ramp, 0, duration / oldDuration);
+  shiftMove(clip, 0, delta);
   clip.duration = duration;
   fitExtras(clip);
 }
@@ -295,6 +306,8 @@ function linkAfterCut(linkId: string, frame: number): string {
 export function splitClip(track: Track, clip: Clip, frame: number, fps: number, newId: () => string): Clip | null {
   if (frame <= clip.start || frame >= clipEnd(clip)) return null;
   const at = frame - clip.start;
+  // Both pieces go on with one camera move. Begun again in each of them, a slow zoom would jump at the cut.
+  if (travels(clip.motionLoop) && !clip.front) clip.motionLoop.part ??= { from: 0, to: 1, seconds: clip.duration / fps };
   const right = clone(clip);
   right.id = newId();
   if (right.linkId) right.linkId = linkAfterCut(right.linkId, frame);

@@ -26,6 +26,12 @@ export interface Page {
   items: Item[];
   pictures: Picture[];
   text: string;
+  /** The headings between the text, which say what it is about and nothing about the product. */
+  headings: string[];
+  /** What the page quotes, with the name that stands under it. */
+  quotes: { text: string; by: string }[];
+  /** The style sheets that are written into the page. */
+  styles: string;
 }
 
 const SKIPPED = new Set(['script', 'style', 'title', 'textarea', 'noscript', 'template', 'svg', 'math', 'object', 'iframe', 'select', 'datalist', 'button', 'nav', 'footer', 'aside', 'dialog', 'menu']);
@@ -43,6 +49,7 @@ const MAX_CAPTURES = 12;
 const MAX_VALUE = 5000;
 const MAX_TEXT = 200_000;
 const MAX_ENTRIES = 2000;
+const MAX_HEADINGS = 60;
 const ENOUGH = 200;
 
 interface Open {
@@ -88,8 +95,10 @@ function pictureOf(attributes: Attributes): Picture | null {
 const VALUE_IN: Record<string, string> = { img: 'src', source: 'src', video: 'src', audio: 'src', embed: 'src', iframe: 'src', a: 'href', area: 'href', link: 'href', object: 'data', time: 'datetime', data: 'value', meter: 'value' };
 
 export function readPage(html: string): Page {
-  const page: Page = { title: '', heading: '', base: '', canonical: '', meta: new Map(), data: [], items: [], pictures: [], text: '' };
-  const [main, content, everything] = [new Growing(), new Growing(), new Growing()];
+  const page: Page = { title: '', heading: '', base: '', canonical: '', meta: new Map(), data: [], items: [], pictures: [], text: '', headings: [], quotes: [], styles: '' };
+  const [main, content, everything, styles] = [new Growing(), new Growing(), new Growing(), new Growing()];
+  /** Whoever is named inside the quotation that is being read. */
+  let quoted = '';
   const stack: Open[] = [];
   /** The things being described at this point, from the outside in. */
   const scopes: Item[] = [];
@@ -166,6 +175,16 @@ export function readPage(html: string): Page {
       ...described,
     };
     if (name === 'h1' && !page.heading) entry.capture ??= { text: '', done: (text) => (page.heading ||= text) };
+    if (/^h[2-6]$/.test(name) && page.headings.length < MAX_HEADINGS) entry.capture ??= { text: '', done: (text) => void (text && page.headings.push(text)) };
+    if (name === 'blockquote' && page.quotes.length < MAX_HEADINGS) {
+      quoted = '';
+      entry.capture ??= { text: '', done: (text) => {
+        const said = quoted && text.endsWith(quoted) ? text.slice(0, -quoted.length).replace(/[\s,~—–-]+$/, '') : text;
+        if (said) page.quotes.push({ text: said, by: quoted.replace(/^[\s~—–-]+/, '') });
+        quoted = '';
+      } };
+    }
+    if ((name === 'cite' || name === 'footer') && open.get('blockquote')) entry.capture ??= { text: '', done: (text) => (quoted = text) };
     if (name === 'title' && !page.title && !open.get('svg')) entry.capture = { text: '', done: (text) => (page.title ||= text) };
     if (name === 'script' && /^application\/ld\+json/i.test(get('type')) && page.data.length < 50) entry.capture = { text: '', done: () => {} };
     stack.push(entry);
@@ -189,7 +208,8 @@ export function readPage(html: string): Page {
       const inside = stack.at(-1);
       if (inside?.name === 'script') {
         if (inside.capture) page.data.push(token.text);
-      } else {
+      } else if (inside?.name === 'style') styles.add(`${token.text}\n`);
+      else {
         write(token.text.replace(/\s+/g, ' ')); // A line break in the source is only a space.
       }
     }
@@ -197,5 +217,6 @@ export function readPage(html: string): Page {
   while (stack.length) pop();
   // Whatever is left out as decoration must not cost the whole text of a page that is built in an unusual way.
   page.text = [main, content, everything].map((t) => tidy(t.value)).find((t, i) => t.length >= ENOUGH || i === 2)!;
+  page.styles = styles.value;
   return page;
 }

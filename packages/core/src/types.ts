@@ -417,6 +417,8 @@ export interface MotionRef {
   duration: number;
   /** 0..2, 1 = as designed. */
   strength: number;
+  /** Only on camera moves of a clip that was cut: how far the move has come at the first and the last frame of this piece (0..1), and the seconds that all of it takes. */
+  part?: { from: number; to: number; seconds: number };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -680,6 +682,8 @@ export interface TextContent {
   pin?: [x: number, y: number];
   /** The room it was given: how large its letters get at most, and the part of the frame's height it may take. Longer words are set smaller. */
   room?: { size: number; height: number };
+  /** What a table writes here in every copy, such as "Only {Price}". The title itself keeps its own words. See fill.ts. */
+  pattern?: string;
 }
 
 /**
@@ -1387,6 +1391,8 @@ export interface ScriptBeat {
   overlay: string;
   /** On the last beat: the words on the button. Left out, they are chosen when the ad is built, see ask.ts. Empty for no button. */
   button?: string;
+  /** A review from the product, by its id: it stands on a card, in the customer's own words, and the text on screen is the small line under the name. */
+  review?: string | null;
   /** What we see, written so it can be filmed or generated. */
   visual: string;
   shotId: string | null;

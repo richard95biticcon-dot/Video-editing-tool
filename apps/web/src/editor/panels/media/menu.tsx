@@ -8,7 +8,7 @@ import { giveToCopilot, openDocument } from '../../../documents/store';
 import { findMissing } from '../../../foreign/store';
 import { placeBoth } from '../../../record';
 import { getProject, useProjectStore } from '../../../state/project';
-import { writeLike } from '../../../studios/ads/state';
+import { bringScript, writeLike } from '../../../studios/ads/state';
 import { fileTakes } from '../../../takes/entries';
 import type { MenuEntry } from '../../../ui';
 import { openCameras } from '../../cameras/CamerasDialog';
@@ -97,6 +97,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     single && lost.length > 0 && { label: 'Use another file instead…', icon: <Unplug size={14} />, run: () => act.relink(single) },
     lost.length > 0 && 'line',
     single?.kind === 'document' && single.status === 'ready' && { label: 'Read it', icon: <BookOpenText size={14} />, shortcut: 'enter', run: () => openDocument(single.id) },
+    single?.kind === 'document' && single.status === 'ready' && getProject().kind === 'ad' && { label: 'Use it as a script…', icon: <FileText size={14} />, run: () => bringScript(single.id) },
     papers.length > 0 && { label: papers.length > 1 ? `Give ${papers.length} documents to the copilot` : 'Give it to the copilot', icon: <Sparkles size={14} />, tone: 'ai', run: () => giveToCopilot(papers.map((a) => a.id)) },
     place && { label: 'Add at the playhead', icon: <Plus size={14} />, ...(folders.length ? {} : { shortcut: 'enter' }), run: () => act.add(ids) },
     place && { label: 'Insert and push later clips', icon: <ArrowRightToLine size={14} />, run: () => act.add(ids, 'insert') },

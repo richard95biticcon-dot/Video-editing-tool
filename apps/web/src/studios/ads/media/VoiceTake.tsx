@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ensureTranscripts } from '../../../ai/actions';
 import { FreeVoice, MakeButton, NeedsKey, PlayAsset, useModel, useVoices, VoicePicker } from '../../../kit';
 import { clock } from '../../../lib/format';
+import { spokenPart } from '../../../record';
 import { showError } from '../../../state/app';
 import { endLive, liveEdit, run, useProject } from '../../../state/project';
 import { importFiles, pickAndImport, reportImport, whenUsable } from '../../../state/uploads';
@@ -11,7 +12,7 @@ import { Button, IconButton, Row, SliderNumber, Tip } from '../../../ui';
 import { isEarlierVoice } from '../craft/voices';
 import { useAd } from '../state';
 import { follow, setCard, type Card } from './card';
-import { isFilmed, setSpoken } from './film';
+import { isFilmed, measured, setSpoken } from './film';
 import { voiceIn, voiceNow, voiceRequest } from './requests';
 import { canSpeak, speak } from './speech';
 import { HearPart, TakeList } from './TakeList';
@@ -29,8 +30,10 @@ export function VoiceTake({ card }: { card: Card }) {
   const name = useVoiceName(model);
   // Out of a longer recording, only what is used of it is played and counted.
   const part = asset && asset.duration > 0 ? (isFilmed(card) ? { start: card.sourceIn, end: card.sourceOut ?? asset.duration } : voicePart(card, asset)) : null;
-  const take = (asset: Asset) => {
-    setCard(card, { voAssetId: asset.id });
+  const take = async (made: Asset) => {
+    const asset = (await measured(made.id)) ?? made;
+    const { start, end } = spokenPart(asset.duration, asset.silences);
+    setCard(card, { voAssetId: asset.id, voPart: start > 0 || end < asset.duration ? { assetId: asset.id, start, end } : null });
     // Captions and the timing of the picture come from the words in the recording.
     void ensureTranscripts([asset.id]).catch(showError);
   };
@@ -51,7 +54,7 @@ export function VoiceTake({ card }: { card: Card }) {
       )}
       <div className={css.actions}>
         <Recorder disabled={!words} name={`${card.name} take`} onTake={take} />
-        <Button size="sm" variant="ghost" icon={<Upload size={13} />} onClick={() => void pickAndImport({ accept: 'audio/*,video/*', role: 'voiceover' }).then(([a]) => a && take(a), reportImport)}>Upload</Button>
+        <Button size="sm" variant="ghost" icon={<Upload size={13} />} onClick={() => void pickAndImport({ accept: 'audio/*,video/*', role: 'voiceover' }).then(([a]) => a && take(a)).catch(reportImport)}>Upload</Button>
         {canSpeak() && words && <Tip label="With this computer's own voice. Free, only for listening, never in the ad."><Button size="sm" variant="ghost" icon={<Volume2 size={13} />} onClick={() => speak(words, ad.voice.speed)}>Read it to me</Button></Tip>}
       </div>
     </div>
@@ -88,7 +91,7 @@ export function VoiceChoice() {
 }
 
 /** Records the microphone. The browser asks for permission the first time. */
-export function Recorder({ name, disabled, onTake }: { name: string; disabled?: boolean; onTake: (asset: Asset) => void }) {
+export function Recorder({ name, disabled, onTake }: { name: string; disabled?: boolean; onTake: (asset: Asset) => Promise<void> }) {
   const [state, setState] = useState<'idle' | 'recording' | 'saving'>('idle');
   const [seconds, setSeconds] = useState(0);
   const recorder = useRef<MediaRecorder | null>(null);

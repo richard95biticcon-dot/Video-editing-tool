@@ -21,6 +21,15 @@ describe('which shots are meant', () => {
     expect(allShots({ logo: assets.logo })).toEqual([]);
   });
 
+  it('leaves out screenshots that only lie in the same folder', () => {
+    const more = { ...assets, map: file('map', { kind: 'image', name: 'Screenshot 2026-12-12 at 09.12.44.png' }), app: file('app', { role: 'screen-recording' }) };
+    expect(allShots(more)).toEqual(['a', 'b', 'c']);
+    expect(shotsIn(more, ['map', 'app', 'a', 'b'], ['folder'])).toEqual(['a', 'b']);
+    // Marked by hand it is wanted, and so it is when there is nothing else.
+    expect(shotsIn(more, ['map', 'a'], ['map', 'a'])).toEqual(['map', 'a']);
+    expect(allShots({ map: more.map, app: more.app, logo: assets.logo })).toEqual(['map', 'app']);
+  });
+
   it('tells files that were marked one by one from those that were marked together', () => {
     expect(markedOneByOne(project, ['c', 'a', 'b'], look)).toBe(true);
     expect(markedOneByOne(project, ['a', 'b', 'c'], look)).toBe(false);

@@ -3,11 +3,12 @@
  * buttons of the apps or on the captions, and the product is as large as that allows. Works in every shape of frame.
  */
 import { opaque, titleSize, wordsFit } from './boxes';
+import { cardSize, cardTemplate, cardTexts, cardWidth } from './cards';
 import { fitSize, refScale, type Size } from './layout';
 import { clearOf } from './readyScenes';
 import { isLogo } from './standing';
 import { clipEnd } from './timeline';
-import type { Area, Asset, Clip, Project, Sequence } from './types';
+import type { Area, Asset, CardContent, Clip, Project, Sequence } from './types';
 
 type Media = Pick<Project, 'assets' | 'brand' | 'kind' | 'ad' | 'clip'>;
 
@@ -17,7 +18,7 @@ export interface Shot {
   ground: Clip;
   product: Clip | null;
   logo: Clip | null;
-  /** From the top. */
+  /** From the top: titles, and graphics that were put among them when the shot was made, such as the card of a review. */
   lines: Clip[];
   button: Clip | null;
 }
@@ -28,8 +29,9 @@ export interface Seat {
   x: number;
   y: number;
   scale?: number;
-  /** Of a text. */
+  /** Of a text or a graphic. */
   width?: number;
+  /** Of a text. */
   size?: number;
 }
 
@@ -45,6 +47,8 @@ const LOGO = { side: 290, width: 0.46, height: 0.085 };
 const CLEARLY = 1.25;
 /** Letters never get smaller than this to go beside a product. */
 const SMALLEST = 38;
+/** And a graphic, whose letters stay as large as they are, no narrower. */
+const NARROWEST = 520;
 /** The words may get this much smaller when the product would come out smaller than `LEAST`, a fraction of the frame. */
 const SMALLER = [1, 0.86, 0.74, 0.62];
 const LEAST = 0.05;
@@ -93,7 +97,7 @@ export function shotAt(project: Media, seq: Sequence, frame: number): Shot | nul
   const above = visible.slice(at + 1).flatMap((t) => t.clips.filter((c) => c.enabled && mostly(c)));
   if (above.some((c) => c.note === 'shot-needed')) return null;
   const pictures = above.filter((c) => c.kind === 'image' && project.assets[c.assetId ?? ''] && canMove(c));
-  const texts = above.filter((c) => c.text && canMove(c)).sort((a, b) => a.transform.y - b.transform.y);
+  const texts = above.filter((c) => (c.text || (c.card && c.seat)) && canMove(c)).sort((a, b) => a.transform.y - b.transform.y);
   const button = texts.findLast(isButton) ?? null;
   // Over a film or a photo, other pictures are there for a reason of their own.
   return { ground, product: (ground.kind === 'solid' && pictures.find((c) => !isLogo(c, project))) || null, logo: pictures.find((c) => isLogo(c, project)) ?? null, lines: texts.filter((c) => c !== button), button };
@@ -145,9 +149,19 @@ export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
   };
   const logoHeight = logo ? Math.min(LOGO.height * frame.height, (LOGO.width * frame.width) / logo.shape, LOGO.side / Math.sqrt(logo.shape)) : 0;
 
+  /** A graphic among the words. Where it is narrower it gets taller. */
+  const graphic = (clip: Clip, card: CardContent, width: number) => {
+    const { scale } = restOf(clip);
+    const template = cardTemplate(card.template);
+    const share = round(Math.min(template ? cardWidth(template, seq) : card.width, width / scale / frame.width));
+    const size = cardSize({ ...card, width: share }, seq);
+    return { clip, width: (size.width / ref) * scale, height: (size.height / ref) * scale, fits: share * frame.width >= NARROWEST, shrunk: false, more: { width: share } };
+  };
+
   /** Words below each other in a column of this width: what they need, and where they stand once the column has its place. */
   const column = (width: number, clips: Clip[], smaller: number, most = Infinity) => {
     const set = clips.map((clip) => {
+      if (clip.card) return graphic(clip, clip.card, width);
       const { text } = clip;
       const { style } = text!;
       const { scale } = restOf(clip);
@@ -268,9 +282,9 @@ const close = (a: number, b: number): boolean => Math.abs(a - b) < 0.0005;
 
 /** Whether something still stands where it was put when its shot was arranged, or comes to rest there. Words may have grown there: the others make room for them. */
 function isSeated(clip: Clip): boolean {
-  const { seat, text } = clip;
+  const { seat, text, card } = clip;
   const { x, y, scale } = restOf(clip);
-  return !!seat && close(seat.x, x) && close(seat.y, y) && (text ? close(seat.width ?? text.width, text.width) : close(seat.scale, scale));
+  return !!seat && close(seat.x, x) && close(seat.y, y) && (text ? close(seat.width ?? text.width, text.width) : close(seat.scale, scale) && close(seat.width ?? 0, card?.width ?? 0));
 }
 
 export const shotParts = ({ product, logo, lines, button }: Shot): Clip[] => [product, logo, ...lines, button].filter((c) => c !== null);
@@ -298,6 +312,7 @@ export function needs(project: Media, seq: Sequence, shot: Shot): string {
   const { left, right, top, bottom } = clearOf(project, seq, shot.ground);
   const sizes = shotParts(shot).map((c) => {
     if (c.text) return `${c.text.text} ${roundedSize(titleSize(c, seq))}`;
+    if (c.card) return `${cardTexts(c.card).join(' ')} ${roundedSize(cardSize(c.card, seq))}`;
     const asset = project.assets[c.assetId ?? '']!;
     return `${c.assetId} ${roundedSize(asset)} ${partOf(asset, shot.ground) === WHOLE ? 'whole' : 'cut out'}`;
   });

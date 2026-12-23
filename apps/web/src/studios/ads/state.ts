@@ -102,6 +102,9 @@ export const openScript = (ad: AdWorkspace, scriptId: string | null): AdScript |
 /** From anywhere in the app: to a script that is built like this ad, or like one that is chosen there. The studio is loaded for it. */
 export const writeLike = (assetId?: string): void => void import('./borrow').then((m) => m.borrowFrom(assetId), showError);
 
+/** From anywhere in the app: to the window for a script that is written already, with a document in it or empty. */
+export const bringScript = (assetId?: string): void => void import('./ready').then((m) => m.openReady(assetId), showError);
+
 /** To a field of the product page, with the cursor in it. */
 export function goToField(field: ProductField): void {
   setOpen({ field });

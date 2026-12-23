@@ -107,6 +107,8 @@ export interface UploadOptions {
   path?: string;
   role?: AssetRole;
   binId?: string | null;
+  /** The picture that this one was cut out of in the browser, what did it, and where somebody clicked. */
+  cutOut?: { of: string; model?: string; points?: string };
   onProgress?: (fraction: number) => void;
   signal?: AbortSignal;
 }
@@ -171,8 +173,10 @@ export const api = {
   /** Copies the media it needs into the project. */
   useFromShelf: (id: string, projectId: string) => call<ShelfUse>('POST', `/api/shelf/${id}/use`, { projectId }),
 
-  upload: (projectId: string, file: File | Blob, name: string, options: UploadOptions = {}) =>
-    upload(`${p(projectId)}/assets${query({ name, path: options.path, role: options.role, binId: options.binId })}`, file, options),
+  upload: (projectId: string, file: File | Blob, name: string, options: UploadOptions = {}) => {
+    const { path, role, binId, cutOut: { of: cutOf, ...by } = {} } = options;
+    return upload(`${p(projectId)}/assets${query({ name, path, role, binId, cutOf, ...by })}`, file, options);
+  },
   importUrl: (projectId: string, body: { url: string; name?: string; role?: AssetRole; binId?: string | null }) => call<ImportResult>('POST', `${p(projectId)}/assets/url`, body),
   /** `into`: the folder of the library that it goes into. */
   linkPath: (projectId: string, path: string, into?: string) => call<ImportResult>('POST', `${p(projectId)}/assets/link`, { path, ...(into ? { into } : {}) }),

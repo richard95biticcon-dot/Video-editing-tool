@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { retimeWords, wordsText } from '../captions';
 import { changeCard, rewriteCard } from '../cards';
-import { fieldKey, fieldsOf, pictureNamed, readRow, writeLines, writeRow } from '../fill';
+import { fieldKey, fieldsOf, pictureNamed, readRow, spokenValues, writeLines, writeRow } from '../fill';
 import { picturesOn } from '../readyScenes';
 import { allClips, findClip } from '../timeline';
 import type { Clip, Sequence } from '../types';
@@ -28,8 +28,9 @@ function writeClip(clip: Clip, row: ReadonlyMap<string, string>): string[] {
     return done.text;
   };
   if (clip.text) {
-    const text = write(clip.text.text);
-    if (text !== clip.text.text) Object.assign(clip, { name: text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60), text: { ...clip.text, text } });
+    const { pattern, ...own } = clip.text;
+    const text = write(pattern ?? own.text);
+    if (pattern !== undefined || text !== own.text) Object.assign(clip, { name: text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60), text: { ...own, text } });
   }
   if (clip.caption) {
     const [before, text] = [wordsText(clip.caption.words), write(wordsText(clip.caption.words))];
@@ -104,7 +105,7 @@ export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonl
 export const fillCommands = [
   command({
     name: 'set_column', title: 'Picture from a table', group: 'clip',
-    description: 'Marks pictures or videos that fill_table swaps for each row, by the name of the column that holds the file names. The clip of a scene stands for the pictures on it. null takes the mark off. Texts need no mark: write {price} into them.',
+    description: 'Marks pictures or videos that fill_table swaps for each row, by the name of the column that holds the file names. The clip of a scene stands for the pictures on it. null takes the mark off. Texts get theirs with set_text, as pattern.',
     input: z.object({ clipIds, column: z.string().trim().min(1).max(60).nullable() }),
     run(ctx, input) {
       const at = (id: string, clip: Clip) => picturesOn(ctx.project, clip).some((piece) => piece.id === id);
@@ -113,7 +114,7 @@ export const fillCommands = [
         const on = allClips(ctx.seq).find(({ clip }) => clip.id !== id && at(id, clip))?.clip.id;
         const { clip } = ctx.clip(on ?? id);
         const pictures = picturesOn(ctx.project, clip).filter((piece) => !on || piece.id === id);
-        if (!pictures.length) throw new CommandError(`"${clip.name}" is not a picture or video.`, clip.text ? 'Write the field into the text instead, e.g. "Only {price}".' : 'Choose a clip that shows a picture.');
+        if (!pictures.length) throw new CommandError(`"${clip.name}" is not a picture or video.`, clip.text ? 'Give the text a pattern instead, e.g. "Only {price}", with set_text.' : 'Choose a clip that shows a picture.');
         for (const piece of pictures) {
           if (input.column === null) delete piece.column;
           else piece.column = input.column;
@@ -125,7 +126,7 @@ export const fillCommands = [
 
   command({
     name: 'fill_table', title: 'Fill from a table', group: 'sequence',
-    description: 'Makes one copy of a timeline for every row of a table: an ad for each product, price, city or person. First write fields in curly brackets into the texts of the original, such as "Only {price}", and mark the pictures that change with set_column. What is spoken stays the same in all of them. The original stays as it is, and update_versions brings later changes of it into the copies.',
+    description: 'Makes one copy of a timeline for every row of a table: an ad for each product, price, city or person. First say with set_text what the texts become, with fields in curly brackets: pattern "Only {price}" where the original goes on showing "Only $79". Mark the pictures that change with set_column. What is spoken stays the same in all of them. The original stays as it is, and update_versions brings later changes of it into the copies.',
     input: z.object({
       sequenceId: z.string().optional().describe('The original. Left out: the open one.'),
       rows: z.array(z.record(z.string().max(200), z.union([z.string().max(5000), z.number()]))).min(1).describe('The rows by the names of their columns, e.g. { "Name": "Halden 28", "Price": "$79", "Photo": "halden-28.jpg" }. At most 60. A picture is a media id or a file name in the library.'),
@@ -168,6 +169,8 @@ export const fillCommands = [
         return [{ sequenceId: copy.id, name: copy.name, ...(gaps.length ? { gaps } : {}) }];
       });
       if (!made.length) throw new CommandError('No row of the table has anything that goes into this one.', `It needs values for ${fields.map((f) => `{${f.name}}`).join(', ')}.`);
+      const said = spokenValues(source).map((value) => `"${value}"`).join(' and ');
+      if (said) ctx.note(`The voice says ${said} in ${made.length > 1 ? 'all of them' : 'it too'}. Give that line another voice there, or take it out.`);
       return { sequences: made };
     },
   }),

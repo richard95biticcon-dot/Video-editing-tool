@@ -25,7 +25,7 @@
 .moods ul {
   width: 100%;
   display: grid;
-  gap: 8px;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -35,7 +35,25 @@
   align-items: center;
   gap: 6px;
 }
-.moods li > div {
+.moods li > button[aria-pressed] {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  text-align: left;
+  color: var(--text-3);
+  border-radius: var(--radius);
+}
+.moods li > button[aria-pressed]:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--bg-2);
+}
+.moods li > button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.moods li span {
   flex: 1;
   display: grid;
 }
@@ -45,6 +63,7 @@
 }
 .moods b {
   font-weight: 550;
+  color: var(--text);
 }
 .moods small,
 .moods p {

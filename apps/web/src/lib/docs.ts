@@ -227,7 +227,7 @@ export function blocksOf(text: string): Block[] {
   const blocks: Block[] = [];
   let last: Block | undefined;
   const add = (block: Block) => void blocks.push((last = block));
-  for (const line of text.split('\n')) {
+  for (const line of tidy(text).split('\n')) {
     const page = PAGE.exec(line)?.[1];
     const [, heading] = /^#{1,6} +(.+)/.exec(line) ?? [];
     const [, item] = /^\s*[-*] +(.+)/.exec(line) ?? [];

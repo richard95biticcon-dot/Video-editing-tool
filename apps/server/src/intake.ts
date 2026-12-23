@@ -1,5 +1,5 @@
 /** The ways media gets into a project: uploads, folders, links to files on this computer, addresses on the web and cut-outs. */
-import { clockTime, fileStem, isId, makeAsset, makeId, TIMELINE_FILES, timelineFormat, timelineName, type Asset, type AssetRole, type Bin, type Cue, type FilesThere, type ImportResult, type LayerPlace, type LookBody, type MediaRights, type TimelineFile, type TranscriptWord } from '@cutroom/core';
+import { clockTime, fileStem, isId, makeAsset, makeId, TIMELINE_FILES, timelineFormat, timelineName, type Asset, type AssetRole, type Bin, type Capability, type Cue, type FilesThere, type ImportResult, type LayerPlace, type LookBody, type MediaRights, type TimelineFile, type TranscriptWord } from '@cutroom/core';
 import { mkdir, readdir, readFile, realpath, rm, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, dirname, extname, isAbsolute, join } from 'node:path';
@@ -30,6 +30,8 @@ export interface Arrival {
   /** What is known about a picture that comes out of another file of the project. */
   layer?: LayerPlace;
   rights?: MediaRights;
+  /** The picture of the project that it was cut out of in the browser, and how. */
+  cutOut?: MadeBy & { of: string };
 }
 
 type Response = Awaited<ReturnType<SafeFetch>>;
@@ -81,6 +83,9 @@ interface MadeBy {
   model?: string | undefined;
   points?: string | undefined;
 }
+/** How a cut-out remembers what it was made from, so that it is known as one of that. */
+const madeHere = (capability: Capability, of: string, { model = 'background removal in the browser', points }: MadeBy, part?: Part): NonNullable<Asset['ai']> =>
+  ({ provider: 'local', model, capability, ...(part || points ? { params: { ...part, ...(points ? { points } : {}) } } : {}), sourceAssetIds: [of] });
 
 export class Intake {
   /** Bins made for folders. Several files of one folder arrive before the browser has saved the first bin. */
@@ -214,7 +219,7 @@ export class Intake {
 
   // -------------------------------------------------------------------------------------------------------------------
 
-  private async addCutout(projectId: string, source: AssetRecord, matte: string, name?: string, part?: Part, { model = 'background removal in the browser', points }: MadeBy = {}): Promise<Asset> {
+  private async addCutout(projectId: string, source: AssetRecord, matte: string, name?: string, part?: Part, by: MadeBy = {}): Promise<Asset> {
     const id = makeId('ast');
     const [from, to] = [this.library.folder(projectId, source.asset.id), this.library.folder(projectId, id)];
     await mkdir(to, { recursive: true });
@@ -233,7 +238,7 @@ export class Intake {
       ...source, files, clear: true, edition: 0,
       asset: {
         ...facts, id, name: tidyName(name || `${asset.name.replace(/\.[^.]+$/, '')} cut-out`), createdAt: Date.now(), hasAlpha: true, role: 'cutout', status: 'ready', thumbs,
-        ai: { provider: 'local', model, capability: 'remove-video-background', ...(part || points ? { params: { ...part, ...(points ? { points } : {}) } } : {}), sourceAssetIds: [asset.id] },
+        ai: madeHere('remove-video-background', asset.id, by, part),
       },
     });
   }
@@ -253,6 +258,7 @@ export class Intake {
         kind: 'video', ...('audio' in facts ? describe(facts, info.size, { name }) : { ...facts.asset, sizeBytes: info.size }), id, name, status: 'processing',
         binId: bins.at(-1)?.id ?? arrival.binId ?? null, ...(arrival.role ? { role: arrival.role } : {}), ...(linked ? { linkedPath: file } : {}),
         ...(arrival.layer ? { layer: arrival.layer } : {}), ...(arrival.rights ? { rights: arrival.rights } : {}),
+        ...(arrival.cutOut ? { ai: madeHere('remove-background', arrival.cutOut.of, arrival.cutOut) } : {}),
       });
       const record: AssetRecord = {
         asset, files: { original: stored }, edition: 0, bins, ...('audio' in facts ? { facts } : {}),

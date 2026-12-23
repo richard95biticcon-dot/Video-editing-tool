@@ -1,4 +1,4 @@
-import { closingWords, type AdScript, type BeatTime, type ScriptBeat } from '@cutroom/core';
+import { authorIn, closingWords, reviewOf, type AdScript, type BeatTime, type ScriptBeat } from '@cutroom/core';
 import { getShot, ROLE_CRAFT, SHOTS, type Beat, type BeatRole } from '@cutroom/core/marketing';
 import { ArrowDown, ArrowUp, AudioLines, Clock, Copy, MoreHorizontal, OctagonAlert, Plus, Sparkles, Trash2, TriangleAlert } from 'lucide-react';
 import { memo } from 'react';
@@ -46,6 +46,19 @@ function ClosingButton({ script, beat }: { script: AdScript; beat: ScriptBeat })
         Button
         <input value={beat.button ?? closingWords(beat, script, { product, brand }).button} placeholder="No button" maxLength={40} onChange={(e) => onChange(e.target.value)} onBlur={onDone} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); e.stopPropagation(); }} />
       </label>
+    </Tip>
+  );
+}
+
+/** A customer's words on a card, for as long as the beat. Only a review that the product has can be chosen. */
+function ReviewChoice({ script, beat }: { script: AdScript; beat: ScriptBeat }) {
+  const { proof } = useProject((p) => p.ad.product);
+  const reviews = proof.filter((p) => p.kind === 'testimonial' && p.text.trim());
+  if (!reviews.length) return null;
+  const options = reviews.map(({ id, text, source }) => ({ value: id, label: [authorIn(source), text].filter(Boolean).join(': '), about: source }));
+  return (
+    <Tip label="Shows a review on a card. The text above it is then the small line under the name">
+      <span><Select className={css.shot!} label="Review on a card" value={reviewOf({ proof }, beat.review)?.id ?? null} placeholder="Review on a card" options={beat.review ? [{ value: '', label: 'No card' }, ...options] : options} onChange={(review) => run('set_beat', { scriptId: script.id, beatId: beat.id, review: review || null })} /></span>
     </Tip>
   );
 }
@@ -109,7 +122,7 @@ export const BeatRow = memo(function BeatRow({ script, beat, time, index, concer
       </div>
       <div className={css.shown}>
         <EditText bare single label={`${nameOf(beat)}, text on screen`} value={beat.overlay} placeholder={wanted.overlay} {...beatText(script, beat, 'overlay')} />
-        {beat.role === 'cta' && <ClosingButton script={script} beat={beat} />}
+        {beat.role === 'cta' ? <ClosingButton script={script} beat={beat} /> : beat.role !== 'hook' && <ReviewChoice script={script} beat={beat} />}
       </div>
       <div className={css.seen}>
         <EditText bare label={`${nameOf(beat)}, what we see`} value={beat.visual} placeholder={getShot(beat.shotId ?? '')?.description ?? 'What we see'} {...beatText(script, beat, 'visual')} />

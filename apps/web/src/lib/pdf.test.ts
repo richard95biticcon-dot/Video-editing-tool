@@ -30,6 +30,20 @@ describe('the words of a page', () => {
     expect(await read(`${row(700, [72, 'Still'], [115, 'hot'], [144, 'at'], [166, 'four'])} ${row(686, [72, 'in'], [94, 'the'], [123, 'cup'], [152, 'today'])}`, { font: EVEN })).not.toContain('\t');
   });
 
+  it('keeps the rows of a table together whose cells have several lines, cell after cell or line after line', async () => {
+    const at = (x: number, y: number, text: string) => `BT /F1 10 Tf ${x} ${y} Td (${text}) Tj ET`;
+    const head = [at(72, 700, 'Time'), at(140, 700, 'Picture'), at(300, 700, 'Words')];
+    const first = [at(72, 680, '0-3 s'), at(140, 680, 'A cold cup on a desk in'), at(140, 668, 'the morning'), at(300, 680, 'VO: Is it cold again?'), at(300, 668, 'SFX: a sigh')];
+    const third = [at(72, 628, '6-9 s'), at(140, 628, 'Steam'), at(300, 628, 'This one stays hot until'), at(300, 616, 'four.')];
+    const table = 'Time\tPicture\tWords\n0-3 s\tA cold cup on a desk in the morning\tVO: Is it cold again?\vSFX: a sigh\n3-6 s\t\tMine is.\n6-9 s\tSteam\tThis one stays hot until four.';
+    const second = [at(72, 648, '3-6 s'), at(300, 648, 'Mine is.')];
+    expect(await read([...head, ...first, ...second, ...third].join(' '), { font: EVEN })).toBe(table);
+    const byLine = [first[0], first[1], first[3], first[2], first[4]];
+    expect(await read([...head, ...byLine, ...second, ...third].join(' '), { font: EVEN })).toBe(table);
+    // Two texts side by side are no table.
+    expect(await read([at(72, 700, 'The first text goes on'), at(72, 688, 'for two lines.'), at(300, 700, 'The second one stands'), at(300, 688, 'beside it.')].join(' '), { font: EVEN })).toBe('The first text goes on\nfor two lines.\n\nThe second one stands\nbeside it.');
+  });
+
   it('closes titles whose letters are set apart', async () => {
     const set = (letters: string) => [...letters].map((c, i) => (c === ' ' ? '' : `BT /F1 12 Tf ${72 + i * 11} 700 Td (${c}) Tj ET`)).join(' ');
     expect(await read(set('BRAND GUIDE'), { font: EVEN })).toBe('BRAND GUIDE');

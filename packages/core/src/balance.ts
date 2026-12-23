@@ -50,6 +50,16 @@ export interface Balance {
   faint: Clip[];
 }
 
+/** Makes the voices of a new video equally loud, as balancing would. `by` is what each is turned up or down, and `loudness` what it has then. */
+export function levelVoices(voices: readonly Pick<Asset, 'loudness'>[]): { by: number; loudness?: number }[] {
+  const to = Math.max(LOWEST_VOICE, Math.min(VOICE, ...voices.flatMap((v) => (v.loudness === undefined ? [] : v.loudness + MOST))));
+  return voices.map(({ loudness }) => {
+    if (loudness === undefined) return { by: 0 };
+    const by = Math.abs(to - loudness) < HEARD ? 0 : Math.round((to - loudness) * 10) / 10;
+    return { by, loudness: loudness + by };
+  });
+}
+
 /** Decibels for music that starts out beside these voices: as far below them as after balancing. The lower one while somebody speaks is up to its track. */
 export function musicBeside(music: Pick<Asset, 'loudness'>, voices: readonly Pick<Asset, 'loudness'>[]): number {
   if (!voices.length) return 0;

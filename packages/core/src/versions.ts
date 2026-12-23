@@ -1,4 +1,5 @@
 /** Which timelines belong together, and what of one can go into another. */
+import { fieldKey, fieldsOf } from './fill';
 import { clipEnd, sequenceDuration } from './timeline';
 import type { Project, Sequence } from './types';
 
@@ -82,7 +83,12 @@ export function whyNoBody(from: Sequence, to: Sequence): string | null {
 export function whyNotAgain(project: Timelines, from: Sequence, to: Sequence): string | null {
   if (otherLanguage(from, to)) return otherLanguage(from, to);
   // It is filled in again with its own row, so the shape does not matter.
-  if (to.row && !from.row) return lineOf(project, to).includes(from.id) ? null : `"${to.name}" was not filled from "${from.name}".`;
+  if (to.row && !from.row) {
+    if (!lineOf(project, to).includes(from.id)) return `"${to.name}" was not filled from "${from.name}".`;
+    const places = new Set(fieldsOf(from, project).map((f) => fieldKey(f.name)));
+    const lost = Object.entries(to.row).find(([name, value]) => value && !places.has(fieldKey(name)));
+    return lost ? `"${lost[1]}" would be lost in "${to.name}", because "${from.name}" has no place for {${lost[0]}} any more. Write it into a text there, in "Fill from a table".` : null;
+  }
   if (!sameRow(from, to)) return `"${from.name}" and "${to.name}" hold different rows of a table.`;
   if (sameShape(from, to)) return `"${to.name}" has the same shape as "${from.name}", so it would only become a copy of it.`;
   return from.variant && to.variant && !sameTag(from, to) ? `"${to.name}" is another ad, not another shape of "${from.name}".` : null;
