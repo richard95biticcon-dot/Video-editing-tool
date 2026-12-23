@@ -29,7 +29,7 @@ In *The Great Good Place*, sociologist Ray Oldenburg described the **third place
 - **Regulars.** A core of familiar faces sets the tone and makes newcomers feel the place is alive.
 - **Conversation is the main activity.** People come to talk, not to consume a programme.
 
-Oldenburg was writing about physical places. He was not giving advice on software, and applying him online takes translation.
+Oldenburg was writing about physical places, so applying him online takes translation.
 
 ## The Upgrade
 
@@ -46,9 +46,9 @@ Each quality becomes a layout rule once you ask what would destroy it online.
 
 **Launch rule.** Open with three spaces at most: a home base for conversation, a start-here space for orientation, and announcements. Everything else waits.
 
-**Add rule.** Create a new space only when both are true: one topic has made up roughly a third of home-base posts for three weeks running, and at least two members have complained it is crowding out other things or asked for a dedicated place. A request alone does not count. People ask for rooms they will not use.
+**Add rule.** Create a new space only when both are true: one topic has made up roughly a third of home-base posts for three weeks running, and at least two members have complained it is crowding out other things or asked for a dedicated place. People ask for rooms they will not use.
 
-**Retire rule.** Any space with fewer than four posts from members (not you) in 30 days gets archived, and you say so publicly, pointing its topic back to the home base. Archiving a room is tidying, not failure.
+**Retire rule.** Any space with fewer than four posts from members (not you) in 30 days gets archived, and you say so publicly, pointing its topic back to the home base.
 
 ### The platform checklist
 
@@ -63,7 +63,7 @@ Features change every quarter, so judge a platform on things that do not.
 
 Score each criterion 0, 1 or 2 and multiply by its weight. Then apply one veto: **a platform that scores 0 on contact ownership is disqualified unless you collect emails yourself at the door.** If the platform changes its rules, raises its prices or closes, the email list is the community. Everything else can be rebuilt.
 
-There is a real trade-off between habit and ownership. Tools members already use daily often give you the least control, and tools that give you full control often require a new habit. The usual answer is to accept the habit-friendly tool and fix ownership yourself with a sign-up form.
+Habit and ownership often pull apart: the tools members use daily tend to give you the least control. The usual answer is to accept the habit-friendly tool and fix ownership yourself with a sign-up form.
 
 ## How to Apply It
 
@@ -84,13 +84,10 @@ She archives those five with a short note, merges questions, wins and the leftov
 
 On platform, her chat app scores 2 on member habit, 1 on gating, 0 on contact ownership and 1 on export. The veto applies. Rather than migrate, she adds a join form that collects an email and consent before sending the invite link, and exports the member list on the first of each month.
 
-A month later the home base shows several new threads a day, and a new member's first view is a room where people are talking.
-
 ## Common Mistakes
 
 - **Building rooms for the community you hope to have.** Empty spaces advertise absence. Build for the conversation that exists this month.
 - **Adding a room because one person asked.** Check the feed. If the topic is not crowding anything, the request is a preference, not a need.
-- **Letting announcements take over the home base.** Members stop posting in a space that reads like a noticeboard. Give your broadcasts their own corner.
 - **Choosing a platform from a feature comparison.** Features get copied and removed. Score habit, gating, ownership and export.
 - **Assuming you can always export later.** Test it now, while leaving is hypothetical.
 

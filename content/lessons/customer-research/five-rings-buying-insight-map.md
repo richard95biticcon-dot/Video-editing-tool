@@ -22,7 +22,7 @@ For a purchase that takes weeks and involves more than one person, knowing who t
 
 ## The Baseline
 
-In *Buyer Personas*, Adele Revella argues that the profile part of a persona is the least useful part. What marketers need is insight into the buying decision itself, and she organizes it into five rings:
+In *Buyer Personas*, Adele Revella argues that a profile of the buyer is not enough on its own. What marketers need is insight into the buying decision itself, and she organizes it into five rings:
 
 | Ring | What it captures |
 | --- | --- |
@@ -105,7 +105,7 @@ The owner assigns three pieces of work. A one-page switchover plan showing the m
 ## Common Mistakes
 
 - **Interviewing only customers.** Recruit lost and no-decision evaluators, even if it takes an incentive and more outreach.
-- **Accepting "price" as the reason.** It is the polite exit line. Ask what they compared and what would have had to be true.
+- **Accepting "price" as the reason.** It is often the polite exit line. Ask what they compared and what would have had to be true.
 - **Mapping one person as the whole account.** Record who triggered, evaluated and could veto, and which worry belonged to whom.
 - **Scoring coverage generously.** An answer buried in a proposal the buyer never reached is a 1 at best.
 

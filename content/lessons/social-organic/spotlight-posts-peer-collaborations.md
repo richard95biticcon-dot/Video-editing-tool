@@ -11,7 +11,7 @@ objectives:
   - "Publish a feature that credits the person correctly and represents their work accurately"
   - "Propose a fair collaboration to a peer and measure the followers it brings from their audience"
 builds_on:
-  - "Amanda Natividad (SparkToro) — permissionless co-marketing: feature someone's work without asking first, in a way they are glad to amplify"
+  - "Amanda Natividad (SparkToro), with Corey Haines — permissionless co-marketing: feature someone's work without asking first, in a way they are glad to amplify"
 tags: ["collaboration", "co-marketing", "spotlight-posts", "tagging", "audience-overlap"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ The fastest honest way to reach a new audience is to make something good about a
 
 ## The Baseline
 
-Amanda Natividad of SparkToro named this approach permissionless co-marketing. Traditional co-marketing needs a pitch, a yes, and weeks of coordination, which small accounts rarely get from anyone. Her alternative is to skip the request. You create a piece that showcases someone else's work, such as a breakdown of what they did well, a curated set of their best ideas or a case study of their method, and you make it good enough that amplifying it is an easy decision for them.
+Amanda Natividad of SparkToro popularized this approach as permissionless co-marketing, a term she says she and marketer Corey Haines coined together in a podcast conversation. Traditional co-marketing needs a pitch, a yes, and weeks of coordination, which small accounts rarely get from anyone. Her alternative is to skip the request. You create a piece that showcases someone else's work, such as a breakdown of what they did well, a curated set of their best ideas or a case study of their method, and you make it good enough that amplifying it is an easy decision for them.
 
 The feature has to stand as useful content for your own audience first. Any amplification is a bonus that follows from quality and goodwill, and nobody owes it to you.
 
@@ -55,7 +55,7 @@ Feature only candidates who score 5 or 6, and never anyone with a 0 on admiratio
 [ ] My own analysis is at least half the post
 ```
 
-The fifth box is the line that matters most. A spotlight is your commentary on public work. Wording that suggests a partnership which does not exist is deception, and it costs you the relationship.
+The fifth box is the line that matters most, and it is a caution Natividad's own guidance includes. A spotlight is your commentary on public work. Wording that suggests a partnership which does not exist is deception, and it costs you the relationship.
 
 ### 3. The step up to agreed collaborations
 

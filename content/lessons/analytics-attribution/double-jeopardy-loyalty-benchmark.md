@@ -60,7 +60,7 @@ Competitor loyalty data is hard to get, and you should say how rough yours is. W
 
 ### Rule 3: Know where the benchmark does not fit
 
-The evidence for double jeopardy comes mainly from categories where people buy from several brands over time, such as groceries, personal care and retail. Apply it cautiously in:
+Double jeopardy was first documented, and is most thoroughly documented, in categories where people buy from several brands over time, such as groceries, personal care and retail. Sharp and his colleagues report the pattern in services and subscription-type markets too, where it shows up as differences in defection. Even so, apply the benchmark cautiously in:
 
 - **Subscription and contract businesses**, where a customer typically holds one supplier at a time and repeat behaviour is shaped by contract length, billing terms and the hassle of switching. Compare churn with similar plans instead.
 - **Very young brands**, where every customer is recent and repeat rates have not matured.

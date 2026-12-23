@@ -22,9 +22,9 @@ An interview that lives only in a recording nobody rewatches has taught your tea
 
 ## The Baseline
 
-In *Continuous Discovery Habits*, Teresa Torres recommends an **interview snapshot**: a single page produced right after each customer conversation. It typically holds a few quick facts about the person, a memorable quote, a simple map of the story they told, and the needs and insights the interviewer heard. Synthesizing straight away stops interviews piling up unprocessed, and a consistent format lets absent teammates absorb a call quickly and compare several side by side.
+In *Continuous Discovery Habits*, Teresa Torres recommends an **interview snapshot**: a single page produced right after each customer conversation. It typically holds a few quick facts about the person, a memorable quote, a simple map of the story they told, and the opportunities (her word for unmet needs, pain points and desires) and insights the interviewer heard. Synthesizing straight away stops interviews piling up unprocessed, and a consistent format lets absent teammates absorb a call quickly and compare several side by side.
 
-It was designed for product teams deciding what to build, so it centres on the unmet need, in the team's words.
+It was designed for product teams deciding what to build, so it centres on opportunities to act on and keeps a single quote.
 
 ## The Upgrade
 

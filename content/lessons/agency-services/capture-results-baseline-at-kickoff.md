@@ -101,9 +101,9 @@ If yield is low, check which part failed: no baseline, no check-in, or no permis
 
 ## Worked Example
 
-*Hypothetical practice; numbers are illustrative.* Marlow Advisory coaches newly promoted engineering directors at mid-sized software companies. Eleven engagements were completed last year and two produced anything publishable: a proof yield of 18 percent. Nothing had been recorded, and most employers would not allow names.
+*Hypothetical practice; numbers are illustrative.* Ashgrove Coaching coaches newly promoted engineering directors at mid-sized software companies. Eleven engagements were completed last year and two produced anything publishable: a proof yield of 18 percent. Nothing had been recorded, and most employers would not allow names.
 
-For a new six-month engagement with a director and her sponsor, the chief technology officer, Marlow runs the pipeline. The agreed objective is that the director's team ships planned work without the sponsor stepping in. Direct measurement of leadership is not possible, so Fallback A applies. The snapshot records two proxies from the last quarter: the sponsor was pulled into nine team-level decisions, and four of twelve planned items shipped on schedule. It also records the sponsor's own description of the situation and one outside factor, a hiring freeze.
+For a new six-month engagement with a director and her sponsor, the chief technology officer, Ashgrove runs the pipeline. The agreed objective is that the director's team ships planned work without the sponsor stepping in. Direct measurement of leadership is not possible, so Fallback A applies. The snapshot records two proxies from the last quarter: the sponsor was pulled into nine team-level decisions, and four of twelve planned items shipped on schedule. It also records the sponsor's own description of the situation and one outside factor, a hiring freeze.
 
 The sponsor ticks the anonymized option. Check-ins are booked for 30 and 90 days after the final session.
 
@@ -124,18 +124,18 @@ Open your kickoff agenda and your agreement template. Add the baseline snapshot 
 ## Quiz
 
 ### Q1. A project ended three months ago and the client says things are much better, but no starting numbers were recorded. What is the most honest usable proof?
-- [ ] Estimate the starting numbers and present the improvement as a percentage
+- [ ] Estimate the starting numbers from memory and present the improvement as a percentage
 - [ ] Publish nothing, because unmeasured results are worthless
-- [x] Capture a dated statement from the client describing what changed, labelled as their observation
+- [x] Capture a dated statement from the client, labelled as their observation
 - [ ] Use the average improvement from your other clients
 
 **Why:** A client-observed change, in their words and labelled as such, is real evidence. Invented baselines and borrowed averages are not.
 
 ### Q2. When is the best moment to agree whether you may publish a client's results?
-- [ ] At the final presentation, when enthusiasm is highest
+- [ ] At the final presentation, when the client's enthusiasm for the work is at its highest
 - [ ] Three months after delivery, once results are proven
 - [ ] Only if the client offers
-- [x] In the agreement before work starts, with the final wording still subject to their approval
+- [x] In the agreement before work starts, with final wording subject to approval
 
 **Why:** Agreed up front it is routine paperwork with options; raised afterwards it becomes a favour, and often stalls.
 

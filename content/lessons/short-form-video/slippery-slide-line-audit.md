@@ -22,13 +22,13 @@ A viewer decides whether to keep watching many times in one short video, not onc
 
 ## The Baseline
 
-Joseph Sugarman wrote long mail-order advertisements that people read to the end, and in *The Adweek Copywriting Handbook* he explains how. He argues that the first sentence of an advertisement has a single purpose, which is to get the second sentence read, and the second exists to get the third read. He calls the result a **slippery slide**: once a reader starts, the copy should be so easy and so compelling to continue that stopping takes more effort than carrying on.
+In *The Adweek Copywriting Handbook*, the mail-order copywriter Joseph Sugarman argues that the first sentence of an advertisement has a single purpose, which is to get the second sentence read, and the second exists to get the third read. He calls the result a **slippery slide**: once a reader starts, the copy should be so easy and so compelling to continue that stopping takes more effort than carrying on.
 
-His tools were short opening sentences, a steady flow from one thought to the next, and what he called seeds of curiosity: small promises at the end of a paragraph that something worth reading is about to arrive.
+His tools included short opening sentences and what he called seeds of curiosity: small promises at the end of a paragraph that something worth reading is about to arrive.
 
 ## The Upgrade
 
-Sugarman's slide was built for the page. A reader who hits a dull sentence can skim past it. A viewer cannot skim your voice, so a dull spoken line costs its full length, and the only way past it is to swipe away. The principle needs a stricter, line-level test, plus checks for problems that only exist when a script is spoken.
+Sugarman's slide was built for the page. A reader who hits a dull sentence can skim past it. A viewer cannot skim your voice, so a dull spoken line costs its full length, and the only way past it is to swipe away. The principle needs a stricter, line-level test.
 
 ### The line audit
 
@@ -54,17 +54,17 @@ Every X line is cut or rewritten until it earns a tag. Two further rules keep th
 
 ### The read-aloud timing pass
 
-A script can pass the audit on paper and still stall when spoken. Read it aloud at filming pace with a stopwatch running and write the time next to each line. Then flag any stretch where the viewer gets no new information, no new question and no change on screen. As a starting rule of thumb, treat about five seconds as the limit, and tighten or loosen it once you see how your own videos hold. Every flagged stretch gets one fix: cut it, split it, or put a visual change on it.
+A script can pass the audit on paper and still stall when spoken. Read it aloud at filming pace with a stopwatch and write the time next to each line. Flag any stretch where the viewer gets no new information, no new question and no change on screen. As a starting rule of thumb, treat about five seconds as the limit, and adjust it once you see how your own videos hold. Each flagged stretch gets one fix: cut it, split it, or put a visual change on it.
 
 ## How to Apply It
 
-1. **Write the script as one sentence per line.** If you speak from bullet points, record a take and transcribe it first.
-2. **Tag every line** N, Q, P or X. When you hesitate between N and X, ask whether a viewer would miss the line if it vanished.
+1. **Write the script as one sentence per line.** If you speak from bullet points, record a take and transcribe it.
+2. **Tag every line** N, Q, P or X. When unsure between N and X, ask whether a viewer would miss the line.
 3. **Cut or rewrite every X.** Start with the first three lines, where throat-clearing gathers.
-4. **Match questions to payoffs.** Draw a line from each Q to its P. Delete or answer any Q with no partner.
-5. **Move stakes up.** Find the line that says why this matters and place it before any explanation.
-6. **Run the timing pass.** Read aloud, note the time per line, flag slow stretches, fix each one.
-7. **Count the result.** Record lines before and after, and the total read time. Keep both scripts for comparison.
+4. **Match questions to payoffs.** Delete or answer any Q with no partner.
+5. **Move stakes up,** above any explanation.
+6. **Run the timing pass** and fix each flagged stretch.
+7. **Record the result:** lines before and after, and total read time.
 
 ## Worked Example
 
@@ -101,7 +101,6 @@ Read aloud, the first draft runs about 27 seconds and the rewrite about 19. The 
 - **Tagging generously.** "It is really important to get this right" feels like information. It is an X. Ask what the viewer now knows that they did not.
 - **Adding questions you never answer.** Teasing something to hold attention and then not delivering trains viewers to distrust your next hook. Every Q gets a P in the same video.
 - **Cutting until the script is breathless.** The audit removes lines, not pauses. A beat of silence before a payoff is doing a job. Keep it.
-- **Auditing the paper and skipping the read.** Sentences that look short can take a long time to say. Only the stopwatch shows you.
 - **Treating context as the enemy.** A line of context that makes the next line make sense is an N. Keep it, and place it after the stakes.
 
 ## Action Step

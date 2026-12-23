@@ -11,7 +11,7 @@ objectives:
   - "Classify first-thought events into five trigger types and mark how each can be observed"
   - "Calculate trigger coverage for new buyers and decide what to do when it is low"
 builds_on:
-  - "Bob Moesta — Demand-Side Sales 101: demand begins with a struggling moment"
+  - "Bob Moesta with Greg Engle — Demand-Side Sales 101: demand begins with a struggling moment"
 tags: ["struggling-moments", "buying-triggers", "jobs-to-be-done", "timing", "targeting"]
 updated: "2026-12"
 ---

@@ -92,7 +92,6 @@ Four items, four types, one buyer-checkable: ready. The founder also notices the
 ## Common Mistakes
 
 - **Writing the domino about your product.** The belief is about how the buyer's problem works. The product comes after they accept it.
-- **Choosing the belief you find most exciting.** Take the one behind the most lost sales, even if it is unglamorous.
 - **Claiming more than the evidence covers.** If your data comes from one segment, state the belief for that segment.
 - **Using your best customer as the proof.** Show a typical case and say that it is typical. An outlier presented as normal is an implied promise.
 - **Keeping three dominoes.** If you cannot choose, your outline will not choose either. Pick one and move the others to follow-up.

@@ -22,7 +22,7 @@ A video hook is three hooks delivered at the same instant: what the viewer sees,
 
 ## The Baseline
 
-In *Tested Advertising Methods*, John Caples sorted the headlines that pulled the most response into three kinds. The strongest appeal to the reader's **self-interest**: they promise something the reader wants. The next give **news**: something new, or newly possible. The third arouse **curiosity**. His warning was about the third. Curiosity on its own is the weakest of the three, because it attracts the idle as well as the interested and does not tell anyone why the ad concerns them. Curiosity earns its place when it is attached to a benefit.
+In *Tested Advertising Methods*, John Caples sorted the headlines that pulled the most response into three kinds. The strongest appeal to the reader's **self-interest**: they promise something the reader wants. The next give **news**: something new, or newly possible. The third arouse **curiosity**. His warning was about the third. Curiosity on its own is the weakest of the three and is seldom enough: a line that only teases tells nobody why the ad concerns them. Curiosity earns its place when it is combined with self-interest or news.
 
 Caples was ranking single lines of print. One line, one appeal, read by someone looking at the page.
 

@@ -67,7 +67,7 @@ The menu is the default. Adding an item means naming what gets dropped.
 
 ### 4. Protect the decision
 
-- **Cap Tier 1 launches** at a number you can staff, commonly two or three a year. If another release scores B3 after the cap is full, bundle it into the next Tier 1 or announce it as a strong Tier 2. Shipping the code is never delayed by the cap; only the size of the announcement is.
+- **Cap Tier 1 launches** at a number you can staff, for example two or three a year. If another release scores B3 after the cap is full, bundle it into the next Tier 1 or announce it as a strong Tier 2. Shipping the code is never delayed by the cap; only the size of the announcement is.
 - **Set the tier at kickoff.** It changes only if a score changes because a fact changed: scope was cut, proof fell through, a competitor shipped the same thing first. A re-score is written down with the new evidence. A stakeholder wanting more is not a fact.
 
 ## How to Apply It

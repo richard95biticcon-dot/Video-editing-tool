@@ -48,7 +48,7 @@ Score each row from 1 to 5. For the first three, 5 is strong. For self-orientati
 | Credibility | Case studies, named results, published thinking, who will do the work | Claims with nothing behind them | Specific proof from situations like theirs |
 | Reliability | How fast an inquiry is answered, whether the next steps are spelled out, whether dated content is kept current | A contact form and silence about what follows | A stated response time that you meet, and a visible step-by-step process |
 | Intimacy | How precisely you describe their situation, including the parts they would hesitate to admit | Generic pain points any firm could list | Their private worry put into words, plus a clear statement of confidentiality |
-| Self-orientation | Share of your homepage about you, how early you ask for a meeting, what your outreach opens with | Awards, history and a booking button | Their problem first, useful material with no gate, a low-pressure next step |
+| Self-orientation | Share of your homepage about you, how early you ask for a meeting, what your outreach opens with | Awards, history and a booking button | Their problem first, useful material with no sign-up form in front of it, a low-pressure next step |
 
 ### Two quick measurements
 
@@ -63,7 +63,7 @@ Score each row from 1 to 5. For the first three, 5 is strong. For self-orientati
 
 ### Why generic AI-written outreach scores badly
 
-A message that could have gone to a thousand people tells the recipient that no attention was spent on them, and attention is exactly what self-orientation measures. Fluent wording no longer signals effort, because everyone has it. A merge field containing their company name does not help. What does help is one observation that could only have been made by looking: a specific page, a specific choice they made, and why it caught your eye.
+A message that could have gone to a thousand people tells the recipient that no attention was spent on them, and attention is exactly what self-orientation measures. Fluent wording no longer signals effort, because everyone has it. Inserting their company name into a template does not help. What does help is one observation that could only have been made by looking: a specific page, a specific choice they made, and why it caught your eye.
 
 ## How to Apply It
 
@@ -78,9 +78,9 @@ A message that could have gone to a thousand people tells the recipient that no 
 
 *Hypothetical business; details are illustrative.* Marlow Privacy is a two-person consultancy that helps independent schools comply with data protection rules. Bursars read the site, sometimes download a checklist, and rarely inquire.
 
-The founder scores it. Credibility is 4: qualifications and several school case summaries. Reliability is 3: inquiries are answered within a day, though nothing says what follows. Intimacy is 2: the site talks about "compliance gaps" in general. Self-orientation is 3: the we-to-you count is 14 to 11.
+The founder scores it. Credibility is 4: qualifications and several school case summaries. Reliability is 3: inquiries are answered within a day, though nothing says what follows. Intimacy is 2: the site talks about "compliance gaps" in general. Self-orientation is 3: the we-to-you count is 11 to 14.
 
-Self-orientation is not at 4, so the rule points to the lowest numerator, intimacy. A bursar's real worry is not a regulation. It is the suspicion that a breach has already happened, perhaps a pupil file emailed to the wrong parent, and the fear that calling a consultant sets something official in motion.
+Self-orientation is below 4, so the rule points to the lowest of the other three, intimacy. A bursar's real worry is not a regulation. It is the suspicion that a breach has already happened, perhaps a pupil file emailed to the wrong parent, and the fear that calling a consultant sets something official in motion.
 
 Marlow makes two changes. A new section near the top names that situation plainly. The inquiry page adds three lines:
 
@@ -110,14 +110,14 @@ Open your homepage and run the we-to-you count. Then score the four components f
 - [x] Self-orientation, because it divides the other three
 - [ ] Credibility, to push your strongest score higher
 - [ ] Reliability and intimacy together
-- [ ] Nowhere, since three of four scores are strong
+- [ ] Nowhere, since three of the four scores are already strong
 
 **Why:** A high self-orientation score discounts everything above the line. Rewriting the site and outreach around the reader's situation raises trust more than any addition to proof.
 
 ### Q2. A consultant sends 200 fluent outreach emails that differ only in the recipient's name and company. Replies are close to zero. What is the most likely reason in terms of the equation?
 - [ ] Low credibility, because no credentials were listed
-- [ ] Low reliability, because the emails went out at irregular times
-- [x] High self-orientation, because nothing shows any attention was paid to the individual recipient
+- [ ] Low reliability, because the emails went out at irregular times of day
+- [x] High self-orientation: nothing shows attention to the recipient
 - [ ] Low intimacy, because the emails were too formal
 
 **Why:** A message anyone could have received signals the sender's focus is on their own pipeline. One observation specific to the recipient is what shows attention.
@@ -128,4 +128,4 @@ Open your homepage and run the we-to-you count. Then score the four components f
 - [ ] Remove the awards section
 - [x] State what happens after an inquiry and how quickly you respond, then meet that standard
 
-**Why:** Self-orientation is low, so the lowest numerator is fixed, and a tie between reliability and intimacy goes to reliability.
+**Why:** Self-orientation is low, so the lowest of the other three is fixed, and a tie between reliability and intimacy goes to reliability.

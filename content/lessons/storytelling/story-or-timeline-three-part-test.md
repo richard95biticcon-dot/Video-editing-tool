@@ -25,7 +25,7 @@ Most marketing that gets called a story is a timeline: things happened, in order
 
 Ira Glass, the radio producer and host, describes two building blocks in his talks on storytelling.
 
-The first is the **anecdote**: a sequence of actions, one leading to the next. This happened, then this, then this. He points out that even a dull sequence has momentum, because the listener senses it is heading somewhere. A good anecdote also raises a question early, which works as bait, and the listener stays to get the answer.
+The first is the **anecdote**: a sequence of actions, one leading to the next. This happened, then this, then this. Even a dull sequence has momentum, because the listener senses it is heading somewhere. A good anecdote also raises a question early, which works as bait, and the listener stays to get the answer.
 
 The second is the **moment of reflection**: the place where the teller steps back and says why this sequence is worth anyone's time. Glass warns about both failures. An anecdote with no reflection is entertaining and pointless. A reflection with no anecdote is an opinion nobody had a reason to care about. A good piece moves back and forth between the two.
 
@@ -33,7 +33,7 @@ The second is the **moment of reflection**: the place where the teller steps bac
 
 Glass's blocks describe what a story is made of. They leave one requirement implicit, and marketing copy fails on it constantly. Matthew Dicks states it outright in *Storyworthy*: a story is about change. Someone starts as one thing and ends as another, even if the shift is small. Without that, he argues, you have an account of events, not a story.
 
-A company history has a sequence. It often ends with a reflection ("and that is why we care about quality"). It still falls flat, because nobody in it changed their mind, their situation or their behavior.
+A company history has a sequence and often a closing reflection. It still falls flat, because nobody in it changed their mind, situation or behavior.
 
 Put the two thinkers together and you get a test with three checks, each with its own repair.
 
@@ -86,14 +86,13 @@ visit at Tidewater is now 50 minutes, and you will spend part of it
 showing us what your day really asks of your body.
 ```
 
-Rerun the test. Sequence: four events, joined by "then" and "so". Change: Dana believed short sessions were good care and now does not. Point: the 50-minute first visit exists for a reason, and the reader knows what to expect. The founding date and the move are gone. Nobody will miss them.
+Rerun the test. Sequence: four events, joined by "then" and "so". Change: Dana believed short sessions were good care and now does not. Point: the 50-minute first visit exists for a reason, and the reader knows what to expect. The founding date and the move are gone.
 
 ## Common Mistakes
 
 - **Mistaking growth for change.** More staff and bigger premises are results. Look for the belief or habit that shifted.
 - **Adding the point first.** A moral on top of a timeline reads like a slogan. Repair in order.
 - **Inventing a low point.** If the before state was not dramatic, keep it small and true. A modest real change beats a manufactured crisis, and manufacturing one is deception.
-- **Keeping every event.** Dates and milestones that cause nothing later in the story are timeline residue. Cut them.
 - **Making the company the one who changes every time.** In a case study, the customer should be the person who is different at the end.
 
 ## Action Step

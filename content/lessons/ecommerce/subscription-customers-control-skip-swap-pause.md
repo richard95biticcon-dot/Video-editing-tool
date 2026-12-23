@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Most people who cancel a product subscription still like the product. They cancel because cancelling is the only control you gave them. Offer smaller controls (skip one, change the item, slow the schedule, pause) and many of those customers stay. Make the exit easy as well, because a subscriber who feels trapped leaves angrier and tells others.
+Many people who cancel a product subscription still like the product. They cancel because cancelling is the only control you gave them. Offer smaller controls (skip one, change the item, slow the schedule, pause) and many of those customers stay. Make the exit easy as well, because a subscriber who feels trapped leaves angrier and tells others.
 
 ## The Baseline
 
@@ -28,7 +28,7 @@ For a software or media membership that advice largely covers it. The customer e
 
 ## The Upgrade
 
-Physical products add a problem Baxter's framing does not dwell on: **stockpiling**. A subscriber who loves the product but uses it slower than you ship it ends up with a cupboard full, and "too much product" becomes a leading cancellation reason. That is a scheduling failure, and it needs its own design.
+Physical products add a problem Baxter's framing does not dwell on: **stockpiling**. A subscriber who loves the product but uses it slower than you ship it ends up with a cupboard full, and "too much product" can become a leading cancellation reason. That is a scheduling failure, and it needs its own design.
 
 ### 1. The control set
 
@@ -54,7 +54,7 @@ Need it later? Change the date
 Nothing to do if you are all set.
 ```
 
-Some stores fear the reminder prompts cancellations. It prompts skips. The subscribers it loses were going to leave after an unwanted charge anyway, often with a refund request or a payment dispute.
+Some stores fear the reminder prompts cancellations. More often it prompts skips. The subscribers it loses were likely to leave after an unwanted charge anyway, often with a refund request or a payment dispute.
 
 ### 2. A cancellation flow that respects the exit
 

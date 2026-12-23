@@ -11,7 +11,7 @@ objectives:
   - "Apply the publish-and-stay rule so every scheduled post has you present for the half hour after"
   - "Reserve a share of weekly slots for timely posts so the account does not sound pre-recorded"
 builds_on:
-  - "Justin Welsh — The Content Operating System: producing a week of content in one focused block"
+  - "Justin Welsh — The Content Operating System: a repeatable weekly system for producing a newsletter and a batch of social posts"
 tags: ["batching", "scheduling", "content-system", "engagement", "weekly-routine"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Writing in one block and publishing across the week solves the daily scramble, b
 
 ## The Baseline
 
-Justin Welsh teaches solo operators to treat content as a system rather than a daily act of willpower. In his Content Operating System the week's posts come out of one planned block of work: you decide what to write from a set of topics and proven formats, produce the posts together, and schedule them. The argument is sound. Switching into writing mode every morning is expensive, a single block lets you reuse momentum, and a system keeps the account alive in weeks when motivation is low.
+Justin Welsh teaches solo operators to treat content as a system rather than a daily act of willpower. His Content Operating System course teaches a repeatable weekly workflow in place of daily improvisation: ideas come from a set of topics and proven formats, and a newsletter and a batch of social posts are produced together and scheduled ahead. The case for working this way is sound. Switching into writing mode every morning is expensive, a single block lets you reuse momentum, and a system keeps the account alive in weeks when motivation is low.
 
 Most people who try batching agree with all of that and still stall. They sit down for the block, produce one and a half posts in two hours, and conclude batching is not for them. Or they succeed, schedule everything, and disappear from their own comments.
 

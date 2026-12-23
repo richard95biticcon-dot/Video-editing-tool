@@ -24,7 +24,7 @@ Events rarely fail on the day. They fail in the two weeks before, when the check
 
 In *Launch*, Jeff Walker teaches that a product launch is a sequence, not an announcement. He divides it into phases: **pre-prelaunch**, when you warm up the audience and gather their input; **prelaunch**, when you deliver valuable content that builds toward the offer; **open cart**, the limited period when people can buy; and **post-launch**, when you deliver to buyers and follow up with everyone else.
 
-The lasting insight is that each phase has a different job and that the work before the cart opens largely determines what happens once it does.
+Each phase has a different job, and the work before the cart opens largely shapes what happens once it does.
 
 ## The Upgrade
 
@@ -43,7 +43,7 @@ Walker's phases are named for full launches with a cart, and people running a si
 
 For each phase, record five things: start and end dates, the owner (a name, not "the team"), budgeted hours, the deliverable, and the gate that must be passed before the next phase begins.
 
-**The hours budget.** Estimate each phase, total them, and compare the total with the hours you actually have. The pattern to watch for: a first-time team spends nearly everything on Runway and Event and budgets nothing for Follow-Up, which is where buyers are onboarded and late deciders are answered. Give Follow-Up its hours before you start, and protect them.
+**The hours budget.** Estimate each phase, total them, and compare the total with the hours you actually have. The pattern to watch for: a first-time team spends nearly everything on Runway and Event and budgets nothing for Follow-Up, which is where buyers are onboarded and late deciders are answered. Protect those hours.
 
 **The gates.** A gate is a condition written in advance, with a date and a number, that is either true or not.
 
@@ -54,8 +54,6 @@ For each phase, record five things: start and end dates, the owner (a name, not 
 | **Capacity gate** | Before the Decision phase opens | You can deliver to the maximum number of buyers you will accept | Cap enrollment or delay the start |
 
 ### The postponement rule
-
-Decide now what you will do at each gate, because on the day you will want to push ahead.
 
 - **Checkout or capacity gate fails:** do not open. Fix first. Selling something people cannot pay for or you cannot deliver costs more than a delay.
 - **Registration gate fails by a little:** proceed and treat the event as a rehearsal with real attendees.
@@ -71,7 +69,6 @@ Postponing honestly is not the same as extending a deadline. Moving an event bef
 4. **Write each gate as a number and a date.** "Enough sign-ups" is not a gate. "80 registrants by the 9th" is.
 5. **Write the if-not-met action next to each gate** while you are calm.
 6. **Schedule the gate checks in your calendar** as appointments with the owner.
-7. **Share the page** with everyone involved, including whoever handles support.
 
 ## Worked Example
 
@@ -88,7 +85,7 @@ The total is 32 hours. Their first draft had 2 hours for Follow-Up; seeing it on
 
 On 10 March they have 17 registrations: above half the minimum of 30, so not a postponement, but short. The pre-written action is to add a source. Joel asks two local running clubs to mention the workshop to their members, and by the 18th they reach 52.
 
-On 17 March Joel's test payment succeeds but no confirmation email arrives. Under the rule, that blocks the event. He finds the template was never switched on, fixes it, and repeats the test. Had he skipped the gate, the first eight buyers would have paid and heard nothing.
+On 17 March Joel's test payment succeeds but no confirmation email arrives. Under the rule, that blocks the event. He finds the template was never switched on, fixes it, and repeats the test.
 
 ## Common Mistakes
 
@@ -96,7 +93,6 @@ On 17 March Joel's test payment succeeds but no confirmation email arrives. Unde
 - **Gates without numbers.** A gate you can argue with on the day is not a gate. Set the figure in advance.
 - **One owner for everything.** Even in a team of two, name who checks each gate so it is somebody's job.
 - **Treating postponement as failure.** One honest, explained delay costs little. A broken checkout or an overfilled program costs customers.
-- **Letting the page grow.** If it runs past one page it has become a task list. Keep tasks elsewhere and the timeline as the summary.
 
 ## Action Step
 

@@ -29,7 +29,7 @@ In *$100M Leads*, Alex Hormozi reduces lead generation to four activities a busi
 | **People who know you** | Warm outreach | Posting content |
 | **Strangers** | Cold outreach | Paid ads |
 
-His argument is that these four cover the ways you can personally let people know about what you sell, and that doing more of them, more consistently, is what produces more leads. The framework describes ongoing lead generation. It was not written as an event schedule.
+His argument is that these four cover the ways you can personally let people know about what you sell, and that doing more of them, more consistently, is what produces more leads.
 
 ## The Upgrade
 
@@ -65,7 +65,7 @@ On the morning of day 7, compare actual registrations with the cumulative target
 - **Between 70% and 90%:** add one warm action, because warm sources respond fastest and cost nothing. Options: personal messages to past customers and engaged subscribers, or one extra email with a new angle sent only to people who have not registered.
 - **Below 70%:** add the warm action, add one borrowed audience (a partner mention, a guest slot, a community post where promotion is allowed), and decide today whether to lower the target or move the date. Paid ads are a late addition only if they are already running and you know what a registrant is worth to you.
 
-What you do not add: repeated identical emails to the same people, or a promise the event cannot keep.
+Never add repeated identical emails or a promise the event cannot keep.
 
 ## How to Apply It
 
@@ -97,7 +97,6 @@ Afterwards the late-registrant table shows the 0-2 day group attending at a noti
 - **Waiting until the last three days to look.** Check daily and decide on day 7, while there is time to act.
 - **Responding to a shortfall with more of the same email.** Add a new angle or a new audience instead.
 - **Turning on paid ads in a panic.** Untested ads in the final days are the most expensive registrations you can buy. Use warm and borrowed audiences first.
-- **Assuming late registrants always attend better.** Fill in the table for your own audience before you build a calendar around it.
 
 ## Action Step
 

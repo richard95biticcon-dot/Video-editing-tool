@@ -46,7 +46,7 @@ Run the twenty insights test, then run the filter over your list. The honest sco
 
 ### The five-minute insight log
 
-After every engagement, or monthly on a long retainer, answer four prompts in one place:
+After every engagement, or monthly on a long retainer, fill in five lines in one place:
 
 ```text
 Client and situation (one line):
@@ -77,13 +77,13 @@ These bands are a working guide, not a standard. The trend matters more: survivo
 
 ## Worked Example
 
-*Hypothetical agency; details are illustrative.* Larkfield Studio is a four-person agency that says it specializes in email fundraising for small animal-welfare charities. The founder, Tomas, runs the test and writes seventeen items in twenty minutes.
+*Hypothetical agency; details are illustrative.* Larkfield Studio is a four-person agency that says it specializes in direct-booking marketing for independent hotels. The founder, Tomas, runs the test and writes seventeen items in twenty minutes.
 
-Then the filter. Nine items fall at the first question: segment your list, tell one animal's story, send a thank-you quickly. All true, all printed in every fundraising guide. Three more fail the second question because each came from a single client. One is an observation with no consequence. Four survive, including this one:
+Then the filter. Nine items fall at the first question: use large photos, show guest reviews, make the booking button obvious. All true, all printed in every hotel marketing guide. Three more fail the second question because each came from a single client. One is an observation with no consequence. Four survive, including this one:
 
-> Across five year-end campaigns, shelters that emailed lapsed donors a plain update with no ask two weeks before the appeal recovered more of those donors than shelters that opened with the appeal. Leading with the ask cost them the reactivation.
+> Across five hotel websites, properties that showed the full price with fees on the first screen sent fewer visitors into the booking engine but ended with more completed bookings than properties that led with the lowest nightly rate. Leading with the low rate cost them the booking at the final step.
 
-It contradicts the usual advice to ask early and often, it rests on five engagements, and it states what the client loses. Larkfield reports the comparison only as what it observed in its own campaigns, not as a general statistic.
+It contradicts the usual advice to lead with the lowest rate, it rests on five engagements, and it states what the client loses. Larkfield reports the comparison only as what it observed in its own projects, not as a general statistic.
 
 Four survivors puts Larkfield in the lowest band. Tomas starts the log. After six months and eleven entries, two hypotheses have recurred three times and are promoted, and one has been contradicted and dropped. The count is six, and the site now describes the focus without claiming unmatched depth.
 
@@ -102,7 +102,7 @@ Take your most recently finished engagement and fill in the five log prompts now
 ## Quiz
 
 ### Q1. You write: "Dental practices should reply to online reviews within a day." You have seen this help at six clients. How does the filter classify it?
-- [ ] An insight, because it rests on six engagements
+- [ ] An insight, because six engagements is more than the three the filter asks for
 - [ ] A hypothesis, because it needs more evidence
 - [ ] Trivia, because it has no pattern behind it
 - [x] A tip, because it matches what common advice already says
@@ -113,7 +113,7 @@ Take your most recently finished engagement and fill in the five log prompts now
 - [ ] Publish it as a finding, since it is surprising
 - [x] Record it as a hypothesis and watch for it in future log entries
 - [ ] Discard it as unreliable
-- [ ] Describe it publicly as a trend across your client base
+- [ ] Describe it publicly as an emerging trend you are seeing across your client base
 
 **Why:** One case does not make a pattern. Holding it as a labelled hypothesis keeps the idea without overstating the evidence.
 

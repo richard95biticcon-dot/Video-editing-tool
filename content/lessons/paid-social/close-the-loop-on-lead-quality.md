@@ -23,7 +23,7 @@ A lead campaign optimized for form fills will find the people most willing to fi
 
 ## The Baseline
 
-In *$100M Leads*, Alex Hormozi separates a lead, meaning anyone you can contact, from an engaged lead, meaning someone who has shown real interest in what you sell. His argument is that the second group is the true output of advertising. A long list of names who never respond is a cost, not an asset.
+In *$100M Leads*, Alex Hormozi separates a lead, meaning anyone you can contact, from an engaged lead, meaning someone who has shown real interest in what you sell. His argument is that the second group is the true output of advertising. By that standard, a long list of names who never respond is a cost, not an asset.
 
 The established technical counterpart is the offline conversion upload. Ad platforms let you send back events that happen after the form, such as a qualified call or a signed contract, matched to the original ad interaction through a click identifier or hashed contact details. The platform can then report on those events and, with enough of them, optimize delivery toward them.
 

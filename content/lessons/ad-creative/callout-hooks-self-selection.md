@@ -24,7 +24,7 @@ When the ad platform decides who sees your ad, the first line of the ad is the o
 
 In *$100M Leads*, Alex Hormozi treats the callout as the first job of an ad. Before an ad can persuade anyone, the right person has to notice it is meant for them, the way you turn your head when someone says your name across a room. He describes several ways to do it, including naming a group the prospect belongs to, asking a question they would answer yes to, and if-then statements that tie a condition to a next step. He also points out that the callout can be visual as well as verbal: the setting and the people on screen signal who the ad is for.
 
-His underlying trade-off is the one to hold on to. The more specific the callout, the more strongly the right people respond and the fewer people it speaks to.
+The trade-off underneath this advice is the one to hold on to. The more specific the callout, the more strongly the right people respond and the fewer people it speaks to.
 
 ## The Upgrade
 

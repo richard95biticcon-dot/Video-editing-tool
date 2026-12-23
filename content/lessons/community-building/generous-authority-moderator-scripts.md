@@ -28,7 +28,7 @@ In *The Art of Gathering*, Priya Parker argues against the relaxed, let-it-flow 
 - **Equalize** them, so status from outside the room does not decide who gets heard.
 - **Connect** them to one another, not only to the host.
 
-Parker writes mostly about live gatherings, where the host can read faces, interrupt gently and soften a correction with a smile.
+Parker writes mostly about live gatherings, where the host can read faces and soften a correction with a smile.
 
 ## The Upgrade
 
@@ -83,7 +83,7 @@ I've taken it down. Tell me here what occurred, and I'll deal with it.
 You're welcome to repost the underlying question without the name."
 ```
 
-After a pile-on, always send the target a short private message as well. Protecting someone includes checking on them.
+After a pile-on, always message the target privately as well.
 
 ## How to Apply It
 
@@ -91,7 +91,7 @@ After a pile-on, always send the target a short private message as well. Protect
 2. **Rewrite the purpose clause** of each script in your community's own words, drawing on your stated purpose.
 3. **Set a response window** for flagged posts, for example by the end of the same day, and tell co-moderators.
 4. **When a moment arrives, choose the channel first** using the public or private rule, then fill in the brackets.
-5. **Record what you sent and what happened next.** After a month, edit any script that members consistently pushed back on.
+5. **Record what you sent and what happened.** After a month, edit any script members pushed back on.
 
 ## Worked Example
 
@@ -101,15 +101,14 @@ The host, Aroha, sees three moments in one thread: wrong advice, a pile-on formi
 
 Public, in the thread: "People build from what they read here, so accuracy matters, most of all for anything a child will chew. The finish suggested above is not one makers generally treat as suitable for a cot. Check the manufacturer's safety data and your country's rules for children's furniture before choosing. Viktor, could you add that caveat to your reply? And the question about cure time has been asked and made; let's give Dana room to respond."
 
-Private, to Viktor, the dominant-member script, with one added line saying this is the second fast reply this month she has had to correct. Private, to the two newer members: thanks for raising it, and they were right to.
+Private, to Viktor: the dominant-member script. Private, to the two newer members: thanks for raising it.
 
-Viktor edits his reply that evening. Aroha logs the exchange and notes that the wrong-advice script needed a line pointing members to check an authoritative source, which she adds to the saved version.
+Viktor edits his reply that evening. Aroha adds a line to her saved wrong-advice script pointing members to an authoritative source.
 
 ## Common Mistakes
 
 - **Waiting to see if it resolves itself.** A pile-on grows by the hour. Act inside your response window even if the message is imperfect.
 - **Describing the person.** "You're being aggressive" starts an argument about character. Describe the action: "that is the fourth reply making the same point."
-- **Correcting with a joke.** Humor does not survive text and reads as mockery. Be plain and warm instead.
 - **Deleting silently.** The member is confused and others learn nothing. Tell the author what was removed and why.
 - **Using authority for your own comfort.** Removing fair criticism of you or your product is not generous authority. Ask whom the intervention protects.
 

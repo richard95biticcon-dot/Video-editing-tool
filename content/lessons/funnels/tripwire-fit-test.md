@@ -56,7 +56,7 @@ Core take rate = tripwire buyers who bought the core offer within N days
                  / all tripwire buyers in that cohort
 ```
 
-Choose N to match your normal buying cycle, and track it by monthly cohort. Compare it with the core take rate of leads who never bought the tripwire. If tripwire buyers do not convert to the core offer at a clearly higher rate than plain leads, the tripwire is creating transactions, not customers.
+Choose N to match your normal buying cycle, and track it by monthly cohort, meaning everyone who bought the tripwire in the same month. Compare it with the core take rate of leads who never bought the tripwire. If tripwire buyers do not convert to the core offer at a clearly higher rate than plain leads, the tripwire is creating transactions, not customers.
 
 Pricing and margin belong to the money-models track. Fit comes first.
 
@@ -98,13 +98,13 @@ Take your current or planned first offer and score it on the four criteria, writ
 - [ ] The tripwire price is too low to be taken seriously
 - [x] The tripwire appeals to a wider group than the people your core offer is built for
 - [ ] The core offer needs a discount for tripwire buyers
-- [ ] The tripwire needs more traffic before the numbers mean anything
+- [ ] The tripwire needs several more months of traffic before a comparison like this means anything
 
 **Why:** Equal take rates mean the purchase is not selecting or preparing core buyers, which points to a same-buyer or slice failure rather than a price or volume issue.
 
-### Q2. A bookkeeping firm considers a $15 tripwire: a full cleanup checklist for one month of records, after which the owner can see eleven more months waiting. How does it score on the next-problem criterion, and is it honest?
-- [ ] Low, because the checklist is complete
-- [ ] High, but dishonest because it leaves work undone
+### Q2. A bookkeeping firm considers a $15 tripwire: a complete cleanup of one month of records, after which the owner can see eleven more months waiting. How does it score on the next-problem criterion, and is it honest?
+- [ ] Low, because the month that was delivered is complete
+- [ ] High, but dishonest, because the firm knows eleven months remain and chooses to sell only one
 - [ ] Low, because the buyer must be told about the gap
 - [x] High and honest, because the gap is a natural result of finishing a whole first stage
 

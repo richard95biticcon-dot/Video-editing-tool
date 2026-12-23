@@ -36,14 +36,14 @@ Two categories are too coarse to choose from. In practice there are six common m
 | **Referral partner** | You, after a personal introduction | You | Fee or share per closed deal | Medium |
 | **Reseller** | The partner, start to finish | The partner | Margin: buys from you at a discount | High: training, pricing, support |
 | **Joint venture** | Shared in one campaign | Agreed in the deal | Split of campaign revenue | High, for a short period |
-| **Co-marketing** | Nobody: you build an audience asset together | Each keeps its own leads | No payment; shared leads and reach | Medium, per project |
+| **Co-marketing** | Nobody: you build a guide, tool or event together | Each keeps its own leads | No payment; shared leads and reach | Medium, per project |
 | **Creator sponsorship** | Creator's content, then your page | You | Flat fee, sometimes plus commission | Medium |
 
-"Owns the customer" means who holds the contact details, sends the invoice and gets the renewal.
+"Owns the customer" means who holds the contact details, sends the invoice and gets the renewal. A joint venture here is a single campaign two businesses run together.
 
 ### Choosing rules
 
-Answer three things about your own business, then read down.
+Answer four questions about your own business, in order.
 
 - **Can a stranger buy from a link without talking to anyone?** If yes and the price is low enough for an impulse or a short deliberation, start with **affiliate**. If the sale needs a quote, a call or a site visit, an affiliate link has nothing to track; start with **referral partners**.
 - **Does someone else already sell to and service your buyer, and could they deliver your product as part of their own?** Consider **reseller**, but only if you can afford the margin and accept not owning the customer.
@@ -65,7 +65,7 @@ If your customers know other people like themselves, and no third party gathers 
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Brightline Solar Care cleans and inspects home solar panels on a $290-a-year plan. The owner, Marcus, has two technicians and about three hours a week for marketing. He has seen other companies' affiliate programs and plans to buy affiliate software and recruit home-improvement bloggers.
+*Hypothetical business; all numbers are illustrative.* Sunward Panel Care cleans and inspects home solar panels on a $290-a-year plan. The owner, Marcus, has two technicians and about three hours a week for marketing. He has seen other companies' affiliate programs and plans to buy affiliate software and recruit home-improvement bloggers.
 
 He runs the rules first. Can a stranger buy from a link? No: every plan needs a short phone call about roof pitch and access before a price is confirmed. An affiliate link would track almost nothing, and bloggers would earn nothing.
 
@@ -76,7 +76,7 @@ Does someone already sell to and service his buyer? Yes: local solar installers,
 | Referral partner | Installer introduces the homeowner; Marcus calls, sells and services; installer gets $40 per signed plan | Marcus must report back on every lead |
 | Reseller | Installer bundles the first year into the installation and buys it from Marcus for $200 | Installer owns the customer and the renewal |
 
-Renewals are where Brightline makes its money, and three hours a week will not cover training installers to sell. Marcus picks **referral partner**. The last-ten-buyers check shows four came through a neighbour, so he notes a customer referral program as the second thing to build, and drops the affiliate software.
+Renewals are where Sunward makes its money, and three hours a week will not cover training installers to sell. Marcus picks **referral partner**. The last-ten-buyers check shows four came through a neighbour, so he notes a customer referral program as the second thing to build, and drops the affiliate software.
 
 ## Common Mistakes
 

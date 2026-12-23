@@ -85,7 +85,7 @@ She randomly sends 20% of new accounts the generic email whatever they answered.
 
 - **Reading a platform's audience breakdown as an experiment.** Delivery optimization chose who saw what. Randomize yourself, on your own list or site.
 - **Letting AI generate a unique message per person.** You cannot test, review or stand behind thousands of variants. Cap the frames and keep a human editor.
-- **Changing the offer by segment.** Different prices or terms based on inferred traits is a fairness and legal problem, not personalization. Rules differ by country; get advice before segmenting anything beyond the message.
+- **Changing the offer by segment.** Different prices or terms based on inferred traits can be a fairness and legal problem, and it is not what this lesson means by personalization. Rules differ by country; get advice before segmenting anything beyond the message.
 - **Keeping frames that do not beat the holdout.** Every extra frame is ongoing maintenance. Delete the ones that tie.
 
 ## Action Step

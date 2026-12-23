@@ -87,21 +87,21 @@ files and notes, and join the first call with them if that helps.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Saltmarsh PR is a five-person firm specializing in launches for packaged food brands. It has 11 retainer clients and annual fees of $840,000. Five of them show the pattern:
+*Hypothetical business; numbers are illustrative.* Saltmarsh PR is a five-person firm specializing in launches for independent skincare brands. It has 11 retainer clients and annual fees of $840,000. Five of them show the pattern:
 
 | Client | Annual fee | Margin | Profit | Fit | Proof | Total | Move |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Oat drink brand | $280,000 | 41% | 5 | 5 | 4 | 14 | Expand, but over ceiling |
-| Snack bar maker | $96,000 | 38% | 5 | 5 | 5 | 15 | Expand |
-| Frozen meals startup | $60,000 | 9% | 2 | 5 | 2 | 9 | Hold; re-scope to lift profit |
-| Regional bakery chain | $48,000 | 4% | 1 | 4 | 2 | 7 | Reprice |
+| Sunscreen brand | $280,000 | 41% | 5 | 5 | 4 | 14 | Expand, but over ceiling |
+| Soap maker | $96,000 | 38% | 5 | 5 | 5 | 15 | Expand |
+| Haircare startup | $60,000 | 9% | 2 | 5 | 2 | 9 | Hold; re-scope to lift profit |
+| Regional spa chain | $48,000 | 4% | 1 | 4 | 2 | 7 | Reprice |
 | Software company | $54,000 | 22% | 3 | 1 | 1 | 5 | Refer out |
 
-The oat drink brand is a third of revenue against a ceiling Saltmarsh sets at 25%. Nothing is cut; the next two open slots are reserved for new clients so its share falls.
+The sunscreen brand is a third of revenue against a ceiling Saltmarsh sets at 25%. Nothing is cut; the next two open slots are reserved for new clients so its share falls.
 
-The bakery is good-fit work sold three years ago at an old rate. Saltmarsh quotes the current rate at renewal and accepts that the client may leave. The frozen meals startup has drifted into weekly social content that was never in scope, so the retainer is returned to launch PR and the extra work is quoted separately.
+The spa chain is good-fit work sold three years ago at an old rate. Saltmarsh quotes the current rate at renewal and accepts that the client may leave. The haircare startup has drifted into weekly social content that was never in scope, so the retainer is returned to launch PR and the extra work is quoted separately.
 
-The software company is profitable enough but will never produce a food case study or referral. Saltmarsh's surplus ratio is 1.3, which its owner judges too thin to drop $54,000. The refer-out is scheduled for the month after the next food client signs.
+The software company is profitable enough but will never produce a skincare case study or referral. Saltmarsh's surplus ratio is 1.3, which its owner judges too thin to drop $54,000. The refer-out is scheduled for the month after the next skincare client signs.
 
 ## Common Mistakes
 
@@ -126,10 +126,10 @@ List your clients in a column. Beside each, write a quick 1-5 for profit, fit an
 **Why:** When fit is strong and profit is the weak factor, the problem is the price. Repricing gives the client a chance to stay on terms that work.
 
 ### Q2. Your bottom-tier client is off-specialization, and your surplus ratio shows barely enough opportunities to fill your open slots. What should you do?
-- [ ] End the relationship now to make room for better work
+- [ ] End the relationship now, so the slot is free when a better client appears
 - [ ] Give them a discount to improve goodwill before leaving
 - [ ] Stop scoring clients until the pipeline improves
-- [x] Keep them for now, and schedule the refer-out for when a replacement has signed
+- [x] Keep them for now, and refer them out once a replacement has signed
 
 **Why:** Pruning is only safe from surplus. Without it, removing revenue creates a cash gap that forces you to accept worse clients.
 

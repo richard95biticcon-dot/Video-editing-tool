@@ -25,7 +25,7 @@ Many people who click "unsubscribe" do not want to leave. They want fewer emails
 
 Forrester Research introduced the term **zero-party data** for information a customer deliberately and proactively shares with a company: stated preferences, intentions and how they want to be recognized. It differs from first-party data, which you observe (clicks, purchases), and from third-party data, which is bought or collected elsewhere.
 
-The argument for it is twofold. It is accurate, because the person said it rather than you inferring it. And it holds up as tracking gets weaker, because it does not depend on cookies or pixels. The catch, which Forrester's framing makes plain, is that people share on purpose and expect something in return: an experience that reflects what they said.
+The argument for it is twofold. It is accurate, because the person said it rather than you inferring it. And it holds up as tracking gets weaker, because it does not depend on cookies or pixels. The catch, which follows from the definition, is that people share on purpose and expect something in return: an experience that reflects what they said.
 
 Email's long-standing home for this is the preference center, a page linked from the footer where subscribers manage what they receive.
 

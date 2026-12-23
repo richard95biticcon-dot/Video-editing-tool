@@ -49,7 +49,7 @@ Ask the organizer two questions before saying yes: who attends, by job role and 
 | Reading the score | About an eighth | What each score band means and one action for each |
 | One next step | The remainder | A single invitation, stated once |
 
-The diagnostic converts a lecture into a lead source: everyone leaves with a number about themselves. Keep the bands honest. A good score should be reachable, and high scorers should hear that they do not need you.
+The diagnostic converts a lecture into a lead source: everyone leaves with a number about themselves. Keep the bands honest: part of the room should land in the top band, and those people should hear that they do not need you.
 
 ### 3. Offer one next step
 
@@ -120,10 +120,10 @@ Write the self-scoring diagnostic for your talk now: five yes-or-no questions a 
 ## Quiz
 
 ### Q1. You can speak at a 500-person marketing summit where about 4 percent of your likely 100-person session are buyers, or a 45-person trade group meeting where about half are. Preparation time is similar. Which should you pick on this lesson's rule?
-- [ ] The summit, because the brand name will impress future prospects
+- [ ] The summit, because a well-known event on your profile will impress future prospects
 - [ ] The summit, because 500 attendees means more reach
 - [ ] Neither, because both audiences are too small
-- [x] The trade group, because it puts roughly 22 buyers in the room against about 4
+- [x] The trade group, because it holds roughly 22 buyers against about 4
 
 **Why:** Expected buyers is session attendance times buyer density. The smaller room holds several times more people who can hire you.
 

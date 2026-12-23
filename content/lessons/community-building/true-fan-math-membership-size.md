@@ -46,7 +46,7 @@ Turn the two essays into one worksheet and add the two things they leave out: me
 8. Monthly pull  Replacements / Audience    = to hold it there
 ```
 
-**On line 4:** before launch you do not know your stay rate. Do not borrow a figure from someone else's business. Run the sheet at three assumptions, for example 90%, 93% and 96%, and look at how much line 5 moves.
+**On line 4:** before launch you do not know your stay rate. Do not borrow a figure from someone else's business. Run the sheet at three assumptions, for example 90%, 93% and 96%.
 
 **On line 6:** count people you can contact without an algorithm in the way. Email subscribers who open your messages count. Total followers mostly do not.
 

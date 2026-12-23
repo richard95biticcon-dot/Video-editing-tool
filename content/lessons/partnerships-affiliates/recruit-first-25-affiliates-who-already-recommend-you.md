@@ -117,7 +117,7 @@ Start list 1 now. Go through your last 50 orders or customer accounts and write 
 - [ ] The larger account, because reach compounds
 - [ ] Neither, because both fall short on one factor
 - [ ] The larger account, once you send a free product
-- [x] The smaller account, because fit and knowledge carry three times the weight of size
+- [x] The smaller account, on fit and product knowledge
 
 **Why:** Fit and product knowledge are weighted x3 and size x1, and low fit disqualifies regardless of the total.
 

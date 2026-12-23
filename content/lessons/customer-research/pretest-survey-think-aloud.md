@@ -18,13 +18,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-You can only send a survey to your list once. If question four means something different to readers than it meant to you, you find out after the answers are in, or you never find out. Watching five people answer the survey out loud takes one afternoon and exposes most of these misreadings while they are still free to fix.
+You can only send a survey to your list once. If question four means something different to readers than it meant to you, you find out after the answers are in, or you never find out. Watching five people answer the survey out loud takes one afternoon and exposes many of these misreadings while they are still free to fix.
 
 ## The Baseline
 
 Gordon Willis's *Cognitive Interviewing* sets out a method used by professional survey designers to test questionnaires. Answering a question involves several mental steps: understanding it, recalling the relevant facts, forming a judgment, and fitting that judgment into the answer options. Any step can fail without the respondent noticing.
 
-To see the failures, you sit with a respondent and use two techniques. In a **think-aloud**, the person says whatever goes through their mind as they answer. With **probes**, you ask follow-ups such as what a term meant to them or how they arrived at their answer. The consistent finding from this kind of testing is that people often answer a slightly different question from the one the author wrote, and they do it confidently.
+To see the failures, you sit with a respondent and use two techniques. In a **think-aloud**, the person says whatever goes through their mind as they answer. With **probes**, you ask follow-ups such as what a term meant to them or how they arrived at their answer. A recurring lesson from this kind of testing is that people often answer a slightly different question from the one the author wrote, and they do it confidently.
 
 ## The Upgrade
 

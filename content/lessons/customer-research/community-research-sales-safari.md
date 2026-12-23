@@ -29,7 +29,7 @@ Its strength is that nobody is performing for you. In an interview, people tidy 
 
 ## The Upgrade
 
-Sales Safari tells you what to look for. It says less about two things that decide whether you can trust and use what you find. Robert Kozinets developed netnography, an adaptation of ethnography for online communities, and it covers both gaps: being systematic about what you sample, and holding yourself to research ethics when the people observed did not sign up to be studied.
+Sales Safari tells you what to look for. When marketers borrow the idea, two things that decide whether you can trust and use what you find tend to get skipped. Robert Kozinets developed netnography, an adaptation of ethnography for online communities, and it supplies both: being systematic about what you sample, and holding yourself to research ethics when the people observed did not sign up to be studied.
 
 ### Gap 1: sampling
 
@@ -85,7 +85,7 @@ Over a week she logs 94 observations from 40 threads.
 
 Late payment looks dominant by volume, but two people wrote 21 of the 33 observations. By distinct people, multi-currency invoicing leads, and it is quieter because nobody is angry about it: they treat the loss as a cost of doing business. That belief is itself a finding.
 
-Three themes clear the five-people, three-threads bar. Ines adds a question to her next six customer interviews: "Tell me about the last invoice you sent in a currency other than your own. What happened between sending it and the money arriving?" Four of six describe working out conversion by hand and absorbing a fee. Multi-currency is now confirmed, and it becomes the second section of the page.
+All four themes clear the five-people, three-threads bar, so what each still needs is the interview check. Ines adds a question to her next six customer interviews: "Tell me about the last invoice you sent in a currency other than your own. What happened between sending it and the money arriving?" Four of six describe working out conversion by hand and absorbing a fee. Multi-currency is now confirmed, and it becomes the second section of the page.
 
 For the copy, she does not quote the forum. She writes the pain in plain words drawn from the pattern, and asks two of her interviewed customers for permission to quote them by name.
 

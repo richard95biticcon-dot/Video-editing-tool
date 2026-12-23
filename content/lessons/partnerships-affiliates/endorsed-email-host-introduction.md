@@ -92,11 +92,11 @@ Define "strong" against the host's own past promotions, not an outside benchmark
 
 ## Worked Example
 
-*Hypothetical businesses; numbers are illustrative.* Steady Paws sells a $95 online course for owners of adolescent dogs. Bowl and Bone, a fresh dog food subscription, has 18,000 email subscribers. Its founder, Priya, agrees only to try it.
+*Hypothetical businesses; numbers are illustrative.* Steady Paws sells a $95 online course for owners of adolescent dogs. Bowl and Bone, a fresh dog food subscription, has 18,000 email subscribers. Its founder, Mei, agrees only to try it.
 
 She works through the loose-lead module with her own rescue dog for three weeks. Her email opens with that dog dragging her across a car park, describes two exercises that helped and one she found fiddly, and says the course is not for dogs showing aggression, where an in-person behaviorist is the right call. Above the link she writes that Bowl and Bone earns a share of each sale.
 
-Results: 18,000 delivered and 162 sales, so $15,390 in revenue and about $0.86 per send. Unsubscribes were 0.21% against Priya's usual 0.18%. Her past promotions earned around $0.40 per send. The reading is strong revenue with goodwill intact, so they schedule a second email for the spring.
+Results: 18,000 delivered and 162 sales, so $15,390 in revenue and about $0.86 per send. Unsubscribes were 0.21% against Mei's usual 0.18%. Her past promotions earned around $0.40 per send. The reading is strong revenue with goodwill intact, so they schedule a second email for the spring.
 
 ## Common Mistakes
 
@@ -114,17 +114,17 @@ Fill in the endorsement brief for your own product: five facts, two documented p
 
 ### Q1. A host says, "Just send me the copy and I will hit send on Thursday." What should you do?
 - [ ] Send polished copy, since their time is limited
-- [x] Offer access to try it first, then send the brief so they can write from experience
+- [x] Offer a trial first, then send the brief so they write from experience
 - [ ] Send three versions so they can pick the one that sounds most like them
 - [ ] Decline the partnership because they are not committed
 
 **Why:** Pasted copy removes the personal experience that makes an endorsement more believable than an ad. A trial plus raw material keeps the host's effort low and the recommendation real.
 
 ### Q2. An endorsed email earns well above the host's usual revenue per send, but unsubscribes are roughly triple their normal rate. What is the right reading?
-- [ ] A clear success; repeat it to the full list next month
+- [ ] A clear success; repeat the same email to the host's full list next month
 - [ ] A failure; the offer does not fit this audience
 - [ ] Unsubscribes are noise and can be ignored when sales are high
-- [x] It sold but cost the host goodwill; narrow to a relevant segment and soften the pitch before any repeat
+- [x] It sold but cost goodwill; narrow to a relevant segment before any repeat
 
 **Why:** High revenue with elevated unsubscribes means part of the list wanted it and part resented it. Targeting the interested segment protects the host's relationship.
 

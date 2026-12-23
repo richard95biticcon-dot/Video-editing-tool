@@ -40,7 +40,7 @@ whether the influence is deliberate.
 
 *Nudge* gives you the lens but no worksheet. Two additions turn it into an audit you can finish in an hour.
 
-**1. Use EAST as the scoring grid.** The Behavioural Insights Team, a UK applied-research group, condensed its
+**1. Use EAST as the scoring grid.** The Behavioural Insights Team, which began as a unit inside the UK government, condensed its
 practical experience into four prompts: to encourage a behavior, make it **Easy, Attractive, Social and
 Timely**. It was written as a design checklist. Used in reverse, it works as a scorecard for a decision point
 that already exists.

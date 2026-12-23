@@ -81,7 +81,7 @@ Self-reports are imperfect. People tend to remember the most recent or most vivi
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Quillhouse Safety sells workplace-safety training packages to manufacturers with 20 to 150 staff, at around $6,000 a year. Its dashboard credits 58 percent of new accounts to direct and branded search and 30 percent to paid search. The team is about to raise the paid search budget.
+*Hypothetical business; numbers are illustrative.* Quillhouse Safety sells workplace-safety training packages to manufacturers with 20 to 150 staff, at around $6,000 a year. Its dashboard credits about 60 percent of new accounts to direct and branded search and about 30 percent to paid search. The team is about to raise the paid search budget.
 
 First, the operations manager adds the open-text question to the demo request form. After two months and 44 answers, the table reads:
 
@@ -112,25 +112,25 @@ Write the open-text first-heard question into your main form or checkout today. 
 ## Quiz
 
 ### Q1. Tracking credits 60 percent of sales to branded search, while most buyers answering your open-text question name a private industry community. What is the soundest conclusion?
-- [ ] Branded search is your best channel and deserves more budget
-- [x] The community is creating demand that branded search then catches, so it is under-credited
+- [ ] Branded search is your best channel, and the tracked numbers justify more budget
+- [x] The community creates demand that branded search then catches
 - [ ] The buyers' answers are unreliable and should be ignored
 - [ ] The tracking setup is broken and must be rebuilt
 
 **Why:** Buyers name the community far more than tracking shows. By the decision rule, it is under-credited and branded search is capturing demand created elsewhere.
 
 ### Q2. You want an asset that spreads through private messages. Which design fits best?
-- [ ] A teaser page that reveals the full content after an email opt-in
+- [ ] A teaser page that reveals the full content after an email opt-in, so every share is counted
 - [ ] A long report covering every role in the buying committee
 - [ ] A branded video that only plays on your own site
 - [x] A complete single-page checklist for one role, carrying your name and the next step
 
 **Why:** Privately forwarded assets travel without your page around them, so they must be complete, specific to one person's need, and carry their own next step.
 
-### Q3. Why should the first-heard question be open text and not a dropdown list?
+### Q3. A colleague wants to swap your open-text first-heard question for a dropdown of your six marketing channels, to make reporting easier. What is the main cost?
 - [x] A dropdown can only return the channels you already thought to list
-- [ ] Open text is quicker for buyers to complete
-- [ ] Dropdowns cannot be exported from most form tools
-- [ ] Open text answers are always more accurate than tracking
+- [ ] Buyers take longer to finish a dropdown than a short text field
+- [ ] Dropdown answers cannot be set beside tracked numbers in the comparison table
+- [ ] Self-reported answers become less accurate than your tracking
 
 **Why:** The purpose is to discover sources you cannot see. A fixed list hides exactly those, while open answers surface chats, communities and assistants you did not anticipate.

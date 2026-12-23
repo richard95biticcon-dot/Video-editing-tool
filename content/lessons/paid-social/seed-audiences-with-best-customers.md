@@ -22,9 +22,9 @@ A customer list tells the platform "find more people like these". If the list co
 
 ## The Baseline
 
-Perry Marshall's *80/20 Sales and Marketing* builds on the Pareto principle: a minority of causes produces a majority of results. His addition is that the pattern is fractal. Take the top fifth of customers who produce most of the profit, and inside that group another fifth produces most of *its* share, and so on upward. The practical consequence is that customers are nowhere near equal, the gap between an average customer and a top one is far larger than intuition suggests, and effort should be weighted toward finding and serving the top of the curve.
+Perry Marshall's *80/20 Sales and Marketing* builds on the Pareto principle: a minority of causes produces a majority of results. The point he presses hardest is that the pattern is fractal. Take the top fifth of customers who produce most of the profit, and inside that group another fifth produces most of *its* share, and so on upward. The practical consequence is that customers are nowhere near equal, the gap between an average customer and a top one is far larger than intuition suggests, and effort should be weighted toward finding and serving the top of the curve.
 
-Marshall applies this to sales time, pricing and product lines. The exact ratios vary by business; the unevenness is what holds.
+Marshall applies this to prospecting, pricing and how you spend your own time. The exact ratios vary by business; the unevenness is what holds.
 
 ## The Upgrade
 

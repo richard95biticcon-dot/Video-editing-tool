@@ -76,7 +76,7 @@ Notice the second request. Their post is their work; a gift does not buy the rig
 
 ## How to Apply It
 
-1. **Work out the cost per parcel:** product cost plus packaging plus shipping. Multiply by the number you can afford to send without expecting anything back.
+1. **Work out the cost per parcel:** product cost plus packaging plus shipping. Divide the amount you can afford to spend with nothing coming back by that cost; the answer is how many you can send.
 2. **Build the list** from creators who already show your category in their content. Aim for at least 30.
 3. **Send the opt-in message** individually, with the specific reference filled in.
 4. **Ship within a week of each yes**, with a short handwritten-style note that repeats the no-obligation line and the disclosure request.
@@ -86,7 +86,7 @@ Notice the second request. Their post is their work; a gift does not buy the rig
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tether & Trail makes a $68 no-pull dog harness. Each parcel costs $24 landed. The founder has $1,500 for seeding.
+*Hypothetical business; numbers are illustrative.* Tether & Trail makes a $68 no-pull dog harness. Each parcel costs $24 landed (product, packaging and shipping). The founder has $1,500 for seeding, enough for 62 parcels.
 
 She messages 60 creators who regularly film walks, training sessions or hikes with their own dogs, asking for the dog's chest measurement so the harness fits.
 
@@ -102,7 +102,7 @@ Total spend is 41 parcels at $24, or $984. That works out to about $70 per post 
 
 The comments column earns its place. Six recipients, some of whom never posted, say the chest buckle is stiff with cold hands. That goes to the manufacturer.
 
-Two posts lacked a gift mention. She sends a friendly note asking for one to be added; both creators do so.
+Two of the 14 posts first went up without a gift mention. She sends a friendly note asking for one to be added; both creators do so, which is why all 14 count as disclosed.
 
 The five licensable creators receive the follow-up. Three accept a paid series, and two agree a fee for use of their existing clips. Nobody who stayed silent hears a word about it beyond the delivery check-in.
 
@@ -122,7 +122,7 @@ Rewrite the opt-in message for your own product, including one sentence that sta
 ### Q1. A creator accepted your gift three weeks ago and has not posted. Which message is consistent with seeding without strings?
 - [ ] "We noticed you have not shared the product yet. Is there a date you are planning to?"
 - [ ] "Future launches go first to creators who post about what we send."
-- [x] No message about posting at all; the delivery check-in was the last contact they needed
+- [x] Nothing about posting; the delivery check-in was the last message they needed
 - [ ] "We would appreciate a short review in exchange for the product."
 
 **Why:** The gift was offered with no obligation. Any nudge about posting, or any hint that future gifts depend on it, adds the unstated demand that turns generosity into pressure.
@@ -136,9 +136,9 @@ Rewrite the opt-in message for your own product, including one sentence that sta
 **Why:** A free product is a connection audiences would want to know about, and many regulators expect it to be disclosed even with no payment. A polite request protects the creator, the audience and you.
 
 ### Q3. Your funnel shows 70% accepted and 95% received, but only 6% posted. What is the most useful reading?
-- [ ] Creators are ungrateful, so add a posting requirement next time
+- [ ] Creators are ungrateful, so add a posting requirement to the next round of gifts
 - [ ] The list was badly targeted, because acceptance was low
 - [ ] Shipping is the bottleneck
-- [x] Creators wanted the product, but it or its unboxing gave them little worth showing, so look at the product experience and ask recipients what they thought
+- [x] The product gave creators little worth showing, so ask recipients what they thought
 
 **Why:** High acceptance rules out targeting and high receipt rules out logistics. The drop is at the point where the product has to earn a post on its own merits.

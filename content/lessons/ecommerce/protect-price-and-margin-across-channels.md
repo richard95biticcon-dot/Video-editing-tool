@@ -112,7 +112,7 @@ Saltmarsh acts on structure, not on threats. Its marketplace offer becomes a twi
 - **Comparing channels on revenue.** A big channel can be the least profitable. Use contribution margin per unit with the full stack.
 - **Omitting advertising from the marketplace column.** If you pay for visibility there, it is a cost of that channel.
 - **Running a store-wide sale on identical items.** It undercuts resellers and may trigger parity effects. Promote store-only bundles instead.
-- **Opening with a legal threat.** Most price breaks come from a reseller clearing stock. Trace and talk first.
+- **Opening with a legal threat.** Many price breaks come from a reseller clearing stock. Trace and talk first.
 - **Disguising pack differences.** Channel packs must be honest quantities with a clear unit price.
 
 ## Action Step

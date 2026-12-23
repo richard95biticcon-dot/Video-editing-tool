@@ -23,9 +23,9 @@ The first unit in an order pays for winning the customer, the box and the delive
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi presents Buy X Get Y Free as an offer for bringing in new customers. Instead of cutting the price of one unit, you keep the price and give additional units free. The buyer hears "free", which is more attractive than the same saving described as a percentage, and the business collects more cash from each new customer at the moment acquisition costs are highest.
+In *$100M Money Models*, Alex Hormozi presents Buy X Get Y Free as one of his attraction offers, built for bringing in new customers. Instead of advertising a discount, you charge for some units and present the additional units as free. His argument is that "free" draws more attention than the same saving described as a percentage, and that the business collects more cash from each new customer at the moment acquisition costs are highest.
 
-The logic is strongest where an extra unit costs the seller very little. Physical products are different: every free unit has a real cost, weighs something, and may be all the customer needs for months. The baseline leaves those questions to you.
+The offer is a structure, and the arithmetic has to be done for each business that uses it. In a store, every free unit has a real cost, weighs something, and may be all the customer needs for months. This lesson works those numbers out for physical products.
 
 ## The Upgrade
 
@@ -63,7 +63,7 @@ The largest tier should be an amount a typical customer finishes comfortably wit
 
 ### 4. Check for delay
 
-This is the question the baseline leaves open. A three-unit order that replaces three single orders has given away a discount for nothing except earlier cash. The test:
+This is the question a store has to settle with its own order data. A three-unit order that replaces three single orders has given away a discount for nothing except earlier cash. The test:
 
 - Pick a fixed window long enough to cover at least two cycles of your largest tier.
 - Compare **contribution margin per customer** over that window, after acquisition cost, between customers who were shown the quantity offer and those who were not.

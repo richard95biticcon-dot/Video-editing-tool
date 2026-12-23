@@ -42,7 +42,7 @@ Maister's focus was how to run each kind of practice. He noted the basic appeal 
 | Message | A distinct point of view on a hard question | The specific situation you handle and how it usually unfolds | What is delivered, by when, for how much |
 | Proof that persuades | Original published thinking, reputation among peers, the named people who will do the work | Case studies from near-identical situations, number of times done, references | Turnaround times, volume completed, reviews, service guarantees |
 | Channel that reaches them | Referrals from other senior advisors, long-form writing, invited talks | Niche content, industry events, client references | Search, directories, partnerships, advertising |
-| Fee logic | Priced on stakes; fee is a minor factor for the buyer | Fixed project fees and paid diagnostics | Fixed productized prices; profit comes from efficiency |
+| Fee logic | Priced on stakes; fee is a minor factor for the buyer | Fixed project fees, often after a paid diagnostic (a small paid first engagement to examine the problem) | A fixed, published price for a standard package; profit comes from efficiency |
 
 ### Three questions to classify an engagement
 
@@ -56,7 +56,7 @@ Sort your last ten engagements by type and add up the revenue in each. Your **do
 
 | You market | You deliver | What happens | Fix |
 | --- | --- | --- | --- |
-| Brains | Procedure | Client pays for bespoke insight, notices the template, and does not renew | Market the procedure honestly: speed, price, reliability |
+| Brains | Procedure | Client pays for custom insight, notices the template, and does not renew | Market the procedure honestly: speed, price, reliability |
 | Procedure | Grey hair | You are compared on price for work that needs judgment | Lead with situations and cases; move to project fees |
 | Grey hair | Brains | Projects overrun because nothing repeats | Narrow to problems you have seen, or price for the uncertainty |
 
@@ -103,18 +103,18 @@ Write your last ten engagements on one page. Mark each B, G or P using the three
 ## Quiz
 
 ### Q1. A firm's site promises breakthrough strategy. Eight of its last ten projects followed the same checklist and were completed mostly by junior staff. What is the most likely consequence?
-- [ ] Clients will pay more because the positioning is premium
+- [ ] Clients will pay more, because premium positioning supports premium fees whatever is delivered
 - [ ] Nothing, since clients only judge the final deliverable
-- [x] Clients who expected bespoke thinking notice the standard process and are less likely to return
+- [x] Clients expecting custom thinking notice the template and are less likely to return
 - [ ] The firm will attract too many procedure buyers
 
 **Why:** The marketing set a brains expectation and the delivery was procedure. The gap between the two is what the client experiences as disappointment.
 
 ### Q2. You run a grey-hair practice. Which proof best fits how your buyer decides?
-- [x] A case study of a client in nearly the same situation, with a reference they can call
+- [x] A case study from a near-identical situation, plus a reference
 - [ ] A guarantee of 48-hour turnaround
 - [ ] A long essay predicting the future of your industry
-- [ ] A price comparison against three competitors
+- [ ] A table comparing your price with three competitors' prices for the same job
 
 **Why:** The grey-hair buyer's criterion is evidence that you have solved this before for someone like them. Speed and price fit procedure; future-gazing fits brains.
 

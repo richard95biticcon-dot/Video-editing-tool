@@ -48,7 +48,7 @@ Answer each with yes or no, in writing, before offering any performance element.
 - **Three yeses:** a performance element is safe. Use the hybrid below.
 - **No on control:** move the metric upstream to the last point you do control (qualified leads, not closed sales), or make it conditional on the client's written obligations.
 - **No on attribution:** no performance fee. Offer a guarantee on your conduct instead: dates, response times, revision rounds, or the right to cancel with short notice.
-- **No on survival:** fixed fee only, whatever the other answers.
+- **No on survival:** no deal in that form, whatever the other answers. Add a base fee that covers cost and ask again; if the answer is still no, charge a fixed fee only.
 
 ### The hybrid structure
 
@@ -89,13 +89,13 @@ Contract law differs by country and some professions restrict contingent or succ
 
 *Hypothetical business; numbers are illustrative.* Sunpath Leads runs advertising for residential solar installers. An installer proposes: no retainer, and Sunpath takes 5 percent of the revenue from every system sold through its leads.
 
-The chain: ad, enquiry form, qualification call, site survey, quote, signed contract, installation. Sunpath owns the first two steps. The installer's sales team owns the next four.
+The chain: ad, enquiry form, qualification call, site survey, quote, signed contract, installation. Sunpath owns the first two steps. The installer owns the other five.
 
-- **Control:** no. Four steps belong to the client's sales team.
+- **Control:** no. Five of the seven steps belong to the client.
 - **Attribution:** partly. Enquiries are logged in a shared system, but sold jobs are recorded in the installer's own books.
 - **Survival:** no. Installations finish months after the lead arrives, and Sunpath would carry ad management costs the whole time.
 
-The rule says to move the metric upstream. Sunpath counters with a hybrid. Base fee: $3,200 a month, which covers its delivery cost. Upside: $60 for each qualified enquiry above 40 a month, the installer's current average, capped at $4,000 a month. A qualified enquiry is defined as a homeowner at an address in the service area, with a roof they own, who answers a call within three attempts. Data source: the shared lead system. The installer commits to making the first call attempt within one business day; if the monthly log shows that was missed on more than a fifth of leads, unanswered leads count as qualified.
+The rule says to move the metric upstream, and the no on survival rules out any deal without a base. Sunpath counters with a hybrid and runs the test again: enquiries come from the steps it owns, the shared system settles the count, and the base covers its cost. Three yeses. Base fee: $3,200 a month, which covers its delivery cost. Upside: $60 for each qualified enquiry above 40 a month, the installer's current average, capped at $4,000 a month. A qualified enquiry is defined as a homeowner at an address in the service area, with a roof they own, who answers a call within three attempts. Data source: the shared lead system. The installer commits to making the first call attempt within one business day; if the monthly log shows that was missed on more than a fifth of leads, unanswered leads count as qualified.
 
 In a month with 75 qualified enquiries, Sunpath earns $3,200 plus 35 times $60, or $5,300. In a poor month it earns $3,200 and loses nothing. The installer pays more only when more real prospects arrive.
 
@@ -114,8 +114,8 @@ Choose one current client where a performance element has been discussed or migh
 
 ### Q1. A coaching firm is asked to guarantee that a client's sales team will hit its annual quota. The firm trains the team but does not manage it. What does the control test recommend?
 - [ ] Accept, because a bold guarantee will win the deal
-- [x] Tie any performance element to something the firm controls or to written client duties, such as adoption of the trained routine
-- [ ] Accept, but raise the base fee to compensate
+- [x] Tie any performance element to adoption of the trained routine, not to quota
+- [ ] Accept the quota guarantee, but raise the base fee enough to cover a missed year
 - [ ] Refuse any form of guarantee on principle
 
 **Why:** The firm fails the control question for quota attainment. Moving the measure upstream, or making it conditional on defined client obligations, keeps the risk where the firm has influence.
@@ -128,10 +128,10 @@ Choose one current client where a performance element has been discussed or migh
 
 **Why:** A no on survival overrides the others. A single contract that could pay nothing while consuming nearly half the firm's capacity threatens payroll.
 
-### Q3. Why does the hybrid structure include a cap or end date on the upside share?
-- [x] So the client can budget for success and the arrangement stays welcome when it works
-- [ ] To limit how hard the firm needs to work
-- [ ] Because uncapped fees are illegal everywhere
-- [ ] To make the base fee look larger by comparison
+### Q3. A hybrid deal pays an agency a base fee plus $50 for every qualified lead above the baseline, with no ceiling and no end date. In month five the leads triple and the client disputes the invoice. What was missing from the structure?
+- [ ] A lower base fee, so the total bill stayed inside the client's budget
+- [ ] A switch to pure pay-for-results, so the client paid only for outcomes
+- [x] A cap or term on the upside, so the client could budget for success
+- [ ] A clause letting the agency renegotiate the rate once results improved
 
-**Why:** An open-ended share grows into a bill the client did not plan for, which is how successful performance deals end in disputes. A stated ceiling keeps both sides comfortable.
+**Why:** An open-ended share grows into a bill the client did not plan for, which is how successful performance deals end in disputes. A stated ceiling or end date keeps the arrangement welcome when it works.

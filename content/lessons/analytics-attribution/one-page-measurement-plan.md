@@ -24,9 +24,9 @@ Decide what you need to know before you decide what to track. A measurement plan
 
 Avinash Kaushik's Digital Marketing and Measurement Model, published on his blog Occam's Razor, lays out five steps to complete, in order, before anyone opens an analytics tool:
 
-1. **Business objectives.** Why does this website, campaign or program exist? Usually three or so answers, in plain business language.
+1. **Business objectives.** Why does this website, campaign or program exist? A short list of answers, in plain business language.
 2. **Goals.** The specific things marketing must do for each objective to be met.
-3. **KPIs.** One metric per goal that shows whether it is being met.
+3. **KPIs.** A metric for each goal that shows whether it is being met.
 4. **Targets.** The value of each KPI that counts as success, agreed in advance.
 5. **Segments.** The groups of people, sources or behaviors worth splitting each KPI by, because the total rarely tells you where to act.
 

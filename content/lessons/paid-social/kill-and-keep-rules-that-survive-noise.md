@@ -31,7 +31,7 @@ Second, **Twyman's law**: when a number looks surprisingly good or strange, the 
 
 ## The Upgrade
 
-Their methods assume thousands of conversions per arm. A creative test in a small or mid-sized ad account may get ten. You cannot reach formal statistical significance, but you can still make disciplined decisions by fixing thresholds in units of your **target CPA** (the cost per acquisition you set as your goal).
+Their methods are built for experiments with very large samples. A creative test in a small or mid-sized ad account may get ten. You cannot reach formal statistical significance, but you can still make disciplined decisions by fixing thresholds in units of your **target CPA** (the cost per acquisition you set as your goal).
 
 ### Why multiples of target CPA work
 

@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A blank page is the wrong place to start a story. Eight sentence starters, filled in order, give you a complete first draft with a beginning, a break in routine, a chain of consequences and an ending. The draft will be plain. That is fine: structure is the hard part, and polish is easy once the structure holds.
+A blank page is the wrong place to start a story. Eight sentence starters, filled in order, give you a complete first draft with a beginning, a break in routine, a chain of consequences and an ending. The draft will be plain. Structure is the hard part; polish comes easily once it holds.
 
 ## The Baseline
 
@@ -107,7 +107,6 @@ March he gave a toast himself, and now he calls his mother-in-law on Sundays.
 
 - **Making the company the hero.** If line 1 starts with your founding year, restart with a customer.
 - **A vague line 3.** Replace a feeling with an event that has a place and a moment.
-- **Padding the middle to reach three links.** Use the number of true consequences you have.
 - **Publishing the starters.** "Once upon a time" is scaffolding. Remove it after the check.
 - **Ending on a claim.** "Ever since then they have been delighted" shows nothing. End on a habit someone could observe.
 

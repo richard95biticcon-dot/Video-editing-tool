@@ -36,7 +36,7 @@ Send a spark to someone who only needed a signal and you sound pushy. Send a sig
 
 ## The Upgrade
 
-Fogg's model was built before the average person's phone, inbox and work tools all competed to interrupt them. In that environment, each ignored prompt does more than fail. It teaches the person that messages from you can be skipped, and eventually they mute you or unsubscribe. The standard response to a missed reminder, sending another, speeds that up.
+The model looks at one prompt and one behavior at a time. Your buyer's phone, inbox and work tools are all competing to interrupt them. In that environment, each ignored prompt does more than fail. It teaches the person that messages from you can be skipped, and eventually they mute you or unsubscribe. The standard response to a missed reminder, sending another, speeds that up.
 
 Three tools replace volume with timing.
 

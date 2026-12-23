@@ -36,7 +36,7 @@ A **mechanism** is the how behind the promise. Schwartz's insight is that when b
 
 ## The Upgrade
 
-Schwartz gives the stages but leaves diagnosis to judgment, and people nearly always judge their own market as earlier than it is. Two additions fix that.
+Schwartz gives the stages but leaves diagnosis to judgment, and it is easy to judge your own market as earlier than it is. Two additions fix that.
 
 ### 1. A tally that names the stage
 
@@ -59,7 +59,7 @@ Then read the count:
 | Mechanism, several sounding alike | 4 | Improve on the shared mechanism: show what yours adds, removes or makes certain |
 | Identity, or no bucket clearly ahead and claims of every kind | 5 | Lead with the buyer's identity and situation; let the product enter as what people like them use |
 
-**Tie rule:** if two buckets are within three ads of each other, treat the market as being at the later stage. Markets do not move backwards.
+**Tie rule:** if two buckets are within three ads of each other, treat the market as being at the later stage. Buyers who have heard the bigger claims do not unhear them.
 
 ### 2. An honesty line for mechanisms
 

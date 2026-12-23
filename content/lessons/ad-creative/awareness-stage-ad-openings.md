@@ -22,12 +22,12 @@ The right first line depends on what the viewer already knows. Open with your pr
 
 ## The Baseline
 
-In *Breakthrough Advertising*, Eugene Schwartz describes five stages of awareness a prospect can be in:
+In *Breakthrough Advertising*, Eugene Schwartz describes five stages of awareness a prospect can be in. The short labels below are the shorthand marketers now use for them:
 
 - **Most aware:** knows your product and wants it; only needs the deal.
 - **Product aware:** knows your product exists but is not convinced it is the right choice.
-- **Solution aware:** knows the result they want and that solutions exist, but not that yours is one.
-- **Problem aware:** feels the problem but does not know there is a solution.
+- **Solution aware:** knows the result they want, but not yet that your product delivers it.
+- **Problem aware:** feels the need or problem but has not connected it to a product like yours.
 - **Unaware:** does not yet recognize the problem as a problem.
 
 His instruction is that the headline must start from the prospect's stage. The more aware the market, the more direct you can be about the product and the offer. The less aware, the more the opening has to begin with the reader's own situation and work towards the product.

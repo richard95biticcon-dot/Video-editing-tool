@@ -12,7 +12,7 @@ objectives:
   - "Check a job statement against three tests and rewrite the parts that fail"
 builds_on:
   - "Clayton Christensen, Taddy Hall, Karen Dillon and David Duncan — Competing Against Luck: customers hire products to make progress in a particular circumstance"
-  - "Alan Klement and the Intercom team — the job story: the when, want, so-that format"
+  - "Alan Klement and the Intercom team — the job story: a situation, motivation and outcome sentence, adapted here as when, want, so-that"
 tags: ["jobs-to-be-done", "job-statement", "customer-research", "messaging-foundations"]
 updated: "2026-12"
 ---
@@ -35,7 +35,7 @@ The theory is persuasive and hard to use, because it never forces you to write a
 
 ### A format you can fill in
 
-The job story format, popularized by Alan Klement and the product team at Intercom, gives the theory a sentence shape:
+The job story format, which came out of the product team at Intercom and was named and popularized by Alan Klement, gives the theory a sentence shape: a situation, a motivation and an expected outcome. Their last clause begins with so I can; this lesson words it as so that:
 
 ```text
 When [specific circumstance],

@@ -80,7 +80,7 @@ Gantry's first draft was 2, 4 or 6 workshop days. It is rebuilt:
 
 - **Option C, $18,000.** A two-day quote follow-up program for all 14 staff, built on the distributor's own lost quotes, plus a follow-up playbook. Complete: it teaches and equips the whole method.
 - **Option B, $31,000.** Everything in C, plus eight weeks of weekly call reviews with the two branch managers, so the method is coached into habit, and a manager's coaching guide.
-- **Option A, $46,000.** Everything in B, led personally by Gantry's founder, starting within two weeks, with a quote-tracking dashboard set up in the distributor's existing system and a guarantee: if the agreed follow-up routine is not being run on at least 80 percent of quotes by week eight, Gantry keeps coaching at no charge until it is.
+- **Option A, $46,000.** Everything in B, led personally by Gantry's founder, starting within two weeks, with a quote-tracking dashboard set up in the distributor's existing system and a guarantee: if the agreed follow-up routine is not being run on at least 80 percent of quotes by week eight, Gantry keeps coaching at no charge for up to eight more weeks.
 
 The guarantee covers adoption, which Gantry can influence directly, not the win rate, which also depends on pricing and stock.
 
@@ -102,9 +102,9 @@ Take your most recent single-price proposal. Write its objective at the top of a
 
 ### Q1. Which set of options follows the construction rules?
 - [ ] 10, 20 and 30 hours a month of the same service
-- [x] The full solution; the solution plus adoption coaching; the solution plus coaching, priority start and a guarantee on your delivery dates
-- [ ] An audit only; the audit plus half the implementation; the full implementation
-- [ ] A deliberately overpriced premium tier to make the middle look cheap
+- [x] The full solution; that plus adoption coaching; that plus a priority start and a delivery-date guarantee
+- [ ] An audit only; the audit plus half the implementation; the audit plus the full implementation
+- [ ] The service you want to sell, a lighter version, and an overpriced premium tier built to make the middle look cheap
 
 **Why:** All three reach the objective and differ by follow-through, speed and risk carried. The others vary volume, leave lower options incomplete, or use a decoy.
 
@@ -118,7 +118,7 @@ Take your most recent single-price proposal. Write its objective at the top of a
 
 ### Q3. A client says, "I like the middle option, but can you include the guarantee from the top one?" What is the best response?
 - [x] Price the combination as its own option, reflecting the risk you would carry
-- [ ] Agree, since the guarantee costs you nothing unless something goes wrong
+- [ ] Agree, since the guarantee costs you nothing unless something actually goes wrong
 - [ ] Refuse and insist they choose one of the three as written
 - [ ] Offer the top option at the middle price to close quickly
 

@@ -110,7 +110,7 @@ Write your offers in price order. Beside each step, complete the rung-test sente
 ## Quiz
 
 ### Q1. A photographer sells a $150 headshot session, a $400 framed landscape print and a $2,000 brand shoot. What does the rung test say about the print?
-- [x] Unrelated, because a headshot session does not create or expose a need for a landscape print
+- [x] Unrelated, because a headshot creates or exposes no need for a print
 - [ ] Created, because it costs more than the headshot
 - [ ] Exposed, because clients learn the photographer is talented
 - [ ] It passes, because it fills the price gap

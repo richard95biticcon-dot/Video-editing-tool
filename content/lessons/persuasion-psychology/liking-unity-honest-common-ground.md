@@ -24,9 +24,9 @@ People say yes more readily to those they like, and more readily still to those 
 
 ## The Baseline
 
-Robert Cialdini's liking principle in *Influence* identifies what makes people warm to someone: **similarity** (shared background, interests or outlook), **genuine praise**, and **cooperation** toward a shared goal. We comply more easily with requests from people we like.
+Robert Cialdini's liking principle in *Influence* identifies several things that make people warm to someone, among them **similarity** (shared background, interests or outlook), **praise**, and **cooperation** toward a shared goal. He notes that praise works even when it is not sincere, which is a reason to keep yours genuine, not a licence to flatter. We comply more easily with requests from people we like.
 
-In *Pre-Suasion* he argues that something stronger sits beyond liking, and names it **unity**. Liking says, "this person is like me." Unity says, "this person is one of us." It rests on shared identity: family, place, profession, a cause, a craft, a hardship gone through together. He describes two routes to it, being together (membership of the same group) and acting together (doing things in coordination). Within a group people extend trust, cooperation and benefit of the doubt far more freely than outside it.
+In *Pre-Suasion* he argues that something stronger sits beyond liking, and names it **unity**. Liking says, "this person is like me." Unity says, "this person is one of us." It rests on shared identity. Family and place are his central cases, and other groups people define themselves by, such as a profession, a cause or a hardship gone through together, can work in a similar way. He describes two routes to it, being together (kinship and shared place) and acting together (doing things in coordination). Within a group people extend trust, cooperation and benefit of the doubt far more freely than outside it.
 
 ## The Upgrade
 

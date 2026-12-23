@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Each time someone scrolls to an ad slot, the platform runs an auction among the advertisers who could reach that person. The winner is not simply whoever offers the most money. It is the ad the platform expects to be worth the most, and how likely the person is to respond counts as much as the bid. Once you see the three inputs, a rising cost stops being a mystery and becomes a question with three possible answers.
+Each time someone scrolls to an ad slot, the platform runs an auction among the advertisers who could reach that person. The winner is not simply whoever offers the most money. It is the ad the platform expects to be worth the most, and how likely the person is to respond counts alongside the bid. Once you see the three inputs, a rising cost stops being a mystery and becomes a question with three possible answers.
 
 ## The Baseline
 

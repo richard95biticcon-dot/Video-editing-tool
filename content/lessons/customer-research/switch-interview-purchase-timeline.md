@@ -11,7 +11,7 @@ objectives:
   - "Use memory anchors to help a buyer recall specific events instead of a tidy summary"
   - "Record what the buyer consulted and how long each stage lasted, and read the result as a marketing map"
 builds_on:
-  - "Bob Moesta and Chris Spiek — the switch interview and purchase timeline: first thought, passive looking, active looking, deciding, first use"
+  - "Bob Moesta and Chris Spiek — the switch interview and purchase timeline: first thought, passive looking, active looking, deciding, first use, ongoing use"
 tags: ["switch-interview", "purchase-timeline", "jobs-to-be-done", "buyer-journey", "interview-guide"]
 updated: "2026-12"
 ---
@@ -29,6 +29,8 @@ Bob Moesta and Chris Spiek developed the switch interview to study a purchase as
 - **Active looking.** An event makes it a project. They put time into comparing.
 - **Deciding.** They narrow down, make trade-offs and commit.
 - **First use.** They start using it and find out whether it does what they hoped.
+
+Their timeline continues into a sixth stage, ongoing use. This lesson stops at first use, where the marketing map ends.
 
 Two features of the method matter. You interview someone who bought **recently**, while details are retrievable. And you **start at the purchase and work backward**, because the purchase is the firmest memory and each earlier event can be reached from the one after it.
 

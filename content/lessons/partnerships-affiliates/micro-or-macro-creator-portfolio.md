@@ -57,6 +57,8 @@ Once the window closes, rank everyone by cost per new customer and sort them int
 - **Retest once:** up to twice your target, or too few clicks to judge. One more small post with a different angle, then decide.
 - **Stop:** more than twice your target on a readable number of clicks. Thank them and move on.
 
+**Too few clicks to judge** means fewer clicks than your landing page normally needs to produce three sales. If it converts 2% of visitors, that is 150 clicks.
+
 Expect most of the list to land in the bottom two groups. That is the portfolio working, not failing: a few placements usually carry the return, and you paid a small price to learn which.
 
 ## How to Apply It
@@ -110,18 +112,18 @@ Take your next creator budget, however small, and write four numbers on one page
 
 **Why:** The cap limits any creator without measured results for your offer to 10% of the budget. Size is not disqualifying; an untested bet of that proportion is.
 
-### Q2. After round one, a creator has cost $600, produced 40 clicks and no sales. Where do they belong?
+### Q2. After round one, a creator has cost $600, produced 40 clicks and no sales. Your landing page normally converts about 2% of visitors. Where do they belong?
 - [ ] Scale, because the fee was low
 - [ ] Stop, because zero sales is the worst possible result
 - [ ] Scale, because 40 clicks shows interest
 - [x] Retest once, because 40 clicks is too few to judge
 
-**Why:** A result on a tiny sample is unread, not bad. One more small test with a different angle tells you whether the audience is unreceptive or simply was not reached.
+**Why:** At 2%, the page needs about 150 clicks to produce three sales, so 40 clicks is unread, not bad. One more small test with a different angle tells you whether the audience is unreceptive or simply was not reached.
 
 ### Q3. What is the most accurate takeaway from the Watts and Dodds work for a marketer choosing creators?
-- [x] How receptive an audience is matters a great deal and is hard to forecast from the creator's size, so test broadly before concentrating spend
+- [x] Size is a weak forecast of what will spread, so test broadly before concentrating spend
 - [ ] Highly connected people have no effect on what spreads
 - [ ] Small creators always outperform large ones
-- [ ] Field studies have proven that creator campaigns cannot be measured
+- [ ] Field studies have proven that the results of creator campaigns cannot be measured at all
 
-**Why:** Their simulations suggested that spread depends heavily on the wider audience and is difficult to predict from the initiator. That supports testing many bets, not a blanket rule about size.
+**Why:** Their simulations suggested that spread depends heavily on how receptive the wider audience is and is difficult to predict from the initiator. That supports testing many bets, not a blanket rule about size.

@@ -85,7 +85,7 @@ The owner interviews four of those six salons, confirms the pattern, and adds a 
 
 ## Common Mistakes
 
-- **Asking three questions at one moment.** Each added question lowers the answer rate. One question per moment.
+- **Asking three questions at one moment.** Each added question tends to lower the answer rate. One question per moment.
 - **Using multiple choice.** A fixed list cannot surface a theme you did not think of, and catching those is the reason to run these surveys.
 - **Collecting without reviewing.** Answers left in a tool nobody opens teach nothing. A calendar entry with an owner fixes that.
 - **Counting micro-survey answers as representative.** They are a stream of leads for investigation. Confirm with interviews before a large decision.

@@ -26,7 +26,7 @@ The common structure among media buyers is two campaigns. A **testing campaign**
 
 ## The Upgrade
 
-The two-campaign structure was shaped by accounts with large budgets. It has two blind spots, and both are fixable.
+The two-campaign structure suits accounts with large budgets. It has two blind spots, and both are fixable.
 
 ### Blind spot 1: it assumes you have signal to spare
 

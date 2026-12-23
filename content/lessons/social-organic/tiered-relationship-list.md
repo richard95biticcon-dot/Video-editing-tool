@@ -29,7 +29,7 @@ The idea moved from sales into audience building, where it usually becomes "list
 
 ## The Upgrade
 
-That adaptation has a blind spot. Holmes was selling to companies that had a reason to take a supplier's call. A creator with 200,000 followers has no such reason to answer an account with 400. Their notifications are a flood, the gap in status is wide, and there is little you can offer in return. A list made only of large accounts can take months of effort and return nothing.
+That adaptation has a blind spot. Holmes taught the Dream 100 for business-to-business selling, where the buyer already spends money on what you sell and so has a commercial reason to listen eventually. A creator with 200,000 followers has no such reason to answer an account with 400. Their notifications are a flood, the gap in status is wide, and there is little you can offer in return. A list made only of large accounts can take months of effort and return nothing.
 
 Sociologist Mark Granovetter supplies the correction. In his paper *The Strength of Weak Ties*, he studied how people found jobs and observed that useful leads came through acquaintances more often than through close friends. Close contacts mostly know what you already know. Acquaintances move in different circles, so they are the bridges to new people and new information.
 

@@ -23,7 +23,7 @@ You bank dollars, not ratios. The most efficient version of your marketing is al
 
 ## The Baseline
 
-In *The Long and the Short of It*, Les Binet and Peter Field draw a line between efficiency and effectiveness. Return on investment is an efficiency measure: output per unit of input. Effectiveness is the size of the result, such as total profit. Their warning is that the two pull apart. Because returns diminish as spend grows, the first dollars are the most productive, so a team rewarded for a high ratio learns to cut budget, narrow targeting to the people closest to buying, and report a better number while the business earns less.
+In *The Long and the Short of It*, Les Binet and Peter Field draw a line between efficiency and effectiveness. Return on investment is an efficiency measure: output per unit of input. Effectiveness is the size of the result, such as total profit. Their warning is that the two pull apart: chasing the highest ROI tends to mean smaller budgets and less total profit. The mechanism is diminishing returns. The first dollars are the most productive, so a team rewarded for a high ratio learns to cut budget, narrow targeting to the people closest to buying, and report a better number while the business earns less.
 
 The same logic applies to ROAS inside an ad account. Trim spend to your best audiences and ROAS climbs. Nobody celebrates the sales that quietly stopped happening.
 

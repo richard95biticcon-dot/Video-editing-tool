@@ -125,7 +125,7 @@ Message five recent clients today with one question: "Before you hired us, what 
 
 ### Q1. A consultant's clients say they hired her after seeing her answer hard questions on a panel. She has three hours a week. Which asset fits the decision rule?
 - [ ] A weekly podcast, because audio feels personal
-- [ ] A full-length book, because books carry the most prestige
+- [ ] A full-length book, because a published book carries more prestige than any talk
 - [x] A signature talk with a live teardown, because her buyers verify by presence
 - [ ] An annual industry survey, because data always persuades
 
@@ -142,7 +142,7 @@ Message five recent clients today with one question: "Before you hired us, what 
 ### Q3. After two quarters of steady publishing, your audience has grown but no inquiry has mentioned your idea by name. What is the best first response?
 - [ ] Abandon the asset and start a different one
 - [ ] Publish twice as often
-- [ ] Conclude that named-idea rate is the wrong metric and track followers
+- [ ] Conclude that named-idea rate is the wrong metric and go back to tracking follower counts
 - [x] Give the idea a short, memorable name and check that the asset is reaching buyers
 
 **Why:** A flat named-idea rate with consistent output usually means the idea is not labelled in a way people can repeat, or the audience is not the buying audience. Fix those before changing the asset.

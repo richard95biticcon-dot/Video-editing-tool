@@ -99,7 +99,7 @@ Total time: two hours ten minutes. That issue gets 31 replies against a baseline
 - **Letting a tool write the opening.** A generated anecdote is an invented one. The opening must be something that happened; write it yourself.
 - **A voice sheet made of adjectives.** "Friendly, expert, approachable" describes everyone. List specific beliefs, phrases and banned wording instead.
 - **Changing the skeleton every issue.** Readers cannot form expectations and you lose the time saving. Change one part after four issues of evidence.
-- **Several asks in one issue.** Each added request lowers the response to all of them. Pick one and save the others for later issues.
+- **Several asks in one issue.** Each added request tends to lower the response to all of them. Pick one and save the others for later issues.
 - **Treating replies as a vanity number.** Answer them, and add the questions to the idea bank. Unanswered replies stop arriving.
 
 ## Action Step

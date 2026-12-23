@@ -47,12 +47,14 @@ Free work is asked for because of one of four doubts. Match the reassurance to t
 FORMAL RFP
   Do we know anyone on the buying side, or did they invite us by name?
     No, and no one will take a call  -> decline politely
-    Yes -> ask for an exception: a 30-minute conversation with the
-           decision maker before responding
+    Yes, or someone will take a call -> ask for an exception: a
+           30-minute conversation with the decision maker before
+           responding
       Granted -> respond, replacing any speculative section with a
                  case walk-through and a paid first phase
       Refused -> respond only if the RFP asks for no unpaid solutions
-                 and the fit score is high; otherwise decline
+                 and the prospect passes your intake criteria;
+                 otherwise decline
 
 "SEND US SOME IDEAS"
   Offer a conversation first. Then, in order:
@@ -78,7 +80,7 @@ A policy you cannot measure becomes a mood. Log every opportunity with four fiel
 2. **Write the doubt** behind each request in one sentence, using the four in the table.
 3. **Prepare the reassurance assets** before you need them: two case walk-throughs, a one-paragraph description of your paid diagnostic with a price, and a phased-start outline.
 4. **Draft your exception request.** Keep it short and about their interest, not your rules.
-5. **Set a walk-away line** in advance, so the decision is not made under deadline pressure.
+5. **Set a walk-away line** in advance, so the decision is not made under deadline pressure. The intake criteria from *Qualify Before You Invest: A Red Velvet Rope Policy for Your Calendar* are a ready-made one.
 6. **Start the log** today, including past deals you can reconstruct.
 
 A wording you can adapt for the exception request:
@@ -101,7 +103,7 @@ Tidewater offers two things. Free: a walk-through of a rebrand for a similar-siz
 
 The producer takes the walk-through, then buys the audit. Two of the three studios present concepts; the audit shows both concepts would vanish next to the category leader. Tidewater wins the $34,000 rebrand.
 
-After a year the log holds 19 entries. The pitch path shows 2 wins from 6 at about 40 hours each; the alternative path shows 5 wins from 13 at about 8 hours each. The win rates are close, the cost is not, and the sample is small enough that the founder keeps logging.
+After a year the log holds 19 entries. The pitch path shows 2 wins from 6 at about 40 hours an opportunity, or 120 hours per win; the alternative path shows 5 wins from 13 at about 8 hours each, roughly 21 hours per win. The win rates are close (33 and 38 percent), the cost is not, and the sample is small enough that the founder keeps logging.
 
 ## Common Mistakes
 
@@ -117,9 +119,9 @@ Pick the most recent request for free work you received. Write the buyer's doubt
 ## Quiz
 
 ### Q1. A prospect says, "Before we go further, could you send a few ideas for how you would approach our launch?" What is the best first response?
-- [ ] Send three brief ideas to show goodwill, holding back the detail
+- [ ] Send three brief ideas to show goodwill, holding the detail back until they have signed
 - [ ] Explain that your firm has a strict policy against unpaid work
-- [x] Ask what the ideas need to prove, then offer a walk-through of a similar past engagement
+- [x] Ask what the ideas need to prove, then offer a case walk-through
 - [ ] Send your rate card and a contract
 
 **Why:** The request signals a doubt. Finding it lets you answer with backward-looking proof instead of forward-looking unpaid thinking, and keeps the conversation open.

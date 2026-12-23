@@ -18,11 +18,11 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Retargeting reports the best numbers in most ad accounts, and that is the reason to distrust it. It is aimed at people who were already close to buying, so it collects credit for sales that would have happened with no ad at all. The job is to keep the part of retargeting that changes minds and stop paying for the part that merely stands near the checkout.
+Retargeting often reports the best numbers in an ad account, and that is the reason to distrust it. It is aimed at people who were already close to buying, so it collects credit for sales that would have happened with no ad at all. The job is to keep the part of retargeting that changes minds and stop paying for the part that merely stands near the checkout.
 
 ## The Baseline
 
-In *80/20 Sales and Marketing*, Perry Marshall uses the image of racking a shotgun in a crowded room: a few people turn their heads at the sound, and by reacting they have told you who they are. In marketing terms, you send out a signal, see who responds, and then put your follow-up effort into those people instead of spreading it evenly over everyone. Responders are a small group and a far better use of time and money than the indifferent majority.
+In *80/20 Sales and Marketing*, Perry Marshall uses the image of racking a shotgun in a crowded room: a few people turn their heads at the sound, and by reacting they have told you who they are. He treats selling as sorting rather than convincing. In marketing terms, you send out a signal, see who responds, and then put your follow-up effort into those people instead of spreading it evenly over everyone. Responders are a small group and a far better use of time and money than the indifferent majority.
 
 Retargeting is the paid-social form of that follow-up. Someone visits a product page, watches most of a video or adds to cart, and you show ads to them specifically.
 

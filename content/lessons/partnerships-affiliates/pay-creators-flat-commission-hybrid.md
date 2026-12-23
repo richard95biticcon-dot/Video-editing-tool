@@ -79,9 +79,9 @@ Then judge the required conversion against anything you have observed: earlier c
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kiln & Clay sells an $89 home pottery kit with air-dry clay and tools. Contribution margin is $52 per kit. Its store converts well from email, but it has never worked with a creator. The offer is proven; the channel is not.
+*Hypothetical business; numbers are illustrative.* Fizzbench sells an $89 home science kit for children aged 8 to 12. Contribution margin is $52 per kit. Its store converts well from email, but it has never worked with a creator. The offer is proven; the channel is not.
 
-A craft creator quotes **$3,000** for one dedicated video. She has not sold a physical kit before. Her last 10 tutorial videos have a median of 22,000 engaged views.
+A parent creator who films kitchen-table experiments quotes **$3,000** for one dedicated video. She has not sold a physical product before. Her last 10 experiment videos have a median of 22,000 engaged views.
 
 - Cost per engaged view: $3,000 / 22,000 = about **$0.14**
 - Break-even sales: $3,000 / $52 = **58 kits**
@@ -89,7 +89,7 @@ A craft creator quotes **$3,000** for one dedicated video. She has not sold a ph
 
 The founder has no creator benchmark, so 0.26% is neither clearly safe nor absurd. Proven offer, unproven creator: the rule says hybrid.
 
-She proposes **$1,200 plus $14 per kit** sold through the creator's code for 60 days, and shows her working:
+The founder proposes **$1,200 plus $14 per kit** sold through the creator's code for 60 days, and shows the working:
 
 | Kits sold | Creator earns | Brand's margin after pay |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ She proposes **$1,200 plus $14 per kit** sold through the creator's code for 60 
 | 129 | $3,006 | $3,702 |
 | 200 | $4,000 | $6,400 |
 
-The creator needs 129 kits to match her quote, which is 0.59% of her median engaged views. She believes her audience will beat that and accepts. The brand's break-even drops from 58 kits to about 32. If the video sells 200, she earns a third more than she asked for, and the next deal can be a flat fee negotiated with real data on both sides.
+The creator needs 129 kits to match her quote, which is 0.59% of her median engaged views. She believes her audience will beat that and accepts. The brand's break-even drops from 58 kits to about 32, because each kit now leaves $38 against a $1,200 fee. If the video sells 200, the creator earns a third more than she asked for, and the next deal can be a flat fee negotiated with real data on both sides.
 
 ## Common Mistakes
 
@@ -122,17 +122,17 @@ Take one quote you have received, or a fee you are considering offering. Write o
 **Why:** With a proven offer and a proven creator there is little uncertainty left to share, so the brand can carry the risk and buy a predictable result at a fixed price.
 
 ### Q2. A creator quotes $5,000. Your contribution margin is $40 per sale and their median engaged views are 20,000. What does the sanity check show?
-- [ ] You need 80 sales, a 0.4% conversion
-- [ ] You need 200 sales, a 1% conversion
-- [x] You need 125 sales, a required conversion of about 0.6% of engaged views
-- [ ] You need 125 sales, a required conversion of about 6%
+- [ ] You need 80 sales, about 0.4% of engaged views
+- [ ] You need 200 sales, about 1% of engaged views
+- [x] You need 125 sales, about 0.6% of engaged views
+- [ ] You need 125 sales, roughly 6% of engaged views
 
 **Why:** $5,000 divided by $40 is 125 break-even sales, and 125 divided by 20,000 is 0.625%. Whether that is acceptable depends on what you have observed before.
 
-### Q3. Why do strong creators often turn down commission-only deals?
-- [ ] They dislike being measured
-- [ ] Commission rates are always too low to matter
-- [ ] Platforms prohibit commission arrangements
-- [x] They would carry a certain production cost while the brand controls most of what decides whether sales happen
+### Q3. A sought-after creator turns down your commission-only offer. Your offer is proven; she has never sold a product like yours. Which revised offer answers her real objection?
+- [ ] A higher commission rate on the same commission-only structure
+- [ ] Commission-only with a longer window for tracking sales
+- [ ] A free product on top of the commission
+- [x] A fee that covers her production time, plus a commission
 
-**Why:** Pure commission puts the whole risk on the party with the least control over price, page and checkout, so creators with other options decline it.
+**Why:** Her objection is carrying a certain production cost while you control the price, page and checkout that decide whether sales happen. A guaranteed fee moves part of that risk back to you; the other three leave it all with her.

@@ -23,7 +23,7 @@ A flow is a set of automated messages started by something a person does: subscr
 
 ## The Baseline
 
-Ezra Firestone, who runs DTC brands and teaches store marketing, is one of the practitioners who made lifecycle flows standard for small stores. The approach: stop treating the list as one audience that gets one newsletter. Instead, match automated messages to where each person is. Before the first purchase, that means a welcome series and cart recovery. After it, order follow-up, a prompt to buy again, and a win-back attempt for customers who have gone quiet.
+Ezra Firestone, who runs DTC brands and teaches store marketing, is one of the practitioners who have taught lifecycle flows widely to small stores. The approach he and other store-email practitioners teach: stop treating the list as one audience that gets one newsletter. Instead, match automated messages to where each person is. Before the first purchase, that means a welcome series and cart recovery. After it, order follow-up, a prompt to buy again, and a win-back attempt for customers who have gone quiet.
 
 The logic holds up. A message triggered by behavior reaches a person at the moment the topic matters to them, which a scheduled campaign cannot do. And because flows run every day without anyone pressing send, a small team gets steady output from work done once.
 
@@ -68,7 +68,7 @@ Cap: no more than one marketing flow message per person per day.
 
 ### 3. Hold some people out
 
-Your email platform credits a flow with any order placed within a set window after a message is opened or clicked. Many of those buyers would have ordered anyway, especially people who had already started checkout. The only honest test is a holdout: a randomly chosen slice of people who qualify for the flow and receive nothing from it.
+Your email platform typically credits a flow with any order placed within a set window after a message is opened or clicked. Many of those buyers would have ordered anyway, especially people who had already started checkout. The only honest test is a holdout: a randomly chosen slice of people who qualify for the flow and receive nothing from it.
 
 Compare revenue per entrant, or better, contribution margin per entrant, between the group that got the flow and the group that did not. The difference is what the flow earned. With small numbers the result is noisy, so let the test run until each group has a few hundred entrants before trusting it, and treat a small gap as "no clear effect".
 

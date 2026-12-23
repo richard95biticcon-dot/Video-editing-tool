@@ -80,7 +80,7 @@ Two out of three means keep watching. A wide gap that appears once is a story, n
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rosterly sells staff-scheduling software to dental practices through a free trial. In March the founder sees the visitor-to-trial rate drop from 4.7% to 3.7% and asks the designer to rebuild the signup page.
+*Hypothetical business; numbers are illustrative.* Deskbowl delivers weekly fruit boxes to offices, starting with a free trial box. In March the founder sees the visitor-to-trial rate drop from 4.7% to 3.7% and asks the designer to rebuild the signup page.
 
 The split table tells a different story:
 
@@ -94,9 +94,9 @@ Both sources converted *better* in March. The total fell because paid social, th
 
 One caution: paid social had only 20 trials in February, under the 30-conversion floor, so its improvement from 2.0% to 2.25% is not yet readable. The mix-shift finding does not depend on it.
 
-Next, the founder splits search trials by practice size, using a field on the signup form, across the last three months. Practices with three or more chairs start 110 of the 370 trials and convert trial to paid at about 40%. Solo practices convert at about 12%. The gap is more than three times, held in all three months, and the segment has well over 30 paid conversions.
+Next, the founder splits search trials by office size, using a field on the signup form, across the last three months. Offices with 50 or more staff start 110 of the 370 trials and convert trial to paid at about 40%. Smaller offices convert at about 12%. The gap is more than three times, held in all three months, and the segment has well over 30 paid conversions.
 
-All three tests pass. Rosterly builds one separate path: a search landing page for multi-chair practices that leads to a guided setup call instead of a self-serve trial. Solo practices keep the existing flow. Paid social stays on the watch list until it clears the volume floor.
+All three tests pass. Deskbowl builds one separate path: a search landing page for larger offices that leads to a call with an account manager instead of a self-serve trial box. Smaller offices keep the existing flow. Paid social stays on the watch list until it clears the volume floor.
 
 ## Common Mistakes
 
@@ -114,17 +114,17 @@ Export last month's and the previous month's entries and conversions for one fun
 
 ### Q1. Your blended lead-to-call rate fell from 20% to 16% this month. What do you check before changing anything?
 - [ ] Whether competitors changed their pricing
-- [x] Whether each source's own rate fell, or whether a lower-converting source became a larger share of leads
+- [x] Whether each source's own rate fell, or a weaker source grew its share
 - [ ] Whether the booking page loads quickly
-- [ ] Whether the average of the source rates also fell
+- [ ] Whether the simple average of the source rates also fell by a similar amount
 
 **Why:** A blended rate is weighted by volume, so a mix shift can lower it while every source holds steady or improves. Rates versus shares is the first question.
 
 ### Q2. A partner referral segment shows 6 sales from 14 leads this month, far above your other sources. What is the right call?
-- [ ] Build a dedicated funnel for partner referrals immediately
+- [ ] Build a dedicated funnel for partner referrals now, while the rate is this far ahead
 - [ ] Move most of the ad budget into partner referrals
 - [ ] Ignore the segment permanently because it is small
-- [x] Label it too small to read, keep collecting data across more periods, and revisit when it clears the volume floor
+- [x] Label it too small to read and keep collecting data across more periods
 
 **Why:** Six conversions in one period fails the minimum-volume rule. The rate may be real or chance, and only more data will tell.
 

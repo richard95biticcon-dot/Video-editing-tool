@@ -32,7 +32,7 @@ Two additions: the arithmetic that turns capacity into a weekly target, and a ra
 
 ### Part 1: The backwards count
 
-Use your own figures from the last 12 months. If you have fewer than about ten proposals to count, treat the rates as rough and recalculate each quarter.
+Use your own figures from the last 12 months. If you have fewer than about ten proposals to count, treat the rates as rough.
 
 ```text
 A. Slots opening in the next two quarters
@@ -95,7 +95,7 @@ Twice break-even is a starting point, not a law. The logic is that at that level
 
 The founder had assumed the firm needed "a lot more leads". It needs two new conversations a week, consistently.
 
-**Surplus ratio.** Fieldnote currently has 9 qualified opportunities that could start in the window: 9 / 5 = **1.8**. Break-even is 1 / (0.50 x 0.60) = **3.3**. The firm is below break-even. It feels busy, yet on these rates it will fill only about three of five slots. The decision is to raise activity now, and to leave qualification alone. Had the ratio been above 6.6, the right move would have been a higher minimum study size.
+**Surplus ratio.** Fieldnote currently has 9 qualified opportunities that could start in the window: 9 / 5 = **1.8**. Break-even is 1 / (0.50 x 0.60) = **3.3**. The firm is below break-even. It feels busy, yet on these rates it will fill only about three of five slots. The decision is to raise activity now, and to leave qualification alone. Had the ratio been above about 6.7, twice break-even, the right move would have been a higher minimum study size.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Take a sheet of paper and write A, B, C and D from your own records, using estim
 ## Quiz
 
 ### Q1. A firm wins 40% of proposals and sends a proposal to 50% of qualified conversations. It has 12 qualified opportunities for 4 open slots. What should it do?
-- [ ] Tighten qualification, because three opportunities per slot is plenty
+- [ ] Tighten qualification, because three qualified opportunities for every slot is plenty
 - [ ] Stop marketing until the slots are filled
 - [ ] Raise fees for all new clients immediately
 - [x] Increase marketing, because its surplus ratio of 3 is below its break-even of 5
@@ -129,8 +129,8 @@ Take a sheet of paper and write A, B, C and D from your own records, using estim
 
 ### Q3. Your surplus ratio is well above twice break-even, and your first-to-qualified rate is healthy. Which response fits?
 - [ ] Add more marketing hours to widen the lead
-- [x] Raise the minimum engagement or fees, since you can decline qualified prospects and still fill
+- [x] Raise the minimum engagement or your fees for new clients
 - [ ] Accept every qualified prospect and hire quickly
-- [ ] Lower prices to convert a higher share of proposals
+- [ ] Lower prices so a higher share of your proposals turns into signed work
 
 **Why:** A ratio that high means opportunity truly exceeds capacity, which is the condition that makes selectivity and higher prices safe.

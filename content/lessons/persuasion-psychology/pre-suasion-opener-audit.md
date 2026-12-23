@@ -31,7 +31,7 @@ The practical lesson he draws is to arrange what comes first: the question you a
 
 ### The blind spot
 
-Part of the evidence the book draws on comes from a style of social psychology experiment in which a faint, incidental cue, such as a background image or a few words in an unrelated task, is reported to shift later behaviour. In the years around the book's publication, several well-known studies of this kind failed when other researchers repeated them. Daniel Kahneman, who had presented some of this work confidently in *Thinking, Fast and Slow*, wrote openly to priming researchers about the problem and later said he had placed too much faith in underpowered studies.
+Part of the evidence the book draws on comes from a style of social psychology experiment in which a faint, incidental cue, such as a background image or a few words in an unrelated task, is reported to shift later behaviour. In the years around the book's publication, several well-known studies of this kind failed when other researchers repeated them. Daniel Kahneman, who had presented some of this work confidently in *Thinking, Fast and Slow*, wrote openly to priming researchers about the problem and later acknowledged in public that he had relied too heavily on studies with small samples.
 
 This does not sink Cialdini's idea. It tells you which half to build on.
 
@@ -49,7 +49,7 @@ For each ask, examine the thirty seconds before it:
 
 1. **Source.** Where did they just come from: a comparison site, a referral, a search, a how-to article? What were they evaluating there?
 2. **Last content.** What was the final thing they read or watched before the ask appeared?
-3. **Question.** What did you last ask them, in a form, a call or a headline? Questions point attention harder than statements.
+3. **Question.** What did you last ask them, in a form, a call or a headline? A question is a strong pointer, because answering it means thinking about its subject.
 4. **First screen or first sentence.** Which single attribute does it put in front of them?
 5. **Match.** Is that attribute the one your offer is truly strongest at, and one that matters to this buyer?
 

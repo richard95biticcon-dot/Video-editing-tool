@@ -28,7 +28,7 @@ His second point is the arithmetic. The levers multiply rather than add. Lift ea
 
 ## The Upgrade
 
-The baseline tells you three levers exist and that pulling all of them is powerful. It does not tell you which to pull first, and it hides an awkward fact: **a ten percent lift on any lever produces exactly the same extra revenue.** Size cannot be the tie-breaker. Cost and speed have to be.
+Knowing that three levers exist does not settle which to pull first, and the arithmetic hides an awkward fact: **a ten percent lift on any lever produces exactly the same extra revenue.** Size cannot be the tie-breaker. Cost and speed have to be.
 
 Two additions make the choice mechanical.
 
@@ -36,15 +36,15 @@ Two additions make the choice mechanical.
 
 | Lever | Offer type that moves it | Who you are selling to |
 | --- | --- | --- |
-| More customers | Attraction offer | Strangers, reached by paid or earned traffic |
-| Larger transaction | Upsell or order bump | People already buying |
-| More frequent purchases | Continuity offer | People who already bought |
+| More customers | Attraction offer: the first thing a stranger buys | Strangers, reached by paid or earned traffic |
+| Larger transaction | Upsell or order bump: an add-on offered during or right after a purchase | People already buying |
+| More frequent purchases | Continuity offer: a repeat or subscription purchase | People who already bought |
 
 Two of the three levers are pulled on people you have already paid to reach.
 
 **2. Build a sensitivity table and rank by cost and time.** For each lever, write down what a ten percent lift would require in practice, what it would cost, and how many days pass before the first extra cash arrives. Then apply this rule:
 
-> Pick the lever with the lowest cost per extra dollar of gross profit. Break ties with fewer days to first cash. Choose more customers first only when the other two levers have already been worked, or when your customer base is too small for a ten percent lift on it to matter.
+> Pick the lever with the lowest cost per extra dollar of gross profit (sales minus the direct cost of delivering them). Break ties with fewer days to first cash. Choose more customers first only when the other two levers have already been worked, or when your customer base is too small for a ten percent lift on it to matter.
 
 That last clause is the honest limit of the rule. If you have fifteen customers, a better checkout will not save you; you need customers. Past that early stage, more customers is usually the slowest and most expensive of the three, because it is the only one that requires reaching people who do not know you.
 
@@ -52,22 +52,22 @@ That last clause is the honest limit of the rule. If you have fifteen customers,
 
 1. **Write your baseline.** Active customers, average transaction value, purchases per customer per year. Multiply them.
 2. **Lift each number by ten percent, one at a time,** and note the new total. The three results will match. That is the point.
-3. **Translate each lift into a concrete requirement.** How many new customers? What take rate on what add-on? What share of customers on a repeat plan?
+3. **Translate each lift into a concrete requirement.** How many new customers? What take rate (buyers divided by people offered) on what add-on? What share of customers on a repeat plan?
 4. **Estimate cost for each:** ad spend, discount given away, product cost, hours to set up.
 5. **Estimate days to first cash** for each.
 6. **Apply the rule, pick one lever,** and name the single offer you will build to move it.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallgrass Coffee is an online roaster with 1,000 active customers who spend $32 an order and buy three times a year: $96,000 in annual revenue. The founder's plan for next quarter is a bigger advertising budget. Before committing, she fills in the table.
+*Hypothetical business; numbers are illustrative.* Tallgrass Coffee is an online roaster with 1,000 active customers who spend $32 an order and buy three times a year: $96,000 in annual revenue. Next quarter's draft plan has a single line: a bigger advertising budget. The founder tests that line against the table first.
 
 | Lever | Ten percent lift means | What it would take | Estimated cost | Days to first cash |
 | --- | --- | --- | --- | --- |
 | Customers | 1,100 customers | 100 new buyers from ads | About $2,200 in ad spend at her recent $22 per new customer | Spend first, with repeat orders spread over the year |
 | Transaction | $35.20 an order | A second bag offered in the cart at $14, taken on roughly 23 percent of orders | An afternoon of setup and $2 off a bag | Same day |
-| Frequency | 3.3 orders a year | About 3 percent of customers moving to a monthly subscription | A 10 percent subscriber discount and one email sequence | 30 to 60 |
+| Frequency | 3.3 orders a year | About 33 customers (3.3 percent) moving from three orders a year to a monthly subscription | A 10 percent subscriber discount and one email sequence | 30 to 60 |
 
-Each lift is worth the same $9,600. The costs are not close. New customers need $2,200 paid up front. The cart offer needs no cash, only a small discount on bags that would not otherwise have sold, and it pays from the first order. The subscription costs a discount and takes a month or two to show up.
+Each lift is worth the same $9,600 in sales. The costs are not close. New customers need $2,200 paid up front. The cart offer needs no cash, only a small discount on bags that would not otherwise have sold, and it pays from the first order. The subscription costs a discount and takes a month or two to show up.
 
 By the rule, the cart offer goes first, the subscription second, and the ad budget third. There is a bonus in that order: when she does buy traffic, every new customer will arrive into a business that collects more per order and brings them back more often, so the same $22 buys more.
 
@@ -79,7 +79,7 @@ She also notes the risks beside each row. The cart offer might lower checkout co
 - **Ranking by size of lift.** Equal percentage lifts are equal in revenue. Rank by cost and days to cash.
 - **Comparing revenue instead of gross profit.** A frequency lift bought with a deep discount can add sales and little profit. Subtract what the lift costs to deliver.
 - **Assuming a ten percent lift is equally achievable everywhere.** If your add-on already sells to most buyers, the room is elsewhere. Write the practical requirement, then ask whether it is believable.
-- **Pulling all three at once.** You will not know what worked. Sequence them.
+- **Starting all three in the same month.** Attention gets split and the results blur together. Finish the first lever's offer and read its numbers before starting the next.
 
 ## Action Step
 
@@ -106,7 +106,7 @@ Write your three numbers on one line and multiply them. Underneath, build the th
 ### Q3. When is working on the customer lever first the right call?
 - [ ] Whenever advertising costs have recently fallen
 - [ ] When your average order value is already high
-- [ ] When a competitor starts advertising more
-- [x] When your customer base is so small that lifts on the other two levers add almost nothing
+- [ ] When a competitor starts advertising more heavily than you do
+- [x] When you have too few customers for the other two lifts to add much
 
 **Why:** Transaction and frequency lifts multiply the base you already have. With very few customers there is too little to multiply, so acquisition has to come first.

@@ -22,7 +22,7 @@ The most persuasive fact about your business may be one you stopped noticing yea
 
 ## The Baseline
 
-In *My Life in Advertising*, Claude Hopkins tells how he approached Schlitz beer. Every brewer of the day advertised that its beer was pure, and the word had stopped meaning anything. Hopkins toured the brewery and was shown the steps behind the claim: bottles cleaned with steam, beer cooled in rooms supplied with filtered air, water drawn from deep wells. He asked why nobody told the public. The answer was that every good brewer did the same.
+In *My Life in Advertising*, Claude Hopkins tells how he approached Schlitz beer. Every brewer of the day advertised that its beer was pure, and the word had stopped meaning anything. Hopkins toured the brewery and was shown the steps behind the claim: bottles cleaned several times over before filling, beer cooled in rooms supplied with filtered air, water drawn from deep wells. He asked why nobody told the public. The answer was that every good brewer did the same.
 
 Hopkins saw that this did not matter. No one had described those steps to beer drinkers, so the first brand to do so would own them in the public's mind. He wrote ads explaining the process in detail, and by his account Schlitz climbed sharply in its market.
 

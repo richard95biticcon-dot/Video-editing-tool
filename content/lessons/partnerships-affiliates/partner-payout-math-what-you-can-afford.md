@@ -39,7 +39,7 @@ Working offer = no more than 80% of the ceiling
 ```
 
 - **Payback window:** the period within which a customer must have paid back what they cost you. You choose it in advance. Shorter is safer; a business with thin reserves might choose the first sale only.
-- **Contribution margin:** the share of each sale left after the costs that rise with every order (product, delivery, payment fees, the labour of serving that customer). It is not your overall profit margin.
+- **Contribution margin:** the share of each sale left after the costs that rise with every order (product, delivery, payment fees, the labour of serving that customer), known as variable costs. It is not your overall profit margin.
 - **Refund rate:** the share of revenue you hand back. Use your real figure, and expect it to be higher on partner traffic until proven otherwise.
 - **The 80% rule** is this lesson's safety buffer for overheads and estimating error, not an industry standard. Adjust it knowingly.
 
@@ -58,7 +58,7 @@ Recurring and high-ticket offers allow far larger payouts, but the money backing
 ### Two cash guardrails
 
 1. **Pay on collected and kept revenue.** Commission becomes due when the customer's payment has cleared and the refund period has passed. For subscriptions and instalments, pay a share of each payment as it arrives. State this in the terms before anyone promotes, so it is never a surprise.
-2. **Cap the float.** If you pay more upfront than the first payment contributes, you are lending the difference until later payments cover it.
+2. **Cap the float.** If you pay more upfront than the first payment contributes, you are lending the difference until later payments cover it. That loan is the **float**.
 
 ```text
 Float per customer = upfront payout - contribution from the first kept payment
@@ -78,16 +78,16 @@ If the float needed is more than the cash you can leave tied up without strain, 
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Fernbrook Spanish runs small-group online Spanish classes for $89 a month. Tutor pay, payment fees and software come to about $36 per member per month, a contribution margin of 60%. The founder, Elena, sets a four-month payback window. Her records show the average new member makes 3.2 payments in the first four months, and 5% of revenue is refunded.
+*Hypothetical business; all numbers are illustrative.* Fernbrook Chess runs small-group online chess coaching for adult beginners at $89 a month. Coach pay, payment fees and software come to about $36 per member per month, a contribution margin of 60%. The founder, Elena, sets a four-month payback window. Her records show the average new member makes 3.2 payments in the first four months, and 5% of revenue is refunded.
 
 - Collected in window: 3.2 x $89 = $284.80
 - Kept revenue: $284.80 x 0.95 = $270.56
 - Ceiling: $270.56 x 0.60 = $162.34
 - Working offer: about $130 per referred member
 
-A travel blogger asks for $150 per signup, paid immediately. That is above the working offer. It also creates a float: the first kept payment contributes about $51, so each signup would tie up roughly $99 until later months. Fifty signups from one post would need nearly $5,000 that Elena does not have spare.
+A chess video creator asks for $150 per signup, paid immediately. That is above the working offer. It also creates a float: the first kept payment contributes about $51, so each signup would tie up roughly $99 until later months. Fifty signups from one video would need nearly $5,000 that Elena does not have spare.
 
-She counters with 45% of every kept payment for the member's first four months. On an average member that pays the blogger about $122, under the working offer. Each $89 payment contributes about $53 and pays out about $40, so no payment ever costs more than it brings in. Members who stay longer than average earn the blogger more, which rewards sending the right people.
+She counters with 45% of every kept payment for the member's first four months. On an average member that pays the creator about $122, under the working offer. Each $89 payment contributes about $53 and pays out about $40, so no payment ever costs more than it brings in. Members who stay longer than average earn the creator more, which rewards sending the right people.
 
 ## Common Mistakes
 

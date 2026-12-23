@@ -43,8 +43,6 @@ Vogl explains why a boundary matters. He leaves the practical choice to you: whi
 | **Application** | Members share numbers, client problems or failures, or peers must be at a similar stage for advice to be useful | High | Your review time; slower growth |
 | **Invitation** | A small group where composition is the product, such as a pod of eight | Very high | Limited by who you already know; can become a clique |
 
-Two modifiers. A higher price raises the expectation of who else is inside, so an expensive open-door membership often disappoints. And size matters: a gate you can run by hand at 50 members may need a co-reviewer or clearer criteria at 500.
-
 ### An application that screens for fit, not status
 
 Four questions, all answerable in five minutes:
@@ -101,7 +99,6 @@ Each accepted owner is introduced by name on the next monthly call. In the first
 
 - **Choosing the gate for prestige.** An application with no criteria is a delay. Write criteria or drop the application.
 - **Using price as the only filter in a high-trust group.** Payment proves budget. It does not prove someone belongs in the room.
-- **Asking twelve questions.** Long forms select for free time. Keep to what you will actually use to decide.
 - **Letting people cross with no welcome.** A boundary without an initiation produces members who feel like guests. Mark the moment.
 - **Never checking the gate's results.** Measure two-week activation per intake and adjust the criteria.
 

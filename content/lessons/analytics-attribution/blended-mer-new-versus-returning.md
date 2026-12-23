@@ -26,7 +26,7 @@ The marketing efficiency ratio is total revenue for a period divided by total ma
 
 Online retailers adopted it as privacy changes and overlapping attribution made channel-level reports harder to trust. Each ad platform claims conversions using its own rules, and their totals often add up to more sales than the store made. MER sidesteps the argument. Both inputs come from records you control: revenue from the store or payment processor, spend from invoices. Nothing is attributed, so nothing can be double-counted.
 
-Used this way, MER is a sanity check. If platforms report improving results while MER is flat or falling, the platforms are taking credit for sales that were coming anyway.
+Used this way, MER is a sanity check. If platforms report improving results while MER is flat or falling, the platforms are probably taking credit for sales that were coming anyway.
 
 ## The Upgrade
 
@@ -53,7 +53,7 @@ Treat the 5% and the three periods as starting settings and adjust them to how n
 
 ### What to investigate, in order
 
-1. **Spend mix first.** What share of spend goes to audiences made mostly of existing customers: retargeting, branded search, campaigns that do not exclude past buyers? Automated campaigns drift toward these people because they convert cheaply. This is the most frequent cause and the quickest to correct.
+1. **Spend mix first.** What share of spend goes to audiences made mostly of existing customers: retargeting, branded search, campaigns that do not exclude past buyers? Automated campaigns tend to drift toward these people because they convert cheaply. This is a frequent cause and usually the quickest to correct.
 2. **Prospecting efficiency second.** Within campaigns that reach strangers, look at cost per first-time visitor and the first-order conversion rate. Rising cost points to saturation or tired creative; falling conversion points to the offer or landing page.
 3. **The calendar third.** A sale aimed at your list, or a seasonal reorder wave, can lift returning revenue for a few weeks and exaggerate the gap.
 
@@ -109,7 +109,7 @@ Export last month's orders and marketing spend. Calculate blended MER, new-custo
 - [ ] Whether to raise prices to protect the ratio
 - [ ] Nothing, because a steady blended MER means marketing is healthy
 
-**Why:** This is the masked-decline pattern, and drift of spend toward people who already buy from you is its most common and most fixable cause.
+**Why:** This is the masked-decline pattern, and drift of spend toward people who already buy from you is a common cause and the quickest one to fix.
 
 ### Q2. Why can blended MER stay flat while acquisition gets worse?
 - [ ] Ad platforms adjust their reporting to keep the ratio stable

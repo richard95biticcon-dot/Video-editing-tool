@@ -11,7 +11,7 @@ objectives:
   - "Choose a non-discount mechanic that fits the goal of each promotion"
   - "Run a post-promotion review that separates added contribution margin from pulled-forward demand"
 builds_on:
-  - "Byron Sharp — How Brands Grow: price promotions mostly reach existing buyers and leave little lasting effect"
+  - "Byron Sharp — How Brands Grow (promotions chapter by John Dawes and John Scriven): price promotions mostly reach existing buyers and leave little lasting effect"
   - "Andrew Ehrenberg — research on the after-effects of price promotions"
 tags: ["promotions", "discounting", "promotion-calendar", "contribution-margin", "ecommerce"]
 updated: "2026-12"
@@ -25,7 +25,7 @@ A sale that lifts this week's revenue can leave the year no better off, because 
 
 Andrew Ehrenberg and his colleagues studied what happens to brands after price promotions end. Their finding, which Byron Sharp carries forward in *How Brands Grow*, is sobering. The people who respond to a price promotion are overwhelmingly people who have bought the brand before. Sales spike during the deal, then return to roughly where they were. The promotion recruits few genuinely new buyers and leaves little lasting change in how often people buy.
 
-Sharp's conclusion is that price promotions are an expensive way to give a discount to customers you already had.
+The book's chapter on promotions, written by Sharp's Ehrenberg-Bass Institute colleagues John Dawes and John Scriven, concludes that much of the money spent on price cuts goes to people who would have bought anyway.
 
 ## The Upgrade
 

@@ -54,9 +54,9 @@ Instalments due after day 30 are not in line A. Instalments that were due and fa
 
 | Ratio | Zone | What is happening | Offer slot to work on |
 | --- | --- | --- | --- |
-| Below about 0.9 | Cash-consuming | Every new customer needs you to lend the business money | The front of the sequence: the first offer's price and terms, and one upsell made at or right after purchase |
-| About 0.9 to 1.5 | Self-funding | Growth roughly pays for itself, with little room for a bad month | A second early offer or a downsell that rescues some of the no's, to build a cushion |
-| Above about 1.5 | Customer-funded | Each customer helps buy the next one | Continuity and the back end; cash is no longer the constraint, so check channel capacity and delivery quality |
+| Below about 0.9 | Cash-consuming | Every new customer needs you to lend the business money | The front of the sequence: the first offer's price and terms, and one upsell (an extra offer) made at or right after purchase |
+| About 0.9 to 1.5 | Self-funding | Growth roughly pays for itself, with little room for a bad month | A second early offer, or a downsell (a smaller or differently structured offer) that rescues some of the no's, to build a cushion |
+| Above about 1.5 | Customer-funded | Each customer helps buy the next one | Continuity (recurring offers) and the back end (what is sold after the first purchases); cash is no longer the constraint, so check channel capacity and delivery quality |
 
 The cut-offs are working defaults, not laws. The cushion above 1.0 exists because acquisition cost usually rises as you spend more and because refunds arrive late.
 
@@ -73,24 +73,24 @@ One blind spot to respect: the ratio describes the cohort you measured. Recalcul
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Loft sells small-group Spanish classes online. In March it spent $4,200 on ads and won 30 new students, so CAC is $140.
+*Hypothetical business; numbers are illustrative.* Tangent Tutors runs small-group online maths tutoring for teenagers. In March it spent $4,200 on ads and won 30 new students, so CAC is $140.
 
-Each student bought a four-week starter course at $120. Ten chose to pay in two instalments. Six also bought a $90 conversation pack offered by email in week three.
+Each family bought a four-week starter block at $120. Ten chose to pay in two instalments of $60, the second due on day 14. Six also bought a $90 exam-practice pack offered by email in week three.
 
 | Line | Amount |
 | --- | --- |
-| Starter course booked (30 x $120) | $3,600 |
+| Starter blocks booked (30 x $120) | $3,600 |
 | Second instalments that failed (2 x $60) | -$120 |
-| Conversation packs (6 x $90) | +$540 |
+| Exam-practice packs (6 x $90) | +$540 |
 | **A. Cash collected** | **$4,020** |
 | B. Refunds (2 x $120) | -$240 |
 | C. Tutor pay ($35 per starter student, $30 per pack) | -$1,230 |
 | D. Processing fees | -$113 |
 | **E. 30-day gross profit** | **$2,437** |
 
-Per customer that is about $81. The ratio is 81 / 140 = 0.58. Lingua Loft is in the cash-consuming zone: each new student requires about $59 of the owner's money until later purchases arrive.
+Per customer that is about $81. The ratio is 81 / 140 = 0.58. Tangent Tutors is in the cash-consuming zone: each new student requires about $59 of the owner's money until later purchases arrive.
 
-The owner had been planning a third ad campaign. The table says to work on the front of the sequence instead. Two candidates: move the conversation pack from a week-three email to the checkout page, where every buyer sees it, and add autopay with a backup card to cut failed instalments. Neither is guaranteed to close the gap, so the owner will rerun the calculator on the next cohort before raising ad spend.
+The owner had been planning a third ad campaign. The table says to work on the front of the sequence instead. Two candidates: move the exam-practice pack from a week-three email to the checkout page, where every buyer sees it, and add autopay with a backup card to cut failed instalments. Neither is guaranteed to close the gap, so the owner will rerun the calculator on the next cohort before raising ad spend.
 
 ## Common Mistakes
 
@@ -102,7 +102,7 @@ The owner had been planning a third ad campaign. The table says to work on the f
 
 ## Action Step
 
-Open your payment processor and your ad account. Pick last month's new customers, fill in lines A to H on a single sheet, and write your ratio and zone at the top. Under it, write the one offer slot the zone table tells you to work on.
+Open your payment processor and your ad account. Pick the new customers from the most recent month that ended at least 30 days ago, fill in lines A to H on a single sheet, and write your ratio and zone at the top. Under it, write the one offer slot the zone table tells you to work on.
 
 ## Quiz
 
@@ -116,15 +116,15 @@ Open your payment processor and your ad account. Pick last month's new customers
 
 ### Q2. Your ratio is 1.05 and you want to double ad spend next month. What is the most sensible reading?
 - [ ] You are customer-funded, so spend as much as the channel will take
-- [x] You are self-funding with almost no cushion, so add an early offer or downsell before scaling hard
+- [x] You are self-funding with almost no cushion, so add an early offer before scaling hard
 - [ ] The ratio is above 1, so the 30-day window no longer matters
-- [ ] You are losing money on every customer and should stop advertising
+- [ ] You are losing money on every customer and should stop advertising until that changes
 
 **Why:** A ratio near 1 breaks even on cash but leaves no room for rising acquisition costs or late refunds, which usually accompany a bigger budget.
 
 ### Q3. A subscription box has a ratio of 2.1 measured on customers from its email list. It is about to launch paid social for the first time. What should it do with the 2.1?
-- [x] Treat it as true for the email cohort only and recalculate on the first paid cohort
-- [ ] Use it to set the paid social budget, since the offer is the same
+- [x] Keep it for the email cohort and recalculate on the first paid cohort
+- [ ] Use it to set the paid social budget, since the offer and price are unchanged
 - [ ] Halve it as a standard adjustment for paid traffic
 - [ ] Ignore it, because ratios only apply to service businesses
 

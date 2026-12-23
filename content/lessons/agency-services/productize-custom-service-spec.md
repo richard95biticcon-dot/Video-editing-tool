@@ -28,7 +28,7 @@ The appeal is real on both sides. The buyer can decide without a discovery call,
 
 ## The Upgrade
 
-The standard advice says to productize. It rarely says which service, how to write the edges, or how to tell afterwards whether you got it right. Three additions close those gaps.
+Productizing the wrong service is worse than staying custom, because a fixed price turns every surprise into your cost. So the choice of service needs a rule, the edges need a page, and the result needs a number.
 
 ### 1. The readiness rule
 
@@ -82,21 +82,21 @@ Set a target EHR, then read the pattern across units:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallgrass HR is a two-person consultancy serving independent veterinary clinics. Over the past year it wrote employee handbooks for seven clinics, ran two compensation reviews and handled one workplace investigation.
+*Hypothetical business; numbers are illustrative.* Hollin Energy is a two-person consultancy serving community leisure centres. Over the past year it produced energy audits for seven centres, ran two solar feasibility studies and managed one boiler replacement tender.
 
-Only the handbook passes the readiness rule: seven deliveries, and nine of its eleven steps appeared in every one. The compensation review, done twice, stays custom.
+Only the audit passes the readiness rule: seven deliveries, and nine of its eleven steps appeared in every one. The feasibility study, done twice, stays custom.
 
 The spec:
 
-- **Name:** Clinic Handbook Sprint
-- **For:** single-location veterinary clinics with 5 to 40 staff. Not for multi-site groups.
-- **Inputs:** current policies, org chart, and a 60-minute owner interview, all within five working days of payment.
-- **Deliverables:** one handbook, one acknowledgement form, one 45-minute staff walkthrough, two revision rounds.
-- **Exclusions:** review by an employment lawyer, translation, job descriptions, policies for a second location.
+- **Name:** Leisure Centre Energy Audit
+- **For:** single-building leisure centres with one pool. Not for operators of several sites.
+- **Inputs:** 24 months of utility bills, a plant list, and a 60-minute site walk with the facilities manager, all within five working days of payment.
+- **Deliverables:** one audit report, one ranked list of savings measures, one 45-minute walkthrough for the manager, two revision rounds.
+- **Exclusions:** contractor tendering, grant applications, detailed engineering design, a second building.
 - **Timeline:** 15 working days from complete inputs.
 - **Price:** $4,800, paid up front.
 
-With a target EHR of $150, the first four units look like this:
+Past audits took about 30 hours, so the target EHR of $150 gives $4,500. Past clients paid $4,800 on average, and the price does not go below that. The first four units look like this:
 
 | Unit | Hours | EHR |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ With a target EHR of $150, the first four units look like this:
 | 3 | 41 | $117 |
 | 4 | 27 | $178 |
 
-Three units beat the target with similar hours. Unit 3 ran long because the clinic had staff working across a state border, which meant two sets of leave rules. That is a scope leak, not a price problem. Tallgrass leaves the price where it is and adds one line to "who it is for": staff in a single state, with multi-state clinics quoted separately.
+Three units beat the target with similar hours. Unit 3 ran long because the centre also had an ice rink, which meant a second refrigeration plant to survey. That is a scope leak, not a price problem. Hollin leaves the price where it is and adds one line to "who it is for": centres with a pool only, with ice rinks quoted separately.
 
 ## Common Mistakes
 
@@ -124,16 +124,16 @@ Open your invoices from the last 12 months and tally deliveries per service. Tak
 ### Q1. You have delivered a brand workshop twice and a monthly reporting setup eight times, with nearly identical steps each time. A prospect asks whether you have fixed-price packages. What should you productize first?
 - [ ] The brand workshop, because it is the higher-value work
 - [ ] Both at once, so the packages page looks complete
-- [x] The reporting setup, because it passes both the repetition count and the repeating-steps check
-- [ ] Neither, until you have delivered each at least twenty times
+- [x] The reporting setup, because it passes both parts of the readiness rule
+- [ ] Neither, until you have delivered each of them at least twenty times for full price
 
 **Why:** The readiness rule asks for at least five deliveries with most steps repeating. Only the reporting setup has enough evidence to price and scope safely.
 
 ### Q2. Across six units of your product, hours per unit are almost identical, but effective hourly rate sits well below your target every time. What is the right fix?
-- [x] Raise the price, because the work is predictable and simply underpriced
+- [x] Raise the price, because the work is predictable but underpriced
 - [ ] Add more exclusions to the spec
 - [ ] Narrow who the product is for
-- [ ] Stop tracking hours, since the product is fixed price
+- [ ] Stop tracking hours, since a fixed-price product makes the hourly figure irrelevant
 
 **Why:** Consistent hours mean the scope is holding. When a stable scope produces a low rate, the price is the problem.
 

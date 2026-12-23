@@ -11,7 +11,7 @@ objectives:
   - "Assign a CPA target to each payback tier and choose the tier your cash position allows"
   - "Decide whether slow payback should be fixed in the ad account or in the offer"
 builds_on:
-  - "Alex Hormozi — $100M Leads: client-financed acquisition, where a customer's first 30 days of gross profit pay for acquiring and serving them"
+  - "Alex Hormozi — $100M Leads: client-financed acquisition, where a customer's first 30 days of gross profit pay back the cost of acquiring them"
 tags: ["cash-flow", "payback-period", "client-financed-acquisition", "scaling", "cpa-targets"]
 updated: "2026-12"
 ---
@@ -25,8 +25,9 @@ customers repay you, not your return on ad spend, sets how fast you can safely s
 ## The Baseline
 
 In *$100M Leads*, Alex Hormozi describes **client-financed acquisition**. The test is whether the gross profit
-you collect from a new customer in their first 30 days is more than the cost of acquiring and serving them. He
-sets the bar comfortably above break-even, so that one customer's early profit also funds the next customer.
+you collect from a new customer in their first 30 days at least pays back what it cost to win them. He treats
+clearing that cost with room to spare as the stronger position, because one customer's early profit then also
+funds the next customer.
 Thirty days matters because it is roughly how long a business can borrow interest-free on a credit card. Pass
 the test and customers pay for your growth; cash stops being the limit.
 

@@ -98,15 +98,15 @@
   --shadow-lg: var(--elev-3);
   --shadow-xl: var(--elev-4);
 
-  --ease-standard: var(--ease-standard);
-  --ease-emphasis: var(--ease-emphasis);
+  --ease-standard: var(--easing-standard);
+  --ease-emphasis: var(--easing-emphasis);
 
-  --animate-fade-in: fade-in var(--duration-base) var(--ease-standard) both;
-  --animate-pop-in: pop-in var(--duration-base) var(--ease-emphasis) both;
-  --animate-rise-in: rise-in var(--duration-slow) var(--ease-standard) both;
-  --animate-sheet-up: sheet-up var(--duration-slow) var(--ease-standard) both;
-  --animate-sheet-right: sheet-right var(--duration-slow) var(--ease-standard) both;
-  --animate-sheet-left: sheet-left var(--duration-slow) var(--ease-standard) both;
+  --animate-fade-in: fade-in var(--duration-base) var(--easing-standard) both;
+  --animate-pop-in: pop-in var(--duration-base) var(--easing-emphasis) both;
+  --animate-rise-in: rise-in var(--duration-slow) var(--easing-standard) both;
+  --animate-sheet-up: sheet-up var(--duration-slow) var(--easing-standard) both;
+  --animate-sheet-right: sheet-right var(--duration-slow) var(--easing-standard) both;
+  --animate-sheet-left: sheet-left var(--duration-slow) var(--easing-standard) both;
   --animate-shimmer: shimmer 1.6s linear infinite;
   --animate-spin: spin 0.7s linear infinite;
 
@@ -361,7 +361,7 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   text-decoration-color: color-mix(in srgb, var(--brand-text) 45%, transparent);
-  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+  transition: text-decoration-color var(--duration-fast) var(--easing-standard);
 }
 .prose-guild :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)):hover {
   text-decoration-color: currentColor;

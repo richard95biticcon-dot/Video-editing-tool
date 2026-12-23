@@ -64,7 +64,7 @@ Customer-sourced share =
 2. **Trace each item to where it lives now.** A folder nobody opens counts as nowhere.
 3. **Assign one destination step per output** and name the person who places it there.
 4. **Write the collection trigger** for each: the event, the channel and the exact wording of the request.
-5. **Add the first-heard question** to your checkout, intake form or first call, as an open text field.
+5. **Add the first-heard question** to your checkout, intake form or first call, as an open text field. The lesson *Design for Dark Social and AI Assistants: Funnels for Journeys You Cannot Track* covers how to read the answers.
 6. **Calculate customer-sourced share** for last month as your starting line, then recalculate monthly.
 7. **Fix the weakest loop first:** the output with the largest gap between what customers produce and what reaches a funnel step.
 
@@ -99,7 +99,7 @@ Draw the five-row wiring table on one page. In each row, write what you collecte
 ## Quiz
 
 ### Q1. You have 60 written testimonials saved in a shared folder, and none appear anywhere in your funnel. What is the fault in the loop?
-- [ ] The collection trigger is missing
+- [ ] The collection trigger is missing or fires too late
 - [x] The output has no assigned destination step
 - [ ] The testimonials are too old to use
 - [ ] Customers are not delighted enough
@@ -107,7 +107,7 @@ Draw the five-row wiring table on one page. In each row, write what you collecte
 **Why:** Collection clearly works. The loop breaks at placement, because nothing assigns each output to the specific funnel step it should strengthen.
 
 ### Q2. Your support team answers the same setup question a dozen times a month. In flywheel terms, what is the best use of that?
-- [ ] Hire another support person to shorten response times
+- [ ] Hire another support person so that every customer who asks gets the answer within the hour
 - [ ] Add the answer to the footer of every invoice
 - [ ] Treat it as friction and ignore it until volumes grow
 - [x] Route it to an earlier funnel step, such as a lead magnet, FAQ or nurture email

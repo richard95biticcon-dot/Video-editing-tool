@@ -23,7 +23,7 @@ A winning test is a claim, not a fact. Between the small bet and the big one sit
 
 ## The Baseline
 
-In *Great by Choice*, Jim Collins and Morten Hansen describe how the companies they studied handled uncertainty. Picture a ship with a limited supply of gunpowder. Firing all of it in one cannonball at a target you have not ranged is how you lose the battle. Firing small bullets first, adjusting your aim until one hits, and only then loading the cannon is how you win it.
+In *Great by Choice*, Jim Collins and Morten Hansen describe how the companies they studied handled uncertainty. Picture a ship with limited gunpowder. Fire it all in one cannonball at a target you have not ranged and you lose the battle. Fire small bullets first, adjust your aim until one hits, then load the cannon, and you win it.
 
 A bullet, in their description, is a bet that is low in cost, low in risk and low in distraction. A cannonball is a concentrated commitment of resources. Their warning runs in both directions. An uncalibrated cannonball, a big bet with no empirical evidence behind it, can sink you. But a team that fires bullets forever and never concentrates behind the ones that hit gets no reward for its discipline.
 
@@ -106,7 +106,6 @@ At step 2 the average is still $68, under the ceiling, and a dashboard would sho
 - **Scaling on the first result.** Plan on the replication number. If you skip replication, you are loading the cannon on what may be luck.
 - **Reading average return during the climb.** Calculate marginal cost at every step; the average is the last figure to show trouble.
 - **Doubling or tripling in one move.** A big jump hides where the ceiling was. Use fixed steps you can reverse.
-- **Reading a step too early.** Wait for one full buying cycle before judging, or a slow week will be mistaken for a ceiling.
 - **Switching the whole thing off when the rule fires.** The rule says return to the last passing step, which is still profitable.
 
 ## Action Step

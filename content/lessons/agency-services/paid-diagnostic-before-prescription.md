@@ -29,7 +29,7 @@ Brennan Dunn gave freelancers and consultants a practical form of this with the 
 
 ## The Upgrade
 
-The baseline tells you to sell a diagnostic. It does not tell you how to build one that deserves its fee, or how to know whether yours is working. Use three design rules and one metric.
+Plenty of firms sell a first-step engagement that is really a pitch the client paid for. What separates a real diagnostic from that is its design: three rules for building it, and one metric for checking it afterwards.
 
 ### Design rule 1: the portability test
 
@@ -97,18 +97,18 @@ Take your most recent proposal that was written without paid discovery. On one p
 ## Quiz
 
 ### Q1. Your diagnostic report ends with a single recommendation: a detailed description of your own implementation package. What does the portability test say?
-- [x] It fails, because the client could not act on it with their own team or another provider
-- [ ] It passes, because the recommendation is specific
+- [x] It fails, because the client could not act on it without hiring you
+- [ ] It passes, because the recommendation is specific and detailed enough to act on
 - [ ] It passes as long as the diagnostic was paid for
 - [ ] It fails only if the client complains
 
 **Why:** A diagnostic must stand on its own. Findings, priorities and a sequence are portable; a brochure for your package is not.
 
 ### Q2. Fourteen of your last fourteen diagnostics converted to full projects. What is the most useful next move?
-- [ ] Raise the project price immediately, since demand is clearly strong
+- [ ] Raise the project price immediately, since demand for the project is clearly strong
 - [ ] Drop the diagnostic and go straight to proposals to save time
 - [ ] Lower the diagnostic price to sell more of them
-- [x] Reread the reports to check whether every one prescribes the same project regardless of what was found
+- [x] Reread the reports to see whether every one prescribes the same project
 
 **Why:** A rate near one hundred percent suggests the examination always reaches the same conclusion or is sold only to people already decided, which makes it a disguised sales call.
 

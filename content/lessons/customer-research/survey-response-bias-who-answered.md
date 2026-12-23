@@ -25,7 +25,7 @@ A survey result describes the people who answered. Whether it also describes you
 
 Erika Hall, in *Just Enough Research* and her essay On Surveys, makes a pointed argument: surveys are the easiest research method to do badly. A weak interview feels weak while you are in it. A weak survey still produces charts, decimals and a sample size, and those look like rigor. Teams then make decisions with more confidence than the data supports.
 
-Her warning covers many failure points, including poor questions and asking people things they cannot know. One of the most common is simpler: the people who chose to respond are not a fair cross-section of the people you care about. Happy long-term customers and angry recent ones tend to reply. The quiet middle does not.
+Her warning covers many failure points, including poor questions and asking people things they cannot know. A further one, which survey methodologists call non-response bias, is simpler: the people who chose to respond may not be a fair cross-section of the people you care about. The most pleased and the most annoyed customers are often the likeliest to reply, and the quiet middle the least.
 
 ## The Upgrade
 

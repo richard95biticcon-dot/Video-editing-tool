@@ -84,7 +84,7 @@ If a hundred is too many to start with, build forty and keep the proportions: fo
 
 The fitness podcast goes: most listeners never sleep in a tent. The club and the outfitter land in the top 10 ahead of both famous names. The outfitter scores highest on fit because it already recommends stoves and water filters, and food does not compete with anything on its shelves.
 
-Of Imani's first hundred, only twenty-two scored 4 or 5 on reachability. She adds thirty more clubs, guide services and trail-town shops, removes the weakest famous names, and ends with fifty-four reachable entries. The video creator stays in the next 30: one thoughtful message a month, and a note to revisit once two clubs have run a promotion she can point to.
+Of Imani's first hundred, only twenty-two scored 4 or 5 on reachability. She adds thirty more clubs, guide services and trail-town shops, removes the weakest famous names, and ends with fifty-two reachable entries in a list of a hundred. The video creator stays in the next 30: one thoughtful message a month, and a note to revisit once two clubs have run a promotion she can point to.
 
 ## Common Mistakes
 
@@ -96,7 +96,7 @@ Of Imani's first hundred, only twenty-two scored 4 or 5 on reachability. She add
 
 ## Action Step
 
-Open a spreadsheet with columns for name, category and the four factors. In 15 minutes, enter twenty audience owners from your customers' answers and your own knowledge, score them, delete any with overlap under 3, and highlight the three highest totals.
+Open a spreadsheet with columns for name, category and the four factors. In 15 minutes, enter ten audience owners from your customers' answers and your own knowledge, score them, delete any with overlap under 3, and highlight the three highest totals.
 
 ## Quiz
 
@@ -109,7 +109,7 @@ Open a spreadsheet with columns for name, category and the four factors. In 15 m
 **Why:** Low overlap removes an entry regardless of total. An eager, trusted host whose audience is not your buyer cannot send you customers.
 
 ### Q2. Your finished list has 100 entries and 15 of them score 4 or 5 on reachability. What should you do next?
-- [x] Add small, reachable audience owners and cut weak unreachable ones until at least half qualify
+- [x] Add small, reachable owners and cut unreachable ones until half qualify
 - [ ] Start outreach to the top 10 anyway, since they have the largest audiences
 - [ ] Hire an agency to get past the gatekeepers
 - [ ] Lower everyone's reachability score so the list looks consistent

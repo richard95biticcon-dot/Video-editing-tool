@@ -83,7 +83,7 @@ Under the table, write three lines: **required volume** (expected, with low and 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harrow & Pine renovates kitchens at an average of $30,000 a job. The owner wants $240,000 in signed contracts this 13-week quarter, which is 8 jobs.
+*Hypothetical business; numbers are illustrative.* Harrow & Pine builds loft conversions at an average of $30,000 a job. The owner wants $240,000 in signed contracts this 13-week quarter, which is 8 jobs.
 
 | Stage | Low | Expected | High | Lag to next | Capacity |
 | --- | --- | --- | --- | --- | --- |
@@ -118,9 +118,9 @@ Draw the one-page table for your main funnel. Fill in low, expected and high for
 ## Quiz
 
 ### Q1. Your quarter has 13 weeks and your cycle time from first visit to signed deal is 9 weeks. What does this mean for the traffic plan?
-- [ ] Traffic should be spread evenly across all 13 weeks
+- [ ] Traffic should be spread evenly across all 13 weeks, with the budget split to match
 - [ ] The goal should be cut by exactly nine thirteenths
-- [x] Only visitors arriving in the first 4 weeks can produce revenue this quarter, so the required volume must land in that window
+- [x] Only visitors arriving in the first 4 weeks can become revenue this quarter
 - [ ] Time lags only matter for annual plans
 
 **Why:** The entry cutoff is the period minus the cycle time. Anything arriving later becomes next quarter's revenue, so weekly volume has to be sized to the weeks before the cutoff.
@@ -135,8 +135,8 @@ Draw the one-page table for your main funnel. Fill in low, expected and high for
 
 ### Q3. In a swing test, moving the lead-to-call rate from low to high changes the outcome by 15%, while moving the close rate changes it by 60%. What should you do first?
 - [ ] Average the two swings and plan on the midpoint
-- [ ] Focus on the lead-to-call rate because it is earlier in the funnel
+- [ ] Focus on the lead-to-call rate, because an earlier stage feeds everything that comes after it
 - [ ] Narrow the close-rate range to make the plan look more certain
-- [x] Treat the close rate as the load-bearing assumption and verify and track it before committing spend
+- [x] Treat the close rate as the load-bearing assumption and verify it before spending
 
 **Why:** The rate with the largest swing is the one the plan depends on most, so it deserves the closest measurement and the earliest check.

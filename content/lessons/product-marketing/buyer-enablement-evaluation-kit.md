@@ -12,7 +12,7 @@ objectives:
   - "Audit your site, documentation and third-party profiles for conflicting facts and correct them"
 builds_on:
   - "Nicholas Toman, Brent Adamson and Cristina Gomez — The New Sales Imperative (Harvard Business Review): make buying easier, not just selling better"
-  - "Brent Adamson — later work at Gartner on buyer enablement"
+  - "Gartner research associated with Brent Adamson — buyer enablement: help customers complete the tasks of buying"
 tags: ["buyer-enablement", "self-serve-evaluation", "comparison-pages", "ai-search", "pricing-transparency"]
 updated: "2026-12"
 ---
@@ -25,7 +25,7 @@ Much of a purchase decision is now made in places you never see: a group chat, a
 
 In *The New Sales Imperative*, Nicholas Toman, Brent Adamson and Cristina Gomez observed that business buying had become harder for the customer, not easier. More people are involved in each decision, more information is available, and more options are on the table. The result is often paralysis: deals stall or end in no decision, not because the supplier sold badly but because the buying group could not get itself to a conclusion.
 
-Their recommendation was to stop adding to the pile of information and instead be prescriptive: give buyers a clear, reasoned path through the purchase and remove the obstacles they are likely to hit. Adamson's later work at Gartner named this **buyer enablement**: supplying the information and tools that help customers complete the tasks of buying, such as defining the problem, building requirements, choosing a supplier and getting internal agreement.
+Their recommendation was to stop adding to the pile of information and instead be prescriptive: give buyers a clear, reasoned path through the purchase and remove the obstacles they are likely to hit. Later research at Gartner, where Adamson continued this work, named this **buyer enablement**: supplying the information and tools that help customers complete the tasks of buying, such as defining the problem, building requirements, choosing a supplier and getting internal agreement.
 
 ## The Upgrade
 
@@ -93,7 +93,7 @@ Fixes over three weeks: a pricing page explaining per-learner pricing with a sta
 
 ## Common Mistakes
 
-- **Hiding pricing to force a call.** Buyers estimate anyway, usually too high, and drop you silently. Publish the logic.
+- **Hiding pricing to force a call.** Buyers estimate anyway, sometimes far too high, and can drop you without telling you. Publish the logic.
 - **A comparison page that never concedes.** Name where the rival fits better. It also filters out customers who would have churned.
 - **Pre-filled savings in the business case.** A champion who presents your inflated figure loses credibility. Give blank inputs and visible assumptions.
 - **Fixing the website and forgetting profiles.** Old third-party listings keep circulating. Audit them on the same schedule.

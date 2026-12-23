@@ -93,7 +93,7 @@ The owner rewrites the page:
 - **Set expectations:** "Days 1-5: boards selected. Days 6-14: built and finished; we send a photo of your desk on the bench. Days 15-21: delivered, with a tracking link the day it leaves. Questions go to Dana at the workshop: [contact]."
 - **First action:** "Measure the wall where the desk will stand and confirm your size. It takes two minutes." One button opens a three-field form.
 
-In the next 30 days, 62% of customers complete the measurement, and eleven of them correct their size before cutting. First-week worry messages fall to 12 per 100 orders, and cancellations drop from 8 to 3.
+In the next 30 days, on a similar number of orders, 62% of customers complete the measurement, and eleven of them correct their size before cutting. First-week worry messages fall to 12 per 100 orders, and cancellations drop from 8 to 3.
 
 ## Common Mistakes
 
@@ -112,12 +112,12 @@ Open your confirmation page and write one sentence for each of the four blocks a
 - [ ] Reassure, because buyers doubt the course quality
 - [ ] First action, because the task is too long
 - [x] Set expectations, because the page does not say how and when access arrives
-- [ ] Confirm, because the amount charged is unclear
+- [ ] Confirm, because the page should show the amount charged and the order number more clearly
 
 **Why:** Customers know the payment went through; what they lack is the next event and its timing, which is the job of block 3.
 
 ### Q2. Which first action best fits the template for a meal-kit subscription?
-- [ ] Add a discounted dessert box to the first delivery
+- [ ] Add a discounted dessert box to the first delivery while the offer lasts
 - [x] Set dietary preferences so the first box matches the household
 - [ ] Read the company's founding story
 - [ ] Share a referral code with three friends

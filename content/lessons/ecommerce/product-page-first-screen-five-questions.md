@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Most visitors to a product page arrive on a phone, from an ad or a search result, knowing nothing about your store. The part of the page they see before scrolling has to answer five questions. Every question it leaves open is a reason to leave, and most people who leave do not tell you why.
+Many visitors to a product page arrive on a phone, from an ad or a search result, knowing nothing about your store. The part of the page they see before scrolling has to answer five questions. Every question it leaves open is a reason to leave, and most people who leave do not tell you why.
 
 ## The Baseline
 

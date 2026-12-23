@@ -65,13 +65,13 @@ Track the **graduation rate** of each branch: the share of people who move up wi
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettle Hill Roasters sells coffee beans online. About 900 people a month join the list through a brew-ratio guide, roughly 160 place a first order, and around 25 either add a second bag at checkout or reorder within 14 days. The typical reorder gap is five weeks.
+*Hypothetical business; numbers are illustrative.* Kettle Hill Roasters sells coffee beans online. About 4,500 people a month join the list through a brew-ratio guide, roughly 800 place a first order, and around 120 either add a second bag at checkout or reorder within 14 days. The typical reorder gap is five weeks.
 
 The marketer's first draft has eleven branches. She applies the brake.
 
 - **Brew method (espresso versus filter):** the next message would differ by one recipe paragraph. Fails the different-message test. It becomes one conditional paragraph inside the buyer sequence.
-- **Gift buyers:** a different message, clearly, but about 15 a month. Fails the volume test. They get a tag and a manual note in December.
-- **Second bag at checkout or reorder inside 14 days:** a different message and a meaningful group. Kept.
+- **Gift buyers:** a different message, clearly, but about 40 a month. Fails the volume test. They get a tag and a manual note in December.
+- **Second bag at checkout or reorder inside 14 days:** a different message and about 120 people a month, above the floor. Kept.
 
 The final design:
 
@@ -96,7 +96,7 @@ Write three lines: the exact trigger for subscriber, buyer and hyperactive buyer
 ## Quiz
 
 ### Q1. You are considering a separate branch for customers who bought on mobile. The next email you would send them is the same as for desktop buyers. What should you do?
-- [ ] Build it now so the data is ready later
+- [ ] Build it now, so a quarter of mobile data is ready when you need it later
 - [ ] Build it, but only for hyperactive buyers
 - [x] Do not build it, because it fails the different-message test
 - [ ] Build it and shorten the emails
@@ -105,7 +105,7 @@ Write three lines: the exact trigger for subscriber, buyer and hyperactive buyer
 
 ### Q2. A segment clearly needs a different message, but only about 20 people a month enter it. What is the best handling?
 - [x] Tag them, handle them manually, and revisit when volume grows
-- [ ] Build the full automated branch immediately
+- [ ] Build the full automated branch now, since the message clearly differs
 - [ ] Ignore the segment permanently
 - [ ] Merge them with hyperactive buyers
 

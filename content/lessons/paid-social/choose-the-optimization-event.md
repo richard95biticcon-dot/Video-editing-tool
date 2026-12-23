@@ -22,7 +22,7 @@ When you set up a campaign you name one action, and the platform's delivery syst
 
 ## The Baseline
 
-Goodhart's law, named after the economist Charles Goodhart, is usually summarized like this: once a measure is turned into a target, it stops being a reliable measure. Goodhart was writing about monetary policy, where an indicator that had tracked the economy well stopped doing so as soon as policy was aimed at it.
+Goodhart's law, named after the economist Charles Goodhart, is usually summarized like this: once a measure is turned into a target, it stops being a reliable measure. Goodhart was writing about monetary policy, where a statistical relationship that had tracked the economy well tended to break down once policy was aimed at it.
 
 The idea travels because of the mechanism underneath. A measure is useful while it moves together with the thing you care about. Reward people for the measure itself and they find ways to move it that leave the real goal untouched. A call center judged on call length gets short calls, not solved problems.
 

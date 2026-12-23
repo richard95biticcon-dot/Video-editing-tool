@@ -29,8 +29,6 @@ In *Hooked*, Nir Eyal describes a four-step loop behind products people use out 
 - **Variable reward:** a payoff that satisfies the need but is not identical every time. The variation is what keeps the loop interesting.
 - **Investment:** something the user puts in, such as effort, data or a preference, that makes the next pass through the loop more likely and more valuable.
 
-Eyal also argues that building habits carries responsibility: the loop should serve something the user actually wants. Keep that in mind here, because a series can be built to exploit as easily as to reward.
-
 ## The Upgrade
 
 Eyal wrote about products the user opens deliberately and experiences in sequence. A short-form series has neither advantage. The feed chooses which episode a person sees and when, so episodes arrive out of order and mostly to people who do not follow you. The upgrade is a translation of the four steps, plus two rules the original did not need.
@@ -70,7 +68,7 @@ Commit to a run of **six episodes**, then compare the series median with your ac
 - **Revise** if it roughly matches: change one element (the opening, the length or the reward type) and run three more.
 - **Retire** if it trails on both. Keep the episodes up and give the slot to something else.
 
-Six episodes is a working number, not a law. The point is to fix the run length before you start, so that one weak episode does not end a good series and affection does not prolong a weak one.
+Six is a working number, not a law. Fixing the run before you start stops one weak episode ending a good series, and stops affection prolonging a weak one.
 
 ## How to Apply It
 
@@ -93,14 +91,13 @@ Six episodes is a working number, not a law. The point is to fix the run length 
 
 Her first draft of episode 3 opened with "Following on from last week's lead technique". That fails question 2, so she replaces it with a five-second demonstration of the lead grip inside the episode.
 
-After six episodes the series median for average percentage viewed is 61 percent against an account median of 48 percent, and follows per thousand views are 4.1 against 2.6. Both beat the median and her comment section holds a long queue of walking problems, so she renews for six more.
+After six episodes the series median for average percentage viewed is 61 percent against an account median of 48 percent, and follows per thousand views are 4.1 against 2.6. Both beat the median and the comments hold a queue of walking problems, so she renews for six more.
 
 ## Common Mistakes
 
 - **Serialising the content instead of the pattern.** A lesson split across three parts punishes everyone who sees part 2 first. Make each episode one complete case.
 - **A different opening every time.** Without a constant cue there is no trigger. Vary the content of the opening, never its construction.
 - **Asking for comments you ignore.** Investment only works if viewers see their input used. Name the commenter's situation in the episode it inspired.
-- **Judging after two episodes.** Early numbers swing widely. Hold to the run you set.
 - **Renewing out of attachment.** If the series trails on both numbers, retire it and reuse what worked in a new premise.
 
 ## Action Step

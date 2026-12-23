@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Your homepage is one entrance among many, and for most stores it is not the busiest one. Lay it out for the people who actually arrive there, give everyone else their bearings on the page they land on, and name your menu the way customers describe what they came for.
+Your homepage is one entrance among many, and for many stores it is not the busiest one. Lay it out for the people who actually arrive there, give everyone else their bearings on the page they land on, and name your menu the way customers describe what they came for.
 
 ## The Baseline
 

@@ -112,7 +112,7 @@ In ten conversations, eight buyers picked their plan unaided. Two small studios 
 
 - **Classifying by internal opinion.** The team that built a feature will call it a leader. Use interview counts and usage shares.
 - **One classification for all buyers.** A killer is always a killer for someone specific. Keep the segment columns.
-- **Stuffing the top plan to justify its price.** Extra fillers do not raise willingness to pay and killers lower it. Build on leaders.
+- **Stuffing the top plan to justify its price.** Extra fillers add little to willingness to pay and killers lower it. Build on leaders.
 - **Skipping the conversation check.** A lineup that looks tidy in a spreadsheet can still confuse the first ten buyers. Find out before publishing.
 
 ## Action Step

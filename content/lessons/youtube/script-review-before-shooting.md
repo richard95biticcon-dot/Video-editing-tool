@@ -18,13 +18,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A weak section costs a few minutes to fix in a script and a reshoot to fix after filming. Most creators only learn where viewers leave from the retention graph, weeks after the money and time are spent. A short review of the script, with a real person reacting to it, moves that discovery to the cheapest possible moment.
+A weak section costs a few minutes to fix in a script and a reshoot to fix after filming. A short review of the script, with a real person reacting to it, moves that discovery to the cheapest possible moment.
 
 ## The Baseline
 
 In *Creativity, Inc.*, Ed Catmull describes the Braintrust, the group of experienced storytellers at Pixar who watch early versions of each film and say plainly what is not working. Three features make it different from ordinary feedback.
 
-First, it assumes the early version is bad. Catmull is frank that every Pixar film starts out weak, so the purpose of a review is to find problems, not to confirm the work is fine. Second, the notes are candid but aimed at the film, never at the person who made it. Third, the Braintrust has no authority. It points to what feels wrong; the director decides what to do about it. Catmull argues this is what keeps people honest, because nobody has to defend their position against an order.
+First, it assumes the early version is bad. Catmull is frank that every Pixar film starts out weak, so the purpose of a review is to find problems, not to confirm the work is fine. Second, the notes are candid but aimed at the film, never at the person who made it. Third, the Braintrust has no authority. It points to what feels wrong; the director decides what to do about it.
 
 ## The Upgrade
 
@@ -61,8 +61,6 @@ Please do not tell me how to fix it. That part is my job.
 5. After the final ✓, does the script end quickly?
 
 Any no is a rewrite task. If more than two answers are no, fix and review again before filming.
-
-**Who to ask.** The best listener resembles your viewer. A collaborator who knows the subject as well as you do will miss every confusing line.
 
 ## How to Apply It
 

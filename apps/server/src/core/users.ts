@@ -204,7 +204,12 @@ const isUniqueViolation = (err: unknown, column: string): boolean =>
 
 const TOUCH_INTERVAL_MS = 5 * 60_000;
 
-export function createUsers(db: Db, bus: EventBus, log: Logger): Users {
+export interface UsersHooks {
+  /** called after a member's status changes to "suspended" (their sessions are already gone) */
+  onSuspended?: (userId: string) => void;
+}
+
+export function createUsers(db: Db, bus: EventBus, log: Logger, hooks: UsersHooks = {}): Users {
   const requireUser = (id: string): User => {
     const user = users.getById(id);
     if (!user) throw AppError.notFound('Member not found');
@@ -314,6 +319,7 @@ export function createUsers(db: Db, bus: EventBus, log: Logger): Users {
     },
     update(id, patch) {
       let becameOnboarded = false;
+      let becameSuspended = false;
       const updated = db.transaction(() => {
         const current = db.get<UserRow>(`SELECT ${USER_COLUMNS} FROM users WHERE id = ?`, id);
         if (!current) throw AppError.notFound('Member not found');
@@ -334,7 +340,10 @@ export function createUsers(db: Db, bus: EventBus, log: Logger): Users {
         if (patch.bio !== undefined) set('bio', patch.bio);
         if (patch.avatarUrl !== undefined) set('avatar_url', patch.avatarUrl);
         if (patch.role !== undefined) set('role', patch.role);
-        if (patch.status !== undefined) set('status', patch.status);
+        if (patch.status !== undefined && patch.status !== before.status) {
+          set('status', patch.status);
+          becameSuspended = patch.status === 'suspended';
+        }
         if (patch.xp !== undefined) set('xp', Math.max(0, Math.trunc(patch.xp)));
         if (patch.level !== undefined) set('level', Math.max(1, Math.trunc(patch.level)));
         if (patch.streak !== undefined) set('streak', Math.max(0, Math.trunc(patch.streak)));
@@ -360,8 +369,13 @@ export function createUsers(db: Db, bus: EventBus, log: Logger): Users {
           if (isUniqueViolation(err, 'handle')) throw AppError.conflict('That handle is already taken', { field: 'handle' });
           throw err;
         }
+        if (becameSuspended) db.run('DELETE FROM sessions WHERE user_id = ?', id);
         return requireUser(id);
       });
+      if (becameSuspended) {
+        log.info('member suspended', { userId: id });
+        hooks.onSuspended?.(id);
+      }
       // Emit only after the change is committed, so subscribers always read the new state.
       if (becameOnboarded) bus.emit('user.onboarded', { userId: id });
       return updated;

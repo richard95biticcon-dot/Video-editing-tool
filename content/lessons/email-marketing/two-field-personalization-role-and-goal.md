@@ -25,7 +25,7 @@ Putting a first name in the subject line is not personalization. Personalization
 
 In *This Is Personal*, Brennan Dunn argues that the one-size-fits-all broadcast leaves most of email's value unused. His approach is to learn two things about each subscriber, who they are and what they need, and to store those as data. You gather it by asking directly, with short surveys and clickable choices, and by observing behavior, such as which links someone clicks. Then the same underlying email is adapted so each group reads language, examples and offers that fit them.
 
-Dunn's point is that this is closer to how a good salesperson works. Nobody gives the identical pitch to a solo freelancer and a department head; they adjust on the fly. Segmented, tailored email does the adjusting at scale.
+The logic is that this is closer to how a good salesperson works. Nobody gives the identical pitch to a solo freelancer and a department head; they adjust on the fly. Segmented, tailored email does the adjusting at scale.
 
 ## The Upgrade
 

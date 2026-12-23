@@ -61,7 +61,7 @@ A teardown is a written or recorded analysis of a real, publicly visible example
 
 - Use only what anyone can see. No private data, no guessing at internal numbers.
 - Analyse the work, not the people. Say what is done well, then what you would change and why.
-- End with a prioritised recommendation, the same way a paid diagnostic would.
+- End with a prioritised recommendation, the same way a paid review of their work would.
 - Label it as an outside view. You do not know their constraints, and saying so makes you more credible.
 
 ### Source 3: previous employment, credited accurately
@@ -95,7 +95,7 @@ The line you must not cross: do not present a former employer or its customers a
 
 ## Worked Example
 
-*Hypothetical freelancer; numbers are illustrative.* Ines spent four years running lifecycle email at a meal-kit subscription company and is now going independent as an email retention consultant for subscription pet-food brands. She has no clients.
+*Hypothetical freelancer; numbers are illustrative.* Ines spent four years running lifecycle email, the automated messages subscribers receive from sign-up to cancellation, at a meal-kit subscription company and is now going independent as an email retention consultant for subscription pet-food brands. She has no clients.
 
 **Employment.** She writes: as lifecycle lead at a meal-kit subscription company, she owned the cancellation and win-back emails; working with one designer and an analyst, the team raised the share of cancelling subscribers who paused instead from 6 percent to 15 percent over nine months; her part was the pause offer logic and the copy. Her contract allows this without naming the company.
 
@@ -103,7 +103,7 @@ The line you must not cross: do not present a former employer or its customers a
 
 **Pilots.** Full price $4,500 for a six-week cancellation-flow rebuild; pilot price $1,800; three places. Clients must give platform access and a weekly thirty-minute call. Baseline pause rate is recorded at kickoff.
 
-Two of the eight brands she approaches accept. A third asks for it free and she declines. When the first pilot is published, the case study says plainly that it was a pilot engagement at a reduced fee.
+Two of the ten brands she approaches accept. A third asks for it free and she declines. When the first pilot is published, the case study says plainly that it was a pilot engagement at a reduced fee.
 
 ## Common Mistakes
 
@@ -119,18 +119,18 @@ Fill in the pilot terms template for your new service: full price, pilot price, 
 ## Quiz
 
 ### Q1. A contact offers to let you do a full project for free because it would look good in your portfolio. What is the stronger response?
-- [ ] Accept, since any testimonial is better than none
+- [ ] Accept, since any testimonial is better than none when you are starting out
 - [ ] Decline all reduced-price work on principle
 - [ ] Accept but quietly limit the effort you put in
-- [x] Offer a scoped pilot with the full price shown, client commitments and case-study permission
+- [x] Offer a scoped pilot with the full price shown and conditions attached
 
 **Why:** The pilot keeps the proof-for-concession exchange while screening for commitment and establishing what the work is worth.
 
 ### Q2. You helped your former employer win a large account as part of a five-person team. How can you use that honestly?
-- [x] Describe your role, the team and your specific contribution, after checking your confidentiality terms
+- [x] State your role, the team and your part, once confidentiality is checked
 - [ ] Put the account's logo on your new site under a clients heading
 - [ ] Say you won the account and leave out the team
-- [ ] Avoid mentioning it, because employment results never count
+- [ ] Avoid mentioning it at all, because results earned as an employee never count as proof
 
 **Why:** Past results are legitimate proof when credited accurately. Presenting an employer's customer as your own client misleads the reader.
 

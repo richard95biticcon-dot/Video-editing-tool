@@ -32,17 +32,17 @@ Most businesses answer those questions with enthusiasm. A partner needs evidence
 
 | # | Item | Pass |
 | --- | --- | --- |
-| 1 | **Cold conversion rate** | You have a measured rate from at least 300 visitors who did not already know you |
+| 1 | **Cold conversion rate** | You have measured the share of visitors who buy, on at least 300 visitors who did not already know you |
 | 2 | **Verifiable proof** | At least three customer results a stranger could check: named, with permission, or posted on a review site you do not control |
 | 3 | **Working attribution** | A test purchase through a partner link and a partner code both appear, correctly credited, in a report the partner can see |
 | 4 | **Tested checkout** | Someone outside the business completed a purchase on a phone, from the partner link, within the last seven days |
 | 5 | **Support capacity** | A written plan to answer every enquiry within one business day at three times normal volume |
 | 6 | **Refund rate** | Under the limit you set (10% is a reasonable start for many offers) and you can name the main reason for refunds |
-| 7 | **One-page partner summary** | A single page: who it is for, price, payout and when it is paid, expected earnings, ready-made assets, a named contact |
+| 7 | **One-page partner summary** | A single page: who it is for, price, payout and when it is paid, measured earnings per 100 clicks, ready-made assets, a named contact |
 
 ### Why item 1 does most of the work
 
-The conversion rate you know is probably from warm traffic: your own list, referrals, people who searched your name. A partner's audience trusts the partner, not you, so your numbers on strangers are the honest guide. Traffic from a small ad test or non-brand search will do. Once you have the rate, convert it into what a partner cares about:
+The conversion rate you know is probably from warm traffic: your own list, referrals, people who searched your name. A partner's audience trusts the partner, not you, so your numbers on strangers are the honest guide. Traffic from a small ad test, or from searches that do not include your name, will do. Once you have the rate, convert it into what a partner cares about:
 
 ```text
 Earnings per 100 clicks = 100 x cold conversion rate x payout per sale
@@ -52,7 +52,7 @@ Present it as what you measured, on how many visitors, and say plainly that thei
 
 ### Why item 3 needs two methods
 
-Browsers and apps increasingly limit the tracking that links rely on, and buyers switch devices between clicking and purchasing. Give every partner a link *and* a code, so a sale the link loses can still be credited. Unpaid commissions on real sales end partnerships fast.
+Attribution means crediting each sale to the partner who sent it. Browsers and apps increasingly limit the tracking that links rely on, and buyers switch devices between clicking and purchasing. Give every partner a link *and* a code, so a sale the link loses can still be credited. Unpaid commissions on real sales end partnerships fast.
 
 ### The rule
 
@@ -70,7 +70,7 @@ Browsers and apps increasingly limit the tracking that links rely on, and buyers
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Chairside Reminders sells appointment-reminder software to dental clinics at $149 a month. The founder, Tobias, wants a dental practice consultant with a well-read newsletter to recommend it. He audits first.
+*Hypothetical business; all numbers are illustrative.* Chairside Reminders sells appointment-reminder software to dental clinics at $119 a month. The founder, Tobias, wants a dental practice consultant with a well-read newsletter to recommend it. He audits first.
 
 | Item | Finding | Result |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Browsers and apps increasingly limit the tracking that links rely on, and buyers
 | 6 | 6% of first-month revenue refunded, mostly setup confusion | Pass |
 | 7 | Not written | Fail |
 
-He spends three weeks fixing. A small search campaign on non-brand terms sends 350 new visitors: 14 start a trial and 5 become paying clinics, a cold rate of about 1.4% to paid. With a $100 payout per paying clinic, that is roughly $140 per 100 clicks, which he labels as measured on 350 visitors. Three clinics agree to be named and post public reviews. A developer fixes the phone bug. A part-time contractor is briefed to cover support for promotion weeks, with five saved replies that cover the setup questions behind most refunds. Then he writes the summary and contacts the consultant.
+He spends three weeks fixing. A small search campaign on terms that do not include his product's name sends 350 new visitors: 14 start a trial and 5 become paying clinics, a cold rate of about 1.4% to paid. With a $100 payout per paying clinic, that is roughly $140 per 100 clicks, which he labels as measured on 350 visitors. Three clinics agree to be named and post public reviews. A developer fixes the phone bug. A part-time contractor is briefed to cover support for promotion weeks, with five saved replies that cover the setup questions behind most refunds. Then he writes the summary and contacts the consultant.
 
 Had he pitched on day one, the consultant's readers would have hit a broken signup on their phones.
 

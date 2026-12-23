@@ -22,13 +22,13 @@ Before a target goes into a spreadsheet, decide what kind of market the product 
 
 ## The Baseline
 
-In *The Four Steps to the Epiphany*, Steve Blank argues that **market type** is one of the first decisions a company makes, because it changes nearly everything downstream. He describes three main types.
+In *The Four Steps to the Epiphany*, Steve Blank argues that **market type** is one of the first decisions a company makes, because it changes nearly everything downstream. He describes three main types, and because the second comes in two forms he counts four in all.
 
 - **Existing market.** Customers and competitors are known. Buyers understand the category, so you win by being better on something they already value. Demand is there from the start, and so are entrenched rivals.
 - **Resegmented market.** You enter an existing market by serving one part of it better, either a niche with specific needs or buyers who would accept less for a lower price.
 - **New market.** You enable something people could not do before. There are no direct competitors and, at first, no customers who know they want it. Adoption is slow in the early years.
 
-His warning is about mismatch. A company in a new market that hires and spends as if demand already existed will run out of money waiting. A company in an existing market that moves cautiously gives incumbents time to respond.
+His warning is about mismatch. A company in a new market that hires and spends as if demand already existed will run out of money waiting. An existing market carries the opposite cost: demand is there from day one, but taking share from established rivals is expensive.
 
 ## The Upgrade
 

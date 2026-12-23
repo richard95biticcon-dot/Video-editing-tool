@@ -31,7 +31,7 @@ Marketers took one lesson from this: label the customer as a builder, a leader, 
 
 ## The Upgrade
 
-Labels handed out by a seller are weak for a reason Bem's theory predicts. An identity is inferred from one's own actions; a compliment from someone who wants a sale is not evidence of anything. Assigned labels also carry a hidden risk. If the label does not fit, or if the message implies the reader falls short of it, the reader defends their self-image by rejecting the message. This reaction to **identity threat** is well documented in social psychology: people discount information that casts them as careless, foolish or immoral.
+Labels handed out by a seller tend to be weak, and Bem's theory suggests why. An identity is inferred from one's own actions; a compliment from someone who wants a sale is not evidence of anything. Assigned labels also carry a hidden risk. If the label does not fit, or if the message implies the reader falls short of it, the reader defends their self-image by rejecting the message. This reaction to **identity threat** is a long-studied pattern in social psychology: people tend to discount information that casts them as careless, foolish or immoral.
 
 The fix is to stop inventing identities and start collecting them.
 

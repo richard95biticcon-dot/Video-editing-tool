@@ -26,21 +26,21 @@ A collection page is a decision aid, not a storage shelf. Shoppers rarely leave 
 
 Sheena Iyengar and Mark Lepper ran a now-famous field experiment at a grocery tasting table. A large display of jams drew more people to stop, but a small display turned a much higher share of those people into buyers. Barry Schwartz brought the finding to a wide audience in *The Paradox of Choice*, arguing that more options can raise the effort of deciding, raise the fear of choosing wrongly, and sometimes lead to choosing nothing.
 
-Store owners took a simple lesson from it: show fewer products. Many trimmed catalogs and collection pages on the strength of that one result.
+The simple lesson often drawn from it is: show fewer products. It became a standard argument for trimming catalogs and collection pages.
 
 ## The Upgrade
 
-The simple lesson over-reads the evidence. Benjamin Scheibehenne, Rainer Greifeneder and Peter Todd pooled the results of many choice experiments and found that the average effect of adding options was close to zero. Sometimes more choice hurt, sometimes it helped, and often it made no difference. Later analysis by Alexander Chernev and colleagues pointed to the conditions that tip the result: how hard the options are to compare, how difficult the task is, and how unsure the shopper is about what they want.
+The simple lesson over-reads the evidence. Benjamin Scheibehenne, Rainer Greifeneder and Peter Todd pooled the results of many choice experiments and found that the average effect of adding options was close to zero. Sometimes more choice hurt, sometimes it helped, and often it made no difference. A later meta-analysis by Alexander Chernev and colleagues pointed to the conditions that tip the result: how hard the options are to compare, how difficult the task is, how unsure the shopper is about what they want, and what they have come to do.
 
 That changes the job. You control those conditions through page structure, without removing a single product. Four rules do it.
 
 ### Rule 1: Choose the default sort deliberately
 
-Most visitors never touch the sort menu, so the default order is your recommendation. "Newest" or "alphabetical" is an accident, not a recommendation. Rank by a blend you can defend: sales in the last 30 days, in stock in the common variants, and healthy contribution margin (what you keep after the variable costs of the order).
+Many visitors never touch the sort menu, so for them the default order is your recommendation. "Newest" or "alphabetical" is an accident, not a recommendation. Rank by a blend you can defend: sales in the last 30 days, in stock in the common variants, and healthy contribution margin (what you keep after the variable costs of the order).
 
 ### Rule 2: Curate the top row by hand
 
-The first row on a phone is seen by nearly everyone; row ten is seen by almost nobody. Pin three or four products there, each with a different job:
+The first row on a phone is seen by nearly everyone who opens the page; far fewer scroll as far as row ten. Pin three or four products there, each with a different job:
 
 | Slot | Job |
 | --- | --- |
@@ -94,7 +94,7 @@ Over the following four weeks, visits are 9,400 and revenue is $8,080: $0.86 per
 ## Common Mistakes
 
 - **Cutting products to cure overload.** The evidence does not support it as a general fix. Structure the page first, and decide the range on margin and sell-through, which is the subject of Prune the Catalog.
-- **Leaving the platform default sort in place.** It usually means newest or alphabetical. Set your own.
+- **Leaving the platform default sort in place.** Whatever it is, you did not choose it, and platforms differ. Set your own.
 - **Offering every attribute as a filter.** Twelve filters recreate the overload. Keep the few that shoppers actually decide by.
 - **Badging everything.** When half the grid says "Popular", none of it does. Never use a badge that is not true.
 - **Judging by clicks.** Use revenue and contribution margin per collection visit.

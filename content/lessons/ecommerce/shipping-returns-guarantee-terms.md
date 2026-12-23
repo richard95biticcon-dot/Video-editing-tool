@@ -26,7 +26,7 @@ In *Delivering Happiness*, Tony Hsieh describes how Zappos sold shoes online at 
 
 ## The Upgrade
 
-The blind spot is the economics underneath. Zappos sold a high-priced category with a strong repeat habit, at a scale that brought carrier rates a small store cannot get. Three tools replace imitation with a decision.
+The blind spot is the economics underneath. Zappos sold a category with a sizeable order value and, by Hsieh's account, a large share of orders from repeat customers, at a scale where shipping typically costs far less per parcel than it does for a small store. Three tools replace imitation with a decision.
 
 ### 1. Price each policy per 100 orders
 

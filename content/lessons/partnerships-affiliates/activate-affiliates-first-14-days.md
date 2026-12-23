@@ -35,7 +35,10 @@ BJ Fogg's Behavior Model says a behavior occurs when three things are present at
 
 For a new affiliate, motivation is usually at its highest just after the approval email. Ability is lowest then, because everything is unfamiliar. So the fix is to make the first action tiny and put the prompt inside the approval message itself:
 
-> Share your link in one place where you already talk to your audience. Ten minutes, no new content required.
+```text
+Share your link in one place where you already talk to your audience.
+Ten minutes, no new content required.
+```
 
 A first tracked click, even from a single story or a line in a newsletter, proves the tracking works and turns an applicant into a participant.
 
@@ -79,11 +82,11 @@ Activation is a leading indicator. It moves weeks before program revenue does, s
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Wardside Spanish sells a $240 online course in medical Spanish for nurses. The owner approves 20 affiliates in March: nurse educators, two podcast hosts and several nurses with social followings. She sends a welcome email pointing to a resource portal.
+*Hypothetical business; numbers are illustrative.* Plainspoken sells a $240 online course in presentation skills for software engineers. The owner approves 20 affiliates in March: engineering-newsletter writers, two podcast hosts and several engineers with social followings. She sends a welcome email pointing to a resource portal.
 
 After 14 days, 5 of 20 have a tracked click, an activation rate of 25 percent, and 2 have made a sale.
 
-For the 20 affiliates approved in May she runs the sequence. The approval message says: "Here is your link and your code NURSEANA. Today, add the link to the page or profile where you already list your recommendations." Day 1 brings a post skeleton with a gap: "The phrase I needed most on shift was ____." Day 5 is a short voice note from the owner. Day 7 answers the question affiliates raised most, whether the course counts toward continuing education, and announces a $40 bonus on a first sale made by day 14.
+For the 20 affiliates approved in May she runs the sequence. The approval message says: "Here is your link and your code TALKANA. Today, add the link to the page or profile where you already list your recommendations." Day 1 brings a post skeleton with a gap: "The talk I dreaded most was ____." Day 5 is a short voice note from the owner. Day 7 answers the question affiliates raised most, whether an employer's training budget can pay for the course, and announces a $40 bonus on a first sale made by day 14.
 
 Results for May: 14 of 20 have a tracked click (70 percent), 8 have a first sale (40 percent), and the median time-to-first-sale is nine days. Six never clicked. Calls with two of them reveal the same obstacle: they were unsure how to word the disclosure. She adds a one-line disclosure example to the day 0 message for the next group.
 
@@ -102,25 +105,25 @@ Rewrite your approval message now. Put the affiliate's link and code in the firs
 ## Quiz
 
 ### Q1. Your new affiliates are enthusiastic on the welcome call, but only a fifth share a link in two weeks. In Fogg's terms, what is the most likely gap and fix?
-- [ ] Motivation is missing, so raise the commission
-- [x] Ability or prompt is missing, so make the first action smaller and ask for it in the approval message
+- [ ] Motivation is missing, so raise the commission and announce a bonus
+- [x] Ability or prompt is missing, so shrink the first ask
 - [ ] All three are missing, so recruit different affiliates
 - [ ] Prompts are too frequent, so send fewer messages
 
 **Why:** Enthusiasm shows motivation is present. When motivated people do not act, the task is too hard or nobody asked at the right moment.
 
 ### Q2. A group of 30 new affiliates shows 24 with tracked clicks in 14 days but only one sale. What should you examine first?
-- [ ] The approval message wording
+- [ ] The wording and layout of the approval message
 - [ ] The size of the first-sale bonus
 - [ ] The number of onboarding emails
-- [x] The page partners send traffic to and how well their audiences match the product
+- [x] The landing page and the audience match
 
 **Why:** Clicks prove the onboarding worked. A gap between clicks and sales points to the offer or the audience, not to activation.
 
-### Q3. Why is activation rate described as a leading indicator?
-- [x] It changes soon after approval, long before program revenue reflects the same problem
-- [ ] It is always higher than the sales conversion rate
-- [ ] It predicts exactly how much each affiliate will earn
-- [ ] It replaces the need to track revenue
+### Q3. Program revenue is steady this month, but activation for the group approved two weeks ago fell from 60 percent to 25 percent. What should you do?
+- [x] Find what changed in onboarding and fix it now
+- [ ] Wait to see whether revenue falls before changing anything
+- [ ] Approve a larger group next time to make up the numbers
+- [ ] Stop tracking activation, since revenue shows no problem
 
-**Why:** You can read activation within two weeks of each group joining, which lets you fix onboarding before weak revenue shows up months later.
+**Why:** Activation is a leading indicator: it moves within two weeks of a group joining, long before revenue reflects the same problem. Acting on it now is the point of measuring it.

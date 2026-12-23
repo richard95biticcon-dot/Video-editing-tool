@@ -24,9 +24,7 @@ A first post is a test the newcomer is running on your community: if I speak her
 
 In *Building Successful Online Communities*, Robert Kraut, Paul Resnick and their co-authors pull together social science research into design claims for people who run online groups. One of the claims about newcomers is the foundation of this lesson: people whose early contributions get a response are more likely to return and to contribute again than people whose first attempts are met with silence.
 
-The finding matches common sense, which is partly why hosts nod at it and move on. Almost every host agrees newcomers should be welcomed. Far fewer can say how fast, by whom, and what happens on the week they are travelling.
-
-A finding describes what tends to happen. It does not run your community on a Tuesday night. That takes an operating rule.
+Almost every host agrees newcomers should be welcomed. Far fewer can say how fast, by whom, and what happens on the week they are travelling. That takes an operating rule.
 
 ## The Upgrade
 
@@ -45,7 +43,7 @@ INTRO TEMPLATE (pin this in your start-here space)
 4. (Optional) A photo of your workspace, product or current project.
 ```
 
-The ask lets experienced members help. The offer lets the newcomer give on day one, and it hands you a reason to tag them in future threads. Fill in your own example above the template so nobody has to guess what a good one looks like.
+The ask lets experienced members help. The offer lets the newcomer give on day one, and it hands you a reason to tag them in future threads.
 
 ### Part 2: the first-response rule
 
@@ -93,13 +91,13 @@ Aim for the in-window rate to sit near 100 percent, because it is a promise. The
 
 *Hypothetical business; numbers are illustrative.* Selvedge Circle is a $24-a-month community for people who sell handmade textiles online, hosted by Marisol, with about 210 members and 30 to 35 joiners a month.
 
-Her audit of the last 20 introductions: 6 got no reply at all, 11 got only a greeting from her, and 3 got a substantive reply. The median wait was 26 hours. Typical intro: a name, a craft and "excited to be here".
+Her audit of the last 20 introductions: 6 got no reply at all, 11 got only a greeting from her, and 3 got a substantive reply. The median wait was 26 hours.
 
 She pins the template. A new member, a quilt maker, writes that her ask is how to price a custom order without scaring the buyer off, and her offer is a method for photographing large pieces in a small flat.
 
 Marisol sets the rule: a qualifying reply within 12 waking hours, backstop sweep at 6 pm. She recruits four members into two pairs alternating weeks for a five-week term.
 
-The quilt maker's post gets a reply in three hours from a crew member who shares her own custom-order deposit wording and tags a weaver who had asked about photographing blankets the week before. That is two exchanges from one introduction.
+The quilt maker's post gets a reply in three hours from a crew member who shares her own custom-order deposit wording and tags a weaver who had asked about photographing blankets the week before.
 
 After the first full month: 32 first posts, 31 answered in the window (97 percent), 22 answered first by a member (69 percent). The one miss was posted on a Saturday when both crew members were at a market, so Marisol adds a weekend sweep of her own.
 
@@ -109,7 +107,6 @@ After the first full month: 32 first posts, 31 answered in the window (97 percen
 - **Counting greetings as responses.** A wave does not answer the newcomer's real question, which is whether speaking here is worth it. Require substance.
 - **Promising a window you cannot keep.** A broken promise is worse than a modest one. Set it for your worst week.
 - **Making the crew permanent.** Open-ended duty burns people out. Use short terms and thank people publicly when they rotate off.
-- **Using an automated welcome as the reply.** A bot message is fine for logistics, but it is not a human response and should never count toward the rule.
 
 ## Action Step
 

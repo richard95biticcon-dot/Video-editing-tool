@@ -11,7 +11,7 @@ objectives:
   - "Split the first 100 days into three stages that each answer one question"
   - "Set a maximum total loss in advance and write a stop, fix or continue verdict at each stage gate"
 builds_on:
-  - "Alex Hormozi — $100M Leads: the Rule of 100 and the point that paid ads usually lose money while you learn"
+  - "Alex Hormozi — $100M Leads: the Rule of 100 and his warning that paid ads often lose money before they pay"
 tags: ["learning-budget", "ad-testing", "rule-of-100", "stage-gates", "risk-management"]
 updated: "2026-12"
 ---
@@ -22,15 +22,15 @@ Your first months of advertising buy information, and only sometimes profit. If 
 
 ## The Baseline
 
-In *$100M Leads*, Alex Hormozi offers the Rule of 100 as a cure for inconsistency: pick one way of advertising and do a fixed volume of it every day for 100 days. For paid ads, the version he gives is a set daily spend sustained over that period. The reasoning is that most people stop long before they have done enough volume to learn anything, and that a hundred days of steady effort produces both results and skill.
+In *$100M Leads*, Alex Hormozi offers the Rule of 100 as a cure for inconsistency: pick one way of advertising and do a fixed volume of it every day for 100 days. For paid ads, the rule is usually summarized as a fixed daily commitment to making and funding ads, the same every day, sustained over that period. The reasoning is that most people stop long before they have done enough volume to learn anything, and that a hundred days of steady effort produces both results and skill.
 
-He is also candid that paid ads tend to lose money at the start. You are learning to track, to read numbers and to make ads people respond to, and the early spend is the cost of that education.
+He also warns that paid ads often lose money before they make any. Read that as tuition: you are learning to track, to read numbers and to make ads people respond to, and the early spend is the cost of that education.
 
 Both points are sound. Consistency beats bursts, and expecting profit in the first weeks sets you up to quit.
 
 ## The Upgrade
 
-A flat daily figure for everyone has two blind spots. A business with a $15 target CPA and one with a $400 target CPA need very different sums to see the same number of conversions. And volume plus persistence has no exit: the rule says keep going, and never says when stopping is the right call.
+A flat daily figure for everyone has two blind spots. A business with a $15 target CPA and one with a $400 target CPA need very different sums to see the same number of conversions. And volume plus persistence has no exit: the rule is about keeping going, not about when stopping is the right call.
 
 Keep the 100 days. Change three things.
 

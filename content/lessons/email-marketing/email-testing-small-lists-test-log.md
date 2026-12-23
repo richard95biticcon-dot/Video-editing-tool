@@ -24,7 +24,7 @@ Most email tests on small lists produce a winner that is really a coin flip. The
 
 Claude Hopkins argued in *Scientific Advertising* that advertising questions should be settled by measured response, not by debate. His method was to try an approach cheaply on a small audience, trace the replies and sales each version produced using keyed coupons, compare cost against return, and only then spend at scale. Opinions, including the advertiser's own, did not count as evidence.
 
-Email looks like the perfect home for that method: splitting a list is free and results arrive in hours. Nearly every email platform now includes an automatic split test for exactly this reason.
+Email looks like the perfect home for that method: splitting a list is free and results arrive in hours. Most email platforms now include an automatic split test for exactly this reason.
 
 ## The Upgrade
 

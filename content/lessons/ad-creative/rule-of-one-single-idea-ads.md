@@ -22,7 +22,7 @@ An ad that makes five claims does not give the viewer five reasons to buy. It gi
 
 ## The Baseline
 
-In *Great Leads*, Michael Masterson and John Forde set out what they call the Rule of One. Having studied successful sales letters, they argue that the strongest ones are built around a single big idea, and that everything else lines up behind it: one dominant emotion, one story that carries it, one main benefit, and one action the reader is asked to take.
+In *Great Leads*, Michael Masterson and John Forde set out what they call the Rule of One. Drawing on the sales copy they had seen succeed, they argue that the strongest pieces are built around a single big idea, and that everything else lines up behind it: one dominant emotion, one story that carries it, one main benefit, and one action the reader is asked to take.
 
 Their reasoning is about force. Each extra idea does not add to the reader's conviction; it competes with the others for it. A writer who cannot choose ends up with a piece that is broad and weak, where a narrower piece would have been deep and convincing.
 

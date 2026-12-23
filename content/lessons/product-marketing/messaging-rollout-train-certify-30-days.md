@@ -25,7 +25,7 @@ New messaging is adopted when a seller says it to a buyer, not when you present 
 
 Two ideas sit underneath this lesson.
 
-The first is Hermann Ebbinghaus's **forgetting curve**. In the 1880s he tested his own memory for lists of meaningless syllables and found that retention drops steeply soon after learning and then levels off, and that going back over material at intervals slows the loss. He was his own only subject and the material was nonsense syllables, so do not apply the exact shape of his curve to a sales team. Take the broad finding: unrevisited material fades, and spaced review helps.
+The first is Hermann Ebbinghaus's **forgetting curve**. In research he published in 1885, he tested his own memory for lists of meaningless syllables and found that retention drops steeply soon after learning and then levels off, and that going back over material at intervals slows the loss. He was his own only subject and the material was nonsense syllables, so do not apply the exact shape of his curve to a sales team. Take the broad finding: unrevisited material fades, and spaced review helps.
 
 The second is the practice of **pitch certification**. Each seller delivers the pitch, often on a recording, and a manager or enablement lead confirms it meets a standard before the seller uses it with buyers.
 
@@ -67,7 +67,7 @@ Each week, each manager reviews three first calls per seller and answers one que
 
 **Adoption rate = first calls using the new setup / first calls reviewed.**
 
-Report it weekly for four weeks, per seller and for the team. Set your target before the rollout starts; a team at four in five by week four is in good shape, and a number falling after week two tells you the refreshers are not landing. Always state how many calls were reviewed, since ten calls and a hundred calls deserve different confidence.
+Report it weekly for four weeks, per seller and for the team. Set your own target before the rollout starts (four in five by week four is an illustrative goal, not an industry benchmark); a number falling after week two tells you the refreshers are not landing. Always state how many calls were reviewed, since ten calls and a hundred calls deserve different confidence.
 
 ### The feedback loop
 

@@ -22,7 +22,7 @@ updated: "2026-12"
 
 ## The Baseline
 
-Customer acquisition cost is one of the oldest measures in marketing, with no single originator. The standard definition is simple: add up what you spent on sales and marketing in a period, and divide by the number of new customers you won in that period.
+Customer acquisition cost is a long-established measure in marketing, with no single originator. The standard definition is simple: add up what you spent on sales and marketing in a period, and divide by the number of new customers you won in that period.
 
 The logic is sound. It tells you what a customer costs so you can compare that with what a customer is worth. It is the denominator in the ratios the rest of this module uses.
 

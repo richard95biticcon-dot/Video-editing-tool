@@ -28,7 +28,7 @@ Hiring an expertise firm meets both conditions. The buyer cannot inspect the wor
 
 ## The Upgrade
 
-The principle says why reference calls work. It does not say who to ask, when, how often, or what to say to the client beforehand. Five rules turn it into a procedure.
+Most firms handle references ad hoc: a prospect asks, and whichever client is friendliest gets an email. Cialdini's two conditions point to something more deliberate. The five rules below cover who to ask, when, what to tell them, how often, and what happens afterwards.
 
 ### Rule 1: choose by similarity
 
@@ -90,15 +90,15 @@ Track two numbers: the **close rate of proposals that included a reference call*
 
 ## Worked Example
 
-*Hypothetical agency; numbers are illustrative.* Quillon Digital is a twelve-person agency that implements admissions and enquiry systems for independent schools. Until now every prospect who asked was sent to the same contact, the bursar of Quillon's largest client, an 1,800-pupil school. He took seven calls last year and has started replying slowly.
+*Hypothetical agency; numbers are illustrative.* Quillon Digital is a twelve-person agency that implements membership and renewal systems for private golf clubs. Until now every prospect who asked was sent to the same contact, the general manager of Quillon's largest client, an 1,800-member club. He took seven calls last year and has started replying slowly.
 
 Quillon builds a pool of five and sets the cap at one call per quarter each.
 
-A new prospect, the admissions director of a 350-pupil day school, has reviewed a proposal for $38,000 and raised no objection to scope or fee. Her head teacher has asked her to recommend a supplier. Her remaining concern is whether her two-person office can cope with the changeover during enquiry season. All three readiness conditions are met.
+A new prospect, the membership secretary of a 350-member club, has reviewed a proposal for $38,000 and raised no objection to scope or fee. Her club committee has delegated the choice of supplier to her. Her remaining concern is whether her two-person office can cope with the changeover during renewal season. All three readiness conditions are met.
 
-The bursar is the wrong match: different role, a school five times the size, a large support team. Quillon instead asks the admissions registrar of a 420-pupil school that went live eighteen months earlier with an office of three. The briefing names the concern and nothing else.
+The general manager is the wrong match: different role, a club five times the size, a large support team. Quillon instead asks the membership secretary of a 420-member club that went live eighteen months earlier with an office of three. The briefing names the concern and nothing else.
 
-On the call, the registrar says the first fortnight was hard and that Quillon moved the go-live date back by three weeks when she asked. The prospect signs the following week. Quillon sends the registrar a handwritten note, tells her the result and logs the date.
+On the call, the secretary says the first fortnight was hard and that Quillon moved the go-live date back by three weeks when she asked. The prospect signs the following week. Quillon sends the secretary a handwritten note, tells her the result and logs the date.
 
 ## Common Mistakes
 
@@ -114,15 +114,15 @@ Write down five clients who could serve as references and note each one's role, 
 ## Quiz
 
 ### Q1. In a first discovery call, a prospect asks to speak with three of your clients. What is the best response?
-- [ ] Send three names and numbers the same day to show confidence
+- [ ] Send three names and phone numbers the same day to show how confident you are
 - [ ] Refuse, and explain that references are confidential
-- [x] Agree in principle and explain that you arrange a matched call once they are considering a specific proposal
+- [x] Agree in principle, and arrange a matched call at proposal stage
 - [ ] Send written testimonials and say calls are not possible
 
 **Why:** A reference call resolves a late-stage doubt. Offering it at decision stage protects clients' time and lets you match on the concern that actually remains.
 
 ### Q2. Before a reference call, what should you tell your client?
-- [ ] A list of points to emphasise and topics to steer away from
+- [ ] A list of points to emphasise and the topics you would prefer them to steer away from
 - [ ] Nothing, so the call is completely spontaneous
 - [ ] The fee you have quoted the prospect
 - [x] Who the prospect is, what they are deciding, and their main concern

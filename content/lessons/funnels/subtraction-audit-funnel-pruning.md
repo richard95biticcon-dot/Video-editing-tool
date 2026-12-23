@@ -99,7 +99,7 @@ The whole path takes eleven minutes. The keep test:
 - **Tour video pop-up:** new members often say they worried the studio would be intimidating. It changes a belief, but as a pop-up it interrupts. Merge the video into the sales page.
 - **Health questionnaire:** instructors use it before the first class. Keep.
 
-She removes the quiz and result page first. The guard metric is the share of landing page visitors who reach the sales page, which stood at 31 percent over the previous four weeks; she will restore the quiz if it falls below 28. Over the next four weeks it rises to 44 percent, and the purchase rate on the sales page stays level, so the additional visitors are not weaker prospects. The quiz is archived and the tour video is moved the following month, as a separate change.
+She removes the quiz and its result page first, as one change, since the result page exists only for the quiz. The guard metric is the share of landing page visitors who reach the sales page, which stood at 31 percent over the previous four weeks; she will restore the quiz if it falls below 28. Over the next four weeks it rises to 44 percent, and the purchase rate on the sales page stays level, so the additional visitors are not weaker prospects. The quiz is archived and the tour video is moved the following month, as a separate change.
 
 ## Common Mistakes
 
@@ -116,14 +116,14 @@ Take out your phone and go through your own funnel from a real ad or post to the
 
 ### Q1. Your opt-in form asks for company size, but every lead receives the same emails and sales never looks at the field. What does the keep test say?
 - [ ] Keep it, because it collects information
-- [ ] Keep it, because more data is always useful later
+- [ ] Keep it, because company size will be useful once sales starts segmenting leads
 - [x] Remove it, because the information is not used and it routes nobody
 - [ ] Move it to the sales page
 
 **Why:** The test asks whether collected information is used. A field nobody acts on fails all three questions and is a candidate for controlled removal.
 
 ### Q2. You remove a pre-checkout video page. Which number tells you whether the removal was safe?
-- [ ] The number of plays the video used to get
+- [ ] The share of visitors who used to play the video, compared with total visits to that page
 - [x] The rate of the step that follows it, plus a downstream check such as refunds
 - [ ] Total site traffic for the month
 - [ ] The opt-in rate at the top of the funnel

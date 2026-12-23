@@ -22,7 +22,7 @@ An audience owner reading your pitch is asking one thing: "Is this good for my p
 
 ## The Baseline
 
-In *$100M Leads*, Alex Hormozi treats affiliates as one of the groups who can get leads for you, and makes a point people skip: recruiting them is lead generation too. The affiliate is the lead. So you find them with the same core methods you use for customers (reaching out to people who know you, reaching out to people who do not, publishing content, and running paid ads), and you need an offer for them just as you need one for buyers. That offer has to make plain what they get for promoting you and make promoting easy.
+In *$100M Leads*, Alex Hormozi treats affiliates (people who promote your offer for a reward) as one of the groups who can get you leads, meaning people who have shown interest in buying. He makes a point people skip: recruiting affiliates is lead generation too. The affiliate is the lead. So you find them with the same core methods you use for customers (reaching out to people who know you, reaching out to people who do not, publishing content, and running paid ads), and you need an offer for them just as you need one for buyers. That offer has to make plain what they get for promoting you and make promoting easy.
 
 A partner is not doing you a favour. They are a prospect evaluating a deal, and a vague deal loses.
 
@@ -67,7 +67,7 @@ A busy owner's real objection is often work, not money. Showing that the work is
 Send pitches in batches of 20 using the same version, then count:
 
 - **Reply rate** = any replies ÷ 20.
-- **Yes-to-pilot rate** = agreements to the first step ÷ replies.
+- **Yes-to-pilot rate** = agreements to the first step ÷ replies. The pilot is that small first test.
 
 Twenty is small, so read it as a direction, not a verdict. Compare batch to batch rather than against anyone else's figures.
 
@@ -143,14 +143,14 @@ Pick one partner and write the five parts as five single sentences, plus the ass
 
 ### Q2. Which opening sentence best fits part 1 of the template?
 - [ ] "We are the leading provider of scheduling tools for salons."
-- [x] "Your episode on no-show fees made it clear your listeners are losing chair time to missed bookings."
-- [ ] "I'm a long-time fan and would love to collaborate."
-- [ ] "We pay affiliates 25% on every sale."
+- [x] "Your episode on no-show fees showed your listeners are losing chair time to missed bookings."
+- [ ] "I'm a long-time fan of the show and would love to find a way to collaborate with you this year."
+- [ ] "We pay affiliates 25% on every sale, tracked for 60 days and paid at the end of each month."
 
 **Why:** It names a specific piece of their work and what it reveals about their audience, proving the message was written for them.
 
 ### Q3. Your first batch of 20 pitches gets one reply. A colleague suggests rewriting the whole pitch and doubling the commission. What is the better move?
-- [x] Rewrite only the subject line and opening, keep the rest, and send another 20
+- [x] Rewrite only the subject line and opening, then send another 20
 - [ ] Follow the colleague's advice so you change as much as possible
 - [ ] Conclude that partnerships do not work in your market
 - [ ] Send the same pitch to 200 more people to get a bigger sample

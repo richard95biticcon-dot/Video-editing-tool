@@ -84,11 +84,11 @@ Proof shown at the wrong moment is wasted. A reference call offered in a first c
 
 ## Worked Example
 
-*Hypothetical firm; numbers are illustrative.* Harbour & Pine is a six-person consultancy that designs pay structures for engineering firms of 50 to 300 staff. It owns four case studies, nine testimonials and a strong team page.
+*Hypothetical firm; numbers are illustrative.* Wexcombe Workplace is a six-person consultancy that plans moves to shared-desk offices for engineering firms of 50 to 300 staff. It owns four case studies, nine testimonials and a strong team page.
 
-The founder reviews ten stalled deals. Six prospects asked some version of how many hours their managers would have to give up for interviews. Four asked what would happen if staff reacted badly to the new pay bands. Only one questioned whether the firm had relevant experience.
+The founder reviews ten stalled deals. Six prospects asked some version of how many hours their managers would have to give up for planning workshops. Four asked what would happen if staff reacted badly to losing their own desks. Three wanted something they could show their finance director. Only one questioned whether the firm had relevant experience.
 
-The matrix shows why deals stall. The experience row is full: four case studies, nine testimonials. The time row and the failure row are completely empty.
+The matrix shows why deals stall. The experience row is full: four case studies, nine testimonials. The time, failure and defend-internally rows are completely empty.
 
 Scoring:
 
@@ -98,7 +98,7 @@ Scoring:
 | What if staff react badly | 2 | 3 | 2 | 3.0 |
 | Defend the choice internally | 2 | 2 | 2 | 2.0 |
 
-The production list follows. First, a one-page client time budget drawn from past projects, showing hours per manager per week, sent after the first call. Second, a short write-up of how a past rollout handled staff objections, plus the contract clause covering a pause after the first phase, shown with the proposal. Third, a forwardable summary for the finance director. No new testimonials are commissioned.
+The production list follows. First, a one-page client time budget drawn from past projects, showing hours per manager per week, sent after the first call. Second, a short write-up of how a past move handled staff objections, plus the contract clause covering a pause after the first phase, shown with the proposal. Third, a forwardable summary for the finance director. No new testimonials are commissioned.
 
 ## Common Mistakes
 
@@ -115,15 +115,15 @@ Draw the matrix on one page with the six doubts as rows. Spend fifteen minutes w
 ## Quiz
 
 ### Q1. Your site has fifteen testimonials praising your results, yet prospects keep asking whether junior staff will run the account. What does the matrix tell you to do?
-- [ ] Collect more results testimonials so the volume becomes undeniable
+- [ ] Collect more results testimonials, so that the sheer volume becomes undeniable
 - [ ] Move the testimonials higher on the home page
-- [x] Produce proof for the empty row, such as named roles on a past project and a client confirming who did the work
+- [x] Produce proof for the empty row, such as named roles on a past project
 - [ ] Lower the fee to offset the perceived risk
 
 **Why:** The results row is already full and the staffing row is empty. More proof for an answered doubt does nothing for the unanswered one.
 
 ### Q2. Two doubts have no proof. Doubt A appears in six of ten lost deals, ends deals, and needs a client's sign-off to address. Doubt B appears in two, slows deals, and can be addressed in a day. Using the formula, which comes first?
-- [x] Doubt A, because its score of 3.0 beats Doubt B at 2.0 even after the effort penalty
+- [x] Doubt A, which scores 3.0 against 2.0 for Doubt B
 - [ ] Doubt B, because anything that takes a day should always be done first
 - [ ] Neither, because proof should wait until a new client arrives
 - [ ] Both at once, because the formula cannot separate them

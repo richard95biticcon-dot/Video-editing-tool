@@ -11,7 +11,7 @@ objectives:
   - "Decide which layer a new ad should change by finding the highest layer that is still unproven"
   - "Record the four layers of every ad in a consistent label so results can be compared later"
 builds_on:
-  - "David Ogilvy — Ogilvy on Advertising: what you say matters more than how you say it"
+  - "David Ogilvy — Confessions of an Advertising Man: what you say matters more than how you say it"
   - "Bill Bernbach: how you say something is part of what you say"
 tags: ["ad-creative", "angles", "hooks", "creative-testing", "naming-conventions"]
 updated: "2026-12"
@@ -25,7 +25,7 @@ updated: "2026-12"
 
 Two of advertising's most admired figures appear to disagree on where an ad's power comes from.
 
-David Ogilvy, in *Ogilvy on Advertising*, held that the content of an ad decides whether people buy: the promise you make and the facts behind it matter more than the manner of delivery.
+David Ogilvy, in *Confessions of an Advertising Man*, held that the content of an ad decides whether people buy: the promise you make and the facts behind it matter more than the manner of delivery.
 
 Bill Bernbach, whose agency Doyle Dane Bernbach led what is often called the creative revolution, took the other emphasis. He believed execution could not be separated from message, because a true statement delivered in a dull way goes unnoticed and unbelieved. For him, the freshness of the telling was part of what got said.
 

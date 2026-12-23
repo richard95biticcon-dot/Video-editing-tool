@@ -57,7 +57,7 @@ Split one decision into two.
 - **The door stays open for now.** Off-niche work that arrives by itself is still accepted, at full price, with no new marketing spent to attract more of it.
 - **The door narrows at a threshold.** You write down, in advance, the level of niche revenue at which you begin referring off-niche inquiries elsewhere.
 
-A workable threshold: niche revenue over the trailing six months covers your fixed costs plus owner pay. Below it you are still funded by the old business. Above it the old business is optional. Pick your own figure, but pick it before you start so the decision is not made in a scary month.
+A workable threshold: niche revenue over the trailing six months (the most recent six, recounted each month) covers your fixed costs plus owner pay. Below it you are still funded by the old business. Above it the old business is optional. Pick your own figure, but pick it before you start so the decision is not made in a scary month.
 
 One honesty point: an open door does not mean a vague message. Your public positioning names the niche without hedging. You simply do not announce what you decline until the threshold says so.
 
@@ -95,8 +95,8 @@ Open your invoicing records and list your last twenty clients with revenue and s
 ## Quiz
 
 ### Q1. Your table shows 45 percent of revenue comes from Out clients, nearly all of them referred by past clients. What does the revenue-at-risk check conclude?
-- [ ] The focus would cost you 45 percent of revenue, so it is too risky
-- [x] Very little is at risk, because referred clients did not arrive through your positioning
+- [ ] The focus would cost you 45 percent of revenue, so it is too risky to attempt
+- [x] Very little is at risk, because referrals do not depend on your positioning
 - [ ] You should stop accepting referrals until the niche is established
 - [ ] The Out clients should be re-tagged as Near
 
@@ -105,7 +105,7 @@ Open your invoicing records and list your last twenty clients with revenue and s
 ### Q2. A studio has switched all marketing to its niche. An off-niche prospect arrives by referral while niche revenue is well below the written threshold. What does the staged rule say?
 - [ ] Decline, because accepting dilutes the positioning
 - [ ] Accept at a discount to keep the relationship warm
-- [ ] Accept, and publish the project as a case study to attract similar work
+- [ ] Accept, and publish the project as a case study so that it attracts similar work
 - [x] Accept at full price, and spend no marketing effort attracting more like it
 
 **Why:** Below the threshold the door stays open to funded bridge work, but marketing output remains entirely in the niche.

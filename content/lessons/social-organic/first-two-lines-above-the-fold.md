@@ -55,7 +55,7 @@ Any "no" means the opener is bait. Fix the opener downward or the body upward. B
 
 ### 3. Learn without see-more data
 
-Platforms generally do not report how many people expanded a post. You can still learn. Tag each post with its opener type and compare **engagement per impression** (reactions, comments, saves and sends divided by impressions) across types over a month. People rarely engage with a post they did not open, so a type that keeps scoring above your average is earning the expand.
+Platforms generally do not report how many people expanded a post. You can still learn. Tag each post with its opener type and compare **engagement per impression** (reactions, comments, saves and sends divided by impressions) across types over a month. People are less likely to engage with a post they did not open, so a type that keeps scoring above your average is probably earning the expand.
 
 ## How to Apply It
 

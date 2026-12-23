@@ -67,7 +67,7 @@ Decide in advance what brings a seller in: not while one team is happily self-se
 
 ### 4. Whole-product gaps
 
-Geoffrey Moore's whole product idea applies with force here. List what a company-wide buyer will require that a single team never did: single sign-on, roles and permissions, audit logs, data residency, invoicing with purchase orders, a signed data processing agreement and an uptime commitment. Mark each as available, on the roadmap with a date, or missing. Missing items decide which accounts you can expand now.
+The whole product idea, which Geoffrey Moore applies to technology markets in *Crossing the Chasm* (crediting Theodore Levitt for the concept), applies with force here. List what a company-wide buyer will require that a single team never did: single sign-on, roles and permissions, audit logs, data residency, invoicing with purchase orders, a signed data processing agreement and an uptime commitment. Mark each as available, on the roadmap with a date, or missing. Missing items decide which accounts you can expand now.
 
 ### The measures
 

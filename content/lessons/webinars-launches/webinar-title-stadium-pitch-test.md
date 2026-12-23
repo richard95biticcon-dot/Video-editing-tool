@@ -62,7 +62,7 @@ Registrations alone reward the too-tempting title. Judge on qualified registrant
 
 ## How to Apply It
 
-1. **Write the product title first,** to get it out of your system. Then write what your market would ask an expert over coffee. Title the session around that question.
+1. **Write the question** your market would ask an expert over coffee. Title the session around it, not around your product.
 2. **Draft ten titles** using the pattern *outcome + audience + reason to believe*. Do not edit while drafting.
 3. **Score all ten** on the rubric. Discard anything with a zero.
 4. **Rewrite the weakest point** of your top three. If *reason to believe* scores 1, add the mechanism or the count. If *named audience* scores 1, add the situation, not just the job title.
@@ -96,7 +96,6 @@ Title A wins on raw sign-ups. Title B wins on the number that matters, so B runs
 - **Putting the product or brand name in the title.** Save it for the offer. Lead with the problem the room shares.
 - **Judging the test on sign-up rate.** Count qualified registrants; a bigger unqualified room costs you attention and reminders for nothing.
 - **Curiosity the session does not pay off.** If the title teases a secret, the session must state it plainly. Otherwise drop the tease.
-- **Naming the audience by job title only.** "For dentists" is weaker than the situation that makes them need this now.
 - **Changing two things at once.** If the titles also differ in date, image or page copy, you have not tested the title.
 
 ## Action Step

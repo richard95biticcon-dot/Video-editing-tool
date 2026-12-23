@@ -24,7 +24,7 @@ When customers complain, the obvious response is to improve the thing they named
 
 In *Alchemy*, Rory Sutherland argues that human perception runs on its own rules, which he calls **psycho-logic**, and that these rules differ from the logic of engineers, accountants and spreadsheets. Value is something people perceive, so changing what they perceive can create as much value as changing the object.
 
-He adds a second idea that loosens up problem-solving: the opposite of a good idea can be another good idea. Organizations tend to accept only solutions that are easy to defend with numbers, which means they all converge on the same narrow answers and ignore a large space of psychological ones.
+He adds a second idea that loosens up problem-solving: a good idea does not rule out its opposite, which may work just as well. Organizations tend to accept only solutions that are easy to defend with numbers, which means they all converge on the same narrow answers and ignore a large space of psychological ones.
 
 ## The Upgrade
 

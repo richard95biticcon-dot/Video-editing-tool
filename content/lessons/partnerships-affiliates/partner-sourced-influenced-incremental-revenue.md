@@ -52,7 +52,7 @@ Add a third column: **incremental revenue**, the sales that would not have close
 
 ### Three inexpensive ways to estimate the incremental share
 
-1. **The prior-contact check (for sourced deals).** Look up each sourced account in your CRM. If it had real activity in the 90 days before the partner's first touch (a demo request, a sales conversation, a trial), count it as not incremental. No prior activity: count it as incremental.
+1. **The prior-contact check (for sourced deals).** Look up each sourced account in your CRM, the system where your sales activity is logged. If it had real activity in the 90 days before the partner's first touch (a demo request, a sales conversation, a trial), count it as not incremental. No prior activity: count it as incremental.
 2. **The win-rate gap (for influenced deals).** Compare the win rate of partner-touched deals with similar deals of the same size and segment without a partner. Incremental share = (partner win rate − comparison win rate) ÷ partner win rate. Partners often attach themselves to the healthiest deals, so treat this figure as a ceiling.
 3. **The counterfactual question (for both).** At onboarding, ask each new customer what they would have done if the partner had not been involved: bought anyway, bought later, chosen something else, or done nothing. Only the last two count as incremental. People are imperfect judges of their own choices, so use this as a cross-check, not the sole source.
 
@@ -70,19 +70,21 @@ When the methods disagree, report the spread. A range you can defend beats a sin
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Caskline sells inventory software to craft breweries and works with twelve partners: brewery accountants and a point-of-sale vendor. Last quarter it closed $1,000,000 in new annual contracts. The partner manager reported $600,000 of "partner revenue" and asked for a second hire.
+*Hypothetical business; numbers are illustrative.* Keyturn sells maintenance-tracking software to residential property managers and works with twelve partners: property accountants and a tenant-screening vendor. Last quarter it closed $1,000,000 in new annual contracts. The partner manager reported $600,000 of "partner revenue" and asked for a second hire.
 
-Split out, that figure was $180,000 sourced plus $420,000 influenced, and four deals appeared in both.
+Split out, that figure was $180,000 sourced plus $420,000 influenced. Four deals worth $20,000 sat in both columns, so the total counted them twice.
 
 - **Prior-contact check:** of 24 sourced deals, 9 had a demo request on file before the partner registered them. The remaining 15 were worth $110,000.
-- **Win-rate gap:** partner-touched deals closed at 36 percent, comparable deals at 27 percent. (36 − 27) ÷ 36 = 25 percent, so about $105,000 of influenced revenue is incremental at most.
-- **Counterfactual answers** did not exist yet, so the range is widened to reflect that.
+- **Win-rate gap:** the four double-listed deals are judged once, as sourced, which leaves $400,000 influenced. Partner-touched deals closed at 36 percent, comparable deals at 27 percent. (36 − 27) ÷ 36 = 25 percent, so at most $100,000 of influenced revenue is incremental.
+- **Counterfactual answers** did not exist yet, so nothing narrows that ceiling.
 
 | | Sourced | Influenced | Incremental (estimate) |
 | --- | --- | --- | --- |
-| Revenue | $180,000 | $420,000 | $170,000-$215,000 |
+| Revenue | $180,000 | $420,000 | $110,000-$210,000 |
 
-The program cost $95,000 in commissions, salary and co-marketing. Commissions were paid in full on all 24 registered deals. The budget case was rewritten: roughly $1.80 to $2.25 of new contract value per program dollar, strong enough to justify the hire on a figure the finance lead could test. Caskline also changed next quarter's registration rule so accounts with an open opportunity can no longer be registered as sourced.
+The low end counts only the sourced deals that passed the check. The high end adds the full win-rate ceiling.
+
+The program cost $95,000 in commissions, salary and co-marketing. Commissions were paid in full on all 24 registered deals. The budget case was rewritten: roughly $1.15 to $2.20 of new contract value per program dollar. That is a far smaller claim than $600,000, but even the low end covers the program's cost, and the finance lead could test every figure in it. The hire was approved on that basis. Keyturn also changed next quarter's registration rule so accounts with an open opportunity can no longer be registered as sourced.
 
 ## Common Mistakes
 
@@ -101,14 +103,14 @@ Open your last ten closed deals that carry any partner tag. In a three-column sh
 ### Q1. A reseller registers a deal with an account that requested a demo from your website three weeks earlier. The contract pays 15 percent on registered deals. What should you do?
 - [ ] Refuse the commission because the deal was not incremental
 - [ ] Pay half as a compromise and count the deal as influenced
-- [x] Pay the commission as agreed, exclude the deal from the incremental column, and tighten the registration rule for next period
-- [ ] Pay the commission and count the full deal as incremental because it was registered
+- [x] Pay as agreed, leave the deal out of the incremental column, and tighten the rule for next period
+- [ ] Pay the commission and count the full deal as incremental, because the reseller did register it first
 
 **Why:** Commissions follow the agreed attribution, while budget follows incrementality. The fix for an overgenerous rule is a new rule, not a retroactive reinterpretation.
 
 ### Q2. Your report shows $300,000 sourced and $700,000 influenced, and a director wants to announce that partners drove $1,000,000. What is the main problem?
-- [x] The same deals can sit in both columns, and neither column shows what would have closed anyway
-- [ ] Influenced revenue should always be weighted at 50 percent before adding
+- [x] Deals can sit in both columns, and neither shows what would have closed anyway
+- [ ] Influenced revenue should always be weighted at 50 percent before it is added to sourced
 - [ ] Sourced revenue is the only number executives should ever see
 - [ ] The total is too low because it ignores partners who were never logged
 

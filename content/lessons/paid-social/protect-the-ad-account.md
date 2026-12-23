@@ -24,7 +24,7 @@ Your ad account is a business asset with a history: its conversion data, its aud
 
 Established practice across the major platforms comes to three points.
 
-- **Own the container.** Create a business-level account (Meta calls it a business portfolio, TikTok a Business Center, and others have their own terms) in the name of the company, and hold the ad account, the page or profile, the pixel or dataset, the product catalog and the payment method inside it.
+- **Own the container.** Create a business-level account (at the time of writing Meta calls it a business portfolio, TikTok a Business Center, and others have their own terms) in the name of the company, and hold the ad account, the page or profile, the pixel or dataset, the product catalog and the payment method inside it.
 - **Grant roles, not logins.** People and agencies get access as partners or users with the least permission the job needs. Nobody shares a password.
 - **Read the advertising policies before launching.** Health, finance, employment, housing and similar categories carry extra rules.
 
@@ -70,7 +70,7 @@ A rejected ad is information. Handle it in this order.
    -> CHANGE THE CLAIM. Rewrite the offer or angle. No edit will fix it.
 ```
 
-**Never try to slip a banned claim past review** with altered spelling, hidden text or a landing page that differs from what reviewers see. Evasion is treated far more seriously than the original violation, and it deceives the buyers the policy protects.
+**Never try to slip a banned claim past review** with altered spelling, hidden text or a landing page that differs from what reviewers see. Platforms treat evasion as a serious violation in its own right, and it deceives the buyers the policy protects.
 
 ### 3. One metric: rejection rate
 
@@ -132,7 +132,7 @@ Open your business account and write down, for each of these, the name of the ow
 - [ ] Resubmit the same ad from a different ad account
 - [x] Change the claim to something you can support and the policy permits
 
-**Why:** The problem is the promise, not a detail of wording. Disguising the claim or routing around the review is evasion, which platforms treat more seriously than the first rejection.
+**Why:** The problem is the promise, not a detail of wording. Disguising the claim or routing around the review is evasion, which platforms treat as a serious violation in its own right.
 
 ### Q3. Your rejection rate was 5 percent for three months and is 25 percent this month, mostly for one policy. What is the best next move?
 - [ ] Submit more ads so the approved ones outnumber the rejected

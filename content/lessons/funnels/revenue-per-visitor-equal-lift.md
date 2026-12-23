@@ -84,7 +84,7 @@ The rule assumes more people at one step can flow through the next. If a later s
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stride Lab sells running insoles online. Over six weeks:
+*Hypothetical business; numbers are illustrative.* Stride Lab sells work-boot insoles online. Over six weeks:
 
 | Step | Current |
 | --- | --- |
@@ -99,7 +99,7 @@ The team wants to redesign the product page because 10% "is the smallest number"
 
 | Step | Current | Reference | Headroom | Fix | Days | Per day |
 | --- | --- | --- | --- | --- | --- | --- |
-| Product view | 60% | 64%, own best quarter | 7% | Rework category navigation | 3 | 2.3 |
+| Product view | 60% | 64%, own best quarter | 7% | Rework category navigation | 3 | 2.2 |
 | Add to cart | 10% | 13%, returning visitors | 30% | New sizing guide and photography | 10 | 3.0 |
 | Checkout | 50% | 62%, before shipping fee moved to the last screen | 24% | Show shipping cost on the cart page | 2 | 12.0 |
 | AOV | $80 | $88, last spring with a two-pair bundle | 10% | Restore the bundle | 4 | 2.5 |
@@ -122,14 +122,14 @@ Write your funnel as a chain of three or four rates and an AOV for the last full
 
 ### Q1. Your funnel is 40% landing page to cart, 25% cart to purchase, $120 AOV. A colleague says improving the purchase step "matters more because it is closer to the money". Which reply is accurate?
 - [ ] They are right; later steps always carry more leverage
-- [x] A 10% relative lift at either step raises revenue per visitor by the same 10%, so the choice should rest on headroom and cost
-- [ ] The landing page matters more because it has the larger percentage
+- [x] A 10% relative lift at either step raises revenue per visitor by the same 10%
+- [ ] The landing page matters more, because it has the larger percentage and feeds every later step
 - [ ] Only AOV changes revenue per visitor
 
-**Why:** The steps multiply, so equal relative lifts produce equal results. Position in the funnel adds no leverage of its own.
+**Why:** The steps multiply, so equal relative lifts produce equal results. Position in the funnel adds no leverage of its own; headroom and cost should decide.
 
 ### Q2. Step A has 40% headroom and needs 20 days of work. Step B has 15% headroom and needs 3 days. There is no capacity limit. Which do you do first?
-- [ ] Step A, because it has the larger headroom
+- [ ] Step A, because it has well over twice the headroom of Step B
 - [ ] Both at once, to save time
 - [ ] Neither until you find an industry benchmark
 - [x] Step B, because it offers more headroom per day of effort

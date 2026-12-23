@@ -26,11 +26,11 @@ In *Web Analytics 2.0*, Avinash Kaushik separates two kinds of outcome. A **macr
 
 He makes two arguments. First, only a small fraction of visits end in the macro conversion, so a site judged on that alone ignores what most visitors did. Second, each micro-conversion should carry an **economic value**, an estimate of what it is worth to the business, so different actions can be compared and progress short of a sale still counts.
 
-That thinking is now built into every ad platform. You choose a conversion event, optionally give it a value, and the platform's delivery system finds more people likely to complete it.
+That thinking is now built into most ad platforms. You choose a conversion event, optionally give it a value, and the platform's delivery system finds more people likely to complete it.
 
 ## The Upgrade
 
-Values for micro-conversions are usually guessed once and never tested. And when an ad platform is told to maximize an event, it finds the cheapest people who will do that thing, not the people who will later buy. A download that predicted purchase among visitors who arrived on their own can stop predicting it once you pay to produce downloads in bulk.
+Values for micro-conversions are usually guessed once and never tested. And when an ad platform is told to maximize an event, it tends to find the cheapest people who will do that thing, not necessarily the people who will later buy. A download that predicted purchase among visitors who arrived on their own can stop predicting it once you pay to produce downloads in bulk.
 
 The fix is a validation step, run on your own data.
 

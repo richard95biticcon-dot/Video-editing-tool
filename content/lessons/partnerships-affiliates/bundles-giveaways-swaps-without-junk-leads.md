@@ -51,11 +51,11 @@ For giveaways, be honest and compliant: publish the rules, pick a winner as stat
 Claimed list size is unverifiable and says nothing about attention. Open rates are inflated by mail privacy features that load messages automatically. Settle swaps on **unique clicks delivered**, counted through a tracked link each side provides.
 
 ```
-Balance = clicks you delivered to them - clicks they delivered to you
+Gap = the difference between clicks you delivered and clicks they delivered
 
-If the balance is within 20% of the larger number: the swap is even.
+If the gap is 20% or less of the larger number: the swap is even.
 If not: the side that delivered fewer runs another placement
-        until the gap is inside 20%.
+        until the gap is 20% or less.
 ```
 
 Agree this before the first send. For a first swap, start with one placement each, then true up.
@@ -86,7 +86,7 @@ If the purchase ratio is near zero on two consecutive swaps, drop the partner wh
 1. **Write down who your likely buyer is** in one line, and test every incentive against the relevance rule.
 2. **Create a tracked link and a source tag** for each partner or giveaway.
 3. **Agree the fairness formula** in writing before the first placement.
-4. **Run one placement each**, record unique clicks, and true up if the balance is outside 20%.
+4. **Run one placement each**, record unique clicks, and true up if the gap is over 20%.
 5. **At day 30, calculate both quality ratios** for each source.
 6. **Apply the decision rule**, then tell the partner what you found.
 
@@ -94,7 +94,7 @@ If the purchase ratio is near zero on two consecutive swaps, drop the partner wh
 
 *Hypothetical business; numbers are illustrative.* Low Tide Letters is a weekly newsletter for hobby watercolor painters with 9,000 subscribers. It sells a $48 travel brush set.
 
-**The swap.** Margin Notes, a newsletter about sketchbook habits, says it has 30,000 subscribers. After one placement each, Low Tide delivered 410 clicks and received 240. The balance is 170, which is 41% of 410, so Margin Notes runs a second placement that brings 130 more. The gap is now 40, under 10%. Even.
+**The swap.** Margin Notes, a newsletter about sketchbook habits, says it has 30,000 subscribers. After one placement each, Low Tide delivered 410 clicks and received 240. The gap is 170, which is 41% of 410, so Margin Notes runs a second placement that brings 130 more. The gap is now 40, under 10%. Even.
 
 **The giveaway.** Low Tide also joined a six-brand "creative studio" giveaway whose prize was a drawing tablet.
 
@@ -124,21 +124,21 @@ Add a "source" field or tag to your email platform if you do not have one, and t
 ### Q1. You sell meal-planning templates for endurance runners. Which giveaway prize best fits the prize-relevance rule?
 - [ ] A $200 gift card for a major online retailer
 - [ ] A pair of wireless earbuds
-- [x] A race-week nutrition bundle with your templates and a partner's running fuel
+- [x] Your templates plus a partner's race-day fuel
 - [ ] A weekend hotel stay
 
-**Why:** Only someone training for endurance events wants a race-week nutrition bundle, so entrants are likely buyers. The other prizes attract anyone.
+**Why:** Only someone training for endurance events wants race-day fuel and a plan for it, so entrants are likely buyers. The other prizes attract anyone.
 
 ### Q2. In a first swap you delivered 300 clicks and your partner delivered 120. Under the fairness formula, what happens next?
 - [ ] Nothing; one placement each is an even trade
 - [ ] You end the partnership because they under-delivered
 - [ ] You ask to see proof of their list size
-- [x] The partner runs another placement until the gap is within 20% of the larger number
+- [x] The partner runs another placement to close the gap
 
-**Why:** The balance is 180, or 60% of 300, well outside the agreed band. A true-up placement corrects it without ending a relationship that may still be valuable.
+**Why:** The gap is 180, or 60% of 300, well outside the agreed band. A true-up placement corrects it without ending a relationship that may still be valuable.
 
 ### Q3. A partner's swap subscribers have a click ratio of 0.9, but their purchase ratio has been near zero on two consecutive swaps. What does the decision rule say?
-- [x] Drop the partner, because engaged readers who never buy are not the audience you need
+- [x] Drop the partner, whatever the click ratio
 - [ ] Keep the partner, because the click ratio is above 0.8
 - [ ] Run a third swap before deciding
 - [ ] Switch to measuring open rate

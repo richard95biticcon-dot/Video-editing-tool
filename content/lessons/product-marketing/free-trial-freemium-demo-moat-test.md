@@ -78,7 +78,7 @@ If the break-even rate is above what your own data or a small pilot shows, freem
 
 ### Re-test triggers
 
-Run the test again when you enter a new segment, when serving cost per user changes sharply (usage-priced AI features are the common cause), when a competitor makes the category's basic job free, or when onboarding work moves time to value by a full point.
+Run the test again when you enter a new segment, when serving cost per user changes sharply (usage-priced AI features are one common cause), when a competitor makes the category's basic job free, or when onboarding work moves time to value by a full point.
 
 ## How to Apply It
 

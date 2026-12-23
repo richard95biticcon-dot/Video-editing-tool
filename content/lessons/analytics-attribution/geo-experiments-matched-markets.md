@@ -22,7 +22,7 @@ Some channels cannot be withheld from individual people: radio, streaming audio,
 
 ## The Baseline
 
-In their 2011 Google paper, Jon Vaver and Jim Koehler set out the geo experiment as a way to measure advertising's causal effect. A market is divided into non-overlapping geographic areas that ads can be targeted to. Areas are assigned to a treatment group, where ad spend is changed, or a control group, where it is left alone. Sales in both groups are recorded before and during the test, and the control group's behavior is used to estimate what the treatment areas would have sold without the change. The gap between that estimate and actual sales is the incremental effect.
+In their 2011 Google paper, Jon Vaver and Jim Koehler set out the geo experiment as a way to measure advertising's causal effect. A market is divided into non-overlapping geographic areas that ads can be targeted to. Areas are assigned at random to a treatment group, where ad spend is changed, or a control group, where it is left alone. Sales in both groups are recorded before and during the test, and the control group's behavior is used to estimate what the treatment areas would have sold without the change. The gap between that estimate and actual sales is the incremental effect.
 
 The approach needs no user-level tracking, which is why it has aged well as cookies and device identifiers have become less reliable.
 

@@ -11,7 +11,7 @@ objectives:
   - "Run the three-post test to find out whether your recent posts keep that promise"
   - "Use the one-step rule to decide whether an off-topic post belongs on the account"
 builds_on:
-  - "Seth Godin — This Is Marketing: the smallest viable audience"
+  - "Seth Godin — This Is Marketing: the smallest viable market, which he also calls the smallest viable audience"
 tags: ["follow-promise", "niche", "smallest-viable-audience", "positioning", "content-focus"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Following an account is a small bet on its future posts. People place that bet o
 
 ## The Baseline
 
-In *This Is Marketing*, Seth Godin advises picking the **smallest viable audience**: the smallest group of people that would be enough to sustain your work, chosen so specifically that you can become essential to them. He sets this against the instinct to reach everyone, which leads to work so general that nobody would miss it.
+In *This Is Marketing*, Seth Godin advises picking the smallest viable market, an idea he also writes about as the **smallest viable audience**: the smallest group of people that would be enough to sustain your work, chosen so specifically that you can become essential to them. He sets this against the instinct to reach everyone, which leads to work so general that nobody would miss it.
 
 His framing asks who it is for and what change you are trying to make for them. Being specific will put some people off, and Godin treats that as the point: work that is clearly not for certain people is work that can matter a great deal to others.
 

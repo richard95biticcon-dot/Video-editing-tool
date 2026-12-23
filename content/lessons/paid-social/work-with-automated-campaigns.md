@@ -86,7 +86,7 @@ Check three things every month:
 
 The monitoring check explains the flat growth. Of 400 purchases the campaign reported last month, only 150 matched first-time subscribers in the order system. The rest were renewals and returning customers the campaign was being credited for.
 
-Two fixes follow, lowest scores first. An up-to-date customer list is uploaded and defined as existing customers with a limit on their share of spend, and the optimization event is changed to a first-subscription event that renewals do not trigger. Reported return falls sharply the next month, which the founder expected and noted in advance. First-time subscribers rise to 210 on the same budget.
+Two fixes follow, lowest scores first. An up-to-date customer list is uploaded and defined as existing customers, so the split can be read every month and their share of spend limited where the campaign type offers that control, and the optimization event is changed to a first-subscription event that renewals do not trigger. Reported return falls sharply the next month, which the founder expected and noted in advance. First-time subscribers rise to 210 on the same budget.
 
 Creative variety is next: three new angles are briefed, one for picky eaters, one for dogs with sensitive stomachs, and one on the cost per day compared with premium dry food.
 

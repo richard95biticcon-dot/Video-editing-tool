@@ -62,7 +62,7 @@ None of these is proof on its own; two or more means ask for platform analytics 
 - Comments that could sit under any post ("Love this!", "So good").
 - Engagement that is nearly identical on every post, whatever the topic.
 - A follower base concentrated in countries the creator never addresses and you cannot ship to.
-- Lots of likes, almost no saves, shares or replies from the creator.
+- Lots of likes, yet few comments or visible shares, and no replies from the creator.
 
 ## How to Apply It
 
@@ -107,7 +107,7 @@ Pick the one creator you are most tempted to hire. Open their last 20 posts, wri
 ## Quiz
 
 ### Q1. A creator scores 2 on meanings, overlap, centrality and comment quality, but there is no plausible reason they would ever use your product themselves. What does the fit test tell you to do?
-- [ ] Offer a paid test, because 8 out of 10 clears the threshold
+- [ ] Offer a paid test, because a total of 8 out of 10 clears the threshold
 - [ ] Send a gift first, because the score is borderline
 - [x] Pass, because a zero on would-use-it-unpaid overrides the total
 - [ ] Pay more so the endorsement sounds more enthusiastic
@@ -116,16 +116,16 @@ Pick the one creator you are most tempted to hire. Open their last 20 posts, wri
 
 ### Q2. A hugely entertaining creator agrees to hold your product for three seconds at the end of a comedy sketch. Which risk from the baseline does this design run straight into?
 - [x] The audience remembers the creator and the sketch and forgets the product
-- [ ] The creator's meanings will transfer too strongly
+- [ ] The creator's meanings will transfer onto the product too strongly, crowding out yours
 - [ ] The audience overlap will be too narrow
 - [ ] The comments will be too detailed to moderate
 
 **Why:** This is Ogilvy's warning in creator form: when the product is peripheral, the personality keeps the attention. The centrality item exists to catch it.
 
 ### Q3. You notice a creator's follower count doubled in one week and most comments are single emojis. What is the most reasonable next move?
-- [ ] Publicly call out the creator for buying followers
+- [ ] Publicly call out the creator for buying followers, so that other brands are warned
 - [ ] Ignore it, since follower count is what you are paying for
 - [ ] Offer a lower fee to compensate for the fake followers
-- [x] Ask for analytics screenshots covering that period, and pass if they cannot explain it
+- [x] Ask for analytics covering that week, and pass if they cannot explain it
 
 **Why:** Two red flags justify asking for evidence, not an accusation. A viral post could explain the spike; analytics will show it either way.

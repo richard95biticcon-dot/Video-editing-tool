@@ -61,7 +61,7 @@ Check your platform's current guidance on what size of budget change restarts le
 
 ### 3. The week-after decision, written beforehand
 
-After a promotion, conversion rates fall. Many buyers have already bought and the offer is gone, but budgets are still at peak and the last few days looked wonderful. Momentum does the rest. Remove the judgment call:
+After a promotion, conversion rates usually fall. Many buyers have already bought and the offer is gone, but budgets are still at peak and the last few days looked wonderful. Momentum does the rest. Remove the judgment call:
 
 ```text
 On [date promotion ends + 1 day], budgets return to [baseline amount].

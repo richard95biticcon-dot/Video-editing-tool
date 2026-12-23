@@ -22,7 +22,7 @@ A growing share of shoppers describe what they need to an AI assistant and ask i
 
 ## The Baseline
 
-Shopping search engines and marketplaces have always relied on **structured product data**: information arranged in labelled fields instead of loose prose. Good feed hygiene means:
+Shopping search engines and marketplaces have long relied on **structured product data**: information arranged in labelled fields instead of loose prose. Good feed hygiene means:
 
 - A descriptive title with brand, product type and the key variant detail.
 - Standard identifiers, such as a global trade item number (the barcode number) and a manufacturer part number where they exist.
@@ -62,7 +62,7 @@ Write the five questions a real buyer would ask in your category, without your b
 Question | Assistant | Were we mentioned? | Was the description accurate? | Error found | Likely source of the error
 ```
 
-Every error traces back to something: an outdated listing, a missing attribute, a reseller page, an old review. Fix the source, not the symptom. Answers vary between sessions, so treat one result as a sample and look for patterns across months.
+Most errors trace back to something: an outdated listing, a missing attribute, a reseller page, an old review. Where you can find the source, fix it, not the symptom. Answers vary between sessions, so treat one result as a sample and look for patterns across months.
 
 ### 3. Referral tracking, read with caution
 
@@ -126,7 +126,7 @@ Open your best-selling product page and score it 0, 1 or 2 on each of the seven 
 - [ ] Wait for the assistant to update itself
 - [ ] Remove the product and relaunch it under a new name
 
-**Why:** Errors come from a source. Correcting stale or inconsistent data wherever it lives addresses the cause; hidden text is deceptive.
+**Why:** Errors usually come from a source. Correcting stale or inconsistent data wherever it lives addresses the cause; hidden text is deceptive.
 
 ### Q3. Your analytics show 40 visits a month referred by assistants, while 9% of buyers pick "An AI assistant" in your post-purchase survey. How should you read this?
 - [x] The referral figure is a floor, and the survey suggests the real influence is larger than tracked visits show

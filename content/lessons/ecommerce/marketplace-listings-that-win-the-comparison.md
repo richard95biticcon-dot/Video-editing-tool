@@ -24,7 +24,7 @@ On your own site a shopper sees your product alone. On a marketplace they see it
 
 Standard listing optimization is a checklist most marketplace sellers learn early. Put the main search terms in the title so the listing can be found. Write bullet points that state benefits, not only features. Fill every image slot: a clean main image, lifestyle shots, an infographic. If the platform offers enhanced brand content, the richer layouts with comparison charts and brand story, use it. Fill in the back-end attributes so filters can find you.
 
-All of this is sound and none of it is optional. A listing missing keywords does not appear, and a listing with two images looks abandoned.
+All of this is sound and none of it is optional. A listing missing keywords is far less likely to appear, and a listing with two images looks abandoned.
 
 ## The Upgrade
 

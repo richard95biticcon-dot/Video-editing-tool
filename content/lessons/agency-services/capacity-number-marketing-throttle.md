@@ -59,7 +59,7 @@ Two rules keep the throttle honest. First, the weekly marketing rhythm described
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Measure is a three-person consultancy that fixes analytics tracking for online retailers.
+*Hypothetical business; numbers are illustrative.* Cairnstone Analytics is a three-person consultancy that fixes booking-site analytics tracking for independent hotel groups.
 
 **Sellable hours per month**
 
@@ -74,7 +74,7 @@ Two rules keep the throttle honest. First, the weekly marketing rhythm described
 
 **Committed work:** nine retainers (108 hours) run every month. Next month also holds two rebuilds in progress (110) and one audit (30), a total of 248 hours, or 75% utilization. The month after, one rebuild has finished and no audit is booked: 108 plus 55 is 163 hours, or 49%.
 
-Tidewater's lines are 70% and 90%. This month reads as comfortable, and the founder's instinct is to relax. But the sales cycle is about five weeks, so the landing month is the one at 49%. The throttle says **push**. There are 167 open hours: room for one new rebuild month (55) and three audits (90).
+Cairnstone's lines are 70% and 90%. Next month reads as comfortable, and the founder's instinct is to relax. But the sales cycle is about five weeks, so the landing month is the one at 49%. The throttle says **push**. There are 167 open hours: room for one new rebuild month (55) and three audits (90).
 
 The founder then checks the scarce role. Each rebuild needs about 20 founder hours a month and each audit about 8. One rebuild and three audits need 44 founder hours on top of 35 already committed, inside the 90 available. The push goes ahead: an email to past audit clients offering the rebuild, and two weeks of extra outbound aimed at audits.
 
@@ -102,9 +102,9 @@ Build the first version of the sheet for yourself only. Write your monthly worki
 
 ### Q2. The model shows 150 open team hours next quarter, but every project needs 25 hours from the founder, who has 20 sellable hours free. How many new projects can you take?
 - [ ] Six, because 150 divided by 25 is six
-- [ ] As many as the team hours allow, with the founder working extra
+- [ ] As many as the team hours allow, with the founder working extra hours to cover the gap
 - [ ] One, with the rest waitlisted until a hire is made
-- [x] None at full quality until founder time is freed or the service is redesigned
+- [x] None at full quality until founder time is freed
 
 **Why:** The scarcest role sets the ceiling. With 20 founder hours and 25 needed per project, the team's spare hours cannot be sold without thinning the senior input.
 

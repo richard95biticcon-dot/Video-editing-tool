@@ -29,7 +29,7 @@ In *Alchemy*, Rory Sutherland applies this to marketing. He argues that part of 
 
 ## The Upgrade
 
-Sutherland's examples mostly assume that producing polished communication is expensive. It no longer is. Fluent copy, attractive design and a personalised first line now cost almost nothing, including for sellers with nothing behind them. Buyers have adjusted: these are the minimum, and they prove nothing.
+The classic examples of costly signaling come from a time when producing polished communication was itself expensive. It no longer is. Fluent copy, attractive design and a personalised first line now cost almost nothing, including for sellers with nothing behind them. Buyers have adjusted: these are the minimum, and they prove nothing.
 
 So the useful question changes from "how impressive does this look?" to **"what would it cost someone worse than me to produce this?"**
 

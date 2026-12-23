@@ -19,11 +19,11 @@ updated: "2026-12"
 
 ## The Core Idea
 
-An offer can only be judged against the job you gave it. Ask a cheap first product to be profitable and it will look like a failure. Ask a high-margin program to show a return on ad spend and it will look like a miracle or a mystery. Give each offer one job and one number, and you stop cutting the offers that are quietly doing their work.
+An offer can only be judged against the job you gave it. Ask a cheap first product to be profitable and it will look like a failure. Ask a high-margin program to show a return on ad spend (revenue divided by advertising cost) and it will look like a miracle or a mystery. Give each offer one job and one number, and you stop cutting the offers that are quietly doing their work.
 
 ## The Baseline
 
-Dan Kennedy has long taught the difference between front-end and back-end income. The front end is the first sale to a new customer, and its purpose is to acquire that customer, even at thin or no profit. The back end is everything sold to them afterward, and that is where a business earns its margin, because the cost of finding the customer has already been paid.
+Dan Kennedy has long taught the difference between front-end and back-end income. The front end is the first sale to a new customer, and its purpose is to acquire that customer, even at thin or no profit. The back end is everything sold to them afterward, and that is where a business earns its margin, the money left after delivery costs, because the cost of finding the customer has already been paid.
 
 Ryan Deiss and DigitalMarketer turned the same logic into a sequence called Customer Value Optimization. A low-priced tripwire converts a lead into a buyer. A core offer follows. Profit maximizers, such as upsells and premium versions, produce most of the margin, and a return path keeps bringing buyers back.
 
@@ -38,7 +38,7 @@ The fix is a **role card** for every offer. There are four roles, and each has e
 | Role | Job | The one number | How to calculate it |
 | --- | --- | --- | --- |
 | Acquire | Turn a stranger into a customer | Cost per new customer | Acquisition spend / new customers |
-| Recover | Pay back what the customer cost | Cash recovered per buyer | Gross profit this offer collects in 30 days / all new customers |
+| Recover | Pay back what the customer cost | Cash recovered per buyer | Gross profit this offer collects in 30 days / all new customers, whether or not they bought it |
 | Profit | Produce the margin | Gross profit per buyer | (Price - delivery cost) for each person who buys it |
 | Retain | Keep the customer paying | Months retained | Average number of months a member stays |
 
@@ -105,7 +105,7 @@ Copy the role card once for each offer you sell. Fill in the role and the one nu
 
 ### Q1. A software company sells a $9 starter template through ads at a small loss. Buyers frequently upgrade to the $600 annual plan. A new manager wants to cut the template because it is unprofitable. What is the best response?
 - [ ] Agree, since every product should carry its own margin
-- [x] Point out its role is to acquire, so it should be judged on cost per new customer
+- [x] Its role is to acquire, so judge it on cost per new customer
 - [ ] Raise the template's price until it is profitable
 - [ ] Judge it on return on ad spend instead
 

@@ -89,7 +89,7 @@ Shrink the image to the width it will have in a phone feed. Show it to someone w
 
 ## Common Mistakes
 
-- **Two ideas in one image.** Each extra idea halves the chance that either lands. Split them across two posts.
+- **Two ideas in one image.** Each extra idea lowers the chance that either lands. Split them across two posts.
 - **Designing at full size on a large monitor.** Type that looks generous on a desktop is unreadable in a feed. Check on a phone before you judge it.
 - **Putting the explanation inside the image.** Paragraphs belong in the caption. The image holds the conclusion.
 - **Skipping alt text or writing "graphic".** State the idea and the numbers, so someone who cannot see the image gets the same point.

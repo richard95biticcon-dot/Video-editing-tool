@@ -78,15 +78,15 @@ Track it monthly alongside the completion rate (completions divided by starts). 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbor Gate Advisory helps small law firms tighten their handling of confidential client data. Its paid readiness review covers five dimensions, so its scorecard, "The Client Data Readiness Check", uses the same five: access control, backup and recovery, supplier risk, staff habits and incident planning.
+*Hypothetical business; numbers are illustrative.* Lanternhouse Advisory helps small charities keep the donors they already have. Its paid retention review covers five dimensions, so its scorecard, "The Donor Retention Check", uses the same five: donor records, thanking, reporting back, renewal asks and lapsed-donor follow-up.
 
-Fifteen questions, such as "Has a restore from backup been tested in the last twelve months?" Maximum score 30. Bands are set before launch: 24 to 30 strong, 13 to 23 mixed, 12 or under exposed. The word "exposed" also appears if the firm answers no to both backup questions, and the report states that reason.
+Fifteen questions, such as "Did every first-time donor last quarter get a personal thank-you within a week?" Maximum score 30. Bands are set before launch: 24 to 30 strong, 13 to 23 mixed, 12 or under leaking. The word "leaking" also appears if the charity answers no to both lapsed-donor questions, and the report states that reason.
 
-Profile questions: number of lawyers and whether the firm has an internal IT person. The niche is firms of 5 to 40 lawyers.
+Profile questions: number of fundraising staff and whether the charity keeps a donor database. The niche is charities with one to five fundraisers.
 
 Checked against five past clients, four land in the band the partners would have predicted. The fifth scores too high because one question was vague; it is rewritten.
 
-In the first two months, 140 people start and 90 complete (64%). Eleven score strong and receive the report with a note to retake it in six months. Of the 52 in the mixed band and in the niche, 6 buy the readiness review. Of the 14 exposed and in the niche, 8 book a call and 7 qualify. Thirteen completions are outside the niche and receive the report only.
+In the first two months, 140 people start and 90 complete (64%). Eleven score strong and receive the report with a note to retake it in six months. Of the 52 in the mixed band and in the niche, 6 buy the retention review. Of the 14 leaking and in the niche, 8 book a call and 7 qualify. Thirteen completions are outside the niche and receive the report only.
 
 Qualified conversations: 6 + 7 = 13. Conversation rate: 13 / 90 = 14%. The partners now have their own baseline to improve on.
 
@@ -105,8 +105,8 @@ Write the dimensions of your paid diagnostic down the left side of a page. Besid
 ## Quiz
 
 ### Q1. A consultancy's scorecard has run for three months and no one has scored in the top band. Leads are plentiful. What should the firm conclude?
-- [ ] The market is in worse shape than expected, so promote it harder
-- [x] The scoring probably makes a good result unreachable, which breaks the honesty line and should be corrected
+- [ ] The market is in worse shape than anyone expected, so the scorecard deserves more promotion
+- [x] The scoring probably puts a good result out of reach, and needs correcting
 - [ ] The top band should be removed
 - [ ] The questions are too easy
 
@@ -121,8 +121,8 @@ Write the dimensions of your paid diagnostic down the left side of a page. Besid
 **Why:** It asks about an observable fact that can be answered accurately, instead of an opinion that invites a flattering guess.
 
 ### Q3. A respondent scores high and is squarely in your niche. What is the right route?
-- [x] Confirm they are in good shape, send the report and suggest a retake date, with no sales follow-up
-- [ ] Book a call to find problems the scorecard missed
+- [x] Tell them they are in good shape, send the report and suggest a retake date
+- [ ] Send the report, then book a call to look for the problems a self-assessment misses
 - [ ] Offer the paid diagnostic at a discount
 - [ ] Withhold the report until they reply
 

@@ -109,8 +109,8 @@ Write your "hope for" and "this payout rewards" lines for the commission you off
 ## Quiz
 
 ### Q1. A meal-kit company pays a flat amount for every new signup and finds that affiliate-referred customers cancel after the discounted first box. What is the most direct fix?
-- [ ] Raise the flat amount so affiliates try harder
-- [x] Move the payment trigger to a later paid order, or pay a recurring share
+- [ ] Raise the flat amount so affiliates put more effort into each signup
+- [x] Pay on a later paid order, or pay a recurring share
 - [ ] Add a volume tier that rewards more signups
 - [ ] Remove affiliates whose customers cancel
 
@@ -120,7 +120,7 @@ Write your "hope for" and "this payout rewards" lines for the commission you off
 - [ ] Reduce everyone to 20 percent with a week of notice
 - [ ] Keep 30 percent but stop approving payouts for small affiliates
 - [ ] Switch active affiliates to a tiered plan that most will not reach
-- [x] Offer 20 percent to new affiliates and keep active ones on their existing rate
+- [x] Offer 20 percent to new affiliates only
 
 **Why:** Active affiliates invested on the published terms. Changing the rate for new joiners only fixes the economics over time without breaking a promise.
 

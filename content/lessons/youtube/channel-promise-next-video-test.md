@@ -24,8 +24,6 @@ A viewer who enjoys one of your videos asks a silent question before returning: 
 
 In *Content Inc.*, Joe Pulizzi describes two steps for anyone building an audience with content. First find your sweet spot, the overlap between what you know well and what a particular audience cares about. Then find the **content tilt**: the specific angle within that overlap where few others are serving the audience, so you can become the leading source instead of one more voice. "Gardening advice" is a sweet spot. "Gardening for people with only a balcony" is a tilt.
 
-Pulizzi's point is that the tilt, more than production quality or frequency, decides whether an audience has a reason to choose and stay with you.
-
 ## The Upgrade
 
 A tilt is a strategy document. On YouTube it has to survive a harder condition: a stranger lands on your channel page from a single video and decides in seconds whether to watch another. Nobody reads your strategy. They read your banner, your last few titles and your thumbnails. So the tilt needs a form you can test with real eyes and a number that shows whether it is working.
@@ -49,8 +47,6 @@ The **format** part is the YouTube addition. Two channels can share a viewer and
 5. Repeat with five people.
 
 **Scoring:** a prediction counts as a hit if it is a video you would actually make for the viewer you intended. Four or five hits means the page keeps the promise. Two or three means the promise exists in your head and only partly on the page. Zero or one means a stranger sees a collection of videos, not a channel.
-
-The wrong predictions are the useful part. They tell you which titles, thumbnails or banner words are sending the wrong signal.
 
 ### The off-promise rule
 
@@ -100,7 +96,6 @@ The founder notes that 14% of viewers in the last four weeks were returning view
 - **Making it so broad nothing is excluded.** If the promise would allow any video in your category, it is a category, not a promise.
 - **Testing on people who know you.** They fill the gaps from memory. Use strangers.
 - **Explaining during the test.** The page has to do the work alone, as it does for a real visitor.
-- **Treating the promise as permanent.** It can widen later, deliberately. See *Expand Without Confusing Your Audience: The Adjacent-Topic Probe*.
 
 ## Action Step
 

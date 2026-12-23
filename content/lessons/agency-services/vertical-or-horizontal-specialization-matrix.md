@@ -22,7 +22,7 @@ There are two basic ways to narrow an expertise firm: serve one industry, or sol
 
 ## The Baseline
 
-In *The Business of Expertise*, David C. Baker describes two directions for positioning. A **vertical** position is defined by the industry you serve: a firm for regional credit unions, or for orthopedic practices. A **horizontal** position is defined by something that cuts across industries, in his terms a discipline or a type of audience: a firm that does only annual reports, or one that markets to retirees whatever the product. This lesson also treats a focus on one specific problem, such as fixing onboarding, as horizontal.
+In *The Business of Expertise*, David C. Baker describes two directions for positioning, meaning what a firm is known for and for whom. A **vertical** position is defined by the industry you serve: a firm for regional credit unions, or for orthopedic practices. A **horizontal** position is defined by something that cuts across industries, in his terms a discipline or a type of audience: a firm that does only annual reports, or one that markets to retirees whatever the product. This lesson also treats a focus on one specific problem, such as fixing onboarding, as horizontal.
 
 Each direction trades one advantage for another. Vertical prospects are easy to find, because industries have associations, events, publications and lists, and they share a vocabulary you can learn. The cost is less variety, plus exposure when that one industry has a bad year. Horizontal work offers more variety and spreads industry risk, but the prospects are scattered and harder to identify, since nobody keeps a directory of companies with a particular problem. Baker is clear that either can work and that the two can be combined.
 
@@ -75,7 +75,7 @@ When two candidates land within two points of each other, choose the one where y
 
 A tie. The tie-break asks who can be named today. Distilleries pass easily. For crisis work the partners manage nineteen names, most of them former clients.
 
-They choose distilleries, and they use the runner-up's strength instead of discarding it: reputation and crisis readiness becomes the senior service they lead with inside the vertical, which also lifts the vertical's weakest score.
+They choose distilleries, and they use the runner-up's strength instead of discarding it: reputation and crisis readiness becomes the senior service they lead with inside the vertical, which also lifts the vertical's Automation exposure score.
 
 ## Common Mistakes
 
@@ -87,21 +87,21 @@ They choose distilleries, and they use the runner-up's strength instead of disca
 
 ## Action Step
 
-Write one vertical and one horizontal candidate at the top of a page. Set a timer for seven minutes per candidate and list as many named prospects as you can. Circle the larger list and note the count beside each. You now have a real Reachable score for both.
+Write one vertical and one horizontal candidate at the top of a page. Set a timer for seven minutes per candidate and list as many named prospects as you can. Circle the larger list and note the count beside each. You now have first evidence for the Reachable score of both; the full thirty-minute list test settles it.
 
 ## Quiz
 
 ### Q1. Two candidates score 16 and 15. The 16 is a horizontal focus for which you can name eleven prospects; the 15 is a vertical for which you listed ninety. Which do you pick?
-- [ ] The horizontal one, because it has the higher total
+- [ ] The horizontal one, because it has the higher total and totals decide the matrix
 - [ ] Neither, because the scores are too close to decide
-- [x] The vertical one, because the tie-break favors the option with fifty nameable prospects
+- [x] The vertical one, because the tie-break favors fifty nameable prospects
 - [ ] Whichever has more variety in the work
 
 **Why:** Totals within two points count as a tie, and the tie-break goes to the focus you can start marketing to immediately.
 
 ### Q2. A candidate totals 17, the highest on your sheet, but scores 1 on Decade interest. What does the matrix tell you to do?
 - [ ] Choose it, since the total is what matters
-- [ ] Average the scores to see if it still leads
+- [ ] Average the four scores and choose it if the average still leads
 - [ ] Double the weight of the other three checks
 - [x] Set it aside unless that score can honestly be raised
 

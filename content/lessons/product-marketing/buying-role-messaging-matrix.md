@@ -27,7 +27,7 @@ In *Strategic Selling*, Robert Miller and Stephen Heiman argue that a complex sa
 - The **economic buyer** gives final approval to spend. There is one for any given sale, and they can say yes when everyone else says no.
 - **User buyers** will work with the product daily and judge how it affects their own job.
 - **Technical buyers** screen the purchase against specifications and standards. They often cannot give the final yes, but they can say no.
-- The **coach** wants you to win and guides you through the organization: who matters, what they care about, how the decision will really be made.
+- The **coach** wants you to win and guides you through the sale: who matters, what they care about, how the decision will really be made. A coach is often inside the buying organization but does not have to be.
 
 Their central warning is that a role left uncovered is a risk to the deal, however well the others are going.
 
@@ -52,7 +52,7 @@ The technical buyer is now usually several reviewers who arrive late and judge o
 
 ### 3. Build a forwardable champion kit
 
-Much of the decision happens in meetings and message threads your seller is not part of. The coach, or champion, carries your case in there, so equip them. Every item must make sense with no seller present.
+Much of the decision happens in meetings and message threads your seller is not part of. A coach inside the account, the person most sales teams now call a champion, carries your case in there, so equip them. Every item must make sense with no seller present.
 
 ```text
 CHAMPION KIT

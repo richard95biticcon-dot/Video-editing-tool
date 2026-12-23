@@ -30,7 +30,7 @@ The usual store reading, gather many reviews and show the average, captures the 
 
 ### 1. Ask when the product has been used
 
-Most review requests are triggered a fixed number of days after the order. That catches some customers before the parcel arrives and most before they have an opinion. Trigger from **delivery**, plus the time needed for a fair trial: a few days for a snack, a few weeks for a mattress or a skincare product.
+Review requests are often triggered a fixed number of days after the order. That can catch some customers before the parcel arrives and many before they have an opinion. Trigger from **delivery**, plus the time needed for a fair trial: a few days for a snack, a few weeks for a mattress or a skincare product.
 
 ### 2. Ask attribute questions
 

@@ -11,7 +11,7 @@ objectives:
   - "Build a four-level metric stack with a trigger and a named decision at each level"
   - "Use recorded opens only as a per-provider deliverability check, never as a measure of interest"
 builds_on:
-  - "Avinash Kaushik — Web Analytics 2.0: the So What test for metrics"
+  - "Avinash Kaushik — Web Analytics: An Hour a Day and his Occam's Razor blog: the So What test for metrics"
   - "Established practice since Apple Mail Privacy Protection: treating recorded opens as unreliable"
 tags: ["email-metrics", "open-rate", "revenue-per-recipient", "measurement", "privacy"]
 updated: "2026-12"
@@ -23,7 +23,7 @@ A metric earns its place in your report only if a change in it would make you do
 
 ## The Baseline
 
-In *Web Analytics 2.0*, Avinash Kaushik proposes a blunt filter for any number on a dashboard: ask "so what?" about it, and keep asking. If you cannot reach a concrete action after a few rounds, the metric is decoration and should go. His wider argument is that reports fill up with figures that are easy to collect and that nobody acts on, while the few that tie to outcomes get buried.
+In *Web Analytics: An Hour a Day* and on his Occam's Razor blog, Avinash Kaushik proposes a blunt filter for any number on a dashboard: ask "so what?" about it three times. If the third answer still does not lead to a concrete action, the metric is decoration and should go. His wider argument is that reports fill up with figures that are easy to collect and that nobody acts on, while the few that tie to outcomes get buried.
 
 Email reports are a clear case. Most platforms put open rate at the top of every campaign summary, so it becomes the number people steer by, whether or not it still means anything.
 

@@ -87,7 +87,6 @@ Dana loses the recipe crowd, which was most of her social following. What she ga
 - **Softening the sentence after the first complaint.** Someone will say it feels narrow. That reaction is the disagreement test passing. Check the tests before you edit.
 - **Excluding in private only.** If the not-for line is not on the join page, the wrong members still arrive and you refuse them one by one. Publish it.
 - **Writing the change as a feeling.** "Feel more confident" cannot be checked. Name what a member would see: a price raised, a portfolio finished, a first client.
-- **Treating the purpose as permanent.** Rerun the three tests when the membership doubles or the decisions it produces start feeling wrong.
 
 ## Action Step
 

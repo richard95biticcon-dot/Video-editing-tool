@@ -28,7 +28,7 @@ The principle still holds: an ad is a purchase, and you should know what you are
 
 ## The Upgrade
 
-Hopkins tells you to judge ads by cost per customer. He does not hand you the line that separates a good cost from a bad one, and his coupons counted every reply exactly once. Your ad platform does not. Two additions close those gaps.
+Hopkins tells you to judge ads by cost per customer. He does not hand you the line that separates a good cost from a bad one, and a returned coupon was a physical reply that could be counted once. Your ad platform does not count that way. Two additions close those gaps.
 
 ### 1. A one-page worksheet with a decision attached to every number
 

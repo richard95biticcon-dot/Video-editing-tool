@@ -46,7 +46,7 @@ A limit informs when it has all four parts.
 | **Checkable** | Gives the buyer a way to verify it | Can they see a calendar, a count or a dated policy? |
 | **Free** | Hands the decision back | Do you say outright that not buying is fine? |
 
-The fourth part draws on the "but you are free" technique studied by Nicolas Gueguen and Alexandre Pascual, who found that requests followed by a reminder that the person was free to accept or refuse gained more agreement. Restoring the freedom removes the thing reactance pushes against. It only works when it is sincere, meaning there is no penalty, guilt or follow-up barrage for declining.
+The fourth part draws on the "but you are free" technique studied by Nicolas Gueguen and Alexandre Pascual, who reported that requests followed by a reminder that the person was free to accept or refuse gained more agreement. Restoring the freedom removes the thing reactance pushes against. It only works when it is sincere, meaning there is no penalty, guilt or follow-up barrage for declining.
 
 ```text
 "We have [exact limit] because [reason]. You can see what is left at [where to check].

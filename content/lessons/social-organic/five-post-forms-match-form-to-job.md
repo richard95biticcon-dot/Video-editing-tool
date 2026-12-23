@@ -30,7 +30,7 @@ Nicolas Cole observes that nearly all online writing falls into five forms:
 - **Story:** tells what happened, to you or someone else.
 - **Credible talking head:** insight that carries weight because of the writer's direct experience or expertise.
 
-His practical point is that you should know which form you are writing before you start, because a piece that blends several forms tends to do none of them well. In this lesson the fifth form is called **proof**: on social feeds it usually appears as a result, a case or a behind-the-scenes look that shows you have done the work.
+His practical point is that you should know which form you are writing before you start. In this lesson the fifth form is called **proof**: on social feeds it usually appears as a result, a case or a behind-the-scenes look that shows you have done the work.
 
 ## The Upgrade
 

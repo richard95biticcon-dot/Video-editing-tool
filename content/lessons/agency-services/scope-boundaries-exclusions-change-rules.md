@@ -83,7 +83,7 @@ The 10 percent line below is a working threshold; set your own once you have a f
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lanternfish Films makes customer-story videos for software companies. A standard project is priced at $9,000 on an internal assumption of 60 hours. Looking back at five recent projects, the studio finds unbilled hours of 6, 14, 15, 13 and 16. That is 10, 23, 25, 22 and 27 percent, and four of the five are over the line.
+*Hypothetical business; numbers are illustrative.* Lanternfish Films makes customer-story videos for makers of laboratory equipment. A standard project is priced at $9,000 on an internal assumption of 60 hours. Looking back at five recent projects, the studio finds unbilled hours of 6, 14, 15, 13 and 16. That is 10, 23, 25, 22 and 27 percent, and four of the five are over the line.
 
 Tagging the hours shows that most were extras: social cut-downs requested after the final edit, a third round of revisions when a new executive joined the review, and subtitles in a second language. The work in scope took roughly the planned time. The diagnosis is scope, not price.
 
@@ -93,7 +93,7 @@ The next statement of work reads:
 - **Excluded:** social cut-downs, translated subtitles, additional filming days, licensed music beyond the studio library.
 - **Assumed:** one consolidated set of feedback per round from a single named contact within five working days; the customer being interviewed is confirmed by the client before the filming date.
 
-Three weeks later the client asks for four vertical clips. The producer uses the script. The client picks the quoted addition at $1,800. On the next three projects, unbilled hours come in at 4, 7 and 5.
+Three weeks later the client asks for four vertical clips. The producer uses the script. The client picks the quoted addition at $1,800. On the next three projects, unbilled hours come in at 4, 6 and 5, all at or under the 10 percent line.
 
 ## Common Mistakes
 
@@ -112,14 +112,14 @@ Open your most recent proposal. Under its list of deliverables, add two headings
 ### Q1. Midway through a project, a client asks for an extra deliverable that is in your excluded column. What is the best response?
 - [ ] Do it without comment to keep the relationship warm
 - [ ] Refuse and point to the signed document
-- [ ] Do it now and add a surprise line to the final invoice
-- [x] Acknowledge the need, note it is outside the scope, and offer to quote it, swap it or park it
+- [ ] Do it now, say nothing, and add a line for it to the final invoice as a surprise
+- [x] Acknowledge the need, name the boundary, and offer to quote, swap or park it
 
 **Why:** The script meets the need while naming the boundary and giving the client the choice, which protects both margin and goodwill. Silent free work and surprise charges each damage one of them.
 
 ### Q2. Your unbilled hours run about 25 percent of sold hours on nearly every engagement, and almost all of it is in-scope work taking longer than planned. What does that tell you?
-- [ ] Your clients are unusually demanding
-- [x] The work is underpriced for what it takes, so raise the price or reduce the deliverables
+- [ ] Your clients are unusually demanding and should be replaced at renewal
+- [x] The work is underpriced: raise the price or reduce the deliverables
 - [ ] You need a longer excluded column
 - [ ] You should stop tracking hours on fixed-price work
 

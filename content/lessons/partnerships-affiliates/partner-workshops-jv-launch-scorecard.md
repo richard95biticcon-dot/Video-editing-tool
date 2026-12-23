@@ -103,9 +103,9 @@ Write a one-page workshop outline: the single method you will teach, three steps
 
 ### Q1. Partner A sends 900 registrants, 15% attend, and sales per registrant are $2. Partner B sends 250, 45% attend, and sales per registrant are $14. Who do you prioritize for the next workshop?
 - [ ] Partner A, because their reach is far larger
-- [x] Partner B, because their audience shows up and buys at a much higher rate per person
-- [ ] Both equally, since total revenue is similar
-- [ ] Neither, until both reach 1,000 registrants
+- [x] Partner B, because their audience shows up and buys
+- [ ] Both equally, because results even out over several workshops
+- [ ] Neither, until each can send at least 1,000 registrants
 
 **Why:** Sales per registrant and show-up rate reflect audience fit. Partner B's smaller list is producing far more value per invitation, which is what makes a repeat worthwhile for both sides.
 
@@ -118,9 +118,9 @@ Write a one-page workshop outline: the single method you will teach, three steps
 **Why:** Overlapping lists receiving the same promotion close together is the pile-up that wears down trust in every sender. Spacing and transparency prevent it.
 
 ### Q3. A partner's workshop sells well, but its buyers refund at several times your usual rate. What is the most likely cause to investigate first?
-- [x] The partner's invitation promised something the workshop or product does not deliver
-- [ ] The price is too low for that audience
-- [ ] The workshop was too long
-- [ ] Refunds are random and need no action
+- [x] The partner's invitation over-promised what buyers would get
+- [ ] The price is too low for that partner's audience to take seriously
+- [ ] The workshop ran too long for people to stay until the offer
+- [ ] Refund rates vary at random, so wait for more data before acting
 
 **Why:** A refund spike tied to one partner usually points to expectations set in that partner's promotion. Reviewing their wording comes before any repeat booking.

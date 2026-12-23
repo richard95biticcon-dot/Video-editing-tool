@@ -27,7 +27,7 @@ Eric Ries, in *The Lean Startup*, argues that the real unit of progress for a ne
 
 Steve Blank, in *The Four Steps to the Epiphany*, describes the best of these early customers as **earlyvangelists**. In his account they have a problem, know they have it, have been actively looking for a solution, have often pieced together a workaround of their own, and have or can find a budget. That urgency is why they tolerate rough edges.
 
-Standard beta practice follows from both: give the product to a small group, collect feedback, fix what breaks.
+Standard beta practice, which is older than either book, fits with both: give the product to a small group, collect feedback, fix what breaks.
 
 ## The Upgrade
 

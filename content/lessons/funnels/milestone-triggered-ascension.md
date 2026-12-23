@@ -110,13 +110,13 @@ Write your first purchase, your next offer, and three candidate excite events. M
 ### Q1. A fitness coach sells a $29 two-week starter plan and wants to offer a 12-week program. Which is the strongest excite event?
 - [ ] The customer downloads the plan PDF
 - [ ] Fourteen days pass since purchase
-- [ ] The customer opens three emails
+- [ ] The customer opens three emails and clicks through to the plan
 - [x] The customer logs a completed first week of sessions
 
 **Why:** A completed week is observable, shows value received rather than mere activity, arrives early, and makes a longer program the obvious continuation.
 
 ### Q2. After switching to an event trigger, your ascension rate rises from 5% to 25%, but upgrades per 100 new customers fall from 5 to 3. What should you work on?
-- [ ] Return to the timer, since it produced more upgrades
+- [ ] Return to the day-seven timer for everyone, since it produced more upgrades in total
 - [x] Helping more customers reach the event, through the fallback and onboarding
 - [ ] Sending the offer to everyone on day F as well
 - [ ] Raising the price of the next offer

@@ -11,18 +11,18 @@ objectives:
   - "Apply a gating rule that restricts incentives to unresponsive first-time buyers with high-value carts"
   - "Use a holdout group to separate recovered orders from orders that would have come back anyway"
 builds_on:
-  - "Baymard Institute — checkout usability research: documented reasons shoppers abandon carts, including unexpected extra costs, forced account creation and doubts about delivery or returns"
+  - "Baymard Institute — checkout usability research: documented reasons shoppers abandon carts, including extra costs such as shipping, tax and fees, forced account creation and doubts about delivery or returns"
 tags: ["cart-abandonment", "browse-abandonment", "email-flows", "discounting", "holdout-testing"]
 updated: "2026-12"
 ---
 
 ## The Core Idea
 
-A blanket discount in a cart email pays people who were coming back anyway and teaches everyone else that leaving a cart is how you get a coupon. Most abandoners left because of a question, a surprise or an interruption. Answer the question, remove the surprise, remind the interrupted, and keep the incentive for the small group that needs it.
+A blanket discount in a cart email pays people who were coming back anyway and teaches everyone else that leaving a cart is how you get a coupon. Many abandoners left because of a question, a surprise or an interruption. Answer the question, remove the surprise, remind the interrupted, and keep the incentive for the small group that needs it.
 
 ## The Baseline
 
-The Baymard Institute studies how people use online stores and has for years surveyed shoppers about why they leave carts. The reasons it catalogues are strikingly practical. Many people were only browsing and never intended to buy that day. Among those who did intend to buy, the recurring causes include extra costs that appeared late (shipping, tax, fees), being forced to create an account, a slow or complicated checkout, not being able to see the total up front, delivery that was too slow, distrust of the site with card details, and an unsatisfactory returns policy.
+The Baymard Institute studies how people use online stores and has for years surveyed shoppers about why they leave carts. The reasons it catalogues are strikingly practical. Many people were only browsing and never intended to buy that day. Among those who did intend to buy, the recurring causes include extra costs that were too high (shipping, tax, fees), being forced to create an account, a slow or complicated checkout, not being able to see the total up front, delivery that was too slow, distrust of the site with card details, and an unsatisfactory returns policy.
 
 Baymard's work is aimed at fixing the checkout itself, and that comes first: a recovery email cannot rescue a checkout that springs a shipping charge on the last step. But the same list tells you what a recovery message should say.
 

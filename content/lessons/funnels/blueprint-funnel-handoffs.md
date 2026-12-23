@@ -72,12 +72,12 @@ Current wait (middle / worst):
 
 4. **Pull timestamps for the last 20 cases** at each handoff. Form submissions, sent emails and calendar entries are enough.
 5. **Fix failures in this order:** missing owner, then missing trigger, then missing time limit. A time limit with no owner changes nothing.
-6. **Start with the handoff that has the longest worst-case wait before money changes hands**, then work downstream.
+6. **Start with the earliest failing handoff**, the one nearest the first enquiry, then work downstream. A lead lost at the first join never reaches the later ones.
 7. **Review waits monthly** and tighten a limit only after it has been met consistently.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Molar IT provides managed IT support to dental practices at around $1,900 a month. The funnel map shows five tidy steps: a security checklist download, a request for a network assessment, the assessment visit, a proposal and onboarding. Assessment requests are steady, yet only a few turn into visits.
+*Hypothetical business; numbers are illustrative.* Brightwell Cleaning provides contract cleaning to office buildings at around $1,900 a month. The funnel map shows five tidy steps: a cleaning-standards checklist download, a request for a site survey, the survey visit, a proposal and onboarding. Survey requests are steady, yet only a few turn into visits.
 
 The operations lead adds the backstage row and finds four handoffs. She pulls timestamps for the last 20 cases.
 
@@ -85,12 +85,12 @@ The operations lead adds the backstage row and finds four handoffs. She pulls ti
 | --- | --- | --- | --- | --- | --- |
 | Request form to first reply | Shared inbox | None | None | 19 working hours | 6 days |
 | Call to scheduled visit | Account manager | Manual | None | 2 days | 5 days |
-| Visit to proposal sent | Engineer, then account manager | None | None | 6 days | 15 days |
+| Visit to proposal sent | Surveyor, then account manager | None | None | 6 days | 15 days |
 | Signature to kickoff call | Nobody named | None | None | 8 days | 21 days |
 
 Every handoff fails at least two points. The first is fixed first: the account manager becomes owner with the service coordinator as cover, the form creates a task and a phone alert, the limit is two working hours, and the backstop alerts the cover at the two-hour mark. The form's confirmation page now says who will call and by when.
 
-The proposal handoff turns out to be two handoffs hiding as one. The engineer's notes sat until the account manager asked for them. A notes template due the next working day, with a task created when the visit is marked complete, splits and closes it. For signature to kickoff, the coordinator is named owner and the signed contract triggers a scheduling email within one working day.
+The proposal handoff turns out to be two handoffs hiding as one. The surveyor's notes sat until the account manager asked for them. A notes template due the next working day, with a task created when the visit is marked complete, splits and closes it. For signature to kickoff, the coordinator is named owner and the signed contract triggers a scheduling email within one working day.
 
 ## Common Mistakes
 
@@ -106,16 +106,16 @@ Take your most important handoff, the one between a lead asking for something an
 
 ## Quiz
 
-### Q1. Enquiries from your contact form go to a shared inbox that three people check "when they can". Which check does this handoff fail first?
-- [ ] Time limit only
-- [x] Owner, since no single person is responsible
-- [ ] None, because three people provide better coverage
-- [ ] Trigger only
+### Q1. Enquiries from your contact form go to a shared inbox that three people check "when they can". The handoff fails all three checks. Which do you fix first?
+- [ ] The time limit, because a stated maximum wait forces a faster reply
+- [x] The owner, because a trigger or a limit needs one person to act on it
+- [ ] Nothing, because three people give better cover than one
+- [ ] The trigger, because an alert sent to all three gets the quickest response
 
-**Why:** It fails all three points, but ownership comes first in the fix order. Without one named person, a trigger or a time limit has nobody to act on it.
+**Why:** Ownership comes first in the fix order. Without one named person, a trigger or a time limit has nobody to act on it.
 
 ### Q2. A handoff shows an average wait of five hours across 20 leads. What should you check before calling it healthy?
-- [ ] Whether the average falls below four hours next month
+- [ ] Whether the average stays at or below five hours for a second month running
 - [ ] The number of emails in the follow-up sequence
 - [ ] The opt-in rate of the form
 - [x] The middle value and the worst case, to see if a few leads waited days

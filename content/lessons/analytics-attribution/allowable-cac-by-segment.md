@@ -19,13 +19,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-If you have not decided what a customer is worth paying for, the ad auction decides for you, and it decides in the platform's favor. One company-wide CAC target does not solve this. It overpays for your weakest customers and underbids for your best. Set a ceiling per segment, from your own numbers, before the money goes out.
+If you have not decided what a customer is worth paying for, the ad auction decides for you, and it has no reason to decide in your favor. One company-wide CAC target does not solve this. It overpays for your weakest customers and underbids for your best. Set a ceiling per segment, from your own numbers, before the money goes out.
 
 ## The Baseline
 
 A maxim widely credited to Dan Kennedy holds that the business able to spend the most to acquire a customer wins. The reasoning is sound: if a customer is worth more to you than to a competitor, you can outbid them for attention, accept channels they cannot make work, and keep growing where they stall.
 
-Direct marketers turned this into a working number called allowable acquisition cost: the most you will pay to win one customer, fixed in advance and used to judge every list, mailing and campaign.
+Direct marketers have long worked with a number that expresses the same idea, the allowable acquisition cost: the most you will pay to win one customer, fixed in advance and used to judge every list, mailing and campaign.
 
 The maxim has two gaps. "Able to spend" is easy to confuse with "willing to spend", and a business that outbids rivals with money it will not earn back for three years can win the auction and run out of cash. And most businesses apply a single allowable figure across customers whose value differs several times over.
 

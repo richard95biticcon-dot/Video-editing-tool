@@ -73,19 +73,19 @@ Some candidates sell something that touches your offer. Do not delete them by re
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Quiet Nights is a two-person sleep-consulting practice that sells a three-week coaching package to parents of babies aged four to twelve months.
+*Hypothetical business; details are illustrative.* Open Door Sites is a two-person studio that builds first websites for counsellors and therapists opening a private practice.
 
-The founder's first list from memory has four names, all other sleep consultants' referral swaps. The map gives her more:
+The founder's first list from memory has four names, all other web designers she swaps overflow work with. The map gives her more:
 
-- **Before:** birth doulas and prenatal class teachers (service), a baby-registry app (software), an author of a newborn-care course (educator), a local new-parents group (community), a pregnancy newsletter (publication).
-- **During:** lactation consultants and postpartum doulas (service), a baby-monitor brand and a feed-tracking app (software), a paediatric first-aid instructor (educator), a parent-and-baby fitness class (community), a podcast for first-year parents (publication).
-- **After:** nanny agencies and daycare centres (service), a toddler meal-planning app (software), a return-to-work coach (educator), a toddler playgroup network (community), a parenting-toddlers newsletter (publication).
+- **Before:** clinical supervisors (service), a practice-management app (software), a "start your private practice" course (educator), a regional counsellors' association (community), a newsletter for newly qualified therapists (publication).
+- **During:** brand photographers (service), a video-session platform (software), a trainer in ethical advertising for clinicians (educator), a peer group for practice owners (community), a podcast about running a practice (publication).
+- **After:** virtual receptionists (service), an email newsletter tool (software), a coach who teaches therapists to run paid workshops (educator), a referral network of established clinicians (community), a therapist directory's magazine (publication).
 
-With two names per cell she reaches thirty-one candidates.
+Each cell shows one example; with two real names in every cell she has thirty candidates.
 
-One is borderline. A lactation consultant sells a single "gentle routines" session that touches sleep. Question 1: that session is at the edge of Quiet Nights' offer, not the three-week package. Question 2: parents who take the session often still have a baby waking through the night at six months. Question 3: "You handle feeding and the first twelve weeks; ongoing sleep problems after four months come to us, and feeding questions go to you." She approaches, with the line in her opening message.
+One is borderline. The practice-management app gives every user a basic profile page, which touches what the studio sells. Question 1: a profile page sits at the edge of the studio's offer; clients pay for a full site on their own domain. Question 2: therapists who rely on the profile page still have nowhere to explain their specialisms or be found in a local search. Question 3: "Your profile page covers booking; anyone who wants their own site comes to us, and every client of ours who needs booking software goes to you." She approaches, with the line in her opening message.
 
-A second sleep consultant who sells a similar package fails question 1 and comes off the list.
+A second web designer who sells the same starter site fails question 1 and comes off the list.
 
 ## Common Mistakes
 
@@ -101,16 +101,16 @@ Draw the 3 x 5 grid on one page. Set a timer for 15 minutes and put at least one
 
 ## Quiz
 
-### Q1. You run a bookkeeping service for freelancers. Which of these is the clearest complementor?
-- [ ] Another bookkeeping service with lower prices
-- [ ] A do-it-yourself bookkeeping course aimed at replacing bookkeepers
-- [x] A business-formation service that registers new freelancers' companies
-- [ ] A freelance bookkeeper who targets the same clients
+### Q1. You make custom wedding cakes. Which of these is the clearest complementor?
+- [ ] Another cake maker with lower prices
+- [ ] A cake-decorating course aimed at couples who want to skip the baker
+- [x] A wedding venue that takes bookings a year ahead
+- [ ] A home baker who targets the same couples
 
-**Why:** The formation service meets your buyer just before they need you and loses nothing by recommending you; the others reduce the customer's need for your service.
+**Why:** The venue meets your buyer before they need you and loses nothing by recommending you; the others reduce the couple's need for your cakes.
 
 ### Q2. A candidate partner sells a small add-on that overlaps with one minor feature of your offer. Their customers still need your main product. What should you do?
-- [x] Approach them and state the handoff line in your first message
+- [x] Approach them and state the handoff line up front
 - [ ] Remove them, because any overlap makes them a competitor
 - [ ] Approach them but avoid mentioning the overlap
 - [ ] Wait until they drop the add-on

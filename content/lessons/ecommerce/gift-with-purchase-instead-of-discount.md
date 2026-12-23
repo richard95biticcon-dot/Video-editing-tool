@@ -33,7 +33,7 @@ The practice spread across beauty counters and well beyond. What usually gets co
 
 Richard Thaler's work on mental accounting describes how people keep gains and losses in separate mental ledgers instead of netting them out. One of his conclusions: a small gain that arrives alongside a larger cost is felt more when it stays separate than when it is subtracted from the cost. Twelve dollars off a $90 order shrinks a payment a little. A gift is its own event.
 
-A discount also re-prices your product in the buyer's memory. A gift leaves the price where it was.
+A discount can also re-price your product in the buyer's memory. A gift leaves the price where it was.
 
 ### The gift-versus-discount comparison
 

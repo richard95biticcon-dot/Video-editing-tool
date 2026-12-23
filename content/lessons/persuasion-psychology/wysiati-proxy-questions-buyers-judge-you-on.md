@@ -23,7 +23,7 @@ Before they buy, most customers cannot tell whether you are good at what you do.
 
 ## The Baseline
 
-Daniel Kahneman uses the phrase **What You See Is All There Is** for a habit of fast thinking: the mind builds the most coherent story it can from the information in front of it and does not stop to ask what is missing. Confidence comes from how well the story hangs together, not from how much evidence sits behind it. Three tidy clues produce a firmer opinion than thirty messy ones.
+Daniel Kahneman uses the phrase **What You See Is All There Is** for a habit of fast thinking: the mind builds the most coherent story it can from the information in front of it and does not stop to ask what is missing. Confidence comes from how well the story hangs together, not from how much evidence sits behind it. A few tidy clues can produce a firmer opinion than a pile of messy ones.
 
 The companion idea, developed by Kahneman with Shane Frederick, is **attribute substitution**. Faced with a hard question, people often answer an easier, related one without noticing the swap. "Is this accountant competent?" is hard. "Did this accountant seem organized on the call?" is easy. The easy answer gets handed back as if it were the answer to the hard one.
 

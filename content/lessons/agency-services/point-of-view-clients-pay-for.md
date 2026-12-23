@@ -104,9 +104,9 @@ Set a timer for 15 minutes. Write the belief you most often correct in client co
 ## Quiz
 
 ### Q1. A branding consultant drafts: "Most companies underestimate the power of a strong brand." Which test does it fail first?
-- [x] Disagreement, because no credible person in the niche would argue the opposite
+- [x] Disagreement, because nobody credible would argue the opposite
 - [ ] Specialization, because it would send readers to a competitor
-- [ ] Evidence, because it mentions no statistics from industry reports
+- [ ] Evidence, because it cites no statistics from published industry reports
 - [ ] None, because it is true and relevant to her work
 
 **Why:** A statement nobody would contest is a value, not an argument. It needs a line one that names a practice people actually defend.
@@ -120,9 +120,9 @@ Set a timer for 15 minutes. Write the belief you most often correct in client co
 **Why:** The evidence test asks for patterns from your own work, reported at their true size. A small honest count is harder to copy and more credible than a borrowed number.
 
 ### Q3. An SEO agency for law firms writes an argument that concludes firms should fix their client intake process before buying more traffic. The agency does not offer intake work. What should it do?
-- [ ] Publish it as the firm's central point of view because it is true
+- [ ] Make it the firm's central point of view, since it is true and prospects need to hear it
 - [ ] Add intake consulting to the services page this week
-- [x] Keep it as an article and look for the argument that leads back to what the agency specializes in
+- [x] Keep it as an article and find the argument that ends at the agency's own work
 - [ ] Soften the claim so it offends no intake providers
 
 **Why:** The draft fails the specialization test: accepting it sends the reader to another kind of provider. It can still be useful content, but the firm's central argument must end at its own expertise.

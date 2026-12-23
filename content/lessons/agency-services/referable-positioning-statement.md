@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Your positioning statement does most of its work when you are not in the room. Someone at a dinner hears a friend complain, and either your name comes to mind or it does not. So the test of a statement is not whether it is accurate or elegant. It is whether another person can repeat it and knows when to use it.
+Your positioning statement, the one sentence that says what you do and for whom, does most of its work when you are not in the room. Someone at a dinner hears a friend complain, and either your name comes to mind or it does not. So the test of a statement is not whether it is accurate or elegant. It is whether another person can repeat it and knows when to use it.
 
 ## The Baseline
 
@@ -54,7 +54,7 @@ Score each answer on three points: did they get the **market**, the **trigger or
 
 What the failures tell you:
 
-- **They remember a category ("something in HR").** The statement is too abstract. Replace category words with a concrete situation.
+- **They remember a category ("something in IT").** The statement is too abstract. Replace category words with a concrete situation.
 - **They remember the market but not the problem.** The problem is in your jargon. Use the trigger event.
 - **Each person remembers a different part.** There is too much in the sentence. Cut until one market and one problem remain.
 - **They remember the difference but not the rest.** Drop the difference from the spoken version. Keep it for your website.
@@ -72,17 +72,17 @@ Revise and retest with three new people, since the first three have now heard an
 
 ## Worked Example
 
-*Hypothetical consultant; details are illustrative.* Imani Osei is an independent human resources consultant who works with architecture practices.
+*Hypothetical consultant; details are illustrative.* Imani Osei is an independent IT consultant who works with architecture practices.
 
-**Draft one:** "I am an HR consultant who helps architecture firms build scalable people operations."
+**Draft one:** "I am an IT consultant who helps architecture firms modernize their systems."
 
-It fails the trigger check, because nobody outside the firm can observe unscalable people operations. She tests it anyway. The next day her brother-in-law says he would send "anyone needing HR stuff." A friend who teaches says "architects, I think, for hiring?" Her neighbor remembers nothing specific. That is one partial match from three.
+It fails the trigger check, because nobody outside the firm can observe outdated systems. She tests it anyway. The next day her brother-in-law says he would send "anyone needing computer stuff." A friend who teaches says "architects, I think, for software?" Her neighbor remembers nothing specific. That is one partial match from three.
 
-Imani looks at when clients actually called her. Nearly always it was soon after the practice grew past about fifty people and senior designers were made team leaders with no preparation.
+Imani looks at when clients actually called her. Nearly always it was soon after the practice merged with another one and the two teams could not open or share each other's drawings.
 
-**Draft two:** "I help architecture firms that have just grown past fifty people and are turning their best designers into managers for the first time."
+**Draft two:** "I help architecture firms that have just merged with another practice and cannot get both teams working on the same drawings."
 
-She tests three new people. A day later: "architecture firms that got big quickly and have new bosses who do not know how to manage"; "architects who have become managers"; "growing architecture companies, around fifty people." Three of three have the market, two have the trigger. Pass. She also notices the phrase "got big quickly" and keeps it for her site.
+She tests three new people. A day later: "architecture firms that joined up with another firm and cannot share their files"; "architects who have just merged"; "growing architecture companies, something with computers." Three of three have the market, two have the trigger. Pass. She also notices the phrase "joined up with another firm" and keeps it for her site.
 
 ## Common Mistakes
 
@@ -115,9 +115,9 @@ Write your statement in the three-part format, then underline the problem and re
 **Why:** Losing a major client is an event someone outside the company can hear about, which tells a referrer exactly when to mention you.
 
 ### Q3. Why does the recall test use people outside your field?
-- [x] They resemble real referrers, who must carry the message without specialist knowledge
+- [x] They resemble real referrers, who lack specialist knowledge
 - [ ] They are more likely to become clients
-- [ ] They give more positive feedback, which builds confidence
+- [ ] They give more positive feedback, which builds your confidence in the draft
 - [ ] They can judge whether your unique difference is true
 
 **Why:** Most referrals pass through people who do not share your vocabulary, so a statement that only works on insiders will not travel.

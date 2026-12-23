@@ -43,7 +43,7 @@ Score each 0, 1 or 2 after the first conversation.
 | **Trigger** | No reason to act now | A wish with no date | An event or deadline is driving this |
 | **Early behavior** | Missed calls, vague answers, asks for free work | Mixed | Prepared, responsive, candid about money |
 
-**Pass rule:** a total of 7 or more, with no zero on problem size or decision maker. Those two are gates because a great fit with no budget, or with no route to the person who decides, cannot be fixed by a better proposal. A score of 5 or 6 earns one more conversation aimed at the weak criterion, not a proposal. Under 5 is declined.
+**Pass rule:** a total of 7 or more, with no zero on problem size or decision maker. Those two are gates because a great fit with no budget, or with no route to the person who decides, cannot be fixed by a better proposal. A score of 5 or 6, or a higher score with a zero on a gate, earns one more conversation aimed at the weak criterion, not a proposal. Under 5 is declined.
 
 The pass mark is a starting point. If your pipeline is thin, do not lower the gates; lower the total by one and review after a quarter.
 
@@ -111,17 +111,17 @@ Copy the five-criterion table, rewrite the "2" column for your firm, and score t
 ## Quiz
 
 ### Q1. A prospect is squarely in your niche, has a firm deadline and has behaved well. Your contact cannot say what the budget is and will not introduce the person who approves spending. What does the intake rule tell you to do?
-- [ ] Write the proposal, because three criteria score 2
+- [ ] Write the proposal, because three criteria score 2 and the total reaches the pass mark
 - [ ] Decline immediately and permanently
-- [x] Hold the proposal and ask for a conversation with the decision maker, because that gate scores zero
+- [x] Hold the proposal and ask for a conversation with the decision maker
 - [ ] Lower your minimum to make approval easier
 
 **Why:** Decision maker access is a gate. A strong total cannot offset a zero there, so the next step is to resolve that criterion before investing in a proposal.
 
 ### Q2. Three months after adopting the intake, your proposal win rate has not moved. What is the most likely cause?
-- [x] The scoring is too generous or the pass mark too low, so the same prospects are getting through
+- [x] The scoring is too generous or the pass mark is too low
 - [ ] Qualification does not affect win rate
-- [ ] Your minimum engagement is too high
+- [ ] Your minimum engagement is too high, so strong prospects leave before the proposal
 - [ ] You are declining too many prospects
 
 **Why:** If proposals still go to the same mix of prospects, the filter is not filtering. Tighten the definitions of a 2 or raise the pass mark.

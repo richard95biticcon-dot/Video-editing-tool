@@ -51,6 +51,7 @@ Minimum pool = new clients needed
                / (reach rate x conversation rate x win rate)
 ```
 
+- **Yearly turnover of clients:** how many times a slot is refilled in a year, which is 12 divided by the average engagement length in months.
 - **Reach rate:** the share of the pool your marketing can get in front of in a year.
 - **Conversation rate:** the share of those reached who have a real sales conversation.
 - **Win rate:** the share of conversations that become clients.
@@ -83,7 +84,7 @@ Aim for a pool of at least three times your minimum. Your rates are estimates, a
 
 A national trade association directory lists about 2,600 member companies in that size band. A professional network search returns roughly 3,400. The lower figure, 2,600, is the pool. A buyer-style search finds 14 firms that claim this focus.
 
-**Solo consultant, Orla Brandt.** She can serve 6 clients at once, and engagements last about nine months, so she needs roughly 8 new clients a year. Her assumptions: reach 20 percent of the pool, 5 percent of those reached have a conversation, and she wins 30 percent.
+**Solo consultant, Orla Brandt.** She can serve 6 clients at once, and engagements last about nine months, so each slot turns over 12 / 9 = 1.33 times a year and she needs 6 x 1.33 = 8 new clients a year. Her assumptions: reach 20 percent of the pool, 5 percent of those reached have a conversation, and she wins 30 percent.
 
 ```text
 Minimum pool = 8 / (0.20 x 0.05 x 0.30) = 8 / 0.003 = about 2,700
@@ -91,13 +92,13 @@ Minimum pool = 8 / (0.20 x 0.05 x 0.30) = 8 / 0.003 = about 2,700
 
 The pool roughly equals her minimum and falls well short of three times it. For Orla the niche is thin. She adds snow-removal and grounds-maintenance contractors, which lifts the count to about 6,100. Still under her target of 8,100, but workable while she improves her win rate.
 
-**Twenty-person agency, Greenyard Partners.** It needs 30 new clients a year, and its established marketing gives better rates: reach 40 percent, 8 percent conversation, 35 percent win.
+**Twenty-person agency, Greenyard Partners.** It needs 30 new clients a year, and its established marketing gives better rates: reach 40 percent, 6 percent conversation, 30 percent win.
 
 ```text
-Minimum pool = 30 / (0.40 x 0.08 x 0.35) = 30 / 0.0112 = about 2,700
+Minimum pool = 30 / (0.40 x 0.06 x 0.30) = 30 / 0.0072 = about 4,200
 ```
 
-Almost the same minimum from a very different firm. The numbers happen to match here. Change any one rate and the two answers part ways, which is why each firm has to run its own figures.
+Better rates, and still a higher minimum, because Greenyard has to win nearly four times as many clients. The counted pool of 2,600 is below that minimum, so for this firm the niche is too small as defined. Even Orla's widened pool of 6,100 is under half of Greenyard's target of about 12,500, so it would need to widen a second dimension, such as geography. Same niche, same count, two verdicts, which is why each firm has to run its own figures.
 
 ## Common Mistakes
 
@@ -114,8 +115,8 @@ Pick one candidate niche and write its four-part filter. Find one directory or m
 ## Quiz
 
 ### Q1. Your count shows 9,000 prospects and no firm anywhere claiming your intended focus. What is the right next step?
-- [ ] Commit immediately, since you will own the category
-- [x] Look for evidence that these buyers pay outside experts for this problem
+- [ ] Commit immediately, since with no rivals you will own the category outright
+- [x] Look for evidence that these buyers pay outsiders for this problem
 - [ ] Narrow the niche further to be safe
 - [ ] Widen the geography to increase the pool
 
@@ -130,9 +131,9 @@ Pick one candidate niche and write its four-part filter. Find one directory or m
 **Why:** 0.25 x 0.04 x 0.40 = 0.004, and 10 divided by 0.004 is 2,500. The target would be three times that.
 
 ### Q3. An association directory shows 1,900 matching firms and a network search shows 5,200. Which figure do you use, and why?
-- [x] 1,900, because the lower count is closer to the organizations you can actually identify and reach
+- [x] 1,900, because the lower count is closer to what you can actually reach
 - [ ] 5,200, because bigger pools are safer
 - [ ] The average of the two, to balance the error
-- [ ] Neither, because the sources disagree and the niche cannot be sized
+- [ ] Neither, because the two sources disagree and so the niche cannot be sized
 
 **Why:** The test is about reachable prospects, so the conservative figure protects you from sizing a niche on names you cannot find.

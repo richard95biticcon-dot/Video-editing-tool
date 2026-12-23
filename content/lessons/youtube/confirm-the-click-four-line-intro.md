@@ -22,9 +22,9 @@ A click is a question: is this the video the title described? Your first lines h
 
 ## The Baseline
 
-In his public interviews about how he makes videos, MrBeast (Jimmy Donaldson) returns to the same point: the title and thumbnail set an expectation, and the opening must meet it at once. He describes the start of a video as the place where the most viewers are lost, so it is where he spends disproportionate effort. If the package promises a challenge, the challenge is on screen and under way almost immediately. Nothing sits between the click and the thing that was clicked on.
+In his public interviews about how he makes videos, MrBeast (Jimmy Donaldson) returns to the same point: the title and thumbnail set an expectation, and the opening must meet it at once. He describes the start of a video as the place where the most viewers are lost. If the package promises a challenge, the challenge is on screen almost immediately, with nothing between the click and the thing that was clicked on.
 
-The principle holds well beyond his style. He makes large-budget entertainment, and most members make tutorials, reviews and explainers, but the viewer's first question is identical. What does not carry over is the execution. You cannot open a brake-repair tutorial with a spectacle, so you need a version of the principle that works with words and one or two shots.
+The principle holds beyond his style: he makes large-budget entertainment, most members make tutorials and explainers, and the viewer's first question is identical. The execution does not carry over. You cannot open a repair tutorial with a spectacle, so you need a version that works with words and one or two shots.
 
 ## The Upgrade
 
@@ -44,7 +44,7 @@ Turn the principle into four lines, each with a single job. Spoken at a normal p
 4. QUESTION: But first, [the thing they need to know before anything else]?
 ```
 
-Line 3 is the one most intros skip. Claims are cheap, so show rather than assert: the finished object, the spreadsheet with real rows, the three products on the table.
+Line 3 is the one most intros skip. Show rather than assert: the finished object, the spreadsheet with real rows, the three products on the table.
 
 ### What to cut, and where it goes
 
@@ -57,11 +57,11 @@ Line 3 is the one most intros skip. Claims are cheap, so show rather than assert
 | Sponsor read | After the first section has delivered something |
 | A list of everything the video covers | Chapters, which let viewers see the structure without hearing it |
 
-One adjustment for search-led videos: a person who typed a question wants the answer more than a build-up. Compress lines 2 and 3 into a single sentence and get to the answer faster.
+For search-led videos, compress lines 2 and 3 into one sentence: a person who typed a question wants the answer more than a build-up.
 
 ### The measurement
 
-YouTube's retention report shows the share of viewers still watching at about thirty seconds. The number means little on its own, because it shifts with topic, length and where viewers came from. Compare it only with your own last ten videos of a similar type.
+YouTube's retention report shows the share of viewers still watching at about thirty seconds. It shifts with topic, length and traffic source, so compare it only with your own last ten videos of a similar type.
 
 - **Below your own median, with a steep fall in the first five seconds:** the opening does not match the package. Fix line 1 or the title.
 - **Below your median, with a steady slide from ten to thirty seconds:** viewers believed they were in the right place but saw no reason to stay. Fix lines 2 and 3.
@@ -90,9 +90,9 @@ The rewrite:
 3. **Evidence:** A five-second clip of the same bike braking, loud before and silent after.
 4. **Question:** "Before you touch anything, you need to know which of two causes you have, and there is a ten-second test for that."
 
-The shop name becomes a small label during line 1. The customer story moves to the section on contaminated pads, where it explains why the order matters. The subscribe request moves to just after the squeal test.
+The shop name becomes a small label during line 1. The customer story moves to the section on contaminated pads, where it explains why the order matters.
 
-The video lands at 70 percent at thirty seconds. One result proves little, so the owners use the same structure on the next three tutorials and compare all four with the earlier median before calling it a rule.
+The video lands at 70 percent at thirty seconds. One result proves little, so the owners repeat the structure on three more tutorials before calling it a rule.
 
 ## Common Mistakes
 

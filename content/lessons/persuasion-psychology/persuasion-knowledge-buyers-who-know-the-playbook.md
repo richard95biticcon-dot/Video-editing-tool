@@ -22,15 +22,15 @@ A tactic has two lives: before the buyer recognizes it and after. Before, it wor
 
 ## The Baseline
 
-Marian Friestad and Peter Wright's Persuasion Knowledge Model describes buyers as active participants rather than targets. Over a lifetime of being sold to, people build up three kinds of knowledge: what they know about the topic, what they know about the persuader, and what they know about persuasion itself, meaning which tactics exist, why sellers use them and how to cope.
+Marian Friestad and Peter Wright's Persuasion Knowledge Model describes buyers as active participants rather than passive recipients. Over a lifetime of being sold to, people build up three kinds of knowledge: what they know about the topic, what they know about the persuader, and what they know about persuasion itself, meaning which tactics exist, why sellers use them and how to cope.
 
-The part marketers most need is what the authors call a change of meaning. The moment someone recognizes a move as a tactic, they stop responding to its content and start responding to the fact that it was used. A compliment becomes flattery. A deadline becomes a pressure device. The person then asks a different question: what does it say about this seller that they chose to do that to me?
+The part marketers most need is what the authors call a change of meaning. The moment someone recognizes a move as a tactic, they stop simply responding to its content and start weighing the fact that it was used. A compliment becomes flattery. A deadline becomes a pressure device. The person then asks a different question: what does it say about this seller that they chose to do that to me?
 
 Importantly, the model does not say recognition always produces resistance. It says recognition changes the evaluation. People judge whether the tactic was appropriate and fair, and that judgment can go either way.
 
 ## The Upgrade
 
-When the model was published, persuasion knowledge accumulated slowly through experience. Today it is taught. Your buyers have watched breakdowns of funnels, read threads about dark patterns and seen the same countdown timer on a hundred pages. Recognition of the common devices is close to instant, and they share screenshots.
+When the model was published in the 1990s, persuasion knowledge built up gradually, through experience and conversation. Today it is also taught. Your buyers have watched breakdowns of funnels, read threads about dark patterns and seen the same countdown timer on a hundred pages. Recognition of the common devices is close to instant, and they share screenshots.
 
 So the working question changes from "will this persuade?" to "what happens when they name it?" The tool for answering it is a **tactic-visibility audit** with two ratings per element.
 

@@ -11,7 +11,7 @@ objectives:
   - "Draft a LinkedIn headline, an X bio and an Instagram bio from fill-in templates"
   - "Check that the words your audience searches for appear in the name line or bio"
 builds_on:
-  - "Donald Miller — Building a StoryBrand and Marketing Made Simple: the one-liner (problem, solution, result)"
+  - "Donald Miller — Marketing Made Simple: the one-liner (problem, solution, result), first introduced in Building a StoryBrand"
 tags: ["bio-writing", "one-liner", "profile-optimization", "social-search", "positioning"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ A bio is the shortest piece of copy you will ever write and the one read by the 
 
 ## The Baseline
 
-Donald Miller's one-liner, taught in *Building a StoryBrand* and *Marketing Made Simple*, is a short statement built in three moves. Start with the **problem** your customer has. State your **solution** to it. End with the **result** they enjoy afterwards. Opening with the problem is the clever part: it makes the listener recognize themselves before you say anything about your business, so the solution lands as relevant instead of as a pitch.
+Donald Miller introduced the one-liner in *Building a StoryBrand*, where it has four parts: the character, the problem, the plan and the success. In *Marketing Made Simple* he teaches a simpler version, a short statement built in three moves. Start with the **problem** your customer has. State your **solution** to it. End with the **result** they enjoy afterwards. Opening with the problem is the clever part: it makes the listener recognize themselves before you say anything about your business, so the solution lands as relevant instead of as a pitch.
 
 Miller designed it for the places a business introduces itself: the top of a website, an email signature, the answer to "so what do you do?". In those places you have a full sentence or two and a reader who is already paying some attention.
 
@@ -102,7 +102,7 @@ First-year survival for new eng managers
 Weekly conversation scripts. Free 1:1 template below
 ```
 
-Search check: his phrases are "engineering manager", "new manager" and "engineering leadership". The old headline contained none of them. The new one contains the first outright in every version. He also notices the LinkedIn headline's first 60 characters ("I help new engineering managers survive year one") stand alone, which matters because that is roughly what shows next to his comments.
+Search check: his phrases are "engineering manager", "new manager" and "engineering leadership". The old headline contained none of them. The new one contains the first outright in every version. He also notices the LinkedIn headline's first 60 characters ("I help new engineering managers survive year one") stand alone, which matters because only the start of a headline shows next to his comments.
 
 ## Common Mistakes
 

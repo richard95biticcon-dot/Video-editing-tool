@@ -22,7 +22,7 @@ The shortest email you will ever send can restart more conversations than a poli
 
 ## The Baseline
 
-Dean Jackson, a marketer known for his work with estate agents and small service businesses, popularised what he calls the 9-word email. It is sent to people who enquired once and never bought. The whole message is a single question asking if they are still looking for the thing they originally asked about, with the subject line often just their first name. There is no greeting paragraph, no offer, no design and no link.
+Dean Jackson, a marketer known for his work with estate agents and as co-host of the I Love Marketing podcast, popularised what he calls the 9-word email. It is sent to people who enquired once and never bought. The whole message is a single question asking if they are still looking for the thing they originally asked about, and in the versions most often shared the subject line is just their first name. There is no greeting paragraph, no offer, no design and no link.
 
 It works for three reasons. It reads like personal mail. It can be answered in a word. And it starts a conversation instead of making a pitch, so the people with live interest identify themselves and the sale happens in the replies.
 

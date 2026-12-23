@@ -22,7 +22,7 @@ When a rival announces something, the pressure inside your company is to do some
 
 ## The Baseline
 
-In *Marketing Warfare*, Al Ries and Jack Trout borrow from military strategy to describe four postures. **Defensive** warfare is for the market leader, and one of its principles is that strong competitive moves should always be blocked: when a challenger introduces something that could take share, the leader should cover it quickly before it takes hold in customers' minds. **Offensive** warfare is for the strong number two, who should attack a weakness inherent in the leader's strength on a narrow front. **Flanking** means moving into an uncontested area. **Guerrilla** warfare is for small companies: pick a segment small enough to defend and stay nimble.
+In *Marketing Warfare*, Al Ries and Jack Trout borrow from military strategy to describe four postures. **Defensive** warfare is for the market leader, and one of its principles is that the leader should always block a strong competitive move: when a challenger introduces something that could take share, the leader should cover it quickly before it takes hold in customers' minds. **Offensive** warfare is for the strong number two, who should attack a weakness inherent in the leader's strength on a narrow front. **Flanking** means moving into an uncontested area. **Guerrilla** warfare is for small companies: pick a segment small enough to defend and stay nimble.
 
 ## The Upgrade
 

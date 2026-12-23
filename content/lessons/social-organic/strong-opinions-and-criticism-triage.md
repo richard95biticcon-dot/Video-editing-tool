@@ -25,7 +25,7 @@ An opinion post earns attention when it risks being wrong about something that m
 
 Paul Graham's essay *How to Disagree* ranks the ways people respond to something they disagree with. At the bottom is name-calling, followed by attacks on the author and complaints about tone. Higher up come contradiction without support, then counterargument, then refutation that quotes a specific claim and shows why it is wrong. At the top is refuting the central point: taking on the main thing the author actually said. A response gains force as it climbs.
 
-Jay Baer's *Hug Your Haters* covers the other side of the exchange. His advice to businesses is to answer complaints where they are made, including in public channels, because the reply is read by everyone watching and not only by the person complaining. He also advises against being drawn into an endless back-and-forth.
+Jay Baer's *Hug Your Haters* covers the other side of the exchange. His advice to businesses is to answer complaints where they are made, including in public channels, because the reply is read by everyone watching and not only by the person complaining. He also sets a limit on the back-and-forth: reply to the same person no more than twice in public, then stop or offer a private channel.
 
 ## The Upgrade
 
@@ -58,7 +58,7 @@ Sort each critical reply by where it sits on Graham's ladder, then act:
 | Misunderstanding | Argues against something you did not say | Clarify once, publicly and briefly, then leave it. |
 | Bad faith | Insults, attacks on you, tone complaints with no content, repeated goading | Do not reply. Mute, hide, or block and report if it is abusive. |
 
-Cap any single exchange at two replies from you. If the second has not moved the conversation, the people still reading have what they need.
+Keep Baer's cap on every exchange: at most two replies from you. If the second has not moved the conversation, the people still reading have what they need.
 
 ### 3. A pre-publish check: the customer test
 
@@ -117,7 +117,7 @@ Write the four-part outline for one opinion you hold about how work is done in y
 - [ ] Delete every critical comment on the post to keep the thread clean
 - [x] Do not reply, and mute if it continues
 
-**Why:** The reply attacks the author and addresses no claim, which places it at the bottom of the ladder. Bad faith gets no response.
+**Why:** The reply attacks the author and addresses no claim, which places it near the bottom of the ladder. Bad faith gets no response.
 
 ### Q2. Your draft opinion would do well, but you realize you would soften it considerably if a customer who disagrees were in the room. What should you do?
 - [x] Rewrite it to the version you would defend in front of that customer

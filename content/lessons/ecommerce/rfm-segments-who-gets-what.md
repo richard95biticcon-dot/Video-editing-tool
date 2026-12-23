@@ -53,7 +53,7 @@ Peter Fader's argument in *Customer Centricity* is that customers are far from e
 
 **Win-back start.** The sequence begins on the day a customer passes 1.5 x I, not on a calendar schedule. Message one is a useful reminder or what is new. Message two, a week or so later, carries the offer for those who did not respond.
 
-**Stop rule.** If a lapsed customer has passed 4 x I with no order and has not opened or clicked the final "still want to hear from us?" message, remove them from regular sends. Continued mailing to people who never respond hurts inbox placement for the customers who do. Keep them eligible for one or two major moments a year at most.
+**Stop rule.** If a lapsed customer has passed 4 x I with no order and has not opened or clicked the final "still want to hear from us?" message, remove them from regular sends. Continued mailing to people who never respond can hurt inbox placement for the customers who do. Keep them eligible for one or two major moments a year at most.
 
 ## How to Apply It
 

@@ -27,7 +27,7 @@ Two bodies of work reset how much confidence applied behavioral science deserves
 
 The Open Science Collaboration, a large group of researchers, re-ran one hundred studies that had been published in respected psychology journals. Well under half of the replications produced a statistically significant result again, and the effects they found were, on average, about half the size originally reported. The lesson is not that psychology is wrong. It is that a single published study, however famous, is weaker evidence than it looks.
 
-Stefano DellaVigna and Elizabeth Linos then compared nudge experiments published in academic journals with the full set of trials run by two large government nudge units, including the ones that never became papers. The average effect in the nudge-unit trials was several times smaller than in the published literature. They trace much of the gap to publication bias: striking results get published, modest ones stay in a drawer. The real-world nudges still worked on average, just modestly.
+Stefano DellaVigna and Elizabeth Linos then compared nudge experiments published in academic journals with the full set of trials run by two large nudge units in the United States that work with government agencies, including the ones that never became papers. The average effect in the nudge-unit trials was several times smaller than in the published literature. They trace much of the gap to publication bias: striking results get published, modest ones stay in a drawer. The real-world nudges still worked on average, just modestly.
 
 ## The Upgrade
 
@@ -98,7 +98,7 @@ If it fails, we will conclude: ______
 
 ## Common Mistakes
 
-- **Grading by fame.** The most repeated studies are not the most replicated. Grade the evidence, not the storyteller.
+- **Grading by fame.** The most repeated studies are not necessarily the most replicated. Grade the evidence, not the storyteller.
 - **Dismissing everything after one failed replication.** A null in your market may mean the conditions did not match. Log it with the conditions.
 - **Choosing the metric after the test.** Something will always have moved. Only the metric written in advance counts.
 - **Skipping the guardrail because the change seems harmless.** Regret shows up weeks later, in a different dashboard.

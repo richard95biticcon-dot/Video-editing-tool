@@ -45,7 +45,8 @@ may never settle.
 
 **Risk 2: more expensive impressions.** The delivery system buys the cheapest likely converters first. More
 budget forces it to reach further, to people who are less likely to act or cost more to reach. This happens
-even when learning is never disturbed, and it is permanent at that spend level.
+even when learning is never disturbed, and it lasts at that spend level until something else changes, such as
+stronger creative.
 
 Two measurements tell you how exposed you are to each. **Weekly conversion volume** tells you how fast the
 campaign recovers from Risk 1. **CPA headroom** tells you how much of Risk 2 you can absorb:

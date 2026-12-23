@@ -22,7 +22,7 @@ A subscriber who never responds is not a free extra. Each unanswered email tells
 
 ## The Baseline
 
-The sunset policy is long-standing deliverability practice with no single originator. The classic form is one rule: if a subscriber has not opened or clicked in a set period, often somewhere between three and twelve months, stop mailing them. Providers weigh engagement, abandoned addresses can be converted into spam traps, and most platforms charge by list size.
+The sunset policy is long-standing deliverability practice with no single originator. The classic form is one rule: if a subscriber has not opened or clicked in a set period, often somewhere between three and twelve months, stop mailing them. Providers weigh engagement, abandoned addresses can be converted into spam traps, and many platforms charge by list size.
 
 ## The Upgrade
 
@@ -38,8 +38,8 @@ Two things have gone wrong with the classic form, and a third was always weak.
 
 | Signal | Why it counts |
 | --- | --- |
-| Click on any link | Requires a deliberate action (filter out clicks registered within seconds of delivery, which are usually scanners) |
-| Reply | The strongest positive sign a provider can see |
+| Click on any link | Requires a deliberate action (filter out clicks registered within seconds of delivery, which are often scanners) |
+| Reply | Among the strongest positive signs a provider can see |
 | Purchase or renewal | The behaviour the program exists for, even if no email was clicked |
 | Logged-in or identified site visit | Shows continuing interest through another channel |
 

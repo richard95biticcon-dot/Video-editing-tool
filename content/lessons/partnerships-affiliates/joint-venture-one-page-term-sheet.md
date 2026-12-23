@@ -28,7 +28,7 @@ Positions collide head-on, so bargaining over them becomes a tug of war that end
 
 ## The Upgrade
 
-The book gives you a way to think. It does not give a partnership anything to sign. Two tools close that gap.
+Understanding each other's interests does not prevent a dispute in month three; a written term does. Two tools carry the thinking onto paper.
 
 ### Tool 1: the interest map
 
@@ -110,12 +110,12 @@ Choose one partnership you are discussing or would like to. In 15 minutes, compl
 - [ ] Offer 40% to meet in the middle and close quickly
 - [ ] Explain your margins until they accept 30%
 - [ ] Walk away, because the gap is too large to bridge
-- [x] Ask what the 50% is meant to solve for them, then look for options that serve that need
+- [x] Ask what the 50% is meant to solve for them
 
 **Why:** The demand is a position. The interest behind it may be met by something other than percentage, such as a different base, non-cash value or a shorter term.
 
 ### Q2. A term sheet says "Partner receives 40% of revenue, paid monthly." Which problem is most likely to surface later?
-- [x] Each side assumes a different base, such as gross sales versus sales after refunds and fees
+- [x] Each side assumes a different base for the 40%
 - [ ] Monthly payment is too frequent for a joint venture
 - [ ] Forty percent is above what partners normally receive
 - [ ] The partner will stop promoting after the first payout

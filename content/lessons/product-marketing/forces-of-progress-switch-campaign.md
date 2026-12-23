@@ -34,7 +34,7 @@ Two block it:
 - **Anxiety about the new** — worries about whether it will work, how hard the change will be, and what could go wrong.
 - **Habit of the present** — the comfort and familiarity of the current way, even when it is flawed.
 
-His central observation is that sellers pour nearly everything into pull — features and benefits — while the blocking forces quietly decide the outcome.
+A point he returns to often is that sellers put most of their effort into pull — features and benefits — while the blocking forces frequently decide the outcome.
 
 ## The Upgrade
 

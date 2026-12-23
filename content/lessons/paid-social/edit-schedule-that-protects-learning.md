@@ -22,7 +22,7 @@ Yesterday's cost per acquisition (CPA) is mostly noise. If you adjust a campaign
 
 ## The Baseline
 
-W. Edwards Deming, the statistician and quality thinker, used a demonstration known as the funnel experiment. A marble is dropped through a funnel aimed at a target on a table. Left alone, the marbles land in a scatter around the target. That scatter is the natural variation of the process.
+W. Edwards Deming, the statistician and quality thinker, used a demonstration known as the funnel experiment, which he credited to Lloyd S. Nelson. A marble is dropped through a funnel aimed at a target on a table. Left alone, the marbles land in a scatter around the target. That scatter is the natural variation of the process.
 
 Then the operator tries to help. After each drop, the funnel is moved to compensate for the last miss. It seems reasonable: the marble landed left, so shift right. The result is a wider scatter than leaving the funnel alone, and under some adjustment rules the marbles wander steadily away from the target.
 

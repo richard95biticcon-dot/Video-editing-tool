@@ -24,7 +24,7 @@ The customer's clock starts when the box arrives, not when they pay. A post-purc
 
 In *Never Lose a Customer Again*, Joey Coleman argues that businesses pour effort into winning a customer and then go quiet at the moment the customer is most uncertain. He holds that the first 100 days largely decide whether the relationship lasts, and he describes eight phases a customer passes through: assess, admit, affirm, activate, acclimate, accomplish, adopt and advocate.
 
-Two phases matter most here. **Affirm** covers the period just after buying, when doubt sets in and the business should reassure the customer that they chose well. **Accomplish** is the point where the customer gets the result they bought the product for. Coleman's warning is that many businesses ask for referrals and more purchases before the customer has reached that point, which is asking for a reward they have not yet earned.
+Two phases matter most here. **Affirm** covers the period just after buying, when doubt sets in and the business should reassure the customer that they chose well. **Accomplish** is the point where the customer gets the result they bought the product for. In Coleman's sequence, advocacy (the phase in which customers refer others) comes last, after the customer has reached that point. A business that asks for referrals or further purchases sooner is asking for a reward it has not yet earned.
 
 ## The Upgrade
 
@@ -89,7 +89,7 @@ Over the following cohorts the owner watches three things together: second-order
 - **Counting from checkout.** Delivery times vary by region and carrier. Trigger on the delivered event.
 - **Cross-selling in the shipping email.** It trades trust for a few clicks. Hold it until the results window.
 - **One window for every product.** A candle and a water filter are judged on different timescales. Set windows per product or category.
-- **Asking for a review and a purchase in one email.** Two requests halve the response to each. Separate them by a couple of days.
+- **Asking for a review and a purchase in one email.** Two requests compete for the same attention. Separate them by a couple of days.
 - **Reporting a blended repeat rate.** A blend hides the product that brings in one-time buyers. Split by first product.
 
 ## Action Step

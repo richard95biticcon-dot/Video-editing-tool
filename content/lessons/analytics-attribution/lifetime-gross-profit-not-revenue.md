@@ -30,7 +30,7 @@ This is the right starting point, and it is why the rest of this track measures 
 
 ## The Upgrade
 
-The weak point is the phrase "direct cost". Most small businesses calculate gross profit as revenue minus the cost of the product itself, and stop there. Several costs that rise with every order or every customer sit elsewhere in the accounts, under general expenses, and never reach the customer value figure. The result is an LTGP that is really a lightly trimmed revenue number.
+The weak point is the phrase "direct cost". Many small businesses calculate gross profit as revenue minus the cost of the product itself, and stop there. Several costs that rise with every order or every customer sit elsewhere in the accounts, under general expenses, and never reach the customer value figure. The result is an LTGP that is really a lightly trimmed revenue number.
 
 ### The variable-cost checklist
 

@@ -30,7 +30,7 @@ They then observe that most inspiring stories fall into one of three plots.
 - **Connection.** People form a relationship across a gap, such as background, status or circumstance. These stories make us want to help, tolerate and care for others.
 - **Creativity.** Someone solves a long-standing problem in a new way or has a mental breakthrough. These stories make us want to experiment and do things differently.
 
-Their practical advice is that you rarely need to invent stories. You need to spot the good ones that already happen around you, and knowing the three plots tells you what to look for.
+Their practical advice: you rarely need to invent stories. You need to spot the ones already happening around you, and the plots tell you what to look for.
 
 ## The Upgrade
 
@@ -58,15 +58,15 @@ Brands drift toward the plot that makes them look best. Check the grammar of you
 3. Whose effort or insight resolves it?
 ```
 
-If the answer to all three is "us" and the buyer's hesitation is self-doubt, you have written a founder Challenge story for an audience that needed a customer Challenge story. It may be a good story. It will not move this buyer, because it proves that *you* can do hard things, which was never their question.
+If the answer to all three is "us" and the buyer's hesitation is self-doubt, you have written a founder Challenge story for an audience that needed a customer Challenge story. It proves that *you* can do hard things, which was never their question.
 
-A second flattery pattern: a Connection story in which your staff member is the generous hero and the customer is simply grateful. Give the customer something to do in the scene.
+A second pattern: a Connection story where your staff member is the generous hero and the customer is merely grateful. Give the customer something to do.
 
 ## How to Apply It
 
 1. **Write the next action** you want in one line: book a trial, join the community, switch methods.
 2. **Sort ten real hesitations** into doubt-in-self, doubt-in-you, or doubt-in-the-method.
-3. **Read the plot off the picker.** If two rows tie, choose by the page: a sales page for a cold audience usually faces method doubt; an onboarding email usually faces self-doubt.
+3. **Read the plot off the picker.** If two rows tie, write one story for each and place them separately.
 4. **Find a true story of that plot.** Ask staff: who surprised us (Challenge), which customer do we still talk about (Connection), when did we change how we do this (Creativity)?
 5. **Run the three-question flattery check** and recast the protagonist if needed.
 6. **Write the ending first**, using the last column of the picker, so the story lands on the right feeling.
@@ -83,19 +83,19 @@ The owner sorts ten recent "not for me" replies from enquiry emails:
 
 The picker says **Challenge**, with a protagonist who started where the buyer is. The owner's comeback is a Challenge story, but the flattery check exposes it: subject is "I", obstacle is hers, effort is hers. A 68-year-old beginner reads it and thinks, she was an athlete.
 
-She replaces it with a member's story, told with permission: Arnav, 71, who on his first visit could not get out of a chair without pushing on the armrests, and nearly left when he saw the barbell rack. The coach handed him an empty broomstick. Fourteen weeks later he carried a 20 kg bag of compost from the car to the back garden, which he had been paying a neighbour's son to do. The story ends there, on the compost.
+She replaces it with a member's story, told with permission: Arnav, 71, who on his first visit could not get out of a chair without pushing on the armrests, and nearly left when he saw the barbell rack. The coach handed him an empty broomstick. Fourteen weeks later he carried a 20 kg bag of compost from the car to the back garden. The story ends there.
 
 Because three replies were about fitting in, she adds a short Connection story lower on the page: two members who met in the Tuesday class and now walk to it together.
 
-The owner's own story moves to the About page, where trust in the coach is the question.
+Her own story moves to the About page, where trust in the coach is the question.
 
 ## Common Mistakes
 
 - **Defaulting to Challenge.** It is the most familiar plot, so it gets used for everything. When the doubt is about your method, a triumph story does not answer it.
 - **Choosing a superhuman protagonist.** A Challenge story inspires only if the buyer sees themselves at the start. Pick the ordinary customer over the exceptional one.
-- **Telling Creativity as a feature list.** The plot needs the moment the old approach failed and someone saw another way. Show that moment.
-- **Mixing all three in one story.** Each plot ends on a different feeling. Pick one per story and use separate stories for separate hesitations.
-- **Embellishing to fit the plot.** If the true story is a mild Challenge, tell it mildly. Do not enlarge the obstacle.
+- **Telling Creativity as a feature list.** Show the moment the old approach failed and someone saw another way.
+- **Mixing all three in one story.** Each plot ends on a different feeling. Use one per story.
+- **Enlarging the obstacle to fit the plot.** If the true story is a mild Challenge, tell it mildly.
 
 ## Action Step
 

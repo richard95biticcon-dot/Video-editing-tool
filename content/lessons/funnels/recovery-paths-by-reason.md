@@ -57,7 +57,7 @@ If something got in the way, tap the closest one and I will help:
 
 - **Cart:** first message within a few hours while the visit is fresh; one follow-up a day or two later; one final note with the saved cart. Three at most.
 - **No-show:** first message within minutes of the missed slot, since the person may simply be late; one more the next day. Two at most.
-- **Stop immediately** when they complete the action, reply, pick the timing reason, or opt out.
+- **Stop the reminders immediately** when they complete the action, name a reason or reply (that branch takes over), or opt out. After the timing reason, the only further message is the one on the date they gave.
 
 ### Where the line is
 
@@ -111,8 +111,8 @@ Open your current abandonment or no-show sequence and paste the ask message temp
 
 ### Q1. After a month, 55 percent of people who gave a reason for abandoning checkout chose "I had a question first", and most asked about delivery times. What is the best next move?
 - [ ] Add a fourth reminder email
-- [ ] Offer a discount to everyone who abandons
-- [x] Put clear delivery times on the product page and checkout, and keep answering in the branch
+- [ ] Offer a small discount to everyone who abandons, since it helps with every reason at once
+- [x] Put clear delivery times on the product page and at checkout
 - [ ] Remove the question option because it is overused
 
 **Why:** A dominant reason should be fixed where it arises. Showing delivery times before the cart prevents the abandonment that the recovery email can only partly repair.
@@ -120,7 +120,7 @@ Open your current abandonment or no-show sequence and paste the ask message temp
 ### Q2. Someone taps "Not the right time" and says they are moving house in March. What should the path do?
 - [ ] Keep sending weekly reminders until March
 - [x] Save the cart, stop the sequence, and send one message in March
-- [ ] Send a 24-hour deadline offer to bring the purchase forward
+- [ ] Send a 24-hour deadline offer to bring the purchase forward before the move
 - [ ] Unsubscribe them from everything
 
 **Why:** Timing is a reason to pause, not to push. Respecting the stated date keeps the relationship and gives a clear moment for one relevant message.

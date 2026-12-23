@@ -11,7 +11,7 @@ objectives:
   - "Build a competition table counted by distinct customer, including workarounds and doing nothing"
   - "Apply a decision rule that points comparison content and proof at the leading alternative"
 builds_on:
-  - "Clayton Christensen — Competing Against Luck: products compete with anything hired for the same job, including other categories and non-consumption"
+  - "Clayton Christensen, Taddy Hall, Karen Dillon and David Duncan — Competing Against Luck: products compete with anything hired for the same job, including other categories and non-consumption"
 tags: ["competition", "jobs-to-be-done", "switch-data", "comparison-content", "alternatives"]
 updated: "2026-12"
 ---
@@ -22,9 +22,9 @@ Your competitor list was probably written by looking at companies that resemble 
 
 ## The Baseline
 
-In *Competing Against Luck*, Clayton Christensen makes the case that competition is defined by the job, not the product category. His best-known illustration is a fast-food chain trying to sell more milkshakes. Studying when and why people bought them showed that many morning buyers wanted something to make a long, dull commute more interesting and keep them full until lunch. For that job, the milkshake was up against bananas, bagels, doughnuts and snack bars, not other chains' milkshakes.
+In *Competing Against Luck*, Clayton Christensen and his co-authors make the case that competition is defined by the job, not the product category. Christensen's best-known illustration is a fast-food chain trying to sell more milkshakes. Studying when and why people bought them showed that many morning buyers wanted something to make a long, dull commute more interesting and keep them full until lunch. For that job, the milkshake was up against bananas, bagels, doughnuts and snack bars, not other chains' milkshakes.
 
-He adds a second point that matters as much: **non-consumption**. Often the strongest rival is people making do with nothing, or with a clumsy workaround, because no option has seemed worth the trouble.
+The book adds a second point that matters as much: **non-consumption**. Often the strongest rival is people making do with nothing, or with a clumsy workaround, because no option has seemed worth the trouble.
 
 ## The Upgrade
 

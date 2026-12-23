@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A thread is not one long post cut into pieces. It is a row of small posts, and the reader decides at each one whether to keep going. Treat every post as something that has to be worth reading by itself, and the thread holds attention to the end. Treat the posts as paragraphs, and most readers are gone by the third.
+A thread is not one long post cut into pieces. It is a row of small posts, and the reader decides at each one whether to keep going. Treat every post as something that has to be worth reading by itself, and the thread holds attention to the end. Treat the posts as paragraphs, and many readers are gone by the third.
 
 ## The Baseline
 

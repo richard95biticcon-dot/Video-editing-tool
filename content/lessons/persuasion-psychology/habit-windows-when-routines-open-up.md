@@ -49,7 +49,7 @@ Common events to start from: a move, a new role, a new hire, a new tool or syste
 ### Two filters for signals
 
 1. **Observable.** A job post, a public announcement, a form answer, a question asked in your chat. If you cannot see it, you cannot time to it.
-2. **Welcome.** The prospect would not be unsettled to learn how you knew. Signals they volunteer or publish pass. Inferring private life events from behavioral data does not, and is restricted by privacy law in many places; rules differ by country.
+2. **Welcome.** The prospect would not be unsettled to learn how you knew. Signals they volunteer or publish pass. Inferring private life events from behavioral data does not, and can be restricted by privacy law; rules differ by country.
 
 ### The window message
 

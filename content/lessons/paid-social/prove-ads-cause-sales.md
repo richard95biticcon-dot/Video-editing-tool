@@ -24,7 +24,7 @@ Attribution tells you which sales happened after an ad. It cannot tell you which
 
 Brett Gordon, Florian Zettelmeyer, Neha Bhargava and Dan Chapsky studied a set of large advertising campaigns at Facebook that had been run as randomized experiments, with some users deliberately not shown the ads. They then tried to recover the same answers from the same data using the observational methods analysts normally rely on, comparing exposed with unexposed people and adjusting statistically for their differences.
 
-The observational estimates frequently missed the experimental result, sometimes by a wide margin, and not reliably in one direction. The reason is selection: delivery systems show ads to people who are already more likely to buy, so the exposed and unexposed groups differ in ways the available data does not fully capture.
+The observational estimates frequently missed the experimental result, sometimes by a wide margin. They generally overstated what the ads had achieved, though in some cases they understated it. The reason is selection: delivery systems show ads to people who are already more likely to buy, so the exposed and unexposed groups differ in ways the available data does not fully capture.
 
 The lesson practitioners drew is that causal claims about advertising need an experiment. The research used very large campaigns, however, and offers little guidance to an advertiser spending a few thousand a month.
 

@@ -24,7 +24,7 @@ The moment you stop teaching and start selling is the most fragile minute of a w
 
 In the Perfect Webinar framework from *Expert Secrets*, Russell Brunson teaches three content sections and then a deliberate pivot. Rather than sliding into a pitch and hoping nobody notices, the presenter asks the audience whether it is all right to spend a few minutes showing them a way to go further, waits for agreement, and only then starts the offer.
 
-The ask does two useful things. It marks the boundary, so nobody feels the content quietly turned into an advert. And it gives attendees a small, real choice, which makes staying something they decided rather than something done to them.
+The ask marks the boundary, so nobody feels the content quietly turned into an advert, and it gives attendees a small, real choice about staying.
 
 ## The Upgrade
 
@@ -65,7 +65,7 @@ Transition loss  = (C - D) / C
 Excess loss      = Transition loss - Normal drift
 ```
 
-Some people always leave in any five minutes. Excess loss is the part the transition caused. You are comparing against your own session, so no outside benchmark is needed.
+Some people always leave in any five minutes. Excess loss is the part the transition caused.
 
 ### Part 3: Read the pattern
 
@@ -97,14 +97,13 @@ Two changes follow. The opening now says an offer will be made at the end. And t
 - **Fork:** practising alone works for mild cases; expect several weeks of daily walks, and the hard part is judging your own timing without anyone watching. The course adds weekly feedback on your own walk videos.
 - **Ask:** twelve minutes on what is inside and the price, then questions.
 
-Next session: C 196, D 173. Transition loss is about 12 percent against a 3 percent drift. Excess loss fell from 22 points to 9. The remaining loss is a steady bleed, so the next change is to show a feedback video sooner.
+Next session: C 196, D 173. Transition loss is about 12 percent against a 3 percent drift. Excess loss fell from 22 points to 9.
 
 ## Common Mistakes
 
 - **Asking permission, then ignoring the answer.** Pause, read the chat, and acknowledge anyone who says they are leaving.
 - **Painting the alone path as hopeless.** That contradicts the teaching you just gave. Describe it accurately and let the difference speak.
 - **Holding back promised content as a hostage.** A bridge to genuine Q&A is fine; dangling a "secret fourth step" you never meant to teach is not.
-- **Judging the transition by sales alone.** Sales mix the transition, the stack and the price. The count isolates this one minute.
 - **Understating the pitch length.** Saying five minutes and taking twenty-five costs trust you will need at the price reveal.
 
 ## Action Step

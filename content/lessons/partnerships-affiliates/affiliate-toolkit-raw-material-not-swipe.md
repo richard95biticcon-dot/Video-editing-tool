@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A partner's recommendation works because it sounds like the partner. Hand twenty partners the same paragraph and you have turned twenty voices into one advertisement shown twenty times. Give them what a good recommendation is made from instead, and let each build their own.
+Hand twenty partners the same paragraph and you have turned twenty voices into one advertisement shown twenty times. A recommendation only carries weight when it sounds like the person making it. Give partners what a good recommendation is made from, and let each build their own.
 
 ## The Baseline
 
@@ -89,25 +89,25 @@ Give each asset its own tag in the tracking link, or its own landing page versio
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Cinderpeak sells a $79 ultralight backpacking stove through 18 active affiliates: trail bloggers, gear reviewers and hiking-club newsletter writers. Its old kit was one prewritten email. In spring, a customer replied to the company with screenshots of that email received from four different newsletters in six days.
+*Hypothetical business; numbers are illustrative.* Farlight Cycle sells a $79 rechargeable front bike light through 18 active affiliates: cycling bloggers, gear reviewers and cycling-club newsletter writers. Its old kit was one prewritten email. In spring, a customer replied to the company with screenshots of that email received from four different newsletters in six days.
 
 The new kit:
 
-- **Proof points:** weighs 68 g (measured without fuel canister); boils 500 ml of water in about three minutes in still air at 20°C in the company's own test; two-year warranty.
-- **Angles:** pack weight, comparison with a common canister stove, a weekend overnight trip, wind performance as the honest objection, and the two-person workshop that assembles it.
-- **Claims sheet:** may say "about three minutes in calm conditions"; may not say "boils in three minutes" without conditions, "works in any weather", or anything about fuel safety beyond the manual.
-- **Demo:** a stove on loan to each partner.
+- **Proof points:** weighs 96 g (measured with the handlebar mount); runs about two hours on its brightest setting at 20°C in the company's own test; two-year warranty.
+- **Angles:** riding unlit roads, comparison with a common commuter light, a winter commute, cold-weather battery life as the honest objection, and the two-person workshop that assembles it.
+- **Claims sheet:** may say "about two hours on the brightest setting at room temperature"; may not say "lasts two hours" without conditions, "works in any weather", or anything about road-lighting rules beyond the manual.
+- **Demo:** a light on loan to each partner.
 - **Landing pages:** one per partner, with their angle as the headline.
 
-After 30 days:
+After 30 days, three of the five angles look like this:
 
 | Asset | Usage | Clicks | Sales | Conversion |
 | --- | --- | --- | --- | --- |
-| Pack weight | 11 of 18 | 900 | 27 | 3.0% |
-| Wind objection | 3 of 18 | 250 | 14 | 5.6% |
+| Unlit roads | 11 of 18 | 900 | 27 | 3.0% |
+| Cold-battery objection | 3 of 18 | 250 | 14 | 5.6% |
 | Workshop story | 9 of 18 | 600 | 6 | 1.0% |
 
-The wind angle is a hidden winner. The owner moves it to the top of the kit with one partner's post as an example, and rewrites the workshop landing page, which opened with company history instead of the stove.
+The cold-battery angle is a hidden winner. The owner moves it to the top of the kit with one partner's post as an example, and rewrites the workshop landing page, which opened with company history instead of the light.
 
 ## Common Mistakes
 
@@ -124,16 +124,16 @@ Take your most-used piece of swipe copy and underline every factual claim in it.
 ## Quiz
 
 ### Q1. Four partners in the same niche send near-identical emails about your product in one week. What is the main cost?
-- [ ] Email providers will block all four senders
+- [ ] Email providers will block all four senders for duplicate content
 - [ ] The partners will each earn a smaller commission rate
-- [x] Readers who follow several of them see a campaign and discount every recommendation
+- [x] Readers who follow several of them discount every recommendation
 - [ ] Your tracking links will stop working
 
 **Why:** A recommendation carries weight because it sounds personal. Repetition across overlapping audiences reveals it as coordinated advertising.
 
 ### Q2. One angle is used by only two of twenty partners but converts at twice the rate of the others. What should you do?
 - [ ] Retire it, because partners do not like it
-- [x] Feature it at the top of the kit with an example so more partners try it
+- [x] Move it to the top of the kit with an example
 - [ ] Require every partner to use it word for word
 - [ ] Wait another quarter before deciding anything
 
@@ -143,6 +143,6 @@ Take your most-used piece of swipe copy and underline every factual claim in it.
 - [ ] Allow it, since partners are responsible for their own words
 - [ ] Allow it if they add a disclosure line
 - [ ] Refuse and give no alternative
-- [x] Point to the claims sheet: not permitted, with the approved wording and its conditions offered instead
+- [x] Decline, and offer the approved wording with its conditions
 
 **Why:** The claim goes beyond the evidence, and a partner's statement about your product reflects on you. The claims sheet supplies a boundary and a usable alternative.

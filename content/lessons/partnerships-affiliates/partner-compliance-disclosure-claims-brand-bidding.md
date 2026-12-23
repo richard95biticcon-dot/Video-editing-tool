@@ -83,7 +83,7 @@ For each, open their most recent promotion and check three things: is the disclo
 | 3. Suspension | Third issue or a pattern | Links paused for 30 days; return requires a call |
 | 4. Removal | Repeated or deliberate violation | Terminated; commission on violating sales forfeited, as the agreement provides |
 
-Deliberate deception (fake reviews, a medical claim, brand bidding disguised with a redirect) skips straight to step 3 or 4.
+Deliberate deception (fake reviews, a prohibited claim repeated after a correction, brand bidding disguised with a redirect) skips straight to step 3 or 4.
 
 ## How to Apply It
 
@@ -122,14 +122,14 @@ Draft your claims sheet now: five statements partners may make, three that need 
 
 ### Q1. A creator you pay posts a glowing video and discloses only with a small tag at the very end of a long caption. What is the right first response?
 - [ ] Nothing, since a tag is present
-- [x] A correction note asking for a plain disclosure in the video and at the start of the caption, with 72 hours to fix
+- [x] Send a correction note with the exact fix and 72 hours to make it
 - [ ] Immediate removal from the program
-- [ ] Withhold all future commissions without explanation
+- [ ] Withhold all of their future commissions without giving an explanation
 
 **Why:** The disclosure is not clear and conspicuous, but it looks like a first mistake. The ladder starts with a specific correction and a deadline.
 
 ### Q2. Your audit finds an affiliate bidding on your brand name only between midnight and 5 a.m., through a redirect. Where on the ladder does this start?
-- [ ] Step 1, because it is their first recorded issue
+- [ ] Step 1, because it is the first issue you have recorded against this partner
 - [ ] It is not a violation if the ads are accurate
 - [ ] Step 2, with commissions held until they stop
 - [x] Suspension or removal, because the concealment shows it is deliberate

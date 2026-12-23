@@ -64,7 +64,7 @@ Score each candidate from 1 to 5 on each factor.
 - **Solo creator:** two committed formats plus one experimental slot.
 - **Small team:** three committed formats plus one experimental slot.
 
-The experimental slot is where one-off ideas and new candidates go. A candidate moves into a committed slot only after you have written its spec and published three episodes from the spec without redesigning it. A committed format leaves when you want its slot for a better-scoring one. Fewer formats, made more often, teach you faster than six formats made twice each.
+The experimental slot is where one-off ideas and new candidates go. A candidate moves into a committed slot only after you have written its spec and published three episodes from the spec without redesigning it. A committed format leaves when you want its slot for a better-scoring one.
 
 ## How to Apply It
 

@@ -10,7 +10,7 @@ export const CONTROL_CLASSES =
   'placeholder:text-faint hover:border-fg/40 ' +
   'focus:border-brand focus:outline-none focus:ring-3 focus:ring-ring/25 ' +
   'disabled:cursor-not-allowed disabled:bg-wash disabled:text-faint disabled:hover:border-line-strong ' +
-  'aria-invalid:border-danger aria-invalid:focus:ring-danger/25 read-only:bg-wash';
+  'aria-invalid:border-danger aria-invalid:focus:ring-danger/25 [&[readonly]]:bg-wash';
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   /** Icon or short text inside the field, before the value. */

@@ -22,7 +22,7 @@ Every company slowly develops a private dialect: product names, category labels 
 
 ## The Baseline
 
-David Ogilvy came to advertising from survey research, and he never stopped treating research as the first step of writing. Across his books he returns to two pieces of advice. Study the product and the buyer before you draft anything. Then write the way your customers talk in ordinary conversation, because unfamiliar or showy language puts distance between you and the reader.
+David Ogilvy worked in survey research for George Gallup before he founded his agency, and he never stopped treating research as the first step of writing. Across his books he returns to two pieces of advice. Study the product and the buyer before you draft anything. Then write the way your customers talk in ordinary conversation, because unfamiliar or showy language puts distance between you and the reader.
 
 The advice is sound and almost everyone agrees with it. That is the problem: agreeing with it changes nothing. A writer who believes in plain customer language still has no way to tell which words on the page are the wrong ones.
 

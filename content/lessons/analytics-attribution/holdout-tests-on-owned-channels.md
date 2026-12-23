@@ -28,7 +28,7 @@ The method carries straight over to email, SMS and any ad audience built from a 
 
 ## The Upgrade
 
-Classic practice assumed lists in the hundreds of thousands. On a list of a few thousand or a few tens of thousands, a casual holdout usually ends in a difference nobody can interpret. This protocol is sized for small lists.
+Classic practice grew up around large mailing lists, where even a small holdout contains plenty of buyers. On a list of a few thousand or a few tens of thousands, a casual holdout usually ends in a difference nobody can interpret. This protocol is sized for small lists.
 
 ### 1. Randomize by customer ID
 

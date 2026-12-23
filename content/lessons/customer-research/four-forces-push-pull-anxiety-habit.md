@@ -11,7 +11,7 @@ objectives:
   - "Tally forces by distinct customer and identify which force is driving or blocking purchases"
   - "Choose the messaging job that matches the weakest side of the balance"
 builds_on:
-  - "Bob Moesta — Demand-Side Sales 101: the four forces of progress, developed in his work with Chris Spiek"
+  - "Bob Moesta with Greg Engle — Demand-Side Sales 101: the four forces of progress, developed in Moesta's work with Chris Spiek"
 tags: ["jobs-to-be-done", "four-forces", "interview-coding", "objections", "messaging"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Wanting something better is not enough to make a person switch. Two forces move 
 
 ## The Baseline
 
-Bob Moesta, working with Chris Spiek, describes four forces acting on anyone considering a change, and sets them out in *Demand-Side Sales 101*.
+Bob Moesta, working with Chris Spiek, describes four forces acting on anyone considering a change, and sets them out in *Demand-Side Sales 101*, written with Greg Engle.
 
 Two forces promote the switch:
 
@@ -34,7 +34,7 @@ Two forces block it:
 - **Anxiety about the new.** Doubts about whether the new thing will work, be worth it or be hard to adopt.
 - **Habit of the present.** Attachment to the current way, including what is already paid for, learned and familiar.
 
-His practical point is that companies pour effort into pull, adding features and polish, while sales are usually lost to anxiety and habit. Reducing the blocking forces is often cheaper and more effective than increasing the attraction.
+His practical point is that companies pour effort into pull, adding features and polish, while a sale can still be lost to anxiety and habit however strong the attraction is. Reducing the blocking forces deserves as much attention as increasing the attraction.
 
 ## The Upgrade
 

@@ -11,7 +11,7 @@ objectives:
   - "Identify which single link caused a cost increase and rule out a tracking fault before acting"
   - "Match the broken link to its fix instead of editing ads by reflex"
 builds_on:
-  - "Eliyahu Goldratt — The Goal: a system's output is limited by one constraint at a time, and improving anything else does not improve the whole"
+  - "Eliyahu Goldratt — The Goal: a system's output is limited by its constraint, and improving anything else does not improve the whole"
 tags: ["paid-social", "troubleshooting", "cpa", "diagnostics", "theory-of-constraints"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ A cost per acquisition (CPA) is not one number. It is three numbers multiplied t
 
 ## The Baseline
 
-In *The Goal*, Eliyahu Goldratt teaches the theory of constraints through a factory. Every system has one step that limits total output at any moment. Speeding up a step that is not the constraint produces nothing except piles of unfinished work, while every hour lost at the constraint is an hour lost for the whole plant. So the work is always the same: identify the constraint, get everything possible out of it, and only then look elsewhere.
+In *The Goal*, Eliyahu Goldratt teaches the theory of constraints through a factory. Every system has a constraint, usually a single step, that limits total output at any moment. Speeding up a step that is not the constraint produces nothing except piles of unfinished work, while time lost at the constraint is output the whole plant never gets back. So the work is always the same: identify the constraint, get everything possible out of it, and only then look elsewhere.
 
 The idea transfers cleanly to advertising. An ad account is a small production line that turns money into impressions, impressions into clicks, and clicks into customers. When output falls, one of those conversions has usually slowed down.
 

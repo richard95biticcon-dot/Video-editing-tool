@@ -23,7 +23,7 @@ A free plan fails in two opposite ways. It can give away so much that nobody nee
 
 ## The Baseline
 
-Claude Hopkins devoted a chapter of *Scientific Advertising* to samples. His argument was that a good product is its own best salesperson, and that a sample does the persuading no advertisement can. He added a condition: samples work when they go to people who have shown interest. Handed to everyone, they are waste.
+Claude Hopkins devoted a chapter of *Scientific Advertising* to samples. His argument was that a good product is its own best salesperson, and that letting people try it is often the most economical way to sell it, even when samples look expensive. He added a condition: samples work when they go to people who have shown interest. Handed out indiscriminately, they are largely wasted.
 
 Wes Bush carries the same idea into software in *Product-Led Growth*: let the user experience the value first, then ask for payment. The product replaces the promise.
 

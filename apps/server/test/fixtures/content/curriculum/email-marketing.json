@@ -1,0 +1,387 @@
+{
+  "track": "email-marketing",
+  "overview": "A fixture curriculum for the Email Marketing track. It mirrors the shape of a real track, with eight modules of five lessons each, so server tests can exercise progress, access rules and search without depending on the real library.",
+  "outcomes": [
+    "Explain the core ideas of email marketing in plain words",
+    "Apply each lesson to a small, clearly hypothetical business",
+    "Measure whether a change worked and decide what to do next"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Email Foundations",
+      "description": "Module 1 of the fixture track covers email foundations with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "welcome-email-first-win",
+          "title": "Send a Welcome Email That Delivers a First Win",
+          "level": "beginner",
+          "objective": "Produce a working welcome email draft for your own business in one sitting.",
+          "baseline": "Common practice around the first-win welcome email, as widely taught in direct-response marketing.",
+          "upgrade": "Turns the first-win welcome email into a checklist with a simple measurement so you know whether it worked."
+        },
+        {
+          "slug": "email-foundations-part-2",
+          "title": "Email Foundations: Practice Session 2",
+          "level": "beginner",
+          "objective": "Apply email foundations to one concrete asset and review the result.",
+          "baseline": "Established practice in email foundations, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "email-foundations-part-3",
+          "title": "Email Foundations: Practice Session 3",
+          "level": "beginner",
+          "objective": "Apply email foundations to one concrete asset and review the result.",
+          "baseline": "Established practice in email foundations, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "email-foundations-part-4",
+          "title": "Email Foundations: Practice Session 4",
+          "level": "beginner",
+          "objective": "Apply email foundations to one concrete asset and review the result.",
+          "baseline": "Established practice in email foundations, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "email-foundations-part-5",
+          "title": "Email Foundations: Practice Session 5",
+          "level": "beginner",
+          "objective": "Apply email foundations to one concrete asset and review the result.",
+          "baseline": "Established practice in email foundations, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Welcome Sequences",
+      "description": "Module 2 of the fixture track covers welcome sequences with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "welcome-sequences-part-1",
+          "title": "Welcome Sequences: Practice Session 1",
+          "level": "beginner",
+          "objective": "Apply welcome sequences to one concrete asset and review the result.",
+          "baseline": "Established practice in welcome sequences, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "welcome-sequences-part-2",
+          "title": "Welcome Sequences: Practice Session 2",
+          "level": "beginner",
+          "objective": "Apply welcome sequences to one concrete asset and review the result.",
+          "baseline": "Established practice in welcome sequences, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "welcome-sequences-part-3",
+          "title": "Welcome Sequences: Practice Session 3",
+          "level": "beginner",
+          "objective": "Apply welcome sequences to one concrete asset and review the result.",
+          "baseline": "Established practice in welcome sequences, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "welcome-sequences-part-4",
+          "title": "Welcome Sequences: Practice Session 4",
+          "level": "beginner",
+          "objective": "Apply welcome sequences to one concrete asset and review the result.",
+          "baseline": "Established practice in welcome sequences, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "welcome-sequences-part-5",
+          "title": "Welcome Sequences: Practice Session 5",
+          "level": "beginner",
+          "objective": "Apply welcome sequences to one concrete asset and review the result.",
+          "baseline": "Established practice in welcome sequences, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Newsletters That Get Read",
+      "description": "Module 3 of the fixture track covers newsletters that get read with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "newsletters-that-get-read-part-1",
+          "title": "Newsletters That Get Read: Practice Session 1",
+          "level": "beginner",
+          "objective": "Apply newsletters that get read to one concrete asset and review the result.",
+          "baseline": "Established practice in newsletters that get read, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "newsletter-one-idea-rule",
+          "title": "Build Each Newsletter Around One Idea Readers Can Use",
+          "level": "intermediate",
+          "objective": "Produce a working newsletter outline for your own business in one sitting.",
+          "baseline": "Common practice around the one-idea newsletter, as widely taught in direct-response marketing.",
+          "upgrade": "Turns the one-idea newsletter into a checklist with a simple measurement so you know whether it worked."
+        },
+        {
+          "slug": "newsletters-that-get-read-part-3",
+          "title": "Newsletters That Get Read: Practice Session 3",
+          "level": "beginner",
+          "objective": "Apply newsletters that get read to one concrete asset and review the result.",
+          "baseline": "Established practice in newsletters that get read, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "newsletters-that-get-read-part-4",
+          "title": "Newsletters That Get Read: Practice Session 4",
+          "level": "beginner",
+          "objective": "Apply newsletters that get read to one concrete asset and review the result.",
+          "baseline": "Established practice in newsletters that get read, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "newsletters-that-get-read-part-5",
+          "title": "Newsletters That Get Read: Practice Session 5",
+          "level": "beginner",
+          "objective": "Apply newsletters that get read to one concrete asset and review the result.",
+          "baseline": "Established practice in newsletters that get read, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Segmentation",
+      "description": "Module 4 of the fixture track covers segmentation with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "segmentation-part-1",
+          "title": "Segmentation: Practice Session 1",
+          "level": "intermediate",
+          "objective": "Apply segmentation to one concrete asset and review the result.",
+          "baseline": "Established practice in segmentation, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "segmentation-part-2",
+          "title": "Segmentation: Practice Session 2",
+          "level": "intermediate",
+          "objective": "Apply segmentation to one concrete asset and review the result.",
+          "baseline": "Established practice in segmentation, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "segmentation-part-3",
+          "title": "Segmentation: Practice Session 3",
+          "level": "intermediate",
+          "objective": "Apply segmentation to one concrete asset and review the result.",
+          "baseline": "Established practice in segmentation, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "segmentation-part-4",
+          "title": "Segmentation: Practice Session 4",
+          "level": "intermediate",
+          "objective": "Apply segmentation to one concrete asset and review the result.",
+          "baseline": "Established practice in segmentation, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "segmentation-part-5",
+          "title": "Segmentation: Practice Session 5",
+          "level": "intermediate",
+          "objective": "Apply segmentation to one concrete asset and review the result.",
+          "baseline": "Established practice in segmentation, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Promotions",
+      "description": "Module 5 of the fixture track covers promotions with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "promotions-part-1",
+          "title": "Promotions: Practice Session 1",
+          "level": "intermediate",
+          "objective": "Apply promotions to one concrete asset and review the result.",
+          "baseline": "Established practice in promotions, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "promotions-part-2",
+          "title": "Promotions: Practice Session 2",
+          "level": "intermediate",
+          "objective": "Apply promotions to one concrete asset and review the result.",
+          "baseline": "Established practice in promotions, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "promotions-part-3",
+          "title": "Promotions: Practice Session 3",
+          "level": "intermediate",
+          "objective": "Apply promotions to one concrete asset and review the result.",
+          "baseline": "Established practice in promotions, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "promotions-part-4",
+          "title": "Promotions: Practice Session 4",
+          "level": "intermediate",
+          "objective": "Apply promotions to one concrete asset and review the result.",
+          "baseline": "Established practice in promotions, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "promotions-part-5",
+          "title": "Promotions: Practice Session 5",
+          "level": "intermediate",
+          "objective": "Apply promotions to one concrete asset and review the result.",
+          "baseline": "Established practice in promotions, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Deliverability",
+      "description": "Module 6 of the fixture track covers deliverability with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "deliverability-part-1",
+          "title": "Deliverability: Practice Session 1",
+          "level": "intermediate",
+          "objective": "Apply deliverability to one concrete asset and review the result.",
+          "baseline": "Established practice in deliverability, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "deliverability-part-2",
+          "title": "Deliverability: Practice Session 2",
+          "level": "intermediate",
+          "objective": "Apply deliverability to one concrete asset and review the result.",
+          "baseline": "Established practice in deliverability, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "deliverability-part-3",
+          "title": "Deliverability: Practice Session 3",
+          "level": "intermediate",
+          "objective": "Apply deliverability to one concrete asset and review the result.",
+          "baseline": "Established practice in deliverability, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "deliverability-part-4",
+          "title": "Deliverability: Practice Session 4",
+          "level": "intermediate",
+          "objective": "Apply deliverability to one concrete asset and review the result.",
+          "baseline": "Established practice in deliverability, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "deliverability-part-5",
+          "title": "Deliverability: Practice Session 5",
+          "level": "intermediate",
+          "objective": "Apply deliverability to one concrete asset and review the result.",
+          "baseline": "Established practice in deliverability, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Automation",
+      "description": "Module 7 of the fixture track covers automation with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "automation-part-1",
+          "title": "Automation: Practice Session 1",
+          "level": "advanced",
+          "objective": "Apply automation to one concrete asset and review the result.",
+          "baseline": "Established practice in automation, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "automation-part-2",
+          "title": "Automation: Practice Session 2",
+          "level": "advanced",
+          "objective": "Apply automation to one concrete asset and review the result.",
+          "baseline": "Established practice in automation, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "automation-part-3",
+          "title": "Automation: Practice Session 3",
+          "level": "advanced",
+          "objective": "Apply automation to one concrete asset and review the result.",
+          "baseline": "Established practice in automation, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "automation-part-4",
+          "title": "Automation: Practice Session 4",
+          "level": "advanced",
+          "objective": "Apply automation to one concrete asset and review the result.",
+          "baseline": "Established practice in automation, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "automation-part-5",
+          "title": "Automation: Practice Session 5",
+          "level": "advanced",
+          "objective": "Apply automation to one concrete asset and review the result.",
+          "baseline": "Established practice in automation, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Measuring Email",
+      "description": "Module 8 of the fixture track covers measuring email with five short, practical lessons.",
+      "lessons": [
+        {
+          "slug": "measuring-email-part-1",
+          "title": "Measuring Email: Practice Session 1",
+          "level": "advanced",
+          "objective": "Apply measuring email to one concrete asset and review the result.",
+          "baseline": "Established practice in measuring email, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 1 of this module."
+        },
+        {
+          "slug": "measuring-email-part-2",
+          "title": "Measuring Email: Practice Session 2",
+          "level": "advanced",
+          "objective": "Apply measuring email to one concrete asset and review the result.",
+          "baseline": "Established practice in measuring email, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 2 of this module."
+        },
+        {
+          "slug": "measuring-email-part-3",
+          "title": "Measuring Email: Practice Session 3",
+          "level": "advanced",
+          "objective": "Apply measuring email to one concrete asset and review the result.",
+          "baseline": "Established practice in measuring email, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 3 of this module."
+        },
+        {
+          "slug": "measuring-email-part-4",
+          "title": "Measuring Email: Practice Session 4",
+          "level": "advanced",
+          "objective": "Apply measuring email to one concrete asset and review the result.",
+          "baseline": "Established practice in measuring email, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 4 of this module."
+        },
+        {
+          "slug": "measuring-email-part-5",
+          "title": "Measuring Email: Practice Session 5",
+          "level": "advanced",
+          "objective": "Apply measuring email to one concrete asset and review the result.",
+          "baseline": "Established practice in measuring email, with no single originator.",
+          "upgrade": "Adds a repeatable review step and one metric for practice session 5 of this module."
+        }
+      ]
+    }
+  ]
+}

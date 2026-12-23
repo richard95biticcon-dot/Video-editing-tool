@@ -24,7 +24,7 @@ An idea can travel between platforms. A post cannot. People open each app for a 
 
 In *Jab, Jab, Jab, Right Hook*, Gary Vaynerchuk argues that content only works when it respects the context of the platform it sits on. Each network has its own culture, its own formats and its own mood, and the people there notice at once when a post was made for somewhere else. He calls content that fits **native**: it looks and behaves like the things people came to that platform to see. The same message, he says, needs a different execution on each network.
 
-The book walks through real posts and points out where brands pasted one piece of creative everywhere. That critique still holds. What the idea lacks is a procedure, so most people agree with it and then press "share to all" anyway.
+The book walks through real brand posts and points out where they ignored the context of the platform they appeared on. That critique still holds. What the idea lacks is a procedure, so most people agree with it and then press "share to all" anyway.
 
 ## The Upgrade
 

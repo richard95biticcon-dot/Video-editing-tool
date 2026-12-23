@@ -28,7 +28,7 @@ Two consequences follow in his article. First, the marketer has to make the prom
 
 ## The Upgrade
 
-Levitt assumed that once delivered, the product behaves the same way each time. AI features break that assumption. The stand-in evidence, a polished demo, can show the best run rather than the typical one, and the buyer discovers the gap alone, at their desk, on their own messy data. Making this kind of promise tangible takes four tools.
+Levitt recognized that intangible products are hard to deliver consistently, but he was writing long before software whose output changes from one run to the next. AI features sharpen his problem. The stand-in evidence, a polished demo, can show the best run rather than the typical one, and the buyer discovers the gap alone, at their desk, on their own messy data. Making this kind of promise tangible takes four tools.
 
 ### 1. The four-part claim rubric
 

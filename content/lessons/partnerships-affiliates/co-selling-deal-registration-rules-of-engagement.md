@@ -121,16 +121,16 @@ Open your sales compensation plan. On one line each, calculate what a rep takes 
 ## Quiz
 
 ### Q1. Partners report that reps keep contacting prospects the partner registered. Reps are paid on revenue net of partner margin. What is the first fix?
-- [x] Change rep pay so a partner deal earns the same commission and quota credit as a direct one
+- [x] Pay reps the same commission and quota credit with or without a partner
 - [ ] Add a stricter registration form with more fields
 - [ ] Remind reps of the rules at the next sales meeting
-- [ ] Shorten the protection period so fewer accounts are affected
+- [ ] Shorten the protection period so that fewer accounts are affected by registrations
 
 **Why:** The behavior follows the incentive; until the pay penalty is gone, reps have a reason to work around every rule.
 
 ### Q2. A partner registers 140 accounts in one afternoon with only company names. What should your rules do?
 - [ ] Approve them all to show goodwill
-- [ ] Reject them all and suspend the partner
+- [ ] Reject them all and suspend the partner from registering for the rest of the quarter
 - [ ] Approve the first ten and ignore the rest
 - [x] Reject those without evidence of a real conversation and invite resubmission with it
 

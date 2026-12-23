@@ -32,7 +32,7 @@ Balfour's idea is general. To use it for one decision, you need the rules of thi
 
 - **Interruption.** Nobody opened the app to find you. You have to earn attention from people who were doing something else.
 - **Seconds, not minutes.** The value has to register almost immediately, usually visually.
-- **You pay per impression.** Every person shown the ad who could never buy is money spent anyway.
+- **You pay to be shown.** In most setups you are charged for impressions, so every person shown the ad who could never buy is money spent anyway.
 - **The system learns from conversions.** It needs a steady flow of them to find more buyers.
 
 Those rules produce five questions. Score each 0, 1 or 2.

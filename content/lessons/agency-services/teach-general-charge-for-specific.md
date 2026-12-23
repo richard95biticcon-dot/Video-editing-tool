@@ -113,14 +113,14 @@ List ten things you explained to prospects or clients in the past month. Tag eac
 
 ### Q2. A coach worries that publishing her full decision framework will let prospects do it themselves. Under this lesson's rule, what is the best response?
 - [ ] Publish only the first half and gate the rest behind a call
-- [x] Publish the whole framework, since applying it to one person's situation is the paid work
+- [x] Publish all of it; applying it to one person's situation is the paid work
 - [ ] Keep the framework private and publish client success stories instead
-- [ ] Publish it, but charge for every follow-up question of any kind
+- [ ] Publish it, but charge for every follow-up question of any kind, including general ones
 
 **Why:** A framework is the same for everyone, so it is Teach-class. Its application to a particular client is the diagnosis and prescription, which stay paid.
 
 ### Q3. In a free 20-minute fit call, which behavior stays on the right side of the line?
-- [x] Asking about their goals, budget range and timeline to decide whether a diagnostic makes sense
+- [x] Asking about goals, budget range and timeline to judge whether a diagnostic fits
 - [ ] Reviewing their analytics on screen share and pointing out the three biggest problems
 - [ ] Outlining the first 90 days of what you would do for them
 - [ ] Refusing to discuss the subject at all until an invoice is paid

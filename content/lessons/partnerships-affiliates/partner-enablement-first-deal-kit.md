@@ -101,9 +101,9 @@ Write item 2 of the kit now: three discovery questions a partner could ask in a 
 
 ### Q1. A new partner has had the kit for three weeks and has not named a single client to approach. What is the most useful next move?
 - [ ] Enrol them in the certification course
-- [ ] Send the full document library for more context
+- [ ] Send the full document library so they have more context
 - [ ] Raise their commission rate
-- [x] Go through their client list with them against the who-to-sell-to page
+- [x] Go through their client list with them against item 1
 
 **Why:** No named client points to a problem with item 1 or with fit, and both are resolved fastest by looking at real clients together.
 
@@ -118,7 +118,7 @@ Write item 2 of the kit now: three discovery questions a partner could ask in a 
 ### Q3. On the first co-sold call, the client warms to you and starts directing every question your way. What protects the partnership?
 - [ ] Offer the client a direct contract to simplify things
 - [ ] Stay silent for the rest of the call
-- [x] Answer the product questions, then hand the conversation and next steps back to the partner
-- [ ] Follow up with the client yourself afterwards without the partner
+- [x] Answer the product questions, then hand next steps back to the partner
+- [ ] Follow up with the client yourself afterwards and leave the partner out of it
 
 **Why:** Co-selling should strengthen the partner's standing with their own client; you supply product depth and they keep the relationship.

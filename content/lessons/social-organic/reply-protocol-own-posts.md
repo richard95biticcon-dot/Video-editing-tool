@@ -56,7 +56,7 @@ Keep a running note with three columns: the comment in the person's words, who s
 
 An **honest question** is one you want the answer to, connected to the post, that a reader can answer from experience. **Engagement bait** asks for a comment as a transaction: type a word to agree, vote with an emoji, tag three friends. Platforms have said publicly that they work against this kind of prompt, and it trains your audience to give you low-effort noise.
 
-Engagement pods, groups that agree to comment on each other's posts on a schedule, and scripted or automated comments fail for a deeper reason. They feed the platform a response from people who are not your audience, so the post is tested against the wrong crowd. They also corrupt your own numbers. If twenty comments arrive from a pod every time, you can no longer tell which posts your real readers cared about, and every decision you make from that data is a guess.
+Engagement pods, groups that agree to comment on each other's posts on a schedule, and scripted or automated comments fail for a deeper reason. They feed the platform a response from people who are not your audience, so whatever it infers about who the post is for comes from the wrong crowd. They also corrupt your own numbers. If twenty comments arrive from a pod every time, you can no longer tell which posts your real readers cared about, and every decision you make from that data is a guess.
 
 ## How to Apply It
 
@@ -108,9 +108,9 @@ Open your most recent post that received comments. Reply to every unanswered com
 - [ ] It takes too much time each day
 - [ ] The members might have fewer followers than you
 - [ ] Comments from peers never count for anything
-- [x] It shows your post to the wrong first audience and leaves you unable to read what your real readers respond to
+- [x] It makes the wrong people your post's first audience and leaves you unable to read what your real readers respond to
 
-**Why:** Pod comments come from people outside your audience, so they mislead the feed about who the post is for and make your own engagement data useless for decisions.
+**Why:** Pod comments come from people outside your audience, so they can mislead the feed about who the post is for and make your own engagement data useless for decisions.
 
 ### Q3. Which closing line is an honest question and not engagement bait?
 - [x] "If you've raised your prices this year, what did you say to existing clients?"

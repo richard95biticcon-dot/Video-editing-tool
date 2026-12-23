@@ -59,7 +59,7 @@ Answer three questions:
 2. Can someone give the program three hours a week?
 3. Do you need strangers to discover the program in order to grow it?
 
-If 1 and 2 are yes and 3 is no, run it in-house: you keep the relationships and avoid the extra fee. If 3 is yes, or you cannot staff payouts and tax paperwork, start on a network. If you answer no to 1 and 2 and no to 3, you are not ready for a program yet; go back to the lesson "Recruit Your First 25 Affiliates From People Who Already Recommend You" and build the list first.
+Read the answers in this order. If 3 is yes, start on a network. If 3 is no and both 1 and 2 are yes, run it in-house: you keep the relationships and avoid the extra fee. If 3 is no, 1 is yes and 2 is no, a network can carry the payouts and tax paperwork you cannot staff. If 1 and 3 are both no, you are not ready for a program yet; work through the lesson "Recruit Your First 25 Affiliates From People Who Already Recommend You" and build the list first.
 
 ### 3. Tracking that survives privacy limits
 
@@ -118,7 +118,7 @@ Open a blank page, list the ten fields and fill each with either the default or 
 **Why:** A cookie stays on the device where the click happened. A typed code travels with the buyer, so it works across devices and without cookies.
 
 ### Q2. You know 35 likely promoters, have a team member with a few hours a week, and do not need unknown affiliates to find you. What does the decision rule say?
-- [x] Run the program in-house with your own tracking software
+- [x] Run it in-house with your own tracking software
 - [ ] Join a network for its recruitment reach
 - [ ] Postpone the program until you have 100 names
 - [ ] Use a network now and plan to leave it within a month

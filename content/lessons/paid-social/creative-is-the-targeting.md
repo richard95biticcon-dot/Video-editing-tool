@@ -28,7 +28,7 @@ In that teaching the callout is a copy device: a way to make one ad work harder.
 
 ## The Upgrade
 
-On a platform that learns from response, the callout is also a media-buying instruction. Who responds in the first few hundred impressions shapes who receives the next few thousand. So the question changes from "does this ad have a good hook?" to "across all my live ads, which buyers have I told the system to go and find?"
+On a platform that learns from response, the callout is also a media-buying instruction. Who responds early shapes who is shown the ad next. So the question changes from "does this ad have a good hook?" to "across all my live ads, which buyers have I told the system to go and find?"
 
 Three tools make that question answerable.
 

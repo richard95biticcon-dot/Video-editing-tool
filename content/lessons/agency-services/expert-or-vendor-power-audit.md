@@ -35,7 +35,7 @@ For each of your last five deals, won or lost, give one point for every signal t
 | # | Vendor signal | Behavior to change |
 | --- | --- | --- |
 | 1 | The client set the buying steps and dates | End the first call by proposing your own next step and date |
-| 2 | The client wrote the brief and you accepted it as given | Ask to examine the problem before agreeing to the solution |
+| 2 | The client wrote the brief (their description of the job and the solution they want) and you accepted it as given | Ask to examine the problem before agreeing to the solution |
 | 3 | You gave ideas or sample work unpaid | Offer a walk-through of a past case or a paid first phase instead |
 | 4 | Price first came up in your proposal | Say your typical range or minimum aloud in the first conversation |
 | 5 | You never spoke with the person who approves the spend | Make that conversation a condition of writing anything |
@@ -47,7 +47,7 @@ For each of your last five deals, won or lost, give one point for every signal t
 
 **Scoring.** Each signal gets a total from 0 to 5 across the five deals. Rank them. The highest total is your pattern, and it is the only one you work on for the next five opportunities. If several tie, pick the lowest row number, because the earlier a signal occurs in a deal, the more of the later ones it causes.
 
-**One limit to be honest about.** Behavior can only use the power your positioning creates. If prospects have many true substitutes for you, leading the process will feel forced and some will leave. That is a specialization problem, covered in the next module; the audit still shows you where the leak is.
+**One limit to be honest about.** Behavior can only use the power your positioning creates, and positioning is what you are known for and for whom. If prospects have many true substitutes for you, leading the process will feel forced and some will leave. That is a specialization problem, covered in the next module; the audit still shows you where the leak is.
 
 ## How to Apply It
 
@@ -63,7 +63,7 @@ For each of your last five deals, won or lost, give one point for every signal t
 
 She scores five recent deals. Signal 3 totals 5: in every deal the studio sent rough concepts before being hired. Signal 4 totals 4. Signal 9 totals 3. Everything else is 2 or lower.
 
-Her instinct was to work on negotiation, signal 9. The audit says the damage starts earlier: once free concepts exist, the prospect is comparing sketches from several studios, and price becomes the tiebreaker.
+She had planned to practise negotiating, which is signal 9. The audit points to an earlier moment in the deal: once free concepts exist, the prospect is comparing sketches from several studios, and price becomes the tiebreaker.
 
 Her replacement behavior for signal 3 is one sentence and one offer:
 
@@ -91,24 +91,24 @@ Open a spreadsheet with ten rows and five columns. Fill it in for your last five
 ## Quiz
 
 ### Q1. Your audit shows signal 4 (price first appeared in the proposal) in four of five deals, and signal 9 (discounting without a scope change) in three. Which do you work on first?
-- [ ] Signal 9, because discounting costs you money directly
-- [x] Signal 4, because it scored higher and occurs earlier in the deal
+- [ ] Signal 9, because discounting is the one that costs you money directly
+- [x] Signal 4, because it scored higher and comes earlier
 - [ ] Both together, since they are both about money
 - [ ] Neither, until you have audited ten more deals
 
 **Why:** Fix the highest-scoring signal, and earlier signals tend to cause later ones. A buyer who first sees the fee in a document often responds by negotiating it.
 
 ### Q2. A prospect asks three firms, including yours, to send initial ideas before choosing. Which response fits the expert role?
-- [ ] Send your best ideas quickly so you are first in their inbox
+- [ ] Send your best ideas quickly so that yours are the first ones in their inbox
 - [ ] Decline without explanation and end the conversation
 - [ ] Send deliberately rough ideas to limit your exposure
-- [x] Offer to walk them through how you solved a similar case, and a paid first phase for thinking on their situation
+- [x] Offer a walk-through of a similar past case, plus a paid first phase
 
 **Why:** The prospect needs reassurance, and you can provide it without solving the problem unpaid. A flat refusal gives them nothing to decide with.
 
 ### Q3. You apply the replacement behaviors consistently and most prospects still insist on running their own process. What does that most likely indicate?
 - [x] Prospects see many substitutes for you, so the root issue is positioning rather than behavior
-- [ ] You need a longer capabilities deck
+- [ ] You need a longer presentation about your firm
 - [ ] The audit signals are in the wrong order
 - [ ] You should lower your minimum fee
 

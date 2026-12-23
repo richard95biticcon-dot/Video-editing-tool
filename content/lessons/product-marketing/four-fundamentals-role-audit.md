@@ -31,7 +31,7 @@ In *Loved*, Martina Lauchengco describes product marketing through four fundamen
 | **Storyteller** | Shape how the product is understood | Positioning and messaging that people can repeat |
 | **Evangelist** | Enable others to tell the story | Equipped sellers, customers, partners and analysts |
 
-Her argument is that these build on each other. Insight feeds strategy, strategy decides which story to tell, and evangelism only works when there is a story worth passing on. A team that skips the first two ends up polishing words about a product aimed at nobody in particular.
+She treats customer and market insight as the foundation for the rest. Read in order, the four form a chain: insight feeds strategy, strategy decides which story to tell, and evangelism only works when there is a story worth passing on. A team that skips the first two ends up polishing words about a product aimed at nobody in particular.
 
 ## The Upgrade
 
@@ -56,7 +56,7 @@ Work on the lowest score first. If two tie, fix the one that comes earlier in th
 
 ### The launch-asset factory
 
-The most common pattern is ambassador 0-1, strategist 0, storyteller 2, evangelist 2. You receive finished features and a date, and you produce pages, decks and emails. The work is real, but every important choice was made before you arrived.
+A pattern you will see again and again is ambassador 0-1, strategist 0, storyteller 2, evangelist 2. You receive finished features and a date, and you produce pages, decks and emails. The work is real, but every important choice was made before you arrived.
 
 Better output will not fix this. Ask for three **decision rights** instead:
 

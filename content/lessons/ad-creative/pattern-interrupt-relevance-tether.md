@@ -11,7 +11,7 @@ objectives:
   - "Apply the two-second tether rule to keep an attention-getting opening tied to the product or problem"
   - "Use a recall check to catch openings that are remembered instead of the product"
 builds_on:
-  - "Hedwig von Restorff — the isolation effect: the item that differs from its surroundings is the one remembered"
+  - "Hedwig von Restorff — the isolation effect: the item that differs from its surroundings is more likely to be remembered"
   - "Rosser Reeves — Reality in Advertising: vampire video, arresting elements that drain attention from the message"
 tags: ["hooks", "pattern-interrupt", "distinctiveness", "feed-audit", "ad-recall"]
 updated: "2026-12"
@@ -25,7 +25,7 @@ Standing out is a property of the feed, not of your ad. An opening only interrup
 
 Two ideas pull in opposite directions here.
 
-In the 1930s the psychologist Hedwig von Restorff showed that when one item in a set differs from the rest, that item is the one people remember. It is known as the isolation effect, or the von Restorff effect. The practical reading for advertisers is simple: be the odd one out.
+In the 1930s the psychologist Hedwig von Restorff showed that when one item in a set differs from the rest, that item tends to be remembered better than the others. It is known as the isolation effect, or the von Restorff effect. The practical reading for advertisers is simple: be the odd one out.
 
 Rosser Reeves, in *Reality in Advertising*, described the cost of chasing that. He used the term vampire video for striking elements in a commercial that draw attention to themselves and away from the selling message. The audience recalls the stunt and not the claim. His reading: anything in the ad that is not carrying the message is competing with it.
 

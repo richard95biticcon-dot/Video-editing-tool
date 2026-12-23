@@ -67,7 +67,7 @@ Keep a shared spreadsheet with dropdowns for source and medium, text fields for 
 
 ### Rule 5: never tag internal links
 
-A UTM on a link from one page of your site to another tells the analytics tool that a new visit has started from that source. The visitor's real origin, the ad or email that brought them, can be replaced by your own homepage banner. Use your tool's internal promotion or event tracking for on-site banners instead.
+A UTM on a link from one page of your site to another can tell the analytics tool that the visitor has just arrived from that source. The visitor's real origin, the ad or email that brought them, can be replaced by your own homepage banner. Use your tool's internal promotion or event tracking for on-site banners instead.
 
 ### The health metric
 

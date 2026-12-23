@@ -22,7 +22,7 @@ Spend is recorded the day it happens. The sales it produces trickle in for days 
 
 ## The Baseline
 
-Most analytics tools offer a time-to-conversion report. It groups purchases by how many days passed between a person's first recorded visit or ad click and their order: same day, one day, two to seven days, and so on.
+Many analytics and ad tools offer a time-to-conversion report. It groups purchases by how many days passed between a person's first recorded visit or ad click and their order: same day, one day, two to seven days, and so on.
 
 Marketers typically look at it once, note that a share of buyers take more than a week, and draw a general conclusion that patience is needed. The report is treated as a description of customers. It rarely changes what anyone does on a Monday morning when last week's campaign shows a poor return.
 

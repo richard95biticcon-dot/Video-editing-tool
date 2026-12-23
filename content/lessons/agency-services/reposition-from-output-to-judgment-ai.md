@@ -116,9 +116,9 @@ Pick your largest revenue line. Write the brief a typical client would give, run
 ## Quiz
 
 ### Q1. A design studio's social media graphics line has an execution share of about 80%. There is no measurable outcome the studio controls, and clients know what they want. They simply do not want to make the graphics themselves. Which response fits?
-- [ ] Wrap the work in a performance guarantee
+- [ ] Wrap the work in a performance guarantee tied to the client's follower growth
 - [ ] Move upstream and sell brand strategy instead
-- [x] Productize it at a lower fixed price with AI-assisted production and human review
+- [x] Productize it at a lower fixed price, with human review
 - [ ] Keep the current price and avoid mentioning AI
 
 **Why:** Questions 1 and 2 are both no, and demand for the output remains, so the third response applies. Lower price, far fewer hours, margin protected.
@@ -127,14 +127,14 @@ Pick your largest revenue line. Write the brief a typical client would give, run
 - [ ] Offer the guarantee anyway to stand out from competitors
 - [x] Not tie fees to that outcome until it controls or can agree the key inputs in writing
 - [ ] Abandon accountability as a response for all clients
-- [ ] Guarantee open rates instead, since they are easier to move
+- [ ] Offer it on a three-month trial and see how the rate moves before deciding
 
 **Why:** Accountability only works where you control enough of the inputs. Without that, you are accepting risk for decisions the client makes.
 
-### Q3. Why should the brief test use the standard "acceptable to the client" instead of "as good as our work"?
-- [ ] Because AI output is always as good as agency work
-- [ ] Because clients cannot tell good work from bad
-- [ ] Because your own standard is too low
-- [x] Because buyers switch when the cheaper option is good enough for their purpose, not when it matches you
+### Q3. You run the brief test on one service line. The AI version is clearly weaker than what you ship, but when you show it to two clients, both say they would use it as it is. How should you read the test?
+- [ ] The line is safe, because the gap in quality is obvious to you
+- [ ] The line is safe for now, so rerun the test when the tools improve
+- [ ] The test is inconclusive until the AI version matches your work
+- [x] The line is exposed, because the clients' standard decides
 
-**Why:** Exposure is about the buyer's decision. Measuring against your own quality bar understates how much of the line is at risk.
+**Why:** Exposure is about the buyer's decision. Buyers switch when the cheaper option is good enough for their purpose, so measuring against your own quality bar understates how much of the line is at risk.

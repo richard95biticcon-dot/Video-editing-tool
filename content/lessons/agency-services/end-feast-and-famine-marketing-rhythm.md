@@ -40,11 +40,11 @@ The fix is a **thermostat rule**. A thermostat keeps the heating running and cha
 
 **Fixed:** a protected weekly marketing block, with a floor you would keep in your busiest week of the year. Booked like a client meeting, with a named activity, not "do marketing".
 
-**Variable:** read one number, your **booked weeks ahead** (weeks of confirmed work for your delivery capacity), and set the two controls. The bands below are starting points; set your own from your sales cycle.
+**Variable:** read one number, your **booked weeks ahead** (how many weeks of confirmed work fill your delivery capacity before a new client could start), and set the two controls. The bands below are starting points; set your own from your sales cycle.
 
 | Booked weeks ahead | Qualification setting | Price setting for new work |
 | --- | --- | --- |
-| Less than one sales cycle | Standard criteria; consider smaller first engagements inside your niche | Standard fees; no discounting outside the niche |
+| Less than one sales cycle | Standard criteria; consider smaller first engagements inside your niche | Standard fees; no discounting to win work outside the niche |
 | One to two sales cycles | Standard criteria | Standard fees |
 | More than two sales cycles | Strict: raise the minimum engagement, take only best-fit work, quote later start dates | Raise fees for new clients |
 
@@ -72,13 +72,13 @@ Revenue is a lagging indicator; by the time it drops, the cause is months old. T
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledger and Ladle is a two-person fractional finance practice serving independent restaurant groups. Engagements run six months at $4,500 a month, and the partners can serve eight clients. Their sales cycle is about seven weeks.
+*Hypothetical business; numbers are illustrative.* Mosswood IT is a two-person practice that acts as the outsourced IT department for independent accounting firms. Engagements run six months at $4,500 a month, and the partners can serve eight clients. Their sales cycle is about seven weeks.
 
-In spring they had eight clients and stopped everything except delivery. In September three engagements ended within a month. With nothing in the pipeline, they took a catering company and a brewery at a discount, both outside their focus.
+In spring they had eight clients and stopped everything except delivery. In September three engagements ended within a month. With nothing in the pipeline, they took a florist chain and a print shop at a discount, both outside their focus.
 
-They install the rule. The floor is a three-hour block on Tuesday morning: one partner sends ten personal notes to restaurant operators and referral partners, the other writes one short piece on restaurant margins. The bands, based on a seven-week cycle: under 7 booked weeks is low, 7 to 14 is normal, over 14 is high.
+They install the rule. The floor is a three-hour block on Tuesday morning: one partner sends ten personal notes to accounting firm partners and referral sources, the other writes one short piece on a recurring IT problem in accounting firms. The bands, based on a seven-week cycle: under 7 booked weeks is low, 7 to 14 is normal, over 14 is high.
 
-In February the dashboard reads: 4 of 4 blocks completed, 5 qualified conversations, 3 proposals out, 17 booked weeks ahead. The old habit says to stop marketing. The rule says the block continues and the settings change: the minimum engagement rises from three locations to five, new clients are quoted $5,200 a month, and start dates are offered for May. Two prospects accept the wait. One declines and is referred to a bookkeeper the partners trust.
+In February the dashboard reads: 4 of 4 blocks completed, 5 qualified conversations, 3 proposals out, 17 booked weeks ahead. The old habit says to stop marketing. The rule says the block continues and the settings change: the minimum engagement rises from firms of twenty staff to firms of thirty-five, new clients are quoted $5,200 a month, and start dates are offered for June, when the booked work runs out. Two prospects accept the wait. One declines and is referred to a solo technician the partners trust.
 
 ## Common Mistakes
 
@@ -96,23 +96,23 @@ Open your calendar and create a recurring weekly appointment for your marketing 
 
 ### Q1. You are booked solid for the next four months and your sales cycle is six weeks. According to the thermostat rule, what changes?
 - [ ] Marketing pauses until two projects finish
-- [x] Marketing continues unchanged while you raise your minimum engagement and your fees for new clients
+- [x] The block stays; minimum engagement and fees for new clients go up
 - [ ] Marketing doubles to take advantage of momentum
-- [ ] You accept every inquiry and hire to cover the extra work
+- [ ] You accept every qualified inquiry and hire quickly to cover the extra delivery work
 
 **Why:** The marketing block is the fixed element. High demand is handled by tightening qualification and raising price, which keeps the pipeline alive without overloading delivery.
 
 ### Q2. A consultant says, "I will market properly once this big project ends." What is the most likely consequence?
 - [ ] No consequence, because current clients will refer new ones in time
-- [ ] Revenue falls immediately
-- [ ] Qualification becomes stricter
-- [x] A gap appears roughly one sales cycle after the project ends, followed by pressure to accept poor-fit work
+- [ ] A short dip that a burst of extra marketing in the first week will close
+- [ ] Revenue holds, because proposals sent after the project will close within days
+- [x] An empty stretch of about one sales cycle once the project ends, and pressure to take poor-fit work
 
 **Why:** New clients arrive a sales cycle after the marketing that produced them, so starting when the project ends guarantees an empty stretch and weak negotiating position.
 
 ### Q3. Which dashboard reading is the earliest warning that famine is coming?
 - [x] Marketing blocks completed in the last four weeks drops to one
-- [ ] Last quarter's revenue is lower than the quarter before
+- [ ] Last quarter's revenue comes in lower than the quarter before it, for the second time
 - [ ] A client pays an invoice late
 - [ ] Booked weeks ahead is above two sales cycles
 

@@ -60,7 +60,7 @@ Price comes before headcount because a fee change is reversible and tests whethe
 7. **Apply the table** at each intake. Do not decide case by case.
 
 ```text
-Thanks for getting in touch. Our [month] intake is full.
+Good to hear from you. Our [month] intake is full.
 The next start date is [date], and [number] places are open.
 A deposit of [amount] holds a place. It is credited to your first
 invoice and fully refundable until [date].
@@ -102,14 +102,14 @@ Write your availability line and your waitlist reply using your real numbers: ne
 
 ### Q2. A consultant has free capacity next month but wants to write "only two places left" on her site to speed up decisions. What is the right call?
 - [ ] Fine, because every marketer uses urgency
-- [x] Do not publish it; state true availability and the real next start date
-- [ ] Fine, as long as she takes only two clients from that page
+- [x] State her true availability and the real next start date
+- [ ] Fine, as long as she then takes only two clients through that page
 - [ ] Publish it but remove it after a week
 
 **Why:** Scarcity must describe actual capacity. A false limit is deceptive and also corrupts the demand signal the waitlist exists to provide.
 
 ### Q3. After a fee increase, new deposits fall from five per intake to two and the wait drops inside your maximum. How should you read this?
-- [ ] The increase failed and should be reversed immediately
+- [ ] The increase cost you three deposits an intake and should be reversed
 - [ ] Demand has collapsed and you should discount
 - [x] The price is now balancing demand with capacity, so hold it
 - [ ] You should raise again at once to test the ceiling

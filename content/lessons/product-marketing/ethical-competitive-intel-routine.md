@@ -37,7 +37,7 @@ Rank by one question: does this show what the competitor committed money or engi
 | 1 | Pricing and packaging pages | Who they are targeting and what they think is valuable |
 | 2 | Release notes and documentation | What was actually shipped, and its limits |
 | 3 | Customer reviews, read for the middling ratings | What buyers praise and resent in their own words |
-| 4 | Job postings | Where they are investing six to twelve months out |
+| 4 | Job postings | Where they plan to invest over the coming months |
 | 5 | Public statements: talks, interviews, filings where they exist | Stated strategy, to be checked against ranks 1 to 4 |
 | 6 | Marketing posts and adverts | The message they are testing this month |
 

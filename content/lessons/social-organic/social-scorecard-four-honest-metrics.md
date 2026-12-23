@@ -22,7 +22,7 @@ Totals such as followers and likes mostly tell you how many people saw something
 
 ## The Baseline
 
-Analytics author Avinash Kaushik argued in his article *Best Social Media Metrics* that social activity should be judged by four measures, each calculated per post rather than as a running total:
+Analytics author Avinash Kaushik argued in his article *Best Social Media Metrics* that social activity should be judged by four measures, the first three calculated per post rather than as running totals:
 
 - **Conversation rate**: comments or replies per post. Are you starting discussion?
 - **Amplification rate**: shares or reposts per post. Are people passing your content to their own networks?

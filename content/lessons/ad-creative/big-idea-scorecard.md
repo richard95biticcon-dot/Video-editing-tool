@@ -22,7 +22,7 @@ Production is the expensive part of an ad, and most teams decide what to produce
 
 ## The Baseline
 
-In *Ogilvy on Advertising*, David Ogilvy argues that a campaign without a big idea passes unnoticed, however well it is made. He also concedes that big ideas are hard to recognize, and offers five questions he asked himself when looking at one:
+In *Ogilvy on Advertising*, David Ogilvy argues that a campaign without a big idea passes unnoticed, however well it is made. To help recognize one, he offers five questions he asked himself:
 
 1. Did it make him gasp when he first saw it?
 2. Did he wish he had thought of it himself?

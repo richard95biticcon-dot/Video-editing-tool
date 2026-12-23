@@ -22,7 +22,7 @@ An angle is the reason to care that an ad is built on. Most accounts run out of 
 
 ## The Baseline
 
-John Caples spent decades writing mail-order advertising where every ad could be judged by the orders it produced. In *Tested Advertising Methods* he reports the lesson those counts taught him: the appeal an ad is built on decides far more of the result than the skill of the wording. Two ads for the same product, in the same publication, at the same size, could differ many times over in sales because one was built on the right appeal and the other was not.
+John Caples spent decades writing and testing direct-response advertising, where an ad could be judged by the replies and orders it produced. In *Tested Advertising Methods* he reports the lesson those counts taught him: the appeal an ad is built on decides far more of the result than the skill of the wording. Two ads for the same product, in the same publication, at the same size, could differ many times over in sales because one was built on the right appeal and the other was not.
 
 The practical consequence is a change in where you spend effort. Polishing sentences inside a weak appeal is low-value work. Finding a stronger appeal is high-value work, and you only find it by trying several.
 

@@ -67,11 +67,11 @@ List every distinct next problem you heard. For each one record:
 
 ### 3. The shortlist
 
-Take the top three scores. For each, write the problem in a customer's words, the score, what they did about it, and the offer type it suggests. A problem that happens once points to an upsell. A problem that comes back on its own points to continuity.
+Take the top three scores. For each, write the problem in a customer's words, the score, what they did about it, and the offer type it suggests. A problem that happens once points to an upsell: one more purchase offered to someone who has already bought. A problem that comes back on its own points to continuity: an offer paid for on a repeating schedule.
 
 ## How to Apply It
 
-1. **Pull a list of buyers from 30 to 60 days ago** and invite fifteen to a short call. Expect about half to agree.
+1. **Pull a list of buyers from 30 to 60 days ago** and invite about twenty to a short call. Not everyone will agree; keep inviting until 8 to 12 calls are booked.
 2. **Run the five questions.** Keep each call to fifteen minutes. Take notes in their wording.
 3. **After the last call, list every next problem** on its own line and merge duplicates.
 4. **Count frequency and assign urgency** using the evidence table, not your gut.
@@ -87,8 +87,8 @@ What she hears, scored:
 | Next problem, in buyers' words | Frequency | Avg urgency | Score | What they did |
 | --- | --- | --- | --- | --- |
 | "The first herbs finished and I had nothing to replant" | 7 | 3 | 21 | Five bought seeds and soil elsewhere; two let the kit sit empty |
-| "My seedlings went tall and floppy" | 5 | 3 | 15 | Four bought a clip-on grow light from a marketplace |
-| "I wasn't sure when to cut the basil" | 6 | 1 | 6 | Nothing; a couple searched online |
+| "My seedlings went tall and floppy" | 5 | 3 | 15 | Four bought a clip-on grow light from a marketplace; one threw the seedlings out and stopped |
+| "I wasn't sure when to cut the basil" | 6 | 1 | 6 | Nothing; they guessed |
 | "I'd like it to match my kitchen" | 1 | 1 | 1 | Nothing |
 
 The oak version, her original plan, scores 1. One person mentioned looks and did nothing about it.

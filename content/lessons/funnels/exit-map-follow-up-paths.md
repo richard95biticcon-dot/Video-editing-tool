@@ -70,7 +70,7 @@ You [what they did] on [day], and [the step they did not take].
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Steady Paws offers in-home dog training in one city. Its funnel: a short guide on lead pulling, a booking page for a free 20-minute assessment call, then a six-session package at $540.
+*Hypothetical business; numbers are illustrative.* Fernhill Tutors offers in-home maths tutoring for teenagers in one city. Its funnel: a short guide on exam nerves, a booking page for a free 20-minute assessment call, then a six-session package at $540.
 
 The owner lists exits and last month's counts:
 
@@ -85,9 +85,9 @@ The owner lists exits and last month's counts:
 
 No row has all five cells. Coverage is 0 of 6.
 
-Closest to the money with real volume is the call that ended without a sale, so that row is built first. Channel: email, then one text because the owner already has permission from the booking form. First message, sent the same evening: a written summary of what was observed on the call, the one exercise to try this week, and a link to reserve a start date. A second message on day three asks whether the exercise helped. A third on day eight offers a single paid session as a smaller start. Stop condition: a purchase, any reply, or three messages.
+Closest to the money with real volume is the call that ended without a sale, so that row is built first. Channel: email, then one text because the owner already has permission from the booking form. First message, sent the same evening: a written summary of what was discussed on the call, one practice exercise for the student to try this week, and a link to reserve a start date. A second message on day three asks whether the exercise helped. A third on day eight offers a single paid session as a smaller start. Stop condition: a purchase, any reply, or three messages.
 
-The missed-call row follows a week later: a text within ten minutes of the missed slot with a rebooking link, one email the next morning, then stop. The out-of-area row gets a single message with the lead-pulling guide and a suggestion to look for a certified trainer nearby. Coverage moves to 3 of 6 in a fortnight.
+The missed-call row follows a week later: a text within ten minutes of the missed slot with a rebooking link, one email the next morning, then stop. The out-of-area row gets a single email, sent the same day, with the exam-nerves guide and a suggestion to look for a qualified tutor nearby. Coverage moves to 3 of 6 in a fortnight.
 
 ## Common Mistakes
 
@@ -104,7 +104,7 @@ Draw the six-column table on one page: exit, people last month, channel, first m
 ## Quiz
 
 ### Q1. Your exit map shows four uncovered rows: unused lead magnet (300 people a month), abandoned checkout (45), missed sales call (12) and declined applicants (8). Which do you build first?
-- [ ] Unused lead magnet, because it has the most people
+- [ ] Unused lead magnet, because 300 people a month is far more than every other row combined
 - [x] Abandoned checkout, because it is closest to the sale and has meaningful volume
 - [ ] Declined applicants, because nobody else follows up with them
 - [ ] All four at once with a shared three-email sequence
@@ -112,7 +112,7 @@ Draw the six-column table on one page: exit, people last month, channel, first m
 **Why:** The rule is closest to the money with the most people leaving through it. Abandoned checkout sits one step from revenue and has far more traffic than the missed-call row.
 
 ### Q2. A row reads: channel email, first message written, three emails over a week, stop condition blank. How should it be scored?
-- [ ] Covered, since the messages exist
+- [ ] Covered, since the channel, message and timing all exist
 - [ ] Half covered
 - [ ] Covered once open rates are known
 - [x] Not covered until the stop condition is defined

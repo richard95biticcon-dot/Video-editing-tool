@@ -20,8 +20,8 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Whatever is already selected when a customer arrives is the option most of them will leave with. That makes a
-default the strongest single piece of choice architecture you control, and the easiest to abuse. Set it to what
+Whatever is already selected when a customer arrives gets chosen far more often than the same option left
+unselected. That makes a default one of the strongest pieces of choice architecture you control, and the easiest to abuse. Set it to what
 a well-informed customer would have picked anyway, let them change it in one step, and watch for signs that you
 guessed wrong.
 
@@ -34,15 +34,15 @@ Eric Johnson and Daniel Goldstein showed how large the effect can be. They compa
 organ donation consent was recorded. Where people had to opt in, recorded consent was low. Where consent was
 presumed unless a person opted out, recorded consent was very high. Similar populations ended up with very
 different numbers because of what happened when nobody did anything. One caveat belongs with this study:
-it measured recorded consent, not the number of transplants, which depends on much more than a form.
+its famous gap is in recorded consent, not in transplants carried out, which depend on much more than a form.
 
-In *Nudge*, Richard Thaler and Cass Sunstein treat defaults as the most powerful tool a choice architect has.
+In *Nudge*, Richard Thaler and Cass Sunstein treat defaults as one of the most powerful tools a choice architect has.
 The usual explanations are three: changing takes **effort**, the default reads as a **recommendation** from
 whoever set it, and giving up the default feels like a **loss**.
 
 ## The Upgrade
 
-The research proves defaults work. It leaves three practical questions to you: which option to pre-select, how
+The research shows that defaults work. It leaves three practical questions to you: which option to pre-select, how
 hard it should be to change, and how to know you got it wrong. Here is a rule for each.
 
 ### 1. The informed-chooser test

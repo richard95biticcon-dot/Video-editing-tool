@@ -25,7 +25,7 @@ Product marketing sits upstream of revenue, so the numbers leadership cares abou
 
 Objectives and key results (OKRs) came out of Andy Grove's management practice at Intel. John Doerr learned the method there, carried it to the companies he backed, and explained it in *Measure What Matters*.
 
-The method has two parts. An **objective** is a qualitative statement of what you want to achieve: short, directional, worth caring about. **Key results** are the handful of measurable outcomes that would prove the objective was reached. A key result describes an outcome, not a task: "ship the battlecard" is work, while "win rate against Competitor X rises" is a result. Doerr stresses keeping the set small, making it visible to everyone, and reviewing it on a regular rhythm rather than once a year.
+The method has two parts. An **objective** is a qualitative statement of what you want to achieve: short, directional, worth caring about. **Key results** are the handful of measurable outcomes that would prove the objective was reached. As the method is usually taught today, a good key result describes an outcome, not a task: "ship the battlecard" is work, while "win rate against Competitor X rises" is a result. Doerr stresses keeping the set small, making it visible to everyone, and reviewing it on a regular rhythm rather than once a year.
 
 ## The Upgrade
 

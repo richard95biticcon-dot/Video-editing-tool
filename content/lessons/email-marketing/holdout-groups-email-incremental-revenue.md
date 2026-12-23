@@ -18,13 +18,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Your email platform credits a sale to an email whenever a buyer clicked it first. It cannot tell you whether that buyer would have purchased without the email. The only way to find out is to not send it to some people and compare. The difference between the two groups is what email added; everything else was going to happen anyway.
+Your email platform typically credits a sale to an email whenever a buyer clicked it first. It cannot tell you whether that buyer would have purchased without the email. The only way to find out is to not send it to some people and compare. The difference between the two groups is what email added; everything else was going to happen anyway.
 
 ## The Baseline
 
 Direct mailers have long kept a control group: a random slice of the mailing list that does not receive the piece. Because the slice is chosen at random, it resembles the mailed group in every way except one. When the campaign ends, any gap in purchases between the two groups can be credited to the mailing with far more confidence than a count of coupon redemptions allows.
 
-The practice carried over to email, but few small senders use it. Attribution reports are built in, look precise, and always flatter the channel.
+The practice carried over to email, but few small senders use it. Attribution reports are built in, look precise, and tend to flatter the channel.
 
 ## The Upgrade
 

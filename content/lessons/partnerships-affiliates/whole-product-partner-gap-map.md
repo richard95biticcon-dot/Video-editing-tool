@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A buyer does not want your product. They want the result, and the result usually needs things you do not sell: setup, data moved over, a connection to another system, someone trained to run it. Every one of those missing pieces is a reason to say "not yet". Partners are how you supply the pieces without becoming a company that does everything badly.
+Between signing with you and getting the result they paid for, your buyer has to cross steps you do not sell: setup, data moved over, a connection to another system, someone trained to run it. Every one of those missing pieces is a reason to say "not yet". Partners are how you supply the pieces without becoming a company that does everything badly.
 
 ## The Baseline
 
@@ -48,7 +48,7 @@ For each painful or missing step, answer three questions.
 | Can an existing partner do it better than you could within the next six months? | Lean partner |
 | Would the buyer accept a second vendor for this step? | Partner is allowed |
 
-**Decision rule:** build only when the first answer is yes. Partner when the first is no and the other two are yes. If the buyer will *not* accept a second vendor and the step is not core, keep one face to the customer: resell or white-label a partner's work under your contract.
+**Decision rule:** build only when the first answer is yes. Partner when the first is no and the other two are yes. If the buyer will *not* accept a second vendor and the step is not core, keep one face to the customer: resell or white-label a partner's work under your contract. If the step is not core and no partner can do it well yet, cover it with the cheapest stopgap you can run, such as a checklist or a paid setup call, and ask again in six months.
 
 ### 3. Match the gap to a partner type
 
@@ -91,9 +91,9 @@ Tagging 20 lost deals: nine cite the point-of-sale connection, six say some vers
 
 The three questions on the top gap: sales-data connection is not what makes Stocktide different (ordering logic is), the point-of-sale vendors already offer partner connections, and buyers already live with both systems. Verdict: **integration partner**, starting with the two point-of-sale systems named most often in lost deals.
 
-The second gap, data entry, gets a different answer. It is not core, and local restaurant bookkeepers already hold supplier invoices. But owners told the founder they do not want to hire someone else. So Stocktide sells a fixed-price setup package under its own name and subcontracts it to two bookkeeping firms: a **service partner**, white-labelled.
+Recruiting goes to that gap alone this quarter. The second gap, data entry, is next in line and gets a different answer. It is not core, and local restaurant bookkeepers already hold supplier invoices. But owners told the founder they do not want to hire someone else. So Stocktide sells a fixed-price setup package under its own name and subcontracts it to two bookkeeping firms: a **service partner**, white-labelled.
 
-Recipe-building stays in-house. It feeds the ordering logic, so it is core.
+Recipe-building stays in-house. It feeds the ordering logic, so it is core. Staff training is missing too, but no lost deal named it, so it waits.
 
 ## Common Mistakes
 
@@ -111,16 +111,16 @@ Take one target customer type. Write the steps between signing and result down t
 
 ### Q1. Your gap map shows a missing step that is not core to your difference, that a specialist firm already does well, but buyers say they refuse to manage another vendor. What fits the decision rule?
 - [ ] Build it in-house so you control the experience
-- [ ] Refer buyers to the specialist and let them contract directly
+- [ ] Refer buyers to the specialist and let them sign a contract with it directly
 - [x] Resell or white-label the specialist's work under your own contract
 - [ ] Leave the gap and target buyers who do not mind
 
 **Why:** The step is not core and a partner does it better, so building wastes effort; the buyer's refusal of a second vendor means the partner should sit behind your contract.
 
 ### Q2. You have five gaps. Which one should you recruit a partner for first?
-- [x] The one that most of your recent lost or stalled deals trace back to
+- [x] The one most of your recent lost or stalled deals trace back to
 - [ ] The one with the best-known potential partner
-- [ ] The one your product team finds most interesting
+- [ ] The one your product team finds the most interesting to work on
 - [ ] The one that appears earliest in the buyer's path
 
 **Why:** A gap matters in proportion to the revenue it blocks, and lost-deal reasons are the most direct evidence of that.

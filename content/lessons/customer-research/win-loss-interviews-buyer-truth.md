@@ -30,11 +30,11 @@ Done well, it is the closest look most companies get at a full evaluation, becau
 
 Most programs fail in three predictable ways. Each has a specific fix.
 
-**Failure 1: the logged reason stands in for the buyer's account.** A lost-reason field is filled in quickly, by someone with a stake, from a short list of options. Price is the easiest thing for a buyer to say and for a seller to hear, so it gets logged most. Fix: treat the logged reason as a hypothesis and record it *before* the interview so you can compare.
+**Failure 1: the logged reason stands in for the buyer's account.** A lost-reason field is filled in quickly, by someone with a stake, from a short list of options. Price is the easiest thing for a buyer to say and for a seller to hear, so it tends to be over-logged. Fix: treat the logged reason as a hypothesis and record it *before* the interview so you can compare.
 
 **Failure 2: the salesperson runs the interview.** Buyers stay polite with the person they turned down, and that person hears the answers defensively. Fix: the interviewer is someone who was not on the deal — a marketer, a founder from another part of the business, or an outside party — and the invitation says plainly that nobody will try to reopen the sale.
 
-**Failure 3: no-decision deals are left out.** Deals that end with the buyer staying as they are often outnumber losses to a named rival, yet they get filed as timing and forgotten. Fix: a third category with its own questions, because the competitor there is the status quo.
+**Failure 3: no-decision deals are left out.** Deals that end with the buyer staying as they are can outnumber losses to a named rival, yet they get filed as timing and forgotten. Fix: a third category with its own questions, because the competitor there is the status quo.
 
 ### The neutral-interviewer guide
 
@@ -121,7 +121,7 @@ Export the last ten closed deals with their logged reasons. Sort them into won, 
 - [ ] Count it as a loss to price
 - [ ] Wait a year and interview them if they come back
 
-**Why:** The status quo beat you, and it is often your largest competitor. Its reasons differ from losses to a rival and need their own questions.
+**Why:** The status quo beat you, and it can be your largest competitor. Its reasons differ from losses to a rival and need their own questions.
 
 ### Q3. The mismatch rate on your won deals is high. What does that most likely mean?
 - [ ] Your sales team is closing deals it should not

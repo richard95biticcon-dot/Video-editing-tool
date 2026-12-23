@@ -54,7 +54,7 @@ A one-word reply is fine.
 
 ### 3. Lagged conversion
 
-**Lagged conversion = sales in a period from leads older than 90 days, divided by all sales in that period.** If it is 30 percent, nearly a third of your revenue comes from people a two-week report would have written off.
+**Lagged conversion = sales in a period from leads older than 90 days, divided by all sales in that period.** If it is 30 percent, nearly a third of your sales come from people a two-week report would have written off.
 
 Use it for one decision rule: **do not judge a lead source, or delete a lead, until it has aged past your typical buying cycle.** A source with a poor two-week close rate and a strong lagged conversion is a good source with slow buyers.
 
@@ -72,14 +72,14 @@ Where the line is: long-game follow-up is welcome only while it is useful and ea
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fenwick & Row remodels kitchens, with projects averaging $48,000. Leads arrive through a budget-planner download. The current process is three emails and two calls in ten days, after which leads are marked cold. The owner believes the paid social campaign "does not work" because only 2 of 60 leads signed within a month.
+*Hypothetical business; numbers are illustrative.* Fenwick & Row converts vans into campervans, with builds averaging $48,000. Leads arrive through a layout-planner download. The current process is three emails and two calls in ten days, after which leads are marked cold. The owner believes the paid social campaign "does not work" because only 2 of 60 leads signed within a month.
 
-He checks the last 20 signed contracts. The middle value from enquiry to contract is 140 days. Seven of the 20 came from leads older than 90 days, all of whom had phoned back on their own. Lagged conversion is 35 percent, earned with no nurture at all.
+He checks the last 20 signed contracts. The middle value from enquiry to contract is 140 days. Twelve of the 20 came from leads older than 90 days, all of whom had phoned back on their own. Lagged conversion is 60 percent, earned with no nurture at all.
 
 He builds the path:
 
-- **Rhythm:** one email every second Thursday, each covering a single decision, such as cabinet lead times or how to live through a remodel.
-- **Hand-raises:** alternating between a reply prompt ("Reply MEASURE and we will book a free measure-up") and a one-click link reading "We are aiming to start within six months", which tags the lead and alerts the design consultant.
+- **Rhythm:** one email every second Thursday, each covering a single decision, such as which base van to buy or whether to fit a fixed bed.
+- **Hand-raises:** alternating between a reply prompt ("Reply VISIT and we will book a workshop visit") and a one-click link reading "We are aiming to start a build within six months", which tags the lead and alerts the design consultant.
 - **Check-in:** every 60 days, the two-line plain-text email.
 - **Playbook:** the consultant replies personally within one working day.
 
@@ -117,7 +117,7 @@ Pull your last ten sales and write the number of days from first contact to purc
 
 ### Q3. Which line is a hand-raise as the lesson defines it?
 - [x] "Reply with the word QUOTE and I will send the next steps."
-- [ ] "Book your 60-minute strategy session here."
+- [ ] "Book your free 60-minute strategy session with our team here."
 - [ ] "Buy now and save 15 percent until Friday."
 - [ ] "Read our latest five blog posts."
 

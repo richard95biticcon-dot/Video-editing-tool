@@ -20,15 +20,15 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Every growth engine follows the same shape: slow start, steep climb, flat top. The only time you can comfortably pay for the next engine is during the steep part of the current one, which is exactly when starting something new feels least necessary. So you need a trigger that fires before revenue tells you, and a way to choose a next move close enough to succeed.
+Every growth engine follows the same shape: slow start, steep climb, flat top. The only time you can comfortably pay for the next engine is during the steep part of the current one, which is exactly when starting something new feels least necessary. You need a trigger that fires before revenue does, and a next move close enough to succeed.
 
 ## The Baseline
 
 Two frameworks cover this ground.
 
-**The three horizons.** In *The Alchemy of Growth*, Mehrdad Baghai, Stephen Coley and David White argue that a company which keeps growing manages three kinds of work at once. Horizon one is the core business that produces today's profit and must be extended and defended. Horizon two is the set of emerging businesses that are growing fast and will become the core later. Horizon three is a handful of small options that may or may not turn into anything. Their central point is concurrency: all three need attention now, because a horizon-two business cannot be conjured the year the core stalls.
+**The three horizons.** In *The Alchemy of Growth*, Mehrdad Baghai, Stephen Coley and David White argue that a company which keeps growing manages three kinds of work at once. Horizon one is the core business that produces today's profit and must be extended and defended. Horizon two is the set of emerging businesses that are growing fast and will become the core later. Horizon three is a handful of small options that may or may not turn into anything. All three need attention now, because a horizon-two business cannot be conjured the year the core stalls.
 
-**The Ansoff matrix.** Igor Ansoff laid out four routes to growth on a simple grid of existing or new products against existing or new markets: sell more of what you have to the people you already serve (market penetration), take the existing product to a new market (market development), build a new product for the existing market (product development), or do both at once (diversification). The further a move sits from what you already know, the more risk it carries.
+**The Ansoff matrix.** Igor Ansoff laid out four routes to growth on a simple grid of existing or new products against existing or new markets: sell more of what you have to the people you already serve (market penetration), take the existing product to a new market (market development), build a new product for the existing market (product development), or do both at once (diversification).
 
 ## The Upgrade
 
@@ -36,7 +36,7 @@ The horizons tell you to work on the future now; Ansoff tells you what the optio
 
 ### Tool 1: the flattening check
 
-Revenue is a lagging signal. By the time it dips, cash for a new engine is tight and morale is low. Check these four leading signs every quarter instead:
+Revenue is a lagging signal. By the time it dips, cash for a new engine is tight. Check these four leading signs every quarter instead:
 
 | Sign | How to see it |
 | --- | --- |
@@ -49,7 +49,7 @@ Revenue is a lagging signal. By the time it dips, cash for a new engine is tight
 
 ### Tool 2: the carry-over score
 
-Ansoff's grid has two axes. For a small business the grid needs a third: the channel, since a channel you already run well is an asset as real as a product. Score every candidate move by counting what carries over:
+Ansoff's grid has two axes. A small business needs a third, the channel, since one you already run well is a real asset. Score every candidate move by counting what carries over:
 
 ```text
 CARRY-OVER SCORE (1 point each)
@@ -61,13 +61,13 @@ CARRY-OVER SCORE (1 point each)
 
 Highest score is nearest. In practice the order usually comes out like this:
 
-1. **New channel, same product, same customers' kind** (score 3). The shortest step. Only the route to market is new.
+1. **New channel, same product, same customers** (score 3). The shortest step. Only the route to market is new.
 2. **New product for the customers you already have** (score 2 to 3). You keep the relationship and the channel but must build and deliver something.
 3. **New product for new customers** (score 0 to 1). The longest step. Treat it as a horizon-three option and fund it at test size only.
 
 Taking the existing product to a neighbouring customer group sits between the first two: nothing to build, but a buyer you must learn.
 
-**Funding rule.** Once the trigger fires, reserve a fixed slice of growth time and budget (a tenth to a fifth is a reasonable starting range) for the nearest move, and protect it for two quarters. Judge it by whether it passes its tests, not by whether it out-earns the core yet.
+**Funding rule.** Once the trigger fires, reserve a fixed slice of growth time and budget (a tenth to a fifth is a reasonable starting range) for the nearest move, and protect it for two quarters. Judge it by whether it passes its tests, not by whether it out-earns the core.
 
 ## How to Apply It
 
@@ -100,14 +100,12 @@ Three of four. The trigger has fired while revenue is still rising.
 | Taproom ordering add-on for current customers | 1 | 0 | 1 | 0 | 2 |
 | Inventory software for restaurants | 0 | 0 | 0 | 0 | 0 |
 
-Two moves tie at three. The partnership route still draws on the same 1,400 breweries, so it does nothing about the reach problem. Cideries and distilleries add fresh accounts through an engine the team already runs. Dockhand reserves 15 percent of sales time for a 90-day test: 200 contacts, pass line of ten demos and three paying accounts. The restaurant idea goes on a list and gets no budget.
+Two moves tie at three. The partnership route still draws on the same 1,400 breweries, so it does nothing about the reach problem. Cideries and distilleries add fresh accounts through an engine the team already runs. Dockhand reserves 15 percent of sales time for a 90-day test: 200 contacts, pass line of ten demos and three paying accounts. The restaurant idea gets no budget.
 
 ## Common Mistakes
 
 - **Waiting for revenue to fall.** Use the two-of-four trigger. A decline arrives after the cheap moment to act has gone.
 - **Jumping to the far corner.** A new product for strangers is exciting and scores zero. Start with the move that carries over most.
-- **Starving the core to feed the new curve.** The core pays for everything. Take a slice, not the whole budget.
-- **Judging the new engine by the old one's numbers.** In its first two quarters, grade it on its pass line, not on revenue against the core.
 - **Picking a move that does not address the sign that tripped.** If reach is the problem, a new channel to the same finite audience will flatten at the same ceiling.
 
 ## Action Step

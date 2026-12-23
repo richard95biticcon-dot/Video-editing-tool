@@ -22,7 +22,7 @@ The customers who are easiest to reach are the ones for whom everything worked. 
 
 ## The Baseline
 
-During the Second World War the statistician Abraham Wald worked with the Statistical Research Group at Columbia University on a problem about aircraft armor. The military had records of where returning bombers had been hit and wanted to know where to add protection.
+During the Second World War the statistician Abraham Wald worked with the Statistical Research Group at Columbia University, where he wrote technical memoranda on estimating how vulnerable aircraft were from the damage found on those that came back. The account usually told about that work is simplified in the retelling, but the logic is his. The military had records of where returning bombers had been hit and wanted to know where to add protection.
 
 The obvious reading was to reinforce the areas showing the most damage. Wald's reasoning ran the other way. The records covered only aircraft that made it back. Hits in those places were, by definition, survivable. The areas with few recorded hits were the worrying ones, because aircraft struck there were missing from the data altogether.
 

@@ -24,7 +24,7 @@ Viewers stay for an outcome they already know is coming and are not yet sure of.
 
 In his long series of interviews with the director François Truffaut, Alfred Hitchcock explained the difference between surprise and suspense with a now-famous scene. Two people talk at a table. A bomb beneath it goes off. The audience gets a brief shock, and the conversation before it was ordinary and forgettable.
 
-Now run the same scene after showing the audience the bomb and the time it is set for. The conversation has not changed, but every dull line of it is now unbearable, because the audience knows something the characters do not and wants to warn them. Hitchcock's conclusion was that the audience should be informed wherever possible. A few seconds of surprise becomes minutes of suspense when you give people the information first.
+Now run the same scene after showing the audience the bomb and the time it is set for. The conversation has not changed, but every dull line of it is now unbearable, because the audience knows something the characters do not and wants to warn them. Hitchcock's conclusion was that the audience should be informed wherever possible: a few seconds of surprise becomes minutes of suspense.
 
 ## The Upgrade
 
@@ -57,8 +57,6 @@ Suspense fades if the viewer cannot tell how close the ending is. Pick one marke
 | **Count** | The limit is money or quantity | A running total in the corner |
 | **Timer** | The limit is time | A clock counting down |
 | **Checkpoint** | The work has stages | "Step 2 of 4" as each begins |
-
-A marker also tells the viewer how much longer the video asks of them, which makes staying an easier decision.
 
 ### 3. The honesty line
 
@@ -102,7 +100,6 @@ The seized part is the moment the budget looks blown, and the counter is why the
 
 - **Vague mystery in place of stakes.** "Wait for the end" tells the viewer nothing to care about. State the goal and the limit.
 - **Stating stakes after the context.** A stakes statement that arrives twenty seconds in is the unannounced bomb. Move it to the opening.
-- **A marker that appears once.** A budget mentioned at the start and never updated gives no sense of approach. Update it at every beat.
 - **Manufactured jeopardy.** Pretending something nearly went wrong, or inventing a deadline, costs you the trust of exactly the viewers who know your trade.
 - **Cutting the doubt.** Editing out the setback to look competent removes the only moment the outcome was uncertain. Show it and how you solved it.
 

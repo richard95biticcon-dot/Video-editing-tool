@@ -48,7 +48,7 @@ Only B     -> leave it out; it is impressive and irrelevant.
 Neither    -> never show it in a sales demo.
 ```
 
-Three is a limit because buyers retell a demo to colleagues afterwards, and few people retell more than three things.
+Three is a working limit, not a researched number: buyers retell a demo to colleagues afterwards, and a short list survives the retelling better than a long one.
 
 ### 2. Storyboard the demo nobody presents
 

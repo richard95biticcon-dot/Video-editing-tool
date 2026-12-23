@@ -40,8 +40,8 @@ buyers stop arriving, the store shrinks, however good the email flows are.
 
 ### Where each side goes wrong
 
-Sharp's evidence comes largely from big packaged-goods brands sold through retailers. Those brands do not pay a
-measurable fee for each first purchase. A small store often does: an ad click, a welcome discount, absorbed
+Much of Sharp's evidence comes from established brands sold through retailers, packaged goods above all, though
+he reports the same patterns in other categories. Those brands do not pay a measurable fee for each first purchase. A small store often does: an ad click, a welcome discount, absorbed
 shipping. When the first order earns less than it cost to win, penetration alone loses money on every new buyer,
 and the second order is what makes acquisition pay.
 

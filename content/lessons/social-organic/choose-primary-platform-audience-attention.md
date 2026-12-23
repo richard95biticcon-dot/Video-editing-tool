@@ -22,7 +22,7 @@ A small account grows on one platform at a time. The platform to pick is the one
 
 ## The Baseline
 
-Rand Fishkin built SparkToro around a plain observation: marketers tend to choose channels from assumption. They go where other marketers are, or where the newest tactic is being discussed. His alternative is audience research. Find out what your audience already follows, reads, watches and listens to — he calls these their sources of influence — and show up there.
+Rand Fishkin co-founded SparkToro around a plain observation: marketers tend to choose channels from assumption. They go where other marketers are, or where the newest tactic is being discussed. His alternative is audience research. Find out what your audience already follows, reads, watches and listens to — he calls these their sources of influence — and show up there.
 
 Your buyers already have habits. You will not move them to a new app. You can only find where their attention already goes and earn a share of it.
 

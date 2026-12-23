@@ -22,7 +22,7 @@ Start from the behavior and work forward to the tactic, never the other way roun
 
 ## The Baseline
 
-Susan Michie, Maartje van Stralen and Robert West reviewed the many existing frameworks for changing behavior and distilled them into the COM-B model. A behavior (B) occurs when three things are present:
+Susan Michie, Maartje van Stralen and Robert West reviewed the existing frameworks for designing behavior change interventions and proposed a new one built around a simple model of behavior, COM-B. A behavior (B) occurs when three things are present:
 
 - **Capability:** the person can do it. This covers the physical side and the psychological side, such as knowing how and being able to understand the steps.
 - **Opportunity:** the world around them permits it. This covers the physical setting, including time, resources and prompts, and the social setting, meaning what the people around them do and expect.

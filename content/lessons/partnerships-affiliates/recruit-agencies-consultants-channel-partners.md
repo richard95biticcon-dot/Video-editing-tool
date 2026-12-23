@@ -49,7 +49,7 @@ Then the line that turns it into their language:
 
 ```text
 Value per hour = (source 1 + 2 + 3 + 4) / hours the agency must invest in year one
-Hours = training + first client setup + selling time + ongoing admin
+Hours = training + selling time + delivering the services in source 2 + admin
 ```
 
 ### Two rules
@@ -65,7 +65,7 @@ One honesty check: retention and differentiation are the easiest sources to exag
 1. **Pick one partner type** with a shared client and a natural service around your product, such as setup, migration or ongoing management.
 2. **Interview two firms of that type.** Ask their average monthly fee, how long clients stay, why clients leave, and their hourly target.
 3. **Fill in the worksheet** for a conservative year, such as four clients placed.
-4. **Count their hours honestly**, including the first slow setup.
+4. **Count their hours honestly**, including the first slow setup and every hour of delivering the services you counted as revenue.
 5. **Compute value per hour** and compare it with their bill rate. If it loses, redesign the offer before recruiting anyone.
 6. **Write the pitch around the largest source**, attach the worksheet, and invite them to change the inputs.
 
@@ -82,9 +82,9 @@ The founder interviews two agencies. Typical retainer: $2,500 a month. Clients s
 | Retention | Unknown; agencies say subscription clients "seem stickier" | Shown as a question |
 | Differentiation | Not claimed | $0 |
 
-Hours: 6 training, 60 across four setups, 10 selling, 8 admin, which is 84. Value per hour is about $284 against a $130 target.
+Hours: 6 training, 10 selling, 60 across four setups, 72 of monthly management (two hours a client a month for 36 client-months) and 8 admin, which is 156. Value per hour is about $153 against a $130 target.
 
-The commission alone was $1,440 for 84 hours, roughly $17 an hour. That explains the silence.
+The old offer paid the commission alone: $1,440 for the 24 hours of training, selling and admin, or $60 an hour, under half the target. That explains the silence.
 
 The new pitch opens differently:
 
@@ -117,17 +117,17 @@ Choose one agency or consultant you would like as a partner. Fill in the four wo
 
 ### Q1. Your worksheet shows an agency would earn about $40 per hour of effort from your partnership, and its normal bill rate is $120. What should you do?
 - [ ] Send the pitch anyway and emphasise the long-term relationship
-- [x] Redesign the offer to cut their hours or hand them more service revenue before recruiting
+- [x] Redesign the offer to cut their hours or add service revenue
 - [ ] Double the commission rate and re-send
 - [ ] Target larger agencies, which care less about hourly return
 
 **Why:** Below their bill rate the partnership is a poor use of their time; the offer itself has to change, and commission is usually too small a source to close the gap.
 
 ### Q2. The largest source on your worksheet is new billable services. Which pitch opening fits the rule?
-- [ ] An announcement of your generous recurring commission
+- [ ] An announcement of your generous recurring commission rate
 - [ ] An invitation to join your partner directory
 - [ ] A summary of your product's newest features
-- [x] A description of the service package they could sell around your product
+- [x] The service package they could sell around your product
 
 **Why:** The rule is to lead with the largest source of value to the partner, expressed as something they can sell.
 

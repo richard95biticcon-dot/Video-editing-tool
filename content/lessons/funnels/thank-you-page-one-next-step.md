@@ -79,25 +79,25 @@ Track it separately for each traffic source. A blended number hides the mismatch
 4. **Write each page in this order:** confirmation line, one sentence on why the next step helps them, the single button.
 5. **Remove everything else:** navigation, social icons, secondary offers.
 6. **Record next-step rate by source for four weeks.**
-7. **Reassign the lowest performer.** Move it one pattern toward Consume and compare.
+7. **Reassign the weakest source.** Compare only sources that share a pattern. Move a weak Buy source to Tell, or a weak Tell source to Consume, and compare again.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Physio is a two-clinic physiotherapy practice. Its lead magnet is a guide, "The Desk Worker's Ten-Minute Back Routine". Every lead currently lands on the same thank-you page, which offers a discounted first assessment.
+*Hypothetical business; numbers are illustrative.* Tern Street Guitar is a two-room guitar school for adult beginners. Its lead magnet is a guide, "Three Songs You Can Play With Three Chords". Every lead currently lands on the same thank-you page, which offers a discounted first lesson.
 
 Three sources feed the opt-in:
 
 | Source | Monthly leads | Current booking rate |
 | --- | --- | --- |
-| Search ads on "physio near me" terms | 80 | 15% |
-| Short-form video on posture | 300 | 1% |
-| A partner gym's member newsletter | 60 | 5% |
+| Search ads on "guitar lessons near me" terms | 80 | 15% |
+| Short-form video on beginner chords | 300 | 1% |
+| A partner music shop's customer newsletter | 60 | 5% |
 
-The practice manager applies the rule. Search visitors were hunting for a provider: **Buy**, keep the assessment page. Video viewers came for the topic and have never heard of the clinic: **Consume**. The gym list is mixed, with some members in pain now and some merely curious: **Tell**.
+The school's manager applies the rule. Search visitors were hunting for a teacher: **Buy**, keep the first-lesson page. Video viewers came for the topic and have never heard of the school: **Consume**. The shop list is mixed, with some customers ready for lessons and some who have only just bought a first guitar: **Tell**.
 
-The Consume page plays the first two minutes of the routine as an embedded video with one button, "Do move one now". The Tell page asks, "How is your back today?" with three answers. "It hurts and it is affecting my work" reveals the booking link; the other two reveal the routine.
+The Consume page plays the first two minutes of song one as an embedded video with one button, "Play chord one now". The Tell page asks, "Where are you with the guitar right now?" with three answers. "I want a teacher and I am ready to start" reveals the booking link; the other two reveal the guide.
 
-After four weeks, 46% of video leads press the routine button, and the nurture emails those leads receive get noticeably more opens than before. On the gym page, 70% answer the question; a quarter of them pick the pain answer and about a third of those book, lifting bookings from that source from three a month to roughly four, with far fewer people shown a pitch they did not want.
+After four weeks, 46% of video leads press the button, and the nurture emails those leads receive get noticeably more opens than before. Of the 60 shop leads, 42 answer the question, 14 pick the ready answer and 5 of those book, up from three a month on the old page. The other 46 are no longer shown a pitch they did not ask for.
 
 ## Common Mistakes
 
@@ -112,8 +112,8 @@ Write down your top three opt-in sources and assign each a pattern using the thr
 
 ## Quiz
 
-### Q1. Leads from a podcast guest appearance opt in for your template. The host introduced you, but listeners had not heard of you before. Which pattern fits best?
-- [ ] Buy, because the host's endorsement makes them warm
+### Q1. Leads from a podcast guest appearance opt in for your template. The host introduced you, but listeners tuned in for the topic and had not heard of you before. Which pattern fits best?
+- [ ] Buy, because the host's endorsement makes them warm enough for a booking link
 - [ ] No next step; just confirm and let email do the work
 - [ ] Tell, with a five-question survey
 - [x] Consume, because they came for the topic and need a first result from you
@@ -124,7 +124,7 @@ Write down your top three opt-in sources and assign each a pattern using the thr
 - [ ] Rewrite the page headline for everyone
 - [x] Keep the page for search and move display traffic to a different pattern
 - [ ] Pause the page until the blended rate improves
-- [ ] Add a second button so display visitors have an alternative
+- [ ] Add a second button below the first so display visitors have a softer alternative
 
 **Why:** The same page performing very differently by source signals a wrong assignment, not a weak page. Display visitors need Consume or Tell.
 

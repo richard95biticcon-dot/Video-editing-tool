@@ -11,7 +11,8 @@ objectives:
   - "Run a five-second test with a stranger and use the answers to find what is unclear"
   - "Measure follows per profile visit before and after a profile change"
 builds_on:
-  - "Justin Welsh — The LinkedIn Operating System: the profile as a landing page for one audience, not a resume"
+  - "Justin Welsh — LinkedIn profile advice: think of your profile as a sales page"
+  - "Established LinkedIn practice: the profile as a landing page for one audience, not a resume"
   - "Usability testing practice: the five-second test of a first impression"
 tags: ["profile-optimization", "five-second-test", "social-media", "conversion", "linkedin"]
 updated: "2026-12"
@@ -23,13 +24,13 @@ A profile visit is the moment a stranger decides whether to follow you, and that
 
 ## The Baseline
 
-Justin Welsh teaches, in his LinkedIn Operating System course, that most people build their profile as a resume: a job title, a list of past roles, a summary about themselves. His alternative is to build it as a landing page, the kind of page a business writes to get one type of visitor to take one action. The headline states who you help and what they get. The banner reinforces it. The featured area points to one next step. Everything on the page is written for the reader you want, not as a record of your career.
+Justin Welsh, who created the LinkedIn Operating System course, encourages people to think of their LinkedIn profile as a sales page. That is one version of a widely taught idea. Most people build their profile as a resume: a job title, a list of past roles, a summary about themselves. The alternative is to build it as a landing page, the kind of page a business writes to get one type of visitor to take one action. The headline states who you help and what they get. The banner reinforces it. The featured area points to one next step. Everything on the page is written for the reader you want, not as a record of your career.
 
-It holds up because almost nobody visits a profile cold. They come from a post or a comment asking one question: is there more of this, and is it for me?
+It holds up because few people visit a profile cold. Most come from a post or a comment asking one question: is there more of this, and is it for me?
 
 ## The Upgrade
 
-Welsh's advice is about LinkedIn and it is a principle. Two additions make it something you can run on any of the three platforms and check with evidence.
+This advice is usually given for LinkedIn, and it is a principle. Two additions make it something you can run on any of the three platforms and check with evidence.
 
 ### 1. A six-element rubric
 
@@ -95,7 +96,7 @@ She leaves the grid alone for now. Retest: four of five strangers say some versi
 
 - **Testing with colleagues.** People in your field fill in the gaps for you. Use strangers or friends from other industries.
 - **Giving testers more time.** A minute of reading flatters the profile. Real visitors glance; keep it to five seconds.
-- **Reviewing on desktop.** Most visitors see the phone layout, where banners crop and bios truncate. Check there.
+- **Reviewing on desktop.** Many visitors see the phone layout, where banners crop and bios truncate. Check there.
 - **Rewriting everything at once and never measuring.** Without a before number, you only have an opinion. Record the ratio first.
 
 ## Action Step

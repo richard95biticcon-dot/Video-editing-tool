@@ -121,14 +121,14 @@ Pick one post that invites a comment or message. Write its five-step table, then
 
 ### Q1. Your keyword post gets 300 comments, but only 30 people reply to the automated opener. Where should you work first?
 - [ ] The offer message, because it is closest to revenue
-- [ ] The post, because it attracts the wrong audience
+- [ ] The post, because nine in ten commenters were clearly the wrong audience
 - [ ] The close, because the checkout may be confusing
 - [x] The opener, because it is probably asking too much before giving
 
 **Why:** A low started rate points at the opener. Deliver the promised item first and end with a single easy question before touching later steps.
 
 ### Q2. Mid-thread, someone replies to your automated qualifier with "Wait, is this a bot?" What should happen next?
-- [x] A person takes over, confirms the earlier message was automated, and continues the conversation
+- [x] A person takes over and confirms the earlier message was automated
 - [ ] The automation continues to the next scripted question
 - [ ] The thread is closed and the person is tagged as unqualified
 - [ ] The automation replies that a real person has been writing all along

@@ -33,7 +33,7 @@ Both insist on the same sequence. Outcome first, measures second, value third, m
 
 ## The Upgrade
 
-Both authors leave the arithmetic between "value" and "fee" to judgment. That gap is where practitioners lose their nerve, because the buyer's number is usually a best case and you know it. A fee based on a number you do not believe is a fee you will discount at the first objection.
+Neither author supplies the arithmetic between "value" and "fee"; it is left to judgment. That gap is where practitioners lose their nerve, because the buyer's number is usually a best case and you know it. A fee based on a number you do not believe is a fee you will discount at the first objection.
 
 The worksheet fixes this by discounting the value yourself, before the buyer does.
 
@@ -48,7 +48,8 @@ E. Value horizon        = D x years counted (max 2)    ________
 F. Fee range            = 10% to 20% of E              ________
 G. Floor                = delivery cost + target margin ________
 
-Fee guidance to speak aloud: the higher of F and G.
+Fee guidance to speak aloud: range F. If G is above the
+bottom of F, start the range at G.
 If G is above the top of F: the engagement is too small to
 value price. Re-scope or decline.
 ```
@@ -82,11 +83,11 @@ In those cases, quote a fixed price for a defined scope, built from your cost an
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbor Row Advisory helps multi-site veterinary groups fix scheduling. A group with five clinics asks for "a review of our booking process."
+*Hypothetical business; numbers are illustrative.* Ninebolt Advisory helps multi-site auto repair groups fix scheduling. A group with five workshops asks for "a review of our booking process."
 
-The consultant asks what a good outcome looks like. The operations director says: fewer empty appointment slots. Measure: no-shows and late cancellations, currently about 11 percent of booked appointments. Target: under 6 percent. Value: she estimates each clinic loses roughly $90,000 a year to empty slots, so halving it would be worth about $225,000 a year across the group.
+The consultant asks what a good outcome looks like. The operations director says: fewer empty service bays. Measure: no-shows and late cancellations, currently about 11 percent of booked jobs. Target: under 6 percent. Value: she estimates each workshop loses roughly $90,000 a year to empty bay time, so halving it would be worth about $225,000 a year across the group.
 
-Discount questions. Confidence in reaching the target? "Maybe 70 percent." What else must happen? Reception teams have to adopt a new confirmation routine, and the group must pay for a reminder tool. The consultant judges that his redesign is about half the cause of any result.
+Discount questions. Confidence in reaching the target? "Maybe 70 percent." What else must happen? Service advisors at every workshop have to run the new confirmation routine. The redesign and its adoption are the two things the result needs, so the consultant claims half.
 
 | Line | Figure |
 | --- | --- |
@@ -100,7 +101,7 @@ Discount questions. Confidence in reaching the target? "Maybe 70 percent." What 
 
 He says: "Work like this usually runs between $14,000 and $27,000 depending on how much of the rollout we take on." She does not blink. Had he billed his estimated hours, the quote would have sat near the floor.
 
-A second inquiry that month goes differently. A solo practice owner wants "better scheduling" and, asked twice, cannot say what it is worth. The consultant quotes his fixed-scope audit at $3,500 and moves on.
+A second inquiry that month goes differently. The owner of a single workshop wants "better scheduling" and, asked twice, cannot say what it is worth. The consultant quotes his fixed-scope audit at $3,500 and moves on.
 
 ## Common Mistakes
 
@@ -117,9 +118,9 @@ Take one live or recent opportunity. Fill in lines A to G with what you know, ma
 ## Quiz
 
 ### Q1. A buyer says the project would be worth "around $400,000 a year." You think the outcome is about 50 percent likely and your work accounts for about half of it. What value should the fee be based on?
-- [ ] $400,000, because the buyer stated it
+- [ ] $400,000, because the buyer stated it and it is their number to defend
 - [ ] $200,000, after the probability discount only
-- [x] About $100,000 a year, after both discounts, before applying a horizon
+- [x] About $100,000 a year, after both discounts
 - [ ] Your estimated hours multiplied by your rate
 
 **Why:** The worksheet multiplies stated value by probability and by contribution, giving a figure you can defend when someone on the buyer's side challenges it.
@@ -132,10 +133,10 @@ Take one live or recent opportunity. Fill in lines A to G with what you know, ma
 
 **Why:** The fallback rule applies after two attempts. A fabricated value undermines the fee, while a fixed-scope price is honest and still profitable.
 
-### Q3. Why does the worksheet compare the fee range with a floor built from delivery cost and margin?
-- [ ] To make sure the fee is always quoted at cost plus margin
-- [ ] Because buyers expect to see your costs
-- [ ] To justify adding hours to the proposal
-- [x] To catch engagements whose value is too small to support the work profitably
+### Q3. Your worksheet gives a fee range of $6,000 to $12,000 and a floor of $15,000. What does it tell you to do?
+- [ ] Quote $15,000 and present it as a value-based fee
+- [ ] Quote $12,000 and absorb the difference to win the client
+- [ ] Raise your probability and contribution estimates until the range clears the floor
+- [x] Re-scope the engagement or decline it
 
-**Why:** If the floor sits above the top of the value-based range, the buyer cannot get a sensible return at a price that works for you, so the engagement should be re-scoped or declined.
+**Why:** When the floor sits above the top of the value-based range, the buyer cannot get a sensible return at a price that works for you. Selling below cost or inflating the estimates hides that problem instead of solving it.

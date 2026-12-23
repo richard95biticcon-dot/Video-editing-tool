@@ -28,7 +28,7 @@ His reasoning is economic. The host spent years and real money earning its custo
 
 ## The Upgrade
 
-The concept says "find someone who has your customers." It does not say how to tell a good host from a waste of three months. Use four checks, in this order.
+The concept says "find someone who has your customers." It does not say how to tell a good host from a waste of three months. Run the three fit questions first, then the trust-depth check.
 
 ### The three-question fit test
 
@@ -46,7 +46,7 @@ An audience can follow someone without ever acting on what they say. Look for fo
 
 1. **They have paid the host**, or deal with the host one to one. Customers trust more deeply than followers.
 2. **A past recommendation moved people.** Ask the host: "When you last recommended something you do not sell, what happened?" A vague answer is an answer.
-3. **Endorsements are rare.** Count the sponsored or affiliate mentions in the host's last ten emails or posts. Two or fewer is a good sign.
+3. **Endorsements are rare.** Count the sponsored or commission-paying mentions in the host's last ten emails or posts. Two or fewer is a good sign.
 4. **The audience talks back.** Replies, questions and "which one should I buy?" messages show people treat the host as an adviser.
 
 ### The sponsorship discount
@@ -86,16 +86,16 @@ Draw a table with five candidate hosts down the side and seven columns across: t
 
 ## Quiz
 
-### Q1. A bookkeeping service for restaurants is choosing a host. Which candidate best passes the three-question fit test?
+### Q1. A studio that designs and prints menus for restaurants is choosing a host. Which candidate best passes the three-question fit test?
 - [ ] A food critic's newsletter read by 40,000 local diners
-- [ ] A rival bookkeeping firm that is too busy to take new clients
-- [x] A commercial kitchen equipment supplier that sells to restaurants as they open
-- [ ] A general small-business podcast with a large national audience
+- [ ] A rival menu studio that is too busy to take new clients
+- [x] A kitchen equipment supplier that sells to restaurants as they open
+- [ ] A general small-business podcast with a large and loyal national audience
 
-**Why:** The supplier has the same buyer, sells something that does not compete, and meets owners at opening, exactly when books need setting up. The critic's readers are diners, the rival competes, and the podcast has no timing link.
+**Why:** The supplier has the same buyer, sells something that does not compete, and meets owners at opening, exactly when a first menu is needed. The critic's readers are diners, the rival competes, and the podcast has no timing link.
 
 ### Q2. A host passes all three fit questions but mentions a different sponsor in nearly every email. What should you do?
-- [x] Propose a small test and build it around the host's real experience of your product
+- [x] Propose a small test built on the host's real experience
 - [ ] Walk away, because a host who takes sponsors can never transfer trust
 - [ ] Ask for a bigger send to make up for the lower response
 - [ ] Write the endorsement yourself so it sounds more convincing than the others

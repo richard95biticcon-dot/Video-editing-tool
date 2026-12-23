@@ -24,7 +24,7 @@ Every change on screen spends a little of the viewer's attention, so every chang
 
 Walter Murch, a film editor and sound designer, sets out what he calls the Rule of Six in *In the Blink of an Eye*. It is a ranked list of what a good cut should satisfy. Emotion comes first: the cut should be true to what the audience ought to be feeling at that moment. Story is second, rhythm third. Below those sit three more technical concerns: eye-trace (where the viewer's eye is resting in the frame), the flat composition of the screen, and the continuity of three-dimensional space.
 
-The ranking is the lesson. Murch argues that when the criteria conflict you give up from the bottom of the list, not the top. A cut that feels right emotionally but breaks spatial continuity is a better cut than one that is technically flawless and emotionally dead. Film students are usually taught continuity first; Murch puts it last.
+The ranking is the lesson. Murch argues that when the criteria conflict you give up from the bottom of the list, not the top. A cut that feels right emotionally but breaks spatial continuity beats one that is technically flawless and emotionally dead.
 
 ## The Upgrade
 
@@ -63,7 +63,7 @@ Opinion will not settle this, so compare. For one format, publish a plain cut an
 4. **Protect the emotional moments.** Find the one or two beats where the viewer should feel something and give them room: hold the shot, or cut exactly on the reaction. Do not trim these for speed.
 5. **Add effects last, and count them.** Each one needs a named job, such as "zoom so the label is readable".
 6. **Run the strip test** on one video a week until you trust your judgment.
-7. **Log plain-versus-busy results** for the format over several posts before deciding your default style.
+7. **Log plain-versus-busy results** over several posts before choosing a default style.
 
 ## Worked Example
 
@@ -81,7 +81,6 @@ The strip test shows the plain version holds together, which says the script was
 - **Treating movement as retention.** A zoom on a sentence that says nothing is still a sentence that says nothing. Fix the line.
 - **Copying another niche's edit style.** Fast, loud editing may suit entertainment and still exhaust someone trying to follow instructions. Match the edit to what your viewer came to do.
 - **Judging by one comparison.** A single pair of videos can differ for a dozen reasons. Wait for the pattern to repeat.
-- **Editing before the idea is settled.** Effects are the most expensive place to discover a weak script. Run the strip test early.
 
 ## Action Step
 

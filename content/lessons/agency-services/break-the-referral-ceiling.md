@@ -73,7 +73,7 @@ Clients are too slow a measure for a ninety-day test. Track one indicator each f
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Dana Okafor is a solo consultant who redesigns pay and bonus structures for veterinary hospital groups. Her last twenty clients: 16 referrals, 3 repeat engagements, 1 from a conference conversation.
+*Hypothetical business; numbers are illustrative.* Ngozi Okafor is a solo consultant who redesigns pay and bonus structures for veterinary hospital groups. Her last twenty clients: 16 referrals, 3 repeat engagements, 1 from a conference conversation.
 
 - Referral-dependence ratio: 16 / 20 = **80%**
 - Top two referrers, an industry attorney and a practice broker, sent 9: concentration = **45%**
@@ -106,15 +106,15 @@ Write your last twenty clients in a list with the source and referrer beside eac
 ## Quiz
 
 ### Q1. Fourteen of a firm's last twenty clients came from referrals, and ten of those came from one former colleague. What is the most urgent risk?
-- [ ] The referral-dependence ratio of 70% is slightly high
+- [ ] The referral-dependence ratio of 70% is the figure furthest out of line
 - [ ] Referred clients tend to pay less
-- [x] Half of new business depends on one person's continued goodwill and position
+- [x] Half of new business rests on one person's goodwill and position
 - [ ] The firm has too many clients from the same industry
 
 **Why:** Concentration in a single referrer is the sharper danger; one change in that person's circumstances could remove half the firm's new clients.
 
 ### Q2. A channel scores 5 for sustainability and 5 for feedback speed, and 2 for gathering. What does the selection rule say?
-- [ ] Choose it, because the total of 12 is high
+- [ ] Choose it, because a total of 12 beats most of the other candidates
 - [ ] Choose it and work on the audience later
 - [ ] Run it alongside a second channel
 - [x] Rule it out, because your buyers are not demonstrably there

@@ -108,15 +108,15 @@ Baseline, 90 days before: 31 inquiries, 9 meeting the minimum, a share of 29 per
 
 ## Action Step
 
-Open your invoicing records and list your last ten projects for your main service with their final fees. Cross out the highest and lowest, write the remaining range as one sentence, and add one reason the top project cost more and one reason the bottom cost less. You now have a first draft of the first two parts of the page.
+Open your invoicing records and list your last ten projects for your main service with their final fees. Cross out the highest and lowest (with only ten projects, one from each end is enough), write the remaining range as one sentence, and add one reason the top project cost more and one reason the bottom cost less. You now have a first draft of the first two parts of the page.
 
 ## Quiz
 
 ### Q1. A consultancy's projects have ranged from $6,000 to $120,000, with twelve of fifteen falling between $20,000 and $45,000. What should the pricing page show as the typical range?
-- [ ] $6,000 to $120,000, to cover every case honestly
+- [ ] $6,000 to $120,000, so that every past project is covered honestly
 - [ ] Starting at $6,000, to keep the door open
 - [ ] No figures, because the spread proves pricing depends
-- [x] $20,000 to $45,000, with the factors that explain the outliers
+- [x] $20,000 to $45,000, with the factors behind the outliers
 
 **Why:** The middle band is what most buyers will actually pay, and the drivers explain honestly why some projects fall outside it. The full spread is accurate but gives the buyer nothing to plan with.
 

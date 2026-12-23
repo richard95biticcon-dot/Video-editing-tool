@@ -124,7 +124,7 @@ Write down the three ad ideas you are most likely to make next, one sentence eac
 - [ ] Neither, because scores before production are guesses
 - [x] The outsiders' reaction, because the viewer is a stranger and not the maker
 
-**Why:** The test asks whether a stranger would give attention. People inside the business reliably overrate how interesting their own process is.
+**Why:** The test asks whether a stranger would give attention. People inside the business tend to overrate how interesting their own process is.
 
 ### Q3. Which of these ideas respects the honesty gate?
 - [x] A phone-shot video in a casual style where the brand's own account demonstrates the product

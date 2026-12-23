@@ -24,7 +24,7 @@ A viewer keeps watching while there is something they still want to find out. In
 
 In *$100M Leads*, Alex Hormozi breaks a piece of content into three jobs. It has to **hook**: give people a reason to pay attention at all. It has to **retain**: keep them consuming once they have started. And it has to **reward**: leave them feeling the time was well spent, so they come back and tell others. Miss the first and nobody starts. Miss the second and nobody finishes. Miss the third and nobody returns.
 
-The model is deliberately general. It covers a short post, an email and an hour-long video with the same three words.
+The model is deliberately general: the same three words cover a short post and an hour-long video.
 
 ## The Upgrade
 
@@ -87,7 +87,7 @@ The revised ledger:
 | 5 | Can the joints take the weight test? | section | 8:50 | 12:40 |
 | 6 | What would he swap with $30 more? | section | 12:20 | 13:50 |
 
-Loop 3 opens twenty seconds before loop 2 closes. Loop 5 opens before loop 3 closes. Loop 6 opens before the weight test resolves.
+Each section loop now opens before the previous one closes.
 
 The honesty test catches one row. The original script held the tool list back until minute six "to build suspense", but nothing depended on the wait, so it now pays off by 3:10. The regret loop passes, because the regret only becomes clear during the build.
 

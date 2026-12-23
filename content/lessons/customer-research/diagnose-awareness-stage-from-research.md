@@ -22,10 +22,10 @@ The five stages of awareness tell you where a message must start, but only if yo
 
 ## The Baseline
 
-In *Breakthrough Advertising*, Eugene Schwartz argued that the right opening for an ad depends on what the prospect already knows. He described five stages:
+In *Breakthrough Advertising*, Eugene Schwartz argued that the right opening for an ad depends on what the prospect already knows. He described five stages of awareness, starting from the most aware prospect and working down. Listed here in the order a buyer travels, under the shorthand labels now in common use:
 
 - **Unaware:** does not recognize having the problem.
-- **Problem aware:** feels the problem but does not know solutions exist.
+- **Problem aware:** feels the need or problem but has not connected it to a solution.
 - **Solution aware:** knows the kind of result or solution wanted, but not your product.
 - **Product aware:** knows your product but is not yet convinced.
 - **Most aware:** knows the product and wants it; needs only the deal.
@@ -86,7 +86,7 @@ Treat the mix as direction, not measurement. Recheck it when you add a channel o
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Slatewell is a $59-a-month tool that tells online stores whether their marketing emails are reaching inboxes or spam folders. Every ad and email currently opens with "Inbox placement monitoring, from $59." Priya, the marketer, classifies 300 clicked search terms, 140 survey answers and 16 interviews.
+*Hypothetical business; numbers are illustrative.* Slatewell is a $59-a-month tool that tells online stores whether their marketing emails are reaching inboxes or spam folders. Every ad and email currently opens with "Inbox placement monitoring, from $59." Priya, the marketer, classifies 300 clicked search terms, 140 survey answers and 26 interviews.
 
 | Channel | Unaware | Problem | Solution | Product | Most | Classified |
 | --- | --- | --- | --- | --- | --- | --- |

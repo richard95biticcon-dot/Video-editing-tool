@@ -24,7 +24,7 @@ The pop-up and the emails that follow it are one system with one purpose: a firs
 
 In *Permission Marketing*, Seth Godin argued that attention taken by interruption was losing its value and that the better route is attention people agree to give. His test for a permission message is that it is anticipated (people expect it), personal (it relates to them) and relevant (it is about something they care about). Permission is earned in steps: you offer a reason to raise a hand, deliver on it, and use each exchange to deepen trust until a stranger becomes a customer.
 
-He was also clear that permission is rented, not owned. Use it to send things the person did not ask for and they withdraw it.
+He was also clear that permission can be withdrawn at any time. Use it to send things the person did not ask for and they take it back.
 
 ## The Upgrade
 

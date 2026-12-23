@@ -20,7 +20,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A points program that gives something back on every purchase is a discount paid to the customers least in need of one. The useful question is never "do members spend more?" (they always do, because heavy buyers are the ones who join) but "what did the program cause?" Build rewards around actions that would not have happened without them, and measure against customers who were never offered the program.
+A points program that gives something back on every purchase is a discount paid to the customers least in need of one. The useful question is never "do members spend more?" (they usually do, because heavy buyers are the ones who join) but "what did the program cause?" Build rewards around actions that would not have happened without them, and measure against customers who were never offered the program.
 
 ## The Baseline
 
@@ -91,7 +91,7 @@ The program adds about $3.50 of margin per new customer. Cards completed so far 
 - **Comparing members with non-members.** Joiners were already better customers. Use a randomized holdout.
 - **Rewarding total spend.** It pays your heaviest buyers for doing what they do. Reward the specific action you want next.
 - **Setting a goal that takes a year to reach.** Progress has to be felt. Size the goal to a few months of normal buying.
-- **Rewarding only positive reviews.** That distorts your reviews and breaks most platform rules. Reward the act of reviewing, whatever the rating.
+- **Rewarding only positive reviews.** That distorts your reviews, breaks most platform rules and, in many countries, consumer law. Reward the act of reviewing, whatever the rating.
 - **Ignoring the points balance.** Report outstanding rewards at cost every month alongside program results.
 
 ## Action Step

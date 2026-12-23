@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Every targeting rule you add removes people from the auction before the delivery system has had a chance to judge them. On most accounts with working conversion tracking, the system's guess about who will buy is better than your guess about which interests buyers hold. So the default is broad, and narrowing is the thing that needs a reason.
+Every targeting rule you add removes people from the auction before the delivery system has had a chance to judge them. On most accounts with working conversion tracking, the system's guess about who will buy tends to be better than your guess about which interests buyers hold. So the default is broad, and narrowing is the thing that needs a reason.
 
 ## The Baseline
 
@@ -26,7 +26,7 @@ In *How Brands Grow*, Byron Sharp argues from buying data that brands grow mostl
 
 ## The Upgrade
 
-Sharp wrote about mass media, where reach was bought by the channel. Paid social adds a mechanism he did not have: a delivery system that predicts, impression by impression, who is likely to take the action you optimize for. That changes the argument in two ways.
+Sharp's argument was built mainly with mass-reach media in mind, where reach was bought by the channel. Paid social adds a mechanism he did not have: a delivery system that predicts, impression by impression, who is likely to take the action you optimize for. That changes the argument in two ways.
 
 **The sorting has moved.** Interest lists are a coarse label applied by the platform. Your conversion events and the content of your ad are finer signals: the system learns from who buys, and from who stops to watch. A broad audience is therefore not untargeted. It is targeted by evidence instead of by your assumptions, and it lets the system find the light buyers no interest list describes.
 
@@ -75,7 +75,7 @@ The condition check: the campaign records about 70 purchases a week, so history 
 
 The founder writes the card: four existing ads, purchase optimization, 60 pounds a day per ad set, three weeks, verdict "move to broad unless its CPA is more than 15 percent worse". The only rules kept on both sides are UK and adults.
 
-After three weeks each side has spent about 1,260 pounds. Interest stack: 57 backend orders, CPA 22.10. Broad: 61 orders, CPA 20.65. The gap is modest and could partly be chance, which is exactly why the verdict was written first: broad was not more than 15 percent worse, so it wins. The secondary check is the more interesting one. In the broad ad set, 82 percent of orders came from first-time customers, against 71 percent in the stack, which had kept finding people who already followed pet brands.
+After three weeks each side has spent about 1,260 pounds. Interest stack: 57 backend orders, CPA 22.10. Broad: 61 orders, CPA 20.66. The gap is modest and could partly be chance, which is exactly why the verdict was written first: broad was not more than 15 percent worse, so it wins. The secondary check is the more interesting one. In the broad ad set, 82 percent of orders came from first-time customers, against 71 percent in the stack, which had kept finding people who already followed pet brands.
 
 Pawstead moves prospecting to broad and schedules a retest for when it launches a cat range.
 

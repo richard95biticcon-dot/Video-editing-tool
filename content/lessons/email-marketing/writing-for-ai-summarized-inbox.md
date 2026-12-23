@@ -28,7 +28,7 @@ Email inherited the idea directly. The subject line and preview text are the hea
 
 ## The Upgrade
 
-Ogilvy assumed you write your own headline. That is no longer guaranteed. Several mail apps can now display a machine-written summary of a message or a thread, sometimes where your preview text used to appear, and most large providers sort incoming mail into categories or priority views automatically. These features differ by app and will keep changing. The durable principle is this: **write so that any reasonable reader, human or machine, who takes in only the first few lines and the plain text would report your message correctly.**
+Ogilvy assumed you write your own headline. That is no longer guaranteed. Several mail apps can now display a machine-written summary of a message or a thread, sometimes where your preview text used to appear, and many large providers sort incoming mail into categories or priority views automatically. These features differ by app and will keep changing. The durable principle is this: **write so that any reasonable reader, human or machine, who takes in only the first few lines and the plain text would report your message correctly.**
 
 Summaries go wrong in three ways. They **omit** the key fact, they **distort** it, or they pick up something **stale** from elsewhere in the email. Each has a cause you control.
 

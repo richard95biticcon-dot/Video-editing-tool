@@ -23,7 +23,7 @@ Software records clicks. It cannot record a neighbor's recommendation, a podcast
 
 ## The Baseline
 
-Asking "how did you hear about us?" is as old as shopkeeping. It became newly important once analytics started to feel complete. In a 2012 article for The Atlantic, Alexis Madrigal gave the gap a name, **dark social**: links shared through private channels such as email and messaging arrive with no referrer, so analytics files those visits as direct traffic. A meaningful share of what reports call "direct" is really a recommendation from someone.
+Asking "how did you hear about us?" is as old as shopkeeping. It became newly important once analytics started to feel complete. In a 2012 article for The Atlantic, Alexis Madrigal gave the gap a name, **dark social**: links shared through private channels such as email and messaging arrive with no referrer, so analytics files those visits as direct traffic. A meaningful share of what reports call "direct" is really a link someone passed along in private.
 
 Most businesses that ask the question do it badly. They use a dropdown with six options, bury it in a long form, and never look at the results.
 
@@ -33,7 +33,7 @@ Four design choices make the answers worth reading.
 
 ### 1. Free text, not a dropdown
 
-A dropdown can only return channels you already thought of, and people in a hurry pick the first option. A text box returns "my sister-in-law used you" and "saw your sign on Alder Street." Use this wording:
+A dropdown can only return channels you already thought of, and people in a hurry often pick the first option. A text box returns "my sister-in-law used you" and "saw your sign on Alder Street." Use this wording:
 
 ```text
 How did you first hear about us?

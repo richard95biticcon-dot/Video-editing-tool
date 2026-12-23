@@ -56,18 +56,18 @@ Ask for a two-to-four-sentence concept before filming: the angle, how the proof 
 
 ### The six-item review checklist
 
-When the draft arrives, check only these:
+When the draft arrives, check only these. Items 1 to 3 are the musts and 4 to 6 the must-nots, in the brief's order:
 
 ```text
-[ ] The one claim is present and accurate
-[ ] The proof is shown or stated
-[ ] Call to action and code are correct
-[ ] Disclosure is clear and appears early
-[ ] No claim from the unsupported list
-[ ] No competitor attack and no off-limits topic
+[ ] 1. The one claim is present and accurate
+[ ] 2. The proof is shown or stated
+[ ] 3. Call to action and code are correct; disclosure is clear and early
+[ ] 4. No claim from the unsupported list
+[ ] 5. No attack on a competitor
+[ ] 6. No off-limits topic
 ```
 
-**Feedback rule:** every note you send must cite a checklist item by number. "Item 5: the line about it curing back pain has to come out" is a valid note. "Could you sound more excited?" is not on the list, so it is not sent.
+**Feedback rule:** every note you send must cite a checklist item by number. "Item 4: the line about it curing back pain has to come out" is a valid note. "Could you sound more excited?" is not on the list, so it is not sent.
 
 ## How to Apply It
 
@@ -88,8 +88,8 @@ For the second round the founder writes this:
 BURROW x [creator] - one page
 
 MUSTS
-1. The claim: a hand grinder can grind fine enough for espresso,
-   and it takes about 40 seconds per dose.
+1. The claim: a hand grinder can grind fine enough for espresso
+   in about 40 seconds a dose.
 2. The proof: grind a dose on camera, in real time, and pull the shot.
 3. CTA: burrow.example/[name], code [NAME] for free shipping.
    Say it is sponsored in the first few seconds and use the
@@ -110,7 +110,7 @@ Please send a 2-4 sentence concept before filming.
 
 One creator's concept: a "grind before the kettle boils" race in his kitchen. Approved in a line.
 
-His draft includes the remark that the grinder is "basically as good as a $600 electric". The founder sends a single note: "Item 5: please cut the comparison to a $600 electric; we cannot back it. Everything else is great." She resists commenting on the shaky handheld camera and a joke about his flatmate, because neither is on the checklist. He also says the handle is tiring by the third dose. That stays in; it is his honest experience and it makes the rest more believable.
+His draft includes the remark that the grinder is "basically as good as a $600 electric". The founder sends a single note: "Item 4: please cut the comparison to a $600 electric; we cannot back it. Everything else is great." She resists commenting on the shaky handheld camera and a joke about his flatmate, because neither is on the checklist. He also says the handle is tiring by the third dose. That stays in; it is his honest experience and it makes the rest more believable.
 
 ## Common Mistakes
 
@@ -134,10 +134,10 @@ Open a blank page and write your three musts and three must-nots for the next cr
 **Why:** The checklist defines what you are entitled to change. Tone and humour are in the free section, and they are part of the voice the audience trusts.
 
 ### Q2. Your brief currently lists four product benefits as musts. What is the best fix?
-- [ ] Rank them so the creator knows which matters most
+- [ ] Rank them so the creator knows which one matters most to you
 - [ ] Ask for a longer video so all four fit
 - [ ] Move two of them into the must-nots
-- [x] Choose one as the claim for this post and hold the rest for future content
+- [x] Choose one as this post's claim and hold the rest for later
 
 **Why:** The brief's central discipline is a single message. Four musts produce a list read to camera; one claim with proof produces something a viewer can repeat.
 

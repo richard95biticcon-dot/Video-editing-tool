@@ -356,8 +356,8 @@ export function createAuth(deps: AuthDeps): AuthHandle {
 
     // Keep the browser's cookie alive for as long as the session is (rolling expiry).
     if (cookie && resolved && Date.parse(resolved.session.expiresAt) - Date.now() > SESSION_TTL_MS - 60_000) {
-      const stillSignedIn = c.get('session') !== null;
-      if (stillSignedIn) setSessionCookie(c, cookie);
+      // ...unless this very request signed out or started a different session.
+      if (c.get('session')?.id === resolved.session.id) setSessionCookie(c, cookie);
     }
   };
 

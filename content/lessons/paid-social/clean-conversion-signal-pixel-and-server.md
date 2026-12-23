@@ -12,7 +12,7 @@ objectives:
   - "Match over-counting, under-counting, wrong values and late events to their likely causes and fixes"
 builds_on:
   - "Platform documentation: pairing a browser pixel with server-side conversion events (such as Meta Conversions API) and deduplicating them"
-  - "Charles Goodhart — Goodhart law: a measure that becomes a target stops being a good measure"
+  - "Charles Goodhart — Goodhart's law: a measure that becomes a target stops being a good measure"
 tags: ["conversion-tracking", "conversions-api", "pixel", "signal-quality", "measurement", "data-audit"]
 updated: "2026-12"
 ---
@@ -85,7 +85,7 @@ Reported CPA rises sharply, because the earlier figure was inflated. The honest 
 
 ## Common Mistakes
 
-- **Comparing against the ads report.** Attributed conversions will always be lower than total orders. Compare received events with backend records.
+- **Comparing against the ads report.** Attributed conversions will normally be lower than total orders. Compare received events with backend records.
 - **Aiming for a ratio of exactly 1.** Chasing perfection can push you to override consent choices. Respect them and accept a band.
 - **Sending customer data without checking obligations.** Hash it as the platform requires and stay within your consent and privacy rules, which differ by country. This lesson is educational, not legal advice.
 

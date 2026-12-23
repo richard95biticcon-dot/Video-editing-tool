@@ -24,11 +24,11 @@ In a list, each item is complete when it ends, so each item is also a convenient
 
 Trey Parker and Matt Stone, the creators of South Park, described their main test for a story outline in a talk to film students that has since been widely shared. They write out the beats of an episode and look at the words that would join them. If the beats connect with "and then", the outline is a string of events with nothing driving it, and they rework it. Each beat should connect to the next with **but** (something gets in the way) or **therefore** (something follows as a result).
 
-The rule comes from narrative comedy, where characters want things and obstacles appear. It is a test of causality: does this scene happen *because of* the last one, or merely *after* it?
+It is a test of causality: does this scene happen *because of* the last one, or merely *after* it?
 
 ## The Upgrade
 
-Most marketers do not post stories. They post tips, tutorials and explanations, and the usual shape is "tip one, and then tip two, and then tip three". That is an "and then" script, and the rule applies to it just as well once you know how to convert it.
+Most marketers do not post stories. They post tips and tutorials shaped as "tip one, and then tip two, and then tip three". That is an "and then" script, and the rule applies once you know how to convert it.
 
 ### The connector count
 
@@ -63,7 +63,7 @@ A linked sequence asks the viewer to follow a line of reasoning, and some videos
 - **It is reference content.** The viewer will save it and come back to use it: a packing list, camera settings, a set of prompts, a week of meals.
 - **The items are independent.** No item changes how to do another, and the order does not matter.
 
-If you cannot write an honest "but" or "therefore" between two beats, that is the same signal. Do not force one. Post it as a list, put the number of items in the hook so the viewer knows the length, and judge it by saves rather than watch time alone.
+Then post it as a list, put the number of items in the hook so the viewer knows the length, and judge it by saves rather than watch time alone.
 
 ## How to Apply It
 
@@ -110,7 +110,6 @@ The same week the trainer plans "7 things to pack for a puppy's first vet visit"
 - **Decorating with connectors.** Saying "but" between unrelated points sounds linked for one line and then confuses. Change the order or the content until the link is real.
 - **Inventing a complication.** A made-up catch that does not happen to real customers is a small dishonesty viewers who know the subject will spot. Use the complications people actually run into.
 - **Converting everything.** Checklists forced into a narrative become harder to use. Run the list test first.
-- **Burying the claim.** If the first beat takes three sentences, the first "but" arrives too late. State the claim in one line.
 - **Ending on a "therefore" with no result.** The last beat should show or state what changes, so the chain finishes rather than stops.
 
 ## Action Step

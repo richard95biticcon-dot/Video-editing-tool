@@ -15,12 +15,13 @@ export interface Realtime {
   connectionCount(): number;
   /** Closes every stream of one member (after sign-out everywhere or a suspension). */
   disconnect(userId: string): void;
+  /** Closes every open stream (shutdown, maintenance). Clients reconnect on their own. */
+  disconnectAll(): void;
 }
 
 export interface RealtimeHub extends Realtime {
   /** Opens a server-sent event stream for a member; the Response body stays open until the client leaves. */
   open(userId: string, signal?: AbortSignal): Response;
-  closeAll(): void;
 }
 
 const HEARTBEAT_MS = 25_000;
@@ -75,7 +76,7 @@ export function createRealtimeHub(log: Logger, heartbeatMs: number = HEARTBEAT_M
     disconnect(userId) {
       for (const client of [...(clients.get(userId) ?? [])]) client.close();
     },
-    closeAll() {
+    disconnectAll() {
       for (const set of [...clients.values()]) for (const client of [...set]) client.close();
     },
     open(userId, signal) {

@@ -22,13 +22,13 @@ A stalled account is rarely stalled everywhere. One step between a stranger seei
 
 ## The Baseline
 
-In *The Goal*, Eliyahu Goldratt introduced the theory of constraints through the story of a struggling factory. Its claim is simple: at any moment, the output of a system is capped by a single constraint. An hour gained at the constraint is an hour gained for the whole system. An hour gained anywhere else produces a pile of unfinished work waiting in front of the bottleneck.
+In *The Goal*, Eliyahu Goldratt introduced the theory of constraints through the story of a struggling factory. Its claim is simple: at any moment, the output of a system is capped by its constraint, the step with the least capacity. An hour gained at the constraint is an hour gained for the whole system. An hour gained anywhere else produces a pile of unfinished work waiting in front of the bottleneck.
 
 Goldratt's method follows from that. Identify the constraint, get everything you can out of it as it stands, make the other parts of the system serve it, then expand its capacity. Once it stops being the limit, a different step becomes the constraint and you start again.
 
 ## The Upgrade
 
-The theory was written for machines on a factory floor. A social account has no visible queue of parts, so the bottleneck has to be read from numbers. The upgrade is a map and a table.
+The book's example is a factory floor, where a pile of waiting parts points to the bottleneck. A social account has no visible queue, so the bottleneck has to be read from numbers. The upgrade is a map and a table.
 
 **The map.** Treat the account as four stages with a rate attached to each:
 

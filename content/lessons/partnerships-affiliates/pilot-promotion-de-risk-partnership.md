@@ -23,13 +23,13 @@ A partner's biggest fear is not earning too little. It is annoying an audience t
 
 ## The Baseline
 
-Jay Abraham is closely associated with **risk reversal**: in any transaction one side carries more of the risk, and the seller who takes that risk onto their own shoulders removes the main reason people hesitate. He is equally known for the host-beneficiary arrangement, in which a business with customer relationships (the host) introduces another business (the beneficiary) to them.
+Jay Abraham is closely associated with **risk reversal**: in any transaction one side carries more of the risk, and the seller who takes it on removes the main reason people hesitate. He is equally known for the host-beneficiary arrangement, in which a business with customer relationships (the host) introduces another business (the beneficiary) to them.
 
-Put the two together and you get this lesson's starting point. When you are the beneficiary, the host is your buyer, and the host's risks are wasted effort and damaged trust. So you take them on: you write the copy, build the page, handle delivery and support, stand behind the product with a clear guarantee to their audience, and make the arrangement easy to end.
+Put the two together. When you are the beneficiary, the host is your buyer, and the host's risks are wasted effort and damaged trust. So you take them on: you write the copy, build the page, handle delivery and support, stand behind the product with a clear guarantee to their audience, and make the arrangement easy to end.
 
 ## The Upgrade
 
-Risk reversal explains why to take the risk off the host. It leaves the test itself undesigned, and "let's try it and see" has a flaw: with no thresholds, every result is arguable. A disappointing send becomes "bad timing" to you and "never again" to them.
+Risk reversal leaves the test itself undesigned, and "let's try it and see" has a flaw: with no thresholds, every result is arguable. A disappointing send becomes "bad timing" to you and "never again" to them.
 
 ### The pilot design
 
@@ -58,7 +58,9 @@ If your slice can only produce one or two sales, a single buyer decides the verd
 Expected sales = slice size x expected click rate x expected page conversion
 ```
 
-As a working rule of thumb, not a statistical guarantee: size the slice so that hitting your RPM target would mean **at least 10 sales**. Fewer than that and luck is doing the talking.
+Click rate is the share of recipients who click through; page conversion is the share of those visitors who buy.
+
+As a working rule of thumb, not a statistical guarantee: size the slice so that hitting your RPM target would mean **at least 10 sales**. Fewer than that and luck is doing the talking. Then compare that number with your expected sales. If they are far apart, lower the target before anyone sends.
 
 When the partner's whole audience is too small to reach that:
 
@@ -68,7 +70,7 @@ When the partner's whole audience is too small to reach that:
 
 ## How to Apply It
 
-1. **Set your RPM target** from the deal math: what revenue per thousand makes the rollout worthwhile for both of you after the host's share?
+1. **Set your RPM target.** Ask what a good email earns the host per thousand recipients; the target is the RPM at which their share at least matches that. With no figure to go on, propose one and let them adjust it.
 2. **Ask the host for their normal unsubscribe and complaint figures** and let them set the ceiling.
 3. **Run the minimum-size check** using your own page's conversion history, or a cautious guess if you have none.
 4. **Write a one-paragraph pilot proposal** containing the slice, the two thresholds, the three outcomes and the date you will both review.
@@ -77,15 +79,15 @@ When the partner's whole audience is too small to reach that:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Hillrow Strength sells a $60 twelve-week strength program for distance runners. Marcus, a running coach, has an email list of 24,000 and has never promoted anyone else's product.
+*Hypothetical business; numbers are illustrative.* Hillrow Strength sells a $60 twelve-week strength program for distance runners. Idris, a running coach, has an email list of 24,000 and has never promoted anyone else's product.
 
-The proposal: Marcus sends one email to a random 6,000 subscribers. He earns 40% of sales. Hillrow writes the email for him to edit, includes the line that Marcus earns a commission, and offers readers a 30-day refund.
+The proposal: Idris sends one email to a random 6,000 subscribers. He earns 40% of sales. Hillrow writes the email for him to edit, includes the line that Idris earns a commission, and offers readers a 30-day refund.
 
-Thresholds agreed in advance: an RPM of $150, and unsubscribes no higher than 0.4%, which Marcus says is the top of his usual range.
+Thresholds agreed in advance: an RPM of $150, which at 40% pays Idris $60 per thousand, about what an email for his own coaching plans earns; and unsubscribes no higher than 0.4%, the top of his usual range.
 
-Size check: an RPM of $150 on 6,000 recipients means $900, or 15 sales. That clears the 10-sale minimum. A 2,000-person slice would have needed only 5 sales to pass, which is too few to trust.
+Size check: an RPM of $150 on 6,000 recipients means $900, or 15 sales. That clears the 10-sale minimum. A 2,000-person slice would have needed only 5 sales to pass, which is too few to trust. Expected sales: if 3% of the 6,000 click and 8% of those visitors buy, that is about 14, close to the 15 the target needs.
 
-Result: 13 sales, $780 revenue, an RPM of $130. Unsubscribes: 17, or 0.28%. Revenue is under target and complaints are fine, so the rule says adjust. Replies to Marcus show readers were unsure whether the plan needed a gym. Hillrow changes one thing, the opening line, to say the sessions use two dumbbells at home, and a second slice of 6,000 produces an RPM of $190 with unsubscribes still under the ceiling. Marcus sends to the remaining 12,000.
+Result: 13 sales, $780 revenue, an RPM of $130. Unsubscribes: 17, or 0.28%. Revenue is under target and complaints are fine, so the rule says adjust. Replies to Idris show readers were unsure whether the plan needed a gym. Hillrow changes one thing, the opening line, which now says the sessions use two dumbbells at home. A second slice of 6,000 produces an RPM of $190 with unsubscribes still under the ceiling. Idris sends to the remaining 12,000.
 
 ## Common Mistakes
 
@@ -118,9 +120,9 @@ Write your pilot proposal paragraph for one partner: slice size, RPM target, who
 **Why:** Too few sales are possible for revenue to be readable, so use an earlier, more frequent signal or a combined sample.
 
 ### Q3. Why should the slice be random rather than the host's most engaged subscribers?
-- [ ] Engaged subscribers complain more often
+- [ ] Engaged subscribers complain more often than the rest of the list
 - [ ] Random slices are always cheaper to send
 - [ ] Hosts dislike promoting to their best readers
-- [x] A result from the best segment will overstate what the rest of the audience will do
+- [x] The best segment overstates what the rest will do
 
 **Why:** The pilot exists to predict the rollout, and only a representative slice can do that.

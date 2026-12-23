@@ -29,7 +29,7 @@ Two ideas describe how advertising spend turns into response.
 
 **Saturation.** As you spend more in a channel, each extra dollar reaches people who are less interested, have already seen the ad, or cost more to reach. Plot spend against response and the line bends over. This is a **response curve**. Mix models estimate one per channel.
 
-The curve gives two different numbers at any spend level. **Average return** is total response divided by total spend. **Marginal return** is the slope: the response added by the last dollar. On a bending curve, marginal is always below average.
+The curve gives two different numbers at any spend level. **Average return** is total response divided by total spend. **Marginal return** is the slope: the response added by the last dollar. On a curve that bends over from the first dollar, marginal is always below average. Where a channel needs a minimum spend before it responds at all, that holds only once spend is past the point where average return peaks.
 
 ## The Upgrade
 

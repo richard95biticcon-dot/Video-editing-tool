@@ -11,7 +11,8 @@ objectives:
   - "Build a weekly dashboard of four signals with amber and red trigger levels set from your own sending history"
   - "Diagnose a drop as a list, content or technical problem before changing anything"
 builds_on:
-  - "M3AAWG — Sender Best Common Practices: reputation built from complaints, bounces, spam-trap hits and engagement"
+  - "M3AAWG — Sender Best Common Practices: consent-based address collection, list hygiene and complaint handling for senders"
+  - "Established deliverability practice: sender reputation shaped by complaints, bounces, spam-trap hits and engagement"
 tags: ["deliverability", "sender-reputation", "email-metrics", "spam-complaints", "list-hygiene"]
 updated: "2026-12"
 ---
@@ -22,11 +23,11 @@ Mailbox providers do not judge an email on its own. They judge the sender, using
 
 ## The Baseline
 
-The Messaging, Malware and Mobile Anti-Abuse Working Group (M3AAWG), an industry body that includes mailbox providers and email platforms, publishes Sender Best Common Practices. The core of it, and of what the large providers say publicly, is that filtering runs on **sender reputation**: a running judgment attached to your sending domain and IP address.
+The Messaging, Malware and Mobile Anti-Abuse Working Group (M3AAWG), an industry body that includes mailbox providers and email platforms, publishes Sender Best Common Practices, a guide to collecting addresses with consent, keeping lists clean and handling complaints. The reasoning behind it, and behind what the large providers say publicly, is that filtering runs on **sender reputation**: a running judgment attached to your sending domain and IP address.
 
-Four kinds of evidence feed it:
+Deliverability practitioners generally describe four kinds of evidence feeding it:
 
-- **Complaints.** A recipient presses the spam button. This is the strongest negative signal.
+- **Complaints.** A recipient presses the spam button. This is among the strongest negative signals.
 - **Bounces.** Mail sent to addresses that do not exist suggests a list that was bought, scraped or neglected.
 - **Spam-trap hits.** Traps are addresses that should never receive marketing mail: some were never owned by a person, others were abandoned and later repurposed. Hitting them says your collection or hygiene is poor.
 - **Engagement.** Whether people open, click, reply, move mail out of spam, or delete it unread.

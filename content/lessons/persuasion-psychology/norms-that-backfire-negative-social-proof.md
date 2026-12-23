@@ -27,7 +27,7 @@ Every statement about how common a behavior is works as a recommendation. Tell p
 
 Robert Cialdini, Raymond Reno and Carl Kallgren separated two kinds of social norm. A **descriptive norm** is what people actually do. An **injunctive norm** is what people approve or disapprove of. Both influence behavior, and they can point in opposite directions, so the one a message puts in focus matters.
 
-Cialdini and colleagues tested this at Petrified Forest National Park, where visitors were taking pieces of petrified wood. Signs that stressed how many past visitors had removed wood were followed by more theft from marked paths than signs that simply asked people not to take wood. The first kind of sign announced that taking wood was common.
+Cialdini and colleagues tested this at Petrified Forest National Park, where visitors were taking pieces of petrified wood. Signs that stressed how many past visitors had removed wood were followed by more theft of marked pieces of wood than signs that simply asked people not to take wood. The first kind of sign announced that taking wood was common.
 
 Wesley Schultz and colleagues found a related problem in household energy feedback. Homes told they used more than the neighborhood average cut back. Homes told they used less than average moved up toward it: the **boomerang effect**. When the feedback for low users also carried a sign of approval, a simple smiley face, the drift upward disappeared.
 

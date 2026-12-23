@@ -31,7 +31,7 @@ Customers are then surveyed on each statement twice: how important is this, and 
 opportunity = importance + max(importance - satisfaction, 0)
 ```
 
-Both inputs sit on a 0-10 scale. An outcome that is important and poorly satisfied scores high and is called underserved. One that is unimportant and well satisfied is overserved. The method's strength is that it measures the customer's goals, which stay stable, rather than reactions to features, which do not.
+Both inputs are expressed on a ten-point scale. An outcome that is important and poorly satisfied scores high and is called underserved. One that is unimportant and well satisfied is overserved. The case Ulwick makes for it is that it measures the customer's goals, which stay stable, rather than reactions to features, which do not.
 
 ## The Upgrade
 

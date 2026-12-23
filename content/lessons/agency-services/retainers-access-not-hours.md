@@ -100,7 +100,7 @@ Pick your largest recurring client. Answer the three questions, write the model 
 ## Quiz
 
 ### Q1. A client has a capable in-house team and wants to be able to check major decisions with you before committing budget. Which arrangement fits?
-- [ ] Reserved capacity, so the hours are guaranteed
+- [ ] Reserved capacity, so that a set number of hours is guaranteed each month
 - [x] Advisory access, with named contacts and a response time
 - [ ] A subscription with a list of monthly outputs
 - [ ] A new fixed-price project each time they call
@@ -108,10 +108,10 @@ Pick your largest recurring client. Answer the three questions, write the model 
 **Why:** Their people can execute; what they lack is senior judgment on call. That is the access model, bounded by who may contact you and how fast you reply.
 
 ### Q2. Your advisory client barely contacted you last quarter and is wondering aloud whether to renew. What should you have in front of them?
-- [ ] A log showing how few hours they used, with a partial refund
+- [ ] A log showing how few hours they used, together with the offer of a partial refund
 - [ ] An offer of extra deliverables to make the fee feel fuller
 - [ ] A reminder that the contract renews automatically
-- [x] A one-page value review of the decisions you influenced and an honest recommendation for the next term
+- [x] A one-page value review of decisions influenced, with an honest recommendation
 
 **Why:** Access is valued by outcomes, not usage. The review makes that value visible, and an honest recommendation, even to scale down, protects trust.
 

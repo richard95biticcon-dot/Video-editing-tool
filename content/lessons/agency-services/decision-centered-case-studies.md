@@ -82,17 +82,17 @@ Check the finished draft with one question: could a reader paste sections 2, 3 a
 
 ## Worked Example
 
-*Hypothetical firm; numbers are illustrative.* Northgate Ops advises regional food manufacturers on warehouse and distribution problems. Its existing case study reads: a frozen-foods producer had late deliveries; Northgate redesigned the pick process and slotting; on-time delivery rose sharply.
+*Hypothetical firm; numbers are illustrative.* Sternwood & Co advises regional credit unions on member-service operations. Its existing case study reads: a credit union had long phone waits; Sternwood redesigned call handling; answer times improved sharply.
 
-The rewrite, after a call with the client's operations director:
+The rewrite, after a call with the client's member-services director:
 
-- **Stakes.** Two supermarket accounts had issued formal warnings about late deliveries. Losing either would have removed about a fifth of revenue.
-- **Alternatives.** Lease a second warehouse, buy a new warehouse management system, or hire a logistics manager. The lease was the board's favourite.
-- **The call.** Three weeks in, the data showed the building was not full; a third of pick locations held slow-moving stock near the dock doors. Northgate advised against the lease the board had already half-approved and recommended re-slotting first. The director had to take that back to the board.
-- **Result.** On-time delivery went from 81 percent to 96 percent over five months.
-- **What else contributed.** The client replaced one carrier in month three, which the director estimates accounted for part of the gain.
+- **Stakes.** Two employer groups that supply most of the credit union's new members had complained formally about phone waits. Losing either would have removed about a fifth of new accounts.
+- **Alternatives.** Outsource overflow calls to an outside call centre, buy a chatbot, or hire six more agents. Outsourcing was the board's favourite.
+- **The call.** Three weeks in, the data showed call volume was not the cause; a third of calls were members ringing back about a loan application nobody had updated them on. Sternwood advised against the outsourcing contract the board had already half-approved and recommended fixing status updates first. The director had to take that back to the board.
+- **Result.** Calls answered within two minutes went from 61 percent to 89 percent over five months.
+- **What else contributed.** The credit union launched a new mobile app in month three, which the director estimates accounted for part of the gain.
 
-The title changes from a service name to the decision: how a frozen-foods producer avoided leasing a second warehouse. Northgate now sends it first to any manufacturer who mentions running out of space.
+The title changes from a service name to the decision: how a credit union avoided outsourcing its member calls. Sternwood now sends it first to any credit union that mentions outsourcing.
 
 ## Common Mistakes
 
@@ -109,8 +109,8 @@ Take your most-used case study and write two new paragraphs for it from memory: 
 ## Quiz
 
 ### Q1. A prospect is a 40-person logistics firm. You have a case study from a household-name retailer and one from a 55-person freight company with the same problem. Which do you send first?
-- [ ] The retailer, because recognition creates trust fastest
-- [x] The freight company, because the reader will see their own situation in it
+- [ ] The retailer, because a name everyone recognises creates trust fastest
+- [x] The freight company, because it is closest to the reader
 - [ ] Both together, so the prospect can choose
 - [ ] Neither, until the prospect asks for proof
 
@@ -119,8 +119,8 @@ Take your most-used case study and write two new paragraphs for it from memory: 
 ### Q2. Your draft says revenue from repeat customers rose 40 percent. What is the most useful edit?
 - [ ] Round it up and move it into the headline
 - [ ] Remove the number, since buyers distrust statistics
-- [ ] Add an adjective to stress how unusual the result is
-- [x] Add the starting figure, the period, and what else changed during that time
+- [ ] Add an adjective that stresses how unusual a result of this size is
+- [x] Add the starting figure, the period and what else changed
 
 **Why:** A sceptical reader discounts a bare percentage. Baseline, time frame and honest contributors are what make the number believable.
 

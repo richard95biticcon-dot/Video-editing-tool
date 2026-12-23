@@ -72,7 +72,7 @@ Keep the claim honest. A named process says how you work. It does not guarantee 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Copperbeech Advancement advises independent schools on capital campaigns. Its website shows four circles: Assess, Plan, Launch, Sustain. Every competitor shows something similar.
+*Hypothetical business; details are illustrative.* Copperbeech Advancement advises regional theatres on capital campaigns. Its website shows four circles: Assess, Plan, Launch, Sustain. Every competitor shows something similar.
 
 The partners list what really happened on their last three campaigns and find four decisions that shaped each one. The rebuilt process, the Campaign Readiness Path:
 
@@ -83,7 +83,7 @@ The partners list what really happened on their last three campaigns and find fo
 | **Lead Gift Order** | Top 30 prospects, relationship notes | Who is asked first, for how much, by whom | Sequenced ask list with an asker beside each name | "We ask our biggest donor too early or for too little" |
 | **Go-Public Gate** | Pledges from the quiet phase | Whether to announce now or keep working privately | Go or no-go memo against a threshold the board set in advance | "We go public and the campaign stalls" |
 
-No other kind of firm could use this. In the next sales meeting a head of school says her fear is an embarrassing shortfall. The partner does not reassure her in general terms; he opens a sample feasibility report and a sample go or no-go memo and explains that those two steps exist for that reason.
+No other kind of firm could use this. In the next sales meeting a theatre's executive director says her fear is an embarrassing shortfall. The partner does not reassure her in general terms; he opens a sample feasibility report and a sample go or no-go memo and explains that those two steps exist for that reason.
 
 ## Common Mistakes
 
@@ -100,18 +100,18 @@ Take the process currently on your website or in your proposal template. For eac
 ## Quiz
 
 ### Q1. One step in your process is called "Immersion". Its input is "everything about the client's business" and its output is "a deep understanding". What does the honesty test tell you to do?
-- [ ] Keep it, because understanding the client is essential
+- [ ] Keep it, because understanding the client is essential to everything that follows
 - [ ] Rename it with a more distinctive word
-- [x] Fold it into the step whose decision it informs, since it has no decision or artifact of its own
+- [x] Fold it into the step whose decision it informs
 - [ ] Move it to the end of the process
 
 **Why:** A step with a vague input, no decision and nothing the client receives is an activity. It belongs inside the step it serves.
 
 ### Q2. A prospect says, "My worry is we spend the budget and leadership still cannot agree on the direction." How should a firm with a well-built process respond?
-- [ ] Explain that the team is highly experienced
+- [ ] Explain that the team is highly experienced and has seen this situation many times
 - [ ] Offer a discount to reduce the risk
 - [ ] Promise that disagreement will not happen
-- [x] Point to the step where that decision is made and show the artifact leadership signs off
+- [x] Point to the step where that decision is made and show its artifact
 
 **Why:** Each step is mapped to an anxiety. Showing the step and its artifact answers the fear with evidence instead of reassurance or a promise you cannot keep.
 

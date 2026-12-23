@@ -47,7 +47,7 @@ Revenue at ceiling = client ceiling x monthly price per client
 
 ### Step two: the implementation check
 
-A lower-touch model only works if the client can carry their share. Ask two questions about your typical client, not your best one:
+A lower-touch model, meaning one that uses less of your personal time per client, only works if the client can carry their share. Ask two questions about your typical client, not your best one:
 
 - **Skill:** can they do the task to an acceptable standard with instruction?
 - **Time:** do they have the hours each week to do it?
@@ -84,7 +84,7 @@ Track **completion**: the share of clients who reach the result the offer descri
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Audio is a solo producer who launches and runs podcasts for B2B software companies. She works 150 hours a month and spends 50 on admin and marketing, leaving 100 sellable hours. Her target is $15,000 a month.
+*Hypothetical business; numbers are illustrative.* Kestrel Audio is a solo producer who launches and runs podcasts for commercial real-estate brokerages. She works 150 hours a month and spends 50 on admin and marketing, leaving 100 sellable hours. Her target is $15,000 a month.
 
 | Model | Price per month | Fixed hours | Hours per client | Ceiling | Revenue at ceiling |
 | --- | --- | --- | --- | --- | --- |
@@ -94,9 +94,9 @@ Track **completion**: the share of clients who reach the result the offer descri
 
 DFY fails the target at its ceiling. It is also the model she currently sells, which explains why she is always full and always short.
 
-Her typical client is a marketing manager with a few hours a week and no audio skills: time yes, skill no. The table points to DWY. DIY is struck out because without feedback these clients produce poor episodes and stop.
+Her typical client is a marketing coordinator with a few hours a week and no audio skills: time yes, skill no. The table points to DWY. DIY is struck out because without feedback these clients produce poor episodes and stop.
 
-She leads with the DWY program and caps it at 20 clients, which uses 70 hours and brings in $17,000. That leaves room for one DFY client at a raised price of $4,500 for companies with no time at all.
+She leads with the DWY program and caps it at 20 clients, which uses 70 hours and brings in $17,000. That leaves room for one DFY client at a raised price of $4,500 for brokerages with no time at all.
 
 ## Common Mistakes
 
@@ -113,15 +113,15 @@ Write your sellable hours for a normal month at the top of a page. Below it, mak
 ## Quiz
 
 ### Q1. Your done-for-you service takes 30 expert hours per client each month and you have 90 sellable hours. At $2,500 per client, your target of $10,000 a month is out of reach. What does the decision rule suggest?
-- [ ] Take a fourth client and work evenings
+- [ ] Take a fourth client anyway and cover the extra thirty hours by working evenings
 - [ ] Cut the price to attract more clients
-- [x] Raise the price, add delivery staff and cost them in, or lead with a lower-touch model clients can implement
+- [x] Raise the price, add costed staff, or lead with a lower-touch model
 - [ ] Stop tracking hours per client
 
 **Why:** The ceiling is three clients and $7,500. More clients are impossible, so the options are price, added capacity or a different model.
 
 ### Q2. Your typical client has plenty of time each week but lacks the skill to do the work well unaided. Which model is the lowest-touch one likely to succeed?
-- [ ] Do-it-yourself, because they have the time
+- [ ] Do-it-yourself, because they have the time to work through the material alone
 - [x] Done-with-you, because guidance supplies the missing skill
 - [ ] Done-for-you, because skill is absent
 - [ ] None of the three

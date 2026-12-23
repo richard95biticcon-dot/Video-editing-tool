@@ -29,11 +29,11 @@ Ronald J. Baker, in *Implementing Value Pricing*, and Jonathan Stark, in *Hourly
 - **It rewards slowness.** The expert who solves a problem in a third of the time earns a third of the fee. The incentive runs the wrong way for both sides.
 - **It hands the overrun risk to the client.** The client approves a rate, not a total, and learns the real cost only when the invoices arrive. That uncertainty makes them watch the clock and question the timesheet.
 
-Their alternative is to agree a price before the work begins, based on what the result is worth to the client rather than what it costs you to produce.
+Their alternative is to agree a price before the work begins, based on what the result is worth to the client rather than what it costs you to produce. This is usually called value pricing.
 
 ## The Upgrade
 
-The case is sound, but taken as an instruction to value price everything on Monday it fails. You cannot quote a fixed price for work whose scope you cannot predict, and you cannot anchor a fee to value nobody can measure. A firm that tries can swallow a large overrun on the first project and retreat to hourly for good.
+The case is sound, but taken as an instruction to value price everything on Monday it fails. You cannot quote a fixed price for work whose scope (what is and is not included) you cannot predict, and you cannot anchor a fee to value nobody can measure. A firm that tries can swallow a large overrun on the first project and retreat to hourly for good.
 
 Treat it as a ladder instead.
 
@@ -43,7 +43,7 @@ Treat it as a ladder instead.
 | 2 | Fixed-scope project price | You | A scope you can predict |
 | 3 | Outcome-anchored fee: a fixed price set in relation to what the result is worth | You | A predictable scope and a value the client can put a number on |
 
-Rung 3 is still a fixed price agreed up front. It is not payment by results; that is a separate arrangement with its own risks, covered in the lesson Performance Fees and Guarantees.
+Rung 3 is still a fixed price agreed up front. It is not payment by results; that is a separate arrangement with its own risks, covered in the lesson Performance Fees and Guarantees: Share Risk Only Where You Control the Outcome.
 
 ### The two-question rule
 
@@ -55,7 +55,7 @@ Ask of each service:
 | Scope certain? | Value measurable? | Rung now | What moves it up |
 | --- | --- | --- | --- |
 | No | No | 1 | Deliver it more often and log hours until estimates hold |
-| No | Yes | 1, as a short paid diagnostic | The diagnostic defines the scope; the follow-on work goes to rung 3 |
+| No | Yes | 1, as a short paid diagnostic with a capped fee | The diagnostic examines the problem and defines the scope; the follow-on work goes to rung 3 |
 | Yes | No | 2 | Find the number the client already watches that the work affects |
 | Yes | Yes | 3 | Nothing; price against the value |
 
@@ -69,7 +69,7 @@ Keep tracking your time after you stop billing it. For each fixed-price job comp
 2. **Answer the two questions for each**, using past timesheets for the first and past client conversations for the second.
 3. **Assign a rung** from the table.
 4. **For rung 1 work, sell capped blocks**, such as ten hours paid in advance, so the client always knows the maximum.
-5. **For rung 2 work, set the price from your slowest recent delivery**, not your fastest. Your efficiency gains become your margin.
+5. **For rung 2 work, set the price from what your slowest deliveries cost the client**, not your fastest. Your efficiency gains become your margin, the money left after your costs.
 6. **Write the move-up condition** beside each service and review it every quarter.
 
 ## Worked Example
@@ -80,9 +80,9 @@ The owner's tracking audits used to take 20 hours, which invoiced at $2,400. Aft
 
 She runs the rule across three services:
 
-- **Tracking audit.** Fourteen deliveries and hours now vary little: scope certain. The client cannot easily put a figure on cleaner data: value not measurable. Rung 2. She prices it at $2,600 fixed, delivered in one week. Effective rate: about $289 an hour.
+- **Tracking audit.** Fourteen deliveries and hours now vary little: scope certain. The client cannot easily put a figure on cleaner data: value not measurable. Rung 2. She starts from the $2,400 her slowest audits invoiced, not the $1,080 her current speed would give, and sets $2,600 fixed, delivered in one week. At 9 hours that is an effective rate of about $289 an hour.
 - **Ad hoc dashboard fixes.** Every request is different. Rung 1, sold as a prepaid ten-hour block that the client tops up.
-- **Checkout drop-off analysis.** The client knows monthly revenue and checkout completion rate, so value is measurable, but each store differs: scope uncertain. She sells a $1,500 diagnostic that produces a ranked list of fixes with estimated effort. The implementation that follows is quoted as a fixed fee set against the monthly revenue at stake.
+- **Checkout drop-off analysis.** The client knows monthly revenue and checkout completion rate, so value is measurable, but each store differs: scope uncertain. She sells a diagnostic capped at $1,500 (12.5 hours at her rate) that produces a ranked list of fixes with estimated effort. The implementation that follows is quoted as a fixed fee set against the monthly revenue at stake.
 
 Move-up condition for the audit: ask the next five clients which business decision the bad data was holding up.
 
@@ -90,7 +90,7 @@ Move-up condition for the audit: ask the next five clients which business decisi
 
 - **Leaping from rung 1 to rung 3.** Without a predictable scope you are gambling. Climb one rung at a time.
 - **Fixed price, loose scope.** A set fee with no stated exclusions is hourly billing with a cap on your side only. Write what is not included.
-- **Building the fixed price from hours times rate.** That only freezes your old ceiling. Price from your slowest delivery or from value, then get faster.
+- **Building the fixed price from your current hours times rate.** That hands every efficiency gain to the client and freezes your old ceiling. Price from your slowest delivery or from value, then get faster.
 - **Throwing away the timesheet.** Stop billing time but keep recording it, or you cannot calculate effective hourly rate.
 - **Presenting the change as a price rise.** Present it as certainty: the client knows the total before they commit.
 
@@ -111,14 +111,14 @@ Write down your three highest-revenue services. Beside each, answer the two ques
 ### Q2. After switching a service to a fixed price, your effective hourly rate falls below your old hourly rate on two consecutive jobs. What should you do?
 - [x] Tighten the scope or raise the price before selling it again
 - [ ] Return every service you sell to hourly billing
-- [ ] Stop tracking time so the comparison no longer worries you
+- [ ] Stop tracking time, since the comparison with hourly billing no longer applies
 - [ ] Work faster and keep the price where it is
 
 **Why:** Two low results in a row mean the scope was less certain than assumed or the price was too low. Fix that service rather than abandoning the model.
 
 ### Q3. A new client wants help with a problem you have never scoped before, and they can state exactly how much revenue is at risk. What is the sound first step?
-- [ ] Quote a large fee tied to the revenue figure straight away
-- [x] Sell a short paid diagnostic that defines the scope, then price the follow-on work against the value
+- [ ] Quote a large fixed fee tied to the revenue figure straight away, before the scope is known
+- [x] Sell a short paid diagnostic to define the scope, then price the rest against value
 - [ ] Bill open-ended hours until the work is finished
 - [ ] Decline, because the scope is uncertain
 

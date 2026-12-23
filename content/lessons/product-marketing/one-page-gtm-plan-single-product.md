@@ -25,7 +25,7 @@ A go-to-market plan is useful when three groups, sales, product and leadership, 
 
 The standard go-to-market plan answers a familiar set of questions: who the target customer is, what value the product offers them, which channels reach them, what it costs, and how it will launch. Done well, it stops teams working from different assumptions.
 
-In *Loved*, Martina Lauchengco argues for keeping this on a single sheet. Her product go-to-market canvas puts the customer and market reality next to the business goals and lays the planned marketing activities against them, so that each activity can be traced to a reason. The discipline is the value: if an activity connects to neither a customer truth nor a goal, it should not be on the page.
+In *Loved*, Martina Lauchengco argues for keeping this on a single sheet. Her product go-to-market canvas ties the planned marketing activities to what is true for customers and the market and to the business goals they are meant to serve, so that each activity can be traced to a reason. Used that way, the discipline is the value: if an activity connects to neither a customer truth nor a goal, it should not be on the page.
 
 ## The Upgrade
 

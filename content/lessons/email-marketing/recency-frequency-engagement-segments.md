@@ -33,7 +33,7 @@ Mailers learned from tracked response that recency tends to be the strongest pre
 
 ## The Upgrade
 
-RFM has a blind spot for email: it only sees buyers. On most lists the majority have never purchased, so classic RFM gives them all the same score of nothing, and you end up treating a reader who clicked yesterday the same as one who has ignored you for a year.
+RFM has a blind spot for email: it only sees buyers. On many lists the majority have never purchased, so classic RFM gives them all the same score of nothing, and you end up treating a reader who clicked yesterday the same as one who has ignored you for a year.
 
 The fix is to run recency and frequency on **clicks** for non-buyers, and keep purchases for buyers. Clicks are the right signal because recorded opens are unreliable (some mail apps load messages automatically), while a click is a deliberate act. Count replies as clicks if your platform records them.
 

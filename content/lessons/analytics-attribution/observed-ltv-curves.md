@@ -11,7 +11,7 @@ objectives:
   - "Apply a horizon rule that stops projections running past your oldest cohort's real age"
   - "Report LTV as a 6-, 12- or 24-month figure with a weakest-to-strongest cohort range"
 builds_on:
-  - "Bill Gurley — The Dangerous Seduction of the Lifetime Value Formula (Above the Crowd): formula LTV rests on fragile assumptions and invites overspending on acquisition"
+  - "Bill Gurley — The Dangerous Seduction of the Lifetime Value (LTV) Formula (Above the Crowd): formula LTV rests on fragile assumptions and invites overspending on acquisition"
   - "Established practice: cohort analysis of customer revenue over time"
 tags: ["lifetime-value", "cohort-analysis", "gross-profit", "unit-economics", "forecasting"]
 updated: "2026-12"
@@ -25,7 +25,7 @@ The lifetime value formula gives you a forecast and presents it as a fact. An ob
 
 The textbook formula is some version of average monthly revenue per customer, times gross margin, divided by monthly churn. It is quick, and it fits in one spreadsheet cell.
 
-In his essay *The Dangerous Seduction of the Lifetime Value Formula*, investor Bill Gurley argues that this convenience is the danger. The output depends on inputs that are assumptions, not measurements, and it is very sensitive to them: a small change in assumed churn swings the answer a long way. It treats customers as if they will behave in future as the average does today, and it tends to be used in one direction, as a justification for spending more on acquisition. His position is that the formula is a tool for thinking, not a foundation for strategy.
+In his essay *The Dangerous Seduction of the Lifetime Value (LTV) Formula*, investor Bill Gurley argues that this convenience is the danger. The output depends on inputs that are assumptions, not measurements, and it is very sensitive to them: a small change in assumed churn swings the answer a long way. It treats customers as if they will behave in future as the average does today, and it tends to be used in one direction, as a justification for spending more on acquisition. His position is that the formula is a tool for thinking, not a foundation for strategy.
 
 The criticism is fair, but it leaves a practical gap. You still need a customer value number to set acquisition limits. Without the formula, what do you use?
 

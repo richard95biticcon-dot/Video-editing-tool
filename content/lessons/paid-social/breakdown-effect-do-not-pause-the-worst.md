@@ -24,7 +24,7 @@ A breakdown report shows what each segment cost on average. The delivery system 
 
 Meta's documentation describes the breakdown effect with a pattern that applies to any system allocating one budget across several segments, whether those are ad sets, placements, age groups or regions.
 
-Imagine a campaign with two placements. Placement A offers a limited pool of cheap results: the first 60 cost about $10 each, but after that each additional result costs $25 or more. Placement B is steadier at about $16 per result with plenty of room.
+Imagine a campaign with two placements; the figures are invented for illustration and are not Meta's. Placement A offers a limited pool of cheap results: the first 60 cost about $10 each, but after that each additional result costs $25 or more. Placement B is steadier at about $16 per result with plenty of room.
 
 A system trying to get the most results for the budget buys from A until A's next result would cost more than $16, then moves the remaining budget to B. The final report might read:
 

@@ -94,7 +94,7 @@ The new version reaches 4,300 accounts, with 120 saves and 41 sends: a save rate
 
 ## Common Mistakes
 
-- **Saving the point for the last slide.** Most viewers never arrive. State it on slide two and use the rest to support it.
+- **Saving the point for the last slide.** Many viewers never arrive. State it on slide two and use the rest to support it.
 - **Cramming a paragraph onto each slide.** If a slide needs small type, it holds two ideas. Split it or cut one.
 - **A recap that repeats the headlines.** Turn it into something usable: boxes to tick, a rule to follow, a template to fill in.
 - **Ending with follow, save, share and comment together.** Pick the one action that matters this month.

@@ -22,7 +22,7 @@ updated: "2026-12"
 
 ## The Baseline
 
-In *Predictably Irrational*, Dan Ariely argues that a price of zero is not just a very low price. People react to "free" far more strongly than the money saved would justify, because a free item seems to carry no risk of a bad deal. He illustrates the point with online shoppers who add an item they had not planned to buy so that their order qualifies for free shipping, even when the extra item costs more than the delivery charge would have.
+In *Predictably Irrational*, Dan Ariely argues that a price of zero is not just a very low price. People react to "free" far more strongly than the money saved would justify, because a free item seems to carry no risk of a bad deal. He illustrates the point with online shoppers who add an item they had not planned to buy so that their order qualifies for free shipping, even though the extra item can cost more than the delivery charge would have.
 
 For a store, this explains why a threshold moves behavior in a way that an equivalent small discount often does not.
 

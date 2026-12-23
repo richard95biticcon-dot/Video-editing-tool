@@ -29,11 +29,11 @@ Edward Deci and Richard Ryan's self-determination theory says people sustain an 
 
 Mark Lepper, David Greene and Richard Nisbett showed the cost of getting this wrong. Preschool children who already liked drawing were promised an award for it. Afterwards, in free play, they chose drawing less than children who had received the same award as a surprise or no award at all. The promised reward gave them a new explanation for their own behavior: I draw to get the prize. This is the **overjustification effect**.
 
-Uri Gneezy and Aldo Rustichini found the mirror image with a penalty. Day-care centres that introduced a small fine for late pick-ups saw more late parents, not fewer. The fine turned an obligation to the staff into a service with a price. When the fine was removed, lateness did not fall back.
+Uri Gneezy and Aldo Rustichini found the mirror image with a penalty. Day-care centres that introduced a small fine for late pick-ups saw more late parents, not fewer. The authors' reading: the fine turned an obligation to the staff into a service with a price. When the fine was removed, lateness did not fall back.
 
 ## The Upgrade
 
-The studies tell you rewards can backfire. They do not tell you which reward to offer on Monday. Dan Ariely's distinction in *Predictably Irrational* supplies the missing piece: people operate under **social norms** (favors, belonging, doing right by others) or **market norms** (effort for payment), and mixing the two tends to shift the whole relationship into the market frame. Put the two bodies of work together and you get a decision rule.
+The studies tell you rewards can backfire. They do not tell you which reward to offer on Monday. The distinction Dan Ariely describes in *Predictably Irrational* supplies the missing piece: people operate under **social norms** (favors, belonging, doing right by others) or **market norms** (effort for payment), and mixing the two tends to shift the whole relationship into the market frame. Put the two bodies of work together and you get a decision rule.
 
 ### Step one: classify the behavior
 

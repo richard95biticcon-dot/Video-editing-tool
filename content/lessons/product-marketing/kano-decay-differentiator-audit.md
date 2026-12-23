@@ -28,7 +28,7 @@ Noriaki Kano, a Japanese quality-management researcher, proposed that product at
 - **Performance** attributes (sometimes called one-dimensional) work on a sliding scale: more is better, less is worse. Fuel economy.
 - **Attractive** attributes are not expected, so their absence goes unnoticed, but their presence delights.
 
-Kano's work also describes a life cycle. Attributes migrate: what begins as attractive becomes a performance attribute as buyers start comparing on it, and ends as must-be once everyone offers it. The model was built for product and quality decisions, and that is mostly how it is still used.
+Kano's later work also proposes a life cycle. Attributes migrate: what begins as attractive becomes a performance attribute as buyers start comparing on it, and ends as must-be once everyone offers it. The model was built for product and quality decisions, and that is mostly how it is still used.
 
 ## The Upgrade
 

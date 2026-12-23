@@ -65,11 +65,12 @@ A paid placement gives you something a pitch cannot: proof of how this owner's a
 
 ```text
 "Your placement on [date] sent [N] engaged visitors and [S] sales, worth $[R].
-I paid $[F]. On a [X]% revenue share you would have earned $[R x X%].
+I paid $[F]. On [a X% revenue share / $B per new customer] you would have
+earned $[amount].
 Would you try one send on that basis, with the same assets?"
 ```
 
-Only make this proposal when the share would have paid them at least as much as the fee. If it would not, keep buying while the cost per engaged click works, or move on.
+Use whichever basis suits your pricing: a percentage of sales for one-off purchases, a fixed amount per new customer for subscriptions. Only make this proposal when it would have paid them at least as much as the fee. If it would not, keep buying while the cost per engaged click works, or move on.
 
 ## How to Apply It
 
@@ -127,7 +128,7 @@ List your top five audience owners. Beside each, write the three factor answers 
 ### Q3. Your paid slot cost $800 and produced $1,200 in sales. You want to propose a 30% revenue share to the owner. Should you?
 - [ ] Yes, because revenue share always beats flat fees for both sides
 - [ ] Yes, but leave the fee out of the message
-- [x] Not yet; 30% would have paid them $360, well under the $800 fee they already receive
+- [x] Not yet; 30% would have paid them $360 against an $800 fee
 - [ ] No, because paid placements can never become partnerships
 
 **Why:** The bridge proposal only works when the share would pay the owner at least as much as the fee, and the comparison must be shown honestly.

@@ -24,8 +24,6 @@ A new member decides whether your community is worth returning to long before th
 
 In *The Membership Economy*, Robbie Kellman Baxter argues that a membership business is built on an ongoing relationship rather than a single sale, which makes the period right after joining unusually important. Her point is that sign-up is the start of the work. Onboarding is where a new member either forms the habit of using what they paid for or quietly drifts, and those first experiences shape whether they become an engaged, long-term member.
 
-The practical instruction that follows is sound: treat onboarding as a designed process with a purpose, not a welcome email and a login.
-
 What the principle leaves open is the target. "Get them engaged" can mean anything, so most hosts answer it with a tour: here is the library, here are the channels, here is the events calendar, here are forty past recordings. The new member sees a second job.
 
 ## The Upgrade
@@ -86,16 +84,15 @@ Imre defines the win as: complete one 20-minute easy run using the walk-run guid
 
 His first tracked cohort has 24 joiners. Seventeen get the connection event (71 percent). Nine post a run (38 percent). Eight have both (33 percent).
 
-Connection is working. The win is the weak event. Reading the nine posts, Imre notices most came from people who already ran. The others told him they were waiting for new shoes or a free weekend. A 20-minute run felt like something to prepare for.
+Connection is working. The win is the weak event. Most of the nine posts came from people who already ran. The others said they were waiting for new shoes or a free weekend. A 20-minute run felt like something to prepare for.
 
-He halves the task to a 10-minute walk-run from the front door in whatever shoes they own, and changes the day 3 message to say it takes ten minutes and counts today. The next cohort of 21 reaches 62 percent on the win and 52 percent on both. He keeps the definition and will compare three-month stay rates for activated and non-activated members once those cohorts are old enough.
+He halves the task to a 10-minute walk-run from the front door in whatever shoes they own, and changes the day 3 message to say it takes ten minutes and counts today. The next cohort of 21 reaches 62 percent on the win and 52 percent on both. He will compare three-month stay rates for activated and non-activated members once those cohorts are old enough.
 
 ## Common Mistakes
 
 - **Giving the full tour on day 0.** Choice stalls beginners. Show one path and hold the rest until day seven.
 - **Counting the host's welcome as the connection.** It proves you are attentive, not that members talk to each other. Require a member exchange.
 - **Setting an impressive win.** A milestone only your best members reach measures who joined, not how well you onboard. Size it for the least experienced person.
-- **Reporting one blended activation number.** You cannot tell which event failed. Always record connection and win separately.
 - **Treating the milestone as proven.** Until you compare it against who stays, it is an informed guess. Check it and revise.
 
 ## Action Step

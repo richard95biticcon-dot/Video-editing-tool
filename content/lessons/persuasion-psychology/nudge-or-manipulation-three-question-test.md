@@ -23,7 +23,7 @@ Most manipulative marketing is not planned by villains. It is shipped by busy te
 
 ## The Baseline
 
-Richard Thaler, co-author of *Nudge*, has set out three principles for nudging for good. A nudge should be transparent and never misleading. It should be easy to opt out of. And there should be good reason to believe the behavior being encouraged improves the welfare of the person being nudged. When friction or design is used against people's interests, he calls it sludge.
+Richard Thaler, co-author of *Nudge*, has set out three principles for nudging for good. A nudge should be out in the open and should never mislead. Opting out should take as little effort as possible. And the nudger should have solid grounds for thinking the change leaves the person better off. When friction or design is used against people's interests, he calls it sludge.
 
 Cass Sunstein's *The Ethics of Influence* gives the reasoning behind principles like these. He weighs influence against several values, including people's welfare, their autonomy and their dignity, and argues that influence becomes manipulation when it fails to respect a person's capacity to reflect and choose. In *Nudge*, the two authors also borrow a publicity principle: a choice architect should not use a policy they could not defend openly to the people it affects.
 

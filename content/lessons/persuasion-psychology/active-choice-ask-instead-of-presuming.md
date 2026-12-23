@@ -20,8 +20,8 @@ updated: "2026-12"
 ## The Core Idea
 
 Between "we decided for you" and "find the option yourself if you care" sits a third design: stop the customer
-for a moment and make them answer. A required choice produces more participation than plain opt-in and more
-genuine commitment than a default, because the person said yes themselves. It works only if both answers are
+for a moment and make them answer. A required choice tends to produce more participation than plain opt-in, and
+unlike a default, the yes is one the person gave themselves. It works only if both answers are
 described honestly.
 
 ## The Baseline
@@ -37,10 +37,10 @@ In *Nudge*, Richard Thaler and Cass Sunstein present required choice as the alte
 presumptuous or when people's needs vary too much for one setting to fit.
 
 Punam Anand Keller, Bari Harlam, George Loewenstein and Kevin Volpp added a refinement they called **enhanced
-active choice**. In their studies, on decisions such as getting a flu shot or enrolling in automatic
-prescription refills, they compared plain opt-in with a forced yes-or-no, and with a version where each option
-also reminded the person what they would gain or forgo. The forced choice outperformed opt-in, and the version
-that spelled out the stakes did better still.
+active choice**. Working on decisions such as getting a flu shot and enrolling in automatic
+prescription refills, they compared plain opt-in with a forced yes-or-no, and with a version whose wording
+also reminded the person what they would give up by declining. The forced choice outperformed opt-in, and the
+version that spelled out the stakes did better still. Part of that evidence is stated intentions, not behavior.
 
 ## The Upgrade
 
@@ -80,7 +80,7 @@ Four rules for filling it in:
    don't care about my health" is **confirmshaming**: wording that makes declining feel like a confession.
 4. **Every consequence must be true and proportionate.** If the real downside of "no" is minor, say so or say nothing.
 
-This is the line the enhanced version invites people to cross. Reminding someone of a real cost is information.
+This is the line the enhanced version runs close to. Reminding someone of a real cost is information.
 Inflating that cost, or attaching guilt to it, is pressure.
 
 **The swap test:** read the "no" option aloud as if you were the customer saying it to a friend. If it sounds

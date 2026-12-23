@@ -33,7 +33,7 @@ Two things go wrong when a small store borrows that idea.
 
 **First, your shelf space is not free.** A listing may cost nothing, but the stock behind it does. Each product ties up cash in inventory, takes space on collection pages, and demands photos, descriptions, customer service answers and reorder decisions. Anderson's examples carried little of that burden; you carry all of it.
 
-**Second, the hits did not go away.** Anita Elberse of Harvard Business School examined sales data from online music and video services and found that sales stayed heavily concentrated in a small number of popular titles, and that the tail was long but very thin. Her conclusion for sellers was to keep investing in the hits.
+**Second, the hits did not go away.** Anita Elberse of Harvard Business School examined sales and usage data from music and home-video markets, including online services, and found that demand stayed heavily concentrated in a small number of popular titles, and that the tail was long but very thin. Her advice was not to shift investment away from the hits.
 
 So the decision cannot be "more is better" or "fewer is better". It has to be made product by product.
 

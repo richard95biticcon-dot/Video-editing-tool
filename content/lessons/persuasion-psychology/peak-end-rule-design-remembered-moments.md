@@ -33,7 +33,7 @@ The rule tells you which moments count. It does not tell you how to build them, 
 
 ### Combine it with the Heaths
 
-In *The Power of Moments*, Chip and Dan Heath argue that memorable moments can be engineered, and that most are built from some mix of elevation (rising above the routine), insight, pride and connection. They also give an order of work: fill the **pits**, the low points, before building peaks, since a negative peak is still a peak.
+In *The Power of Moments*, Chip and Dan Heath argue that memorable moments can be engineered, and that most are built from some mix of elevation (rising above the routine), insight, pride and connection. They also give an order of work: fill the **pits**, the low points, first, which frees you to build peaks. That order fits the peak-end rule, because a negative peak is still a peak.
 
 Together the two ideas give three marks on a journey map:
 

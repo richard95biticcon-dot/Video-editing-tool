@@ -90,7 +90,7 @@ If the rule calls for I-level evidence and you have none, either run the test or
 | Brand search | Paused 2 weeks; total orders barely changed | I-weak |
 | Email promotions | Not yet tested | A |
 
-The owner wants to double retargeting. That move exceeds a fifth of the channel's budget and the audience is past visitors, so the rule demands I-level evidence. Brasswick runs a four-week test: 10% of eligible visitors, chosen at random, see no retargeting ads.
+The owner wants to double retargeting. That move exceeds a fifth of the channel's budget and the audience is past visitors, so the rule demands I-level evidence. Brasswick runs a four-week test: of 11,000 eligible visitors, 1,000 chosen at random see no retargeting ads.
 
 - Exposed group: 10,000 visitors, 500 orders, a 5.0% purchase rate.
 - Holdout group: 1,000 visitors, 44 orders, a 4.4% purchase rate.

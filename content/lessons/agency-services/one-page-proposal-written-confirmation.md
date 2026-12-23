@@ -52,8 +52,8 @@ NO-SURPRISES CHECKLIST
 When someone asks for a proposal before the gate passes, answer without refusing:
 
 ```text
-Happy to put it in writing. So that it says exactly what you need and
-nothing else, I need 20 minutes with you and [budget owner] to confirm
+Yes, I will put it in writing. So that it says exactly what you need
+and nothing else, I need 20 minutes with you and [budget owner] to confirm
 two things first. Does Thursday or Friday suit?
 ```
 
@@ -100,7 +100,7 @@ If the proposal really is a confirmation, most should be accepted, and quickly. 
 
 *Hypothetical business; numbers are illustrative.* Longhaul Talent Marketing is a three-person consultancy that helps regional freight carriers recruit drivers. Last year it sent 22 proposals averaging 14 pages. Seven were accepted, and the median wait for an answer was 26 days.
 
-A carrier with 120 trucks gets in touch through its recruiting manager, who asks for a proposal after one call. The checklist shows one of five: objectives were discussed, but not with the budget owner. Longhaul uses the script and gets 25 minutes with the vice president of operations.
+A carrier with 120 trucks gets in touch through its recruiting manager, who asks for a proposal after one call. The checklist shows none of five: objectives were discussed, but not with the budget owner. Longhaul uses the script and gets 25 minutes with the vice president of operations.
 
 On that call she says, "We have eleven trucks parked because we cannot seat them, and every parked truck costs me about four thousand a week." She wants parked trucks under four by the end of the quarter. Longhaul says engagements like this run from $24,000 to $55,000. She replies that the middle of that is workable. Five of five.
 
@@ -117,15 +117,15 @@ After two quarters with the gate, Longhaul has sent 9 proposals instead of its u
 
 ## Action Step
 
-Pull the last three proposals you sent. Score each against the five checklist items as they stood on the day you sent it, and note the result of each proposal next to its score. Then rewrite the most recent one onto the one-page template.
+Pull the last three proposals you sent. Score each against the five checklist items as they stood on the day you sent it, and note the result of each proposal next to its score. Then, for the most recent one, write the Situation and Measures lines of the one-page template using only what the buyer said.
 
 ## Quiz
 
 ### Q1. After a good first meeting, a department head says, "This sounds great, send me a proposal." You have not met the person who controls the budget. What do you do?
-- [ ] Send a detailed proposal quickly while interest is high
+- [ ] Send a detailed proposal within the day, while the department head's interest is high
 - [ ] Send a one-page proposal, since short is better
 - [ ] Decline to send anything until they commit
-- [x] Agree to put it in writing and ask for a short call that includes the budget owner first
+- [x] Agree, and first ask for a short call that includes the budget owner
 
 **Why:** The gate fails on the first item. A page of any length sent now is exploration, not confirmation, so the next step is the missing conversation.
 
@@ -137,10 +137,10 @@ Pull the last three proposals you sent. Score each against the five checklist it
 
 **Why:** Slow decisions after a supposed confirmation usually mean a hidden approver or a surprise in the document, both of which the checklist is meant to catch.
 
-### Q3. Why does the one-page template quote the buyer's own words?
-- [x] Because specific recall of what they said is evidence of attention that generated text cannot fake
-- [ ] Because quotations make the document legally binding
-- [ ] Because it fills space that would otherwise be empty
-- [ ] Because buyers dislike reading consultant terminology in any form
+### Q3. You have two drafts of the Situation section: a polished summary in your firm's usual terminology, and a plainer one built around a sentence the buyer said on the call. Which goes on the page?
+- [x] The plainer one, because the buyer's own sentence shows you listened
+- [ ] The polished one, because professional language signals a more capable firm
+- [ ] The polished one, with the buyer's sentence moved to a covering email
+- [ ] Both, so the buyer can see the problem described in two ways
 
 **Why:** Long, fluent documents are now cheap to produce, so the credible signal of care is accurate reflection of the buyer's situation in their language.

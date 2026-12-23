@@ -18,15 +18,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-People cancel subscriptions. They are far slower to walk away from people they know. A member whose only relationship is with you and your content can leave with one click, while a member who would miss three specific people has a reason to stay that no competitor can copy. Those relationships rarely form by themselves in the first month, so you introduce people on purpose.
+People cancel subscriptions. They are far slower to walk away from people they know. A member whose only relationship is with you and your content can leave with one click, while a member who would miss three specific people has a reason to stay that no competitor can copy. Those relationships rarely form unprompted in the first month, so you make introductions on purpose.
 
 ## The Baseline
 
-Alex Hormozi, drawing on his background in the gym business, makes a point about retention that he returns to often: members who form relationships with other members are much harder to lose than members who only use the service. The product can be matched elsewhere. The friends cannot. His practical conclusion is to link new members to each other early instead of waiting for it to happen.
+Alex Hormozi, drawing on his background in the gym business, makes a point about retention that he returns to often: members who form relationships with other members are much harder to lose than members who only use the service. His practical conclusion is to link new members to each other early.
 
-The principle is widely shared among people who run gyms, clubs and memberships, and it holds up as a working belief.
-
-What it lacks is a method. "Connect your members" leaves a host with three open questions: who gets introduced to whom, what do you say so the introduction does not die after two polite messages, and how would you know whether any of it is affecting retention?
+What it lacks is a method: who gets introduced to whom, what you say so the introduction does not die after two polite messages, and how you would know whether any of it affects retention.
 
 ## The Upgrade
 
@@ -55,19 +53,19 @@ exactly that [how recently], so [B] can save you some dead ends.
 the one question you most want answered this week?
 ```
 
-The specific first question matters more than the warm wording. An introduction without a next step puts the burden on whichever person is less shy.
+An introduction without a next step puts the burden on whichever person is less shy.
 
 Ask before you introduce. A one-line check with the established member ("Can I introduce you to a newcomer dealing with X?") protects their time and makes them more likely to respond.
 
 ### The target
 
-**Three relationships in thirty days.** A relationship counts when there have been at least two exchanges in each direction, or one live conversation. An introduction that got a thank-you and nothing else is a zero. Expect some matches to fizzle, so plan on four or five introductions to land three.
+**Three relationships in thirty days.** A relationship counts when there have been at least two exchanges in each direction, or one live conversation. An introduction that got a thank-you and nothing else is a zero. Plan on four or five introductions to land three.
 
 ### The check
 
 At 90 days, compare two groups from the same joining period: members who reached three relationships and members who did not. Calculate the share of each still paying.
 
-Then read the result with caution. **Members who respond to introductions are usually the keen ones, and keen members stay anyway.** A large gap does not prove matchmaking caused it. Two ways to get a fairer reading:
+Read the result with caution. **Members who respond to introductions are usually the keen ones, and keen members stay anyway.** A large gap does not prove matchmaking caused it. Two ways to get a fairer reading:
 
 - Compare a cohort from before you started matching with one after, looking at the whole cohort, not only the matched members.
 - If numbers allow, offer matching to alternating joiners for a couple of months and compare everyone offered with everyone not offered.
@@ -92,7 +90,7 @@ Thaddeus picks three matches. Same goal: an owner in Bristol who is also recruit
 
 His introduction to the second match reads: "Priyanka, meet Oriel. Priyanka is hiring her first nurse and has not written an advert before. Oriel hired two last spring and can tell you what she would change. Oriel, Priyanka has just set up the online booking system you were asking about. Priyanka, could you send Oriel your draft advert, however rough?"
 
-By day 30 the Oriel match has turned into a call and an edited advert, and the Bradford owner has invited Priyanka to a local owners' breakfast. The Bristol match stalled after one message, so Thaddeus introduces a different owner who is recruiting. Two relationships count, with a third in progress.
+By day 30 the Oriel match has turned into a call and an edited advert, and the Bradford owner has invited Priyanka to a local owners' breakfast. The Bristol match stalled after one message, so Thaddeus introduces a different owner who is recruiting.
 
 After a quarter, 19 of 31 joiners reached three relationships. Seventeen of those 19 are still members, against 7 of the other 12. Thaddeus records the gap and notes beside it that the 19 were also the most active from day one. He decides to compare this whole cohort's retention with the previous quarter's before claiming the system works.
 
@@ -100,8 +98,6 @@ After a quarter, 19 of 31 joiners reached three relationships. Seventeen of thos
 
 - **Matching newcomers with your star members.** The gap is too large and the stars get overloaded. Match one step ahead.
 - **Introducing people with a generic line.** "You two should chat" gives neither a reason. Name what each one has that the other wants.
-- **Counting introductions made.** Activity on your side is not a relationship. Count exchanges that actually happened.
-- **Surprising the established member.** Unrequested introductions feel like assignments. Ask first, and keep a list of willing helpers.
 - **Presenting the matched-versus-unmatched gap as proof.** Self-selection inflates it. Report it with the caveat and seek a fairer comparison.
 
 ## Action Step

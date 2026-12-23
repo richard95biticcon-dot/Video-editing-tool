@@ -42,7 +42,7 @@ Find where people wait. Queues are the funnel's version of the pile of parts.
 | Where to look | What counts as a queue |
 | --- | --- |
 | Calendar | Days until the next available appointment or call |
-| CRM | Leads not yet contacted, proposals not yet sent |
+| CRM or lead list | Leads not yet contacted, proposals not yet sent |
 | Inbox and chat | Enquiries waiting on a reply |
 | Fulfilment | Orders or new clients waiting to start |
 
@@ -99,7 +99,7 @@ Write the result as one sentence: the stage, the evidence, the date.
 
 The marketing consultant points at the 3% and proposes a new landing page and a larger ad budget.
 
-**Queue test.** The clinic has one audiologist with 15 test slots a week, about 60 a month. The next free slot is 19 days away, and 55 requests are waiting for an appointment. Nobody waits for a fitting after buying. One queue, in front of testing.
+**Queue test.** The clinic has one audiologist with 15 test slots a week, about 60 a month. The next free slot is 19 days away, and 40 requests are waiting for an appointment. Nobody waits for a fitting after buying. One queue, in front of testing.
 
 **Own-best test.**
 
@@ -113,7 +113,7 @@ The middle stage is furthest below its own record. The 75% dates from when the w
 
 **Absorption test.** If requests doubled to 240, testing could still complete only about 60. Fail: the request stage is not the constraint. If completed tests doubled to 120, purchases would reach about 48, and the fitting specialist can handle 50 a month. Pass.
 
-**Verdict:** "As of this month the constraint is test appointment capacity: a 19-day wait, 55 requests queued, completion at 67% of its best." The landing page and the budget increase would both have lengthened the queue. What to do about the constraint is the subject of the lesson Exploit, Subordinate, Elevate: Fix the Constraint and Catch It When It Moves.
+**Verdict:** "As of this month the constraint is test appointment capacity: a 19-day wait, 40 requests queued, completion at 67% of its best." The landing page and the budget increase would both have lengthened the queue. What to do about the constraint is the subject of the lesson Exploit, Subordinate, Elevate: Fix the Constraint and Catch It When It Moves.
 
 ## Common Mistakes
 
@@ -132,15 +132,15 @@ Write your funnel stages down the page. Beside each, note any queue with its wai
 ### Q1. Your funnel shows ad click to lead at 4%, lead to booked call at 30% and call to sale at 25%. Nobody waits more than a day for a call. Lead to booked call ran at 55% for most of last year. Where is the likely constraint?
 - [ ] Ad click to lead, because 4% is the lowest rate
 - [ ] Call to sale, because it is the last step
-- [x] Lead to booked call, because it sits furthest below its own sustained best and nothing downstream is queued
-- [ ] There is no constraint because there is no queue
+- [x] Lead to booked call, because it sits furthest below its own sustained best
+- [ ] Nowhere yet, because with no queue anywhere no stage can be called the constraint
 
 **Why:** With no queue, the own-best test decides. The stage running at roughly half of what it has sustained before is the one limiting output, whatever the smallest percentage is.
 
 ### Q2. A stage passes the own-best test badly, but if its output doubled the next stage could not process the extra volume. What does that tell you?
 - [ ] It is the constraint, and you should fix it immediately
 - [x] The constraint is downstream, and improving this stage now would mostly add to a queue
-- [ ] The absorption test should be ignored when the own-best ratio is low
+- [ ] The own-best result wins, because the absorption test only applies to stages that have a visible queue
 - [ ] The funnel has no constraint
 
 **Why:** A stage whose extra output cannot be absorbed is not what limits the system. The stage that cannot absorb it is the place to look.

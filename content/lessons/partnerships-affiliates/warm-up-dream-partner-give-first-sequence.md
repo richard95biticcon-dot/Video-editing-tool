@@ -7,7 +7,7 @@ order: 2
 level: "beginner"
 summary: "Run five specific, useful touchpoints over 30 days, spot the signal that it is time to pitch, and stop warming up before it becomes a way to avoid asking."
 objectives:
-  - "Plan five give-first touchpoints for a target partner that each take under 30 minutes"
+  - "Plan five give-first touchpoints for a target partner that each take 30 minutes or less"
   - "Recognize the reply signals that mean you should make the ask now"
   - "Apply a 30-day stop rule so relationship building always ends in a pitch or a deliberate pause"
 builds_on:
@@ -20,17 +20,17 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A pitch from a stranger is easy to ignore; the same pitch from someone who has already been useful gets read. Warming up a partner works, but only when it has a schedule, a limit and an end. Without those, it turns into months of liking posts while never asking for anything.
+Being useful to a partner before you pitch is what gets the pitch read. That warm-up only works when it has a schedule, a limit and an end. Without those, it turns into months of liking posts while never asking for anything.
 
 ## The Baseline
 
 In *Traffic Secrets*, Russell Brunson builds on Chet Holmes's Dream 100 idea: list the people who already have your customers' attention, then **work your way in**. That means following them, buying and using what they sell, engaging with what they publish and being helpful well before you want a favour. He ties this to the principle Harvey Mackay made the title of his networking book: dig your well before you are thirsty. Relationships have to exist before the day you need them.
 
-The reasoning is sound. Audience owners receive a steady flow of requests from people they have never heard of. Someone whose name they recognize, attached to a memory of something useful, starts in a different pile.
+It works for a plain reason. Audience owners receive a steady flow of requests from people they have never heard of. Someone whose name they recognize, attached to a memory of something useful, starts in a different pile.
 
 ## The Upgrade
 
-The baseline tells you to give first. It does not say what to give, how much, or when to stop. That gap produces two failures: generic flattery that is forgettable, and endless warming up that feels productive but never reaches a pitch.
+"Give first" leaves three questions open: what to give, how much, and when to stop. Left unanswered, they produce two failures: generic flattery that is forgettable, and endless warming up that feels productive but never reaches a pitch.
 
 Adam Grant's research in *Give and Take* supplies the missing half. He found people with a giving style at both the bottom and the top of the success ladder. The difference was not how generous they were. The givers who did well kept their own goals in view and put boundaries around their giving; the ones who burned out gave without limit. He also describes the value of small, low-cost favours that help the other person a lot.
 
@@ -75,15 +75,15 @@ On day 30, with or without a trigger, send the pitch once. A relationship that n
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Dana sells a pack of spreadsheet templates for independent restaurant owners: food-cost trackers, labour schedules and a weekly profit sheet, priced at $89. Her target partner is the writer of a weekly newsletter on restaurant operations with a few thousand owner-operators on the list.
+*Hypothetical business; details are illustrative.* Renata sells a pack of spreadsheet templates for independent florists: stem-cost calculators, a wedding quote builder and a weekly waste tracker, priced at $89. Her target partner is the writer of a weekly newsletter on running a flower shop, with a few thousand shop owners on the list.
 
-- **Day 1.** Dana applies the writer's method for re-pricing a menu to a friend's cafe and emails a three-line result: which two dishes were re-priced and what happened to the margin on each. No ask.
-- **Day 7.** She sends one line from her support inbox: owners keep asking how to cost a dish when supplier prices change weekly. "Might make a good issue."
+- **Day 1.** Renata applies the writer's method for pricing arrangements at a friend's shop and emails a three-line result: which two bouquet sizes were re-priced and what happened to the margin on each. No ask.
+- **Day 7.** She sends one line from her support inbox: owners keep asking how to quote a wedding when stem prices change weekly. "Might make a good issue."
 - **Day 10.** The writer replies: "That is a good one. What do you tell them?"
 
-That is a trigger: a question about her. Dana does not wait for day 14. She answers in four sentences, and the next day sends her pitch, proposing a free dish-costing sheet for the writer's readers as a small first step.
+That is a trigger: a question about her. Renata does not wait for day 14. She answers in four sentences, and the next day sends her pitch, proposing a free wedding-quote sheet for the writer's readers as a small first step.
 
-With a second target, a podcast host, nothing comes back. Dana completes all five gives, sends her pitch on day 30, follows up once on day 37, then moves the host to a quarterly list. Total time spent: under two hours. The slot goes to the next name on her list.
+With a second target, a podcast host, nothing comes back. Renata completes all five gives, sends her pitch on day 30, follows up once on day 37, then moves the host to a quarterly list. Total time spent on the gives: just under two hours. The slot goes to the next name on her list.
 
 ## Common Mistakes
 

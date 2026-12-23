@@ -25,7 +25,7 @@ YouTube does not take your video and go looking for people to show it to. It tak
 
 YouTube's own guidance to creators describes the recommendation system as built around viewers. For each person it draws on signals such as what they watch and skip, how long they stay, what they like or dismiss, and how they answer satisfaction surveys, and it uses those signals to predict which videos that individual will pick and value next.
 
-Derral Eves makes the same point the spine of *The YouTube Formula*: the system follows the audience. When a group of viewers consistently chooses a video and stays with it, the system offers it to more people who resemble them. When they pass it over, it stops. The system has no opinion about your channel. It is reporting what people did.
+Derral Eves makes the same point the spine of *The YouTube Formula*: the system follows the audience. When a group of viewers consistently chooses a video and stays with it, the system offers it to more people who resemble them. When they pass it over, it stops.
 
 The practical consequence both sources draw is that you should stop trying to reverse-engineer ranking rules and make videos your intended viewer chooses and enjoys.
 
@@ -91,7 +91,6 @@ Two weeks after upload the owner's instinct is that YouTube buried it. The trans
 ## Common Mistakes
 
 - **Auditing your own tastes.** The shelf is what your viewer is offered, not what you enjoy. Start from their search or their last video.
-- **Counting only the biggest channels.** A small, recent video ranking beside the giants tells you more about what is winnable. Include it.
 - **Answering with production quality.** Viewers cannot see quality before clicking. Your reason has to show in the title or thumbnail.
 - **Copying the most common promise.** If seven of ten videos promise the same thing, an eighth gives nobody a reason to switch.
 - **Treating a complaint as a diagnosis.** "Buried" and "suppressed" explain nothing. Find the row and read the number.

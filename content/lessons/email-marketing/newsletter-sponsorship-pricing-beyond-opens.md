@@ -22,7 +22,7 @@ A sponsor's first booking is bought on your pitch; the second is bought on their
 
 ## The Baseline
 
-Advertising has long been priced by **CPM**, cost per mille: the price of reaching a thousand people. A magazine with a known circulation and a rate per thousand could quote any advertiser in seconds, and buyers could compare very different publications on one number. Newsletters adopted the same habit, usually multiplying the rate by the number of *opens* rather than the number of subscribers, on the reasoning that an open is a person who actually saw the issue.
+Advertising has long been priced by **CPM**, cost per mille: the price of reaching a thousand people. A magazine with a known circulation and a rate per thousand could quote any advertiser in seconds, and buyers could compare very different publications on one number. Newsletters adopted the same habit, often multiplying the rate by the number of *opens* rather than the number of subscribers, on the reasoning that an open is a person who actually saw the issue.
 
 CPM is still how many buyers think, so you need to be able to speak it. Its weakness in email is the count underneath. Mail privacy features can load an email's tracking image whether or not a human looks at it, so recorded opens overstate readership by an amount neither you nor the sponsor can measure. A price built on that number promises attention you cannot prove.
 
@@ -99,7 +99,7 @@ After issue one he reports 148 unique clicks. The retailer replies that 11 order
 - **Quoting on opens because the number is bigger.** The sponsor will measure clicks and sales. Lead with what they will see.
 - **Reporting total clicks.** Repeat and automated clicks inflate the figure. Report unique clicks and say how you counted.
 - **Taking every sponsor who can pay.** A poor fit costs reader trust and produces a bad reference. Run the fit rule every time.
-- **Stacking several ads in an issue.** Each added placement lowers clicks on all of them and makes the letter read like a flyer. Keep one primary sponsor.
+- **Stacking several ads in an issue.** Each added placement tends to lower clicks on all of them and makes the letter read like a flyer. Keep one primary sponsor.
 - **Blending the ad into editorial.** An unlabeled placement may break disclosure rules and will annoy readers who notice. Label it in plain words.
 
 ## Action Step

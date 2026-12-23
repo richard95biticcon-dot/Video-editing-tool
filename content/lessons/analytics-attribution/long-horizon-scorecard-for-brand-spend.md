@@ -12,7 +12,7 @@ objectives:
   - "Write a judgment rule that states how and when brand spend is evaluated"
 builds_on:
   - "Les Binet and Peter Field — The Long and the Short of It: activation effects are fast and fade, brand effects build slowly and last"
-  - "Les Binet — share of search as an indicator of brand demand"
+  - "Les Binet and James Hankins — share of search as an indicator of brand demand"
 tags: ["brand-measurement", "share-of-search", "base-sales", "long-term-effects", "scorecard"]
 updated: "2026-12"
 ---
@@ -27,7 +27,7 @@ In *The Long and the Short of It*, Les Binet and Peter Field analyzed advertisin
 
 Their warning for anyone who measures: because activation shows up immediately and brand effects do not, any metric with a short window will favor activation. A team that optimizes only to short-term return gradually shifts everything into activation and wears down the base that activation harvests.
 
-Binet later promoted a practical indicator, **share of search**: your brand's share of all searches for brands in your category. In the categories he examined, it tracked market share and often moved first.
+Binet, working with James Hankins, later promoted a practical indicator, **share of search**: your brand's share of all searches for brands in your category. In the categories Binet examined, it tracked market share and often moved first, though he is clear that it is an imperfect predictor.
 
 ## The Upgrade
 

@@ -87,16 +87,16 @@ The owner fills in four cards and tests each arrow by going through the funnels 
 
 | Funnel | Fed by | Buyers go to | Non-buyers go to |
 | --- | --- | --- | --- |
-| Free guide | Search, social | Taster evening (email on day 2) | Monthly newsletter |
+| Free guide | Search, social | Taster evening (email on day 2) | *blank* (monthly newsletter only) |
 | Taster evening | Guide emails, local ads | *blank* | *blank* |
-| Weekend course | Local ads only | *blank* | Nothing |
-| Skipper program | Enquiry form only | Nothing further offered | *blank* |
+| Weekend course | Local ads only | *blank* | *blank* |
+| Skipper program | Enquiry form only | *blank* | *blank* |
 
-Five blanks. The weekend course is the anchor: it fills most months. But it is fed only by ads, while roughly 30 people a month finish a taster evening and hear nothing afterwards.
+Seven of the eight exits are blank, and neither of the two most expensive funnels is fed by another funnel. The weekend course is the anchor: it fills most months. But it is fed only by ads, while roughly 30 people a month finish a taster evening and hear nothing afterwards.
 
-Following the build order, the first connection is into and out of the anchor. Taster attendees now get an invitation from the instructor on the dock, plus an email the next morning with weekend dates. Weekend graduates get a message on day seven, once they have their logbook stamped, describing the skipper program and offering a call. People who decline the skipper call are pointed to a one-day refresher instead.
+The owner follows the build order. First, the anchor's buyer exit: weekend graduates get a message on day seven, once they have their logbook stamped, describing the skipper program and offering a call. Second, its non-buyer exit: people who start a weekend booking and do not finish are sent the next taster evening date instead, a step down the ladder. Third, a second feeder: taster attendees get an invitation from the instructor on the dock, plus an email the next morning with weekend dates.
 
-The owner had planned to build a fifth funnel for corporate team days. That waits until the arrows around the weekend course are being counted every month.
+The skipper program's own exits stay blank for now, and so does the fifth funnel the owner had planned for corporate team days. Both wait until the arrows around the weekend course are being counted every month.
 
 ## Common Mistakes
 
@@ -113,7 +113,7 @@ Take a blank page and draw a box for each funnel you run. Under each, answer the
 ## Quiz
 
 ### Q1. Your low-priced workshop sells well, your flagship program sells poorly, and workshop buyers currently receive nothing after the event. What should you build first?
-- [ ] A new mid-priced offer to sit between the two
+- [ ] A new mid-priced offer to sit between the two, so the step up in price feels smaller
 - [ ] A fresh ad campaign aimed at the flagship program
 - [x] A triggered invitation that moves workshop buyers toward the flagship program
 - [ ] A longer sales page for the flagship program
@@ -121,7 +121,7 @@ Take a blank page and draw a box for each funnel you run. Under each, answer the
 **Why:** The workshop is the anchor and its buyer exit is an orphan. The build order says to connect the working funnel's exits before creating anything new.
 
 ### Q2. A colleague says the non-buyer exit of your application funnel is covered because "they all stay on the email list." Does that count as a connection?
-- [ ] Yes, because being on the list means they will see future offers
+- [ ] Yes, because everyone on the list will see each future offer, including lower-priced ones
 - [ ] Yes, as long as the list receives a regular newsletter
 - [ ] No, because non-buyers should be removed from the list
 - [x] No, because an arrow needs a specific trigger and a destination you can count

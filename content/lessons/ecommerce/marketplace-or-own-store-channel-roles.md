@@ -24,7 +24,7 @@ A sales channel is not just another place to put your catalog. Each one hands yo
 
 In *How Brands Grow*, Byron Sharp argues that brands grow by building two kinds of availability. Mental availability is how easily the brand comes to mind in a buying situation. **Physical availability** is how easy the brand is to find and buy: present in the places people shop, at the times they shop, in a form they can pick up without effort.
 
-The implication for a store owner is uncomfortable. Many shoppers begin a product search inside a marketplace and never leave it. If you are not there, you have not protected your brand; you have simply made yourself absent for those buyers, and a rival takes the sale. On Sharp's logic, more places to buy means more buyers.
+The implication for a store owner is uncomfortable. Many shoppers begin a product search inside a marketplace, and some never look beyond it. If you are not there, you have not protected your brand; you have simply made yourself absent for those buyers, and a rival takes the sale. On Sharp's logic, more places to buy means more buyers.
 
 ## The Upgrade
 

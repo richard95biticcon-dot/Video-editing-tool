@@ -30,7 +30,7 @@ In *Breakthrough Advertising*, Eugene Schwartz argued that the right message dep
 - **Product aware:** knows your product, is not yet sure it is right for them.
 - **Most aware:** knows your product and wants it; needs only the deal.
 
-The practical lesson is that the less aware the prospect, the more ground a message has to cover before the offer makes sense. A most-aware buyer needs the terms. A problem-aware buyer needs the problem named, a solution explained, and your version of it justified, in that order.
+The practical lesson is that the less aware the prospect, the more ground a message has to cover before the offer makes sense.
 
 ## The Upgrade
 
@@ -58,7 +58,7 @@ The fourth row is the one beginners skip. A challenge is not a longer webinar; i
 - A **challenge** is justified when the buyer must see a result over several days before the problem and your method feel real, and you can support them daily.
 - A **full launch** earns its extra work when the price is high for this audience, several distinct objections each need their own piece of content, and the audience is big enough to repay weeks of preparation.
 
-One tie-breaker: when two formats score equally, choose the smaller one first. Its results tell you whether the larger one is worth building.
+When two formats tie, choose the smaller one first.
 
 ## How to Apply It
 
@@ -67,7 +67,6 @@ One tie-breaker: when two formats score equally, choose the smaller one first. I
 3. **Mark the matrix.** One mark per row. Be honest in the capacity row: count the hours you actually have.
 4. **Apply the rule.** Take the smallest format that can earn the missing belief. If you are tempted upward, write down what the smaller format cannot do.
 5. **Check the veto.** If the format you chose exceeds your delivery capacity, drop one size. An under-supported challenge damages trust more than a modest webinar ever could.
-6. **Record the choice and the reason** so that after the event you can judge the decision, not just the revenue.
 
 ## Worked Example
 
@@ -96,7 +95,6 @@ He writes down what would justify moving up: if attendees enjoy the workshop but
 - **Guessing awareness from your own knowledge.** You are most aware of your product by definition. Use buyers' questions.
 - **Choosing a challenge for the sign-up numbers.** Free challenges attract registrations easily; the test is whether you can support the people who register.
 - **Running a full launch for a low-priced offer to an aware list.** A clear email sequence or one webinar would have done the job in a fraction of the time.
-- **Treating the format as permanent.** Formats are hypotheses. Note what would make you move up or down a size.
 
 ## Action Step
 

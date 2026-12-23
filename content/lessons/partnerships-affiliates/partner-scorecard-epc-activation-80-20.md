@@ -29,7 +29,7 @@ Most program owners nod at this and then keep sending the same newsletter to all
 
 ## The Upgrade
 
-Revenue alone is a poor sorting key. It rewards size, hides poor-quality customers and reveals rising partners only after someone else has courted them. Use five measures, each scored 0, 1 or 2, over the last 90 days.
+Revenue alone is a poor sorting key. It rewards size, hides poor-quality customers and reveals rising partners only after someone else has courted them. Use five measures, each scored 0, 1 or 2. Each row states its own window; where it does not, use the last 90 days.
 
 ### The five-measure scorecard
 
@@ -72,16 +72,16 @@ Any partner with at least 30 orders whose refund or early-cancellation rate is m
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Parla Studio sells online language tutoring by subscription at $80 a month and has 160 affiliates: language bloggers, travel creators and teachers. Only 41 sent a click in the last six months. The program median EPC is $0.60 and the median first-month cancellation rate is 12 percent.
+*Hypothetical business; numbers are illustrative.* Pennywren sells a household budgeting app by subscription at $11 a month and has 160 affiliates: personal-finance bloggers, frugal-living creators and bookkeepers. Only 41 sent a click in the last six months. The program median EPC is $0.60 and the median first-month cancellation rate is 12 percent.
 
 Scoring produces 7 partners in tier A, 14 in B and 20 in C. Tier A generates 71 percent of new-customer revenue; the top two alone produce 44 percent.
 
 Two names stand out:
 
-- **A Portuguese-learning newsletter** in tier B with a score of 7: EPC of $1.90, sales up 35 percent, but only 240 clicks in 90 days against a median of 900. The rising rule applies. Parla gives it a custom trial page and a co-written lesson series for 60 days.
-- **A deals-focused travel account** that ranked third by revenue. Its score is 4: 52 orders with a 31 percent first-month cancellation rate. The pruning rule triggers. A review finds its posts implied the first month was free. Parla pauses the account, supplies correct wording and rechecks in 60 days.
+- **A newsletter for freelancers with irregular income** in tier B with a score of 7: EPC of $1.90, sales up 35 percent, but only 240 clicks in 90 days against a median of 900. The rising rule applies. Pennywren gives it a custom trial page and a co-written guide series for 60 days.
+- **A deals-focused social account** that ranked third by revenue. Its score is 4: 52 orders with a 31 percent first-month cancellation rate. The pruning rule triggers. A review finds its posts implied the first month was free. Pennywren pauses the account, supplies correct wording and rechecks in 60 days.
 
-The manager's week changes from answering the inbox to seven monthly calls, two rising-partner projects and one automated newsletter.
+The manager's month changes from answering the inbox to seven tier A calls, the two projects for the rising newsletter, one review of the paused account and an automated program newsletter for everyone else.
 
 ## Common Mistakes
 
@@ -98,7 +98,7 @@ Take your ten highest-revenue partners and score each on the five measures using
 ## Quiz
 
 ### Q1. A tier B partner has an EPC three times the program median and sales up 40 percent, but sends few clicks. What is the right move?
-- [ ] Leave them in the standard quarterly rhythm until revenue justifies more
+- [ ] Leave them in the standard quarterly rhythm until their revenue justifies more attention
 - [ ] Demote them because click volume is low
 - [ ] Cut their commission, since they convert so easily
 - [x] Give them tier A service for 60 days to help them reach more of their audience
@@ -107,8 +107,8 @@ Take your ten highest-revenue partners and score each on the five measures using
 
 ### Q2. Your third-largest partner by revenue has 60 orders and a refund rate nearly three times the median. What does the scorecard tell you to do?
 - [ ] Promote them to tier A because of their revenue
-- [x] Pause them and review how they are promoting before deciding whether to fix or end the relationship
-- [ ] Ignore refunds, since commission is only paid on sales
+- [x] Pause them and review how they promote before deciding to fix or end it
+- [ ] Ignore the refunds, since a partner that size is too valuable to disturb
 - [ ] Remove them immediately without contact
 
 **Why:** The pruning rule triggers on volume plus an unusual refund rate, and it starts with a review because the cause may be fixable. Revenue that refunds is not worth protecting as is.

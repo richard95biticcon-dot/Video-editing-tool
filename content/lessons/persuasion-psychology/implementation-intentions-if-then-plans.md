@@ -26,13 +26,13 @@ Many customers who fail to follow through have not changed their minds. They mea
 
 Psychologist Peter Gollwitzer distinguished two kinds of intention. A **goal intention** states what you want: "I will get the kitchen measured." An **implementation intention** states when, where and how: "If it is Saturday after breakfast, then I will measure the kitchen with the tape from the garage." The second form hands control to a cue. When the situation arrives, the action comes to mind without the person having to remember, decide and start from cold.
 
-The idea answers a problem studied closely by Paschal Sheeran and others: the intention-behavior gap. Intending to act predicts acting only partly. A large share of people who sincerely intend to do something do not do it, mostly through forgetting, missing the opening or never getting started.
+The idea answers a problem studied closely by Paschal Sheeran and others: the intention-behavior gap. Intending to act predicts acting only partly. A large share of people who sincerely intend to do something do not do it, often through forgetting, missing the opening or never getting started.
 
-The best-known field test outside the laboratory is from civic life. David Nickerson and Todd Rogers ran a get-out-the-vote experiment in which some phone calls asked voters to talk through their plan: what time they would vote, where they would be coming from and how they would get there. Those planning calls raised turnout more than the standard calls did, and the benefit was concentrated in households with a single eligible voter, where the plan was less likely to have been talked through already.
+A widely cited field test outside the laboratory comes from civic life. David Nickerson and Todd Rogers ran a get-out-the-vote experiment in which some phone calls asked voters to talk through their plan: what time they would vote, where they would be coming from and what they would be doing beforehand. Those planning calls raised turnout more than the standard calls did, and the benefit was concentrated in households with a single eligible voter. The authors' suggested explanation is that people who live with other voters are more likely to have talked a plan through already.
 
 ## The Upgrade
 
-Planning prompts are common in health and civic programs and rare in marketing, where the usual answer to no-shows and stalled sign-ups is another reminder. A reminder arrives on the sender's clock. A plan sits on the customer's. Here is how to build one into a commercial flow, how to prove what it did, and where it stops working.
+Planning prompts are common in health and civic programs and much less common in marketing, where the usual answer to no-shows and stalled sign-ups is another reminder. A reminder arrives on the sender's clock. A plan sits on the customer's. Here is how to build one into a commercial flow, how to prove what it did, and where it stops working.
 
 ### The one-question template
 

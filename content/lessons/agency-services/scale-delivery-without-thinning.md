@@ -23,7 +23,7 @@ Not all of your delivery is expertise. Some of it is judgment only you can suppl
 
 ## The Baseline
 
-Two respected ideas pull in opposite directions here.
+The two sources behind this lesson appear to give opposite advice.
 
 Gerald Weinberg, in *The Secrets of Consulting*, offers the Law of Raspberry Jam: the more widely you spread something, the thinner the layer. Applied to a consultant's reach, a message that goes to a thousand people through a book has less effect on each of them than work with one client in person. Reach and depth trade against each other.
 

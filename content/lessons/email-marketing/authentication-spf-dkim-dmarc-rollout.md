@@ -55,7 +55,7 @@ Publish DMARC with policy `none` and a reporting address. Providers send daily a
 
 ### Stage 3: fix, then tighten in steps
 
-Every legitimate source showing a failure gets DKIM signing with your domain, or is moved to a subdomain, or is retired. Then tighten: quarantine a fraction of failing mail using the percentage setting, then all of it, then reject.
+Every legitimate source showing a failure gets DKIM signing with your domain, or is moved to a subdomain, or is retired. Then tighten one step at a time: quarantine on a single subdomain first, then across the domain, then reject. Older guides stage this with a percentage setting that the current DMARC specification no longer includes, so ask your helper which staging method today's guidance supports.
 
 ### The advance rule
 
@@ -101,7 +101,7 @@ The inventory turns up six senders, not the two she expected: the newsletter pla
 
 Had the policy gone straight to reject, customer invoices would have been refused. Instead the contractor turns on custom DKIM in both tools, the newsletter moves to a `news` subdomain, and payslip notices and invoices to a `mail` subdomain.
 
-Ines applies the advance rule: 14 clean days, then quarantine at 25 percent, 14 more, quarantine in full, then reject. The whole move takes about three months, and no customer email is lost.
+Ines applies the advance rule: 14 clean days, then quarantine on the `news` subdomain, 14 more, quarantine across the domain, 14 more, then reject. The whole move takes about three months, and no customer email is lost.
 
 ## Common Mistakes
 

@@ -24,7 +24,7 @@ Most people who would benefit from your offer are not saying no. They are saying
 
 In *No B.S. Direct Marketing*, Dan Kennedy treats urgency as a rule of the craft rather than a finishing touch: every piece of marketing should give the prospect a reason to respond right now. His reasoning is practical. A prospect who intends to act later gets distracted, forgets, or cools off, so a message that allows unlimited delay quietly loses most of the people it persuaded.
 
-Direct marketers have long supplied that reason by tying an offer to an occasion with a date: a seminar, an opening, an enrollment period, a seasonal sale. The date does two jobs. It concentrates attention, because everyone hears about the same thing in the same week. And it sets a decision point, because the offer in its current form ends.
+Direct marketers have long supplied that reason by tying an offer to an occasion with a date: a seminar, an opening, an enrollment period, a seasonal sale. The date does two jobs. It concentrates attention in one week, and it sets a decision point, because the offer in its current form ends.
 
 ## The Upgrade
 
@@ -38,7 +38,7 @@ So before you plan an event, put the offer through the **Event Test**. It has th
 | 2. Something ends | After the date, is something truly unavailable? | The group is full, the live sessions are over, a bonus has been delivered and is gone | The price "goes up" and comes back down next month |
 | 3. Worth attending anyway | Would a person who never buys still be glad they came? | They leave with a finished plan, a skill, an answer | They watched a long advertisement |
 
-Part 3 is the one the classic rule leaves out, and it matters most for trust. People who attend and do not buy are usually the majority. If the event was useful, they come to the next one and tell others. If it was not, you spent your audience's patience to make a few sales.
+Part 3 is the one the classic rule leaves out, and it matters most for trust. People who attend and do not buy are usually the majority. If the event was useful, they come to the next one and tell others.
 
 ### The decision rule
 
@@ -75,7 +75,7 @@ She tests the new version, opened by a free 60-minute live class on reading a do
 - **Part 2:** enrollment closes the Friday before the start, or at 25 dogs, because review time is the limit. Yes.
 - **Part 3:** attendees leave with a one-page checklist of warning signs and a distance rule they can use on tonight's walk. Yes.
 
-The self-paced course stays on sale at the same price, without live reviews. Her registration page says so plainly, along with the date of the next round. Nobody is told that something vanishes when it does not.
+The self-paced course stays on sale at the same price, without live reviews, and her registration page says so plainly.
 
 ## Common Mistakes
 
@@ -83,7 +83,6 @@ The self-paced course stays on sale at the same price, without live reviews. Her
 - **Quietly reopening.** Extending "for those who missed it" tells everyone your dates are negotiable. If you want a grace period, announce it before you open.
 - **Treating the teaching as bait.** Withholding everything useful until after the pitch fails part 3. Give a complete, usable piece.
 - **Forcing every offer into an event.** Emergency services, replenished products and tools bought the moment a need appears usually sell better with the door open.
-- **Using a date to rescue a weak offer.** Urgency speeds up a decision people were leaning toward. It does not create the lean.
 
 ## Action Step
 

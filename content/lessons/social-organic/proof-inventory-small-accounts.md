@@ -62,7 +62,7 @@ Each kind of proof belongs in a different slot.
 
 Bought followers, engagement pods that trade fake reactions, rounded-up numbers, client logos used without permission and borrowed screenshots are deception. Do not use them. If a result came from a team, say so. If a client asked for confidentiality, describe the type of client instead.
 
-There is also a practical reason bought followers backfire. As covered in "How Feeds Decide Who Sees You: Pass the First-Audience Test", feeds generally show a new post to a small slice of people first and widen distribution based on how they respond. Fake accounts do not respond. Fill your follower list with them and a share of that first audience is made up of accounts that will never react, so your posts look weak to the system and reach fewer real people.
+There is also a practical reason bought followers backfire. As covered in "How Feeds Decide Who Sees You: Pass the First-Audience Test", feeds generally show a new post to a small slice of people first and widen distribution based on how they respond. Fake accounts do not respond. Fill your follower list with them and a share of that first audience is made up of accounts that will never react, so your posts can look weak to the system and reach fewer real people.
 
 ## How to Apply It
 

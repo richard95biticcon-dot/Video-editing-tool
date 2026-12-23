@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A feed does not hand your post to all your followers. It shows it to a small group first and widens the circle only if that group responds. So the practical question before you publish is never "what does the algorithm want?" It is "will the first few hundred people who see this do anything?"
+A feed does not hand your post to all your followers. As a working model, it shows the post to a small group first and widens the circle only if that group responds. So the practical question before you publish is never "what does the algorithm want?" It is "will the first few hundred people who see this do anything?"
 
 ## The Baseline
 
@@ -34,7 +34,7 @@ His conclusion is that every post is now judged on its own merit. A large follow
 
 Treat every post as going through the same loop. It is shown to a first audience, usually some of your followers plus people with matching interests. The system watches what they do. A strong response earns a wider audience, which is tested the same way. A weak response ends distribution early.
 
-This is a simplification. Platforms do not publish their exact rules, and those rules change. But the loop is consistent with how the major platforms have described their own ranking in public, and it holds up when details shift, which makes it safer to build habits on than any specific trick.
+This is a simplification. Platforms do not publish their exact rules, and those rules change. But the loop is broadly consistent with what several major platforms have said in public about how they rank posts, and it holds up when details shift, which makes it safer to build habits on than any specific trick.
 
 ### The response ladder
 

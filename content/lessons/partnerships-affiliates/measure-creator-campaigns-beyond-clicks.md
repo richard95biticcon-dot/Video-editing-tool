@@ -86,7 +86,7 @@ Keep the survey running and recheck the branded-search baseline 60 to 90 days la
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northbank Camp Kitchen sells nesting cookware for campers and can afford $95 to win a new customer. It pays twelve outdoor creators a total of $30,000, product included, for videos over four weeks.
+*Hypothetical business; numbers are illustrative.* Northbank Rainwear sells waterproof jackets for bike commuters and can afford $95 to win a new customer. It pays twelve cycling creators a total of $30,000, product included, for videos over four weeks.
 
 - **Signal 1:** 210 orders use a creator code or link. On codes alone, cost per customer is $143 and the campaign looks like a failure.
 - **Signal 2:** 2,400 new-customer orders in the window. Among survey respondents, 22 percent name a creator, against 4 percent before. 2,400 x 18 percent = 432.
@@ -112,18 +112,18 @@ Add a "how did you first hear about us?" question to your order confirmation pag
 ## Quiz
 
 ### Q1. A campaign costs $20,000. Codes show 100 orders, the survey implies 260, branded search implies 180 and the baseline comparison implies 300. Your allowable cost per customer is $90. What does the decision rule say?
-- [ ] Scale, because the baseline comparison gives $67
+- [ ] Scale, because the baseline comparison gives a cost of about $67 per customer
 - [ ] Stop, because codes give $200
-- [x] Run a cleaner test, because the target sits between the low and high estimates
+- [x] Run a cleaner test, because $90 sits between the low and high costs
 - [ ] Add the signals for 840 customers and scale
 
 **Why:** Cost divided by HIGH is about $67 and by LOW is $200, so $90 falls inside the range. The rule calls for a tighter test, and the signals must never be summed.
 
 ### Q2. Why is the code-and-link count treated as a floor?
-- [x] Many buyers influenced by a creator purchase later without clicking the link or entering the code
+- [x] Many creator-influenced buyers purchase later without the link or the code
 - [ ] Creators routinely inflate their own code usage
 - [ ] Codes only work on mobile devices
-- [ ] Survey answers are always more accurate than order data
+- [ ] Survey answers are always more accurate than order data, so the code count must be low
 
 **Why:** Tracked redemptions capture only buyers who took the tracked path. Others search for the brand or visit directly, so the true figure is at least the tracked count.
 

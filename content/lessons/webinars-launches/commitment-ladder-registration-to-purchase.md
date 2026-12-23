@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Between "sign me up" and "I will buy" there is a long drop, and most registrants fall into it: they forget, skip the session, or watch passively and leave. You can replace the drop with a ladder, a series of small steps people choose to take, each of which makes the next one feel natural. The ladder only holds weight if every rung is one the person genuinely chose.
+Between "sign me up" and "I will buy" there is a long drop, and most registrants fall into it: they forget, skip the session, or watch passively and leave. You can replace the drop with a ladder, a series of small steps people choose to take, each of which makes the next one feel natural.
 
 ## The Baseline
 
@@ -46,7 +46,7 @@ The principle is usually applied to one moment, typically the sign-up or the clo
 | **Participate** | Complete one step live | "Take three minutes now and fill in row one. Tell me when it is done." |
 | **Decide** | Choose an outcome, including no | "Which fits you: continue alone with the worksheet, join the program, or ask me a question first?" |
 
-Each rung is small, and each draws on at least one of Cialdini's four features. Preparation is effortful. Chat participation is public. The decision rung is the one most events omit: they ask only for a yes. Offering a respectable no, and a "not yet, I have a question," turns the close from a push into a choice, and choices are what people stay consistent with.
+The decision rung is the one most events omit: they ask only for a yes. Offering a respectable no, and a "not yet, I have a question," turns the close from a push into a choice, and choices are what people stay consistent with.
 
 ### The voluntariness check
 
@@ -57,7 +57,7 @@ Commitment techniques are also the raw material of manipulation, so each rung mu
 3. **Reversible:** can they change their mind later without penalty or embarrassment?
 4. **Self-serving:** does the step help them get the result, even if they never buy?
 
-Run common tactics through it. Asking everyone to type "yes" if they want a better life fails question 4: it serves the seller's momentum, not the attendee. Posting a countdown that implies registrants lose their place unless they share the event fails question 2. Treating an answered poll as a promise to buy, and quoting it back in follow-up emails, fails questions 1 and 3.
+Run common tactics through it. Asking everyone to type "yes" if they want a better life fails question 4: it serves the seller's momentum, not the attendee. Treating an answered poll as a promise to buy, and quoting it back in follow-up emails, fails questions 1 and 3.
 
 There is a commercial reason to care, not only an ethical one. Pressure inflates the early numbers and moves the cost downstream. People who were pushed up the ladder are the ones who cancel, ask for refunds and stop opening your emails. Watch two figures together: sales, and refunds within your refund window. If the first rises and the second rises with it, a rung is pressing rather than inviting.
 
@@ -65,10 +65,9 @@ There is a commercial reason to care, not only an ethical one. Pressure inflates
 
 1. **List your six stages** and write what you currently ask of people at each. Most events have a rung at register and decide, and gaps in between.
 2. **Fill each gap with one commitment** that takes under five minutes and moves the person toward the event's promised result.
-3. **Make each rung active.** Replace "feel free to" with a specific action and a specific place to do it.
-4. **Run the four-question check** on every rung, and on your existing ones.
-5. **Write the decision rung with three options:** continue alone, buy, or ask a question.
-6. **Track how many people take each rung,** and compare show-up and purchase rates for those who took the prepare step against those who did not. That tells you whether the ladder predicts anything in your audience.
+3. **Run the four-question check** on every rung, and on your existing ones.
+4. **Write the decision rung with three options:** continue alone, buy, or ask a question.
+5. **Track how many people take each rung,** and compare show-up and purchase rates for those who took the prepare step against those who did not. That tells you whether the ladder predicts anything in your audience.
 
 ## Worked Example
 
@@ -83,14 +82,13 @@ Her current ladder has two rungs: a sign-up form and a buy button. She builds th
 - **Participate:** at minute 20, everyone sketches three plant positions on the grid while she does the same on screen.
 - **Decide:** she presents the course, then offers three paths: finish the border with the grid, enroll, or stay for questions.
 
-She runs the check. Her first draft of the confirm rung said the grid was only for people who shared the event with two friends. That fails "skippable," since it makes access depend on recruiting, so she drops the condition. Her registration page gains one line stating that the session ends with an invitation to the course, which satisfies "informed."
+She runs the check. Her first draft of the confirm rung said the grid was only for people who shared the event with two friends. That fails "skippable," since it makes access depend on recruiting, so she drops the condition. Her registration page gains a line saying the session ends with an invitation to the course.
 
 At the next session she sees that people who did the midday check attend far more often than those who did not. She cannot say the task caused it, since keener people may simply be likelier to do both, but the prepare rung is now her best early signal of who will show up.
 
 ## Common Mistakes
 
 - **Making the first rung heavy.** A long registration form loses people before the ladder starts. Keep early rungs tiny and optional.
-- **Counting passive steps.** A pre-ticked box or an automatic calendar invite is not a commitment. The person has to act.
 - **Rewarding rungs with large prizes.** A big incentive gives people an outside reason for acting, which weakens the commitment. Give something useful and modest, such as the worksheet.
 - **Using earlier answers as leverage.** Quoting someone's stated goal back to shame them into buying breaks "reversible." Use it to tailor help instead.
 - **Leaving out the honorable no.** Without it, the decision rung is pressure dressed as a question.

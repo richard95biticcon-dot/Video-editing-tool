@@ -42,7 +42,7 @@ A warning does not tell you what to do on a Tuesday afternoon with forty survey 
 
 Two details make the ladder usable.
 
-**Rung three needs an anchor.** "I usually compare a few options" is an opinion wearing a past-tense costume. To count as rung three, the statement must point at one occasion with a time or place attached. And even then, trust the *what happened* more than the *why*: the sequence of events is recalled far better than the cause.
+**Rung three needs an anchor.** "I usually compare a few options" is an opinion wearing a past-tense costume. To count as rung three, the statement must point at one occasion with a time or place attached. And even then, trust the *what happened* more than the *why*: the events are something the person witnessed, while the cause is a theory they built afterwards.
 
 **Rung five includes non-money commitment.** Someone who built a spreadsheet, hired a helper or drove across town has paid in effort. That is commitment already spent.
 

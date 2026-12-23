@@ -25,7 +25,7 @@ A deadline only works if your audience believes it, and they only keep believing
 
 In *Launch*, Jeff Walker teaches that an offer should be sold inside a defined window. The cart opens on a stated date and closes on a stated date. Because the window ends, people who have been meaning to decide actually decide, and a large share of orders tends to arrive close to the end. The close is announced from the start, not sprung on people.
 
-Walker's model establishes that there should be a window. It says less about what makes a particular closing date legitimate, and that is where many launches go wrong: the date is picked because launches are supposed to have one, and when sales disappoint, the cart mysteriously stays open.
+The model says less about what makes a particular closing date legitimate. Often the date is picked because launches are supposed to have one, and when sales disappoint, the cart stays open.
 
 ## The Upgrade
 
@@ -82,7 +82,6 @@ On Friday evening, 34 places are sold and the page switches to a September waitl
 - **Calling a limit "capacity" when delivery is unlimited.** If the product is recordings with no live element, use an expiring bonus or price and say the product itself stays available.
 - **Hiding the relaunch plan.** If you know it returns in the autumn, say so. Some people will wait; the ones who buy now will trust you later.
 - **Rewarding the people who ignored the deadline.** A private late discount punishes everyone who acted on time. Hold the line or extend for all, publicly.
-- **Forgetting the checkout.** A sales page that says closed while the order link still works is a quiet extension. Switch off the link.
 
 ## Action Step
 

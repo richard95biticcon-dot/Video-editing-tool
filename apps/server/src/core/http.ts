@@ -66,27 +66,29 @@ export function validate<S extends z.ZodType>(schema: S, value: unknown): z.outp
   throw new AppError('bad_request', summarize(issues), issues);
 }
 
-/** Reads and validates a JSON request body. A missing or malformed body is a bad_request, never a crash. */
-export async function parseBody<S extends z.ZodType>(c: AppContext, schema: S): Promise<z.output<S>> {
+/** Reads the request body as JSON. An empty body reads as `{}`; malformed JSON is a bad_request, never a crash. */
+export async function readJson(c: AppContext): Promise<unknown> {
   const raw = await c.req.text();
-  let json: unknown;
-  if (raw.trim() === '') {
-    json = {};
-  } else {
-    try {
-      json = JSON.parse(raw);
-    } catch {
-      throw new AppError('bad_request', 'The request body is not valid JSON');
-    }
+  if (raw.trim() === '') return {};
+  try {
+    return JSON.parse(raw) as unknown;
+  } catch {
+    throw new AppError('bad_request', 'The request body is not valid JSON');
   }
-  return validate(schema, json);
+}
+
+/** Reads and validates a JSON request body; throws bad_request with the field issues as `details`. */
+export async function parseBody<S extends z.ZodType>(c: AppContext, schema: S): Promise<z.output<S>> {
+  return validate(schema, await readJson(c));
 }
 
 /** Validates the query string. Repeated keys (?tag=a&tag=b) arrive as arrays, single keys as strings. */
 export function parseQuery<S extends z.ZodType>(c: AppContext, schema: S): z.output<S> {
   const query: Record<string, string | string[]> = {};
   for (const [key, values] of Object.entries(c.req.queries())) {
-    query[key] = values.length === 1 ? (values[0] as string) : values;
+    if (values === undefined) continue;
+    const [first] = values;
+    query[key] = values.length === 1 && first !== undefined ? first : values;
   }
   return validate(schema, query);
 }

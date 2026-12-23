@@ -12,7 +12,7 @@ objectives:
   - "Spot and correct three structures that make ad reports impossible to interpret"
 builds_on:
   - "Established practice: the three-level campaign, ad set (or ad group) and ad hierarchy used by social ad platforms"
-  - "Claude Hopkins — Scientific Advertising: compare one thing at a time so the result can be traced to its cause"
+  - "Claude Hopkins — Scientific Advertising: test one version against another and trace the returns to the specific ad"
 tags: ["campaign-structure", "account-setup", "ad-sets", "reporting", "meta-ads"]
 updated: "2026-12"
 ---
@@ -45,7 +45,7 @@ Within one campaign, let **one thing vary at each level, and know which thing it
 - Between ad sets in a campaign, *one delivery choice* differs, usually the audience.
 - Between ads in an ad set, the *creative* differs.
 
-If two ad sets differ in audience and also hold different ads, any gap in their results has two possible causes. This is the discipline Claude Hopkins argued for in *Scientific Advertising*: a comparison only teaches you something when a single element separates the versions.
+If two ad sets differ in audience and also hold different ads, any gap in their results has two possible causes. This is standard testing discipline, and it has a long history in advertising: in *Scientific Advertising*, Claude Hopkins describes running the same ad under different headlines and tracing the returns to each one. A comparison only teaches you something when a single element separates the versions.
 
 ### The account map
 

@@ -42,7 +42,7 @@ Score each factor 1 to 3 and multiply.
 
 - **Customer language:** the idea uses a phrase or worry that appears repeatedly in reviews, sales calls or support messages.
 - **Past winners:** your learning log shows a related idea worked in this account.
-- **Competitor longevity:** a competitor has kept a similar ad running for months, which you can see in the platforms' public ad libraries. Treat this as a hint, since you cannot see their results.
+- **Competitor longevity:** a competitor has kept a similar ad running for months, which you can see where a platform publishes an ad library. Treat this as a hint, since you cannot see their results.
 
 ### 2. A capacity formula
 

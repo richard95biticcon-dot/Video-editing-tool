@@ -112,7 +112,6 @@ The rewrite expands those three clauses. The founders' background moves into the
 
 - **Disguising an and-then with a new connective.** Swapping "and" for "but" changes nothing if no obstacle exists. The second beat must truly oppose the first.
 - **Opening with the but.** Without a line of setup the audience does not know what is being interrupted. Give one or two "and" facts first.
-- **Stacking reversals to seem exciting.** If the outcome does not depend on a turn, cut the turn.
 - **A therefore that is only "buy now".** The consequence should follow from the specific obstacle, not from a general wish to sell.
 - **Manufacturing an obstacle.** If the real situation has no "but", this is an announcement, not a story. Write a clear announcement instead.
 

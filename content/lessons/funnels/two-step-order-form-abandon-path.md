@@ -59,7 +59,7 @@ Message two is where the thinking goes. People leave a payment step for a small 
 Recovered share = orders completed via a follow-up link / all orders
 ```
 
-Also track the step-two completion rate (payments divided by step-one completions). A high recovered share alongside a low step-two completion rate is not a win; it means the payment page has a problem your emails are patching. Fix the page.
+Also track the step-two completion rate (orders paid without a follow-up, divided by step-one completions). A high recovered share alongside a low step-two completion rate is not a win; it means the payment page has a problem your emails are patching. Fix the page.
 
 ## How to Apply It
 
@@ -73,20 +73,20 @@ Also track the step-two completion rate (payments divided by step-one completion
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Roasters sells coffee by subscription. Its front-end offer is a $9 sample box of three roasts with free shipping, with no subscription attached.
+*Hypothetical business; numbers are illustrative.* Tidewater Sauce Co. sells small-batch hot sauce by subscription. Its front-end offer is a $9 sample box of three sauces with free shipping, with no subscription attached.
 
 The single-page form converts, but everyone who leaves is unknown. The owner splits it. Step one asks for name, email and address, shows "$9 total, shipping included, no subscription", and carries the line: "We will email you about this order, including a reminder if you do not finish checking out."
 
-In the first month, 1,000 people complete step one and 640 pay, a step-two completion rate of 64%. The 360 who stopped get the path:
+In the first month, 1,000 people complete step one and 640 pay straight away, a step-two completion rate of 64%. The 360 who stopped get the path:
 
 ```text
 Message 1 (one hour)
 Subject: Your sample box is saved
-Your three-roast box is waiting. It is $9 total with shipping included,
+Your three-sauce box is waiting. It is $9 total with shipping included,
 and it is a one-off: nothing renews. Finish here: [link]
 ```
 
-Message two initially explains the roasts. Replies in the first two weeks tell a different story: eleven of sixteen ask whether the box starts a subscription. The owner rewrites message two around that single question and makes the no-subscription wording larger on the payment page.
+Message two initially describes the sauces. Replies in the first two weeks tell a different story: eleven of sixteen ask whether the box starts a subscription. The owner rewrites message two around that single question and makes the no-subscription wording larger on the payment page.
 
 By month two, 58 orders arrive through follow-up links out of 720 total, a recovered share of about 8%, and step-two completion has risen to 69% because the page now answers the question before it is asked.
 
@@ -94,7 +94,7 @@ By month two, 58 orders arrive through follow-up links out of 720 total, a recov
 
 - **Using the split to hide the price.** Revealing costs only at step two inflates step-one numbers and lowers trust. Show the total early.
 - **A follow-up that never ends.** Weekly nudges about a $9 box read as pestering. Three messages, then stop.
-- **Leading with a discount.** It trains people to abandon on purpose and skips the real reason. Answer the doubt first.
+- **Opening the follow-up with a price cut.** It trains people to abandon on purpose and skips the real reason. Answer the doubt first.
 - **Adding abandoners to every list.** They gave details for one order. Keep the follow-up about that order.
 - **Celebrating recovered orders alone.** Watch step-two completion alongside it, or you will optimize the patch and ignore the leak.
 
@@ -122,8 +122,8 @@ Write the notice line for your step-one button and the full text of message one,
 
 ### Q3. Which step-one design stays on the right side of the line?
 - [ ] A pre-ticked box agreeing to marketing emails and texts
-- [ ] No mention of follow-up, since the privacy policy covers it
+- [ ] No mention of follow-up on the form, since the linked privacy policy already covers every email you send
 - [ ] A countdown timer that resets for every visitor
-- [x] A visible sentence saying you will email about this order, including a reminder if it is not finished
+- [x] A plain sentence by the button saying you will email about this order
 
 **Why:** Clear notice at the moment of collection is the honest baseline; pre-ticked consent, hidden terms and fake timers are the tactics the lesson rules out. Local law may require more.
