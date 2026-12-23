@@ -129,7 +129,15 @@ export interface Me extends PublicUser {
 //   GET  /api/auth/me                      -> Me            (401 unauthorized when signed out)
 //   PATCH /api/me            UpdateMeInput -> Me
 //   POST /api/me/password    ChangePasswordInput -> { }
+//   DELETE /api/me           CloseAccountInput -> { }      (closes and anonymises the member's own account)
 //   GET  /api/users/:handle                -> PublicUser
+//   POST /api/users/:userId/password-reset                -> PasswordResetLink  (admins)
+//   PATCH /api/users/:userId/email  ChangeEmailInput      -> PublicUser         (admins)
+//   GET  /api/auth/reset/:token            -> PasswordResetStatus  (no auth)
+//   POST /api/auth/reset     ResetPasswordInput -> { }     (no auth; ends every session of the member)
+//   GET  /api/site                         -> SiteSettings  (admins)
+//   PUT  /api/site           UpdateSiteInput -> SiteSettings (admins)
+//   GET  /api/legal/:doc                   -> LegalDocument (no auth; doc is "terms" or "privacy")
 //   GET  /api/config                       -> PublicConfig  (no auth)
 //   GET  /api/health                       -> { status: 'ok', version, lessons }  (no auth)
 //   GET  /api/stream                       -> text/event-stream of RealtimeMessage (auth)
@@ -145,6 +153,8 @@ export const RegisterSchema = z.object({
   name: z.string().trim().min(1, 'Enter your name').max(80, 'Use 80 characters or fewer'),
   handle: HandleSchema.optional(),
   inviteCode: z.string().trim().max(64).optional(),
+  /** the one-time code from the server log; needed only for the first (admin) account of a hosted install */
+  setupCode: z.string().trim().max(64).optional(),
 });
 export type RegisterInput = z.infer<typeof RegisterSchema>;
 
@@ -178,6 +188,70 @@ export const ChangePasswordSchema = z.object({
 });
 export type ChangePasswordInput = z.infer<typeof ChangePasswordSchema>;
 
+/** How long a password reset link issued by an admin stays valid. */
+export const PASSWORD_RESET_TTL_MS = 24 * 60 * 60 * 1000;
+
+/** POST /api/users/:userId/password-reset (admins): a one-time link the admin passes on to the member. */
+export interface PasswordResetLink {
+  /** absolute when the server knows its public address, otherwise a path under the app */
+  url: string;
+  expiresAt: string;
+}
+
+/** GET /api/auth/reset/:token */
+export interface PasswordResetStatus {
+  valid: boolean;
+}
+
+export const ResetPasswordSchema = z.object({
+  token: z.string().min(20, 'This reset link is not valid').max(200, 'This reset link is not valid'),
+  newPassword: PasswordSchema,
+});
+export type ResetPasswordInput = z.infer<typeof ResetPasswordSchema>;
+
+/** PATCH /api/users/:userId/email (admins) */
+export const ChangeEmailSchema = z.object({
+  email: z.string().trim().toLowerCase().email('Enter a valid email address').max(254),
+});
+export type ChangeEmailInput = z.infer<typeof ChangeEmailSchema>;
+
+/** DELETE /api/me: the member confirms with their current password. */
+export const CloseAccountSchema = z.object({
+  password: z.string().min(1, 'Enter your password').max(200),
+});
+export type CloseAccountInput = z.infer<typeof CloseAccountSchema>;
+
+// ---------------------------------------------------------------------------
+// Site settings and legal documents — implemented by the server core
+// ---------------------------------------------------------------------------
+
+export const LEGAL_DOCS = ['terms', 'privacy'] as const;
+export type LegalDoc = (typeof LEGAL_DOCS)[number];
+export const LEGAL_DOC_MAX_LENGTH = 60_000;
+
+const LegalMarkdownSchema = z.string().max(LEGAL_DOC_MAX_LENGTH, `Use ${LEGAL_DOC_MAX_LENGTH.toLocaleString('en-US')} characters or fewer`);
+
+/** PUT /api/site (admins). Only the fields that are sent change; an empty string clears one. */
+export const UpdateSiteSchema = z.object({
+  /** where members write for help; an empty string goes back to the default */
+  supportEmail: z.union([z.literal(''), z.string().trim().toLowerCase().email('Enter a valid email address').max(254)]).optional(),
+  /** Markdown; an empty string unpublishes the document */
+  terms: LegalMarkdownSchema.optional(),
+  privacy: LegalMarkdownSchema.optional(),
+});
+export type UpdateSiteInput = z.infer<typeof UpdateSiteSchema>;
+
+/** GET /api/site and the answer of PUT /api/site (admins). */
+export interface SiteSettings {
+  /** the address in force (the operator's, or the built-in default) */
+  supportEmail: string;
+  /** Markdown; empty when the document is not published */
+  terms: string;
+  privacy: string;
+  termsUpdatedAt: string | null;
+  privacyUpdatedAt: string | null;
+}
+
 /** Public, unauthenticated platform configuration used by the client at boot. */
 export interface PublicConfig {
   registrationOpen: boolean;
@@ -193,11 +267,16 @@ export interface PublicConfig {
     lessons: number;
   };
   /** the address members reach the community at (PUBLIC_URL); null when the operator has not set one */
-  publicUrl?: string | null;
+  publicUrl: string | null;
   /** where members write for help; set by the operator, falls back to BRAND.supportEmail */
-  supportEmail?: string;
+  supportEmail: string;
   /** which legal documents the operator has published (served by GET /api/legal/:doc) */
-  legal?: { terms: boolean; privacy: boolean };
+  legal: { terms: boolean; privacy: boolean };
+  /**
+   * true while a hosted install has no admin yet and the first account must be created with the one-time
+   * setup code from the server log (RegisterInput.setupCode). Absent or false otherwise.
+   */
+  setupRequired?: boolean;
 }
 
 /** A legal document published by the operator: GET /api/legal/terms and GET /api/legal/privacy. */

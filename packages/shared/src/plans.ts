@@ -4,11 +4,20 @@ export interface Plan {
   tier: Tier;
   name: string;
   tagline: string;
-  /** whole currency units; 0 for the free plan. Placeholder pricing — set real prices before launch. */
+  /**
+   * The list price in whole currency units (0 for the free plan): what the public pricing pages show.
+   * When card payments are switched on, the amount a member is charged is the Stripe price behind the plan; the
+   * upgrade page shows that amount, and the admin console warns when it differs from the list price here.
+   */
   priceMonthly: number;
   priceYearly: number;
   /** AI coach credits: the balance is topped up to this at the start of every calendar month (UTC) and when the member moves up to the plan */
   monthlyAiCredits: number;
+  /**
+   * What the plan includes, as shown on every plan card. Each line must name something the product enforces
+   * today (a lesson rule, a space or event restricted by plan, a credit allowance, a gated tool): never a promise
+   * that depends on work nobody has built.
+   */
   features: string[];
   highlighted?: boolean;
 }
@@ -41,8 +50,8 @@ export const PLANS: Plan[] = [
     highlighted: true,
     features: [
       'Every track and every lesson',
-      'All member spaces and direct messages',
-      'Live events and workshops',
+      'Pro member spaces, and starting direct messages',
+      'Live events, including sessions for Pro members',
       '600 AI coach credits every month',
       'AI tools: offer grader, hook lab and copy critique',
     ],
@@ -50,16 +59,15 @@ export const PLANS: Plan[] = [
   {
     tier: 'elite',
     name: 'Elite',
-    tagline: 'For operators who want the inner circle.',
+    tagline: 'A smaller room and far more AI coaching.',
     priceMonthly: 149,
     priceYearly: 1428,
     monthlyAiCredits: 3000,
     features: [
       'Everything in Pro',
-      'Elite-only spaces and roundtables',
-      'Priority feedback on your offers and funnels',
+      'The Elite Roundtable, a space only Elite members can open',
+      'Live events reserved for Elite members, when the team hosts them',
       '3,000 AI coach credits every month',
-      'Early access to new tracks',
     ],
   },
 ];

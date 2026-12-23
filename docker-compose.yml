@@ -28,8 +28,10 @@ services:
     environment:
       # Required: at least 32 characters; encrypts stored API keys. Generate one with: openssl rand -base64 48
       APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env. Generate one with "openssl rand -base64 48" and keep it stable.}
-      # The address members use. The default only suits a trial on this machine.
-      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8787}
+      # Required: the address members type into their browser. It decides which origin may make requests and
+      # whether session cookies are marked Secure (and HSTS is sent), so there is no default to fall back on:
+      # an https:// address for a real community, http://localhost:8787 only for a trial on this machine.
+      PUBLIC_URL: ${PUBLIC_URL:?Set PUBLIC_URL in .env to the address members use, for example https://guild.example.com (or http://localhost:8787 for a trial on this machine).}
       TRUST_PROXY: ${TRUST_PROXY:-0}
       CORS_ORIGINS: ${CORS_ORIGINS:-}
       LOG_LEVEL: ${LOG_LEVEL:-info}
