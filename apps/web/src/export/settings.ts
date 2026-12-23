@@ -97,7 +97,8 @@ export const fits = (seq: Size, side: number): boolean => {
   return Math.max(width, height) <= MAX_SIDE;
 };
 
-const inside = (project: Project, seq: Sequence, seen = new Set<string>()): Sequence[] => {
+/** A sequence and all that are nested in it. */
+export const inside = (project: Project, seq: Sequence, seen = new Set<string>()): Sequence[] => {
   if (seen.has(seq.id)) return [];
   seen.add(seq.id);
   return [seq, ...seq.tracks.flatMap((t) => t.clips.flatMap((c) => (c.sequenceId && project.sequences[c.sequenceId] ? inside(project, project.sequences[c.sequenceId]!, seen) : [])))];
@@ -334,7 +335,7 @@ export interface Estimate {
 }
 
 /** Null for what is too small to be worth a number. */
-export function estimate({ request: { width, height, fps: [num, den], frames, hasAudio, transport }, every }: Plan, { format, quality }: ExportSettings, learned?: Experience): Estimate | null {
+export function estimate({ request: { width, height, fps: [num, den], frames, hasAudio, transport }, every }: Pick<Plan, 'request' | 'every'>, { format, quality }: ExportSettings, learned?: Experience): Estimate | null {
   const { part } = formatOf(format);
   const seconds = (frames * den) / num;
   if (part === 'sound') return { bytes: (seconds * (format === 'wav' ? wavBits(quality) : quality === 'high' ? 320_000 : SOUND_BITS[quality])) / 8, seconds: null };

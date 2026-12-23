@@ -3,10 +3,11 @@ import type { Asset, Job } from '@cutroom/core';
 import { z } from 'zod';
 import { exportFolder, sizeInWords, whyNot } from '../../export/facts';
 import { PRESETS, presetOf } from '../../export/presets';
-import { startExports, useKept, useQueue } from '../../export/queue';
+import { startExports, unfinished, useKept, useQueue } from '../../export/queue';
 import { fileNames, formatOf, partsOf, unavailable } from '../../export/settings';
 import { api, ApiFailure } from '../../lib/api';
 import { clock, plural } from '../../lib/format';
+import { until } from '../../lib/until';
 import { reviewSequence, ruleOf } from '../../review';
 import { useApp } from '../../state/app';
 import { getProject, importAssets, useProjectStore } from '../../state/project';
@@ -22,45 +23,26 @@ const usable = (assets: Asset[], signal: AbortSignal): Promise<unknown> =>
 
 const presetIds = PRESETS.map((p) => p.id) as [string, ...string[]];
 const busy = (job: Job | undefined): boolean => job?.status === 'queued' || job?.status === 'running';
-/** The exports of this window that are not in the list of finished files. */
-const open = () => {
-  const { jobs } = useApp.getState();
-  return useQueue.getState().entries.filter((e) => e.projectId === getProject().id && jobs[e.id] && !e.made?.jobId).map((entry) => ({ entry, job: jobs[entry.id]! }));
-};
 
 /** Resolves when nothing is being written any more. */
-const allWritten = (signal: AbortSignal): Promise<void> => until((listen) => useApp.subscribe(listen), () => !open().some(({ job }) => busy(job)), signal);
-
-/** Looks again whenever something changes, until it is so. */
-function until(subscribe: (listen: () => void) => () => void, met: () => boolean, signal: AbortSignal): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const check = () => met() && finish(resolve);
-    const stopped = () => finish(() => reject(new DOMException('Stopped waiting', 'AbortError')));
-    const finish = (end: () => void) => {
-      unsubscribe();
-      signal.removeEventListener('abort', stopped);
-      end();
-    };
-    const unsubscribe = subscribe(check);
-    signal.addEventListener('abort', stopped, { once: true });
-    check();
-  });
-}
+const allWritten = (signal: AbortSignal): Promise<void> => until((listen) => useApp.subscribe(listen), () => !unfinished().some(({ job }) => busy(job)), signal);
 
 async function describeExports(): Promise<string> {
   const { id: projectId } = getProject();
   const folder = exportFolder(useApp.getState().settings?.dataDir ?? '', projectId);
-  const under = open().map(({ entry, job }) => {
-    if (busy(job)) return `BEING WRITTEN ${entry.fileName}${job.progress === null ? '' : `, ${Math.round(job.progress * 100)}%`}${job.message ? ` (${job.message})` : ''}`;
-    return `${job.status === 'failed' ? `FAILED ${entry.fileName}: ${job.error?.message ?? 'no reason given'} ${job.error?.hint ?? ''}`.trim() : `${job.status.toUpperCase()} ${entry.fileName}`}${entry.made ? ' (in the downloads of the browser)' : ''}`;
+  const under = unfinished().map(({ id, fileName, job, here, carryOn }) => {
+    if (busy(job)) return `BEING WRITTEN ${id} ${fileName}${here ? '' : ' in another window'}${job.progress === null ? '' : `, ${Math.round(job.progress * 100)}%`}${job.message ? ` (${job.message})` : ''}`;
+    if (job.status !== 'failed') return `${job.status.toUpperCase()} ${id} ${fileName}`;
+    return `${carryOn ? 'STOPPED, CAN CARRY ON' : 'FAILED'} ${id} ${fileName}: ${job.error?.message ?? 'no reason given'} ${job.error?.hint ?? ''}`.trim();
   });
+  const downloads = useQueue.getState().entries.filter((e) => e.projectId === projectId && e.made && !e.made.jobId).map((e) => `DONE ${e.fileName} (in the downloads of the browser)`);
   const { facts } = useKept.getState();
   const done = (await api.exports(projectId)).slice(0, 30).map((job) => {
     const { seconds, width, height, loudness } = facts[job.id] ?? {};
     const about = [seconds && clock(seconds), width && `${width}x${height}`, loudness && `${loudness.integrated.toFixed(1)} LUFS`, sizeInWords(job.sizeBytes)].filter(Boolean).join(', ');
     return `DONE ${folder}${job.fileName}${about ? ` (${about})` : ''}`;
   });
-  return [...under, ...done].join('\n') || 'Nothing has been exported from this project yet.';
+  return [...under, ...downloads, ...done].join('\n') || 'Nothing has been exported from this project yet.';
 }
 
 export const fileTools = [
@@ -128,7 +110,7 @@ export const fileTools = [
       if (stopped.length) throw new ApiFailure('invalid', stopped.map((f) => `"${f.seq.name}" cannot be exported: ${f.stop}`).join(' '), 'Put that right, or leave it out. check_video says more.', 422);
       const orders = files.flatMap(({ seq, sequenceId, name: title }) => partsOf(project, seq, title, settings).map((part) => ({ sequenceId, ...part })));
       startExports(orders);
-      return `Started: ${orders.map((o) => `${o.name}.${format.ext}`).join(', ')}. The Cutroom window has to stay open until they are written. Call get_exports with wait: true to hear when they are done and where they are.`;
+      return `Started: ${orders.map((o) => `${o.name}.${format.ext}`).join(', ')}. The Cutroom window draws them. When it is closed before they are done, they carry on the next time this project is opened. Call get_exports with wait: true to hear when they are done and where they are.`;
     },
   }),
 

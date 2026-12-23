@@ -2,7 +2,7 @@
  * Makes the open timeline like a film that somebody likes: measures how that one is made and does one thing after the other the same way. Free, and
  * without any model. Buttons and the copilot both use this.
  */
-import { captionPreset, captionsIn, type AnalysisKind, type Asset, type CaptionStyle, type Lettering } from '@cutroom/core';
+import { captionsFor, captionsIn, type AnalysisKind, type Asset, type CaptionStyle, type Lettering } from '@cutroom/core';
 import { measureColors } from '@cutroom/engine';
 import { create } from 'zustand';
 import { ApiFailure } from '../lib/api';
@@ -109,7 +109,7 @@ export async function capitalOf({ font, weight, italic }: Pick<CaptionStyle, 'fo
 
 const ownNow = (): Own => ownManner(getProject(), getSequence());
 /** How captions look here, or would look. */
-export const captionLetters = ({ captions }: Own): CaptionStyle => captions ?? captionPreset(getProject().brand.captionPreset);
+export const captionLetters = ({ captions }: Own): CaptionStyle => captions ?? captionsFor(getProject().brand);
 
 /** A film beside the open timeline as it is now. */
 export async function beside(film: Manner): Promise<Compared[]> {

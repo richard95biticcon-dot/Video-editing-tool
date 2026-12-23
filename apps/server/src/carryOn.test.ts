@@ -1,7 +1,7 @@
 /** Exports that are broken off and carried on with, compared with those that were made in one go. */
 import type { ExportAck, ExportLeft, ExportRequest, Job, OpenProject } from '@cutroom/core';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, utimesSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { WebSocket } from 'ws';
@@ -32,7 +32,7 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
 }
 type Wish = { [K in keyof ExportRequest]?: ExportRequest[K] | undefined };
 const start = async (fields: Wish = {}): Promise<Job> => (await call<{ job: Job }>('POST', `/projects/${project.id}/exports`, { sequenceId: project.activeSequenceId, name: 'Ad', format: 'mp4', codec: 'h264', quality: 'high', width: W, height: H, fps: [FPS, 1], frames: 100, hasAudio: false, transport: 'nv12', order: ORDER, ...fields })).job;
-const left = (id: string) => call<ExportLeft>('POST', `/exports/${id}/carry-on`, {});
+const left = (id: string, hand?: string) => call<ExportLeft>('POST', `/exports/${id}/carry-on`, { hand });
 const stateOf = async (id: string) => (await call<OpenProject>('GET', `/projects/${project.id}`)).jobs.find((j) => j.id === id)!;
 const done = (id: string): Promise<Job> => until(async () => {
   const job = await stateOf(id);
@@ -59,8 +59,8 @@ interface Line {
   /** Sends frames and resolves when all of them are answered. */
   send(from: number, to: number, transport?: ExportRequest['transport']): Promise<void>;
 }
-async function connect(id: string, from?: number): Promise<Line> {
-  const socket = new WebSocket(`${own.replace('http', 'ws')}/api/exports/${id}/frames${from === undefined ? '' : `?from=${from}`}`, { origin: own });
+async function connect(id: string, from?: number, hand = ''): Promise<Line> {
+  const socket = new WebSocket(`${own.replace('http', 'ws')}/api/exports/${id}/frames${from === undefined ? '' : `?from=${from}&hand=${hand}`}`, { origin: own });
   let last: ExportAck = { received: 0 };
   const farewell = new Promise<ExportAck>((end) => void socket.on('message', (data) => (last = JSON.parse(String(data)) as ExportAck)).on('close', () => end(last)));
   await new Promise<void>((opened, failed) => socket.once('open', opened).once('error', failed));
@@ -180,6 +180,43 @@ describe('an export whose window is gone', () => {
     await done(id);
   });
 
+  it('is drawn by one hand from the first frame to the last', async () => {
+    const { id } = await start({ hasAudio: true });
+    const draw = async (from: number, to: number, hand: string) => {
+      const line = await connect(id, from, hand);
+      await line.send(from, to);
+      line.socket.terminate();
+      await until(async () => (await stateOf(id)).idle, 'the server to notice');
+    };
+    await draw(0, STEP + 1, 'Chrome');
+    expect([(await left(id, 'Chrome')).kept, (await left(id, 'Firefox')).kept]).toEqual([STEP, 0]);
+    expect((await (await connect(id, STEP, 'Firefox')).farewell).error).toMatchObject({ code: 'conflict' });
+    await draw(0, 2 * STEP + 1, 'Firefox');
+    await server.close();
+    await open();
+    expect([(await left(id, 'Chrome')).kept, (await left(id, 'Firefox')).kept]).toEqual([0, 2 * STEP]);
+    // The sound can come from anybody.
+    await draw(2 * STEP, 100, 'Firefox');
+    expect((await left(id, 'Chrome')).kept).toBe(100);
+    await connect(id, 100, 'Chrome');
+    await call('PUT', `/exports/${id}/audio`, noise());
+    await done(id);
+  });
+
+  it('counts the windows that get no further, so that they do not try for ever', async () => {
+    const { id } = await start();
+    const tries = async () => (await left(id)).tries;
+    expect(await tries()).toBe(0);
+    for (const count of [1, 2, 3]) {
+      await drawAndCrash(id, 5);
+      expect(await tries()).toBe(count);
+    }
+    await drawAndCrash(id, STEP + 5);
+    expect(await tries()).toBe(0);
+    await drawAndCrash(id, STEP + 6);
+    expect(await tries()).toBe(1);
+  });
+
   it('is finished by the server when everything has arrived, also without being asked', async () => {
     const { id } = await start({ frames: 40, hasAudio: true, cover: true });
     const line = await connect(id, 0);
@@ -221,6 +258,19 @@ describe('an export with an order', () => {
     await done(id);
   });
 
+  it('fails with the reason of the window that could not draw it, and waits for a person to carry on', async () => {
+    const { id } = await start();
+    await drawAndCrash(id, STEP + 5);
+    const reason = { message: 'The picture of "Pan" is missing.', hint: 'Import it again.' };
+    expect((await call<{ job: Job }>('POST', `/exports/${id}/give-up`, reason)).job).toMatchObject({ status: 'failed', idle: true, error: reason });
+    await server.close();
+    await open();
+    expect(await stateOf(id)).toMatchObject({ status: 'failed', idle: true, error: reason });
+    await expect(call('POST', `/exports/${id}/give-up`, reason)).rejects.toMatchObject({ error: reason });
+    expect((await left(id)).kept).toBe(STEP);
+    await drawRest(id);
+  });
+
   it('leaves nothing behind when it is cancelled, or dismissed after a failure', async () => {
     const cancelled = await start();
     await drawAndCrash(cancelled.id, STEP + 5);
@@ -258,6 +308,19 @@ describe('an export with an order', () => {
     expect((await start()).fileName).toBe('Ad 3.mp4');
     expect(await drawRest(drawing.id)).toMatchObject({ fileName: 'Ad.mp4' });
     expect(await drawRest(waiting.id)).toMatchObject({ fileName: 'Ad 2.mp4' });
+  });
+
+  it('takes another name when somebody has put a file under its own in the meantime', async () => {
+    const { id } = await start({ frames: 40, cover: true, subtitles: 'WEBVTT' });
+    await drawAndCrash(id, STEP + 1);
+    mkdirSync(at('exports'));
+    writeFileSync(at('exports', 'Ad.jpg'), 'of somebody else');
+    await call('PUT', `/exports/${id}/cover`, Buffer.from('a picture'));
+    expect(await drawRest(id)).toMatchObject({ fileName: 'Ad 2.mp4', title: 'Ad 2.mp4' });
+    expect(inFolder('exports').sort()).toEqual(['Ad 2.jpg', 'Ad 2.mp4', 'Ad 2.srt', 'Ad.jpg']);
+    expect(readFileSync(at('exports', 'Ad.jpg')).toString()).toBe('of somebody else');
+    // Nobody waits for the first name any more, and only the cover has it.
+    expect((await start()).fileName).toBe('Ad.mp4');
   });
 
   it('is put together after a restart when everything had arrived', async () => {

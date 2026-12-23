@@ -44,7 +44,7 @@ function nextSteps(asset: Asset): MenuEntry[] {
   const go = (label: string, draft: MakeDraft): MenuEntry => ({ label, tone: 'ai', run: () => fill(draft) });
   return [
     ...(kind === 'image' ? [go('Bring it to life', { capability: 'image-to-video', inputs: { image: id } }), go('Change something in it', { capability: 'edit-image', inputs: { image: id } }), go('Cut it out', { capability: 'remove-background', inputs: { image: id } }), go('Sharpen it', { capability: 'upscale-image', inputs: { image: id } })] : []),
-    ...(kind === 'video' ? [go('Change something in it', { capability: 'edit-video', inputs: { video: id } }), go('Sharpen it', { capability: 'upscale-video', inputs: { video: id } }), go('Cut it out', { capability: 'remove-video-background', inputs: { video: id } })] : []),
+    ...(kind === 'video' ? [go('Change something in it', { capability: 'edit-video', inputs: { video: id } }), go('Take something out', { capability: 'erase-from-video', inputs: { video: id } }), go('Paint beyond the edges', { capability: 'outpaint-video', inputs: { video: id } }), go('Sharpen it', { capability: 'upscale-video', inputs: { video: id } }), go('Cut it out', { capability: 'remove-video-background', inputs: { video: id } })] : []),
     ...(kind === 'audio' && hasAudio ? [go('Let a presenter say it', { capability: 'avatar', inputs: { audio: id } }), go('Clean it up', { capability: 'clean-voice', inputs: { audio: id } })] : []),
     'line',
     { label: 'Show in media', icon: <FolderOpen size={14} />, run: () => showInLibrary(id) },

@@ -20,14 +20,14 @@ export const isMadeByAi = ({ ai }: { ai?: { capability: string } | undefined }):
 // ---------------------------------------------------------------------------------------------------------------------
 // Which files are takes of the same shot
 
-/** These show the same as before, only sharper, cut out or with other lips. */
-const SAME_PICTURE = new Set<string>(['remove-background', 'upscale-image', 'upscale-video', 'remove-video-background', 'repair-video', 'edit-video', 'lipsync'] satisfies Capability[]);
+/** These show the same as before, only sharper, wider, cut out or with other lips. */
+const SAME_PICTURE = new Set<string>(['remove-background', 'upscale-image', 'upscale-video', 'remove-video-background', 'repair-video', 'edit-video', 'outpaint-video', 'erase-from-video', 'lipsync'] satisfies Capability[]);
 /** These begin with something that is there and change it. */
 const CHANGES = new Set<string>([...SAME_PICTURE, 'edit-image' satisfies Capability]);
 /** These also keep what happens at every moment of the part they were made from. */
 const SAME_TIME = new Set<string>([...SAME_PICTURE, 'clean-voice' satisfies Capability]);
 /** And these change the picture alone. What is said stays known, and so does everything about it. */
-export const KEEPS_SOUND: ReadonlySet<string> = new Set<string>(['upscale-video', 'remove-video-background', 'repair-video'] satisfies Capability[]);
+export const KEEPS_SOUND: ReadonlySet<string> = new Set<string>(['upscale-video', 'remove-video-background', 'repair-video', 'outpaint-video', 'erase-from-video'] satisfies Capability[]);
 /** Two wishes that share this much of their words are for the same shot. */
 const ALIKE = 0.6;
 

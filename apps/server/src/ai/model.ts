@@ -34,12 +34,6 @@ export interface StockPage {
 }
 
 export interface Model extends Omit<ModelInfo, 'available'> {
-  limits?: {
-    /** Characters. */
-    prompt?: number;
-    /** Shortest and longest video or sound that may go in, in seconds. */
-    length?: [min: number, max: number];
-  };
   /** `price.usd` for exactly these settings, when it depends on them. */
   rate?(ask: Ask): number | null;
   /** Units that will be billed. Left out: one, the seconds asked for, the length of the input, or the characters. */
@@ -129,7 +123,8 @@ export interface Pace {
 }
 
 export interface Made {
-  media: { path: string } | { url: string };
+  /** `soundOf`: a film whose sound goes under it, for a vendor that does not say what becomes of the sound. */
+  media: { path: string } | { url: string; soundOf?: string };
   /** `exact` when the vendor named the amount, false when it is worked out from what the vendor says it used. */
   cost?: { usd: number; exact: boolean };
   /** Units the vendor counted, when it does not name an amount. */

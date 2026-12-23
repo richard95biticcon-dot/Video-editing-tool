@@ -1,7 +1,7 @@
 /** The files of this project: being made, failed, and done. */
 import type { Job, Project, ProjectPages, Sequence, SharedPage } from '@cutroom/core';
-import { Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, Image, Inbox, MessageSquareShare, MessageSquareText, RotateCw, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, Image, Inbox, MessageSquareShare, MessageSquareText, Play, RotateCw, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { api } from '../lib/api';
 import { ago, bytes, clock, plural } from '../lib/format';
 import { openArrivals } from '../notes/store';
@@ -10,11 +10,12 @@ import { showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
 import { cancelJob, dismissJob, retryJob } from '../state/tasks';
 import { Button, Empty, IconButton, Menu, Progress, Spinner, Tip } from '../ui';
+import { othersOf } from './claims';
 import css from './export.module.css';
 import { exportFolder } from './facts';
 import { endingOf, Look } from './Look';
 import { postsOf, printPosts, type Post } from './posts';
-import { forget, useKept, useQueue, type Entry, type Facts } from './queue';
+import { carryOn, drop, forget, startAgain, useKept, useQueue, type Entry, type Facts, type Wish } from './queue';
 import { save } from './run';
 import { openPage } from './showing';
 
@@ -35,7 +36,9 @@ interface Finished {
 export function Files({ pages }: { pages: ProjectPages | null }) {
   const project = useProject((p) => p);
   const jobs = useApp((s) => s.jobs);
-  const entries = useQueue((s) => s.entries).filter((e) => e.projectId === project.id);
+  const all = useQueue((s) => s.entries);
+  const entries = all.filter((e) => e.projectId === project.id);
+  const others = othersOf(jobs, all, project.id);
   const facts = useKept((s) => s.facts);
   const folder = exportFolder(useApp((s) => s.settings?.dataDir ?? ''), project.id);
   const { files, error, reload } = useServerFiles(project.id);
@@ -52,14 +55,15 @@ export function Files({ pages }: { pages: ProjectPages | null }) {
   ].sort((a, b) => b.at - a.at);
   const written = useMemo(() => [...new Map(done.flatMap((f) => (f.seq && postsOf(f.seq).length ? [[f.seq.id, { file: f, posts: postsOf(f.seq) }] as const] : []))).values()], [done]);
 
-  if (!open.length && !making.length && !rows.length) {
+  if (!open.length && !others.length && !making.length && !rows.length) {
     if (error) return <Empty icon={<CircleAlert size={22} />} title="The list of your exports did not load" actions={<Button onClick={reload}>Try again</Button>}>{error.message}</Empty>;
     return files ? <Empty icon={<Film size={22} />} title="Nothing exported yet">What you export from this project is listed here, to play, download and post.</Empty> : <div className={css.waiting}><Spinner size={18} /></div>;
   }
   return (
     <div className={css.files}>
-      {making.map((job) => <Making key={job.id} name={job.title} job={job} onForget={() => void dismissJob(job.id).catch(showError)} />)}
-      {open.map((entry) => <Making key={entry.id} name={entry.fileName} job={jobs[entry.id]!} onForget={() => forget(entry)} />)}
+      {making.map((job) => <Making key={job.id} name={job.title} job={job} ways={[{ ...(job.status === 'failed' ? TRY_AGAIN : START_AGAIN), run: () => retryJob(job.id) }]} onForget={() => dismissJob(job.id)} />)}
+      {open.map((entry) => <Mine key={entry.id} entry={entry} job={jobs[entry.id]!} />)}
+      {others.map((job) => <Other key={job.id} job={job} facts={facts[job.id]} />)}
       {written.length > 1 && (
         <div className={css.together}>
           <p>{plural(written.length, 'video')} here come with a text for the post.</p>
@@ -103,23 +107,63 @@ const fromHere = (project: Project, entry: Entry): Finished => ({
 
 // ---------------------------------------------------------------------------------------------------------------------
 
-function Making({ name, job, onForget }: { name: string; job: Job; onForget: () => void }) {
+interface Way {
+  label: string;
+  tip?: string;
+  icon: ReactNode;
+  run: () => Promise<unknown>;
+}
+const CARRY_ON = { label: 'Carry on', tip: 'Goes on where it stopped, with the project as it was when you exported it.', icon: <Play size={12} /> };
+const START_AGAIN = { label: 'Start again', icon: <RotateCw size={12} /> };
+const TRY_AGAIN = { ...START_AGAIN, label: 'Try again' };
+const AS_IT_IS = { ...START_AGAIN, tip: 'From the beginning, with the project as it is now.' };
+
+/** An export in the line of this window. */
+function Mine({ entry, job }: { entry: Entry; job: Job }) {
+  const there = useProject((p) => !!p.sequences[entry.sequenceId]);
+  const again = () => retryJob(job.id);
+  const ways: Way[] = job.status === 'cancelled' ? [{ ...START_AGAIN, run: again }]
+    : entry.jobId ? [{ ...CARRY_ON, run: again }, ...(there ? [{ ...AS_IT_IS, run: () => startAgain(entry, forget(entry)) }] : [])]
+    : [{ ...TRY_AGAIN, run: again }];
+  return <Making name={entry.fileName} job={job} ways={ways} onForget={() => forget(entry)} />;
+}
+
+/** An export that another window draws, or that failed before this page was opened. */
+function Other({ job, facts }: { job: Job; facts: Facts | undefined }) {
+  const seq = useProject((p) => p.sequences[facts?.sequenceId ?? '']);
+  const name = job.fileName ?? job.title;
+  const wish: Wish | null = facts && seq ? { sequenceId: seq.id, settings: facts.settings, name: name.replace(/\.\w+$/, '') } : null;
+  const ways: Way[] = [
+    ...(job.idle ? [{ ...CARRY_ON, run: () => carryOn(job.id) }] : []),
+    ...(wish ? [{ ...AS_IT_IS, run: () => startAgain(wish, drop(job.id)) }] : []),
+  ];
+  const elsewhere = job.idle ? 'Waits for its turn in another window' : `Another window is making it${job.message ? `. ${job.message}` : ''}`;
+  const end = () => drop(job.id);
+  return <Making name={name} job={{ ...job, message: elsewhere }} ways={ways} onCancel={end} onForget={end} />;
+}
+
+function Making({ name, job, ways, onCancel = () => cancelJob(job.id), onForget }: { name: string; job: Job; ways: Way[]; onCancel?: () => Promise<unknown>; onForget: () => Promise<unknown> }) {
   const busy = job.status === 'queued' || job.status === 'running';
+  const failed = job.status === 'failed';
   const act = (work: Promise<unknown>) => void work.catch(showError);
+  const kept = ways.some((way) => way.label === CARRY_ON.label) && Math.floor((job.progress ?? 0) * 100);
   return (
-    <article className={css.making} data-bad={job.status === 'failed' || undefined}>
+    <article className={css.making} data-bad={failed || undefined}>
       <div>
         <b title={name}>{name}</b>
-        {busy ? <Button size="sm" variant="ghost" onClick={() => act(cancelJob(job.id))}>Cancel</Button> : (
+        {busy ? <Button size="sm" variant="ghost" onClick={() => act(onCancel())}>Cancel</Button> : (
           <>
-            <Button size="sm" icon={<RotateCw size={12} />} onClick={() => act(retryJob(job.id))}>{job.status === 'failed' ? 'Try again' : 'Start again'}</Button>
-            <IconButton size="sm" label="Remove from this list" icon={<X size={13} />} onClick={onForget} />
+            {ways.map(({ label, tip, icon, run }) => {
+              const button = <Button key={label} size="sm" icon={icon} onClick={() => act(run())}>{label}</Button>;
+              return tip ? <Tip key={label} label={tip}>{button}</Tip> : button;
+            })}
+            <IconButton size="sm" label="Remove from this list" icon={<X size={13} />} onClick={() => act(onForget())} />
           </>
         )}
       </div>
       {busy && <Progress value={job.status === 'queued' ? 0 : job.progress} />}
       <p>
-        {job.status === 'failed' ? <><CircleAlert size={13} />{[job.error?.message, job.error?.hint].filter(Boolean).join(' ')}</>
+        {failed ? <><CircleAlert size={13} />{[kept && `Stopped at ${kept}%.`, job.error?.message, job.error?.hint].filter(Boolean).join(' ')}</>
           : job.status === 'cancelled' ? 'Cancelled'
           : job.status === 'queued' ? 'Waiting for its turn' : (job.message ?? 'Starting')}
       </p>
@@ -168,7 +212,7 @@ function Ready({ file, canShow }: { file: Finished; canShow: boolean }) {
         facts.cover ? { label: 'Save the cover (.jpg)', icon: <Image size={14} />, run: () => fetchAndSave(`/api/exports/${file.key}/cover`, `${stem}.jpg`) } : null,
         seq ? { label: 'Save a record of AI and sources', icon: <FileText size={14} />, run: record } : null,
         file.entry ? 'line' : null,
-        file.entry ? { label: 'Remove from this list', icon: <X size={14} />, run: () => forget(file.entry!) } : null,
+        file.entry ? { label: 'Remove from this list', icon: <X size={14} />, run: () => void forget(file.entry!) } : null,
       ]} />
       {open && <Player url={url} ext={ext} name={fileName} />}
       {seq && <Posts seq={seq} />}

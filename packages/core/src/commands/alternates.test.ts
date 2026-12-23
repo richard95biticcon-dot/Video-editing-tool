@@ -309,6 +309,17 @@ describe('takes that stay with a clip', () => {
     expect(e.clip(id)).toMatchObject({ assetId: 'ast_b', duration: 45 });
   });
 
+  it('leaves no hole where a take is a picture short, and holds the last one instead', () => {
+    const id = place('ast_a');
+    const change = { capability: 'edit-video', sourceAssetIds: ['ast_a'], params: { from: 1, to: 4 } };
+    add(made('ast_hair', '', { duration: 2.967 }, change), made('ast_part', '', { duration: 2.8 }, change));
+    e.run('keep_take', { assetId: 'ast_hair', clipIds: [id] });
+    expect(e.clip(id)).toMatchObject({ assetId: 'ast_hair', sourceIn: 0, duration: 90 });
+    expect(e.lastNotes).toEqual([]);
+    e.run('keep_take', { assetId: 'ast_part', clipIds: [id] });
+    expect(e.clip(id)).toMatchObject({ assetId: 'ast_part', sourceIn: 0, duration: 84 });
+  });
+
   it('moves what follows on a track without gaps, there and back', () => {
     const id = place('ast_a');
     const after = e.run('add_clip', { assetId: 'ast_wide', at: 3, to: 2 }).clipId;

@@ -32,6 +32,7 @@ interface Running {
 }
 
 const PREFIX = 'stretch-';
+export const overtaken = (): ServerError => new ServerError('conflict', 'Another window has drawn more of this export in the meantime.', 'Carry on with it again.', 409);
 
 export class Stretches {
   /** Frames that were taken, also those of a stretch that is not complete. */
@@ -65,7 +66,7 @@ export class Stretches {
   async goOn(from: number): Promise<void> {
     await this.leave();
     if (from === 0) return this.keepFirst(0);
-    if (from !== this.kept) throw new ServerError('conflict', 'Another window has drawn more of this export in the meantime.', 'Carry on with it again.', 409);
+    if (from !== this.kept) throw overtaken();
   }
 
   async write(frame: Buffer): Promise<void> {

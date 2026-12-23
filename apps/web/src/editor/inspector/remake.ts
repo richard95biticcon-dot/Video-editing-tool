@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import type { Made } from '../../ai/generate';
 import { showError, toast, useApp } from '../../state/app';
 import { getSequence, run, runTogether, select, settleJob, undo, useProjectStore, type RunOptions } from '../../state/project';
-import { chooseTake, giveVersion } from '../../takes/clip';
+import { chooseTake, chooseWhole, giveVersion } from '../../takes/clip';
 
 export const active = (job: Job): boolean => job.status === 'queued' || job.status === 'running';
 
@@ -26,17 +26,20 @@ const inLibrary = (result: Asset): void => void toast(`"${result.name}" is in yo
 
 const newest = (): number | undefined => useProjectStore.getState().history.past.at(-1)?.id;
 
-/** Puts the result into the clip it was made for, unless that was removed or given other media in the meantime. What was there stays with the clip as another take. */
-export function swapIn(clipId: string, before: Asset, result: Asset): void {
-  const given = giveVersion(clipId, before.id, result.id);
+/**
+ * Puts the result into the clip it was made for, unless that was removed or given other media in the meantime. What was there stays with the clip as
+ * another take. `whole`: it was painted to fill the frame, so all of it is shown.
+ */
+export function swapIn(clipId: string, before: Asset, result: Asset, whole = false): void {
+  const given = giveVersion(clipId, before.id, result.id, { whole });
   if (!given) return inLibrary(result);
-  if (given === 'kept') return void toast(`"${result.name}" is ready.`, { tone: 'ai', life: 9000, detail: 'You chose another take of this clip in the meantime, so it stays with the clip as one more.', action: { label: 'Show it', run: () => chooseTake(clipId, result.id) } });
+  if (given === 'kept') return void toast(`"${result.name}" is ready.`, { tone: 'ai', life: 9000, detail: 'You chose another take of this clip in the meantime, so it stays with the clip as one more.', action: { label: 'Show it', run: () => void (whole ? chooseWhole : chooseTake)(clipId, result.id) } });
   const entry = newest();
   const back = () => {
     if (newest() === entry) undo();
     else if (findClip(getSequence(), clipId)?.clip.assetId === result.id) chooseTake(clipId, before.id);
   };
-  toast(`"${result.name}" is in the clip now.`, { tone: 'ai', life: 9000, detail: 'What was there before stays with the clip as another take.', action: { label: 'Put it back', run: back } });
+  toast(`"${result.name}" is in the clip now.`, { tone: 'ai', life: 9000, detail: `${whole ? 'It fills the frame, and all of what was there is seen. ' : ''}What was there before stays with the clip as another take.`, action: { label: 'Put it back', run: back } });
 }
 
 /** The sound of a video goes onto a track of its own first, so that the picture keeps its original. */

@@ -488,6 +488,65 @@
 .grow > textarea::placeholder {
   color: var(--text-3);
 }
+/* Speaking instead of typing */
+.speaking {
+  display: grid;
+  gap: 8px;
+  padding: 2px 3px 2px 0;
+  outline: none;
+  cursor: default;
+}
+.speaking p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text);
+}
+.speaking p > svg {
+  flex: none;
+  color: var(--ai);
+}
+.speaking time {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+.speaking small {
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+.loudness {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--bg-4);
+}
+.loudness i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ai);
+  transform: scaleX(var(--loud, 0));
+  transform-origin: left;
+}
+.unheard {
+  display: flex;
+  align-items: start;
+  gap: 6px;
+  padding: 7px 6px 7px 9px;
+  border-radius: 6px;
+  background: var(--bg-3);
+  color: var(--text-2);
+  cursor: default;
+}
+.unheard > span {
+  flex: 1;
+}
+.unheard b {
+  font-weight: 600;
+  color: var(--warn);
+}
 .tools {
   display: flex;
   align-items: center;

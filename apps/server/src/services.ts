@@ -23,6 +23,7 @@ import { Paths } from './paths';
 import { Pool } from './pool';
 import { Preparer } from './prepare';
 import { Projects } from './projects';
+import { Remover } from './remover';
 import { Shelf } from './shelf';
 
 export interface MediaServices extends Services {
@@ -43,6 +44,7 @@ export interface MediaServices extends Services {
   analyzer: Analyzer;
   exporter: Exporter;
   pages: Pages;
+  remover: Remover;
   convert: Converter;
   pool: Pool;
   /** Starts the queues. Call it once every kind of job has its handler. */
@@ -77,6 +79,7 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   const analyzer = new Analyzer(library, jobs, ffmpeg, pool);
   const exporter = new Exporter(paths, jobs, ffmpeg, events);
   const pages = new Pages(paths, jobs, exporter, ffmpeg);
+  const remover = new Remover(paths, jobs, library, projects);
   await jobs.load();
 
   const clean = async () => {
@@ -86,7 +89,7 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   };
   let timer: NodeJS.Timeout | undefined;
   return {
-    config, events, jobs, media, paths, ffmpeg, library, projects, shelf, clients, finder, packer, importer, intake, layers, analyzer, exporter, pages, convert, pool,
+    config, events, jobs, media, paths, ffmpeg, library, projects, shelf, clients, finder, packer, importer, intake, layers, analyzer, exporter, pages, remover, convert, pool,
     async open() {
       // Uploads and exports that were cut off when the server stopped.
       await rm(paths.opening, { recursive: true, force: true });

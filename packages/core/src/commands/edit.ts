@@ -593,8 +593,11 @@ export const editCommands = [
         if (kind === 'image') Object.assign(clip, { sourceIn: 0, speed: 1, reversed: false, ramp: undefined });
         else {
           const span = sourceSpan(clip, ctx.fps);
-          clip.sourceIn = Math.max(0, Math.min(input.from, secondsIn(asset, clip) - span));
-          if (span > secondsIn(asset, clip)) {
+          const latest = secondsIn(asset, clip) - span;
+          // What a service sends back is often a picture short. The last one stays that long, which nobody sees, while everybody would see a hole.
+          const hair = sound ? 0 : 0.07;
+          clip.sourceIn = Math.max(0, input.from <= latest + hair ? input.from : latest);
+          if (latest < -hair) {
             clip.duration = Math.max(1, Math.floor(clip.duration * (asset.duration / span)));
             ctx.note(`"${asset.name}" is only ${asset.duration.toFixed(2)}s, so the clip got shorter.`);
           }

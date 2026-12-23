@@ -2,13 +2,13 @@ import { exactFps, speakingSeconds, type Asset, type ModelInfo } from '@cutroom/
 import { CornerUpLeft, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { fittingSettings, videoSeconds } from '../../../ai/fitting';
-import { useModels } from '../../../ai/generate';
+import { bestFor, needsClick, secondsSent, useModels } from '../../../ai/generate';
 import type { Params } from '../../../ai/outcome';
 import { writePrompt } from '../../../ai/prompts';
 import { AssetRow, AssetSlot, ModelSelect, ModelSettings, NeedsKey, useEstimate, useModel } from '../../../kit';
 import { clock, money } from '../../../lib/format';
 import { hasKey, openSettings, showError, useApp } from '../../../state/app';
-import { useProject, useSequence } from '../../../state/project';
+import { getProject, useProject, useSequence } from '../../../state/project';
 import { useTransport } from '../../../state/transport';
 import { Button, Row, Segmented, TextArea, Toggle } from '../../../ui';
 import { PanelBody, Section } from '../parts';
@@ -23,8 +23,10 @@ import { Shots } from './Shots';
 const FIRST = ['avatarId', 'voiceId', 'aspect', 'seconds', 'mood', 'sound', 'speed'];
 const SLOTS: Slot[] = ['image', 'endImage', 'video', 'audio', 'references'];
 
-/** Music is as long as the video unless somebody says otherwise. */
-const fittingFor = (model: ModelInfo): Params => fittingSettings(model, model.capability === 'music' ? videoSeconds() || undefined : undefined);
+/** Music is as long as the video unless somebody says otherwise, and what is painted around a video cuts nothing off it. */
+const fittingFor = (model: ModelInfo, { video }: Form['inputs']): Params =>
+  fittingSettings(model, model.capability === 'music' ? videoSeconds() || undefined : undefined, model.capability === 'outpaint-video' ? getProject().assets[video ?? ''] : undefined);
+const typed = (model: ModelInfo): boolean => !needsClick(model);
 
 export function Make({ job }: { job: JobKind }) {
   const form = useForm(job.id);
@@ -43,14 +45,14 @@ export function Make({ job }: { job: JobKind }) {
 
 function WithModel({ job, form, assets, capability }: { job: JobKind; form: Form; assets: Record<string, Asset>; capability: ModelInfo['capability'] }) {
   const models = useModels(capability);
-  const model = useModel(capability, form.modelId);
+  const model = useModel(capability, form.modelId ?? bestFor(models, secondsSent({ inputs: form.inputs, params: form.values }))?.id ?? null, typed);
   const results = useRef<HTMLDivElement>(null);
   const [busy, setBusy] = useState(false);
   const chosen = useBench((s) => s.places[job.id]);
   const places = chosen ?? job.places;
   // The open sequence decides about shapes and lengths, so a change there has to reach the form.
   const { width, height } = useSequence((s) => s);
-  const { request, missing } = useMemo(() => (model ? prepare(job, model, form, assets, fittingFor(model)) : { request: null, missing: null }), [job, model, form, assets, width, height]);
+  const { request, missing } = useMemo(() => (model ? prepare(job, model, form, assets, fittingFor(model, form.inputs)) : { request: null, missing: null }), [job, model, form, assets, width, height]);
   const quote = useEstimate(request);
   const versions = job.versions ? form.versions : 1;
   const start = () => {
@@ -134,7 +136,7 @@ function Words({ job, form, model, onStart }: { job: JobKind; form: Form; model:
     if (!model) return;
     const controller = new AbortController();
     setWork(controller);
-    writePrompt({ model, prompt, params: { ...Object.fromEntries(model.params.map((p) => [p.key, p.default])), ...settingsFor(model, form.values, fittingFor(model)) }, signal: controller.signal })
+    writePrompt({ model, prompt, params: { ...Object.fromEntries(model.params.map((p) => [p.key, p.default])), ...settingsFor(model, form.values, fittingFor(model, form.inputs)) }, signal: controller.signal })
       .then((text) => {
         setBefore(prompt);
         write(text);
@@ -171,7 +173,7 @@ function Words({ job, form, model, onStart }: { job: JobKind; form: Form; model:
 
 function Choices({ job, form, model, models }: { job: JobKind; form: Form; model: ModelInfo; models: ModelInfo[] }) {
   const [more, setMore] = useState(false);
-  const values = settingsFor(model, form.values, fittingFor(model));
+  const values = settingsFor(model, form.values, fittingFor(model, form.inputs));
   const names = useApp((s) => s.settings?.providers);
   // Points are clicked on the picture, not typed.
   const keys = model.params.map((p) => p.key).filter((key) => key !== 'points');
@@ -184,7 +186,7 @@ function Choices({ job, form, model, models }: { job: JobKind; form: Form; model
   const better = [...new Set(models.filter((m) => !m.available && !m.free).map((m) => names?.find((p) => p.id === m.provider)?.name ?? m.provider))];
   return (
     <div className={css.choices}>
-      <ModelSelect capability={model.capability} value={model.id} onChange={(modelId) => setForm(job.id, { modelId })} />
+      <ModelSelect capability={model.capability} value={model.id} onChange={(modelId) => setForm(job.id, { modelId })} fits={typed} />
       <p className={css.about} title={model.about}>{model.about.split(/(?<=[.!?])\s/)[0]}</p>
       {model.free && better.length > 0 && <p className={css.hint}>Better results need a key for {better.length > 2 ? `${better.slice(0, 2).join(', ')} or another service` : better.join(' or ')}. <button type="button" onClick={() => openSettings('keys')}>Add a key</button></p>}
       <ModelSettings model={model} values={values} onChange={change} omit={['points', ...folded]} />

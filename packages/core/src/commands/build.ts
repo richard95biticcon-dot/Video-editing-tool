@@ -9,8 +9,9 @@ import { ASPECTS, makeSequence } from '../defaults';
 import { clipSource, facesKnown, momentRanges } from '../faces';
 import { spokenSeconds, spokenShot, voicePart } from '../filmed';
 import { jumpsOn } from '../jumps';
-import { CAMERA_SCREEN, largestPiece, seamOf, showPiece, turned } from '../pieces';
+import { CAMERA_SCREEN, eachTheirHalf, seamOf, turned } from '../pieces';
 import { captionHeight, keepSafe, safeArea, targetPlatforms } from '../safe';
+import { seatCaptions } from '../seams';
 import { exactFps } from '../time';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
 import { speakingSeconds } from '../transcripts';
@@ -19,9 +20,10 @@ import { freeName } from '../versions';
 import { cardCommands } from './cards';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { editCommands } from './edit';
+import { framingCommands } from './framing';
 import { captionTrack, graphicsCommands, styleCaptions, textHeight } from './graphics';
 import { lookCommands } from './look';
-import { pieceCommands } from './pieces';
+import { inTwoParts, pieceCommands } from './pieces';
 import { smartCommands } from './smart';
 import { DIMMED, placeSound } from './soundPicture';
 import { structureCommands } from './structure';
@@ -33,7 +35,7 @@ const pick = <T extends { name: string }>(list: readonly T[], name: string): T =
 };
 // The builders speak in commands, which keeps them honest: they can do nothing a person could not do by hand.
 const run = (ctx: CommandContext, name: string, input: Record<string, unknown>): Record<string, unknown> => {
-  const def = pick([...editCommands, ...graphicsCommands, ...cardCommands, ...lookCommands, ...pieceCommands, ...smartCommands, ...structureCommands] as unknown as { name: string }[], name);
+  const def = pick([...editCommands, ...graphicsCommands, ...cardCommands, ...lookCommands, ...pieceCommands, ...smartCommands, ...framingCommands, ...structureCommands] as unknown as { name: string }[], name);
   const notes = ctx.notes.length;
   const result = invoke(ctx, def as never, input as never) as Record<string, unknown>;
   // What a single step has to say, such as which track it took, means nothing to somebody who asked for a whole ad.
@@ -252,33 +254,14 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
 // ---------------------------------------------------------------------------------------------------------------------
 // Clips
 
-/** How tall a face may get in its half of the frame, and the least of the picture that is shown of somebody. */
-const FACE = 0.42;
-const LEAST = 0.3;
-
-/** Stacks two people from one wide shot, each in one half of the frame. */
+/** Shows two people of one wide shot for as long as a clip lasts, each in one half of the frame. */
 function splitLayout(ctx: CommandContext, clip: Clip, asset: Asset): boolean {
-  const samples = (asset.faces?.samples ?? []).slice(Math.floor(clip.sourceIn / (asset.faces?.interval || 1)), Math.ceil((clip.sourceIn + clip.duration / exactFps(ctx.fps)) / (asset.faces?.interval || 1)) + 1).filter((s) => s.length >= 2);
-  if (samples.length < 3) return false;
-  const pairs = samples.map((s) => [...s].sort((a, b) => b.w * b.h - a.w * a.h).slice(0, 2).sort((a, b) => a.x - b.x));
-  const usual = (i: number, key: 'x' | 'y' | 'h') => pairs.map((p) => p[i]![key]).sort((a, b) => a - b)[Math.floor(pairs.length / 2)]!;
-  const apart = usual(1, 'x') - usual(0, 'x');
-  if (apart < 0.15) return false;
-  const shape = ctx.seq.width / (ctx.seq.height / 2);
-  const second = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at: clip.start / exactFps(ctx.fps), from: clip.sourceIn, duration: clip.duration / exactFps(ctx.fps), role: 'broll' }));
-  second.audio.muted = true;
-  clip.linkId = second.linkId = ctx.newId('lnk');
-  [clip, second].forEach((target, i) => {
-    const face = usual(i, 'h');
-    // As close as it gets without cutting into the face, so that the other person stays out of the picture.
-    const width = Math.min(1, Math.max(apart, LEAST, ((face / FACE) * shape * asset.height) / asset.width));
-    const height = Math.min(1, (width * asset.width) / asset.height / shape);
-    // Eyes belong above the middle.
-    const [x, y] = [usual(i, 'x'), usual(i, 'y') + height * 0.08];
-    const room = { x: Math.min(1 - width, Math.max(0, x - width / 2)), y: Math.min(1 - height, Math.max(0, y - height / 2)), width, height };
-    showPiece(target, asset, ctx.seq, { piece: largestPiece(room, asset, shape, { x, y }), part: { x: 0, y: i / 2, width: 1, height: 0.5 } });
-  });
-  return true;
+  const { interval, samples } = asset.faces ?? { interval: 1, samples: [] };
+  const { start, end } = clipSource(clip, ctx.fps);
+  const pairs = samples.slice(Math.floor(start / interval), Math.ceil(end / interval) + 1).filter((s) => s.length >= 2);
+  const halves = pairs.length < 3 ? null : eachTheirHalf(pairs.map((s) => [...s].sort((a, b) => b.w * b.h - a.w * a.h).slice(0, 2).sort((a, b) => a.x - b.x)), asset, ctx.seq);
+  if (halves) inTwoParts(ctx, ctx.clip(clip.id), asset, halves);
+  return halves !== null;
 }
 
 /** Something to look at for a recording that is only sound: a colour or a picture, and the voice as a wave. */
@@ -380,14 +363,15 @@ export const buildCommands = [
         if (heard && (recipe.removeSilences || recipe.removeFillers)) run(ctx, 'tighten_speech', { maxPause: recipe.removeSilences ? recipe.silenceSeconds : null, fillers: recipe.removeFillers && Boolean(ctx.transcripts[asset.id]) });
         const inParts = layout === 'split' || layout === 'screen';
         if (recipe.punchIns && !inParts && asset.hasAudio && asset.kind === 'video') run(ctx, 'punch_ins', { splitSentences: Boolean(ctx.transcripts[asset.id]), strength: layout === 'follow' || layout === 'fill' ? 0.8 : 0.5 });
+        const seconds = sequenceDuration(seq) / exactFps(seq.fps);
+        const headline = recipe.headline && candidate.headline.trim() ? clipOf(ctx, run(ctx, 'add_text', { text: candidate.headline, at: 0, duration: onlySound ? seconds : Math.min(seconds, 4), preset: 'native', y: keepSafe(-0.29, 0.1, safeArea(seq, targetPlatforms(ctx.project))), style: { size: 62 }, beat: 'hook' })) : null;
+        // After the headline, because it says when there is no room for two people.
         if (layout === 'follow' && asset.kind === 'video') {
-          if (facesKnown(asset, ranges)) run(ctx, 'auto_reframe', {});
+          if (facesKnown(asset, ranges)) run(ctx, 'auto_reframe', { both: recipe.both !== false });
           else ctx.note(`"${candidate.title}": faces have not been located in this video yet, so the crop is centred.`);
         }
         // Last, because a crop that follows somebody moves the picture as well.
         if (recipe.smoothJumps && seq.tracks.some((t) => jumpsOn(t, ctx.project.assets, seq.fps).length)) run(ctx, 'smooth_jumps', {});
-        const seconds = sequenceDuration(seq) / exactFps(seq.fps);
-        const headline = recipe.headline && candidate.headline.trim() ? clipOf(ctx, run(ctx, 'add_text', { text: candidate.headline, at: 0, duration: onlySound ? seconds : Math.min(seconds, 4), preset: 'native', y: keepSafe(-0.29, 0.1, safeArea(seq, targetPlatforms(ctx.project))), style: { size: 62 }, beat: 'hook' })) : null;
         if (onlySound) soundPicture(ctx, recipe, seconds, headline);
         // Between two pictures the words stand where these meet, clear of both faces: the headline above the line, captions below it.
         const seam = inParts ? seamOf(clips[0]!, asset, seq) : null;
@@ -395,9 +379,9 @@ export const buildCommands = [
         if (recipe.progressBar) run(ctx, 'add_shape', { shape: 'progress', at: 0, duration: seconds, y: 0.496, width: 1, height: 0.008, fill: ctx.project.brand.colors[2] ?? '#d7f64a' });
         if (recipe.captions) {
           if (ctx.transcripts[asset.id]?.words.length) {
-            const style = styleCaptions(ctx, captionTrack(ctx), recipe);
+            styleCaptions(ctx, captionTrack(ctx), recipe);
             run(ctx, 'add_captions', {});
-            if (seam !== null) style.y = Math.round((seam + captionHeight(style, seq) / 2) * 1000) / 1000;
+            seatCaptions(ctx.project, seq);
           } else ctx.note(`"${candidate.title}": no transcript, so no captions.`);
         }
         candidate.status = 'made';

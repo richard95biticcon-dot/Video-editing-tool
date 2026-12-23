@@ -100,7 +100,7 @@ export const CLIP_EDITING_RULES: string[] = [
   'Punch in 10 to 20% on the word that matters, on a cut, and hold it until the thought ends.',
   'Hide each jump cut with a change of size or a change of speaker. Two cuts in a row at the same framing look like a mistake.',
   'Show the listener when their reaction says more than the speaker does: 1 to 2 seconds, then back before the next point.',
-  'With two speakers, follow whoever is talking and switch on the breath, not in the middle of a word. Use the split layout when they talk over each other.',
+  'With two speakers, follow whoever is talking and switch on the breath, not in the middle of a word. Show both of them while they talk over each other or trade short lines.',
   'Put the eyes about a third of the way down the frame, and keep the whole face out of the area the app covers.',
   'Cut to B-roll only when it shows the thing being described. Stay for 1 to 3 seconds, and be back on the face for the emotional line.',
 

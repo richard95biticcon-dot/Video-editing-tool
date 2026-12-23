@@ -1,5 +1,6 @@
 /** What each key action does. Which keys those are, and what they are called, is in keys/catalog.ts. */
 import { sequenceDuration } from '@cutroom/core';
+import { speakToCopilot } from '../ai/chat/voice';
 import type { Shortcut } from '../lib/shortcuts';
 import { doAgain, runNumber } from '../macros';
 import { startNote } from '../notes/store';
@@ -143,6 +144,7 @@ export const APP_SHORTCUTS: Shortcut[] = [
     setView({ rightTab: 'copilot', copilotOpen: true });
     requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-copilot-input]')?.focus());
   } },
+  { id: 'app.speak', run: speakToCopilot },
   { id: 'app.undo', run: undo },
   { id: 'app.redo', run: redo },
   { id: 'app.save', run: () => void saveNow() },

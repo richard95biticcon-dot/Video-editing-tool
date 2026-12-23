@@ -46,6 +46,18 @@ export function timecode(frame: number, fps: number): string {
 }
 
 /**
+ * The frame that a whole timecode such as 01:00:00;00 stands for. The semicolon says "drop frame": at 29.97 pictures a second the count skips two numbers
+ * at the beginning of every minute but each tenth, so that it stays with the clock. No picture is dropped.
+ */
+export function frameOfTimecode(code: string, fps: number, drop = false): number {
+  const [h = 0, m = 0, s = 0, f = 0] = code.split(/[:;.,]/).map(Number);
+  const base = Math.round(exactFps(fps));
+  const minutes = h * 60 + m;
+  const skips = (drop || /;\d+$/.test(code)) && base % 30 === 0 && fpsRational(fps)[1] !== 1;
+  return (minutes * 60 + s) * base + f - (skips ? (base / 15) * (minutes - Math.floor(minutes / 10)) : 0);
+}
+
+/**
  * Reads what editors type into a timecode box: "12:04" (s:f), "1:12:04", "1:02:03:04", "300" (frames),
  * "4.5s", or a relative "+15" / "-1:00". Returns null when it is not a time.
  */

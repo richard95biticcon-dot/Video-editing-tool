@@ -10,6 +10,7 @@ import { nearestWeight } from '../fonts';
 import { refScale } from '../layout';
 import { misfit, motionPreset, moveFits } from '../motion';
 import { captionHeight, captionsCovered, keepSafe, safeArea, targetPlatforms } from '../safe';
+import { seatCaptions } from '../seams';
 import type { SavedTitle } from '../shelf';
 import { DEFAULT_TEXT_STYLE, TITLE_PRESETS, titlePreset } from '../textStyles';
 import { framesToSeconds } from '../time';
@@ -381,6 +382,7 @@ export const graphicsCommands = [
       const words = timelineWords(ctx.project, ctx.seq, ctx.transcripts, input.trackIds);
       if (!words.length) throw new CommandError('Nothing spoken was found on the timeline.', 'Transcribe the speaking media first (transcribe tool), and check that those clips are not muted.');
       const track = captionTrack(ctx);
+      const chosen = track.captionStyle !== undefined;
       const style = styleCaptions(ctx, track, input.preset);
       if (input.maxWords) style.maxWords = input.maxWords;
       const { timed, giveBack } = keepWords(track);
@@ -391,6 +393,7 @@ export const graphicsCommands = [
         const wanted = new Set(input.emphasize.flatMap((w) => w.toLowerCase().split(/\s+/)).map((w) => w.replace(/[^\p{L}\p{N}%$€£]/gu, '')).filter(Boolean));
         for (const clip of track.clips) for (const word of clip.caption!.words) if (wanted.has(word.text.toLowerCase().replace(/[^\p{L}\p{N}%$€£]/gu, ''))) word.emphasis = true;
       }
+      seatCaptions(ctx.project, ctx.seq, chosen);
       return { trackId: track.id, captions: ids.length, words: words.length, preset: style.preset };
     },
   }),

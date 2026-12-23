@@ -134,6 +134,26 @@ export class Studio {
     ]);
   }
 
+  /** The whole film in the middle of a larger frame, and around it itself, blurred and in other colours. Without sound. */
+  async widen(film: string, shape: Size, words: string): Promise<string> {
+    const { seconds } = await this.facts(film);
+    const scale = Math.min(1, this.side / Math.min(shape.width, shape.height));
+    const [w, h] = [even(shape.width * scale), even(shape.height * scale)];
+    return this.once('mp4', ['widen', film, w, h, words], async () => [
+      ...fromUs(film),
+      '-filter_complex', `[0:v]split[a][b];[a]scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},gblur=sigma=8,hue=h=60[around];[b]scale=${w}:${h}:force_original_aspect_ratio=decrease:force_divisible_by=2[film];[around][film]overlay=(W-w)/2:(H-h)/2,${await this.label(words, w, TOP)}setsar=1[v]`,
+      '-map', '[v]', '-an', ...FAST, '-t', String(seconds),
+    ]);
+  }
+
+  /** The same footage with a plain patch on each of these places, given in pixels, and no longer than `most` seconds. */
+  async patch(film: string, places: { x: number; y: number }[], { sound, most }: { sound: boolean; most: number }): Promise<string> {
+    const { width, height, seconds } = await this.facts(film);
+    const side = even(Math.min(width, height) / 5);
+    const patches = places.map(({ x, y }) => `drawbox=x=${Math.round(x - side / 2)}:y=${Math.round(y - side / 2)}:w=${side}:h=${side}:color=0x8a8f8c:t=fill`);
+    return this.once('mp4', ['patch', film, places, sound, most], async () => [...fromUs(film), '-map', '0:v:0', ...(sound ? ['-map', '0:a:0?'] : []), '-vf', [...patches, 'setsar=1'].join(','), ...FAST, '-t', String(Math.min(seconds, most))]);
+  }
+
   /** VP9 with an alpha channel, as the vendors return cut-outs. */
   cutOutFilm(film: string): Promise<string> {
     return this.once('webm', ['cutOutFilm', film], async () => {

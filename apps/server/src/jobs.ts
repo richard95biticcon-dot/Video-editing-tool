@@ -72,6 +72,16 @@ export class JobQueue implements Jobs {
     return this.newest((e) => isKept(e) && e.job.kind === kind && e.job.projectId === projectId);
   }
 
+  /** Those of them whose files are still there. */
+  async files(projectId: string, kind: 'export' | 'page'): Promise<Job[]> {
+    // Who deletes a file by hand frees its name, so an earlier job may have had the same one.
+    const last = new Map<string, Job>();
+    const jobs = this.exports(projectId, kind);
+    for (const job of jobs) if (job.updatedAt > (last.get(job.fileName!)?.updatedAt ?? 0)) last.set(job.fileName!, job);
+    const there = await Promise.all(jobs.map((job) => last.get(job.fileName!) === job && exists(this.paths.project(projectId, 'exports', job.fileName!))));
+    return jobs.filter((_, i) => there[i]);
+  }
+
   /** What was saved with a job for doing its work. */
   state<S>(id: string): S | undefined {
     return this.entries.get(id)?.state as S | undefined;
@@ -100,10 +110,11 @@ export class JobQueue implements Jobs {
     return { ...entry.job };
   }
 
-  async dismiss(id: string): Promise<void> {
+  /** `forGood`: also what is known about an export whose file was deleted. */
+  async dismiss(id: string, forGood = false): Promise<void> {
     const entry = this.entry(id);
     if (!isFinished(entry.job.status)) throw new ServerError('conflict', 'That job is still running.', 'Cancel it first.', 409);
-    if (isKept(entry)) {
+    if (isKept(entry) && !forGood) {
       entry.dismissed = true;
       await this.persist(entry);
     } else await this.forget(entry);

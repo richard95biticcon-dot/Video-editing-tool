@@ -1,7 +1,8 @@
 /** Recordings of a screen with a small camera picture in it: tutorials, streams, calls. Shows the two apart, each as large as it deserves. */
 import { z } from 'zod';
-import { BESIDE, bothParts, CAMERA_SCREEN, layOut, markInset } from '../pieces';
-import { clipEnd, insertClip, isFree, removeClip } from '../timeline';
+import type { Size } from '../layout';
+import { BESIDE, bothParts, CAMERA_SCREEN, layOut, markInset, showPiece, type Shown } from '../pieces';
+import { clipEnd, insertClip, isFree, removeClip, type ClipLocation } from '../timeline';
 import type { Area, Asset, CameraScreen, Clip, Track } from '../types';
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
@@ -26,6 +27,26 @@ function putOver(ctx: CommandContext, below: Track, clip: Clip): void {
   const free = tracks.slice(row).find((t) => t.kind === 'video' && (t.role === 'broll' || !t.role) && ctx.canEdit(t) && isFree(t, clip.start, clipEnd(clip)));
   if (!free) tracks.splice(row, 0, ctx.newTrack('video', { role: 'broll' }));
   insertClip(free ?? tracks[row]!, clip);
+}
+
+type Place = Pick<ClipLocation, 'clip' | 'track'>;
+
+/** Shows two pieces of one moment at once, each in its part of the frame. The sound stays with the clip that was there, which lies below. */
+export function inTwoParts(ctx: CommandContext, { clip, track }: Place, natural: Size, [mine, other]: readonly [Shown, Shown]): void {
+  const over = { ...clone(clip), id: ctx.clipId() };
+  over.linkId = clip.linkId ??= ctx.newId('lnk');
+  over.audio.muted = true;
+  showPiece(clip, natural, ctx.seq, mine);
+  showPiece(over, natural, ctx.seq, other);
+  putOver(ctx, track, over);
+}
+
+/** Takes the upper of two clips away that show the same moment. The sound stays, whichever of them was heard. */
+export function dropOver(ctx: CommandContext, { clip }: Place, over: Place): void {
+  ctx.assertEditable(over.track);
+  if (clip.audio.muted) clip.audio = clone(over.clip.audio);
+  removeClip(over.track, over.clip.id);
+  if (!ctx.seq.tracks.some((t) => t.clips.some((c) => c.id !== clip.id && c.linkId === clip.linkId))) delete clip.linkId;
 }
 
 export const pieceCommands = [
@@ -65,10 +86,7 @@ export const pieceCommands = [
           upper.linkId = clip.linkId ??= ctx.newId('lnk');
           upper.audio.muted = true;
           if (!over) putOver(ctx, base.track, upper);
-        } else if (over) {
-          removeClip(over.track, over.clip.id);
-          if (!seq.tracks.some((t) => t.clips.some((c) => c.id !== clip.id && c.linkId === clip.linkId))) delete clip.linkId;
-        }
+        } else if (over) dropOver(ctx, base, over);
         clips.push({ clipId: clip.id, ...(upper ? { cameraClipId: upper.id } : {}) });
       }
       settle();

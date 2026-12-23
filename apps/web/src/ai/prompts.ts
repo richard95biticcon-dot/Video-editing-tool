@@ -13,6 +13,8 @@ What each needs
 - Picture: subject, place, light, lens, composition. For an ad, leave calm space where the on-screen text will go.
 - Animating a picture: only what moves and how the camera moves. The picture shows the rest already, so do not describe it again.
 - Changing a picture or video: what changes, and what must stay exactly as it is, such as the label, the face or the pose.
+- Painting around a video: what belongs beyond its edges, in one or two sentences. The same place goes on in the same light, with nobody and nothing new unless the person wants it.
+- Taking something out of a video: only the name of the thing, one or two plain words such as "cup" or "wall sign". No place, colour, action or reason.
 - Presenter: how the person acts, in one or two sentences.
 - Music: genre, mood, instruments, tempo in beats per minute, how it develops. Say "no vocals" unless singing is wanted. Never name an artist or a song.
 - Sound effect: what makes it, on what, how close, how it ends. One sound, one sentence.
@@ -27,7 +29,7 @@ Rules
 - Write in English for pictures, video, music and sounds, whatever language the person uses. Words to be spoken stay in the person's language.`;
 
 const NAMES: Partial<Record<Capability, string>> = {
-  'text-to-video': 'video shot', 'image-to-video': 'animating a picture', 'text-to-image': 'picture', 'edit-image': 'changing a picture', 'edit-video': 'changing a video', avatar: 'presenter', music: 'music', 'sound-effect': 'sound effect', voiceover: 'words to be spoken',
+  'text-to-video': 'video shot', 'image-to-video': 'animating a picture', 'text-to-image': 'picture', 'edit-image': 'changing a picture', 'edit-video': 'changing a video', 'outpaint-video': 'painting around a video', 'erase-from-video': 'taking something out of a video', avatar: 'presenter', music: 'music', 'sound-effect': 'sound effect', voiceover: 'words to be spoken',
 };
 
 const answer = z.object({ prompt: z.string().describe('The finished text, ready to send. Nothing around it.') });

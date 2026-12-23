@@ -1,5 +1,5 @@
 /** The form behind everything the AI can make for a clip: the words, the model, its settings and the price. */
-import type { Asset, Capability, Job, ModelInfo } from '@cutroom/core';
+import { clicksIn, type Asset, type Capability, type Job, type ModelInfo } from '@cutroom/core';
 import { useMemo, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
 import { fittingSettings } from '../../ai/fitting';
@@ -42,7 +42,8 @@ interface MakeFormProps {
   /** What it is made for, so that a running task shows up in the right place again. */
   target: string;
   capability: Capability;
-  words?: Words | undefined;
+  /** What to write. As a function: only for models that read it. */
+  words?: Words | ((model: ModelInfo) => Words | undefined) | undefined;
   /** Filled in until somebody changes it. */
   start?: Partial<Draft>;
   /** Settings that follow from the clip, for the chosen model. */
@@ -51,6 +52,8 @@ interface MakeFormProps {
   seconds?: number;
   /** The picture it works on, for models that have to be shown what to keep. */
   picture?: Asset;
+  /** Second of the film whose picture is clicked on to show what should go. */
+  goesAt?: number;
   /** Adds what it works on and what it is called. */
   complete: (request: MakeRequest) => MakeRequest;
   /** What is still to do before it can start. */
@@ -69,21 +72,22 @@ interface MakeFormProps {
   children?: ReactNode;
 }
 
-export function MakeForm({ id, target, capability, words, start, fitting, seconds, picture, complete, missing, fits, omit = [], prepare, note, action, onMade, children }: MakeFormProps) {
+export function MakeForm({ id, target, capability, words: wanted, start, fitting, seconds, picture, goesAt, complete, missing, fits, omit = [], prepare, note, action, onMade, children }: MakeFormProps) {
   const draft = useDrafts((s) => s[id]) ?? { ...EMPTY, ...start };
   const change = (patch: Partial<Draft>) => useDrafts.setState({ [id]: { ...draft, ...patch } });
   const model = useModel(capability, draft.modelId, fits);
   const [points, setPoints] = useState('');
   const key = `${target} ${id}`;
   const job = useStartedJob(key);
-  const prompt = words ? draft.prompt.trim() : '';
   const base = useMemo(() => (model ? { ...fittingSettings(model, seconds), ...fitting?.(model) } : {}), [model, seconds, fitting]);
   if (!model) return <NeedsKey capability={capability} />;
 
+  const words = typeof wanted === 'function' ? wanted(model) : wanted;
+  const prompt = words ? draft.prompt.trim() : '';
   const known = Object.fromEntries(Object.entries(draft.values).filter(([name]) => model.params.some((p) => p.key === name)));
   const shown: Settings = { ...base, ...known };
   const pointing = picture && model.params.some((p) => p.key === 'points');
-  const why = missing ?? (words && model.needsPrompt && !prompt ? 'Write what it should be first' : pointing && !points ? 'Click on the picture first' : undefined);
+  const why = missing ?? (words && model.needsPrompt && !prompt ? 'Write what it should be first' : pointing && !clicksIn(points).some((c) => c.meant) ? 'Click on the picture first' : undefined);
   const request = why ? null : complete({ capability, modelId: model.id, params: { ...shown, ...(pointing ? { points } : {}) }, ...(prompt ? { prompt } : {}) });
   const told = request && note?.(request);
   return (
@@ -96,7 +100,7 @@ export function MakeForm({ id, target, capability, words, start, fitting, second
       )}
       {children}
       <Row label="Model"><ModelSelect capability={capability} value={model.id} onChange={(modelId) => change({ modelId, values: {} })} fits={fits} /></Row>
-      {pointing && <Points asset={picture} value={points} onChange={setPoints} />}
+      {pointing && <Points asset={picture} value={points} onChange={setPoints} at={goesAt} />}
       <ModelSettings model={model} values={shown} omit={[...NOT_SHOWN, ...omit]} onChange={(next) => change({ values: Object.fromEntries(Object.entries(next).filter(([name, value]) => name in known || value !== base[name])) })} />
       {told && <p className={css.why}>{told}</p>}
       {job ? <Making job={job} /> : (

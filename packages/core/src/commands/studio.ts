@@ -280,7 +280,8 @@ export const studioCommands = [
     input: z.object({
       step: z.enum(['source', 'moments', 'style', 'review']), sourceAssetId: z.string().nullable(), topic: text(1000),
       recipe: z.object({
-        aspect: z.enum(['9:16', '1:1', '4:5', '16:9']), layout: z.enum(['follow', 'fill', 'blur', 'split', 'letterbox', 'screen']).describe('split: two people of a wide shot above each other. screen: for a screen, game or slides with a small camera picture in it; the camera large above the screen. find_camera_picture has to know the recording first.'),
+        aspect: z.enum(['9:16', '1:1', '4:5', '16:9']), layout: z.enum(['follow', 'fill', 'blur', 'split', 'letterbox', 'screen']).describe('follow: whoever speaks fills the frame. split: two people of a wide shot above each other all the time. screen: for a screen, game or slides with a small camera picture in it; the camera large above the screen. find_camera_picture has to know the recording first.'),
+        both: z.boolean().describe('For the layout "follow": while two people talk at once or take quick turns, both are shown, one above the other. On unless it is false.'),
         camera: z.object(cameraLook).partial().describe('For the layout "screen".'), captionPreset: captionPresetId,
         captions: z.boolean(), headline: z.boolean(), removeSilences: z.boolean(), silenceSeconds: z.number().min(0.2).max(3), removeFillers: z.boolean(), punchIns: z.boolean(),
         smoothJumps: z.boolean().describe('Smooth cuts where something was cut out and no punch-in covers it.'), progressBar: z.boolean(),

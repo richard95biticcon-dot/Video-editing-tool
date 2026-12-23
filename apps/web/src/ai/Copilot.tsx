@@ -9,9 +9,10 @@ import { setView } from '../state/view';
 import { Button, Empty, IconButton, Spinner, Tip } from '../ui';
 import { newChat, send, useChat } from './agent/chat';
 import css from './chat/chat.module.css';
-import { attach, Composer, fill } from './chat/Composer';
+import { Composer } from './chat/Composer';
 import { grouped, ItemView, Steps } from './chat/Items';
 import { starters } from './chat/starters';
+import { attach, fill } from './chat/text';
 
 /** The conversation beside the work. In the studios it is a panel of its own; in the editor, a tab. */
 export function Copilot() {

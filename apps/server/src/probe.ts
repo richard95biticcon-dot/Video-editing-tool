@@ -1,5 +1,5 @@
 /** Finds out what a media file holds: which tracks to use, how it is timed, and whether a browser can play it. */
-import type { AssetKind } from '@cutroom/core';
+import { exactFps, frameOfTimecode, type AssetKind } from '@cutroom/core';
 import { ServerError } from './contracts';
 import { fromUs, fromUser, type Ffmpeg } from './ffmpeg';
 import { P3, readPhoto, withTiles, type Photo } from './heif';
@@ -63,6 +63,8 @@ export interface Facts {
   live?: boolean;
   /** A moving picture without sound, which begins again when it is over. */
   loops?: boolean;
+  /** What the clock of the camera or the recorder said at the beginning, in seconds. */
+  startsAt?: number;
   /** Browsers can show the file itself. */
   playable: boolean;
 }
@@ -110,7 +112,7 @@ const ratio = (text: string | undefined): number => {
   const [a = 0, b = 0] = (text ?? '').split(/[/:]/).map(Number);
   return b > 0 ? a / b : 0;
 };
-const tag = (stream: Stream, name: string): string | undefined => Object.entries(stream.tags ?? {}).find(([key]) => key.toLowerCase() === name)?.[1];
+const tag = ({ tags = {} }: Pick<Stream, 'tags'>, name: string): string | undefined => Object.entries(tags).find(([key]) => key.toLowerCase() === name)?.[1];
 const clock = (text: string | undefined): number | null => {
   const m = /^(\d+):(\d+):([\d.]+)/.exec(text ?? '');
   return m ? Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) : null;
@@ -143,11 +145,13 @@ export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promis
   // A GIF with one frame is a picture; so is a video of a single frame without sound.
   if (video && !audio.length && picture!.nb_frames === '1') return { ...image(video, { format: container, demuxer: undefined }), ...(container === 'gif' ? { ext: 'gif', mime: 'image/gif', playable: true } : { playable: false }) };
   const cover = streams.find((s) => s.disposition?.attached_pic && known(s))?.index;
+  const fps = video ? await frameRate(picture!, live ? count : (s) => timing(ffmpeg, path, s.index, ['-read_intervals', '%+20']), live) : 0;
+  const startsAt = timeOfDay(info, fps);
   return {
     kind: video ? 'video' : 'audio',
     ...fileType(container, info.format?.tags?.major_brand, streams.map((s) => s.codec_name ?? ''), Boolean(video)),
-    duration, pictureEnd, ownClock, video, audio,
-    fps: video ? await frameRate(picture!, live ? count : (s) => timing(ffmpeg, path, s.index, ['-read_intervals', '%+20']), live) : 0,
+    duration, pictureEnd, ownClock, video, audio, fps,
+    ...(startsAt === undefined ? {} : { startsAt }),
     ...(audio[0] ? { audioCodec: audio[0].codec } : {}),
     ...(cover === undefined ? {} : { cover }),
     ...(live ? { live } : {}),
@@ -158,6 +162,15 @@ export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promis
 }
 
 const known = (s: Stream): boolean => Boolean(s.codec_name) && s.codec_name !== 'none' && s.codec_name !== 'unknown';
+
+/** Cameras write a timecode, recorders of sound the number of samples since midnight. */
+function timeOfDay({ streams = [], format = {} }: Probed, fps: number): number | undefined {
+  const code = [...streams, format].map((holder) => tag(holder, 'timecode')).find((text) => /^\d\d:\d\d:\d\d[:;.]\d\d+$/.test(text ?? ''));
+  if (code && fps) return frameOfTimecode(code, fps) / exactFps(fps);
+  const samples = number(tag(format, 'time_reference'));
+  const rate = Number(streams.find((s) => s.codec_type === 'audio')?.sample_rate);
+  return samples && rate ? samples / rate : undefined;
+}
 
 async function photo(ffmpeg: Ffmpeg, path: string): Promise<Facts> {
   const { width, height, turn, tiles, colour } = await readPhoto(path);

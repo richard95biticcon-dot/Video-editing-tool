@@ -16,7 +16,7 @@ import type { Preparer } from './prepare';
 import { probe, type Facts } from './probe';
 import type { Projects } from './projects';
 import { sniff } from './sniff';
-import type { Ffmpeg } from './ffmpeg';
+import { fromUs, fromUser, type Ffmpeg } from './ffmpeg';
 
 const MAX_DOWNLOAD = 10 * 1024 ** 3;
 const DOWNLOAD_MS = 2 * 3_600_000;
@@ -46,8 +46,10 @@ export class MediaService implements Media {
     }
     const temp = tempPath(join(this.library.folder(projectId, assetId), 'original'));
     try {
-      if ('url' in media) await this.fetchAgain(media.url, temp, media.headers);
-      else if ('bytes' in media) await writeFile(temp, media.bytes);
+      if ('url' in media) {
+        await this.fetchAgain(media.url, temp, media.headers);
+        if (media.soundOf) await this.giveSound(temp, media.soundOf);
+      } else if ('bytes' in media) await writeFile(temp, media.bytes);
       else if (media.move) await moveFile(media.path, temp);
       else await copyFile(media.path, temp);
       return await this.store(projectId, assetId, temp, patch);
@@ -132,6 +134,17 @@ export class MediaService implements Media {
     if (found.type === 'font') return { ext: found.ext, asset: { kind: 'font', mime: found.mime, font: await readFontFile(path) } };
     if (found.type === 'subtitles') throw new ServerError('unsupported', 'This is a subtitle file, not media.', undefined, 415);
     return probe(this.ffmpeg, path, found.type === 'still' ? found : undefined);
+  }
+
+  /** Puts the sound of one film under the picture of another. Neither is encoded again. */
+  private async giveSound(film: string, from: string): Promise<void> {
+    const both = tempPath(film);
+    try {
+      await this.ffmpeg.run([...fromUser(film), ...fromUs(from), '-map', '0:v:0', '-map', '1:a:0?', '-c', 'copy', '-movflags', '+faststart', '-f', 'mp4', both]);
+      await moveFile(both, film);
+    } finally {
+      await rm(both, { force: true });
+    }
   }
 
   /** Results of paid work are worth a few attempts: one dropped connection must not lose them. */

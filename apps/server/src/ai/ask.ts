@@ -2,7 +2,7 @@
  * From what someone asked for to what a model accepts: inputs checked, settings moved to the nearest allowed value (and
  * said so), and a price before anything is sent.
  */
-import { makeAsset, type Asset, type EstimateRequest, type GenerateRequest, type MediaRights, type ModelInput, type ModelParam } from '@cutroom/core';
+import { goingIn, makeAsset, offLength, type Asset, type EstimateRequest, type GenerateRequest, type MediaRights, type ModelInput, type ModelParam } from '@cutroom/core';
 import { ServerError, type Media } from '../contracts';
 import type { Ask, Model, Params } from './model';
 import { usd } from './spend';
@@ -142,6 +142,7 @@ async function loadInputs(model: Model, request: EstimateRequest, media: Media, 
 }
 
 const clock = (s: number): string => (s >= 90 ? `${Math.floor(s / 60)} min ${Math.round(s % 60)} s` : `${Number(s.toFixed(1))} s`);
+const tenths = (s: number, round: (n: number) => number): number => round(Number((s * 10).toFixed(3))) / 10;
 
 export interface Reading {
   ask: Ask;
@@ -165,10 +166,12 @@ export async function readAsk(model: Model, request: EstimateRequest, media: Med
   const to = Number(params.to ?? 0) || (timed?.duration ?? 0);
   if (timed && 'from' in params && (from >= timed.duration || to <= from)) throw invalid('The start and the end do not leave anything to work on.', `“${timed.name}” is ${clock(timed.duration)} long.`);
   // Lip-sync follows the voice, so there the length of the sound counts, not the length of the footage.
-  const length = inputs.video ? Math.min(to, inputs.video.duration) - from : inputs.audio && 'from' in params ? Math.min(to, inputs.audio.duration) - from : (inputs.audio?.duration ?? 0);
+  const length = timed ? goingIn(params, timed.duration) : 0;
   const [min, max] = model.limits?.length ?? [0, Infinity];
-  if (timed && length > max + 0.05) throw invalid(`${model.name} takes at most ${clock(max)}, and this is ${clock(length)}.`, 'from' in params ? 'Set a start and an end, or pick a shorter one.' : 'Pick a shorter one.');
-  if (timed && length < min - 0.05) throw invalid(`${model.name} needs at least ${clock(min)}, and this is ${clock(length)}.`, 'Pick a longer one.');
+  const off = timed && offLength(model, length);
+  // Rounded so that nobody reads "at most 5 s, and this is 5 s".
+  if (off === 'long') throw invalid(`${model.name} takes at most ${clock(tenths(max, Math.ceil))}, and this is ${clock(tenths(length, Math.ceil))}.`, 'from' in params ? 'Set a start and an end, or pick a shorter one.' : 'Pick a shorter one.');
+  if (off === 'short') throw invalid(`${model.name} needs at least ${clock(min)}, and this is ${clock(tenths(length, Math.floor))}.`, 'Pick a longer one.');
   const vocabulary = model.vocabulary ? names((await media.project(request.projectId)).brand.spellings) : [];
   const ask: Ask = { model, prompt, params, inputs, length, vocabulary };
   model.check?.(ask);
@@ -194,7 +197,7 @@ export function rightsOf({ model }: Ask, sources: Asset[]): MediaRights | undefi
 const PEOPLE =
   /\b(person|people|persons|humans?|m[ae]n|wom[ae]n|girls?|boys?|guys?|lad(y|ies)|kids?|child(ren)?|bab(y|ies)|toddlers?|teen(ager)?s?|adults?|creators?|influencers?|act(or|ress)(e?s)?|presenters?|spokes(person|m[ae]n|wom[ae]n)|customers?|founders?|mothers?|m[ou]ms?|dads?|fathers?|parents?|couples?|athletes?|runners?|dancers?|doctors?|dentists?|nurses?|chefs?|baristas?|crowds?|selfies?|portraits?|she|he|her|his|someone|somebody|holding|wearing|smiling|to camera|at the camera)\b/i;
 const NOBODY = /\b(no|without|not)( any| visible)? (one|people|persons?|humans?|faces?|hands?|m[ae]n|wom[ae]n)\b/gi;
-const INVENTS = new Set(['text-to-image', 'edit-image', 'text-to-video', 'image-to-video', 'edit-video']);
+const INVENTS = new Set(['text-to-image', 'edit-image', 'text-to-video', 'image-to-video', 'edit-video', 'outpaint-video']);
 const showsFace = ({ faces }: Asset): boolean => faces?.samples.some((boxes) => boxes.length > 0) ?? false;
 
 /** Whether the result shows a person who does not exist or did not do this, as far as the request can tell. */

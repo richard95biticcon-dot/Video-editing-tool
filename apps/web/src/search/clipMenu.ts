@@ -38,6 +38,8 @@ export const CLIP_MENU: Known = {
   'Make the bad seconds again': ['regenerate only part of a clip fix repair glitch artifact morph hand face wrong redo inpaint patch', 'Select one video that is not a still picture first.'],
   'Film a shot up to the next clip': ['generate between two clips in between first and last frame morph bridge connect ai transition match generative', 'Select one video or picture with a clip right behind it first.'],
   'Film on from its last picture': ['longer extend lengthen generative extend continue more footage handles too short last frame', 'Select one video or picture first.'],
+  'Paint beyond the edges': ['outpaint extend expand uncrop widen wider fill the frame black bars reframe vertical landscape generative more of the scene', 'Select one video or picture first.'],
+  'Take something out': ['remove object erase eraser inpaint person logo watermark sign cable microphone clean plate content aware fill', 'Select one video or picture first.'],
   'Background sound': ['ambience ambient atmosphere room tone soundscape noise foley nature rain wind street traffic sea crowd cafe loop audio for this picture', 'Select a video, a picture or a nested sequence first.'],
   'Say this line differently':['translation dub correct change words again', 'Select a line on the voice track of a translated timeline first.'],
   'Ask the AI about this clip': ['copilot chat', 'Select a clip first.'],

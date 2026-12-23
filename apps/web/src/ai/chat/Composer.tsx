@@ -1,43 +1,19 @@
 import { CLAUDE_MODELS, findClip, type Settings, type SettingsPatch } from '@cutroom/core';
-import { ArrowUp, ChevronDown, FolderOpen, Library, MousePointerClick, Plus, Square, Upload, X } from 'lucide-react';
+import { ArrowUp, Check, ChevronDown, FolderOpen, Library, Mic, MousePointerClick, Plus, Square, Upload, X } from 'lucide-react';
 import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
-import { create } from 'zustand';
 import { pickAssets, Thumb } from '../../kit';
 import { api } from '../../lib/api';
 import { plural } from '../../lib/format';
 import { showError, useApp } from '../../state/app';
-import { activeSequence, getProject, select, useProject, useProjectStore } from '../../state/project';
+import { activeSequence, select, useProject, useProjectStore } from '../../state/project';
 import { importFiles, pickAndImport, reportImport } from '../../state/uploads';
 import { setView, useDraft, useView } from '../../state/view';
 import { IconButton, Menu } from '../../ui';
 import { send, stopWork, useChat } from '../agent/chat';
 import css from './chat.module.css';
-
-/** What is being typed. Kept outside of the panel, so it is still there after looking at another tab. */
-const useText = create<{ projectId: string; text: string; assetIds: string[] }>(() => ({ projectId: '', text: '', assetIds: [] }));
-const write = (fields: { text?: string; assetIds?: string[] }): void => {
-  const projectId = getProject().id;
-  useText.setState((s) => ({ ...(s.projectId === projectId ? s : { text: '', assetIds: [] }), ...fields, projectId }));
-};
-const now = () => {
-  const { projectId, text, assetIds } = useText.getState();
-  return projectId === getProject().id ? { text, assetIds } : { text: '', assetIds: [] };
-};
-
-export const attach = (ids: string[]): void => write({ assetIds: [...new Set([...now().assetIds, ...ids])] });
-const focus = () => requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-copilot-input]')?.focus());
-
-export function fill(text: string): void {
-  write({ text });
-  focus();
-}
-
-function submit(): void {
-  const { text, assetIds } = now();
-  if (!text.trim() && !assetIds.length) return;
-  write({ text: '', assetIds: [] });
-  send(text, assetIds);
-}
+import { Speaking } from './Speaking';
+import { attach, fill, focus, submit, useText, write } from './text';
+import { dropSpeaking, finishSpeaking, startSpeaking, useVoice } from './voice';
 
 export function Composer() {
   const projectId = useProject((p) => p.id);
@@ -47,6 +23,9 @@ export function Composer() {
   const busy = useChat((s) => s.busy);
   const draft = useDraft((s) => s.draft);
   const input = useRef<HTMLTextAreaElement>(null);
+  const { phase, trouble } = useVoice();
+  // Nobody would see that the microphone is still open.
+  useEffect(() => dropSpeaking, []);
 
   // Something elsewhere in the app asked for the copilot.
   useEffect(() => {
@@ -96,27 +75,47 @@ export function Composer() {
         </div>
       )}
       <Selected />
-      <div className={css.grow} data-text={`${text} `}>
-        <textarea
-          ref={input} rows={1} value={text} data-copilot-input aria-label="Message to the copilot"
-          placeholder={busy ? 'Add something while I work' : 'What should change?'}
-          onChange={(e) => write({ text: e.target.value })} onKeyDown={press} onPaste={paste}
-        />
-      </div>
+      {trouble && (
+        <p className={css.unheard} role="alert">
+          <span><b>{trouble.message}</b> {trouble.hint}</span>
+          <button type="button" aria-label="Close" onClick={dropSpeaking}><X size={11} /></button>
+        </p>
+      )}
+      {phase === 'off' ? (
+        <div className={css.grow} data-text={`${text} `}>
+          <textarea
+            ref={input} rows={1} value={text} data-copilot-input aria-label="Message to the copilot"
+            placeholder={busy ? 'Add something while I work' : 'What should change?'}
+            onChange={(e) => write({ text: e.target.value })} onKeyDown={press} onPaste={paste}
+          />
+        </div>
+      ) : <Speaking />}
       <div className={css.tools}>
-        <Menu
-          side="top"
-          trigger={<IconButton label="Add files" size="sm" icon={<Plus size={15} />} />}
-          entries={[
-            { label: 'From the library', icon: <Library size={14} />, run: () => void choose() },
-            { label: 'Upload files', icon: <Upload size={14} />, run: () => void upload(false) },
-            { label: 'Upload a folder', icon: <FolderOpen size={14} />, run: () => void upload(true) },
-          ]}
-        />
-        <Brain />
-        <span />
-        {busy && <IconButton label="Stop" shortcut="esc" size="sm" variant="secondary" icon={<Square size={11} fill="currentColor" />} onClick={stopWork} />}
-        {(!busy || text.trim() || assetIds.length > 0) && <IconButton label={busy ? 'Send, to be read after this step' : 'Send'} shortcut="enter" size="sm" variant="ai" icon={<ArrowUp size={15} strokeWidth={2.4} />} disabled={!text.trim() && !assetIds.length} onClick={submit} />}
+        {phase === 'off' ? (
+          <>
+            <Menu
+              side="top"
+              trigger={<IconButton label="Add files" size="sm" icon={<Plus size={15} />} />}
+              entries={[
+                { label: 'From the library', icon: <Library size={14} />, run: () => void choose() },
+                { label: 'Upload files', icon: <Upload size={14} />, run: () => void upload(false) },
+                { label: 'Upload a folder', icon: <FolderOpen size={14} />, run: () => void upload(true) },
+              ]}
+            />
+            <Brain />
+            <span />
+            <IconButton label="Speak instead of typing" shortcut="app.speak" size="sm" icon={<Mic size={15} />} onClick={() => void startSpeaking()} />
+            {busy && <IconButton label="Stop" shortcut="esc" size="sm" variant="secondary" icon={<Square size={11} fill="currentColor" />} onClick={stopWork} />}
+            {(!busy || text.trim() || assetIds.length > 0) && <IconButton label={busy ? 'Send, to be read after this step' : 'Send'} shortcut="enter" size="sm" variant="ai" icon={<ArrowUp size={15} strokeWidth={2.4} />} disabled={!text.trim() && !assetIds.length} onClick={() => submit()} />}
+          </>
+        ) : (
+          <>
+            <IconButton label="Throw it away" shortcut="esc" size="sm" icon={<X size={15} />} onClick={dropSpeaking} />
+            <span />
+            {phase === 'listening' && <IconButton label="Write it down, to read it first" size="sm" variant="secondary" icon={<Check size={14} />} onClick={() => void finishSpeaking(false)} />}
+            {phase === 'listening' && <IconButton label="Send" shortcut="enter" size="sm" variant="ai" icon={<ArrowUp size={15} strokeWidth={2.4} />} onClick={() => void finishSpeaking(true)} />}
+          </>
+        )}
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 /** Tools that bring media into the project: generating it, finding it, reading it off the web, and measuring what is there. */
-import { describeAsset, STUDIO_PARTS, studioFindings, type Asset, type Capability, type Job, type ModelInfo, type ModelParam, type Project, type StockItem } from '@cutroom/core';
+import { describeAsset, findClip, STUDIO_PARTS, studioFindings, type Asset, type Capability, type Job, type ModelInfo, type ModelParam, type Project, type StockItem } from '@cutroom/core';
 import { z } from 'zod';
 import { api, ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
@@ -7,9 +7,10 @@ import { jobDone, useApp } from '../../state/app';
 import { getProject, getSequence, importAssets, settleJob, useProjectStore } from '../../state/project';
 import { importFromWeb, PodcastFound, whenUsable } from '../../state/uploads';
 import { ensureFaces, ensureTranscripts, measure, remakeClip, removeBackground, spokenAssets } from '../actions';
+import { changeClip, type Change } from '../beyond';
 import { material } from '../claude';
 import { expectedSeconds, fittingSettings } from '../fitting';
-import { canMake, CAPABILITY_NAMES, makeMany, modelsFor, pickModel, type MakeRequest } from '../generate';
+import { canMake, CAPABILITY_NAMES, makeMany, modelsFor, pickModel, secondsSent, type MakeRequest } from '../generate';
 import { resultKind, ROLES } from '../outcome';
 import { episodeList } from './podcast';
 import { id, short, tool, type Hands } from './tool';
@@ -91,11 +92,11 @@ type Item = z.output<typeof item>;
 
 /** Fills in what a person would expect without saying: the shape of the open video, its voice, a length that covers the gap. */
 function request(i: Item, project: Project): MakeRequest {
-  const model = pickModel(i.capability, i.modelId);
-  const settings = fittingSettings(model, i.place?.duration);
   const { image, endImage, video, audio, references } = i;
   const inputs = Object.fromEntries(Object.entries({ image, endImage, video, audio, references }).filter(([, v]) => v !== undefined));
   for (const used of [image, endImage, video, audio, ...(references ?? [])]) if (used && !project.assets[used]) throw new ApiFailure('not_found', `There is no media "${used}".`, 'Take ids from get_library.', 404);
+  const model = pickModel(i.capability, i.modelId, secondsSent({ inputs, params: i.params ?? {} }));
+  const settings = fittingSettings(model, i.place?.duration, i.capability === 'outpaint-video' ? project.assets[video ?? ''] : undefined);
   const made = i.role ?? ROLES[i.capability];
   return {
     capability: i.capability, modelId: model.id, name: i.name, params: { ...settings, ...i.params },
@@ -117,6 +118,9 @@ const seat = ({ at, role: lane, trackId, mode, beat }: z.output<typeof place>) =
 const clipOf = (output: unknown): string => (output as { clipId: string }).clipId;
 
 // ---------------------------------------------------------------------------------------------------------------------
+
+/** These need more than a request: other words for a picture than for a video, or a clip that lies differently afterwards. */
+const CHANGED: Partial<Record<Capability, Change>> = { 'erase-from-video': 'erase', 'outpaint-video': 'wider' };
 
 /** Stock results are picked by id, and the rest of what importing needs is kept here. */
 const found = new Map<string, StockItem>();
@@ -262,10 +266,10 @@ export const makingTools = [
   tool({
     name: 'remake_clip',
     changes: true,
-    description: 'Changes the picture or sound inside a clip with AI and puts the result in its place, keeping its position, timing and effects: restyle, edit, sharpen, clean up speech, or make lips match a new voice line (lipsync, with audio). For grain, flicker or slow motion that stutters use repair_picture: it is free.',
+    description: 'Changes the picture or sound inside a clip with AI and puts the result in its place, keeping its position, timing and effects: restyle, edit, sharpen, clean up speech, or make lips match a new voice line (lipsync, with audio). erase-from-video takes one thing out of a video or picture; the prompt only names it, such as "cup". outpaint-video paints more of the scene around a video or picture that does not have the shape of the frame, until it fills it with nothing cut off; the prompt says what belongs there, and zoom, place and crop start again. For grain, flicker or slow motion that stutters use repair_picture: it is free.',
     input: z.object({
       clipId: id,
-      capability: z.enum(['edit-image', 'upscale-image', 'edit-video', 'upscale-video', 'clean-voice', 'lipsync', 'image-to-video']),
+      capability: z.enum(['edit-image', 'upscale-image', 'edit-video', 'erase-from-video', 'outpaint-video', 'upscale-video', 'clean-voice', 'lipsync', 'image-to-video']),
       prompt: z.string().max(5000).optional(),
       audio: id.optional().describe('For lipsync: the speech.'),
       references: z.array(id).max(10).optional(),
@@ -275,8 +279,13 @@ export const makingTools = [
     title: ({ capability }) => `${CAPABILITY_NAMES[capability]}: remaking a clip`,
     async run({ clipId, audio, references, prompt, modelId, params, capability }, { signal, approve, how }) {
       const inputs = { ...(audio ? { audio } : {}), ...(references ? { references } : {}) };
-      const made = await remakeClip(clipId, { capability, ...(Object.keys(inputs).length ? { inputs } : {}), ...(prompt ? { prompt } : {}), ...(modelId ? { modelId } : {}), ...(params ? { params } : {}) }, { signal, approve, run: how });
-      return made ? { text: `Done: ${clipId} now shows ${made.id}, ${lengthOf(made)}. The original stays with it as another take, see next_take.`, clipIds: [clipId] } : REFUSED;
+      const asked = { ...(prompt ? { prompt } : {}), ...(modelId ? { modelId } : {}), ...(params ? { params } : {}) };
+      const change = CHANGED[capability];
+      const options = { signal, approve, run: how };
+      const made = await (change ? changeClip(clipId, change, asked, options) : remakeClip(clipId, { capability, ...(Object.keys(inputs).length ? { inputs } : {}), ...asked }, options));
+      if (!made) return REFUSED;
+      const shown = findClip(getSequence(), clipId)?.clip.assetId === made.id;
+      return { text: shown ? `Done: ${clipId} now shows ${made.id}, ${lengthOf(made)}. The original stays with it as another take, see next_take.` : `Done: ${made.id}, ${lengthOf(made)}. The clip was changed in the meantime, so it does not show it.`, clipIds: [clipId] };
     },
   }),
 
@@ -303,7 +312,7 @@ export const makingTools = [
         const seen = samples.filter((s) => s.length);
         const looked = ranges ? ranges.reduce((sum, r) => sum + r.end - r.start, 0) / interval : samples.length;
         const where = ranges ? `the parts looked at (${ranges.map((r) => `${r.start.toFixed(0)}-${r.end.toFixed(0)} s`).join(', ')})` : 'the file';
-        out.push(seen.length ? `Faces in ${Math.min(100, Math.round((seen.length / looked) * 100))}% of ${where}, at most ${Math.max(...seen.map((s) => s.length))} at once. auto_reframe can follow them.` : `No faces found in ${where}.`);
+        out.push(seen.length ? `Faces in ${Math.min(100, Math.round((seen.length / looked) * 100))}% of ${where}, at most ${Math.max(...seen.map((s) => s.length))} at once. auto_reframe can follow whoever speaks, and with both: true it shows two of them while they talk to each other.` : `No faces found in ${where}.`);
       }
       return out.join('\n');
     },

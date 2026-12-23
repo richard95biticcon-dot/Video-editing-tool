@@ -157,12 +157,12 @@ describe('a real server that is killed', () => {
   it('goes on with an export that has an order, from the last stretch that is complete', async () => {
     const data = join(dir, 'exporting');
     const [frame, frames] = [Buffer.alloc((160 * 120 * 3) / 2, 128), 100];
-    /** Sends frames one by one, as fast as they are answered. */
+    /** Sends frames one by one, as fast as they are answered. The call itself gets an answer, too. */
     const draw = async (url: string, id: string, from: number, to: number) => {
       const socket = new WebSocket(`${url.replace('http', 'ws')}/api/exports/${id}/frames?from=${from}`, { origin: url });
       socket.on('error', () => {});
       await new Promise<void>((all, failed) => {
-        socket.on('open', () => socket.send(frame)).on('close', () => failed(new Error('closed'))).on('message', (text) => {
+        socket.on('close', () => failed(new Error('closed'))).on('message', (text) => {
           const { received, error } = JSON.parse(String(text)) as ExportAck;
           if (error) failed(new Error(error.message));
           else if (received === to) all();

@@ -15,7 +15,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Timeline editing](#timeline-editing) | 38 | 0 | 0 | 0 |
 | [Trimming](#trimming) | 17 | 0 | 0 | 0 |
 | [Speed and time](#speed-and-time) | 10 | 0 | 0 | 0 |
-| [Transform and layout](#transform-and-layout) | 17 | 1 | 0 | 0 |
+| [Transform and layout](#transform-and-layout) | 18 | 0 | 0 | 0 |
 | [Compositing, masks and keying](#compositing-masks-and-keying) | 12 | 3 | 0 | 3 |
 | [Color](#color) | 16 | 0 | 0 | 2 |
 | [Effects](#effects) | 12 | 2 | 1 | 1 |
@@ -153,7 +153,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Crop | Trims picture edges | Inspector, Crop | `set_clip` | must | Built |
 | Aspect presets | 9:16, 4:5, 1:1, 16:9 | 9:16, 4:5, 1:1, 16:9, 2:3 | Makes a version in every shape | must | Built |
 | Auto reframe | Follows the subject into a new shape | Follow people | `auto_reframe`, free in the browser | must | Built |
-| Active-speaker framing | Crops to whoever is talking; stacks when two talk | Follows whoever is speaking when several faces are found; two faces can be split | Clips studio | must | Partly |
+| Active-speaker framing | Crops to whoever is talking; stacks when two talk | Cuts to whoever speaks, in the rest before a word; both share the frame while they talk at once or trade short lines, and captions stand on the line between them. Goes by the mouths, and by the voices where the transcript tells them apart. Tried on drawn faces, not on a real conversation | Follow people, Clips studio; `auto_reframe` | must | Built |
 | Split, stack, picture-in-picture | Two or more pictures at once | Place clips by the nine-point grid; split layouts in the Clips studio. For a screen recording with a small camera picture in it: Inspector, Camera and screen shows the two apart, each large | `set_clip`, `camera_and_screen`, `find_camera_picture` | must | Built |
 | Screen plus face | Demo on top, presenter below | Inspector, Camera and screen; "Add as screen with camera" in the library; the framing "Screen" in Clips | `camera_and_screen`, `find_camera_picture` | should | Built |
 | Blurred or colored fill | Fills the space around wide footage | Background: blur or colour | `set_clip` | must | Built |
@@ -458,4 +458,4 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Modifier drag | Alt to copy, Ctrl to ripple | Alt copies, Ctrl or Cmd ripples |  | should | Built |
 | On-screen key guide | Press ? to see the keys | Press ? |  | should | Built |
 | Macros | Several commands on one key | Shift+D does the last thing again on other clips. "Make a macro" in the history keeps several steps, Alt+1 to 9 | `repeat_edits`, `save_macro` | could | Built |
-| Voice commands | "Cut the pause before this" |  |  | could | Not yet |
+| Voice commands | "Cut the pause before this" | Microphone in the copilot's field, or Ctrl+Shift+Space: said, then sent at once or written down to be read first | The copilot does what was said. Written down by a free model in the browser | could | Built |

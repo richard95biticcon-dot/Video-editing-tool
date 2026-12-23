@@ -96,6 +96,8 @@ export interface Asset {
   width: number;
   height: number;
   fps: number;
+  /** What the timecode of the camera or the recorder says at its beginning, in seconds. Left out when the file has none. */
+  startsAt?: number;
   hasVideo: boolean;
   hasAudio: boolean;
   hasAlpha: boolean;
@@ -1363,6 +1365,8 @@ export interface CameraScreen {
 export interface ClipRecipe extends CaptionChoice {
   aspect: '9:16' | '1:1' | '4:5' | '16:9';
   layout: 'follow' | 'fill' | 'blur' | 'split' | 'letterbox' | 'screen';
+  /** For the layout "follow": two people are shown together while they talk to each other. Absent means yes. */
+  both?: boolean;
   /** For the layout "screen". Absent means the camera on top with two fifths of the frame. */
   camera?: Partial<Pick<CameraScreen, 'side' | 'share' | 'screen'>>;
   captions: boolean;

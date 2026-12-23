@@ -2,8 +2,8 @@
  * Which camera is on screen when several filmed the same talk: whoever speaks, a wide view now and then, and never a hurry.
  * All times are seconds on the clock that the recordings share.
  */
+import { speakers } from './floor';
 import { byteToPeak, type Peaks } from './peaks';
-import { speakers } from './reframe';
 import type { Range } from './transcripts';
 import type { FaceBox, FaceTrack, Ran } from './types';
 

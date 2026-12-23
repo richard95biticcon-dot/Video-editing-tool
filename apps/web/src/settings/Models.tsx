@@ -1,6 +1,6 @@
 /** Which model does what when nobody picks one. */
 import { CLAUDE_MODELS, type Capability, type ModelInfo } from '@cutroom/core';
-import { CAPABILITY_NAMES, useModels } from '../ai/generate';
+import { CAPABILITY_NAMES, needsClick, useModels } from '../ai/generate';
 import { priceTag } from '../kit';
 import { useApp } from '../state/app';
 import { Button, Row, Segmented, Select } from '../ui';
@@ -10,7 +10,7 @@ import type { PageProps } from './SettingsDialog';
 import { companyName } from './spending';
 
 const JOBS: [title: string, capabilities: Capability[]][] = [
-  ['Videos', ['text-to-video', 'image-to-video', 'avatar', 'lipsync', 'edit-video', 'upscale-video', 'remove-video-background']],
+  ['Videos', ['text-to-video', 'image-to-video', 'avatar', 'lipsync', 'edit-video', 'outpaint-video', 'erase-from-video', 'upscale-video', 'remove-video-background']],
   ['Pictures', ['text-to-image', 'edit-image', 'remove-background', 'upscale-image']],
   ['Sound and words', ['voiceover', 'clone-voice', 'clean-voice', 'music', 'sound-effect', 'transcribe']],
 ];
@@ -62,7 +62,7 @@ export function Models({ go }: PageProps) {
 const AUTOMATIC = 'automatic';
 
 function Job({ capability }: { capability: Capability }) {
-  const models = useModels(capability);
+  const models = useModels(capability).filter((m) => !needsClick(m));
   const providers = useApp((s) => s.settings!.providers);
   const chosen = useApp((s) => s.settings!.defaults[capability]);
   const favourite = models.find((m) => m.id === chosen && m.available);

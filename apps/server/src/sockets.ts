@@ -47,7 +47,7 @@ export function openSockets(server: Server, { config, events, exporter }: MediaS
       return decline(socket, 403, toServerError(error).message);
     }
     if (pathname === '/api/events') sockets.handleUpgrade(request, socket, head, tell);
-    else if (jobId) sockets.handleUpgrade(request, socket, head, (ws) => void exporter.frames(jobId, ws, Number(searchParams.get('from') ?? 0)));
+    else if (jobId) sockets.handleUpgrade(request, socket, head, (ws) => void exporter.frames(jobId, ws, Number(searchParams.get('from') ?? 0), searchParams.get('hand') ?? ''));
     else decline(socket, 404, 'There is no such socket.');
   });
 

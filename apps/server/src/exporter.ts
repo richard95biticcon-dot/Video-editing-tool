@@ -6,7 +6,7 @@
  * goes on from there: after a reload, a crash, a restart of the server, a full disk.
  */
 import { aiNoteForVideo, footprintShape, isId, makeId, type ApiError, type ExportAck, type ExportFormat, type ExportLeft, type ExportRequest, type Job, type StartExportBody } from '@cutroom/core';
-import { appendFile, mkdir, readdir, rm, stat } from 'node:fs/promises';
+import { appendFile, mkdir, readdir, readFile, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Readable } from 'node:stream';
 import type { RawData, WebSocket } from 'ws';
@@ -19,7 +19,7 @@ import { exists, moveInto, moveWhole, readJson, receive, safeName, tempPath, wri
 import { isFinished, type JobQueue } from './jobs';
 import type { Paths } from './paths';
 import { bytesPerFrame, frameRate, hasPicture, recipe, seconds, type Recipe } from './recipes';
-import { Stretches } from './stretches';
+import { overtaken, Stretches } from './stretches';
 
 /** How long an export without an order waits for a browser that is not connected. Mixing the sound of a long film takes minutes. */
 const AWAY_MS = 10 * 60_000;
@@ -36,6 +36,7 @@ const FRAMES_SHARE = 0.95;
 export const EXPORT_TYPES: Record<ExportFormat, string> = { mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', gif: 'image/gif', png: 'image/png', wav: 'audio/wav', mp3: 'audio/mpeg' };
 /** What can lie beside a video, under the same name. */
 export const BESIDE = { subtitles: { ending: '.srt', mime: 'application/x-subrip' }, cover: { ending: '.jpg', mime: 'image/jpeg' } } as const;
+export const beside = (fileName: string, part: keyof typeof BESIDE): string => fileName.replace(/\.\w+$/, BESIDE[part].ending);
 const CODECS: Partial<Record<ExportFormat, string[]>> = { mp4: ['h264', 'h265'], mov: ['prores'], webm: ['vp9'] };
 
 const whole = (min: number, max: number) => z.number().int().min(min).max(max);
@@ -92,7 +93,7 @@ interface Saved {
 
 /** The folder of a project in which exports are written, and what lies in that of one export. */
 const WORK = 'exporting';
-const [ORDER, SOUND, COVER] = ['order.json', 'sound.wav', 'cover.jpg'];
+const [ORDER, SOUND, COVER, HAND] = ['order.json', 'sound.wav', 'cover.jpg', 'hand.txt'];
 
 /** One export on its way from the browser to the disk. */
 class Session {
@@ -101,6 +102,10 @@ class Session {
   private sound = false;
   private cover = false;
   private readonly picture: Stretches | null;
+  /** Who drew what there is of the picture. */
+  private hand = '';
+  /** Where the last window began, and how many in a row have begun there. */
+  private begun = { at: -1, times: 0 };
   /** Messages that have arrived and are not written yet. */
   private waiting = 0;
   /** The window that sends the frames. No other may as long as it is there. */
@@ -122,6 +127,7 @@ class Session {
   /** Finds what had arrived before the server was started again. */
   async recall(): Promise<void> {
     await this.picture?.recall();
+    this.hand = await readFile(join(this.folder, HAND), 'utf8').catch(() => '');
     [this.sound, this.cover] = await Promise.all([SOUND, COVER].map((name) => exists(join(this.folder, name))) as [Promise<boolean>, Promise<boolean>]);
   }
 
@@ -142,11 +148,12 @@ class Session {
     return this.lasting && !this.socket && !this.ready;
   }
 
-  /** What the next window does not have to do again. */
-  async arrived(): Promise<Pick<ExportLeft, 'kept' | 'sound' | 'cover'>> {
+  /** What a window with this hand does not have to do again. */
+  async arrived(hand: string): Promise<Omit<ExportLeft, 'job' | 'request' | 'order'>> {
     await this.work;
     await this.picture?.settled();
-    return { kept: this.picture ? this.picture.kept : this.request.frames, sound: this.sound, cover: this.cover };
+    const kept = !this.picture ? this.request.frames : this.goesWith(hand) ? this.picture.kept : 0;
+    return { kept, tries: kept === this.begun.at ? this.begun.times : 0, sound: this.sound, cover: this.cover };
   }
 
   fail(error: unknown): void {
@@ -174,12 +181,12 @@ class Session {
   }
 
   /** Lets a window send the frames from this one on. */
-  async connect(socket: WebSocket, from: number): Promise<void> {
+  async connect(socket: WebSocket, from: number, hand: string): Promise<void> {
     await this.work;
     this.stop.signal.throwIfAborted();
     if (this.socket) throw new ServerError('conflict', 'Another window is already sending the frames of this export.', 'Start a new export.', 409);
     this.socket = socket;
-    const begun = this.picture?.goOn(from) ?? Promise.resolve();
+    const begun = this.begin(from, hand);
     this.work = begun.catch(() => {});
     await begun.catch((error) => {
       this.socket = undefined;
@@ -198,6 +205,7 @@ class Session {
     const gone = () => this.next(() => this.left(socket));
     socket.on('close', gone);
     if (socket.readyState === socket.CLOSED) gone();
+    this.answer({ received: from });
     this.watch();
     this.onChange();
   }
@@ -244,6 +252,19 @@ class Session {
     this.socket?.close(1000);
     await this.work;
     await this.picture?.leave();
+  }
+
+  /** Whether this hand may go on where the last one stopped. Of a picture that has all of its frames there is nothing left to draw. */
+  private goesWith(hand: string): boolean {
+    return this.complete || hand === this.hand;
+  }
+
+  private async begin(from: number, hand: string): Promise<void> {
+    if (from && !this.goesWith(hand)) throw overtaken();
+    await this.picture?.goOn(from);
+    // Only now that nothing of another hand is left.
+    if (!from && hand !== this.hand) await writeAtomic(join(this.folder, HAND), (this.hand = hand));
+    this.begun = { at: from, times: from === this.begun.at ? this.begun.times + 1 : 1 };
   }
 
   private next(step: () => Promise<void>): void {
@@ -413,25 +434,25 @@ export class Exporter {
   }
 
   /** What a window needs to go on with an export that has an order. One that had failed runs again. */
-  async carryOn(jobId: string): Promise<ExportLeft> {
+  async carryOn(jobId: string, hand = ''): Promise<ExportLeft> {
     const job = this.queue.get(jobId);
     const request = this.queue.state<Saved>(jobId)?.request;
     if (job?.kind !== 'export' || !request) throw notFound('That export', 'Start it again.');
-    if (job.status === 'done') return { job, request, order: null, kept: request.frames, sound: true, cover: true };
+    if (job.status === 'done') return { job, request, order: null, kept: request.frames, tries: 0, sound: true, cover: true };
     if (job.status === 'failed' && job.idle) await this.queue.retry(jobId);
     const session = await this.session(jobId);
     const order = await readJson<unknown>(join(session.folder, ORDER));
     if (!order) throw new ServerError('conflict', 'Another window cannot carry on with this export.', 'Start it again.', 409);
-    const arrived = await session.arrived();
+    const arrived = await session.arrived(hand);
     return { job: this.queue.get(jobId) ?? job, request, order, ...arrived };
   }
 
   /** `from` is the number of the first frame that will come. */
-  async frames(jobId: string, socket: WebSocket, from: number): Promise<void> {
+  async frames(jobId: string, socket: WebSocket, from: number, hand: string): Promise<void> {
     // Nobody listens yet, and what comes in the meantime would be lost.
     socket.pause();
     try {
-      await (await this.session(jobId)).connect(socket, from);
+      await (await this.session(jobId)).connect(socket, from, hand);
     } catch (error) {
       refuse(socket, error);
     } finally {
@@ -453,22 +474,22 @@ export class Exporter {
     const known = this.queue.get(jobId);
     if (known?.kind === 'export' && isFinished(known.status)) return result(known);
     const running = session ?? (await this.session(jobId));
-    const ended = new Promise<Job>((resolve) => {
-      const leave = this.events.subscribe((event) => {
-        if (event.type !== 'job' || event.job.id !== jobId || !isFinished(event.job.status)) return;
-        leave();
-        resolve(event.job);
-      });
-    });
+    const ended = this.ended(jobId);
     running.finish();
     return result(await ended);
   }
 
+  /** The window that drew it could not go on. Its reason stands with the export, and what has arrived stays for whoever carries on. */
+  async giveUp(jobId: string, { message, hint }: { message: string; hint?: string | undefined }): Promise<Job> {
+    const session = await this.session(jobId);
+    const ended = this.ended(jobId);
+    session.fail(new ServerError('browser', message, hint, 422));
+    return ended;
+  }
+
   /** Finished exports whose files are still there, newest first. */
-  async list(projectId: string): Promise<Job[]> {
-    const jobs = this.queue.exports(projectId);
-    const there = await Promise.all(jobs.map((job) => exists(this.paths.project(projectId, 'exports', job.fileName!))));
-    return jobs.filter((_, i) => there[i]);
+  list(projectId: string): Promise<Job[]> {
+    return this.queue.files(projectId, 'export');
   }
 
   /** The finished file, or the captions or the cover that were written beside it. */
@@ -476,7 +497,7 @@ export class Exporter {
     const job = this.queue.get(jobId);
     if (!job || job.kind !== 'export') throw notFound('That export');
     if (job.status !== 'done') throw new ServerError('conflict', 'That export is not finished.', undefined, 409);
-    const name = part === 'file' ? job.fileName! : job.fileName!.replace(/\.\w+$/, BESIDE[part].ending);
+    const name = part === 'file' ? job.fileName! : beside(job.fileName!, part);
     const path = this.paths.project(job.projectId, 'exports', name);
     if (!(await exists(path))) throw notFound(`"${name}"`, 'It may have been moved or deleted. Export it again.');
     return { path, name, mime: part === 'file' ? EXPORT_TYPES[name.split('.').at(-1) as ExportFormat] : BESIDE[part].mime };
@@ -484,10 +505,19 @@ export class Exporter {
 
   // -------------------------------------------------------------------------------------------------------------------
 
+  private ended(jobId: string): Promise<Job> {
+    return new Promise((resolve) => {
+      const leave = this.events.subscribe((event) => {
+        if (event.type !== 'job' || event.job.id !== jobId || !isFinished(event.job.status)) return;
+        leave();
+        resolve(event.job);
+      });
+    });
+  }
+
   private async run({ job, signal, progress, idle }: JobContext<Saved>): Promise<Partial<Job>> {
     const session = await this.session(job.id);
     const { request, folder } = session;
-    const { names } = this.works.get(job.id)!;
     const onAbort = () => session.fail(signal.reason);
     if (signal.aborted) onAbort();
     signal.addEventListener('abort', onAbort, { once: true });
@@ -518,6 +548,7 @@ export class Exporter {
       });
       signal.throwIfAborted();
       await mkdir(exports, { recursive: true });
+      const names = await this.settle(job.id, request);
       if (names.subtitles) await writeAtomic(join(exports, names.subtitles), request.subtitles!);
       if (names.cover) await moveInto(join(folder, COVER), join(exports, names.cover));
       const { size } = await stat(out);
@@ -604,17 +635,31 @@ export class Exporter {
     return (folder, lasting) => new Session(request, plan, folder, lasting, this.ffmpeg, info!.version);
   }
 
+  /** The names that were promised, or others: an export may have waited for days, and somebody may have put a file there under its name. */
+  private async settle(jobId: string, request: ExportRequest): Promise<Names> {
+    const work = this.works.get(jobId)!;
+    const { projectId, names } = work;
+    if (await this.areFree(projectId, names)) return names;
+    work.names = await this.promise(projectId, request);
+    this.release(projectId, names);
+    return work.names;
+  }
+
+  private async areFree(projectId: string, names: Names): Promise<boolean> {
+    const there = await Promise.all(filesOf(names).map((file) => exists(this.paths.project(projectId, 'exports', file))));
+    return !there.some(Boolean);
+  }
+
   /** "Ad.mp4", then "Ad 2.mp4"… The captions and the cover get the same name, so all of them must be free. */
   private async promise(projectId: string, { name, format, subtitles, cover }: ExportRequest): Promise<Names> {
     const stem = safeName(name.replace(new RegExp(`\\.${format}$`, 'i'), ''));
-    const folder = this.paths.project(projectId, 'exports');
     for (let n = 1; ; n++) {
       const title = n > 1 ? `${stem} ${n}` : stem;
       const names = { file: `${title}.${format}`, subtitles: subtitles?.trim() ? `${title}.srt` : null, cover: cover ? `${title}.jpg` : null };
       const keys = keysOf(projectId, names);
       if (keys.some((key) => this.promised.has(key))) continue;
       keys.forEach((key) => this.promised.add(key));
-      if (!(await Promise.all(filesOf(names).map((file) => exists(join(folder, file))))).some(Boolean)) return names;
+      if (await this.areFree(projectId, names)) return names;
       this.release(projectId, names);
     }
   }

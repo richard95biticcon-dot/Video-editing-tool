@@ -2,7 +2,7 @@
  * The one way to make media with AI, for buttons, studios and the copilot alike: pick a model, say what it costs, ask when
  * that is more than the person allows without asking, then start it. Free models that run in this browser go the same way.
  */
-import type { Asset, Capability, Estimate, EstimateRequest, ModelInfo } from '@cutroom/core';
+import { clicksIn, goingIn, suitedFor, type Asset, type Capability, type Estimate, type EstimateRequest, type ModelInfo } from '@cutroom/core';
 import { useMemo } from 'react';
 import { create } from 'zustand';
 import { api, ApiFailure } from '../lib/api';
@@ -18,6 +18,7 @@ export type MakeRequest = Omit<EstimateRequest, 'projectId' | 'approvedUsd'>;
 export const CAPABILITY_NAMES: Record<Capability, string> = {
   'text-to-image': 'Image', 'edit-image': 'Edit an image', 'remove-background': 'Remove a background', 'upscale-image': 'Sharpen an image',
   'text-to-video': 'Video', 'image-to-video': 'Animate an image', 'edit-video': 'Restyle a video', 'upscale-video': 'Sharpen a video', 'remove-video-background': 'Remove a video background', 'repair-video': 'Repair a video',
+  'outpaint-video': 'Paint beyond the edges of a video', 'erase-from-video': 'Take something out of a video',
   lipsync: 'Lip sync', avatar: 'Presenter', voiceover: 'Voiceover', transcribe: 'Transcript', 'sound-effect': 'Sound effect', music: 'Music', 'clean-voice': 'Clean up a voice', 'clone-voice': 'Copy a voice',
 };
 
@@ -44,9 +45,16 @@ export function useModels(capability: Capability): ModelInfo[] {
 
 export const canMake = (capability: Capability): boolean => modelsFor(capability).some((m) => m.available);
 
-export function pickModel(capability: Capability, modelId?: string): ModelInfo {
+/** Has to be shown in the picture what is meant, so it is only for forms that show one. */
+export const needsClick = ({ params }: Pick<ModelInfo, 'params'>): boolean => params.some((p) => p.key === 'points' && !p.default);
+
+/** The first of these that can run from words alone and takes a recording of so many seconds. */
+export const bestFor = (models: readonly ModelInfo[], seconds: number): ModelInfo | undefined => suitedFor(models.filter((m) => m.available && !needsClick(m)), seconds);
+
+/** The model somebody chose, or the best one that can run and takes a recording of so many seconds. */
+export function pickModel(capability: Capability, modelId?: string, seconds = 0): ModelInfo {
   const models = modelsFor(capability);
-  const model = modelId ? models.find((m) => m.id === modelId) : models[0];
+  const model = modelId ? models.find((m) => m.id === modelId) : (bestFor(models, seconds) ?? models[0]);
   const names = [...new Set(models.map((m) => useApp.getState().settings?.providers.find((p) => p.id === m.provider)?.name ?? m.provider))];
   if (!model) {
     throw modelId && models.length
@@ -60,8 +68,14 @@ export function pickModel(capability: Capability, modelId?: string): ModelInfo {
 // ---------------------------------------------------------------------------------------------------------------------
 // Price
 
+/** Seconds of a recording that a request sends along. 0 when there is none. */
+export function secondsSent({ inputs, params }: Pick<MakeRequest, 'inputs' | 'params'>): number {
+  const recording = getProject().assets[inputs?.video ?? inputs?.audio ?? ''];
+  return recording ? goingIn(params, recording.duration) : 0;
+}
+
 export async function estimate(request: MakeRequest): Promise<Estimate> {
-  const model = pickModel(request.capability, request.modelId);
+  const model = pickModel(request.capability, request.modelId, secondsSent(request));
   if (model.inBrowser) return { model, usd: 0, explain: 'Free: this runs in your browser.' };
   return api.estimate({ ...request, modelId: model.id, projectId: getProject().id });
 }
@@ -191,13 +205,7 @@ export async function makeAndWait(request: MakeRequest, options: MakeOptions = {
 }
 
 /** "0.5,0.4; -0.1,0.9": points to keep, and with a minus in front, points to leave out. */
-export function parsePoints(text: string): CutPoint[] {
-  return text.split(';').flatMap((part) => {
-    const keep = !part.trim().startsWith('-');
-    const [x, y] = part.replace('-', '').split(',').map(Number);
-    return x !== undefined && y !== undefined && Number.isFinite(x) && Number.isFinite(y) ? [{ x, y, keep }] : [];
-  });
-}
+export const parsePoints = (text: string): CutPoint[] => clicksIn(text).map(({ x, y, meant }) => ({ x, y, keep: meant }));
 
 function source(request: MakeRequest): Asset {
   const { image, video, audio } = request.inputs ?? {};

@@ -6,18 +6,12 @@ import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url';
 import { Refusal, serve, type Tell } from './calls';
 import type { WhisperSize } from './index';
 import { MODEL_CACHE } from './models';
-import { cutAt, isSilent, LONGEST_PIECE, onTime, RATE, together, wordsOf, type Heard } from './speech';
-
-/** Listens to one piece. */
-export interface Listener {
-  /** The language as a code such as "en". */
-  language: (samples: Float32Array) => Promise<string>;
-  words: (samples: Float32Array, language: string) => Promise<Heard['words']>;
-}
+import { cutAt, isSilent, LONGEST_PIECE, onTime, RATE, remark, together, wordsOf, type Heard, type Listener } from './speech';
 
 const MB = 1024 * 1024;
 
-async function whisper(size: WhisperSize, tell: Tell): Promise<Listener> {
+/** `instead` is what a person can do when the model cannot be fetched. */
+async function whisper(size: WhisperSize, tell: Tell, instead = 'connect a transcription service under Settings'): Promise<Listener> {
   const { env, pipeline, Tensor } = await import('@huggingface/transformers');
   env.cacheKey = MODEL_CACHE;
   env.allowLocalModels = false;
@@ -39,7 +33,7 @@ async function whisper(size: WhisperSize, tell: Tell): Promise<Listener> {
     },
   }).catch((error: Error) => {
     throw /failed to fetch|networkerror|load failed|(to|load|locate) file/i.test(error.message)
-      ? new Refusal('The model for transcribing could not be downloaded from huggingface.co.', 'Check the internet connection and try again, or connect a transcription service under Settings. The model is only needed once, after that this works offline.', 'offline')
+      ? new Refusal('The model for transcribing could not be downloaded from huggingface.co.', `Check the internet connection and try again, or ${instead}. The model is only needed once, after that this works offline.`, 'offline')
       : error;
   });
 
@@ -51,20 +45,20 @@ async function whisper(size: WhisperSize, tell: Tell): Promise<Listener> {
     return times;
   };
 
+  const { model, processor } = listen;
+  const { lang_to_id: ids = {}, decoder_start_token_id: start } = model.generation_config as unknown as { lang_to_id?: Record<string, number>; decoder_start_token_id: number };
   /** The library has no language detection and would take everything for English, so the model is asked for its first word: the language. */
   const language = async (samples: Float32Array): Promise<string> => {
-    const { model, processor } = listen;
-    const { lang_to_id: ids, decoder_start_token_id: start } = model.generation_config as unknown as { lang_to_id?: Record<string, number>; decoder_start_token_id: number };
     const inputs = (await processor!(samples)) as object;
     const answer = (await model.generate({ ...inputs, decoder_input_ids: new Tensor('int64', [BigInt(start)], [1, 1]), max_new_tokens: 1 } as never)) as InstanceType<typeof Tensor>;
     const last = Number((answer.data as BigInt64Array).at(-1));
-    return Object.entries(ids ?? {}).find(([, id]) => id === last)?.[0].replace(/[<|>]/g, '') ?? 'en';
+    return Object.entries(ids).find(([, id]) => id === last)?.[0].replace(/[<|>]/g, '') ?? 'en';
   };
   const words = async (samples: Float32Array, spoken: string): Promise<Heard['words']> => {
     const { chunks = [] } = (await listen(samples, { language: spoken, task: 'transcribe', return_timestamps: 'word' })) as { chunks?: Heard['words'] };
     return chunks;
   };
-  return { language, words };
+  return { language, knows: (code) => `<|${code}|>` in ids, words };
 }
 
 /** The sound as one channel with the rate the model expects, in stretches as they come from the file. */
@@ -134,8 +128,18 @@ export async function transcribe(url: string, listener: Listener, language: stri
   return { language: spoken ?? 'en', words: together(pieces) };
 }
 
+/** Kept between the short things that somebody says to the app, one after the other. */
+let ready: Promise<Listener> | null = null;
+const prepared = (tell: Tell): Promise<Listener> => (ready ??= whisper('base', tell, 'type it').catch((error: unknown) => {
+  ready = null;
+  throw error;
+}));
+
 const jobs = {
   transcribe: async (tell: Tell, url: string, size: WhisperSize, language: string | undefined) => transcribe(url, await whisper(size, tell), language, tell),
+  prepare: async (tell: Tell): Promise<void> => void (await prepared(tell)),
+  /** `reads` are the languages of the person, the first one first. */
+  hear: async (tell: Tell, samples: Float32Array, reads: string[]) => remark(samples, await prepared(tell), reads),
 };
 
 export type SpeechJobs = typeof jobs;

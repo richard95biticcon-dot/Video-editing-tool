@@ -6,6 +6,7 @@ import { PagedDialog } from '../settings/PagedDialog';
 import { openSettings, useApp } from '../state/app';
 import { useProject } from '../state/project';
 import { Button, Tip } from '../ui';
+import { othersOf } from './claims';
 import { ClientPage, StartPage } from './ClientPage';
 import css from './export.module.css';
 import { Files, FolderLine } from './Files';
@@ -75,7 +76,7 @@ function ExportWindow({ onClose, wanted }: { onClose: () => void; wanted: string
 function FilesEntry({ on, onClick }: { on: boolean; onClick: () => void }) {
   const projectId = useProject((p) => p.id);
   const entries = useQueue((s) => s.entries);
-  const running = useApp((s) => [...entries.filter((e) => e.projectId === projectId).map((e) => s.jobs[e.id]), ...Object.values(s.jobs).filter((j) => j.kind === 'page' && j.projectId === projectId)].filter((j) => j?.status === 'queued' || j?.status === 'running').length);
+  const running = useApp(({ jobs }) => [...entries.filter((e) => e.projectId === projectId).map((e) => jobs[e.id]), ...othersOf(jobs, entries, projectId), ...Object.values(jobs).filter((j) => j.kind === 'page' && j.projectId === projectId)].filter((j) => j?.status === 'queued' || j?.status === 'running').length);
   return (
     <button type="button" aria-current={on || undefined} onClick={onClick}>
       <FolderOutput size={14} />

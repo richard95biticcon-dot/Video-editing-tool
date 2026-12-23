@@ -8,6 +8,7 @@ import { othersOf, placesOf, repair, stopRepair, useRepair } from '../../repairs
 import { showError } from '../../state/app';
 import { useProject, useSequence } from '../../state/project';
 import { Button } from '../../ui';
+import { EraseDoor } from './doors';
 import { Actions, ChoiceRow, ToggleRow, plain } from './fields';
 import { Going } from './following';
 import making from './making.module.css';
@@ -85,6 +86,7 @@ export function RepairSection({ clips }: { clips: Clip[] }) {
             : !touched && <Part words="noise flicker"><p className={making.why}>The clip stays as it is until the better version is there. What was filmed is kept, one click away.</p></Part>}
         </>
       )}
+      <EraseDoor clips={clips} about="Something in the picture that should not be there?" />
     </Section>
   );
 }

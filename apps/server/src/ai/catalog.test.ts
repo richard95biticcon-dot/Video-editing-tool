@@ -82,6 +82,18 @@ describe('picking a model', () => {
     expect(pickModel('voiceover', undefined, undefined, only()).id).toBe('local/scratch-voice');
   });
 
+  it('takes one that the length of the recording fits, unless somebody named one', () => {
+    const erase = (seconds: number, wanted?: string, favourite?: string) => pickModel('erase-from-video', wanted, favourite, only('fal'), seconds).id;
+    expect(erase(4)).toBe('fal/bria-video-eraser');
+    expect(erase(12)).toBe('fal/kling-v4-erase');
+    expect(erase(4, undefined, 'fal/kling-v4-erase')).toBe('fal/kling-v4-erase');
+    expect(erase(12, undefined, 'fal/bria-video-eraser')).toBe('fal/kling-v4-erase');
+    expect(erase(12, 'fal/bria-video-eraser')).toBe('fal/bria-video-eraser');
+    // Nothing takes it: the one that takes the longest says how long that is.
+    expect(erase(90)).toBe('fal/kling-v4-erase');
+    expect(pickModel('outpaint-video', undefined, undefined, only('fal'), 25).id).toBe('fal/ltx-2.3-reframe');
+  });
+
   it('does not pick one that only the browser can run', () => {
     expect(pickModel('remove-background', undefined, undefined, only('fal')).id).toBe('fal/bria-cutout');
     // Nothing fits: the first one is returned, and what is missing is said later.

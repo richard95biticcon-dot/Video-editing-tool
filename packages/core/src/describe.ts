@@ -7,7 +7,7 @@ import { DEFAULT_TEXT_STYLE, aspectOf, makeClip, neutralGrade } from './defaults
 import { hiddenBetween, isFollowed } from './follow';
 import { ownFonts } from './fonts';
 import { windowsOver } from './inside';
-import { halfShown } from './pieces';
+import { halfShown, sideFilled } from './pieces';
 import { bleepedOnce } from './sameSound';
 import { isEmptyPlace } from './shelf';
 import { exactFps } from './time';
@@ -83,8 +83,11 @@ function clipLine(clip: Clip, seq: Sequence, project: Project, windows: Readonly
   else if (clip.assetId) parts.push(`${clip.assetId} ${quote(project.assets[clip.assetId]?.name ?? 'missing', 40)}`);
   else if (clip.sequenceId) parts.push(`${clip.sequenceId} ${quote(clip.name, 40)}`, ...writtenOn(project.sequences[clip.sequenceId]));
   else parts.push(quote(clip.name, 40));
-  const half = halfShown(clip, project.assets[clip.assetId ?? '']?.inset);
+  const footage = project.assets[clip.assetId ?? ''];
+  const half = halfShown(clip, footage?.inset);
   if (half) parts.push(`the ${half} part`);
+  const side = clip.kind === 'video' && footage?.width && footage.height ? sideFilled(clip, footage, seq) : null;
+  if (side) parts.push(`fills only the ${side} of the frame`);
   if (clip.pendingJobId) parts.push('GENERATING');
   else if (isEmptyPlace(clip)) parts.push('EMPTY: fill it with replace_media');
   if (clip.loop !== undefined) parts.push(`goes round${clip.loop ? `, blended over ${num(clip.loop)}s` : ''}`);

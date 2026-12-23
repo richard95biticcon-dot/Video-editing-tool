@@ -321,6 +321,13 @@ describe('two people above each other', () => {
       });
       if (aspect === '9:16') now.forEach((clip, i) => expect(shows(clip).width).toBeCloseTo(before[i]!.width, 2));
     }
+    // In a wide frame they sit beside each other, and above each other again after that.
+    e.run('duplicate_sequence', { aspect: '16:9' });
+    const pair = () => ['main', 'broll'].map((role) => e.seq.tracks.find((t) => t.role === role)!.clips[0]!);
+    expect(pair().map((c) => seen(e, c.id))).toEqual([[0, 0, 960, 1080], [960, 0, 1920, 1080]]);
+    pair().forEach((clip, i) => expect(inside({ x: (i ? 0.75 : 0.25) - 0.05, y: 0.32, width: 0.1, height: 0.18 }, shows(clip))).toBe(true));
+    e.run('duplicate_sequence', { aspect: '9:16' });
+    expect(pair().map((c) => seen(e, c.id))).toEqual([[0, 0, 1080, 960], [0, 960, 1080, 1920]]);
   });
 
   it('does not cut into faces that are very close to the camera', () => {

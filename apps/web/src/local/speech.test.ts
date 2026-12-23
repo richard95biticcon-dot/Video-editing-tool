@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cutAt, isSilent, LONGEST_PIECE, onTime, RATE, together, withoutLoops, wordsOf, type Heard } from './speech';
+import { cutAt, isSilent, LONGEST_PIECE, onTime, RATE, remark, together, withoutLoops, wordsOf, type Heard } from './speech';
 
 const tone = (seconds: number, quiet: [number, number][] = []) =>
   Float32Array.from({ length: seconds * RATE }, (_, i) => (quiet.some(([from, to]) => i / RATE >= from && i / RATE < to) ? 0.0005 : 0.2) * Math.sin(i / 7));
@@ -71,5 +71,35 @@ describe('putting together', () => {
     const words = together([[{ text: 'one', start: 1, end: 2.2 }], [{ text: 'two', start: 2, end: 3 }, { text: 'three', start: 3, end: 3.5 }]]);
     expect(words.every((w, i) => i === 0 || w.start >= words[i - 1]!.end)).toBe(true);
     expect(text(words)).toBe('one two three');
+  });
+});
+
+describe('something said to the app', () => {
+  const tone = (seconds: number): Float32Array => Float32Array.from({ length: seconds * RATE }, (_, i) => 0.2 * Math.sin(i / 7));
+  const listener = (language: string, heard: string[] = []) => ({
+    language: async () => language,
+    knows: (code: string) => code !== 'gsw',
+    words: async (samples: Float32Array, spoken: string) => {
+      heard.push(spoken);
+      const length = samples.length / RATE;
+      return [{ text: ' Cut', timestamp: [0, length / 2] as [number, number] }, { text: ' this.', timestamp: [length / 2, length] as [number, number] }];
+    },
+  });
+
+  it('is taken for a language the person reads, unless it was long enough to be sure', async () => {
+    const heard: string[] = [];
+    expect((await remark(tone(2), listener('nn', heard), ['en', 'nl'])).map((w) => w.text)).toEqual(['Cut', 'this.']);
+    await remark(tone(2), listener('nl', heard), ['en', 'nl']);
+    await remark(tone(8), listener('fr', heard), ['en', 'nl']);
+    await remark(tone(2), listener('nl', heard), ['gsw', 'de']);
+    await remark(tone(2), listener('nl', heard), ['gsw']);
+    expect(heard).toEqual(['en', 'nl', 'fr', 'de', 'nl']);
+  });
+
+  it('may be longer than the model hears at once, and nothing when nobody spoke', async () => {
+    const words = await remark(tone(70), listener('en'), ['en']);
+    expect(words.length).toBeGreaterThanOrEqual(6);
+    expect(words.at(-1)!.end).toBeCloseTo(70, 0);
+    expect(await remark(new Float32Array(3 * RATE), listener('en'), ['en'])).toEqual([]);
   });
 });

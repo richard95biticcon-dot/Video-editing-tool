@@ -53,7 +53,7 @@ export function StyleStep() {
 
 function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidate; moments: ClipCandidate[] }) {
   const recipe = useProject((p) => p.clip.recipe);
-  const { aspect, layout, captions, headline, removeSilences, silenceSeconds, removeFillers, punchIns, smoothJumps = false, progressBar } = recipe;
+  const { aspect, layout, both = true, captions, headline, removeSilences, silenceSeconds, removeFillers, punchIns, smoothJumps = false, progressBar } = recipe;
   const words = useMemo(() => moment.hookLine.split(/\s+/).filter(Boolean).slice(0, 10), [moment.hookLine]);
   const onlySound = asset.kind === 'audio';
   const choose = (next: ClipRecipe['layout']) => {
@@ -80,6 +80,11 @@ function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidat
             ))}
           </div>
           <p className={css.note}>{LAYOUTS.find((l) => l.value === layout)!.about}.</p>
+          {layout === 'follow' && (
+            <label className={css.choice} title="While two people talk at once or take quick turns, each of them gets half of the frame">
+              Show both while they talk to each other<Switch label="Show both while they talk to each other" checked={both} onChange={(value) => set({ both: value })} />
+            </label>
+          )}
           {layout === 'screen' ? <CameraPart asset={asset} moment={moment} moments={moments} recipe={recipe} /> : <People asset={asset} moments={moments} />}
         </Part>
       )}

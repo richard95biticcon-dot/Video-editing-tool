@@ -97,6 +97,46 @@ export interface CaptionPage {
   end: number;
 }
 
+/** Seconds. Somebody whose words go on after less than this did not stop for what others said meanwhile. */
+const GOES_ON = 0.15;
+/** Seconds. Where people talk at once, how long a caption waits for the one before it, how long one stays at the least, and the latest it comes. */
+const WAITS = 0.5;
+const STAYS = 0.5;
+const LATEST = 1;
+
+const voiceOf = (word: TranscriptWord | undefined): string => word?.speaker ?? '';
+
+/** Keeps together what each person says in one go. Where two talk at once, their words come mixed. */
+function untangled(words: TranscriptWord[]): TranscriptWord[] {
+  const turns: TranscriptWord[][] = [];
+  const latest = new Map<string, TranscriptWord[]>();
+  for (const word of words) {
+    const own = latest.get(voiceOf(word));
+    if (own && (own === turns[turns.length - 1] || word.start - own[own.length - 1]!.end < GOES_ON)) { own.push(word); continue; }
+    const turn = [word];
+    turns.push(turn);
+    latest.set(voiceOf(word), turn);
+  }
+  return latest.size > 1 ? turns.flat() : words;
+}
+
+/** Lets captions of people who talk at once follow each other, each for long enough to be read, instead of cutting each other off. */
+function inTurn(pages: CaptionPage[]): CaptionPage[] {
+  const sorted = pages.sort((a, b) => a.start - b.start);
+  const spoken = sorted.map(({ start, end }) => ({ start, end }));
+  sorted.forEach((page, i) => {
+    const before = sorted[i - 1];
+    if (!before) return;
+    const { start, end } = spoken[i - 1]!;
+    const atOnce = page.start < end && voiceOf(page.words[0]) !== voiceOf(before.words[0]);
+    if (!atOnce && before.start <= start) return;
+    const due = Math.max(before.start + STAYS, page.start, atOnce ? Math.min(end, page.start + WAITS) : 0);
+    page.start = Math.max(before.start + GOES_ON, Math.min(due, page.start + LATEST));
+    page.end = Math.max(page.end, page.start + STAYS);
+  });
+  return sorted;
+}
+
 /**
  * Groups spoken words into caption phrases the way an editor would: never across a sentence end, a real pause or two speakers,
  * avoiding a dangling "the" or "to", and holding each phrase until the next begins when the gap is short.
@@ -110,13 +150,13 @@ export function pageWords(words: TranscriptWord[], opts: { maxWords: number; max
     pages.push({ words: current, start: current[0]!.start, end: current[current.length - 1]!.end });
     current = [];
   };
-  for (const word of words) {
+  for (const word of untangled(words)) {
     if (!word.text.trim()) continue;
     const previous = current[current.length - 1];
     if (previous) {
       const chars = current.reduce((n, w) => n + w.text.length + 1, 0) + word.text.length;
       const full = current.length >= maxWords || chars > maxChars;
-      const broke = ENDS_SENTENCE.test(previous.text) || word.start - previous.end > pause || (word.speaker ?? '') !== (previous.speaker ?? '') || (ENDS_CLAUSE.test(previous.text) && current.length >= Math.max(2, maxWords - 1));
+      const broke = ENDS_SENTENCE.test(previous.text) || word.start - previous.end > pause || voiceOf(word) !== voiceOf(previous) || (ENDS_CLAUSE.test(previous.text) && current.length >= Math.max(2, maxWords - 1));
       if (full && !broke && current.length > 2 && WEAK_ENDING.has(previous.text.toLowerCase())) {
         const carried = current.pop()!;
         flush();
@@ -128,13 +168,14 @@ export function pageWords(words: TranscriptWord[], opts: { maxWords: number; max
     current.push(word);
   }
   flush();
-  pages.forEach((page, i) => {
-    const next = pages[i + 1];
+  const shown = inTurn(pages);
+  shown.forEach((page, i) => {
+    const next = shown[i + 1];
     const limit = page.end + hold;
     page.end = next ? Math.min(limit, next.start) : limit;
     if (next && next.start - page.end < 0.12) page.end = next.start;
   });
-  return pages;
+  return shown;
 }
 
 /** Text for a word as displayed: captions with sentence punctuation look cluttered, but ? and ! carry meaning. */

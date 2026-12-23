@@ -92,6 +92,35 @@ describe('a request', () => {
     expect((await read('fal/bria-video-cutout', { inputs: { video: 'clip' }, params: { from: 5, to: 500 } })).ask.length).toBe(15);
   });
 
+  it.each<[string, object, number]>([
+    // Every second that has begun, up to the end of the last picture.
+    ['fal/ray-3.2-reframe', { from: 0, to: 4 }, 4 * 0.12],
+    ['fal/ray-3.2-reframe', { from: 0, to: 4.2 }, 5 * 0.12],
+    ['fal/ray-3.2-reframe', { from: 0, to: 4.01, resolution: '1080p' }, 5 * 0.36],
+    ['fal/ltx-2.3-reframe', { from: 0, to: 4.2, resolution: '1080p' }, 4.2 * 0.2],
+    ['fal/bria-video-eraser', { from: 3, to: 7 }, 4 * 0.14],
+    ['fal/bria-video-eraser-points', { from: 3, to: 7, points: '0.5,0.5' }, 4 * 0.14],
+    ['fal/kling-v4-erase', { from: 3, to: 7 }, 8 * 0.141],
+  ])('costs what the service lists for a film of that length: %s %j', async (id, params, usd) => {
+    expect(quote((await read(id, { prompt: 'cup', inputs: { video: 'clip' }, params: params as GenerateRequest['params'] })).ask).usd).toBeCloseTo(usd);
+  });
+
+  it('says how long a film may be, in numbers that do not contradict each other', async () => {
+    const erase = (to: number) => read('fal/bria-video-eraser', { prompt: 'cup', inputs: { video: 'clip' }, params: { from: 0, to } });
+    await expect(erase(5.02)).rejects.toThrow('Bria Eraser takes at most 5 s, and this is 5.1 s.');
+    expect((await erase(5)).ask.length).toBe(5);
+    await expect(read('fal/kling-v4-erase', { prompt: 'cup', inputs: { video: 'clip' }, params: { from: 0, to: 2.94 } })).rejects.toThrow('Kling 4 Edit needs at least 3 s, and this is 2.9 s.');
+    library.fast = asset('fast', { kind: 'video', name: 'fast.mp4', duration: 40, fps: 60 });
+    await expect(read('fal/ltx-2.3-reframe', { inputs: { video: 'fast' } })).rejects.toMatchObject({ message: expect.stringContaining('1,800 single pictures, and these are 2,400'), hint: expect.stringContaining('30 seconds') });
+  });
+
+  it('wants to know where, when nothing was named', async () => {
+    const where = (points: string) => read('fal/bria-video-eraser-points', { inputs: { video: 'silent' }, params: { from: 0, to: 4, points } });
+    await expect(where('')).rejects.toThrow('Nothing is marked yet.');
+    await expect(where('-0.5,0.5')).rejects.toThrow('Nothing is marked yet.');
+    expect((await where('0.5,0.5')).ask.params.points).toBe('0.5,0.5');
+  });
+
   it('has a price before its pictures are made, and says at once when they will not do', async () => {
     const later = (width: number, height: number) => ({ later: { inputs: ['image', 'endImage'], width, height } }) as Partial<EstimateRequest>;
     const { ask, sources } = await read('fal/kling-v4-image-to-video', { params: { seconds: 4 }, ...later(1920, 1080) });

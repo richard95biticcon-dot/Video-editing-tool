@@ -151,10 +151,8 @@ export class Pages {
   }
 
   /** Finished pages whose files are still there, newest first. */
-  async made(projectId: string): Promise<Job[]> {
-    const jobs = this.queue.exports(projectId, 'page');
-    const there = await Promise.all(jobs.map((job) => exists(this.paths.project(projectId, 'exports', job.fileName!))));
-    return jobs.filter((_, i) => there[i]);
+  made(projectId: string): Promise<Job[]> {
+    return this.queue.files(projectId, 'page');
   }
 
   /** What every page was made from, also when its file is gone from here: it went out, and answers to it may still come. */

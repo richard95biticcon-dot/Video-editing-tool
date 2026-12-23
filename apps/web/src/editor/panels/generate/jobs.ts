@@ -99,6 +99,15 @@ export const GROUPS: { id: string; label: string; jobs: JobKind[] }[] = [
         prompt: { label: 'What should change', example: 'Turn the grey wall into a sunny kitchen. Keep the person exactly as they are.', rows: 4 },
         ideas: [['Golden hour', 'Make it golden hour, with low warm light from the left. Change nothing else.'], ['New background', 'Replace the background with a bright kitchen. Keep the person exactly as they are.'], ['Remove', 'Remove the people in the background. Change nothing else.']],
       },
+      {
+        id: 'erase', label: 'Take out', does: ['erase-from-video'], places: false, suffix: 'cleared', slots: { video: { label: 'Video with something in it', hint: 'Up to 5 seconds is best', kinds: ['video'] } },
+        prompt: { label: 'What should go', example: 'In a word or two: cup, cable, logo', rows: 2 },
+      },
+      {
+        id: 'wider', label: 'Widen', does: ['outpaint-video'], places: false, suffix: 'wider', slots: { video: { label: 'Video to paint around', hint: 'Until it has another shape', kinds: ['video'] } },
+        prompt: { label: 'What belongs around it', example: 'More of the counter below, a plain wall above, in the same light.', rows: 3 },
+        ideas: [['More of the same', 'The same place goes on in the same light, with nobody and nothing new in it.'], ['Plain', 'A calm, plain continuation of the background, out of focus, with room for words.']],
+      },
       { id: 'lips', label: 'New words', does: ['lipsync'], places: false, suffix: 'new words', slots: { video: { label: 'Video of the person', hint: 'Their lips will follow the new voice', kinds: ['video'] }, audio: { label: 'New voice', hint: 'A voiceover or a recording', kinds: ['audio', 'video'], role: 'voiceover', sound: true } } },
       { id: 'clean', label: 'Clean voice', does: ['clean-voice'], places: false, suffix: 'clean voice', slots: { audio: { label: 'Recording', hint: 'Wind, traffic, music and echo go', kinds: ['audio', 'video'], sound: true } } },
     ],

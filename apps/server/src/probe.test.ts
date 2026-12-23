@@ -67,6 +67,15 @@ describe('video', () => {
     expect(await look(path)).toMatchObject({ fps: 20 });
   });
 
+  it('reads what the clock of a camera or a recorder said', async () => {
+    const wall = async (name: string, ...args: string[]) => (await look(make(at(name), ...args)) as { startsAt?: number }).startsAt;
+    expect(await wall('clock.mov', ...numbered(10, 25), '-timecode', '10:00:05:10', '-c:v', 'libx264')).toBeCloseTo(36005.4, 3);
+    // An hour of drop frame is an hour of the clock.
+    expect(await wall('drop.mov', ...numbered(10, 30_000 / 1001), '-timecode', '01:00:00;00', '-c:v', 'libx264')).toBeCloseTo(3600, 1);
+    expect(await wall('recorder.wav', ...beep(0, 1), '-ar', '48000', '-write_bext', '1', '-metadata', 'time_reference=172800000')).toBe(3600);
+    expect(await wall('none.mp4', ...numbered(10), '-c:v', 'libx264')).toBeUndefined();
+  });
+
   it('does not take the mark for transparency for transparency', async () => {
     const mark = ['-metadata:s:v:0', 'alpha_mode=1', '-c:v', 'libvpx', '-deadline', 'realtime'];
     expect(await look(make(at('marked.webm'), ...numbered(10), ...mark))).toMatchObject({ playable: true, video: { mayBeClear: false } });

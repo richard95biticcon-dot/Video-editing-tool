@@ -4,7 +4,7 @@
  */
 import type { Asset, Job, MediaFile } from '@cutroom/core';
 import { rm, stat, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { isAbsolute, join } from 'node:path';
 import { ServerError } from './contracts';
 import { longSide, type Converter, type Size, type Source } from './convert';
 import type { EventHub } from './events';
@@ -133,6 +133,24 @@ export class Importer implements MediaCare {
     return this.start(projectId, assetId);
   }
 
+  /** Points a link to where the file lies now. As long as it is the same file, everything that was made from it and found out about it stays. */
+  async relink(projectId: string, assetId: string, path: string): Promise<Asset> {
+    const { linked, asset } = await this.library.find(projectId, assetId);
+    if (!linked) throw new ServerError('conflict', `"${asset.name}" is a copy in the project, not a link to a file.`, 'Import the file again, and put that in its place.', 409);
+    const found = isAbsolute(path) ? await stat(path).catch(() => null) : null;
+    if (!found?.isFile()) throw new ServerError('not_found', `There is no file at ${path}.`, 'Check the path.', 404);
+    await this.look(path);
+    const same = found.size === linked.sizeBytes;
+    await this.library.change(projectId, assetId, (r) => {
+      r.linked = { path, sizeBytes: found.size, mtimeMs: Math.round(found.mtimeMs) };
+      r.asset.linkedPath = path;
+      if (same) settle(r);
+      else startOver(r);
+    });
+    if (!same) await this.identify(projectId, assetId);
+    return this.start(projectId, assetId);
+  }
+
   // -------------------------------------------------------------------------------------------------------------------
   // Looking after projects
 
@@ -181,7 +199,7 @@ export class Importer implements MediaCare {
     // A network drive that went away can take minutes to say so.
     const found = await Promise.race([stat(linked!.path).catch(() => null), new Promise<null>((done) => setTimeout(done, LINK_CHECK_MS, null).unref())]);
     if (!found?.isFile()) {
-      if (asset.status !== 'offline') await this.library.change(projectId, asset.id, (r) => Object.assign(r.asset, { status: 'offline', error: `The file is not where it was: ${linked!.path}. Connect the drive or move the file back, then open the project again.` }));
+      if (asset.status !== 'offline') await this.library.change(projectId, asset.id, (r) => Object.assign(r.asset, { status: 'offline', error: `The file is not where it was: ${linked!.path}. Connect the drive or move the file back and open the project again, or choose "Find missing files" in the menu of the library.` }));
       return;
     }
     if (found.size !== linked!.sizeBytes || Math.round(found.mtimeMs) !== linked!.mtimeMs) {
@@ -420,10 +438,10 @@ export class Importer implements MediaCare {
 
 /** The part of an asset that follows from the file. */
 export function describe(facts: NonNullable<AssetRecord['facts']>, sizeBytes: number): Partial<Asset> {
-  const { kind, mime, duration, fps, video, audio, audioCodec } = facts;
+  const { kind, mime, duration, fps, startsAt, video, audio, audioCodec } = facts;
   return {
     kind, mime, duration, fps, sizeBytes, width: video?.width ?? 0, height: video?.height ?? 0, hasVideo: kind === 'video', hasAudio: audio.length > 0,
-    ...(video ? { videoCodec: video.codec } : {}), ...(audioCodec ? { audioCodec } : {}), ...(facts.loops ? { loops: true } : {}),
+    ...(startsAt === undefined ? {} : { startsAt }), ...(video ? { videoCodec: video.codec } : {}), ...(audioCodec ? { audioCodec } : {}), ...(facts.loops ? { loops: true } : {}),
   };
 }
 

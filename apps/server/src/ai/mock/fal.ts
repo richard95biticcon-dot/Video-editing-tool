@@ -82,6 +82,12 @@ function endpoints({ studio }: Host): Record<string, Endpoint> {
     },
   );
 
+  const eraser = { video_url: file, auto_trim: bool.optional(), preserve_audio: bool.optional(), output_container_and_codec: z.literal('mp4_h264').optional() };
+  const erased = async ({ auto_trim: trim = true, preserve_audio: sound = true }: { auto_trim?: boolean; preserve_audio?: boolean }, source: string, places: { x: number; y: number }[]) => {
+    if (!trim && (await studio.facts(source)).seconds >= 5) throw new No('input', 'The video must be shorter than 5 seconds.', 'video_url');
+    return new Result(await studio.patch(source, places, { sound, most: 5 }));
+  };
+
   const exact = z.strictObject({ width: z.int(), height: z.int() });
   const gptSize = exact.refine(({ width, height }) => width % 16 === 0 && height % 16 === 0 && Math.max(width, height) <= 3840 && width * height >= 655_360 && width * height <= 8_294_400 && Math.max(width / height, height / width) <= 3, 'image_size is not supported');
   const gpt = {
@@ -110,6 +116,34 @@ function endpoints({ studio }: Host): Record<string, Endpoint> {
       if (Math.min(width, height) < 700) throw new No('input', 'Video dimensions are too small. Minimum is 700x700 pixels.', 'video_url');
       await needsLength(source, 3, 30, 'video_url');
       return { video: new Result(await studio.refilm(source, { words: i.prompt })) };
+    }),
+    'luma/agent/ray/v3.2/reframe': endpoint(
+      z.strictObject({
+        prompt: text, video_url: file, aspect_ratio: z.enum(['3:4', '4:3', '1:1', '9:16', '16:9', '21:9']), resolution: z.enum(['540p', '720p', '1080p']).optional(), duration: z.enum(['5s', '10s']).optional(),
+        source_position: z.strictObject({ x_norm: between(0, 1), y_norm: between(0, 1), w_norm: between(0, 1), h_norm: between(0, 1) }).optional(), exr_export: bool.optional(),
+      }),
+      async (i, { open }) => {
+        if ((await studio.facts(open(i.video_url))).seconds > 10.02) throw new No('input', 'The source video must be 10 seconds or less.', 'video_url');
+        return { video: new Result(await studio.widen(open(i.video_url), frame(i.aspect_ratio, lines(i.resolution ?? '540p')), i.prompt)) };
+      },
+    ),
+    'fal-ai/ltx-2.3/reframe': endpoint(z.strictObject({ video_url: file, aspect_ratio: z.enum(['1:1', '4:5', '5:4', '9:16', '16:9']).optional(), resolution: z.enum(['720p', '1080p']).optional() }), async (i, { open }) => {
+      if ((await studio.facts(open(i.video_url))).seconds > 60.02) throw new No('input', 'The video must be at most 60 seconds long.', 'video_url');
+      return { video: new Result(await studio.widen(open(i.video_url), frame(i.aspect_ratio ?? '16:9', lines(i.resolution ?? '1080p')), 'reframed')) };
+    }),
+    'bria/bria_video_eraser/erase/prompt': endpoint(z.strictObject({ prompt: text, ...eraser }), async (i, { open }) => {
+      const { width, height } = await studio.facts(open(i.video_url));
+      return { video: await erased(i, open(i.video_url), [{ x: width / 2, y: height / 2 }]) };
+    }),
+    'bria/bria_video_eraser/erase/keypoints': endpoint(z.strictObject({ keypoints: z.array(text).min(1), ...eraser }), async (i, { open }) => {
+      const { width, height } = await studio.facts(open(i.video_url));
+      const points = i.keypoints.map((point) => {
+        const [, x, y, type] = /^\{'x': (\d+), 'y': (\d+), 'type': '(positive|negative)'\}$/.exec(point) ?? [];
+        if (!type || Number(x) >= width || Number(y) >= height) throw new No('input', `Invalid keypoint: ${point}`, 'keypoints');
+        return { x: Number(x), y: Number(y), type };
+      });
+      if (!points.some((p) => p.type === 'positive')) throw new No('input', 'At least one positive keypoint is required.', 'keypoints');
+      return { video: await erased(i, open(i.video_url), points.filter((p) => p.type === 'positive')) };
     }),
     'minimax/h3-max-turbo/text-to-video': h3FromWords,
     'minimax/h3-max/text-to-video': h3FromWords,

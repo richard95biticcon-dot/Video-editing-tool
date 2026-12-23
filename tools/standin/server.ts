@@ -94,6 +94,9 @@ projects.get('prj_edit')!.jobs.push(
   { id: 'job_2', projectId: 'prj_edit', kind: 'export', title: 'Launch film 9x16', status: 'done', progress: 1, createdAt: Date.now() - 400000, updatedAt: Date.now() - 300000, downloadUrl: '/media/tall.mp4', fileName: 'Launch film 9x16.mp4', sizeBytes: 8512000 },
   { id: 'job_4', projectId: 'prj_edit', kind: 'export', title: 'Launch film 16x9', status: 'done', progress: 1, createdAt: Date.now() - 7600000, updatedAt: Date.now() - 7500000, downloadUrl: '/media/wide.mp4', fileName: 'Launch film 16x9.mp4', sizeBytes: 3120000 },
   { id: 'job_5', projectId: 'prj_edit', kind: 'export', title: 'Launch film master', status: 'done', progress: 1, createdAt: Date.now() - 9600000, updatedAt: Date.now() - 9500000, downloadUrl: '/media/tall.mp4', fileName: 'Launch film master.mov', sizeBytes: 412000000 },
+  // One that stopped in the middle, and one that another window draws.
+  { id: 'job_6', projectId: 'prj_edit', kind: 'export', title: 'Launch film 4x5', status: 'failed', idle: true, progress: 0.62, createdAt: Date.now() - 700000, updatedAt: Date.now() - 600000, fileName: 'Launch film 4x5.mp4', error: { code: 'browser', message: 'The picture of "phone b-roll.mov" is damaged at 0:07.', hint: 'Import the file again, then carry on.' } },
+  { id: 'job_7', projectId: 'prj_edit', kind: 'export', title: 'Launch film YouTube', status: 'running', progress: 0.35, createdAt: Date.now() - 60000, updatedAt: Date.now(), fileName: 'Launch film YouTube.mp4', message: '164 of 465 frames' },
   { id: 'job_3', projectId: 'prj_edit', kind: 'generate', title: 'Voiceover take 3', status: 'failed', progress: null, createdAt: Date.now() - 500000, updatedAt: Date.now() - 450000, error: { code: 'vendor', message: 'ElevenLabs refused the request: this voice was removed.', hint: 'Pick another voice and try again.' } },
 );
 const provider = (id: core.ProviderId, name: string, unlocks: string, hasKey = false): core.ProviderStatus => ({ id, name, unlocks, keyUrl: `https://example.com/${id}`, keyHint: 'sk-…', hasKey, source: hasKey ? 'saved' : null, last4: hasKey ? '9f2c' : null });
@@ -104,6 +107,7 @@ const TYPES: Record<string, string> = { mp4: 'video/mp4', mov: 'video/quicktime'
 // Models, with the shapes the real catalog has.
 const seconds = (d: number, max = 10): core.ModelParam => ({ key: 'seconds', label: 'Length', type: 'number', default: d, min: 3, max, step: 1 });
 const aspect: core.ModelParam = { key: 'aspect', label: 'Shape', type: 'select', default: '9:16', options: ['9:16', '1:1', '4:5', '16:9'].map((v) => ({ value: v, label: v })) };
+const quality: core.ModelParam = { key: 'resolution', label: 'Resolution', type: 'select', default: '720p', options: ['720p', '1080p'].map((v) => ({ value: v, label: v })) };
 const m = (id: string, capability: core.Capability, name: string, about: string, price: core.ModelInfo['price'], more: Partial<core.ModelInfo> = {}): core.ModelInfo => ({ id, provider: id.split('/')[0] as core.ProviderId, capability, name, about, tier: 'standard', needsPrompt: true, inputs: { required: [], optional: [] }, params: [], price, available: true, ...more });
 const inBrowser = { free: true, inBrowser: true, needsPrompt: false, isDefault: true } as const;
 const MODELS: core.ModelInfo[] = [
@@ -127,12 +131,18 @@ const MODELS: core.ModelInfo[] = [
   m('local/magic-cut', 'remove-background', 'Click to select', 'Click the product, get it cut out', null, { ...inBrowser, isDefault: false, inputs: { required: ['image'], optional: [] } }),
   ...([['less-noise', 'Less noise'], ['steady-light', 'No flicker'], ['smooth-motion', 'Smooth slow motion']] as const).map(([id, name]) => m(`local/${id}`, 'repair-video', name, 'Free, on this computer', null, { free: true, needsPrompt: false, inputs: { required: ['video'], optional: [] } })),
   m('local/person-matte', 'remove-video-background', 'People, in your browser', 'Cuts people out of a video', null, { ...inBrowser, inputs: { required: ['video'], optional: [] } }),
+  m('fal/ray-3.2-reframe', 'outpaint-video', 'Luma Ray 3.2 Reframe', 'Paints more of the scene around a video and leaves what was filmed as it is', { unit: 'second', usd: 0.12 }, { tier: 'best', isDefault: true, inputs: { required: ['video'], optional: [] }, params: [aspect, quality], limits: { length: [0, 9.95] } }),
+  m('fal/ltx-2.3-reframe', 'outpaint-video', 'LTX 2.3 Reframe', 'Carries on what it sees at the edges, without words from you', { unit: 'second', usd: 0.1 }, { needsPrompt: false, inputs: { required: ['video'], optional: [] }, params: [aspect, quality], limits: { length: [0, 59.95] } }),
+  m('fal/bria-video-eraser', 'erase-from-video', 'Bria Eraser', 'Takes one thing out of a video and leaves everything else as filmed', { unit: 'second', usd: 0.14 }, { tier: 'best', isDefault: true, inputs: { required: ['video'], optional: [] }, limits: { length: [0, 4.95] } }),
+  m('fal/bria-video-eraser-points', 'erase-from-video', 'Bria Eraser, by a click', 'The same with a click on the thing in the first picture', { unit: 'second', usd: 0.14 }, { tier: 'best', needsPrompt: false, inputs: { required: ['video'], optional: [] }, params: [{ key: 'points', label: 'Where', type: 'text', default: '' }], limits: { length: [0, 4.95] } }),
+  m('fal/kling-v4-erase', 'erase-from-video', 'Kling 4 Edit', 'For everything longer than 5 seconds. Draws the whole picture anew', { unit: 'second', usd: 0.282 }, { tier: 'best', inputs: { required: ['video'], optional: [] }, params: [quality], limits: { length: [3, 30] } }),
 ];
 const priceOf = (r: core.GenerateRequest) => {
   const model = MODELS.find((x) => x.id === r.modelId)!;
   const p = model.price;
   if (!p) return { model, usd: 0, explain: 'Free: this is made on your computer.' };
-  const units = p.unit === 'second' ? Number(r.params?.seconds ?? 5) : p.unit === 'minute' ? Number(r.params?.seconds ?? 30) / 60 : p.unit === 'hour' ? 0.01 : p.unit === 'thousand characters' ? (r.prompt?.length ?? 0) / 1000 : 1;
+  const { from, to, seconds: length = 5 } = r.params ?? {};
+  const units = p.unit === 'second' ? (to ? Number(to) - Number(from) : Number(length)) : p.unit === 'minute' ? Number(r.params?.seconds ?? 30) / 60 : p.unit === 'hour' ? 0.01 : p.unit === 'thousand characters' ? (r.prompt?.length ?? 0) / 1000 : 1;
   return { model, usd: units * p.usd, explain: `${Number(units.toFixed(2))} × ${p.usd} USD per ${p.unit}.` };
 };
 const sockets = new Set<{ send(data: string): void }>();
@@ -296,6 +306,17 @@ const server = createServer((req, res) => {
       const next = { ...job, status: parts[3] === 'cancel' ? 'cancelled' : 'running', progress: 0, error: undefined, updatedAt: Date.now() } as core.Job;
       holder.jobs = holder.jobs.map((j) => (j === job ? next : j)); publish({ type: 'job', job: next }); return json({ job: next });
     }
+    // Nothing is drawn here: an export is done as soon as a window begins with it.
+    if (parts[1] === 'exports') {
+      const holder = [...projects.values()].find((x) => x.jobs.some((j) => j.id === parts[2]));
+      if (!holder) return json({ error: { code: 'not_found', message: 'That export is gone.' } }, 404);
+      const { idle: _idle, error: _error, message: _message, ...left } = holder.jobs.find((j) => j.id === parts[2])!;
+      const job: core.Job = { ...left, status: 'done', progress: 1, updatedAt: Date.now(), downloadUrl: '/media/tall.mp4', sizeBytes: 8512000 };
+      holder.jobs = holder.jobs.map((j) => (j.id === job.id ? job : j)); publish({ type: 'job', job });
+      const { activeSequenceId: sequenceId } = holder.project;
+      const { order, ...request } = orders.get(job.id) ?? { sequenceId, name: job.title, format: 'mp4', quality: 'high', width: 1080, height: 1350, fps: [30, 1], frames: 465, hasAudio: true, transport: 'nv12', order: { project: holder.project, sequenceId, name: job.title, settings: {} } };
+      return json({ job, request, order, kept: 0, tries: 0, sound: true, cover: true } satisfies core.ExportLeft);
+    }
     if (route === 'projects' && req.method === 'GET') return json([...projects.values()].map(({ project: p }) => ({ id: p.id, name: p.name, kind: p.kind, createdAt: p.createdAt, updatedAt: p.updatedAt, assetCount: Object.keys(p.assets).length, sequenceCount: Object.keys(p.sequences).length, posterUrl: p.kind === 'edit' ? '/media/tall.poster.jpg' : p.kind === 'clip' ? '/media/wide.poster.jpg' : null, ...clients.summaryOf(p.id) })));
     const kept = clients.route(req.method!, parts.slice(1), body, url.searchParams) ?? shelf(req.method!, parts.slice(1), body, url.searchParams);
     if (kept) return json(kept.value, kept.status);
@@ -354,9 +375,9 @@ const server = createServer((req, res) => {
     }
     if (parts[3] === 'exports') {
       if (req.method === 'GET') return json(entry.jobs.filter((j) => j.kind === 'export'));
-      const r = JSON.parse(body) as core.ExportRequest;
-      const job: core.Job = { id: core.makeId('job'), projectId: entry.project.id, kind: 'export', title: r.name, status: 'running', progress: 0, createdAt: Date.now(), updatedAt: Date.now() };
-      entry.jobs.push(job); publish({ type: 'job', job }); return json({ job });
+      const r = JSON.parse(body) as core.StartExportBody;
+      const job: core.Job = { id: core.makeId('job'), projectId: entry.project.id, kind: 'export', title: r.name, status: 'running', idle: true, progress: 0, createdAt: Date.now(), updatedAt: Date.now(), fileName: `${r.name}.${r.format}` };
+      orders.set(job.id, r); entry.jobs.push(job); publish({ type: 'job', job }); return json({ job });
     }
     if (parts[3] === 'pages') {
       const { id: projectId, activeSequenceId } = entry.project;
@@ -378,6 +399,7 @@ const server = createServer((req, res) => {
 const outside: core.OutsideStatus = { on: false, command: { program: '/usr/local/bin/node', args: ['/Users/you/Cutroom/scripts/mcp.mjs'], env: {} }, last: { client: 'Claude Code', at: Date.now() - 4 * 60_000 } };
 const saved = new Map<string, core.Transcript>();
 const sentPages = new Map<string, core.SharedPage>();
+const orders = new Map<string, core.StartExportBody>();
 const wss = new WebSocketServer({ server, path: '/api/events' });
 wss.on('connection', (socket) => { sockets.add(socket); socket.on('close', () => sockets.delete(socket)); socket.send(JSON.stringify({ type: 'hello', version: 'fixture' })); });
 const port = Number(process.env.PORT ?? 4390);

@@ -1,9 +1,11 @@
-import type { Asset } from '@cutroom/core';
+import { beyond, clicksIn, withoutOrder, type Asset, type Click } from '@cutroom/core';
 import { ServerError, type PreparedFile } from '../../contracts';
+import { fromUs } from '../../ffmpeg';
 import { parse, readProblem, vendorUrl, type VendorHttp } from '../http';
 import { LANGUAGE, NOTHING, RANGE, SEED, amount, aspect, flag, languageName, languageOf, line, oneOf, resolution, seconds, seedOf, type Ask, type Made, type Model, type Task, type Vendor } from '../model';
 import { ASPECTS, FRAME_SIDE, megapixels, pixels, shortSide, sizeFor } from '../sizes';
 import { fileBody, json } from '../wire';
+import { described } from '../work';
 import { readScribe } from './elevenlabs';
 import { withoutDirections } from '../words';
 import { GEMINI_VOICES, geminiScript } from './google';
@@ -155,6 +157,50 @@ const H3_SIZES = resolution('768P', ['480P', '768P', '1080P']);
 const WAN_SETTINGS = [seconds(5, 2, 30), resolution('720p', ['480p', '720p', '1080p']), flag('audio', 'With sound', true), SEED];
 const wanFields = ({ prompt, params }: Task) => ({ prompt, duration: params.seconds, resolution: params.resolution, audio: params.audio, enable_prompt_expansion: true, ...SAFE, ...seedOf(params) });
 
+const FILM: Model['inputs'] = { required: ['video'], optional: [] };
+const KLING_SETTINGS = [...RANGE, resolution('1080p', ['720p', '1080p'])];
+const KLING_EDIT = {
+  provider: 'fal', name: 'Kling 4 Edit', tier: 'best', isDefault: true, needsPrompt: true, inputs: FILM,
+  price: { unit: 'second', usd: 0.141, note: 'at 1080p, for every second in and out' }, rate: klingEdit, units: ({ length }) => 2 * length, limits: { length: [3, 30] },
+  check({ inputs: { video } }) {
+    if (video && Math.min(video.width, video.height) < 700) throw new ServerError('invalid', `“${video.name}” is too small: this model needs at least 700 pixels on each side.`, 'Upscale the video first.', 422);
+  },
+} satisfies Partial<Model>;
+const klingChange = (words: (task: Task) => string) =>
+  make('kling/v4/video-to-video/edit', async (task) => ({ prompt: words(task), video_url: await clip(task), resolution: task.params.resolution, keep_audio: task.params.keepAudio ?? true }));
+
+const SOFTER = 'What was filmed becomes smaller when it is painted around. 1080p keeps it sharp, 720p costs less.';
+const rateOf = ({ inputs }: Ask): number => inputs.video?.fps || 30;
+const picturesIn = (ask: Ask): number => Math.ceil(ask.length * rateOf(ask) - 0.01);
+/** The last picture may reach into another second. */
+const begunSeconds = (ask: Ask): number => Math.ceil(picturesIn(ask) / rateOf(ask) - 0.001);
+
+/** With the shape it has already nothing would be painted, and it would cost all the same. */
+const otherShape = ({ inputs: { video }, params: { aspect: shape } }: Ask): void => {
+  const [width = 0, height = 0] = String(shape).split(':').map(Number);
+  if (video && !beyond(video, { width, height })) throw new ServerError('invalid', `“${video.name}” is ${shape} already, so there is nothing to paint around it.`, 'Choose another shape.', 422);
+};
+
+/** Nobody says what becomes of the sound there. So the picture goes alone, which also keeps the sound from making it longer, and its own sound is put back under the result. */
+const reframed = (endpoint: string, fields: (task: Task) => Fields) => async (task: Task): Promise<Made> => {
+  const { path } = await task.clip({ fine: true });
+  const result = await run<Result>(task, endpoint, async () => {
+    const silent = task.temp('mp4');
+    await task.ffmpeg.run([...fromUs(path), '-an', '-c', 'copy', '-movflags', '+faststart', silent], { signal: task.signal });
+    return { video_url: await upload(task.http, await described(task.ffmpeg, silent, 'video/mp4')), ...fields(task) };
+  });
+  return { media: { url: fileOf(task.http, result), soundOf: path } };
+};
+
+const BRIA_ERASER = { provider: 'fal', capability: 'erase-from-video', tier: 'best', inputs: FILM, price: { unit: 'second', usd: 0.14 }, limits: { length: [0, 4.95] } } satisfies Partial<Model>;
+/** Longer films are refused or cut to five seconds. One that has five to the hair counts as longer, and then the cut takes nothing away. */
+const erasing = async (task: Task, film?: PreparedFile) => ({ video_url: await upload(task.http, film ?? (await task.clip())), preserve_audio: true, auto_trim: task.length > 4.9, output_container_and_codec: 'mp4_h264' });
+/** Words in the shape that the service reads, which is text and not JSON. */
+const keypoint = ({ x, y, meant }: Click, { width, height }: PreparedFile): string => {
+  const on = (at: number, size: number) => Math.min(size - 1, Math.max(0, Math.round(at * size)));
+  return `{'x': ${on(x, width)}, 'y': ${on(y, height)}, 'type': '${meant ? 'positive' : 'negative'}'}`;
+};
+
 const VIDEO: Model[] = [
   {
     id: 'fal/kling-v4-text-to-video', provider: 'fal', capability: 'text-to-video', name: 'Kling 4', tier: 'best', isDefault: true, needsPrompt: true,
@@ -221,17 +267,54 @@ const VIDEO: Model[] = [
     run: make('alibaba/wan-3.0/image-to-video', async (task) => ({ ...wanFields(task), aspect_ratio: 'adaptive', ...(await firstAndLast(task, 'start_image_url')) })),
   },
   {
-    id: 'fal/kling-v4-edit', provider: 'fal', capability: 'edit-video', name: 'Kling 4 Edit', tier: 'best', isDefault: true, needsPrompt: true, inputs: { required: ['video'], optional: [] },
+    ...KLING_EDIT, id: 'fal/kling-v4-edit', capability: 'edit-video',
     about: 'Changes something in real footage from a sentence: another background, other clothes, an object removed. The rest stays, and so does the sound. Counts the seconds going in as well as coming out, so cut the clip short first.',
-    params: [...RANGE, resolution('1080p', ['720p', '1080p']), flag('keepAudio', 'Keep the original sound', true)],
-    price: { unit: 'second', usd: 0.141, note: 'at 1080p, for every second in and out' }, rate: klingEdit, units: ({ length }) => 2 * length, limits: { length: [3, 30] },
-    check({ inputs: { video } }) {
-      if (video && Math.min(video.width, video.height) < 700) throw new ServerError('invalid', `“${video.name}” is too small: this model needs at least 700 pixels on each side.`, 'Upscale the video first.', 422);
+    params: [...KLING_SETTINGS, flag('keepAudio', 'Keep the original sound', true)],
+    run: klingChange(({ prompt }) => (prompt.includes('@Video1') ? prompt : `In @Video1: ${prompt}`)),
+  },
+  {
+    id: 'fal/ray-3.2-reframe', provider: 'fal', capability: 'outpaint-video', name: 'Luma Ray 3.2 Reframe', tier: 'best', isDefault: true, needsPrompt: true, inputs: FILM,
+    about: 'Paints more of the scene around a video and leaves what was filmed as it is. Say what belongs there: more floor, a wall, open sky. Takes up to 10 seconds and counts every second that has begun. The sound stays.',
+    params: [...RANGE, aspect('9:16', VIDEO_ASPECTS), resolution('720p', ['540p', '720p', '1080p'], SOFTER)],
+    price: { unit: 'second', usd: 0.12, note: 'at 720p, for every second begun; 1080p costs $0.36' }, rate: rates({ '540p': 0.06, '720p': 0.12, '1080p': 0.36 }), units: begunSeconds, limits: { length: [0, 9.95] },
+    check: otherShape,
+    run: reframed('luma/agent/ray/v3.2/reframe', ({ prompt, params }) => ({ prompt, aspect_ratio: params.aspect, resolution: params.resolution })),
+  },
+  {
+    id: 'fal/ltx-2.3-reframe', provider: 'fal', capability: 'outpaint-video', name: 'LTX 2.3 Reframe', tier: 'standard', needsPrompt: false, inputs: FILM,
+    about: 'Carries on what it sees at the edges, without words from you. Can also make 4:5 for the feed, and takes up to a minute. The sound stays.',
+    params: [...RANGE, aspect('9:16', ['9:16', '4:5', '1:1', '5:4', '16:9']), resolution('720p', ['720p', '1080p'], SOFTER)],
+    price: { unit: 'second', usd: 0.1, note: 'at 720p; 1080p costs $0.20' }, rate: rates({ '720p': 0.1, '1080p': 0.2 }), limits: { length: [0, 59.95] },
+    check(ask) {
+      otherShape(ask);
+      if (picturesIn(ask) > 1800) throw new ServerError('invalid', `This model takes at most 1,800 single pictures, and these are ${picturesIn(ask).toLocaleString('en-US')}.`, `At ${Math.round(rateOf(ask))} pictures a second that is ${Math.floor(1800 / rateOf(ask))} seconds. Set a start and an end, or split the clip.`, 422);
     },
-    run: make('kling/v4/video-to-video/edit', async (task) => ({
-      prompt: task.prompt.includes('@Video1') ? task.prompt : `In @Video1: ${task.prompt}`,
-      video_url: await clip(task), resolution: task.params.resolution, keep_audio: task.params.keepAudio,
-    })),
+    run: reframed('fal-ai/ltx-2.3/reframe', ({ params }) => ({ aspect_ratio: params.aspect, resolution: params.resolution })),
+  },
+  {
+    ...BRIA_ERASER, id: 'fal/bria-video-eraser', name: 'Bria Eraser', isDefault: true, needsPrompt: true,
+    about: 'Takes one thing out of a video and fills the place with what is behind it. Name it in a word or two: “cup”, “logo”. Everything else stays as filmed, and so does the sound. Takes up to 5 seconds. Fine detail can come back a little softer.',
+    params: RANGE,
+    run: make('bria/bria_video_eraser/erase/prompt', async (task) => ({ prompt: withoutOrder(task.prompt).replace(/^(the|an?|my|this|that)\s+/i, ''), ...(await erasing(task)) })),
+  },
+  {
+    ...BRIA_ERASER, id: 'fal/bria-video-eraser-points', name: 'Bria Eraser, by a click', needsPrompt: false,
+    about: 'The same with a click on the thing in the first picture. For one of several that look alike, and for what is hard to name. Takes up to 5 seconds.',
+    params: [...RANGE, line('points', 'Where', '', 'Places in the first picture, as fractions from its top left: “0.5,0.4; 0.52,0.6”. A minus in front means that this stays.')],
+    check({ params }) {
+      if (!clicksIn(String(params.points)).some(({ meant }) => meant)) throw new ServerError('invalid', 'Nothing is marked yet.', 'Click on the thing that should go.', 422);
+    },
+    run: make('bria/bria_video_eraser/erase/keypoints', async (task) => {
+      // Larger ones are made smaller there, and nobody says whether the places are moved along.
+      const film = await task.clip({ maxSide: 1280 });
+      return { keypoints: clicksIn(String(task.params.points)).map((click) => keypoint(click, film)), ...(await erasing(task, film)) };
+    }),
+  },
+  {
+    ...KLING_EDIT, id: 'fal/kling-v4-erase', capability: 'erase-from-video',
+    about: 'For everything longer than 5 seconds, up to 30. It draws the whole picture anew, so look closely at faces and labels afterwards. Counts the seconds going in as well as coming out. The sound stays.',
+    params: KLING_SETTINGS,
+    run: klingChange(({ prompt }) => `In @Video1: Remove ${withoutOrder(prompt)}. Fill the place with what is behind it, and change nothing else.`),
   },
   {
     id: 'fal/bytedance-video-upscaler', provider: 'fal', capability: 'upscale-video', name: 'ByteDance Upscaler', tier: 'standard', isDefault: true, needsPrompt: false, inputs: { required: ['video'], optional: [] },

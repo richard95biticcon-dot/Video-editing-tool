@@ -1,6 +1,7 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
 import { audibleClips, clipEnd, findClip, mainTrack, openRemarks, sequenceDuration } from '@cutroom/core';
 import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, ChartColumn, Columns2, Command, Copy, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, Keyboard, KeyRound, Layers, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, Scissors, Settings2, Sparkles, Tags, Users, Video, type LucideIcon } from 'lucide-react';
+import { speakToCopilot } from '../ai/chat/voice';
 import { openBrandKit } from '../brandkit';
 import { belongsEntry, openClientWindow } from '../clients';
 import { selectedIds, targets } from '../editor/actions';
@@ -46,6 +47,7 @@ import { openTakesOfSelection } from '../takes/store';
 import type { MenuEntry } from '../ui';
 import { CLIP_MENU, TRACK_MENU, type Known } from './clipMenu';
 import { inEditor, on, under, type Entry, type Row } from './entries';
+import { exportRows } from './exports';
 import { captions, inspector, panels, picture, showSetting } from './panels';
 import { whyNot } from './why';
 
@@ -171,7 +173,7 @@ const making = (group: string, label: string): string => (/^From /.test(label) ?
 /** What the things that can be made are called elsewhere. */
 const MADE: Partial<Record<string, string>> = {
   presenter: 'avatar talking head person spokesperson ugc creator', 'image-words': 'picture photo thumbnail', 'image-picture': 'picture product photo change', voiceover: 'text to speech tts narration speaker', 'copy-voice': 'clone', music: 'song track',
-  'cut-out': 'background removal remove transparent', sharpen: 'upscale enhance resolution 4k', change: 'restyle replace background', lips: 'lip sync lipsync dub translate', clean: 'noise reduction denoise',
+  'cut-out': 'background removal remove transparent', sharpen: 'upscale enhance resolution 4k', change: 'restyle replace background', erase: 'remove object inpaint person logo clean plate', wider: 'outpaint extend expand uncrop reframe fill frame black bars', lips: 'lip sync lipsync dub translate', clean: 'noise reduction denoise',
 };
 
 const ai = (mode: Mode): Entry[] => [
@@ -192,6 +194,7 @@ const ai = (mode: Mode): Entry[] => [
   ]),
   ...under('With AI', Sparkles, [
     { id: 'ai.ask', label: 'Write to the copilot', words: 'chat assistant claude help question', ai: true, run: () => askCopilot('') },
+    { id: 'ai.speak', label: 'Speak to the copilot', detail: 'Written down in this browser. Nothing you say leaves this computer.', words: 'voice command microphone dictate dictation talk say hands free', ai: true, run: speakToCopilot },
     { id: 'ai.notes', label: 'Let the copilot do the notes', detail: 'One after the other, and it marks what it has done.', words: 'feedback comments client changes revision work through', ai: true, blocked: !openRemarks(getSequence()).length && 'No note on this timeline is open.', run: () => on('edit', () => askAboutNotes()) },
   ]),
 ];
@@ -249,6 +252,7 @@ function places(mode: Mode): Entry[] {
       { id: 'project.learned', label: 'What the brand has learned', detail: 'Rules from what you corrected, which the AI keeps to.', words: 'memory remember rules house style guide never always preferences teach learn corrections brand kit', icon: GraduationCap, run: () => openBrandKit('learned') },
       { id: 'project.product', label: 'Keep this product for the next project', detail: 'Its facts, offer, proof, people and pictures.', words: 'save product library catalogue catalog reuse again other projects ads shelf yours brief', icon: BookmarkPlus, blocked: lacks('product', getProject(), getSequence(), []) ?? false, run: () => saveThis('product') },
       { id: 'project.check', label: 'Check for problems before it goes out', detail: 'The export window lists them.', words: 'review platform rules policy compliance safe zones claims loudness mistakes warnings', icon: ListChecks, run: () => openExport() },
+      ...exportRows(),
       { id: 'project.show', label: 'Show it to someone', detail: 'One file with finished videos in it. Notes and approvals come back.', words: 'client customer feedback review link approve approval sign off comments send share page html proof', icon: MessageSquareShare, run: () => openPage() },
       { id: 'project.notes', label: 'Notes on this timeline', detail: 'What should change, each at its moment, beside the picture.', words: 'feedback comments client review approval annotations remarks list', icon: MessageSquareText, run: () => on('edit', showNotes) },
       { id: 'project.arrivals', label: 'Add notes that came back', detail: 'A file or a text from somebody you sent a page to.', words: 'client customer feedback comments review approval import read answer paste', icon: Inbox, run: () => openArrivals() },

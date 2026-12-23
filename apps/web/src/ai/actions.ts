@@ -109,7 +109,7 @@ export async function ensureBeats(signal?: AbortSignal): Promise<void> {
 /** Media that can be heard on the open sequence, without music. */
 export const spokenAssets = (trackIds?: string[]): string[] => [...new Set(audibleClips(getProject(), getSequence(), trackIds).map((c) => c.asset.id))];
 
-type Extra = MakeOptions & { run?: RunOptions };
+export type Extra = MakeOptions & { run?: RunOptions };
 
 export async function captionTimeline(input: CommandInput<'add_captions'> = {}, { run: how, ...options }: Extra = {}): Promise<boolean> {
   return (await ensureTranscripts(spokenAssets(input.trackIds), options)) && run('add_captions', input, how) !== null;
@@ -142,8 +142,9 @@ export function sourceRange(clip: Clip, fps: number): { from: number; to: number
 /**
  * Changes the media inside a clip with AI and puts the result in its place, keeping position, timing and effects. Only
  * the part the clip uses is sent, and paid for, when the model allows that. The original stays with the clip as another take.
+ * `whole`: the result is painted to fill the frame, so the clip shows all of it.
  */
-export async function remakeClip(clipId: string, request: Omit<MakeRequest, 'inputs'> & { inputs?: MakeRequest['inputs'] }, { run: how, ...options }: Extra = {}): Promise<Asset | null> {
+export async function remakeClip(clipId: string, request: Omit<MakeRequest, 'inputs'> & { inputs?: MakeRequest['inputs'] }, { run: how, whole, ...options }: Extra & { whole?: boolean } = {}): Promise<Asset | null> {
   const seq = getSequence();
   const clip = findClip(seq, clipId)?.clip;
   const asset = clip?.assetId ? getProject().assets[clip.assetId] : undefined;
@@ -154,6 +155,6 @@ export async function remakeClip(clipId: string, request: Omit<MakeRequest, 'inp
   if (!made) return null;
   const result = await made.done;
   // While this was being made, the clip may have been removed or given other media, or another sequence opened.
-  if (giveVersion(clipId, asset.id, result.id, how) !== 'shown') toast(`"${result.name}" is in your library.`, { tone: 'ai', detail: 'The clip it was made for has changed, so it was not swapped in.' });
+  if (giveVersion(clipId, asset.id, result.id, { ...how, whole }) !== 'shown') toast(`"${result.name}" is in your library.`, { tone: 'ai', detail: 'The clip it was made for has changed, so it was not swapped in.' });
   return result;
 }

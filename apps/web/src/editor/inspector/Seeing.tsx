@@ -14,6 +14,7 @@ import { currentFrame } from '../../state/transport';
 import { Button, Input } from '../../ui';
 import { endMark, startMark, useMark } from '../preview/mark';
 import { localFrame } from '../properties';
+import { EraseDoor } from './doors';
 import { ChoiceRow, Line, SelectRow, SliderRow, ToggleRow, plain } from './fields';
 import { DirectionRow, Follower, Looking, markAgain, tell, waysOf, type Direction } from './following';
 import css from './inspector.module.css';
@@ -172,6 +173,7 @@ function Things({ clip, open }: { clip: Clip; open: boolean }) {
           </>
         )}
       </Marking>
+      {!marking && !busy && <EraseDoor clips={[clip]} about="Or without it, as if it had never been there." />}
     </Group>
   );
 }

@@ -148,7 +148,7 @@ export const samples = {
 
 /** Settings without which a model does not run. */
 export const NEEDED: Record<string, Record<string, string | number | boolean>> = {
-  'heygen/presenter': { avatarId: 'look_abigail_kitchen' }, 'heygen/speech': { voiceId: 'voice_mia' },
+  'heygen/presenter': { avatarId: 'look_abigail_kitchen' }, 'heygen/speech': { voiceId: 'voice_mia' }, 'fal/bria-video-eraser-points': { points: '0.5,0.5; -0.1,0.1' },
 };
 export const PROMPTS: Partial<Record<Capability, string>> = {
   voiceover: 'Stop scrolling. This pan is half the weight, and it never sticks.', 'sound-effect': 'A short whoosh', music: 'Upbeat and warm', avatar: 'Hello, this is my pan.',

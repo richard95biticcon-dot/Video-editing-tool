@@ -1,17 +1,13 @@
 /** Makes one file. The only place that talks to the engine and to the export addresses of the server. */
-import { exactFps, toXmeml, withAiNote, type Asset, type ExportAck, type ExportRequest, type Project, type Settings } from '@cutroom/core';
+import { exactFps, toXmeml, withAiNote, type Asset, type ExportAck, type ExportLeft, type Job, type Project, type Settings } from '@cutroom/core';
 import type { ExportSink } from '@cutroom/engine';
 import { api, ApiFailure, mediaUrl, offline, socketUrl } from '../lib/api';
+import { fontsBeside } from '../state/fonts';
 import type { Work } from '../state/tasks';
+import { HAND, onlyFor, readOrder, type KeptOrder } from './order';
 import { cuesOf, formatOf, onlyIn, planOf, stillFrame, stretchOf, toFile, type ExportSettings, type Quality } from './settings';
 
-export interface Order {
-  /** As it was when the person asked for the file, so editing can go on. */
-  project: Project;
-  sequenceId: string;
-  /** Without the ending. */
-  name: string;
-  settings: ExportSettings;
+export interface Order extends KeptOrder {
   dataDir: string;
   ffmpeg: Settings['ffmpeg'];
 }
@@ -37,12 +33,17 @@ export interface Made {
 /** Large, and only needed once something is exported. */
 const loadEngine = () => import('@cutroom/engine');
 
+/** Whether the server writes it, from what a window draws and mixes. The rest is made by this window alone, in a moment. */
+export function byServer({ settings, ffmpeg }: Pick<Order, 'settings' | 'ffmpeg'>): boolean {
+  const { server, alone } = formatOf(settings.format);
+  return !!server && (!!ffmpeg || !alone);
+}
+
 export function makeFile(order: Order, work: Work): Promise<Made> {
-  const { part, server, alone } = formatOf(order.settings.format);
+  const { part } = formatOf(order.settings.format);
   if (part === 'captions') return captions(order);
   if (part === 'edit') return edit(order);
-  if (part === 'still') return still(order, work);
-  return server && (order.ffmpeg || !alone) ? onServer(order, work) : sound(order, work);
+  return part === 'still' ? still(order, work) : sound(order, work);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -52,68 +53,74 @@ export function makeFile(order: Order, work: Work): Promise<Made> {
 const BROWSER_BITS: Record<Quality, number> = { draft: 0.2, standard: 0.45, high: 1 };
 /** Share of the progress bar for the frames. Writing the file takes the rest. */
 const FRAMES_SHARE = 0.97;
+const WRITING = 'Writing the file';
 const SHOW_MS = 200;
+/** When the server goes away, the files it was sending break off as well. Which of the two is noticed first is chance. */
+const NOTICED_MS = 500;
 
-async function onServer(order: Order, { signal, progress }: Work): Promise<Made> {
-  const { sequenceId, settings, ffmpeg } = order;
-  const { project, stretch, every, request } = planOf(order.project, sequenceId, order.name, settings, ffmpeg?.encoders);
+/** Asks the server for a file, and leaves everything there that a window needs to draw it. */
+export async function leaveWithServer({ project, sequenceId, name, settings, ffmpeg }: Order): Promise<Job> {
+  const { request } = planOf(project, sequenceId, name, settings, ffmpeg?.encoders);
+  return (await api.startExport(project.id, { ...request, order: { project: onlyFor(project, sequenceId), sequenceId, name, settings } satisfies KeptOrder })).job;
+}
+
+/** What the drawing tells about a file. */
+export type Drawn = Pick<Made, 'loudness' | 'took'>;
+
+/** Draws and mixes what the server does not have yet, from the first frame or from where another window stopped. */
+export async function draw({ job: { id }, request, kept, ...there }: ExportLeft, { signal: stop, progress }: Work, tell: (drawn: Drawn) => void): Promise<void> {
+  const { project: original, sequenceId, settings } = readOrder(there.order);
+  const { project, stretch, every } = planOf(original, sequenceId, '', settings);
+  const [noPicture, noSound, noCover] = [kept < request.frames, request.hasAudio && !there.sound, request.cover && !there.cover];
+  if (!noPicture && !noSound && !noCover) return progress(null, WRITING);
   const engine = await loadEngine();
+  // First of all: as long as it is open, no other window begins with the same.
+  const line = await FrameLine.open(id, kept, stop);
+  const { signal } = line;
   const base = { project, sequenceId, mediaUrl, signal, ...stretch };
-  const hasPicture = formatOf(settings.format).part === 'video';
-
-  // The sound comes first: it is quick, and a file that cannot be read shows up before minutes of drawing.
-  let wav: Uint8Array<ArrayBuffer> | null = null;
-  let loudness: Made['loudness'];
-  if (request.hasAudio) {
-    progress(null, 'Mixing the sound');
-    const mix = await engine.renderMix({ ...base, ...onlyIn(settings) });
-    loudness = engine.measureLoudness(mix);
-    wav = engine.encodeWav(mix, settings.quality === 'high' ? 24 : 16);
-  }
-  const cover = request.cover ? await coverOf(order, signal) : null;
-
-  const { job } = await api.startExport(project.id, request);
-  // Otherwise the server would go on waiting for frames, or finish a file nobody wants any more. What went wrong stays in the list of this window.
-  const cancel = () => void api.cancelJob(job.id).catch(() => {}).then(() => api.dismissJob(job.id)).catch(() => {});
-  signal.addEventListener('abort', cancel, { once: true });
+  const fontsDone = fontsBeside(project.assets);
   try {
-    signal.throwIfAborted();
-    if (wav) await api.exportAudio(job.id, wav);
-    wav = null;
-    if (cover) await api.exportCover(job.id, cover);
+    // The sound comes before the picture: it is quick, and a file that cannot be read shows up before minutes of drawing.
+    if (noSound) {
+      progress(null, 'Mixing the sound');
+      const mix = await engine.renderMix({ ...base, ...onlyIn(settings) });
+      tell({ loudness: engine.measureLoudness(mix) });
+      await api.exportAudio(id, engine.encodeWav(mix, settings.quality === 'high' ? 24 : 16));
+    }
+    if (noCover) {
+      const { coverPicture } = await import('../editor/cover/picture');
+      // The same whatever stretch, size or frame rate the video gets.
+      await api.exportCover(id, await coverPicture(original, sequenceId, original.sequences[sequenceId]!.cover!, { aiNote: settings.aiNote, signal }));
+    }
+    if (!noPicture) return progress(null, WRITING);
+    const [before, all] = [kept * every, stretch.to - stretch.from];
     const started = performance.now();
-    if (hasPicture) {
-      progress(0, 'Drawing the first frame');
-      const line = await FrameLine.open(job.id, signal);
-      try {
-        let index = 0;
-        let shown = 0;
-        await engine.exportFrames({ ...base, width: request.width, height: request.height, transport: request.transport, bitrate: Math.round(request.width * request.height * exactFps(project.sequences[sequenceId]!.fps) ** 0.75 * BROWSER_BITS[settings.quality]), onProgress: (done, total) => {
-          const now = performance.now();
-          if (now - shown < SHOW_MS && done < total) return;
-          shown = now;
-          progress((done / total) * FRAMES_SHARE, done < total ? `${left(started, done, total)}Frame ${done} of ${total}` : 'Writing the file');
-        } }, { write: (chunk) => (index++ % every ? Promise.resolve() : line.write(chunk)) });
-        await line.end();
-      } finally {
-        line.close();
-      }
-    } else progress(null, 'Writing the file');
-    const took = (performance.now() - started) / 1000;
-    const { job: done } = await api.finishExport(job.id);
-    const seconds = (request.frames * request.fps[1]) / request.fps[0];
-    return { jobId: job.id, fileName: done.fileName ?? order.name, sizeBytes: done.sizeBytes ?? 0, url: done.downloadUrl ?? '', seconds, ...(hasPicture ? { width: request.width, height: request.height, took } : {}), ...(loudness ? { loudness } : {}), ...(cover ? { cover: true } : {}) };
+    let index = 0;
+    let shown = 0;
+    progress((before / all) * FRAMES_SHARE, kept ? `Carrying on at frame ${before + 1} of ${all}` : 'Drawing the first frame');
+    await engine.exportFrames({ ...base, from: stretch.from + before, width: request.width, height: request.height, transport: request.transport, bitrate: Math.round(request.width * request.height * exactFps(project.sequences[sequenceId]!.fps) ** 0.75 * BROWSER_BITS[settings.quality]), onProgress: (done, total) => {
+      const now = performance.now();
+      if (now - shown < SHOW_MS && done < total) return;
+      shown = now;
+      progress(((before + done) / all) * FRAMES_SHARE, done < total ? `${left(started, done, total)}Frame ${before + done} of ${all}` : WRITING);
+    } }, { write: (chunk) => (index++ % every ? Promise.resolve() : line.write(chunk)) });
+    await line.end();
+    if (!kept) tell({ took: (performance.now() - started) / 1000 });
   } catch (error) {
-    if (!signal.aborted) cancel();
+    if (!signal.aborted) await new Promise((resolve) => setTimeout(resolve, NOTICED_MS));
+    signal.throwIfAborted();
     throw error;
   } finally {
-    signal.removeEventListener('abort', cancel);
+    fontsDone();
+    line.close();
   }
 }
 
-/** The same whatever stretch, size or frame rate the video gets. */
-const coverOf = async ({ project, sequenceId, settings: { aiNote } }: Order, signal: AbortSignal): Promise<Blob> =>
-  (await import('../editor/cover/picture')).coverPicture(project, sequenceId, project.sequences[sequenceId]!.cover!, { aiNote, signal });
+/** The finished file, with what is known about it. */
+export const madeBy = (job: Job, { width, height, frames, fps: [num, den], cover }: ExportLeft['request'], drawn: Drawn): Made => ({
+  jobId: job.id, fileName: job.fileName!, sizeBytes: job.sizeBytes ?? 0, url: job.downloadUrl ?? '', seconds: (frames * den) / num,
+  ...(width ? { width, height } : {}), ...drawn, ...(cover ? { cover } : {}),
+});
 
 /** "About 2 min left. " once that can be told. */
 function left(started: number, done: number, total: number): string {
@@ -128,8 +135,9 @@ const IN_FLIGHT = 3;
 
 /** The socket that carries the frames. Every message is answered once it is written, which sets the pace. */
 class FrameLine implements ExportSink {
-  private unanswered = 0;
-  private failure: Error | null = null;
+  /** The server answers the call itself, too: from then on the line belongs to this window. */
+  private unanswered = 1;
+  private readonly over = new AbortController();
   private readonly waiting: (() => void)[] = [];
 
   private constructor(private readonly socket: WebSocket) {
@@ -142,19 +150,26 @@ class FrameLine implements ExportSink {
     socket.onclose = () => this.fail(offline());
   }
 
-  static open(jobId: string, signal: AbortSignal): Promise<FrameLine> {
-    return new Promise((resolve, reject) => {
-      const socket = new WebSocket(socketUrl(`/api/exports/${jobId}/frames`));
-      socket.binaryType = 'arraybuffer';
-      const line = new FrameLine(socket);
-      signal.addEventListener('abort', () => line.fail(signal.reason as Error), { once: true });
-      socket.onopen = () => resolve(line);
-      line.until(() => false).catch(reject);
-    });
+  /** `from` is the first frame that will come. */
+  static async open(jobId: string, from: number, signal: AbortSignal): Promise<FrameLine> {
+    const line = new FrameLine(new WebSocket(socketUrl(`/api/exports/${jobId}/frames?${new URLSearchParams({ from: String(from), hand: HAND })}`)));
+    signal.addEventListener('abort', () => line.fail(signal.reason as Error), { once: true, signal: line.signal });
+    try {
+      await line.end();
+      return line;
+    } catch (error) {
+      line.close();
+      throw error;
+    }
+  }
+
+  /** Aborted when the server does not take any more, with the reason. */
+  get signal(): AbortSignal {
+    return this.over.signal;
   }
 
   async write(chunk: Uint8Array): Promise<void> {
-    if (this.failure) throw this.failure;
+    this.signal.throwIfAborted();
     this.socket.send(chunk as Uint8Array<ArrayBuffer>);
     this.unanswered++;
     await this.until(() => this.unanswered < IN_FLIGHT);
@@ -171,7 +186,7 @@ class FrameLine implements ExportSink {
   }
 
   private fail(error: Error): void {
-    this.failure ??= error;
+    this.over.abort(error);
     this.wake();
   }
 
@@ -181,7 +196,7 @@ class FrameLine implements ExportSink {
 
   private async until(met: () => boolean): Promise<void> {
     for (;;) {
-      if (this.failure) throw this.failure;
+      this.signal.throwIfAborted();
       if (met()) return;
       await new Promise<void>((resolve) => this.waiting.push(resolve));
     }

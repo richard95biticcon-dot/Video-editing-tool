@@ -44,6 +44,15 @@ export interface Heard {
   words: { text: string; timestamp: [number, number | null] }[];
 }
 
+/** Listens to one piece. */
+export interface Listener {
+  /** The language as a code such as "en". */
+  language: (samples: Float32Array) => Promise<string>;
+  /** Whether it can write this language down. */
+  knows: (language: string) => boolean;
+  words: (samples: Float32Array, language: string) => Promise<Heard['words']>;
+}
+
 /** Said out of nowhere on music and noise, because the films it learned from end like that. */
 const INVENTED = /^(thank you( (so|very) much)?( for watching)?|thanks for watching|please subscribe|subtitles? by .*|bedankt voor het kijken|ondertiteling .*|sous-titres? .*|untertitel .*|you)[.!]*$/i;
 
@@ -146,4 +155,23 @@ export function together(pieces: readonly TranscriptWord[][]): TranscriptWord[] 
     if (word.end - start >= 0.01) out.push({ ...word, start: round(start), end: round(word.end) });
   }
   return out;
+}
+
+/** Seconds. Of anything shorter the model often takes the language for another one. */
+const SURE = 6;
+
+/** Writes down something that was said to the app. A few words are taken to be in a language that the person `reads`. */
+export async function remark(samples: Float32Array, listener: Listener, reads: readonly string[]): Promise<TranscriptWord[]> {
+  if (isSilent(samples)) return [];
+  const long = LONGEST_PIECE * RATE;
+  const found = await listener.language(samples.slice(0, long));
+  const language = reads.includes(found) || samples.length > SURE * RATE ? found : reads.find(listener.knows) ?? found;
+  const pieces: TranscriptWord[][] = [];
+  for (let start = 0; start < samples.length; ) {
+    const rest = samples.subarray(start, start + long);
+    const piece = rest.slice(0, start + long < samples.length ? cutAt(rest) : rest.length);
+    if (!isSilent(piece)) pieces.push(wordsOf({ start: start / RATE, samples: piece, words: await listener.words(piece, language) }));
+    start += piece.length;
+  }
+  return together(pieces);
 }

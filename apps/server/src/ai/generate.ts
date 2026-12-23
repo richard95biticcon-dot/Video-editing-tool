@@ -1,5 +1,5 @@
 /** Answers "what would this cost" and "make it": picks a model, checks the request, the price and the limits, reserves a place in the library and starts the job. */
-import { facesIn, type Asset, type AssetKind, type AssetRole, type Capability, type Estimate, type EstimateRequest, type GenerateRequest, type GenerateResponse, type ModelInfo } from '@cutroom/core';
+import { facesIn, goingIn, type Asset, type AssetKind, type AssetRole, type Capability, type Estimate, type EstimateRequest, type GenerateRequest, type GenerateResponse, type ModelInfo } from '@cutroom/core';
 import { z } from 'zod';
 import { ServerError, type Services } from '../contracts';
 import { toApiError } from '../errors';
@@ -59,6 +59,8 @@ const RESULTS: Partial<Record<Capability, Result>> = {
   'text-to-video': { kind: 'video', role: 'broll', label: 'clip', fromWords: true },
   'image-to-video': { kind: 'video', role: 'broll', label: 'in motion' },
   'edit-video': { kind: 'video', label: 'edited' },
+  'outpaint-video': { kind: 'video', label: 'wider' },
+  'erase-from-video': { kind: 'video', label: 'cleared' },
   'upscale-video': { kind: 'video', label: 'enlarged' },
   'remove-video-background': { kind: 'video', label: 'cut-out' },
   'repair-video': { kind: 'video', label: 'repaired', same: true },
@@ -70,7 +72,7 @@ const RESULTS: Partial<Record<Capability, Result>> = {
   'clean-voice': { kind: 'audio', label: 'clean' },
 };
 /** What people write there is spoken or an instruction, and does not say what can be seen or heard in the result. */
-const TELLS_NOTHING = new Set<Capability>(['voiceover', 'avatar', 'edit-image', 'edit-video', 'remove-background']);
+const TELLS_NOTHING = new Set<Capability>(['voiceover', 'avatar', 'edit-image', 'edit-video', 'outpaint-video', 'erase-from-video', 'remove-background']);
 const MAX_NAME = 48;
 const MAX_DESCRIPTION = 500;
 
@@ -140,7 +142,7 @@ export class Generator {
   }
 
   async estimate(request: EstimateRequest): Promise<Estimate> {
-    const model = this.pick(request);
+    const model = await this.pick(request);
     const { reading, price } = await this.read(model, request);
     const estimate = { model: describe(model, this.options.connections.has), usd: price.usd, explain: [price.explain, ...reading.notes].join(' ') };
     try {
@@ -152,7 +154,7 @@ export class Generator {
   }
 
   async generate(request: GenerateRequest): Promise<GenerateResponse> {
-    const model = this.pick(request);
+    const model = await this.pick(request);
     if (model.inBrowser) throw new ServerError('unsupported', `${model.name} runs in the browser, not on the server.`, 'Start it from the Cutroom window. The result is added to your library like any other file.', 422);
     if (model.capability === 'clone-voice') throw new ServerError('unsupported', 'Copying a voice makes a voice, not a file.', 'Use “Copy a voice” in the voice picker (POST /api/ai/voices).', 422);
     const { reading, price } = await this.read(model, request);
@@ -164,9 +166,17 @@ export class Generator {
     });
   }
 
-  private pick({ capability, modelId }: GenerateRequest): Model {
+  private async pick(request: GenerateRequest): Promise<Model> {
+    const { capability, modelId } = request;
     const { connections, settings } = this.options;
-    return pickModel(capability, modelId, settings.value.defaults[capability], connections.has);
+    return pickModel(capability, modelId, settings.value.defaults[capability], connections.has, modelId ? 0 : await this.secondsIn(request));
+  }
+
+  /** How much of a recording goes in. */
+  private async secondsIn({ projectId, inputs, params }: GenerateRequest): Promise<number> {
+    const recording = inputs?.video ?? inputs?.audio;
+    if (!recording) return 0;
+    return goingIn(params, (await this.options.services.media.asset(projectId, recording)).duration);
   }
 
   private async read(model: Model, request: EstimateRequest): Promise<{ reading: Reading; price: Quote }> {

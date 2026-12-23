@@ -2,7 +2,7 @@
  * The project documents. The browser owns the document and sends all of it with every save; the server owns the facts
  * about the media files, and puts the two together again whenever a project is opened.
  */
-import { EDITABLE_ASSET_FIELDS, SCHEMA_VERSION, checkSequence, isId, makeId, makeProject, timelinesOf, type Asset, type Client, type CreateProjectBody, type Job, type OpenProject, type Project, type ProjectBackup, type ProjectSummary, type SaveProjectBody } from '@cutroom/core';
+import { EDITABLE_ASSET_FIELDS, SCHEMA_VERSION, checkSequence, isId, isStandIn, makeId, makeProject, timelinesOf, type Asset, type Client, type CreateProjectBody, type Job, type OpenProject, type Project, type ProjectBackup, type ProjectSummary, type SaveProjectBody } from '@cutroom/core';
 import { copyFile, link, mkdir, readdir, readFile, rename, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
@@ -301,7 +301,9 @@ export class Projects {
     for (const own of Object.values(document.assets)) {
       const record = records.get(own.id);
       if (!record) {
-        project.assets[own.id] = { ...own, files: {}, status: 'offline', error: 'Its files are no longer in the project folder. Import it again.' };
+        // What a timeline from another program shows and what was never here says itself what to do.
+        const error = isStandIn(own) && own.error ? own.error : 'Its files are no longer in the project folder. Import it again.';
+        project.assets[own.id] = { ...own, files: {}, status: 'offline', error };
         continue;
       }
       if (repair && record.trashedAt) await this.setTrashed(document.id, own.id, false);

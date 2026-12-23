@@ -21,6 +21,7 @@ import { openDub } from '../dub/work';
 import { askBackground } from '../inspector/Background';
 import { markFlaw } from '../inspector/BadSeconds';
 import { isMedia } from '../inspector/clips';
+import { askChange, canAsk, canChange } from '../inspector/doors';
 import { askNext } from '../inspector/NextShot';
 import { musicEntries } from '../musicFit';
 import { studioEntries } from '../studioVoice';
@@ -103,6 +104,8 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     clip.kind === 'video' && asset && clip.speed !== 0 && !many && { label: 'Make the bad seconds again', tone: 'ai', disabled: !canMake('image-to-video'), why: 'This needs a key. Add one in the settings.', run: () => markFlaw(clip) },
     isMedia(clip) && !!touching(track, clip) && !many && { label: 'Film a shot up to the next clip', tone: 'ai', disabled: !canMake('image-to-video'), why: 'This needs a key. Add one in the settings.', run: () => askNext(clip, true) },
     isMedia(clip) && !many && { label: 'Film on from its last picture', tone: 'ai', disabled: !canMake('image-to-video'), why: 'This needs a key. Add one in the settings.', run: () => askNext(clip, false) },
+    canAsk(clip) && !many && { label: 'Paint beyond the edges', tone: 'ai', disabled: !canChange(clip, 'wider'), why: 'This needs a key. Add one in the settings.', run: () => askChange(clip, 'wider') },
+    canAsk(clip) && !many && { label: 'Take something out', tone: 'ai', disabled: !canChange(clip, 'erase'), why: 'This needs a key. Add one in the settings.', run: () => askChange(clip, 'erase') },
     isMedia(clip) && { label: 'Background sound', tone: 'ai', run: () => askBackground(ids) },
     !!clip.line && !many && { label: 'Say this line differently', tone: 'ai', run: () => openDub({ clipId: clip.id }) },
     { label: 'Ask the AI about this clip', tone: 'ai', run: () => askCopilot('') },

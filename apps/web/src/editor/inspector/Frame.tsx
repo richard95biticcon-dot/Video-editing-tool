@@ -6,6 +6,7 @@ import { pickColor } from '../../state/view';
 import { Button, IconButton, Tip } from '../../ui';
 import { propertyEdits, setProperty, useProperty, valueNow } from '../properties';
 import { groundFor, isMedia, restingBox } from './clips';
+import { WiderDoor } from './doors';
 import { Actions, ChoiceRow, ColorRow, PairRow, SelectRow, SliderRow, ToggleRow, resettable, useSource, type Bind, type PairItem } from './fields';
 import css from './inspector.module.css';
 import { InsideGroup, MASK, MASK_NAMES, MaskGroup, OnPicture } from './Mask';
@@ -212,6 +213,7 @@ function BackdropGroup({ clips }: { clips: Clip[] }) {
       {type === 'blur' && <SliderRow clips={clips} path="backdrop.blur" label="Blur" min={0} max={200} step={1} unit="px" />}
       {type === 'blur' && <SliderRow clips={clips} path="backdrop.dim" label="Darken" words="dim" min={0} max={1} {...percent} />}
       {type === 'color' && <ColorRow clips={clips} path="backdrop.color" label="Colour" />}
+      <WiderDoor clips={clips} />
     </Group>
   );
 }

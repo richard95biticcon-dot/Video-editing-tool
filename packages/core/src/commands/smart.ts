@@ -1,9 +1,8 @@
 /** Edits that would take a person many small steps. They are still plain edits: visible, undoable and adjustable afterwards. */
 import { z } from 'zod';
 import { beatFrames } from '../beats';
-import { clipSource, facesKnown } from '../faces';
 import { jumpsOn, NEAR, smoothable } from '../jumps';
-import { reframe } from '../reframe';
+import { bothParts } from '../pieces';
 import { clipEnd, handles, splitClip, trimHead, trimTail } from '../timeline';
 import { makeTransition } from '../transitions';
 import { audibleClips, fillerRanges, mergeRanges, pauseRanges, sentences, timelineWords } from '../transcripts';
@@ -60,41 +59,14 @@ export const smartCommands = [
   }),
 
   command({
-    name: 'auto_reframe', title: 'Auto reframe', group: 'clip',
-    description: 'Keeps the person in shot when footage is wider or taller than the frame, by panning to follow the face. Uses the face track measured on the media (analyze_media tool). Works on video clips with fit "cover".',
-    input: z.object({ clipIds: z.array(z.string()).optional().describe('Omit for every video clip on the sequence.'), subject: z.number().int().min(0).max(5).default(0).describe('0 = most prominent face, 1 = the next.'), zoom: z.number().min(1).max(3).default(1) }),
-    run(ctx, input) {
-      const targets = input.clipIds ? input.clipIds.map((id) => ctx.clip(id)) : ctx.editableTracks().flatMap((track) => track.clips.filter((c) => c.kind === 'video' && !c.front).map((clip) => ({ track, clip })));
-      let done = 0;
-      const missing = new Set<string>();
-      for (const { clip } of targets) {
-        const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
-        if (!asset || clip.kind !== 'video') continue;
-        if (!facesKnown(asset, [clipSource(clip, ctx.fps)])) { missing.add(`${asset.id} (${asset.name})`); continue; }
-        const keys = reframe(clip, asset, ctx.seq, { subject: input.subject, zoom: input.zoom });
-        clip.fit = 'cover';
-        clip.transform.scale = input.zoom;
-        for (const axis of ['x', 'y'] as const) {
-          const track = keys[axis];
-          delete clip.keyframes[`transform.${axis}`];
-          clip.transform[axis] = track[0]?.v ?? 0;
-          if (track.length > 1) clip.keyframes[`transform.${axis}`] = track;
-        }
-        done++;
-      }
-      if (!done) throw new CommandError(missing.size ? `No face data for ${[...missing].join(', ')}.` : 'There are no video clips to reframe.', missing.size ? 'Run the analyze_media tool on it first, or frame it by hand with set_clip x and y.' : '');
-      if (missing.size) ctx.note(`Skipped media without face data: ${[...missing].join(', ')}.`);
-      return { reframed: done };
-    },
-  }),
-
-  command({
     name: 'punch_ins', title: 'Punch-ins', group: 'clip',
     description: 'Alternates a slightly tighter crop from one talking-head cut to the next, which hides jump cuts and keeps a static shot alive. With splitSentences it also cuts at sentence starts to create the changes.',
     input: z.object({ clipIds: z.array(z.string()).optional(), strength: z.number().min(0.2).max(2).default(1), splitSentences: z.boolean().default(false), minSeconds: z.number().min(0.5).max(20).default(2.5) }),
     run(ctx, input) {
-      const targets = audibleClips(ctx.project, ctx.seq).filter(({ clip, track }) => clip.kind === 'video' && ctx.canEdit(track) && (!input.clipIds || input.clipIds.includes(clip.id)));
-      if (!targets.length) throw new CommandError('No talking video clips found.', 'Punch-ins need video clips with audible sound.');
+      const speaking = audibleClips(ctx.project, ctx.seq).filter(({ clip, track }) => clip.kind === 'video' && ctx.canEdit(track) && (!input.clipIds || input.clipIds.includes(clip.id)));
+      // A picture that shares the frame with another one would grow over it.
+      const targets = speaking.filter(({ clip, track }) => !bothParts(ctx.seq, { clip, track, index: 0 }).over);
+      if (!targets.length) throw new CommandError(speaking.length ? 'Every talking clip here shows two pictures at once.' : 'No talking video clips found.', speaking.length ? 'Punch-ins are for clips that fill the frame by themselves.' : 'Punch-ins need video clips with audible sound.');
       if (input.splitSentences) {
         const wanted = new Set(targets.map((t) => t.clip.id));
         const starts = sentences(timelineWords(ctx.project, ctx.seq, ctx.transcripts).filter((w) => wanted.has(w.clipId))).map((s) => s.start);

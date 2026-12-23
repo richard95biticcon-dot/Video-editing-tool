@@ -42,7 +42,7 @@ const DOCUMENTS: [magic: string, what: string, hint: string][] = [
   ['PK\x03\x04', 'a ZIP archive or an office document', 'Unpack it and import the files inside.'],
   ['Rar!', 'a RAR archive', 'Unpack it and import the files inside.'],
   ['7z\xbc\xaf', 'a 7-Zip archive', 'Unpack it and import the files inside.'],
-  ['\x1f\x8b', 'a compressed file or an editing project', 'Export the finished media from the program that made it.'],
+  ['\x1f\x8b', 'a compressed file or an editing project', 'Export the finished media from the program that made it, or the timeline: Premiere Pro writes one that opens here with File, Export, Final Cut Pro XML.'],
   ['MZ', 'a program', 'Only media can be imported.'],
   ['\x7fELF', 'a program', 'Only media can be imported.'],
   ['FUJIFILMCCD', 'a camera RAW photo', 'Export it as JPEG, PNG or TIFF first.'],

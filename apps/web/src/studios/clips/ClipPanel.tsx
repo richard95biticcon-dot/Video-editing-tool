@@ -131,15 +131,15 @@ function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; ma
 
 function reshape(seq: Sequence, name: string, aspect: '9:16' | '4:5' | '1:1' | '16:9'): void {
   const { width, height } = ASPECTS[aspect]!;
-  const split = seq.tracks.some((t) => t.role === 'broll' && t.clips.some((c) => c.linkId && c.crop.left + c.crop.right > 0));
+  const pairs = seq.tracks.some((t) => t.role === 'broll' && t.clips.some((c) => c.linkId && c.crop.left + c.crop.right > 0));
+  // Whoever is speaking sits somewhere else in a frame of another shape, and two people may fit into it side by side.
+  const { assets } = getProject();
+  const people = allClips(seq).some(({ clip, track }) => track.role === 'main' && clip.fit === 'cover' && clip.assetId && facesKnown(assets[clip.assetId]!, [clipSource(clip, seq.fps)]));
   const done = runTogether(`Make a ${aspect} version`, (o) => {
     run('duplicate_sequence', { sequenceId: seq.id, aspect, name: `${name} ${aspect}` }, o);
-    // Whoever is speaking sits somewhere else in a frame of another shape.
-    const { assets } = getProject();
-    const people = allClips(seq).some(({ clip, track }) => track.role === 'main' && clip.fit === 'cover' && clip.assetId && facesKnown(assets[clip.assetId]!, [clipSource(clip, seq.fps)]));
-    if (people) run('auto_reframe', {}, o);
+    if (people) run('auto_reframe', pairs ? { both: true } : {}, o);
   });
-  if (done && split) toast('The two pictures were cut for the old shape.', { detail: `Check how they sit in ${width} x ${height}, and change their crop in the editor.` });
+  if (done && pairs && !people) toast('The two pictures were cut for the old shape.', { detail: `Check how they sit in ${width} x ${height}, and change their crop in the editor.` });
 }
 
 function Part({ title, side, children }: { title: string; side?: ReactNode; children: ReactNode }) {

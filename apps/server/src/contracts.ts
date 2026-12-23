@@ -72,8 +72,8 @@ export interface Jobs {
 export type NewMedia =
   | { path: string; move?: boolean }
   | { bytes: Uint8Array; ext: string }
-  /** Vendor CDN link. Fetched by the server with size and time limits; private addresses are refused. */
-  | { url: string; headers?: Record<string, string> };
+  /** Vendor CDN link. Fetched by the server with size and time limits; private addresses are refused. `soundOf`: path of a film whose sound takes the place of its own. */
+  | { url: string; headers?: Record<string, string>; soundOf?: string };
 
 export interface PreparedFile {
   path: string;

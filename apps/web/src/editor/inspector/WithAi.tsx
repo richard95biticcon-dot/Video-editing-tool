@@ -1,8 +1,9 @@
 /** Everything the AI can do with what is selected, and how it was made if the AI made it. */
 import { canReplace, exactFps, isMadeByAi, type Asset, type AssetKind, type AssetRole, type Capability, type Clip } from '@cutroom/core';
 import { ArrowUp, Undo2 } from 'lucide-react';
-import { useMemo, useState, type KeyboardEvent } from 'react';
+import { useMemo, useState, type ComponentType, type KeyboardEvent } from 'react';
 import { followPeople } from '../../ai/actions';
+import { CHANGES, SUFFIX } from '../../ai/beyond';
 import { CAPABILITY_NAMES, useModels, type Made, type MakeRequest } from '../../ai/generate';
 import { AssetSlot, MakeButton, NeedsKey, priceTag, useModel } from '../../kit';
 import { ago, money } from '../../lib/format';
@@ -15,7 +16,7 @@ import { Button, Dialog, IconButton, Input } from '../../ui';
 import { BackgroundSound } from './Background';
 import { BadSeconds } from './BadSeconds';
 import { KIND_NAMES, assetOf, isMedia } from './clips';
-import { ChoiceRow, SliderRow, plain } from './fields';
+import { ChoiceRow, SliderRow, ToggleRow, plain } from './fields';
 import { MakeForm, Making, type Words } from './MakeForm';
 import css from './making.module.css';
 import { NextShot } from './NextShot';
@@ -23,6 +24,8 @@ import { QuickJob } from './QuickJob';
 import { follow, swapIn, swapSound, useStartedJob, whenMade } from './remake';
 import { aimAt, nameAfter, requestAgain, shapeLike } from './requests';
 import { Group, Part, Section } from './section';
+import { TakeOut } from './TakeOut';
+import { Wider } from './Wider';
 
 export interface Task {
   id: string;
@@ -47,7 +50,7 @@ const TASKS: Task[] = [
     does: { image: 'remove-background', video: 'remove-video-background' },
   },
   {
-    id: 'change', title: 'Change what it shows', short: 'changing the picture', words: 'restyle edit relight extend outpaint replace remove object style transfer', action: 'Change it', suffix: 'changed',
+    id: 'change', title: 'Change what it shows', short: 'changing the picture', words: 'restyle edit relight replace style transfer', action: 'Change it', suffix: 'changed',
     about: 'Say what should be different. Everything else stays as it is.',
     does: { image: 'edit-image', video: 'edit-video' },
     prompt: {
@@ -67,6 +70,16 @@ const TASKS: Task[] = [
         ],
       },
     },
+  },
+  {
+    id: 'erase', title: 'Take something out', short: 'taking things out', words: 'remove object erase eraser inpaint person logo watermark sign cable microphone reflection clean plate magic', action: 'Take it out', suffix: SUFFIX.erase,
+    about: 'One thing goes, and its place shows what is behind it.',
+    does: CHANGES.erase,
+  },
+  {
+    id: 'wider', title: 'Paint beyond the edges', short: 'painting beyond the edges', words: 'outpaint extend expand uncrop widen wider fill the frame black bars reframe generative surroundings', action: 'Paint the rest', suffix: SUFFIX.wider,
+    about: 'Fills the frame with more of the scene, so that nothing has to be cut off.',
+    does: CHANGES.wider,
   },
   {
     id: 'stretch', title: 'Make the bad seconds again', short: 'new shots for bad seconds', words: 'regenerate only part of a clip fix repair glitch artifact morph hand face wrong redo inpaint in between end frame', action: 'Make them again', suffix: 'mended',
@@ -102,6 +115,15 @@ const TASKS: Task[] = [
   },
 ];
 
+export interface TaskProps {
+  task: Task;
+  capability: Capability;
+  clip: Clip;
+  asset: Asset;
+}
+/** Those that need more than words. */
+const OWN: Partial<Record<string, ComponentType<TaskProps>>> = { stretch: BadSeconds, wider: Wider, erase: TakeOut };
+
 const list = (names: string[]): string => names.join(', ').replace(/, ([^,]*)$/, ' and $1');
 const sentence = (text: string): string => text[0]!.toUpperCase() + text.slice(1);
 
@@ -123,7 +145,10 @@ export function AiSection({ clips }: { clips: Clip[] }) {
     <Section id="ai" title="Do it with AI" words="generate copilot" ai summary={made ? 'Made with AI' : undefined}>
       <Ask clips={clips} />
       {clip && made && <Origin key={clip.id} clip={clip} asset={made} />}
-      {clip && asset && fitting.map(({ task, capability, ready }) => ready && (task.id === 'stretch' ? <BadSeconds key={`${clip.id} ${task.id}`} task={task} clip={clip} asset={asset} /> : <TaskGroup key={`${clip.id} ${task.id}`} task={task} capability={capability} clip={clip} asset={asset} />))}
+      {clip && asset && fitting.map(({ task, capability, ready }) => {
+        const Form = OWN[task.id] ?? TaskGroup;
+        return ready && <Form key={`${clip.id} ${task.id}`} task={task} capability={capability} clip={clip} asset={asset} />;
+      })}
       {clip && isMedia(clip) && films && <NextShot key={`${clip.id} next`} clip={clip} />}
       {clips.every(isMedia) && <BackgroundSound clips={clips} />}
       {filmed && <Follow clips={clips} />}
@@ -174,7 +199,7 @@ function Ask({ clips }: { clips: Clip[] }) {
 /** Media with these gets its own shape again, not that of the video. */
 const KEEPS_SHAPE = new Set<Capability>(['edit-image', 'edit-video']);
 
-function TaskGroup({ task, capability, clip, asset }: { task: Task; capability: Capability; clip: Clip; asset: Asset }) {
+function TaskGroup({ task, capability, clip, asset }: TaskProps) {
   const fps = useSequence((s) => s.fps);
   const [voiceId, setVoiceId] = useState<string | null>(null);
   const model = useModel(capability, null);
@@ -216,14 +241,17 @@ const PEOPLE = [{ value: '0', label: 'Main', title: 'Whoever talks, or is closes
 export function Follow({ clips, why }: { clips?: Clip[]; why?: string | undefined }) {
   const [zoom, setZoom] = useState(1);
   const [person, setPerson] = useState('0');
+  const [both, setBoth] = useState(true);
+  const talk = person === '0';
   return (
     <QuickJob
-      id={clips ? 'ai.follow' : 'jobs.follow'} title="Follow people" words="auto reframe track face pan crop" summary="Free" why={why} action="Follow people"
-      about="Pans with whoever is in the picture, so that they stay in the frame. The one who is talking comes first."
-      work={() => followPeople({ zoom, subject: Number(person), ...(clips ? { clipIds: clips.map((c) => c.id) } : {}) })}
+      id={clips ? 'ai.follow' : 'jobs.follow'} title="Follow people" words="auto reframe track face pan crop speaker split" summary="Free" why={why} action="Follow people"
+      about={`Pans with whoever is in the picture, so that they stay in the frame. The one who is talking comes first${talk && both ? ', and two who talk to each other share it' : ''}.`}
+      work={() => followPeople({ zoom, subject: Number(person), both: talk && both, ...(clips ? { clipIds: clips.map((c) => c.id) } : {}) })}
     >
       <SliderRow label="Closer" words="zoom" min={1} max={2.5} limits={[1, 3]} scale={100} unit="%" neutral={1} property={plain<number>(zoom, setZoom, () => {})} />
       <ChoiceRow label="Person" words="subject face" options={PEOPLE} property={plain<string>(person, setPerson, () => {})} />
+      {talk && <ToggleRow label="Show both" words="both split stack conversation" title="While two people talk at once or take quick turns, each of them gets half of the frame" property={plain<boolean>(both, setBoth, () => {})} />}
     </QuickJob>
   );
 }
@@ -232,7 +260,7 @@ export function Follow({ clips, why }: { clips?: Clip[]; why?: string | undefine
 // Media the AI made
 
 /** Results that replaced something, which can come back. */
-const EDITS = new Set<string>(['edit-image', 'remove-background', 'upscale-image', 'edit-video', 'upscale-video', 'remove-video-background', 'lipsync', 'clean-voice'] satisfies Capability[]);
+const EDITS = new Set<string>(['edit-image', 'remove-background', 'upscale-image', 'edit-video', 'outpaint-video', 'erase-from-video', 'upscale-video', 'remove-video-background', 'lipsync', 'clean-voice'] satisfies Capability[]);
 
 function Origin({ clip, asset }: { clip: Clip; asset: Asset }) {
   const ai = asset.ai!;

@@ -1,10 +1,11 @@
 /** The takes that stay with a clip: going through them, giving it others, and what was made for it. */
-import { canReplace, clipEnd, findClip, type Clip } from '@cutroom/core';
+import { canReplace, clipEnd, findClip, lieFull, type Clip } from '@cutroom/core';
 import type { Made } from '../ai/generate';
 import { targets } from '../editor/actions';
+import { groundFor } from '../editor/inspector/clips';
 import { pickAssets } from '../kit';
 import { toast } from '../state/app';
-import { getProject, getSequence, run, type RunOptions } from '../state/project';
+import { getProject, getSequence, run, runTogether, type RunOptions } from '../state/project';
 import { currentFrame, seek } from '../state/transport';
 
 const clipOf = (clipId: string): Clip | undefined => findClip(getSequence(), clipId)?.clip;
@@ -47,14 +48,27 @@ export async function addTakes(clipId: string): Promise<void> {
 // ---------------------------------------------------------------------------------------------------------------------
 // What was made for a clip
 
+/** Shows a version that was painted to fill the frame. All of it is seen: what moved, enlarged or cut the one before is over. One step, or part of a larger one. */
+export function chooseWhole(clipId: string, assetId: string, how: RunOptions = {}): boolean {
+  const show = (options: RunOptions & { strict: true }) => {
+    run('keep_take', { assetId, clipIds: [clipId] }, options);
+    const clip = clipOf(clipId)!;
+    run('set_clip', { clipIds: [clipId], ...lieFull(clip, getProject().assets[assetId]!, groundFor(getSequence(), clip)) }, options);
+  };
+  if (!how.group) return runTogether('Paint beyond the edges', (one) => show({ ...how, ...one }));
+  show({ ...how, strict: true });
+  return true;
+}
+
 /**
  * Gives a clip a new version of something it shows, and shows it, unless somebody chose another take in the meantime. The version stays with the
- * clip when that is undone. Null when the clip is gone or was given other media.
+ * clip when that is undone. Null when the clip is gone or was given other media. `whole`: it was painted to fill the frame.
  */
-export function giveVersion(clipId: string, before: string, made: string, how?: RunOptions): 'shown' | 'kept' | null {
+export function giveVersion(clipId: string, before: string, made: string, { whole, ...how }: RunOptions & { whole?: boolean | undefined } = {}): 'shown' | 'kept' | null {
   const clip = clipOf(clipId);
   if (!clip || (clip.assetId !== before && !clip.takes?.some((t) => t.assetId === before)) || !run('join_takes', { clipId, assetIds: [made] }, how)) return null;
-  return clip.assetId === before && run('keep_take', { assetId: made, clipIds: [clipId] }, how) ? 'shown' : 'kept';
+  if (clip.assetId !== before) return 'kept';
+  return (whole ? chooseWhole(clipId, made, how) : run('keep_take', { assetId: made, clipIds: [clipId] }, how)) ? 'shown' : 'kept';
 }
 
 /** Several versions that were ordered for one place stay with the clip there, already while they are being made. */

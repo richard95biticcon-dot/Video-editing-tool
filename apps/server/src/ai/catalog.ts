@@ -1,5 +1,5 @@
 /** Everything the app can make, and with which service. Models live beside the code that talks to their vendor, in vendors/. */
-import type { Capability, ModelInfo, ProviderId } from '@cutroom/core';
+import { suitedFor, type Capability, type ModelInfo, type ProviderId } from '@cutroom/core';
 import { ServerError } from '../contracts';
 import type { Model, Vendor } from './model';
 import { elevenlabs } from './vendors/elevenlabs';
@@ -26,6 +26,8 @@ const ORDER: Record<Capability, ProviderId[]> = {
   'text-to-video': VIDEO,
   'image-to-video': VIDEO,
   'edit-video': VIDEO,
+  'outpaint-video': ['fal'],
+  'erase-from-video': ['fal'],
   'upscale-video': VIDEO,
   'remove-video-background': ['fal', 'hedra', 'heygen'],
   'repair-video': ['local'],
@@ -50,8 +52,8 @@ const SORTED = MODELS.toSorted((a, b) => rank(a) - rank(b));
 export type Connected = (provider: ProviderId) => boolean;
 
 const info = (model: Model, available: boolean): ModelInfo => {
-  const { id, provider, capability, name, about, tier, isDefault, needsPrompt, inputs, params, price, free, inBrowser, script } = model;
-  return { id, provider, capability, name, about, tier, ...(isDefault && { isDefault }), needsPrompt, inputs, params, price, available, ...(free && { free }), ...(inBrowser && { inBrowser }), ...((script || capability === 'voiceover') && { script: true }) };
+  const { id, provider, capability, name, about, tier, isDefault, needsPrompt, inputs, limits, params, price, free, inBrowser, script } = model;
+  return { id, provider, capability, name, about, tier, ...(isDefault && { isDefault }), needsPrompt, inputs, ...(limits && { limits }), params, price, available, ...(free && { free }), ...(inBrowser && { inBrowser }), ...((script || capability === 'voiceover') && { script: true }) };
 };
 export const isAvailable = (model: Model, connected: Connected): boolean => Boolean(model.free) || connected(model.provider);
 export const describe = (model: Model, connected: Connected): ModelInfo => info(model, isAvailable(model, connected));
@@ -62,8 +64,8 @@ export const listModels = (connected: Connected, capability?: Capability): Model
 export const findModel = (id: string): Model | undefined => MODELS.find((m) => m.id === id);
 export const vendorOf = (provider: ProviderId): Vendor | undefined => VENDORS.find((v) => v.id === provider);
 
-/** The model somebody asked for, or their favourite, or the best one that can run right now. */
-export function pickModel(capability: Capability, wanted: string | undefined, favourite: string | undefined, connected: Connected): Model {
+/** The model somebody asked for, or their favourite, or the best one that can run right now and takes a recording of so many seconds. */
+export function pickModel(capability: Capability, wanted: string | undefined, favourite: string | undefined, connected: Connected, seconds = 0): Model {
   const fitting = SORTED.filter((m) => m.capability === capability);
   if (wanted) {
     const model = fitting.find((m) => m.id === wanted);
@@ -72,7 +74,8 @@ export function pickModel(capability: Capability, wanted: string | undefined, fa
     throw new ServerError('not_found', other ? `${other.name} cannot do this.` : `There is no model called “${wanted}”.`, `Use one of: ${fitting.map((m) => m.id).join(', ')}.`, 404);
   }
   const runs = (m: Model) => isAvailable(m, connected) && Boolean(m.run ?? m.listen);
-  const best = fitting.find((m) => m.id === favourite && runs(m)) ?? fitting.find(runs) ?? fitting[0];
+  const able = fitting.filter(runs).toSorted((a, b) => Number(b.id === favourite) - Number(a.id === favourite));
+  const best = suitedFor(able, seconds) ?? fitting[0];
   if (!best) throw new ServerError('unsupported', 'Nothing here can do this yet.', undefined, 404);
   return best;
 }

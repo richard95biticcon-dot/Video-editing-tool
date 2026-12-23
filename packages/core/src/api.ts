@@ -204,13 +204,16 @@ export interface ShelfUse {
 // POST   /api/projects/:id/assets?name=&path=&role=&binId=   raw file body -> ImportResult
 //        "path" is the relative folder path of a dropped folder; bins are created to match it.
 // POST   /api/projects/:id/assets/url    { url, name?, role?, binId? } -> ImportResult       a file, a sharing link, or the feed of a podcast
-// POST   /api/projects/:id/assets/link   { path } -> ImportResult       links a file or folder on this computer without copying it
+// POST   /api/projects/:id/assets/link   { path, into? } -> ImportResult links a file or folder on this computer without copying it.
+//        "into" names a folder of the library, which is made when there is none
+// POST   /api/projects/:id/assets/look   LookBody -> FilesThere          which files that somebody misses are on this computer. Imports nothing
 // GET    /media/:projectId/:assetId/:file                               Range requests supported
 // POST   /api/projects/:id/assets/:assetId/analyze { what: AnalysisKind[] } -> { job }
 // PUT    /api/projects/:id/assets/:assetId/faces   FaceTrack -> { asset }     located in the browser
 // GET    /api/projects/:id/assets/:assetId/transcript -> Transcript
 // PUT    /api/projects/:id/assets/:assetId/transcript   Transcript -> { asset }
 // POST   /api/projects/:id/assets/:assetId/retry -> { asset }            runs the import steps again
+// POST   /api/projects/:id/assets/:assetId/relink { path } -> { asset }  a linked file lies somewhere else now. What is known about it stays
 // POST   /api/projects/:id/assets/:assetId/cutout?name=   raw mp4 body   a grayscale H.264 matte made in the browser, same
 //        size, length and frame times as the picture -> ImportResult: a new asset with the same picture, now see-through.
 //        &from=&to= (seconds): only this part was cut out, and one empty frame stands for all before it, one for the rest
@@ -278,6 +281,27 @@ export interface ImportResult {
   skipped: { name: string; reason: string }[];
   /** The address was the feed of a podcast. Nothing is imported before somebody chooses from it. */
   feed?: Feed;
+  /** Timelines of other programs that were among the files. The browser opens them. */
+  timelines?: TimelineFile[];
+}
+
+export interface TimelineFile {
+  name: string;
+  text: string;
+}
+
+export interface LookBody {
+  /** Where another program had files. Addresses of other computers are passed over. */
+  paths?: string[];
+  /** A folder to look through, with everything that lies in it, for files with these names. */
+  folder?: string;
+  names?: string[];
+}
+
+export interface FilesThere {
+  files: { name: string; path: string }[];
+  /** The folder holds so much that not all of it was looked through. */
+  cutShort?: true;
 }
 
 export type AnalysisKind = 'silence' | 'scenes' | 'loudness' | 'beats' | 'repeats' | 'voice';
@@ -398,6 +422,8 @@ export type Capability =
   | 'text-to-video'
   | 'image-to-video'
   | 'edit-video'
+  | 'outpaint-video'
+  | 'erase-from-video'
   | 'upscale-video'
   | 'remove-video-background'
   | 'repair-video'
@@ -439,6 +465,12 @@ export interface ModelInfo {
   /** The prompt is what will be said, word for word. True for every voiceover model and for presenters that read a text. */
   script?: boolean;
   inputs: { required: ModelInput[]; optional: ModelInput[]; maxReferences?: number };
+  limits?: {
+    /** Characters. */
+    prompt?: number;
+    /** Shortest and longest video or sound that may go in, in seconds. */
+    length?: [min: number, max: number];
+  };
   params: ModelParam[];
   /** `usd` per unit. null when the vendor does not publish it. */
   price: { unit: 'image' | 'second' | 'minute' | 'hour' | 'thousand characters' | 'item' | 'megapixel'; usd: number; note?: string } | null;
@@ -656,15 +688,18 @@ export interface SpendSummary {
 // Export
 //
 // 1. POST /api/projects/:id/exports StartExportBody -> { job }
-// 2. WebSocket /api/exports/:jobId/frames   one binary message per frame, in order, answered with ExportAck so memory stays flat
+// 2. WebSocket /api/exports/:jobId/frames   one binary message per frame, in order, answered with ExportAck so memory stays flat.
+//                                           The call itself is answered as well, once the line belongs to this window
 // 3. PUT  /api/exports/:jobId/audio         WAV body (skipped when hasAudio is false)
 //    PUT  /api/exports/:jobId/cover         JPG body (only when cover is true)
 // 4. POST /api/exports/:jobId/finish -> { job }   the job turns "done" and gets downloadUrl
 //
 // One that came with an `order` outlives the window that draws it: a reload, a crash, a restart of the server. A window begins with it, or goes
-// on with it, by asking what is left to do.
-//    POST /api/exports/:jobId/carry-on -> ExportLeft      also after a failure
-//    WebSocket /api/exports/:jobId/frames?from=<kept>     without "from" everything is drawn anew
+// on with it, by asking what is left to do. `hand` says who draws, because another version of the app or another browser may draw a little
+// differently: what one hand has begun, another begins anew.
+//    POST /api/exports/:jobId/carry-on { hand } -> ExportLeft             also after a failure
+//    WebSocket /api/exports/:jobId/frames?from=<kept>&hand=<hand>         without "from" everything is drawn anew
+//    POST /api/exports/:jobId/give-up { message, hint? } -> { job }       the window could not draw it. What has arrived stays
 
 export type ExportFormat = 'mp4' | 'mov' | 'webm' | 'gif' | 'png' | 'wav' | 'mp3';
 
@@ -709,6 +744,8 @@ export interface ExportLeft {
   order: unknown;
   /** Frames that are written for good. The next one is the first to send. */
   kept: number;
+  /** How many windows have begun at that frame and got no further. */
+  tries: number;
   /** Whether they have arrived. */
   sound: boolean;
   cover: boolean;
@@ -721,6 +758,18 @@ export interface ExportAck {
 }
 
 /** GET /api/projects/:id/exports -> Job[]  (finished exports, newest first)      GET /api/exports/:jobId/{file,subtitles,cover} */
+
+/**
+ * POST /api/projects/:id/exports/remove { jobIds } -> RemovedExports       finished exports and pages, with their files. A file that somebody
+ * has changed since, or that a project plays as footage, stays.
+ */
+export interface RemovedExports {
+  removed: string[];
+  /** What is still there, and why. Captions and covers are listed by themselves when only they stay. */
+  left: { jobId: string; fileName: string; reason: string }[];
+  /** Bytes. */
+  freed: number;
+}
 
 // ---------------------------------------------------------------------------------------------------------------------
 // A page to show to somebody: finished exports in one HTML file that needs neither internet nor this server

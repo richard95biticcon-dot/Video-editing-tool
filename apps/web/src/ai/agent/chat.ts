@@ -24,7 +24,7 @@ import { call, titleOf, toolbox } from './toolbox';
 // What the person sees
 
 export type Item = { id: number } & (
-  | { type: 'person'; text: string; assetIds: string[]; /** Typed while a reply was being worked on. */ waiting?: boolean }
+  | { type: 'person'; text: string; assetIds: string[]; /** Written down by a speech model, and sent unread. */ spoken?: boolean; /** Typed while a reply was being worked on. */ waiting?: boolean }
   | { type: 'text'; text: string }
   /** A short word on what is going on, between two steps. */
   | { type: 'note'; text: string }
@@ -138,9 +138,10 @@ let mind: Mind | null = null;
 interface Message {
   text: string;
   assetIds: string[];
+  spoken?: boolean;
 }
 
-const words = ({ text, assetIds }: Message): string => [text, assetIds.length ? `Files that came with this message:\n${assetIds.map(describeFile).join('\n')}` : ''].filter(Boolean).join('\n\n');
+const words = ({ text, assetIds, spoken }: Message): string => [text, spoken ? '(Spoken. A small speech model wrote it down, so a word that makes no sense here is another one that sounds like it.)' : '', assetIds.length ? `Files that came with this message:\n${assetIds.map(describeFile).join('\n')}` : ''].filter(Boolean).join('\n\n');
 
 /** Puts what the person wrote in front of Claude, with the state of the editor at that moment. */
 function tell(messages: Message[], before: Item[]): void {
@@ -188,8 +189,8 @@ export async function answerLesson(id: number, rule: string | null): Promise<voi
 let plan: ((yes: boolean, wish?: string) => void) | null = null;
 export const answerPlan = (yes: boolean): void => plan?.(yes);
 
-export function send(text: string, assetIds: string[] = []): void {
-  const message = { text: text.trim(), assetIds };
+export function send(text: string, assetIds: string[] = [], spoken = false): void {
+  const message: Message = { text: text.trim(), assetIds, ...(spoken ? { spoken } : {}) };
   if (!message.text && !assetIds.length) return;
   if (plan) {
     // Whatever is written while a plan is open is about the plan.

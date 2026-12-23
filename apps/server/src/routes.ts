@@ -26,6 +26,8 @@ const newProject = z.object({ name: z.string().max(300), kind: z.enum(['ad', 'cl
 const label = z.object({ name: z.string().trim().min(1).max(120), note: z.string().trim().max(2000).optional() });
 const savedProject = z.object({ rev: z.number().int(), project: z.looseObject({}) });
 const download = z.object({ url: z.string().max(8000), name: z.string().max(1000).optional(), role: role.optional(), binId: binId.optional() });
+const onDisk = z.object({ path: z.string().max(4000), into: z.string().max(300).optional() });
+const look = z.object({ paths: z.array(z.string().max(4000)).max(10_000).optional(), folder: z.string().max(4000).optional(), names: z.array(z.string().max(1000)).max(20_000).optional() });
 const analysis = z.object({ what: z.array(z.enum(['silence', 'scenes', 'loudness', 'beats', 'repeats', 'voice'] satisfies AnalysisKind[])).min(1) });
 const faces = z.object({ interval: z.number().positive(), ranges: z.array(z.object({ start: seconds, end: seconds })).max(1000).optional(), samples: z.array(z.array(z.object({ x: share, y: share, w: share, h: share, talk: z.number().optional() }))) });
 
@@ -51,7 +53,7 @@ async function heard<T>(body: Readable, work: Promise<T>): Promise<T> {
   }
 }
 
-export function apiRoutes({ projects, clients, packer, media, intake, layers, importer, analyzer, exporter, pages, jobs, library, config }: MediaServices): Hono<Env> {
+export function apiRoutes({ projects, clients, packer, media, intake, layers, importer, analyzer, exporter, pages, remover, jobs, library, config }: MediaServices): Hono<Env> {
   const app = new Hono<Env>();
   const one = '/projects/:id/assets/:assetId';
   const ids = (c: Context): [projectId: string, assetId: string] => [c.req.param('id')!, c.req.param('assetId')!];
@@ -92,7 +94,12 @@ export function apiRoutes({ projects, clients, packer, media, intake, layers, im
     return c.json(await heard(c.env.incoming, intake.upload(c.req.param('id'), c.env.incoming, arrival)));
   });
   app.post('/projects/:id/assets/url', async (c) => c.json(await intake.url(c.req.param('id'), await read(c, download))));
-  app.post('/projects/:id/assets/link', async (c) => c.json(await intake.link(c.req.param('id'), (await read(c, z.object({ path: z.string().max(4000) }))).path)));
+  app.post('/projects/:id/assets/link', async (c) => {
+    const { path, into } = await read(c, onDisk);
+    return c.json(await intake.link(c.req.param('id'), path, into));
+  });
+  app.post('/projects/:id/assets/look', async (c) => c.json(await intake.look(await read(c, look))));
+  app.post(`${one}/relink`, async (c) => c.json({ asset: await importer.relink(...ids(c), (await read(c, onDisk)).path) }));
   app.post(`${one}/analyze`, async (c) => c.json({ job: await analyzer.start(...ids(c), (await read(c, analysis)).what) }));
   app.put(`${one}/faces`, async (c) => {
     const found = await read(c, faces);
@@ -121,6 +128,7 @@ export function apiRoutes({ projects, clients, packer, media, intake, layers, im
 
   app.get('/projects/:id/exports', async (c) => c.json(await exporter.list(c.req.param('id'))));
   app.post('/projects/:id/exports', async (c) => c.json({ job: await exporter.start(c.req.param('id'), await read(c, z.unknown())) }));
+  app.post('/projects/:id/exports/remove', async (c) => c.json(await remover.remove(c.req.param('id'), (await read(c, z.object({ jobIds: z.array(z.string()).min(1).max(10_000) }))).jobIds)));
   app.put('/exports/:jobId/audio', async (c) => {
     await heard(c.env.incoming, exporter.audio(c.req.param('jobId'), c.env.incoming));
     return c.json({ ok: true });
@@ -129,7 +137,8 @@ export function apiRoutes({ projects, clients, packer, media, intake, layers, im
     await heard(c.env.incoming, exporter.cover(c.req.param('jobId'), c.env.incoming));
     return c.json({ ok: true });
   });
-  app.post('/exports/:jobId/carry-on', async (c) => c.json(await exporter.carryOn(c.req.param('jobId'))));
+  app.post('/exports/:jobId/carry-on', async (c) => c.json(await exporter.carryOn(c.req.param('jobId'), (await read(c, z.object({ hand: z.string().max(200).optional() }))).hand)));
+  app.post('/exports/:jobId/give-up', async (c) => c.json({ job: await exporter.giveUp(c.req.param('jobId'), await read(c, z.object({ message: z.string().min(1).max(4000), hint: z.string().max(4000).optional() }))) }));
   app.post('/exports/:jobId/finish', async (c) => c.json({ job: await exporter.finish(c.req.param('jobId')) }));
   for (const part of ['file', 'subtitles', 'cover'] as const) {
     app.get(`/exports/:jobId/${part}`, async (c) => {

@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { captionFixes, retimeWords } from './captions';
 import { makeAsset, makeClip, makeProject, makeSequence } from './defaults';
 import { Editor } from './commands/testing';
-import { reframe, speakers } from './reframe';
+import { scenesOf, speakers } from './floor';
+import { reframe } from './reframe';
 import { captionHeight, keepSafe, safeArea } from './safe';
 import { clipEnd } from './timeline';
 import { audibleClips, correctedWords, respell, snapToSentences, wordFinder } from './transcripts';
@@ -109,7 +110,8 @@ describe('following the speaker', () => {
   it('cuts from one person to the other instead of panning', () => {
     const asset = makeAsset({ kind: 'video', name: 'pod', width: 1920, height: 1080, duration: 10, faces: { interval: 0.25, samples } });
     const seq = makeSequence({ fps: 30 });
-    const keys = reframe(makeClip('video', { id: 'c', start: 0, duration: 300, assetId: asset.id }), asset, seq).x;
+    const clip = makeClip('video', { id: 'c', start: 0, duration: 300, assetId: asset.id });
+    const keys = reframe(clip, asset, seq, scenesOf([clip], asset, 30)).x;
     expect(keys[0]!.v).toBeGreaterThan(0.5);
     const jump = keys.findIndex((k) => k.ease === 'hold');
     expect(jump).toBeGreaterThanOrEqual(0);
@@ -122,7 +124,8 @@ describe('following the speaker', () => {
   it('stays with one person when nobody can be heard to speak', () => {
     const still = samples.map((boxes) => boxes.map(({ talk: _, ...b }) => b));
     const asset = makeAsset({ kind: 'video', name: 'pod', width: 1920, height: 1080, duration: 10, faces: { interval: 0.25, samples: still } });
-    expect(reframe(makeClip('video', { id: 'c', start: 0, duration: 300, assetId: asset.id }), asset, makeSequence({ fps: 30 })).x).toHaveLength(1);
+    const clip = makeClip('video', { id: 'c', start: 0, duration: 300, assetId: asset.id });
+    expect(reframe(clip, asset, makeSequence({ fps: 30 }), scenesOf([clip], asset, 30)).x).toHaveLength(1);
   });
 });
 

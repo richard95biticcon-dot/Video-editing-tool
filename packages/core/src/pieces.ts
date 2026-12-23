@@ -2,10 +2,11 @@
  * Shows pieces of one picture in parts of the frame: two people of a wide shot above each other, or the small camera picture of a
  * recording large above its screen.
  */
+import { APART } from './floor';
 import { clipSize, croppedBox, fitSize, layerBox, type Size } from './layout';
 import { STILL } from './motion';
 import { findClip, type ClipLocation } from './timeline';
-import type { Area, Asset, CameraScreen, Clip, Project, Sequence, Track } from './types';
+import type { Area, Asset, CameraScreen, Clip, FaceBox, Project, Sequence, Track } from './types';
 
 export interface Point {
   x: number;
@@ -25,6 +26,9 @@ const LEAST = 0.2;
 const BORDER = 0.012;
 /** How much larger the screen has to come out before the camera picture may be seen in it a second time. */
 const TWICE = 1.35;
+/** How tall a face may get in its half of the frame, and the least of the picture that is shown of somebody. */
+const FACE = 0.42;
+const SOMEBODY = 0.3;
 
 /** What people expect who have not chosen anything. */
 export const CAMERA_SCREEN: CameraScreen = { show: 'both', side: 'top', share: 0.4, screen: 'fill' };
@@ -74,11 +78,45 @@ export function partOf(clip: Clip, natural: Size, canvas: Size): Area {
   return { x: (box.cx - box.width / 2) / canvas.width, y: (box.cy - box.height / 2) / canvas.height, width: box.width / canvas.width, height: box.height / canvas.height };
 }
 
+/** The side of the frame that a clip fills with a piece of its picture, when it leaves the other one to somebody else. */
+export function sideFilled(clip: Clip, natural: Size, canvas: Size): 'top' | 'bottom' | 'left' | 'right' | null {
+  const { left, right, top, bottom } = clip.crop;
+  if (clip.fit !== 'contain' || clip.transform.rotation || left + right + top + bottom === 0) return null;
+  const { x, y, width, height } = partOf(clip, natural, canvas);
+  if (near(width, 1) === near(height, 1)) return null;
+  if (near(width, 1)) return near(y, 0) ? 'top' : near(y + height, 1) ? 'bottom' : null;
+  return near(x, 0) ? 'left' : near(x + width, 1) ? 'right' : null;
+}
+
 /** Where two parts above each other meet, counted like the position of a clip. Null when a clip does not share the frame that way. */
 export function seamOf(clip: Clip, natural: Size, canvas: Size): number | null {
   const { x, y, width, height } = partOf(clip, natural, canvas);
   if (!near(x, 0) || !near(width, 1) || near(height, 1)) return null;
   return near(y, 0) ? height - 0.5 : near(y + height, 1) ? y - 0.5 : null;
+}
+
+/**
+ * Two people of one wide shot, each in a half of the frame: whoever sits on the left above the other, or beside them in a wide
+ * frame. `seen` holds both faces, from left to right, at several moments. Null when they sit too close together.
+ */
+export function eachTheirHalf(seen: readonly (readonly FaceBox[])[], natural: Size, canvas: Size): [Shown, Shown] | null {
+  const pairs = seen.filter((faces) => faces.length === 2);
+  if (!pairs.length) return null;
+  const usual = (i: number, key: 'x' | 'y' | 'h') => pairs.map((p) => p[i]![key]).sort((a, b) => a - b)[Math.floor(pairs.length / 2)]!;
+  const apart = usual(1, 'x') - usual(0, 'x');
+  if (apart < APART) return null;
+  const wide = canvas.width > canvas.height;
+  const shape = wide ? canvas.width / 2 / canvas.height : canvas.width / (canvas.height / 2);
+  const half = (i: 0 | 1): Shown => {
+    // As close as it gets without cutting into the face, so that the other person stays out of the picture.
+    const width = Math.min(1, Math.max(apart, SOMEBODY, ((usual(i, 'h') / FACE) * shape * natural.height) / natural.width));
+    const height = Math.min(1, (width * natural.width) / natural.height / shape);
+    // Eyes belong above the middle.
+    const [x, y] = [usual(i, 'x'), usual(i, 'y') + height * 0.08];
+    const room = { x: clamp(x - width / 2, 0, 1 - width), y: clamp(y - height / 2, 0, 1 - height), width, height };
+    return { piece: largestPiece(room, natural, shape, { x, y }), part: wide ? { x: i / 2, y: 0, width: 0.5, height: 1 } : { x: 0, y: i / 2, width: 1, height: 0.5 } };
+  };
+  return [half(0), half(1)];
 }
 
 /** The picture without the camera's corner and its border: whichever side of it leaves the most for a part of this shape. */
@@ -229,9 +267,12 @@ export function refitPieces(seq: Sequence, clips: readonly Clip[], assets: Proje
       for (const id of [base.clip.id, over?.clip.id]) if (id) done.add(id);
       continue;
     }
-    const [piece, part] = [pieceShown(at.clip), partOf(at.clip, asset, was)];
-    const fills = [near(part.x, 0), near(part.y, 0), near(part.x + part.width, 1), near(part.y + part.height, 1)].filter(Boolean).length > 2;
+    const [piece, before] = [pieceShown(at.clip), partOf(at.clip, asset, was)];
+    const fills = [near(before.x, 0), near(before.y, 0), near(before.x + before.width, 1), near(before.y + before.height, 1)].filter(Boolean).length > 2;
     if (!fills || (near(piece.width, 1) && near(piece.height, 1))) continue;
+    // Two people above each other stand beside each other in a wide frame.
+    const turn = was.width > was.height !== seq.width > seq.height && bothParts(seq, at).over;
+    const part = turn ? { x: before.y, y: before.x, width: before.height, height: before.width } : before;
     const shape = (part.width * seq.width) / (part.height * seq.height);
     const width = Math.min(1, Math.sqrt(piece.width * asset.width * piece.height * asset.height * shape) / asset.width);
     const height = Math.min(1, (width * asset.width) / shape / asset.height);

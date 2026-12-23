@@ -1,8 +1,8 @@
 /** The ways media gets into a project: uploads, folders, links to files on this computer, addresses on the web and cut-outs. */
-import { isId, makeAsset, makeId, type Asset, type AssetRole, type Bin, type Cue, type ImportResult, type LayerPlace, type MediaRights, type TranscriptWord } from '@cutroom/core';
-import { mkdir, readdir, realpath, rm, stat } from 'node:fs/promises';
+import { fileStem, isId, makeAsset, makeId, TIMELINE_FILES, timelineFormat, timelineName, type Asset, type AssetRole, type Bin, type Cue, type FilesThere, type ImportResult, type LayerPlace, type LookBody, type MediaRights, type TimelineFile, type TranscriptWord } from '@cutroom/core';
+import { mkdir, readdir, readFile, realpath, rm, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { basename, extname, isAbsolute, join } from 'node:path';
+import { basename, dirname, extname, isAbsolute, join } from 'node:path';
 import type { Readable } from 'node:stream';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +19,7 @@ import type { Paths } from './paths';
 import { measure, probe } from './probe';
 import type { Projects } from './projects';
 import { openLink } from './sharing';
-import { sniff } from './sniff';
+import { decodeText, sniff } from './sniff';
 
 export interface Arrival {
   name: string;
@@ -41,6 +41,13 @@ const AT_ONCE = 4;
 /** A subtitle file is small and often arrives before the video it belongs to. */
 const SUBTITLES_WAIT_MS = 1_500;
 const SUBTITLES_KEEP_MS = 10 * 60_000;
+const MAX_TIMELINES = 20;
+const MAX_TIMELINE_BYTES = 120e6;
+/** How long to look where another program had files, and how long to look through a folder. */
+const PLACES_MS = 5_000;
+const FOLDER_MS = 20_000;
+/** Addresses of other computers. Asking for a file there signs in at whatever machine a stranger wrote into a timeline. */
+const ELSEWHERE = /^(\\\\|\/\/|\/net\/)/;
 
 const SYSTEM_FILE = /^(\.DS_Store|\._.*|Thumbs\.db|ehthumbs\.db|desktop\.ini|Icon\r|\.localized|\.directory)$/i;
 const UNFINISHED = /^(~\$|\.~lock)|\.(tmp|part|partial|crdownload|download|opdownload)$/i;
@@ -102,14 +109,23 @@ export class Intake {
     return work.finally(() => this.arriving.delete(entry));
   }
 
-  /** Links a file, or everything in a folder. The files are only ever read; what is made from them goes into the project. */
-  async link(projectId: string, typed: string): Promise<ImportResult> {
+  /** Links a file, or everything in a folder. The files are only ever read; what is made from them goes into the project, there into a folder called `into`. */
+  async link(projectId: string, typed: string, into = ''): Promise<ImportResult> {
     await this.library.all(projectId);
     const start = await findPath(typed);
     const info = await stat(start).catch(() => null);
     if (!info) throw new ServerError('not_found', `There is nothing at ${start}.`, 'Check the path. You can drag a file into a terminal window to see its full path.', 404);
     const skipped: ImportResult['skipped'] = [];
-    const files = info.isDirectory() ? await walk(start, basename(start), skipped) : [{ path: start, folder: '' }];
+    const found = info.isDirectory() ? await walk(start, basename(start), skipped) : [{ path: start, folder: '' }];
+    const timelines = new Map<string, TimelineFile>();
+    const files: typeof found = [];
+    for (const file of found) {
+      const many = timelines.size >= MAX_TIMELINES && TIMELINE_FILES.test(file.path);
+      const timeline = many ? null : await timelineAt(file.path);
+      if (timeline) timelines.set(file.path, timeline);
+      else if (many) skipped.push({ name: tidyName(basename(file.path)), reason: `Only the first ${MAX_TIMELINES} timelines of a folder are opened at once.` });
+      else files.push(file);
+    }
     const linked = new Set([...(await this.library.all(projectId)).values()].flatMap((r) => (r.linked && !r.trashedAt ? [r.linked.path] : [])));
     const results: ImportResult[] = [];
     // Subtitles last, when the media they belong to is there.
@@ -119,12 +135,33 @@ export class Intake {
       for (let file = order[next++]; file; file = order[next++]) {
         const name = tidyName(basename(file.path));
         if (linked.has(file.path)) results.push(skip(name, 'It is already in this project.'));
-        else results.push(await this.take(projectId, file.path, { name, path: file.folder }, true));
+        else results.push(await this.take(projectId, file.path, { name, path: [into, file.folder].filter(Boolean).join('/') }, true));
       }
     };
     await Promise.all(Array.from({ length: AT_ONCE }, worker));
     const bins = new Map(results.flatMap((r) => r.bins).map((bin) => [bin.id, bin]));
-    return { assets: results.flatMap((r) => r.assets), bins: [...bins.values()], skipped: [...skipped, ...results.flatMap((r) => r.skipped)] };
+    return { assets: results.flatMap((r) => r.assets), bins: [...bins.values()], skipped: [...skipped, ...results.flatMap((r) => r.skipped)], ...(timelines.size ? { timelines: [...timelines.values()] } : {}) };
+  }
+
+  /** Finds files that somebody misses: where another program had them, and by their names in a folder that a person chose. Nothing is opened. */
+  async look({ paths = [], folder, names = [] }: LookBody): Promise<FilesThere> {
+    const files: FilesThere['files'] = [];
+    const add = (path: string): void => void files.push({ name: tidyName(basename(path)), path });
+    // A drive that went away can take minutes to say so.
+    const late = wait(PLACES_MS, null, { ref: false });
+    for (const path of paths) {
+      if (!isAbsolute(path) || ELSEWHERE.test(path)) continue;
+      const there = await Promise.race([stat(path).then((s) => s.isFile(), () => false), late]);
+      if (there === null) break;
+      if (there) add(path);
+    }
+    if (!folder) return { files };
+    const start = await findPath(folder);
+    if (!(await stat(start).catch(() => null))?.isDirectory()) throw new ServerError('not_found', `There is no folder at ${start}.`, 'Check the path. You can drag a folder into a terminal window to see its full path.', 404);
+    const wanted = new Set(names.map(fileStem));
+    const until = Date.now() + FOLDER_MS;
+    for (const { path } of await walk(start, basename(start), [], { wants: (name) => wanted.has(fileStem(name)), until })) add(path);
+    return { files, ...(Date.now() > until ? { cutShort: true } : {}) };
   }
 
   async url(projectId: string, { url, name, role, binId }: { url: string } & Partial<Arrival>): Promise<ImportResult> {
@@ -317,7 +354,17 @@ async function findPath(typed: string): Promise<string> {
   return realpath(path).catch(() => path);
 }
 
-async function walk(root: string, folder: string, skipped: ImportResult['skipped']): Promise<{ path: string; folder: string }[]> {
+/** A timeline of another program, or null for any other file. The browser opens it, so nothing is made from it here. */
+async function timelineAt(path: string): Promise<TimelineFile | null> {
+  if (!TIMELINE_FILES.test(path)) return null;
+  const size = await stat(path).then((s) => s.size, () => 0);
+  if (!size || size > MAX_TIMELINE_BYTES) return null;
+  const text = decodeText(await readFile(path).catch(() => Buffer.alloc(0)));
+  const name = timelineName(tidyName(basename(path)), dirname(path));
+  return timelineFormat(name, text) ? { name, text } : null;
+}
+
+async function walk(root: string, folder: string, skipped: ImportResult['skipped'], { wants, until = Infinity }: { wants?: (name: string) => boolean; until?: number } = {}): Promise<{ path: string; folder: string }[]> {
   const files: { path: string; folder: string }[] = [];
   const visit = async (here: string, shown: string, depth: number): Promise<void> => {
     const entries = await readdir(here, { withFileTypes: true }).catch((error) => {
@@ -325,6 +372,8 @@ async function walk(root: string, folder: string, skipped: ImportResult['skipped
       return [];
     });
     for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))) {
+      if (Date.now() > until) return;
+      if (wants && !entry.isDirectory() && !wants(entry.name)) continue;
       const path = join(here, entry.name);
       const reason = junk(entry.name);
       // Links are followed for files only, because a link to a folder can lead round in circles.

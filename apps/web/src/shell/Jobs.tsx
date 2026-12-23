@@ -1,6 +1,8 @@
 import { isMadeByAi, type Job } from '@cutroom/core';
 import { Activity, CircleAlert, Download, RotateCw, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { othersOf } from '../export/claims';
+import { useQueue } from '../export/queue';
 import { ago, bytes, money } from '../lib/format';
 import { useAssistantNews, useSystemNews } from '../notify';
 import { alreadyTold, showError, toast, useApp } from '../state/app';
@@ -18,9 +20,10 @@ export function JobsButton() {
   const projectId = useProject((p) => p.id);
   const all = useApp((s) => s.jobs);
   const uploads = useUploads((s) => s.items);
-  // An export is drawn by this window and written by the server. While it runs, only the window's own entry is shown.
+  // An export is drawn by a window and written by the server. While it runs in this one, only the window's own entry is shown.
+  const elsewhere = othersOf(all, useQueue((s) => s.entries), projectId).filter((j) => !j.idle || j.status === 'failed');
   const jobs = Object.values(all)
-    .filter((j) => j.projectId === projectId && (j.kind !== 'export' || j.id.startsWith('here_') || j.status === 'done'))
+    .filter((j) => j.projectId === projectId && (j.kind !== 'export' || j.id.startsWith('here_') || j.status === 'done' || elsewhere.includes(j)))
     .sort((a, b) => b.createdAt - a.createdAt);
   // Import steps are only worth a line while they run or when they fail; the media itself shows the result.
   const listed = jobs.filter((j) => active(j) || j.status === 'failed' || j.status === 'unknown' || j.kind === 'export' || j.kind === 'page' || j.kind === 'generate' || j.kind === 'transcribe').slice(0, 60);
