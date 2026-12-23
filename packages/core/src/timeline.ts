@@ -474,6 +474,16 @@ export function withPartners(seq: Sequence, ids: Iterable<string>, groups = true
   return out;
 }
 
+/** A link or a group that has only one clip left ties it to nothing. `among` are the ones to look at, else all that these clips have. */
+export function untie(clips: readonly Clip[], among: Iterable<string | undefined> = clips.flatMap((c) => [c.linkId, c.groupId])): void {
+  for (const id of new Set(among)) {
+    const [clip, more] = id ? clips.filter((c) => c.linkId === id || c.groupId === id) : [];
+    if (!clip || more) continue;
+    if (clip.linkId === id) delete clip.linkId;
+    else delete clip.groupId;
+  }
+}
+
 /** Best existing track for a new clip: right role and free, then any free track of that kind above `main`. */
 export function freeTrack(seq: Sequence, kind: Track['kind'], start: number, end: number, role?: TrackRole, aiOnly = false, fits: (track: Track) => boolean = () => true): Track | undefined {
   const usable = seq.tracks.filter((t) => t.kind === kind && !t.locked && !(aiOnly && t.aiLocked) && isFree(t, start, end) && fits(t));

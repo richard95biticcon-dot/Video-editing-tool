@@ -67,6 +67,17 @@ describe('on request', () => {
     expect(JSON.stringify(asset.voice).length).toBeLessThan(400);
   });
 
+  it('finds the passages that are louder than the rest, once somebody has listened to what is said', async () => {
+    const voice = await upload(make(join(dir, 'loud.wav'), '-f', 'lavfi', '-i', "aevalsrc='(0.1+0.1*between(t,4,6))*sin(2*PI*440*t)*lt(mod(t,2),1.6)':s=48000:d=12"));
+    const unknown = await analyze(voice, 'levels');
+    expect(unknown).toMatchObject({ job: { status: 'done', title: 'Finding loud and quiet passages in "loud.wav"', message: expect.stringMatching(/^Nobody has listened/) } });
+    expect(unknown.asset).not.toHaveProperty('levels');
+    const words = Array.from({ length: 6 }, (_, i) => [0, 0.4, 0.8, 1.2].map((at) => ({ text: at === 1.2 ? 'said.' : 'words', start: 2 * i + at, end: 2 * i + at + 0.4 }))).flat();
+    await services.media.setTranscript(projectId, voice.id, { assetId: voice.id, language: 'en', provider: 'test', words });
+    const { asset } = await analyze(voice, 'levels');
+    expect(asset.levels).toEqual([{ from: 0, to: 3.65, by: 0 }, { from: 3.95, to: 5.65, by: expect.closeTo(-6, 0) }, { from: 5.95, to: 11.6, by: 0 }]);
+  });
+
   it('says when there is nothing to find', async () => {
     const quiet = await analyze(await upload(make(join(dir, 'tone.wav'), ...beep(0, 6))), 'beats');
     expect(quiet).toMatchObject({ job: { status: 'done', message: 'No steady beat was found.' }, asset: { beats: [] } });

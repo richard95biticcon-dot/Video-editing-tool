@@ -8,6 +8,7 @@ import { plural } from '../../../lib/format';
 import { openSettings, showError, toast, useApp } from '../../../state/app';
 import { getProject, run, useProject } from '../../../state/project';
 import { Button, Empty, IconButton, Popover, Segmented, Spinner, Tip } from '../../../ui';
+import { leadingShape } from '../craft/plan';
 import { SOURCE_NAMES } from '../craft/script';
 import { findPictures, makeForCards, openCards, pictureOrders, shotsPrice, speakAgain, voiceOrders, writeNewScript, type Revoice } from '../flow';
 import { cardOfBeat, cardOfHook, useWaiting, type Card } from '../media/card';
@@ -18,6 +19,7 @@ import { ShotPicker, Trouble } from '../media/ShotPicker';
 import { FindTakes } from '../media/TakeList';
 import { AdVoice, useVoiceName, VoiceTake } from '../media/VoiceTake';
 import { TONES } from '../parts/BeatBar';
+import { PlacesMenu } from '../parts/Places';
 import { goTo, openScript, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
 import { ScriptTabs } from './Script';
 import { AdPhone, frontHook, PhoneTools, useFront } from './ScriptPanel';
@@ -37,9 +39,11 @@ export function StoryboardStep() {
 }
 
 function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
-  const assets = useProject((p) => p.assets);
+  const project = useProject((p) => p);
+  const { assets } = project;
   const cardId = useOpen((s) => s.cardId);
   const { hookId } = useFront();
+  const aspect = leadingShape(project);
   const finding = useDoing((s) => s.storyboard);
   const claude = useClaude();
   const hooks = pickedHooks(ad);
@@ -59,7 +63,7 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
   const missing = openCards(ad, script).length;
   const takes = useRecorded();
   const painter = useModel('text-to-image', null);
-  const toPaint = painter ? pictureOrders(ad, script, assets) : [];
+  const toPaint = painter ? pictureOrders(project, script) : [];
   const show = (c: Card) => {
     setOpen({ cardId: c.id });
     if (!c.scriptId) useFront.setState({ hookId: c.id });
@@ -78,7 +82,7 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
           {painter && <PricedButton size="sm" variant="aiSoft" requests={toPaint.length ? toPaint.map((o) => o.request) : null} why={toPaint.length ? undefined : missing ? 'Say on the open cards what should be seen first' : 'Every card has a picture, or one is on its way'} start={(agreed) => makeForCards('Pictures', toPaint, agreed)}>{toPaint.length ? `Make ${plural(toPaint.length, 'picture')}` : 'Make pictures'}</PricedButton>}
         </header>
         <Sound ad={ad} script={script} seconds={totalSeconds(times)} />
-        <div className={css.board}>
+        <div className={css.board} data-shape={aspect}>
           {hookCards.length > 0 && <Shelf title="Hooks in the test" about="Each opens one of the ads." cards={hookCards} open={card} playing={front && playing === script.beats[0]?.id ? front.id : null} takes={takes} onOpen={show} />}
           <Shelf title={hookCards.length ? 'Then, in every ad' : 'The ad'} about={hookCards.length ? 'Made once, used behind every hook.' : 'Pick hooks for a test, and they take the first place in turn.'} cards={inEvery} open={card} playing={playing} takes={takes} onOpen={show} />
         </div>
@@ -88,7 +92,7 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
         <PhoneTools seconds={totalSeconds(times)} hook={front} onHook={(hookId) => { useFront.setState({ hookId }); if (!card.scriptId) setOpen({ cardId: hookId }); }} />
         <div className={css.line}><b>{card.name}</b>{card.vo ? <p>{card.vo}</p> : <p>No spoken line</p>}</div>
         <Segmented label="Picture or voice" className={css.tabs} value={tab} onChange={setTab} options={[{ value: 'picture', label: 'Picture' }, { value: 'voice', label: 'Voice' }]} />
-        <div key={card.id} className={css.tabBody}>{tab === 'picture' ? <ShotPicker card={card} aspect="9:16" /> : <VoiceTake card={card} />}</div>
+        <div key={card.id} className={css.tabBody}>{tab === 'picture' ? <ShotPicker card={card} aspect={aspect} /> : <VoiceTake card={card} />}</div>
       </aside>
     </div>
   );
@@ -150,6 +154,10 @@ function Sound({ ad, script, seconds }: { ad: AdWorkspace; script: AdScript; sec
         <div>
           <span>Captions</span>
           <UsualCaptionsSelect className={css.captions!} where="ads" choice={ad} />
+        </div>
+        <div>
+          <span>Shapes</span>
+          <PlacesMenu />
         </div>
       </div>
       {speaker && old.length > 0 && <OldVoices lines={old} speaker={speaker} />}

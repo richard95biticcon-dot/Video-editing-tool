@@ -1,12 +1,12 @@
 /** Tools for files on this computer: taking them into the library, and writing finished videos. */
-import type { Asset, Job } from '@cutroom/core';
+import { chapterList, chaptersOf, type Asset, type Job } from '@cutroom/core';
 import { z } from 'zod';
 import { askToDelete, olderThan, onDisk, roomOf, type OnDisk } from '../../export/deleting';
 import { exportFolder, sizeInWords, whyNot } from '../../export/facts';
 import { PRESETS, presetOf } from '../../export/presets';
 import { startExports, unfinished, useKept, useQueue } from '../../export/queue';
 import { lostIn } from '../../export/run';
-import { fileNames, formatOf, partsOf, unavailable } from '../../export/settings';
+import { fileNames, formatOf, partsOf, takesChapters, unavailable } from '../../export/settings';
 import { api, ApiFailure } from '../../lib/api';
 import { ago, bytes, clock, plural } from '../../lib/format';
 import { until } from '../../lib/until';
@@ -110,11 +110,12 @@ export const fileTools = [
       sequenceIds: z.array(id).min(1).max(200).optional().describe('Left out: the open one.'),
       preset: z.enum(presetIds).optional().describe(`Left out: post, one MP4 for every platform. ${PRESETS.filter((p) => p.group !== 'platform').map((p) => `${p.id}: ${p.name}`).join('. ')}.`),
       timeline: z.enum(['xml', 'fcpxml', 'otio', 'edl']).optional().describe('In place of a preset: the timeline as a file of this kind. xml: for Premiere Pro and DaVinci Resolve. fcpxml: for Final Cut Pro, also read by Resolve. otio: OpenTimelineIO. edl: only the cuts, for programs that read nothing else.'),
+      captions: z.enum(['picture', 'file', 'both', 'none']).optional().describe('For a video. Left out: in the picture, where there are any. file: what is said, in whole lines, as an .srt file beside the video, which viewers switch on and off. It needs no captions on the timeline. The preset "captions" writes only that file.'),
       name: z.string().min(1).max(120).optional().describe('The file name without its ending. May hold {sequence}, {project}, {shape}, {size}, {date} and {number}, and for ads {hook} (its number, as H1), {line} (its words), {angle} and {script}. Left out: the name of the sequence.'),
     }),
     title: ({ sequenceIds = [], timeline }) => (sequenceIds.length > 1 ? `Exporting ${sequenceIds.length} ${timeline ? 'timelines' : 'videos'}` : `Exporting the ${timeline ? 'timeline' : 'video'}`),
-    async run({ sequenceIds, preset, timeline, name = '{sequence}' }, { signal }) {
-      const settings = timeline ? { ...presetOf('edit').settings, format: timeline } : presetOf(preset ?? 'post').settings;
+    async run({ sequenceIds, preset, timeline, captions, name = '{sequence}' }, { signal }) {
+      const settings = { ...presetOf(timeline ? 'edit' : preset ?? 'post').settings, ...(timeline ? { format: timeline } : {}), ...(captions ? { captions } : {}) };
       const format = formatOf(settings.format);
       const impossible = unavailable(format, useApp.getState().settings?.ffmpeg);
       if (impossible) throw new ApiFailure('unsupported', impossible, undefined, 422);
@@ -129,13 +130,14 @@ export const fileTools = [
         return seq;
       });
       const names = fileNames(name, sequences, { project, settings, now: new Date() });
-      const files = sequences.map((seq, i) => ({ seq, sequenceId: seq.id, settings, name: names[i]!, stop: whyNot(project, seq, format, settings.range, check(seq.id)) }));
+      const files = sequences.map((seq, i) => ({ seq, sequenceId: seq.id, settings, name: names[i]!, stop: whyNot(project, seq, format, settings.range, check(seq.id), useProjectStore.getState().transcripts) }));
       const stopped = files.filter((f) => f.stop);
-      if (stopped.length) throw new ApiFailure('invalid', stopped.map((f) => `"${f.seq.name}" cannot be exported: ${f.stop}`).join(' '), 'Put that right, or leave it out. check_video says more.', 422);
+      if (stopped.length) throw new ApiFailure('invalid', stopped.map((f) => `"${f.seq.name}" cannot be exported: ${f.stop}`).join(' '), format.part === 'captions' ? 'transcribe writes down what is said in a recording.' : 'Put that right, or leave it out. check_video says more.', 422);
       const orders = files.flatMap(({ seq, sequenceId, name: title }) => partsOf(project, seq, title, settings).map((part) => ({ sequenceId, ...part })));
       startExports(orders);
       const lost = format.timeline ? [...new Set(ids.flatMap((sequenceId) => lostIn(project, sequenceId, format)))] : [];
-      return `Started: ${orders.map((o) => `${o.name}.${format.ext}`).join(', ')}. The Cutroom window draws them. When it is closed before they are done, they carry on the next time this project is opened. Call get_exports with wait: true to hear when they are done and where they are.${lost.length ? ` Tell the person that this does not come along, because the format cannot hold it: ${lost.join('; ')}.` : ''}`;
+      const chapters = takesChapters(format.id) ? sequences.filter((seq) => chaptersOf(seq).length).map((seq) => `\nThe chapters in "${seq.name}", for the person to paste under the video:\n${chapterList(chaptersOf(seq))}`) : [];
+      return `Started: ${orders.map((o) => `${o.name}.${format.ext}`).join(', ')}. The Cutroom window draws them. When it is closed before they are done, they carry on the next time this project is opened. Call get_exports with wait: true to hear when they are done and where they are.${lost.length ? ` Tell the person that this does not come along, because the format cannot hold it: ${lost.join('; ')}.` : ''}${chapters.join('')}`;
     },
   }),
 

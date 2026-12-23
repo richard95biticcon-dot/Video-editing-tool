@@ -1,5 +1,5 @@
 /** The sound of one clip on the timeline: the right part of its source at its speed, filtered, faded and panned. */
-import { consumed, exactFps, sampleKeyframes, SILENCE_DB, sourceSpan, type Clip } from '@cutroom/core';
+import { consumed, evenBy, exactFps, sampleKeyframes, SILENCE_DB, sourceSpan, type Clip, type SpokenLevel } from '@cutroom/core';
 import { fromDb, toneChain } from './filters';
 import { Drier } from './room';
 import { RATE, stereo, type Sound, type Stereo } from './sound';
@@ -116,6 +116,8 @@ export interface Measured {
   loudness: number | undefined;
   /** Its steady noise, `VoiceSound.noise`. */
   noise: readonly number[] | undefined;
+  /** What evens out its passages, for a clip that is to be `even`. */
+  levels?: readonly SpokenLevel[] | undefined;
 }
 
 export class Voice {
@@ -124,6 +126,8 @@ export class Voice {
   end = 0;
 
   private readonly start: number;
+  /** Seconds in the source where the clip's first sample comes from. */
+  private readonly origin: number;
   private readonly travel: Travel;
   private readonly excerpt: Excerpt;
   private readonly sound: Sound;
@@ -146,9 +150,10 @@ export class Voice {
     this.version = source.version;
     const perSample = exactFps(fps) / RATE;
     this.start = frameToSample(clip.start, fps);
+    this.origin = sourceIn + (reversed ? sourceSpan(clip, fps) : 0);
     this.travel = (i) => consumed(clip, i * perSample, fps) * RATE;
     // Projects made before the settings existed do not have them.
-    const part = (of: Sound) => new Excerpt(of, Math.round((sourceIn + (reversed ? sourceSpan(clip, fps) : 0)) * RATE), reversed, audio.channels ?? 'stereo');
+    const part = (of: Sound) => new Excerpt(of, Math.round(this.origin * RATE), reversed, audio.channels ?? 'stereo');
     this.excerpt = part(source);
     const { deReverb = 0, deNoise = 0 } = audio;
     const { loudness, noise } = measured;
@@ -159,10 +164,11 @@ export class Voice {
   }
 
   /** True when `clip` only differs in things that `set` can change. */
-  fits(clip: Clip, source: Sound, fps: number, { loudness, noise }: Measured): boolean {
-    const a = this.clip;
+  fits(clip: Clip, source: Sound, fps: number, { loudness, noise, levels }: Measured): boolean {
+    const [a, known] = [this.clip, this.measured];
     const same = (['start', 'duration', 'sourceIn', 'speed', 'reversed', 'ramp', 'preservePitch'] as const).every((k) => a[k] === clip[k]);
-    return same && source === this.source && source.version === this.version && fps === this.fps && loudness === this.measured.loudness && noise === this.measured.noise && TONE.every((k) => a.audio[k] === clip.audio[k]);
+    const heard = loudness === known.loudness && noise === known.noise && levels === known.levels;
+    return same && heard && source === this.source && source.version === this.version && fps === this.fps && TONE.every((k) => a.audio[k] === clip.audio[k]);
   }
 
   set(clip: Clip, edgeIn: Edge, edgeOut: Edge): void {
@@ -208,7 +214,7 @@ export class Voice {
     this.excerpt.read(Math.round(middle - count / 2), count, this.piece);
     let sum = 0;
     for (let i = 0; i < count; i++) sum += this.piece.left[i]! ** 2 + this.piece.right[i]! ** 2;
-    return sum / (2 * count);
+    return (sum / (2 * count)) * this.evening(n + count / 2 - this.start) ** 2;
   }
 
   /** Level at a sample of the timeline: volume, fades and edges together. */
@@ -236,7 +242,29 @@ export class Voice {
   }
 
   private render(index: number): void {
-    this.sound.read(index * QUANTUM - this.start, QUANTUM, this.piece);
+    const from = index * QUANTUM - this.start;
+    this.sound.read(from, QUANTUM, this.piece);
+    if (this.measured.levels?.length) this.even(from);
     for (const filter of this.tone) filter.run(this.piece, QUANTUM);
+  }
+
+  /** The factor that brings the passage at a sample of the clip to the usual loudness of its recording. */
+  private evening(i: number): number {
+    const { levels } = this.measured;
+    return levels?.length ? fromDb(evenBy(levels, this.origin + ((this.clip.reversed ? -1 : 1) * this.travel(i)) / RATE)) : 1;
+  }
+
+  /** Before the filters: what evens out the words has to hear passages that are as loud as each other. */
+  private even(from: number): void {
+    const { left, right } = this.piece;
+    let level = this.evening(from);
+    for (let at = 0; at < QUANTUM; at += GRID) {
+      const step = (this.evening(from + at + GRID) - level) / GRID;
+      for (let i = at; i < at + GRID; i++) {
+        left[i]! *= level;
+        right[i]! *= level;
+        level += step;
+      }
+    }
   }
 }

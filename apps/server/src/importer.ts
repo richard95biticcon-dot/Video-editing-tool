@@ -496,5 +496,5 @@ function startOver(record: AssetRecord): void {
   record.edition++;
   delete record.problems;
   delete record.clear;
-  for (const field of ['thumbs', 'silences', 'loudness', 'scenes', 'beats', 'bpm', 'repeats', 'voice', 'faces', 'tones', 'error'] as const) delete record.asset[field];
+  for (const field of ['thumbs', 'silences', 'loudness', 'levels', 'scenes', 'beats', 'bpm', 'repeats', 'voice', 'faces', 'tones', 'error'] as const) delete record.asset[field];
 }

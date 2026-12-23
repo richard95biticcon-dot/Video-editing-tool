@@ -1,12 +1,12 @@
 import {
-  areaFor, captionCues, captionPlace, captionPreset, captionsCovered, captionsInTheWay, parseSubtitles, toSrt, toVtt, wordsText, type CaptionStyle, type Project, type Sequence, type ShelfItemOf, type Track,
+  areaFor, captionChoice, captionPlace, captionPreset, captionsCovered, captionsInTheWay, parseSubtitles, subtitleCues, toSrt, toVtt, wordsText, wornCaptions, type CaptionStyle, type Project, type Sequence, type ShelfItemOf, type Track,
 } from '@cutroom/core';
-import { Captions, Ellipsis, FileUp } from 'lucide-react';
+import { Captions, Ellipsis, FileDown, FileUp } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { plural } from '../../lib/format';
 import { applyCaptionStyle, captionsIn, useShelf, wearsCaptions, YourCaptions } from '../../shelf';
 import { toast } from '../../state/app';
-import { endLive, getProject, getSequence, liveEdit, run, runTogether, undo, useProject, useSequence, type RunOptions } from '../../state/project';
+import { activeSequence, endLive, getProject, getSequence, liveEdit, run, runTogether, undo, useProject, useProjectStore, useSequence, type RunOptions } from '../../state/project';
 import { Button, ColorField, IconButton, Menu, Row, SliderNumber } from '../../ui';
 import { openDub } from '../dub/work';
 import css from './captions/captions.module.css';
@@ -40,9 +40,10 @@ async function importFrom(file: File, preset?: string, own?: ShelfItemOf<'captio
   if (done) toast(`${plural(lines.length, 'caption')} imported.`, { tone: 'ok' });
 }
 
+/** What is said on the timeline as a file for players, in whole lines. */
 export function save(kind: 'srt' | 'vtt'): void {
   const seq = getSequence();
-  const url = URL.createObjectURL(new Blob([(kind === 'srt' ? toSrt : toVtt)(captionCues(seq, getProject().bleep))], { type: 'text/plain' }));
+  const url = URL.createObjectURL(new Blob([(kind === 'srt' ? toSrt : toVtt)(subtitleCues(getProject(), seq, useProjectStore.getState().transcripts))], { type: 'text/plain' }));
   Object.assign(document.createElement('a'), { href: url, download: `${seq.name.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'Captions'}.${kind}` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -112,7 +113,7 @@ export function CaptionsPanel() {
 
 /** Before there are any: a look to start with, and one button. */
 function Begin() {
-  const usual = useProject((p) => p.brand);
+  const usual = useProject((p) => captionChoice(p, activeSequence(p)));
   const { assets, missing, loading } = useHeard();
   /** Null is the usual look. */
   const [preset, setPreset] = useState<string | null>(null);
@@ -134,6 +135,7 @@ function Begin() {
             : <Button variant="primary" block icon={<Captions size={14} />} disabled={!assets.length || loading} title={assets.length ? undefined : 'Put a video with speech on the timeline first'} onClick={write}>Write captions</Button>}
           {!assets.length && <p className={css.note}>Nobody speaks on the timeline yet. Put a video with speech on it, or import a subtitle file.</p>}
           <Button block variant="ghost" icon={<FileUp size={14} />} onClick={files.open}>Import .srt or .vtt</Button>
+          {assets.length > 0 && !missing.length && !loading && <Button block variant="ghost" icon={<FileDown size={14} />} title="What is said, in whole lines, to go beside the video. Nothing is written into the picture" onClick={() => save('srt')}>Save only an .srt file</Button>}
           {files.input}
         </Section>
         <YourCaptions words={SAMPLE} wears={own?.content ?? undefined} use="Click to have the captions written in it." onUse={(item) => choose(null, item.id === ownId ? null : item.id)} />
@@ -160,11 +162,13 @@ function Look({ track }: { track: Track }) {
   const change = (fields: Partial<CaptionStyle>) => liveEdit(`captions ${Object.keys(fields).join()}`, [{ name: 'set_caption_style', input: { style: fields } }]);
   const wrong = useMemo(() => badPlace(project, seq, track), [project, seq, track]);
   const boxed = style.animation === 'box';
+  // Where the app put them on this timeline is no part of a style.
+  const worn = useMemo(() => (track.captionStyle ? wornCaptions(project, seq, track) : undefined), [project, seq, track]);
   return (
     <>
       <PanelBody>
-        <YourCaptions words={words} wears={track.captionStyle} use="Click to use it for all captions." empty="Set captions the way you like them once, save the style here, and every other project has it too." onUse={(item) => void applyCaptionStyle(item)} />
-        <Section title="Ready-made"><PresetGrid value={yours?.some((item) => wearsCaptions(track.captionStyle, item.content!)) ? null : style.preset} onChange={(preset) => run('set_caption_style', { preset })} words={words} /></Section>
+        <YourCaptions words={words} wears={worn} use="Click to use it for all captions." empty="Set captions the way you like them once, save the style here, and every other project has it too." onUse={(item) => void applyCaptionStyle(item)} />
+        <Section title="Ready-made"><PresetGrid value={yours?.some((item) => wearsCaptions(worn, item.content!)) ? null : style.preset} onChange={(preset) => run('set_caption_style', { preset })} words={words} /></Section>
         <Section title="Adjust">
           <Row label="Words at once">
             <SliderNumber label="Words at once" min={1} max={12} step={1} digits={0} value={maxWords ?? style.maxWords} onChange={(n) => setMaxWords((wished.current = n))} onDone={() => {

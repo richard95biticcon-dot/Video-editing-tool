@@ -135,6 +135,13 @@
   text-align: center;
   color: var(--text-3);
 }
+.bar .lead {
+  flex: 1;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  color: var(--text-2);
+}
 /* The tooltips say it too. */
 @container (max-width: 860px) {
   .bar p {

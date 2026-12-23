@@ -387,9 +387,9 @@ function* inBody(seq: Sequence, frame: number, cut: number): Generator<string> {
 }
 
 describe('whatever people do to their ads', () => {
-  it('leaves every timeline whole, the opening as it was and the body as in the original, and a second time changes nothing', () => {
+  it.each([0, 40, 80])('leaves every timeline whole, the opening as it was and the body as in the original, and a second time changes nothing (rounds from %i)', (first) => {
     let compared = 0;
-    for (let round = 0; round < 120; round++) {
+    for (let round = first; round < first + 40; round++) {
       const random = seeded(round + 1);
       const { e, tall1, tall2, seq, open } = ads();
       const some = (from: number, to: number) => from + random() * (to - from);
@@ -434,6 +434,6 @@ describe('whatever people do to their ads', () => {
       e.run('update_versions', { from: tall1, to: [tall2], part: 'body' });
       expect(spansOf(seq(tall2)), `round ${round}`).toEqual(once);
     }
-    expect(compared).toBeGreaterThan(1000);
+    expect(compared).toBeGreaterThan(300);
   });
 });

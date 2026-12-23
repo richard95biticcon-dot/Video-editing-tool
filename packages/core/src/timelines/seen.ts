@@ -2,6 +2,7 @@
 import { gainOf, busOf } from '../buses';
 import { evaluateScene, nestedFrame, type Layer } from '../evaluate';
 import { clipSize, layerBox, refScale } from '../layout';
+import { evenedAt } from '../levels';
 import { exactFps, framesToSeconds } from '../time';
 import { clipEnd, heardTracks, momentIn, roundOf, sequenceDuration, sourceTimeAt, transitionWindows } from '../timeline';
 import { sampleKeyframes } from '../ease';
@@ -78,7 +79,7 @@ export function heardAt(project: Project, seq: Sequence, frame: number, louder =
       const [t, { audio, keyframes }] = [frame - clip.start, clip];
       // In the middle of the frame, as with the fades.
       const value = (path: string, fallback: number): number => sampleKeyframes(keyframes[path], t + 0.5, fallback);
-      const volume = value('audio.volume', audio.volume);
+      const volume = value('audio.volume', audio.volume) + evenedAt(project.assets, clip, sourceTimeAt(clip, t, seq.fps));
       const db = level + (volume <= SILENCE_DB ? -Infinity : volume) + (into ? part((frame + 0.5 - into.start) / (into.end - into.start)) : 0) + (out_ ? part((out_.end - frame - 0.5) / (out_.end - out_.start)) : 0)
         + (audio.fadeIn ? part((t + 0.5) / audio.fadeIn) : 0) + (audio.fadeOut ? part((clip.duration - t - 0.5) / audio.fadeOut) : 0);
       const pan = value('audio.pan', audio.pan) + track.pan + busOf(seq, track, project.assets).pan + side;

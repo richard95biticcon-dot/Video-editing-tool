@@ -5,7 +5,7 @@
  * What was sent to Claude is only ever added to. Changing earlier messages would void its thinking and the prompt cache.
  */
 import type { BetaContentBlockParam, BetaImageBlockParam, BetaMessage, BetaMessageParam, BetaTextBlockParam, BetaToolResultBlockParam, BetaToolUnion, BetaToolUseBlock } from '@anthropic-ai/sdk/resources/beta/messages/messages';
-import { commandDef, unmarked } from '@cutroom/core';
+import { commandDef, InputError, unmarked } from '@cutroom/core';
 import { create } from 'zustand';
 import { forgetWords, teach } from '../../brandkit/lessons';
 import { withAgreement } from '../../casting/consent';
@@ -16,7 +16,7 @@ import { getProject, getSequence, runByName, undoGroup, useProjectStore } from '
 import { useView } from '../../state/view';
 import { streamClaude } from '../claude';
 import type { Approve, PriceLine } from '../generate';
-import { clientBlock, editorBlock, readsAll, rulesNews, seeNow, systemPrompt, timelineNews, type Seen } from './prompt';
+import { abilityNews, clientBlock, editorBlock, NOTHING_SEEN, rulesNews, seenAfter, systemPrompt, timelineNews, type Seen } from './prompt';
 import { describeFile } from './reading';
 import { inSentences, planFirst, short, type Hands, type Plan, type Suggestion } from './tool';
 import { call, titleOf, toolbox } from './toolbox';
@@ -41,8 +41,8 @@ export type Item = { id: number } & (
   /** Whether the brand should remember this. Nobody waits for the answer. */
   | ({ type: 'lesson'; answer: 'open' | 'yes' | 'no' } & Suggestion)
   | { type: 'trouble'; code: string; message: string; hint?: string }
-  /** It has worked for a long time and waits for a go. */
-  | { type: 'pause' }
+  /** It has worked for a long time and waits for a go. `cut`: the page was loaded again or the project closed in the middle of it. */
+  | { type: 'pause'; cut?: boolean }
   /** What a reply changed, with a way back. */
   | { type: 'changes'; group: string }
 );
@@ -82,46 +82,53 @@ const remove = (ids: Iterable<number>): void => {
 
 const keyOf = (projectId: string, clientId: string | null) => `cutroom.chat.${projectId}${clientId ? `.${clientId}` : ''}`;
 
+type Kept = Pick<Chat, 'items' | 'startedAt'>;
+
 function keep(): void {
-  const { projectId, clientId, items, startedAt } = get();
+  const { projectId, clientId, items, startedAt, busy } = get();
   if (!projectId) return;
   const lines = items.slice(-160).map((item) => {
     if (item.type === 'step') {
       const { pictures: _, ...rest } = item;
       return { ...rest, state: item.state === 'busy' || item.state === 'waiting' ? 'stopped' : item.state };
     }
+    if (item.type === 'person') return { ...item, waiting: false };
     return item.type !== 'lesson' && 'answer' in item && item.answer === 'open' ? { ...item, answer: 'no' } : item;
   });
   try {
-    if (lines.length) localStorage.setItem(keyOf(projectId, clientId), JSON.stringify({ startedAt, items: lines }));
+    if (lines.length) localStorage.setItem(keyOf(projectId, clientId), JSON.stringify({ startedAt, items: lines, busy }));
     else localStorage.removeItem(keyOf(projectId, clientId));
   } catch {
     // Storage is full or switched off. The chat still works, it is only not there next time.
   }
 }
 
-function load(projectId: string, clientId: string | null): Pick<Chat, 'items' | 'startedAt'> {
+function load(projectId: string, clientId: string | null): Kept {
   try {
-    const saved = JSON.parse(localStorage.getItem(keyOf(projectId, clientId)) ?? '') as Pick<Chat, 'items' | 'startedAt'>;
-    nextId = Math.max(nextId, ...saved.items.map((item) => item.id + 1));
-    return saved;
+    const { items, startedAt, busy } = JSON.parse(localStorage.getItem(keyOf(projectId, clientId)) ?? '') as Kept & { busy?: boolean };
+    nextId = Math.max(nextId, ...items.map((item) => item.id + 1));
+    // Nobody works on it any more, and steps that just end look as if all of it was done.
+    return { items: busy ? [...items, { type: 'pause', cut: true, id: nextId++ }] : items, startedAt };
   } catch {
     return { items: [], startedAt: Date.now() };
   }
 }
 
 /** After a reload Claude no longer has the conversation, so it gets what was said, without the details. */
-function earlier(items: Item[]): string {
+function recap(items: Item[]): string {
   const lines = items.flatMap((item) => {
     if (item.type === 'person') return [`Person: ${item.text}`];
     if (item.type === 'text') return [`You: ${item.text}`];
+    if (item.type === 'pause') return ['(You were interrupted here, before you were done.)'];
     if (item.type === 'plan') return [`(Your plan, ${item.answer === 'yes' ? 'agreed' : 'not agreed'}: ${item.plan.title}. ${item.plan.steps.join(' ')})`];
     if (item.type === 'lesson') return [`(You asked whether to remember "${item.rule}" for the brand. ${{ open: 'Not answered yet.', yes: 'They said yes.', no: 'They said no.' }[item.answer]})`];
     return item.type === 'step' && item.state === 'ok' ? [`(You did: ${item.title})`] : [];
   });
   const text = unmarked(lines.join('\n'));
-  return text && `<earlier_chat>\nThis conversation was continued after a break. What was said before, for reference:\n${text.length > 7000 ? `…${text.slice(-7000)}` : text}\n</earlier_chat>`;
+  return text.length > 7000 ? `…${text.slice(-7000)}` : text;
 }
+const earlier = (said: string): string => said && `<earlier_chat>\nThis conversation was continued after a break. What was said before, for reference:\n${said}\n</earlier_chat>`;
+const begun = (done: string): string => done && `<begun>\nYou were interrupted while you worked on this. It is done already, so look at how far it got and go on from there:\n${done}\n</begun>`;
 
 // ---------------------------------------------------------------------------------------------------------------------
 // What Claude has seen
@@ -130,15 +137,17 @@ interface Mind {
   system: string;
   tools: BetaToolUnion[];
   messages: BetaMessageParam[];
-  /** The timeline as Claude last saw it. */
-  seen: Seen | null;
-  /** The rules of the brand as it was last told. */
+  /** The timelines as Claude last saw them. */
+  seen: Seen;
+  /** The rules of the brand as it was last told, and what can be made. */
   rules: string;
+  can: string;
   /** Size of all pictures so far; there is a limit to one request. */
   bytes: number;
   stopped: boolean;
 }
 
+const NOTHING_TOLD = { seen: NOTHING_SEEN, rules: '', can: '' } satisfies Partial<Mind>;
 let mind: Mind | null = null;
 
 interface Message {
@@ -149,18 +158,17 @@ interface Message {
 
 const words = ({ text, assetIds, spoken }: Message): string => [text, spoken ? '(Spoken. A small speech model wrote it down, so a word that makes no sense here is another one that sounds like it.)' : '', assetIds.length ? `Files that came with this message:\n${assetIds.map(describeFile).join('\n')}` : ''].filter(Boolean).join('\n\n');
 
-/** Puts what the person wrote in front of Claude, with the state of the editor at that moment. */
-function tell(messages: Message[], before: Item[]): void {
+/** Puts what the person wrote in front of Claude, with the state of the editor at that moment. `since`: what was done about it already, before a reload. */
+function tell(messages: Message[], before: Item[], since: Item[] = []): void {
   const first = !mind;
   const { kind } = getProject();
-  mind ??= { system: systemPrompt(kind), tools: toolbox(kind), messages: [], seen: null, rules: '', bytes: 0, stopped: false };
+  mind ??= { system: systemPrompt(kind), tools: toolbox(kind), messages: [], ...NOTHING_TOLD, bytes: 0, stopped: false };
   const { seen, text: timeline } = timelineNews(mind.seen);
-  const context = editorBlock({ timeline, stopped: mind.stopped, planFirst: useView.getState().planFirst });
+  const { can, text: abilities } = abilityNews(mind.can);
+  const context = editorBlock({ timeline, abilities, stopped: mind.stopped, planFirst: useView.getState().planFirst });
   const { rules, text: news } = rulesNews(mind.rules);
-  mind.seen = seen;
-  mind.rules = rules;
-  mind.stopped = false;
-  const parts = [mind.messages.length ? '' : clientBlock(), news, context, first ? earlier(before) : '', ...messages.map(words)].filter(Boolean);
+  Object.assign(mind, { seen, can, rules, stopped: false });
+  const parts = [mind.messages.length ? '' : clientBlock(), news, context, first ? earlier(recap(before)) : '', ...messages.map(words), begun(recap(since))].filter(Boolean);
   mind.messages.push({ role: 'user', content: parts.map((text): BetaTextBlockParam => ({ type: 'text', text })) });
 }
 
@@ -211,7 +219,6 @@ export function send(text: string, assetIds: string[] = [], spoken = false): voi
   }
   const before = get().items;
   add({ type: 'person', ...message });
-  keep();
   void work([message], before);
 }
 
@@ -226,7 +233,7 @@ export function resume(): void {
     const items = get().items;
     const asked = items.findLastIndex((item) => item.type === 'person');
     const item = items[asked];
-    if (item?.type === 'person') void work([item], items.slice(0, asked));
+    if (item?.type === 'person') void work([item], items.slice(0, asked), items.slice(asked + 1));
   }
 }
 
@@ -247,19 +254,19 @@ export function newChat(): void {
   keep();
 }
 
-async function work(messages: Message[], before: Item[]): Promise<void> {
-  const project = getProject().id;
+async function work(messages: Message[], before: Item[], since: Item[] = []): Promise<void> {
   const mine = (stop = new AbortController());
   const { signal } = mine;
   const group = `ai${Date.now()}`;
   const how = { actor: 'ai' as const, by: 'Copilot', group, groupTitle: short(messages[0]?.text ?? 'Copilot', 60), strict: true };
   set({ busy: true, doing: 'Thinking' });
+  keep();
   let held = useView.getState().planFirst;
   const hands: Hands = {
     signal, how,
-    edit(name, input) {
+    edit(name, input, on) {
       if (held) throw planFirst();
-      return runByName(name, input, how);
+      return runByName(name, input, { ...how, ...(on ? { on } : {}) });
     },
     approve: Object.assign<Approve, Pick<Approve, 'tab' | 'mayShow'>>((title, lines, before = 0) => askInChat({ type: 'price', title: title.replace(/^./, (c) => c.toUpperCase()), lines, ...(before ? { before } : {}), answer: 'open' }, signal), {
       tab: { usd: 0 },
@@ -281,23 +288,25 @@ async function work(messages: Message[], before: Item[]): Promise<void> {
     startOver: () => undoGroup(group),
     memory: { typed, asked: lessons, ask: (suggestion) => void add({ type: 'lesson', ...suggestion, answer: 'open' }) },
   };
+  /** What it stopped with, and a way to go on. Its buttons are only there while it is the last word. */
+  let ending: Fields<Item> | null = null;
   try {
-    if (messages.length) tell(messages, before);
-    await converse(hands);
+    if (messages.length) tell(messages, before, since);
+    if (!(await converse(hands))) ending = { type: 'pause' };
   } catch (error) {
     if (stop !== mine) return;
     if (signal.aborted) mind!.stopped = true;
     else {
       const { code = 'unknown', message, hint } = error as Partial<ApiFailure>;
-      add({ type: 'trouble', code, message: message ?? 'Something went wrong.', ...(hint ? { hint } : {}) });
+      ending = { type: 'trouble', code, message: message ?? 'Something went wrong.', ...(hint ? { hint } : {}) };
     }
   }
   // The project was closed, or a new chat was begun, while this was still winding down.
   if (stop !== mine) return;
   stop = null;
-  set({ busy: false, doing: null });
-  if (get().projectId !== project) return;
   if (useProjectStore.getState().history.past.some((entry) => entry.group === group)) add({ type: 'changes', group });
+  if (ending) add(ending);
+  set({ busy: false, doing: null });
   keep();
   void countCost();
   const next = queue;
@@ -344,8 +353,8 @@ function showPlan(proposal: Plan, signal: AbortSignal): Promise<{ yes: boolean; 
   });
 }
 
-/** Asks Claude, does what it calls for, and tells it how that went, until it has nothing more to do. */
-async function converse(hands: Hands): Promise<void> {
+/** Asks Claude, does what it calls for, and tells it how that went, until it has nothing more to do. False when that takes so long that the person should have a say. */
+async function converse(hands: Hands): Promise<boolean> {
   const failures = new Map<string, number>();
   for (let round = 0; round < MANY; round++) {
     const reply = await listen(hands.signal);
@@ -356,7 +365,7 @@ async function converse(hands: Hands): Promise<void> {
     const calls = message.content.filter((block) => block.type === 'tool_use');
     if (!calls.length) {
       if (message.stop_reason === 'pause_turn') continue;
-      if (message.stop_reason !== 'max_tokens') return;
+      if (message.stop_reason !== 'max_tokens') return true;
       memory.push({ role: 'user', content: 'Your reply was cut off because it was too long. Go on from where it stopped.' });
       continue;
     }
@@ -373,7 +382,7 @@ async function converse(hands: Hands): Promise<void> {
     keep();
     hands.signal.throwIfAborted();
   }
-  add({ type: 'pause' });
+  return false;
 }
 
 /** One request, shown while it arrives. Null when it has to be asked again. */
@@ -435,7 +444,7 @@ async function listen(signal: AbortSignal): Promise<{ message: BetaMessage; step
     if (messages.at(-1)?.role === 'user' && !hasResults(messages.at(-1)!)) {
       messages.pop();
       // Whatever it said about the timeline and the brand is gone with it.
-      Object.assign(mind!, { seen: null, rules: '' });
+      Object.assign(mind!, NOTHING_TOLD);
     }
     throw message.stop_reason === 'refusal'
       ? new ApiFailure('refused', 'Claude declined to help with this.', 'Word it differently, or leave out the part it may be about.', 200)
@@ -443,6 +452,10 @@ async function listen(signal: AbortSignal): Promise<{ message: BetaMessage; step
   }
   return { message, steps };
 }
+
+/** Names of fields, and what is said about the person, are for Claude alone. */
+const forPerson = (error: unknown, message: string): string =>
+  (error instanceof InputError ? 'The first try did not fit, so it tries again in another way.' : (error as Partial<ApiFailure>).code === 'plan_first' ? 'You wanted to see a plan first.' : message);
 
 const hasResults = ({ content }: BetaMessageParam): boolean => Array.isArray(content) && content.some((block) => block.type === 'tool_result');
 
@@ -473,12 +486,12 @@ async function act(calls: BetaToolUseBlock[], steps: Map<string, number>, hands:
     change(step, { state: 'busy' });
     set({ doing: title });
     try {
-      const { text, pictures = [], clipIds, at } = await call(name, input, hands);
+      const { text, pictures = [], clipIds, at, sequenceId = getSequence().id } = await call(name, input, hands);
       const images = await Promise.all(pictures.map(picture));
-      if (readsAll(name, input)) mind!.seen = seeNow();
+      mind!.seen = seenAfter(mind!.seen, name, input);
       results.push({ type: 'tool_result', tool_use_id, content: [{ type: 'text', text }, ...images] });
       change(step, {
-        state: 'ok', sequenceId: getSequence().id,
+        state: 'ok', sequenceId,
         ...(clipIds?.length ? { clipIds } : {}), ...(at === undefined ? {} : { at }), ...(pictures.length ? { pictures: pictures.map((p) => URL.createObjectURL(p)) } : {}),
       });
     } catch (error) {
@@ -490,7 +503,7 @@ async function act(calls: BetaToolUseBlock[], steps: Map<string, number>, hands:
       const text = inSentences(error as Partial<ApiFailure>);
       const times = (failures.get(name + message) ?? 0) + 1;
       failures.set(name + message, times);
-      failed(times < 3 ? text : `${text}\nThis has now failed ${times} times in the same way. Stop trying it. Tell the person what does not work and what could be done instead.`, message);
+      failed(times < 3 ? text : `${text}\nThis has now failed ${times} times in the same way. Stop trying it. Tell the person what does not work and what could be done instead.`, forPerson(error, message));
     }
   }
   if (signal.aborted) return results;

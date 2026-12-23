@@ -10,7 +10,7 @@ vi.mock('../../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connec
 const { select, undo, useProjectStore } = await import('../../state/project');
 const { attachPlayer, seek, setLoop, togglePlay, useTransport } = await import('../../state/transport');
 const { useApp } = await import('../../state/app');
-const { closeTrim, endPassing, nextSide, openNearest, openTrim, putHere, runOn, showPassing, stepCut, trimBy, trimming, useTrim, watchCut } = await import('./store');
+const { bringTogether, closeTrim, endPassing, nextSide, openNearest, openTrim, putHere, runOn, setSide, showPassing, stepCut, trimBy, trimming, useTrim, watchCut } = await import('./store');
 
 /** A player whose time only passes when the test says so. */
 function fakePlayer() {
@@ -92,6 +92,27 @@ it('moves the cut by frames, as one step to undo, and follows it', () => {
   undo();
   expect(spans()).toEqual(START);
   expect([trimming(), useTransport.getState().frame]).toEqual([true, 120]);
+});
+
+it('moves only the picture of a shot that is heard, and brings it back to its sound', () => {
+  const project = useProjectStore.getState().project!;
+  useProjectStore.setState({ project: { ...project, assets: { ast_wide: { ...project.assets['ast_wide']!, hasAudio: true } } } });
+  openNearest();
+  const sides = [0, 1, 2, 3].map(() => {
+    nextSide();
+    return useTrim.getState().open!.subject;
+  }).map((subject) => (subject as { side: string }).side);
+  expect(sides).toEqual(['before', 'after', 'alone', 'both']);
+  setSide('alone');
+  trimBy(8);
+  const sounds = () => clips().filter((c) => c.kind === 'audio').map((c) => [c.start, clipEnd(c)]);
+  expect([spans(), sounds()]).toEqual([[[0, 128], [128, 240], [240, 360]], [[0, 120], [120, 240]]]);
+  bringTogether();
+  expect(spans()).toEqual(START);
+  // Now there is nothing to bring together.
+  const had = steps();
+  bringTogether();
+  expect(steps()).toBe(had);
 });
 
 it('puts the cut where a clip is stopped', () => {

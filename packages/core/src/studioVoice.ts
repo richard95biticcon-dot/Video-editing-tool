@@ -1,8 +1,9 @@
 /** A recording of a voice the way a studio would hand it over: what to set because of what was measured in it, and how to say so. */
 import { volumeOf } from './balance';
+import { evenedLoudness } from './levels';
 import { soundGroup, soundRole } from './sounds';
 import { allClips } from './timeline';
-import type { Asset, Clip, Project, Sequence, StudioSettings, VoiceSound } from './types';
+import type { Asset, Clip, Project, Sequence, SpokenLevel, StudioSettings, VoiceSound } from './types';
 
 /** LUFS of a voice at a normal level, so that recordings from different places sound equally loud. */
 export const VOICE_LEVEL = -16;
@@ -47,8 +48,8 @@ export function noiseLevel({ noise, hum }: VoiceSound, loudness: number): number
 /** Nothing below `least`, which nobody would hear, and no more than `most`, from where on a voice sounds processed. In steps of 5%. */
 const amount = (wanted: number, least: number, most: number): number => (wanted < least ? 0 : Math.round(Math.min(most, wanted) * 20) / 20);
 
-/** What this recording needs, each only as far as it does. `loudness` is that of the recording, LUFS. */
-export function studioSettings(voice: VoiceSound, loudness: number): StudioSettings {
+/** What this recording needs, each only as far as it does. `loudness` is that of the recording, LUFS, and `levels` that of its passages, if they are known. */
+export function studioSettings(voice: VoiceSound, loudness: number, levels?: readonly SpokenLevel[]): StudioSettings {
   const { rumble, hum, sharp, room, quiet, loud } = voice;
   return {
     highpass: rumble > -15 ? 100 : rumble > -38 ? 80 : 0,
@@ -61,7 +62,8 @@ export function studioSettings(voice: VoiceSound, loudness: number): StudioSetti
     deEss: amount((sharp + 7) / 16, 0.1, 0.7),
     // Words are 5 to 7 dB apart when somebody speaks evenly.
     compress: amount((loud - quiet - 4) / 13, 0.1, 0.7),
-    volume: Math.round(Math.min(12, Math.max(-60, VOICE_LEVEL - loudness)) * 10) / 10,
+    volume: Math.round(Math.min(12, Math.max(-60, VOICE_LEVEL - evenedLoudness(loudness, levels))) * 10) / 10,
+    ...(levels?.length && { even: true }),
   };
 }
 
@@ -70,32 +72,37 @@ type Part = Exclude<keyof StudioSettings, 'humHz'>;
 /** What Studio voice sets, as the sliders for it are called and as it is called in a sentence. */
 export const STUDIO_PARTS: readonly { key: Part; name: string; noun: string }[] = [
   { key: 'deNoise', name: 'Noise', noun: 'noise' }, { key: 'deHum', name: 'Hum', noun: 'hum' }, { key: 'highpass', name: 'Rumble', noun: 'rumble' }, { key: 'deReverb', name: 'Room', noun: 'room' },
-  { key: 'deEss', name: 'S sounds', noun: 'S sounds' }, { key: 'compress', name: 'Even out', noun: 'evenness' }, { key: 'volume', name: 'Volume', noun: 'volume' },
+  { key: 'deEss', name: 'S sounds', noun: 'S sounds' }, { key: 'even', name: 'Passages', noun: 'passages' }, { key: 'compress', name: 'Even out', noun: 'evenness of the words' },
+  { key: 'volume', name: 'Volume', noun: 'volume' },
 ];
 
 /** What was heard in a recording, for everything that can be set. */
-export function studioFindings(voice: VoiceSound, loudness: number): Record<Part, string> {
+export function studioFindings(voice: VoiceSound, loudness: number, levels?: readonly SpokenLevel[]): Record<Part, string> {
   const sharp = Math.round(voice.sharp);
   const under = -Math.round(noiseLevel(voice, loudness));
+  const off = levels?.flatMap(({ by }) => (by ? Math.abs(by) : [])) ?? [];
   return {
     deNoise: under > 70 ? 'none' : `${under} dB under the voice`,
     deHum: voice.hum ? `a tone at ${Math.round(voice.hum.hz)} Hz` : 'none',
     highpass: voice.rumble > -38 ? 'steps, wind or traffic' : 'none',
     deReverb: voice.room > -24 ? 'words ring on' : 'none',
     deEss: sharp < -1 ? `${-sharp} dB under the voice` : sharp > 1 ? `${sharp} dB over the voice` : 'as loud as the voice',
+    even: off.length ? `${off.length} up to ${Math.max(...off)} dB off` : levels ? 'equally loud' : 'not known yet',
     compress: `words ${Math.round(voice.loud - voice.quiet)} dB apart`,
     volume: `was ${loudness.toFixed(1)} LUFS`,
   };
 }
 
 /** A setting the way its slider shows it. */
-export const studioValue = (key: Part, value: number): string =>
-  key === 'volume' ? `${value > 0 ? '+' : ''}${Math.round(value * 10) / 10} dB` : key === 'highpass' ? `${Math.round(value)} Hz` : `${Math.round(value * 100)}%`;
+export function studioValue(key: Part, value: StudioSettings[Part]): string {
+  if (typeof value !== 'number') return value ? 'even' : 'as recorded';
+  return key === 'volume' ? `${value > 0 ? '+' : ''}${Math.round(value * 10) / 10} dB` : key === 'highpass' ? `${Math.round(value)} Hz` : `${Math.round(value * 100)}%`;
+}
 
 /** What is set at the moment. Of a volume that moves it is the highest. */
 export function studioNow(clip: Clip): StudioSettings {
-  const { highpass, compress, deHum = 0, humHz = 50, deNoise = 0, deReverb = 0, deEss = 0 } = clip.audio;
-  return { highpass, deHum, humHz, deNoise, deReverb, deEss, compress, volume: volumeOf(clip) };
+  const { highpass, compress, even, deHum = 0, humHz = 50, deNoise = 0, deReverb = 0, deEss = 0 } = clip.audio;
+  return { highpass, deHum, humHz, deNoise, deReverb, deEss, compress, volume: volumeOf(clip), ...(even && { even }) };
 }
 
 /** What was changed by hand after Studio voice had set it. */

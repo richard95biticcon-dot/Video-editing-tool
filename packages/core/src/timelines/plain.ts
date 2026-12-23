@@ -7,6 +7,7 @@ import { DEFAULT_TEXT_STYLE, defaultClipAudio, makeClip, makeSequence, makeTrack
 import { sampleKeyframes } from '../ease';
 import { makeLayer, visibleTracks } from '../evaluate';
 import { clipSize, layerBox, refScale, type Size } from '../layout';
+import { evenedAt } from '../levels';
 import { motionPreset } from '../motion';
 import { isGraded } from '../shelf';
 import { talks } from '../sounds';
@@ -297,11 +298,11 @@ export class Plain {
       return {
         ...now, opacity: Math.min(1, Math.max(0, now.opacity * motion.opacity)),
         transform: { ...t, x: box.cx / seq.width - 0.5, y: box.cy / seq.height - 0.5, rotation: box.rotation, anchorX: 0.5, anchorY: 0.5, scale: t.scale * motion.scale * ((text?.style.size ?? 1) / letters), scaleX: (t.scaleX * wide) / Math.max(wide, high), scaleY: (t.scaleY * high) / Math.max(wide, high) },
-        audio: { ...audio, volume: level(audio.volume), pan: Math.min(1, Math.max(-1, audio.pan + pan)) },
+        audio: { ...audio, volume: level(audio.volume + evenedAt(this.project.assets, clip, sourceTimeAt(clip, frame - 0.5, seq.fps))), pan: Math.min(1, Math.max(-1, audio.pan + pan)) },
       };
     };
     const { motionIn, motionOut, motionLoop, keyframes } = clip;
-    const moves = !!(motionIn ?? motionOut ?? motionLoop) || Object.entries(keyframes).some(([path, keys]) => keys.length && MOVING.has(path));
+    const moves = !!(motionIn ?? motionOut ?? motionLoop ?? clip.audio.even) || Object.entries(keyframes).some(([path, keys]) => keys.length && MOVING.has(path));
     const first = at(0);
     const { sourceIn, speed, reversed, ramp, preservePitch, fill, enabled, name, start, duration, linkId, crop, blend, opacity, transform } = first;
     const { volume, pan: balance, channels, muted, fadeIn, fadeOut } = first.audio;

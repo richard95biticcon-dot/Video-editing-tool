@@ -1,24 +1,9 @@
-import { shownWords } from './bleep';
-import { wordsText } from './captions';
-import { exactFps } from './time';
-import { clipEnd } from './timeline';
-import type { Bleep, Sequence } from './types';
-
 export interface Cue {
   start: number;
   end: number;
   text: string;
   /** Who says it, where a transcript knows. */
   speaker?: string;
-}
-
-/** Captions as lines with times. With the project's bleep they are written the way they are shown. */
-export function captionCues(seq: Sequence, bleep?: Bleep): Cue[] {
-  const rate = exactFps(seq.fps);
-  return seq.tracks
-    .filter((t) => t.role === 'captions' || t.clips.some((c) => c.caption))
-    .flatMap((t) => t.clips.filter((c) => c.caption && c.enabled).map((c) => ({ start: c.start / rate, end: clipEnd(c) / rate, text: wordsText(shownWords(c.caption!.words, bleep)) })))
-    .sort((a, b) => a.start - b.start);
 }
 
 function stamp(seconds: number, separator: string): string {

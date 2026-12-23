@@ -1,7 +1,7 @@
-import { unmarked } from '@cutroom/core';
+import { findClip, unmarked, type ClipLocation, type Sequence } from '@cutroom/core';
 import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
-import type { RunOptions } from '../../state/project';
+import { getProject, getSequence, type RunOptions } from '../../state/project';
 import type { Approve } from '../generate';
 
 /** What a tool gives back. The text and pictures go to Claude; the rest lets the chat point at what was touched. */
@@ -11,6 +11,8 @@ export interface Answer {
   clipIds?: string[];
   /** Seconds on the timeline. */
   at?: number;
+  /** The timeline these are on, when it is not the open one. */
+  sequenceId?: string;
 }
 
 export interface Plan {
@@ -29,8 +31,8 @@ export interface Suggestion {
 /** What a tool may use while a reply is being worked on. */
 export interface Hands {
   signal: AbortSignal;
-  /** Runs one of the app's own edits. Everything one reply edits is one undo step. */
-  edit: (name: string, input: unknown) => { output: unknown; notes: string[] };
+  /** Runs one of the app's own edits, on another timeline than the open one if `on` says so. Everything one reply edits is one undo step. */
+  edit: (name: string, input: unknown, on?: string) => { output: unknown; notes: string[] };
   /** The same for helpers that run edits themselves. */
   how: RunOptions;
   /** Asks about a price inside the chat. */
@@ -66,6 +68,22 @@ export const planFirst = (): ApiFailure => new ApiFailure('plan_first', 'Not don
 
 /** Media ids, clip ids and so on. */
 export const id = z.string().min(1);
+
+/** A clip of the open timeline or of any other. */
+export function anyClip(clipId: string): ClipLocation & { seq: Sequence } {
+  for (const seq of [getSequence(), ...Object.values(getProject().sequences)]) {
+    const found = findClip(seq, clipId);
+    if (found) return { ...found, seq };
+  }
+  throw new ApiFailure('not_found', `There is no clip "${clipId}" on any timeline.`, 'get_timeline lists the clips of one with their ids.', 404);
+}
+
+export function sequenceCalled(sequenceId: string): Sequence {
+  const { sequences } = getProject();
+  const found = sequences[sequenceId];
+  if (!found) throw new ApiFailure('not_found', `There is no sequence "${sequenceId}".`, `Sequences: ${Object.values(sequences).map((s) => `${s.id} (${short(s.name)})`).join(', ')}.`, 404);
+  return found;
+}
 
 export const short = (text: string, max = 48): string => {
   const line = unmarked(text.replace(/\s+/g, ' ').trim());

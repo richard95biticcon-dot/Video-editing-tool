@@ -8,14 +8,15 @@ import { forgetRemarks, remarksOf } from '../notes';
 import { areaFor, captionsCovered, placementsFor } from '../safe';
 import { captionsOf } from '../seams';
 import { exactFps } from '../time';
-import { allClips, clipEnd, holdsSequence, openGap, sequenceDuration } from '../timeline';
-import type { Sequence } from '../types';
+import { allClips, clipEnd, holdsSequence, openGap, sequenceDuration, untie } from '../timeline';
+import type { Marker, Sequence } from '../types';
 import { clone } from '../util';
 import { freeName, inShape, sameShape } from '../versions';
 import { playInto } from './buses';
 import { command, CommandError, type CommandContext } from './define';
 import { goesInRow, putClip, putInRow } from './edit';
 import { receiveCaptions } from './graphics';
+import { NOTE_COLOR } from './notes';
 import { bringScenes } from './readyScenes';
 import { refit } from './reshape';
 import { at, hex, trackRole } from './schemas';
@@ -23,6 +24,7 @@ import { at, hex, trackRole } from './schemas';
 const aspect = z.enum(Object.keys(ASPECTS) as [string, ...string[]]).describe('9:16 Reels/TikTok/Shorts, 4:5 and 1:1 feed, 16:9 YouTube, 2:3 Pinterest.');
 const frameSize = z.number().int().min(16).max(8192);
 const fps = z.union([z.literal(23.976), z.literal(24), z.literal(25), z.literal(29.97), z.literal(30), z.literal(50), z.literal(59.94), z.literal(60)]);
+const MARKER_COLORS: Record<Marker['kind'], string> = { note: '#5aa9ff', chapter: '#2fcfc0', beat: '#ff7ab8', todo: '#ffb020', feedback: NOTE_COLOR };
 
 /** A copy that shares nothing with the original: fresh ids for every track, clip, effect, link and group. */
 export function copySequence(source: Sequence, newId: (prefix: 'seq' | 'trk' | 'clp' | 'fx' | 'lnk' | 'grp' | 'mrk') => string, now: number): Sequence {
@@ -175,11 +177,10 @@ export const structureCommands = [
 
   command({
     name: 'add_marker', title: 'Add marker', group: 'sequence',
-    description: 'Drops a marker on the timeline: a note, chapter, music beat, or to-do for the user.',
+    description: 'Drops a marker on the timeline: a note, chapter, music beat, or to-do for the user. Chapters go into the exported file, and the export window has them as a list of times for under the video: give each a short name, where a new subject begins. YouTube shows them from three on, each at least 10 seconds long.',
     input: z.object({ at, name: z.string().max(300).default(''), kind: z.enum(['note', 'chapter', 'beat', 'todo']).default('note'), color: hex.optional(), duration: z.number().min(0).max(7200).default(0) }),
     run(ctx, input) {
-      const colors = { note: '#5aa9ff', chapter: '#9b8cff', beat: '#ff7ab8', todo: '#ffb020' };
-      const marker = { id: ctx.newId('mrk'), at: ctx.frames(input.at), duration: ctx.frames(input.duration), name: input.name, color: input.color ?? colors[input.kind], kind: input.kind };
+      const marker = { id: ctx.newId('mrk'), at: ctx.frames(input.at), duration: ctx.frames(input.duration), name: input.name, color: input.color ?? MARKER_COLORS[input.kind], kind: input.kind };
       ctx.seq.markers.push(marker);
       ctx.seq.markers.sort((a, b) => a.at - b.at);
       return { markerId: marker.id };
@@ -197,8 +198,11 @@ export const structureCommands = [
       if (input.at !== undefined) marker.at = ctx.frames(input.at);
       if (input.duration !== undefined) marker.duration = ctx.frames(input.duration);
       if (input.name !== undefined) marker.name = input.name;
+      const { kind = marker.kind } = input;
+      // Each kind has a colour, until somebody chooses another.
       if (input.color) marker.color = input.color;
-      if (input.kind) marker.kind = input.kind;
+      else if (marker.color === MARKER_COLORS[marker.kind]) marker.color = MARKER_COLORS[kind];
+      marker.kind = kind;
       ctx.seq.markers.sort((a, b) => a.at - b.at);
       return { markerId: marker.id };
     },
@@ -255,6 +259,7 @@ export const structureCommands = [
       const copy = copySequence(source, ctx.newId, ctx.now);
       const size = input.aspect ? ASPECTS[input.aspect]! : null;
       if (size) Object.assign(copy, { width: size.width, height: size.height });
+      delete copy.asShot;
       copy.name = freeName(ctx.project, input.name ?? copyName(source, copy));
       // This may be where they are worked through. In another shape the spots in the picture would be wrong.
       if (sameShape(source, copy)) copy.markers.push(...clone(remarksOf(source)).map((m) => ({ ...m, id: ctx.newId('mrk') })));
@@ -267,7 +272,7 @@ export const structureCommands = [
 
   command({
     name: 'set_sequence', title: 'Sequence settings', group: 'sequence',
-    description: 'Changes a sequence: name, aspect or size, frame rate, background colour, loudness target, master level, the ad placement whose safe zones are shown, or the text that goes with the post.',
+    description: 'Changes a sequence: name, shape or format (aspect, such as 9:16 upright, 1:1 square or 16:9 wide) or size, frame rate, background colour, loudness target, master level, the ad placement whose safe zones are shown, or the text and caption that go with the post. For another shape beside this one use duplicate_sequence with an aspect.',
     input: z.object({
       sequenceId: z.string().optional(),
       name: z.string().min(1).max(200).optional(),
@@ -284,6 +289,7 @@ export const structureCommands = [
       if (input.posts) seq.posts = { ...seq.posts, ...input.posts };
       const before = aspectOf(seq.width, seq.height);
       const was = { width: seq.width, height: seq.height };
+      if (input.aspect ?? input.width ?? input.height ?? input.fps ?? input.placement) delete seq.asShot;
       if (input.aspect) Object.assign(seq, { width: ASPECTS[input.aspect]!.width, height: ASPECTS[input.aspect]!.height });
       if (input.width) seq.width = input.width;
       if (input.height) seq.height = input.height;
@@ -315,7 +321,7 @@ export const structureCommands = [
 
   command({
     name: 'activate_sequence', title: 'Open sequence', group: 'sequence', undoable: false,
-    description: 'Opens another sequence. Every timeline command works on the open one.',
+    description: 'Opens another sequence, in front of the person as well. Edits work on the open one; those that name clips of another one work there without opening it.',
     input: z.object({ sequenceId: z.string() }),
     run(ctx, input) {
       const seq = ctx.sequence(input.sequenceId);
@@ -376,6 +382,7 @@ export const structureCommands = [
       const captions = look && receiveCaptions(ctx, look);
       const homes = found.map(({ track, originalTrackId }) => ctx.seq.tracks.find((t) => t.id === originalTrackId && ctx.canEdit(t)) ?? (track.role === 'main' ? main : track.role === 'captions' ? captions : undefined));
       const inRow = goesInRow(ctx, homes, input.mode);
+      untie(found.map(({ clip }) => clip));
       found.forEach(({ clip, track, joined }, i) => {
         const home = homes[i];
         clip.start += target - start;

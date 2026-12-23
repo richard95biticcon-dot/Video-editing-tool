@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { CAPTION_PRESETS, captionPreset } from './captions';
-import { brandedCaptions, captionsFor, shadeOn } from './captionLook';
+import { brandedCaptions, captionsFor, shadeAmongWhite, shadeOn } from './captionLook';
 import { contrast } from './contrast';
 import { emptyBrand } from './defaults';
+import { labOf, rgbOf } from './kept';
 import type { BrandKit } from './types';
 
 const halden: BrandKit = { ...emptyBrand(), colors: ['#183c2e', '#f1ece0', '#183c2e'], headingFont: 'Archivo Black', bodyFont: 'DM Sans' };
@@ -18,9 +19,15 @@ describe('ready-made captions', () => {
       if (style.animation === 'box') {
         expect(style.activeBox, id).toBe('#183c2e');
         expect(contrast(style.activeColor, style.activeBox), id).toBeGreaterThan(4.5);
-      } else if (plain.activeColor === plain.fill) expect(style.activeColor, id).toBe(plain.fill);
+      } else if (plain.activeColor === plain.fill) expect(style.activeColor, id).toBe(style.fill);
       else expect(contrast(style.activeColor, style.box.mode === 'none' ? '#000000' : style.box.color), id).toBeGreaterThanOrEqual(4.5);
     }
+  });
+
+  it('write in the light colour of the brand where they were white, as long as it is as bright', () => {
+    expect(brandedCaptions('punch', halden).fill).toBe('#f1ece0');
+    expect(brandedCaptions('native', halden).fill).toBe('#111111');
+    expect(brandedCaptions('punch', { ...halden, colors: ['#183c2e', '#9a8f78', '#183c2e'] }).fill).toBe('#ffffff');
   });
 
   it('take the fonts of the brand where the typeface is not the point', () => {
@@ -35,6 +42,41 @@ describe('ready-made captions', () => {
     expect(chosen).toEqual(own);
     expect(chosen).not.toBe(own);
     expect(captionsFor({ captionPreset: 'punch' }, halden)).toEqual(brandedCaptions('punch', halden));
+  });
+});
+
+describe('a word among white ones', () => {
+  const lch = (hex: string) => {
+    const [l, a, b] = labOf(rgbOf(hex));
+    return { l, chroma: Math.hypot(a, b), hue: (Math.atan2(b, a) * 180) / Math.PI };
+  };
+
+  it('is the lighter the duller its colour is, and stays in its hue', () => {
+    for (const color of ['#183c2e', '#14213d', '#3d2b1f']) {
+      const [was, is] = [lch(color), lch(shadeAmongWhite(color)!)];
+      expect(is.l, color).toBeGreaterThan(0.74);
+      expect(is.chroma, color).toBeGreaterThan(was.chroma * 1.5);
+      expect(Math.abs(is.hue - was.hue), color).toBeLessThan(4);
+      expect(contrast(shadeAmongWhite(color)!, '#000000'), color).toBeGreaterThan(8);
+    }
+  });
+
+  it('keeps a vivid colour as it is, so that a red never turns pink', () => {
+    for (const color of ['#ff8a3d', '#d7f64a', '#ffd400']) expect(shadeAmongWhite(color)).toBe(color);
+    const [was, is] = [lch('#e60023'), lch(shadeAmongWhite('#e60023')!)];
+    expect(is.l - was.l).toBeLessThan(0.03);
+    expect(is.chroma).toBeGreaterThan(was.chroma - 0.01);
+  });
+
+  it('has the colour of the look where the brand has none, such as black or cream', () => {
+    for (const color of ['#000000', '#808080', '#fff6e5']) {
+      expect(shadeAmongWhite(color)).toBeNull();
+      const style = brandedCaptions('punch', { ...emptyBrand(), colors: ['#ffffff', '#111111', color] });
+      expect([style.activeColor, style.accent]).toEqual([captionPreset('punch').activeColor, captionPreset('punch').accent]);
+    }
+    // On a label it only has to be read there.
+    const label = brandedCaptions('native', { ...emptyBrand(), colors: ['#ffffff', '#111111', '#183c2e'] });
+    expect(label.accent).toBe('#183c2e');
   });
 });
 

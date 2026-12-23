@@ -54,13 +54,15 @@ interface ProjectState {
   save: SaveState;
   transcripts: Record<string, Transcript>;
   selection: string[];
+  /** They were picked with Alt: only these are meant, and not the sound or the picture they are linked to. */
+  apart: boolean;
   focus: Focus;
   /** Whether the editor is open, with one timeline in it. The studios go through them by themselves. */
   inEditor: boolean;
 }
 
 export const useProjectStore = create<ProjectState>(() => ({
-  status: 'idle', error: null, project: null, client: null, history: emptyHistory(), save: 'saved', transcripts: {}, selection: [], focus: null, inEditor: false,
+  status: 'idle', error: null, project: null, client: null, history: emptyHistory(), save: 'saved', transcripts: {}, selection: [], apart: false, focus: null, inEditor: false,
 }));
 
 const get = useProjectStore.getState;
@@ -78,11 +80,6 @@ export const activeSequence = (project: Project): Sequence => project.sequences[
 
 export function useSequence<T>(select: (seq: Sequence) => T): T {
   return useProjectStore((s) => select(activeSequence(s.project!)));
-}
-
-/** The one selected clip, or null when none or several are selected. */
-export function useSelectedClip(): Clip | null {
-  return useProjectStore((s) => (s.selection.length === 1 && s.project ? (findClip(activeSequence(s.project), s.selection[0]!)?.clip ?? null) : null));
 }
 
 export const getProject = (): Project => {
@@ -132,19 +129,18 @@ export function openedOn(on: string | undefined): Project {
   return { ...project, activeSequenceId: on };
 }
 
+/** The timeline a clip is on. What was made for the clip belongs there, whichever is open by then. */
+export const timelineWith = (clipId: string): Sequence | undefined => [getSequence(), ...Object.values(getProject().sequences)].find((seq) => findClip(seq, clipId));
+
 /** Makes an edit. Returns null, after telling the user why, when it could not be done. */
 export function run<N extends CommandName>(name: N, input: CommandInput<N>, options: RunOptions & { strict: true }): RunResult<N>;
 export function run<N extends CommandName>(name: N, input: CommandInput<N>, options?: RunOptions): RunResult<N> | null;
 export function run<N extends CommandName>(name: N, input: CommandInput<N>, options: RunOptions = {}): RunResult<N> | null {
-  finishGesture();
   try {
-    const { activeSequenceId } = getProject();
-    const before = openedOn(options.on);
-    const elsewhere = before.activeSequenceId !== activeSequenceId;
-    const result = runCommand(before, name, input, { actor: options.actor ?? 'human', transcripts: get().transcripts });
-    apply(elsewhere ? { ...result, project: { ...result.project, activeSequenceId } } : result, options, [{ name, input, output: result.output, before }]);
-    if (!options.strict && result.notes.length) toast(`${elsewhere ? `In "${activeSequence(before).name}": ` : ''}${result.notes[0]!}`, result.notes[1] ? { detail: result.notes.slice(1, 3).join(' ') } : {});
-    return { output: result.output as CommandOutput<N>, notes: result.notes };
+    const elsewhere = openedOn(options.on) === getProject() ? null : getProject().sequences[options.on!]!;
+    const { output, notes } = runByName(name, input, options);
+    if (!options.strict && notes.length) toast(`${elsewhere ? `In "${elsewhere.name}": ` : ''}${notes[0]!}`, notes[1] ? { detail: notes.slice(1, 3).join(' ') } : {});
+    return { output: output as CommandOutput<N>, notes };
   } catch (error) {
     if (options.strict || !(error instanceof CommandError)) throw error;
     showError(error);
@@ -155,9 +151,11 @@ export function run<N extends CommandName>(name: N, input: CommandInput<N>, opti
 /** The same, for callers that only have a name and data, such as the AI. Always throws on failure. */
 export function runByName(name: string, input: unknown, options: RunOptions = {}): { output: unknown; notes: string[]; title: string } {
   finishGesture();
-  const before = getProject();
+  const { activeSequenceId } = getProject();
+  const before = openedOn(options.on);
   const result = runCommand(before, name, input, { actor: options.actor ?? 'human', transcripts: get().transcripts });
-  apply(result, options, [{ name, input, output: result.output, before }]);
+  // Whatever was open stays open.
+  apply(before.activeSequenceId === activeSequenceId ? result : { ...result, project: { ...result.project, activeSequenceId } }, options, [{ name, input, output: result.output, before }]);
   return { output: result.output, notes: result.notes, title: result.title };
 }
 
@@ -174,7 +172,7 @@ export function runTogether(title: string, work: (options: RunOptions & { strict
     work({ group: `h${++groupId}`, groupTitle: title, strict: true });
     return true;
   } catch (error) {
-    set({ project: before.project, history: before.history, selection: before.selection });
+    set({ project: before.project, history: before.history, selection: before.selection, apart: before.apart });
     if (!(error instanceof CommandError)) throw error;
     showError(error);
     return false;
@@ -414,19 +412,19 @@ export const endCoalescing = (): void => set((s) => ({ history: seal(s.history) 
 // ---------------------------------------------------------------------------------------------------------------------
 // Selection
 
-export function select(ids: string[], mode: 'replace' | 'toggle' | 'add' = 'replace'): void {
+export function select(ids: string[], mode: 'replace' | 'toggle' | 'add' = 'replace', apart = false): void {
   set((s) => {
-    if (mode === 'replace') return { selection: ids, focus: null };
+    if (mode === 'replace') return { selection: ids, apart, focus: null };
     const next = new Set(s.selection);
     for (const id of ids) {
       if (mode === 'toggle' && next.has(id)) next.delete(id);
       else next.add(id);
     }
-    return { selection: [...next], focus: null };
+    return { selection: [...next], apart: apart || s.apart, focus: null };
   });
 }
 
-export const setFocus = (focus: Focus): void => set({ focus, selection: [] });
+export const setFocus = (focus: Focus): void => set({ focus, selection: [], apart: false });
 
 function tidySelection(): void {
   const { project, selection, focus } = get();

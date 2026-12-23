@@ -1,12 +1,12 @@
 /** What the person has chosen in the export window, and what follows from it for every file. */
-import type { AiShare, Project, Sequence } from '@cutroom/core';
+import { hasSubtitles, type AiShare, type Project, type Sequence } from '@cutroom/core';
 import { useMemo, useState } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { plural } from '../lib/format';
 import { useReviews } from '../review';
 import { useApp } from '../state/app';
-import { run, runTogether, useProject } from '../state/project';
+import { run, runTogether, useProject, useProjectStore } from '../state/project';
 import { currentSeconds } from '../state/transport';
 import { whyNot } from './facts';
 import { presetOf, type Preset } from './presets';
@@ -39,6 +39,8 @@ export interface OutFile {
   stop: string | null;
   /** How much of it was made with AI, when its format has a place to say so. */
   ai: AiShare | null;
+  /** Whether there is anything to write into a file of captions. */
+  said: boolean;
 }
 
 export interface Form {
@@ -70,6 +72,7 @@ const NO_ENCODERS: string[] = [];
 
 export function useForm(wanted: string[] | undefined): Form {
   const project = useProject((p) => p);
+  const transcripts = useProjectStore((s) => s.transcripts);
   const ffmpeg = useApp((s) => s.settings?.ffmpeg);
   const experience = useKept((s) => s.experience);
   const { preset: presetId, changes, pattern } = useChoice();
@@ -89,13 +92,14 @@ export function useForm(wanted: string[] | undefined): Form {
     const sequences = chosen.flatMap((id) => project.sequences[id] ?? []);
     const names = fileNames(name ?? '{sequence}', sequences, { project, settings, now: new Date() });
     return sequences.flatMap((seq, i): OutFile[] => {
-      const stop = whyNot(project, seq, format, settings.range, reviews.get(seq.id)?.open ?? []);
+      const stop = whyNot(project, seq, format, settings.range, reviews.get(seq.id)?.open ?? [], transcripts);
+      const said = hasSubtitles(project, seq, transcripts);
       return partsOf(project, seq, names[i]!, settings).map((part) => {
         const plan = planOf(project, seq.id, part.name, part.settings, encoders);
-        return { seq, ...part, plan, expected: estimate(plan, settings, experience[kindOf(settings)]), stop, ai: aiIn(project, seq, settings) };
+        return { seq, ...part, plan, expected: estimate(plan, settings, experience[kindOf(settings)]), stop, ai: aiIn(project, seq, settings), said };
       });
     });
-  }, [project, chosen, settings, name, encoders, experience, format, reviews]);
+  }, [project, transcripts, chosen, settings, name, encoders, experience, format, reviews]);
 
   return {
     preset, settings, format, files, chosen, choose, name,

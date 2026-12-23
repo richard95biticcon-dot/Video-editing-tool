@@ -6,11 +6,15 @@ export type Known = Readonly<Record<string, readonly [words: string, needs: stri
 
 const TIMED ='Select one video, sound or nested sequence first.';
 const SCREEN = 'Select a clip of a recording that shows a screen and a small camera picture first.';
+const HEARD = 'Select a shot in which somebody is heard, or its sound, first.';
 
 export const CLIP_MENU: Known = {
   'Speed: 50%': ['half slow motion slower retime', TIMED],
   'Speed: 200%': ['double fast faster retime', TIMED],
   'Speed: Reverse': ['backwards rewind', TIMED],
+  'J cut (heard before it is seen)': ['split edit audio sound lead leads overlap overlapping dialogue interview earlier', HEARD],
+  'L cut (still heard over the next shot)': ['split edit audio sound lag trail trails overlap overlapping dialogue interview later reaction', HEARD],
+  'Bring the sound back into step': ['sync synchronise synchronize out of sync lips align frames offset drift', 'Select a sound that is out of step with its picture first.'],
   Replace: ['swap change exchange switch other another different file media footage shot take picture sound', 'Select one video, picture, sound or colour card first.'],
   Group: ['together join', 'Select two clips or more first.'],
   Link: ['join sync picture and sound', 'Select two clips or more first.'],

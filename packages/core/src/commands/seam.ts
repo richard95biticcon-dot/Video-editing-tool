@@ -1,6 +1,7 @@
 /** Words on the line where two pictures meet: a headline ends there, captions begin there. When that line moves, they go along. */
 import { captionPreset } from '../captions';
 import { backToUsual, captionWish, putCaptions } from '../captionSeat';
+import { clearPlace, takenBy } from '../clearPlace';
 import type { Size } from '../layout';
 import { refitPieces } from '../pieces';
 import { areaFor, keepSafe } from '../safe';
@@ -12,32 +13,50 @@ import type { CommandContext } from './define';
 import { textHeight } from './graphics';
 
 /** Seconds. A headline is not in another place for less than this. */
-const HOP = 0.7;
+export const HOP = 0.7;
+/** Further down than this a headline would stand where captions do, and rather lies on hair. */
+const LOWEST = -0.1;
 
 const tidy = (y: number): number => Math.round(y * 10000) / 10000;
 
-/** Where a headline stands while one picture fills the frame. */
+/** Where a headline stands while one picture fills the frame and nothing is in its way. */
 export const headlinePlace = (project: Project, seq: Sequence): number => keepSafe(-0.29, 0.1, areaFor(project, seq));
 
-interface Stay {
+interface Stretch {
   from: number;
   to: number;
-  y: number;
 }
 
-/** Where a headline belongs, one place after the other: on the line between two pictures, clear of both faces and of the captions below it, and at its usual height while one picture fills the frame. */
-function staysOf(project: Project, seq: Sequence, clip: Clip): Stay[] {
-  const [lines, usual, end, short] = [seams(project, seq, seq), headlinePlace(project, seq), clipEnd(clip), HOP * exactFps(seq.fps)];
-  const changes = [clip.start, ...lines.flatMap((l) => [l.start, l.end]).filter((at) => at > clip.start && at < end)].sort((a, b) => a - b);
-  const stays: Stay[] = [];
-  changes.forEach((from, i) => {
-    const to = changes[i + 1] ?? end;
-    const last = stays.at(-1);
-    const on = lines.find((l) => from >= l.start && from < l.end);
-    const y = on ? tidy(on.line - textHeight(clip, seq) / 2) : usual;
-    if (last && (last.y === y || (to - from < short && to < end))) last.to = to;
-    else if (to > from) stays.push({ from, to, y });
+/** What is shown while a clip is there, one stretch after the other: two pictures that meet on a line, or one that fills the frame. */
+function stretchesOf(project: Project, seq: Sequence, clip: Clip): (Stretch & { line: number | undefined })[] {
+  const [lines, end] = [seams(project, seq, seq), clipEnd(clip)];
+  const edges = [clip.start, ...lines.flatMap((l) => [l.start, l.end]).filter((at) => at > clip.start && at < end)].sort((a, b) => a - b);
+  return edges.flatMap((from, i) => {
+    const to = edges[i + 1] ?? end;
+    return to > from ? [{ from, to, line: lines.find((l) => from >= l.start && from < l.end)?.line }] : [];
   });
+}
+
+/** The height for a headline where one picture fills the frame: as near to the usual one as faces, hair and other words let it. */
+function freePlace(project: Project, seq: Sequence, clip: Clip): number {
+  const [usual, taken] = [headlinePlace(project, seq), takenBy(project, seq, clip)];
+  const [longest] = stretchesOf(project, seq, clip).filter(({ line }) => line === undefined).sort((a, b) => b.to - b.from - (a.to - a.from));
+  if (!taken || !longest) return usual;
+  const wish = keepSafe(usual, taken.height / seq.height, areaFor(project, seq));
+  const y = clearPlace(project, seq, { ...taken, start: longest.from, duration: longest.to - longest.from }, wish, new Set([clip.id]));
+  return y <= LOWEST ? y : wish;
+}
+
+/** Where a headline belongs, one place after the other: on the line between two pictures, clear of both faces and of the captions below it, and at its `usual` height while one picture fills the frame. */
+function staysOf(project: Project, seq: Sequence, clip: Clip, usual: number): (Stretch & { y: number })[] {
+  const [end, short] = [clipEnd(clip), HOP * exactFps(seq.fps)];
+  const stays: (Stretch & { y: number })[] = [];
+  for (const { from, to, line } of stretchesOf(project, seq, clip)) {
+    const last = stays.at(-1);
+    const y = line === undefined ? usual : tidy(line - textHeight(clip, seq) / 2);
+    if (last && (last.y === y || (to - from < short && to < end))) last.to = to;
+    else stays.push({ from, to, y });
+  }
   if (stays.length > 1 && stays[0]!.to - stays[0]!.from < short) stays.shift();
   // Nobody reads on for the last few frames in another place: it leaves together with the picture.
   if (stays.length > 1 && end - stays.at(-1)!.from < short) stays.pop();
@@ -46,26 +65,30 @@ function staysOf(project: Project, seq: Sequence, clip: Clip): Stay[] {
 
 /** Puts a headline where it belongs for what is shown now. */
 export function seatHeadline(project: Project, seq: Sequence, clip: Clip): void {
-  const stays = staysOf(project, seq, clip);
+  clip.headlineAt = freePlace(project, seq, clip);
+  const stays = staysOf(project, seq, clip, clip.headlineAt);
   clip.duration = stays.at(-1)!.to - clip.start;
   clip.transform.y = stays[0]!.y;
   if (stays.length > 1) clip.keyframes['transform.y'] = stays.map(({ from, y }, i) => ({ t: i ? from - clip.start : 0, v: y, ease: 'hold' }));
   else delete clip.keyframes['transform.y'];
 }
 
+/** Whether a headline stands where the app puts it, so that it may find it another place. Otherwise somebody moved it. */
+export function standsAsPut(project: Project, seq: Sequence, clip: Clip): boolean {
+  if (!clip.text || clip.beat !== 'hook' || clip.seat) return false;
+  const keys = clip.keyframes['transform.y'];
+  if (keys?.some((k) => k.ease !== 'hold')) return false;
+  const heights = keys?.length ? keys.map((k) => k.v) : [clip.transform.y];
+  const stays = staysOf(project, seq, clip, clip.headlineAt ?? headlinePlace(project, seq));
+  return heights.length === stays.length && stays.every(({ y }, i) => near(y, heights[i]!));
+}
+
 /** Finds the headlines that stand where the app puts them. What comes back puts them there again, whatever is shown then. Any other was moved by somebody and stays. */
 export function holdHeadlines(project: Project, seq: Sequence, canvas: Size = seq): { own: ReadonlySet<Clip>; settle: () => void } {
   const was = { ...seq, width: canvas.width, height: canvas.height };
-  const own = new Set(seq.tracks.flatMap((t) => (t.kind === 'video' ? t.clips : [])).filter((clip) => {
-    if (!clip.text || clip.beat !== 'hook' || clip.seat) return false;
-    const keys = clip.keyframes['transform.y'];
-    if (keys?.some((k) => k.ease !== 'hold')) return false;
-    const heights = keys?.length ? keys.map((k) => k.v) : [clip.transform.y];
-    const stays = staysOf(project, was, clip);
-    return heights.length === stays.length && stays.every(({ y }, i) => near(y, heights[i]!));
-  }));
+  const own = new Set(seq.tracks.flatMap((t) => (t.kind === 'video' ? t.clips.filter((clip) => standsAsPut(project, was, clip)) : [])));
   const met = seams(project, seq, canvas).length > 0;
-  return { own, settle: () => { if (met || seams(project, seq, seq).length) for (const clip of own) seatHeadline(project, seq, clip); } };
+  return { own, settle: () => { for (const clip of own) if (clip.headlineAt !== undefined || met || seams(project, seq, seq).length) seatHeadline(project, seq, clip); } };
 }
 
 /** Finds the words that stand on a line now. What comes back puts them on it again, wherever it is then. */

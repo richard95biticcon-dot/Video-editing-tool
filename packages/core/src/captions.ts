@@ -84,9 +84,9 @@ export const CAPTION_ANIMATIONS: { id: CaptionAnimation; name: string }[] = [
 ];
 
 export const ENDS_SENTENCE = /[.!?…]["”’)]*$/;
-const ENDS_CLAUSE = /[,;:–—]["”’)]*$/;
+export const ENDS_CLAUSE = /[,;:–—]["”’)]*$/;
 /** Leaving one of these hanging at the end of a caption makes it read badly. */
-const WEAK_ENDING = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'for', 'and', 'or', 'but', 'is', 'my', 'your', 'our', 'i', "i'm", 'with', 'that']);
+export const WEAK_ENDING: ReadonlySet<string> = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'for', 'and', 'or', 'but', 'is', 'my', 'your', 'our', 'i', "i'm", 'with', 'that']);
 
 export interface CaptionPage {
   words: TranscriptWord[];
@@ -104,7 +104,7 @@ const LATEST = 1;
 const voiceOf = (word: TranscriptWord | undefined): string => word?.speaker ?? '';
 
 /** Keeps together what each person says in one go. Where two talk at once, their words come mixed. */
-function untangled(words: TranscriptWord[]): TranscriptWord[] {
+export function untangled(words: TranscriptWord[]): TranscriptWord[] {
   const turns: TranscriptWord[][] = [];
   const latest = new Map<string, TranscriptWord[]>();
   for (const word of words) {

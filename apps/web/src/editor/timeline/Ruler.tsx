@@ -1,10 +1,14 @@
 import { clockTime, exactFps, sequenceDuration, timecode, type Marker } from '@cutroom/core';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { FilmLine } from '../../films/Line';
+import { shownKey } from '../../keys/store';
+import { printCombo } from '../../lib/shortcuts';
 import { writerOf } from '../../notes/words';
 import { useProjectStore, useSequence } from '../../state/project';
 import { RULER, rulerStep } from './geometry';
 import { dragMarker, dragRange, scrub } from './gestures';
+import { MarkerName } from './MarkerName';
+import { nameMarker, useNaming } from './naming';
 import css from './timeline.module.css';
 
 /** Time marks, in and out points, and markers. Pressing anywhere on it moves the playhead. */
@@ -61,11 +65,14 @@ export function Ruler({ from, width, zoom, ppf }: { from: number; width: number;
 }
 
 function MarkerFlag({ marker, ppf, on }: { marker: Marker; ppf: number; on: boolean }) {
-  const { name, feedback } = marker;
-  return (
-    <div className={css.marker} data-marker={marker.id} data-on={on} data-done={feedback?.done} style={{ left: marker.at * ppf, '--c': marker.color } as CSSProperties} title={feedback ? `${writerOf(feedback)}: ${feedback.text}` : name || 'Marker'} onPointerDown={(e) => dragMarker(e, marker.id)}>
+  const { id, name, feedback } = marker;
+  const naming = useNaming((s) => s.markerId === id);
+  const key = shownKey('edit.marker');
+  const flag = (
+    <div className={css.marker} data-marker={id} data-on={on} data-done={feedback?.done} style={{ left: marker.at * ppf, '--c': marker.color } as CSSProperties} title={feedback ? `${writerOf(feedback)}: ${feedback.text}` : `${name || 'Marker'}. Double-click to change it`} onPointerDown={(e) => dragMarker(e, id)} onDoubleClick={() => !feedback && nameMarker(id)}>
       {feedback && marker.duration > 0 && <i style={{ width: marker.duration * ppf }} />}
-      {name && <span>{name}</span>}
+      {name ? <span>{name}</span> : on && !feedback && key && <span>{printCombo(key)} names it</span>}
     </div>
   );
+  return naming ? <MarkerName marker={marker}>{flag}</MarkerName> : flag;
 }

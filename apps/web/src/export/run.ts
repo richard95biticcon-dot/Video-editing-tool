@@ -4,9 +4,10 @@ import { api, mediaUrl } from '../lib/api';
 import { FrameLine } from '../lib/frameLine';
 import { HAND } from '../lib/hand';
 import { fontsBeside } from '../state/fonts';
+import { useProjectStore } from '../state/project';
 import { shortWork, waitsFor, type Work } from '../state/tasks';
 import { onlyFor, readOrder, type KeptOrder } from './order';
-import { cuesOf, formatOf, onlyIn, planOf, stillFrame, stretchOf, toFile, type ExportSettings, type Format, type Quality } from './settings';
+import { besideOf, cuesOf, formatOf, onlyIn, planOf, stillFrame, stretchOf, toFile, type ExportSettings, type Format, type Quality } from './settings';
 
 export interface Order extends KeptOrder {
   dataDir: string;
@@ -62,7 +63,8 @@ const NOTICED_MS = 500;
 /** Asks the server for a file, and leaves everything there that a window needs to draw it. */
 export async function leaveWithServer({ project, sequenceId, name, settings, ffmpeg }: Order): Promise<Job> {
   const { request } = planOf(project, sequenceId, name, settings, ffmpeg?.encoders);
-  return (await api.startExport(project.id, { ...request, order: { project: onlyFor(project, sequenceId), sequenceId, name, settings } satisfies KeptOrder })).job;
+  const subtitles = besideOf(project, project.sequences[sequenceId]!, settings, useProjectStore.getState().transcripts);
+  return (await api.startExport(project.id, { ...request, ...(subtitles ? { subtitles } : {}), order: { project: onlyFor(project, sequenceId), sequenceId, name, settings } satisfies KeptOrder })).job;
 }
 
 /** What the drawing tells about a file. */
@@ -180,7 +182,7 @@ async function still({ project: original, sequenceId, name, settings }: Order, {
 async function captions({ project, sequenceId, name, settings }: Order): Promise<Made> {
   const seq = project.sequences[sequenceId]!;
   const { ext } = formatOf(settings.format);
-  return save(new Blob([toFile(cuesOf(project, seq, stretchOf(seq, settings.range)), settings.format)], { type: 'text/plain' }), `${name}.${ext}`);
+  return save(new Blob([toFile(cuesOf(project, seq, useProjectStore.getState().transcripts, stretchOf(seq, settings.range)), settings.format)], { type: 'text/plain' }), `${name}.${ext}`);
 }
 
 /** Address of a media file on this computer, the way other editors want it. */

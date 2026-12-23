@@ -15,6 +15,7 @@ import {
   slip, split, toggleClosedUp, toggleEnabled, toggleMuted, trimToPlayhead, zoomToFit,
 } from './actions';
 import { findOnTimeline } from './goTo';
+import { fromViewer } from './hands';
 import { chooseLayout, chooseOwn } from './layouts/store';
 import { matchBack, matchFrame } from './sourceLink';
 import { saveStill } from './preview/still';
@@ -136,6 +137,14 @@ export const EDITOR_SHORTCUTS: Shortcut[] = [
   { id: 'edit.layout-own-2', run: () => chooseOwn(2) },
   { id: 'edit.layout-own-3', run: () => chooseOwn(3) },
   { id: 'edit.layout-own-4', run: () => chooseOwn(4) },
+
+  // With a file open beside the timeline these work from everywhere. They come last: a key that means something on the timeline goes on doing that.
+  { id: 'viewer.insert', run: () => fromViewer('viewer.insert') },
+  { id: 'viewer.overwrite', run: () => fromViewer('viewer.overwrite') },
+  { id: 'viewer.top', run: () => fromViewer('viewer.top') },
+  { id: 'viewer.append', run: () => fromViewer('viewer.append') },
+  { id: 'viewer.fit', run: () => fromViewer('viewer.fit') },
+  { id: 'viewer.subclip', run: () => fromViewer('viewer.subclip') },
 ];
 
 export const APP_SHORTCUTS: Shortcut[] = [

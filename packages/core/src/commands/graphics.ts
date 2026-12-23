@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { sizeInRoom } from '../boxes';
 import { clearPlace, takenBy } from '../clearPlace';
-import { brandedCaptions, captionsFor, shadeOn } from '../captionLook';
+import { brandedCaptions, captionChoice, captionsFor, chooseCaptions, followBrand, pickedOut } from '../captionLook';
 import { CAPTION_PRESETS, captionFixes, captionPreset, goWithPicture, inkOn, pageWords, retimeWords, wordsText } from '../captions';
 import { changeCard, rewriteCard } from '../cards';
 import { contrast } from '../contrast';
@@ -13,7 +13,7 @@ import { shotStarts } from '../glimpses';
 import { refScale } from '../layout';
 import { inkNew } from '../legible';
 import { misfit, motionPreset, moveFits } from '../motion';
-import { captionsInTheWay, captionWish, clearHeight, putCaptions, seatCaptions } from '../captionSeat';
+import { captionsInTheWay, captionWish, placeLook, putCaptions, seatCaptions, wornCaptions } from '../captionSeat';
 import { areaFor, keepSafe } from '../safe';
 import { captionsOf } from '../seams';
 import type { SavedTitle } from '../shelf';
@@ -30,8 +30,9 @@ import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, tex
 
 /** The colour people know their captions by: that of the spoken word, or of the box behind it. */
 const spokenColor = (style: CaptionStyle): string => (style.animation === 'box' ? style.activeBox : style.activeColor);
-/** The same one for letters, as light as it has to be to be read there. */
-const spokenInk = (style: CaptionStyle): string => shadeOn(spokenColor(style), style.box.mode === 'none' ? '#000000' : style.box.color);
+/** A colour for letters of these captions that are picked out. Where it is black, the look keeps the one it is made with. */
+const inkFrom = (color: string, { box, preset: id }: CaptionStyle): string => pickedOut(color, box) ?? (contrast(color, '#000000') >= 4.5 ? color : captionPreset(id).accent);
+const spokenInk = (style: CaptionStyle): string => inkFrom(spokenColor(style), style);
 
 /**
  * A change of one colour or of the animation takes the others along, as long as they were the same colour before:
@@ -44,7 +45,7 @@ function restyleCaptions(base: CaptionStyle, changes: z.output<typeof captionSty
   if (changes.animation && changes.animation !== base.animation) {
     const known = spokenColor(base) === base.fill ? base.accent : spokenColor(base);
     if (style.animation === 'box' && !changes.activeBox) style.activeBox = known;
-    else if ((style.animation === 'highlight' || style.animation === 'pop') && !changes.activeColor) style.activeColor = shadeOn(known, style.box.mode === 'none' ? '#000000' : style.box.color);
+    else if ((style.animation === 'highlight' || style.animation === 'pop') && !changes.activeColor) style.activeColor = inkFrom(known, style);
   }
   if (style.animation === 'box' && !changes.activeColor && contrast(style.activeColor, style.activeBox) < 3) style.activeColor = inkOn(style.activeBox);
   if (!changes.accent && [spokenColor(base), spokenInk(base)].includes(base.accent)) style.accent = spokenInk(style);
@@ -94,32 +95,34 @@ export function captionTrack(ctx: CommandContext): Track {
   return ctx.seq.tracks.find((t) => t.id === track.id)!;
 }
 
-/** As wide as a look is made, but for the buttons that the apps have at the sides. */
-function widthOf(ctx: CommandContext, { width }: CaptionStyle): number {
-  const area = areaFor(ctx.project, ctx.seq);
-  return area ? Math.min(width, Math.round((1 - 2 * Math.max(area.left, area.right)) * 1000) / 1000) : width;
-}
-
 /** What makes the block of captions higher or wider. */
 const TALL = ['size', 'lineHeight', 'maxLines', 'maxWords', 'width', 'box'] as const;
 
-/** Gives a look that nobody has placed yet the height it is made for, clear of the buttons of the apps on all sides. */
-function placeCaptions(ctx: CommandContext, track: Track): void {
-  const style = track.captionStyle!;
-  style.width = widthOf(ctx, style);
-  const wish = style.y;
-  putCaptions(track, wish, clearHeight(ctx.project, ctx.seq, style));
-  if (style.y < wish) ctx.note('Captions were placed a little higher so the app\'s buttons do not cover them.');
+/** Gives new captions the place of their look, clear of the buttons of the apps on all sides. */
+function placeCaptions(ctx: CommandContext, track: Track, chosen?: boolean): void {
+  const wish = track.captionStyle!.y;
+  placeLook(ctx.project, ctx.seq, track, chosen);
+  if (track.captionStyle!.y < wish) ctx.note('Captions were placed a little higher so the app\'s buttons do not cover them.');
 }
 
 function setTrackPreset(ctx: CommandContext, track: Track, id: string): void {
   const old = track.captionStyle;
   // Someone who has moved the captions out of the way of something does not want them to jump back with a new font.
-  const moved = old && old.preset !== id && captionWish(ctx.project, ctx.seq, track) === null;
+  const moved = old && old.preset !== id && (track.captionSeat?.kept || captionWish(ctx.project, ctx.seq, track) === null);
   track.captionStyle = brandedCaptions(id, ctx.project.brand);
   if (moved) track.captionStyle.y = old.y;
   else placeCaptions(ctx, track);
   if (old?.speakerColors) track.captionStyle.speakerColors = true;
+}
+
+/** Gives the captions that are there a whole look with its place, and lays them out again where it shows another number of words at once. */
+export function dressCaptions(ctx: CommandContext, track: Track, look: CaptionStyle): void {
+  const old = track.captionStyle;
+  track.captionStyle = { ...clone(look), ...(old?.speakerColors ? { speakerColors: true } : {}) };
+  for (const { caption } of track.clips) if (caption) caption.style = {};
+  placeCaptions(ctx, track);
+  if (old?.maxWords !== look.maxWords) layAgain(ctx, track);
+  seatCaptions(ctx.project, ctx.seq);
 }
 
 /** The track for captions that come with clips from another timeline. Where there were none yet, they bring their look. */
@@ -127,16 +130,17 @@ export function receiveCaptions(ctx: CommandContext, style: CaptionStyle): Track
   const track = captionTrack(ctx);
   if (!track.captionStyle) {
     track.captionStyle = style;
-    placeCaptions(ctx, track);
+    // Whether their place was chosen or found between the faces of that timeline does not come along.
+    placeCaptions(ctx, track, false);
   }
   return track;
 }
 
-/** The look new captions get: the wanted one, or what the track has, or the brand's. */
+/** The look new captions get: the wanted one, or what the track has, or the usual one of such a timeline. */
 export function styleCaptions(ctx: CommandContext, track: Track, look?: string | CaptionChoice): CaptionStyle {
   if (typeof look === 'string') setTrackPreset(ctx, track, look);
   else if (look || !track.captionStyle) {
-    track.captionStyle = captionsFor(look ?? ctx.project.brand, ctx.project.brand);
+    track.captionStyle = captionsFor(look ?? captionChoice(ctx.project, ctx.seq), ctx.project.brand);
     placeCaptions(ctx, track);
   }
   return track.captionStyle!;
@@ -465,7 +469,7 @@ export const graphicsCommands = [
 
   command({
     name: 'set_caption_style', title: 'Caption style', group: 'text',
-    description: `Restyles all captions, or only some when clipIds is given. Styles: ${captionList}. Another number of words at once (maxWords, or a style that shows more or fewer) lays the captions out again; corrections, times, emoji and highlighted words stay.`,
+    description: `Changes the look of all captions, or only some when clipIds is given: font, size, colours, outline, box, height in the frame, animation, how many words show at once. With style only what is named changes. Ready-made looks (preset): ${captionList}. Another number of words at once lays the captions out again; corrections, times, emoji and highlighted words stay. Which words are highlighted: pick_out_words.`,
     input: z.object({ preset: captionPresetId.optional(), style: captionStyle.optional(), clipIds: z.array(z.string()).optional(), reset: z.boolean().default(false).describe('With clipIds: these captions drop their own style and follow the others again.'), keepPages: z.boolean().default(false).describe('Leaves the captions divided as they are, also when the style shows another number of words at once. For subtitles out of a file, and for captions divided by hand.') }),
     run(ctx, input) {
       if (input.style?.font) input.style.font = ctx.font(input.style.font);
@@ -517,7 +521,7 @@ export const graphicsCommands = [
       if (!track) throw new CommandError('There are no captions yet.', 'Make them first with add_captions.');
       ctx.assertEditable(track);
       const was = track.captionStyle!.y;
-      putCaptions(track, captionWish(ctx.project, ctx.seq, track) ?? was, was);
+      putCaptions(track, captionWish(ctx.project, ctx.seq, track) ?? was, was, false);
       for (const { caption } of track.clips) if (caption) delete caption.style.y;
       seatCaptions(ctx.project, ctx.seq);
       const { y } = track.captionStyle!;
@@ -537,23 +541,18 @@ export const graphicsCommands = [
     }),
     run(ctx, input) {
       const { brand, ad, clip } = ctx.project;
-      const track = ctx.seq.tracks.find((t) => t.role === 'captions' && t.clips.length);
-      const worn = track?.captionStyle;
+      const track = ctx.seq.tracks.find((t) => t.role === 'captions' && t.clips.length && t.captionStyle);
+      const worn = input.fromTimeline ? track && wornCaptions(ctx.project, ctx.seq, track) : undefined;
       if (input.fromTimeline && !worn) throw new CommandError('There are no captions on the open timeline.', 'Give a preset or a style instead.');
-      if (!input.fromTimeline && !input.preset && !input.style) throw new CommandError('Nothing to set.', 'Give a preset, a style or both, or fromTimeline.');
+      if (!worn && !input.preset && !input.style) throw new CommandError('Nothing to set.', 'Give a preset, a style or both, or fromTimeline.');
       if (input.style?.font) input.style.font = ctx.font(input.style.font);
+      const was = clone(brand);
       const chosen = input.where.map((where) => ({ clips: clip.recipe, ads: ad, brand })[where]);
       for (const choice of chosen) {
-        const { speakerColors: _people, ...base } = input.fromTimeline ? clone(worn!) : input.preset ? brandedCaptions(input.preset, brand) : captionsFor(choice, brand);
-        const ready = brandedCaptions(base.preset, brand);
-        // They were only made to fit between faces and the buttons of an app, which every timeline does for itself.
-        if (input.fromTimeline) base.y = captionWish(ctx.project, ctx.seq, track!) ?? base.y;
-        if (input.fromTimeline && base.width === widthOf(ctx, ready)) base.width = ready.width;
-        const style: CaptionStyle = input.style ? restyleCaptions(base, input.style) : base;
-        choice.captionPreset = base.preset;
-        if (Object.keys({ ...ready, ...style }).every((key) => JSON.stringify(style[key as keyof CaptionStyle]) === JSON.stringify(ready[key as keyof CaptionStyle]))) delete choice.captionStyle;
-        else choice.captionStyle = style;
+        const base = worn ? clone(worn) : input.preset ? brandedCaptions(input.preset, brand) : captionsFor(choice, brand);
+        chooseCaptions(choice, input.style ? restyleCaptions(base, input.style) : base, brand);
       }
+      if (input.where.includes('brand')) followBrand(ctx.project, was);
       return { where: input.where, preset: chosen[0]!.captionPreset, own: !!chosen[0]!.captionStyle };
     },
   }),

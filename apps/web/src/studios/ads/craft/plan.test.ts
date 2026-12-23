@@ -1,6 +1,7 @@
+import { makeProject, type Project } from '@cutroom/core';
 import { HOOKS } from '@cutroom/core/marketing';
 import { expect, it } from 'vitest';
-import { angleOfMost, judgePlan, LESSONS, shapesFor } from './plan';
+import { angleOfMost, judgePlan, leadingShape, LESSONS, shapesFor, shapesOf } from './plan';
 
 const hooks = (...patterns: (string | null)[]) => patterns.map((patternId, i) => ({ id: `h${i}`, patternId }));
 
@@ -25,6 +26,19 @@ it('puts the vertical master first for the short-video feeds', () => {
   expect(shapes[0]).toMatchObject({ aspect: '9:16', needed: true });
   expect(shapes[0]!.places).toContain('Reels ads');
   expect(shapesFor(['linkedin'])[0]!.places.length).toBeGreaterThan(0);
+});
+
+it('makes pictures in the tallest shape that is ticked, or that is built', () => {
+  const ads = (aspects?: string[], built: string[] = []) => {
+    const project = makeProject('Ads', 'ad');
+    const variants = built.map((aspect, i) => ({ id: `v${i}`, sequenceId: aspect === '2:3' ? 'deleted' : project.activeSequenceId, aspect, angleId: null, hookId: null, scriptId: null, name: '' }));
+    return { ...project, ad: { ...project.ad, ...(aspects && { aspects }), variants } } as unknown as Project;
+  };
+  expect(leadingShape(ads())).toBe('9:16');
+  expect(leadingShape(ads(['16:9']))).toBe('16:9');
+  expect(leadingShape(ads(Object.freeze(['16:9', '1:1', '4:5']) as string[]))).toBe('4:5');
+  expect(leadingShape(ads([]))).toBe('9:16');
+  expect(shapesOf(ads(undefined, ['16:9', '2:3', '1:1', '16:9']))).toEqual(['16:9', '1:1']);
 });
 
 it('argues what most hooks of a test open, the stronger ones deciding when it is even', () => {

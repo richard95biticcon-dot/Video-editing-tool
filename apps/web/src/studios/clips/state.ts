@@ -10,17 +10,34 @@ import { linesOf, type Line } from './moments';
 export type Step = ClipWorkspace['step'];
 export type Show = 'open' | 'kept' | 'rejected';
 export type Sort = 'score' | 'time' | 'length';
+export type Tab = 'look' | 'words' | 'post' | 'check';
 
 interface ClipsView {
   /** The moment being looked at. */
   chosen: string | null;
   show: Show;
   sort: Sort;
+  /** A heading of the step Style that somebody searched for, until it is in view. */
+  part: string | null;
+  /** What is open beside a finished clip. It stays for the next clip, so that one can go through all of them. */
+  tab: Tab;
 }
-export const useClips = create<ClipsView>(() => ({ chosen: null, show: 'open', sort: 'score' }));
+export const useClips = create<ClipsView>(() => ({ chosen: null, show: 'open', sort: 'score', part: null, tab: 'look' }));
 export const setClips = useClips.setState;
 
-export const goTo = (step: Step): void => void run('set_clip_settings', { step });
+export const goTo = (step: Step): void => void (getProject().clip.step !== step && run('set_clip_settings', { step }));
+
+/** Opens the step Style at one of its headings. */
+export function showStyle(part: string): void {
+  setClips({ part });
+  goTo('style');
+}
+
+/** Opens the finished clip that is open with this beside it. */
+export function showTab(tab: Tab): void {
+  setClips({ tab });
+  goTo('review');
+}
 
 /** Long recordings, and sound-only ones: a podcast without a picture still makes clips. */
 export const canClip = (asset: Asset): boolean => (asset.kind === 'video' || asset.kind === 'audio') && asset.hasAudio;

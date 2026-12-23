@@ -17,7 +17,7 @@ import type { Facts } from './craft/facts';
 import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraft } from './craft/hooks';
 import { EFFORT, framesFrom, needOf, type Frame, type Need } from './craft/makeable';
 import { fillPictures } from './craft/match';
-import { angleOfMost } from './craft/plan';
+import { angleOfMost, leadingShape } from './craft/plan';
 import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, secondsFor, sourceForShot, writeScript } from './craft/script';
 import type { fitTo } from './craft/timing';
 import { isEarlierVoice } from './craft/voices';
@@ -495,15 +495,15 @@ export async function speakAgain(lines: readonly Revoice[], options: MakeOptions
 }
 
 /** AI pictures for whatever is still without one and says what should be seen. */
-export const pictureOrders = (ad: AdWorkspace, script: AdScript | null, assets: Project['assets']): CardOrder[] =>
+export const pictureOrders = ({ ad, assets, sequences }: Project, script: AdScript | null): CardOrder[] =>
   openCards(ad, script).filter((c) => c.visual.trim())
-    .map((card) => ({ card, request: asChosen(pictureRequest({ name: card.name, visual: card.visual, shotId: card.shotId, aspect: '9:16' }, ad, factsFor(ad), assets)), as: 'ai-image' }));
+    .map((card) => ({ card, request: asChosen(pictureRequest({ name: card.name, visual: card.visual, shotId: card.shotId, aspect: leadingShape({ ad, sequences }) }, ad, factsFor(ad), assets)), as: 'ai-image' }));
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Ads
 
 /** Footage of another shape gets cropped, so it has to be known where people are in the parts that are used. The ads are built without it when that fails. */
-async function locatePeople(wanted: readonly Combination[], signal: AbortSignal): Promise<void> {
+export async function locatePeople(wanted: readonly Combination[], signal: AbortSignal): Promise<void> {
   const { ad, assets } = getProject();
   const used = new Map<string, Map<string, Range>>();
   for (const { scriptId, hookId, aspect } of wanted) {
@@ -522,7 +522,7 @@ async function locatePeople(wanted: readonly Combination[], signal: AbortSignal)
 }
 
 /** Captions come from the words in the recordings. Those that are just being written down are worth the wait. */
-async function awaitWords(wanted: readonly Combination[], { signal, say }: Tools): Promise<void> {
+export async function awaitWords(wanted: readonly Combination[], { signal, say }: Pick<Tools, 'signal' | 'say'>): Promise<void> {
   const { ad } = getProject();
   const ids = new Set(wanted.flatMap((w) => [w.scriptId, w.hookId]));
   const voices = [...ad.hooks.filter((h) => ids.has(h.id)), ...ad.scripts.filter((s) => ids.has(s.id)).flatMap((s) => s.beats)].flatMap((l) => l.voAssetId ?? []);

@@ -71,6 +71,26 @@ describe('the look of new captions', () => {
     for (const choice of [ad, clip.recipe, now]) expect(captionsFor(choice, now)).toEqual(captionPreset('clean'));
   });
 
+  it('goes along with the brand kit: all of it, or what a look of its own took from there', () => {
+    const e = editor();
+    const colors = (accent: string) => ['#fff6e5', '#12302b', accent];
+    const looks = () => (({ ad, clip, brand }) => ({ ads: captionsFor(ad, brand), clips: captionsFor(clip.recipe, brand), brand: captionsFor(brand, brand) }))(e.project);
+    e.run('set_brand', { colors: colors('#ff8a3d') });
+    e.run('set_usual_captions', { where: ['clips'], style: { size: 90, fill: '#ffee00' } });
+    expect(looks().clips).toMatchObject({ size: 90, fill: '#ffee00', activeColor: '#ff8a3d' });
+    e.run('set_brand', { colors: colors('#ff5a5f'), headingFont: 'Archivo Black' });
+    expect(looks().clips).toMatchObject({ size: 90, fill: '#ffee00', activeColor: '#ff5a5f', font: 'Archivo Black' });
+    expect(looks().ads).toMatchObject({ fill: '#fff6e5', activeColor: '#ff5a5f', font: 'Archivo Black' });
+    // Another look for the brand is one for the ads, which had none of their own, and not for the clips.
+    e.run('set_usual_captions', { where: ['brand'], preset: 'clean', style: { y: 0.1 } });
+    expect(looks().ads).toEqual(looks().brand);
+    expect(looks().ads).toMatchObject({ preset: 'clean', y: 0.1 });
+    expect(looks().clips).toMatchObject({ preset: 'punch', size: 90 });
+    e.run('set_brand', { captionPreset: 'slab' });
+    expect(looks().ads.preset).toBe('slab');
+    expect(looks().clips.preset).toBe('punch');
+  });
+
   it('is no look of its own when nothing about it differs from the ready-made one', () => {
     const e = editor();
     e.run('add_clip', { assetId: 'ast_wide', at: 0, from: 10, to: 20 });

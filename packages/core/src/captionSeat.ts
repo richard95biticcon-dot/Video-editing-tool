@@ -5,6 +5,7 @@ import { areaFor, captionHeight, keepSafe } from './safe';
 import { captionsOf, endWithPicture, lineAt, near, seams, under } from './seams';
 import { AIR, covering, freeHeight, thingsAt, type Kind, type Moment } from './standing';
 import type { CaptionStyle, Project, Sequence, Track } from './types';
+import { clone } from './util';
 
 type Where = Pick<Project, 'assets' | 'sequences' | 'brand' | 'kind' | 'ad' | 'clip'>;
 
@@ -25,10 +26,30 @@ export function captionWish(project: Where, seq: Sequence, { captionStyle: style
   return same(style.y, usual) || same(style.y, clearHeight(project, seq, style, usual)) ? usual : null;
 }
 
-/** Puts all captions there. They go on making way for faces, as nobody has chosen this place. */
-export function putCaptions(track: Track, wish: number, y: number): void {
+/** Puts all captions there. They go on making way for faces, unless their look was given its place on purpose. */
+export function putCaptions(track: Track, wish: number, y: number, kept: boolean = !!track.captionSeat?.kept): void {
   track.captionStyle!.y = tidy(y);
-  track.captionSeat = { wish, y: tidy(y) };
+  track.captionSeat = { wish, y: tidy(y), ...(kept ? { kept } : {}) };
+}
+
+/** As wide as a look is made, but for the buttons that the apps have at the sides. */
+function clearWidth(project: Where, seq: Sequence, width: number): number {
+  const area = areaFor(project, seq);
+  return area ? Math.min(width, Math.round((1 - 2 * Math.max(area.left, area.right)) * 1000) / 1000) : width;
+}
+
+/** Gives captions the place of the look they have just been given. One that somebody chose for that look is kept; out of the usual one they make way for faces later. */
+export function placeLook(project: Where, seq: Sequence, track: Track, chosen = !same(track.captionStyle!.y, captionPreset(track.captionStyle!.preset).y)): void {
+  const style = track.captionStyle!;
+  style.width = clearWidth(project, seq, style.width);
+  putCaptions(track, style.y, clearHeight(project, seq, style), chosen);
+}
+
+/** The look of all captions of a track the way others are given it: with the place and the width it was made for where it was only fitted in between faces and buttons, and without the colours of the people. */
+export function wornCaptions(project: Where, seq: Sequence, track: Track): CaptionStyle {
+  const { speakerColors: _people, ...style } = clone(track.captionStyle!);
+  const { width } = captionPreset(style.preset);
+  return { ...style, y: captionWish(project, seq, track) ?? style.y, width: style.width === clearWidth(project, seq, width) ? width : style.width };
 }
 
 /** Clips that make way for the captions themselves. Arranged cards always do. */
@@ -68,6 +89,10 @@ export function captionPlace(project: Where, seq: Sequence, track: Track, wish =
   return tidy(freeHeight(momentsOf(project, seq, track, yielding), { wish: middle(seq, usual), from: from * seq.height, to: to * seq.height, cx: seq.width / 2 }, seq) / seq.height - 0.5);
 }
 
+/** Where all captions stand while one picture fills the frame. */
+const alone = (project: Where, seq: Sequence, track: Track, wish: number, yielding?: Yielding): number =>
+  track.captionSeat?.kept ? clearHeight(project, seq, track.captionStyle!, wish) : captionPlace(project, seq, track, wish, yielding);
+
 /**
  * Gives captions their place. While two pictures are shown they stand on the line between them: anywhere else they would cover a face. Where all
  * of them do, the place they share is moved. Captions that somebody has put somewhere stay there.
@@ -86,7 +111,7 @@ export function seatCaptions(project: Where, seq: Sequence, yielding?: Yielding)
     return;
   }
   for (const { style, line } of spots) if (line !== undefined) style.y = under(line, { ...shared, ...style }, seq);
-  if (wish !== null) putCaptions(track, wish, captionPlace(project, seq, track, wish, yielding));
+  if (wish !== null) putCaptions(track, wish, alone(project, seq, track, wish, yielding));
 }
 
 /** Takes captions off the lines they were put on, back to where the others are. */
@@ -103,5 +128,5 @@ export function freeCaptions(project: Where, seq: Sequence): void {
 /** For captions that stood on a line which is not there any more. */
 export function backToUsual(project: Where, seq: Sequence, track: Track): void {
   const wish = track.captionSeat?.wish ?? captionPreset(track.captionStyle!.preset).y;
-  putCaptions(track, wish, captionPlace(project, seq, track, wish));
+  putCaptions(track, wish, alone(project, seq, track, wish));
 }

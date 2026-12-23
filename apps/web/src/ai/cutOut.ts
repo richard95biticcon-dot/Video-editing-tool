@@ -65,7 +65,7 @@ export function clicksOn(clipId: string, clicks: readonly ClickInFrame[]): Click
  */
 export async function cutOutClip(clipId: string, request: Partial<MakeRequest>, clicks: readonly ClickInFrame[], { run, everywhere = false, ...options }: MakeOptions & { run?: RunOptions; everywhere?: boolean } = {}): Promise<{ made: Asset; clipIds: string[] } | null> {
   const { clip, asset } = footage(clipId);
-  const { fps } = getSequence();
+  const { id: on, fps } = getSequence();
   const before = clickedOut(asset, getProject().assets);
   const source = before?.source ?? asset;
   const film = source.kind === 'video';
@@ -77,6 +77,6 @@ export async function cutOutClip(clipId: string, request: Partial<MakeRequest>, 
   const params = { ...request.params, ...(points ? { points } : {}), ...(film ? partFor(source, shown, points, free, before?.part) : {}) };
   const made = await removeBackground(source.id, { ...(before ? { name: nextName(asset.name) } : {}), ...request, ...(modelId ? { modelId } : {}), params }, options);
   if (!made) return null;
-  const where: For = clips.length > 1 ? { ...shown, fps: exactFps(fps) } : { clipId };
-  return { made, clipIds: clipsFor(where, () => filmsOf(getSequence(), asset.id)).filter((id) => giveVersion(id, asset.id, made.id, run) === 'shown') };
+  const where: For = clips.length > 1 ? { ...shown, fps: exactFps(fps), on } : { clipId };
+  return { made, clipIds: clipsFor(where, (seq) => filmsOf(seq, asset.id)).filter((id) => giveVersion(id, asset.id, made.id, run) === 'shown') };
 }

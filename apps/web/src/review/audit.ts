@@ -1,9 +1,9 @@
 /** A record to keep with a finished video: what was made with AI, and where everything else came from. */
-import { clipEnd, isMadeByAi, type Asset, type Project } from '@cutroom/core';
+import { clipEnd, isMadeByAi, type Asset, type Project, type Sequence } from '@cutroom/core';
 import { APP_NAME } from '../brand';
 import { clock, plural } from '../lib/format';
 import { readContext, type Context, type Use } from './context';
-import { creditOf } from './credits';
+import { creditOf, creditText, wantsCredit } from './credits';
 import { listed, quote } from './say';
 import { disclosure, usedMedia } from './rules/rights';
 
@@ -12,6 +12,12 @@ const KIND: Record<Asset['kind'], string> = { video: 'video', image: 'picture', 
 const times = (c: Context, uses: Use[]): string => listed([...uses].sort((a, b) => a.at - b.at).map((u) => `${clock(c.seconds(u.at))} to ${clock(c.seconds(Math.min(c.end, u.at + u.outer.duration)))}`), 6);
 
 const section = (title: string, lines: string[]): string => (lines.length ? `\n${title}\n${lines.join('\n')}\n` : '');
+
+/** What belongs beside a video when it is posted: who made what is in it, and that AI made a person or a voice. Empty when nothing has to be said. */
+export function toTell(project: Project, seq: Sequence): { credits: string; ai: string } {
+  const c = readContext(project, seq, {}, Date.now());
+  return { credits: creditText(usedMedia(c).map(({ asset }) => asset).filter(wantsCredit), { links: true }), ai: disclosure(c) ?? '' };
+}
 
 /** Plain text, ready to be saved as a file. `nameOf` turns a model id into the name people know. */
 export function auditRecord(project: Project, sequenceId: string, nameOf: (modelId: string) => string = (id) => id, now = new Date()): string {

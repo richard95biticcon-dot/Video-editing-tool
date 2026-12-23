@@ -7,6 +7,7 @@ import { endDrag, startDrag } from '../../../lib/drag';
 import { ago, bytes, clock, plural } from '../../../lib/format';
 import { getProject } from '../../../state/project';
 import { Input, Tip } from '../../../ui';
+import { showSource } from '../../sourceLink';
 import * as act from './actions';
 import type { Box } from './layout';
 import { KINDS, LABELS, ROLES, rightsState } from './listing';
@@ -99,7 +100,7 @@ export const FileTile = memo(function FileTile({ asset, used, list, folder, domI
       style={place(box)}
       {...handlers(asset.id, onPick)}
       draggable={!renaming}
-      onDoubleClick={() => act.add([asset.id])}
+      onDoubleClick={() => (viewable ? showSource(asset.id) : act.add([asset.id]))}
     >
       <Thumb asset={asset} className={css.thumb} badge={!list} fit={asset.height > asset.width || asset.hasAlpha ? 'contain' : 'cover'}>
         {!list && (

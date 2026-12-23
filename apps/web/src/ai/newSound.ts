@@ -1,6 +1,6 @@
 /** A new sound for what clips play: a voice cleaned or changed into another one, or a recording split into voice, music and effects. */
 import { allClips, findClip, soundsOf, sourceSpan, type Asset, type Clip, type Project, type Sequence } from '@cutroom/core';
-import { getProject, getSequence, run, runTogether, type RunOptions } from '../state/project';
+import { getProject, run, runTogether, timelineWith, type RunOptions } from '../state/project';
 import { giveVersion } from '../takes/clip';
 
 /** Where the voice of a clip is heard: in the clip itself, or in what was taken off its picture. */
@@ -30,11 +30,15 @@ export function clipsOf(seq: Sequence, assets: Project['assets'], assetId: strin
   return [...films, ...own.filter((c) => c.kind === 'audio' && !c.audio.muted && !(c.linkId && linked.has(c.linkId)))];
 }
 
-/** What something new is for: one clip, or whatever plays this stretch of the recording once it is there. More cuts may have been made until then. */
-export type For = { clipId: string } | (Stretch & { fps: number });
+/**
+ * What something new is for: one clip, or whatever plays this stretch of the recording on a timeline once it is there. More cuts may have been made
+ * until then, and another timeline opened.
+ */
+export type For = { clipId: string } | (Stretch & { fps: number; on: string });
+export const timelineFor = (where: For): Sequence | undefined => ('clipId' in where ? timelineWith(where.clipId) : getProject().sequences[where.on]);
 
 const EDGE = 0.05;
-export const clipsFor = (where: For, find: () => Clip[]): string[] => ('clipId' in where ? [where.clipId] : find().flatMap((clip) => {
+export const clipsFor = (where: For, find: (seq: Sequence) => Clip[]): string[] => ('clipId' in where ? [where.clipId] : find(getProject().sequences[where.on]!).flatMap((clip) => {
   const { from, to } = stretchOf([clip], where.fps);
   return from >= where.from - EDGE && to <= where.to + EDGE ? [clip.id] : [];
 }));
@@ -52,11 +56,14 @@ export interface Given {
  */
 export function giveSound(where: For, before: string, made: string, title: string, how: RunOptions = {}): Given | null {
   const given: Given = { clipIds: [], shown: false };
+  const on = timelineFor(where)?.id;
+  if (!on) return null;
   const give = (options: RunOptions) => {
-    for (const id of clipsFor(where, () => clipsHeardWith(getSequence(), before))) {
-      const clip = findClip(getSequence(), id)?.clip;
-      const heard = clip && voiceClip(getSequence(), getProject().assets, clip);
-      const own = heard?.kind === 'audio' ? heard.id : heard?.assetId === before && run('detach_audio', { clipId: id }, options)?.output.clipId;
+    for (const id of clipsFor(where, (seq) => clipsHeardWith(seq, before))) {
+      const { assets, sequences } = getProject();
+      const clip = findClip(sequences[on]!, id)?.clip;
+      const heard = clip && voiceClip(sequences[on]!, assets, clip);
+      const own = heard?.kind === 'audio' ? heard.id : heard?.assetId === before && run('detach_audio', { clipId: id }, { ...options, on })?.output.clipId;
       const done = own && giveVersion(own, before, made, options);
       if (!own || !done) continue;
       given.clipIds.push(own);
@@ -72,10 +79,12 @@ export function giveSound(where: For, before: string, made: string, title: strin
 export function giveParts(where: For, before: string, parts: readonly Asset[], how: RunOptions = {}): { clipIds: string[]; tracks: string[] } | null {
   const assetIds = parts.map((p) => p.id);
   const laid = { clipIds: [] as string[], tracks: new Set<string>() };
+  const on = timelineFor(where)?.id;
+  if (!on) return null;
   const lay = (options: RunOptions) => {
-    for (const clipId of clipsFor(where, () => clipsOf(getSequence(), getProject().assets, before))) {
-      if (findClip(getSequence(), clipId)?.clip.assetId !== before) continue;
-      const done = run('lay_parts', { clipId, assetIds }, options)?.output;
+    for (const clipId of clipsFor(where, (seq) => clipsOf(seq, getProject().assets, before))) {
+      if (findClip(getProject().sequences[on]!, clipId)?.clip.assetId !== before) continue;
+      const done = run('lay_parts', { clipId, assetIds }, { ...options, on })?.output;
       laid.clipIds.push(...(done?.clipIds ?? []));
       done?.parts.forEach((p) => laid.tracks.add(p.track));
     }

@@ -4,6 +4,7 @@ import { AudioLines, Blend, Bookmark, Captions, Layers, ListRestart, Move, Music
 import { modelsFor } from '../ai/generate';
 import { targets } from '../editor/actions';
 import { addMusic, builtIns, put } from '../editor/panels/audio/sounds';
+import { meant } from '../editor/pairs';
 import { captionTrack } from '../editor/panels/captions/lines';
 import { applyEffect, applyLook, applyMotion, hasEffect, hasLook, hasMotion } from '../editor/panels/effects/apply';
 import { findMoves, missing, SLOTS } from '../editor/panels/effects/find';
@@ -35,9 +36,10 @@ const subjects = (): Clip[] => targets().flatMap((id) => findClip(getSequence(),
 
 /** The cuts a transition goes on. */
 function cuts(): Cut[] {
-  const { focus, selection } = useProjectStore.getState();
-  const cut = selection.length > 1 ? null : currentCut(getSequence(), focus, selection, currentFrame());
-  return selection.length > 1 ? selectedCuts(getSequence(), selection) : cut ? [cut] : [];
+  const { focus, selection, apart } = useProjectStore.getState();
+  if (meant(getProject(), selection, apart).clips.length > 1) return selectedCuts(getSequence(), selection);
+  const cut = currentCut(getSequence(), focus, selection, currentFrame());
+  return cut ? [cut] : [];
 }
 
 const OFF = 'Is there already. This takes it off again.';

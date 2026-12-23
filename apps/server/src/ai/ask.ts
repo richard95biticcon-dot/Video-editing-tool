@@ -100,7 +100,7 @@ function fits(input: ModelInput, asset: Asset): void {
   }
   if (input === 'audio' && !asset.hasAudio) throw invalid(`“${name}” has no sound.`, 'Pick a recording that has sound.');
   if (status === 'uploading' || status === 'processing') throw new ServerError('busy', `“${name}” is still being imported.`, 'Wait until it is ready, then try again.', 409);
-  if (status !== 'ready') throw invalid(`“${name}” cannot be used: ${asset.error ?? 'its file is missing'}.`, 'Import it again, or pick another file.');
+  if (status !== 'ready') throw invalid(`“${name}” cannot be used: ${asset.error?.replace(/\.$/, '') ?? 'its file is missing'}.`, 'Import it again, or pick another file.');
 }
 
 /** What a job keeps about its inputs. Face tracks and waveform details can be large and are never needed here. */

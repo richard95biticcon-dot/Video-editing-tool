@@ -1,11 +1,13 @@
 /** Puts somebody in front of the camera, with the product in their hands or on them. The picture can speak afterwards, or be moved like any other. */
-import type { Asset, ModelInfo } from '@cutroom/core';
+import { aspectOf, type Asset, type ModelInfo } from '@cutroom/core';
 import { Check, ScanSearch, UserRound } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { AssetRow, AssetSlot, ClaudeButton, MakeButton, ModelSelect, NeedsKey, Thumb, useModel } from '../kit';
 import { showError } from '../state/app';
-import { getProject, useProject } from '../state/project';
+import { getProject, getSequence, useProject } from '../state/project';
+import { leadingShape } from '../studios/ads/craft/plan';
 import { productPictures } from '../studios/ads/media/requests';
+import { shapeOptions } from '../studios/ads/parts/Places';
 import { useAd, useClaude } from '../studios/ads/state';
 import { Button, Dialog, Input, Row, Segmented, TextArea } from '../ui';
 import css from './casting.module.css';
@@ -16,9 +18,14 @@ import type { Start } from './open';
 import { Agreement, Faces } from './People';
 import { canCast, capabilityFor, castingRequest, LOOKS, oneOfThem, peopleIn, PLACES, wayFor, WAYS, type Casting } from './request';
 
-const SHAPES = ['9:16', '4:5', '1:1', '16:9'].map((value) => ({ value, label: value }));
 /** More of them make no model more faithful. */
 const MOST_PRODUCTS = 3;
+
+/** The shape of the ads. Elsewhere that of the open timeline. */
+function shapeHere(): string {
+  const [project, { width, height }] = [getProject(), getSequence()];
+  return project.kind === 'ad' ? leadingShape(project) : aspectOf(width, height);
+}
 
 export default function CastingDialog({ start, onDone }: { start: Start; onDone: (person: Asset | null) => void }) {
   const ad = useAd();
@@ -32,7 +39,7 @@ export default function CastingDialog({ start, onDone }: { start: Start; onDone:
     return { photo: start.photo ?? null, looks: looks[0]![1], products, productName: ad.product.name, way: products.length ? 'holds' : 'talks', place: PLACES[0]![1] };
   });
   const [real, setReal] = useState(!!start.photo);
-  const [aspect, setAspect] = useState('9:16');
+  const [aspect, setAspect] = useState(shapeHere);
   const [modelId, setModel] = useState<string | null>(null);
   const [shownId, setShown] = useState<string | null>(start.photo ?? null);
   const people = peopleIn(assets);
@@ -95,7 +102,7 @@ export default function CastingDialog({ start, onDone }: { start: Start; onDone:
           <h3>Where</h3>
           <Chips label="Where" ideas={PLACES} value={casting.place} onChange={(text) => set({ place: text })} />
           <Input aria-label="Where" value={casting.place} onChange={(e) => set({ place: e.target.value })} onKeyDown={(e) => e.stopPropagation()} />
-          <Row label="Shape"><Segmented label="Shape" value={aspect} options={SHAPES} onChange={setAspect} /></Row>
+          <Row label="Shape"><Segmented label="Shape" value={aspect} options={shapeOptions(aspect)} onChange={setAspect} /></Row>
           {model ? (
             <div className={css.make}>
               <Row label="Model"><ModelSelect capability={capability} value={model.id} fits={fits} onChange={setModel} /></Row>

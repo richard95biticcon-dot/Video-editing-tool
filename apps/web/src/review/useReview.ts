@@ -3,6 +3,7 @@ import type { Project, Sequence, Transcripts } from '@cutroom/core';
 import { useDeferredValue, useMemo } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { useLevelsOn } from '../ai/levels';
 import { useProject, useProjectStore } from '../state/project';
 import { reviewSequence } from './check';
 import type { Finding } from './finding';
@@ -44,6 +45,7 @@ export function useReviews(sequenceIds: string[]): Map<string, Review> {
   const project = useDeferredValue(useProject((p) => p));
   const transcripts = useDeferredValue(useProjectStore((s) => s.transcripts));
   const ids = useLeft((s) => s.ids);
+  useLevelsOn(sequenceIds);
   const wanted = sequenceIds.join(' ');
   return useMemo(() => {
     const leave = new Set(ids);

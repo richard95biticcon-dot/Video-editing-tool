@@ -17,6 +17,9 @@ import { at, ripple } from './schemas';
 
 const MIN_SPEED = 0.05;
 const MAX_SPEED = 20;
+/** Talk at this pace still sounds natural, and beyond the other one it sounds hurried. */
+const LIVELY = 1.2;
+const HURRIED = 1.35;
 
 const isTimed = (clip: Clip): boolean => clip.kind === 'video' || clip.kind === 'audio' || clip.kind === 'sequence';
 const speedsOf = (clip: Clip): number[] => (isTimed(clip) ? (clip.ramp?.length ? clip.ramp.map((p) => p.speed) : [clip.speed]).filter(Boolean) : []);
@@ -300,26 +303,32 @@ export const speedCommands = [
 
   command({
     name: 'set_pace', title: 'Pace of the whole video', group: 'edit',
-    description: 'Makes everything on the timeline faster or slower at once. Shots, voices, titles, captions and cuts stay in step, and voices keep their pitch. 1.1 to 1.25 makes talk livelier without sounding hurried; beyond 1.4 it is hard to follow. Music and sound effects keep their own speed, and the music stops with the video. For one shot use set_speed.',
+    description: 'Makes everything on the timeline faster or slower at once, or shorter to an exact length, such as 15 seconds. Shots, voices, titles, captions and cuts stay in step, and voices keep their pitch. 1.1 to 1.25 makes talk livelier without sounding hurried; beyond 1.4 it is hard to follow. Music and sound effects keep their own speed, and the music stops with the video. For one shot use set_speed.',
     input: z.object({
       by: z.number().min(0.4).max(3).optional().describe('Compared with now: 1.15 is 15% faster, 0.9 a tenth slower.'),
       to: z.number().min(0.4).max(3).optional().describe('Compared with the recordings instead: 1 plays them as they were filmed, whatever the pace is now.'),
+      seconds: z.number().min(1).max(36000).optional().describe('Or how long the whole should last. Only for the last bit: what is more than a third too long has to be cut first.'),
     }),
     run(ctx, input) {
       const { seq } = ctx;
       const filled = seq.tracks.filter((t) => t.clips.length);
       if (!filled.length) throw new CommandError('There is nothing on the timeline yet.', 'Add clips first.');
-      if ((input.by === undefined) === (input.to === undefined)) throw new CommandError('Say the new pace in one way.', 'Give by or to.');
+      if ([input.by, input.to, input.seconds].filter((way) => way !== undefined).length !== 1) throw new CommandError('Say the new pace in one way.', 'Give by, to or seconds.');
       const now = tempoOf(seq);
       if (input.to !== undefined && now === null) throw new CommandError('Nothing here was recorded at a pace of its own: there are only pictures and titles.', 'Say with by how much faster it should be.');
-      const by = input.by ?? input.to! / now!;
+      const lengthOf = () => Math.max(0, ...seq.tracks.filter((t) => t.role !== 'music').flatMap((t) => t.clips.map(clipEnd)));
+      const old = lengthOf() || Math.max(...filled.flatMap((t) => t.clips.map(clipEnd)));
+      const by = input.by ?? (input.seconds !== undefined ? old / ctx.frames(input.seconds) : input.to! / now!);
+      const pace = by * (now ?? 1);
+      if (input.seconds !== undefined && (pace > HURRIED || pace < 1 / HURRIED)) {
+        const cut = ctx.seconds(old) - input.seconds * Math.max(1, LIVELY / (now ?? 1));
+        throw new CommandError(`It lasts ${ctx.seconds(old).toFixed(1)} s. To last ${input.seconds} s it would play at ${pace.toFixed(2)} times its own speed.`, by > 1 ? `Cut about ${cut.toFixed(1)} s first, then call this again.` : 'Add something, or leave shots on screen for longer.');
+      }
       if (Math.abs(by - 1) < 1e-6) return { seconds: ctx.seconds(sequenceDuration(seq)), was: ctx.seconds(sequenceDuration(seq)) };
       const locked = filled.find((t) => t.role !== 'music' && !ctx.canEdit(t));
       if (locked) throw new CommandError(`"${locked.name}" is locked, and everything has to get the new pace together.`, ctx.actor === 'ai' ? 'Ask the user to unlock it.' : 'Unlock the track first.');
       const to = (frame: number) => Math.round(frame / by);
       const cuts = (mainTrack(seq)?.clips ?? []).flatMap((c) => [c.start, clipEnd(c)]);
-      const lengthOf = () => Math.max(0, ...seq.tracks.filter((t) => t.role !== 'music').flatMap((t) => t.clips.map(clipEnd)));
-      const old = lengthOf() || Math.max(...filled.flatMap((t) => t.clips.map(clipEnd)));
       for (const track of filled) {
         if (track.role === 'music') continue;
         for (const clip of track.clips) {

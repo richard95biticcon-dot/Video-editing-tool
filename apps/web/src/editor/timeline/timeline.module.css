@@ -59,7 +59,7 @@
 .corner {
   position: sticky;
   left: 0;
-  z-index: 2;
+  z-index: 5;
   flex: none;
   background: var(--bg-1);
   border-right: 1px solid var(--line);
@@ -93,6 +93,7 @@
   width: 9px;
   cursor: ew-resize;
 }
+/* In front of the playhead's flag, which else hides the one that was just set, and behind the corner. */
 .marker {
   position: absolute;
   bottom: 0;
@@ -102,6 +103,7 @@
   cursor: grab;
   display: flex;
   align-items: center;
+  z-index: 4;
 }
 .marker::before {
   content: '';
@@ -128,6 +130,23 @@
 }
 .marker[data-done='true'] i {
   opacity: 0.35;
+}
+.named {
+  display: contents;
+}
+.naming {
+  display: grid;
+  gap: 8px;
+}
+.naming > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.naming p {
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.45;
 }
 .marker span {
   position: absolute;
@@ -325,6 +344,9 @@ button.receive:hover {
 }
 .title button:hover {
   background: rgb(0 0 0 / 0.72);
+}
+.title .step {
+  color: var(--warn);
 }
 .title svg {
   flex: none;

@@ -2,7 +2,7 @@
  * The project documents. The browser owns the document and sends all of it with every save; the server owns the facts
  * about the media files, and puts the two together again whenever a project is opened.
  */
-import { EDITABLE_ASSET_FIELDS, SCHEMA_VERSION, checkSequence, isId, isStandIn, makeId, makeProject, timelinesOf, type Asset, type Client, type CreateProjectBody, type Job, type OpenProject, type Project, type ProjectBackup, type ProjectSummary, type SaveProjectBody } from '@cutroom/core';
+import { EDITABLE_ASSET_FIELDS, SCHEMA_VERSION, checkSequence, isId, isStandIn, makeId, startProject, timelinesOf, type Asset, type Client, type CreateProjectBody, type Job, type OpenProject, type Project, type ProjectBackup, type ProjectSummary, type SaveProjectBody } from '@cutroom/core';
 import { copyFile, link, mkdir, readdir, readFile, rename, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
@@ -92,7 +92,7 @@ export class Projects {
   async create(body: CreateProjectBody): Promise<OpenProject> {
     const start = await this.beginWith(body);
     const now = Date.now();
-    const project: Project = { ...(start?.project ?? makeProject('', body.kind)), id: makeId('prj'), name: body.name.trim() || 'Untitled', createdAt: now, updatedAt: now };
+    const project: Project = { ...(start?.project ?? startProject(body.kind)), id: makeId('prj'), name: body.name.trim() || 'Untitled', createdAt: now, updatedAt: now };
     return this.begin(project, async () => {
       if (start?.clientId) await this.belonging.settle(project.id, start.clientId);
       await start?.bring(project.id);

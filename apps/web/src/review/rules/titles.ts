@@ -57,7 +57,7 @@ export const allWritten = (c: Context, layers = layersOf(c)): Written[] => layer
 const upDown = (c: Context, { cy, height }: Box): { y: number; height: number } => ({ y: cy / c.seq.height - 0.5, height: height / c.seq.height });
 
 const underButtons: Rule = (c) => {
-  if (!c.area || !(c.short || c.seq.placement)) return [];
+  if (!c.area) return [];
   return titles(c).flatMap(({ clip, track, text }): Finding[] => {
     const box = boxOf(c, clip);
     if (!box) return [];

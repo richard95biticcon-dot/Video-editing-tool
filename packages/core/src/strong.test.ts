@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { chooseStrong } from './strong';
+import { chooseNumbers, chooseStrong } from './strong';
 
 const captions = (...lines: string[]) => lines.map((line) => line.split(' ').map((text) => ({ text })));
 const picked = (lines: ReturnType<typeof captions>, every: number, names?: string[]) => chooseStrong(lines, every, names).map((at, i) => at?.map((n) => lines[i]![n]!.text).join(' ') ?? null);
@@ -17,4 +17,13 @@ it('leaves alone what stands out already, what is bleeped, and a word that was j
   expect(picked(lines, 2)).toEqual(['Stop', null, null, 'now', null]);
   Object.assign(lines[0]![1]!, { emphasis: true });
   expect(picked(lines, 2)).toEqual([null, null, 'Stop', null, null]);
+});
+
+it('finds every number, also in words, with what it counts in the next caption', () => {
+  const numbers = (...lines: string[]) => { const said = captions(...lines); return chooseNumbers(said).map((at, i) => at?.map((n) => said[i]![n]!.text).join(' ') ?? null); };
+  expect(numbers('an eighty-four', 'thousand pound question', 'because everyone', 'pays $29, always', 'from 5 to', 'ten minutes in 2019.')).toEqual(['eighty-four', 'thousand pound', null, '$29,', '5', 'ten minutes 2019.']);
+  expect(numbers('two hundred and', 'fifty people', 'three point five percent', 'one of us', 'one hundred times')).toEqual(['two hundred and', 'fifty people', 'three point five percent', null, 'one hundred times']);
+  // After the end of a sentence nothing is counted any more.
+  expect(numbers('We sold 40.', 'Days went by')).toEqual(['40.', null]);
+  expect(picked(captions('That was eighteen', 'eighty-four times'), 1)).toEqual(['eighteen', 'eighty-four times']);
 });

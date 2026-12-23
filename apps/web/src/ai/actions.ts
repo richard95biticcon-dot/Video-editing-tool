@@ -9,7 +9,7 @@ import { findFaces } from '../local';
 import { jobDone, setJobs, toast, useApp } from '../state/app';
 import { fetchTranscript, getProject, getSequence, mergeAsset, oldWords, run, useProjectStore, type RunOptions } from '../state/project';
 import { isLong, runTask } from '../state/tasks';
-import { cutoutName } from '../state/uploads';
+import { cutoutName, whenUsable } from '../state/uploads';
 import { giveVersion } from '../takes/clip';
 import { CAPABILITY_NAMES, make, makeAndWait, makeMany, type MakeOptions, type MakeRequest } from './generate';
 import { clipsHeardWith, clipsOf, giveParts, giveSound, stretchOf, voiceClip, type For } from './newSound';
@@ -39,20 +39,29 @@ export function comingTranscripts(assetIds: string[]): { id: string; job: Job }[
   });
 }
 
-/** Waits for them. Starts none, and does not mind when one fails. */
+/** Waits for them, and for what a voice says that was just made: that is written, but may not be here yet. Starts none, and does not mind when one fails. */
 export async function awaitTranscripts(assetIds: string[], signal?: AbortSignal): Promise<void> {
   await Promise.allSettled(comingTranscripts(assetIds).map(async ({ id, job }) => {
     await jobDone(job.id, signal);
     await fetchTranscript(id);
   }));
+  const { transcripts } = useProjectStore.getState();
+  await Promise.allSettled([...new Set(assetIds)].filter((id) => !transcripts[id] && getProject().assets[id]?.hasTranscript).map(fetchTranscript));
 }
+
+const isArriving = ({ status }: Asset): boolean => status === 'uploading' || status === 'processing';
 
 /** Makes sure these have transcripts, asking about the price once for all of them. False when the person said no. */
 export async function ensureTranscripts(assetIds: string[], { modelId, language, again, ...options }: TranscribeOptions = {}): Promise<boolean> {
+  const { signal } = options;
   // Nobody should pay twice for the same words.
-  await awaitTranscripts(assetIds);
+  await awaitTranscripts(assetIds, signal);
+  signal?.throwIfAborted();
   const then = useProjectStore.getState();
-  const missing = [...new Set(assetIds)].map(assetOf).filter((a) => (again || !then.transcripts[a.id]) && a.hasAudio);
+  const unheard = [...new Set(assetIds)].map(assetOf).filter((a) => again || !then.transcripts[a.id]);
+  // Before a file is there as a whole, nobody can say whether it has sound, and no service can listen to it.
+  await Promise.all(unheard.filter(isArriving).map((a) => whenUsable(a.id, signal, (now) => !isArriving(now))));
+  const missing = unheard.map((a) => assetOf(a.id)).filter((a) => a.hasAudio);
   if (!missing.length) return true;
   const requests = missing.map((a): MakeRequest => ({
     capability: 'transcribe', name: `Transcript of ${a.name}`, inputs: { audio: a.id }, ...(modelId ? { modelId } : {}), ...(language ? { params: { language } } : {}),
@@ -174,8 +183,8 @@ export async function remakeClip(clipId: string, request: Omit<MakeRequest, 'inp
   const made = await make({ ...request, inputs: { [slotFor(request.capability, asset.kind)]: asset.id, ...request.inputs }, params: { ...(asset.kind === 'image' ? {} : { from, to }), ...request.params } }, { ...options, quiet: true });
   if (!made) return null;
   const result = await made.done;
-  // While this was being made, the clip may have been removed or given other media, or another sequence opened.
-  const shown = sound ? giveSound(everywhere ? { from, to, fps } : { clipId }, asset.id, result.id, CAPABILITY_NAMES[request.capability], how)?.shown : giveVersion(clipId, asset.id, result.id, { ...how, whole }) === 'shown';
+  // While this was being made, the clip may have been removed or given other media.
+  const shown = sound ? giveSound(everywhere ? { from, to, fps, on: seq.id } : { clipId }, asset.id, result.id, CAPABILITY_NAMES[request.capability], how)?.shown : giveVersion(clipId, asset.id, result.id, { ...how, whole }) === 'shown';
   if (!shown) toast(`"${result.name}" is in your library.`, { tone: 'ai', detail: 'The clip it was made for has changed, so it was not swapped in.' });
   return result;
 }
@@ -206,6 +215,6 @@ export async function splitSound({ clipId, everywhere, assetId, parts, modelId }
   }, { ...options, quiet: true });
   if (!made) return null;
   const all = await made.all;
-  const where: For | null = !stretch ? null : everywhere ? { ...stretch, fps } : { clipId: clip!.id };
+  const where: For | null = !stretch ? null : everywhere ? { ...stretch, fps, on: seq.id } : { clipId: clip!.id };
   return { parts: all, laid: where && giveParts(where, asset.id, all, how) };
 }

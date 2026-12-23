@@ -2,6 +2,7 @@
  * The contract between the browser and the local server. Both sides import these types, so a mismatch is a compile
  * error. Every route is under /api, speaks JSON unless noted, and answers errors as { error: ApiError }.
  */
+import type { Chapter } from './chapters';
 import type { Client } from './clients';
 import type { Found } from './contents';
 import type { AiShare } from './mark';
@@ -308,7 +309,7 @@ export interface FilesThere {
   cutShort?: true;
 }
 
-export type AnalysisKind = 'silence' | 'scenes' | 'loudness' | 'beats' | 'repeats' | 'voice';
+export type AnalysisKind = 'silence' | 'scenes' | 'loudness' | 'levels' | 'beats' | 'repeats' | 'voice';
 
 export const MEDIA_FILES = ['original', 'proxy', 'mezzanine', 'audio', 'peaks', 'thumbs', 'poster', 'matte'] as const;
 export type MediaFile = (typeof MEDIA_FILES)[number];
@@ -346,10 +347,13 @@ export interface Job {
   estimateUsd?: number;
   costUsd?: number;
   request?: GenerateRequest;
-  /** For exports. */
+  /** For exports. `sequenceId`: the timeline that was exported. */
+  sequenceId?: string;
   downloadUrl?: string;
   fileName?: string;
   sizeBytes?: number;
+  /** The chapters in a finished export. */
+  chapters?: Chapter[];
   /** An export that waits for a window to draw it. Whoever has the project open can carry on with it. */
   idle?: boolean;
 }
@@ -761,6 +765,8 @@ export interface ExportRequest {
   subtitles?: string;
   /** Also put the cover next to the video. It is on its way as a finished JPG. */
   cover?: boolean;
+  /** Go into MP4, MOV, WebM and MP3 files, where players offer them for jumping. */
+  chapters?: Chapter[];
   /** Says inside an MP4 or MOV file that AI made all or some of it. */
   madeWithAi?: AiShare;
   /** The cut that is in the file. Notes that somebody writes on it find their place by it when the timeline has changed. */

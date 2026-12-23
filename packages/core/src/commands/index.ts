@@ -9,10 +9,13 @@ import { checkSequence, findClip } from '../timeline';
 import type { Project, Track } from '../types';
 import { buildCommands } from './build';
 import { cardCommands } from './cards';
-import { closest, CommandContext, CommandError, type Actor, type CommandDef, type CommandGroup, type Transcripts } from './define';
+import { clipLookCommands } from './clipLook';
+import { closest, CommandContext, CommandError, InputError, type Actor, type CommandDef, type CommandGroup, type Transcripts } from './define';
 import { editCommands } from './edit';
 import { graphicsCommands } from './graphics';
 import { findingCommands } from './finding';
+import { takeFirstShot } from './firstShot';
+import { headlineCommands } from './headline';
 import { libraryCommands } from './library';
 import { lookCommands } from './look';
 import { recordCommands } from './record';
@@ -61,6 +64,7 @@ import { readySceneCommands } from './readyScenes';
 import { lessonCommands } from './lessons';
 import { recordedCommands } from './recorded';
 import { renewCommands } from './renew';
+import { renewClipCommands } from './renewClips';
 import { speedCommands } from './speed';
 import { keepSeated, stageCommands } from './stage';
 import { timelineCommands } from './timelines';
@@ -68,7 +72,7 @@ import { whoCommands } from './who';
 
 enablePatches();
 
-const ALL = [...editCommands, ...speedCommands, ...lookCommands, ...graphicsCommands, ...stageCommands, ...structureCommands, ...nestingCommands, ...smartCommands, ...framingCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...renewCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...busCommands, ...cameraCommands, ...pieceCommands, ...noteCommands, ...compareCommands, ...alternateCommands, ...partCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...maskCommands, ...surfaceCommands, ...musicCommands, ...studioVoiceCommands, ...coverCommands, ...markCommands, ...stickerCommands, ...signOffCommands, ...repairCommands, ...onwardCommands, ...ambienceCommands, ...paceCommands, ...borrowedCommands, ...dubCommands, ...recordedCommands, ...lessonCommands, ...sceneCommands, ...readySceneCommands, ...timelineCommands, ...whoCommands] as const;
+const ALL = [...editCommands, ...speedCommands, ...lookCommands, ...graphicsCommands, ...stageCommands, ...structureCommands, ...nestingCommands, ...smartCommands, ...framingCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...renewCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...busCommands, ...cameraCommands, ...pieceCommands, ...noteCommands, ...compareCommands, ...alternateCommands, ...partCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...maskCommands, ...surfaceCommands, ...musicCommands, ...studioVoiceCommands, ...coverCommands, ...markCommands, ...stickerCommands, ...signOffCommands, ...repairCommands, ...onwardCommands, ...ambienceCommands, ...paceCommands, ...borrowedCommands, ...dubCommands, ...recordedCommands, ...lessonCommands, ...sceneCommands, ...readySceneCommands, ...timelineCommands, ...whoCommands, ...headlineCommands, ...clipLookCommands, ...renewClipCommands] as const;
 
 type Def = (typeof ALL)[number];
 export type CommandName = Def['name'];
@@ -105,12 +109,11 @@ export interface RunOptions {
 
 const isPlace = (output: unknown): output is ReturnType<CommandContext['describe']> => typeof output === 'object' && output !== null && 'clipId' in output && 'start' in output && 'end' in output;
 
-/** Turns zod's error tree into one line a model or a person can act on. */
-function explain(error: z.ZodError): string {
-  return error.issues
-    .slice(0, 6)
-    .map((issue) => `${issue.path.length ? `${issue.path.join('.')}: ` : ''}${issue.message}`)
-    .join('; ');
+/** Says what does not fit in a call, and which fields there are when one was made up. */
+export function wrongInput(name: string, schema: z.ZodType, { issues }: z.ZodError): InputError {
+  const wrong = issues.slice(0, 6).map(({ path, message }) => `${path.length ? `${path.join('.')}: ` : ''}${message}`).join('; ');
+  const fields = schema instanceof z.ZodObject && issues.some((i) => i.code === 'unrecognized_keys') ? Object.keys(schema.shape).join(', ') : '';
+  return new InputError(`${name} was called with wrong values. ${wrong}`, `${fields && `Its fields: ${fields}. `}Fix that and call it again.`);
 }
 
 /** Rejects misspelt field names instead of silently ignoring them, which would look like success. */
@@ -121,6 +124,13 @@ function schemaOf(def: CommandDef): z.ZodType {
   return schema;
 }
 
+/** What an edit is called with, checked and with its defaults filled in. */
+export function checkedInput(def: CommandDef, input: unknown): unknown {
+  const parsed = schemaOf(def).safeParse(input ?? {});
+  if (!parsed.success) throw wrongInput(def.name, def.input, parsed.error);
+  return parsed.data;
+}
+
 /**
  * Runs one edit. The project passed in is never modified; on any error nothing changes at all.
  * Throws CommandError for anything the caller can fix.
@@ -128,20 +138,22 @@ function schemaOf(def: CommandDef): z.ZodType {
 export function runCommand(project: Project, name: string, input: unknown, options: RunOptions = {}): CommandResult {
   const def = COMMANDS.get(name);
   if (!def) throw new CommandError(`There is no command "${name}".`, `Closest: ${closest(name, [...COMMANDS.keys()]).join(', ')}.`);
-  const parsed = schemaOf(def).safeParse(input ?? {});
-  if (!parsed.success) throw new CommandError(`${name} was called with wrong values. ${explain(parsed.error)}`, 'Fix those fields and call it again.');
+  const wanted = checkedInput(def, input);
 
   const { actor = 'human', transcripts = {}, newId = makeId, now = Date.now() } = options;
   let output: unknown;
   let notes: string[] = [];
+  let asides: string[] = [];
   let went: Pick<CommandContext, 'along' | 'places' | 'copied'> = { along: new Set(), places: new Map(), copied: new Set() };
   const [edited, patches, inverse] = produceWithPatches(project, (draft) => {
     const ctx = new CommandContext(draft as Project, actor, newId, now, transcripts);
-    output = def.run(ctx, parsed.data);
+    output = def.run(ctx, wanted);
+    for (const seq of Object.values(ctx.project.sequences)) takeFirstShot(ctx, seq, project.sequences[seq.id]);
     for (const seq of Object.values(ctx.project.sequences)) settleMain(ctx, seq, project.sequences[seq.id]);
     // Closing up can move the clip that was just described.
     if (ctx.seq.closedUp && isPlace(output) && findClip(ctx.seq, output.clipId)) Object.assign(output, ctx.describe(output.clipId));
     notes = [...new Set(ctx.notes)];
+    asides = [...new Set(ctx.asides)];
     went = { along: ctx.along, places: ctx.places, copied: ctx.copied };
     draft.updatedAt = now;
   });
@@ -158,8 +170,8 @@ export function runCommand(project: Project, name: string, input: unknown, optio
     const problems = checkSequence(seq, next);
     if (problems.length) throw new CommandError(`${name} would have damaged the timeline (${problems[0]}), so nothing was changed.`, 'This is a bug in the editor. Try a different way of making the same edit.');
   }
-  const aside = behindNews(project, next);
-  return { project: next, patches: [...patches, ...steps, ...spoken.patches, ...seats, ...more, ...covers, ...marks], inverse: [...unmark, ...uncover, ...back, ...unseat, ...spoken.inverse, ...unstep, ...inverse], output, notes: [...notes, ...aside], aside, title: def.title, undoable: def.undoable };
+  const behind = behindNews(project, next);
+  return { project: next, patches: [...patches, ...steps, ...spoken.patches, ...seats, ...more, ...covers, ...marks], inverse: [...unmark, ...uncover, ...back, ...unseat, ...spoken.inverse, ...unstep, ...inverse], output, notes: [...notes, ...behind], aside: [...asides, ...behind], title: def.title, undoable: def.undoable };
 }
 
 export interface ToolDefinition {
@@ -176,5 +188,5 @@ export function commandTools(groups?: CommandGroup[]): ToolDefinition[] {
   });
 }
 
-export { CommandError, CommandContext, invoke, closest } from './define';
+export { CommandError, CommandContext, InputError, invoke, closest } from './define';
 export type { Actor, CommandDef, CommandGroup, Transcripts } from './define';

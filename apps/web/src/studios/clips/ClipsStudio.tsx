@@ -1,11 +1,13 @@
 import { Check, ChevronRight } from 'lucide-react';
-import { useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
+import { useLevels, watchLevels } from '../../ai/levels';
 import { useShots } from '../../ai/shots';
 import { usePeopleKnown } from '../../ai/who';
 import { clock } from '../../lib/format';
 import { getProject, useProject } from '../../state/project';
 import { openExport } from '../../state/view';
 import { Button } from '../../ui';
+import { AskAgain } from './Again';
 import { findMoments, useSearch } from './find';
 import { useClaude } from './MomentList';
 import { madeClips } from './made';
@@ -19,7 +21,10 @@ import css from './studio.module.css';
 export function ClipsStudio() {
   const step = useProject((p) => p.clip.step);
   const source = useSource();
-  useShots(source?.hasTranscript ? [source.id] : []);
+  const spoken = source?.hasTranscript ? [source.id] : [];
+  useShots(spoken);
+  useLevels(spoken);
+  useEffect(watchLevels, []);
   usePeopleKnown(source, useSpoken(source));
   return (
     <div className={css.studio}>
@@ -28,6 +33,7 @@ export function ClipsStudio() {
       {step === 'moments' && <MomentsStep />}
       {step === 'style' && <StyleStep />}
       {step === 'review' && <ReviewStep />}
+      <AskAgain />
     </div>
   );
 }

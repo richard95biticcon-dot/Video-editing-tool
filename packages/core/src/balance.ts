@@ -1,5 +1,6 @@
 /** A mix in which every word is understood: how far each sound has to go up or down, worked out from what was measured. */
 import { busOf, gainOf } from './buses';
+import { heardFrom, playedLoudness } from './levels';
 import { soundGroup, type SoundGroup } from './sounds';
 import { heardTracks } from './timeline';
 import { SILENCE_DB, type Asset, type Clip, type Project, type Sequence, type Track } from './types';
@@ -39,6 +40,8 @@ export interface Change {
 
 export interface Balance {
   changes: Change[];
+  /** Every clip with a voice, also those that were right. */
+  spoken: Pick<Change, 'clip' | 'track'>[];
   /** Tracks with music that has to learn to make way. */
   duck: Track[];
   /** Recordings, or people, whose voices were compared. */
@@ -66,6 +69,16 @@ export function volumeOf({ audio, keyframes }: Clip): number {
   return keys?.length ? Math.max(...keys.map((k) => k.v)) : audio.volume;
 }
 
+/** The recording that a clip is heard with, whatever was done to its picture. */
+const heardIn = (assets: Project['assets'], { assetId = '' }: Clip): string => (assets[assetId] ? heardFrom(assets, assets[assetId]).recording.id : assetId);
+
+/** Remembers that the volume of a clip was set next to all the others. */
+export const markBalanced = (assets: Project['assets'], clip: Clip): void => void (clip.audio.balanced = { assetId: heardIn(assets, clip), volume: volumeOf(clip) });
+
+/** Whether a clip still has the volume that "Balance everything" gave it, for the recording it did that for. */
+export const isBalanced = (assets: Project['assets'], clip: Clip): boolean =>
+  clip.audio.balanced?.volume === volumeOf(clip) && clip.audio.balanced.assetId === heardIn(assets, clip);
+
 /**
  * LUFS at which a sound group comes in, before anything is done to the group: what its recordings measure at the volume they are set to, and the longer
  * one lasts, the more it counts. Undefined while none of them was measured. Listening to one track alone does not change it.
@@ -75,7 +88,7 @@ export function busLoudness({ assets }: Pick<Project, 'assets'>, seq: Sequence, 
   for (const track of seq.tracks) {
     if (track.muted || track.volume <= SILENCE_DB || busOf(seq, track, assets).id !== busId) continue;
     for (const clip of track.clips) {
-      const { loudness } = assets[clip.assetId ?? ''] ?? {};
+      const loudness = playedLoudness(assets, clip);
       const volume = volumeOf(clip);
       if (loudness === undefined || !clip.enabled || clip.audio.muted || volume <= SILENCE_DB) continue;
       power += clip.duration * 10 ** ((loudness + volume + track.volume) / 10);
@@ -114,7 +127,8 @@ export function balance({ assets }: Pick<Project, 'assets'>, seq: Sequence, leve
       const to = Math.round(Math.min(MOST, Math.max(SILENCE_DB + 1, wanted(h))) * 10) / 10;
       return Math.abs(to - h.volume) < HEARD ? [] : [{ clip: h.clip, track: h.track, asset: h.asset, group: h.group, by: to - h.volume }];
     }),
-    duck: voices.length ? [...new Set(heard.filter((h) => h.group === 'music' && !yields(h.track)).map((h) => h.track))] : [],
+    spoken: voices.map(({ clip, track }) => ({ clip, track })),
+    duck: voices.length ?[...new Set(heard.filter((h) => h.group === 'music' && !yields(h.track)).map((h) => h.track))] : [],
     voices: new Set(voices.map((v) => v.level)).size,
     faint: voices.filter((v) => wanted(v) > MOST + 1).map((v) => v.clip),
   };

@@ -2,16 +2,23 @@
 import type { CaptionWord } from './types';
 
 const STRONG = new Set(`free never always only best worst first last nothing everything everyone nobody stop secret secrets mistake mistakes wrong truth proof proven guarantee guaranteed
-instantly finally love hate easy easier easiest fast faster fastest cheap cheaper cheapest better bigger biggest more less most half double twice zero money cash profit revenue save saves saved saving
+instantly finally love hate easy easier easiest fast faster fastest cheap cheaper cheapest better bigger biggest more less most half double twice money cash profit revenue save saves saved saving
 lose loses lost win wins won fail failed failure broke rich expensive warning danger dangerous illegal banned impossible insane crazy shocking surprising honest honestly real regret problem problems
-fix fixed solved solution pain fear afraid new today tonight now tomorrow forever immediately exactly why because`.split(/\s+/));
+fix fixed solved solution pain fear afraid new today tonight now tomorrow forever immediately exactly why`.split(/\s+/));
 /** Numbers in words, and what a number counts. They belong to the number before them. */
-const NUMBERS = new Set('two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion'.split(' '));
-const UNITS = new Set(`percent dollars dollar euros euro pounds pound cents bucks seconds second minutes minute hours hour days day weeks week months month years year times x people customers
-hundred thousand million billion k grams kilos litres liters metres meters miles km degrees`.split(/\s+/));
+const LARGE = ['hundred', 'thousand', 'million', 'billion', 'trillion'];
+const NUMBERS = new Set([...LARGE, ...'zero two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety'.split(' ')]);
+const UNITS = new Set([...LARGE, ...`percent dollars dollar euros euro pounds pound cents bucks seconds second minutes minute hours hour days day weeks week months month years year times x people customers
+k grams kilos litres liters metres meters miles km degrees`.split(/\s+/)]);
 
 const bare = (text: string): string => text.normalize('NFKC').toLowerCase().replace(/[’]/g, '\'').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
 type Said = Pick<CaptionWord, 'text' | 'emphasis' | 'bleep'>;
+
+/** Also "eighty-four" and "ten-minute". */
+function inWords(word: string): boolean {
+  const [first, ...rest] = word.split('-');
+  return NUMBERS.has(first!) && rest.every((part) => part === 'one' || NUMBERS.has(part) || UNITS.has(part));
+}
 
 /** How much a word says, from 0. A year is a number that rarely matters. */
 function weigh(text: string, names: ReadonlySet<string>): number {
@@ -19,7 +26,7 @@ function weigh(text: string, names: ReadonlySet<string>): number {
   const word = bare(text);
   if (/\d/.test(word)) return /^(19|20)\d\d$/.test(word) ? 2 : 5;
   if (names.has(word)) return 4;
-  return NUMBERS.has(word) ? 3.5 : STRONG.has(word) ? 3 : 0;
+  return inWords(word) ? 3.5 : STRONG.has(word) ? 3 : 0;
 }
 
 /** The strongest words of one caption, as positions: one, or a number with what it counts. */
@@ -52,4 +59,20 @@ export function chooseStrong(captions: readonly (readonly Said[])[], every: numb
     last.set(said, [...(last.get(said) ?? []), i]);
   }
   return chosen;
+}
+
+/** Every number of the captions as positions in each, with what it counts. A number goes on in the next caption where the captions are short. */
+export function chooseNumbers(captions: readonly (readonly Said[])[]): (number[] | null)[] {
+  const chosen = captions.map((): number[] => []);
+  const said = captions.flatMap((words, i) => words.map(({ text, bleep }, at) => ({ i, at, text, word: bleep ? '' : bare(text) })));
+  let counting = false;
+  said.forEach(({ i, at, word }, n) => {
+    const [before, after] = [said[n - 1], said[n + 1]?.word ?? ''];
+    // "One" alone is hardly ever a number.
+    const number = /\d/.test(word) || inWords(word) || (word === 'one' && (after === 'percent' || LARGE.includes(after)));
+    const goesOn = counting && !/[.!?,;:]$/.test(before!.text) && (UNITS.has(word) || (inWords(after) && (word === 'point' || (word === 'and' && LARGE.includes(before!.word)))));
+    counting = number || goesOn;
+    if (counting) chosen[i]!.push(at);
+  });
+  return chosen.map((at) => (at.length ? at : null));
 }

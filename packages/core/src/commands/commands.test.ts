@@ -7,7 +7,7 @@ import { checkSequence, clipEnd, sequenceDuration, sourceSpan, sourceTimeAt } fr
 import { makeAsset } from '../defaults';
 import { soundRole } from '../sounds';
 import type { Asset, Project, Sequence, Transcript } from '../types';
-import { commandTools, CommandError } from './index';
+import { commandTools, CommandError, InputError } from './index';
 import { Editor, seeded } from './testing';
 
 const content = (project: Project) => JSON.stringify({ ...project, updatedAt: 0 });
@@ -153,6 +153,25 @@ describe('cutting', () => {
     expect(() => e.run('trim_clip', { clipId: a.clipId, start: 9, end: 1 })).toThrow(CommandError);
   });
 
+  it('trims to a second of the file, also outside of what the clip shows', () => {
+    const e = new Editor();
+    const { clipId } = e.run('add_clip', { assetId: 'ast_wide', from: 4, to: 8, at: 2 });
+    e.run('trim_clip', { clipId, to: 8.5 });
+    expect(describeClip(e.clip(clipId), 30)).toMatchObject({ start: 2, end: 6.5, from: 4, to: 8.5 });
+    e.run('trim_clip', { clipId, from: 5, to: 7 });
+    expect(describeClip(e.clip(clipId), 30)).toMatchObject({ start: 3, end: 5, from: 5, to: 7 });
+    // Twice as fast it takes half as long to get there.
+    e.run('set_speed', { clipId, speed: 2 });
+    e.run('trim_clip', { clipId, to: 9 });
+    expect(describeClip(e.clip(clipId), 30)).toMatchObject({ start: 3, end: 5, from: 5, to: 9 });
+  });
+
+  it('cannot do that with a title, and says what to give instead', () => {
+    const e = new Editor();
+    const { clipId } = e.run('add_text', { text: 'Hello', at: 1, duration: 2 });
+    expect(() => e.run('trim_clip', { clipId, to: 4 })).toThrow(expect.objectContaining({ message: expect.stringContaining('no file'), hint: expect.stringContaining('end') }));
+  });
+
   it('cuts time out of every track but leaves music running under it', () => {
     const e = new Editor();
     e.run('add_clip', { assetId: 'ast_wide', to: 10 });
@@ -277,6 +296,37 @@ describe('putting something else in a clip', () => {
     expect(() => e.run('replace_media', { clipIds: [shot], assetId: 'ast_tall' })).toThrow('no known length yet');
     expect(e.clip(shot).assetId).toBe('ast_wide');
   });
+
+  it('puts one file in the place of another on every timeline, or on some, and leaves what is locked', () => {
+    const e = new Editor();
+    const first = e.seq.id;
+    e.run('add_clip', { assetId: 'ast_wide', from: 2, to: 4 });
+    e.run('add_clip', { assetId: 'ast_still' });
+    const { sequenceId: second } = e.run<{ sequenceId: string }>('duplicate_sequence', { name: 'Second' });
+    const shows = (id: string) => e.project.sequences[id]!.tracks.flatMap((t) => t.clips.map((c) => c.assetId));
+    e.run('replace_media', { insteadOf: 'ast_wide', assetId: 'ast_tall', sequenceIds: [first] });
+    expect([shows(first), shows(second)]).toEqual([['ast_tall', 'ast_still'], ['ast_wide', 'ast_still']]);
+    // The part that was shown stays the part, as far as the new file has it.
+    expect(e.project.sequences[first]!.tracks.flatMap((t) => t.clips)[0]).toMatchObject({ sourceIn: 2, duration: 60 });
+
+    e.run('activate_sequence', { sequenceId: first });
+    e.run('set_track', { trackId: e.track('main').id, locked: true });
+    const { replaced } = e.run<{ replaced: string[] }>('replace_media', { insteadOf: 'ast_still', assetId: 'ast_wide' });
+    expect(replaced).toHaveLength(1);
+    expect([shows(first), shows(second)]).toEqual([['ast_tall', 'ast_still'], ['ast_wide', 'ast_wide']]);
+    expect(e.lastNotes.join(' ')).toContain('One clip has "wide.mp4" now, on one timeline. 1 still have "still.png"');
+    expect(() => e.run('replace_media', { insteadOf: 'ast_voice', assetId: 'ast_wide' })).toThrow('"voice.mp3" is not on any timeline.');
+    expect(() => e.run('replace_media', { insteadOf: 'ast_tall', assetId: 'ast_wide' })).toThrow('locked or protected');
+    expect(() => e.run('replace_media', { assetId: 'ast_wide' })).toThrow('Nothing was named');
+  });
+
+  it('tells the AI where the plan of an ad still has the old file', () => {
+    const e = new Editor();
+    e.run('add_clip', { assetId: 'ast_wide', to: 2 });
+    const { beats } = e.run<{ beats: { id: string }[] }>('add_script', { title: 'PAS', beats: [{ role: 'demo', vo: 'Look.', seconds: 2, assetId: 'ast_wide' }] });
+    e.run('replace_media', { insteadOf: 'ast_wide', assetId: 'ast_tall' }, { actor: 'ai' });
+    expect(e.lastNotes.join(' ')).toContain(`the plan names it for ${beats[0]!.id}`);
+  });
 });
 
 describe('animation', () => {
@@ -382,6 +432,28 @@ describe('safety', () => {
     expect(message('split', {})).toContain('split_clip');
     expect(message('set_keyframes', { clipId: a.clipId, path: 'scale', keys: [{ t: 0, v: 1 }] })).toContain('transform.scale');
     expect(message('add_clip', { assetId: 'ast_nope' })).toContain('wide.mp4');
+  });
+
+  it('names the fields of an edit only when one was made up', () => {
+    const e = new Editor();
+    const { clipId } = e.run('add_clip', { assetId: 'ast_wide', to: 4 });
+    const wrong = (input: unknown): InputError => { try { e.run('split_clip', input); } catch (err) { return err as InputError; } throw new Error('It worked.'); };
+    const invented = wrong({ clipIds: [clipId], time: 2 });
+    expect(invented).toBeInstanceOf(InputError);
+    expect(invented.hint).toMatch(/^Its fields: .*\bat\b.*\. Fix that and call it again\.$/);
+    const unfit = wrong({ clipIds: [clipId], at: 'two' });
+    expect(unfit.message).toContain('split_clip was called with wrong values. at: ');
+    expect(unfit.hint).toBe('Fix that and call it again.');
+    // What the edit itself has to object is for a person too.
+    expect(() => e.run('split_clip', { at: 99 })).not.toThrow(InputError);
+  });
+
+  it('says on which timeline a clip is that is not on the open one', () => {
+    const e = new Editor();
+    const { clipId } = e.run('add_clip', { assetId: 'ast_wide', to: 4 });
+    const first = e.seq;
+    e.run('create_sequence', { name: 'Second' });
+    expect(() => e.run('trim_clip', { clipId, end: 2 })).toThrow(expect.objectContaining({ hint: expect.stringContaining(`It is on "${first.name}" (${first.id}).`) }));
   });
 
   it('gives the model a valid, stable set of tools', () => {
@@ -515,6 +587,44 @@ describe('speech', () => {
     expect(e.track('captions').clips.map((c) => c.name).join(' ')).toBe('So um this works.');
   });
 
+  it('takes the silence at the end of a clip along with its last words, and says what it cut', () => {
+    const e = make();
+    e.run('split_clip', { at: 4.4 });
+    const { words: count, cut } = e.run<{ words: number; cut: string[] }>('cut_words', { words: [{ assetId: 'ast_wide', from: 0, to: 3 }] });
+    expect([count, cut]).toEqual([4, ['So um this works.']]);
+    // Of the first clip nothing is left that would open the edit with silence.
+    expect(e.track('main').clips).toHaveLength(1);
+    expect(e.track('main').clips[0]!.sourceIn).toBeCloseTo(4.4, 1);
+  });
+
+  it('leaves the headline of a clip at its start, in one piece and as long as before', () => {
+    const e = new Editor({ transcripts: { ast_wide: talk } });
+    e.run('add_clip', { assetId: 'ast_wide', to: 20 });
+    const { clipId } = e.run('add_text', { text: 'Why it works', at: 0, duration: 3, beat: 'hook' });
+    const label = e.run('add_text', { text: 'A label', at: 3, duration: 4 }).clipId;
+    const titles = () => Object.fromEntries(e.seq.tracks.flatMap((t) => t.clips.filter((c) => c.text)).map((c) => [c.id, [c.start, c.duration]]));
+    e.run('delete_ranges', { ranges: [{ start: 1, end: 1.5 }] });
+    expect(titles()[clipId]).toEqual([0, 90]);
+    e.run('cut_words', { words: [{ assetId: 'ast_wide', from: 1, to: 3 }] });
+    // What is left of the label came to the start as well, so the headline went over it.
+    expect(titles()[clipId]).toEqual([0, 90]);
+    expect(titles()[label]![0]).toBeLessThan(90);
+    expect(Object.keys(titles())).toHaveLength(2);
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
+    e.run('delete_ranges', { ranges: [{ start: 1, end: 60 }] });
+    expect(titles()[clipId]).toEqual([0, 30]);
+    e.run('delete_ranges', { ranges: [{ start: 0, end: 60 }] });
+    expect(titles()).toEqual({});
+  });
+
+  it('cuts the title of an ad together with its shot', () => {
+    const e = make();
+    e.run('add_text', { text: 'Leaks?', at: 0, duration: 3, beat: 'hook' });
+    e.project = { ...e.project, sequences: { [e.seq.id]: { ...e.seq, variant: { scriptId: 'x' } as never } } };
+    e.run('delete_ranges', { ranges: [{ start: 0, end: 2 }] });
+    expect(e.seq.tracks.flatMap((t) => t.clips.filter((c) => c.text)).map((c) => c.duration)).toEqual([30]);
+  });
+
   it('fixes a misheard brand name everywhere without losing sync', () => {
     const e = make();
     e.run('add_captions', { preset: 'clean', maxWords: 8 });
@@ -528,6 +638,16 @@ describe('speech', () => {
 });
 
 describe('studios', () => {
+  it('writes a few words over a shot larger than a whole sentence', () => {
+    const e = new Editor();
+    const beat = (overlay: string) => ({ role: 'benefit', overlay, seconds: 3, assetId: 'ast_tall' });
+    const { scriptId } = e.run<{ scriptId: string }>('add_script', { title: 'Steps', beats: [beat('One fill. *All day.*'), beat('*1.* Close the lid and forget about it'), { role: 'cta', overlay: 'Shop now', seconds: 1 }] });
+    e.run('build_ads', { scriptIds: [scriptId] });
+    const [few, sentence] = e.seq.tracks.flatMap((t) => t.clips.filter((c) => c.text && c.beat === 'benefit')).sort((a, b) => a.start - b.start).map((c) => c.text!.style.size);
+    expect(few).toBeGreaterThanOrEqual(80);
+    expect(sentence).toBeLessThan(few!);
+  });
+
   it('builds one ad per hook and aspect, each opening differently, with voice, text, captions and music', () => {
     const e = new Editor({ transcripts: { ast_voice: { assetId: 'ast_voice', language: 'en', provider: 'test', words: [{ text: 'Stop', start: 0, end: 0.3 }, { text: 'scrolling.', start: 0.3, end: 1 }] } } });
     e.run('set_product', { name: 'Glow Serum', imageAssetIds: ['ast_still'] });

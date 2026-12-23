@@ -5,11 +5,12 @@ import { cx } from '../../lib/format';
 import { useProject, useProjectStore } from '../../state/project';
 import { setView } from '../../state/view';
 import { CamerasSection } from '../cameras/CamerasSection';
-import { useSelectedClips } from '../properties';
+import type { Meant } from '../pairs';
+import { useMeant } from '../properties';
 import { AnimationSection } from './Animation';
 import { CameraScreenSection } from './CameraScreen';
 import { CaptionSection, CaptionStyleSection } from './Caption';
-import { hasSound, hasSpeed, isMedia } from './clips';
+import { hasSpeed, isMedia } from './clips';
 import { ColorSection, isGraded } from './Color';
 import { CutHead, CutPanel, MarkerHead, MarkerPanel } from './CutPanel';
 import { EffectsSection } from './Effects';
@@ -32,7 +33,7 @@ import { TextSection } from './Text';
 import { AiSection } from './WithAi';
 
 export function Inspector() {
-  const clips = useSelectedClips();
+  const { clips, heard } = useMeant();
   const focus = useProjectStore((s) => (s.selection.length ? null : s.focus));
   const selected = useProjectStore((s) => s.selection.join());
   const [query, setQuery] = useState<string | null>(null);
@@ -42,7 +43,7 @@ export function Inspector() {
   const finding = { query, onQuery: setQuery };
   const reading = useReading(clips.length ? 'clips' : (focus?.type ?? 'sequence'), selected);
   const [head, body] = clips.length
-    ? [<ClipHead clips={clips} {...finding} />, <ClipSections clips={clips} />]
+    ? [<ClipHead clips={clips} heard={heard} {...finding} />, <ClipSections clips={clips} heard={heard} />]
     : focus?.type === 'transition'
       ? [<CutHead clipId={focus.clipId} where={focus.where} {...finding} />, <CutPanel clipId={focus.clipId} where={focus.where} />]
       : focus?.type === 'marker'
@@ -77,8 +78,8 @@ function useReading(what: string, selected: string) {
 }
 
 /** What the selected clips have in common, the settings people reach for first at the top. */
-function ClipSections({ clips }: { clips: Clip[] }) {
-  const loud = useProject((p) => clips.every((c) => hasSound(p, c)));
+function ClipSections({ clips, heard }: Meant) {
+  const first = useProjectStore((s) => s.selection[0]);
   const all = (...kinds: Clip['kind'][]) => clips.every((c) => kinds.includes(c.kind));
   const visible = clips.every((c) => c.kind !== 'audio');
   const footage = clips.every(isMedia);
@@ -87,9 +88,14 @@ function ClipSections({ clips }: { clips: Clip[] }) {
   const drawn = !!scene || all('text') || all('shape') || all('card') || all('solid') || all('caption');
   // In the first two something can be followed, the others can be stuck to it.
   const seen = all('video', 'image') || all('text', 'shape', 'card', 'image', 'sequence');
+  const sounds = heard.flat();
+  // Somebody who clicks on the sound of a shot is here for its sound.
+  const listening = visible && sounds.some((c) => c.id === first) && !clips.some((c) => c.id === first);
+  const sound = heard.every((h) => h.length) && <SoundSection clips={sounds} open={listening || !visible} />;
   return (
     <>
       <AiSection clips={clips} />
+      {listening && sound}
       {clips.length === 1 && clips[0]!.kind !== 'sequence' && <TakesSection clip={clips[0]!} />}
       {all('video') && <CamerasSection clips={clips} />}
       {all('text') && <TextSection clips={clips} />}
@@ -100,7 +106,7 @@ function ClipSections({ clips }: { clips: Clip[] }) {
       {all('solid') && <CardSection clips={clips} />}
       {all('adjustment') && <ColorSection clips={clips} open />}
       {visible && <FrameSection clips={clips} open={!drawn && !all('adjustment')} />}
-      {loud && <SoundSection clips={clips} open={!visible} />}
+      {!listening && sound}
       {all('video') && <CameraScreenSection key={clips[0]!.assetId} clips={clips} />}
       {clips.every(hasSpeed) && <SpeedSection clips={clips} />}
       {(footage || (visible && !all('adjustment') && clips.some(isGraded))) && <ColorSection clips={clips} />}

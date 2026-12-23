@@ -146,6 +146,15 @@ describe('the pace of a whole video', () => {
     expect(titles.run('set_pace', { by: 1.5 })).toEqual({ seconds: 2, was: 3 });
   });
 
+  it('brings a video to a length, and says how much has to go first when that would sound hurried', () => {
+    const { e } = film();
+    expect(e.run('set_pace', { seconds: 10 })).toEqual({ seconds: 10, was: 12 });
+    // What was made faster before counts too: 1.2 times 1.25 is too much.
+    const refused = () => { try { e.run('set_pace', { seconds: 8 }); } catch (error) { return error as { message: string; hint: string }; } };
+    expect(refused()).toMatchObject({ message: 'It lasts 10.0 s. To last 8 s it would play at 1.50 times its own speed.', hint: 'Cut about 2.0 s first, then call this again.' });
+    expect(() => e.run('set_pace', { by: 1.1, seconds: 9 })).toThrow(/in one way/);
+  });
+
   it('keeps music that begins and ends at certain moments on them, with what was drawn on it, and lets an own ending ring out', () => {
     const e = new Editor();
     e.run('add_clip', { assetId: 'ast_wide', from: 0, to: 40 });

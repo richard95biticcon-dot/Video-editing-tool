@@ -243,7 +243,7 @@ function TaskGroup({ task, capability, clip, asset }: TaskProps) {
   const complete = (request: MakeRequest) => aimAt(heard, source, fps, {
     ...request, name: nameAfter(clip.name, task.suffix), params: { ...request.params, ...everywhere }, ...(role ? { role } : {}), ...(lips && voiceId ? { inputs: { audio: voiceId } } : {}),
   });
-  const where = everywhere ? { ...everywhere, fps: exactFps(fps) } : { clipId: clip.id };
+  const where = everywhere ? { ...everywhere, fps: exactFps(fps), on: seq.id } : { clipId: clip.id };
   const onMade = (made: Made) => swapWhenMade(made, (result, all) => (voice ? swapSound(where, source, result, capability) : split ? layParts(where, asset, all) : swapIn(clip.id, asset, result)));
   return (
     <Group id={`ai.${task.id}`} title={task.title} words={task.words} about={task.about} summary={job ? 'Being made' : model ? priceTag(model) : undefined}>

@@ -7,6 +7,7 @@ import { animatable, defaultClipAudio, exactFps, findClip, isFollowed, sampleKey
 import { useMemo } from 'react';
 import { endLive, getSequence, liveEdit, runEdits, useProjectStore, useSequence, type Edit } from '../state/project';
 import { currentFrame, useTransport } from '../state/transport';
+import { meant, type Meant } from './pairs';
 
 type Value = number | string | boolean | null;
 
@@ -142,14 +143,14 @@ export function useProperty<T extends Value = number>(clips: Clip[], path: strin
   }, [clips, path, frame, fps, animated]);
 }
 
-const NONE: Clip[] = [];
-/** The selected clips themselves. The array only changes when one of them does. */
-export function useSelectedClips(): Clip[] {
+const NOTHING: Meant = { clips: [], heard: [] };
+/** The selected clips, and what is heard of each. It only changes when one of them does. */
+export function useMeant(): Meant {
   const project = useProjectStore((s) => s.project);
   const selection = useProjectStore((s) => s.selection);
-  const seq = project?.sequences[project.activeSequenceId];
-  return useMemo(() => {
-    if (!seq || !selection.length) return NONE;
-    return selection.map((id) => findClip(seq, id)?.clip).filter((c) => c !== undefined);
-  }, [seq, selection]);
+  const apart = useProjectStore((s) => s.apart);
+  const [seq, assets] = [project?.sequences[project.activeSequenceId], project?.assets];
+  return useMemo(() => (project && selection.length ? meant(project, selection, apart) : NOTHING), [seq, assets, selection, apart]);
 }
+
+export const useSelectedClips = (): Clip[] => useMeant().clips;

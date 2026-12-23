@@ -1,26 +1,30 @@
 /** Everything about one finished clip that does not need the timeline. */
-import { allClips, ASPECTS, aspectOf, captionPreset, clipSource, exactFps, facesKnown, seamAt, seams, sequenceDuration, wordsText, type Clip, type Sequence } from '@cutroom/core';
+import {
+  allClips, ASPECTS, aspectOf, captionPreset, clipsThatDiffer, clipSource, facesKnown, finishedClips, headlineOf, wordsText, wornCaptions, wornHeadline, type CaptionStyle, type Clip, type Sequence, type Track,
+} from '@cutroom/core';
 import { CLIP_CTAS, getCta } from '@cutroom/core/marketing';
-import { Captions, Copy, MoreHorizontal, RefreshCw, ScanFace, SquarePen, TextSearch, Trash2, Upload, X } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { Captions, Copy, MoreHorizontal, Paintbrush, RefreshCw, ScanFace, SlidersHorizontal, SquarePen, TextSearch, Trash2, Upload, X } from 'lucide-react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { captionTimeline } from '../../ai/actions';
-import { PresetGrid } from '../../editor/panels/captions/PresetGrid';
 import { GetTimelineWords } from '../../editor/panels/transcript/GetTimelineWords';
 import { useHeard } from '../../editor/panels/transcript/heard';
 import { placeText } from '../../editor/panels/transcript/text';
 import { openWho } from '../../editor/who/WhoDialog';
-import { CaptionSample } from '../../kit';
+import { CaptionSample, TextSample } from '../../kit';
 import { go, projectPath } from '../../lib/router';
 import { ReviewList, useReview } from '../../review';
+import { applyCaptionStyle, setHeadline } from '../../shelf';
 import { showError, toast } from '../../state/app';
 import { endLive, getProject, liveEdit, run, runTogether, useProject } from '../../state/project';
 import { openExport } from '../../state/view';
 import { Button, IconButton, Input, Menu, Popover, Segmented, TextArea, type MenuEntry } from '../../ui';
+import { askAgain } from './Again';
+import { ClipWords } from './ClipWords';
+import { beginning, CaptionLooks, handOn, HeadlineLooks, type HeadlineEdit } from './looks';
 import type { Made } from './made';
 import { PostTexts } from './PostTexts';
-import { makeAgain } from './produce';
 import css from './review.module.css';
-import { goTo, setClips } from './state';
+import { goTo, setClips, useClips, type Tab } from './state';
 import { useMainVoices } from './WhoSpeaks';
 
 export function openInEditor(sequenceId: string): void {
@@ -28,10 +32,8 @@ export function openInEditor(sequenceId: string): void {
   go(projectPath(getProject().id, 'edit'));
 }
 
-type Tab = 'look' | 'post' | 'check';
-
 export function ClipPanel({ seq, made }: { seq: Sequence; made: Made }) {
-  const [tab, setTab] = useState<Tab>('look');
+  const tab = useClips((s) => s.tab);
   const asset = useProject((p) => p.assets[made.moment.assetId]);
   const { open } = useReview(seq.id);
   const urgent = open.filter((f) => f.severity !== 'tip').length;
@@ -47,13 +49,15 @@ export function ClipPanel({ seq, made }: { seq: Sequence; made: Made }) {
         </div>
       </header>
       <nav>
-        <Segmented<Tab> label="About this clip" value={tab} onChange={setTab} options={[{ value: 'look', label: 'Look' }, { value: 'post', label: 'Post text' }, { value: 'check', label: urgent ? `Check (${urgent})` : 'Check' }]} />
+        <Segmented<Tab> label="About this clip" value={tab} onChange={(next) => setClips({ tab: next })} options={[{ value: 'look', label: 'Look' }, { value: 'words', label: 'Words', title: 'Correct what is written, or cut words out' }, { value: 'post', label: 'Post text' }, { value: 'check', label: urgent ? `Check (${urgent})` : 'Check' }]} />
       </nav>
-      <div className={css.scroll}>
-        {tab === 'look' && <Look seq={seq} made={made} />}
-        {tab === 'post' && <PostTexts seq={seq} />}
-        {tab === 'check' && <div className={css.check}><ReviewList sequenceId={seq.id} /></div>}
-      </div>
+      {tab === 'words' ? <ClipWords /> : (
+        <div className={css.scroll}>
+          {tab === 'look' && <Look seq={seq} made={made} />}
+          {tab === 'post' && <PostTexts seq={seq} />}
+          {tab === 'check' && <div className={css.check}><ReviewList sequenceId={seq.id} /></div>}
+        </div>
+      )}
     </aside>
   );
 }
@@ -65,9 +69,7 @@ function entries(seq: Sequence, made: Made): MenuEntry[] {
       setClips({ chosen: made.moment.id, show: 'open' });
       goTo('moments');
     } },
-    main && { label: 'Make again in the style as it is now', icon: <RefreshCw size={14} />, run: () => {
-      if (makeAgain(made.moment)) toast('The clip was made again.', { tone: 'ok', detail: 'Changes that were made on its timeline are gone. Undo brings them back.' });
-    } },
+    main && { label: 'Make again in the style as it is now', icon: <RefreshCw size={14} />, run: () => askAgain(seq.id) },
     { label: 'Duplicate', icon: <Copy size={14} />, run: () => void run('duplicate_sequence', { sequenceId: seq.id }) },
     'line',
     { label: main ? 'Delete the clip' : 'Delete this version', icon: <Trash2 size={14} />, tone: 'danger', run: () => {
@@ -79,31 +81,17 @@ function entries(seq: Sequence, made: Made): MenuEntry[] {
   ];
 }
 
-/** Text put there by its job: the headline at the start, or what to do at the end. */
-const textFor = (seq: Sequence, beat: 'hook' | 'cta'): Clip | undefined => allClips(seq).find(({ clip }) => clip.kind === 'text' && clip.beat === beat)?.clip;
-
-/** The height of the headline for the words at the end, unless one picture fills the frame there and two at the start, or the other way round. Then they find a place of their own. */
-function likeHeadline(seq: Sequence, headline: Clip | undefined): { y?: number } {
-  const lines = seams(getProject(), seq, seq);
-  const [end, duration] = [sequenceDuration(seq), 2.6 * exactFps(seq.fps)];
-  const same = headline && !headline.keyframes['transform.y'] && seamAt(lines, headline) === seamAt(lines, { start: end - duration, duration });
-  return same ? { y: headline.transform.y } : {};
-}
-
 function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; made: Made }) {
   const [busy, setBusy] = useState(false);
-  const headline = textFor(seq, 'hook');
-  const ending = textFor(seq, 'cta');
+  const project = useProject((p) => p);
+  const headline = headlineOf(seq);
+  const ending = allClips(seq).find(({ clip }) => clip.text && clip.beat === 'cta')?.clip;
   const track = seq.tracks.find((t) => t.role === 'captions' && t.clips.length);
-  const style = track?.captionStyle ?? captionPreset('punch');
-  const words = wordsText(track?.clips.slice(0, 4).flatMap((c) => c.caption?.words ?? []) ?? []).split(' ').slice(0, 10);
-  const seconds = sequenceDuration(seq) / exactFps(seq.fps);
   // There is nothing else to look at while a recording that is only sound plays.
-  const source = useProject((p) => p.assets[moment.assetId]);
+  const source = project.assets[moment.assetId];
   const onlySound = source?.kind === 'audio';
   const several = useMainVoices(source).length > 1 && !onlySound;
   const { missing } = useHeard();
-  const add = (text: string, beat: 'hook' | 'cta') => run('add_text', { text, beat, preset: 'native', style: { size: beat === 'hook' ? 62 : 54 }, ...(beat === 'hook' ? { at: 0, duration: onlySound ? seconds : Math.min(4, seconds) } : { at: Math.max(0, seconds - 2.6), duration: Math.min(2.6, seconds), ...likeHeadline(seq, headline) }) });
   const write = () => {
     setBusy(true);
     captionTimeline().catch(showError).finally(() => setBusy(false));
@@ -111,26 +99,23 @@ function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; ma
   return (
     <>
       <Part title="Headline" side={headline && <IconButton size="sm" label="Take the headline off" icon={<X size={13} />} onClick={() => run('delete_clips', { clipIds: [headline.id] })} />}>
-        {headline ? <Words clip={headline} label="Headline" /> : <Button size="sm" onClick={() => add(moment.headline || moment.title, 'hook')}>Add a headline</Button>}
+        {headline ? <Headline seq={seq} clip={headline} onlySound={onlySound} /> : <Button size="sm" onClick={() => run('set_headline', { text: moment.headline || moment.title })}>Add a headline</Button>}
       </Part>
       <Part title="Captions">
-        {track ? (
-          <Popover width={420} align="end" trigger={<button type="button" className={css.sample} aria-label="Change the caption style"><CaptionSample style={style} words={words} scale={0.2} /></button>}>
-            <PresetGrid value={style.preset} words={words} onChange={(preset) => run('set_caption_style', { preset })} />
-          </Popover>
-        ) : missing.length ? <GetTimelineWords assets={missing} action="Write captions" onReady={write} />
+        {track ? <Spoken seq={seq} track={track} /> : missing.length ? <GetTimelineWords assets={missing} action="Write captions" onReady={write} />
           : <Button size="sm" busy={busy} icon={<Captions size={13} />} onClick={write}>Write captions</Button>}
       </Part>
+      {(track || headline) && <OthersToo seq={seq} />}
       {several && (
         <Part title="Who is on screen">
           <p className={css.hint}>Is somebody shown who does not speak? Say once who is who, and every clip of this recording goes by it.</p>
           <Button size="sm" icon={<ScanFace size={13} />} onClick={() => openWho(moment.assetId)}>Who is who</Button>
         </Part>
       )}
-      <Part title="Ending" side={ending && <IconButton size="sm" label="Take the ending off" icon={<X size={13} />} onClick={() => run('delete_clips', { clipIds: [ending.id] })} />}>
-        {ending ? <Words clip={ending} label="Ending" /> : (
+      <Part title="Ending" side={ending && <IconButton size="sm" label="Take the ending off" icon={<X size={13} />} onClick={() => run('set_ending', { text: null })} />}>
+        {ending ? <Words clip={ending} edit="set_ending" /> : (
           <ul className={css.endings}>
-            {CLIP_CTAS.map((id) => getCta(id)!).map((c) => <li key={c.id}><button type="button" title={c.why} onClick={() => add(c.onScreen[0]!, 'cta')}><b>{c.name}</b><small>{c.onScreen[0]}</small></button></li>)}
+            {CLIP_CTAS.map((id) => getCta(id)!).map((c) => <li key={c.id}><button type="button" title={c.why} onClick={() => run('set_ending', { text: c.onScreen[0]! })}><b>{c.name}</b><small>{c.onScreen[0]}</small></button></li>)}
           </ul>
         )}
       </Part>
@@ -168,11 +153,11 @@ function Part({ title, side, children }: { title: string; side?: ReactNode; chil
 }
 
 /** Text on the picture, changed while typing. An empty field changes nothing, because an empty text cannot be shown. */
-function Words({ clip, label }: { clip: Clip; label: string }) {
+function Words({ clip, edit }: { clip: Clip; edit: 'set_headline' | 'set_ending' }) {
   const [draft, setDraft] = useState<string | null>(null);
   const text = draft ?? clip.text!.text;
   const props = {
-    'aria-label': label, value: text, maxLength: 200,
+    value: text, maxLength: 200,
     onFocus: () => setDraft(clip.text!.text),
     onBlur: () => {
       setDraft(null);
@@ -181,7 +166,63 @@ function Words({ clip, label }: { clip: Clip; label: string }) {
   };
   const change = (value: string) => {
     setDraft(value);
-    if (value.trim()) liveEdit(`text ${clip.id}`, [{ name: 'set_text', input: { clipIds: [clip.id], text: value } }]);
+    if (value.trim()) liveEdit(`text ${clip.id}`, [{ name: edit, input: { text: value } }]);
   };
-  return label === 'Ending' ? <Input {...props} onChange={(e) => change(e.target.value)} /> : <TextArea {...props} rows={2} onChange={(e) => change(e.target.value)} />;
+  return edit === 'set_ending' ? <Input {...props} aria-label="Ending" onChange={(e) => change(e.target.value)} /> : <TextArea {...props} aria-label="Headline" rows={2} onChange={(e) => change(e.target.value)} />;
+}
+
+/** What it looks like now. A click opens everything there is to choose, over this panel, so that the clip beside it stays in view. */
+function Sample({ label, sample, children }: { label: string; sample: ReactNode; children: ReactNode }) {
+  return (
+    <Popover width={400} align="end" trigger={<button type="button" className={css.sample} aria-label={label} title={label}>{sample}<SlidersHorizontal size={14} /></button>}>
+      <div className={css.looks}>{children}</div>
+    </Popover>
+  );
+}
+
+function Headline({ seq, clip, onlySound }: { seq: Sequence; clip: Clip; onlySound: boolean }) {
+  const project = useProject((p) => p);
+  const look = useMemo(() => wornHeadline(project, seq, clip), [project, seq, clip]);
+  const change = (input: HeadlineEdit, live?: string) => (live ? liveEdit(`headline ${live}`, [{ name: 'set_headline', input }]) : run('set_headline', input));
+  return (
+    <>
+      <Words clip={clip} edit="set_headline" />
+      <Sample label="Change how the headline looks" sample={<TextSample style={clip.text!.style} text={beginning(clip.text!.text)} scale={0.22} />}>
+        <HeadlineLooks look={look} words={clip.text!.text} y={clip.transform.y} onlySound={onlySound} onChange={change} onSaved={(item) => void setHeadline(item, 'clip')} />
+      </Sample>
+    </>
+  );
+}
+
+function Spoken({ seq, track }: { seq: Sequence; track: Track }) {
+  const project = useProject((p) => p);
+  const now = track.captionStyle ?? captionPreset('punch');
+  const style = useMemo(() => (track.captionStyle ? wornCaptions(project, seq, track) : now), [project, seq, track]);
+  const words = wordsText(track.clips.slice(0, 4).flatMap((c) => c.caption?.words ?? [])).split(' ').slice(0, 10);
+  const change = (fields: Partial<CaptionStyle>) => liveEdit(`captions ${Object.keys(fields).join()}`, [{ name: 'set_caption_style', input: { style: fields } }]);
+  const reset = () => runTogether('Caption style', (o) => {
+    run('set_caption_style', { preset: style.preset }, o);
+    run('place_captions', {}, o);
+  });
+  return (
+    <Sample label="Change how the captions look" sample={<CaptionSample style={now} words={words} scale={0.2} />}>
+      <CaptionLooks
+        style={style} y={now.y} free={style.y === captionPreset(style.preset).y} words={words} onChange={change} onWords={(maxWords) => run('set_caption_style', { style: { maxWords } })}
+        onFree={() => run('place_captions', {})} onPreset={(preset) => run('set_caption_style', { preset })} onReset={reset} onSaved={(item) => void applyCaptionStyle(item)}
+      />
+    </Sample>
+  );
+}
+
+/** Hands captions and headline of this clip on to the others. */
+function OthersToo({ seq }: { seq: Sequence }) {
+  const project = useProject((p) => p);
+  const [all, others] = useMemo(() => [finishedClips(project).filter((s) => s.id !== seq.id).length, clipsThatDiffer(project, seq).length], [project.clip, project.sequences, project.assets, project.brand, seq]);
+  if (!all) return null;
+  return (
+    <Part title="The other clips">
+      <p className={css.hint}>{others ? `Gives the captions and the headline of this clip to the ${others === 1 ? 'one that looks different' : `${others} that look different`}, and to new ones. Words and cuts stay.` : 'All of them have the same captions and the same kind of headline.'}</p>
+      <Button size="sm" icon={<Paintbrush size={13} />} disabled={!others} title={others ? 'Captions and headline: letters, colours, size, place and time' : 'All of them look like this one already'} onClick={() => handOn(seq)}>Use this look for all clips</Button>
+    </Part>
+  );
 }

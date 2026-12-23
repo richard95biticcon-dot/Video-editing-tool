@@ -78,11 +78,11 @@ describe('a voice that was made for a clip', () => {
 describe('a recording that is cut into several clips', () => {
   /** Plays seconds 2 to 3, 4 to 5 and 9 to 10. The first two are inside of what was sent. */
   const cut = (): string[] => [2, 4, 9].map((from, i) => run('add_clip', { assetId: 'talk', at: i, from, to: from + 1 })!.output.clipId);
-  const sent = { from: 2, to: 5, fps: 30 };
+  const sent = () => ({ from: 2, to: 5, fps: 30, on: getSequence().id });
 
   it('gets one voice in all of them, each from its own second', () => {
     const ids = cut();
-    swapSound(sent, talk, clean, 'clean-voice');
+    swapSound(sent(), talk, clean, 'clean-voice');
     expect(sounds()).toEqual([['clean', 'Voice', 0], ['clean', 'Voice', 2]]);
     expect(ids.map((id) => clip(id).audio.muted)).toEqual([true, true, false]);
     expect(said()?.detail).toContain('All 2 clips of this recording play it.');
@@ -93,7 +93,7 @@ describe('a recording that is cut into several clips', () => {
   it('gets it where it is cut by the time it is there, and all of them go back together', () => {
     const id = place();
     run('split_clip', { at: 1, clipIds: [id] });
-    swapSound(sent, talk, clean, 'clean-voice');
+    swapSound(sent(), talk, clean, 'clean-voice');
     expect(sounds()).toEqual([['clean', 'Voice', 0], ['clean', 'Voice', 1]]);
     const back = said()!.action!;
     run('set_clip', { clipIds: [id], name: 'Opening' });
@@ -103,7 +103,7 @@ describe('a recording that is cut into several clips', () => {
 
   it('keeps its parts on the same tracks under every clip', () => {
     cut();
-    layParts(sent, talk, parts);
+    layParts(sent(), talk, parts);
     expect(sounds()).toEqual([['voice', 'Voice', 0], ['voice', 'Voice', 2], ['music', 'Music 2', 0], ['music', 'Music 2', 2], ['street', 'SFX', 0], ['street', 'SFX', 2]]);
     undo();
     expect(sounds()).toEqual([]);
@@ -112,8 +112,41 @@ describe('a recording that is cut into several clips', () => {
   it('is split where its sound was taken off the picture as well, but not twice', () => {
     const [first] = cut();
     run('detach_audio', { clipId: first! });
-    layParts(sent, talk, parts.slice(0, 2));
+    layParts(sent(), talk, parts.slice(0, 2));
     expect(sounds()).toEqual([['voice', 'Voice', 0], ['voice', 'Voice', 2], ['music', 'Music 2', 0], ['music', 'Music 2', 2]]);
+  });
+});
+
+describe('another timeline that was opened meanwhile', () => {
+  /** What is heard on the timeline the work was started on, while a new one is open. */
+  const leave = () => {
+    const { id, name } = getSequence();
+    run('create_sequence', { name: 'Other', aspect: '1:1', activate: true });
+    const there = () => getProject().sequences[id]!.tracks.flatMap((t) => t.clips.flatMap((c) => (c.kind === 'audio' ? [c.assetId] : [])));
+    return { name, there };
+  };
+
+  it('stays open and as it is, and the voice goes where its clip is', () => {
+    const clipId = place();
+    const { name, there } = leave();
+    swapSound({ clipId }, talk, clean, 'clean-voice');
+    expect([there(), sounds(), getSequence().name]).toEqual([['clean'], [], 'Other']);
+    expect(said()).toMatchObject({ title: 'The clean voice is in.', detail: expect.stringContaining(`The clip is on "${name}".`) });
+    run('add_text', { text: 'Since then', at: 0 });
+    said()!.action!.run();
+    expect([there(), getSequence().name]).toEqual([['talk'], 'Other']);
+  });
+
+  it('does not get what was made for all clips of a recording', () => {
+    place();
+    const { id: on } = getSequence();
+    const { there } = leave();
+    place();
+    layParts({ from: 2, to: 5, fps: 30, on }, talk, parts);
+    expect([there(), sounds()]).toEqual([['voice', 'music', 'street'], []]);
+    run('delete_sequence', { sequenceId: on });
+    layParts({ from: 2, to: 5, fps: 30, on }, talk, parts);
+    expect([sounds(), said()?.title]).toEqual([[], 'The parts of "talk.mp4" are in your library.']);
   });
 });
 

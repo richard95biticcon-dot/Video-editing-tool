@@ -1,7 +1,7 @@
 /** What can be written on a ready-made graphic. The Inspector makes its rows from these descriptions and the AI reads them. */
 import { inkOn } from '../captions';
 import { emptyBrand, emptyProduct } from '../defaults';
-import type { CardValue, Project } from '../types';
+import type { BrandKit, CardValue, Project } from '../types';
 
 /** What a new card takes over from the project. */
 export interface Given {
@@ -58,13 +58,18 @@ export function readable(panel: string, { light, dark }: Pick<Given, 'light' | '
   return apart(ink, panel) > 0.4 ? ink : inkOn(panel);
 }
 
-export function givenBy({ brand, ad: { product } }: Pick<Project, 'brand' | 'ad'>): Given {
+/** The colours of a brand by what they are good for. */
+export function tonesOfBrand({ colors }: Pick<BrandKit, 'colors'>): Pick<Given, 'light' | 'dark' | 'accent' | 'ground'> {
   const plain = emptyBrand().colors as [string, string, string];
-  const [ink = plain[0], paper = plain[1], accent = plain[2]] = brand.colors.map((c) => c.slice(0, 7));
+  const [ink = plain[0], paper = plain[1], accent = plain[2]] = colors.map((c) => c.slice(0, 7));
   const [dark, light] = brightness(ink) > brightness(paper) ? [paper, ink] : [ink, paper];
+  return { light, dark, accent, ground: apart(accent, dark) >= apart(accent, light) ? dark : light };
+}
+
+export function givenBy({ brand, ad: { product } }: Pick<Project, 'brand' | 'ad'>): Given {
   const said = product.proof.find((p) => p.kind === 'testimonial' && p.text.trim());
   return {
-    light, dark, accent, ground: apart(accent, dark) >= apart(accent, light) ? dark : light,
+    ...tonesOfBrand(brand),
     heading: brand.headingFont, body: brand.bodyFont, brand: brand.name.trim() || product.name.trim(), logo: brand.logoAssetId,
     price: product.price.trim(), benefits: product.benefits, review: { text: said?.text.trim() ?? '', source: said?.source.trim() ?? '' },
   };

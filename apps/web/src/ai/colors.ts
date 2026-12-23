@@ -100,9 +100,9 @@ async function referenceColors(to: Shown, signal?: AbortSignal): Promise<Colors>
   return colorsOf(asset, asset.kind === 'image' ? [0] : spread({ start: 0, end: asset.duration }), {}, signal);
 }
 
-/** What moments of a file measure, in words, and frames of the open sequence as they will be exported. */
+/** What moments of a file measure, in words, and frames of a sequence as they will be exported. */
 export const fileNumbers = async (asset: Asset, times: readonly number[], signal?: AbortSignal): Promise<string[]> => (await pixelsOf(asset, times, { width: WIDTH, signal })).map(numbersOf);
-export async function frameNumbers(frames: number[], signal?: AbortSignal): Promise<string[]> {
-  const images = await renderPixels({ project: getProject(), sequenceId: getSequence().id, mediaUrl, width: WIDTH, frames, transparent: true, ...(signal ? { signal } : {}) });
+export async function frameNumbers(sequenceId: string, frames: number[], signal?: AbortSignal): Promise<string[]> {
+  const images = await renderPixels({ project: getProject(), sequenceId, mediaUrl, width: WIDTH, frames, transparent: true, ...(signal ? { signal } : {}) });
   return images.map(numbersOf);
 }

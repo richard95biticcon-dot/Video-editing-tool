@@ -53,7 +53,7 @@ export function outcomeOf(project: Project, from: Sequence, { seq, part }: Versi
 }
 
 /** A frame of another shape cuts footage off at other sides, so whoever is in it has to be known first. */
-async function findPeople(from: Sequence, targets: readonly Sequence[], signal: AbortSignal): Promise<void> {
+export async function findPeople(from: Sequence, targets: readonly Sequence[], signal: AbortSignal): Promise<void> {
   if (targets.every((t) => sameShape(from, t))) return;
   const shots = allClips(from).map(({ clip }) => clip).filter((c) => c.kind === 'video' && c.assetId && c.fit === 'cover');
   // Without them the same part of every shot stays in the middle.

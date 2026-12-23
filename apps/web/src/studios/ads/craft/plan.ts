@@ -1,5 +1,5 @@
 /** What to test, and what a test can teach. */
-import { ASPECTS } from '@cutroom/core';
+import { ASPECTS, type Project } from '@cutroom/core';
 import { PLATFORMS, type HookFamily } from '@cutroom/core/marketing';
 import { FAMILY_NAMES, patternOf } from './patterns';
 
@@ -83,4 +83,16 @@ export function shapesFor(platformIds: readonly string[]): Shape[] {
     return { aspect, label, places: [...new Set(places)], needed };
   });
   return shapes.sort((a, b) => Number(b.needed) - Number(a.needed) || b.places.length - a.places.length);
+}
+
+/** The shapes that are ticked. Until somebody does that, those of the ads that are there already. */
+export function shapesOf({ ad, sequences }: Pick<Project, 'ad' | 'sequences'>): string[] {
+  const built = ad.variants.filter((v) => sequences[v.sequenceId]).map((v) => v.aspect);
+  return ad.aspects ?? (built.length ? [...new Set(built)] : ['9:16']);
+}
+
+/** The tallest of them, in which previews are shown and pictures are made: the others can show a part of a tall picture. */
+export function leadingShape(project: Pick<Project, 'ad' | 'sequences'>): string {
+  const tall = (aspect: string): number => ASPECTS[aspect]!.height / ASPECTS[aspect]!.width;
+  return [...shapesOf(project)].sort((a, b) => tall(b) - tall(a))[0] ?? '9:16';
 }

@@ -1,17 +1,19 @@
 /** Tools that bring media into the project: generating it, finding it, reading it off the web, and measuring what is there. */
-import { castOf, describeAsset, findClip, STUDIO_PARTS, studioFindings, type Asset, type Capability, type Job, type ModelInfo, type ModelParam, type Project, type StockItem } from '@cutroom/core';
+import { bringsVoice, castOf, describeAsset, findClip, languageName, quote, spokenLevels, STUDIO_PARTS, studioFindings, type Asset, type BeatSource, type Capability, type FreeSound, type Job, type ModelInfo, type ModelParam, type Project, type StockItem, type Voice } from '@cutroom/core';
 import { z } from 'zod';
 import { api, ApiFailure } from '../../lib/api';
 import { list, plural } from '../../lib/format';
 import { jobDone, useApp } from '../../state/app';
 import { getProject, getSequence, importAssets, settleJob, useProjectStore } from '../../state/project';
 import { importFromWeb, PodcastFound, whenUsable } from '../../state/uploads';
-import { ensureFaces, ensureTranscripts, measure, remakeClip, removeBackground, splitSound, spokenAssets } from '../actions';
+import { findCard, follow, isMaking, setCard, type Card } from '../../studios/ads/media/card';
+import { awaitTranscripts, ensureFaces, ensureTranscripts, measure, remakeClip, removeBackground, splitSound, spokenAssets } from '../actions';
 import { changeClip, type Change } from '../beyond';
 import { cutOutClip } from '../cutOut';
 import { material } from '../claude';
 import { expectedSeconds, fittingSettings } from '../fitting';
-import { canMake, CAPABILITY_NAMES, makeMany, modelsFor, pickModel, secondsSent, type MakeRequest } from '../generate';
+import { canMake, CAPABILITY_NAMES, makeMany, modelsFor, pickModel, secondsSent, type Made, type MakeRequest } from '../generate';
+import { ensureLevels } from '../levels';
 import { clipsHeardWith, voiceClip } from '../newSound';
 import { resultKind, ROLES } from '../outcome';
 import { lookForPeople, severalSpeak, whoNow } from '../who';
@@ -42,9 +44,10 @@ export const failure = (error: unknown): string => {
 export const REFUSED = 'The person said no to this price. Do not ask for the same again. Say what could be done without it, or for less, and let them choose.';
 
 /** How a voice was recorded. */
-function heardIn({ voice, loudness = 0 }: Asset): string {
+function heardIn(asset: Asset): string {
+  const { voice, loudness = 0 } = asset;
   if (!voice) return 'It is silent from start to end, so there is no voice to improve.';
-  const found = studioFindings(voice, loudness);
+  const found = studioFindings(voice, loudness, spokenLevels(getProject().assets, asset));
   return `${STUDIO_PARTS.map(({ key, name }) => `${name}: ${found[key]}`).join('; ')}.${voice.noise.length ? '' : ' Nobody pauses in it, so its noise cannot be told from the voice.'} studio_voice can set all of it now.`;
 }
 
@@ -60,16 +63,28 @@ function paramLine(p: ModelParam): string {
 function modelLine(m: ModelInfo): string {
   const price = m.free ? 'free' : m.price ? `$${m.price.usd} per ${m.price.unit}` : 'price not published';
   const inputs = [...m.inputs.required.map((i) => `${i} (required)`), ...m.inputs.optional];
-  return `${m.id}${m.available ? '' : ' NEEDS A KEY'}: ${m.name}, ${price}. ${m.about}.${m.needsPrompt ? ' Takes a prompt.' : ''}${inputs.length ? ` Inputs: ${inputs.join(', ')}${m.inputs.maxReferences ? ` (up to ${m.inputs.maxReferences} references)` : ''}.` : ''}${m.params.length ? ` Settings: ${m.params.map(paramLine).join('; ')}.` : ''}`;
+  return `${m.id}${m.available ? '' : ' NEEDS A KEY'}: ${m.name}, ${price}. ${m.about.replace(/\.?$/, '.')}${m.needsPrompt ? ' Takes a prompt.' : ''}${inputs.length ? ` Inputs: ${inputs.join(', ')}${m.inputs.maxReferences ? ` (up to ${m.inputs.maxReferences} references)` : ''}.` : ''}${m.params.length ? ` Settings: ${m.params.map(paramLine).join('; ')}.` : ''}`;
 }
 
-/** What can be made right now, and what a key is missing for. */
+/** What a voice is described with, word for word: "male" must not find a female one. */
+const voiceWords = ({ name, about, labels, languages = [] }: Voice): string[] =>
+  [name, about, ...Object.values(labels), ...languages, ...languages.map(languageName)].join(' ').toLowerCase().split(/[^\p{L}\d]+/u);
+
+/** What can be made right now, what of it for free, and what a key is missing for. */
 export function describeAbilities(): string {
   const { settings } = useApp.getState();
   const can = CAPABILITIES.filter(canMake);
-  const missing = CAPABILITIES.filter((c) => !can.includes(c) && modelsFor(c).length);
-  const names = (c: Capability) => [...new Set(modelsFor(c).map((m) => settings?.providers.find((p) => p.id === m.provider)?.name ?? m.provider))].join(' or ');
-  return [`Can be made now: ${can.join(', ') || 'nothing, no keys are connected'}.`, missing.length ? `Needs a key first: ${missing.map((c) => `${c} (${names(c)})`).join(', ')}.` : ''].filter(Boolean).join('\n');
+  const free = can.filter((c) => modelsFor(c).some((m) => m.available && m.free));
+  const paid = can.filter((c) => modelsFor(c).some((m) => m.available && !m.free));
+  const missing = new Map<string, Capability[]>();
+  for (const c of CAPABILITIES) {
+    const names = list([...new Set(modelsFor(c).map((m) => settings?.providers.find((p) => p.id === m.provider)?.name ?? m.provider))], 'or');
+    if (names && !can.includes(c)) missing.set(names, [...(missing.get(names) ?? []), c]);
+  }
+  return [
+    can.length ? `Can be made now, free: ${free.join(', ') || 'nothing'}. For money: ${paid.join(', ') || 'nothing'}.` : 'Nothing can be made now: no keys are connected.',
+    missing.size ? `Needs a key first: ${[...missing].map(([names, jobs]) => `${jobs.join(', ')} (${names})`).join('; ')}.` : '',
+  ].filter(Boolean).join('\n');
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -86,8 +101,8 @@ const place = z.object({
 
 const item = z.object({
   capability: oneThing,
-  prompt: z.string().max(5000).optional().describe('For pictures and video: subject, action, setting, light, lens, one camera move. For voiceover: exactly the words to speak. For music: mood, instruments, tempo, no lyrics.'),
-  name: z.string().min(1).max(120).describe('What it is called in the library.'),
+  prompt: z.string().max(5000).optional().describe('For pictures and video: subject, action, setting, light, lens, one camera move. For voiceover: exactly the words to speak; with hookId or beatId leave it out, and the line that stands there is spoken. For music: mood, instruments, tempo, no lyrics.'),
+  name: z.string().min(1).max(120).optional().describe('What it is called in the library, when the prompt does not say enough.'),
   modelId: z.string().optional().describe('From get_models. Leave out for the best one that has a key.'),
   image: id.optional().describe('Media id: the picture to animate, edit or cut out.'),
   endImage: id.optional(),
@@ -103,40 +118,94 @@ const item = z.object({
 });
 type Item = z.output<typeof item>;
 
-/** Fills in what a person would expect without saying: the shape of the open video, its voice, a length that covers the gap. */
-function request(i: Item, project: Project): MakeRequest {
-  const { image, endImage, video, audio, references } = i;
-  const inputs = Object.fromEntries(Object.entries({ image, endImage, video, audio, references }).filter(([, v]) => v !== undefined));
-  for (const used of [image, endImage, video, audio, ...(references ?? [])]) if (used && !project.assets[used]) throw new ApiFailure('not_found', `There is no media "${used}".`, 'Take ids from get_library.', 404);
-  const model = pickModel(i.capability, i.modelId, secondsSent({ inputs, params: i.params ?? {} }));
-  const settings = fittingSettings(model, i.place?.duration, i.capability === 'outpaint-video' ? project.assets[video ?? ''] : undefined);
-  const made = i.role ?? ROLES[i.capability];
-  return {
-    capability: i.capability, modelId: model.id, name: i.name, params: { ...settings, ...i.params },
-    ...(i.prompt ? { prompt: i.prompt } : {}), ...(Object.keys(inputs).length ? { inputs } : {}), ...(made ? { role: made } : {}), ...(i.tags ? { tags: i.tags } : {}),
-  };
+/** One item as it goes to a model, and the hook or beat it is for. */
+interface Order {
+  item: Item;
+  card: Card | null;
+  request: MakeRequest;
 }
 
-/** Ties the job to the hook or beat it is for, which fills itself in when the job is done. */
-function attach(i: Item, jobId: string, { edit }: Hands): void {
-  if (i.hookId) edit('set_hook', { hookId: i.hookId, jobId });
-  if (!i.beatId) return;
-  const script = getProject().ad.scripts.find((s) => s.beats.some((b) => b.id === i.beatId));
-  if (!script) throw new ApiFailure('not_found', `There is no beat "${i.beatId}".`, undefined, 404);
-  edit('set_beat', { scriptId: script.id, beatId: i.beatId, jobId });
+/** Fills in what a person would expect without saying: the shape of the open video, its voice, the line that is to be spoken, a length that covers the gap. */
+function orderFor(item: Item, project: Project): Order {
+  const { capability, image, endImage, video, audio, references, hookId, beatId = hookId, place: at, tags } = item;
+  const inputs = Object.fromEntries(Object.entries({ image, endImage, video, audio, references }).filter(([, v]) => v !== undefined));
+  for (const used of [image, endImage, video, audio, ...(references ?? [])]) if (used && !project.assets[used]) throw new ApiFailure('not_found', `There is no media "${used}".`, 'Take ids from get_library.', 404);
+  const card = beatId ? findCard(beatId) : null;
+  if (beatId && !card) throw new ApiFailure('not_found', `There is no hook or beat "${beatId}".`, 'get_studio lists them with their ids.', 404);
+  const model = pickModel(capability, item.modelId, secondsSent({ inputs, params: item.params ?? {} }));
+  const settings = fittingSettings(model, at?.duration, capability === 'outpaint-video' ? project.assets[video ?? ''] : undefined);
+  const filed = item.role ?? ROLES[capability];
+  const prompt = item.prompt ?? (capability === 'voiceover' ? card?.vo.trim() : undefined);
+  const name = item.name ?? (card ? short(`${card.name}: ${prompt ?? card.visual}`, 60) : undefined);
+  const request: MakeRequest = {
+    capability, modelId: model.id, params: { ...settings, ...item.params }, ...(name ? { name } : {}),
+    ...(prompt ? { prompt } : {}), ...(Object.keys(inputs).length ? { inputs } : {}), ...(filed ? { role: filed } : {}), ...(tags ? { tags } : {}),
+  };
+  return { item, card, request };
+}
+
+const cardSource = (c: Capability): BeatSource | 'voice' => (c === 'avatar' ? 'avatar' : ({ audio: 'voice', image: 'ai-image', video: 'ai-video' } as const)[resultKind(c)]);
+
+/** Ties what is being made to its hook or beat, which fills itself in once that is ready. It waits for one thing at a time, so what comes on top of that follows by itself. */
+function attach({ item, card }: Order, made: Made, { how }: Hands, wait: boolean): string {
+  if (!card) return '';
+  const source = cardSource(item.capability);
+  // The one before it in the same call may be tied to it already, and the person may have changed its words while they were asked for the price.
+  const now = findCard(card.id);
+  if (now?.vo === card.vo && !isMaking(now)) setCard(now, { jobId: made.jobId, ...(source === 'voice' ? {} : { source }) }, how);
+  else if (!wait) follow(card, made, source, how);
+  return wait ? '' : ` It goes to ${card.id} when ready.`;
+}
+
+/** Puts it there while Claude waits for it, unless that has happened by itself. */
+function deliver({ item, card }: Order, asset: Asset, { how }: Hands): string {
+  if (!card) return '';
+  const now = findCard(card.id);
+  const source = cardSource(item.capability);
+  const speaks = bringsVoice(asset);
+  if (!now || ((source === 'voice' || speaks) && now.vo !== card.vo)) return ` It is not on ${card.id}, which was changed in the meantime.`;
+  if (now.assetId !== asset.id && now.voAssetId !== asset.id) setCard(now, source === 'voice' ? { voAssetId: asset.id } : { assetId: asset.id, sourceIn: 0, source, ...(speaks ? { voAssetId: asset.id, sourceOut: null } : {}) }, how);
+  return ` It is on ${card.id} now.`;
+}
+
+/** It is made and paid for, whatever goes wrong with it afterwards. Whoever does not hear that would order it again. */
+function using(use: () => string): string {
+  try {
+    return use();
+  } catch (error) {
+    return ` It stays in the library: ${failure(error)}`;
+  }
 }
 
 const seat = ({ at, role: lane, trackId, mode, beat }: z.output<typeof place>) => ({ at, mode, ...(lane ? { role: lane } : {}), ...(trackId ? { trackId } : {}), ...(beat ? { beat } : {}) });
-
-const clipOf = (output: unknown): string => (output as { clipId: string }).clipId;
 
 // ---------------------------------------------------------------------------------------------------------------------
 
 /** These need more than a request: other words for a picture than for a video, or a clip that lies differently afterwards. */
 const CHANGED: Partial<Record<Capability, Change>> = { 'erase-from-video': 'erase', 'outpaint-video': 'wider' };
 
+/** Music or a sound that everybody may use. */
+type FreeOne = FreeSound & { use: 'music' | 'sfx' };
+
 /** Stock results are picked by id, and the rest of what importing needs is kept here. */
-const found = new Map<string, StockItem>();
+const found = new Map<string, StockItem | FreeOne>();
+
+function stock(query: string, kind: 'video' | 'image', aspect: string | undefined, page: number): Promise<{ items: StockItem[]; more: boolean }> {
+  const { width, height } = getSequence();
+  return api.stock(query, kind, aspect ?? (width < height ? '9:16' : width > height ? '16:9' : '1:1'), page);
+}
+
+/** An ad has no good place for the name of a composer, so it only gets what asks for none. */
+async function freeSounds(query: string, use: FreeOne['use'], page: number): Promise<{ items: FreeOne[]; more: boolean }> {
+  const { items, more } = await api.freeSounds(query, use, getProject().kind === 'ad' ? 'none' : 'any', page);
+  return { items: items.map((item) => ({ ...item, use })), more };
+}
+
+function inShort(item: StockItem | FreeOne): string {
+  if (!('use' in item)) return `${item.kind}, ${item.duration ? `${item.duration} s, ` : ''}${item.width}x${item.height}, by ${item.author} on ${item.provider}`;
+  const { seconds, genres, author, source, license, credit } = item;
+  return [seconds ? `${seconds} s` : '', ...genres, `${author ? `by ${author} ` : ''}on ${source}`, credit ? `${license}: the post has to name the maker` : license].filter(Boolean).join(', ');
+}
 
 const lengthOf = (asset: Asset): string => (asset.duration ? `${asset.duration.toFixed(2)} s` : `${asset.width}x${asset.height}`);
 
@@ -161,38 +230,33 @@ export const makingTools = [
     title: ({ title }) => `Making ${short(title)}`,
     async run({ items, title, wait }, hands) {
       const project = getProject();
-      const requests = items.map((i) => request(i, project));
-      const started = await makeMany(title, requests, { signal: hands.signal, approve: hands.approve });
+      const orders = items.map((i) => orderFor(i, project));
+      const started = await makeMany(title, orders.map((o) => o.request), { signal: hands.signal, approve: hands.approve });
       if (!started) return REFUSED;
       const clipIds: string[] = [];
-      const lines: (string | Promise<string>)[] = started.map((result, n) => {
-        const i = items[n]!;
-        const name = `"${i.name}"`;
-        if (result.status === 'rejected') return `${name}: could not start. ${failure(result.reason)}`;
+      const lay = (command: 'add_clip' | 'add_placeholder', fields: object): string => {
+        const { clipId } = hands.edit(command, fields).output as { clipId: string };
+        clipIds.push(clipId);
+        return ` On the timeline as ${clipId}.`;
+      };
+      const lines = started.map((result, n): string | Promise<string> => {
+        const order = orders[n]!;
+        const { item: { place: at, capability }, request } = order;
+        const { name = CAPABILITY_NAMES[capability] } = request;
+        if (result.status === 'rejected') return `${quote(name)}: could not start. ${failure(result.reason)}`;
         const { jobId, asset, done } = result.value;
-        attach(i, jobId, hands);
-        const forIdea = i.hookId || i.beatId ? ` It goes to ${i.hookId ?? i.beatId} when ready.` : '';
-        if (wait) {
-          return done.then((made) => {
-            let line = `${name}: ready, ${made.id}, ${lengthOf(made)}.`;
-            if (i.place) {
-              const clip = clipOf(hands.edit('add_clip', { assetId: made.id, ...seat(i.place), ...(i.place.duration && i.capability !== 'voiceover' ? { duration: i.place.duration } : {}) }).output);
-              clipIds.push(clip);
-              line += ` On the timeline as ${clip}.`;
-            }
-            return line;
-          }, (error: unknown) => `${name}: failed. ${failure(error)}`);
-        }
-        let line = `${name}: being made, job ${jobId}${asset ? `, will be ${asset.id}` : ''}.${forIdea}`;
-        if (i.place) {
-          const clip = clipOf(hands.edit('add_placeholder', { kind: resultKind(i.capability), duration: i.place.duration ?? expectedSeconds(requests[n]!), jobId, name: i.name, ...seat(i.place) }).output);
-          clipIds.push(clip);
-          line += ` Its place on the timeline is ${clip}.`;
-        }
-        // Quick ones can be finished before their place existed.
+        const tied = using(() => attach(order, result.value, hands, wait));
+        const laid = at && !wait ? using(() => lay('add_placeholder', { kind: resultKind(capability), duration: at.duration ?? expectedSeconds(request), jobId, name, ...seat(at) })) : '';
+        // Quick ones can be finished before anything waited for them.
         const job = useApp.getState().jobs[jobId];
         if (job) settleJob(job);
-        return line;
+        if (!wait) return `${quote(name)}: being made, job ${jobId}${asset ? `, will be ${asset.id}` : ''}.${tied}${laid}`;
+        return done.then(async (made) => {
+          // Captions, and the length of a line, come from its words.
+          await awaitTranscripts([made.id], hands.signal);
+          const put = at ? using(() => lay('add_clip', { assetId: made.id, ...seat(at), ...(at.duration && capability !== 'voiceover' ? { duration: at.duration } : {}) })) : '';
+          return `${quote(name)}: ready, ${made.id}, ${lengthOf(made)}.${using(() => deliver(order, made, hands))}${put}`;
+        }, (error: unknown) => `${quote(name)}: failed. ${failure(error)}`);
       });
       return { text: (await Promise.all(lines)).join('\n'), clipIds };
     },
@@ -233,12 +297,15 @@ export const makingTools = [
   tool({
     name: 'get_voices',
     description: 'Lists voices for voiceover, with what they sound like. Pass the id as params.voiceId, or save it for all ads with set_ad_settings.',
-    input: z.object({ query: z.string().max(100).optional().describe('e.g. "warm British woman". Every word must match.'), provider: z.enum(['elevenlabs', 'openai', 'google', 'heygen', 'hedra', 'local']).optional() }),
+    input: z.object({ query: z.string().max(100).optional().describe('e.g. "warm British woman".'), provider: z.enum(['elevenlabs', 'openai', 'google', 'heygen', 'hedra', 'local']).optional() }),
     title: ({ query }) => (query ? `Looking for a voice: ${short(query)}` : 'Going through the voices'),
     async run({ query = '', provider }) {
-      const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-      const voices = (await api.voices(provider, getProject().id)).filter((v) => words.every((w) => `${v.name} ${v.about} ${Object.values(v.labels).join(' ')} ${v.languages?.join(' ') ?? ''}`.toLowerCase().includes(w)));
-      return voices.length ? voices.slice(0, 60).map((v) => `${v.id} (${v.provider}) ${v.name}: ${v.about}`).join('\n') : 'No voice matches. Try fewer words.';
+      const wanted = [...new Set(query.toLowerCase().split(/\s+/).filter(Boolean))];
+      const voices = (await api.voices(provider, getProject().id)).map((voice) => ({ voice, hits: wanted.filter((w) => voiceWords(voice).some((word) => word.startsWith(w))).length }));
+      if (!voices.length) return 'There are no voices to choose from.';
+      const most = Math.max(...voices.map((v) => v.hits));
+      const best = voices.filter((v) => v.hits === most).slice(0, 60).map(({ voice: v }) => `${v.id} (${v.provider}) ${v.name}: ${v.about}`).join('\n');
+      return most === wanted.length ? best : `No voice is described with ${most ? 'all of ' : ''}these words. The models speak the language of the text all the same, often with the accent of the voice. ${most ? 'These come closest' : 'These are there'}:\n${best}`;
     },
   }),
 
@@ -364,6 +431,7 @@ export const makingTools = [
         if (severalSpeak(assetId)) await lookForPeople(assetId, signal);
       }
       const measured = what.filter((w) => w !== 'people');
+      if (what.includes('voice')) await ensureLevels([assetId], signal);
       const asset = measured.length ? await measure(assetId, measured, signal) : getProject().assets[assetId]!;
       const out: string[] = [];
       const times = (list: number[], max = 80) => `${list.slice(0, max).map((t) => t.toFixed(2)).join(', ')}${list.length > max ? ` and ${list.length - max} more` : ''}`;
@@ -388,15 +456,19 @@ export const makingTools = [
 
   tool({
     name: 'search_stock',
-    description: 'Searches free stock video and photos (Pexels, Pixabay). Cheaper and more real than generating for people, places and everyday scenes. Import what you want with import_stock.',
-    input: z.object({ query: z.string().min(1).max(100).describe('Two to four plain words for what is seen: "woman pouring coffee".'), kind: z.enum(['video', 'image']).default('video'), aspect: z.string().optional().describe('9:16, 16:9 or 1:1. Leave out for the shape of the open video.'), page: z.number().int().min(1).max(20).default(1) }),
-    title: ({ query }) => `Searching stock for "${short(query, 32)}"`,
+    description: 'Searches free stock: video and photos (Pexels, Pixabay), and free music and sound effects by people who let everybody use them, also in ads. Cheaper and more real than generating for people, places and everyday scenes. Import what you want with import_stock.',
+    input: z.object({
+      query: z.string().min(1).max(100).describe('Two to four plain words, in English: what is seen ("woman pouring coffee"), the mood or instrument of music ("calm piano"), or what makes the sound.'),
+      kind: z.enum(['video', 'image', 'music', 'sfx']).default('video'),
+      aspect: z.string().optional().describe('9:16, 16:9 or 1:1. Leave out for the shape of the open video.'),
+      page: z.number().int().min(1).max(20).default(1),
+    }),
+    title: ({ query, kind }) => `Searching free ${kind === 'music' ? 'music' : kind === 'sfx' ? 'sounds' : 'stock'} for "${short(query, 32)}"`,
     async run({ query, kind, aspect, page }) {
-      const { width, height } = getSequence();
-      const { items, more } = await api.stock(query, kind, aspect ?? (width < height ? '9:16' : width > height ? '16:9' : '1:1'), page);
-      for (const s of items) found.set(s.id, s);
+      const { items, more } = kind === 'music' || kind === 'sfx' ? await freeSounds(query, kind, page) : await stock(query, kind, aspect, page);
+      for (const item of items) found.set(item.id, item);
       if (!items.length) return 'Nothing found. Try simpler or fewer words.';
-      return material('stock search', `${items.map((s) => `${s.id}: ${short(s.title, 100)} (${s.kind}, ${s.duration ? `${s.duration} s, ` : ''}${s.width}x${s.height}, by ${s.author} on ${s.provider})`).join('\n')}${more ? '\nMore on the next page.' : ''}`);
+      return material('stock search', `${items.map((item) => `${item.id}: ${short(item.title, 100)} (${inShort(item)})`).join('\n')}${more ? '\nMore on the next page.' : ''}`);
     },
   }),
 
@@ -404,22 +476,22 @@ export const makingTools = [
     name: 'import_stock',
     changes: true,
     description: 'Brings stock found with search_stock into the library, credited to its author.',
-    input: z.object({ ids: z.array(z.string()).min(1).max(12), role: role.default('broll'), tags: z.array(z.string().max(40)).max(10).optional() }),
+    input: z.object({ ids: z.array(z.string()).min(1).max(12), role: role.optional().describe('Left out: broll for pictures, music or sfx for sounds.'), tags: z.array(z.string().max(40)).max(10).optional() }),
     title: ({ ids }) => `Importing ${plural(ids.length, 'stock file')}`,
     async run({ ids, role, tags }, { signal, edit }) {
       const chosen = ids.map((stockId) => found.get(stockId));
       const unknown = chosen.indexOf(undefined);
       if (unknown >= 0) throw new ApiFailure('not_found', `"${ids[unknown]}" is not from a search in this chat.`, 'Search first, then use the ids it lists.', 404);
       const { id: projectId } = getProject();
-      const results = await Promise.allSettled(chosen.map(async (s) => {
-        const result = await api.importStock(projectId, s!);
+      const results = await Promise.allSettled(chosen.map(async (item) => {
+        const result = await ('use' in item! ? api.importSound(projectId, item.id, item.use) : api.importStock(projectId, item!));
         importAssets(result.assets, result.bins);
         if (!result.assets[0]) throw new ApiFailure('vendor', result.skipped[0]?.reason ?? 'It could not be imported.', undefined, 0);
-        return whenUsable(result.assets[0].id, signal);
+        const asset = await whenUsable(result.assets[0].id, signal);
+        edit('set_asset', { assetIds: [asset.id], role: role ?? ('use' in item! ? item.use : 'broll'), ...(tags ? { tags } : {}) });
+        return asset;
       }));
       signal.throwIfAborted();
-      const ready = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value.id] : []));
-      if (ready.length) edit('set_asset', { assetIds: ready, role, ...(tags ? { tags } : {}) });
       return results.map((r, i) => (r.status === 'fulfilled' ? describeAsset(getProject().assets[r.value.id]!) : `${ids[i]}: ${failure(r.reason)}`)).join('\n');
     },
   }),

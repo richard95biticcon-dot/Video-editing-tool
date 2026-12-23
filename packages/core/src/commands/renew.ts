@@ -8,7 +8,7 @@ import { buildCommands } from './build';
 import { command, invoke, type CommandContext } from './define';
 import { named } from './pile';
 import { dropScenes } from './scenes';
-import { makeAgain } from './versions';
+import { makeAgain, OWN_WORK } from './versions';
 
 const buildAds = named(buildCommands, 'build_ads');
 
@@ -20,7 +20,9 @@ function whyLeft(ctx: CommandContext, id: string, anyway: boolean): string | nul
   if (hasResults(ctx.project, id)) return 'It has results, so it stays the film that people saw. Build a new version beside it.';
   if (shut) return `Its track "${shut.name}" is ${shut.locked ? 'locked' : 'protected from AI edits'}.`;
   const work = anyway ? false : holdsWork(seq, 'plan');
-  return work === null ? 'It was built before the app noted who works on an ad, so there may be work in it.' : work ? 'Somebody has worked on it, and that would be lost.' : null;
+  if (work === false) return null;
+  const reason = work ? 'Somebody has worked on it, and that would be lost.' : 'It was built before the app noted who works on an ad, so there may be work in it.';
+  return ctx.actor === 'ai' ? `${reason} ${OWN_WORK}` : reason;
 }
 
 export const renewCommands = [

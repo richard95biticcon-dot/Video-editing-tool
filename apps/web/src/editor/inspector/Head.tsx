@@ -8,6 +8,7 @@ import { plural } from '../../lib/format';
 import { run, useProject, useSequence } from '../../state/project';
 import { askCopilot } from '../../state/view';
 import { IconButton, Input, Menu, Tag, type MenuEntry } from '../../ui';
+import type { Meant } from '../pairs';
 import { KIND_NAMES, assetOf } from './clips';
 import css from './head.module.css';
 import { foldAll, openSection } from './section';
@@ -73,9 +74,9 @@ export function Name({ value, label, placeholder, onChange }: { value: string; l
   );
 }
 
-export function ClipHead({ clips, ...finding }: { clips: Clip[] } & Finding) {
+export function ClipHead({ clips, heard, ...finding }: Meant & Finding) {
   const [clip] = clips;
-  const ids = clips.map((c) => c.id);
+  const ids = [...new Set([...clips, ...heard.flat()])].map((c) => c.id);
   const on = clips.some((c) => c.enabled);
   const sound = clips.every((c) => c.kind === 'audio');
   const beats = useProject((p) => p.kind === 'ad') || clips.some((c) => c.beat);
@@ -89,7 +90,7 @@ export function ClipHead({ clips, ...finding }: { clips: Clip[] } & Finding) {
   ];
   return (
     <>
-      <HeadBar {...finding} {...(clips.length > 1 ? severalOf(clips) : { picture: <Picture clip={clip!} />, title: <Title clip={clip!} />, meta: <Facts clip={clip!} beats={beats} /> })}>
+      <HeadBar {...finding} {...(clips.length > 1 ? severalOf(clips) : { picture: <Picture clip={clip!} />, title: <Title clip={clip!} />, meta: <Facts clip={clip!} sound={heard[0]!.some((c) => c !== clip)} beats={beats} /> })}>
         <IconButton size="sm" shortcut="edit.enable" label={on ? (sound ? 'Silence it without removing it' : 'Hide it without removing it') : 'Turn it on again'} icon={on ? <Eye size={14} /> : <EyeOff size={14} />} on={!on} onClick={() => run('set_clip', { clipIds: ids, enabled: !on })} />
         <Menu align="end" entries={more} trigger={<IconButton size="sm" label="More" icon={<MoreHorizontal size={14} />} />} />
       </HeadBar>
@@ -127,7 +128,8 @@ function Title({ clip }: { clip: Clip }) {
   return <Name value={nested ?? clip.name} label="Name of the clip" onChange={(name) => (clip.sequenceId ? run('set_sequence', { sequenceId: clip.sequenceId, name }) : run('set_clip', { clipIds: [clip.id], name }))} />;
 }
 
-function Facts({ clip, beats }: { clip: Clip; beats: boolean }) {
+/** `sound`: it lies beside the picture, and belongs to what is selected. */
+function Facts({ clip, sound, beats }: { clip: Clip; sound: boolean; beats: boolean }) {
   const fps = useSequence((s) => exactFps(s.fps));
   const track = useSequence((s) => findClip(s, clip.id)?.track.name);
   const made = useProject((p) => {
@@ -139,7 +141,7 @@ function Facts({ clip, beats }: { clip: Clip; beats: boolean }) {
   return (
     <>
       {(made || clip.origin === 'ai') && (made ? <button type="button" className={css.made} title="The AI made this. Click to see how." onClick={() => openSection('ai', true)}><Tag tone="ai">AI</Tag></button> : <Tag tone="ai" title="The AI put this here">AI</Tag>)}
-      <span>{clip.shape ? SHAPE_NAMES[clip.shape.shape] : scene ? 'Scene' : KIND_NAMES[clip.kind]}, {seconds.toFixed(seconds < 10 ? 1 : 0)} s on {track}</span>
+      <span>{clip.shape ? SHAPE_NAMES[clip.shape.shape] : scene ? 'Scene' : KIND_NAMES[clip.kind]}{sound && ' and sound'}, {seconds.toFixed(seconds < 10 ? 1 : 0)} s on {track}</span>
       {beats && <Menu entries={() => beatEntries([clip])} trigger={<button type="button" className={css.beat} title="What this clip does in the story">{clip.beat ? BEATS[clip.beat] : 'Part of the story'}</button>} />}
     </>
   );

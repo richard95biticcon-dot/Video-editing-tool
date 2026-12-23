@@ -185,6 +185,17 @@ describe('deciding it again', () => {
     expect(() => new Editor().run('auto_reframe', {})).toThrow(/no video clips/);
   });
 
+  it('frames what it knows, and says in which seconds nobody has looked for faces', () => {
+    const e = session(TALK, [0.25, 0.75], { faces: { ...faces(20, TALK, [0.25, 0.75]), ranges: [{ start: 0, end: 8 }] } });
+    add(e, { from: 0, to: 6 });
+    const unseen = add(e, { at: 6, from: 12, to: 18 });
+    expect(e.run('auto_reframe', {}, { actor: 'ai' })).toMatchObject({ reframed: 1 });
+    expect(e.lastNotes.join(' ')).toContain(`Not framed, because nobody has looked for faces there yet: ${unseen}, 12.0-18.0 s of "Talk". analyze_media with "people" looks for them.`);
+    e.run('auto_reframe', {});
+    expect(e.lastNotes.join(' ')).toContain('there yet: 12.0-18.0 s of "Talk".');
+    expect(e.lastNotes.join(' ')).not.toContain('analyze_media');
+  });
+
   it('cuts the sound along that was taken off the picture', () => {
     const e = session();
     const id = add(e);
@@ -219,6 +230,19 @@ describe('words on the picture', () => {
       e.run('auto_reframe', { both: false });
       expect(captions(e).every((c) => c.y === undefined)).toBe(true);
     }
+  });
+
+  it('come back to the place that was chosen for their look', () => {
+    const e = session([[0, 0, 20], [1, 0, 20]]);
+    add(e);
+    e.run('set_usual_captions', { where: ['brand'], preset: 'punch', style: { y: -0.3 } });
+    e.run('add_captions', {});
+    const usual = () => e.track('captions').captionStyle!.y;
+    expect(usual()).toBe(-0.3);
+    e.run('auto_reframe', { both: true });
+    expect(usual()).toBeCloseTo(line(e), 2);
+    e.run('auto_reframe', { both: false });
+    expect(usual()).toBe(-0.3);
   });
 
   it('stay between them in a frame of another shape', () => {
@@ -327,7 +351,8 @@ describe('clips with two people above each other', () => {
     const e = cutTalk();
     const first = build(e, 6.2);
     const change = base(e)[1]!.start;
-    expect(heights(first.headline)).toEqual([[0, about(first.line)], [change, about(-0.29)]]);
+    // A little above the usual place, where the forehead begins.
+    expect(heights(first.headline)).toEqual([[0, about(first.line)], [change, about(-0.314)]]);
     expect(first.headline.keyframes['transform.y']!.every((k) => k.ease === 'hold')).toBe(true);
     // Nothing hops for a few frames only: it goes with the picture instead.
     const late = cutTalk(9.6);
@@ -341,15 +366,15 @@ describe('clips with two people above each other', () => {
     const change = base(e)[1]!.start;
     const first = e.seq.id;
     e.run('duplicate_sequence', { aspect: '1:1' });
-    expect(heights(stands(e).headline)).toEqual([[0, about(stands(e).line)], [change, about(-0.29)]]);
+    expect(heights(stands(e).headline)).toEqual([[0, about(stands(e).line)], [change, about(-0.403)]]);
     // Beside each other there is no line, so nothing stands in the middle of the picture.
     e.run('duplicate_sequence', { aspect: '16:9' });
-    expect(heights(stands(e).headline)).toEqual([[0, about(-0.29)]]);
+    expect(heights(stands(e).headline)).toEqual([[0, expect.closeTo(-0.3, 1)]]);
     e.run('activate_sequence', { sequenceId: first });
     e.run('auto_reframe', { both: false });
-    expect(heights(stands(e).headline)).toEqual([[0, about(-0.29)]]);
+    expect(heights(stands(e).headline)).toEqual([[0, about(-0.314)]]);
     e.run('auto_reframe', { both: 'always' });
-    expect(heights(stands(e).headline)).toEqual([[0, about(stands(e).line)], [change, about(-0.29)]]);
+    expect(heights(stands(e).headline)).toEqual([[0, about(stands(e).line)], [change, about(-0.314)]]);
     // Somebody who moved it has decided where it belongs.
     e.run('remove_keyframes', { clipId: stands(e).headline.id, path: 'transform.y' });
     e.run('set_clip', { clipIds: [stands(e).headline.id], y: 0.1 });

@@ -111,10 +111,10 @@ export const ACTIONS: readonly KeyAction[] = [
     ['macro-9', 'alt+9', 'Macro 9', 'automate batch action steps'],
   ]),
   ...table('edit', 'Tools', ['timeline'], [
-    ['tool-select', 'v', 'Select: move and trim clips', 'pointer arrow selection tool normal'],
-    ['tool-blade', 'b', 'Blade: click to cut; Shift cuts every track', 'razor split cut tool'],
+    ['tool-select', 'v', 'Select: move and trim clips; Alt picks only the picture or the sound', 'pointer arrow selection tool normal linked unlink'],
+    ['tool-blade', 'b', 'Blade: click to cut; Shift cuts every track, Alt only the sound', 'razor split cut tool'],
     ['tool-forward', 'a', 'Select forward: everything from here on', 'track select tool'],
-    ['tool-roll', 'n', 'Roll: move a cut without changing the length', 'rolling edit trim tool'],
+    ['tool-roll', 'n', 'Roll: move a cut without changing the length; Alt moves only its picture or sound', 'rolling edit trim tool j cut l cut split edit'],
     ['tool-slip', 'y', 'Slip: show a different part of the shot', 'slip tool content'],
     ['tool-slide', 'u', 'Slide: move a clip between its neighbours', 'slide tool'],
     ['tool-stretch', 'r', 'Stretch: drag an end to change the speed', 'rate stretch retime speed tool slow fast'],
@@ -123,7 +123,7 @@ export const ACTIONS: readonly KeyAction[] = [
     ['closed-up', 'p', 'Main track without gaps, on or off', 'magnetic main track magnet storyline close gaps position'],
   ]),
   ...table('edit', 'Marks', BOTH, [
-    ['marker', 'm', 'Add a marker', 'note flag', { places: ['timeline'] }],
+    ['marker', 'm', 'Add a marker; again to name it', 'note flag chapter cue', { places: ['timeline'] }],
     ['note', 'shift+n', 'Write a note', 'comment feedback annotation remark change request', { places: ['timeline'] }],
     ['mark-in', 'i', 'Set the in point', 'start range mark in'],
     ['mark-out', 'o', 'Set the out point', 'end range mark out'],

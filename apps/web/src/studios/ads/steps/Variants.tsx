@@ -1,5 +1,4 @@
 import { beatTimes, changesIn, exactFps, hasResults, holdsWork, sequenceDuration, timelinesOf, totalSeconds, whyNotBuilt, type AdVariant, type AdWorkspace, type Change, type Sequence } from '@cutroom/core';
-import { PLATFORMS } from '@cutroom/core/marketing';
 import { Check, Download, Info, Languages, Layers2, MoreHorizontal, PenLine, RefreshCw, Scissors, Sheet, Trash2, TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { openDub } from '../../../editor/dub/work';
@@ -19,18 +18,17 @@ import { openExport } from '../../../state/view';
 import { useVisit } from '../../visit';
 import { Button, Dialog, Empty, IconButton, Menu, Segmented, Tag, Tip, type MenuEntry } from '../../../ui';
 import { dueFor } from '../craft/due';
-import { judgePlan, LESSONS, familyName, familyOf, shapesFor } from '../craft/plan';
+import { judgePlan, LESSONS, familyName, familyOf, shapesOf } from '../craft/plan';
 import { buildAds, type Work } from '../flow';
 import { isMaking } from '../media/card';
 import { usePoster } from '../media/posters';
+import { Pick, Places, toggled } from '../parts/Places';
 import { Screen } from '../parts/Screen';
 import { takeReport } from '../report';
 import { getAd, goTo, hookNumber, pickedHooks, scoreIn, showAd, useAd, useDoing, useOpen } from '../state';
 import { AdPosts } from './AdPosts';
 import { Results } from './Results';
 import css from './variants.module.css';
-
-const toggled = <T,>(list: T[], item: T): T[] => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
 
 export function VariantsStep() {
   const ad = useAd();
@@ -66,7 +64,7 @@ export function VariantsStep() {
       <section className={css.main}>
         {built.length > 0 && view === 'results' ? <Results openId={open!.sequenceId} onOpen={showAd} /> : (
           <>
-            <Planner ad={ad} built={built} />
+            <Planner ad={ad} />
             {built.length > 0
               ? <Built built={built} open={open!} marked={marked.filter((id) => built.some((v) => v.id === id))} onMark={(id) => setMarked((m) => toggled(m, id))} onAgain={again} />
               : <div className={css.none}><Empty title="No ads yet.">{ad.scripts.length ? 'Every ad becomes a timeline of its own, with captions, music and your logo. You can change everything in it afterwards.' : 'Write a script first. The hooks go in front of it.'}</Empty></div>}
@@ -82,15 +80,12 @@ export function VariantsStep() {
 // ---------------------------------------------------------------------------------------------------------------------
 // What to build
 
-const PLAIN_SHAPE = ['9:16'];
-
-function Planner({ ad, built }: { ad: AdWorkspace; built: AdVariant[] }) {
+function Planner({ ad }: { ad: AdWorkspace }) {
   const project = useProject((p) => p);
   const hooks = pickedHooks(ad);
   const [without, setWithout] = useState<string[]>([]);
   const [scriptIds, setScriptIds] = useState<string[]>(() => ad.scripts.slice(0, 1).map((s) => s.id));
-  const shapes = useMemo(() => shapesFor(ad.platforms), [ad.platforms]);
-  const aspects = ad.aspects ?? (built.length ? [...new Set(built.map((v) => v.aspect))] : PLAIN_SHAPE);
+  const aspects = shapesOf(project);
   const front = hooks.filter((h) => !without.includes(h.id));
   const scripts = ad.scripts.filter((s) => scriptIds.includes(s.id));
   const due = dueFor(project, { scriptIds: scripts.map((s) => s.id), hookIds: front.map((h) => h.id), aspects });
@@ -106,10 +101,6 @@ function Planner({ ad, built }: { ad: AdWorkspace; built: AdVariant[] }) {
     : judgePlan(front, scripts.length, aspects.length);
   const reason = !ad.scripts.length ? 'Write a script first' : !scripts.length ? 'Pick a script' : !aspects.length ? 'Pick a shape' : !news && !old ? 'These ads have everything there is so far' : news + old > 60 ? 'That is over 60 ads. Pick fewer.' : null;
   const label = !news && !old ? (scripts.length && aspects.length ? 'Up to date' : 'Build the ads') : !news ? `Renew ${plural(old, 'ad')}` : beside ? `Build ${plural(news, 'new version')}` : `Build ${old ? news : plural(news, 'ad')}${old ? `, renew ${old}` : ''}`;
-  const platform = (id: string) => {
-    const platforms = toggled(ad.platforms, id);
-    if (platforms.length) run('set_ad_settings', { platforms });
-  };
   return (
     <div className={css.plan}>
       <div className={css.choices}>
@@ -128,14 +119,7 @@ function Planner({ ad, built }: { ad: AdWorkspace; built: AdVariant[] }) {
             {ad.scripts.map((s) => <Pick key={s.id} on={scriptIds.includes(s.id)} onChange={() => setScriptIds(toggled(scriptIds, s.id))} label={s.title}><span>{s.title}</span><small>{Math.round(totalSeconds(beatTimes(ad, project.assets, s, front[0] ?? null)))} s</small></Pick>)}
             {!ad.scripts.length && <p>There is no script yet. <button type="button" onClick={() => goTo('script')}>Write one</button></p>}
           </fieldset>
-          <fieldset>
-            <legend>Runs on</legend>
-            <div className={css.platforms}>{PLATFORMS.map((p) => <button key={p.id} type="button" aria-pressed={ad.platforms.includes(p.id)} onClick={() => platform(p.id)}>{p.name}</button>)}</div>
-          </fieldset>
-          <fieldset>
-            <legend>Shapes</legend>
-            {shapes.map((s) => <Pick key={s.aspect} on={aspects.includes(s.aspect)} onChange={() => run('set_ad_settings', { aspects: toggled(aspects, s.aspect) })} label={s.label}><b>{s.aspect}</b><span>{s.places.length ? s.places.join(', ') : 'None of the chosen platforms needs it'}</span></Pick>)}
-          </fieldset>
+          <Places />
         </div>
       </div>
       <div className={css.advice} data-tone={advice.tone}>
@@ -153,10 +137,6 @@ function keptLine(count: number, known: boolean, beside: boolean): string {
   const many = count > 1;
   const why = known ? `${plural(count, 'ad')} ${many ? 'hold' : 'holds'} work of your own` : `${plural(count, 'ad')} may hold work of your own, from before the app noted that`;
   return beside ? `${why}. ${many ? 'They stay as they are, and new versions go' : 'It stays as it is, and a new version goes'} beside ${many ? 'them' : 'it'}.` : `${why} and ${many ? 'stay as they are' : 'stays as it is'}.`;
-}
-
-function Pick({ on, label, onChange, children }: { on: boolean; label: string; onChange: () => void; children: React.ReactNode }) {
-  return <button type="button" role="checkbox" className={css.pick} aria-checked={on} aria-label={label} onClick={onChange}><i>{on && <Check size={11} strokeWidth={3} />}</i>{children}</button>;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

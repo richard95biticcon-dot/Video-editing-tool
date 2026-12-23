@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { captionPlace, captionsInTheWay, captionWish } from './captionSeat';
+import { captionPreset } from './captions';
+import { captionPlace, captionsInTheWay, captionWish, wornCaptions } from './captionSeat';
 import { coveredBy, takenBy } from './clearPlace';
 import { overlap } from './boxes';
 import { Editor } from './commands/testing';
@@ -125,6 +126,42 @@ describe('where captions stand', () => {
     e.run('set_usual_captions', { where: ['clips'], fromTimeline: true });
     expect(e.project.clip.recipe.captionPreset).toBe('punch');
     expect(e.project.clip.recipe.captionStyle).toBeUndefined();
+    e.run('set_caption_style', { style: { fill: '#ffee00' } });
+    expect(wornCaptions(e.project, e.seq, e.track('captions'))).toEqual({ ...captionPreset('punch'), fill: '#ffee00' });
+  });
+
+  it('is the one that a look was given on purpose, also in front of a face', () => {
+    const first = talk(from(0.25, 0.74));
+    first.run('add_captions', { preset: 'punch' });
+    first.run('set_caption_style', { style: { y: 0.05 } });
+    first.run('set_usual_captions', { where: ['brand'], fromTimeline: true });
+    const e = talk(from(0.25, 0.74));
+    e.project = { ...e.project, brand: first.project.brand };
+    e.run('add_captions', {});
+    expect(look(e).y).toBe(0.05);
+    for (const [name, input] of [['set_caption_style', { style: { size: 60 } }], ['set_sequence', { runsAs: 'ad' }], ['set_sequence', { aspect: '1:1' }], ['set_sequence', { aspect: '9:16' }], ['add_captions', {}]] as const) {
+      e.run(name, input);
+      expect(look(e).y, `${name} ${JSON.stringify(input)}`).toBe(0.05);
+    }
+    // Handed on, it is still that place.
+    expect(wornCaptions(e.project, e.seq, e.track('captions')).y).toBe(0.05);
+    // Until somebody asks for the best place.
+    e.run('set_sequence', { runsAs: 'post' });
+    e.run('place_captions', {});
+    expect(covers(e)).toBe(0);
+    e.run('set_caption_style', { style: { size: 110 } });
+    expect(covers(e)).toBeLessThan(0.03);
+  });
+
+  it('is moved clear of the buttons, and back to where it was chosen where there are none', () => {
+    const e = talk(null);
+    e.run('set_usual_captions', { where: ['brand'], preset: 'punch', style: { y: 0.42 } });
+    e.run('add_captions', {});
+    const [{ y }, area] = [look(e), areaFor(e.project, e.seq)!];
+    expect(y + captionHeight(look(e), e.seq) / 2).toBeCloseTo(0.5 - area.bottom, 2);
+    e.run('set_sequence', { aspect: '16:9' });
+    expect(look(e).y).toBeGreaterThan(y);
+    expect(wornCaptions(e.project, e.seq, e.track('captions')).y).toBe(0.42);
   });
 });
 

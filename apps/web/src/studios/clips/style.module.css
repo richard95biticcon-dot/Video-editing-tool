@@ -6,9 +6,28 @@
 }
 .recipe {
   min-height: 0;
-  overflow: hidden auto;
+  display: flex;
+  flex-direction: column;
   background: var(--bg-1);
   border-right: 1px solid var(--line);
+}
+.recipe > section {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+}
+.differing {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 16px;
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  text-wrap: pretty;
+  animation: var(--fade);
 }
 .part {
   display: grid;
@@ -145,16 +164,23 @@
   gap: 14px;
   padding: 12px 24px 16px;
 }
+/* As wide for a short title as for a long one, so that the arrows stay under the pointer. */
 .stage > header {
   flex: none;
-  max-width: 100%;
-  display: flex;
+  width: min(100%, 520px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
+  gap: 8px;
+}
+.stage > header > div {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
   gap: 8px;
 }
 .stage h2 {
   min-width: 0;
-  max-width: 420px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;

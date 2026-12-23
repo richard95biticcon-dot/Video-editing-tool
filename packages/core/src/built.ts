@@ -4,6 +4,7 @@
  */
 import { produceWithPatches, type Patch } from 'immer';
 import { closingWords } from './ask';
+import { workOn } from './clipWork';
 import { ASPECTS, aspectOf } from './defaults';
 import { clipEnd } from './timeline';
 import type { AdHook, Asset, Built, BuiltFrom, BuiltPart, Clip, Project, ScriptBeat, Sequence, VariantTag } from './types';
@@ -37,11 +38,16 @@ export function markWork(before: Project, after: Project): readonly [project: Pr
     const old = before.sequences[seq.id];
     if (!built || !old || old === seq || old.built !== built) return [];
     const parts = PARTS.filter((part) => !built.worked?.[part] && contentOf(old, part) !== contentOf(seq, part));
-    return parts.length ? [{ id: seq.id, worked: { ...built.worked, ...Object.fromEntries(parts.map((part) => [part, true as const])) } }] : [];
+    const work = built.clip ? workOn(before, after, seq.id).filter((kind) => !built.clip!.work.includes(kind)) : [];
+    return parts.length || work.length ? [{ id: seq.id, parts, work }] : [];
   });
   if (!marks.length) return [after, [], []];
   return produceWithPatches(after, (draft) => {
-    for (const { id, worked } of marks) draft.sequences[id]!.built!.worked = worked;
+    for (const { id, parts, work } of marks) {
+      const built = draft.sequences[id]!.built!;
+      if (parts.length) built.worked = { ...built.worked, ...Object.fromEntries(parts.map((part) => [part, true as const])) };
+      built.clip?.work.push(...work);
+    }
   });
 }
 

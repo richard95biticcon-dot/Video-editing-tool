@@ -1,4 +1,7 @@
-import { captionPreset, emptyBrand, emptyHistory, emptyProduct, makeAsset, makeClip, makeId, makeProject, makeSequence, makeTrack, neutralGrade, type CaptionStyle, type Clip, type Product, type Project, type Sequence, type ShelfItem, type ShelfItemOf } from '@cutroom/core';
+import {
+  captionPreset, DEFAULT_TEXT_STYLE, emptyBrand, emptyHistory, emptyProduct, headlineOf, makeAsset, makeClip, makeId, makeProject, makeSequence, makeTrack, neutralGrade, type CaptionStyle, type Clip, type Product, type Project, type Sequence, type ShelfItem,
+  type ShelfItemOf,
+} from '@cutroom/core';
 import { beforeEach, expect, it, vi } from 'vitest';
 
 vi.hoisted(() => {
@@ -17,11 +20,11 @@ vi.mock('../lib/api', async (original) => {
 });
 
 const { getProject, getSequence, run, undo, useProjectStore } = await import('../state/project');
-const { addPiece, addSavedTitle, applyBrand, applyCaptionStyle, applyProduct, captionsIn, draftOf, restyleTitles, toggleEffects, toggleLook } = await import('./actions');
+const { addPiece, addSavedTitle, applyBrand, applyCaptionStyle, applyProduct, captionsIn, draftOf, restyleTitles, setHeadline, setUsualCaptions, toggleEffects, toggleLook } = await import('./actions');
 const { fillPlaces } = await import('../editor/places');
 const { useApp } = await import('../state/app');
 const { lacks, take } = await import('./take');
-const { wearsCaptions, wearsEffects, wearsLook, wearsProduct } = await import('./use');
+const { wearsCaptions, wearsEffects, wearsHeadline, wearsLook, wearsProduct } = await import('./use');
 
 const FAMILY = 'House Sans';
 const font = makeAsset({ id: 'ast_font', kind: 'font', name: 'House.woff2', font: { family: FAMILY, weight: 700, italic: false }, files: { original: '/font' } });
@@ -62,6 +65,30 @@ it('gives captions exactly the saved style, laid out again for its number of wor
   expect(steps()).toBe(past + 1);
   undo();
   expect(captions()).toEqual(before);
+});
+
+it('keeps the place somebody chose for a caption style, and not the one the app found on this timeline', async () => {
+  const kept = () => take('caption', getProject(), getSequence(), []).content as CaptionStyle;
+  run('write_captions', { lines, preset: 'punch' });
+  // As if a face had been in the way.
+  const seated = { ...captions(), captionStyle: { ...captions().captionStyle!, y: 0.34 }, captionSeat: { wish: captionPreset('punch').y, y: 0.34 } };
+  open(projectOf(getSequence().tracks.map((t) => (t.id === seated.id ? seated : t))));
+  expect(kept()).toEqual(captionPreset('punch'));
+  run('set_caption_style', { style: { y: 0.1 } });
+  expect(kept()).toEqual({ ...captionPreset('punch'), y: 0.1 });
+  await setUsualCaptions(saved('caption', kept()), 'clips');
+  expect(getProject().clip.recipe.captionStyle!.y).toBe(0.1);
+});
+
+it('gives the headline of clips the letters and the movement of a saved title', async () => {
+  const title = { text: 'Three things', style: { ...DEFAULT_TEXT_STYLE, font: 'Anton', weight: 400, size: 50 }, width: 0.7, x: 0.1, y: 0.3, scale: 2, in: { id: 'fade', seconds: 0.4, strength: 1 } };
+  await setHeadline(saved('title', title), 'clips');
+  expect(getProject().clip.recipe.headlineLook).toEqual({ own: { width: 0.7, style: { ...title.style, size: 100 }, in: title.in } });
+  expect(wearsHeadline(getProject().clip.recipe.headlineLook!, title)).toBe(true);
+  run('add_text', { text: 'Three things', beat: 'hook', at: 0, duration: 3 });
+  await setHeadline(saved('title', title), 'clip');
+  expect(headlineOf(getSequence())!.text).toMatchObject({ width: 0.7, room: { size: 100 }, style: { font: 'Anton' } });
+  expect(headlineOf(getSequence())!.motionIn).toMatchObject({ id: 'fade', duration: 12 });
 });
 
 it('takes the second colour of a gradient off again when the saved style has none', async () => {

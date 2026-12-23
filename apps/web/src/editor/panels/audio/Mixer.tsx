@@ -46,7 +46,7 @@ function Balance({ able }: { able: boolean }) {
     <div className={css.balance}>
       <Button block icon={<Scale size={14} />} busy={!!now} disabled={!able} onClick={balanceNow}>Balance everything</Button>
       {now ? <Working label="Listening to every sound" signal={now.signal} onStop={now.stop} />
-        : <p>Listens to every sound, then makes voices equally loud, puts music under speech and keeps effects from covering the voice.</p>}
+        : <p>Listens to every sound, then makes voices equally loud from sentence to sentence, puts music under speech and keeps effects from covering the voice.</p>}
     </div>
   );
 }

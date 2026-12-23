@@ -112,6 +112,23 @@ describe('work on an ad', () => {
     e.run('update_versions', { ...update, anyway: true }, { actor: 'ai' });
     expect(on(two, 'overlay').some((c) => c.text?.text === 'Mine')).toBe(false);
   });
+
+  it('keeps the AI from none of the other versions, and tells it what it left', () => {
+    const { e, script, hooks, one, two, seq, on } = ads();
+    const [third] = e.run<{ sequences: { sequenceId: string }[] }>('build_ads', { scriptIds: [script], hookIds: [hooks[0]] }).sequences;
+    for (const id of [one, two]) {
+      e.run('activate_sequence', { sequenceId: id });
+      e.run('set_text', { clipIds: [on(id, 'overlay')[1]!.id], text: id });
+    }
+    const update = { from: one, to: [one, two, third!.sequenceId], part: 'body' };
+    // A person sees beforehand which ones cannot be, so nothing is left out in silence.
+    const { updated, left } = e.run<{ updated: { sequenceId: string }[]; left: { sequenceId: string; reason: string }[] }>('update_versions', update, { actor: 'ai' });
+    expect(updated.map((u) => u.sequenceId)).toEqual([third!.sequenceId]);
+    expect(left).toEqual([{ sequenceId: two, name: seq(two).name, reason: expect.stringMatching(/^Somebody has worked on .* anyway\. Otherwise ask the person first\.$/) }]);
+    expect(on(two, 'overlay').some((c) => c.text?.text === two)).toBe(true);
+    expect(on(third!.sequenceId, 'overlay').some((c) => c.text?.text === one)).toBe(true);
+    expect(() => e.run('update_versions', { from: one, to: [one], part: 'body' })).toThrow('is the one the others are updated from');
+  });
 });
 
 describe('building ads again', () => {

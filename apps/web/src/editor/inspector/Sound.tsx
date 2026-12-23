@@ -1,10 +1,11 @@
 /** The sound of clips and of the track they are on. */
-import { VOICE_LEVEL, exactFps, findClip, studioFindings, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
+import { VOICE_LEVEL, exactFps, findClip, studioFindings, voicesAmong, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
 import { Gauge, Volume2, VolumeX } from 'lucide-react';
+import { plural } from '../../lib/format';
 import { getSequence, liveEdit, run, runEdits, useProject, useSequence, type Edit } from '../../state/project';
 import { Button, IconButton } from '../../ui';
 import { useProperty } from '../properties';
-import { hear, useHearing } from '../studioVoice';
+import { evenPassages, hear, levelVoices, useHearing } from '../studioVoice';
 import { assetOf } from './clips';
 import { VoiceDoors } from './doors';
 import { Actions, ChoiceRow, PairRow, SliderRow, ToggleRow, plain, resettable, useSource, type Bind } from './fields';
@@ -17,7 +18,7 @@ import { StudioVoice } from './StudioVoice';
 
 const TONE = ['audio.eqLow', 'audio.eqMid', 'audio.eqHigh'];
 const REPAIR = ['audio.deNoise', 'audio.deEss', 'audio.highpass', 'audio.deHum', 'audio.humHz', 'audio.deReverb'];
-const PATHS = ['audio.studio', 'audio.volume', 'audio.pan', 'audio.channels', 'audio.muted', 'audio.fadeIn', 'audio.fadeOut', 'audio.compress', ...TONE, ...REPAIR];
+const PATHS = ['audio.studio', 'audio.volume', 'audio.pan', 'audio.channels', 'audio.muted', 'audio.fadeIn', 'audio.fadeOut', 'audio.even', 'audio.compress', ...TONE, ...REPAIR];
 
 const CHANNELS = [
   { value: 'stereo' as const, label: 'Stereo' }, { value: 'left' as const, label: 'Left', title: 'The left side in both ears' },
@@ -43,7 +44,7 @@ export function SoundSection({ clips, open }: { clips: Clip[]; open?: boolean })
       id="sound" title="Sound" words="audio volume" open={open} summary={muted.value ? 'Muted' : summary || undefined} {...resettable('Sound', clips, PATHS)}
       onReset={() => runEdits('Reset sound', [
         ...(studio.length ? [{ name: 'studio_voice', input: { clipIds: studio, on: false } } satisfies Edit] : []),
-        { name: 'set_audio', input: { clipIds: ids, volume: 0, pan: 0, channels: 'stereo', muted: false, fadeIn: 0, fadeOut: 0, eqLow: 0, eqMid: 0, eqHigh: 0, highpass: 0, compress: 0, deNoise: 0, deEss: 0, deHum: 0, humHz: 50, deReverb: 0 } },
+        { name: 'set_audio', input: { clipIds: ids, volume: 0, pan: 0, channels: 'stereo', muted: false, fadeIn: 0, fadeOut: 0, eqLow: 0, eqMid: 0, eqHigh: 0, highpass: 0, even: false, compress: 0, deNoise: 0, deEss: 0, deHum: 0, humHz: 50, deReverb: 0 } },
       ])}
       aside={<IconButton size="sm" label={muted.value ? 'Unmute' : 'Mute'} icon={muted.value ? <VolumeX size={13} /> : <Volume2 size={13} />} on={!!muted.value} onClick={flip} />}
     >
@@ -53,6 +54,7 @@ export function SoundSection({ clips, open }: { clips: Clip[]; open?: boolean })
       <Fades clips={clips} />
       {clips.every((c) => c.kind === 'audio') && <Loop clips={clips} />}
       <ChoiceRow clips={clips} path="audio.channels" label="Channels" words="stereo mono left right" options={CHANNELS} />
+      <Passages clips={clips} />
       <SliderRow clips={clips} path="audio.compress" label="Even out" words="compressor compress voice dynamics" title="Compressor: brings quiet and loud words closer together. 40 to 60% suits a phone recording." min={0} max={1} scale={100} unit="%" />
       <Leveller clips={clips} />
       {clips.length === 1 && <VoiceDoors clip={clips[0]!} />}
@@ -74,6 +76,16 @@ function Fades({ clips }: { clips: Clip[] }) {
     return { prefix, label, min: 0, max: 30, step: 0.05, digits: 2, unit: 's', property: plain<number>(same ? frames[0]! / fps : null, (seconds) => liveEdit(`${key} ${ids.join()}`, [{ name: 'set_audio', input: { clipIds: ids, [key]: seconds } }])) };
   };
   return <PairRow label="Fade" words="fade in out" items={[fade('fadeIn', 'In', 'Fade in'), fade('fadeOut', 'Out', 'Fade out')]} />;
+}
+
+/** Only somebody who speaks has sentences that can be brought to one level. */
+function Passages({ clips }: { clips: Clip[] }) {
+  const assets = useProject((p) => p.assets);
+  const voices = useSequence((seq) => voicesAmong(assets, seq, clips.map((c) => c.id)).map(({ clip }) => clip.id).join(' '));
+  if (!voices) return null;
+  const ids = voices.split(' ');
+  const on = plain<boolean>(clips.every((c) => c.audio.even || !ids.includes(c.id)), (even) => void evenPassages(ids, even));
+  return <ToggleRow property={on} label="Even passages" words="out sentences leveler loud quiet uneven" title="Brings sentences that are louder or quieter than the rest of the recording to one level. &quot;Even out&quot; does that from word to word." />;
 }
 
 /** Goes round instead of ending with its file. */
@@ -99,12 +111,11 @@ function Leveller({ clips }: { clips: Clip[] }) {
   });
   if (!measured.length) return null;
   const [one] = measured;
-  const level = () => runEdits('Level the volume', measured.map(({ clip, loudness }): Edit => ({ name: 'set_audio', input: { clipIds: [clip.id], volume: Math.round(clamp(VOICE_LEVEL - loudness, -60, 12) * 10) / 10 } })));
   return (
     <Part words="loudness lufs normalise match level">
       <Actions className={css.level}>
-        <span>{clips.length === 1 ? `Recorded at ${one!.loudness.toFixed(1)} LUFS` : `${measured.length} recordings`}</span>
-        <Button size="sm" icon={<Gauge size={13} />} title={`Sets the volume so that ${clips.length > 1 ? 'they all measure' : 'it measures'} ${VOICE_LEVEL} LUFS, a normal level for a voice`} onClick={level}>{clips.length > 1 ? 'Make equally loud' : 'To voice level'}</Button>
+        <span>{clips.length === 1 ? `Recorded at ${one!.loudness.toFixed(1)} LUFS` : plural(measured.length, 'clip')}</span>
+        <Button size="sm" icon={<Gauge size={13} />} title={`Sets the volume so that ${clips.length > 1 ? 'they all measure' : 'it measures'} ${VOICE_LEVEL} LUFS, a normal level for a voice, from the first sentence to the last`} onClick={() => void levelVoices(measured.map(({ clip }) => clip.id))}>{clips.length > 1 ? 'Make equally loud' : 'To voice level'}</Button>
       </Actions>
     </Part>
   );

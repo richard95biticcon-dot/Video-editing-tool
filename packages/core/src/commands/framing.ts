@@ -112,7 +112,7 @@ export function follow(clip: Clip, asset: Asset, seq: Sequence, scenes: readonly
 export const framingCommands = [
   command({
     name: 'auto_reframe', title: 'Auto reframe', group: 'clip',
-    description: 'Keeps people in shot when footage is wider or taller than the frame, by moving the picture with their faces. With several people in one shot it shows whoever speaks and cuts to the next one in a pause. Uses the faces found in the media (analyze_media tool).',
+    description: 'Keeps people in shot when footage is wider or taller than the frame, by moving the picture with their faces, which it looks for when that was not done yet. With several people in one shot it shows whoever speaks and cuts to the next one in a pause.',
     input: z.object({
       clipIds: z.array(z.string()).optional().describe('Omit for every video clip on the sequence.'),
       subject: z.number().int().min(0).max(5).default(0).describe('0 = whoever speaks, or the most prominent face. 1 = always the next most prominent, and so on.'),
@@ -125,6 +125,7 @@ export const framingCommands = [
       // The two halves of a moment that shows two people count as one.
       const pairs = new Map(found.map((at) => bothParts(seq, at)).map((pair) => [pair.base.clip.id, pair]));
       const missing = new Set<string>();
+      const unseen: string[] = [];
       const rows = new Map<string, Row>();
       const apart: { base: ClipLocation; over: ClipLocation | null }[] = [];
       let stayed = 0;
@@ -138,8 +139,10 @@ export const framingCommands = [
           stayed++;
           continue;
         }
-        if (!facesKnown(asset, [clipSource(clip, ctx.fps)])) {
+        const shown = clipSource(clip, ctx.fps);
+        if (!facesKnown(asset, [shown])) {
           missing.add(`${asset.id} (${asset.name})`);
+          unseen.push(`${ctx.actor === 'ai' ? `${clip.id}, ` : ''}${shown.start.toFixed(1)}-${shown.end.toFixed(1)} s of "${asset.name}"`);
           continue;
         }
         if (parts) apart.push({ base, over });
@@ -179,9 +182,9 @@ export const framingCommands = [
         reframed += clips.length;
         together += twos.length;
       }
-      if (again) headlines.settle();
+      headlines.settle();
       seatCaptions(ctx.project, seq);
-      if (missing.size) ctx.note(`Skipped media without face data: ${[...missing].join(', ')}.`);
+      if (unseen.length) ctx.note(`Not framed, because nobody has looked for faces there yet: ${unseen.slice(0, 8).join('; ')}${unseen.length > 8 ? `, and ${unseen.length - 8} more` : ''}.${ctx.actor === 'ai' ? ' analyze_media with "people" looks for them.' : ''}`);
       return { reframed, ...(both ? { together } : {}), ...(stayed ? { leftAsTheyAre: stayed } : {}) };
     },
   }),

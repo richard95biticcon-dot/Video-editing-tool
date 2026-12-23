@@ -8,6 +8,8 @@ import { go, projectPath } from '../lib/router';
 import { ReviewList, ReviewSummary, useReviews } from '../review';
 import { run, useProject } from '../state/project';
 import { Button } from '../ui';
+import { CaptionsFile } from './CaptionsFile';
+import { Chapters } from './Chapters';
 import css from './export.module.css';
 import { wholeSequences, type Form, type OutFile } from './form';
 import { Moment } from './Moment';
@@ -30,7 +32,9 @@ export function NewExport({ form, onClose }: { form: Form; onClose: () => void }
       {preset.limits && <Misfits form={form} limits={preset.limits} />}
       {part === 'still' && files.length > 0 && <Moment form={form} />}
       {part === 'edit' && <Lost form={form} />}
+      <Chapters form={form} />
       {part === 'video' ? <Check files={files} onClose={onClose} /> : <Stops files={files} />}
+      {part === 'captions' && <CaptionsFile form={form} />}
     </>
   );
 }
@@ -163,7 +167,6 @@ function Lost({ form: { format, files } }: { form: Form }) {
 }
 
 const Stops = ({ files }: { files: OutFile[] }) => files.filter((f) => f.stop).map((f) => <Notice key={f.seq.id}><b>{f.seq.name}</b> cannot be exported like this. {f.stop}</Notice>);
-
 const CHECK = 'export-check';
 
 /** Beside the button that exports, because the list itself may lie below the edge of the window. */

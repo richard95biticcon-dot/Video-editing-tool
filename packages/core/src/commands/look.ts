@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { neutralGrade } from '../defaults';
 import { sampleKeyframes } from '../ease';
 import { EFFECTS, defaultParams, effectDef, sanitizeParams } from '../effects';
+import { spokenLevels, unevenIn } from '../levels';
 import { LOOKS } from '../looks';
 import { misfit, motionPreset } from '../motion';
 import { ANIMATABLE, animatable, readProperty, writeProperty } from '../properties';
@@ -24,6 +25,16 @@ function dropAnimation(ctx: CommandContext, clip: Clip, paths: string[]): void {
   const animated = paths.filter((p) => clip.keyframes[p]?.length);
   for (const path of animated) delete clip.keyframes[path];
   if (animated.length) ctx.note(`Replaced the animation of ${animated.join(', ')} on ${clip.id} with a fixed value.`);
+}
+
+/** Says why nothing is heard of it when the passages of these clips are to be even. */
+function sayIfEven(ctx: CommandContext, ids: string[]): void {
+  const { assets } = ctx.project;
+  const clips = ids.map((id) => ctx.clip(id).clip);
+  const files = [...new Set(clips.flatMap((clip) => assets[clip.assetId ?? ''] ?? []))];
+  const wordless = files.find((file) => !file.hasTranscript && !spokenLevels(assets, file));
+  if (wordless) ctx.note(`Nobody knows yet what is said in "${wordless.name}", so its passages stay as they were recorded. ${ctx.actor === 'ai' ? 'Call transcribe for it first.' : 'Choose "Get the words" in the Transcript first.'}`);
+  else if (files.every((file) => spokenLevels(assets, file)) && !unevenIn(assets, clips, ctx.fps).passages) ctx.note('All passages in it are equally loud already, so nothing changes.');
 }
 
 const fraction = z.number().min(0).max(1);
@@ -141,7 +152,8 @@ export const lookCommands = [
       eqMid: z.number().min(-24).max(24).optional().describe('dB around 1.8 kHz, where speech is understood.'),
       eqHigh: z.number().min(-24).max(24).optional().describe('dB above 7 kHz.'),
       highpass: z.number().min(0).max(1000).optional().describe('Hz; 80 to 100 removes rumble from a voice. 0 = off.'),
-      compress: fraction.optional().describe('Evens out a voice; 0.4 to 0.6 suits phone recordings.'),
+      compress: fraction.optional().describe('Evens out a voice from word to word; 0.4 to 0.6 suits phone recordings.'),
+      even: z.boolean().optional().describe('Brings sentences and passages that are louder or quieter than the rest of the recording to one level. Works once the words of the recording are known. balance_sound does it for every voice.'),
       deEss: fraction.optional().describe('Softens sharp S sounds; 0.3 to 0.6.'),
       deHum: fraction.optional().describe('Takes out mains hum; 0.5 to 1.'),
       humHz: z.number().min(45).max(65).optional().describe('Pitch of the hum: 50 in most of the world, 60 in the Americas.'),
@@ -154,11 +166,13 @@ export const lookCommands = [
         const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
         if (!(clip.kind === 'sequence' || asset?.hasAudio)) throw new CommandError(`${id} (${clip.name}) has no sound.`);
         patch(clip.audio, v);
+        if (!clip.audio.even) delete clip.audio.even;
         if (v.deNoise && asset && !asset.voice) ctx.note(`Nobody has listened to "${asset.name}" yet, so its noise stays until ${ctx.actor === 'ai' ? 'analyze_media has measured it ("voice")' : 'it is measured'}.`);
         if (fadeIn !== undefined) clip.audio.fadeIn = Math.min(clip.duration, ctx.frames(fadeIn));
         if (fadeOut !== undefined) clip.audio.fadeOut = Math.min(clip.duration - clip.audio.fadeIn, ctx.frames(fadeOut));
         dropAnimation(ctx, clip, [...(v.volume !== undefined ? ['audio.volume'] : []), ...(v.pan !== undefined ? ['audio.pan'] : [])]);
       }
+      if (v.even) sayIfEven(ctx, ids);
       return { changed: ids };
     },
   }),

@@ -1,5 +1,5 @@
 /** Studio voice: one switch that sets the sound of a voice from what is heard in the recording, and what it has set. */
-import { changedSince, otherwiseSet, STUDIO_PARTS, studioFindings, studioNow, studioValue, voicesAmong, type Clip, type VoiceClip } from '@cutroom/core';
+import { changedSince, isBalanced, otherwiseSet, spokenLevels, STUDIO_PARTS, studioFindings, studioNow, studioValue, voicesAmong, type Clip, type VoiceClip } from '@cutroom/core';
 import { useMemo } from 'react';
 import { plural } from '../../lib/format';
 import { useProject, useSequence } from '../../state/project';
@@ -8,8 +8,8 @@ import { studioVoice, useHearing } from '../studioVoice';
 import { Part, openSection } from './section';
 import css from './studio.module.css';
 
-const ABOUT = 'Takes out noise, hum and echo, softens S sounds, evens out the words and sets a normal volume, each only as far as this recording needs it.';
-const WORDS = 'studio voice enhance speech improve automatic clean noise hiss hum rumble echo room sibilance even loudness podcast microphone phone';
+const ABOUT = 'Takes out noise, hum and echo, softens S sounds, evens out sentences and words and sets a normal volume, each only as far as this recording needs it.';
+const WORDS = 'studio voice enhance speech improve automatic clean noise hiss hum rumble echo room sibilance even passages loudness podcast microphone phone';
 
 export function StudioVoice({ clips }: { clips: Clip[] }) {
   const assets = useProject((p) => p.assets);
@@ -34,6 +34,7 @@ export function StudioVoice({ clips }: { clips: Clip[] }) {
 
 /** What was set and why, with what was changed by hand since. A line leads to its slider. */
 function WhatIsSet({ voices }: { voices: VoiceClip[] }) {
+  const assets = useProject((p) => p.assets);
   const [{ clip, asset }] = voices as [VoiceClip, ...VoiceClip[]];
   const other = voices.filter((v) => v.clip.audio.studio!.assetId !== v.asset.id);
   if (other.length) {
@@ -46,10 +47,13 @@ function WhatIsSet({ voices }: { voices: VoiceClip[] }) {
   }
   const now = studioNow(clip);
   if (voices.some((v) => v.asset !== asset || JSON.stringify(studioNow(v.clip)) !== JSON.stringify(now))) return <p>Set for {voices.length} clips, each by its own recording. Choose one of them to see what.</p>;
-  const own = changedSince(clip);
-  const found = asset.voice && asset.loudness !== undefined ? studioFindings(asset.voice, asset.loudness) : undefined;
+  const levels = spokenLevels(assets, asset);
+  const balanced = isBalanced(assets, clip);
+  const own = changedSince(clip).filter((key) => key !== 'volume' || !balanced);
+  const found = asset.voice && asset.loudness !== undefined ? { ...studioFindings(asset.voice, asset.loudness, levels), ...(balanced && { volume: 'balanced with the rest' }) } : undefined;
   const set = STUDIO_PARTS.filter(({ key }) => now[key] || own.includes(key));
-  const fine = STUDIO_PARTS.filter((part) => !set.includes(part)).map(({ noun }) => noun);
+  // Of passages that nobody compared, nothing can be said.
+  const fine = STUDIO_PARTS.filter((part) => !set.includes(part) && (part.key !== 'even' || levels)).map(({ noun }) => noun);
   return (
     <>
       {set.length > 0 && (

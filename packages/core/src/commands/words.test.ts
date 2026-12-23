@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { swearingHeard } from '../bleep';
 import { SPEAKER_COLORS } from '../speakers';
-import { captionCues } from '../subtitles';
+import { subtitleCues } from '../subtitleLines';
 import { timelineWords } from '../transcripts';
 import type { CaptionWord, Project, Transcript, TranscriptWord } from '../types';
 import { undo } from '../history';
@@ -156,7 +156,7 @@ describe('bleep', () => {
     const e = talk();
     e.run('add_captions', { preset: 'clean' });
     expect(e.run<{ words: { text: string }[] }>('bleep_words', { swearing: true }).words.map((w) => w.text)).toEqual(['shit']);
-    const file = () => captionCues(e.seq, e.project.bleep).map((c) => c.text).join(' ');
+    const file = () => subtitleCues(e.project, e.seq, e.options.transcripts!).map((c) => c.text).join(' ');
     expect(file()).toContain('this sh*t took');
     e.run('set_bleep', { mask: 'stars' });
     expect(file()).toContain('this **** took');
@@ -187,7 +187,7 @@ describe('bleep', () => {
     const e = talk();
     e.run('write_captions', { lines: [{ text: 'What the fuck, Bob', start: 0, end: 2 }] });
     e.run('bleep_words', { swearing: true });
-    expect(captionCues(e.seq, e.project.bleep)[0]!.text).toBe('What the f*ck, Bob');
+    expect(subtitleCues(e.project, e.seq, e.options.transcripts!)[0]!.text).toBe('What the f*ck, Bob');
     e.run('add_captions', {});
     expect(word(e, 'shit').bleep).toBe(true);
   });
@@ -273,6 +273,35 @@ describe('many captions at once', () => {
     expect(strong()).toEqual(once);
     e.run('pick_out_words', { clear: true });
     expect(strong()).toEqual([]);
+  });
+
+  it('highlights every number and nothing else when that is wanted', () => {
+    const { e, strong } = setUp();
+    e.run('pick_out_words', { every: 1 });
+    expect(strong().length).toBeGreaterThan(3);
+    e.run('pick_out_words', { numbers: true, clear: true });
+    expect(strong()).toEqual(['40', 'days.', '$29']);
+    // Without clear, what stands out already stays.
+    e.run('pick_out_words', { clear: true });
+    e.run('pick_out_words', { every: 30 });
+    const one = strong();
+    e.run('pick_out_words', { numbers: true });
+    expect(strong()).toEqual(expect.arrayContaining([...one, '40', 'days.', '$29']));
+  });
+
+  it('names no more captions to the AI than it can go through', () => {
+    const words = Array.from({ length: 45 }, (_, i) => ['It', 'costs', `${i + 10}.`]).flat().map((text, i) => ({ text, start: i * 0.4, end: i * 0.4 + 0.35 }));
+    const run = (actor: 'ai' | 'human') => {
+      const e = new Editor({ transcripts: { ast_wide: { assetId: 'ast_wide', language: 'en', provider: 'x', words } } });
+      e.run('add_clip', { assetId: 'ast_wide' });
+      e.run('add_captions', { preset: 'punch' });
+      const { picked } = e.run<{ picked: unknown[] }>('pick_out_words', { numbers: true }, { actor });
+      return { picked: picked.length, all: e.track('captions').clips.filter((c) => c.caption!.words.some((w) => w.emphasis)).length, notes: e.lastNotes.join(' ') };
+    };
+    const [ai, person] = [run('ai'), run('human')];
+    expect(ai.all).toBeGreaterThan(40);
+    expect(ai).toMatchObject({ picked: 40, all: person.all, notes: `Something stands out in ${ai.all - 40} more captions.` });
+    expect(person).toMatchObject({ picked: person.all, notes: '' });
   });
 
   it('corrects what was misheard for good, and shortens only what is written', () => {

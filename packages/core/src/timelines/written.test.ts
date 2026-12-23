@@ -51,6 +51,18 @@ describe('the plain copy of a timeline', () => {
     expect(short || differences([e.project, e.seq], plainOf(e), CLOSE)).toEqual(short || []);
   });
 
+  it('has the passages of a voice as loud as they are heard here', () => {
+    const e = editorWith({ tracks: [track('audio', 'Voice', [
+      clip('audio', 0, 150, { assetId: 'ast_voice', sourceIn: 1, audio: { volume: 2, even: true } }), clip('audio', 150, 200, { assetId: 'ast_voice', sourceIn: 2, speed: 2, audio: { even: true } }),
+    ])] });
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_voice: { ...e.project.assets['ast_voice']!, levels: [{ from: 0, to: 2, by: 0 }, { from: 2.4, to: 4, by: -6 }, { from: 4.4, to: 9, by: 3 }] } } };
+    const plain = plainOf(e);
+    expect(differences([e.project, e.seq], plain, { level: 0.4 })).toEqual([]);
+    // Two seconds of the file are one here: the level begins to go down there.
+    expect(plain[1].tracks[0]!.clips[0]!.keyframes['audio.volume']!.map((k) => Math.round(k.v))).toEqual([2, 2, -4, -4, 5, 5]);
+    expect(thereAndBack(e, 'cut.xml', () => toXmeml(e.project, e.seq, pathOf), { level: 0.6 })).toEqual([]);
+  });
+
   it('would notice what is not the same', () => {
     const changed = (change: (seq: Sequence) => void): number => {
       const [e, other] = [everything(), everything()];

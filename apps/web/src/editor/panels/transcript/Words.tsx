@@ -347,9 +347,16 @@ function FixBox({ heard, others, style, onSave, onClose }: { heard: string; othe
   const box = useRef<HTMLFormElement>(null);
   useEffect(() => box.current?.querySelector('input')?.select(), []);
   const changed = text.trim() !== '' && text.trim() !== heard;
-  const save = () => {
-    if (changed) onSave(text.trim(), everywhere && others > 0);
+  /** Closing takes the keyboard away from the box, which must not count as leaving it: that would save once more, or what was given up. */
+  const closed = useRef(false);
+  const close = () => {
+    closed.current = true;
     onClose();
+  };
+  const save = () => {
+    if (closed.current) return;
+    if (changed) onSave(text.trim(), everywhere && others > 0);
+    close();
   };
   return (
     <form
@@ -364,7 +371,7 @@ function FixBox({ heard, others, style, onSave, onClose }: { heard: string; othe
       }}
       onKeyDown={(e) => {
         e.stopPropagation();
-        if (e.key === 'Escape') onClose();
+        if (e.key === 'Escape') close();
       }}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && save()}
     >

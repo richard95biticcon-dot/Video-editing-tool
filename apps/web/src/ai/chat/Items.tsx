@@ -40,7 +40,7 @@ export const ItemView = memo(function ItemView({ item, last }: { item: Exclude<I
     case 'plan': return <PlanCard item={item} />;
     case 'lesson': return <Lesson item={item} />;
     case 'trouble': return <Trouble item={item} last={last} />;
-    case 'pause': return last ? <Pause /> : null;
+    case 'pause': return last ? <Pause cut={item.cut} /> : null;
     case 'changes': return <Changes group={item.group} />;
   }
 });
@@ -278,9 +278,9 @@ function Trouble({ item: { code, message, hint }, last }: { item: Of<'trouble'>;
   );
 }
 
-const Pause = () => (
+const Pause = ({ cut }: { cut: boolean | undefined }) => (
   <section className={css.card}>
-    <h4>That was a long stretch of work. Should I go on?</h4>
+    <h4>{cut ? 'I was interrupted before I was done. What I did so far is kept. Should I go on?' : 'That was a long stretch of work. Should I go on?'}</h4>
     <div className={css.actions}><Button size="sm" variant="ai" onClick={resume}>Keep going</Button></div>
   </section>
 );

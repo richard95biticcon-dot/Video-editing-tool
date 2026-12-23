@@ -12,5 +12,8 @@ export function contrast(one: string, other: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+/** What the brand writes with in place of white, or white itself when its light colour would look dull on footage. */
+export const whiteOf = (light: string): string => (contrast(light, '#000000') >= 14 ? light : '#ffffff');
+
 /** Black or white, whichever reads better on this colour. */
 export const readableOn = (background: string): string => (contrast('#101010', background) >= contrast('#ffffff', background) ? '#101010' : '#ffffff');

@@ -1,6 +1,6 @@
 /** What a picture says about where words can stand on it, read from real files. */
 import type { Asset } from '@cutroom/core';
-import { createReadStream } from 'node:fs';
+import { createReadStream, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { isFinished } from './jobs';
@@ -34,6 +34,13 @@ describe('a picture that comes in', () => {
     expect(tones!.ground).toMatch(/^#e[5-9a-b]e[1-7]d[5-9a-b]$/i);
     const { x, y, width, height } = tones!.subject!;
     for (const [is, should] of [[x, 0.4], [y, 0.15], [width, 0.2], [height, 0.7]] as const) expect(is).toBeCloseTo(should, 1);
+  });
+
+  it('gives its ground so exactly that a card in this colour goes on where the photo ends', async () => {
+    const flat = 'color=c=0xede9de:s=1600x1600,format=yuvj420p';
+    const { tones } = await add('flat.jpg', '-f', 'lavfi', '-i', flat, '-frames:v', '1', '-q:v', '2');
+    const shown = readFileSync(make(join(dir, 'flat.rgb'), '-i', join(dir, 'flat.jpg'), '-vf', 'format=gbrp,format=rgb24,crop=1:1', '-f', 'rawvideo'));
+    expect(tones!.ground).toBe(`#${shown.toString('hex')}`);
   });
 
   it('that is see-through has no ground, only what it shows', async () => {

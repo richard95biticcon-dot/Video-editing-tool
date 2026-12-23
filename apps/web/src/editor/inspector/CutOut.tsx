@@ -46,7 +46,7 @@ export function CutOut({ task: { id, title, words, about, action, suffix, role }
     return aimAt(clip, source, fps, { ...named, params: { ...request.params, ...partFor(source, wide ?? stretchOf([clip], fps), String(request.params?.points ?? ''), free, before?.part) } });
   };
   const note = ({ modelId }: MakeRequest) => (modelId === 'local/person-matte' ? 'This one knows people only. To keep a product, a pet or anything else, click on it.' : null);
-  const where = wide ? { ...wide, fps } : { clipId: clip.id };
+  const where = wide ? { ...wide, fps, on: seq.id } : { clipId: clip.id };
   const text = before ? 'Not quite right? Click on what is missing in a picture that is wrong. It is cut out again with all your clicks.' : about;
   return (
     <Group id={`ai.${id}`} title={before ? 'Correct the cut-out' : title} words={`${words} correct refine fix edge`} about={text} summary={job ? 'Being made' : model ? priceTag(model) : undefined}>

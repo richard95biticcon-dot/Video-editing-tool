@@ -40,6 +40,38 @@ describe('posts', () => {
   });
 });
 
+describe('a wide cut of a conversation', () => {
+  const talk = (): Film => {
+    const film = new Film('clip').asset('talk', { width: 1920, height: 1080, duration: 480 });
+    film.transcripts = { talk: { assetId: 'talk', language: 'en', provider: 'test', words: speech('We had forty things on the shelf and nobody could choose. '.repeat(18).trim(), 2) } };
+    film.run('set_sequence', { aspect: '16:9' });
+    film.run('add_clip', { assetId: 'talk', at: 0, from: 0, to: 74.5 });
+    return film;
+  };
+
+  it('may take its time, stay on one shot and begin quietly', () => {
+    const film = talk();
+    for (const rule of ['length', 'too-long', 'no-slot', 'static', 'no-hook', 'quiet-start', 'no-cta']) expect(film.found(rule), rule).toEqual([]);
+    expect(film.found('no-captions')).toMatchObject([{ severity: 'tip', detail: expect.stringContaining('A captions file beside the video') }]);
+  });
+
+  it('is judged as a clip when it was cut from a moment', () => {
+    const film = talk();
+    film.run('set_clip_settings', { recipe: { aspect: '16:9', layout: 'fill', headline: false, captions: false } });
+    film.run('add_candidates', { assetId: 'talk', candidates: [{ start: 0, end: 60, title: 'Forty things' }] });
+    film.run('build_clips', { candidateIds: [film.project.clip.candidates[0]!.id] });
+    expect(film.seq.width).toBeGreaterThan(film.seq.height);
+    expect(film.found('no-captions')).toMatchObject([{ severity: 'problem' }]);
+    expect(film.found('no-slot')).toMatchObject([{ title: 'Instagram and TikTok show bars around this shape' }]);
+  });
+
+  it('has bars around it where it goes as a normal post, and is refused as an ad', () => {
+    const film = talk();
+    film.run('set_sequence', { aspect: '1:1' });
+    expect(film.found('no-slot')).toMatchObject([{ title: 'Instagram, TikTok and YouTube show bars around this shape' }]);
+  });
+});
+
 describe('shape', () => {
   it('makes a version for a platform that does not take this one', () => {
     const film = plain(20, 'ad');

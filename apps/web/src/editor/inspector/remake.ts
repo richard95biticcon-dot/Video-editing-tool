@@ -2,10 +2,10 @@
 import { allClips, exactFps, findClip, type Asset, type Clip, type Job } from '@cutroom/core';
 import { create } from 'zustand';
 import type { Made } from '../../ai/generate';
-import { clipsFor, filmsOf, giveParts, giveSound, type For } from '../../ai/newSound';
+import { clipsFor, filmsOf, giveParts, giveSound, timelineFor, type For } from '../../ai/newSound';
 import { list } from '../../lib/format';
 import { showError, toast, useApp } from '../../state/app';
-import { getSequence, run, runTogether, select, settleJob, undo, useProjectStore, type RunOptions } from '../../state/project';
+import { getSequence, run, runTogether, select, settleJob, timelineWith, undo, useProjectStore, type RunOptions } from '../../state/project';
 import { quietJobs } from '../../state/tasks';
 import { chooseTake, chooseWhole, giveVersion } from '../../takes/clip';
 
@@ -25,6 +25,12 @@ export function useStartedJob(key: string): Job | undefined {
 // ---------------------------------------------------------------------------------------------------------------------
 // Where the result goes
 
+/** Says on which timeline the clips are, when that is not the open one. */
+const elsewhere = (clipIds: readonly string[]): string => {
+  const seq = timelineWith(clipIds[0]!);
+  return seq && seq !== getSequence() ? `${clipIds.length > 1 ? 'The clips are' : 'The clip is'} on "${seq.name}". ` : '';
+};
+
 const inLibrary = (result: Asset): void => void toast(`"${result.name}" is in your library.`, { tone: 'ai', detail: 'The clip it was made for has changed, so it was not swapped in.' });
 
 const newest = (): number | undefined => useProjectStore.getState().history.past.at(-1)?.id;
@@ -33,9 +39,10 @@ function putBack(clipIds: readonly string[], before: Asset, result: Asset): { la
   const entry = newest();
   const back = () => {
     if (newest() === entry) return undo();
-    const still = clipIds.filter((id) => findClip(getSequence(), id)?.clip.assetId === result.id);
+    const seq = timelineWith(clipIds[0]!);
+    const still = seq ? clipIds.filter((id) => findClip(seq, id)?.clip.assetId === result.id) : [];
     if (still.length === 1) chooseTake(still[0]!, before.id);
-    else if (still.length) run('keep_take', { assetId: before.id, clipIds: still });
+    else if (still.length) run('keep_take', { assetId: before.id, clipIds: still }, { on: seq!.id });
   };
   return { label: 'Put it back', run: back };
 }
@@ -48,18 +55,18 @@ export function swapIn(clipId: string, before: Asset, result: Asset, whole = fal
   const given = giveVersion(clipId, before.id, result.id, { whole });
   if (!given) return inLibrary(result);
   if (given === 'kept') return void toast(`"${result.name}" is ready.`, { tone: 'ai', life: 9000, detail: 'You chose another take of this clip in the meantime, so it stays with the clip as one more.', action: { label: 'Show it', run: () => void (whole ? chooseWhole : chooseTake)(clipId, result.id) } });
-  toast(`"${result.name}" is in the clip now.`, { tone: 'ai', life: 9000, detail: `${whole ? 'It fills the frame, and all of what was there is seen. ' : ''}What was there before stays with the clip as another take.`, action: putBack([clipId], before, result) });
+  toast(`"${result.name}" is in the clip now.`, { tone: 'ai', life: 9000, detail: `${elsewhere([clipId])}${whole ? 'It fills the frame, and all of what was there is seen. ' : ''}What was there before stays with the clip as another take.`, action: putBack([clipId], before, result) });
 }
 
 /** The same for every clip that shows this part of a recording by now. */
 export function swapEverywhere(where: For, before: Asset, result: Asset): void {
   if ('clipId' in where) return swapIn(where.clipId, before, result);
   const given: string[] = [];
-  runTogether('Cut out the background', (one) => {
-    for (const id of clipsFor(where, () => filmsOf(getSequence(), before.id))) if (giveVersion(id, before.id, result.id, one) === 'shown') given.push(id);
+  if (timelineFor(where)) runTogether('Cut out the background', (one) => {
+    for (const id of clipsFor(where, (seq) => filmsOf(seq, before.id))) if (giveVersion(id, before.id, result.id, one) === 'shown') given.push(id);
   });
   if (!given.length) return inLibrary(result);
-  toast(`"${result.name}" is in ${given.length === 1 ? 'the clip' : `${given.length} clips`} now.`, { tone: 'ai', life: 9000, detail: 'What was there before stays with each of them as another take.', action: putBack(given, before, result) });
+  toast(`"${result.name}" is in ${given.length === 1 ? 'the clip' : `${given.length} clips`} now.`, { tone: 'ai', life: 9000, detail: `${elsewhere(given)}What was there before stays with each of them as another take.`, action: putBack(given, before, result) });
 }
 
 const VOICES = { 'clean-voice': ['Clean up the voice', 'The clean voice is in.'], 'change-voice': ['Say it in another voice', 'The other voice is in.'] } as const;
@@ -74,7 +81,7 @@ export function swapSound(where: For, before: Asset, result: Asset, what: keyof 
   const several = clipIds.length > 1;
   toast(ready, {
     tone: 'ai', life: 9000, action: putBack(clipIds, before, result),
-    detail: `${several ? `All ${clipIds.length} clips of this recording play it. ` : ''}It is on a track for voices, linked to the picture. The original stays with ${several ? 'each of them' : 'it'} as another take.`,
+    detail: `${elsewhere(clipIds)}${several ? `All ${clipIds.length} clips of this recording play it. ` : ''}It is on a track for voices, linked to the picture. The original stays with ${several ? 'each of them' : 'it'} as another take.`,
   });
 }
 
@@ -84,8 +91,8 @@ export function layParts(where: For, before: Asset, parts: readonly Asset[]): vo
   if (!laid) return void toast(`The parts of "${before.name}" are in your library.`, { tone: 'ai', detail: 'They could not be put under the clip they were made for.' });
   const action = { label: 'Put it back', run: undo };
   const tracks = `${laid.tracks.length > 1 ? 'tracks' : 'track'} ${list(laid.tracks)}`;
-  if (parts.length === 1) toast(`Only one part was found: "${parts[0]!.name}".`, { tone: 'ai', life: 9000, detail: `It is on the ${tracks}. Listen once whether anything is missing.`, action });
-  else toast('Its sound is in parts now.', { tone: 'ai', life: 9000, detail: `They are on the ${tracks}. Turn one down or off, and the others stay.`, action });
+  if (parts.length === 1) toast(`Only one part was found: "${parts[0]!.name}".`, { tone: 'ai', life: 9000, detail: `${elsewhere(laid.clipIds)}It is on the ${tracks}. Listen once whether anything is missing.`, action });
+  else toast('Its sound is in parts now.', { tone: 'ai', life: 9000, detail: `${elsewhere(laid.clipIds)}They are on the ${tracks}. Turn one down or off, and the others stay.`, action });
 }
 
 /** Waits for something that was started, then does this with it. A task that fails is announced by the app itself. */

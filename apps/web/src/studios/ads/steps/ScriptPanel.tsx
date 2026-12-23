@@ -7,6 +7,7 @@ import { openSettings } from '../../../state/app';
 import { useProject, useProjectStore } from '../../../state/project';
 import { Button, IconButton, Segmented, Select, Spinner, Tag } from '../../../ui';
 import { nameOf, type Concern } from '../craft/check';
+import { leadingShape } from '../craft/plan';
 import { endings, paceOf, secondsFor } from '../craft/script';
 import { rewriteBeat, takeVersion, useVersions, versionsPrice } from '../flow';
 import { adDraft } from '../media/draft';
@@ -36,7 +37,8 @@ export function AdPhone({ script, hook, from, times, onTime }: { script: AdScrip
   const { ad, assets, brand } = project;
   const shownScript = useDeferredValue(script);
   const shownHook = useDeferredValue(hook);
-  const draft = useMemo(() => adDraft(project, transcripts, shownScript, shownHook), [shownScript, shownHook, assets, brand, ad.product, ad.voice, ad.musicAssetId, ad.platforms, ad.captionPreset, ad.captionStyle, transcripts]);
+  const aspect = leadingShape(project);
+  const draft = useMemo(() => adDraft(project, transcripts, shownScript, shownHook, aspect), [shownScript, shownHook, aspect, assets, brand, ad.product, ad.voice, ad.musicAssetId, ad.platforms, ad.captionPreset, ad.captionStyle, transcripts]);
   const reading = useRef({ on: false, last: '', hush: () => {} });
   const quiet = () => {
     reading.current.hush();

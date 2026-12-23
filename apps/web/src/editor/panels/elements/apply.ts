@@ -7,7 +7,7 @@ import { getProject, getSequence, run, runTogether, select, useProjectStore } fr
 import { currentFrame, currentSeconds, seek } from '../../../state/transport';
 import { restingBox } from '../../inspector/clips';
 import { showGraphic } from '../../inspector/Graphic';
-import { scrollToFrame } from '../../timeline/view';
+import { meant } from '../../pairs';
 import { spot } from '../subject';
 import type { Act, Element, Spot } from './build';
 import { MARKS } from './marks';
@@ -50,11 +50,11 @@ const points = (clip: Clip, mark: boolean): boolean => !!drawnMark(clip.shape?.s
 
 /** The one thing that is selected and in the picture right now. What fills the frame has no edge that a mark could go around. */
 function selected(mark: boolean): { thing: Spot['thing'] & object; end: number } | null {
-  const { selection } = useProjectStore.getState();
+  const { selection, apart } = useProjectStore.getState();
   const seq = getSequence();
-  const clip = selection.length === 1 ? findClip(seq, selection[0]!)?.clip : undefined;
+  const [clip, another] = meant(getProject(), selection, apart).clips;
   const here = currentFrame();
-  if (!clip || here < clip.start || here >= clipEnd(clip) || ['audio', 'caption', 'adjustment', 'solid'].includes(clip.kind) || points(clip, mark)) return null;
+  if (!clip || another || here < clip.start || here >= clipEnd(clip) || ['audio', 'caption', 'adjustment', 'solid'].includes(clip.kind) || points(clip, mark)) return null;
   const box = restingBox(getProject(), seq, clip);
   if (!box) return null;
   const [cos, sin] = [Math.cos, Math.sin].map((f) => Math.abs(f((box.rotation * Math.PI) / 180))) as [number, number];
@@ -75,14 +75,11 @@ async function prepared({ name, build, prepare }: Element): Promise<Element['bui
   }
 }
 
-/** Puts the playhead where all of it has arrived, which can be far from where the timeline is scrolled to. */
+/** Puts the playhead where all of it has arrived. */
 function showEnd(ids: string[]): void {
   const clips = getSequence().tracks.flatMap((t) => t.clips).filter((c) => ids.includes(c.id) && c.kind !== 'audio');
   const from = Math.min(...clips.map((c) => c.start));
-  const frame = Math.round(from + (Math.max(...clips.map(clipEnd)) - from) * 0.8);
-  seek(frame);
-  // The timeline has become longer, and is that only once it has been drawn again.
-  requestAnimationFrame(() => scrollToFrame(frame));
+  seek(Math.round(from + (Math.max(...clips.map(clipEnd)) - from) * 0.8));
 }
 
 export async function add(element: Element, place?: Place): Promise<void> {

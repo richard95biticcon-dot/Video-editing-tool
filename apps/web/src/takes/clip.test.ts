@@ -10,7 +10,7 @@ vi.mock('../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connect()
 const { emptyHistory, findClip, makeAsset, makeProject } = await import('@cutroom/core');
 const { useApp } = await import('../state/app');
 const { beginGesture, finishGesture, getProject, getSequence, run, settleJob, undo, useProjectStore } = await import('../state/project');
-const { chooseWhole, giveVersion, joinVersions } = await import('./clip');
+const { chooseTake, chooseWhole, giveVersion, joinVersions } = await import('./clip');
 
 const video = (id: string, fields: object = {}) => makeAsset({ id, kind: 'video', name: `${id}.mp4`, duration: 8, width: 1080, height: 1920, status: 'ready', hasAudio: true, ...fields });
 const ordered = (id: string, jobId: string) => video(id, { status: 'processing', duration: 0, ai: { provider: 'x', model: 'x/one', capability: 'text-to-video', prompt: 'A cup of coffee', jobId } });
@@ -50,6 +50,20 @@ describe('a version that was made for a clip', () => {
     expect(giveVersion(id, 'talk', 'sharper')).toBeNull();
     run('delete_clips', { clipIds: [id] });
     expect(giveVersion(id, 'other', 'sharper')).toBeNull();
+  });
+});
+
+describe('a clip on a timeline that is not open', () => {
+  it('gets its version there, and the other timeline stays open', () => {
+    const id = place('across');
+    run('set_clip', { clipIds: [id], fit: 'cover', x: 0.1 });
+    const { id: first } = getSequence();
+    run('create_sequence', { name: 'Other', aspect: '1:1', activate: true });
+    const there = () => findClip(getProject().sequences[first]!, id)!.clip;
+    expect(giveVersion(id, 'across', 'painted', { whole: true })).toBe('shown');
+    expect([there().assetId, there().transform.x, getSequence().name]).toEqual(['painted', 0, 'Other']);
+    chooseTake(id, 'across');
+    expect([there().assetId, getSequence().name]).toEqual(['across', 'Other']);
   });
 });
 

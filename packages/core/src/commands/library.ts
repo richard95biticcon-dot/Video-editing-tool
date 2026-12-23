@@ -1,6 +1,7 @@
 /** The media library, bins and the brand kit. */
 import { z } from 'zod';
 import { EDITABLE_ASSET_FIELDS } from '../api';
+import { followBrand } from '../captionLook';
 import { CAPTION_PRESETS } from '../captions';
 import { emptyBrand } from '../defaults';
 import { fontsOf, ownFonts } from '../fonts';
@@ -9,6 +10,7 @@ import { markInset } from '../pieces';
 import { carryWords } from '../sameSound';
 import { allClips, removeClip } from '../timeline';
 import { LABEL_COLORS, type Asset, type Bin, type MediaRights, type TranscriptWord } from '../types';
+import { clone } from '../util';
 import { command, CommandError } from './define';
 import { inset } from './pieces';
 import { font, hex } from './schemas';
@@ -219,7 +221,7 @@ export const libraryCommands = [
 
   command({
     name: 'set_brand', title: 'Brand kit', group: 'library',
-    description: 'Changes the brand kit: name, logo, colours, fonts, tone of voice, words to avoid, spellings, website, default caption style and voice. colors are [text, background, accent].',
+    description: 'Changes the brand kit: name, logo, colours, fonts, tone of voice, words to avoid, spellings, website, default caption style and voice. colors are [text, background, accent]. What is made from now on takes its colours and type from it: titles, end cards, and the captions and headlines of new clips and ads.',
     input: z.object({
       name: z.string().max(200), logoAssetId: z.string().nullable(), colors: z.array(hex).min(1).max(8), headingFont: font, bodyFont: font,
       tone: z.string().max(4000), avoid: z.array(z.string().max(200)).max(100),
@@ -227,10 +229,12 @@ export const libraryCommands = [
       website: z.string().max(500), captionPreset: z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...string[]]), voiceId: z.string().nullable(),
     }).partial(),
     run(ctx, input) {
+      const was = clone(ctx.project.brand);
       if (input.logoAssetId) ctx.asset(input.logoAssetId).role = 'logo';
       for (const key of ['headingFont', 'bodyFont'] as const) if (input[key]) input[key] = ctx.font(input[key]);
       for (const [key, value] of Object.entries(input)) if (value !== undefined) (ctx.project.brand as unknown as Record<string, unknown>)[key] = value;
       if (input.captionPreset) delete ctx.project.brand.captionStyle;
+      followBrand(ctx.project, was);
       return { ok: true };
     },
   }),

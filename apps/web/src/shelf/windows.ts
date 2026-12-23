@@ -2,8 +2,8 @@
 import type { ProjectBackup, ProjectKind, ShelfItem } from '@cutroom/core';
 import { create } from 'zustand';
 import { showError, toast } from '../state/app';
-import { draftOf, templateDraft, type Draft } from './actions';
-import type { Takeable } from './take';
+import { draftIn, draftOf, templateDraft, type Draft } from './actions';
+import type { Takeable, Taken } from './take';
 
 export interface OfProject {
   id: string;
@@ -24,10 +24,10 @@ export const useWindow = create<{ open: Window | null }>(() => ({ open: null }))
 export const openWindow = (open: Window): void => useWindow.setState({ open });
 export const closeWindow = (): void => useWindow.setState({ open: null });
 
-/** Asks for a name for what is selected, or says what has to be selected first. */
-export function saveThis(kind: Takeable): void {
+/** Asks for a name for what is selected, or says what has to be selected first. `taken` is something that lies on no timeline. */
+export function saveThis(kind: Takeable, taken?: Taken): void {
   try {
-    openWindow({ type: 'save', draft: draftOf(kind) });
+    openWindow({ type: 'save', draft: taken ? draftIn(taken) : draftOf(kind) });
   } catch (error) {
     toast((error as Error).message);
   }

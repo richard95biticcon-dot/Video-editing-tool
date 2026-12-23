@@ -33,13 +33,17 @@ const missing: Rule = (c) => {
   const locked = c.seq.tracks.filter((t) => t.role === 'captions');
   return [{
     ...base, title: shown.length ? 'Some speech has no captions' : 'There are no captions',
-    detail: shown.length ? `${lasts(without)} of speech have no captions, first at the marked spot.` : `Many people watch with the sound off and would not know what is being said.${certain ? '' : ' If nobody speaks here, ignore this.'}`,
+    detail: shown.length ? `${lasts(without)} of speech have no captions, first at the marked spot.` : [
+      'Many people watch with the sound off and would not know what is being said.',
+      c.short ? '' : 'A captions file beside the video, which people can switch on, does as well: in Export, set Captions to "As a file".',
+      certain ? '' : 'If nobody speaks here, ignore this.',
+    ].filter(Boolean).join(' '),
     ...(c.words.length ? c.fix(shown.length ? 'Write them again' : 'Add captions', [{ name: 'add_captions', input: {} }], locked) : {}),
   }];
 };
 
 const covered: Rule = (c) => {
-  if (!c.area || !(c.short || c.seq.placement)) return [];
+  if (!c.area) return [];
   const bad = captions(c).filter((p) => captionsCovered(captionStyleOf(p), c.seq, c.area));
   return tracksOf(bad).map((track): Finding => {
     const clips = bad.filter((p) => p.track === track);

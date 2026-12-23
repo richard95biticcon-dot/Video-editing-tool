@@ -50,7 +50,7 @@ function Pictures({ session: { subject, then }, room, stage }: { session: Sessio
 
   useEffect(() => {
     // While one clip runs, the other picture only changes when the cut itself moves.
-    if (live >= 0 && side !== 'both') return;
+    if (live >= 0 && (side === 'before' || side === 'after')) return;
     const moments = pairs.flat().flatMap(({ frame }, i) => (i === live ? [] : [{ frame, canvas: canvases.current[i]! }]));
     drawer.current?.show(shown, seq.id, moments, () => setReady(true));
   }, [shown, pairs, seq.id, live, side, pixels.width, pixels.height]);

@@ -8,7 +8,7 @@ import { chooseEmoji, emojiIdeas, inColor, isEmoji } from '../emoji';
 import { clearPlace, takenBy } from '../clearPlace';
 import { freeColor, giveTurn, isNumbered, personNamed, sameName, stretchesOf } from '../speakers';
 import { exactFps } from '../time';
-import { chooseStrong } from '../strong';
+import { chooseNumbers, chooseStrong } from '../strong';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
 import { correctedWords, timelineWords } from '../transcripts';
 import type { Clip, Person, Project, TranscriptWord } from '../types';
@@ -189,6 +189,9 @@ function captionsIn(ctx: CommandContext, ids?: readonly string[]): Clip[] {
   if (!clips.length) throw new CommandError('There are no captions yet.', 'Make them first with add_captions.');
   return clips.sort((a, b) => a.start - b.start);
 }
+
+/** So many captions one answer to the AI names. Nobody goes through more of them one by one. */
+const MANY = 40;
 
 /** A word as it is compared with another: "$40," and "40" are the same one, and so are "It’s" and "it's". */
 const bareWord = (text: string): string => text.normalize('NFKC').toLowerCase().replace(/[’]/g, '\'').replace(/[^\p{L}\p{N}']/gu, '');
@@ -402,23 +405,28 @@ export const wordCommands = [
 
   command({
     name: 'pick_out_words', title: 'Pick out strong words', group: 'text',
-    description: 'Picks out the words that carry the captions in the accent colour, by simple rules and in one go: prices and numbers with what they count, names of the product and the brand, words such as free, never and only. The strongest places win, at most one caption in `every`. Captions where something stands out already are left alone. To choose words by their meaning use edit_captions.',
-    input: z.object({ every: z.number().int().min(1).max(30).default(2).describe('At most one caption in this many.'), clipIds: z.array(z.string()).optional().describe('Only these captions.'), clear: z.boolean().optional().describe('Take all of it away instead.') }),
+    description: 'Highlights words of the captions in the accent colour (accent in set_caption_style), by simple rules and in one go: prices and numbers with what they count, names of the product and the brand, words such as free, never and only. The strongest places win, at most one caption in `every`, and captions where something stands out already are left alone. With "numbers" it highlights all numbers and nothing else. To choose words by their meaning use edit_captions.',
+    input: z.object({
+      every: z.number().int().min(1).max(30).default(2).describe('At most one caption in this many.'),
+      numbers: z.boolean().default(false).describe('Only the numbers, but every one: prices, amounts and years with what they count, in figures or in words.'),
+      clipIds: z.array(z.string()).optional().describe('Only these captions.'),
+      clear: z.boolean().optional().describe('Takes away what stands out now. Together with numbers, only the numbers stand out after it.'),
+    }),
     run(ctx, input) {
       const clips = captionsIn(ctx, input.clipIds);
-      if (input.clear) {
-        const had = clips.filter((c) => c.caption!.words.some((w) => w.emphasis));
-        for (const clip of had) for (const word of clip.caption!.words) delete word.emphasis;
-        return { removed: had.length, picked: [] };
-      }
+      const had = input.clear ? clips.filter((c) => c.caption!.words.some((w) => w.emphasis)) : [];
+      for (const clip of had) for (const word of clip.caption!.words) delete word.emphasis;
+      if (input.clear && !input.numbers) return { removed: had.length, picked: [] };
+      const said = clips.map((c) => c.caption!.words);
       const { brand, ad } = ctx.project;
-      const picked = chooseStrong(clips.map((c) => c.caption!.words), input.every, [brand.name, ad.product.name, ad.product.callIt]).flatMap((at, i) => {
-        const { id, caption } = clips[i]!;
-        for (const n of at ?? []) caption!.words[n]!.emphasis = true;
-        return at ? [{ clipId: id, words: at.map((n) => caption!.words[n]!.text).join(' ') }] : [];
+      const picked = (input.numbers ? chooseNumbers(said) : chooseStrong(said, input.every, [brand.name, ad.product.name, ad.product.callIt])).flatMap((at, i) => {
+        for (const n of at ?? []) said[i]![n]!.emphasis = true;
+        return at ? [{ clipId: clips[i]!.id, words: at.map((n) => said[i]![n]!.text).join(' ') }] : [];
       });
-      if (!picked.length) ctx.note('No other caption has a number, a name or a strong word. Click a word of a caption in the Inspector to pick it out by hand.');
-      return { removed: 0, picked };
+      if (!picked.length) ctx.note(`${input.numbers ? 'No number is said in these captions.' : 'No other caption has a number, a name or a strong word.'} ${ctx.actor === 'ai' ? 'edit_captions picks out the words you name.' : 'Click a word of a caption in the Inspector to pick it out by hand.'}`);
+      if (ctx.actor !== 'ai' || picked.length <= MANY) return { removed: had.length, picked };
+      ctx.note(`Something stands out in ${picked.length - MANY} more captions.`);
+      return { removed: had.length, picked: picked.slice(0, MANY) };
     },
   }),
 

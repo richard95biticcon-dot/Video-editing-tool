@@ -1,12 +1,14 @@
 import { PanelRightClose, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Copilot } from '../ai/Copilot';
+import { watchLevels } from '../ai/levels';
 import { startFilms } from '../films/maker';
 import { listen } from '../lib/shortcuts';
 import { ErrorBoundary } from '../shell/ErrorBoundary';
 import { setView, useView } from '../state/view';
 import { IconButton, Splitter, Tip } from '../ui';
 import css from './editor.module.css';
+import { watchFirstShot } from './firstShot';
 import { EDITOR_HANDS } from './hands';
 import { Inspector } from './inspector/Inspector';
 import { PANELS } from './panels';
@@ -30,6 +32,8 @@ export function Editor() {
   const { leftTab, leftOpen, leftWidth, rightTab, rightOpen, rightWidth, timelineHeight, clipList, clipListWidth, notes } = useView();
   useEffect(() => listen(EDITOR_SHORTCUTS, EDITOR_HANDS), []);
   useEffect(startFilms, []);
+  useEffect(watchFirstShot, []);
+  useEffect(watchLevels, []);
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => setSize({ width: entry!.contentRect.width, height: entry!.contentRect.height }));
     observer.observe(root.current!);

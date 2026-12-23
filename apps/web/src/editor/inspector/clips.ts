@@ -12,8 +12,6 @@ export const assetOf = (project: Project, clip: Clip): Asset | undefined => (cli
 /** Shows media that has its own size, as opposed to things that are drawn. */
 export const isMedia = (clip: Clip): boolean => clip.kind === 'video' || clip.kind === 'image' || clip.kind === 'sequence';
 
-export const hasSound = (project: Project, clip: Clip): boolean => (clip.kind === 'sequence' ? !project.sequences[clip.sequenceId ?? '']?.scene : !!assetOf(project, clip)?.hasAudio);
-
 /** Can play faster and slower. */
 export const hasSpeed = (clip: Clip): boolean => clip.kind === 'video' || clip.kind === 'audio' || clip.kind === 'sequence';
 

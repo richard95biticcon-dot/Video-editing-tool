@@ -48,6 +48,8 @@ export interface Sound {
   /** Integrated loudness in LUFS, or null when it is silent throughout. */
   loudness: number | null;
   silences: [number, number][];
+  /** Power as an ear weighs it, both ears together, for every `TICK`. */
+  energy: number[];
 }
 
 /** One second-order filter, twice in a row for each ear: the weighting of ITU-R BS.1770 at 48 kHz. */
@@ -58,7 +60,6 @@ const VOICE = [0.98165826, -1.96331652, 0.98165826, -1.96298, 0.96365304] as con
 
 export async function measureSound(path: string, signal?: AbortSignal): Promise<Sound> {
   const peaks: number[] = [];
-  /** Weighted energy of every 10 ms, both ears together. */
   const energy: number[] = [];
   /** The same for the range of voices only. */
   const voice: number[] = [];
@@ -108,10 +109,12 @@ export async function measureSound(path: string, signal?: AbortSignal): Promise<
     peaks: encodePeaks({ sampleRate: SAMPLE_RATE, bucket: PEAKS_BUCKET, data: Uint8Array.from(peaks) }),
     loudness: integrated(energy),
     silences: quietParts(voice),
+    energy,
   };
 }
 
-const TICK = PEAKS_BUCKET / SAMPLE_RATE;
+/** Seconds, a hundredth. */
+export const TICK = PEAKS_BUCKET / SAMPLE_RATE;
 const toLufs = (power: number): number => -0.691 + 10 * Math.log10(power);
 
 /** Gated loudness: 400 ms blocks every 100 ms, leaving out silence and then everything 10 LU below the average. */

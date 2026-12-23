@@ -1,18 +1,23 @@
-/** Looks and listens through media on request: pauses, loudness, beats, what repeats in music, how a voice was recorded, and cuts. */
-import type { AnalysisKind, Asset, Job } from '@cutroom/core';
+/** Looks and listens through media on request: pauses, loudness, which passages are louder than others, beats, what repeats in music, how a voice was recorded, and cuts. */
+import { findLevels, type AnalysisKind, type Asset, type Job, type Transcript } from '@cutroom/core';
+import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { findBeats } from './beats';
 import { ServerError } from './contracts';
 import type { Ffmpeg } from './ffmpeg';
+import { readJson } from './files';
 import { isFinished, type JobQueue } from './jobs';
-import type { Library } from './library';
+import { TRANSCRIPT, type Library } from './library';
 import { PRIORITY, type Pool } from './pool';
 import { measureVoice } from './recording';
 import { findRepeats, LONGEST } from './repeats';
 import { findScenes } from './scenes';
-import { measureSound, type Sound } from './sound';
+import { measureSound, TICK, type Sound } from './sound';
 
-const DOING: Record<AnalysisKind, string> = { silence: 'Finding pauses', loudness: 'Measuring loudness', beats: 'Finding the beat', repeats: 'Finding what sounds alike', voice: 'Listening to the voice', scenes: 'Finding cuts' };
+const DOING: Record<AnalysisKind, string> = {
+  silence: 'Finding pauses', loudness: 'Measuring loudness', levels: 'Finding loud and quiet passages', beats: 'Finding the beat', repeats: 'Finding what sounds alike',
+  voice: 'Listening to the voice', scenes: 'Finding cuts',
+};
 
 export class Analyzer {
   constructor(private readonly library: Library, private readonly queue: JobQueue, private readonly ffmpeg: Ffmpeg, private readonly pool: Pool) {
@@ -44,6 +49,10 @@ export class Analyzer {
           const { loudness } = await listen();
           if (loudness === null) notes.push('It is silent from start to end.');
           else found.loudness = loudness;
+        } else if (kind === 'levels') {
+          const heard = await readJson<Transcript>(join(this.library.folder(projectId, assetId), TRANSCRIPT));
+          if (heard?.words.length) found.levels = findLevels(heard.words, (await listen()).energy, TICK);
+          else notes.push('Nobody has listened to what is said in it yet, so its passages are not known.');
         } else if (kind === 'beats') {
           const music = await findBeats(await this.need(projectId, assetId, 'audio', signal), signal);
           if (!music) notes.push('No steady beat was found.');

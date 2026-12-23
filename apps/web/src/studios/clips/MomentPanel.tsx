@@ -1,12 +1,13 @@
-import { listenerFirst, type Asset, type ClipCandidate, type TranscriptWord } from '@cutroom/core';
+import { headlineOf, listenerFirst, movedSince, type Asset, type ClipCandidate, type Sequence, type TranscriptWord } from '@cutroom/core';
 import { CLIP_CRITERIA } from '@cutroom/core/marketing';
-import { Check, ChevronLeft, ChevronRight, CopyPlus, Ellipsis, Merge, Pause, Play, RefreshCw, ScanFace, Scissors, Sparkles, StepForward, Trash2, TriangleAlert, Undo2, WandSparkles, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, CircleAlert, CopyPlus, Ellipsis, Merge, Pause, Play, RefreshCw, ScanFace, Scissors, Sparkles, StepForward, Trash2, TriangleAlert, Undo2, WandSparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useWho } from '../../ai/who';
 import { placeText } from '../../editor/panels/transcript/text';
 import { cx, list, plural } from '../../lib/format';
-import { endCoalescing, getProject, run, useProject } from '../../state/project';
+import { endCoalescing, endLive, liveEdit, run, useProject } from '../../state/project';
 import { Button, IconButton, Input, Menu, Segmented, Spinner, Tip } from '../../ui';
+import { askAgain } from './Again';
 import { decide, duplicate, following, join, openOn, remove, setEdge, split } from './edits';
 import { findMoments, useSearch } from './find';
 import { openingsFrom } from './finder';
@@ -15,7 +16,7 @@ import css from './moment.module.css';
 import { useClaude } from './MomentList';
 import { lengthOf, linesIn, rangesOf, stepEdge, stretchOf, wholeLines, type Line } from './moments';
 import { playStage, seekStage, toggleStage, useStage } from './playback';
-import { makeAgain } from './produce';
+import { useProducing } from './produce';
 import { RunningWords, SourcePlayer } from './SourcePlayer';
 import { goTo } from './state';
 import { Strip } from './Strip';
@@ -27,14 +28,18 @@ interface Props {
   lines: Line[];
 }
 
+/** The finished clip of a moment, while there is one. */
+const useClip = ({ sequenceId }: ClipCandidate): Sequence | undefined => useProject((p) => p.sequences[sequenceId ?? '']);
+
 export function MomentPanel({ asset, moment, words, lines }: Props) {
   const ranges = useMemo(() => rangesOf(moment), [moment]);
   const listener = useListener(asset, moment, words);
+  const clip = useClip(moment);
   useEffect(() => seekStage(rangesOf(moment)[0]!.start), [moment.id]);
   return (
     <section className={css.moment} aria-label={moment.title}>
       <Head key={`name ${moment.id}`} moment={moment} lines={lines} />
-      {moment.status === 'made' && <AlreadyMade moment={moment} />}
+      {clip && <AlreadyMade moment={moment} sequenceId={clip.id} />}
       <div className={css.screen}><SourcePlayer asset={asset} ranges={ranges} /></div>
       {lines.length > 0 && <RunningWords lines={lines} words={words} />}
       <Strip key={`strip ${moment.id}`} asset={asset} moment={moment} words={words} lines={lines} />
@@ -91,18 +96,19 @@ function Head({ moment, lines }: { moment: ClipCandidate; lines: Line[] }) {
 }
 
 /** Trimming on after having seen the clip is normal work, so everything here stays open. */
-function AlreadyMade({ moment }: { moment: ClipCandidate }) {
+function AlreadyMade({ moment, sequenceId }: { moment: ClipCandidate; sequenceId: string }) {
+  const moved = useProject((p) => movedSince(p, moment));
+  const now = useProducing((s) => s.now);
   const show = () => {
-    const { sequenceId } = getProject().clip.candidates.find((c) => c.id === moment.id) ?? moment;
-    if (sequenceId) run('activate_sequence', { sequenceId });
+    run('activate_sequence', { sequenceId });
     goTo('review');
   };
   return (
-    <div className={css.made}>
-      <p><Check size={13} /> Already a clip. What you change here reaches it when you make it again.</p>
+    <div className={css.made} data-old={moved || undefined}>
+      <p>{moved ? <CircleAlert size={13} /> : <Check size={13} />} {moved ? 'Already a clip. What is marked here now is not in it yet.' : moved === false ? 'Already a clip, cut as it is marked here.' : 'Already a clip. Another start or end is in it once it is made again.'}</p>
       <Button size="sm" onClick={show}>Show the clip</Button>
-      <Tip label="Builds it anew from what is marked here, in the style as it is now. Changes made on its timeline are lost; undo brings them back.">
-        <Button size="sm" icon={<RefreshCw size={12} />} onClick={() => makeAgain(moment) && show()}>Make again</Button>
+      <Tip label="Cuts it anew from what is marked here, in the style as it is now. Another headline and corrected words are in it without this. Asks first when there is work of yours on its timeline.">
+        <Button size="sm" variant={moved ? 'primary' : 'secondary'} busy={!!now} icon={<RefreshCw size={12} />} onClick={() => askAgain(sequenceId)}>{now?.doing ?? 'Make again'}</Button>
       </Tip>
     </div>
   );
@@ -201,15 +207,16 @@ function HeadlineEditor({ moment, lines }: { moment: ClipCandidate; lines: Line[
   const ideas = useIdeas((s) => s.headlines[id]);
   const busy = useIdeas((s) => !!s.busy[`headlines ${id}`]);
   const count = headline.trim().split(/\s+/).filter(Boolean).length;
-  const set = (text: string, coalesce?: string) => run('set_candidate', { candidateId: id, headline: text.slice(0, 120) }, coalesce ? { coalesce } : {});
+  const clip = useClip(moment);
+  const shown = clip && headlineOf(clip)?.text?.text === headline;
   return (
     <Section title="Headline on screen" action={lines.length > 0 && <IdeasButton busy={busy} onClick={() => void otherHeadlines(moment, lines)}>{ideas?.length ? 'Five more' : 'Five others'}</IdeasButton>}>
-      <Input value={headline} placeholder="Who is talking, or what is at stake" aria-label="Headline on screen" onChange={(e) => set(e.target.value, `headline ${id}`)} onBlur={endCoalescing} />
-      <small className={css.note} data-odd={count > 9 || undefined}>{count > 9 ? `${count} words. Nine or fewer can be read in two seconds.` : 'Shown for the first seconds. It tells a stranger what this is about.'}</small>
+      <Input value={headline} placeholder="Who is talking, or what is at stake" aria-label="Headline on screen" maxLength={120} onChange={(e) => liveEdit(`headline ${id}`, [{ name: 'set_candidate', input: { candidateId: id, headline: e.target.value } }])} onBlur={endLive} />
+      <small className={css.note} data-odd={count > 9 || undefined}>{count > 9 ? `${count} words. Nine or fewer can be read in two seconds.` : `Shown for the first seconds. ${shown ? 'The finished clip changes with it.' : 'It tells a stranger what this is about.'}`}</small>
       {ideas && (
         <ul className={css.ideas}>
           {ideas.map((idea) => (
-            <li key={idea.text}><button type="button" aria-pressed={idea.text === headline} onClick={() => set(idea.text)}><span>{idea.text}</span><small>{idea.way}</small></button></li>
+            <li key={idea.text}><button type="button" aria-pressed={idea.text === headline} onClick={() => run('set_candidate', { candidateId: id, headline: idea.text.slice(0, 120) })}><span>{idea.text}</span><small>{idea.way}</small></button></li>
           ))}
           {!ideas.length && <li className={css.note}>Nothing else in this moment is short enough for a headline.</li>}
         </ul>

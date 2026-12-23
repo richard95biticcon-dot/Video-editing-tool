@@ -60,6 +60,34 @@ describe('sound', () => {
     expect(film.fix('uneven')).toEqual([]);
   });
 
+  it('hears one person get louder, and evens that out', () => {
+    const film = Film.finished();
+    expect(film.found('uneven-passages')).toEqual([]);
+    film.asset('talk', { levels: [{ from: 0, to: 4.9, by: 0 }, { from: 5, to: 7, by: -5.2 }, { from: 7.1, to: 60, by: 0 }] });
+    const [found] = film.found('uneven-passages');
+    expect(found).toMatchObject({ severity: 'problem', at: expect.closeTo(4.05, 1), detail: 'A passage in "talk.mp4" is 5.2 dB louder than the rest.' });
+    expect(film.fix('uneven-passages')).toEqual([]);
+    expect(film.track('main').clips.every((c) => c.audio.even)).toBe(true);
+    // What is not heard does not count, and small differences are how people speak.
+    film.asset('talk', { levels: [{ from: 0, to: 50, by: 0 }, { from: 51, to: 60, by: -8 }] });
+    film.run('set_audio', { clipIds: film.track('main').clips.map((c) => c.id), even: false });
+    expect(film.found('uneven-passages')).toEqual([]);
+    film.asset('talk', { levels: [{ from: 0, to: 4.9, by: 2 }, { from: 5, to: 7, by: -2.9 }, { from: 7.1, to: 60, by: 4 }] });
+    expect(film.found('uneven-passages')).toMatchObject([{ severity: 'tip', detail: '3 passages in "talk.mp4" are up to 4 dB louder or quieter than the rest.' }]);
+  });
+
+  it('goes by what a clip plays, and not by what its recording measures as a whole', () => {
+    const film = Film.finished();
+    film.run('add_assets', { assets: [{ ...film.project.assets.talk!, id: 'guest', name: 'guest.mp4', loudness: -16, levels: [{ from: 0, to: 30, by: 0 }, { from: 31, to: 60, by: -12 }] }] });
+    film.transcripts = { ...film.transcripts, guest: { ...film.transcripts.talk!, assetId: 'guest' } };
+    const { clipId } = film.run('add_clip', { assetId: 'guest', from: 0.95, to: 4 });
+    expect(film.found('uneven')).toEqual([]);
+    // Without its loud half the recording is 9 dB quieter than it measured.
+    film.run('set_audio', { clipIds: [clipId as string], even: true });
+    expect(film.found('uneven')).toMatchObject([{ detail: '"guest.mp4" is 9 dB quieter than "talk.mp4".' }]);
+    expect(film.fix('uneven')).toEqual([]);
+  });
+
   it('warns about clips that are turned up until they distort', () => {
     const film = Film.finished();
     film.run('set_audio', { clipIds: film.track('music').clips.map((c) => c.id), volume: 9 });

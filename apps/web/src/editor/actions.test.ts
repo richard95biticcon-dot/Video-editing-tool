@@ -9,7 +9,7 @@ vi.mock('../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connect()
 const { getProject, getSequence, run, select, useProjectStore } = await import('../state/project');
 const { currentFrame, seek } = await import('../state/transport');
 const { useApp } = await import('../state/app');
-const { deleteTimeline, split, trimToPlayhead } = await import('./actions');
+const { deleteTimeline, extendToPlayhead, nudge, remove, split, toggleEnabled, toggleMuted, trimToPlayhead } = await import('./actions');
 
 const main = () => getSequence().tracks.find((t) => t.role === 'main')!.clips.map((c) => [c.start, clipEnd(c)]);
 const messages = () => useApp.getState().toasts.map((t) => t.title);
@@ -58,6 +58,90 @@ describe('cutting away up to the playhead', () => {
     seek(400);
     split();
     expect(messages()).toEqual(['There is nothing to cut at 13.333 s.']);
+  });
+});
+
+describe('cutting a clip in several places', () => {
+  const titles = () => getSequence().tracks.flatMap((t) => t.clips).filter((c) => c.text).map((c) => [c.start, clipEnd(c)]);
+
+  it('means the same clip each time, and leaves what lies before the cut selected', () => {
+    select([title]);
+    seek(60);
+    split();
+    seek(90);
+    split();
+    // The footage and everything else stay whole.
+    expect([main(), titles()]).toEqual([[[0, 120], [120, 240]], [[30, 60], [60, 90], [90, 180]]]);
+    remove(false);
+    expect(titles()).toEqual([[30, 60], [90, 180]]);
+  });
+
+  it('does nothing twice at the same place, and does not go on into another shot', () => {
+    const [first] = getSequence().tracks.find((t) => t.role === 'main')!.clips;
+    select([first!.id]);
+    seek(60);
+    split();
+    split();
+    expect(messages()).toEqual(['There is nothing to cut at 2 s.']);
+    expect(titles()).toEqual([[30, 180]]);
+    // Nothing that is selected lies here, so every track is cut.
+    seek(150);
+    split();
+    expect([main(), titles()]).toEqual([[[0, 60], [60, 120], [120, 150], [150, 240]], [[30, 150], [150, 180]]]);
+  });
+});
+
+describe('a shot and the sound beside it', () => {
+  const spans = (role: string) => getSequence().tracks.find((t) => t.role === role)?.clips.map((c) => [c.start, clipEnd(c)]) ?? [];
+  const all = () => getSequence().tracks.flatMap((t) => t.clips);
+  let [shot, sound] = ['', ''];
+  beforeEach(() => {
+    run('add_assets', { assets: [makeAsset({ id: 'ast_talk', kind: 'video', name: 'talk.mp4', duration: 60, hasAudio: true })] });
+    shot = run('add_clip', { assetId: 'ast_talk', from: 5, to: 9, mode: 'append' })!.output.clipId;
+    run('detach_audio', { clipId: shot });
+    sound = all().find((c) => c.kind === 'audio')!.id;
+  });
+
+  it('are hidden together, and only the sound falls silent, so nothing is heard twice', () => {
+    const audio = () => [shot, sound].map((id) => all().find((c) => c.id === id)!.audio.muted);
+    select([shot, sound]);
+    toggleMuted();
+    expect(audio()).toEqual([true, true]);
+    toggleMuted();
+    expect(audio()).toEqual([true, false]);
+    toggleEnabled();
+    expect([shot, sound].map((id) => all().find((c) => c.id === id)!.enabled)).toEqual([false, false]);
+  });
+
+  it('lose a cough: the sound is cut in two places and its middle goes, while the picture runs on', () => {
+    select([sound], 'replace', true);
+    for (const at of [270, 285]) {
+      seek(at);
+      split();
+    }
+    expect([spans('voice'), main().at(-1)]).toEqual([[[240, 270], [270, 285], [285, 360]], [240, 360]]);
+    remove(true);
+    expect([spans('voice'), main().at(-1)]).toEqual([[[240, 270], [285, 360]], [240, 360]]);
+  });
+
+  it('go out of step by a frame when only one of them is nudged', () => {
+    select([sound], 'replace', true);
+    nudge(1);
+    expect([spans('voice'), main().at(-1)]).toEqual([[[241, 361]], [240, 360]]);
+    select([shot, sound]);
+    nudge(2);
+    expect([spans('voice'), main().at(-1)]).toEqual([[[243, 363]], [242, 362]]);
+  });
+
+  it('get a J cut from the key that brings an edge to the playhead', () => {
+    select([shot], 'replace', true);
+    seek(252);
+    extendToPlayhead();
+    expect([main().slice(-2), spans('voice')]).toEqual([[[120, 252], [252, 360]], [[240, 360]]]);
+    // Cut away up to the playhead, the picture leaves its place open, because the sound is still there.
+    seek(264);
+    trimToPlayhead('start');
+    expect([main().slice(-2), spans('voice'), currentFrame()]).toEqual([[[120, 252], [264, 360]], [[240, 360]], 264]);
   });
 });
 

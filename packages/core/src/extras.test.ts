@@ -3,7 +3,8 @@ import { runCommand } from './commands';
 import { makeAsset, makeProject } from './defaults';
 import { describeLibrary, describeSequence, describeSpoken } from './describe';
 import { decodePeaks, encodePeaks } from './peaks';
-import { captionCues, parseSubtitles, toSrt, toVtt } from './subtitles';
+import { subtitleCues } from './subtitleLines';
+import { parseSubtitles, toSrt, toVtt } from './subtitles';
 import { parseTimecode, secondsToFrames, timecode, framesToSeconds, floorFrame } from './time';
 import { writeTimeline } from './timelines/write';
 import type { Project, Transcripts } from './index';
@@ -55,7 +56,7 @@ describe('what the AI reads', () => {
 describe('hand-off files', () => {
   it('writes subtitles other tools can read back', () => {
     const project = sample();
-    const cues = captionCues(Object.values(project.sequences)[0]!);
+    const cues = subtitleCues(project, Object.values(project.sequences)[0]!, transcripts);
     expect(cues.length).toBeGreaterThan(1);
     const back = parseSubtitles(toSrt(cues));
     expect(back.map((c) => c.text)).toEqual(cues.map((c) => c.text));

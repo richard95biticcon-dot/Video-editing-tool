@@ -1,10 +1,10 @@
-export { applyCaptionStyle, captionsIn, setUsualCaptions } from './actions';
+export { applyCaptionStyle, captionsIn, setHeadline, setUsualCaptions } from './actions';
 export { itemEntries, saveEntry, versionEntries } from './menus';
 export { ProjectMenu } from './ProjectMenu';
 export { SaveThis } from './SaveThis';
 export { ShelfWindows } from './ShelfWindows';
 export { useShelf } from './store';
-export { wearsCaptions } from './use';
+export { wearsCaptions, wearsHeadline } from './use';
 export { YourBrands } from './YourBrands';
 export { YourProducts } from './YourProducts';
-export { YourCaptions, YourEffects, YourLooks, YourPieces, YourTitles, useFindsYours } from './Yours';
+export { YourCaptions, YourEffects, YourHeadlines, YourLooks, YourPieces, YourTitles, useFindsYours } from './Yours';

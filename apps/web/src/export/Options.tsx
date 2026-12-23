@@ -8,7 +8,7 @@ import { Button, IconButton, Input, Menu, Row, Segmented, Select, Toggle, type S
 import { Cover } from './Cover';
 import css from './export.module.css';
 import type { Form, OutFile } from './form';
-import { AD_PARTS, FORMATS, FRAME_RATES, NAME_PARTS, SIDES, fits, formatOf, hasCaptions, sizeOf, unavailable, type ExportSettings, type FormatId } from './settings';
+import { AD_PARTS, FORMATS, FRAME_RATES, NAME_PARTS, SIDES, fits, formatOf, hasCaptions, sizeOf, takesFile, unavailable, type ExportSettings, type FormatId } from './settings';
 
 const QUALITY: Record<ExportSettings['quality'], string> = { draft: 'Draft', standard: 'Standard', high: 'High' };
 const PRORES: Record<ExportSettings['quality'], string> = { draft: 'LT', standard: '422', high: '422 HQ' };
@@ -120,18 +120,19 @@ function Every({ form: { settings, files, change } }: { form: Form }) {
   return <Select label="Frame rate" value={String(settings.every)} onChange={(v) => change({ every: Number(v) })} options={options.map((n) => ({ value: String(n), label: own.length === 1 ? `${printRate(own[0]! / n)} a second` : EVERY[n - 1]!, ...(own.length === 1 ? { about: EVERY[n - 1]! } : {}) }))} />;
 }
 
-function Captions({ form: { settings, format, files, change } }: { form: Form }) {
-  if (files.length && !files.some((f) => hasCaptions(f.seq))) return <Row label="Captions"><span className={css.fixed}>There are none{files.length > 1 ? ' in these' : ' in this video'}</span></Row>;
+/** What is said can go beside a video as a file, also when nothing of it is in the picture. */
+function Captions({ form: { settings: { captions }, format, files, change } }: { form: Form }) {
+  const drawn = !files.length || files.some((f) => hasCaptions(f.seq));
+  const beside = takesFile(format) && (!files.length || files.some((f) => f.said));
+  if (!drawn && !beside) return <Row label="Captions"><span className={css.fixed}>There are none{files.length > 1 ? ' in these' : ' in this video'}</span></Row>;
   const options = [
-    { value: 'picture' as const, label: 'In the picture', title: 'Drawn into the picture, always visible (burned in)' },
-    ...(format.part === 'video' && format.id !== 'gif' ? [
-      { value: 'file' as const, label: 'As a file', title: 'As an .srt file beside the video, not in the picture' },
-      { value: 'both' as const, label: 'Both', title: 'In the picture, and as an .srt file beside it' },
-    ] : []),
-    { value: 'none' as const, label: 'None', title: 'Leave them out' },
+    ...(drawn ? [{ value: 'picture' as const, label: 'In the picture', title: 'Drawn into the picture, always visible (burned in)' }] : []),
+    ...(beside ? [{ value: 'file' as const, label: 'As a file', title: 'What is said, in whole lines, as an .srt file beside the video. Viewers switch it on and off' }] : []),
+    ...(drawn && beside ? [{ value: 'both' as const, label: 'Both', title: 'In the picture, and in whole lines as an .srt file beside it' }] : []),
+    { value: 'none' as const, label: 'None', title: drawn ? 'Leave them out' : 'There are none in the picture' },
   ];
-  const value = options.some((o) => o.value === settings.captions) ? settings.captions : 'picture';
-  return <Row label="Captions"><Segmented label="Captions" value={value} onChange={(captions) => change({ captions })} options={options} /></Row>;
+  const wanted = options.some((o) => o.value === captions);
+  return <Row label="Captions"><Segmented label="Captions" value={wanted ? captions : drawn ? 'picture' : captions === 'both' ? 'file' : 'none'} onChange={(next) => change({ captions: next })} options={options} /></Row>;
 }
 
 function Range({ form: { settings, files, change } }: { form: Form }) {

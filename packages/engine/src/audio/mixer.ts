@@ -1,5 +1,5 @@
 /** Mixes a sequence: clips into tracks, tracks into sound groups, and those into the master, with nested sequences as sounds of their own. */
-import { busLoudness, busOf, clipEnd, gainOf, heardTracks, isIdle, soundGroup, talks, transitionDef, transitionWindows, TREATMENT, type Bus, type Clip, type Project, type Sequence, type SoundGroup, type Track } from '@cutroom/core';
+import { busLoudness, busOf, clipEnd, gainOf, heardTracks, isIdle, playedLoudness, soundGroup, spokenLevels, talks, transitionDef, transitionWindows, TREATMENT, type Bus, type Clip, type Project, type Sequence, type SoundGroup, type Track } from '@cutroom/core';
 import { Bleeps } from './bleep';
 import { Ducker, type Talker } from './duck';
 import { Rounds } from './round';
@@ -103,7 +103,7 @@ export class Mixer implements Sound {
       for (const [clip, edge] of edgesOf(track, sounds, fps)) {
         const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
         const sound = sounds.get(clip)!;
-        const measured = { loudness: asset?.loudness, noise: asset?.voice?.noise };
+        const measured = { loudness: playedLoudness(project.assets, clip), noise: asset?.voice?.noise, levels: asset && clip.audio.even ? spokenLevels(project.assets, asset) : undefined };
         const played = repaired(clip, bus);
         const voiceOf = (key: string, heard: Sound): Voice => {
           const known = this.voices.get(key);

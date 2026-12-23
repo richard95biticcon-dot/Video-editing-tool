@@ -37,9 +37,13 @@ const FEEDS = ['instagram', 'tiktok', 'youtube'];
 /** Where the project's videos are headed. */
 export const targetPlatforms = (project: Pick<Project, 'kind' | 'ad'>): string[] => (project.kind === 'ad' ? project.ad.platforms : FEEDS);
 
+/** Whether a video is a clip that was cut from a longer recording in the Clips studio, or another version of one. */
+export const fromMoment = ({ clip }: Pick<Project, 'clip'>, { id, madeFrom }: Pick<Sequence, 'id' | 'madeFrom'>): boolean =>
+  clip.candidates.some(({ sequenceId }) => sequenceId && (sequenceId === id || sequenceId === madeFrom));
+
 /** Whether a video runs as an ad. Unless somebody said so, that is what an ads project holds, but for the clips that were cut from a recording there. */
-export const runsAsAd = ({ kind, clip }: Pick<Project, 'kind' | 'clip'>, { id, runsAs, madeFrom, variant }: Pick<Sequence, 'id' | 'runsAs' | 'madeFrom' | 'variant'>): boolean =>
-  runsAs ? runsAs === 'ad' : !!variant || (kind === 'ad' && !clip.candidates.some(({ sequenceId }) => sequenceId && (sequenceId === id || sequenceId === madeFrom)));
+export const runsAsAd = (project: Pick<Project, 'kind' | 'clip'>, seq: Pick<Sequence, 'id' | 'runsAs' | 'madeFrom' | 'variant'>): boolean =>
+  seq.runsAs ? seq.runsAs === 'ad' : !!seq.variant || (project.kind === 'ad' && !fromMoment(project, seq));
 
 /** Where this one video is headed. */
 export const platformsFor = (project: Pick<Project, 'kind' | 'ad' | 'clip'>, seq: Sequence): string[] => (runsAsAd(project, seq) ? targetPlatforms(project) : FEEDS);

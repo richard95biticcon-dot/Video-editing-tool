@@ -1,10 +1,12 @@
 /** Edits made from what was measured in the sound. */
 import { z } from 'zod';
-import { balance, duckBy, volumeOf, type Change } from '../balance';
+import { balance, duckBy, isBalanced, markBalanced, volumeOf, type Change } from '../balance';
 import { soundsOnCut } from '../cutsound';
+import { heardLong, spokenLevels, unevenIn } from '../levels';
 import { exactFps } from '../time';
 import { removeClip } from '../timeline';
-import { command } from './define';
+import type { Asset, Clip } from '../types';
+import { command, type CommandContext } from './define';
 import { clipFromAsset, putClip, sourceRange } from './edit';
 
 /** What a sequence may be made for: podcasts and television want other levels than feeds, and somebody chose that on purpose. */
@@ -24,27 +26,46 @@ function listChanges(changes: Change[]): string {
   return `${lines.slice(0, 3).join(', ')}${lines.length > 3 ? ` and ${lines.length - 3} more` : ''}`;
 }
 
+/** What it changes that these clips play their recordings evenly from now on. Empty when nothing in them stood out. */
+export function evenedOut({ project, seq }: CommandContext, clips: readonly Clip[]): string {
+  const { passages, louder, most, files } = unevenIn(project.assets, clips, seq.fps);
+  if (!passages) return '';
+  const [what, were] = passages > 1 ? [`${passages} passages`, 'were up to'] : ['a passage', 'was'];
+  return `Evened out ${what} in ${files.length > 1 ? `${files.length} recordings` : `"${files[0]!.name}"`} that ${were} ${most} dB ${louder === passages ? 'louder' : louder ? 'louder or quieter' : 'quieter'} than the rest.`;
+}
+
+/** A voice whose passages cannot be compared, because nobody has listened to what it says. */
+const longWithoutWords = ({ project: { assets }, fps }: CommandContext, clips: readonly Clip[]): Asset | undefined =>
+  heardLong(assets, clips, fps).find((asset) => !asset.hasTranscript && !spokenLevels(assets, asset));
+
 export const soundCommands = [
   command({
     name: 'balance_mix', title: 'Balance the sound', group: 'edit',
     // The copilot has balance_sound, which measures first.
     ai: false,
-    description: 'Sets the volume of everything on the sequence from measured loudness: voices equally loud, music under speech, effects not louder than the voices, and the target loudness of the finished file.',
+    description: 'Sets the volume of everything on the sequence from measured loudness: voices equally loud, passage by passage, music under speech, effects not louder than the voices, and the target loudness of the finished file.',
     input: z.object({
       levels: z.array(z.object({
         clipIds: z.array(z.string()).min(1).describe('Clips that sound alike, such as all pieces of one recording.'),
         loudness: z.number().describe('LUFS, with everything but their volume applied.'),
         loudest: z.number().describe('LUFS of the loudest 0.4 seconds.'),
+        even: z.boolean().optional().describe('Measured with the passages of its recording at one level, so the clips play it like that from now on.'),
       })).min(1).max(5000),
     }),
     run(ctx, { levels }) {
       const { seq } = ctx;
-      const { changes, duck, voices, faint } = balance(ctx.project, seq, levels, exactFps(seq.fps));
+      const { assets } = ctx.project;
+      const { changes, spoken: talking, duck, voices, faint } = balance(ctx.project, seq, levels, exactFps(seq.fps));
       const free = changes.filter(({ track }) => ctx.canEdit(track));
       for (const { clip, by } of free) {
         for (const key of clip.keyframes['audio.volume'] ?? []) key.v = Math.min(12, Math.max(-60, key.v + by));
         clip.audio.volume = Math.min(12, Math.max(-60, clip.audio.volume + by));
       }
+      const ours = talking.flatMap(({ clip, track }) => (ctx.canEdit(track) ? clip : []));
+      const even = new Set(levels.flatMap((level) => (level.even ? level.clipIds : [])));
+      const evened = ours.filter((clip) => even.has(clip.id) && !clip.audio.even);
+      for (const clip of evened) clip.audio.even = true;
+      for (const clip of ours) if (!isBalanced(assets, clip)) markBalanced(assets, clip);
       const making = duck.filter((track) => ctx.canEdit(track));
       for (const track of making) track.duck = { ...track.duck, amount: duckBy(track), enabled: true };
       const target = CHOSEN.includes(seq.loudness) ? seq.loudness : FEEDS;
@@ -54,6 +75,7 @@ export const soundCommands = [
       const of = (group: Change['group']) => free.filter((c) => c.group === group);
       const [spoken, music, effects] = [of('voice'), of('music'), of('effects')];
       const said = [
+        evenedOut(ctx, evened),
         spoken.length ? `${voices > 1 ? 'Voices are equally loud now' : 'Voice'}: ${listChanges(spoken)}.` : '',
         music.length || making.length ? `Music: ${[music.length ? listChanges(music) : '', making.length ? 'goes down while someone speaks' : ''].filter(Boolean).join(', ')}.` : '',
         effects.length ? `Turned down so they do not cover the voice: ${listChanges(effects)}.` : '',
@@ -66,8 +88,10 @@ export const soundCommands = [
         if (said.length) ctx.note(said.join(' '));
         ctx.note(`The finished file comes out at ${target} LUFS.`);
       }
+      const wordless = longWithoutWords(ctx, ours);
+      if (wordless) ctx.note(`Loud and quiet passages in "${wordless.name}" stay, because nobody knows yet what is said in it. ${ctx.actor === 'ai' ? 'Call transcribe for it, then this once more.' : 'Choose "Get the words" in the Transcript, then balance once more.'}`);
       const about = (list: Change[]) => list.map(({ clip, by }) => ({ clipId: clip.id, by: Math.round(by * 10) / 10, volume: Math.round(volumeOf(clip) * 10) / 10 }));
-      return { changed: free.map((c) => c.clip.id), voices: about(spoken), music: about(music), effects: about(effects), duckingOn: making.map((t) => t.name), loudness: target };
+      return { changed: free.map((c) => c.clip.id), evened: evened.map((c) => c.id), voices: about(spoken), music: about(music), effects: about(effects), duckingOn: making.map((t) => t.name), loudness: target };
     },
   }),
 

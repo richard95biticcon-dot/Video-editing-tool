@@ -1,43 +1,92 @@
-/** Tools that let the copilot see: finished frames of the timeline, or moments of a media file. */
-import { clipEnd, exactFps, findClip, secondsToFrames, sequenceDuration, timecode, type Asset, type Project } from '@cutroom/core';
+/** Tools that let the copilot see: finished frames of timelines, or moments of media files. */
+import { clipEnd, exactFps, quote, secondsToFrames, sequenceDuration, type Asset, type Sequence } from '@cutroom/core';
 import { assetSheet, contactSheet } from '@cutroom/engine';
 import { z } from 'zod';
 import { mainColors } from '../../brandkit/colors';
 import { bare, pairsOf } from '../../editor/trim/cut';
 import { ApiFailure, mediaUrl } from '../../lib/api';
+import { plural } from '../../lib/format';
 import { colorAt } from '../../lib/pixels';
 import { getProject, getSequence } from '../../state/project';
 import { fileNumbers, frameNumbers } from '../colors';
 import { pixelsOf } from '../frames';
-import { id, short, tool, type Answer } from './tool';
+import { anyClip, id, sequenceCalled, short, tool, type Answer } from './tool';
 
-/** Big enough to read a caption, small enough that a sheet of twelve stays one ordinary picture. */
+/** Big enough to read a caption, small enough that a sheet of twelve stays one ordinary picture. One of several sheets is less tall. */
 const SHEET = 1500;
+const ONE_OF_SEVERAL = 640;
 
-/** As many columns as make the sheet roughly square, and cells that fill it. */
-export function grid(count: number, aspect: number): { columns: number; cellWidth: number } {
-  const columns = Math.min(count, Math.max(1, Math.round(Math.sqrt(count / aspect))));
-  const rows = Math.ceil(count / columns);
-  return { columns, cellWidth: Math.round(Math.min(SHEET / columns, (SHEET / rows) * aspect, 1000)) };
+/** As many columns as make the single pictures largest. */
+export function grid(count: number, aspect: number, height = SHEET): { columns: number; cellWidth: number } {
+  const wide = (columns: number) => Math.min(SHEET / columns, (height / Math.ceil(count / columns)) * aspect, 1000);
+  const columns = Array.from({ length: count }, (_, i) => i + 1).reduce((best, c) => (wide(c) > wide(best) ? c : best), 1);
+  return { columns, cellWidth: Math.round(wide(columns)) };
 }
-
-const spread = (from: number, to: number, count: number): number[] => Array.from({ length: count }, (_, i) => from + ((to - from) * (i + 0.5)) / count);
 
 const listed = (times: readonly number[], numbers: readonly string[]): string => `\n${numbers.map((line, i) => `${times[i]!.toFixed(2)} s: ${line}.`).join('\n')}`;
 
 /** The last picture before each of these clips and its first one, beside each other. */
 async function cutsSheet(clipIds: readonly string[], signal: AbortSignal): Promise<Answer> {
-  const seq = getSequence();
+  const { seq } = anyClip(clipIds[0]!);
   const pairs = clipIds.flatMap((clipId) => {
     const [pair] = pairsOf(seq, { kind: 'cut', clipId, where: 'start', side: 'both' });
-    if (!pair) throw new ApiFailure('not_found', `There is no clip "${clipId}" on the open sequence.`, undefined, 404);
+    if (!pair) throw new ApiFailure('not_found', `There is no clip "${clipId}" on ${quote(seq.name)}, where the first one is.`, 'Look at the cuts of one sequence at a time.', 404);
     return pair[0].frame < 0 ? [] : [pair];
   });
   if (!pairs.length) throw new ApiFailure('invalid', 'The video begins with this clip, so there is no cut before it.', 'Give clips that follow another one.', 422);
   const { columns, cellWidth } = grid(pairs.length, (2 * seq.width) / seq.height);
-  const picture = await contactSheet({ project: bare(getProject(), pairs), sequenceId: seq.id, mediaUrl, frames: pairs.flat().map((shot) => shot.frame), columns: columns * 2, cellWidth: Math.round(cellWidth / 2), signal });
+  const project = bare({ ...getProject(), activeSequenceId: seq.id }, pairs);
+  const picture = await contactSheet({ project, sequenceId: seq.id, mediaUrl, frames: pairs.flat().map((shot) => shot.frame), columns: columns * 2, cellWidth: Math.round(cellWidth / 2), signal });
   const names = pairs.map(([, { frame, clip }]) => `into "${short(clip!.name, 32)}" at ${(frame / exactFps(seq.fps)).toFixed(2)} s`);
-  return { text: `Two pictures for each cut, the last before it and the first after it, without its transition: ${names.join(', ')}. Left to right, top to bottom.`, pictures: [picture], clipIds: [...clipIds] };
+  return { text: `Two pictures for each cut, the last before it and the first after it, without its transition: ${names.join(', ')}. Left to right, top to bottom.`, pictures: [picture], clipIds: [...clipIds], ...elsewhere(seq) };
+}
+
+const elsewhere = ({ id: sequenceId }: Sequence): { sequenceId?: string } => (sequenceId === getSequence().id ? {} : { sequenceId });
+
+interface Stretch {
+  at?: number[] | undefined;
+  from?: number | undefined;
+  to?: number | undefined;
+  count: number;
+}
+
+/** The moments that were asked for, in something that lasts so many seconds. */
+function momentsOf({ at, from = 0, to = Infinity, count }: Stretch, length: number): number[] {
+  if (at?.length) return at.map((t) => Math.min(t, length));
+  if (from >= length) throw new ApiFailure('invalid', `It lasts only ${length.toFixed(1)} s, so there is nothing from ${from} s on.`, undefined, 422);
+  const stretch = Math.min(to, length) - from;
+  return Array.from({ length: count }, (_, i) => from + (stretch * (i + 0.5)) / count);
+}
+
+interface Drawing {
+  height: number;
+  numbers: boolean;
+  signal: AbortSignal;
+}
+
+interface Sheet {
+  text: string;
+  picture: Blob;
+  at?: number;
+}
+
+async function fileSheet(asset: Asset, stretch: Stretch, { height, numbers, signal }: Drawing): Promise<Sheet> {
+  const still = asset.kind === 'image';
+  const times = still ? [0] : momentsOf(stretch, Math.max(0.01, asset.duration - 0.05));
+  const picture = await assetSheet({ asset, mediaUrl, times, ...grid(times.length, asset.width / asset.height || 1, height), signal });
+  const measured = numbers ? listed(times, await fileNumbers(asset, times, signal)) : '';
+  return { text: `${asset.id} ${quote(asset.name)}${still ? `, ${asset.width}x${asset.height}` : ` at ${times.map((t) => t.toFixed(2)).join(', ')} s of its ${asset.duration.toFixed(1)} s`}.${measured}`, picture };
+}
+
+async function timelineSheet(seq: Sequence, stretch: Stretch, { height, numbers, signal }: Drawing): Promise<Sheet> {
+  const fps = exactFps(seq.fps);
+  const length = sequenceDuration(seq);
+  if (!length) throw new ApiFailure('invalid', `The timeline ${quote(seq.name)} is empty, so there is nothing to look at.`, 'Look at media with assetIds.', 422);
+  const frames = [...new Set(momentsOf(stretch, length / fps).map((t) => Math.min(length - 1, secondsToFrames(t, seq.fps))))];
+  const times = frames.map((f) => f / fps);
+  const picture = await contactSheet({ project: getProject(), sequenceId: seq.id, mediaUrl, frames, ...grid(frames.length, seq.width / seq.height, height), signal });
+  const measured = numbers ? listed(times, await frameNumbers(seq.id, frames, signal)) : '';
+  return { text: `${quote(seq.name)} (${seq.id}) at ${times.map((t) => t.toFixed(2)).join(', ')} s of its ${(length / fps).toFixed(1)} s.${measured}`, picture, at: times[0]! };
 }
 
 /** Pixels around a point that are averaged, and how wide the picture is for that. */
@@ -48,53 +97,57 @@ export const lookingTools = [
   tool({
     name: 'look',
     description:
-      'Shows you frames as pictures. Of the open sequence, exactly as they will be exported, with titles and captions; or of one media file with assetId. Give `at` for exact moments, or from/to and count to spread frames over a stretch. Use it to learn what footage shows, to choose the best moment, to place something beside a face or product, and to check your own work. With `numbers` it also measures brightness, colour cast, colourfulness and skin, to judge exposure and white balance and whether shots match.',
+      'Shows you frames as pictures: of the open sequence, or of others without opening them (sequenceIds), exactly as they will be exported, with titles and captions; or of files in the library (assetIds), several at once. Give `at` for exact moments, or from/to and count to spread frames over a stretch. Use it to learn what footage shows, to choose the best moment, to place something beside a face or product, to compare versions, and to check your own work. With `numbers` it also measures brightness, colour cast, colourfulness and skin, to judge exposure and white balance and whether shots match.',
     input: z.object({
-      assetId: id.optional().describe('A video or image from the library. Times are then seconds in that file.'),
-      clipId: id.optional().describe('Look at the stretch of the timeline this clip covers.'),
+      sequenceIds: z.array(id).min(1).max(8).optional().describe('Left out: the open one.'),
+      assetIds: z.array(id).min(1).max(10).optional().describe('Videos or images from the library. Times are then seconds in the file.'),
+      clipId: id.optional().describe('Look at the stretch of its timeline this clip covers.'),
       at: z.array(z.number().min(0)).max(24).optional().describe('Seconds.'),
       from: z.number().min(0).optional(),
       to: z.number().min(0).optional(),
-      count: z.number().int().min(1).max(24).optional().describe('How many frames between from and to. Left out: 9, or 3 for a clip.'),
+      count: z.number().int().min(1).max(24).optional().describe('How many frames of each between from and to. Left out: 9, or 3 to 5 for a clip and for each of several.'),
       cuts: z.array(id).min(1).max(12).optional().describe('Clip ids instead of times: shows the last picture before and the first picture of each of these clips side by side, to judge where a cut sits before and after trimming.'),
       numbers: z.boolean().default(false).describe('Also what every frame measures. On the timeline titles and captions count too, so give moments without them.'),
     }),
-    title({ assetId, clipId, at, cuts }) {
+    title({ assetIds, sequenceIds, clipId, at, cuts }) {
       if (cuts) return cuts.length === 1 ? 'Looking at a cut' : `Looking at ${cuts.length} cuts`;
-      if (assetId) return `Looking at "${short(getProject().assets[assetId]?.name ?? 'a file', 32)}"`;
+      if (assetIds) return assetIds.length === 1 ? `Looking at "${short(getProject().assets[assetIds[0]!]?.name ?? 'a file', 32)}"` : `Looking at ${assetIds.length} files`;
       if (clipId) return 'Looking at a clip';
+      if (sequenceIds && sequenceIds.length > 1) return `Looking at ${plural(sequenceIds.length, 'video')}`;
       return at?.length === 1 ? `Looking at ${at[0]!.toFixed(1)} s` : 'Looking at the video';
     },
-    async run({ assetId, clipId, at, from, to, count = clipId ? 3 : 9, cuts, numbers }, { signal }) {
+    async run({ assetIds = [], sequenceIds, clipId, at, from, to, count, cuts, numbers }, { signal }) {
       if (cuts) return cutsSheet(cuts, signal);
-      const project = getProject();
-      if (assetId) {
-        const asset = project.assets[assetId];
+      const files = assetIds.map((assetId) => {
+        const asset = getProject().assets[assetId];
         if (!asset) throw new ApiFailure('not_found', `There is no media "${assetId}".`, undefined, 404);
-        const times = asset.kind === 'image' ? [0] : (at?.length ? at : spread(from ?? 0, Math.min(to ?? asset.duration, asset.duration), count)).map((t) => Math.min(t, Math.max(0, asset.duration - 0.05)));
-        const picture = await assetSheet({ asset, mediaUrl, times, ...grid(times.length, asset.width / asset.height || 1), signal });
-        const measured = numbers ? listed(times, await fileNumbers(asset, times, signal)) : '';
-        return { text: (asset.kind === 'image' ? `"${asset.name}", ${asset.width}x${asset.height}.` : `"${asset.name}" at ${times.map((t) => t.toFixed(1)).join(', ')} s, left to right, top to bottom.`) + measured, pictures: [picture] };
+        return asset;
+      });
+      const covered = clipId === undefined ? undefined : anyClip(clipId);
+      const seqs = covered ? [covered.seq] : sequenceIds ? sequenceIds.map(sequenceCalled) : files.length ? [] : [getSequence()];
+      const several = files.length + seqs.length > 1;
+      const drawing = { height: several ? ONE_OF_SEVERAL : SHEET, numbers, signal };
+      const sheets: Sheet[] = [];
+      // One after the other: each of them needs the graphics card for itself.
+      for (const file of files) sheets.push(await fileSheet(file, { at, from, to, count: count ?? (several ? 4 : 9) }, drawing));
+      for (const seq of seqs) {
+        const edge = (frame: number | undefined) => (frame === undefined ? undefined : frame / exactFps(seq.fps));
+        const stretch = { at, from: from ?? edge(covered?.clip.start), to: to ?? edge(covered && clipEnd(covered.clip)), count: count ?? (covered ? 3 : several ? 5 : 9) };
+        sheets.push(await timelineSheet(seq, stretch, drawing));
       }
-      const seq = getSequence();
-      const fps = exactFps(seq.fps);
-      const length = sequenceDuration(seq);
-      if (!length) throw new ApiFailure('invalid', 'The timeline is empty, so there is nothing to look at.', 'Look at media with assetId.', 422);
-      const clip = clipId ? findClip(seq, clipId)?.clip : undefined;
-      if (clipId && !clip) throw new ApiFailure('not_found', `There is no clip "${clipId}" on the open sequence.`, undefined, 404);
-      const start = from ?? (clip ? clip.start / fps : 0);
-      const end = to ?? (clip ? clipEnd(clip) / fps : length / fps);
-      const times = at?.length ? at : spread(start, Math.min(end, length / fps), count);
-      const frames = [...new Set(times.map((t) => Math.min(length - 1, secondsToFrames(t, seq.fps))))];
-      const picture = await contactSheet({ project, sequenceId: seq.id, mediaUrl, frames, ...grid(frames.length, seq.width / seq.height), signal });
-      const measured = numbers ? listed(frames.map((f) => f / fps), await frameNumbers(frames, signal)) : '';
-      return { text: `"${seq.name}" at ${frames.map((f) => `${(f / fps).toFixed(2)} s (${timecode(f, seq.fps)})`).join(', ')}, left to right, top to bottom.${measured}`, pictures: [picture], at: frames[0]! / fps, ...(clip ? { clipIds: [clip.id] } : {}) };
+      const only = several ? undefined : seqs[0];
+      return {
+        text: `${sheets.map(({ text }, i) => (several ? `Picture ${i + 1}: ${text}` : text)).join('\n')} Left to right, top to bottom.`,
+        pictures: sheets.map((s) => s.picture),
+        ...(only ? { at: sheets[0]!.at!, ...elsewhere(only) } : {}),
+        ...(covered ? { clipIds: [covered.clip.id] } : {}),
+      };
     },
   }),
   tool({
     name: 'read_colors',
     description:
-      'Reads colours of a video or picture as they are in the file, before grading: at points you give, and the main ones of the whole frame. For a colour that has to stay (set_color keep), a green screen (set_clip key), or what a product really looks like, from its own picture. Look at the file first to know where the thing is.',
+      'Reads the colours of a video, a picture, a logo or a product photo as they are in the file, before grading: at points you give, and the main ones of the whole frame. For the colours of a brand from its logo (set_brand), a colour that has to stay (set_color keep), a green screen (set_clip key), or what a product really looks like, from its own picture. Look at the file first to know where the thing is.',
     input: z.object({
       assetId: id,
       at: z.number().min(0).default(0).describe('Seconds in the file.'),

@@ -3,7 +3,7 @@ import type { Capability } from './api';
 import { UNSPACED } from './captions';
 import type { Transcripts } from './commands/define';
 import { takesOfLines } from './recorded';
-import { allClips, sourceSpan, type ClipLocation } from './timeline';
+import { allClips, clipEnd, sourceSpan, type ClipLocation } from './timeline';
 import type { Asset, Clip, ClipTake, Sequence } from './types';
 
 type Files = Readonly<Record<string, Asset>>;
@@ -170,6 +170,22 @@ export function soundsOf(seq: Sequence, assets: Files, clip: Clip): ClipLocation
   if (!recording || !clip.linkId) return [];
   const origin = originOf(assets, recording).id;
   return allClips(seq).filter(({ clip: c }) => c.id !== clip.id && c.kind === 'audio' && c.linkId === clip.linkId && assets[c.assetId ?? ''] && originOf(assets, assets[c.assetId!]!).id === origin);
+}
+
+/** The shot of which a sound was taken off. */
+export function shotOfSound(seq: Sequence, sound: Clip): Clip | undefined {
+  return sound.linkId === undefined ? undefined : seq.tracks.flatMap((t) => (t.kind === 'video' ? t.clips : [])).find((c) => c.linkId === sound.linkId && c.kind === 'video');
+}
+
+/** Whether a shot is heard itself, and not through a clip of its sound beside it. */
+export const soundWithin = (clip: Clip, assets: Files): boolean => clip.kind === 'video' && !clip.audio.muted && !!assets[clip.assetId ?? '']?.hasAudio;
+
+/** How many frames the sound changes before the picture does where two shots meet. Below 0 it changes after it. */
+export function soundLead(seq: Sequence, assets: Files, before: Clip | null, after: Clip | null): number {
+  const [next] = after ? soundsOf(seq, assets, after).filter(({ clip }) => clip.start < clipEnd(after)).sort((a, b) => a.clip.start - b.clip.start) : [];
+  if (after && next) return after.start - next.clip.start;
+  const last = before && soundsOf(seq, assets, before).filter(({ clip }) => clipEnd(clip) > before.start).sort((a, b) => clipEnd(b.clip) - clipEnd(a.clip))[0];
+  return before && last ? clipEnd(before) - clipEnd(last.clip) : 0;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

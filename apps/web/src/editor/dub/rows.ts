@@ -17,6 +17,9 @@ export interface LineRow extends Wording {
 
 const numbered = (rows: readonly Omit<LineRow, 'id'>[]): LineRow[] => rows.map((row, i) => ({ ...row, id: String(i + 1) }));
 
+/** What is said in the row with this key. Nothing for one that is written. */
+export const saidIn = (key: string): string | undefined => /^said \d+ ([\s\S]*)$/.exec(key)?.[1];
+
 /** Everything that is said and written on a timeline. */
 export function rowsOf(project: Project, seq: Sequence, transcripts: Transcripts): LineRow[] {
   const seen = new Map<string, number>();

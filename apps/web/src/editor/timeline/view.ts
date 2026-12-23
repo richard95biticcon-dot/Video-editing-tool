@@ -22,10 +22,30 @@ export const useDragUi = create<DragUi>(() => ({ guide: null, hint: null, ghost:
 export const clearDragUi = (): void => useDragUi.setState({ guide: null, hint: null, ghost: null, marquee: null, zone: null });
 
 let scroller: HTMLElement | null = null;
-export const setScroller = (element: HTMLElement | null): void => {
+let held = false;
+/** Takes the element of the timeline, until the returned function is called. */
+export function attachScroller(element: HTMLElement): () => void {
   scroller = element;
-};
+  const press = () => {
+    held = true;
+  };
+  const release = () => {
+    held = false;
+  };
+  element.addEventListener('pointerdown', press, true);
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  return () => {
+    element.removeEventListener('pointerdown', press, true);
+    window.removeEventListener('pointerup', release);
+    window.removeEventListener('pointercancel', release);
+    scroller = null;
+    held = false;
+  };
+}
 export const getScroller = (): HTMLElement | null => scroller;
+/** Somebody has a hand on the timeline, and sees what happens there. */
+export const isHeld = (): boolean => held;
 
 export const ppf = (): number => pxPerFrame(useView.getState().zoom, getSequence().fps);
 

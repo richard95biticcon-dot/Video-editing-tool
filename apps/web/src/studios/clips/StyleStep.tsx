@@ -1,23 +1,24 @@
-import { givenBy, type Asset, type ClipCandidate, type ClipRecipe } from '@cutroom/core';
+import { captionPreset, captionsFor, clipsThatDiffer, givenBy, headlineOf, type Asset, type CaptionStyle, type ClipCandidate, type ClipRecipe, type CommandInput, type Sequence } from '@cutroom/core';
 import { getPlacement } from '@cutroom/core/marketing';
 import { ChevronLeft, ChevronRight, CircleAlert, Palette, ScanFace } from 'lucide-react';
-import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { UsualCaptions } from '../../editor/panels/captions/UsualCaptions';
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AssetSlot } from '../../kit';
 import { cx, plural } from '../../lib/format';
 import { listen } from '../../lib/shortcuts';
+import { setHeadline, setUsualCaptions } from '../../shelf';
 import { useApp } from '../../state/app';
 import { endLive, getProject, liveEdit, run, useProject, useProjectStore } from '../../state/project';
 import { Button, ColorField, Empty, IconButton, Progress, Segmented, SliderNumber, Switch, Tip } from '../../ui';
 import { AppButtons, APPS, type AppId } from './AppButtons';
 import { CameraPart, lookForCamera } from './CameraPart';
-import { findPeople, lookAt, makeClips, needsCamera, needsFaces, shortfalls, useProducing } from './produce';
+import { BrandLine, CaptionLooks, handOn, HeadlineLooks, type HeadlineEdit } from './looks';
+import { findPeople, lookAt, makeClips, needsCamera, needsFaces, shortfalls, useProducing, type Preview } from './produce';
 import { Screen, ScreenBar, toggleScreen } from './Screen';
-import { goTo } from './state';
+import { goTo, setClips, useClips } from './state';
 import css from './style.module.css';
 import { WhoRow } from './WhoSpeaks';
 
-const set =(recipe: Partial<ClipRecipe>): void => void run('set_clip_settings', { recipe });
+const set = (recipe: Partial<ClipRecipe>): void => void run('set_clip_settings', { recipe });
 
 const SHAPES: { value: ClipRecipe['aspect']; label: string; about: string }[] = [
   { value: '9:16', label: 'Vertical', about: 'TikTok, Reels, Shorts' }, { value: '4:5', label: 'Portrait', about: 'Facebook, LinkedIn' },
@@ -44,25 +45,64 @@ export function StyleStep() {
     return <Empty icon={<Palette size={24} strokeWidth={1.6} />} title="Keep a moment first." actions={<Button variant="primary" onClick={() => goTo('moments')}>To the moments</Button>}>The style is shown on one of your own moments, so you see what you get.</Empty>;
   }
   const step = (by: 1 | -1) => setChosen(list[(list.indexOf(moment) + by + list.length) % list.length]!.id);
+  return <Styled asset={asset} moment={moment} moments={list} onStep={step} />;
+}
+
+interface StyledProps {
+  asset: Asset;
+  moment: ClipCandidate;
+  moments: ClipCandidate[];
+}
+
+/** The settings on the left, and what they make of one moment on the right. */
+function Styled({ onStep, ...props }: StyledProps & { onStep: (by: 1 | -1) => void }) {
+  const project = useProject((p) => p);
+  const transcripts = useProjectStore((s) => s.transcripts);
+  const { moment, moments } = props;
+  // Rebuilt from scratch on every change of the recipe, a moment later when a slider is being dragged.
+  const { clip, assets, brand, fixes } = useDeferredValue(project);
+  const shown = useMemo(() => lookAt(project, transcripts, moment.id), [clip.recipe, moment, assets, brand, fixes, transcripts]);
   return (
     <div className={css.style}>
-      <Recipe asset={asset} moment={moment} moments={list} />
-      <Stage moment={moment} place={list.indexOf(moment) + 1} of={list.length} onStep={step} />
+      <div className={css.recipe}>
+        <Recipe {...props} seen={shown.look?.project.sequences[shown.look.sequenceId]} />
+        <Differing />
+      </div>
+      <Stage moment={moment} shown={shown} place={moments.indexOf(moment) + 1} of={moments.length} onStep={onStep} />
     </div>
   );
 }
 
-function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidate; moments: ClipCandidate[] }) {
+/** Finished clips do not follow the style by themselves, because somebody may have changed one on purpose. Its place is outside of the fields, which would move under the pointer otherwise. */
+function Differing() {
+  const project = useProject((p) => p);
+  const others = useMemo(() => clipsThatDiffer(project).length, [project.clip, project.brand, project.sequences, project.assets]);
+  if (!others) return null;
+  return (
+    <p className={css.differing} role="status">
+      {plural(others, 'finished clip has', 'finished clips have')} other captions or another headline.
+      <Button size="sm" title="Captions and headline only. Words and cuts stay as they are, and undo takes it back." onClick={() => handOn()}>Give {others === 1 ? 'it' : 'them'} this look</Button>
+    </p>
+  );
+}
+
+function Recipe({ asset, moment, moments, seen }: StyledProps & { seen: Sequence | undefined }) {
   const recipe = useProject((p) => p.clip.recipe);
-  const { aspect, layout, both = true, captions, headline, removeSilences, silenceSeconds, removeFillers, punchIns, smoothJumps = false, progressBar, pace = 1 } = recipe;
+  const brand = useProject((p) => p.brand);
+  const { aspect, layout, both = true, captions, headline, headlineLook = {}, removeSilences, silenceSeconds, removeFillers, punchIns, smoothJumps = false, progressBar, pace = 1 } = recipe;
   const words = useMemo(() => moment.hookLine.split(/\s+/).filter(Boolean).slice(0, 10), [moment.hookLine]);
+  const style = useMemo(() => captionsFor(recipe, brand), [recipe, brand]);
+  const usualY = captionPreset(style.preset).y;
   const onlySound = asset.kind === 'audio';
   const choose = (next: ClipRecipe['layout']) => {
     set({ layout: next });
     if (next === 'screen' && moments.some((m) => needsCamera(getProject(), m))) void lookForCamera(moments);
   };
+  const ready = (preset: string) => run('set_usual_captions', { where: ['clips'], preset });
+  const restyle = (change: Partial<CaptionStyle>) => ({ where: ['clips'], style: change }) satisfies CommandInput<'set_usual_captions'>;
+  const headlines = (change: HeadlineEdit) => ({ recipe: { headlineLook: change } }) satisfies CommandInput<'set_clip_settings'>;
   return (
-    <section className={css.recipe} aria-label="Recipe for every clip">
+    <section aria-label="Recipe for every clip">
       <Part title="Shape">
         <div className={css.tiles} role="radiogroup" aria-label="Shape">
           {SHAPES.map((s) => (
@@ -90,10 +130,24 @@ function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidat
           {(layout === 'follow' || layout === 'split') && <WhoRow asset={asset} />}
         </Part>
       )}
+      <Part title="Your brand"><BrandLine /></Part>
       <Part title="Captions" on={captions} onToggle={(value) => set({ captions: value })}>
-        {captions && <UsualCaptions where="clips" choice={recipe} words={words.length > 2 ? words : ['this', 'is', 'how', 'it', 'looks']} />}
+        {captions && (
+          <CaptionLooks
+            usual style={style} y={seen?.tracks.find((t) => t.captionStyle)?.captionStyle?.y ?? style.y} free={style.y === usualY} words={words.length > 2 ? words : ['this', 'is', 'how', 'it', 'looks']}
+            onChange={(change) => liveEdit(`captions ${Object.keys(change).join()}`, [{ name: 'set_usual_captions', input: restyle(change) }])} onWords={(maxWords) => run('set_usual_captions', restyle({ maxWords }))}
+            onFree={() => run('set_usual_captions', restyle({ y: usualY }))} onPreset={ready} onReset={() => ready(style.preset)} onSaved={(item) => void setUsualCaptions(item, 'clips')}
+          />
+        )}
       </Part>
-      <Part title="Headline" on={headline} onToggle={(value) => set({ headline: value })} about={`On screen ${onlySound ? 'all the time' : 'for the first four seconds'}. Each moment has its own.`} />
+      <Part title="Headline" on={headline} onToggle={(value) => set({ headline: value })} about="What the clip is about, at the top. Every moment has words of its own.">
+        {headline && (
+          <HeadlineLooks
+            look={headlineLook} words={moment.headline || moment.title} y={(seen && headlineOf(seen)?.transform.y) ?? headlineLook.y ?? -0.29} onlySound={onlySound}
+            onChange={(change, live) => (live ? liveEdit(`headline ${live}`, [{ name: 'set_clip_settings', input: headlines(change) }]) : run('set_clip_settings', headlines(change)))} onSaved={(item) => void setHeadline(item, 'clips')}
+          />
+        )}
+      </Part>
       <Part title="Cut out long pauses" on={removeSilences} onToggle={(value) => set({ removeSilences: value })} about="Laughs and cheers stay.">
         {removeSilences && (
           <div className={css.slider}>
@@ -134,8 +188,15 @@ function SoundPicture({ recipe: { backdropAssetId = null, backdropColor, wave = 
 }
 
 function Part({ title, on, onToggle, about, children }: { title: string; on?: boolean; onToggle?: (on: boolean) => void; about?: string; children?: ReactNode }) {
+  const wanted = useClips((s) => s.part === title);
+  const here = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!wanted) return;
+    here.current?.scrollIntoView({ block: 'start' });
+    setClips({ part: null });
+  }, [wanted]);
   return (
-    <section className={css.part}>
+    <section ref={here} className={css.part}>
       {onToggle ? <label><h3>{title}</h3><Switch label={title} checked={!!on} onChange={onToggle} /></label> : <header><h3>{title}</h3></header>}
       {about && <p className={css.note}>{about}</p>}
       {children}
@@ -195,14 +256,10 @@ function lengthNote(seconds: number): { text: string; odd: boolean } {
   return { text: seconds < judged[0]!.from ? `Short. ${judged[0]!.from} seconds and more tends to do better.` : `Long. Up to ${Math.max(...judged.map((j) => j.to))} seconds tends to do better.`, odd: true };
 }
 
-function Stage({ moment, place, of, onStep }: { moment: ClipCandidate; place: number; of: number; onStep: (by: 1 | -1) => void }) {
+function Stage({ moment, shown: { look, seconds, notes }, place, of, onStep }: { moment: ClipCandidate; shown: Preview; place: number; of: number; onStep: (by: 1 | -1) => void }) {
   const project = useProject((p) => p);
-  const transcripts = useProjectStore((s) => s.transcripts);
-  // Rebuilt from scratch on every change of the recipe, a moment later when a slider is being dragged.
-  const { clip, assets, brand, fixes } = useDeferredValue(project);
   const [app, setApp] = useState<AppId | 'none'>('tiktok');
-  const { look, seconds, notes } = useMemo(() => lookAt(project, transcripts, moment.id), [clip.recipe, moment, assets, brand, fixes, transcripts]);
-  const tall = clip.recipe.aspect === '9:16';
+  const tall = project.clip.recipe.aspect === '9:16';
   const length = lengthNote(seconds);
   const before = moment.end - moment.start + (moment.opening ? moment.opening.end - moment.opening.start : 0);
   useEffect(() => listen([{ id: 'edit.play', run: toggleScreen }]), []);
@@ -211,8 +268,7 @@ function Stage({ moment, place, of, onStep }: { moment: ClipCandidate; place: nu
     <section className={css.stage} aria-label="Preview">
       <header>
         <IconButton label="Previous moment" icon={<ChevronLeft size={15} />} disabled={of < 2} onClick={() => onStep(-1)} />
-        <h2 title={moment.title}>{moment.title}</h2>
-        <small>{of > 1 && `${place} of ${of}`}</small>
+        <div><h2 title={moment.title}>{moment.title}</h2>{of > 1 && <small>{place} of {of}</small>}</div>
         <IconButton label="Next moment" icon={<ChevronRight size={15} />} disabled={of < 2} onClick={() => onStep(1)} />
       </header>
       {look ? (

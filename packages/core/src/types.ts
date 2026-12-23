@@ -134,6 +134,8 @@ export interface Asset {
   repeats?: Repeats;
   /** How a voice was recorded, for Studio voice. */
   voice?: VoiceSound;
+  /** Everything that is said in it, divided by how loud it is. Empty when it is equally loud throughout. */
+  levels?: SpokenLevel[];
   /** Subject position over time for auto-reframe, normalised 0..1 in the frame. */
   faces?: FaceTrack;
   ai?: GenerationInfo;
@@ -318,6 +320,14 @@ export interface VoiceSound {
   /** Quiet and loud words. */
   quiet: number;
   loud: number;
+}
+
+/** A passage of a recording that is spoken at one loudness, in seconds of the file. */
+export interface SpokenLevel {
+  from: number;
+  to: number;
+  /** Decibels that bring it to the usual loudness of the recording. */
+  by: number;
 }
 
 export interface Bin {
@@ -781,6 +791,10 @@ export interface ClipAudio {
   deReverb?: number;
   /** Less of the steady noise that was measured in the recording (`Asset.voice`), 0..1: 24 dB at 1. */
   deNoise?: number;
+  /** Every passage of the recording is brought to its usual loudness (`Asset.levels`), before anything else is done to the sound. */
+  even?: boolean;
+  /** The volume that "Balance everything" has set, and the recording it did that for. As long as both are the same, nothing else that sets volumes by itself changes it. */
+  balanced?: { assetId: string; volume: number };
   /** Studio voice is on: what it set, what was there before, and the recording it listened to. */
   studio?: { assetId: string; set: StudioSettings; before: StudioSettings };
   /** The volume at which it only lies under a voice that speaks for it, as with an interpreter. What is said here counts again once it is turned up past that. */
@@ -788,7 +802,7 @@ export interface ClipAudio {
 }
 
 /** Everything Studio voice sets. */
-export type StudioSettings = Required<Pick<ClipAudio, 'highpass' | 'deHum' | 'humHz' | 'deNoise' | 'deReverb' | 'deEss' | 'compress' | 'volume'>>;
+export type StudioSettings = Required<Pick<ClipAudio, 'highpass' | 'deHum' | 'humHz' | 'deNoise' | 'deReverb' | 'deEss' | 'compress' | 'volume'>> & Pick<ClipAudio, 'even'>;
 
 export interface Ducking {
   enabled: boolean;
@@ -884,6 +898,11 @@ export interface Clip {
    * itself, when its words, its frame or the captions change. See commands/stage.ts.
    */
   seat?: { x: number; y: number; scale: number; width?: number; size?: number };
+  /**
+   * Only on the headline of a clip cut from a recording: the height the app found for it where one picture fills the frame. One that stands
+   * anywhere else was moved by somebody and stays there. See commands/seam.ts.
+   */
+  headlineAt?: number;
 
   /** Clips sharing a linkId move, trim and split together (picture and its detached sound). */
   linkId?: string;
@@ -966,8 +985,11 @@ export interface Track {
   /** The sound group it plays into, when somebody chose one. Left out, that is the one for what lies on it. */
   bus?: string;
   captionStyle?: CaptionStyle;
-  /** Where the look of the captions has them, and where they were put instead to be clear of faces. While they still stand there, nobody has chosen another place. */
-  captionSeat?: { wish: number; y: number };
+  /**
+   * Where the look of the captions has them, and where they were put instead to be clear of faces. While they still stand there, nobody has chosen
+   * another place. `kept`: somebody chose the place in the look itself, so they stay there, also in front of a face.
+   */
+  captionSeat?: { wish: number; y: number; kept?: true };
 }
 
 /**
@@ -1053,7 +1075,12 @@ export interface Built {
   /** It holds work that was done in another timeline. Taking that over again loses nothing, making it from the plan does. */
   handed?: true;
   from?: BuiltFrom;
+  /** Only on a clip that was cut from a recording: the part of it that it shows, and what somebody has changed since. See clipWork.ts. */
+  clip?: { moment: string; work: ClipWork[] };
 }
+
+/** What can be somebody's work on a clip that the app has made. What they have added is seen on the timeline. */
+export type ClipWork = 'cuts' | 'framing' | 'colour' | 'sound' | 'headline' | 'captions' | 'words';
 
 export interface PostText {
   title: string;
@@ -1079,6 +1106,8 @@ export interface Sequence {
   background: string;
   /** Video tracks are stacked in array order, first = bottom. Audio tracks follow in display order. */
   tracks: Track[];
+  /** Nobody has chosen its shape and rate yet, so it takes those of its first shot. See commands/firstShot.ts. */
+  asShot?: true;
   /** The main track never has a hole: it closes up after every edit. See closed.ts. */
   closedUp?: boolean;
   markers: Marker[];
@@ -1182,6 +1211,20 @@ export interface CaptionChoice {
   captionPreset: string;
   /** A look of its own. It goes before the preset, which then only says what it began as. */
   captionStyle?: CaptionStyle;
+}
+
+/** How the headline of a clip looks, where it stands and how long it stays. What is left out goes by the brand kit and by the picture. See headlines.ts. */
+export interface HeadlineLook {
+  /** One of the ready-made looks. Left out: the one that suits the brand kit. */
+  look?: string;
+  /** Letters and movement of its own, such as those of a saved title. They go before the ready-made look. */
+  own?: Pick<SavedTitle, 'width' | 'style' | 'in' | 'out' | 'loop'>;
+  /** Pixels of a frame whose short side is 1080. Long headlines are set smaller than that. */
+  size?: number;
+  /** Its middle, as a fraction of the frame from the centre. Left out: near the top, clear of faces. */
+  y?: number;
+  /** Seconds it is shown. Null: to the end. Left out: the first four. */
+  seconds?: number | null;
 }
 
 export interface BrandKit extends CaptionChoice {
@@ -1436,6 +1479,7 @@ export interface ClipRecipe extends CaptionChoice {
   camera?: Partial<Pick<CameraScreen, 'side' | 'share' | 'screen'>>;
   captions: boolean;
   headline: boolean;
+  headlineLook?: HeadlineLook;
   removeSilences: boolean;
   /** Pauses longer than this are cut, seconds. */
   silenceSeconds: number;

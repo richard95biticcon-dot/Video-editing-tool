@@ -8,8 +8,11 @@ import { totalScore } from '../marketing/clips';
 import { correctedWords, lineFrom, snapToSentences } from '../transcripts';
 import type { AdHook, AdScript, ClipCandidate, Project, ScriptBeat, Transcript } from '../types';
 import { listenerFirst, whoIsIn } from '../who';
+import { finishedClips } from './clipLook';
 import { command, CommandError, type CommandContext } from './define';
+import { changeHeadline, followMoment, headlineChange } from './headline';
 import { cameraLook } from './pieces';
+import { within } from './scenes';
 import { beat as beatRole, hex } from './schemas';
 
 const awareness = z.enum(['unaware', 'problem', 'solution', 'product', 'most']).describe('How much the viewer already knows, coldest to warmest.');
@@ -54,6 +57,8 @@ const hookInput = z.object({
   verbal: text(600).describe('The spoken opening line.'),
   onScreen: text(200).default('').describe('Text on screen in the first second; complements the line, does not repeat it.'),
   visual: text(1000).default('').describe('What frame one shows.'),
+  assetId: z.string().nullable().default(null).describe('The video or picture it opens on. null: the first shot of the script.'),
+  sourceIn: z.number().min(0).default(0).describe('Where that begins in the file, seconds.'),
   shotId: z.string().nullable().default(null),
   score: z.number().min(0).max(100).nullable().default(null),
   scoreNote: text(600).default(''),
@@ -173,7 +178,7 @@ export const studioCommands = [
   command({
     name: 'add_angles', title: 'Add angles', group: 'ads',
     description: 'Adds selling angles: the one argument an ad makes. Ground each in the product\'s real proof.',
-    input: z.object({ angles: z.array(z.object({ patternId: z.string(), title: text(200), premise: text(1500), audienceId: z.string().nullable().default(null), awareness: awareness.default('problem'), proof: text(1000).default(''), picked: z.boolean().default(false) })).min(1).max(30), replace: z.boolean().default(false).describe('Drops existing angles that were not picked.') }),
+    input: z.object({ angles: z.array(z.object({ patternId: z.string().default('custom').describe('Its id in get_craft angles, when it is one of those.'), title: text(200), premise: text(1500), audienceId: z.string().nullable().default(null), awareness: awareness.default('problem'), proof: text(1000).default(''), picked: z.boolean().default(false) })).min(1).max(30), replace: z.boolean().default(false).describe('Drops existing angles that were not picked.') }),
     run(ctx, input) {
       const { ad } = ctx.project;
       if (input.replace) ad.angles = ad.angles.filter((a) => a.picked);
@@ -189,7 +194,7 @@ export const studioCommands = [
     input: z.object({ angleId: z.string(), title: text(200).optional(), premise: text(1500).optional(), proof: text(1000).optional(), awareness: awareness.optional(), audienceId: z.string().nullable().optional(), picked: z.boolean().optional() }),
     run(ctx, { angleId, ...v }) {
       const angle = ctx.project.ad.angles.find((a) => a.id === angleId);
-      if (!angle) throw new CommandError(`No angle "${angleId}".`);
+      if (!angle) throw new CommandError(`No angle "${angleId}".`, `Angles: ${ctx.project.ad.angles.map((a) => a.id).join(', ') || 'none yet; use add_angles'}.`);
       merge(angle, v);
       return { angleId };
     },
@@ -202,7 +207,8 @@ export const studioCommands = [
     run(ctx, input) {
       const { ad } = ctx.project;
       if (input.replace) ad.hooks = ad.hooks.filter((h) => h.picked);
-      const added: AdHook[] = input.hooks.map((h) => ({ ...h, id: ctx.newId('hok'), assetId: null, sourceIn: 0, voAssetId: null, jobId: null, origin: ctx.actor }));
+      for (const { assetId } of input.hooks) if (assetId) ctx.asset(assetId);
+      const added: AdHook[] = input.hooks.map((h) => ({ ...h, id: ctx.newId('hok'), voAssetId: null, jobId: null, origin: ctx.actor }));
       ad.hooks.push(...added);
       return { hooks: added.map((h) => ({ id: h.id, verbal: h.verbal })) };
     },
@@ -254,7 +260,7 @@ export const studioCommands = [
 
   command({
     name: 'set_script', title: 'Edit script', group: 'ads',
-    description: 'Renames a script or replaces all of its beats.',
+    description: 'Renames a script or replaces all of its beats by new ones, which have no voice yet. set_beat changes one and keeps the rest.',
     input: z.object({ scriptId: z.string(), title: text(200).optional(), angleId: z.string().nullable().optional(), structureId: z.string().optional(), beats: z.array(beatInput).min(1).max(40).optional() }),
     run(ctx, { scriptId, beats, ...v }) {
       const s = script(ctx, scriptId);
@@ -284,7 +290,7 @@ export const studioCommands = [
 
   command({
     name: 'edit_beats', title: 'Rearrange beats', group: 'ads',
-    description: 'Adds, removes or reorders beats in a script.',
+    description: 'Adds, removes or reorders beats in a script. What one says or shows, and how long it is, is changed with set_beat.',
     input: z.object({ scriptId: z.string(), add: beatInput.extend({ index: z.number().int().min(0).optional() }).optional(), remove: z.array(z.string()).optional(), order: z.array(z.string()).optional().describe('Every beat id in the new order.') }),
     run(ctx, input) {
       const s = script(ctx, input.scriptId);
@@ -330,7 +336,7 @@ export const studioCommands = [
         aspect: z.enum(['9:16', '1:1', '4:5', '16:9']), layout: z.enum(['follow', 'fill', 'blur', 'split', 'letterbox', 'screen']).describe('follow: whoever speaks fills the frame. split: two people above each other in every shot that shows both, and whoever is filmed alone fills the frame. screen: for a screen, game or slides with a small camera picture in it; the camera large above the screen. find_camera_picture has to know the recording first.'),
         both: z.boolean().describe('For the layout "follow": while two people talk at once or take quick turns, both are shown, one above the other. On unless it is false.'),
         camera: z.object(cameraLook).partial().describe('For the layout "screen".'), captionPreset: captionPresetId,
-        captions: z.boolean(), headline: z.boolean(), removeSilences: z.boolean(), silenceSeconds: z.number().min(0.2).max(3), removeFillers: z.boolean(), punchIns: z.boolean(),
+        captions: z.boolean(), headline: z.boolean(), headlineLook: headlineChange.describe('How headlines look, where they stand and how long they stay. Only what is named changes.'), removeSilences: z.boolean(), silenceSeconds: z.number().min(0.2).max(3), removeFillers: z.boolean(), punchIns: z.boolean(),
         smoothJumps: z.boolean().describe('Smooth cuts where something was cut out and no punch-in covers it.'), progressBar: z.boolean(),
         pace: z.number().min(0.8).max(1.5).describe('How fast the finished clip plays. 1.1 is a tenth faster than it was recorded, with voices at their own pitch.'),
         minSeconds: z.number().min(3).max(600), maxSeconds: z.number().min(5).max(900),
@@ -344,8 +350,9 @@ export const studioCommands = [
       const image = recipe?.backdropAssetId ? ctx.asset(recipe.backdropAssetId) : null;
       if (image && image.kind !== 'image') throw new CommandError(`"${image.name}" is not a picture.`, 'Choose an image to show with the sound.');
       merge(ctx.project.clip, v);
-      if (recipe) merge(ctx.project.clip.recipe, recipe.camera ? { ...recipe, camera: { ...ctx.project.clip.recipe.camera, ...recipe.camera } } : recipe);
-      if (recipe?.captionPreset) delete ctx.project.clip.recipe.captionStyle;
+      const { recipe: own } = ctx.project.clip;
+      if (recipe) merge(own, { ...recipe, ...(recipe.camera ? { camera: { ...own.camera, ...recipe.camera } } : {}), ...(recipe.headlineLook ? { headlineLook: changeHeadline(ctx, own.headlineLook ?? {}, recipe.headlineLook) } : {}) });
+      if (recipe?.captionPreset) delete own.captionStyle;
       return { ok: true };
     },
   }),
@@ -387,7 +394,7 @@ export const studioCommands = [
 
   command({
     name: 'set_candidate', title: 'Edit clip suggestion', group: 'clips',
-    description: 'Adjusts a suggested moment, or keeps or rejects it. When you move its start or end, give why, warnings and scores again: marks about the old one are dropped. hookLine follows the start by itself.',
+    description: 'Adjusts a suggested moment, or keeps or rejects it. When you move its start or end, give why, warnings and scores again: marks about the old one are dropped. hookLine follows the start by itself. When it is a finished clip already, another headline is in that at once; another start, end or opening only after renew_clips.',
     input: z.object({
       candidateId: z.string(), start: z.number().min(0).optional(), end: z.number().min(0).optional(), title: text(200).optional(), headline: text(120).optional(),
       hookLine: text(500).optional(), why: text(1000).optional(), score: z.number().min(0).max(100).optional(), scores: z.record(z.string(), z.number()).optional(),
@@ -401,6 +408,8 @@ export const studioCommands = [
       if ((v.end ?? c.end) <= (v.start ?? c.start)) throw new CommandError('The end must be after the start.');
       const said = ctx.transcripts[c.assetId];
       if (said) follow(ctx.project, c, v, said);
+      const { headline } = v;
+      if (headline?.trim()) for (const { id } of finishedClips(ctx.project, c)) within(ctx, id, () => followMoment(ctx, c.headline, headline));
       merge(c, v);
       return { candidateId, ...(v.start !== undefined || v.opening !== undefined ? firstFace(ctx, c.assetId)(c) : {}) };
     },

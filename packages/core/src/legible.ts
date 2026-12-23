@@ -1,7 +1,7 @@
 /** What lies behind words and logos, and in which colours they can be told from it. */
 import { opaque, roughBox, upright } from './boxes';
 import { givenBy, type Given } from './cards';
-import { contrast } from './contrast';
+import { contrast, whiteOf } from './contrast';
 import { clipAtFrame } from './evaluate';
 import type { Box } from './layout';
 import { STILL } from './motion';
@@ -138,7 +138,7 @@ export function inkFor(style: TextStyle, behind: Behind, { light, dark }: Pick<G
     // A dark shadow makes dark letters look smudged.
     if (fill) return changed({ fill, accent: clear(style.accent, ACCENT) ? style.accent : fill, ...(own || contrast(fill, '#000000') > 4.5 ? {} : { shadow: { enabled: false } }) });
   }
-  const white = contrast(light, '#000000') >= 14 ? light : '#ffffff';
+  const white = whiteOf(light);
   const accent = contrast(style.accent, '#000000') >= 5 ? style.accent : white;
   if (style.size < TOO_SMALL_FOR_OUTLINE) return { fill: white, accent, box: { mode: 'line', color: '#000000b3', padX: 14, padY: 7, radius: 8 }, shadow: { enabled: false } };
   return { fill: white, accent, stroke: { color: '#000000', width: Math.max(style.stroke.width, Math.round(style.size * 0.09)) } };

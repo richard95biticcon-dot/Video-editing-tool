@@ -22,6 +22,15 @@ export function labOf(rgb: Rgb): Lab {
   return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
 }
 
+/** The way back, as #rrggbb. Null for a colour that no screen can show. */
+export function hexOfLab([light, a, b]: Lab): string | null {
+  const [l, m, s] = ([[0.3963377774, 0.2158037573], [-0.1055613458, -0.0638541728], [-0.0894841775, -1.291485548]] as const).map(([red, yellow]) => (light + red * a + yellow * b) ** 3) as unknown as Rgb;
+  const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+  if (rgb.some((v) => v < -0.002 || v > 1.002)) return null;
+  const channel = (v: number) => Math.round(255 * (v <= 0.0031308 ? Math.max(0, v) * 12.92 : 1.055 * Math.min(1, v) ** (1 / 2.4) - 0.055));
+  return `#${rgb.map((v) => channel(v).toString(16).padStart(2, '0')).join('')}`;
+}
+
 /** On one clip. More would leave little for the look to change. */
 export const MOST_KEPT = 4;
 export const KEPT = { range: 0.35, softness: 0.5 };

@@ -3,7 +3,7 @@ import { describeClip } from '../describe';
 import { undo } from '../history';
 import { makeAsset, makeClip, makeSequence, makeTrack } from '../defaults';
 import { changedSince, NOISE_BANDS, noiseLevel, noisePower, otherwiseSet, studioFindings, studioSettings, VOICE_LEVEL, voicesAmong } from '../studioVoice';
-import type { Asset, Clip, VoiceSound } from '../types';
+import type { Asset, Clip, SpokenLevel, VoiceSound } from '../types';
 import { Editor } from './testing';
 
 /** White noise of this many dB of full scale in both ears. */
@@ -55,8 +55,9 @@ describe('what a recording needs', () => {
 
   it('what was heard is said in words', () => {
     expect(studioFindings(PHONE, -27)).toEqual({
-      deNoise: '35 dB under the voice', deHum: 'a tone at 50 Hz', highpass: 'steps, wind or traffic', deReverb: 'words ring on', deEss: 'as loud as the voice', compress: 'words 14 dB apart', volume: 'was -27.0 LUFS',
+      deNoise: '35 dB under the voice', deHum: 'a tone at 50 Hz', highpass: 'steps, wind or traffic', deReverb: 'words ring on', deEss: 'as loud as the voice', even: 'not known yet', compress: 'words 14 dB apart', volume: 'was -27.0 LUFS',
     });
+    expect([[], [{ from: 0, to: 2, by: 0 }, { from: 2.1, to: 3, by: -5.2 }, { from: 3.1, to: 9, by: 2 }]].map((levels) => studioFindings(CLEAN, -20, levels).even)).toEqual(['equally loud', '2 up to 5.2 dB off']);
     expect(studioFindings(CLEAN, -20)).toMatchObject({ deNoise: 'none', deHum: 'none', highpass: 'none', deReverb: 'none', deEss: '11 dB under the voice' });
   });
 
@@ -82,7 +83,7 @@ describe('the switch', () => {
     const before = e.clip(id).audio;
     const { set } = e.run<{ set: Record<string, Record<string, string>> }>('studio_voice', { clipIds: [id] });
     expect(e.clip(id).audio).toMatchObject({ highpass: 80, deHum: 0.6, humHz: 50.02, deNoise: 0.7, deReverb: 0.5, deEss: 0.45, compress: 0.7, volume: 11, studio: { assetId: 'ast_wide' } });
-    expect(e.lastNotes).toEqual(['Set for this voice: noise, hum, rumble, room, S sounds, evenness and volume.']);
+    expect(e.lastNotes).toEqual(['Set for this voice: noise, hum, rumble, room, S sounds, evenness of the words and volume.']);
     expect(set['wide.mp4']).toMatchObject({ Noise: '70%, because: 35 dB under the voice', Rumble: '80 Hz, because: steps, wind or traffic', Volume: '+11 dB, because: was -27.0 LUFS' });
     expect(undo(e.project, e.history)!.project.sequences[e.seq.id]!.tracks.flatMap((t) => t.clips).find((c) => c.id === id)!.audio).toEqual(before);
   });
@@ -147,6 +148,87 @@ describe('the switch', () => {
     expect(e.lastNotes[0]).toMatch(/^Nobody has listened to "tall.mp4" yet/);
     e.run('set_audio', { clipIds: [id], deNoise: 0.5 });
     expect(e.lastNotes).toEqual([]);
+  });
+
+  describe('and the passages of a recording', () => {
+    /** Known for the recording: the third to fifth second is 6 dB too loud, or nothing stands out. */
+    const knowing = (levels: SpokenLevel[]) => {
+      const film = recorded(CLEAN);
+      film.e.project = { ...film.e.project, assets: { ...film.e.project.assets, ast_wide: { ...film.e.project.assets.ast_wide!, levels } } };
+      return film;
+    };
+
+    it('come out even, until it is switched off or they are set by hand', () => {
+      const { e, id } = knowing([{ from: 0, to: 2, by: 0 }, { from: 2.1, to: 5, by: -6 }]);
+      const { set } = e.run<{ set: Record<string, Record<string, string>> }>('studio_voice', { clipIds: [id] });
+      expect(e.clip(id).audio.even).toBe(true);
+      expect(set['wide.mp4']).toMatchObject({ Passages: 'even, because: 1 up to 6 dB off' });
+      expect(changedSince(e.clip(id))).toEqual([]);
+      e.run('studio_voice', { clipIds: [id], on: false });
+      expect(e.clip(id).audio).not.toHaveProperty('even');
+      e.run('studio_voice', { clipIds: [id] });
+      e.run('set_audio', { clipIds: [id], even: false });
+      e.run('studio_voice', { clipIds: [id], on: false });
+      expect(e.lastNotes).toEqual(['Studio voice is off. You changed passages since, so they stay as they are.']);
+    });
+
+    it('stay as they were set where nothing stands out or nobody knows', () => {
+      const even = knowing([]);
+      even.e.run('studio_voice', { clipIds: [even.id] });
+      expect(even.e.clip(even.id).audio).not.toHaveProperty('even');
+      const { e, id } = recorded();
+      e.run('set_audio', { clipIds: [id], even: true });
+      e.run('studio_voice', { clipIds: [id] });
+      expect(e.clip(id).audio.even).toBe(true);
+    });
+  });
+
+  describe('after "Balance everything"', () => {
+    function balanced(more: { studioFirst?: boolean } = {}) {
+      const { e, id } = recorded();
+      if (more.studioFirst) e.run('studio_voice', { clipIds: [id] });
+      e.run('balance_mix', { levels: [{ clipIds: [id], loudness: -21, loudest: -18 }] });
+      return { e, id };
+    }
+
+    it('keeps the volume, and says so', () => {
+      const { e, id } = balanced();
+      expect(e.clip(id).audio.volume).toBe(5);
+      const { set } = e.run<{ set: Record<string, Record<string, string>> }>('studio_voice', { clipIds: [id] });
+      expect(e.clip(id).audio).toMatchObject({ volume: 5, deNoise: 0.7, compress: 0.7 });
+      expect(set['wide.mp4']).not.toHaveProperty('Volume');
+      expect(e.lastNotes).toEqual(['Set for this voice: noise, hum, rumble, room, S sounds and evenness of the words.', 'The volume stays as "Balance everything" set it. Press that once more when the voices are done.']);
+      e.run('studio_voice', { clipIds: [id] }, { actor: 'ai' });
+      expect(e.lastNotes[1]).toBe('The volume stays as balance_sound set it. Call that once more when the voices are done.');
+      e.run('studio_voice', { clipIds: [id], on: false });
+      expect(e.clip(id).audio.volume).toBe(5);
+      expect(e.lastNotes).toEqual(['The volume stays as "Balance everything" set it.']);
+    });
+
+    it('also when it was on before', () => {
+      const { e, id } = balanced({ studioFirst: true });
+      expect(e.clip(id).audio.volume).toBe(5);
+      e.run('studio_voice', { clipIds: [id], on: false });
+      expect(e.clip(id).audio).toMatchObject({ volume: 5, compress: 0 });
+      expect(e.lastNotes).toEqual(['The volume stays as "Balance everything" set it.']);
+    });
+
+    it('sets it again once somebody has turned it, or another recording is heard', () => {
+      const turned = balanced();
+      turned.e.run('set_audio', { clipIds: [turned.id], volume: -3 });
+      turned.e.run('studio_voice', { clipIds: [turned.id] });
+      expect(turned.e.clip(turned.id).audio.volume).toBe(11);
+      const { e, id } = balanced();
+      e.project = { ...e.project, assets: { ...e.project.assets, ast_tall: { ...e.project.assets.ast_tall!, loudness: -18, voice: CLEAN } } };
+      e.run('replace_media', { clipIds: [id], assetId: 'ast_tall' });
+      e.run('studio_voice', { clipIds: [id] });
+      expect(e.clip(id).audio.volume).toBe(2);
+    });
+
+    it('says nothing about it to whoever reads the clip', () => {
+      const { e, id } = balanced();
+      expect(describeClip(e.clip(id), 30).audio).toEqual({ volume: 5 });
+    });
   });
 
   it('every clip by its own recording', () => {

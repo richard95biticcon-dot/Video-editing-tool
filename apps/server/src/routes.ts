@@ -30,7 +30,7 @@ const savedProject = z.object({ rev: z.number().int(), project: z.looseObject({}
 const download = z.object({ url: z.string().max(8000), name: z.string().max(1000).optional(), role: role.optional(), binId: binId.optional() });
 const onDisk = z.object({ path: z.string().max(4000), into: z.string().max(300).optional() });
 const look = z.object({ paths: z.array(z.string().max(4000)).max(10_000).optional(), folder: z.string().max(4000).optional(), names: z.array(z.string().max(1000)).max(20_000).optional() });
-const analysis = z.object({ what: z.array(z.enum(['silence', 'scenes', 'loudness', 'beats', 'repeats', 'voice'] satisfies AnalysisKind[])).min(1) });
+const analysis = z.object({ what: z.array(z.enum(['silence', 'scenes', 'loudness', 'levels', 'beats', 'repeats', 'voice'] satisfies AnalysisKind[])).min(1) });
 const faces = z.object({ interval: z.number().positive(), ranges: z.array(z.object({ start: seconds, end: seconds })).max(1000).optional(), samples: z.array(z.array(z.object({ x: share, y: share, w: share, h: share, talk: z.number().optional() }))) });
 
 const TYPES: Record<string, string> = { mp4: 'video/mp4', wav: 'audio/wav', jpg: 'image/jpeg', png: 'image/png', bin: 'application/octet-stream' };

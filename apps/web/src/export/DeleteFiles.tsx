@@ -1,19 +1,20 @@
 /** Shows what is about to be deleted and asks. Afterwards it says what stayed, and why. */
 import type { RemovedExports } from '@cutroom/core';
 import { Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ago, bytes, plural } from '../lib/format';
 import { showError, toast } from '../state/app';
 import { Button, Dialog, Segmented } from '../ui';
 import { AGES, deleteFiles, firstAge, keepAll, olderThan, openDeleting, roomOf, useDeleting, type Age, type OnDisk } from './deleting';
 import css from './export.module.css';
 
-/** How much room all of them take. */
-export function Room({ files }: { files: OnDisk[] }) {
-  if (!files.length) return null;
+/** How much room all of them take, and what can be done with the whole list. */
+export function Room({ files, children }: { files: OnDisk[]; children?: ReactNode }) {
+  if (!files.length && !children) return null;
   return (
     <div className={css.together}>
-      <p>{plural(files.length, 'file')}, {bytes(roomOf(files))} on this computer</p>
+      <p>{files.length > 0 && `${plural(files.length, 'file')}, ${bytes(roomOf(files))} on this computer`}</p>
+      {children}
       {files.length > 1 && <Button size="sm" variant="ghost" icon={<Trash2 size={13} />} onClick={() => openDeleting()}>Delete older ones…</Button>}
     </div>
   );

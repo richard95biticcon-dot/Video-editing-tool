@@ -4,11 +4,13 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import { dragPointer, type Handlers } from '../../lib/pointer';
 import { printCombo } from '../../lib/shortcuts';
 import { toast } from '../../state/app';
-import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, resetGesture, run, runTogether, select, setFocus, updateGesture, useProjectStore } from '../../state/project';
+import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, resetGesture, run, runTogether, select, setFocus, updateGesture, updateGestureMany, useProjectStore } from '../../state/project';
 import { currentFrame, seek } from '../../state/transport';
 import { useView } from '../../state/view';
 import { selectForward } from '../actions';
-import type { Subject } from '../trim/cut';
+import { meant, pickedWith } from '../pairs';
+import { edgeOf, joined } from '../panels/transitions/cuts';
+import { canPart, cutAt, leadAt, trimEdit, type Side, type Subject } from '../trim/cut';
 import { endPassing, showPassing } from '../trim/store';
 import { yToLevel } from './ClipPicture';
 import { snap, snapPoints } from './geometry';
@@ -49,7 +51,7 @@ export function pressClip(e: Down, clip: Clip, track: Track): void {
   if (refuseLocked(track)) return select([clip.id]);
   if (tool === 'slip') return slip(e, clip);
   if (tool === 'slide') return slide(e, clip);
-  if (tool === 'roll') return roll(e, clip, laneX(e.clientX) / ppf() - clip.start < clip.duration / 2 ? 'start' : 'end');
+  if (tool === 'roll') return moveCut(e, clip, laneX(e.clientX) / ppf() - clip.start < clip.duration / 2 ? 'start' : 'end', true);
   moveClips(e, clip, track, true);
 }
 
@@ -57,16 +59,23 @@ const moveClips = (e: Down, clip: Clip, track: Track, choose: boolean): void => 
 
 function movingClips(e: Down, clip: Clip, track: Track, choose: boolean): Handlers {
   const seq = getSequence();
-  const { selection } = useProjectStore.getState();
-  const partners = [...withPartners(seq, [clip.id])];
+  const was = useProjectStore.getState();
+  const own = pickedWith(getProject(), clip);
   const adding = e.shiftKey || command(e);
-  const wasSelected = selection.includes(clip.id);
-  if (choose && !adding && !wasSelected) select(e.altKey ? [clip.id] : partners);
-  if (choose && adding && !wasSelected) select(partners, 'add');
+  const wasSelected = was.selection.includes(clip.id);
+  /** `apart`: without what they are linked to. What was selected before has to be named in full then. */
+  const pick = ({ ids, apart }: typeof own, out = false): void => {
+    const kept = !adding ? [] : apart && !was.apart ? [...withPartners(seq, was.selection)] : was.selection;
+    const others = kept.filter((id) => !ids.includes(id));
+    select(out ? others : [...others, ...ids], 'replace', apart || (adding && was.apart));
+  };
+  if (choose && !wasSelected) pick(own);
 
-  const chosen = useProjectStore.getState().selection;
-  const ids = [clip.id, ...chosen.filter((id) => id !== clip.id)];
-  const moving = withPartners(seq, ids);
+  const chosen = useProjectStore.getState();
+  const ids = [clip.id, ...chosen.selection.filter((id) => id !== clip.id)];
+  // A shot on a track without gaps only moves together with its sound.
+  const alone = chosen.apart && !ids.some((id) => isKeptClosed(seq, findClip(seq, id)!.track));
+  const moving = alone ? new Set(ids) : withPartners(seq, ids);
   const clips = allClips(seq).filter((c) => moving.has(c.clip.id));
   const earliest = Math.min(...clips.map((c) => c.clip.start));
   const edges = [...new Set(clips.flatMap((c) => [c.clip.start, clipEnd(c.clip)]))];
@@ -94,7 +103,7 @@ function movingClips(e: Down, clip: Clip, track: Track, choose: boolean): Handle
         return;
       }
       const onto = typeof under === 'object' && under.kind === track.kind && !under.locked ? under : track;
-      const where = onto.id === track.id ? {} : { trackId: onto.id };
+      const where = { ...(onto.id === track.id ? {} : { trackId: onto.id }), ...(alone ? { alone } : {}) };
       if (copying) updateGesture('duplicate_clips', { clipIds: ids, at: secondsOf(landing), mode: command(event) ? 'insert' : 'overwrite', ...where });
       else updateGesture('move_clips', { clipIds: ids, to: secondsOf(landing), mode: command(event) ? 'insert' : 'overwrite', ...where });
       const by = landing - earliest;
@@ -116,16 +125,15 @@ function movingClips(e: Down, clip: Clip, track: Track, choose: boolean): Handle
       runTogether('Move to a new track', (options) => {
         const videos = getSequence().tracks.filter((t) => t.kind === 'video');
         const index = kind === 'video' && videos.at(-1)?.role === 'captions' ? { index: videos.length - 1 } : {};
-        const { output } = run('add_track', { kind, ...index }, options);
-        if (copying) run('duplicate_clips', { clipIds: ids, at: secondsOf(landing), mode: 'overwrite', trackId: output.trackId }, options);
-        else run('move_clips', { clipIds: ids, to: secondsOf(landing), trackId: output.trackId }, options);
+        const { trackId } = run('add_track', { kind, ...index }, options).output;
+        if (copying) run('duplicate_clips', { clipIds: ids, at: secondsOf(landing), mode: 'overwrite', trackId, ...(alone ? { alone } : {}) }, options);
+        else run('move_clips', { clipIds: ids, to: secondsOf(landing), trackId, ...(alone ? { alone } : {}) }, options);
       });
     },
     click: (event) => {
       if (!choose) return;
-      if (adding && wasSelected) select(partners, 'toggle');
-      else if (event.altKey) select([clip.id]);
-      else if (!adding) select(partners);
+      if (event.altKey) pick({ ids: [clip.id], apart: own.apart || own.ids.length > 1 }, adding && wasSelected);
+      else if (!adding || wasSelected) pick(own, adding);
     },
     cancel: () => {
       clearDragUi();
@@ -141,22 +149,57 @@ export function pressEdge(e: Down, clip: Clip, track: Track, side: 'start' | 'en
   if (tool === 'blade' || tool === 'forward' || tool === 'slip' || tool === 'slide') return pressClip(e, clip, track);
   e.stopPropagation();
   if (refuseLocked(track)) return;
-  if (tool === 'roll' || e.altKey) return roll(e, clip, side);
   // A caption lasts as long as its words are spoken, so it can only be trimmed.
-  if (tool === 'stretch' && clip.kind !== 'caption') return stretch(e, clip, side);
+  if (tool === 'stretch' && clip.kind !== 'caption' && !e.altKey) return stretch(e, clip, side);
+  moveCut(e, clip, side, tool === 'roll');
+}
 
+/**
+ * Drags one end of a clip. With the roll tool, or with Alt, both clips of a cut change and nothing else moves. Where somebody is heard Alt moves only the
+ * picture, or only the sound (J and L cuts). It can be pressed and let go on the way.
+ */
+function moveCut(e: Down, clip: Clip, side: 'start' | 'end', rolling: boolean): void {
   const seq = getSequence();
-  if (!useProjectStore.getState().selection.includes(clip.id)) select([...withPartners(seq, [clip.id])]);
-  const edge = side === 'start' ? clip.start : clipEnd(clip);
-  const points = snapPoints(getProject(), seq, withPartners(seq, [clip.id], false), currentFrame());
+  const { track, index } = findClip(seq, clip.id)!;
+  const cut = edgeOf(track, index, side);
+  const parts = canPart(getProject(), cut);
+  const end: Side = side === 'start' ? 'after' : 'before';
+  const wayOf = (alt: boolean): Side => (alt && parts ? 'alone' : joined(cut) && (alt || rolling) ? 'both' : end);
+  let way = wayOf(e.altKey);
+  if (rolling && way === end) {
+    toast('Rolling needs two clips that touch.');
+    return;
+  }
+  const own = pickedWith(getProject(), clip);
+  if (!useProjectStore.getState().selection.includes(clip.id)) select(own.ids, 'replace', own.apart);
+
+  const [sound, place] = [track.kind === 'audio', { clipId: clip.id, where: side }];
+  const both = [cut.before, cut.after].flatMap((c) => c?.id ?? []);
+  // The cut of the sound is where a picture that moves alone sticks, so that the two can come together again.
+  const pointsFor = (): number[] => snapPoints(getProject(), seq, way === 'alone' ? new Set(both) : withPartners(seq, way === end ? [clip.id] : both, false), currentFrame());
+  const watched = (): Subject => ({ kind: 'cut', ...place, side: way });
   const moved = travel(e);
+  let points = pointsFor();
   gesture(e, ({ x, y, event }) => {
-    const ripple = useView.getState().rippleTrim !== command(event);
-    const { delta, at } = snapped([edge], moved(x), points, event.shiftKey);
-    updateGesture('trim_clip', { clipId: clip.id, [side === 'start' ? 'startBy' : 'endBy']: secondsOf(delta), ripple: ripple ? 'all' : 'none' });
-    const now = findClip(getSequence(), clip.id)!.clip;
-    ui({ guide: at, hint: { x, y, text: `${signed(now.duration - clip.duration)}   ${secondsOf(now.duration).toFixed(2)}s${ripple ? '  ripple' : ''}` } });
-  }, undefined, track.kind === 'video' ? { kind: 'cut', clipId: clip.id, where: side, side: side === 'start' ? 'after' : 'before' } : undefined);
+    const next = wayOf(event.altKey);
+    if (next !== way) {
+      way = next;
+      resetGesture();
+      points = pointsFor();
+      if (!sound) showPassing(watched());
+    }
+    const { delta, at } = snapped([cut.at], moved(x), points, event.shiftKey);
+    const ripple = way === end && useView.getState().rippleTrim !== command(event);
+    if (way === end) updateGesture('trim_clip', { clipId: clip.id, [side === 'start' ? 'startBy' : 'endBy']: secondsOf(delta), ripple: ripple ? 'all' : 'none' });
+    else updateGestureMany([trimEdit(cut, way, delta, seq.fps, false)]);
+
+    const [now, there] = [findClip(getSequence(), clip.id)!.clip, cutAt(getSequence(), place)!];
+    const lead = way === 'alone' ? leadAt(getProject(), there) : 0;
+    const only = `Only the ${sound ? 'sound' : 'picture'}`;
+    ui({ guide: at, hint: way === end
+      ? { x, y, text: `${signed(now.duration - clip.duration)}   ${secondsOf(now.duration).toFixed(2)}s${ripple ? '  ripple' : ''}` }
+      : { x, y, text: `${way === 'both' ? 'Roll' : only} ${signed(there.at - cut.at)}${lead ? `  ${lead > 0 ? 'J' : 'L'} cut` : ''}`, ...(way === 'both' && parts ? { keys: `${printCombo('alt')}: ${only.toLowerCase()}` } : {}) } });
+  }, undefined, sound ? undefined : watched());
 }
 
 const gesture = (e: Down, move: Handlers['move'], click?: () => void, trims?: Subject): void => dragPointer(e, replaying(move, click, trims));
@@ -184,25 +227,8 @@ function replaying(move: Handlers['move'], click?: () => void, trims?: Subject):
   };
 }
 
-function roll(e: Down, clip: Clip, side: 'start' | 'end'): void {
-  const seq = getSequence();
-  const { track, index } = findClip(seq, clip.id)!;
-  const right = side === 'start' ? clip : track.clips[index + 1];
-  if (!right || (side === 'end' && right.start !== clipEnd(clip))) {
-    toast('Rolling needs two clips that touch.');
-    return;
-  }
-  const points = snapPoints(getProject(), seq, new Set([right.id, track.clips[side === 'start' ? index - 1 : index]?.id ?? '']), currentFrame());
-  const moved = travel(e);
-  gesture(e, ({ x, y, event }) => {
-    const { delta, at } = snapped([right.start], moved(x), points, event.shiftKey);
-    updateGesture('roll_edit', { clipId: right.id, by: secondsOf(delta) });
-    ui({ guide: at, hint: { x, y, text: `Roll ${signed(findClip(getSequence(), right.id)!.clip.start - right.start)}` } });
-  }, undefined, track.kind === 'video' ? { kind: 'cut', clipId: right.id, where: 'start', side: 'both' } : undefined);
-}
-
 function slip(e: Down, clip: Clip): void {
-  select([clip.id]);
+  select([...withPartners(getSequence(), [clip.id], false)]);
   const moved = travel(e);
   gesture(e, ({ x, y }) => {
     const { speed } = clip;
@@ -212,8 +238,8 @@ function slip(e: Down, clip: Clip): void {
 }
 
 function slide(e: Down, clip: Clip): void {
-  select([clip.id]);
   const seq = getSequence();
+  select([...withPartners(seq, [clip.id], false)]);
   const moved = travel(e);
   const points = snapPoints(getProject(), seq, new Set([clip.id]), currentFrame()).filter((p) => p !== clip.start && p !== clipEnd(clip));
   gesture(e, ({ x, y, event }) => {
@@ -247,7 +273,7 @@ function blade(e: Down, clip: Clip, track: Track): void {
   const at = frameAt(e.clientX);
   const { delta } = snapped([at], 0, snapPoints(getProject(), getSequence(), new Set(), currentFrame()), false);
   const frame = at + delta > clip.start && at + delta < clipEnd(clip) ? at + delta : at;
-  run('split_clip', { at: secondsOf(frame), ...(e.shiftKey ? {} : { clipIds: [clip.id] }) });
+  run('split_clip', { at: secondsOf(frame), ...(e.shiftKey ? {} : { clipIds: [clip.id], ...(e.altKey ? { alone: true } : {}) }) });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -260,17 +286,16 @@ export function dragLevel(e: Down, clip: Clip, height: number): void {
   if (e.shiftKey || command(e) || useView.getState().tool !== 'select') return pressClip(e, clip, track);
   e.stopPropagation();
   if (refuseLocked(track)) return;
-  if (!useProjectStore.getState().selection.includes(clip.id)) select([clip.id]);
+  const own = pickedWith(getProject(), clip);
+  if (!useProjectStore.getState().selection.includes(clip.id)) select(own.ids, 'replace', own.apart);
   const top = (e.currentTarget.closest('[data-clip]') as HTMLElement).getBoundingClientRect().top;
-  const ids = useProjectStore.getState().selection.filter((id) => {
-    const c = findClip(getSequence(), id)?.clip;
-    return c?.assetId && getProject().assets[c.assetId]?.hasAudio;
-  });
+  const { selection, apart } = useProjectStore.getState();
+  const ids = meant(getProject(), selection, apart).heard.flat().map((c) => c.id);
   const level = replaying(({ x, y }) => {
     const db = Math.round(yToLevel(y - top, height) * 2) / 2;
     // Zero is where most clips belong, so it is a little sticky.
     const volume = Math.abs(db) < 0.8 ? 0 : db;
-    updateGesture('set_audio', { clipIds: ids.length ? ids : [clip.id], volume });
+    updateGesture('set_audio', { clipIds: ids.includes(clip.id) ? ids : [clip.id], volume });
     ui({ hint: { x, y, text: volume <= -60 ? 'Silent' : `${volume > 0 ? '+' : ''}${volume.toFixed(1)} dB` } });
   });
   // The line lies where one takes hold of a clip. Up and down is the volume, sideways is the clip.
@@ -345,7 +370,7 @@ export function pressEmpty(e: Down): void {
   }
   dragPointer(e, {
     tick: (m) => edgeScroll(m.x),
-    move: ({ x, y }) => {
+    move: ({ x, y, event }) => {
       const to = { x: laneX(x), y: contentY(y) };
       const box = { x: Math.min(from.x, to.x), y: Math.min(from.y, to.y), width: Math.abs(to.x - from.x), height: Math.abs(to.y - from.y) };
       ui({ marquee: box });
@@ -357,8 +382,9 @@ export function pressEmpty(e: Down): void {
         for (const clip of seq.tracks.find((t) => t.id === row.dataset.track)?.clips ?? []) if (clip.start < b && clipEnd(clip) > a) inside.add(clip.id);
       }
       const next = [...inside];
-      const { selection } = useProjectStore.getState();
-      if (next.length !== selection.length || next.some((id, i) => id !== selection[i])) select(next);
+      const { selection, apart } = useProjectStore.getState();
+      // With Alt only what the box touches, and not what that is linked to.
+      if (next.length !== selection.length || apart !== event.altKey || next.some((id, i) => id !== selection[i])) select(next, 'replace', event.altKey);
     },
     end: clearDragUi,
     cancel: clearDragUi,

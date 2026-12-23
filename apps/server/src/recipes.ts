@@ -2,7 +2,7 @@
  * How each kind of export is written. The picture is encoded while its frames arrive, in stretches of some seconds; when the
  * sound is there too, all of them are put into the final file without touching the picture again.
  */
-import type { ExportRequest } from '@cutroom/core';
+import type { Chapter, ExportRequest } from '@cutroom/core';
 import { fromUs, type FfmpegInfo } from './ffmpeg';
 
 type Quality = ExportRequest['quality'];
@@ -12,8 +12,8 @@ export interface Recipe {
   needs: Record<string, string>;
   /** Writes the frames that arrive on standard input into files with this ending, each with `step` frames. Null when there are none. */
   picture: { ending: string; step: number; args: string[] } | null;
-  /** The runs that make the final file `out`. `picture` is the list of the files with the picture. */
-  finish(parts: { picture: string; sound: string | null; folder: string; out: string }): string[][];
+  /** The runs that make the final file `out`. `picture` is the list of the files with the picture, `chapters` a file with what `chapterNotes` wrote. */
+  finish(parts: { picture: string; sound: string | null; chapters?: string | null; folder: string; out: string }): string[][];
 }
 
 /**
@@ -38,13 +38,26 @@ const FROM_RGB = 'scale=flags=bicubic+accurate_rnd+full_chroma_int:out_color_mat
 /** Browsers write no colour description into the stream, and players would have to guess. */
 const DESCRIBE = 'h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0';
 const PLAIN = ['-map_metadata', '-1', '-map_chapters', '-1'];
+/** The file keeps nothing of what its parts say about themselves, only the chapters, which come after the `others`. To leave out all notes at once would take their names away. */
+const notesFrom = (chapters: string | null | undefined, others: number): { input: string[]; notes: string[] } =>
+  chapters ? { input: fromUs(chapters, 'ffmetadata'), notes: ['-map_metadata:g', '-1', '-map_metadata:s', '-1', '-map_chapters', String(others)] } : { input: [], notes: PLAIN };
 /** The stretches as one film. Nothing is converted at the seams: the same encoder wrote all of them, with the same options. */
 const fromList = (path: string): string[] => ['-auto_convert', '0', ...fromUs(path, 'concat')];
 
 export const frameRate = ({ fps: [num, den] }: ExportRequest): number => num / den;
 export const seconds = (request: ExportRequest): number => request.frames / frameRate(request);
 export const hasPicture = ({ format }: Pick<ExportRequest, 'format'>): boolean => format !== 'wav' && format !== 'mp3';
+export const holdsChapters = ({ format, chapters }: Pick<ExportRequest, 'format' | 'chapters'>): boolean => !!chapters?.length && ['mp4', 'mov', 'webm', 'mp3'].includes(format);
 export const bytesPerFrame = ({ transport, width, height }: ExportRequest): number => (transport === 'nv12' ? (width * height * 3) / 2 : width * height * 4);
+
+/** The chapters the way ffmpeg reads them. Each lasts until the next, and the last to the end of the file, in seconds. */
+export function chapterNotes(chapters: readonly Chapter[], length: number): string {
+  const ms = (seconds: number) => Math.round(seconds * 1000);
+  const inside = chapters.filter((c) => c.start < length);
+  // A title is one line, and these signs mean something in such a list.
+  const plain = (title: string) => title.replace(/[\s\p{Cc}]+/gu, ' ').trim().replace(/[=;#\\]/g, '\\$&');
+  return `;FFMETADATA1\n${inside.map(({ start, title }, i) => `[CHAPTER]\nTIMEBASE=1/1000\nSTART=${ms(start)}\nEND=${ms(inside[i + 1]?.start ?? length)}\ntitle=${plain(title)}\n`).join('')}`;
+}
 
 export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
   const { format, quality, transport, width, height, fps } = request;
@@ -55,9 +68,12 @@ export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
   const fit = `aresample=${SAMPLE_RATE},apad,atrim=end_sample=${Math.round(seconds(request) * SAMPLE_RATE)}`;
   const sound = (...encoder: string[]) => ['-af', fit, '-ac', '2', '-ar', String(SAMPLE_RATE), ...encoder];
   const pcm = ['-c:a', quality === 'high' ? 'pcm_s24le' : 'pcm_s16le'];
-  const join = (encoder: string[], ...container: string[]): Recipe['finish'] => (parts) => [[
-    ...fromList(parts.picture), ...(parts.sound ? fromUs(parts.sound) : []), '-map', '0:v:0', ...(parts.sound ? ['-map', '1:a:0', ...sound(...encoder)] : []), '-c:v', 'copy', ...PLAIN, ...container, parts.out,
-  ]];
+  const join = (encoder: string[], ...container: string[]): Recipe['finish'] => (parts) => {
+    const chapters = notesFrom(parts.chapters, parts.sound ? 2 : 1);
+    return [[
+      ...fromList(parts.picture), ...(parts.sound ? fromUs(parts.sound) : []), ...chapters.input, '-map', '0:v:0', ...(parts.sound ? ['-map', '1:a:0', ...sound(...encoder)] : []), '-c:v', 'copy', ...chapters.notes, ...container, parts.out,
+    ]];
+  };
   const keyEvery = Math.max(1, Math.round(frameRate(request) * KEY_SECONDS));
   const gop = String(keyEvery);
   const step = keyEvery * KEYS_PER_STRETCH;
@@ -133,7 +149,13 @@ export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
       return { needs: {}, picture: null, finish: ({ sound: wav, out }) => [[...fromUs(wav!), ...sound(...pcm), ...PLAIN, '-f', 'wav', out]] };
     case 'mp3': {
       const encoder = info.encoders.has('libmp3lame') ? 'libmp3lame' : 'libshine';
-      return { needs: { [encoder]: 'MP3' }, picture: null, finish: ({ sound: wav, out }) => [[...fromUs(wav!), ...sound('-c:a', encoder, '-b:a', quality === 'high' ? '320k' : SOUND[quality]), ...PLAIN, '-f', 'mp3', out]] };
+      return {
+        needs: { [encoder]: 'MP3' }, picture: null,
+        finish: ({ sound: wav, chapters, out }) => {
+          const { input: list, notes } = notesFrom(chapters, 1);
+          return [[...fromUs(wav!), ...list, '-map', '0:a:0', ...sound('-c:a', encoder, '-b:a', quality === 'high' ? '320k' : SOUND[quality]), ...notes, '-f', 'mp3', out]];
+        },
+      };
     }
   }
 }

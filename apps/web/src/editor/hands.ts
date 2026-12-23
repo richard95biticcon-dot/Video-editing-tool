@@ -1,12 +1,16 @@
 /** What the editor says to hands that come from another editor, or that type beside a field. */
-import { currentKeys } from '../keys/store';
+import { actionOf } from '../keys/catalog';
 import { knownElsewhere } from '../keys/habits';
+import { currentKeys } from '../keys/store';
 import { list } from '../lib/format';
 import { mac } from '../lib/platform';
 import { printCombo, type Listener } from '../lib/shortcuts';
 import { openSettings, toast, useApp } from '../state/app';
-import { undoTo, useProjectStore } from '../state/project';
+import { getProject, undoTo, useProjectStore } from '../state/project';
 import { useView } from '../state/view';
+import { controls } from './panels/media/SourceViewer';
+import { useMedia } from './panels/media/store';
+import { showSource } from './sourceLink';
 
 const newest = (): number => useProjectStore.getState().history.past.at(-1)?.id ?? 0;
 
@@ -15,6 +19,17 @@ const newestMessage = (): number => useApp.getState().said[0]?.id ?? 0;
 let start = { step: 0, view: useView.getState(), message: 0 };
 /** Once is enough to know it. */
 const told = new Set<string>();
+
+/** Does an action of the source viewer. With nothing open there it says what is missing, and offers the file that is most likely meant. */
+export function fromViewer(id: string): void {
+  if (controls.act(id)) return;
+  const { source, picked } = useMedia.getState();
+  const file = [source, ...(picked.length === 1 ? picked : [])].map((one) => getProject().assets[one ?? '']).find((a) => a?.status === 'ready' && a.kind !== 'lut' && a.kind !== 'font');
+  toast('Open a file in the source viewer first.', {
+    detail: `"${actionOf(id)!.label}" takes the part that is marked there. A double-click on a file in the library opens it.`,
+    ...(file && { action: { label: source ? 'Show the viewer' : 'Open the selected file', run: () => showSource(file.id) } }),
+  });
+}
 
 export const EDITOR_HANDS: Listener = {
   first: () => {

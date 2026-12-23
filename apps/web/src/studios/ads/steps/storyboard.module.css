@@ -177,6 +177,16 @@
   padding: 0;
   list-style: none;
 }
+/* Wide ads have wide pictures. */
+.board[data-shape='16:9'] ul {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.board[data-shape='16:9'] .picture {
+  aspect-ratio: 16 / 9;
+}
+.board[data-shape='1:1'] .picture {
+  aspect-ratio: 1;
+}
 .card {
   min-width: 0;
   display: grid;

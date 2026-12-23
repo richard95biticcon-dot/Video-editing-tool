@@ -117,12 +117,12 @@ describe('a finished export', () => {
 
   it('has every frame in its place, the right colours, rate and length, and sound on time', async () => {
     const job = await start({ name: 'Summer: "Sale" 50%/ünï', quality: 'standard', fps: [30_000, 1001], frames: 45, hasAudio: true, subtitles: '1\n00:00:00,000 --> 00:00:01,000\nHello\n' });
-    expect(job).toMatchObject({ kind: 'export', status: expect.stringMatching(/queued|running/), projectId: project.id });
+    expect(job).toMatchObject({ kind: 'export', status: expect.stringMatching(/queued|running/), projectId: project.id, sequenceId: project.activeSequenceId });
     // The sound may come before, during or after the frames.
     const [answers] = await Promise.all([stream(job.id, frames('nv12', 45)), call('PUT', `/exports/${job.id}/audio`, sound())]);
     expect(answers).toEqual(Array.from({ length: 45 }, (_, i) => i + 1));
     const done = await finish(job.id);
-    expect(done).toMatchObject({ id: job.id, status: 'done', progress: 1, fileName: 'Summer- -Sale- 50%-ünï.mp4', downloadUrl: `/api/exports/${job.id}/file` });
+    expect(done).toMatchObject({ id: job.id, status: 'done', progress: 1, sequenceId: project.activeSequenceId, fileName: 'Summer- -Sale- 50%-ünï.mp4', downloadUrl: `/api/exports/${job.id}/file` });
 
     const { path, name, type } = await download(done);
     expect([name, type]).toEqual([done.fileName, 'video/mp4']);
@@ -226,6 +226,29 @@ describe('a finished export', () => {
     };
     expect(await note('part')).toContain('digitalsourcetype/compositeWithTrainedAlgorithmicMedia"');
     expect(await note()).toBeUndefined();
+  });
+
+  it.each<[format: string, request: Wish]>([
+    ['MP4', {}], ['MP4 without sound', { hasAudio: false, madeWithAi: 'part' }], ['MOV', { format: 'mov', codec: 'prores' }], ['WebM', { format: 'webm', codec: 'vp9' }], ['MP3', { format: 'mp3', codec: undefined, width: 0, height: 0 }],
+  ])('has its chapters in it as %s, each until the next begins', async (_, request) => {
+    const chapters = [{ start: 0, title: 'Eleven pounds = a start; #1' }, { start: 0.5, title: 'Über\n"uns" \\ 日本' }, { start: 9, title: 'After the end' }];
+    const job = await start({ frames: 45, hasAudio: true, chapters, ...request });
+    if (request.format !== 'mp3') await stream(job.id, frames('nv12', 45));
+    if (request.hasAudio !== false) await call('PUT', `/exports/${job.id}/audio`, sound());
+    const done = await finish(job.id);
+    expect(done.chapters).toEqual(chapters);
+    const { path } = await download(done);
+    const { chapters: found } = await inspect<{ chapters: { start_time: string; end_time: string; tags: { title: string } }[] }>(['-show_chapters', '-i', path]);
+    expect(found.map((c) => [Number(c.start_time), Number(c.end_time), c.tags.title])).toEqual([[0, 0.5, 'Eleven pounds = a start; #1'], [0.5, 1.5, 'Über "uns" \\ 日本']]);
+    const { streams, format: { duration } } = await look(path);
+    expect(streams.filter((s) => s.codec_type === 'video' || s.codec_type === 'audio')).toHaveLength(request.format === 'mp3' || request.hasAudio === false ? 1 : 2);
+    expect(Number(duration)).toBeCloseTo(1.5, 1);
+  });
+
+  it('has none where its format has no place for them', async () => {
+    const job = await start({ format: 'gif', codec: undefined, fps: [25, 1], frames: 10, chapters: [{ start: 0, title: 'Only one' }] });
+    await stream(job.id, frames('nv12', 10));
+    expect((await finish(job.id)).chapters).toBeUndefined();
   });
 
   it('can be sound only', async () => {

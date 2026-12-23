@@ -1,6 +1,6 @@
 /** Everything the rules ask about a sequence, worked out once. */
 import {
-  DEFAULT_CAPTION_PRESET, SILENCE_DB, areaFor, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, gainOf, heardTracks, platformsFor, positionOfSourceTime, runsAsAd, sequenceDuration, timelineWords,
+  DEFAULT_CAPTION_PRESET, SILENCE_DB, areaFor, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, fromMoment, gainOf, heardTracks, platformsFor, playedLoudness, positionOfSourceTime, runsAsAd, sequenceDuration, timelineWords,
   visibleTracks,
   type Asset, type CaptionStyle, type Clip, type Project, type SafeArea, type Sequence, type TimelineWord, type Track, type Transcripts,
 } from '@cutroom/core';
@@ -40,8 +40,8 @@ export interface Context {
   uses: Use[];
   /** Clips people see, bottom to top. Nested sequences count as one. */
   shown: Placed[];
-  /** Clips people hear. */
-  heard: (Placed & { asset: Asset; gain: number })[];
+  /** Clips people hear. `loudness` is that of the recording as the clip plays it, before its volume. */
+  heard: (Placed & { asset: Asset; gain: number; loudness: number | undefined })[];
   /** Everything that is said, where the words are known. */
   words: TimelineWord[];
   /** Somebody pays for showing it. Everything else is a normal post. */
@@ -51,7 +51,7 @@ export interface Context {
   /** Where the apps draw their own buttons, and the names of those apps. */
   area: SafeArea | null;
   apps: string[];
-  /** Made to be swiped past: ads, clips and anything upright. Long landscape videos follow gentler rules. */
+  /** Made to be swiped past: ads, clips of a longer recording and anything upright. A wide cut of a conversation is something people choose to watch, and follows gentler rules. */
   short: boolean;
   seconds: (frames: number) => number;
   /** Where a clip shows a moment of its source, or null when that is trimmed away. */
@@ -91,17 +91,16 @@ export function readContext(project: Project, seq: Sequence, transcripts: Transc
   const rate = exactFps(seq.fps);
   const uses = usesOf(project, seq);
   const own = uses.filter((use) => use.outer === use.clip && use.assetId === use.clip.assetId);
-  const [platforms, area] = [platformsFor(project, seq), areaFor(project, seq)];
+  const [platforms, area, ad] = [platformsFor(project, seq), areaFor(project, seq), runsAsAd(project, seq)];
   return {
-    project, seq, transcripts, now, rate, uses, platforms,
-    ad: runsAsAd(project, seq),
+    project, seq, transcripts, now, rate, uses, platforms, ad,
     end: sequenceDuration(seq),
     shown: own.filter((use) => use.seen),
-    heard: own.filter((use): use is Use & { asset: Asset } => use.heard && !!use.asset),
+    heard: own.flatMap((use) => (use.heard && use.asset ? { ...use, asset: use.asset, loudness: playedLoudness(project.assets, use.clip) } : [])),
     words: timelineWords(project, seq, transcripts),
     area,
     apps: PLATFORMS.filter((p) => area?.placements.some((placement) => p.placements.includes(placement))).map(appName),
-    short: project.kind !== 'edit' || seq.height >= seq.width,
+    short: ad || seq.height >= seq.width || fromMoment(project, seq),
     seconds: (frames) => Math.round((frames / rate) * 1000) / 1000,
     frameOf: (clip, sourceSeconds) => frameOfSourceTime(clip, sourceSeconds, seq.fps),
     fix: (label, edits, tracks = []) => {

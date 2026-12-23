@@ -2,7 +2,7 @@ import { adNamed, clipEnd, footprintOf, sequenceDuration, timelineFormat, writeT
 import { describe, expect, it } from 'vitest';
 import { Film } from '../review/testing';
 import { PRESETS, presetOf, printLimits, shapeFor } from './presets';
-import { DEFAULTS, FORMATS, cuesOf, estimate, fileName, fileNames, fits, formatOf, hasSound, onlyIn, partsOf, planOf, sizeOf, stretchOf, toFile, unavailable, type ExportSettings } from './settings';
+import { DEFAULTS, FORMATS, besideOf, cuesOf, estimate, fileName, fileNames, fits, formatOf, hasSound, onlyIn, partsOf, planOf, sizeOf, stretchOf, toFile, unavailable, type ExportSettings } from './settings';
 
 const film = () => Film.finished('clip');
 const plan = (f: Film, extra: Partial<ExportSettings> = {}) => planOf(f.project, f.seq.id, 'Test', { ...DEFAULTS, ...extra });
@@ -41,27 +41,23 @@ describe('what the server is asked for', () => {
     expect(request(f, { format: 'mp3' })).not.toHaveProperty('footprint');
   });
 
-  it('a stretch, with its captions counted from its beginning', () => {
+  it('its chapters, counted from the start of the file, where the format has a place for them', () => {
     const f = film();
+    expect(request(f)).not.toHaveProperty('chapters');
+    f.run('add_marker', { at: 2, name: 'Eleven pounds', kind: 'chapter' });
+    f.run('add_marker', { at: 6, name: 'The lease', kind: 'chapter' });
+    expect(request(f).chapters).toEqual([{ start: 0, title: 'Intro' }, { start: 2, title: 'Eleven pounds' }, { start: 6, title: 'The lease' }]);
     f.run('set_range', { in: 4, out: 9 });
-    const marked = request(f, { range: 'marked', captions: 'both' });
-    expect(marked.frames).toBe(150);
-    const cues = cuesOf(f.project, f.seq, stretchOf(f.seq, 'marked'));
-    expect(cues[0]!.start).toBe(0);
-    expect(cues.at(-1)!.end).toBeLessThanOrEqual(5);
-    expect(marked.subtitles).toContain('1\n00:00:00,000 --> ');
-    expect(request(f, { captions: 'both' }).frames).toBeGreaterThan(400);
+    // Another frame rate for the file changes no time.
+    for (const wish of [{}, { fps: 60 }, { format: 'mp3' }] as const) expect(request(f, { ...wish, range: 'marked' }).chapters).toEqual([{ start: 0, title: 'Eleven pounds' }, { start: 2, title: 'The lease' }]);
+    for (const format of ['gif', 'wav', 'png'] as const) expect(request(f, { format })).not.toHaveProperty('chapters');
   });
 
-  it('a file of captions in which a bleeped word cannot be read', () => {
+  it('a stretch', () => {
     const f = film();
-    const [word] = cuesOf(f.project, f.seq, stretchOf(f.seq, 'all'))[0]!.text.split(' ');
-    const written = () => request(f, { captions: 'file' }).subtitles!.split('\n')[2]!.split(' ')[0];
-    f.run('bleep_words', { also: [word!] });
-    f.run('set_bleep', { mask: 'stars' });
-    expect(written()).toBe(word!.replace(/\p{L}/gu, '*'));
-    f.run('set_bleep', { on: false });
-    expect(written()).toBe(word);
+    f.run('set_range', { in: 4, out: 9 });
+    expect(request(f, { range: 'marked' }).frames).toBe(150);
+    expect(request(f).frames).toBeGreaterThan(400);
   });
 
   it('marks outside of the video never make an empty export', () => {
@@ -74,7 +70,6 @@ describe('what the server is asked for', () => {
     const f = film();
     f.run('set_range', { in: 0, out: 1.4 });
     expect(request(f, { format: 'gif', every: 3, range: 'marked', captions: 'both' })).toMatchObject({ format: 'gif', fps: [30, 3], frames: 14, hasAudio: false });
-    expect(request(f, { format: 'gif', every: 3 })).not.toHaveProperty('subtitles');
   });
 
   it('the cover beside a video, unless its moment was cut out', () => {
@@ -157,9 +152,9 @@ describe('the project as it goes into the file', () => {
     expect(captions(f, { captions: 'file' })).toBe(0);
     expect(captions(f, { captions: 'none' })).toBe(0);
     expect(captions(f, {})).toBeGreaterThan(5);
+    // Nothing lies beside a picture that moves in an email, so the captions stay in it.
+    expect(captions(f, { captions: 'file', format: 'gif' })).toBeGreaterThan(5);
     expect(JSON.stringify(f.project)).toBe(before);
-    expect(request(f, { captions: 'file' }).subtitles).toContain('-->');
-    expect(request(f, { captions: 'none' })).not.toHaveProperty('subtitles');
   });
 
   it('changes the frame rate and keeps the timing', () => {
@@ -235,10 +230,50 @@ describe('file names of ads', () => {
 });
 
 describe('captions as files', () => {
-  it('writes text with paragraphs where the speaker pauses', () => {
-    const cues = [{ start: 0, end: 1, text: 'One two' }, { start: 1.1, end: 2, text: 'three.' }, { start: 4, end: 5, text: 'Four' }];
-    expect(toFile(cues, 'txt')).toBe('One two three.\n\nFour\n');
+  const beside = (f: Film, extra: Partial<ExportSettings> = {}) => besideOf(f.project, f.seq, { ...DEFAULTS, captions: 'file', ...extra }, f.transcripts);
+
+  it('go beside a video when they are asked for, in whole lines', () => {
+    const f = film();
+    expect(beside(f)).toMatch(/^1\n00:00:00,050 --> 00:00:03,170\nMy pan used to burn every single egg\.\n\n2\n/);
+    expect(beside(f)).toContain('It weighs half as much\nand heats up in a minute.');
+    expect(beside(f, { captions: 'both' })).toBe(beside(f));
+    for (const extra of [{ captions: 'picture' }, { captions: 'none' }, { format: 'gif' }, { format: 'mp3' }, { format: 'jpg' }] as const) expect(beside(f, extra)).toBeNull();
+  });
+
+  it('are there without captions on the timeline as well, and not where nobody speaks', () => {
+    const f = film();
+    const before = beside(f);
+    f.run('delete_clips', { clipIds: f.track('captions').clips.map((c) => c.id) });
+    expect(beside(f)).toBe(before);
+    f.run('set_track', { trackId: f.track('main').id, muted: true });
+    expect(beside(f)).toBeNull();
+  });
+
+  it('count from the beginning of a stretch', () => {
+    const f = film();
+    f.run('set_range', { in: 4, out: 9 });
+    const cues = cuesOf(f.project, f.seq, f.transcripts, stretchOf(f.seq, 'marked'));
+    expect(cues[0]!.start).toBeLessThan(0.5);
+    expect(cues.at(-1)!.end).toBeLessThanOrEqual(5);
+    expect(beside(f, { range: 'marked' })).toBe(toFile(cues));
+  });
+
+  it('hide a bleeped word', () => {
+    const f = film();
+    const written = () => beside(f)!.split('\n')[2]!.split(' ')[1];
+    f.run('bleep_words', { also: ['pan'] });
+    f.run('set_bleep', { mask: 'stars' });
+    expect(written()).toBe('***');
+    f.run('set_bleep', { on: false });
+    expect(written()).toBe('pan');
+  });
+
+  it('are plain text without lines of a fixed length, with a paragraph where somebody pauses or another one speaks', () => {
+    const cues = [{ start: 0, end: 1, text: 'One two' }, { start: 1.1, end: 2, text: 'three\nand a half.' }, { start: 4, end: 5, text: 'Four' }];
+    expect(toFile(cues, 'txt')).toBe('One two three and a half.\n\nFour\n');
     expect(toFile(cues, 'vtt')).toMatch(/^WEBVTT/);
+    const talk = [{ start: 0, end: 1, text: 'How did it', speaker: 'Maya' }, { start: 1.1, end: 2, text: '- start?\n- With bread.' }, { start: 2.1, end: 3, text: 'A lot of it.', speaker: 'Tom' }, { start: 3.1, end: 4, text: 'Really?', speaker: 'Maya' }];
+    expect(toFile(talk, 'txt')).toBe('How did it start?\n\nWith bread.\n\nA lot of it.\n\nReally?\n');
   });
 });
 

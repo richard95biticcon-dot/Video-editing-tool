@@ -1,6 +1,7 @@
 /** Tools that look things up: the timeline, single clips, the library, what was said, the studios and the marketing library. */
 import {
-  LABEL_COLORS, changesIn, correctedWords, describeAsset, describeClip, describeLibrary, describeProduct, describeSequence, describeSpoken, describeTranscript, exactFps, findClip, holdsWork, quote, timelineWords,
+  LABEL_COLORS, audibleClips, briefly, changesIn, correctedWords, describeAsset, describeBrand, describeClip, describeLibrary, describeProduct, describeSequence, describeSpoken, describeTranscript, exactFps, findClip,
+  holdsWork, quote,
   type ClipCandidate, type Project,
 } from '@cutroom/core';
 import {
@@ -13,8 +14,9 @@ import { getProject, getSequence, useProjectStore } from '../../state/project';
 import type { Need } from '../../studios/ads/craft/makeable';
 import { needsNow, speakerNow, voiceOrders } from '../../studios/ads/flow';
 import { openScript } from '../../studios/ads/state';
+import { awaitTranscripts } from '../actions';
 import { material } from '../claude';
-import { id, short, tool } from './tool';
+import { anyClip, id, inSentences, sequenceCalled, short, tool } from './tool';
 
 const awareness = z.enum(['unaware', 'problem', 'solution', 'product', 'most']);
 
@@ -64,6 +66,7 @@ export function describeStudio(project: Project): string {
     return [
       `Step: ${clip.step}. Source: ${clip.sourceAssetId ?? 'none yet'}.${clip.topic ? ` Looking for: ${clip.topic}.` : ''}`,
       `Recipe: ${JSON.stringify(clip.recipe)}`,
+      ...describeBrand(project),
       clip.candidates.length ? `Moments, best first:\n${clip.candidates.map(candidateLine).join('\n')}` : 'No moments suggested yet.',
       ...describePosts(project),
     ].join('\n');
@@ -97,25 +100,39 @@ interface CraftQuery {
   limit: number;
 }
 
-function craft({ topic, mode = getProject().kind === 'clip' ? 'clip' : 'ad', awareness, angle, ids, limit }: CraftQuery): string {
-  const only = <T extends { id: string }>(list: readonly T[]): T[] => (ids?.length ? list.filter((x) => ids.includes(x.id)) : list.slice(0, limit));
+const either = (lines: readonly string[]): string => lines.map((line) => `"${line}"`).join(' or ');
+
+function craft({ topic, mode = getProject().kind === 'clip' ? 'clip' : 'ad', awareness, angle, ids = [], limit }: CraftQuery): string {
+  /** What can be chosen from, in a line each, and everything about those that were chosen. */
+  const pick = <T extends { id: string }>(fitting: readonly T[], all: readonly T[], inShort: (entry: T) => string, whole: (entry: T) => string): string => {
+    if (!ids.length) return [...fitting.slice(0, limit).map(inShort), `${Math.min(limit, fitting.length)} of ${all.length}. What to say, show and avoid in one of them: this again with its ids.`].join('\n');
+    const chosen = all.filter((entry) => ids.includes(entry.id));
+    return chosen.length ? chosen.map(whole).join('\n') : nothing(`None of the ${topic} is called ${ids.join(' or ')}.`, `They are: ${all.map((entry) => entry.id).join(', ')}.`);
+  };
   switch (topic) {
     case 'hooks':
-      return only(ids?.length ? HOOKS : hooksFor({ mode, ...(awareness ? { awareness } : {}), ...(angle ? { angle } : {}) }))
-        .map((h) => `${h.id}: ${h.name} (${h.family}; for ${h.awareness.join(', ')}; opening shot ${h.shot}). ${h.why} Says: ${h.verbal.map((v) => `"${v}"`).join(' or ')}. Shows: ${h.onScreen.map((v) => `"${v}"`).join(' or ')}. First frame: ${h.visual.join(' or ')}. Avoid when: ${h.avoidWhen} Example: ${h.example}`)
-        .join('\n');
+      return pick(hooksFor({ mode, ...(awareness ? { awareness } : {}), ...(angle ? { angle } : {}) }), HOOKS,
+        (h) => `${h.id}: ${h.name} (${h.family}; opening shot ${h.shot}). ${h.why} Says: "${h.verbal[0]}"`,
+        (h) => `${h.id}: ${h.name} (${h.family}; for ${h.awareness.join(', ')}; opening shot ${h.shot}). ${h.why} Says: ${either(h.verbal)}. Shows: ${either(h.onScreen)}. First frame: ${h.visual.join(' or ')}. Avoid when: ${h.avoidWhen} Example: ${h.example}`);
     case 'angles':
-      return only(awareness && !ids ? ANGLES.filter((a) => a.awareness.includes(awareness)) : ANGLES)
-        .map((a) => `${a.id}: ${a.name}. ${a.idea} When: ${a.when} Needs: ${a.proof.join('; ')}. Ask first: ${a.questions.join(' ')} Hook families: ${a.hookFamilies.join(', ')}. Structures: ${a.structures.join(', ')}. Example: ${a.example}`)
-        .join('\n');
-    case 'structures':
-      return only([...(getProject().ad.structures ?? []), ...(awareness && !ids ? STRUCTURES.filter((s) => s.awareness.includes(awareness)) : STRUCTURES)])
-        .map((s) => `${s.id}: ${s.name}, ${s.seconds.join('-')} s. ${s.from ? `Built like an ad of ${s.from.seconds} s. ` : ''}${s.summary}\n${s.beats.map((b) => `  ${b.role} ${Math.round(b.share * 100)}%: ${b.goal} Voice: ${b.vo} Text: ${b.overlay} Shots: ${b.shots.join(', ')}${b.counted ? `. There: ${b.counted.shots} shots, ${b.counted.words} words` : ''}`).join('\n')}`)
-        .join('\n');
+      return pick(awareness ? ANGLES.filter((a) => a.awareness.includes(awareness)) : ANGLES, ANGLES,
+        (a) => `${a.id}: ${a.name}. ${a.idea} When: ${a.when}`,
+        (a) => `${a.id}: ${a.name}. ${a.idea} When: ${a.when} Needs: ${a.proof.join('; ')}. Ask first: ${a.questions.join(' ')} Hook families: ${a.hookFamilies.join(', ')}. Structures: ${a.structures.join(', ')}. Example: ${a.example}`);
+    case 'structures': {
+      const own = getProject().ad.structures ?? [];
+      const name = (s: (typeof STRUCTURES)[number]) => `${s.id}: ${s.name}, ${s.seconds.join('-')} s. ${s.from ? `Built like an ad of ${s.from.seconds} s. ` : ''}${s.summary}`;
+      return pick([...own, ...(awareness ? STRUCTURES.filter((s) => s.awareness.includes(awareness)) : STRUCTURES)], [...own, ...STRUCTURES],
+        (s) => `${name(s)} Beats: ${s.beats.map((b) => b.role).join(', ')}.`,
+        (s) => `${name(s)}\n${s.beats.map((b) => `  ${b.role} ${Math.round(b.share * 100)}%: ${b.goal} Voice: ${b.vo} Text: ${b.overlay} Shots: ${b.shots.join(', ')}${b.counted ? `. There: ${b.counted.shots} shots, ${b.counted.words} words` : ''}`).join('\n')}`);
+    }
     case 'shots':
-      return only(SHOTS).map((s) => `${s.id}: ${s.name}, ${s.seconds.join('-')} s. ${s.description} Camera: ${s.camera}. Prompt: ${s.prompt} Stock: ${s.stock.join(', ')}`).join('\n');
+      return pick(SHOTS, SHOTS,
+        (s) => `${s.id}: ${s.description}`,
+        (s) => `${s.id}: ${s.name}, ${s.seconds.join('-')} s. ${s.description} Camera: ${s.camera}. Prompt: ${s.prompt} Stock: ${s.stock.join(', ')}`);
     case 'calls-to-action':
-      return only(mode === 'clip' ? CTAS.filter((c) => CLIP_CTAS.includes(c.id)) : CTAS).map((c) => `${c.id}: ${c.name}. ${c.why} Says: ${c.verbal.map((v) => `"${v}"`).join(' or ')}. Shows: ${c.onScreen.map((v) => `"${v}"`).join(' or ')}`).join('\n');
+      return pick(mode === 'clip' ? CTAS.filter((c) => CLIP_CTAS.includes(c.id)) : CTAS, CTAS,
+        (c) => `${c.id}: ${c.name}. ${c.why} Says: "${c.verbal[0]}"`,
+        (c) => `${c.id}: ${c.name}. ${c.why} Says: ${either(c.verbal)}. Shows: ${either(c.onScreen)}`);
     case 'placements':
       return PLATFORMS.map((p) => `${p.id}: ${p.name}, sound usually ${p.sound}\n${p.placements.map((x) => `  ${x.id}: ${x.name} ${x.aspect} ${x.width}x${x.height}, covered by the app: top ${x.safe.top} bottom ${x.safe.bottom} left ${x.safe.left} right ${x.safe.right} px, works best at ${x.sweetSpot.join('-')} s${x.maxSeconds ? `, at most ${x.maxSeconds} s` : ''}. ${x.notes} (${x.confidence})`).join('\n')}`).join('\n');
     case 'finding-clips':
@@ -146,23 +163,25 @@ export const readingTools = [
     }),
     title: () => 'Reading the timeline',
     run({ sequenceId, captions, from, to }) {
-      const project = getProject();
-      const seq = sequenceId ? (project.sequences[sequenceId] ?? nothing(`There is no sequence "${sequenceId}".`, `Sequences: ${Object.values(project.sequences).map((s) => `${s.id} (${quote(s.name)})`).join(', ')}.`)) : getSequence();
-      const text = describeSequence(project, seq, { captions, ...(from === undefined ? {} : { from }), ...(to === undefined ? {} : { to }) });
+      const seq = sequenceId ? sequenceCalled(sequenceId) : getSequence();
+      const text = briefly(describeSequence(getProject(), seq, { captions, ...(from === undefined ? {} : { from }), ...(to === undefined ? {} : { to }) }));
       return text.length <= LONGEST ? text : `${text.slice(0, text.lastIndexOf('\n', LONGEST))}\n… cut off here. Read the rest in stretches, with from and to.`;
     },
   }),
 
   tool({
     name: 'get_clip',
-    description: 'Every setting of clips on the open sequence that is not at its starting value: position, crop, colour, effects with their ids, keyframes, sound, text style, caption words. Read it before changing something relative to how it is now.',
+    description: 'Every setting of clips, on any sequence, that is not at its starting value: position, crop, colour, effects with their ids, keyframes, sound, text style, caption words. Read it before changing something relative to how it is now.',
     input: z.object({ clipIds: z.array(id).min(1).max(20) }),
     title: ({ clipIds }) => (clipIds.length === 1 ? 'Reading a clip' : `Reading ${clipIds.length} clips`),
     run({ clipIds }) {
-      const seq = getSequence();
       const lines = clipIds.map((clipId) => {
-        const found = findClip(seq, clipId);
-        return found ? JSON.stringify(describeClip(found.clip, seq.fps)) : `${clipId}: not on the open sequence.`;
+        try {
+          const { clip, seq } = anyClip(clipId);
+          return `${seq.id === getSequence().id ? '' : `On ${seq.id}: `}${JSON.stringify(describeClip(clip, seq.fps))}`;
+        } catch (error) {
+          return inSentences(error as ApiFailure);
+        }
       });
       return { text: lines.join('\n'), clipIds };
     },
@@ -184,36 +203,35 @@ export const readingTools = [
 
   tool({
     name: 'get_transcript',
-    description: 'What is said, sentence by sentence with times and word numbers. Without assetId: what is heard on the open sequence, in timeline seconds. With assetId: the whole file, in seconds of that file. Ask for wordNumbers when you are going to cut, so that you can name the exact words.',
+    description: 'What is said, sentence by sentence with times and word numbers. Of a sequence: what is heard there, in timeline seconds. With assetId: the whole file, in seconds of that file. Ask for wordNumbers when you are going to cut, so that you can name the exact words. Waits for words that are being written down.',
     input: z.object({
       assetId: id.optional(),
+      sequenceId: id.optional().describe('Leave out for the open one.'),
       from: z.number().min(0).optional().describe('Seconds.'),
       to: z.number().min(0).optional(),
       wordNumbers: z.boolean().default(false).describe('Number every word. Longer, so narrow it with from and to in long files.'),
     }),
     title: ({ assetId }) => (assetId ? `Reading what is said in "${short(getProject().assets[assetId]?.name ?? 'a file', 30)}"` : 'Reading what is said'),
-    run({ assetId, from = 0, to = Infinity, wordNumbers }) {
+    async run({ assetId, sequenceId, from = 0, to = Infinity, wordNumbers }, { signal }) {
       const project = getProject();
-      const { transcripts } = useProjectStore.getState();
-      const inside = (w: { start: number; end: number }) => w.end > from && w.start < to;
+      const heard = () => useProjectStore.getState().transcripts;
       if (assetId) {
         const asset = project.assets[assetId] ?? nothing(`There is no media "${assetId}".`);
-        const transcript = transcripts[assetId] ?? nothing(`"${asset.name}" has no transcript yet.`, 'Make one with transcribe first.');
+        await awaitTranscripts([assetId], signal);
+        const transcript = heard()[assetId] ?? nothing(`"${asset.name}" has no transcript yet.`, 'Make one with transcribe first.');
+        const inside = (w: { start: number; end: number }) => w.end > from && w.start < to;
         const words = correctedWords(project, assetId, transcript.words).filter(inside);
         return material(`transcript of ${asset.name}`, words.length ? describeTranscript(words, { wordNumbers, reactions: (transcript.reactions ?? []).filter(inside) }) : 'Nothing is said there.');
       }
-      const seq = getSequence();
-      if (from > 0 || to < Infinity) {
-        const words = timelineWords(project, seq, transcripts).filter(inside);
-        return material('timeline speech', words.map((w) => (wordNumbers ? `${w.assetId}:${w.index}:${w.text}` : w.text)).join(' ') || 'Nothing is said there.');
-      }
-      return material('timeline speech', describeSpoken(project, seq, transcripts, { wordNumbers }));
+      const seq = sequenceId ? sequenceCalled(sequenceId) : getSequence();
+      await awaitTranscripts(audibleClips(project, seq).map((c) => c.asset.id), signal);
+      return material('timeline speech', describeSpoken(project, seq, heard(), { wordNumbers, from, to }));
     },
   }),
 
   tool({
     name: 'get_studio',
-    description: 'The working document behind the timeline. In an ad project: the product, audiences, proof, angles, hooks, scripts with their beats, voice, and the ads built from them. In a clip project: the source, the recipe and the suggested moments.',
+    description: 'The working document behind the timeline. In an ad project: the product, audiences, proof, angles, hooks, scripts with their beats, voice, and the ads built from them. In a clip project: the source, the recipe and the suggested moments. In both the brand: its colours, fonts, logo and tone.',
     input: z.object({}),
     title: () => (getProject().kind === 'clip' ? 'Reading the suggested moments' : 'Reading the product, hooks and scripts'),
     run: () => material('studio', describeStudio(getProject())),
@@ -221,13 +239,13 @@ export const readingTools = [
 
   tool({
     name: 'get_craft',
-    description: `The marketing and editing library: proven hook patterns, angles, ad structures, shots, calls to action, placements with the areas each app covers, how to find and cut clips, and short guides. Read the topic you need before writing or judging. Topics: ${TOPICS.join(', ')}.`,
+    description: `The marketing and editing library: proven hook patterns, angles, ad structures, shots, calls to action, placements with the areas each app covers, how to find and cut clips, and short guides. Read the topic you need before writing or judging: first what there is, in a line each, then all about the few you choose. Topics: ${TOPICS.join(', ')}.`,
     input: z.object({
       topic: z.enum(TOPICS),
       mode: z.enum(['ad', 'clip']).optional(),
       awareness: awareness.optional().describe('What the audience knows so far.'),
       angle: z.string().optional().describe('Angle id, for hooks that fit it.'),
-      ids: z.array(z.string()).optional().describe('Only these entries.'),
+      ids: z.array(z.string()).optional().describe('All about these hooks, angles, structures, shots or calls to action.'),
       limit: z.number().int().min(1).max(80).default(12),
     }),
     title: ({ topic }) => `Looking up ${topic.replace(/([A-Z])/g, ' $1').replaceAll('-', ' ').toLowerCase()}`,

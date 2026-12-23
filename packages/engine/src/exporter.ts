@@ -1,5 +1,5 @@
 /** Draws frames for good: stills, sheets of frames for people and AI to look at, and every frame of an export. */
-import { clockTime, fpsRational, heardMedia, makeClip, makeProject, makeSequence, makeTrack, mediaNeeds, timecode, type Asset, type MediaNeed, type Project, type Sequence } from '@cutroom/core';
+import { clockTime, exactFps, fpsRational, heardMedia, makeClip, makeProject, makeSequence, makeTrack, mediaNeeds, type Asset, type MediaNeed, type Project, type Sequence } from '@cutroom/core';
 import type { Compositor, ExportOptions, ExportSink, MediaUrl, StillOptions } from './contract';
 import { createCompositor, cubeLut, loadFonts } from './gl/index';
 import { Pictures } from './media/pictures';
@@ -217,32 +217,30 @@ async function sheet({ columns, cellWidth, ...options }: SheetOptions, label: (i
   const across = Math.min(Math.max(1, columns), frames.length);
   const width = pixels(cellWidth);
   const height = pixels((width * seq.height) / seq.width);
-  const canvas = new OffscreenCanvas(across * (width + GAP) + GAP, Math.ceil(frames.length / across) * (height + GAP) + GAP);
+  const size = Math.max(11, Math.round(Math.min(width, height) * 0.07));
+  // Above each picture and never on it, where a logo or the first line of a title would be hidden from whoever judges the frame.
+  const strip = frames.some((_, i) => label(i)) ? Math.ceil(size * 1.5) : 0;
+  const canvas = new OffscreenCanvas(across * (width + GAP) + GAP, Math.ceil(frames.length / across) * (strip + height + GAP) + GAP);
   const ctx = canvas.getContext('2d')!;
   ctx.fillStyle = '#1a1a1a';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  const size = Math.max(11, Math.round(Math.min(width, height) * 0.07));
   ctx.font = `600 ${size}px ui-monospace, monospace`;
   ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffffff';
   let i = 0;
   for await (const image of images({ ...options, width, height })) {
     const x = GAP + (i % across) * (width + GAP);
-    const y = GAP + Math.floor(i / across) * (height + GAP);
-    ctx.putImageData(image, x, y);
-    const text = label(i++);
-    if (!text) continue;
-    ctx.fillStyle = '#000000cc';
-    ctx.fillRect(x, y, Math.min(width, ctx.measureText(text).width + size), size * 1.6);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(text, x + size / 2, y + size * 0.85, width - size);
+    const y = GAP + Math.floor(i / across) * (strip + height + GAP);
+    ctx.putImageData(image, x, y + strip);
+    ctx.fillText(label(i++), x + size / 2, y + strip / 2, width - size);
   }
   return canvas.convertToBlob({ type: 'image/jpeg', quality: 0.86 });
 }
 
-/** Frames of a sequence side by side, each marked with its timecode and frame number. */
+/** Frames of a sequence side by side, each with its time in seconds, which is what edits take. */
 export async function contactSheet(options: SheetOptions): Promise<Blob> {
-  const { fps } = sequenceOf(options.project, options.sequenceId);
-  return sheet(options, (i) => `${timecode(options.frames[i]!, fps)} #${options.frames[i]!}`);
+  const fps = exactFps(sequenceOf(options.project, options.sequenceId).fps);
+  return sheet(options, (i) => `${(options.frames[i]! / fps).toFixed(2)} s`);
 }
 
 export interface AssetSheetOptions {

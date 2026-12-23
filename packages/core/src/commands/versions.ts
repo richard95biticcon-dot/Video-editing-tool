@@ -267,35 +267,53 @@ export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequenc
   return { opening: 0, replaced };
 }
 
+/** Only the AI is told so: who works at a timeline is noted, but not whether that was for the person or for what it is doing right now. */
+export const OWN_WORK = 'If that was only you, for what you are doing now, call this again for it with anyway. Otherwise ask the person first.';
+
 export const versionCommands = [
   command({
     name: 'update_versions', title: 'Update versions', group: 'sequence',
     description: 'Brings what was changed in one ad into the others made from it, instead of repeating every edit there. "body": everything after the opening of `from` replaces everything after the opening of each ad in `to`, and each keeps its own opening, so a test of hooks stays a test of hooks. The opening is what clips with the beat "hook" cover on the main track from the start. "all": versions in another shape, and copies filled from a table, are made again from `from`; they keep their name, their shape, their row and the texts for the post, and lose what was changed only there. A timeline in which somebody has worked on what would be replaced is only touched with "anyway".',
     input: z.object({
       from: z.string().optional().describe('The one that is right. Left out: the open sequence.'),
-      to: z.array(z.string()).min(1).max(200).describe('Sequences to bring up to date.'),
+      to: z.array(z.string()).min(1).max(200).describe('Sequences to bring up to date. Those that have to stay as they are come back in `left`, with the reason.'),
       part: z.enum(['body', 'all']),
       anyway: z.boolean().default(false).describe('Also those that somebody has worked on. What was done there is lost, so ask the person first.'),
     }),
     run(ctx, input) {
       const from = ctx.sequence(input.from);
-      const updated = [...new Set(input.to)].map((id) => {
-        const target = ctx.sequence(id);
-        if (target.id === from.id) throw new CommandError(`"${from.name}" is the one the others are updated from.`, 'Leave it out of `to`.');
-        const why = input.part === 'body' ? whyNoBody(from, target) : whyNotAgain(ctx.project, from, target);
-        if (why) throw new CommandError(why, input.part === 'body' ? HOW_TO_MARK : openingEnd(target) ? 'Take over only the body, so that it keeps its own opening.' : 'Leave it out.');
-        // The person sees in the window which ones these are.
-        if (ctx.actor === 'ai' && !input.anyway && holdsWork(target, input.part) !== false) throw new CommandError(target.built ? `Somebody has worked on "${target.name}" itself, and an update would replace that.` : `Nobody knows whether somebody has worked on "${target.name}" itself, and an update would replace that.`, 'Leave it out of `to`, or ask the person, and call this again with anyway.');
+      const targets = [...new Set(input.to)].map((id) => ctx.sequence(id)).filter((target) => target.id !== from.id);
+      if (!targets.length) throw new CommandError(`"${from.name}" is the one the others are updated from.`, 'Name the others in `to`.');
+      const updated: { sequenceId: string; name: string; keptOpening?: number; replacedSeconds: number; seconds: number }[] = [];
+      const left: { sequenceId: string; name: string; reason: string }[] = [];
+      const tenth = (n: number) => Math.round(n * 10) / 10;
+      for (const target of targets) {
+        const { id, name } = target;
+        const why = whyLeft(ctx, from, target, input);
+        if (why) {
+          // The window has shown the person beforehand which ones cannot be. To the AI it is news, and no reason to leave the others as they are.
+          if (ctx.actor !== 'ai') throw why;
+          left.push({ sequenceId: id, name, reason: [why.message, why.hint].join(' ') });
+          continue;
+        }
         const nested = allClips(target).map(({ clip }) => clip.sequenceId);
         const { opening, replaced } = input.part === 'body' ? giveBody(ctx, from, target) : makeAgain(ctx, from, target);
         dropScenes(ctx, nested);
         const seq = ctx.project.sequences[id]!;
-        const tenth = (n: number) => Math.round(n * 10) / 10;
-        return { sequenceId: id, name: seq.name, ...(opening ? { keptOpening: tenth(opening) } : {}), replacedSeconds: tenth(replaced), seconds: tenth(sequenceDuration(seq) / exactFps(seq.fps)) };
-      });
-      return { from: from.id, updated };
+        updated.push({ sequenceId: id, name, ...(opening ? { keptOpening: tenth(opening) } : {}), replacedSeconds: tenth(replaced), seconds: tenth(sequenceDuration(seq) / exactFps(seq.fps)) });
+      }
+      if (!updated.length) throw new CommandError(`Nothing was updated. ${left.map((l) => l.reason).join(' ')}`);
+      return { from: from.id, updated, ...(left.length ? { left } : {}) };
     },
   }),
 ];
 
 const HOW_TO_MARK = 'Select the clips at its start and give them the part "Hook" (Part of the story in the menu of the Inspector, or set_clip with beat "hook").';
+
+/** Why a timeline is better left as it is, or null. */
+function whyLeft(ctx: CommandContext, from: Sequence, target: Sequence, { part, anyway }: { part: 'body' | 'all'; anyway: boolean }): CommandError | null {
+  const why = part === 'body' ? whyNoBody(from, target) : whyNotAgain(ctx.project, from, target);
+  if (why) return new CommandError(why, part === 'body' ? HOW_TO_MARK : openingEnd(target) ? 'Take over only the body, so that it keeps its own opening.' : 'Leave it out.');
+  if (ctx.actor !== 'ai' || anyway || holdsWork(target, part) === false) return null;
+  return new CommandError(`${target.built ? 'Somebody has' : 'Nobody knows whether somebody has'} worked on "${target.name}" itself, and an update would replace that.`, OWN_WORK);
+}

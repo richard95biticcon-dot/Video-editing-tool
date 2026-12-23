@@ -1,16 +1,17 @@
-import { clipEnd, coveredWords, cutOf, exactFps, fillerRanges, pauseRanges, repeatsIn, timelineReactions, timelineWords, type Project, type Range } from '@cutroom/core';
+import { clipEnd, coveredWords, cutOf, exactFps, fillerRanges, pauseRanges, repeatsIn, timelineReactions, type Project, type Range } from '@cutroom/core';
 import { Ellipsis, Eraser, ListOrdered, Play, TextSelect, X } from 'lucide-react';
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { cleanly, useShots } from '../../ai/shots';
 import { plural } from '../../lib/format';
 import { go, projectPath } from '../../lib/router';
 import { toast } from '../../state/app';
 import { getProject, getSequence, run, runTogether, select, undo, useProject, useProjectStore } from '../../state/project';
-import { currentSeconds, getPlayer, seekSeconds, useTransport } from '../../state/transport';
+import { getPlayer, seekSeconds } from '../../state/transport';
 import { askCopilot, openLeft } from '../../state/view';
 import { mark } from '../../studios/clips/edits';
 import { linesOf } from '../../studios/clips/moments';
 import { Button, Empty, IconButton, Menu, NumberField, Popover, RightClick, Row, Tip, Toggle, type MenuEntry } from '../../ui';
+import { addChapter } from '../actions';
 import { mayTalk } from '../paper/lines';
 import { openPaper } from '../paper/PaperDialog';
 import { Panel } from './parts';
@@ -24,31 +25,17 @@ import { useHeard } from './transcript/heard';
 import css from './transcript/script.module.css';
 import { AskWho, saysThis, Speakers, useNames } from './transcript/Speakers';
 import { doubtsIn, fillersIn, placeText, sameElsewhere, textOf, type Pause, type Span, type SpokenWord } from './transcript/text';
+import { cutWords, placesOf, timelineClock, useTimelineWords } from './transcript/timeline';
 import { refsOf } from './transcript/voices';
-import { Words, type Clock, type WordsHandle } from './transcript/Words';
+import { Words, type WordsHandle } from './transcript/Words';
 import wordsCss from './transcript/words.module.css';
 
-const clock: Clock = { now: currentSeconds, playing: () => useTransport.getState().playing, subscribe: (listener) => useTransport.subscribe(listener) };
 const seconds = (n: number): string => `${n.toFixed(1)} seconds`;
 const undoing = { action: { label: 'Undo', run: undo } };
 
-/** The same list for as long as nothing about it changed, so moving a title does not lay out thousands of words again. */
-function useSteady(words: SpokenWord[]): SpokenWord[] {
-  const kept = useRef(words);
-  const same = kept.current.length === words.length && kept.current.every((w, i) => {
-    const now = words[i]!;
-    return w.clipId === now.clipId && w.index === now.index && w.start === now.start && w.end === now.end && w.text === now.text && w.speaker === now.speaker;
-  });
-  if (!same) kept.current = words;
-  return kept.current;
-}
-
 /** Everything that is said on the timeline, as text. Cutting the text cuts the video. */
 export function TranscriptPanel() {
-  const project = useDeferredValue(useProject((p) => p));
-  const transcripts = useProjectStore((s) => s.transcripts);
-  const seq = project.sequences[project.activeSequenceId]!;
-  const words = useSteady(useMemo(() => timelineWords(project, seq, transcripts), [project.assets, project.fixes, project.people, project.voices, project.brand.spellings, seq, transcripts]));
+  const { project, words } = useTimelineWords();
   const { missing, loading } = useHeard();
   if (!words.length) {
     const recordings = Object.values(project.assets).some(mayTalk);
@@ -67,7 +54,7 @@ export function TranscriptPanel() {
       </Panel>
     );
   }
-  return <Script key={seq.id} project={project} words={words} missing={missing} />;
+  return <Script key={project.activeSequenceId} project={project} words={words} missing={missing} />;
 }
 
 function Script({ project, words, missing }: { project: Project; words: SpokenWord[]; missing: Parameters<typeof GetTimelineWords>[0]['assets'] }) {
@@ -78,10 +65,7 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
   const [maxPause, setMaxPause] = useState(0.8);
   const view = useRef<WordsHandle>(null);
   const find = useFind(words, (span) => view.current?.reveal(span.from));
-  const clips = useMemo(() => {
-    const fps = exactFps(seq.fps);
-    return new Map(seq.tracks.flatMap((t) => t.clips).map((c): [string, Range] => [c.id, { start: c.start / fps, end: clipEnd(c) / fps }]));
-  }, [seq]);
+  const clips = useMemo(() => placesOf(seq), [seq]);
   const fillers = useMemo(() => fillersIn(words), [words]);
   const doubt = useMemo(() => doubtsIn(words), [words]);
   const repeats = useMemo(() => repeatsIn(words), [words]);
@@ -102,10 +86,7 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
   // When words come or go, the others move, and the selection would lie on the wrong ones.
   useEffect(() => pick(null), [words.length]);
   const cut = (span: Span) => {
-    const range = cleanly([cutOf(words, span, clips)])[0]!;
-    if (!runTogether(span.from === span.to ? 'Cut out a word' : `Cut out ${span.to - span.from + 1} words`, (o) => run('delete_ranges', { ranges: [range] }, o))) return;
-    pick(null);
-    if (!useTransport.getState().playing) seekSeconds(range.start);
+    if (cutWords(words, span, clips)) pick(null);
   };
   const shorten = ({ after, reaction }: Pause) => {
     const range = cleanly([pauseOf(words, after)])[0]!;
@@ -140,6 +121,7 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
       'line',
       { label: 'Split into its own clip', run: () => splitOut(start, end) },
       { label: 'Add a marker', run: () => void run('add_marker', { at: start, name: text.slice(0, 120), duration: end - start }) },
+      { label: 'Begin a chapter here', run: () => addChapter(start, text.replace(/^(.{1,60})(?:\s.*)?$/su, '$1').replace(/[\s.,;:!?…]+$/, '')) },
       { label: 'Show as text on screen', disabled: !short, run: () => void run('add_text', { text: text.replace(/[.,;:]+$/, ''), at: start, duration: Math.max(1, end - start), preset: 'headline' }) },
       { label: 'Keep as a clip idea', disabled: !sourceOf(words, span), run: () => clipIdea(words, span) },
       'line',
@@ -166,7 +148,7 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
             ref={view}
             words={words}
             label="Script. Click a word to go there, select words and press Delete to cut them out"
-            clock={clock}
+            clock={timelineClock}
             selection={shown}
             onSelect={pick}
             onWord={(at) => words[at] && seekSeconds(words[at].start)}

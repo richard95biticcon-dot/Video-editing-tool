@@ -1,12 +1,14 @@
 import { clipEnd, findClip, makeAsset, makeProject, runCommand, type Clip, type CommandInput, type CommandName, type Project } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { arrange, bare, courseOf, cutAt, cutMeant, inFrames, moved, neighbour, pairsOf, picturesAt, sidesOf, spare, tried, type Place } from './cut';
+import { arrange, bare, courseOf, cutAt, cutMeant, inFrames, leadAt, moved, neighbour, pairsOf, picturesAt, sidesOf, spare, tried, type Place } from './cut';
 
 class Film {
   project: Project;
   constructor() {
-    const film = (id: string, kind: 'video' | 'image' | 'audio', duration: number) => makeAsset({ id, kind, name: id, duration, width: 1920, height: 1080, fps: 30, hasAudio: kind === 'audio' });
-    this.project = makeProject('Test', 'edit', { assets: { ast_wide: film('ast_wide', 'video', 60), ast_still: film('ast_still', 'image', 0), ast_voice: film('ast_voice', 'audio', 20) } });
+    const film = (id: string, kind: 'video' | 'image' | 'audio', duration: number, hasAudio = kind === 'audio') => makeAsset({ id, kind, name: id, duration, width: 1920, height: 1080, fps: 30, hasAudio });
+    this.project = makeProject('Test', 'edit', {
+      assets: { ast_wide: film('ast_wide', 'video', 60), ast_talk: film('ast_talk', 'video', 60, true), ast_still: film('ast_still', 'image', 0), ast_voice: film('ast_voice', 'audio', 20) },
+    });
   }
   get seq() { return this.project.sequences[this.project.activeSequenceId]!; }
   clip(id: string): Clip { return findClip(this.seq, id)!.clip; }
@@ -45,7 +47,7 @@ describe('the pictures of a cut', () => {
     const { film, a, c } = shots();
     expect(pairsOf(film.seq, { kind: 'cut', clipId: a, where: 'start', side: 'after' })[0]!.map((s) => [s.frame, s.clip?.id ?? null])).toEqual([[-1, null], [0, a]]);
     expect(pairsOf(film.seq, { kind: 'cut', clipId: c, where: 'end', side: 'before' })[0]!.map((s) => [s.frame, s.clip?.id ?? null])).toEqual([[359, c], [360, null]]);
-    expect(sidesOf(cutAt(film.seq, { clipId: a, where: 'start' })!)).toEqual(['after']);
+    expect(sidesOf(film.project, cutAt(film.seq, { clipId: a, where: 'start' })!)).toEqual(['after']);
   });
 
   it('do not change where no clip touches the one that is slid', () => {
@@ -121,6 +123,48 @@ describe('trimming in the view', () => {
     expect([spare(film.project, film.clip(a), 'end'), spare(film.project, film.clip(b), 'start')]).toEqual([46, 20]);
     const still = film.run('add_clip', { assetId: 'ast_still', at: 20, duration: 2 }).clipId;
     expect(spare(film.project, film.clip(still), 'end')).toBeNull();
+  });
+});
+
+describe('the picture without its sound', () => {
+  /** Two shots in which somebody speaks, and a still behind them. */
+  function talk() {
+    const film = new Film();
+    const [a, b] = [10, 20].map((from) => film.run('add_clip', { assetId: 'ast_talk', from, to: from + 4 }).clipId) as [string, string];
+    const still = film.run('add_clip', { assetId: 'ast_still', duration: 2, mode: 'append' }).clipId;
+    return { film, a, b, still };
+  }
+  const at = (project: Project, clipId: string, where: 'start' | 'end' = 'start') => cutAt(open(project), { clipId, where })!;
+
+  it('is offered wherever a shot is heard', () => {
+    const { film, a, b, still } = talk();
+    const sides = (clipId: string, where?: 'end') => sidesOf(film.project, at(film.project, clipId, where)).includes('alone');
+    expect([sides(a), sides(b), sides(still), sides(still, 'end')]).toEqual([true, true, true, false]);
+    // The hole in front of it would close at once.
+    film.run('keep_closed_up', { on: true });
+    expect([sides(a), sides(b)]).toEqual([false, true]);
+  });
+
+  it('makes a J or an L cut, which can be taken back from the cut of the sound as well', () => {
+    const { film, b } = talk();
+    for (const lead of [12, -12]) {
+      const parted = tried(film.project, { clipId: b, where: 'start' }, 'alone', lead, false)!;
+      const sounds = open(parted).tracks.find((t) => t.role === 'voice')!.clips;
+      expect(sounds.map((c) => [c.start, clipEnd(c)])).toEqual([[0, 120], [120, 240]]);
+      expect([at(parted, b), at(parted, sounds[1]!.id)].map((cut) => leadAt(parted, cut))).toEqual([lead, lead]);
+      const together = tried(parted, { clipId: sounds[1]!.id, where: 'start' }, 'alone', lead, false)!;
+      expect(leadAt(together, at(together, b))).toBe(0);
+    }
+  });
+
+  it('is what runs on while somebody looks for the place, and is trimmed alone at an open end', () => {
+    const { film, b } = talk();
+    const course = courseOf(film.project, { clipId: b, where: 'start' }, 'alone', 1, false)!;
+    expect([course.runs, course.from, course.by(130)]).toEqual(['before', 120, 11]);
+    const only = new Film();
+    const { clipId } = only.run('add_clip', { assetId: 'ast_talk', from: 10, to: 14 });
+    const shorter = tried(only.project, { clipId, where: 'end' }, 'alone', -30, true)!;
+    expect(open(shorter).tracks.flatMap((t) => t.clips.map((c) => [t.role, clipEnd(c)]))).toEqual([['main', 90], ['voice', 120]]);
   });
 });
 

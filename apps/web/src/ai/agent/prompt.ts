@@ -1,13 +1,15 @@
 /** What the copilot knows before the first word: who it is, how the project works, the craft, and where the person is right now. */
-import { aspectOf, describeChanges, describeSequence, exactFps, quote, sequenceDuration, type ProjectKind, type Sequence } from '@cutroom/core';
+import { aspectOf, briefly, describeAsset, describeChanges, describeSequence, exactFps, quote, sequenceDuration, type Asset, type Project, type ProjectKind, type Sequence } from '@cutroom/core';
 import { CLIP_EDITING_RULES, PLAYBOOK } from '@cutroom/core/marketing';
 import { APP_NAME } from '../../brand';
 import { houseRules } from '../../brandkit/lessons';
 import { plural } from '../../lib/format';
+import { inOrder } from '../../lib/names';
 import { currentRoute } from '../../lib/router';
 import { useApp } from '../../state/app';
 import { getProject, getSequence, useProjectStore } from '../../state/project';
 import { currentSeconds } from '../../state/transport';
+import { madeClips } from '../../studios/clips/made';
 import { WRITING_RULES } from '../claude';
 import { describeAbilities } from './making';
 import { describeSelection } from './reading';
@@ -18,10 +20,11 @@ const WORK: Record<ProjectKind, string> = {
 - Start from facts. Read the product page if there is a link, then fill in set_product with what it really says.
 - An angle is the argument, a hook is only its first sentence. Vary hooks by mechanism (proof, demo, confession, price…), not by wording, and give each its own first frame.
 - Every beat needs a picture and usually a voice take. Prefer the person's own footage and product photos, then stock, then generated shots. Give generate the hookId or beatId and the result lands in the right place.
-- Hook versions share body, voice, offer and call to action, so that a test says something. After a change to a hook, the script, a voice or a picture, renew_ads brings the ads that are built up to date, each in its place. After a change to the body of one ad, update_versions takes it into the others. fill_table makes an ad for every row of a table, and read_ad_results says what won.`,
+- Hook versions share body, voice, offer and call to action, so that a test says something. What all ads should say or show differently belongs into the hook or the script (set_hook, set_beat): renew_ads then builds them again, each in its place, without what was changed on their timelines. What was changed on one timeline goes into the others with update_versions. fill_table makes an ad for every row of a table, and read_ad_results says what won.`,
   clip: `This is a clip project: finding the best moments of a long recording and turning them into vertical clips. The order is source, transcript, moments, style, build, check. The studio document (get_studio) holds the recipe and the suggested moments, and build_clips makes a finished sequence per moment, so make clips with it rather than by hand. Afterwards each is an ordinary timeline you can edit.
 - Read the whole transcript before suggesting moments (get_transcript with the assetId, in parts if it is long), and read get_craft "finding-clips" for what makes one good. A moment opens on its strongest line, makes sense to a stranger, and ends on a payoff.
-- Never cut so that somebody says something they did not mean.`,
+- Never cut so that somebody says something they did not mean.
+- The page numbers finished clips by score, best first. List them in that order.`,
   edit: `This is a free edit: the timeline is the centre. When the person wants an ad or clips from a long recording, you can use the ads and clips tools here too, by searching for them.`,
 };
 
@@ -34,7 +37,7 @@ const craft = (kind: ProjectKind): string =>
 const guide = (kind: ProjectKind): string => `${WORK[kind]}
 
 # How a project is built
-- Media files live in the library (ast_…). A sequence (seq_…) is a timeline; every editing tool works on the open one, and activate_sequence opens another.
+- Media files live in the library (ast_…). A sequence (seq_…) is a timeline. An edit works on the one that holds the clips it names, or else on the open one; edit_sequences makes the same edits on several. look, get_timeline, get_transcript and check_video read any of them. activate_sequence opens one in front of the person.
 - Tracks (trk_…) are stacked. In get_timeline the first one listed is in front. The roles are main (the story), broll, overlay, captions, voice, music and sfx.
 - Clips (clp_…) have times in seconds on the timeline. Only \`from\` and \`to\` count inside the source file.
 - x and y are fractions of the frame measured from its centre, and y grows downward: y -0.3 is in the upper third. Scale 1 is the size that \`fit\` gives. Text sizes are pixels in a frame whose short side is 1080, so 60 to 100 suits titles.
@@ -46,7 +49,7 @@ const guide = (kind: ProjectKind): string => `${WORK[kind]}
 - When a detail is missing, choose what a good editor would choose and say what you chose. Ask only when the answers would lead to very different work.
 - Cut speech by its words with cut_words, using the numbers from get_transcript, never by guessed times.
 - Captions stay with the words they show and linked sound with its picture, whatever you cut, move or speed up: do not repair them afterwards. set_pace makes a whole video faster or slower.
-- Build in this order: story and voice, then pictures, then titles, music and effects, and captions last, because they are made from what can be heard.
+- Build in this order: story and voice, then pictures, then titles, music and effects (balance_sound sets how loud everything is), and captions last, because they are made from what can be heard.
 - For another version, use duplicate_sequence first and work on the copy.
 - Look at what you made, at the moments you changed, before you say it is done, and fix what is wrong: text over a face, words cut off, an empty frame, a wrong shot.
 - After building or changing a whole video, run check_video too. Repair what must be fixed and what your own work caused. Tell the person about the rest in a sentence or two and let them choose.
@@ -54,7 +57,7 @@ const guide = (kind: ProjectKind): string => `${WORK[kind]}
 - Calls run one after the other in the order you give them, so several edits can go in one turn.
 
 # Making media
-- Use what is in the library first, then stock (search_stock), then generate. Generated media costs the person money; free models are marked.
+- Use what is in the library first, then stock (search_stock: footage, photos, music, sounds), then generate. Generated media costs the person money; free models are marked, and there is one for music.
 - Put everything you need into one generate call. The person sees the total and says yes or no. A no is final for that request.
 - For the person's product, use the real photo as image or reference, and look at the result: throw away any shot in which its label, shape or colour is wrong.
 - Never generate a customer, doctor or expert who praises the product, or a result nobody measured. That is a fake testimonial.
@@ -110,56 +113,108 @@ export function rulesNews(told: string): { rules: string; text: string } {
   return { rules, text: rules === told ? '' : rules || '<house_rules>\nThe person has removed them all. None holds any more.\n</house_rules>' };
 }
 
-/** Longer timelines are read on request. */
-const TIMELINE_LIMIT = 9000;
+/** Longer timelines are read on request, and so are those that are not open, when much of them is different. */
+const [TIMELINE_LIMIT, ELSEWHERE_LIMIT] = [9000, 2500];
 
-/** The open timeline as Claude saw it last. */
+/** The timelines as Claude saw them last, by id, and which one it was told is open. */
 export interface Seen {
-  seq: Sequence;
-  text: string;
+  open: string;
+  all: ReadonlyMap<string, { seq: Sequence; text: string }>;
 }
+export const NOTHING_SEEN: Seen = { open: '', all: new Map() };
 
-export const seeNow = (): Seen => ({ seq: getSequence(), text: describeSequence(getProject(), getSequence()) });
+const readNow = (seq: Sequence) => ({ seq, text: describeSequence(getProject(), seq) });
 
-/** Whether a call showed Claude the whole open timeline, and not another one or a part. */
-export function readsAll(name: string, input: unknown): boolean {
+/** What Claude has seen after a call, which may have shown it a whole timeline. */
+export function seenAfter(seen: Seen, name: string, input: unknown): Seen {
   const { sequenceId, from, to } = (input ?? {}) as { sequenceId?: string; from?: number; to?: number };
-  return name === 'get_timeline' && sequenceId === undefined && from === undefined && to === undefined;
+  const seq = name === 'get_timeline' && from === undefined && to === undefined ? (sequenceId ? getProject().sequences[sequenceId] : getSequence()) : undefined;
+  return seq ? { ...seen, all: new Map(seen.all).set(seq.id, readNow(seq)) } : seen;
 }
 
-/** The open timeline for Claude: all of it the first time, afterwards only what is different, and nothing when nothing is. */
-export function timelineNews(seen: Seen | null): { seen: Seen; text: string } {
-  if (seen?.seq === getSequence()) return { seen, text: '' };
-  const now = seeNow();
-  const changes = seen && seen.seq.id === now.seq.id ? describeChanges(seen.text, now.text) : null;
-  if (changes === '') return { seen: now, text: '' };
-  if (changes && changes.length <= TIMELINE_LIMIT) return { seen: now, text: `<timeline_changes>\nNew or different since you last saw the timeline. The rest is as it was.\n${changes}\n</timeline_changes>` };
-  const text = now.text.length <= TIMELINE_LIMIT ? now.text : `${now.text.slice(0, TIMELINE_LIMIT)}\n… cut off here; read the rest with get_timeline, a long one in stretches.`;
-  return { seen: now, text: `<timeline>\n${text}\n</timeline>` };
+/** What Claude does not know yet of the open timeline: all of it the first time, afterwards what is different. Of others that it has seen, what is different too. */
+export function timelineNews(seen: Seen): { seen: Seen; text: string } {
+  const open = getSequence();
+  const all = new Map(seen.all);
+  const news: string[] = [];
+  let whole = '';
+  for (const [id, was] of [[open.id, all.get(open.id)] as const, ...[...seen.all].filter(([other]) => other !== open.id)]) {
+    const seq = getProject().sequences[id];
+    if (seq === was?.seq) continue;
+    all.delete(id);
+    if (!seq) continue;
+    const now = readNow(seq);
+    const changes = was ? describeChanges(was.text, now.text) : null;
+    const here = seq === open;
+    if (changes !== null && changes.length <= (here ? TIMELINE_LIMIT : ELSEWHERE_LIMIT)) {
+      if (changes) news.push(here ? changes : `On ${id} ${quote(seq.name)}, which is not open:\n${changes}`);
+    } else if (here) {
+      const text = briefly(now.text);
+      whole = text.length <= TIMELINE_LIMIT ? text : `${text.slice(0, TIMELINE_LIMIT)}\n… cut off here; read the rest with get_timeline, a long one in stretches.`;
+    } else {
+      news.push(`${id} ${quote(seq.name)}, which is not open, is different in many places. Read it with get_timeline before you edit it.`);
+      continue;
+    }
+    all.set(id, now);
+  }
+  if (!whole && seen.open && seen.open !== open.id) news.unshift(`${open.id} ${quote(open.name)} is open now.`);
+  return {
+    seen: { open: open.id, all },
+    text: [whole && `<timeline>\n${whole}\n</timeline>`, news.length && `<timeline_changes>\nNew or different since you last saw it. The rest is as it was.\n${news.join('\n')}\n</timeline_changes>`].filter(Boolean).join('\n'),
+  };
 }
 
 const SCREENS = { edit: 'the timeline editor', ads: 'the Ads studio', clips: 'the Clips studio' };
 
+/** What can be made, and what of it without asking, when that is not what it was. */
+export function abilityNews(told: string): { can: string; text: string } {
+  const { settings } = useApp.getState();
+  const can = `${describeAbilities()}\n${settings?.askAbove ? `What you make in one go for up to $${settings.askAbove} altogether starts without asking them.` : 'They are asked before anything that costs money.'}`;
+  return { can, text: can === told ? '' : can };
+}
+
+/** Every timeline. Finished videos come first and as their page shows them, clips best first and ads by name, so that "the second one" is the same for both. */
+function videosOf(project: Project): { seq: Sequence; number?: number }[] {
+  const { ad, sequences } = project;
+  const clips = madeClips(project).flatMap(({ sequence, versions }, i) => [{ seq: sequence, number: i + 1 }, ...versions.map((seq) => ({ seq }))]);
+  const ads = ad.variants.flatMap((v) => sequences[v.sequenceId] ?? []).sort((a, b) => inOrder(a.name, b.name)).map((seq, i) => ({ seq, number: i + 1 }));
+  const finished = clips.length ? clips : ads;
+  const known = new Set(finished.map(({ seq }) => seq));
+  return [...finished, ...Object.values(sequences).filter((seq) => !known.has(seq)).map((seq) => ({ seq }))].filter(({ seq }) => !seq.scene);
+}
+
+/** So few files are named at once, which saves asking for the library. */
+const FEW_FILES = 4;
+
+function libraryOf(assets: readonly Asset[]): string {
+  if (!assets.length) return 'empty';
+  if (assets.length <= FEW_FILES) return assets.map((a) => describeAsset({ ...a, tags: [], description: '', subclips: [] })).join('; ');
+  const kinds = (['video', 'image', 'audio'] as const).map((kind) => [assets.filter((a) => a.kind === kind).length, kind] as const).filter(([n]) => n);
+  return `${kinds.map(([n, kind]) => plural(n, kind === 'audio' ? 'sound' : kind)).join(', ')}, ${plural(assets.filter((a) => a.hasTranscript).length, 'transcript')}`;
+}
+
+/** "Yesterday" and "for Christmas" mean nothing to someone who does not know what day it is. */
+const today = (): string => new Date().toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
 /** Where the person is and what they have, at the moment they press send. */
-export function editorBlock({ timeline, stopped, planFirst }: { timeline: string; stopped: boolean; planFirst: boolean }): string {
+export function editorBlock({ timeline, abilities, stopped, planFirst }: { timeline: string; abilities: string; stopped: boolean; planFirst: boolean }): string {
   const project = getProject();
   const seq = getSequence();
   const { selection } = useProjectStore.getState();
-  const { settings } = useApp.getState();
   const route = currentRoute();
-  const assets = Object.values(project.assets);
-  const kinds = (['video', 'image', 'audio'] as const).map((kind) => [assets.filter((a) => a.kind === kind).length, kind] as const).filter(([n]) => n);
-  const others = Object.values(project.sequences).filter((s) => s.id !== seq.id && !s.scene);
+  const videos = videosOf(project);
+  const called = ({ seq: { id, name }, number }: (typeof videos)[number]) => `${number ? `${number} ` : ''}${id} ${quote(name)}`;
+  const others = videos.filter((v) => v.seq !== seq);
   const mode = route.page === 'project' ? route.mode : 'edit';
   return [
     '<editor>',
     stopped ? 'The person stopped your last reply before it was finished.' : '',
     `Screen: ${SCREENS[mode]}${mode === 'ads' ? `, step "${project.ad.step}"` : mode === 'clips' ? `, step "${project.clip.step}"` : ''}. Project: ${quote(project.name)}.`,
-    `Open sequence: ${seq.id} ${quote(seq.name)}, ${aspectOf(seq.width, seq.height)}, ${(sequenceDuration(seq) / exactFps(seq.fps)).toFixed(1)} s.${others.length ? ` Others: ${others.slice(0, 20).map((s) => `${s.id} ${quote(s.name)}`).join(', ')}${others.length > 20 ? ` and ${others.length - 20} more` : ''}.` : ''}`,
+    `Open sequence: ${called(videos.find((v) => v.seq === seq) ?? { seq })}, ${aspectOf(seq.width, seq.height)}, ${(sequenceDuration(seq) / exactFps(seq.fps)).toFixed(1)} s.${others.length ? ` Others${videos[0]?.number ? ', numbered in the order of their page' : ''}: ${others.slice(0, 20).map(called).join(', ')}${others.length > 20 ? ` and ${others.length - 20} more` : ''}.` : ''}`,
     `Playhead: ${currentSeconds().toFixed(2)} s. Selected: ${selection.length ? describeSelection(selection) : 'nothing'}.`,
-    `Library: ${assets.length ? `${kinds.map(([n, kind]) => plural(n, kind === 'audio' ? 'sound' : kind)).join(', ')}, ${plural(assets.filter((a) => a.hasTranscript).length, 'transcript')}` : 'empty'}.`,
-    describeAbilities(),
-    settings?.askAbove ? `What you make in one go for up to $${settings.askAbove} altogether starts without asking them.` : 'They are asked before anything that costs money.',
+    `Library: ${libraryOf(Object.values(project.assets))}.`,
+    `It is ${today()}.`,
+    abilities,
     planFirst ? 'They want a plan first: when this message asks for changes, read and look as much as you need, then call propose_plan. No edit runs before they agree. A question needs no plan.' : '',
     '</editor>',
     timeline,

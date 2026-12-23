@@ -1,13 +1,17 @@
 /** What the keyboard, the toolbar and the menus do. Each action works out what the user means from the selection and playhead. */
 import {
-  allClips, clipEnd, exactFps, findClip, framesToSeconds, mainTrack, nestedIn, sequenceDuration, withPartners, type Clip, type CommandInput, type Project, type Sequence,
+  allClips, clipEnd, exactFps, findClip, framesToSeconds, mainTrack, nestedIn, sequenceDuration, soundWithin, sourceSpan, withPartners, type Clip, type CommandInput, type Project, type Sequence,
 } from '@cutroom/core';
 import { toast } from '../state/app';
-import { getProject, getSequence, run, runTogether, select, undo, useProjectStore } from '../state/project';
-import { clipUnderPlayhead, currentFrame, currentSeconds, seek } from '../state/transport';
+import { getProject, getSequence, run, runTogether, select, setFocus, undo, useProjectStore } from '../state/project';
+import { clipUnderPlayhead, currentFrame, currentSeconds, seek, useTransport } from '../state/transport';
 import { useView } from '../state/view';
+import { meant, type Meant } from './pairs';
+import type { Cut } from './panels/transitions/cuts';
 import { HEADER, MAX_ZOOM, MIN_ZOOM } from './timeline/geometry';
+import { nameMarker } from './timeline/naming';
 import { getScroller } from './timeline/view';
+import { canPart, cutAt, trimEdit } from './trim/cut';
 import { showPassing } from './trim/store';
 
 export const selectedIds = (): string[] => useProjectStore.getState().selection;
@@ -20,15 +24,37 @@ export function targets(): string[] {
   return clip ? [clip.id] : [];
 }
 
+/** The same as clips, in which the sound of a shot goes without saying. */
+const meantNow = (): Meant => meant(getProject(), targets(), useProjectStore.getState().apart);
+
+/** Picked with Alt, clips are changed without what they are linked to. */
+const alone = (): { alone?: true } => (useProjectStore.getState().apart ? { alone: true } : {});
+
 const seconds = (frames: number, seq: Sequence = getSequence()): number => framesToSeconds(frames, seq.fps);
+
+/** The second one shows what comes right after the first, as the parts of a clip that was cut do. */
+function goesOn(a: Clip, b: Clip, fps: number): boolean {
+  if (b.start !== clipEnd(a) || b.kind !== a.kind || b.name !== a.name || b.assetId !== a.assetId || b.sequenceId !== a.sequenceId) return false;
+  const next = a.reversed ? a.sourceIn - sourceSpan(b, fps) : a.sourceIn + sourceSpan(a, fps);
+  return a.kind === 'image' || !(a.assetId ?? a.sequenceId) || Math.abs(b.sourceIn - next) * fps < 1.5;
+}
+
+/** The selected clips at a frame. Whoever has cut one of them and goes on along it still means that one, though only the part before the cut is selected. */
+function chosenAt(seq: Sequence, at: number): Clip[] {
+  return selectedIds().flatMap((id) => {
+    const { clip, track, index } = findClip(seq, id)!;
+    const next = track.clips[index + 1];
+    if (at > clip.start && at < clipEnd(clip)) return clip;
+    return next && at >= next.start && at < clipEnd(next) && goesOn(clip, next, seq.fps) ? next : [];
+  });
+}
 
 export function split(everything = false): void {
   const at = currentFrame();
-  const seq = getSequence();
-  const inside = (clip: Clip) => at > clip.start && at < clipEnd(clip);
-  const chosen = selectedIds().filter((id) => inside(findClip(seq, id)!.clip));
-  if (!everything && chosen.length) run('split_clip', { at: seconds(at), clipIds: chosen });
-  else run('split_clip', { at: seconds(at) });
+  const { selection, apart } = useProjectStore.getState();
+  const chosen = chosenAt(getSequence(), at).map((c) => c.id);
+  if (everything || !chosen.length) run('split_clip', { at: seconds(at) });
+  else if (run('split_clip', { at: seconds(at), clipIds: chosen, ...alone() }) && chosen.some((id) => !selection.includes(id))) select(chosen, 'replace', apart);
 }
 
 /**
@@ -38,26 +64,35 @@ export function split(everything = false): void {
 export function trimToPlayhead(side: 'start' | 'end'): void {
   const at = currentFrame();
   const seq = getSequence();
-  const clip = [...selectedIds().map((id) => findClip(seq, id)!.clip), ...(mainTrack(seq)?.clips ?? []), clipUnderPlayhead()].find((c) => c && at > c.start && at < clipEnd(c));
+  const chosen = chosenAt(seq, at);
+  const clip = [...chosen, ...(mainTrack(seq)?.clips ?? []), clipUnderPlayhead()].find((c) => c && at > c.start && at < clipEnd(c));
   if (!clip) {
     toast('Put the playhead inside a clip first.');
     return;
   }
-  const result = run('trim_clip', { clipId: clip.id, [side]: seconds(at), ripple: 'all' });
-  if (result && side === 'start') seek(clip.start);
+  // What is heard of a shot stays where it is when only its picture is cut, so nothing can close up.
+  const lone = useProjectStore.getState().apart && chosen.includes(clip) && withPartners(seq, [clip.id], false).size > 1;
+  const result = run('trim_clip', { clipId: clip.id, [side]: seconds(at), ...(lone ? { ripple: 'none', alone: true } : { ripple: 'all' }) });
+  if (result && side === 'start' && !lone) seek(clip.start);
 }
 
 /** Brings the nearest cut to the playhead: of the selected clips, or of the main track. */
 export function extendToPlayhead(): void {
-  const clipIds = selectedIds();
-  run('extend_edit', { to: currentSeconds(), ...(clipIds.length ? { clipIds } : {}) });
+  const { selection: clipIds, apart } = useProjectStore.getState();
+  const [seq, at] = [getSequence(), currentFrame()];
+  const cuts = apart ? clipIds.flatMap((clipId) => (['start', 'end'] as const).flatMap((where) => cutAt(seq, { clipId, where }) ?? [])) : [];
+  const nearest = cuts.reduce<Cut | null>((best, cut) => (!best || Math.abs(cut.at - at) < Math.abs(best.at - at) ? cut : best), null);
+  if (nearest && nearest.at !== at && canPart(getProject(), nearest)) {
+    const { name, input } = trimEdit(nearest, 'alone', at - nearest.at, seq.fps, false);
+    run(name, input as never);
+  } else run('extend_edit', { to: currentSeconds(), ...(clipIds.length ? { clipIds } : {}) });
 }
 
 export function remove(ripple: boolean): void {
   const { selection, focus } = useProjectStore.getState();
   if (focus?.type === 'transition') run('set_transition', { clipIds: [focus.clipId], type: null, where: focus.where });
   else if (focus?.type === 'marker') run('remove_markers', { markerIds: [focus.id] });
-  else if (selection.length) run('delete_clips', { clipIds: selection, ripple: ripple ? 'all' : 'none' });
+  else if (selection.length) run('delete_clips', { clipIds: selection, ripple: ripple ? 'all' : 'none', ...alone() });
   else {
     const seq = getSequence();
     if (seq.inPoint === null && seq.outPoint === null) {
@@ -72,7 +107,7 @@ export function remove(ripple: boolean): void {
 
 export function nudge(frames: number): void {
   const clipIds = selectedIds();
-  if (clipIds.length) run('move_clips', { clipIds, by: seconds(frames) }, { coalesce: 'nudge' });
+  if (clipIds.length) run('move_clips', { clipIds, by: seconds(frames), ...alone() }, { coalesce: 'nudge' });
 }
 
 export function slip(frames: number): void {
@@ -84,7 +119,7 @@ export function slip(frames: number): void {
 
 export function duplicate(): void {
   const clipIds = selectedIds();
-  const made = clipIds.length ? run('duplicate_clips', { clipIds }) : null;
+  const made = clipIds.length ? run('duplicate_clips', { clipIds, ...alone() }) : null;
   if (made) select(made.output.newClipIds);
 }
 
@@ -103,15 +138,17 @@ function keep(project: Project, seq: Sequence, which: (clip: Clip) => boolean): 
 }
 
 export function copy(): void {
-  const ids = withPartners(getSequence(), selectedIds());
+  const { selection, apart } = useProjectStore.getState();
+  const ids = apart ? new Set(selection) : withPartners(getSequence(), selection);
   if (!ids.size) return;
   keep(getProject(), getSequence(), (c) => ids.has(c.id));
-  toast(ids.size === 1 ? 'Clip copied.' : `${ids.size} clips copied.`, { life: 1500 });
+  const { length } = meant(getProject(), [...ids], apart).clips;
+  toast(length === 1 ? 'Clip copied.' : `${length} clips copied.`, { life: 1500 });
 }
 
 export function cut(): void {
   const [project, seq, clipIds] = [getProject(), getSequence(), selectedIds()];
-  if (!clipIds.length || !run('delete_clips', { clipIds })) return;
+  if (!clipIds.length || !run('delete_clips', { clipIds, ...alone() })) return;
   // What belonged to a shot went with it. It comes back with it where that is pasted.
   const left = new Set(allClips(getSequence()).map(({ clip }) => clip.id));
   keep(project, seq, (c) => !left.has(c.id));
@@ -166,19 +203,29 @@ export function toggleClosedUp(): void {
 }
 
 export function detachAudio(): void {
-  const seq = getSequence();
-  const ids = targets().filter((id) => {
-    const { clip } = findClip(seq, id)!;
-    return clip.kind === 'video' && !clip.linkId && clip.assetId && getProject().assets[clip.assetId]?.hasAudio;
-  });
+  const [seq, { assets }] = [getSequence(), getProject()];
+  const ids = targets().filter((id) => soundWithin(findClip(seq, id)!.clip, assets));
   if (!ids.length) toast('Select a video clip that still has its own sound.');
   else runTogether('Detach audio', (o) => {
     for (const clipId of ids) run('detach_audio', { clipId }, o);
   });
 }
 
+/** A second time on the same frame it opens the name of the marker that is there. While the video plays, marks are tapped in one after another and nothing else changes. */
 export function addMarker(): void {
-  run('add_marker', { at: currentSeconds() });
+  const { playing } = useTransport.getState();
+  const here = getSequence().markers.find((m) => !m.feedback && m.at === currentFrame());
+  if (here && !playing) return nameMarker(here.id);
+  const made = run('add_marker', { at: currentSeconds() });
+  if (made && !playing) setFocus({ type: 'marker', id: String(made.output.markerId) });
+}
+
+/** Begins a chapter, at the playhead or where something is said, and asks what to call it. */
+export function addChapter(at = currentSeconds(), name = ''): void {
+  const made = run('add_marker', { at, name, kind: 'chapter' });
+  if (!made) return;
+  seek(getSequence().markers.find((m) => m.id === made.output.markerId)!.at);
+  nameMarker(String(made.output.markerId));
 }
 
 export function goToMark(edge: 'in' | 'out'): void {
@@ -200,25 +247,22 @@ export function markRange(edge: 'in' | 'out' | 'clear' | 'clip'): void {
 }
 
 export function toggleEnabled(): void {
-  const seq = getSequence();
-  const ids = targets();
-  if (ids.length) run('set_clip', { clipIds: ids, enabled: !findClip(seq, ids[0]!)!.clip.enabled });
+  const { clips, heard } = meantNow();
+  if (clips.length) run('set_clip', { clipIds: [...new Set([...clips, ...heard.flat()])].map((c) => c.id), enabled: !clips[0]!.enabled });
 }
 
+/** What is heard falls silent, or can be heard again. Where the sound of a shot lies beside it, that is the one: with both it would be heard twice. */
 export function toggleMuted(): void {
-  const seq = getSequence();
-  const ids = targets().filter((id) => {
-    const { clip } = findClip(seq, id)!;
-    return clip.assetId && getProject().assets[clip.assetId]?.hasAudio;
-  });
-  if (ids.length) run('set_audio', { clipIds: ids, muted: !findClip(seq, ids[0]!)!.clip.audio.muted });
+  const sounds = meantNow().heard.flat();
+  if (sounds.length) run('set_audio', { clipIds: sounds.map((c) => c.id), muted: !sounds[0]!.audio.muted });
 }
 
 /** Adds a plain dissolve at the cut nearest to the playhead, or at the start of the selected clips. */
 export function addTransition(type = 'dissolve'): void {
-  const chosen = selectedIds();
-  if (chosen.length) {
-    run('set_transition', { clipIds: chosen, type });
+  if (selectedIds().length) {
+    const { clips } = meantNow();
+    const pictures = clips.filter((c) => c.kind !== 'audio');
+    run('set_transition', { clipIds: (pictures.length ? pictures : clips).map((c) => c.id), type });
     return;
   }
   const at = currentFrame();

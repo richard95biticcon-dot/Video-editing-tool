@@ -130,6 +130,28 @@ test('noise only goes once it was measured, and then the same from the middle as
   expect(difference({ left: whole.left.subarray(from), right: whole.right.subarray(from) }, late, 0, RATE)).toBeLessThan(2e-3);
 });
 
+test('a clip that is even plays the passages of its recording equally loud, wherever they are heard', () => {
+  // Loud from second 2 to 4, and the level goes there in a tenth of a second.
+  const heard = { ...a, levels: [{ from: 0, to: 1.9, by: 0 }, { from: 2, to: 4, by: -6 }, { from: 4.1, to: 9, by: 3 }] };
+  const play = (fields: Partial<Clip>, even = true, from = 0, seconds = 3) => {
+    const p = project(makeSequence({ id: 's', tracks: [makeTrack('audio', { clips: [clip(a, 'x', 0, 180, { ...fields, audio: { ...clip(a, 'q', 0, 1).audio, ...fields.audio, ...(even && { even }) } })] })] }));
+    return mix({ ...p, assets: { ...p.assets, a: heard } }, 's', from, seconds);
+  };
+  /** The peak of a tenth of a second, in decibels next to the recording. */
+  const at = ({ left }: Stereo, second: number) => 20 * Math.log10(Math.max(...left.subarray(second * RATE, (second + 0.1) * RATE).map(Math.abs)) / 0.2);
+  const near = (...levels: number[]) => levels.map((db) => expect.closeTo(db, 1));
+  const plain = play({ sourceIn: 1 });
+  expect([0.5, 1.5, 2.5].map((s) => at(plain, s))).toEqual(near(0, -6, -6));
+  expect([0.5, 1.5, 2.5].map((s) => at(play({ sourceIn: 1 }, false), s))).toEqual(near(0, 0, 0));
+  // Faster, backwards, and from the middle: it is the moment of the recording that counts.
+  expect([0.5, 1, 2].map((s) => at(play({ speed: 2 }), s))).toEqual(near(0, -6, 3));
+  expect([0.5, 1.5, 2.5].map((s) => at(play({ reversed: true, duration: 90 }), s))).toEqual(near(-6, 0, 0));
+  expect([0.5, 1.5].map((s) => at(play({ sourceIn: 1 }, true, 2), s))).toEqual(near(-6, 3));
+  // No step to be heard on the way.
+  const steps = plain.left.map((v, i) => Math.abs(v - (plain.left[i - 1] ?? 0)));
+  expect(Math.max(...steps.subarray(RATE / 2))).toBeLessThan(0.2 * ((2 * Math.PI * 200) / RATE) * 1.01);
+});
+
 test('voice, music and effects add up to the whole, and music makes way for a voice that is left out', () => {
   const heard = library();
   const spoken = (asset: Asset, role: 'voiceover' | 'music' | 'sfx') => ({ ...asset, role });

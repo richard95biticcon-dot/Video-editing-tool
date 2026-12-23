@@ -1,10 +1,10 @@
 /** Everything the copilot can call: the app's own edits, exactly as the buttons run them, and the tools in this folder. */
 import type { BetaToolUnion } from '@anthropic-ai/sdk/resources/beta/messages/messages';
-import { closest, commandDef, commandTools, type CommandGroup, type OfferedTool, type ProjectKind } from '@cutroom/core';
+import { closest, commandDef, commandTools, wrongInput, type CommandGroup, type OfferedTool, type ProjectKind } from '@cutroom/core';
 import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
 import { getProject } from '../../state/project';
-import { material, plainly } from '../claude';
+import { plainly } from '../claude';
 import { ambienceTools } from './ambience';
 import { aroundTools } from './around';
 import { castingTools } from './casting';
@@ -12,6 +12,8 @@ import { checkingTools } from './checking';
 import { cleaningTools } from './cleaning';
 import { comparingTools } from './comparing';
 import { dubTools } from './dub';
+import { edit, editCalled, meant } from './edits';
+import { everywhereTools } from './everywhere';
 import { fileTools } from './files';
 import { finishingTools } from './finishing';
 import { foreignTools } from './foreign';
@@ -35,8 +37,15 @@ import { stillTools } from './stills';
 import { tidyingTools } from './tidying';
 import { planFirst, short, type Answer, type CopilotTool, type Hands } from './tool';
 
-const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...castingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...cleaningTools, ...onwardTools, ...ambienceTools, ...likeTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools, ...foreignTools].map((t) => [t.name, t]));
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...castingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...cleaningTools, ...onwardTools, ...ambienceTools, ...likeTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools, ...foreignTools, ...everywhereTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
+
+interface Fields {
+  properties?: Record<string, Fields | undefined>;
+}
+const settings = EDITS.find((t) => t.name === 'set_clip_settings')?.input_schema as Fields | undefined;
+// Letters that a person styled by hand. Claude names a look or passes such letters on with hand_on_look, and would pay for a thousand more words in every request.
+delete settings?.properties?.recipe?.properties?.headlineLook?.properties?.own;
 
 /**
  * In front of Claude from the start. The rest is found by searching, which keeps every request small. The set depends only
@@ -107,11 +116,9 @@ export function titleOf(name: string, input: unknown): string {
   const given = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
   if (def) return `${def.title}${subject(given)}`;
   const own = OWN.get(name);
-  const checked = own?.input.safeParse(given);
+  const checked = own?.input.safeParse(meant(own.input, given));
   return own && checked?.success ? own.title(checked.data) : titleFor(name);
 }
-
-const CLIP_ID = /\bclp_[A-Za-z0-9]+/g;
 
 /** Runs a call. Throws with a reason Claude can act on. */
 export async function call(name: string, input: unknown, hands: Hands): Promise<Answer> {
@@ -119,16 +126,12 @@ export async function call(name: string, input: unknown, hands: Hands): Promise<
   if (own) {
     staysInside(name, hands);
     if (own.changes && hands.held()) throw planFirst();
-    const checked = own.input.safeParse(input ?? {});
-    if (!checked.success) throw new ApiFailure('invalid', checked.error.issues.slice(0, 6).map((i) => `${i.path.join('.') || 'input'}: ${i.message}`).join('; '), 'Fix those fields and call it again.', 422);
+    const checked = own.input.safeParse(meant(own.input, input));
+    if (!checked.success) throw wrongInput(name, own.input, checked.error);
     const answer = await own.run(checked.data, hands);
     return typeof answer === 'string' ? { text: plainly(answer) } : { ...answer, text: plainly(answer.text) };
   }
-  const def = commandDef(name);
-  if (!def?.ai) throw new ApiFailure('not_found', `There is no tool "${name}".`, `Closest: ${closest(name, [...OWN.keys(), ...EDITS.map((t) => t.name)]).join(', ')}. Search for the one you need.`, 404);
-  const { output, notes } = hands.edit(name, input);
-  const answer = output === undefined ? 'Done.' : JSON.stringify(output);
-  const result = def.quotes ? material(def.quotes, answer) : answer;
-  const touched = [...new Set(`${result} ${JSON.stringify(input)}`.match(CLIP_ID) ?? [])];
-  return { text: plainly([result, ...notes.map((note) => `Note: ${note}`)].join('\n')), clipIds: touched };
+  const def = editCalled(name);
+  if (def) return edit(def, input, hands);
+  throw new ApiFailure('not_found', `There is no tool "${name}".`, `Closest: ${closest(name, [...OWN.keys(), ...EDITS.map((t) => t.name)]).join(', ')}. Search for the one you need.`, 404);
 }

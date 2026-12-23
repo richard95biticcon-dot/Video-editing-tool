@@ -1,5 +1,6 @@
 /** What follows an edit of the main track: it closes up or waits for the voice, everything over it goes along, and the music ends with it. */
 import { closeUp, goAlong, mainTrack, sameTiming } from '../closed';
+import { pairUp, straighten } from '../pairs';
 import { audibleClips, speechInSource } from '../transcripts';
 import { clipEnd } from '../timeline';
 import type { Clip, Sequence, Track } from '../types';
@@ -14,14 +15,17 @@ function tell(ctx: CommandContext, { filled, empty }: Waited): void {
   else if (filled.length) ctx.note(`${names} ${filled.length > 1 ? 'are' : 'is'} seen longer, because the voice is still speaking there.`);
 }
 
-function takeAlong(ctx: CommandContext, seq: Sequence, before: Sequence, main: Track): void {
+function takeAlong(ctx: CommandContext, seq: Sequence, before: Sequence, main: Track, cut: ReadonlyMap<string, number>): void {
   const { assets } = ctx.project;
   const canEdit = (track: Track) => ctx.canEdit(track);
   const heard = new Set(audibleClips(ctx.project, seq, [main.id]).map((a) => a.clip.id));
-  const talks = (shot: Clip) => shot.kind === 'sequence' || (heard.has(shot.id) && speechInSource(assets[shot.assetId!]!, ctx.transcripts)?.length !== 0);
-  const placed = seq.tracks.some((t) => t.role === 'voice' && t.clips.some((c) => ctx.places.has(c.id)));
+  // The sound of a shot can lie on a track of its own.
+  const beside = new Set(seq.tracks.flatMap((t) => (t.kind === 'audio' && t.role !== 'music' ? t.clips.flatMap((c) => c.linkId ?? []) : [])));
+  const speaks = (shot: Clip) => heard.has(shot.id) || (shot.kind === 'video' && beside.has(shot.linkId ?? ''));
+  const talks = (shot: Clip) => shot.kind === 'sequence' || (speaks(shot) && speechInSource(assets[shot.assetId!]!, ctx.transcripts)?.length !== 0);
+  const placed = seq.tracks.some((t) => t.role === 'voice' && t.clips.some((c) => ctx.places.has(c.id) || cut.has(c.id)));
   const waited = placed ? null : waitForVoice(seq, before, { assets, canEdit, talks });
-  const gone = goAlong(seq, before, canEdit, { assets, places: new Map([...(waited?.places ?? []), ...ctx.places]), gaps: !seq.closedUp });
+  const gone = goAlong(seq, before, canEdit, { assets, places: new Map([...(waited?.places ?? []), ...cut, ...ctx.places]), gaps: !seq.closedUp });
   if (gone.length) ctx.note(wentWith(gone.map((c) => c.name)));
   if (waited) tell(ctx, waited);
 }
@@ -29,8 +33,12 @@ function takeAlong(ctx: CommandContext, seq: Sequence, before: Sequence, main: T
 export function settleMain(ctx: CommandContext, seq: Sequence, before: Sequence | undefined): void {
   const main = mainTrack(seq);
   if (main && seq.closedUp && ctx.canEdit(main)) closeUp(seq);
+  const cut = before && !ctx.copied.has(seq.id) ? pairUp(seq, before, (track) => ctx.canEdit(track), ctx.clipId) : new Map<string, number>();
   if (!main || !before || ctx.copied.has(seq.id) || sameTiming(main.clips, mainTrack(before)?.clips ?? [])) return;
-  if (seq.closedUp || ctx.along.has(seq.id)) takeAlong(ctx, seq, before, main);
+  if (seq.closedUp || ctx.along.has(seq.id)) {
+    if (ctx.canEdit(main)) straighten(seq, before, ctx.project.assets);
+    takeAlong(ctx, seq, before, main, cut);
+  }
 
   // Music that ended with the picture still does, however long that is now. Captions only find their places later.
   const [was, end] = [before, seq].map(({ tracks }) => storyEnd({ tracks: tracks.filter((t) => t.role !== 'captions') })) as [number, number];

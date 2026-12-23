@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { describeClip } from '../describe';
 import { redo, undo } from '../history';
+import type { SpokenLevel } from '../types';
 import type { CommandInput } from './index';
 import { Editor } from './testing';
 
@@ -106,6 +108,78 @@ describe('balance_mix', () => {
     const back = undo(e.project, e.history)!;
     expect(JSON.stringify(back.project.sequences[e.seq.id]) === before).toBe(true);
     expect(JSON.stringify(redo(back.project, back.history)!.project.sequences[e.seq.id]) === after).toBe(true);
+  });
+
+  describe('passages of a recording', () => {
+    /** The first recording is loud from second 3 to 5 and quiet from 21 to 22, both of them in its two clips. The other one is even. */
+    function uneven() {
+      const film = rough();
+      const { e } = film;
+      const passages: SpokenLevel[] = [{ from: 0, to: 2.9, by: 0 }, { from: 3, to: 5, by: -5.2 }, { from: 5.1, to: 20.9, by: 0 }, { from: 21, to: 22, by: 3 }, { from: 22.1, to: 40, by: 0 }, { from: 40.1, to: 41, by: -8 }];
+      e.project = { ...e.project, assets: { ...e.project.assets, ast_wide: { ...e.project.assets['ast_wide']!, levels: passages }, ast_voice: { ...e.project.assets['ast_voice']!, levels: [] } } };
+      return { ...film, levels: film.levels.map((level, i) => (i < 2 ? { ...level, even: !i } : level)) };
+    }
+
+    it('come out equally loud, and it says how many of them stood out where they are heard', () => {
+      const { e, levels, volume, loud, loudToo, quiet } = uneven();
+      const { evened } = e.run<{ evened: string[] }>('balance_mix', { levels });
+      expect(evened).toEqual([loud, loudToo]);
+      expect([loud, loudToo, quiet].map((id) => e.clip(id).audio.even)).toEqual([true, true, undefined]);
+      expect(volume(loud)).toBeCloseTo(-4, 5);
+      expect(e.lastNotes[1]).toMatch(/^Evened out 2 passages in "wide.mp4" that were up to 5.2 dB louder or quieter than the rest\. Voices are equally loud now/);
+      const after = JSON.stringify(e.seq);
+      expect(e.run<{ evened: string[] }>('balance_mix', { levels }).evened).toEqual([]);
+      expect(e.lastNotes).toEqual(['The sound was balanced already. Nothing had to change.']);
+      expect(JSON.stringify(e.seq)).toBe(after);
+    });
+
+    it('a single one', () => {
+      const { e, levels, loudToo } = uneven();
+      e.run('delete_clips', { clipIds: [loudToo] });
+      e.run('balance_mix', { levels });
+      expect(e.lastNotes[1]).toMatch(/^Evened out a passage in "wide.mp4" that was 5.2 dB louder than the rest\./);
+    });
+
+    it('are not known for a voice that nobody has listened to, and it says so when that one speaks for long', () => {
+      const { e, levels } = rough();
+      e.run('balance_mix', { levels });
+      expect(e.lastNotes.join(' ')).not.toContain('passages');
+      levels[0]!.clipIds.push(e.run('add_clip', { assetId: 'ast_wide', from: 30, to: 40 }).clipId);
+      e.run('balance_mix', { levels });
+      expect(e.lastNotes.at(-1)).toBe('Loud and quiet passages in "wide.mp4" stay, because nobody knows yet what is said in it. Choose "Get the words" in the Transcript, then balance once more.');
+      e.run('balance_mix', { levels }, { actor: 'ai' });
+      expect(e.lastNotes.at(-1)).toContain('Call transcribe for it');
+    });
+
+    it('stay as they are on a locked track', () => {
+      const { e, levels, loud } = uneven();
+      e.run('set_track', { trackId: e.track('main').id, locked: true });
+      e.run('balance_mix', { levels });
+      expect(e.clip(loud).audio).not.toHaveProperty('even');
+      expect(e.clip(loud).audio).not.toHaveProperty('balanced');
+    });
+
+    it('are even in a clip from the Clips studio without anybody asking for it', () => {
+      const e = new Editor({});
+      e.run('add_candidates', { assetId: 'ast_wide', candidates: [{ start: 4, end: 24, title: 'Eleven pounds' }] });
+      e.run('build_clips', { candidateIds: [e.project.clip.candidates[0]!.id] });
+      expect(e.track('main').clips.map((c) => c.audio.even)).toEqual([true]);
+    });
+
+    it('are set by hand too, which says when nothing comes of it', () => {
+      const { e, loud, quiet, music } = uneven();
+      e.run('set_audio', { clipIds: [loud], even: true });
+      expect([e.clip(loud).audio.even, e.lastNotes]).toEqual([true, []]);
+      expect(describeClip(e.clip(loud), 30).audio).toMatchObject({ even: true });
+      e.run('set_audio', { clipIds: [loud], even: false });
+      expect(e.clip(loud).audio).not.toHaveProperty('even');
+      e.run('set_audio', { clipIds: [quiet], even: true });
+      expect(e.lastNotes).toEqual(['All passages in it are equally loud already, so nothing changes.']);
+      e.run('set_audio', { clipIds: [music], even: true });
+      expect(e.lastNotes[0]).toBe('Nobody knows yet what is said in "music.mp3", so its passages stay as they were recorded. Choose "Get the words" in the Transcript first.');
+      e.run('set_audio', { clipIds: [music], even: true }, { actor: 'ai' });
+      expect(e.lastNotes[0]).toContain('Call transcribe for it first.');
+    });
   });
 
   it('leaves muted clips and locked tracks alone, and says so', () => {

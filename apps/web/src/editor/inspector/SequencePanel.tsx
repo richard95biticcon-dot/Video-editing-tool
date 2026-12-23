@@ -4,6 +4,7 @@ import { Clapperboard, Copy, Flag, Grid2x2Check, MoreHorizontal, Trash2, X } fro
 import { useMemo } from 'react';
 import { followPeople } from '../../ai/actions';
 import { openCompare } from '../../compare/store';
+import { copyChaptersOf } from '../../export/posts';
 import { clock, plural } from '../../lib/format';
 import { inOrder, shortNames } from '../../lib/names';
 import { withKeys } from '../../lib/shortcuts';
@@ -12,7 +13,7 @@ import { getSequence, liveEdit, run, setFocus, useProject, useSequence } from '.
 import { seek } from '../../state/transport';
 import { setView, useView } from '../../state/view';
 import { Button, IconButton, Menu, type MenuEntry } from '../../ui';
-import { addMarker, deleteTimeline, markRange } from '../actions';
+import { addChapter, addMarker, deleteTimeline, markRange } from '../actions';
 import { LiveCameras } from '../cameras/CamerasSection';
 import { CoverSection } from '../cover/CoverSection';
 import { lookAsSet } from '../preview/lookAt';
@@ -186,7 +187,7 @@ function MarkerSection({ markers, fps }: { markers: Marker[]; fps: number }) {
   return (
     <Section id="seq.markers" title="Markers" words="notes chapters to do" summary={sorted.length || undefined} aside={<IconButton size="sm" label="Add a marker at the playhead" shortcut="edit.marker" icon={<Flag size={13} />} onClick={addMarker} />}>
       <Part words={sorted.map((m) => m.name).join(' ')}>
-        {!sorted.length && <p className={css.note}>Notes at a moment of the video. Drop them while it plays{withKeys('edit.marker')}.</p>}
+        {!sorted.length && <p className={css.note}>Notes and chapters at a moment of the video. Drop them while it plays{withKeys('edit.marker')}. Chapters go into the file you export.</p>}
         <div className={css.list}>
           {sorted.map((m) => (
             <div key={m.id}>
@@ -202,7 +203,11 @@ function MarkerSection({ markers, fps }: { markers: Marker[]; fps: number }) {
             </div>
           ))}
         </div>
-        {sorted.length > 1 && <Button size="sm" variant="ghost" onClick={() => run('remove_markers', {})}>Delete all</Button>}
+        <div className={css.actions}>
+          <Button size="sm" title="Sets a marker of the kind Chapter at the playhead and asks for its name" onClick={() => addChapter()}>Chapter here</Button>
+          {sorted.some((m) => m.kind === 'chapter') && <Button size="sm" title="Copies their times and names, to paste into the text under the video" onClick={() => copyChaptersOf(getSequence())}>Copy chapters</Button>}
+          {sorted.length > 1 && <Button size="sm" variant="ghost" onClick={() => run('remove_markers', {})}>Delete all</Button>}
+        </div>
       </Part>
     </Section>
   );

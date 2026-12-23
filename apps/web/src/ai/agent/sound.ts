@@ -27,13 +27,13 @@ export const soundTools = [
   tool({
     name: 'balance_sound',
     description:
-      'Makes the mix of the open sequence right in one go. Listens to every sound first, then makes voices equally loud, puts music 18 to 20 dB under speech with ducking, turns down effects that cover the voice, and aims the finished file at -14 LUFS. Muted clips and locked tracks stay as they are. Use it once a cut with voice, music or effects is finished, and when someone says that something is too loud or too quiet. To change one clip on purpose use set_audio.',
+      'Makes the mix of the open sequence right in one go. Listens to every sound first, then makes voices equally loud, also from one passage of a recording to the next where its words are known, puts music 18 to 20 dB under speech with ducking, turns down effects that cover the voice, and aims the finished file at -14 LUFS. Muted clips and locked tracks stay as they are. Use it once a cut with voice, music or effects is finished, and when someone says that something is too loud or too quiet. To change one clip on purpose use set_audio.',
     input: z.object({}),
     changes: true,
     title: () => 'Balancing the sound',
     async run(_, { how, signal }) {
       const done = await balanceSound({ run: how, signal });
-      return { text: done!.notes.join(' '), clipIds: done!.output.changed };
+      return { text: done!.notes.join(' '), clipIds: [...new Set([...done!.output.changed, ...done!.output.evened])] };
     },
   }),
 

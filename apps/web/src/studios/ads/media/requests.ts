@@ -9,7 +9,7 @@ import type { Speaking } from '../craft/voices';
 import { lower, upper } from '../craft/wording';
 
 const KEEP = `The product is the one in the reference picture. ${KEEP_PRODUCT}`;
-const PHONE = 'One frame of a vertical video filmed on a phone in a real home or workplace: natural light, true colours, small imperfections, nothing staged. No text, captions, logos or watermarks in the picture. Keep the upper third calm, because text goes there.';
+const phone = (aspect: string): string => `One frame of a ${aspect === '16:9' ? 'wide' : aspect === '1:1' ? 'square' : 'vertical'} video filmed on a phone in a real home or workplace: natural light, true colours, small imperfections, nothing staged. No text, captions, logos or watermarks in the picture. Keep the upper third calm, because text goes there.`;
 
 const bare = (text: string): string => text.trim().replace(/[.\s]+$/, '');
 const short = (text: string, max = 60): string => (text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, '')}…` : text);
@@ -53,7 +53,7 @@ const light = (shotId: string | null): string => {
 export function pictureRequest(wish: Wish, ad: AdWorkspace, facts: Facts, assets: Record<string, Asset>): MakeRequest {
   const visual = seenIn(wish, facts);
   const seen = showsProduct(visual, facts) ? productPictures(ad, assets) : [];
-  const prompt = [`${visual}.`, light(wish.shotId), PHONE, ...(seen.length ? [KEEP] : [])].filter(Boolean).join(' ');
+  const prompt = [`${visual}.`, light(wish.shotId), phone(wish.aspect), ...(seen.length ? [KEEP] : [])].filter(Boolean).join(' ');
   const base = { name: short(`${wish.name}: ${visual}`), prompt, role: 'broll' as const, tags: ['ad'], params: { aspect: wish.aspect } };
   return seen.length ? { ...base, capability: 'edit-image', inputs: { image: seen[0]!, ...(seen.length > 1 ? { references: seen.slice(1) } : {}) } } : { ...base, capability: 'text-to-image' };
 }
@@ -63,7 +63,7 @@ export function videoRequest(wish: Wish, ad: AdWorkspace, facts: Facts, assets: 
   const still = stillId && assets[stillId]?.kind === 'image' ? stillId : null;
   const camera = getShot(wish.shotId ?? '')?.camera ?? 'handheld, almost still';
   const visual = seenIn(wish, facts);
-  const prompt = `${visual}. Camera: ${camera}. Real movement at normal speed, one continuous take, natural light. ${still ? 'Start exactly on the given picture and keep everything in it looking the same.' : PHONE}`;
+  const prompt = `${visual}. Camera: ${camera}. Real movement at normal speed, one continuous take, natural light. ${still ? 'Start exactly on the given picture and keep everything in it looking the same.' : phone(wish.aspect)}`;
   const base = { name: short(`${wish.name}: ${visual}`), prompt, role: 'broll' as const, tags: ['ad'], params: { aspect: wish.aspect, seconds: Math.max(3, Math.min(10, Math.ceil(wish.seconds ?? 4))) } };
   if (still) return { ...base, capability: 'image-to-video', inputs: { image: still } };
   const seen = showsProduct(visual, facts) ? productPictures(ad, assets) : [];

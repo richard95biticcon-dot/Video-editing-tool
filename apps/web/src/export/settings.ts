@@ -1,5 +1,5 @@
 /** What can be exported, and the sums around it: size, stretch, file name, and how large the file will be. Nothing here touches the page. */
-import { ASPECTS, aspectOf, captionCues, exactFps, footprintOf, fpsRational, runCommand, secondsToFrames, sequenceDuration, SOUND_GROUPS, soundGroup, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type TimelineFormat, type Track } from '@cutroom/core';
+import { ASPECTS, aspectOf, chaptersOf, ENDS_SENTENCE, exactFps, footprintOf, fpsRational, runCommand, secondsToFrames, sequenceDuration, SOUND_GROUPS, soundGroup, subtitleCues, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type TimelineFormat, type Track, type Transcripts } from '@cutroom/core';
 import { differences } from '../lib/names';
 import { aiShare } from '../review/made';
 
@@ -49,6 +49,9 @@ export const FORMATS: readonly Format[] = [
 export const formatOf = (id: FormatId): Format => FORMATS.find((f) => f.id === id)!;
 
 const WITH_NOTES: ReadonlySet<FormatId> = new Set(['mp4', 'hevc', 'prores', 'jpg', 'png']);
+/** Formats with a place for chapters. A podcast often goes out as an MP3. */
+const WITH_CHAPTERS: ReadonlySet<FormatId> = new Set(['mp4', 'hevc', 'prores', 'webm', 'mp3']);
+export const takesChapters = (format: FormatId): boolean => WITH_CHAPTERS.has(format);
 
 /** Why a format cannot be written on this computer, or null when it can. */
 export function unavailable({ server, encoders = [], alone }: Format, ffmpeg: Settings['ffmpeg'] | undefined): string | null {
@@ -133,7 +136,8 @@ export function onlyIn({ sound }: ExportSettings): { only?: SoundGroup } {
   return only ? { only } : {};
 }
 
-export const hasCaptions = (seq: Sequence): boolean => captionCues(seq).length > 0;
+/** Whether captions are in the picture. */
+export const hasCaptions = (seq: Sequence): boolean => seq.tracks.some((t) => t.clips.some((c) => c.caption && c.enabled));
 
 export interface Stretch {
   /** Frames; the end is not part of it. */
@@ -159,18 +163,27 @@ export function aiIn(project: Project, seq: Sequence, { format, range, at }: Exp
   return aiShare(project, seq, { from: frame, to: frame + 1 }, false);
 }
 
-/** Captions of a stretch, counted from its beginning. */
-export function cuesOf({ bleep }: Pick<Project, 'bleep'>, seq: Sequence, { from, to }: Stretch): Cue[] {
+/** What is said in a stretch as lines for a file, counted from its beginning. */
+export function cuesOf(project: Project, seq: Sequence, transcripts: Transcripts, { from, to }: Stretch): Cue[] {
   const rate = exactFps(seq.fps);
-  const [start, end] = [from / rate, to / rate];
-  return captionCues(seq, bleep).filter((c) => c.end > start && c.start < end).map((c) => ({ ...c, start: Math.max(0, c.start - start), end: Math.min(end, c.end) - start }));
+  return subtitleCues(project, seq, transcripts, { start: from / rate, end: to / rate });
+}
+
+/** Whether captions can lie beside it as a file. */
+export const takesFile = ({ part, id }: Format): boolean => part === 'video' && id !== 'gif';
+
+/** The captions that go beside a video, or null when none do. */
+export function besideOf(project: Project, seq: Sequence, { format, captions, range }: ExportSettings, transcripts: Transcripts): string | null {
+  if (!takesFile(formatOf(format)) || (captions !== 'file' && captions !== 'both')) return null;
+  const cues = cuesOf(project, seq, transcripts, stretchOf(seq, range));
+  return cues.length ? toFile(cues) : null;
 }
 
 /** The project as it should look in the file: without captions in the picture, or at another frame rate. */
 function prepare(project: Project, sequenceId: string, { captions, fps, format }: ExportSettings): Project {
   const seq = project.sequences[sequenceId]!;
   let next = project;
-  if (captions === 'file' || captions === 'none') {
+  if (captions === 'none' || (captions === 'file' && takesFile(formatOf(format)))) {
     const bare = (track: Track): Track => (track.clips.some((c) => c.caption) ? { ...track, clips: track.clips.map((c) => (c.caption ? { ...c, enabled: false } : c)) } : track);
     const sequences = Object.fromEntries(inside(project, seq).map((s) => [s.id, { ...s, tracks: s.tracks.map(bare) }]));
     next = { ...project, sequences: { ...project.sequences, ...sequences } };
@@ -179,7 +192,7 @@ function prepare(project: Project, sequenceId: string, { captions, fps, format }
   return next;
 }
 
-/** Everything needed to make one file: what to draw, and what to tell the server about it. */
+/** Everything needed to make one file: what to draw, and what to tell the server about it. The captions beside it are written once it is asked for. */
 export interface Plan {
   project: Project;
   stretch: Stretch;
@@ -198,7 +211,7 @@ export function planOf(project: Project, sequenceId: string, name: string, setti
   const original = project.sequences[sequenceId]!;
   const madeWithAi = settings.aiNote ? aiIn(project, original, settings) : null;
   const shown = stretchOf(original, settings.range);
-  const beside = part === 'video' && settings.format !== 'gif' && (settings.captions === 'file' || settings.captions === 'both') ? cuesOf(project, original, shown) : [];
+  const chapters = takesChapters(settings.format) ? chaptersOf(original, shown) : [];
   return {
     project: ready, stretch, every,
     request: {
@@ -207,7 +220,8 @@ export function planOf(project: Project, sequenceId: string, name: string, setti
       fps: [num, den * every], frames: Math.ceil((stretch.to - stretch.from) / every),
       hasAudio: settings.format !== 'gif' && hasSound(project, seq),
       transport: clear && settings.clear ? 'rgba' : settings.format === 'mp4' && !encoders.includes('libx264') ? 'h264' : 'nv12',
-      ...(beside.length ? { subtitles: toFile(beside) } : {}), ...(madeWithAi ? { madeWithAi } : {}),
+      ...(madeWithAi ? { madeWithAi } : {}),
+      ...(chapters.length ? { chapters } : {}),
       ...(part === 'video' && settings.format !== 'gif' && original.cover && !original.cover.gone ? { cover: true } : {}),
       // So that notes on this video still find their place when the timeline has changed.
       ...(part === 'video' ? { footprint: footprintOf(original, shown.from, shown.to) } : {}),
@@ -218,11 +232,14 @@ export function planOf(project: Project, sequenceId: string, name: string, setti
 /** Seconds of silence after which plain text starts a new paragraph. */
 const PARAGRAPH = 1.2;
 
-export function toFile(cues: Cue[], format: FormatId = 'srt'): string {
-  if (format === 'vtt') return toVtt(cues);
-  if (format !== 'txt') return toSrt(cues);
-  return cues.map((c, i) => `${i ? (c.start - cues[i - 1]!.end > PARAGRAPH ? '\n\n' : ' ') : ''}${c.text}`).join('') + '\n';
-}
+/** Text to read has no lines of a fixed length. It starts anew after a silence and with another person. Nobody is named where two share the lines, and one of them may still be in the middle of a sentence. */
+const toText = (cues: Cue[]): string => cues.map(({ start, speaker, text }, i) => {
+  const before = cues[i - 1];
+  const apart = before && (start - before.end > PARAGRAPH || (speaker !== before.speaker && ((speaker && before.speaker) || ENDS_SENTENCE.test(before.text))));
+  return `${before ? (apart ? '\n\n' : ' ') : ''}${text.replace(/^- /, '').replace(/\n(- )?/g, (_, turn?: string) => (turn ? '\n\n' : ' '))}`;
+}).join('') + '\n';
+
+export const toFile = (cues: Cue[], format: FormatId = 'srt'): string => (format === 'vtt' ? toVtt : format === 'txt' ? toText : toSrt)(cues);
 
 // ---------------------------------------------------------------------------------------------------------------------
 // File names

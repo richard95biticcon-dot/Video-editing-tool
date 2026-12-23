@@ -1,10 +1,12 @@
 /** What the view of a cut shows and what its keys do, worked out from the project alone. */
-import { CommandError, clipEnd, exactFps, findClip, framesToSeconds, handles, runCommand, type Clip, type Project, type Sequence } from '@cutroom/core';
+import {
+  CommandError, clipEnd, exactFps, findClip, framesToSeconds, handles, isKeptClosed, runCommand, shotOfSound, soundLead, soundsOf, soundWithin, type Clip, type Project, type Sequence,
+} from '@cutroom/core';
 import type { Edit, Focus } from '../../state/project';
 import { currentCut, edgeOf, joined, picturesOf, placesOf, sameCut, type Cut } from '../panels/transitions/cuts';
 
-/** Which of the two clips changes. With both, the cut itself moves and everything else stays. */
-export type Side = 'both' | 'before' | 'after';
+/** Which of the two clips changes. With both, the cut itself moves and everything else stays. Alone, the cut of the picture moves without the sound, or the other way round. */
+export type Side = 'both' | 'before' | 'after' | 'alone';
 export type Place = Pick<Cut, 'clipId' | 'where'>;
 /** What is being trimmed: a cut, or a clip between its two neighbours. */
 export type Subject = (Place & { kind: 'cut'; side: Side }) | { kind: 'slip' | 'slide'; clipId: string };
@@ -27,7 +29,27 @@ export function cutAt(seq: Sequence, { clipId, where }: Place): Cut | null {
   return found && edgeOf(found.track, found.index, where);
 }
 
-export const sidesOf = ({ before, after }: Cut): Side[] => (before && after ? ['both', 'before', 'after'] : [before ? 'before' : 'after']);
+/** Whether picture and sound can change at different moments here (J and L cuts). */
+export function canPart(project: Project, { track, before, after }: Cut): boolean {
+  const seq = open(project);
+  // The first shot of a track without gaps would leave a hole.
+  if (!before && isKeptClosed(seq, track)) return false;
+  const clips = [before, after].filter((clip) => clip !== null);
+  return clips.some((clip) => (track.kind === 'audio' ? shotOfSound(seq, clip) : soundWithin(clip, project.assets) || soundsOf(seq, project.assets, clip).length > 0));
+}
+
+export function sidesOf(project: Project, cut: Cut): Side[] {
+  const sides: Side[] = joined(cut) ? ['both', 'before', 'after'] : [cut.before ? 'before' : 'after'];
+  return canPart(project, cut) ? [...sides, 'alone'] : sides;
+}
+
+/** How many frames the sound changes before the picture at a cut. Below 0 it changes after it. */
+export function leadAt(project: Project, { track, before, after }: Cut): number {
+  if (!before || !after) return 0;
+  const seq = open(project);
+  const [first, next] = track.kind === 'audio' ? [shotOfSound(seq, before), shotOfSound(seq, after)] : [before, after];
+  return first && next && clipEnd(first) === next.start ? soundLead(seq, project.assets, first, next) : 0;
+}
 
 const pairOf = ({ at, before, after }: Cut, left: boolean, right: boolean): Pair => [{ frame: at - 1, clip: before, edge: 'end', moves: left && before !== null }, { frame: at, clip: after, edge: 'start', moves: right && after !== null }];
 
@@ -74,16 +96,18 @@ export function bare(project: Project, pairs: readonly Pair[]): Project {
 /** The edit that moves a cut. Where two clips touch, the rest goes along with one of them, because a hole would open or the way would be blocked. */
 export function trimEdit(cut: Cut, side: Side, frames: number, fps: number, follow: boolean): Edit {
   const by = framesToSeconds(frames, fps);
-  if (side === 'both') return { name: 'roll_edit', input: { clipId: cut.after!.id, by } };
-  const ripple = joined(cut) || follow ? 'all' : 'none';
-  return { name: 'trim_clip', input: side === 'before' ? { clipId: cut.before!.id, endBy: by, ripple } : { clipId: cut.after!.id, startBy: by, ripple } };
+  const alone = side === 'alone' ? { alone: true } : {};
+  if (side === 'both' || (side === 'alone' && joined(cut))) return { name: 'roll_edit', input: { clipId: cut.after!.id, by, ...alone } };
+  const ripple = side !== 'alone' && (joined(cut) || follow) ? 'all' : 'none';
+  const end = side === 'before' || (side === 'alone' && !!cut.before);
+  return { name: 'trim_clip', input: end ? { clipId: cut.before!.id, endBy: by, ripple, ...alone } : { clipId: cut.after!.id, startBy: by, ripple, ...alone } };
 }
 
 /** The project with the cut moved, on a copy. Null when it cannot be moved. */
 export function tried(project: Project, place: Place, side: Side, frames: number, follow: boolean): Project | null {
   const seq = open(project);
   const cut = cutAt(seq, place);
-  if (!cut || !sidesOf(cut).includes(side)) return null;
+  if (!cut || !sidesOf(project, cut).includes(side)) return null;
   if (!frames) return project;
   const { name, input } = trimEdit(cut, side, frames, seq.fps, follow);
   try {
@@ -111,12 +135,12 @@ export interface Course {
 /** Stills and titles would go on for ever, and nobody looks further than this. Seconds. */
 const FAR = 60;
 
-/** Forwards the clip before the cut runs on, backwards one sees what came before the other. With one side alone it is always that clip. Null when nothing is left there. */
+/** Forwards the clip before the cut runs on, backwards one sees what came before the other. Where only one of them changes it is always that one. Null when nothing is left there. */
 export function courseOf(project: Project, place: Place, side: Side, direction: 1 | -1, follow: boolean): Course | null {
   const seq = open(project);
   const cut = cutAt(seq, place);
-  if (!cut || !sidesOf(cut).includes(side)) return null;
-  const runs = side !== 'both' ? side : direction > 0 ? 'before' : 'after';
+  if (!cut || !sidesOf(project, cut).includes(side)) return null;
+  const runs = side === 'before' || side === 'after' ? side : !joined(cut) ? (cut.before ? 'before' : 'after') : direction > 0 ? 'before' : 'after';
   const clip = cut[runs]!;
   const farthest = (way: 1 | -1) => {
     // Something always stays of the clip itself.

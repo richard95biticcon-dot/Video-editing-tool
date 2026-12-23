@@ -18,7 +18,7 @@ import { fromUs, type Ffmpeg } from './ffmpeg';
 import { exists, moveInto, moveWhole, readJson, receive, safeName, tempPath, writeAtomic } from './files';
 import { isFinished, type JobQueue } from './jobs';
 import type { Paths } from './paths';
-import { bytesPerFrame, frameRate, hasPicture, recipe, seconds, type Recipe } from './recipes';
+import { bytesPerFrame, chapterNotes, frameRate, hasPicture, holdsChapters, recipe, seconds, type Recipe } from './recipes';
 import { overtaken, Stretches } from './stretches';
 
 /** How long an export without an order waits for a browser that is not connected. Mixing the sound of a long film takes minutes. */
@@ -54,6 +54,7 @@ const requestShape = z.object({
   transport: z.enum(['nv12', 'rgba', 'h264']),
   subtitles: z.string().max(20_000_000).optional(),
   cover: z.boolean().optional(),
+  chapters: z.array(z.object({ start: z.number().min(0), title: z.string().min(1).max(300) })).max(1000).optional(),
   madeWithAi: z.enum(['all', 'part']).optional(),
   footprint: footprintShape.optional(),
 });
@@ -93,7 +94,7 @@ interface Saved {
 
 /** The folder of a project in which exports are written, and what lies in that of one export. */
 const WORK = 'exporting';
-const [ORDER, SOUND, COVER, HAND] = ['order.json', 'sound.wav', 'cover.jpg', 'hand.txt'];
+const [ORDER, SOUND, COVER, HAND, CHAPTERS] = ['order.json', 'sound.wav', 'cover.jpg', 'hand.txt', 'chapters.txt'];
 
 /** One export on its way from the browser to the disk. */
 class Session {
@@ -177,7 +178,10 @@ class Session {
 
   /** The runs that make the file. */
   async runs(out: string): Promise<string[][]> {
-    return this.plan.finish({ picture: this.picture ? await this.picture.list() : '', sound: this.request.hasAudio ? join(this.folder, SOUND) : null, folder: this.folder, out });
+    const { request, folder } = this;
+    const chapters = holdsChapters(request) ? join(folder, CHAPTERS) : null;
+    if (chapters) await writeAtomic(chapters, chapterNotes(request.chapters!, seconds(request)));
+    return this.plan.finish({ picture: this.picture ? await this.picture.list() : '', sound: request.hasAudio ? join(folder, SOUND) : null, chapters, folder, out });
   }
 
   /** Lets a window send the frames from this one on. */
@@ -421,7 +425,7 @@ export class Exporter {
     try {
       await mkdir(folder, { recursive: true });
       if (order) await writeAtomic(join(folder, ORDER), JSON.stringify(order));
-      const job = await this.queue.start<Saved>({ projectId, kind: 'export', title: `Exporting "${names.file}"`, fileName: names.file }, { request, ...(order ? { work } : {}) });
+      const job = await this.queue.start<Saved>({ projectId, kind: 'export', title: `Exporting "${names.file}"`, fileName: names.file, sequenceId: request.sequenceId }, { request, ...(order ? { work } : {}) });
       // At once, because the job begins as soon as it has been written to disk.
       this.works.set(job.id, { projectId, folder, names });
       this.sessions.set(job.id, Promise.resolve(begin(folder, Boolean(order))));
@@ -553,7 +557,7 @@ export class Exporter {
       if (names.cover) await moveInto(join(folder, COVER), join(exports, names.cover));
       const { size } = await stat(out);
       await moveInto(out, join(exports, names.file));
-      return { fileName: names.file, sizeBytes: size, downloadUrl: `/api/exports/${job.id}/file`, title: names.file };
+      return { fileName: names.file, sizeBytes: size, downloadUrl: `/api/exports/${job.id}/file`, title: names.file, ...(holdsChapters(request) ? { chapters: request.chapters! } : {}) };
     } catch (error) {
       session.fail(error);
       idle(session.lasting);

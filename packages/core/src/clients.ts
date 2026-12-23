@@ -2,7 +2,7 @@
  * Clients: the people and companies that projects are made for. What is kept for one of them is never offered in a project of another, and so
  * it never reaches Claude there either. Whose something is, is decided here and nowhere else.
  */
-import { emptyBrand, emptyProduct, makeProject } from './defaults';
+import { emptyBrand, emptyProduct, startProject } from './defaults';
 import { mediaIn, type ShelfKind } from './shelf';
 import type { BrandKit, CaptionChoice, LabelColor, Lesson, Product, Project, ProjectKind } from './types';
 import { clone } from './util';
@@ -98,7 +98,7 @@ export function beginFor({ kind, template, clientId, brand, product }: Start): P
     if (shared) return dressed(project.ad.product.name ? unwritten(project) : project, { brand, product });
     return dressed(project, { ...(brand ? { brand } : {}), ...(product && !project.ad.product.name ? { product } : {}) });
   }
-  const project = dressed(makeProject('', kind), { brand, product });
+  const project = dressed(startProject(kind), { brand, product });
   const { captionPreset, captionStyle } = project.brand;
   const captions: CaptionChoice = { captionPreset, ...(captionStyle ? { captionStyle: clone(captionStyle) } : {}) };
   return brand ? { ...project, ad: { ...project.ad, ...captions }, clip: { ...project.clip, recipe: { ...project.clip.recipe, ...captions } } } : project;

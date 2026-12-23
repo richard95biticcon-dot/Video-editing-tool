@@ -3,7 +3,7 @@ import { CornerRightUp, Diamond, Gauge, Layers2, Link2, PersonStanding, Snowflak
 import { memo, type CSSProperties } from 'react';
 import { withKeys } from '../../lib/shortcuts';
 import { useApp } from '../../state/app';
-import { select, useProject } from '../../state/project';
+import { select, useProject, useSequence } from '../../state/project';
 import { setView } from '../../state/view';
 import { nameOfClip } from '../clipRows';
 import { openSection } from '../inspector/section';
@@ -11,6 +11,7 @@ import { openTrim } from '../trim/store';
 import { ClipPicture, NestedPicture, levelToY, storyOf } from './ClipPicture';
 import { clipLook } from './geometry';
 import { dragFade, dragLevel, dragVolumeKey, pressClip, pressEdge } from './gestures';
+import { bringIntoStep, sayStep, stepsOf } from './leads';
 import css from './timeline.module.css';
 
 interface Props {
@@ -84,6 +85,7 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
           )}
           {(clip.effects.length > 0 || clip.color.lut) && <Wand2 size={10} aria-label="Has effects" />}
           {clip.linkId && <Link2 size={10} aria-label="Linked" />}
+          {clip.linkId && clip.kind === 'audio' && <Step clip={clip} />}
           {hasSound && clip.audio.muted && <VolumeX size={11} aria-label="Muted" />}
           {!selected && keys.length > 0 && <Diamond size={8} fill="currentColor" aria-label="Animated" />}
         </div>
@@ -124,6 +126,17 @@ function Level({ clip, width, height, ppf }: { clip: Clip; width: number; height
       <div className={css.fade} style={{ left: Math.max(7, inX) }} title="Fade in" onPointerDown={(e) => dragFade(e, clip, 'in')} />
       <div className={css.fade} style={{ left: Math.min(width - 7, outX) }} title="Fade out" onPointerDown={(e) => dragFade(e, clip, 'out')} />
     </>
+  );
+}
+
+/** Frames by which a sound is not where its picture is. */
+function Step({ clip }: { clip: Clip }) {
+  const by = useSequence((s) => stepsOf(s).get(clip.id) ?? 0);
+  if (!by) return null;
+  return (
+    <button type="button" tabIndex={-1} className={css.step} title={sayStep(by)} onPointerDown={(e) => e.stopPropagation()} onClick={() => bringIntoStep([clip])}>
+      {by > 0 ? '+' : '−'}{Math.abs(by)}
+    </button>
   );
 }
 

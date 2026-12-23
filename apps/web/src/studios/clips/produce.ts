@@ -3,10 +3,11 @@ import { facesKnown, momentRanges, runCommand, type ClipCandidate, type CommandO
 import { create } from 'zustand';
 import { ensureFaces, ensureTranscripts } from '../../ai/actions';
 import { findCamera } from '../../ai/inset';
+import { ensureLevels } from '../../ai/levels';
 import { ensureShots } from '../../ai/shots';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
-import { getProject, run, runTogether } from '../../state/project';
+import { getProject, run } from '../../state/project';
 import type { Look } from './Screen';
 import { goTo } from './state';
 
@@ -49,12 +50,12 @@ export async function findPeople(moments: ClipCandidate[], signal?: AbortSignal)
   }
 }
 
-export async function makeClips(candidateIds: string[]): Promise<void> {
-  if (useProducing.getState().now || !candidateIds.length) return;
+/** Fetches what these moments still need, such as where people are in the picture, and then cuts. `cut` answers with what it says and what could not be done. */
+async function produce(chosen: ClipCandidate[], cut: () => { done: string; notes: string[] }): Promise<void> {
+  if (useProducing.getState().now || !chosen.length) return;
   const control = new AbortController();
   const say = (doing: string) => useProducing.setState({ now: { doing, stop: () => control.abort() } });
   const projectId = getProject().id;
-  const chosen = getProject().clip.candidates.filter((c) => candidateIds.includes(c.id));
   const assetIds = [...new Set(chosen.map((c) => c.assetId))];
   say('Getting ready');
   try {
@@ -70,6 +71,8 @@ export async function makeClips(candidateIds: string[]): Promise<void> {
         if ((error as Error).name !== 'AbortError') unheard = (error as Error).message;
       }
     }
+    say('Finding loud and quiet passages');
+    await ensureLevels(assetIds, control.signal);
     if (assetIds.some((id) => getProject().assets[id]?.hasVideo && !getProject().assets[id]!.scenes)) {
       say('Finding where the camera changes');
       await ensureShots(assetIds, control.signal);
@@ -88,10 +91,10 @@ export async function makeClips(candidateIds: string[]): Promise<void> {
     say(`Cutting ${plural(chosen.length, 'clip')}`);
     // Lets the button show what is going on before the work starts.
     await new Promise((resolve) => setTimeout(resolve, 30));
-    const { output, notes } = run('build_clips', { candidateIds: chosen.map((c) => c.id) }, { strict: true });
+    const { done, notes } = cut();
     goTo('review');
     const missing = [unheard, ...shortfalls(notes)].filter(Boolean);
-    toast(`${plural(output.sequences.length, 'clip')} made.`, { tone: missing.length ? 'info' : 'ok', ...(missing.length ? { detail: missing.join(' ') } : {}) });
+    toast(done, { tone: missing.length ? 'info' : 'ok', ...(missing.length ? { detail: missing.join(' ') } : {}) });
   } catch (error) {
     showError(error);
   } finally {
@@ -99,17 +102,21 @@ export async function makeClips(candidateIds: string[]): Promise<void> {
   }
 }
 
-/** Makes a clip once more, from its moment and the recipe as they are now. Its name and post texts stay; changes made on its timeline are lost. */
-export function makeAgain({ id, sequenceId }: ClipCandidate): boolean {
-  const old = sequenceId ? getProject().sequences[sequenceId] : undefined;
-  return runTogether('Make the clip again', (o) => {
-    // The new one first: a project cannot be left without any sequence.
-    const [made] = run('build_clips', { candidateIds: [id] }, o).output.sequences;
-    if (!old) return;
-    run('set_sequence', { sequenceId: made!.sequenceId, name: old.name, ...(old.posts ? { posts: old.posts } : {}) }, o);
-    run('delete_sequence', { sequenceId: old.id }, o);
-  });
-}
+const momentsFor = (ids: string[]): ClipCandidate[] => getProject().clip.candidates.filter((c) => ids.includes(c.id));
+
+/** One new clip for each of these moments. One that is a clip already gets another version, and the first one stays as it is. */
+export const makeClips = (candidateIds: string[]): Promise<void> => produce(momentsFor(candidateIds), () => {
+  const { output, notes } = run('build_clips', { candidateIds }, { strict: true });
+  return { done: `${plural(output.sequences.length, 'clip')} made.`, notes };
+});
+
+/** Makes a finished clip once more, from its moment and the style as they are now. What somebody has done on its timeline is lost, so ask before: see Again.tsx. */
+export const renewClip = ({ id, sequenceId }: ClipCandidate): Promise<void> => produce(momentsFor([id]), () => {
+  const { output: { left }, notes } = run('renew_clips', { sequenceIds: [sequenceId!], anyway: true }, { strict: true });
+  if (left[0]) throw new Error(`"${left[0].name}" stays as it is. ${left[0].reason}`);
+  run('activate_sequence', { sequenceId: sequenceId! });
+  return { done: 'The clip was made again.', notes };
+});
 
 export interface Preview {
   look: Look | null;

@@ -1,5 +1,7 @@
 /** Takes something out of the open project, to put it on the shelf. The clips to look at are the selected ones, or the one under the playhead. */
-import { CAPTION_PRESETS, captionPreset, clone, effectDef, effectsOf, isGraded, look, pieceOf, productOf, titleOf, type Clip, type Project, type Sequence, type ShelfContents, type ShelfKind } from '@cutroom/core';
+import {
+  CAPTION_PRESETS, captionPreset, clone, effectDef, effectsOf, isGraded, look, pieceOf, productOf, seamAt, seams, titleOf, wornCaptions, type CaptionStyle, type Clip, type Project, type Sequence, type ShelfContents, type ShelfKind,
+} from '@cutroom/core';
 import { captionTrack } from '../editor/panels/captions/lines';
 
 /** Everything that is made in the editor. A template is made by the server, out of the saved project, and a macro of the steps in the history. */
@@ -29,12 +31,24 @@ const words = (text: string, max = 40): string => {
 const plainName = (name: string): string => name.replace(/\.\w{2,5}$/, '');
 const sentence = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 
+/** What one caption has that the others have not. On the line between two pictures the app has put it there, which is no part of its look. */
+function ownStyle(project: Project, seq: Sequence, clip: Clip | undefined): Partial<CaptionStyle> {
+  if (!clip) return {};
+  const { y, ...style } = clip.caption!.style;
+  return y === undefined || seamAt(seams(project, seq, seq), clip) !== undefined ? style : { ...style, y };
+}
+
+/** A caption style, wherever it was put together. */
+export const captionsAs = (project: Project, content: CaptionStyle): Taken => ({
+  kind: 'caption', content: clone(content), name: words(`${CAPTION_PRESETS.find((p) => p.id === content.preset)?.name ?? 'Captions'}, ${project.brand.name || project.name}`),
+});
+
 /** Only when nothing is lacking. */
 export function take(kind: Takeable, project: Project, seq: Sequence, clips: Clip[]): Taken {
   switch (kind) {
     case 'caption': {
-      const { speakerColors: _people, ...content } = { ...(captionTrack(seq)!.captionStyle ?? captionPreset('punch')), ...clips.find((c) => c.caption)?.caption!.style };
-      return { kind, content: clone(content), name: words(`${CAPTION_PRESETS.find((p) => p.id === content.preset)?.name ?? 'Captions'}, ${project.brand.name || project.name}`) };
+      const track = captionTrack(seq)!;
+      return captionsAs(project, { ...(track.captionStyle ? wornCaptions(project, seq, track) : captionPreset('punch')), ...ownStyle(project, seq, clips.find((c) => c.caption)) });
     }
     case 'title': {
       const clip = clips.find((c) => c.text)!;

@@ -10,7 +10,7 @@ import { Button, IconButton, Segmented, Spinner, Switch, Tip } from '../../../ui
 import type { Direction, HookDraft } from '../craft/hooks';
 import { matchFootage, sourceOf } from '../craft/match';
 import { patternOf } from '../craft/patterns';
-import { familyName } from '../craft/plan';
+import { familyName, leadingShape } from '../craft/plan';
 import { hookCondition, PARTS, scoreHook, type HookScore } from '../craft/score';
 import { paceOf } from '../craft/script';
 import { countWords, lower, secondsToSay } from '../craft/wording';
@@ -32,6 +32,7 @@ const useLook = create(() => ({ zones: false, aloud: true }));
 export function HookPanel({ hook }: { hook: AdHook }) {
   const ad = useAd();
   const tab = useOpen((s) => s.tab);
+  const aspect = useProject(leadingShape);
   const score = scoreIn(ad, hook);
   const issues = score.issues.length;
   return (
@@ -44,7 +45,7 @@ export function HookPanel({ hook }: { hook: AdHook }) {
       <div key={hook.id} className={css.tabBody}>
         {tab === 'score' && <ScoreTab hook={hook} score={score} />}
         {tab === 'vary' && <VaryTab hook={hook} />}
-        {tab === 'picture' && <ShotPicker card={cardOfHook(ad, hook)} aspect="9:16" />}
+        {tab === 'picture' && <ShotPicker card={cardOfHook(ad, hook)} aspect={aspect} />}
         {tab === 'voice' && <><VoiceChoice /><VoiceTake card={cardOfHook(ad, hook)} /></>}
       </div>
     </aside>
@@ -64,7 +65,8 @@ function Phone({ hook, score }: { hook: AdHook; score: HookScore }) {
   const picture = usableAsset(assets, hook.assetId);
   const stand = useMemo(() => (picture ? null : (matchFootage({ role: 'hook', visual: hook.visual, vo: hook.verbal, shotId: hook.shotId, seconds: 3 }, { assets, ad: { product: ad.product } }, transcripts)[0] ?? null)), [picture, assets, ad.product, transcripts, hook.visual, hook.verbal, hook.shotId]);
   const shown = useDeferredValue(hook);
-  const draft = useMemo(() => hookDraft(project, transcripts, shown, stand && { assetId: stand.asset.id, sourceIn: stand.sourceIn }), [shown, stand, assets, brand, ad.voice, ad.platforms, ad.captionPreset, ad.captionStyle, transcripts]);
+  const aspect = leadingShape(project);
+  const draft = useMemo(() => hookDraft(project, transcripts, shown, stand && { assetId: stand.asset.id, sourceIn: stand.sourceIn }, aspect), [shown, stand, aspect, assets, brand, ad.voice, ad.platforms, ad.captionPreset, ad.captionStyle, transcripts]);
   const pace = paceOf(ad.voice.speed);
   const words = countWords(hook.verbal);
   const silent = !hook.voAssetId && canSpeak();

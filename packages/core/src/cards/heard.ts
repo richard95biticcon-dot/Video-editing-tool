@@ -1,6 +1,7 @@
 /** How loud the timeline is at a moment, read from the waveforms of its media, for drawing it. The mixer in packages/engine makes the real sound. */
 import { gainOf } from '../buses';
 import { sampleKeyframes } from '../ease';
+import { evenedAt } from '../levels';
 import { byteToPeak, type Peaks } from '../peaks';
 import { talks } from '../sounds';
 import { exactFps } from '../time';
@@ -68,7 +69,7 @@ function levelOf(hearing: Hearing, clip: Clip, frame: number, fps: number, span:
   if (bleep?.on && bleep.words.some((word) => word.assetId === clip.assetId && word.start <= seconds && seconds < word.end)) return bleep.sound === 'tone' ? TONE * loud : 0;
   const asset = assets[clip.assetId ?? ''];
   const peaks = asset?.hasAudio ? hearing.peaks(asset) : null;
-  return peaks ? (peakAt(peaks, seconds, span) / loudest(peaks)) * loud : 0;
+  return peaks ? (peakAt(peaks, seconds, span) / loudest(peaks)) * loud * gain(evenedAt(assets, clip, seconds)) : 0;
 }
 
 type Only = (track: Track, clip: Clip) => boolean;

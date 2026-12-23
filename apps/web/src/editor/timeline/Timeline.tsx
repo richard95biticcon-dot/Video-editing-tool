@@ -3,7 +3,7 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSPr
 import { dragged, endDrag, hasFiles } from '../../lib/drag';
 import { cx } from '../../lib/format';
 import { getSequence, useProject, useProjectStore, useSequence } from '../../state/project';
-import { useTransport } from '../../state/transport';
+import { currentFrame, useTransport } from '../../state/transport';
 import { filesFromDrop } from '../../state/uploads';
 import { useView } from '../../state/view';
 import { RightClick, type MenuEntry } from '../../ui';
@@ -17,7 +17,7 @@ import { Ruler } from './Ruler';
 import css from './timeline.module.css';
 import { Toolbar } from './Toolbar';
 import { TrackHeader, trackMenu } from './TrackHeader';
-import { clearDragUi, edgeScroll, scrollToFrame, setScroller, settleZoom, useDragUi, zoomTo } from './view';
+import { attachScroller, clearDragUi, edgeScroll, isHeld, scrollToFrame, settleZoom, useDragUi, zoomTo } from './view';
 
 /** Redraw in steps, so scrolling by a few pixels does not touch every clip. */
 const STEP = 256;
@@ -44,7 +44,7 @@ export function Timeline() {
 
   useLayoutEffect(() => {
     const element = scroller.current!;
-    setScroller(element);
+    const letGo = attachScroller(element);
     const measure = () => {
       const from = Math.floor(element.scrollLeft / STEP) * STEP;
       const w = Math.ceil((element.clientWidth - HEADER) / STEP + 1) * STEP;
@@ -69,7 +69,7 @@ export function Timeline() {
       observer.disconnect();
       element.removeEventListener('scroll', measure);
       element.removeEventListener('wheel', wheel);
-      setScroller(null);
+      letGo();
     };
   }, []);
 
@@ -254,7 +254,10 @@ function Playhead({ ppf, head }: { ppf: number; head?: boolean }) {
       if (s.frame === last) return;
       last = s.frame;
       place(s.frame);
-      if (head && s.playing) scrollToFrame(s.frame);
+      if (!head) return;
+      if (s.playing) scrollToFrame(s.frame);
+      // Whatever else moves it, keys, an insert or a search, it stays in sight. What was just added has to be laid out first.
+      else if (!isHeld()) requestAnimationFrame(() => scrollToFrame(currentFrame()));
     });
   }, [ppf, head]);
   return <div ref={element} className={cx(head ? css.head : css.playhead)} />;

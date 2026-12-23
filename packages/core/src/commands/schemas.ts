@@ -14,6 +14,7 @@ export const clipIds = z.array(z.string()).min(1).describe('Clip ids.');
 export const ripple = z
   .enum(['none', 'track', 'all'])
   .describe('What happens to later clips. "all" keeps everything in step: the main track closes up or makes room, and what lies over it goes along with its footage. "track" shifts only this track, "none" nothing.');
+export const alone = z.boolean().describe('Only this clip; the sound or picture linked to it stays as it is.');
 export const beat = z.enum(['hook', 'problem', 'agitate', 'turn', 'mechanism', 'demo', 'benefit', 'proof', 'objection', 'comparison', 'story', 'offer', 'cta']).describe('Story beat this clip serves.');
 export const trackRole = z.enum(['main', 'broll', 'overlay', 'captions', 'voice', 'music', 'sfx']);
 export const fit = z.enum(['cover', 'contain', 'stretch', 'none']).describe('cover fills the frame and crops; contain shows everything.');
@@ -54,9 +55,10 @@ export const textStyle = z
   .partial();
 
 export const captionStyle = textStyle.extend({
+  accent: hex.optional().describe('Colour of highlighted words, such as numbers.'),
   animation: z.enum(['none', 'highlight', 'box', 'pop', 'reveal', 'single']).optional(),
-  activeColor: hex.optional(),
-  activeBox: hex.optional(),
+  activeColor: hex.optional().describe('Colour of the word that is being said.'),
+  activeBox: hex.optional().describe('Colour behind it, with the animation "box".'),
   maxWords: z.number().int().min(1).max(12).optional(),
   maxLines: z.number().int().min(1).max(4).optional(),
   y: z.number().min(-0.5).max(0.5).optional().describe('Vertical centre; 0 is mid-frame, 0.2 is lower third.'),

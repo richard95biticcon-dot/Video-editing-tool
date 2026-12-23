@@ -194,6 +194,7 @@
   width: 100%;
 }
 .sample {
+  position: relative;
   width: 100%;
   min-height: 62px;
   display: grid;
@@ -206,6 +207,47 @@
 }
 .sample:hover {
   box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.sample > svg {
+  position: absolute;
+  right: 10px;
+  color: var(--text-3);
+}
+.sample:hover > svg {
+  color: var(--text);
+}
+.ask {
+  display: grid;
+  gap: 10px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.ask ul {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: var(--bg-1);
+}
+.ask li {
+  position: relative;
+  padding-left: 14px;
+  color: var(--text);
+}
+.ask li::before {
+  position: absolute;
+  left: 2px;
+  color: var(--text-3);
+  content: '–';
+}
+/* As tall as the window leaves room for under the button. */
+.looks {
+  display: grid;
+  gap: 10px;
+  max-height: calc(var(--radix-popover-content-available-height) - 4px);
+  margin: -12px;
+  padding: 12px;
+  overflow: hidden auto;
 }
 .endings {
   width: 100%;
@@ -281,6 +323,30 @@
   font-size: 10.5px;
   line-height: 14px;
   color: var(--text-3);
+}
+
+.words {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.words > header {
+  flex: none;
+  display: flex;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.words > p {
+  flex: none;
+  padding: 9px 16px;
+  color: var(--text-3);
+  border-top: 1px solid var(--line);
+  text-wrap: pretty;
+}
+.wordless {
+  padding: 14px 16px;
+  color: var(--text-2);
 }
 
 /* The icons of the list stand in its margin. */

@@ -12,7 +12,7 @@ import { showError, toast } from '../../state/app';
 import { onOtherPlace, perProject } from '../../state/perProject';
 import { getProject, getSequence, undo, useProjectStore } from '../../state/project';
 import { keepDrafts } from './keep';
-import { byId, byKey, type LineRow } from './rows';
+import { byId, byKey, saidIn, type LineRow } from './rows';
 
 /** What somebody has translated and chosen for a timeline so far. */
 export interface Draft {
@@ -73,6 +73,15 @@ export function change(sequenceId: string, patch: Partial<Draft>): void {
 export function setTexts(sequenceId: string, language: string, found: Record<string, string>): void {
   const { texts } = draftOf(useDub.getState(), sequenceId);
   change(sequenceId, { texts: { ...texts, [language]: { ...texts[language], ...found } } });
+}
+
+/** Words that were corrected on a translated timeline count from now on: when its original is translated once more, and for other versions of it. */
+export function keepWords(sequenceId: string, clipIds: ReadonlySet<string>): void {
+  const { sequences } = getProject();
+  const { language, madeFrom = '', tracks } = sequences[sequenceId]!;
+  const said = new Map(tracks.flatMap((t) => t.clips.flatMap(({ id, line }) => (line && clipIds.has(id) ? [[line.original, line.text] as const] : []))));
+  const known = Object.keys(draftOf(useDub.getState(), madeFrom).texts[language ?? ''] ?? {}).filter((key) => said.has(saidIn(key) ?? ''));
+  if (known.length) setTexts(madeFrom, language!, Object.fromEntries(known.map((key) => [key, said.get(saidIn(key)!)!])));
 }
 
 /** Whether the open timeline is a translation, whose lines can be said again. */
@@ -198,6 +207,7 @@ export const sayAgain = (corrections: readonly Correction[], language: string, a
   const said = new Set(done.lines.map((l) => l.clipId));
   change(seq.id, { texts: { ...texts, [language]: Object.fromEntries(Object.entries(texts[language] ?? {}).filter(([id]) => !said.has(id) && findClip(seq, id))) } });
   if (!said.size) return;
+  keepWords(seq.id, said);
   const lips = done.lines.filter((l) => l.pictureIds.length);
   const again = lips.length > 0 && (await matchingAgain(lips, draftOf(useDub.getState(), seq.madeFrom ?? '').mouths));
   toast(said.size === 1 ? 'The line is said anew.' : `${said.size} lines are said anew.`, {

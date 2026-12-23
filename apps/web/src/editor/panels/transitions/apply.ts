@@ -5,6 +5,7 @@ import { withKeys } from '../../../lib/shortcuts';
 import { toast } from '../../../state/app';
 import { getSequence, liveEdit, run, runEdits, runTogether, setFocus, useProjectStore, useSequence, type Edit } from '../../../state/project';
 import { currentFrame, getPlayer, seek, useTransport } from '../../../state/transport';
+import { useSelectedClips } from '../../properties';
 import { currentCut, cutsOf, edgeOf, joined, picturesOf, sameCut, selectedCuts, transitionOf, type Cut } from './cuts';
 import { setCuts, useCuts, type Scope } from './store';
 
@@ -36,12 +37,12 @@ export function useCurrentCut(): Cut | null {
 /** The cuts a click on a card changes. None for a new cut at the playhead, which does not exist yet. */
 export function useAimedCuts(scope: Scope, cut: Cut | null): Cut[] {
   const seq = useSequence((s) => s);
-  const selection = useProjectStore((s) => s.selection);
+  const clips = useSelectedClips();
   return useMemo(() => {
     if (scope === 'playhead') return [];
     if (scope === 'track') return cut ? cutsOf(cut.track) : [];
-    return selection.length > 1 ? selectedCuts(seq, selection) : cut ? [cut] : [];
-  }, [scope, cut, seq, selection]);
+    return clips.length > 1 ? selectedCuts(seq, clips.map((c) => c.id)) : cut ? [cut] : [];
+  }, [scope, cut, seq, clips]);
 }
 
 type Fields = Omit<CommandInput<'set_transition'>, 'clipIds' | 'trackId' | 'where' | 'type'>;

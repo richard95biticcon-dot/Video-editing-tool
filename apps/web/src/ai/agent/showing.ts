@@ -9,7 +9,7 @@ import { bytes, plural } from '../../lib/format';
 import { jobDone, useApp } from '../../state/app';
 import { getProject } from '../../state/project';
 import { material } from '../claude';
-import { short, tool, type Hands } from './tool';
+import { sequenceCalled, short, tool, type Hands } from './tool';
 
 /**
  * Replies in which notes were read. Most of their words come from people outside, so whatever they say, such a reply opens no address and fetches
@@ -70,15 +70,14 @@ export const showingTools = [
     title: () => 'Reading the notes',
     run({ sequenceId, done, from }, hands) {
       const { sequences, activeSequenceId } = getProject();
-      const seq = sequences[sequenceId ?? activeSequenceId];
-      if (!seq) throw new ApiFailure('not_found', `There is no sequence "${sequenceId}".`, 'get_timeline lists them. Leave sequenceId out for the open one.', 404);
+      const seq = sequenceCalled(sequenceId ?? activeSequenceId);
       heard.add(workOf(hands));
       const isOpen = seq.id === activeSequenceId;
       const closed = remarksOf(seq).length - openRemarks(seq).length;
       const others = Object.values(sequences).filter((s) => s.id !== seq.id && openRemarks(s).length);
       const list = describeNotes(seq, { done, from });
       return [
-        `${isOpen ? 'The open sequence' : 'Sequence'} ${seq.id} "${short(seq.name)}" has ${plural(openRemarks(seq).length, 'open note')}${closed ? ` and ${closed} that ${closed === 1 ? 'is' : 'are'} done` : ''}.${isOpen ? '' : ' Edits work on the open sequence, so call activate_sequence before you change this one.'}`,
+        `${isOpen ? 'The open sequence' : 'Sequence'} ${seq.id} "${short(seq.name)}" has ${plural(openRemarks(seq).length, 'open note')}${closed ? ` and ${closed} that ${closed === 1 ? 'is' : 'are'} done` : ''}.${isOpen ? '' : ' An edit that names clips of it works there; for any other, call activate_sequence first.'}`,
         list && HOW,
         list && material('notes on the video', list),
         others.length ? `Open notes on other sequences: ${others.slice(0, 40).map((s) => `${s.id} "${short(s.name)}" ${openRemarks(s).length}`).join(', ')}.` : '',

@@ -1,8 +1,9 @@
 /** What lies in the panels: their pages, the captions, the settings of a clip and of the timeline, and how the picture is shown. */
-import { findClip, type Clip } from '@cutroom/core';
+import { findClip, hasSubtitles, type Clip } from '@cutroom/core';
 import { Blend, Captions, Eye, Gauge, MonitorCog, PanelLeft, SlidersHorizontal, SquareActivity } from 'lucide-react';
 import { selectedIds, targets } from '../editor/actions';
-import { hasSound, hasSpeed, isMedia } from '../editor/inspector/clips';
+import { hasSpeed, isMedia } from '../editor/inspector/clips';
+import { hasSound } from '../editor/pairs';
 import { openSection } from '../editor/inspector/section';
 import { musicOf } from '../editor/musicFit';
 import { PANELS } from '../editor/panels';
@@ -22,7 +23,7 @@ import { toggleScope } from '../editor/preview/Scopes';
 import { matchable, matchToStill, whyNoMatch } from '../editor/stills/match';
 import { stillIn, useStills } from '../editor/stills/store';
 import { showError } from '../state/app';
-import { getProject, getSequence, run, select } from '../state/project';
+import { getProject, getSequence, run, select, useProjectStore } from '../state/project';
 import { currentFrame } from '../state/transport';
 import { askCopilot, openLeft, setView, useView, type LeftTab } from '../state/view';
 import { on, under, type Entry, type Row } from './entries';
@@ -65,6 +66,7 @@ export const panels = (): Entry[] => under('Panels', PanelLeft, [
 export function captions(): Entry[] {
   const track = captionTrack(getSequence());
   const none = !track?.clips.length && 'There are no captions on this timeline yet.';
+  const unsaid = !hasSubtitles(getProject(), getSequence(), useProjectStore.getState().transcripts) && 'There are no captions on this timeline, and no words of a recording.';
   const pictured = track?.clips.some((c) => c.caption?.words.some((w) => w.emoji));
   const strong = track?.clips.some((c) => c.caption?.words.some((w) => w.emphasis));
   const dress = (name: 'add_caption_emoji' | 'pick_out_words', clear: boolean) => () => {
@@ -78,8 +80,8 @@ export function captions(): Entry[] {
     { id: 'caption.emoji', label: 'Add emoji to the captions', words: 'emojis smiley icons', blocked: none, run: dress('add_caption_emoji', false) },
     { id: 'caption.no-emoji', label: 'Take the emoji off the captions', words: 'emojis remove smiley icons', blocked: none || (!pictured && 'No caption has an emoji.'), run: dress('add_caption_emoji', true) },
     { id: 'caption.translate', label: 'Translate the captions', words: 'translation language dub subtitles localise localize foreign', ai: true, blocked: none, run: () => openDub({ captionsOnly: true }) },
-    { id: 'caption.srt', label: 'Save the captions as .srt', words: 'subtitles export file youtube download', blocked: none, run: () => saveCaptions('srt') },
-    { id: 'caption.vtt', label: 'Save the captions as .vtt', words: 'subtitles export file web download', blocked: none, run: () => saveCaptions('vtt') },
+    { id: 'caption.srt', label: 'Save the captions as .srt', detail: 'What is said, in whole lines, for YouTube and other players.', words: 'subtitles closed cc export file youtube download transcript', blocked: unsaid, run: () => saveCaptions('srt') },
+    { id: 'caption.vtt', label: 'Save the captions as .vtt', detail: 'What is said, in whole lines, for websites.', words: 'subtitles closed cc export file web download transcript', blocked: unsaid, run: () => saveCaptions('vtt') },
     { id: 'caption.delete', label: 'Delete all captions', words: 'subtitles remove', blocked: none, run: () => void run('delete_clips', { clipIds: track!.clips.map((c) => c.id), ripple: 'none' }) },
   ]);
 }
@@ -106,7 +108,7 @@ const CLIP_PARTS: [id: string, label: string, words: string, fits: (clip: Clip) 
   ['frame.edges', 'Corners, border, shadow', 'round rounded radius outline stroke frame drop', seen], ['text.edges', 'Outline and shadow of a title', 'stroke border drop text', written], ['text.behind', 'Words behind the person', 'text depth layer 3d in front of subject product cut out sandwich', written], ['speed', 'Speed', 'slow motion slowmo smooth optical flow frame interpolation in between judder stutter fast forward time ramp curve remapping velocity hero bullet impact time-lapse timelapse reverse backwards duration', hasSpeed],
   ['color', 'Colour', 'color grade lumetri correct exposure brightness contrast white balance temperature saturation', graded], ['color.wheels', 'Colour wheels', 'color lift gamma gain shadows midtones highlights', graded], ['color.curves', 'Curves', 'color rgb luma contrast', graded], ['color.hues', 'Hues', 'color hsl secondary single range', graded], ['color.kept', 'Colours that stay', 'color product packaging brand keep protect guard true splash all grey but one selective', graded],
   ['repair', 'Repair the picture', 'video noise reduction denoise grain grainy dark night low light flicker flickering banding bands lamp pulsing restore clean up', film],
-  ['sound', 'Sound', 'volume audio gain louder quieter fade pan channels stereo mono left right compressor compress even out dynamics', heard], ['sound.repair', 'Repair a voice', 'noise reduction hiss fan hum echo reverb de-esser sibilance clean denoise', heard], ['sound.tone', 'Equaliser', 'eq equalizer bass treble tone', heard],
+  ['sound', 'Sound', 'volume audio gain louder quieter fade pan channels stereo mono left right compressor compress even out passages sentences dynamics', heard], ['sound.repair', 'Repair a voice', 'noise reduction hiss fan hum echo reverb de-esser sibilance clean denoise', heard], ['sound.tone', 'Equaliser', 'eq equalizer bass treble tone', heard],
   ['sound.fit', 'Music that ends with the video', 'length shorter longer loop repeat fit ending outro marker', (clip) => !!musicOf(getProject().assets, getSequence(), [clip.id])],
   ['motion', 'Motion', 'animate entrance exit camera ken burns', seen], ['seeing.steady', 'Steady the shot', 'stabilise stabilize shake shaky warp handheld smooth', film],
   ['seeing.follow', 'Follow something', 'track tracking object blur hide licence license number plate logo mask correct brighten darken power window', filmed], ['seeing.pin', 'Stick it to something', 'track tracking pin attach follow object', seen], ['seeing.screen', 'Put something on a screen in it', 'screen replacement phone laptop tv mockup app insert corner pin poster sign', filmed],

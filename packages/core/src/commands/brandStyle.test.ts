@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { shadeOn } from '../captionLook';
+import { contrast } from '../contrast';
 import { emptyBrand, makeProject } from '../defaults';
-import { TITLE_PRESETS } from '../textStyles';
+import { TITLE_PRESETS, titlePreset } from '../textStyles';
 import { findClip } from '../timeline';
 import type { BrandKit } from '../types';
 import { brandedTitle, brandStyle } from './brandStyle';
@@ -26,9 +28,14 @@ describe('title presets in the brand kit', () => {
     expect(brandStyle('button', brand({ colors: ['#ffffff', '#111111', '#0f173c'] }))).toMatchObject({ fill: '#ffffff', box: { color: '#0f173c' } });
   });
 
-  it('does not put an accent on a card where nobody could read it', () => {
-    expect(brandStyle('quote', brand({ colors: ['#ffffff', '#111111', '#fff3a0'] }))).toEqual({});
+  it('takes another shade of the accent for a card on which nobody could read it', () => {
     expect(brandStyle('quote', brand({ colors: ['#ffffff', '#111111', '#b3123a'] }))).toEqual({ accent: '#b3123a' });
+    for (const [preset, mint] of [['quote', '#fff3a0'], ['native', '#8fd3ae']] as const) {
+      const { accent } = brandStyle(preset, brand({ colors: ['#ffffff', '#111111', mint] }));
+      expect(contrast(accent!, '#ffffff')).toBeGreaterThanOrEqual(4.5);
+      expect(accent).not.toBe(titlePreset(preset).style.accent);
+      expect(accent).toBe(shadeOn(mint, '#ffffff'));
+    }
   });
 
   it('shows one hand in all of them when that is wanted', () => {

@@ -62,8 +62,11 @@ const shape: Rule = (c) => {
   if (!homeless.length || c.seq.placement) return [];
   const wanted = homeless[0]!.placements.find((p) => p.aspect)?.aspect;
   const names = listed(homeless.map(appName));
+  const some = homeless.length > 1;
+  // An ad of another shape is turned down. A normal post is only shown smaller than the others.
+  const title = c.ad ? `${names} ${some ? 'do' : 'does'} not take this shape` : `${names} ${some ? 'show' : 'shows'} bars around this shape`;
   return [{
-    id: 'no-slot', severity: 'tip', area: 'platform', title: `${names} ${homeless.length > 1 ? 'do' : 'does'} not take this shape`, detail: `This video is ${named}. ${wanted ? `Make a ${wanted} version for ${names} as well.` : ''}`.trim(),
+    id: 'no-slot', severity: 'tip', area: 'platform', title, detail: `This video is ${named}. ${wanted ? `Make a ${wanted} version for ${names} as well.` : ''}`.trim(),
     ...(wanted ? { fix: { label: `Make a ${wanted} version`, edits: [{ name: 'duplicate_sequence', input: { sequenceId: seq.id, aspect: wanted as '9:16', activate: false } }] } } : {}),
   }];
 };

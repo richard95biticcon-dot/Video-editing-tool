@@ -201,6 +201,13 @@ export function makeProject(name: string, kind: ProjectKind, fields: Partial<Pro
   };
 }
 
+/** What somebody starts with. A video of one's own takes its shape from its first shot. Ads and clips are upright on purpose. */
+export function startProject(kind: ProjectKind): Project {
+  const project = makeProject('', kind);
+  if (kind === 'edit') project.sequences[project.activeSequenceId]!.asShot = true;
+  return project;
+}
+
 export function makeAsset(fields: Partial<Asset> & Pick<Asset, 'kind' | 'name'>): Asset {
   return {
     id: makeId('ast'),

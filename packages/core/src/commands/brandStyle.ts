@@ -1,9 +1,9 @@
 /** Title presets in the brand's own fonts and colours. */
+import { shadeOn } from '../captionLook';
 import { contrast, readableOn } from '../contrast';
 import { emptyBrand } from '../defaults';
 import { DEFAULT_TEXT_STYLE, mergeStyle, titlePreset, type StyleChanges } from '../textStyles';
 import type { BrandKit, TextStyle } from '../types';
-
 
 /** Handwriting, a label typed in the app, a quiet serif: here the typeface is the point, so the brand's does not replace it. */
 const FONT_OF: Record<string, 'headingFont' | 'bodyFont'> = {
@@ -32,7 +32,8 @@ export function brandStyle(presetId: string, brand: BrandKit, oneHand = false): 
   if (accent === plain.colors[2]) return changes;
   if (presetId === 'button') return { ...changes, fill: readableOn(accent), accent: readableOn(accent), box: { color: accent } };
   const behind = base.box.mode === 'none' ? null : (changes.box?.color ?? base.box.color);
-  return behind && contrast(accent, behind) < 3 ? changes : { ...changes, accent };
+  // Too pale or too dark for the label, it is still theirs in another shade. The colour of the preset belongs to nobody.
+  return { ...changes, accent: behind && contrast(accent, behind) < 3 ? shadeOn(accent, behind) : accent };
 }
 
 /** The finished style, for previews. */

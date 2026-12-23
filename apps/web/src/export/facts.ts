@@ -1,8 +1,9 @@
 /** What the export window and the copilot both need to know about a file. */
-import { clipEnd, hasCuts, type Project, type Sequence } from '@cutroom/core';
+import { clipEnd, hasCuts, hasSubtitles, type Project, type Sequence, type Transcripts } from '@cutroom/core';
+import { heardOn } from '../editor/panels/transcript/heard';
 import { bytes } from '../lib/format';
 import { ruleOf, type Finding } from '../review';
-import { hasCaptions, hasSound, stretchOf, type ExportSettings, type Format } from './settings';
+import { hasSound, stretchOf, type ExportSettings, type Format } from './settings';
 
 /** Whether a finding is about what goes into the file. */
 function isInside(seq: Sequence, { clipIds }: Finding, range: ExportSettings['range']): boolean {
@@ -11,11 +12,17 @@ function isInside(seq: Sequence, { clipIds }: Finding, range: ExportSettings['ra
   return seq.tracks.some((t) => t.clips.some((c) => clipIds.includes(c.id) && c.start < to && clipEnd(c) > from));
 }
 
+/** Why there is nothing to write into a file of captions. */
+function noWords(project: Project, seq: Sequence, transcripts: Transcripts): string {
+  const { missing, loading } = heardOn(project, [seq], transcripts);
+  return loading ? 'Its words are still being loaded.' : missing.length ? 'What is said in it was not written down yet.' : 'Nobody speaks in it, and it has no captions.';
+}
+
 /** Only what really makes a file impossible. Everything else is up to the person. */
-export function whyNot(project: Project, seq: Sequence, { part, timeline }: Format, range: ExportSettings['range'], found: Finding[]): string | null {
+export function whyNot(project: Project, seq: Sequence, { part, timeline }: Format, range: ExportSettings['range'], found: Finding[], transcripts: Transcripts): string | null {
   const stops = found.filter((f) => f.severity === 'blocker');
   if (stops.some((f) => ruleOf(f) === 'empty')) return 'It is empty.';
-  if (part === 'captions') return hasCaptions(seq) ? null : 'It has no captions yet.';
+  if (part === 'captions') return hasSubtitles(project, seq, transcripts) ? null : noWords(project, seq, transcripts);
   if (timeline === 'edl' && !hasCuts(seq)) return 'An EDL only knows cuts between files, and there are none in it.';
   // A still shows by itself whether the one moment can be drawn.
   if (part === 'edit' || part === 'still') return null;

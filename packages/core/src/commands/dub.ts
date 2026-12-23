@@ -15,6 +15,7 @@ import { command, CommandError, invoke, type CommandContext } from './define';
 import { captionTrack, layCaptions, styleCaptions } from './graphics';
 import { rewriteScene } from './readyScenes';
 import { recaption, recordedWith } from './repair';
+import { holdSeats } from './stage';
 import { addCopy, copySequence } from './structure';
 import { wordCommands } from './words';
 
@@ -142,6 +143,8 @@ export const dubCommands = [
         return { l, voice, late, pictureIds: pictures.map(({ clip }) => clip.id) };
       });
 
+      // A button with longer words needs more room, on a card that is new and so has no older self to compare it with.
+      const { settle } = holdSeats(project, copy);
       for (const { text, places } of input.written) for (const { clipId, field } of places) {
         const clip = twin(clipId);
         if (clip.sequenceId) rewriteScene(ctx, clip, (old, key) => (key === field ? text : old));
@@ -161,6 +164,7 @@ export const dubCommands = [
         const track = captionTrack(ctx);
         layCaptions(ctx, track, words, styleCaptions(ctx, track).maxWords);
       }
+      settle();
       if (deaf.length && input.old !== 'stays') ctx.note(`What is said inside ${deaf.map((c) => `"${c.name}"`).join(' and ')} stays as it is. That is a timeline of its own: open it and translate it as well.`);
       const lines = spoken.flatMap(({ voice, late, pictureIds }) => (voice ? [{ clipId: voice.id, speed: Math.round(voice.speed * 1000) / 1000, late, start: ctx.seconds(voice.start), end: ctx.seconds(clipEnd(voice)), pictureIds }] : []));
       return { sequenceId: copy.id, name: copy.name, lines };

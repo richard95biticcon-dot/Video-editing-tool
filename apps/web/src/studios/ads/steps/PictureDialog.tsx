@@ -6,11 +6,13 @@ import { MakeButton, ModelSelect, NeedsKey, Thumb, useModel } from '../../../kit
 import { cx, plural } from '../../../lib/format';
 import { openCutOut } from '../../../local';
 import { showError, toast } from '../../../state/app';
-import { run, undo, useProject } from '../../../state/project';
+import { getProject, run, undo, useProject } from '../../../state/project';
 import { cutoutName } from '../../../state/uploads';
 import { Button, Dialog, Row, Segmented, TextArea } from '../../../ui';
 import { backdropsAtTheEnd } from '../craft/match';
+import { leadingShape } from '../craft/plan';
 import { ANGLES_OF_VIEW, sceneIdeas, sceneRequest, type SceneIdea } from '../media/requests';
+import { shapeOptions } from '../parts/Places';
 import { addPictures } from '../reading';
 import { factsFor, oneStep, useAd } from '../state';
 import { makeMain, remove } from './Pictures';
@@ -131,8 +133,6 @@ function Cleared({ asset }: { asset: Asset }) {
   );
 }
 
-const SHAPES = [{ value: '9:16', label: '9:16' }, { value: '4:5', label: '4:5' }, { value: '1:1', label: '1:1' }];
-
 function Ideas({ ideas, value, onChange }: { ideas: SceneIdea[]; value: SceneIdea; onChange: (idea: SceneIdea) => void }) {
   return <div className={css.ideas}>{ideas.map((idea) => <button key={idea.name} type="button" aria-pressed={idea.name === value.name} onClick={() => onChange(idea)}>{idea.name}</button>)}</div>;
 }
@@ -143,7 +143,7 @@ function Scene({ asset, onMade }: { asset: Asset; onMade: (made: Made) => void }
   const facts = factsFor(ad);
   const ideas = useMemo(() => sceneIdeas(facts, brand), [facts, brand]);
   const [idea, setIdea] = useState(ideas[0]!);
-  const [aspect, setAspect] = useState('9:16');
+  const [aspect, setAspect] = useState(() => leadingShape(getProject()));
   const [modelId, setModel] = useState<string | null>(null);
   const model = useModel('edit-image', modelId);
   if (!model) return <NeedsKey capability="edit-image">New scenes need a picture model.</NeedsKey>;
@@ -152,7 +152,7 @@ function Scene({ asset, onMade }: { asset: Asset; onMade: (made: Made) => void }
     <>
       <Ideas ideas={ideas} value={idea} onChange={setIdea} />
       <TextArea rows={5} aria-label="The scene" value={idea.prompt} onChange={(e) => setIdea({ name: 'My own scene', prompt: e.target.value })} onKeyDown={(e) => e.stopPropagation()} />
-      <Row label="Shape"><Segmented label="Shape" value={aspect} options={SHAPES} onChange={setAspect} /></Row>
+      <Row label="Shape"><Segmented label="Shape" value={aspect} options={shapeOptions(aspect)} onChange={setAspect} /></Row>
       <Row label="Model"><ModelSelect capability="edit-image" value={model.id} onChange={setModel} /></Row>
       <MakeButton block request={idea.prompt.trim() ? { ...sceneRequest(asset.id, others, idea, aspect, facts.name), modelId: model.id } : null} onMade={onMade}>Make this scene</MakeButton>
       <p className={css.note}>The product is kept as it is. Check the label and the shape before you use it: a wrong detail counts as a false claim.</p>

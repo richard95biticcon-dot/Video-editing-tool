@@ -2,7 +2,8 @@ import { clipEnd, exactFps, shownWords, wordsText, type Bleep, type Clip, type T
 import { Merge, Trash2 } from 'lucide-react';
 import { memo, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { clock, plural } from '../../../lib/format';
-import { endLive, getSequence, liveEdit, redo, run, select, undo, useProject, useProjectStore, useSequence } from '../../../state/project';
+import { toast } from '../../../state/app';
+import { endLive, getSequence, liveEdit, redo, resetGesture, run, select, undo, useProject, useProjectStore, useSequence } from '../../../state/project';
 import { seek, useTransport } from '../../../state/transport';
 import { IconButton, NumberField, TextArea } from '../../../ui';
 import { lastAtOrBelow } from '../transcript/text';
@@ -34,7 +35,7 @@ export function CaptionList({ track }: { track: Track }) {
   };
   return (
     <>
-      <p className={css.count}>{plural(clips.length, 'caption')}. Enter splits one at the cursor.</p>
+      <p className={css.count}>{plural(clips.length, 'caption')}. Enter splits one at the cursor, an emptied one is taken out.</p>
       <ol ref={list} className={css.list}>
         {clips.map((clip, i) => clip.id === open
           ? <Open key={clip.id} clip={clip} previous={clips[i - 1]} next={clips[i + 1]} fps={fps} focus={typing.current?.id === clip.id ? typing.current.at : null} onShow={show} />
@@ -65,13 +66,23 @@ function Open({ clip, previous, next, fps, focus, onShow }: { clip: Clip; previo
     const at = focus === 'end' ? box.current.value.length : 0;
     box.current.setSelectionRange(at, at);
   }, [clip.id]);
+  const emptied = draft !== null && !draft.trim();
   const write = (value: string) => {
     setDraft(value);
     if (value.trim()) liveEdit(`caption words ${clip.id}`, [{ name: 'edit_caption', input: { clipId: clip.id, text: value.replace(/\s+/g, ' ').trim() } }]);
+    // Other words may follow. If none do, one undo brings all of the old ones back.
+    else resetGesture();
   };
   const finish = () => {
     endLive();
     setDraft(null);
+  };
+  /** A caption without words is one that nobody wants to see. */
+  const takeOut = (then?: Clip) => {
+    finish();
+    if (!run('delete_clips', { clipIds: [clip.id], ripple: 'none' })) return;
+    toast(`The caption "${text.length > 50 ? `${text.slice(0, 49)}…` : text}" was taken out.`, { action: { label: 'Undo', run: undo } });
+    if (then) onShow(then);
   };
   const track = () => getSequence().tracks.find((t) => t.clips.some((c) => c.id === clip.id));
   const join = (first: Clip, second: Clip) => {
@@ -90,7 +101,10 @@ function Open({ clip, previous, next, fps, focus, onShow }: { clip: Clip; previo
     const { selectionStart, selectionEnd } = e.currentTarget;
     // Until something is typed there is nothing for the browser to undo, so the last edit is what is meant.
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && draft === null) (e.shiftKey ? redo : undo)();
-    else if (e.key === 'Enter') split(selectionStart);
+    // The key that emptied it may still be held down, and must not go on in the caption before.
+    else if (emptied && (e.key === 'Enter' || e.key === 'Backspace')) {
+      if (!e.repeat) takeOut(e.key === 'Enter' ? next : previous);
+    } else if (e.key === 'Enter') split(selectionStart);
     else if (e.key === 'Backspace' && previous && selectionStart === 0 && selectionEnd === 0) join(previous, clip);
     else if (e.key === 'Escape') e.currentTarget.blur();
     else return;
@@ -99,7 +113,7 @@ function Open({ clip, previous, next, fps, focus, onShow }: { clip: Clip; previo
   const time = (edge: 'start' | 'end', seconds: number) => run('trim_clip', { clipId: clip.id, [edge]: seconds, ripple: 'none' });
   return (
     <li data-id={clip.id} className={css.open}>
-      <TextArea ref={box} rows={2} aria-label="Text of this caption" value={draft ?? text} onChange={(e) => write(e.target.value)} onBlur={finish} onKeyDown={onKeyDown} />
+      <TextArea ref={box} rows={2} aria-label="Text of this caption" value={draft ?? text} onChange={(e) => write(e.target.value)} onBlur={() => (emptied ? takeOut() : finish())} onKeyDown={onKeyDown} />
       <div>
         <NumberField label="Starts at" value={clip.start / fps} min={0} step={0.1} digits={2} unit="s" onChange={(s) => time('start', s)} />
         <NumberField label="Ends at" value={clipEnd(clip) / fps} min={0} step={0.1} digits={2} unit="s" onChange={(s) => time('end', s)} />

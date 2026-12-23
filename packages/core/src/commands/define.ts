@@ -15,6 +15,9 @@ export class CommandError extends Error {
   }
 }
 
+/** A call with fields or values that do not fit. Its words are for the AI that made the call; no button makes such a one. */
+export class InputError extends CommandError {}
+
 export type Actor = 'human' | 'ai';
 
 export type CommandGroup = 'edit' | 'clip' | 'text' | 'track' | 'sequence' | 'library' | 'ads' | 'clips';
@@ -73,6 +76,8 @@ export type Transcripts = Readonly<Record<string, Transcript | undefined>>;
 export class CommandContext {
   /** Things the caller should know about how the edit was adapted, e.g. "shortened to the media available". */
   readonly notes: string[] = [];
+  /** Those of them that are about other clips than the edited one. After a drag nothing else is said. */
+  readonly asides: string[] = [];
   /** By id, the first frame of clips that stay there when the main track is closed up after the edit. The others go along with their footage. */
   readonly places = new Map<string, number>();
   /** Sequences of which the edit changed the main track in length. Everything else in them goes along with its footage after the edit. */
@@ -107,8 +112,9 @@ export class CommandContext {
     return Math.round(framesToSeconds(frames, this.fps) * 1000) / 1000;
   }
 
-  note(message: string): void {
+  note(message: string, aside = false): void {
     this.notes.push(message);
+    if (aside) this.asides.push(message);
   }
 
   clipId = (): string => this.newId('clp');
@@ -128,7 +134,7 @@ export class CommandContext {
       const elsewhere = Object.values(this.project.sequences).find((s) => s.id !== this.seq.id && findClip(s, id));
       throw new CommandError(
         `No clip "${id}" on "${this.seq.name}".`,
-        elsewhere ? `It is on "${elsewhere.name}" (${elsewhere.id}); open that with activate_sequence first.` : ids.length ? `Closest ids: ${closest(id, ids).join(', ')}.` : 'The timeline is empty.',
+        elsewhere ? `It is on "${elsewhere.name}" (${elsewhere.id}). A call that names clips of one timeline only works there, without opening it.` : ids.length ? `Closest ids: ${closest(id, ids).join(', ')}.` : 'The timeline is empty.',
       );
     }
     this.assertEditable(found.track);

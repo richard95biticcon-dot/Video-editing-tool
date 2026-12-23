@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { beatFrames } from '../beats';
 import { GLIMPSE, shotStarts, withoutGlimpses } from '../glimpses';
 import { jumpsOn, NEAR, smoothable } from '../jumps';
+import { cutOf } from '../paper';
 import { bothParts } from '../pieces';
 import { clipEnd, handles, splitClip, trimHead, trimTail } from '../timeline';
 import { makeTransition } from '../transitions';
@@ -43,22 +44,28 @@ export const smartCommands = [
 
   command({
     name: 'cut_words', title: 'Cut words', group: 'edit',
-    description: 'Removes spoken words from the edit wherever they are heard, and closes up. This is editing by transcript: give the media id and the first and last word numbers shown by get_transcript. Prefer it over delete_ranges for speech, because the cuts land exactly between words.',
+    description: 'Removes spoken words, sentences or whole parts from the edit wherever they are heard, with the silence beside them, and closes up. This is editing by transcript: give the media id and the first and last word numbers shown by get_transcript. Prefer it over delete_ranges for speech, because the cuts land exactly between words. The headline of a clip stays at its start. To bring words back, make the clip beside the cut longer with trim_clip.',
     input: z.object({ words: z.array(z.object({ assetId: z.string(), from: z.number().int().min(0), to: z.number().int().min(0).describe('Last word to remove, inclusive.') })).min(1).max(500) }),
     run(ctx, input) {
       const spoken = timelineWords(ctx.project, ctx.seq, ctx.transcripts);
-      const doomed = spoken.map((w) => input.words.some((r) => r.assetId === w.assetId && w.index >= r.from && w.index <= r.to));
-      const ranges = spoken.flatMap((word, i) => {
-        if (!doomed[i]) return [];
-        const before = spoken[i - 1];
-        const after = spoken[i + 1];
-        // Take the pause on one side along with the word, or the edit would keep two breaths in a row.
-        const start = before && !doomed[i - 1] && before.clipId === word.clipId ? Math.max(before.end, word.start - 0.06) : word.start;
-        const end = after && after.clipId === word.clipId ? (doomed[i + 1] ? after.start : Math.max(word.end, after.start - 0.06)) : word.end;
-        return [{ start, end }];
+      const pieces: { from: number; to: number }[] = [];
+      spoken.forEach((word, i) => {
+        if (!input.words.some((r) => r.assetId === word.assetId && word.index >= r.from && word.index <= r.to)) return;
+        const last = pieces.at(-1);
+        // What stands between two clips, such as a shot without words, stays.
+        if (last?.to === i - 1 && spoken[last.to]!.clipId === word.clipId) last.to = i;
+        else pieces.push({ from: i, to: i });
       });
-      if (!ranges.length) throw new CommandError('Those words are not on the timeline.', 'Call get_transcript for the words that are currently in the edit.');
-      return { words: ranges.length, ...cutTime(ctx, withoutGlimpses(ctx.project, ctx.seq, ctx.transcripts, mergeRanges(ranges))) };
+      if (!pieces.length) throw new CommandError('Those words are not on the timeline.', 'Call get_transcript for the words that are currently in the edit.');
+      const clips = new Map(ctx.seq.tracks.flatMap((t) => t.clips).map((c) => [c.id, { start: ctx.seconds(c.start), end: ctx.seconds(clipEnd(c)) }]));
+      const said = ({ from, to }: { from: number; to: number }) => spoken.slice(from, to + 1).map((w) => w.text.trim());
+      const cut = pieces.map((piece) => said(piece)).map((words) => (words.length > 12 ? [...words.slice(0, 6), '…', ...words.slice(-5)] : words).join(' '));
+      return {
+        words: pieces.reduce((sum, { from, to }) => sum + to - from + 1, 0),
+        ...cutTime(ctx, withoutGlimpses(ctx.project, ctx.seq, ctx.transcripts, mergeRanges(pieces.map((piece) => cutOf(spoken, piece, clips))))),
+        // So that a number that was read wrongly is seen at once.
+        cut: cut.length > 8 ? [...cut.slice(0, 8), `and ${cut.length - 8} more`] : cut,
+      };
     },
   }),
 

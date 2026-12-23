@@ -1,19 +1,19 @@
 /** What people hear. The mix is brought to its loudness and kept from clipping on export, so these rules are about balance and cuts. */
-import { CommandError, clipEnd, handles, musicEnding, positionOfSourceTime, runCommand, sourceSpan, subtractRanges, type Asset, type Clip } from '@cutroom/core';
+import { CommandError, clipEnd, handles, musicEnding, positionOfSourceTime, runCommand, sourceSpan, spokenLevels, subtractRanges, unevenIn, type Asset, type Clip } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
 import type { Edit } from '../../state/project';
 import { appName, during, isSpeech, tracksOf, type Context, type Placed, type Rule } from '../context';
 import type { Finding } from '../finding';
 import { lasts, listed, quote } from '../say';
 
-type Heard = Placed & { asset: Asset; gain: number };
+type Heard = Placed & { asset: Asset; gain: number; loudness: number | undefined };
 
 const isMusic = ({ track, asset }: Heard): boolean => track.role === 'music' || asset.role === 'music';
 const half = (db: number): number => Math.round(db * 2) / 2;
 /** Typical loudness (LUFS) of media that has not been measured. */
 const USUAL = { voice: -18, music: -12 };
 /** How loud a clip comes out in the mix, before the music makes way for speech. */
-const levelOf = (p: Heard): number => (p.asset.loudness ?? (isMusic(p) ? USUAL.music : USUAL.voice)) + p.clip.audio.volume + p.gain;
+const levelOf = (p: Heard): number => (p.loudness ?? (isMusic(p) ? USUAL.music : USUAL.voice)) + p.clip.audio.volume + p.gain;
 const louder = ({ clip }: Heard, by: number): Edit => ({ name: 'set_audio', input: { clipIds: [clip.id], volume: Math.min(12, Math.max(-60, half(clip.audio.volume + by))) } });
 
 const silent: Rule = (c) => {
@@ -81,6 +81,24 @@ const unevenVoices: Rule = (c) => {
       ...c.fix('Match them', clips.map((p) => louder(p, reference - levelOf(p))), tracksOf(clips)),
     };
   });
+};
+
+/** Decibels between the sentences of one recording before people reach for the volume. */
+const JUMP = { problem: 5, tip: 3 };
+
+/** One person who speaks up, leans back or gets carried away. */
+const unevenPassages: Rule = (c) => {
+  const { assets } = c.project;
+  const voices = c.heard.filter((p) => isSpeech(p) && !isMusic(p) && !p.clip.audio.even && !p.clip.keyframes['audio.volume']);
+  const { passages, louder: loud, most, files } = unevenIn(assets, voices.map(({ clip }) => clip), c.seq.fps);
+  if (most < JUMP.tip) return [];
+  const first = Math.min(...voices.flatMap(({ clip, asset }) => (spokenLevels(assets, asset) ?? []).flatMap(({ from, to, by }) => (Math.abs(by) < JUMP.tip ? [] : (c.frameOf(clip, Math.min(to, Math.max(from, clip.sourceIn))) ?? [])))));
+  const off = loud === passages ? 'louder' : loud ? 'louder or quieter' : 'quieter';
+  return [{
+    id: 'uneven-passages', severity: most < JUMP.problem ? 'tip' : 'problem', area: 'sound', title: 'The voice jumps in loudness', clipIds: voices.map(({ clip }) => clip.id), ...(Number.isFinite(first) && { at: c.seconds(first) }),
+    detail: `${passages > 1 ? `${passages} passages` : 'A passage'} in ${listed(files.map(({ name }) => quote(name)))} ${passages > 1 ? 'are up to' : 'is'} ${most} dB ${off} than the rest.`,
+    ...c.fix('Even them out', [{ name: 'set_audio', input: { clipIds: voices.map(({ clip }) => clip.id), even: true } }], tracksOf(voices)),
+  }];
 };
 
 /** LUFS of one clip in the mix. Above it, speech and music leave no room for their own peaks. */
@@ -171,4 +189,4 @@ const standIn: Rule = (c) => {
   }];
 };
 
-export const soundRules: Rule[] = [silent, target, musicOverVoice, unevenVoices, tooHot, cutWords, musicEnds, standIn];
+export const soundRules: Rule[] = [silent, target, musicOverVoice, unevenVoices, unevenPassages, tooHot, cutWords, musicEnds, standIn];

@@ -12,7 +12,7 @@ import { onServerEvent, tellServer } from '../../lib/events';
 import { go, projectPath, type Mode } from '../../lib/router';
 import { getProject, runByName, undoGroup, useProjectStore } from '../../state/project';
 import type { Approve, PriceLine } from '../generate';
-import { clientBlock, editorBlock, outsideGuide, readsAll, rulesNews, seeNow, timelineNews, type Seen } from './prompt';
+import { abilityNews, clientBlock, editorBlock, NOTHING_SEEN, outsideGuide, rulesNews, seenAfter, timelineNews } from './prompt';
 import { inSentences, planFirst, type Answer, type Hands } from './tool';
 import { call, outsideTools, titleOf } from './toolbox';
 
@@ -77,7 +77,7 @@ useProjectStore.subscribe(() => {
   const id = openProjectId();
   if (id === told) return;
   told = id;
-  seen = null;
+  seen = NOTHING_SEEN;
   announce();
 });
 window.addEventListener('focus', () => announce());
@@ -93,7 +93,7 @@ const LINGER_MS = 12_000;
 const QUIET_MS = 10_000;
 
 const running = new Map<string, AbortController>();
-let seen: Seen | null = null;
+let seen = NOTHING_SEEN;
 let lastAt = 0;
 /** Small things it made without asking count together until it rests, or the person says yes to a price. */
 let tab = { usd: 0 };
@@ -146,9 +146,9 @@ const LOOK_AROUND = {
 function lookAround(input: unknown): string {
   const { guide } = lookingAround.parse(input ?? {});
   set({ group: `out${Date.now()}` });
-  const { seen: now, text: timeline } = timelineNews(null);
+  const { seen: now, text: timeline } = timelineNews(NOTHING_SEEN);
   seen = now;
-  return [guide ? outsideGuide(getProject().kind) : '', clientBlock(), rulesNews('').text, editorBlock({ timeline, stopped: false, planFirst: false })].filter(Boolean).join('\n\n');
+  return [guide ? outsideGuide(getProject().kind) : '', clientBlock(), rulesNews('').text, editorBlock({ timeline, abilities: abilityNews('').text, stopped: false, planFirst: false })].filter(Boolean).join('\n\n');
 }
 
 const opening = z.object({ projectId: z.string(), screen: z.enum(['edit', 'ads', 'clips']) });
@@ -182,7 +182,7 @@ async function perform(callId: string, client: string, name: string, input: unkn
   const how = { actor: 'ai' as const, by: client, group, groupTitle: `${client}: ${titleOf(name, input).replace(/^./, (c) => c.toLowerCase())}`, strict: true };
   const hands: Hands = {
     signal, how,
-    edit: (command, data) => runByName(command, data, how),
+    edit: (command, data, on) => runByName(command, data, { ...how, ...(on ? { on } : {}) }),
     approve: Object.assign<Approve, Pick<Approve, 'tab'>>((title, lines, before = 0) => askPerson(callId, title.replace(/^./, (c) => c.toUpperCase()), lines, before, signal), { tab }),
     propose: () => Promise.reject(planFirst()),
     outside: { client, waitsFor: (what) => tellServer({ type: 'waiting', callId, what }) },
@@ -190,8 +190,8 @@ async function perform(callId: string, client: string, name: string, input: unkn
     startOver: () => undoGroup(group),
   };
   const result = await call(name, input, hands);
-  if (readsAll(name, input)) seen = seeNow();
-  if (!seen) return result;
+  seen = seenAfter(seen, name, input);
+  if (!seen.all.size) return result;
   // An edit may have moved other clips. It is told what is different, so that it does not have to ask.
   const news = timelineNews(seen);
   seen = news.seen;

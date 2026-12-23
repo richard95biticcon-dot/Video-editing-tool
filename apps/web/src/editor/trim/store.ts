@@ -1,5 +1,5 @@
 /** The cut that is open for trimming, and what is trimmed with the mouse or a key without opening it. */
-import { withPartners, type Clip } from '@cutroom/core';
+import { framesToSeconds, withPartners, type Clip } from '@cutroom/core';
 import { create } from 'zustand';
 import { toast } from '../../state/app';
 import { onOtherPlace } from '../../state/perProject';
@@ -8,7 +8,7 @@ import { currentFrame, getPlayer, pause, seek, useTransport } from '../../state/
 import { useView } from '../../state/view';
 import { playCut } from '../panels/transitions/apply';
 import type { Cut } from '../panels/transitions/cuts';
-import { courseOf, cutAt, cutMeant, neighbour, pairsOf, sidesOf, trimEdit, type Course, type Place, type Side, type Subject } from './cut';
+import { courseOf, cutAt, cutMeant, leadAt, neighbour, pairsOf, sidesOf, trimEdit, type Course, type Place, type Side, type Subject } from './cut';
 
 /** What is trimmed, with its clips as they were when that began. */
 export interface Session<S extends Subject = Subject> {
@@ -51,7 +51,7 @@ export function openTrim(place: Place, side?: Side): void {
   if (!cut) return;
   leave();
   pause();
-  const sides = sidesOf(cut);
+  const sides = sidesOf(getProject(), cut);
   const { selection } = useProjectStore.getState();
   select(isAbout(cut, selection) ? selection : [...withPartners(getSequence(), [cut.clipId])]);
   seek(cut.at);
@@ -80,7 +80,7 @@ export function setSide(side: Side): void {
 export function nextSide(): void {
   const cut = openCut();
   if (!cut) return;
-  const sides = sidesOf(cut);
+  const sides = sidesOf(getProject(), cut);
   setSide(sides[(sides.indexOf(get().open!.subject.side) + 1) % sides.length]!);
 }
 
@@ -99,6 +99,14 @@ export function trimBy(frames: number): void {
   const { side } = get().open!.subject;
   const { name, input } = trimEdit(cut, side, frames, getSequence().fps, following());
   run(name, input as never, { coalesce: `trim ${cut.clipId} ${cut.where} ${side}` });
+}
+
+/** Takes a J or an L cut back: picture and sound change at the same moment again. */
+export function bringTogether(): void {
+  if (course) putHere();
+  const cut = openCut();
+  const lead = cut ? leadAt(getProject(), cut) : 0;
+  if (cut && lead) run('roll_edit', { clipId: cut.after!.id, by: framesToSeconds(cut.track.kind === 'audio' ? lead : -lead, getSequence().fps), alone: true });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

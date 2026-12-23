@@ -1,11 +1,12 @@
-import { CLAUDE_MODELS, findClip, type Settings, type SettingsPatch } from '@cutroom/core';
+import { CLAUDE_MODELS, type Settings, type SettingsPatch } from '@cutroom/core';
 import { ArrowUp, Check, ChevronDown, FolderOpen, Library, Mic, MousePointerClick, Plus, Square, Upload, X } from 'lucide-react';
 import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { useSelectedClips } from '../../editor/properties';
 import { pickAssets, Thumb } from '../../kit';
 import { api } from '../../lib/api';
 import { plural } from '../../lib/format';
 import { showError, useApp } from '../../state/app';
-import { activeSequence, select, useProject, useProjectStore } from '../../state/project';
+import { select, useProject } from '../../state/project';
 import { importFiles, pickAndImport, reportImport } from '../../state/uploads';
 import { setView, useDraft, useView } from '../../state/view';
 import { IconButton, Menu } from '../../ui';
@@ -123,13 +124,12 @@ export function Composer() {
 
 /** The copilot knows what is selected, so the person should know that it does. */
 function Selected() {
-  const selection = useProjectStore((s) => s.selection);
-  const name = useProjectStore((s) => (s.selection.length === 1 && s.project ? findClip(activeSequence(s.project), s.selection[0]!)?.clip.name : undefined));
-  if (!selection.length) return null;
+  const [clip, ...more] = useSelectedClips();
+  if (!clip) return null;
   return (
     <span className={css.selected}>
       <MousePointerClick size={12} />
-      <span>{name || plural(selection.length, 'clip')} selected</span>
+      <span>{(!more.length && clip.name) || plural(more.length + 1, 'clip')} selected</span>
       <button type="button" aria-label="Clear the selection" onClick={() => select([])}><X size={11} /></button>
     </span>
   );

@@ -7,7 +7,8 @@ import { endLive, getProject, liveEdit, runEdits, useSequence, type Edit } from 
 import { seek, useTransport } from '../../state/transport';
 import { Button, IconButton } from '../../ui';
 import { localFrame, valueNow } from '../properties';
-import { hasSound, isMedia } from './clips';
+import { hasSound } from '../pairs';
+import { isMedia } from './clips';
 import { BezierPlot, EasingPicker } from './Easing';
 import { KeyButtons, PairRow, plain } from './fields';
 import { Finder, type Found } from './Finder';

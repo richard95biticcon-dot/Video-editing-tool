@@ -1,5 +1,5 @@
 /** What the person saved, on top of the lists of ready-made things. */
-import type { CaptionStyle, Clip, ShelfItem, ShelfItemOf, ShelfKind } from '@cutroom/core';
+import type { CaptionStyle, Clip, HeadlineLook, ShelfItem, ShelfItemOf, ShelfKind } from '@cutroom/core';
 import { MoreHorizontal, Paintbrush } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { matches } from '../editor/panels/match';
@@ -8,7 +8,7 @@ import type { Still } from '../editor/panels/stage';
 import { useFontLoads } from '../editor/panels/text/TitlePicture';
 import { secondsFor } from '../editor/panels/text/words';
 import { bytes, clock, plural } from '../lib/format';
-import { useProjectStore, useSequence } from '../state/project';
+import { getProject, useProjectStore, useSequence } from '../state/project';
 import { Button, Menu, Tip } from '../ui';
 import { addPiece, addSavedTitle, restyleTitles, toggleEffects, toggleLook } from './actions';
 import { itemEntries } from './menus';
@@ -16,8 +16,8 @@ import { SaveThis } from './SaveThis';
 import css from './shelf.module.css';
 import { ShownCaptions, ShownEffects, ShownLook, ShownTitle, Stored } from './Shown';
 import { loadShelf, useShelf, useShelfStore } from './store';
-import type { Takeable } from './take';
-import { wearsCaptions, wearsEffects, wearsLook } from './use';
+import { captionsAs, type Takeable } from './take';
+import { wearsCaptions, wearsEffects, wearsHeadline, wearsLook } from './use';
 
 /** More than this stand in the way of the ready-made ones until somebody asks for them. */
 const AT_FIRST = 9;
@@ -29,10 +29,12 @@ interface YoursProps<K extends ShelfKind> {
   query?: string;
   least?: number;
   ratio?: string;
+  /** At the right of the heading. Left out: the button that saves what is on the timeline. */
+  action?: ReactNode;
   children: (item: ShelfItemOf<K>) => ReactNode;
 }
 
-function Yours<K extends Takeable>({ kind, empty, query = '', least, ratio, children }: YoursProps<K>) {
+function Yours<K extends Takeable>({ kind, empty, query = '', least, ratio, action = <SaveThis kind={kind} />, children }: YoursProps<K>) {
   const items = useShelf(kind);
   const problem = useShelfStore((s) => (s.items ? null : s.error));
   const [all, setAll] = useState(false);
@@ -40,7 +42,7 @@ function Yours<K extends Takeable>({ kind, empty, query = '', least, ratio, chil
   if ((query || !empty) && !found.length) return null;
   const shown = all || query ? found : found.slice(0, AT_FIRST);
   return (
-    <Section title="Yours" fold={`yours ${kind}`} count={found.length || undefined} action={!query && <SaveThis kind={kind} />} about={items && !items.length && !problem ? empty : undefined}>
+    <Section title="Yours" fold={`yours ${kind}`} count={found.length || undefined} action={!query && action} about={items && !items.length && !problem ? empty : undefined}>
       {problem && <p className={css.problem}>{problem}<Button size="sm" onClick={loadShelf}>Try again</Button></p>}
       {shown.length > 0 && <Cards least={least} ratio={ratio}>{shown.map(children)}</Cards>}
       {shown.length < found.length && <Button size="sm" variant="ghost" className={css.more} onClick={() => setAll(true)}>Show all {found.length}</Button>}
@@ -70,10 +72,12 @@ interface YourCaptionsProps {
   use: string;
   onUse: (item: ShelfItemOf<'caption'>) => void;
   empty?: string;
+  /** The style in use is one that lies on no timeline, such as the one for new clips. */
+  loose?: boolean;
 }
-export function YourCaptions({ words, wears, use, onUse, empty }: YourCaptionsProps) {
+export function YourCaptions({ words, wears, use, onUse, empty, loose }: YourCaptionsProps) {
   return (
-    <Yours kind="caption" least={118} ratio="16 / 9" empty={empty}>
+    <Yours kind="caption" least={118} ratio="16 / 9" empty={empty} {...(loose && wears ? { action: <SaveThis kind="caption" taken={captionsAs(getProject(), wears)} /> } : {})}>
       {(item) => (
         <Card key={item.id} name={item.name} about={aboutOf(item, use)} on={wearsCaptions(wears, item.content!)} onUse={() => onUse(item)} tools={<Tools item={item} />}>
           {(active) => <ShownCaptions style={item.content!} assets={item.assets} active={active} words={words} />}
@@ -98,6 +102,20 @@ export function YourTitles({ words, titles }: { words: string; titles: string[] 
             </Tools>
           }
         >
+          {(active) => <ShownTitle title={item.content!} assets={item.assets} active={active} words={words} fonts={fonts} />}
+        </Card>
+      )}
+    </Yours>
+  );
+}
+
+/** Saved titles, for the headline of clips. */
+export function YourHeadlines({ words, look, onUse }: { words: string; look: HeadlineLook; onUse: (item: ShelfItemOf<'title'>) => void }) {
+  const fonts = useFontLoads();
+  return (
+    <Yours kind="title" least={104} ratio="16 / 10" action={null}>
+      {(item) => (
+        <Card key={item.id} name={item.name} about={aboutOf(item, 'Its letters and its movement, for the headline.')} on={wearsHeadline(look, item.content!)} onUse={() => onUse(item)} tools={<Tools item={item} />}>
           {(active) => <ShownTitle title={item.content!} assets={item.assets} active={active} words={words} fonts={fonts} />}
         </Card>
       )}

@@ -1,12 +1,12 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
-import { audibleClips, clipEnd, findClip, mainTrack, openRemarks, sequenceDuration, tempoOf } from '@cutroom/core';
-import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, Captions, ChartColumn, Clapperboard, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FileText, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, KeyRound, Keyboard, Layers, LayoutTemplate, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, RefreshCw, Scissors, Settings2, Sparkles, Tags, Type, Users, Video, type LucideIcon } from 'lucide-react';
+import { audibleClips, chaptersOf, clipEnd, clipsThatDiffer, findClip, finishedClips, mainTrack, momentOf, openRemarks, sequenceDuration, tempoOf } from '@cutroom/core';
+import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, Captions, ChartColumn, Clapperboard, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FileText, Flag, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, KeyRound, Keyboard, Layers, LayoutTemplate, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Paintbrush, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, RefreshCw, Scissors, Settings2, Sparkles, Tags, Type, Users, Video, type LucideIcon } from 'lucide-react';
 import { speakToCopilot } from '../ai/chat/voice';
 import { severalSpeak } from '../ai/who';
 import { openBrandKit } from '../brandkit';
 import { openCasting } from '../casting/open';
 import { belongsEntry, openClientWindow } from '../clients';
-import { selectedIds, targets } from '../editor/actions';
+import { addChapter, selectedIds, targets } from '../editor/actions';
 import { openCameras } from '../editor/cameras/CamerasDialog';
 import { openCover } from '../editor/cover/CoverDialog';
 import { nameLayout } from '../editor/layouts/LayoutMenu';
@@ -30,6 +30,7 @@ import { sequenceEntries } from '../editor/timeline/Toolbar';
 import { trackMenu } from '../editor/timeline/TrackHeader';
 import { openWho } from '../editor/who/WhoDialog';
 import { pickPreset } from '../export/form';
+import { copyChaptersOf } from '../export/posts';
 import { openPage } from '../export/showing';
 import { findMissing, missingFiles } from '../foreign/store';
 import { show } from '../home/shown';
@@ -51,7 +52,9 @@ import { outOfDate } from '../studios/ads/craft/due';
 import { buildAds, framesNow, openWithFiles } from '../studios/ads/flow';
 import { lacksTakes, putTakes } from '../studios/ads/media/recorded';
 import { goTo, useOpen, writeLike } from '../studios/ads/state';
-import { sourceOf } from '../studios/clips/state';
+import { askAgain } from '../studios/clips/Again';
+import { handOn } from '../studios/clips/looks';
+import { showStyle, showTab, sourceOf } from '../studios/clips/state';
 import { openTakesOfSelection } from '../takes/store';
 import type { MenuEntry } from '../ui';
 import { CLIP_MENU, TRACK_MENU, type Known } from './clipMenu';
@@ -166,13 +169,15 @@ function timelineMenu(): Entry[] {
     { id: 'timeline.cards', label: 'Arrange every card', detail: 'Product, logo, words and button on the colour cards of this timeline, nothing on top of anything else.', words: 'closing end card product shot layout align tidy overlap clean up order', icon: LayoutTemplate, blocked: !cardsHere() && 'There is no colour card with something on it.', run: arrangeCards },
     { id: 'timeline.readable', label: 'Make all words readable', detail: 'Titles and captions get another colour, an outline or a label where nobody could read them.', words: 'contrast legible text titles captions colour color hard to read white on white', icon: Type, blocked: !wordsHere() && 'There are no titles or captions on this timeline.', run: () => makeReadable() },
     { id: 'timeline.captions', label: 'Put all captions in the clear', detail: 'Off faces and the product, and clear of what the apps draw over a video.', words: 'subtitles position place height lower higher cover covered hide hidden mouth safe zone margin', icon: Captions, blocked: !captionsHere() && 'There are no captions on this timeline.', run: clearCaptions },
-    { id: 'timeline.balance', label: 'Balance everything', detail: 'Voices equally loud, music under speech, effects below the voice.', words: 'sound audio mix mixer loudness volume levels normalise normalize lufs ducking', icon: Gauge, run: balanceNow },
+    { id: 'timeline.balance', label: 'Balance everything', detail: 'Voices equally loud from sentence to sentence, music under speech, effects below the voice.', words: 'sound audio mix mixer loudness volume levels leveler normalise normalize lufs ducking even uneven passages quiet loud', icon: Gauge, run: balanceNow },
     { id: 'timeline.pace', label: 'Pace of the whole video', detail: 'Everything a little faster or slower: shots, voices, titles, captions and cuts.', words: 'speed up slow down faster slower tempo 1.1x 1.2x all clips playback rate', icon: Gauge, blocked: tempoOf(getSequence()) === null && 'Put footage or a voice on the timeline first.', run: () => {
       select([]);
       showSetting('seq.pace');
     } },
     { id: 'timeline.music', label: 'End the music with the video', detail: 'Cuts it where two places sound alike, so that its own ending comes last.', words: 'song length shorter longer fit loop repeat remix ending outro', icon: Music, blocked: !lastMusic(getProject().assets, getSequence()) && 'Put music on the timeline first.', run: () => void cutToFit() },
     { id: 'timeline.numbers', label: 'Numbers somebody says, as graphics', detail: 'Found in what is said here. Each goes to its moment.', words: 'chart graph statistics stats data figures count up percent spoken speech transcript infographic', icon: ChartColumn, blocked: !audibleClips(getProject(), getSequence()).length && 'Nobody speaks on this timeline.', run: showSaid },
+    { id: 'timeline.chapter', label: 'Begin a chapter here', detail: 'A marker at the playhead, with a name. Chapters go into the file you export.', words: 'marker youtube timestamps sections podcast table of contents', icon: Flag, blocked: !sequenceDuration(getSequence()) && 'The timeline is still empty.', run: () => addChapter() },
+    { id: 'timeline.chapters', label: 'Copy the chapters', detail: 'Their times and names, to paste into the text under the video.', words: 'timestamps youtube description markers list table of contents', icon: Copy, blocked: !chaptersOf(getSequence()).length && 'There are no chapters yet. They are markers of the kind Chapter.', run: () => copyChaptersOf(getSequence()) },
     { id: 'timeline.cover', label: 'Choose a cover', detail: 'Moments that would work, with words on top. The export writes it beside the video.', words: 'thumbnail poster preview picture still title frame youtube reels shorts tiktok profile grid', icon: ImageUp, blocked: !sequenceDuration(getSequence()) && 'The timeline is still empty.', run: openCover },
   ]);
 }
@@ -249,9 +254,19 @@ const ADS = [
 ] as const;
 const CLIPS = [
   ['source', 'Recording', 'words transcribe'], ['moments', 'Moments', 'find best mark by hand yourself in out points'],
-  ['style', 'Style', 'captions look shape vertical framing follow speaker both people split screen pauses laughs filler words pace headline progress bar'],
+  ['style', 'Style', 'captions look shape vertical framing follow speaker both people split screen pauses laughs filler words pace headline progress bar brand colours colors fonts'],
   ['review', 'Finished clips', 'posts hashtags description publish'],
 ] as const;
+
+const NO_CLIP = 'Open a finished clip first.';
+
+/** Why the look of the open timeline cannot be handed on to the clips. */
+function keepsItsLook(): string | false {
+  const [project, seq] = [getProject(), getSequence()];
+  const finished = finishedClips(project);
+  if (!finished.includes(seq)) return NO_CLIP;
+  return !clipsThatDiffer(project, seq).length && (finished.length > 1 ? 'All clips look like this one already.' : 'There is no other finished clip yet.');
+}
 
 function places(mode: Mode): Entry[] {
   const { id, name, kind } = getProject();
@@ -297,6 +312,11 @@ function places(mode: Mode): Entry[] {
       { id: 'project.product', label: 'Keep this product for the next project', detail: 'Its facts, offer, proof, people and pictures.', words: 'save product library catalogue catalog reuse again other projects ads shelf yours brief', icon: BookmarkPlus, blocked: lacks('product', getProject(), getSequence(), []) ?? false, run: () => saveThis('product') },
       { id: 'ads.renew', label: 'Build ads again that are out of date', detail: 'With the hooks, lines, voices and pictures as they are now. Those with work of your own stay as they are.', words: 'renew refresh rebuild update outdated old ads new voice versions', icon: RefreshCw, blocked: !outOfDate(getProject()).length && 'Every ad is up to date, or holds work of your own.', run: () => on('ads', () => { goTo('variants'); void buildAds({ renew: outOfDate(getProject()) }); }) },
       { id: 'ads.files', label: 'Open hooks with my films and pictures', detail: 'Those that anybody can say get their first frame from your files.', words: 'first frame opening shot b-roll footage without filming camera', icon: Clapperboard, blocked: !framesNow().length && 'No hook is waiting for a first frame, or there is no film and no picture of the product yet.', run: () => on('ads', () => { goTo('hooks'); openWithFiles(); }) },
+      { id: 'clips.captions', label: 'Captions of the clips', detail: 'Style, font, colours, size and height for every new clip.', words: 'subtitles look letters brand kit place position lower higher default studio', icon: Captions, run: () => on('clips', () => showStyle('Captions')) },
+      { id: 'clips.headline', label: 'Headline of the clips', detail: 'Its look, size and height, and how long it stays.', words: 'hook title label card outline top stay until the end seconds letters brand studio', icon: Type, run: () => on('clips', () => showStyle('Headline')) },
+      { id: 'clips.look', label: 'One look for all clips', detail: 'Captions and headline of the open clip, for every finished clip and for new ones.', words: 'same style consistent series hand on copy apply to others captions headline brand', icon: Paintbrush, blocked: keepsItsLook(), run: () => handOn(getSequence()) },
+      { id: 'clips.words', label: 'Correct a word in this clip', detail: 'What is said in it, as text. The captions of all clips follow.', words: 'wrong caption typo spelling misheard fix transcript subtitles cut a sentence out', icon: PenLine, blocked: !finishedClips(getProject()).includes(getSequence()) && NO_CLIP, run: () => on('clips', () => showTab('words')) },
+      { id: 'clips.again', label: 'Make this clip again', detail: 'From its moment, in the style as it is now. It asks first when there is work of yours on it.', words: 'rebuild redo renew remake refresh update start end opening framing', icon: RefreshCw, blocked: !momentOf(getProject(), getSequence().id) && NO_CLIP, run: () => on('clips', () => askAgain(getSequence().id)) },
       { id: 'project.check', label: 'Check for problems before it goes out', detail: 'The export window lists them.', words: 'review platform rules policy compliance safe zones claims loudness mistakes warnings', icon: ListChecks, run: () => openExport() },
       { id: 'project.onward', label: 'Go on in another editing program', detail: 'The timeline as a file for Premiere Pro, DaVinci Resolve, Final Cut Pro and others: XML, FCPXML, OpenTimelineIO or EDL.', words: 'export avid fcp otio sequence interchange exchange hand over handoff round trip conform finish', icon: FileOutput, run: () => { pickPreset('edit'); openExport(); } },
       ...exportRows(),

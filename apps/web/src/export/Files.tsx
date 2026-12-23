@@ -1,6 +1,6 @@
 /** The files of this project: being made, failed, and done. */
-import type { Job, Project, ProjectPages, Sequence, SharedPage } from '@cutroom/core';
-import { ArrowUpToLine, Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, FolderOpen, Image, Inbox, MessageSquareShare, MessageSquareText, Play, RotateCw, Trash2, X } from 'lucide-react';
+import type { Chapter, Job, Project, ProjectPages, Sequence, SharedPage } from '@cutroom/core';
+import { ArrowUpToLine, Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, FolderOpen, Image, Inbox, MessageSquareShare, MessageSquareText, Play, RotateCw, Table2, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { api } from '../lib/api';
 import { ago, bytes, clock, plural } from '../lib/format';
@@ -17,9 +17,10 @@ import { onDisk, openDeleting, useDeleting, type OnDisk } from './deleting';
 import css from './export.module.css';
 import { exportFolder } from './facts';
 import { endingOf, Look } from './Look';
-import { postsOf, printPosts, type Post } from './posts';
+import { chapterPost, postsOf, printPosts, type Post } from './posts';
 import { callOffWaiting, carryOn, drop, forget, startAgain, useKept, useQueue, type Entry, type Facts, type Wish } from './queue';
 import { save } from './run';
+import { sheetOf } from './sheet';
 import { openPage } from './showing';
 
 interface Finished {
@@ -31,6 +32,7 @@ interface Finished {
   /** Where it lies on this computer. Null for what went to the downloads of the browser. */
   path: string | null;
   subtitles: string | null;
+  chapters?: Chapter[] | undefined;
   facts: Partial<Facts>;
   seq: Sequence | undefined;
   entry?: Entry;
@@ -86,7 +88,13 @@ function List({ pages, there, files, error, reload }: { pages: ProjectPages | nu
       {open.map((entry) => <Mine key={entry.id} entry={entry} job={jobs[entry.id]!} />)}
       {open.some((e) => e.jobId && isActive(jobs[e.id])) && <p className={css.meanwhile}>{MEANWHILE}</p>}
       {others.map((job) => <Other key={job.id} job={job} facts={facts[job.id]} />)}
-      <Room files={there} />
+      <Room files={there}>
+        {done.length > 1 && (
+          <Tip label="A row for each file: its length and shape, the hook, script and button of an ad, the texts for the posts, and whom to name. For whoever uploads them.">
+            <Button size="sm" variant="ghost" icon={<Table2 size={13} />} onClick={() => save(new Blob([sheetOf(project, done.map((f) => ({ ...f.facts, fileName: f.fileName, seq: f.seq })))], { type: 'text/csv' }), `${project.name} files.csv`)}>Save a table</Button>
+          </Tip>
+        )}
+      </Room>
       {written.length > 1 && (
         <div className={css.together}>
           <p>{plural(written.length, 'video')} here come with a text for the post.</p>
@@ -120,8 +128,8 @@ function fromServer(project: Project, folder: string, job: Job, facts: Partial<F
   const fileName = job.fileName ?? job.title;
   const beside = facts.settings?.captions === 'file' || facts.settings?.captions === 'both';
   return {
-    key: job.id, fileName, url: job.downloadUrl ?? '', sizeBytes: job.sizeBytes ?? 0, at: job.updatedAt, facts, seq: project.sequences[facts.sequenceId ?? ''],
-    path: `${folder}${fileName}`, subtitles: beside ? `/api/exports/${job.id}/subtitles` : null,
+    key: job.id, fileName, url: job.downloadUrl ?? '', sizeBytes: job.sizeBytes ?? 0, at: job.updatedAt, facts, seq: project.sequences[facts.sequenceId ?? job.sequenceId ?? ''],
+    path: `${folder}${fileName}`, subtitles: beside ? `/api/exports/${job.id}/subtitles` : null, chapters: job.chapters,
   };
 }
 
@@ -257,7 +265,7 @@ function Ready({ file, canShow, there }: { file: Finished; canShow: boolean; the
         ...(path ? deletions(there, file.key, file.at) : []),
       ]} />
       {open && <Player url={url} ext={ext} name={fileName} />}
-      {seq && <Posts seq={seq} />}
+      <Posts seq={seq} chapters={file.chapters} />
     </article>
   );
 }
@@ -308,8 +316,8 @@ function Player({ url, ext, name }: { url: string; ext: string; name: string }) 
 }
 
 /** The text that goes with the video, one button for each platform that has one. */
-function Posts({ seq }: { seq: Sequence }) {
-  const posts = postsOf(seq);
+function Posts({ seq, chapters }: Pick<Finished, 'seq' | 'chapters'>) {
+  const posts = [...(seq ? postsOf(seq) : []), ...(chapters ? [chapterPost(chapters)] : [])];
   if (!posts.length) return null;
   return (
     <div className={css.posts}>

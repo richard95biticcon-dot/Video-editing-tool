@@ -52,7 +52,8 @@ export function CaptionSample({ style, words = SAMPLE, scale, playing = false, c
   const count = style.animation === 'single' ? words.length : page.length;
   useEffect(() => {
     if (!playing) {
-      setActive(style.animation === 'none' ? -1 : Math.min(1, count - 1));
+      // At rest the words that come one by one are all there.
+      setActive(style.animation === 'none' ? -1 : style.animation === 'reveal' ? count - 1 : Math.min(1, count - 1));
       return;
     }
     const timer = setInterval(() => setActive((n) => (n + 1) % count), 380);

@@ -2,7 +2,7 @@
  * What it takes to put something from the shelf to use, written as ordinary edits, so that undo and everything after it work as always. The
  * buttons and the copilot both go through here, each with its own way to run an edit.
  */
-import { clone, emptyProduct, type BrandKit, type CaptionStyle, type Clip, type ColorGrade, type CommandInput, type Effect, type Product, type SavedEffect, type SavedMotion, type SavedPiece, type SavedTitle } from '@cutroom/core';
+import { clone, emptyProduct, type BrandKit, type CaptionStyle, type Clip, type ColorGrade, type CommandInput, type Effect, type HeadlineLook, type Product, type SavedEffect, type SavedMotion, type SavedPiece, type SavedTitle } from '@cutroom/core';
 import type { Act } from '../editor/panels/elements/build';
 import { secondsFor } from '../editor/panels/text/words';
 
@@ -47,6 +47,16 @@ export function wearTitle(act: Act, clipIds: string[], title: SavedTitle): void 
   pose(act, clipIds, title);
 }
 
+/** The headline of the open clip, or of every new one, in the letters and with the movement of a saved title. Its place belongs to the picture it was made for. */
+export type HeadlinePlace = 'clip' | 'clips';
+export function wearHeadline(act: Act, title: SavedTitle, where: HeadlinePlace): void {
+  const { style, width } = lookOf(title);
+  const own = { width, style: { ...style, size: sizeOf(title) }, ...movesOf(title) } as CommandInput<'set_headline'>['own'];
+  if (where === 'clip') act('set_headline', { own });
+  else act('set_clip_settings', { recipe: { headlineLook: { own } } });
+}
+const sizeOf = ({ style, scale = 1 }: SavedTitle): number => within(Math.round(style.size * scale), 16, 260);
+
 export const wearLook = (act: Act, clipIds: string[], grade: ColorGrade): void => void act('set_color', { clipIds, reset: true, ...clone(grade), enabled: true });
 
 /** On top of the effects the clips have already. */
@@ -88,6 +98,9 @@ export function alike(a: unknown, b: unknown): boolean {
 const unnumbered = ({ proof, audiences, ...rest }: Product) => ({ ...rest, proof: proof.map(({ id: _id, ...p }) => p), audiences: audiences.map(({ id: _id, ...a }) => a) });
 export const wearsProduct = (now: Product, saved: Product): boolean => alike(unnumbered(now), unnumbered(saved));
 export const wearsCaptions = (now: CaptionStyle | undefined, saved: CaptionStyle): boolean => !!now && alike({ ...now, speakerColors: undefined }, { ...saved, speakerColors: undefined });
+/** In whatever size and place it is shown. */
+export const wearsHeadline = ({ own }: HeadlineLook, title: SavedTitle): boolean =>
+  !!own && alike({ ...own, style: { ...own.style, size: 0 } }, { width: title.width, style: { ...title.style, size: 0 }, in: title.in, out: title.out, loop: title.loop });
 export const wearsLook = (clips: Clip[], grade: ColorGrade): boolean => clips.length > 0 && clips.every((c) => alike({ ...c.color, enabled: true }, { ...grade, enabled: true }));
 
 /** Where on a clip these effects are, one after the other. -1 when they are not. */

@@ -179,6 +179,15 @@ describe('an arranged card', () => {
     apart(e);
   });
 
+  it('makes room for the longer words of another language, on a timeline that is new', () => {
+    const e = ad({ aspect: '4:5' });
+    const { lines, button } = closing(e);
+    const written = [[lines[0]!, '34 Euro. Kostenlose Rückgabe innerhalb von 60 Tagen, ohne Fragen.'], [button!, 'Jetzt gleich kaufen']] as const;
+    e.run('dub_sequence', { language: 'de', old: 'stays', lines: [], written: written.map(([{ id }, text]) => ({ text, places: [{ clipId: id }] })) });
+    expect([...closing(e).lines, closing(e).button!].map((c) => c.text!.text)).toEqual(written.map(([, text]) => text));
+    apart(e);
+  });
+
   it('stays as it is once somebody has moved something', () => {
     const e = ad();
     const { logo, lines } = closing(e);

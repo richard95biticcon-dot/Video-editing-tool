@@ -59,6 +59,26 @@ describe.each([['kept closed', true], ['with gaps', false]])('the voice keeps th
     expect(end()).toBe(7.9);
   });
 
+  it.each([-0.5, 0.5])('leaves the length alone when a cut is moved by %s s under a line', (by) => {
+    // One line over both shots, and another one over the last.
+    const { e, ids, shots, lines, end } = ad(three, [[0, 4.9], [5, 2.8]], closed);
+    e.run('roll_edit', { clipId: ids[1], by });
+    expect(shots()).toEqual([[0, 3 + by], [3 + by, 5], [5, 8]]);
+    e.run('roll_edit', { clipId: ids[2], by });
+    e.run('slide_clip', { clipId: ids[1], by: by / 2 });
+    expect(shots()).toEqual([[0, 3 + by * 1.5], [3 + by * 1.5, 5 + by * 1.5], [5 + by * 1.5, 8]].map((shot) => shot.map((at) => expect.closeTo(at, 1))));
+    expect([lines(), end()]).toEqual([[[0, 4.9], [5, 7.8]], 8]);
+  });
+
+  it('waits for the line over a shot whose own sound lies beside it, and keeps the breath before the next one', () => {
+    const { e, ids, shots, lines } = ad(three, [[0, 2.8], [3, 1.8], [5, 2.8]], closed);
+    e.run('set_audio', { clipIds: [ids[0]], muted: false });
+    const own = e.run('detach_audio', { clipId: ids[0] }).clipId;
+    e.run('trim_clip', { clipId: ids[0], endBy: -1, ripple: 'all' });
+    expect([shots(), lines()]).toEqual([[[0, 2], [2, 5], [5, 8]], [[0, 2.8], [3, 4.8], [5, 7.8]]]);
+    expect(clipEnd(e.clip(own))).toBe(60);
+  });
+
   it('never brings back what was split off and taken out', () => {
     const { e, ids, shots, lines } = ad(three, [[0, 2.8], [3, 1.8], [5, 2.8]], closed);
     const { newClipIds } = e.run<{ newClipIds: string[] }>('split_clip', { at: 2, clipIds: [ids[0]] });

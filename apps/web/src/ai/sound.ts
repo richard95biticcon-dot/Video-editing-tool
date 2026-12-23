@@ -1,5 +1,5 @@
 /** What the sound buttons do: listen first, then run the edit that uses what was heard. The copilot has the same as tools. */
-import { clipEnd, exactFps, heardTracks, loudestMoment, makeTrack, soundGroup, timelineWords, type Asset, type Clip, type CommandInput, type Loudest, type Project, type Sequence, type Transcripts } from '@cutroom/core';
+import { clipEnd, exactFps, heardTracks, loudestMoment, makeTrack, soundGroup, spokenLevels, timelineWords, type Asset, type Clip, type CommandInput, type Loudest, type Project, type Sequence, type Transcripts } from '@cutroom/core';
 import { create } from 'zustand';
 import { ApiFailure, mediaUrl } from '../lib/api';
 import { loadPeaks } from '../lib/media';
@@ -7,6 +7,7 @@ import { activeSequence, getProject, getSequence, openedOn, run, useProjectStore
 import { runTask, type Work } from '../state/tasks';
 import { whenUsable } from '../state/uploads';
 import { makeAndWait, modelsFor } from './generate';
+import { ensureLevels } from './levels';
 
 /** Large, and only needed once something is listened to. */
 const loadEngine = () => import('@cutroom/engine');
@@ -37,7 +38,7 @@ function alike(project: Project, seq: Sequence, transcripts: Transcripts): Clip[
     for (const clip of track.clips) {
       const asset = project.assets[clip.assetId ?? ''];
       if (!clip.enabled || clip.audio.muted || !(clip.kind === 'sequence' || asset?.hasAudio)) continue;
-      const { volume: _volume, pan: _pan, fadeIn: _in, fadeOut: _out, muted: _muted, studio: _studio, ...tone } = clip.audio;
+      const { volume: _volume, pan: _pan, fadeIn: _in, fadeOut: _out, muted: _muted, studio: _studio, even: _even, balanced: _balanced, ...tone } = clip.audio;
       const part = soundGroup(track, asset) === 'effects' ? [clip.sourceIn, clip.duration, clip.speed] : [speakerIn(clip.id)];
       const key = JSON.stringify([clip.assetId ?? clip.id, tone, ...part]);
       groups.set(key, [...(groups.get(key) ?? []), clip]);
@@ -73,15 +74,21 @@ export async function levelOf(clips: Clip[], signal?: AbortSignal, seq = getSequ
 
 type Levels = CommandInput<'balance_mix'>['levels'];
 
-/** How loud everything on a sequence is, before anybody turned it up or down. */
+/** How loud everything on a sequence is, before anybody turned it up or down, and voices with every passage as loud as the others. */
 async function listen(seq: Sequence, { signal, progress }: Work): Promise<Levels> {
+  progress(0, 'Finding loud and quiet passages');
+  const { assets } = getProject();
+  const voices = heardTracks(seq, assets).flatMap((track) => track.clips.filter((clip) => soundGroup(track, assets[clip.assetId ?? '']) === 'voice'));
+  await ensureLevels(voices.flatMap((clip) => clip.assetId ?? []), signal);
   const project = getProject();
   const groups = alike(project, seq, useProjectStore.getState().transcripts);
   const levels: Levels = [];
   for (const [i, clips] of groups.entries()) {
-    progress(i / groups.length, `Listening to ${project.assets[clips[0]!.assetId ?? '']?.name ?? clips[0]!.name}`);
-    const { integrated, loudest } = await levelOf(clips, signal, seq);
-    if (Number.isFinite(integrated)) levels.push({ clipIds: clips.map((c) => c.id), loudness: integrated, loudest });
+    const asset = project.assets[clips[0]!.assetId ?? ''];
+    progress(i / groups.length, `Listening to ${asset?.name ?? clips[0]!.name}`);
+    const even = Boolean(asset && voices.includes(clips[0]!) && spokenLevels(project.assets, asset)?.length);
+    const { integrated, loudest } = await levelOf(even ? clips.map((clip) => ({ ...clip, audio: { ...clip.audio, even } })) : clips, signal, seq);
+    if (Number.isFinite(integrated)) levels.push({ clipIds: clips.map((c) => c.id), loudness: integrated, loudest, ...(even && { even }) });
   }
   return levels;
 }

@@ -23,11 +23,11 @@ beforeEach(() => {
   for (const [at, from, to] of [[0, 2, 4], [2, 6, 9], [5, 12, 14]]) run('add_clip', { assetId: 'mug', at: at!, from: from!, to: to! });
 });
 const shown = () => getSequence().tracks.flatMap((t) => t.clips.map((c) => [c.assetId, c.sourceIn]));
-const all = { from: 1.5, to: 9.5, fps: 30 };
+const all = () => ({ from: 1.5, to: 9.5, fps: 30, on: getSequence().id });
 
 describe('a cut-out of a recording', () => {
   it('goes into every clip that lies in the part that was cut out, as one step', () => {
-    swapEverywhere(all, mug, first);
+    swapEverywhere(all(), mug, first);
     expect(shown()).toEqual([['first', 2], ['first', 6], ['mug', 12]]);
     expect(useApp.getState().toasts.at(-1)).toMatchObject({ title: '"mug, cut out" is in 2 clips now.' });
     undo();
@@ -35,14 +35,14 @@ describe('a cut-out of a recording', () => {
   });
 
   it('is put back everywhere with one press', () => {
-    swapEverywhere(all, mug, first);
+    swapEverywhere(all(), mug, first);
     useApp.getState().toasts.at(-1)!.action!.run();
     expect(shown().map(([id]) => id)).toEqual(['mug', 'mug', 'mug']);
   });
 
   it('gives way to a corrected one, and stays with the clips as a take', () => {
-    swapEverywhere(all, mug, first);
-    swapEverywhere(all, first, second);
+    swapEverywhere(all(), mug, first);
+    swapEverywhere(all(), first, second);
     expect(shown()).toEqual([['second', 2], ['second', 6], ['mug', 12]]);
     expect(getSequence().tracks.flatMap((t) => t.clips)[0]!.takes!.map((t) => t.assetId)).toEqual(['mug', 'first', 'second']);
   });

@@ -1,0 +1,120 @@
+import { describe, expect, it } from 'vitest';
+import { Editor } from './commands/testing';
+import { outOfStep } from './pairs';
+
+/** Three shots of four seconds. The sounds of those named lie on a track of their own. */
+function shots(closed: boolean, detached = [0, 1, 2]) {
+  const e = new Editor();
+  const ids = [10, 20, 30].map((from) => e.run('add_clip', { assetId: 'ast_wide', from, to: from + 4 }).clipId) as [string, string, string];
+  if (closed) e.run('keep_closed_up', { on: true });
+  const sounds = detached.map((i) => e.run('detach_audio', { clipId: ids[i] }).clipId) as [string, string, string];
+  /** Where picture and sound lie. Every sound has to be in step with the shot it was recorded with. */
+  const layout = () => {
+    const [main, voice] = [e.track('main').clips, e.track('voice').clips];
+    const origin = (c: { start: number; sourceIn: number }) => Math.round(c.start - c.sourceIn * 30);
+    for (const sound of voice) for (const shot of main) if (shot.linkId === sound.linkId) expect(origin(sound), sound.id).toBe(origin(shot));
+    return { main: e.layout('main'), voice: e.layout('voice') };
+  };
+  return { e, ids, sounds, layout };
+}
+
+describe.each([['with gaps', false], ['kept without gaps', true]])('a shot and its own sound on a track %s', (_, closed) => {
+  it('stay together where something is put into the middle of them', () => {
+    const { e, ids, layout } = shots(closed);
+    e.run('roll_edit', { clipId: ids[1], by: 0.5, alone: true });
+    e.run('add_clip', { assetId: 'ast_still', duration: 2, at: 6, mode: 'insert' });
+    expect(layout()).toEqual({ main: [[0, 135], [135, 180], [180, 240], [240, 300], [300, 420]], voice: [[0, 120], [120, 180], [240, 300], [300, 420]] });
+    const links = e.track('voice').clips.map((c) => c.linkId);
+    expect(new Set(links).size).toBe(4);
+    expect(e.track('main').clips.filter((c) => c.assetId === 'ast_wide').map((c) => c.linkId)).toEqual(links);
+  });
+
+  it('are seen as long as they are heard again when a J or an L cut is taken apart', () => {
+    for (const by of [0.5, -0.5]) {
+      const { e, ids, layout } = shots(closed);
+      e.run('roll_edit', { clipId: ids[1], by, alone: true });
+      e.run('delete_clips', { clipIds: [ids[0]], ripple: 'all' });
+      expect([layout(), e.lastNotes]).toEqual([{ main: [[0, 120], [120, 240]], voice: [[0, 120], [120, 240]] }, []]);
+    }
+  });
+
+  it('change together where the other shot of a cut is heard itself', () => {
+    const first = shots(closed, [0]);
+    first.e.run('roll_edit', { clipId: first.ids[1], by: -0.5 });
+    expect(first.layout()).toEqual({ main: [[0, 105], [105, 240], [240, 360]], voice: [[0, 105]] });
+    const middle = shots(closed, [1]);
+    middle.e.run('slide_clip', { clipId: middle.ids[1], by: 0.5 });
+    expect(middle.layout()).toEqual({ main: [[0, 135], [135, 255], [255, 360]], voice: [[135, 255]] });
+  });
+
+  it('stay in step when a cough was cut out of the sound', () => {
+    const { e, ids, sounds, layout } = shots(closed);
+    const [cough] = e.run<{ newClipIds: [string] }>('split_clip', { at: 5, clipIds: [sounds[1]], alone: true }).newClipIds;
+    e.run('split_clip', { at: 5.5, clipIds: [cough], alone: true });
+    e.run('delete_clips', { clipIds: [cough], alone: true });
+    const main = [[0, 120], [120, 240], [240, 360]];
+    expect(layout()).toEqual({ main, voice: [[0, 120], [120, 150], [165, 240], [240, 360]] });
+    e.run('trim_clip', { clipId: ids[1], startBy: 0.5, ripple: 'all' });
+    expect(layout()).toEqual({ main: [[0, 120], [120, 225], [225, 345]], voice: [[0, 120], [120, 135], [150, 225], [225, 345]] });
+    // What lay before the cough is gone now, and with it the hole.
+    e.run('trim_clip', { clipId: ids[1], startBy: 1.2, ripple: 'all' });
+    expect(layout()).toEqual({ main: [[0, 120], [120, 189], [189, 309]], voice: [[0, 120], [120, 189], [189, 309]] });
+  });
+});
+
+describe('one of the two alone', () => {
+  it('is moved, and stays that far out of step from then on', () => {
+    for (const closed of [false, true]) {
+      const { e, ids, sounds } = shots(closed);
+      e.run('move_clips', { clipIds: [sounds[1]], by: -2 / 30, alone: true });
+      expect(e.layout('voice')).toEqual([[0, 118], [118, 238], [240, 360]]);
+      e.run('trim_clip', { clipId: ids[0], endBy: -1, ripple: 'all' });
+      expect(e.layout('main')).toEqual([[0, 90], [90, 210], [210, 330]]);
+      expect([...outOfStep(e.seq)]).toEqual([[sounds[1], -2]]);
+      if (closed) expect(() => e.run('move_clips', { clipIds: [ids[1]], by: 1, alone: true })).toThrow(/takes its sound along/);
+    }
+  });
+
+  it('is copied, and what is left of a pair is linked to nothing any more', () => {
+    const { e, ids, sounds } = shots(false);
+    const { newClipIds } = e.run<{ newClipIds: string[] }>('duplicate_clips', { clipIds: [sounds[2]], at: 14, alone: true });
+    expect(newClipIds.map((id) => [e.clip(id).start, e.clip(id).linkId])).toEqual([[420, undefined]]);
+    e.run('delete_clips', { clipIds: [sounds[0]], alone: true });
+    expect([ids[0], ids[1]].map((id) => !!e.clip(id).linkId)).toEqual([false, true]);
+  });
+
+  it('leaves its time open when it goes, because the other one still needs it', () => {
+    for (const closed of [false, true]) {
+      const { e, sounds, layout } = shots(closed);
+      e.run('delete_clips', { clipIds: [sounds[1]], ripple: 'all', alone: true });
+      expect([layout().voice, e.lastNotes]).toEqual([[[0, 120], [240, 360]], [expect.stringContaining('stays open')]]);
+    }
+    const { e, ids, layout } = shots(false);
+    e.run('delete_clips', { clipIds: [ids[1]], ripple: 'track', alone: true });
+    expect(layout()).toEqual({ main: [[0, 120], [240, 360]], voice: [[0, 120], [120, 240], [240, 360]] });
+  });
+
+  it('is no picture on a track without gaps, but for the last one', () => {
+    const { e, ids } = shots(true);
+    expect(() => e.run('delete_clips', { clipIds: [ids[1]], alone: true })).toThrow(/go together with its sound/);
+    e.run('delete_clips', { clipIds: [ids[2]], alone: true });
+    expect([e.layout('main'), e.layout('voice').at(-1)]).toEqual([[[0, 120], [120, 240]], [240, 360]]);
+  });
+});
+
+it('a line that goes does not pull the sound of the shot behind it off its picture', () => {
+  const { e, sounds } = shots(false, [2]);
+  const line = (at: number) => e.run('add_clip', { assetId: 'ast_voice', at, from: 0, to: 2, trackId: e.track('voice').id }).clipId;
+  const [first] = [line(4), line(6)];
+  e.run('delete_clips', { clipIds: [first], ripple: 'all' });
+  // The other line moves up, the sound stays.
+  expect([e.layout('voice'), e.clip(sounds[0]).start]).toEqual([[[120, 180], [240, 360]], 240]);
+});
+
+it('a shot of a J cut that moves on a track without gaps is heard and seen from the same moment', () => {
+  const { e, ids, layout } = shots(true);
+  e.run('roll_edit', { clipId: ids[1], by: 0.5, alone: true });
+  e.run('move_clips', { clipIds: [ids[1]], to: 12, mode: 'insert' });
+  const even = [[0, 120], [120, 240], [240, 360]];
+  expect(layout()).toEqual({ main: even, voice: even });
+});
