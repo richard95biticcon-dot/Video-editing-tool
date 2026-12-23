@@ -51,9 +51,10 @@ export function PostComposer({ open, onClose, spaces, defaultSpace, onPublished 
   const create = useCreatePost();
   const toast = useToast();
 
-  const writable = spaces.filter((space) => !space.locked);
-  const chosen = writable.find((space) => space.slug === draft.space) ?? writable.find((space) => space.slug === defaultSpace);
-  const space = chosen?.slug ?? '';
+  // What the member picks in this dialog wins; otherwise the page's own space, then the space of a saved draft.
+  const [picked, setPicked] = useState<string | null>(null);
+  const wanted = picked ?? defaultSpace ?? draft.space;
+  const space = spaces.find((item) => item.slug === wanted && !item.locked)?.slug ?? '';
   const kind: PostKind = draft.kind || KIND_BY_SPACE[space] || 'discussion';
 
   const change = (patch: Partial<Draft>) => {
@@ -79,6 +80,7 @@ export function PostComposer({ open, onClose, spaces, defaultSpace, onPublished 
     create.mutate(parsed.data, {
       onSuccess: (post) => {
         setDraft(EMPTY_DRAFT);
+        setPicked(null);
         setErrors({});
         onClose();
         toast.success('Your post is live', `Published in ${post.space.name}.`);
@@ -113,7 +115,10 @@ export function PostComposer({ open, onClose, spaces, defaultSpace, onPublished 
         {formError ? <Alert tone="danger">{formError}</Alert> : null}
         <div className="grid gap-4 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <Field label="Space" error={errors.space}>
-            <Select value={space} onChange={(event) => change({ space: event.target.value, kind: '' })} placeholder="Choose a space">
+            <Select value={space} onChange={(event) => {
+                setPicked(event.target.value);
+                change({ space: event.target.value, kind: '' });
+              }} placeholder="Choose a space">
               {spaces.map((item) => (
                 <option key={item.id} value={item.slug} disabled={item.locked}>
                   {item.locked ? `${item.name} (${planFor(item.minTier).name} members)` : item.name}

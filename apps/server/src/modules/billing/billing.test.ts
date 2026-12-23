@@ -620,13 +620,14 @@ describe('codes', () => {
     const join = (email: string, inviteCode?: string) =>
       t.anon.post<AuthResult>('/api/auth/register', { email, password: TEST_PASSWORD, name: 'New Member', inviteCode });
 
-    const without = await join('a@example.com');
-    expect(without.status).toBe(403);
-    for (const code of ['WRONG', 'SWITCHED-OFF']) {
+    for (const code of [undefined, 'WRONG']) {
       const refused = await join('a@example.com', code);
       expect(refused.status).toBe(403);
-      expect(refused.error?.message).toBe('That invite code is not valid');
+      expect(refused.error?.message).toBe('A valid invite code is needed to join');
     }
+    const disabled = await join('a@example.com', 'SWITCHED-OFF');
+    expect(disabled.status).toBe(403);
+    expect(disabled.error?.message).toBe('That invite code is not valid');
     expect(t.ctx.users.getByEmail('a@example.com')).toBeNull();
 
     const invited = await join('a@example.com', 'come-in');
@@ -649,13 +650,26 @@ describe('codes', () => {
     expect(redemptions.data).toMatchObject([{ context: 'registration', user: { id: member?.id } }]);
   });
 
-  it('rejects a bad code even when registration is open, and accepts sign-ups without one', async () => {
+  it('refuses a code that can no longer be used even when registration is open, and leaves unknown codes to other guards', async () => {
     t = createTestApp({ modules: [billing] });
-    await t.signUp({ role: 'admin' });
-    const bad = await t.anon.post('/api/auth/register', { email: 'a@example.com', password: TEST_PASSWORD, name: 'A', inviteCode: 'TYPO' });
-    expect(bad.status).toBe(403);
-    expect(bad.error?.message).toMatch(/invite/);
-    expect((await t.anon.post('/api/auth/register', { email: 'a@example.com', password: TEST_PASSWORD, name: 'A' })).status).toBe(201);
+    const admin = await t.signUp({ role: 'admin' });
+    const old = (await admin.post<InviteCode>('/api/billing/codes', { code: 'LAST-YEAR', tier: 'pro' })).data;
+    t.ctx.db.run('UPDATE billing_codes SET expires_at = ? WHERE id = ?', new Date(Date.now() - 1000).toISOString(), old.id);
+    const join = (inviteCode?: string) => t.anon.post<AuthResult>('/api/auth/register', { email: 'a@example.com', password: TEST_PASSWORD, name: 'A', inviteCode });
+
+    const expired = await join('LAST-YEAR');
+    expect(expired.status).toBe(403);
+    expect(expired.error?.message).toBe('That invite code has expired');
+
+    // Another module's guard may know this code; billing neither accepts nor refuses it.
+    let asked = 0;
+    t.ctx.registrationGuards.push(({ input }) => {
+      if (input.inviteCode === 'PARTNER') asked += 1;
+    });
+    const joined = await join('PARTNER');
+    expect(joined.status).toBe(201);
+    expect(joined.data.user.tier).toBe('free');
+    expect(asked).toBe(1);
   });
 });
 

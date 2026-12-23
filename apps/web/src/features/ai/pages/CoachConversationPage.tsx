@@ -1,5 +1,8 @@
-import { StubPage } from '@/app/StubPage.tsx';
+import { useParams } from 'react-router-dom';
+import { CoachWorkspace } from '../components/CoachWorkspace.tsx';
 
+/** /coach/:conversationId: one conversation with the coach. */
 export default function CoachConversationPage() {
-  return <StubPage title="AI coach" description="One coaching conversation." />;
+  const { conversationId } = useParams();
+  return <CoachWorkspace conversationId={conversationId ?? null} />;
 }

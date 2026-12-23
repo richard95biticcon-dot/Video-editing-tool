@@ -18,6 +18,8 @@ interface DemoProfile {
   lessons: number;
   /** days in a row up to today; 0 means the last lesson was a few days ago */
   streak: number;
+  /** every n-th day of the streak has a second lesson; 0 for one lesson a day */
+  doubleEvery: number;
   posts: number;
   comments: number;
   reactions: number;
@@ -25,11 +27,11 @@ interface DemoProfile {
 
 /** Applied to the onboarded demo members in the order they were created. */
 const PROFILES: DemoProfile[] = [
-  { lessons: 18, streak: 4, posts: 4, comments: 9, reactions: 22 },
-  { lessons: 46, streak: 12, posts: 11, comments: 27, reactions: 48 },
-  { lessons: 27, streak: 6, posts: 3, comments: 12, reactions: 17 },
-  { lessons: 33, streak: 0, posts: 5, comments: 26, reactions: 35 },
-  { lessons: 6, streak: 2, posts: 1, comments: 3, reactions: 4 },
+  { lessons: 18, streak: 4, doubleEvery: 0, posts: 4, comments: 9, reactions: 22 },
+  { lessons: 46, streak: 12, doubleEvery: 2, posts: 11, comments: 27, reactions: 48 },
+  { lessons: 27, streak: 6, doubleEvery: 3, posts: 3, comments: 12, reactions: 17 },
+  { lessons: 33, streak: 0, doubleEvery: 0, posts: 5, comments: 26, reactions: 35 },
+  { lessons: 6, streak: 2, doubleEvery: 0, posts: 1, comments: 3, reactions: 4 },
 ];
 
 /** Gaps, in days, between the study days before the current streak: an irregular but believable rhythm. */
@@ -50,10 +52,13 @@ function lessonsFor(ctx: Ctx, user: User, count: number): LoadedLesson[] {
 }
 
 /** How many days ago each lesson was completed, oldest first. */
-function scheduleFor(count: number, streak: number): number[] {
+function scheduleFor(count: number, streak: number, doubleEvery: number): number[] {
   const offsets: number[] = [];
   const recent = Math.min(streak, count);
   for (let day = 0; day < recent; day++) offsets.push(day);
+  if (doubleEvery > 0) {
+    for (let day = 0; day < recent && offsets.length < count; day += doubleEvery) offsets.push(day);
+  }
   // One missed day before the current streak, or a few days of silence when there is no streak.
   let offset = recent > 0 ? recent + 1 : 3;
   let step = 0;
@@ -69,7 +74,7 @@ function scheduleFor(count: number, streak: number): number[] {
 
 function seedMember(ctx: Ctx, engine: Engine, user: User, profile: DemoProfile, now: Date): void {
   const lessons = lessonsFor(ctx, user, profile.lessons);
-  const offsets = scheduleFor(lessons.length, profile.streak);
+  const offsets = scheduleFor(lessons.length, profile.streak, profile.doubleEvery);
   const startOfToday = Math.floor(now.getTime() / DAY_MS) * DAY_MS;
   /** A moment during the working day `daysAgo` days back, never in the future. */
   const moment = (daysAgo: number, slot: number): Date =>

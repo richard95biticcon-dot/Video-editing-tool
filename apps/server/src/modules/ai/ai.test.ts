@@ -3,6 +3,7 @@ import { planFor } from '@guild/shared';
 import {
   type AiAdminConnection,
   type AiKeyTestResult,
+  type AiLessonOption,
   type AiStatus,
   type AiToolRun,
   type AiToolRunResult,
@@ -949,6 +950,14 @@ describe('tools', () => {
     const missing = await pro.post('/api/ai/tools/lesson-action-plan/run', { lessonId: 'offers/not-written-yet' });
     expect(missing.status).toBe(400);
     expect(missing.error?.details).toMatchObject([{ path: ['lessonId'] }]);
+
+    const options = (await free.get<AiLessonOption[]>('/api/ai/lessons', { query: { trackId: 'offers' } })).data;
+    expect(options.map((option) => option.id)).toEqual(FIXTURE.lessons.filter((id) => id.startsWith('offers/')));
+    expect(options.find((option) => option.id === FIXTURE.freeLesson)?.locked).toBe(false);
+    expect(options.find((option) => option.id === FIXTURE.proLesson)?.locked).toBe(true);
+    expect((await pro.get<AiLessonOption[]>('/api/ai/lessons', { query: { trackId: 'offers' } })).data.every((option) => !option.locked)).toBe(true);
+    expect((await pro.get('/api/ai/lessons', { query: { trackId: 'nope' } })).status).toBe(404);
+    expect((await t.anon.get('/api/ai/lessons', { query: { trackId: 'offers' } })).status).toBe(401);
 
     fake.reply({ text: JSON.stringify(plan) });
     const res = await pro.post<AiToolRunResult<'lesson-action-plan'>>('/api/ai/tools/lesson-action-plan/run', { lessonId: FIXTURE.proLesson, timeframe: 'two_weeks' });

@@ -50,13 +50,14 @@ describe('opening the app without a connection', () => {
     });
     expect(client.getQueryData(queryKeys.me)).toEqual(ada);
     // Stale on purpose: the real request runs as soon as it can.
-    expect(client.getQueryState(queryKeys.me)?.isInvalidated || client.getQueryState(queryKeys.me)!.dataUpdatedAt < Date.now() - 30_000).toBe(true);
+    expect(client.getQueryState(queryKeys.me)?.dataUpdatedAt).toBeLessThan(Date.now() - 30_000);
   });
 
   it('shows the remembered member at once when the browser knows it is offline, then the real one when it reconnects', async () => {
     const ada = makeUser({ id: 'ada', tier: 'free' });
     storage.set(KEY, { user: ada, savedAt: Date.now() - 60_000 });
     const client = createQueryClient();
+    client.mount(); // what QueryClientProvider does: resume paused requests when the connection returns
     startOfflineSession(client);
 
     onlineManager.setOnline(false);
@@ -69,11 +70,13 @@ describe('opening the app without a connection', () => {
     await pending;
     expect(client.getQueryData(queryKeys.me)).toEqual(upgraded);
     expect(stored()?.user).toEqual(upgraded);
+    client.unmount();
   });
 
   it('signs the member out for real when the server says so after reconnecting', async () => {
     storage.set(KEY, { user: makeUser({ id: 'ada' }), savedAt: Date.now() });
     const client = createQueryClient();
+    client.mount();
     startOfflineSession(client);
 
     onlineManager.setOnline(false);
@@ -83,6 +86,7 @@ describe('opening the app without a connection', () => {
     await pending;
     expect(client.getQueryData(queryKeys.me)).toBeNull();
     expect(stored()).toBeNull();
+    client.unmount();
   });
 
   it('does not fill in for a server that answered with an error', async () => {

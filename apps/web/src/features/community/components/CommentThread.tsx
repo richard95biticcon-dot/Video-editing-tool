@@ -3,7 +3,6 @@ import { CornerDownRight, Ellipsis, Flag, Lock, MessageCircle, Pencil, Trash2 } 
 import { COMMUNITY_LIMITS, type Comment, CreateCommentSchema, type Post, linkMentions } from '@guild/shared/community';
 import { errorMessage, fieldErrors } from '@/lib/api.ts';
 import { useMe } from '@/lib/auth.tsx';
-import { cn } from '@/lib/cn.ts';
 import {
   Alert,
   Avatar,
@@ -88,7 +87,7 @@ function CommentComposer({ postId, parentId, initialBody = '', label, placeholde
           placeholder={placeholder}
           rows={3}
           onSubmit={submit}
-          textareaRef={autoFocus ? (node) => node?.focus({ preventScroll: false }) : undefined}
+          focusOnMount={autoFocus}
         />
         <div className="mt-2 flex justify-end gap-2">
           {onCancel ? (
@@ -136,7 +135,7 @@ function CommentEditor({ postId, comment, onDone }: { postId: string; comment: C
         error={error}
         rows={3}
         onSubmit={save}
-        textareaRef={(node) => node?.focus()}
+        focusOnMount
       />
       <div className="mt-2 flex justify-end gap-2">
         <Button variant="ghost" size="sm" onClick={onDone}>
@@ -309,7 +308,7 @@ export function CommentThread({ post }: { post: Post }) {
                 <li key={comment.id}>
                   {item(comment, comment.id)}
                   {comment.replies.length > 0 || replyTo?.threadId === comment.id ? (
-                    <div className={cn('mt-4 ml-4 flex flex-col gap-4 border-l-2 border-line pl-4 sm:ml-4 sm:pl-5')}>
+                    <div className="mt-4 ml-4 flex flex-col gap-4 border-l-2 border-line pl-3 sm:pl-5">
                       {comment.replies.length > 0 ? (
                         <ol className="flex flex-col gap-4" aria-label={comment.author ? `Replies to ${comment.author.name}` : 'Replies'}>
                           {comment.replies.map((reply) => (

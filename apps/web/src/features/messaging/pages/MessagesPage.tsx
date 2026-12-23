@@ -1,5 +1,6 @@
-import { StubPage } from '@/app/StubPage.tsx';
+import { MessagesLayout } from '../components/MessagesLayout.tsx';
 
+/** /messages — the inbox. On large screens the right pane waits for a conversation to be picked. */
 export default function MessagesPage() {
-  return <StubPage title="Messages" description="Your direct conversations." />;
+  return <MessagesLayout conversationId={null} />;
 }

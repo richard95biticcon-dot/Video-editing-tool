@@ -98,7 +98,7 @@ interface Entitlement {
 }
 
 /** Why a code cannot be used; the caller words the message for its audience (a visitor joining, or a member). */
-export type CodeProblem = 'unknown' | 'expired' | 'used_up';
+export type CodeProblem = 'unknown' | 'disabled' | 'expired' | 'used_up';
 
 export interface PlanChoice {
   tier: PaidTier;
@@ -636,15 +636,12 @@ export function createBillingService(ctx: Ctx, log: Logger) {
     return db.get<CodeRow>(`SELECT ${CODE_COLUMNS} FROM billing_codes WHERE code = ?`, normalized);
   };
 
-  /** The code if it can be used right now, otherwise why not. A disabled code looks exactly like an unknown one. */
+  /** The code if it can be used right now, otherwise why not. */
   const usableCode = (text: string): { code: CodeRow } | { problem: CodeProblem } => {
     const row = codeByText(text);
     if (!row) return { problem: 'unknown' };
     const status = codeStatusOf(row);
-    if (status === 'disabled') return { problem: 'unknown' };
-    if (status === 'expired') return { problem: 'expired' };
-    if (status === 'used_up') return { problem: 'used_up' };
-    return { code: row };
+    return status === 'active' ? { code: row } : { problem: status };
   };
 
   const hasRedeemed = (codeId: string, userId: string): boolean =>

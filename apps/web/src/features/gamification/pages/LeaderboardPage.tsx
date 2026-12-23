@@ -39,7 +39,7 @@ const PODIUM = {
 /** The top three, drawn as a podium (second, first, third) while staying an ordered list for assistive technology. */
 function Podium({ entries }: { entries: LeaderboardEntry[] }) {
   return (
-    <ol aria-label="Top three" className="mx-auto mb-6 grid max-w-xl grid-cols-3 items-end gap-2 sm:gap-4">
+    <ol aria-label="Top three" className="mx-auto mb-6 grid max-w-lg grid-cols-3 items-end gap-2 sm:gap-4">
       {entries.map((entry) => {
         const place = PODIUM[entry.rank as 1 | 2 | 3] ?? PODIUM[3];
         return (
@@ -75,7 +75,7 @@ function Podium({ entries }: { entries: LeaderboardEntry[] }) {
 function BoardSkeleton() {
   return (
     <SkeletonGroup label="Loading the leaderboard">
-      <div className="mx-auto mb-6 grid max-w-xl grid-cols-3 items-end gap-2 sm:gap-4">
+      <div className="mx-auto mb-6 grid max-w-lg grid-cols-3 items-end gap-2 sm:gap-4">
         {['h-14', 'h-20', 'h-10'].map((height) => (
           <div key={height} className="flex flex-col items-center gap-2">
             <Skeleton circle className="size-12" />
@@ -177,11 +177,15 @@ export default function LeaderboardPage() {
         <SegmentedControl label="Period" value={period} onValueChange={changePeriod} options={PERIOD_OPTIONS} />
       </PageHeader>
       {query.isPending ? (
-        <BoardSkeleton />
+        <div className="max-w-3xl">
+          <BoardSkeleton />
+        </div>
       ) : query.isError ? (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} retrying={query.isRefetching} />
       ) : (
-        <Board board={query.data} />
+        <div className="max-w-3xl">
+          <Board board={query.data} />
+        </div>
       )}
     </>
   );

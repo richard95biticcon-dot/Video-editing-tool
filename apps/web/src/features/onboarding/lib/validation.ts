@@ -29,9 +29,12 @@ export function profileValuesOf(user: Pick<Me, 'name' | 'handle' | 'headline' | 
   return { name: user.name, handle: user.handle, headline: user.headline, bio: user.bio, avatarUrl: user.avatarUrl ?? '' };
 }
 
-/** What a member types into the handle field, tidied: no "@", no spaces, lowercase. */
+/**
+ * What a member types into the handle field, tidied as they type: no leading "@", lowercase, and a
+ * space becomes the underscore they most likely meant.
+ */
 export function normalizeHandle(raw: string): string {
-  return raw.trim().replace(/^@+/, '').replace(/\s+/g, '_').toLowerCase();
+  return raw.replace(/^[@\s]+/, '').replace(/\s+/g, '_').toLowerCase();
 }
 
 export function validateName(name: string): string | null {

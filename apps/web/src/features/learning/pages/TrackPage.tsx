@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, ChevronsDownUp, ChevronsUpDown, Compass, Hourglass, Play, RotateCcw, Star, Target } from 'lucide-react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { BRAND, planFor } from '@guild/shared';
 import { LESSON_LEVELS, LESSON_LEVEL_LABELS, type LessonLevel, type TrackDetail, type TrackModule, lessonPath } from '@guild/shared/learning';
 import { useAccess } from '@/lib/auth.tsx';
@@ -147,8 +147,17 @@ function TrackView({ track }: { track: TrackDetail }) {
   const levelParam = params.get('level');
   const level: LevelFilter = isLevel(levelParam) ? levelParam : 'all';
 
+  // Open where the member resumes, and the module a link points at (#module-3 from a lesson or a learning path).
+  const { hash } = useLocation();
+  const linkedModule = Number(/^#module-(\d+)$/.exec(hash)?.[1] ?? Number.NaN);
   const resumeModule = track.nextLesson?.module ?? track.modules[0]?.number ?? 1;
-  const [openModules, setOpenModules] = useState<ReadonlySet<number>>(() => new Set([resumeModule]));
+  const [openModules, setOpenModules] = useState<ReadonlySet<number>>(() => new Set(Number.isNaN(linkedModule) ? [resumeModule] : [resumeModule, linkedModule]));
+  useEffect(() => {
+    if (Number.isNaN(linkedModule)) return;
+    setOpenModules((current) => (current.has(linkedModule) ? current : new Set([...current, linkedModule])));
+    const frame = requestAnimationFrame(() => document.getElementById(`module-${linkedModule}`)?.scrollIntoView({ block: 'start' }));
+    return () => cancelAnimationFrame(frame);
+  }, [linkedModule]);
   const allNumbers = track.modules.map((module) => module.number);
   const allOpen = allNumbers.every((number) => openModules.has(number));
   const toggle = (number: number) =>

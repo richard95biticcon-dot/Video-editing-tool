@@ -73,19 +73,23 @@ function Progress({ step, onJump }: { step: number; onJump: (index: number) => v
         {WIZARD_STEPS.map((item, index) => {
           const state = index < step ? 'done' : index === step ? 'current' : 'ahead';
           const bar = <span aria-hidden="true" className={cn('block h-1.5 rounded-full transition-colors duration-(--duration-base)', state === 'ahead' ? 'bg-fg/10' : 'bg-brand')} />;
+          // One label: read by screen readers at every size, shown from the `sm` breakpoint up.
           const label = (
-            <span className={cn('mt-2 hidden text-caption sm:block', state === 'current' ? 'font-semibold text-fg' : 'text-muted')}>
+            <span className={cn('sr-only sm:not-sr-only sm:mt-2 sm:block sm:text-caption', state === 'current' ? 'sm:font-semibold sm:text-fg' : 'sm:text-muted')}>
               {item.label}
             </span>
           );
           return (
             <li key={item.id} className="min-w-0 flex-1" aria-current={state === 'current' ? 'step' : undefined}>
               {state === 'done' ? (
-                <button type="button" onClick={() => onJump(index)} className="touch-target block w-full rounded-sm text-left">
+                <button
+                  type="button"
+                  onClick={() => onJump(index)}
+                  aria-label={`Go back to step ${index + 1}: ${item.label}`}
+                  className="touch-target block w-full rounded-sm text-left"
+                >
                   {bar}
-                  <span className="sr-only">Go back to step {index + 1}: </span>
                   {label}
-                  <span className="sr-only sm:hidden">{item.label}</span>
                 </button>
               ) : (
                 <>
@@ -95,7 +99,6 @@ function Progress({ step, onJump }: { step: number; onJump: (index: number) => v
                     {state === 'current' ? ', current' : ''}:{' '}
                   </span>
                   {label}
-                  <span className="sr-only sm:hidden">{item.label}</span>
                 </>
               )}
             </li>

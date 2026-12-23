@@ -43,65 +43,70 @@ export function ActivityCalendar({ calendar, className }: ActivityCalendarProps)
   const weeks = Array.from({ length: ACTIVITY_WEEKS }, (_, index) => addUtcDays(calendar.start, index * 7));
   const activeDays = calendar.days.filter((day) => intensity(day) > 0).length;
   const lessons = calendar.days.reduce((sum, day) => sum + day.lessons, 0);
+  const xp = calendar.days.reduce((sum, day) => sum + day.xp, 0);
+  const totals = [
+    { label: 'Lessons', value: lessons },
+    { label: 'Active days', value: activeDays },
+    { label: 'XP earned', value: xp },
+  ];
 
   return (
-    <div className={className}>
-      <table className="w-full max-w-lg table-fixed border-separate border-spacing-[3px] sm:border-spacing-1">
-        <caption className="sr-only">Lessons completed per day over the last {ACTIVITY_WEEKS} weeks</caption>
-        <thead>
-          <tr>
-            <td className="w-8" />
-            {weeks.map((weekStart, index) => {
-              const month = formatDay(weekStart, { month: 'short' });
-              const previous = index > 0 ? formatDay(weeks[index - 1] ?? weekStart, { month: 'short' }) : null;
-              return (
-                <th key={weekStart} scope="col" className="h-4 p-0 text-left align-bottom text-[0.625rem] leading-none font-medium text-faint">
-                  <span className="sr-only">Week of {formatDay(weekStart, { month: 'long', day: 'numeric' })}</span>
-                  {month !== previous ? <span aria-hidden="true">{month}</span> : null}
-                </th>
-              );
-            })}
-          </tr>
-        </thead>
-        <tbody>
-          {WEEKDAYS.map((weekday, row) => (
-            <tr key={weekday}>
-              <th scope="row" className="p-0 pr-1 text-left text-[0.625rem] leading-none font-medium text-faint">
-                <span className="sr-only">{WEEKDAY_NAMES[row]}</span>
-                {row % 2 === 0 ? <span aria-hidden="true">{weekday}</span> : null}
-              </th>
-              {weeks.map((weekStart) => {
-                const date = addUtcDays(weekStart, row);
-                const day = byDate.get(date);
-                // Days of the current week that have not happened yet.
-                if (!day) return <td key={date} className="p-0" />;
-                const label = describe(day);
+    <div className={cn('flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-10', className)}>
+      <div className="min-w-0 flex-1 lg:max-w-lg">
+        <table className="w-full max-w-lg table-fixed border-separate border-spacing-[3px] sm:border-spacing-1">
+          <caption className="sr-only">Lessons completed per day over the last {ACTIVITY_WEEKS} weeks</caption>
+          <thead>
+            <tr>
+              <td className="w-8" />
+              {weeks.map((weekStart, index) => {
+                const month = formatDay(weekStart, { month: 'short' });
+                const previous = index > 0 ? formatDay(weeks[index - 1] ?? weekStart, { month: 'short' }) : null;
                 return (
-                  <td key={date} className="p-0">
-                    <span
-                      title={label}
-                      data-level={intensity(day)}
-                      className={cn(
-                        'block aspect-square w-full rounded-[4px]',
-                        LEVELS[intensity(day)],
-                        date === calendar.end && 'ring-2 ring-fg/45 ring-offset-1 ring-offset-surface',
-                      )}
-                    />
-                    <span className="sr-only">{label}</span>
-                  </td>
+                  <th key={weekStart} scope="col" className="h-4 p-0 text-left align-bottom text-[0.625rem] leading-none font-medium text-faint">
+                    <span className="sr-only">Week of {formatDay(weekStart, { month: 'long', day: 'numeric' })}</span>
+                    {month !== previous ? (
+                      <span aria-hidden="true" className="block w-0 whitespace-nowrap">
+                        {month}
+                      </span>
+                    ) : null}
+                  </th>
                 );
               })}
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="mt-3 flex max-w-lg flex-wrap items-center justify-between gap-x-4 gap-y-2 text-caption text-muted">
-        <p>
-          {activeDays === 0
-            ? 'No activity in this period yet.'
-            : `${pluralize(lessons, 'lesson')} across ${formatNumber(activeDays)} active ${activeDays === 1 ? 'day' : 'days'}.`}
-        </p>
-        <p className="flex items-center gap-1" aria-hidden="true">
+          </thead>
+          <tbody>
+            {WEEKDAYS.map((weekday, row) => (
+              <tr key={weekday}>
+                <th scope="row" className="p-0 pr-1 text-left text-[0.625rem] leading-none font-medium text-faint">
+                  <span className="sr-only">{WEEKDAY_NAMES[row]}</span>
+                  {row % 2 === 0 ? <span aria-hidden="true">{weekday}</span> : null}
+                </th>
+                {weeks.map((weekStart) => {
+                  const date = addUtcDays(weekStart, row);
+                  const day = byDate.get(date);
+                  // Days of the current week that have not happened yet.
+                  if (!day) return <td key={date} className="p-0" />;
+                  const label = describe(day);
+                  return (
+                    <td key={date} className="p-0">
+                      <span
+                        title={label}
+                        data-level={intensity(day)}
+                        className={cn(
+                          'block aspect-square w-full rounded-[4px]',
+                          LEVELS[intensity(day)],
+                          date === calendar.end && 'ring-2 ring-fg/45 ring-offset-1 ring-offset-surface',
+                        )}
+                      />
+                      <span className="sr-only">{label}</span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 flex max-w-lg items-center justify-end gap-1 text-caption text-muted" aria-hidden="true">
           Less
           {LEVELS.map((level) => (
             <span key={level} className={cn('size-3 rounded-[3px]', level)} />
@@ -109,6 +114,14 @@ export function ActivityCalendar({ calendar, className }: ActivityCalendarProps)
           More
         </p>
       </div>
+      <dl className="grid grid-cols-3 gap-3 border-t border-line pt-4 lg:w-44 lg:grid-cols-1 lg:gap-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+        {totals.map((total) => (
+          <div key={total.label} className="flex flex-col-reverse">
+            <dt className="text-caption text-muted">{total.label}</dt>
+            <dd className="font-display text-2xl leading-tight font-semibold tabular-nums">{formatNumber(total.value)}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

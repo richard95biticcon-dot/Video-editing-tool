@@ -1,6 +1,7 @@
 import { type Page, canAccessLesson, requiredTierForLesson } from '@guild/shared';
 import {
   type AiErrorDetails,
+  type AiLessonOption,
   type AiToolId,
   type AiToolRun,
   type AiToolRunResult,
@@ -12,6 +13,7 @@ import {
   AI_TOOL_SCHEMAS,
   COPY_FORMATS,
   HOOK_PLATFORMS,
+  LessonOptionsQuerySchema,
   OfferGraderOutputSchema,
   PLAN_TIMEFRAMES,
   VALUE_LEVERS,
@@ -212,7 +214,22 @@ export function registerToolRoutes(app: App, ctx: Ctx, service: AiService): void
     return ok(c, body, 201);
   });
 
-  // Registered before "/:toolId/runs" would matter: "runs" is not a tool id, so the two never collide.
+  // The lesson picker of the action plan tool: the published lessons of one track, in reading order.
+  app.get('/api/ai/lessons', requireAuth, (c) => {
+    const me = authUser(c);
+    const { trackId } = parseQuery(c, LessonOptionsQuerySchema);
+    if (!content.getTrack(trackId)) throw AppError.notFound('Track not found');
+    const body: AiLessonOption[] = content.lessonsOfTrack(trackId).map((lesson) => ({
+      id: lesson.id,
+      title: lesson.title,
+      module: lesson.module,
+      order: lesson.order,
+      locked: !canAccessLesson(me.tier, lesson),
+    }));
+    return ok(c, body);
+  });
+
+  // "runs" is not a tool id, so this path and "/:toolId/runs" below never collide.
   app.get('/api/ai/tools/runs/:id', requireAuth, (c) => {
     const row = db.get<ToolRunRow>(`SELECT ${RUN_COLUMNS} FROM ai_tool_runs WHERE id = ? AND user_id = ?`, c.req.param('id'), authUser(c).id);
     if (!row || !isAiToolId(row.tool_id)) throw AppError.notFound('Result not found');

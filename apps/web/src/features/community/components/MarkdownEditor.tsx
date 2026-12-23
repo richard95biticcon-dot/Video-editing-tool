@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { Page } from '@guild/shared';
 import type { MemberSummary } from '@guild/shared/community';
@@ -24,7 +24,8 @@ export interface MarkdownEditorProps {
   disabled?: boolean;
   /** Take focus when the surrounding dialog opens. */
   autoFocus?: boolean;
-  textareaRef?: Ref<HTMLTextAreaElement>;
+  /** Take focus as soon as the editor appears, with the caret after the text (inline reply and edit boxes). */
+  focusOnMount?: boolean;
   className?: string;
 }
 
@@ -44,7 +45,7 @@ export function MarkdownEditor({
   onSubmit,
   disabled = false,
   autoFocus = false,
-  textareaRef,
+  focusOnMount = false,
   className,
 }: MarkdownEditorProps) {
   const [preview, setPreview] = useState(false);
@@ -53,6 +54,15 @@ export function MarkdownEditor({
   const [active, setActive] = useState(0);
   const inner = useRef<HTMLTextAreaElement | null>(null);
   const listId = useId();
+
+  useEffect(() => {
+    const node = inner.current;
+    if (!focusOnMount || !node) return;
+    node.focus();
+    node.setSelectionRange(node.value.length, node.value.length);
+    // Only when the editor first appears: later renders must not move the caret.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const typed = preview ? null : (MENTION_AT_CARET.exec(value.slice(0, caret))?.[1]?.toLowerCase() ?? null);
   const term = useDebounced(typed, 150);
@@ -66,12 +76,6 @@ export function MarkdownEditor({
   const options = lookup ? (suggestions.data?.items ?? []) : [];
   const open = options.length > 0;
   const activeIndex = Math.min(active, Math.max(0, options.length - 1));
-
-  const setRefs = (node: HTMLTextAreaElement | null) => {
-    inner.current = node;
-    if (typeof textareaRef === 'function') textareaRef(node);
-    else if (textareaRef) textareaRef.current = node;
-  };
 
   const choose = (member: MemberSummary) => {
     if (typed === null) return;
@@ -146,7 +150,7 @@ export function MarkdownEditor({
     >
       <div className="relative">
         <Textarea
-          ref={setRefs}
+          ref={inner}
           value={value}
           rows={rows}
           placeholder={placeholder}

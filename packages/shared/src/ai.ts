@@ -19,6 +19,7 @@ import type { Tier } from './core.ts';
  *   POST   /api/ai/chat           CoachChatInput   -> text/event-stream of CoachStreamEvent
  *
  *   POST   /api/ai/tools/:toolId/run  (the tool's input) -> AiToolRunResult
+ *   GET    /api/ai/lessons?trackId=                -> AiLessonOption[]   (lesson picker of the action plan tool)
  *   GET    /api/ai/tools/:toolId/runs              -> Page<AiToolRun>
  *   GET    /api/ai/tools/runs/:id                  -> AiToolRun
  *   DELETE /api/ai/tools/runs/:id                  -> {}
@@ -663,6 +664,17 @@ export const LessonActionPlanOutputSchema = z.object({
   assumptions: z.array(z.string()).describe('What you assumed about the business because the profile did not say. Empty if none.'),
 });
 export type LessonActionPlanOutput = z.infer<typeof LessonActionPlanOutputSchema>;
+
+/** One row of the lesson picker: every published lesson of a track, with whether this member can open it. */
+export interface AiLessonOption {
+  id: string;
+  title: string;
+  module: number;
+  order: number;
+  locked: boolean;
+}
+
+export const LessonOptionsQuerySchema = z.object({ trackId: z.string().min(1).max(80) });
 
 // --- Tool runs ----------------------------------------------------------------------------------------------
 

@@ -366,7 +366,8 @@ describe('AchievementsPage', () => {
     expect(within(calendar).getByText('Tuesday, March 9: 2 lessons, 100 XP')).toBeInTheDocument();
     expect(within(calendar).getByText('Wednesday, March 10: no activity')).toBeInTheDocument();
     expect(calendar.querySelectorAll('[data-level]')).toHaveLength((ACTIVITY_WEEKS - 1) * 7 + 3);
-    expect(screen.getByText('4 lessons across 3 active days.')).toBeInTheDocument();
+    const totals = screen.getAllByRole('definition').map((item) => item.textContent);
+    expect(totals).toEqual(['4', '3', '200']);
   });
 
   it('lists every badge with its state, filters them and explains a locked one', async () => {

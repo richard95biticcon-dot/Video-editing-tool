@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { errorMessage, isApiError } from '@/lib/api.ts';
+import { errorMessage } from '@/lib/api.ts';
 import { Alert, Button, Dialog, Field, RadioGroup, Textarea, useToast } from '@/ui';
 import { type ReportTarget, useReport } from '../api.ts';
 
@@ -53,11 +53,9 @@ export function ReportDialog({ open, onClose, targetType, targetId }: ReportDial
         },
         onError: (error) => {
           // The report could not be delivered: keep what was typed and say so plainly.
-          if (isApiError(error, 'conflict')) setFailure(errorMessage(error, `You have already reported this ${subject}.`));
-          else if (isApiError(error, 'rate_limited')) setFailure(errorMessage(error));
-          else if (isApiError(error, 'not_found') || (isApiError(error) && error.transient)) {
-            setFailure('Reports cannot be sent right now. Please try again in a little while.');
-          } else setFailure(errorMessage(error, 'The report could not be sent. Please try again.'));
+          if (error.code === 'not_found' || error.transient) setFailure('Reports cannot be sent right now. Please try again in a little while.');
+          else if (error.code === 'conflict') setFailure(errorMessage(error, `You have already reported this ${subject}.`));
+          else setFailure(errorMessage(error, 'The report could not be sent. Please try again.'));
         },
       },
     );

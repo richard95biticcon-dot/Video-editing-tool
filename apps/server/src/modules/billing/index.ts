@@ -56,14 +56,16 @@ const EVENT_RETENTION_MS = 30 * DAY_MS;
 const services = new WeakMap<Ctx, BillingService>();
 
 /** Shown next to the invite field of the sign-up form (the form looks for the word "invite"). */
-const INVITE_MESSAGES: Record<CodeProblem, string> = {
-  unknown: 'That invite code is not valid',
+const INVITE_MESSAGES: Record<Exclude<CodeProblem, 'unknown'>, string> = {
+  disabled: 'That invite code is not valid',
   expired: 'That invite code has expired',
   used_up: 'That invite code has no uses left',
 };
 
+/** A disabled code looks exactly like one that never existed. */
 const REDEEM_MESSAGES: Record<CodeProblem, string> = {
   unknown: 'That code is not valid. Check it for typos and try again.',
+  disabled: 'That code is not valid. Check it for typos and try again.',
   expired: 'That code has expired',
   used_up: 'That code has no uses left',
 };
@@ -203,7 +205,12 @@ export default defineModule({
       const text = input.inviteCode?.trim();
       if (!text) return;
       const found = service.usableCode(text);
-      if ('problem' in found) throw AppError.forbidden(INVITE_MESSAGES[found.problem]);
+      if ('problem' in found) {
+        // A code this module has never heard of may belong to another guard: it is neither accepted nor
+        // refused here. In invite mode the sign-up then fails for want of an accepted invite.
+        if (found.problem === 'unknown') return;
+        throw AppError.forbidden(INVITE_MESSAGES[found.problem]);
+      }
       const { code } = found;
       return {
         inviteAccepted: true,

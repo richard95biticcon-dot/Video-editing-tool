@@ -19,7 +19,8 @@ import {
 
 describe('handle', () => {
   it('tidies what a member types', () => {
-    expect(normalizeHandle('  @Ada Lovelace ')).toBe('ada_lovelace');
+    expect(normalizeHandle('  @Ada Lovelace')).toBe('ada_lovelace');
+    expect(normalizeHandle('ada ')).toBe('ada_');
     expect(normalizeHandle('@@GRACE')).toBe('grace');
   });
 
