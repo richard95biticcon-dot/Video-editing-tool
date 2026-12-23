@@ -85,10 +85,12 @@ test('the admin finds a member, changes their plan, suspends and reinstates them
   await test.step('every step is in the audit log', async () => {
     await page.goto('/admin/audit');
     await page.getByRole('searchbox', { name: 'Search the log' }).fill(member.handle);
-    const log = page.getByRole('main');
-    await expect(log.getByText(/suspended/i).first()).toBeVisible();
-    await expect(log.getByText(/reinstated/i).first()).toBeVisible();
-    await expect(log.getByText(/plan|tier/i).first()).toBeVisible();
+    const log = page.getByRole('list', { name: 'Audit log, newest first' });
+    await expect(log.getByRole('listitem')).toHaveCount(3);
+    await expect(log).toContainText(`Changed the plan of ${member.name} (@${member.handle}) from Explorer to Pro`);
+    await expect(log).toContainText(`Suspended ${member.name} (@${member.handle}): Repeated spam in the wins space`);
+    await expect(log).toContainText(`Reinstated ${member.name}`);
+    await expect(log.getByRole('listitem').first()).toContainText(owner.name);
     await expectHealthy(page, 'audit log');
   });
 });
@@ -135,7 +137,10 @@ test('a member reports a post; the admin reads it in the queue and removes it', 
 
     expect((await reporter.api.call('GET', `/api/posts/${post.id}`)).status).toBe(404);
     await page.getByLabel('Status').selectOption({ label: 'Resolved' });
-    await expect(page.getByRole('article').filter({ hasText: title })).toBeVisible();
+    const closed = page.getByRole('article', { name: 'Report about a post' }).filter({ hasText: `An advert, not a win ${tag}.` });
+    await expect(closed).toContainText(`Resolved by ${owner.name}`);
+    await expect(closed).toContainText('The content was removed');
+    await expect(closed.getByRole('button', { name: 'Reopen' })).toBeVisible();
 
     const memberPage = await reporter.page();
     await memberPage.goto('/community/s/wins');
