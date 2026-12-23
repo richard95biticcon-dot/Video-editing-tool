@@ -95,7 +95,6 @@ The surprise is who is on top: a teacher with 9,000 followers who answers gramma
 - **Changing the offer between creators.** If one gets a discount and another does not, you are comparing offers, not audiences. Hold conditions constant.
 - **Judging on too few clicks.** A creator with 30 clicks and no sales has not failed; they have not been measured. Put them in retest.
 - **Ranking by views or likes.** Those describe the content. Rank on cost per new customer, and use the rest only to explain the ranking.
-- **Calling the test round waste.** The posts that did not pay are the price of finding the ones that did. Budget for it openly.
 
 ## Action Step
 

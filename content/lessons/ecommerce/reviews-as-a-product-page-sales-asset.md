@@ -24,11 +24,9 @@ A star rating tells a shopper that other people bought the product. It does not 
 
 In *Influence*, Robert Cialdini describes social proof: when people are unsure what to do, they look at what others are doing and treat it as evidence of the right choice. He identifies two conditions that make the effect stronger. One is uncertainty, which describes almost every first-time buyer on an unfamiliar store. The other is similarity. We are moved most by the behaviour of people we see as like ourselves, in our situation, with our kind of problem.
 
-The standard store reading of this is to gather as many reviews as possible and display the average prominently.
-
 ## The Upgrade
 
-That reading captures the first condition and ignores the second. A count and an average prove popularity. Similarity has to be built in, and it takes four operating decisions.
+The usual store reading, gather many reviews and show the average, captures the first condition and ignores the second. A count and an average prove popularity. Similarity has to be built in, and it takes four operating decisions.
 
 ### 1. Ask when the product has been used
 
@@ -53,7 +51,7 @@ Do not leave every review in a block at the foot of the page. List the top three
 
 ### 4. Reply to critical reviews; never hide them
 
-A page of flawless ratings reads as filtered. A critical review with a calm, specific reply shows a later shopper how you behave when something goes wrong, which is one of the things they are trying to find out. Reply with what happened, what you did, and what the next buyer should know.
+A page of flawless ratings reads as filtered. A critical review with a calm, specific reply shows a later shopper how you behave when something goes wrong. Reply with what happened, what you did, and what the next buyer should know.
 
 ### The metric: review coverage
 
@@ -68,7 +66,7 @@ at least one from the last 90 days,
 and at least one that addresses each of the product's top three doubts.
 ```
 
-Set the threshold to suit your order volume. The point is to see which important products are thin on proof.
+Set the threshold to suit your order volume.
 
 ### The line
 
@@ -92,7 +90,7 @@ These practices mislead buyers, and regulators in a number of countries treat th
 
 *Hypothetical business; numbers are illustrative.* Burrow & Bark sells walking gear for dogs. Its padded harness has 212 reviews averaging 4.7 stars, yet "which size?" is the most common pre-sale question and wrong size is the most common return reason.
 
-The reviews are mostly one line: "Great harness, love it." Plenty of proof of popularity; almost none a shopper with a deep-chested whippet can use.
+The reviews are mostly one line: "Great harness, love it."
 
 The changes:
 
@@ -102,7 +100,7 @@ The changes:
 - **Placement:** beside the size selector now sits a review from the owner of a 14 kg whippet with a 58 cm chest who chose a medium and reports it fits on the tightest setting. Beside the materials section sits a review about six months of use by a dog that pulls.
 - **Critical review:** a two-star review says the buckle broke after two months. The reply explains that the buckle was replaced free, and that the part was changed on stock made since then.
 
-Three months on, 60 new reviews carry attributes, shoppers can filter by breed and weight, coverage of the top ten products has gone from 2 of 10 to 6 of 10 against the store's standard, and sizing questions for the harness have dropped noticeably.
+Three months on, 60 new reviews carry attributes, coverage of the top ten products has gone from 2 of 10 to 6 of 10 against the store's standard, and sizing questions for the harness have dropped noticeably.
 
 ## Common Mistakes
 
@@ -110,7 +108,6 @@ Three months on, 60 new reviews carry attributes, shoppers can filter by breed a
 - **Asking too many questions.** A long form goes unfinished. Keep to the two to four attributes shoppers actually ask about.
 - **Showing only five-star reviews in featured spots.** A four-star review that names a real limitation is often more persuasive, because it sounds like a person.
 - **Arguing in replies.** Write for the next shopper reading, not to win the point with the reviewer.
-- **Leaving new products with no reviews.** Email past buyers of related products at launch and ask early customers after a fair trial, without conditions on what they say.
 
 ## Action Step
 

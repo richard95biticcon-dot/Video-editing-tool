@@ -24,7 +24,7 @@ Everyone on your team already has a picture of the customer, and nobody thinks t
 
 Mark Ritson places **market orientation** at the very start of marketing, before any research technique. The idea is that the people inside a company are the worst-placed to guess what customers think. You know the product in detail, you think about the category all day, you care about features the buyer has never noticed, and you are usually unlike the buyer in income, age or expertise. He sums it up in the reminder that you are not the customer.
 
-In his teaching, this humility is the reason diagnosis comes first. Strategy should be built from what research shows about the market, not from the views of whoever is most senior or most confident in the room. He is also practical about method: a combination of qualitative work to hear how customers talk and quantitative work to size what you heard, done at a scale the business can afford.
+In his teaching, this humility is the reason diagnosis comes first. Strategy should be built from what research shows about the market, not from the views of whoever is most senior or most confident in the room. On method he pairs qualitative work, to hear how customers talk, with quantitative work to size what you heard.
 
 ## The Upgrade
 
@@ -68,12 +68,12 @@ Prediction gap = misses / total predictions made by the team
 
 The thresholds are a working rule, not a law; set them before you see results and do not move them afterwards.
 
-Also note **who** was closest. Frontline staff often beat senior staff, and that is useful to know when deciding whose instincts to weight next time.
+Also note **who** was closest; it tells you whose instincts to weight next time.
 
 ## How to Apply It
 
 1. **Write the five questions** and the answer lists, tied to a plan you are about to approve.
-2. **Run the prediction round** with everyone who influences the plan, including the founder. Ten minutes, on paper or a private form.
+2. **Run the prediction round** with everyone who influences the plan, including the founder.
 3. **Book the interviews** this week. Offer a small thank-you and ask for 20 minutes.
 4. **Send the survey** once two or three interviews have sharpened the answer lists.
 5. **Pull the first-party data** for the questions it can answer, such as first-touch source.
@@ -103,14 +103,13 @@ Under the rule, the plan pauses. The owners commission a fuller look at their ex
 ## Common Mistakes
 
 - **Discussing predictions before writing them.** Groups anchor on the senior view. Collect answers privately, then reveal.
-- **Asking questions nobody would act on.** If no answer would change the plan, replace the question.
 - **Interviewing only happy customers.** People who chose an alternative reveal what your fans cannot. Include at least two.
 - **Treating a small sample as proof.** Seven interviews show direction. Where a decision is expensive and the evidence thin, the patch tier exists for that reason.
 - **Using the gap to embarrass people.** Score the team as a whole and present misses as the research agenda, or nobody will predict honestly next time.
 
 ## Action Step
 
-Write your five questions with answer lists on one page, then record your own predictions and the date. Send the page to two colleagues asking them to predict privately, and message two recent customers to request a 20-minute call. You now have the first half of the test in hand.
+Write your five questions with answer lists on one page, then record your own predictions and the date. Send the page to two colleagues asking them to predict privately, and message two recent customers to request a 20-minute call.
 
 ## Quiz
 

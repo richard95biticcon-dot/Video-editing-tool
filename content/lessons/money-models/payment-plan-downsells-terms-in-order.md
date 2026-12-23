@@ -102,7 +102,7 @@ The redesign: $2,520 ÷ $550 = 4.58, rounded down to 4; delivery periods = 3; th
 | Collected after first payment | 80% of the remaining $2,100 | 92% of the remaining $1,680 |
 | Total collected | $72,000 + $147,000 = $219,000 | $108,000 + $131,208 = $239,208 |
 
-Acquiring 100 students cost $35,000 either way. The new design brings in about $53,000 more inside 30 days and about $20,000 more overall, mostly because fewer payments fall after the course has ended. The school will replace these estimates with real shares after the next two intakes; if total enrolments drop by more than the gain, it will test four payments with a larger first one before going back to six.
+Acquiring 100 students cost $35,000 either way. The new design brings in about $53,000 more inside 30 days and about $20,000 more overall, mostly because fewer payments fall after the course has ended. The school will replace these estimated shares with real ones after two intakes, and will check that total enrolments have not fallen by more than the gain.
 
 ## Common Mistakes
 

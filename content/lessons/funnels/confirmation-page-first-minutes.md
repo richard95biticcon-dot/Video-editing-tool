@@ -26,7 +26,7 @@ In *Never Lose a Customer Again*, Joey Coleman lays out the customer relationshi
 
 Coleman's point is that this doubt is normal and predictable, and that the seller's job is to counter it by affirming the decision right away. Most sellers do the opposite. The marketing that was warm and frequent before the purchase is replaced by a receipt and silence until delivery.
 
-His framework spans the whole relationship, across many touchpoints and many weeks. It does not tell you what to put on one specific page.
+His framework spans the whole relationship. It does not tell you what to put on one specific page.
 
 ## The Upgrade
 
@@ -93,7 +93,7 @@ The owner rewrites the page:
 - **Set expectations:** "Days 1-5: boards selected. Days 6-14: built and finished; we send a photo of your desk on the bench. Days 15-21: delivered, with a tracking link the day it leaves. Questions go to Dana at the workshop: [contact]."
 - **First action:** "Measure the wall where the desk will stand and confirm your size. It takes two minutes." One button opens a three-field form.
 
-In the next 30 days, 62% of customers complete the measurement, and eleven of them correct their size before cutting. First-week worry messages fall to 12 per 100 orders, and cancellations drop from 8 to 3. The bench photo, added to deliver on block 3, becomes the email customers reply to most.
+In the next 30 days, 62% of customers complete the measurement, and eleven of them correct their size before cutting. First-week worry messages fall to 12 per 100 orders, and cancellations drop from 8 to 3.
 
 ## Common Mistakes
 
@@ -101,7 +101,6 @@ In the next 30 days, 62% of customers complete the measurement, and eleven of th
 - **Putting an upsell where the first action goes.** It tells a doubtful customer you are already after more. Help them use what they bought.
 - **Vague timing.** "Ships soon" invites the email you are trying to prevent. Give ranges in days.
 - **Praise instead of reasons.** Compliments do not settle doubt. State a fact that supports the choice.
-- **Relying on the page alone.** Many people close it at once. Send the same four blocks as the first message.
 
 ## Action Step
 

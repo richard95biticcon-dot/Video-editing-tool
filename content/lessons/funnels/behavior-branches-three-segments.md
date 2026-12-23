@@ -46,7 +46,7 @@ Two operating rules: a person sits in **one branch at a time**, and movement is 
 
 **The different-message test.** Write the next message for the proposed segment and the next message for the branch it would split from. If you would send substantially the same thing, do not branch. Use a single sentence of conditional text, or nothing.
 
-**The volume test.** A branch needs enough people per month for its result to be more than noise. As a working floor, if a branch would see fewer than about 100 people a month, fold it into its neighbor and handle the exceptions by hand. That figure is a rule of thumb, not a statistical law; the smaller the difference you hope to detect, the more people you need.
+**The volume test.** A branch needs enough people per month for its result to be more than noise. As a working floor, if a branch would see fewer than about 100 people a month, fold it into its neighbor and handle the exceptions by hand. That figure is a rule of thumb, not a statistical law.
 
 **Cap the design at three branches** until each one has a full quarter of readable results.
 
@@ -67,7 +67,7 @@ Track the **graduation rate** of each branch: the share of people who move up wi
 
 *Hypothetical business; numbers are illustrative.* Kettle Hill Roasters sells coffee beans online. About 900 people a month join the list through a brew-ratio guide, roughly 160 place a first order, and around 25 either add a second bag at checkout or reorder within 14 days. The typical reorder gap is five weeks.
 
-The marketer's first draft has eleven branches: by brew method, roast preference, gift buyers, lapsed buyers and more. She applies the brake.
+The marketer's first draft has eleven branches. She applies the brake.
 
 - **Brew method (espresso versus filter):** the next message would differ by one recipe paragraph. Fails the different-message test. It becomes one conditional paragraph inside the buyer sequence.
 - **Gift buyers:** a different message, clearly, but about 15 a month. Fails the volume test. They get a tag and a manual note in December.

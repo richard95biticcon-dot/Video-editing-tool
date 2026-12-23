@@ -39,8 +39,6 @@ Score each candidate pass or fail on four tests. A bump goes live only if it pas
 | **No second decision** | Is the price small enough, next to the order, that it does not reopen "should I buy at all"? | The buyer has to think about budget again |
 | **No extra work** | Can you deliver it with the main order and no new process? | It needs scheduling, customization or a separate shipment |
 
-There is no universal price ceiling for the third test. A useful starting check is whether the bump is a small fraction of the main price, then let the conversion number below tell you if you guessed right.
-
 ### Part two: the checkbox is never pre-ticked
 
 The buyer adds the bump; you never add it for them. A pre-ticked box inflates take rate with people who did not notice it, which produces refunds, disputes and a customer who trusts you less. Pre-selected paid add-ons are also restricted by consumer law in a number of countries; rules vary, so check the ones that apply to you. The price sits inside the bump box and the order total updates visibly when the box is ticked.
@@ -50,9 +48,9 @@ The buyer adds the bump; you never add it for them. A pre-ticked box inflates ta
 - **Bump take rate** = orders that include the bump ÷ completed orders.
 - **Checkout conversion** = completed orders ÷ visitors who reached the checkout page.
 
-Record checkout conversion for a period before the bump goes live, then compare it with the same length of period after. If your checkout tool can split traffic between a page with the bump and a page without it, use that instead, because it removes seasonal noise.
+Record checkout conversion for a period before the bump goes live, then compare it with the same length of period after.
 
-**The rule:** a bump that lowers checkout conversion comes off the page, however many people take it. The comparison that matters is revenue per checkout visitor, with and without the bump. A few dollars added to most orders rarely makes up for losing whole orders.
+**The rule:** a bump that lowers checkout conversion comes off the page, however many people take it. The comparison that matters is revenue per checkout visitor, with and without the bump.
 
 ### A template to write from
 
@@ -99,7 +97,6 @@ Had orders fallen to 560, the bump revenue would not have covered the 60 lost or
 - **Reporting take rate alone.** Always show it next to checkout conversion, or you will keep a bump that is quietly losing orders.
 - **Pre-ticking the box.** Leave it empty and let the buyer choose.
 - **Writing a mini sales page.** If two lines cannot carry it, it belongs on a page after the purchase, not on the order form.
-- **Running several bumps at once.** Each extra box is another decision at the worst possible moment. Start with one.
 
 ## Action Step
 

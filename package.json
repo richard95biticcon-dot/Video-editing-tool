@@ -12,6 +12,15 @@
     "node": ">=22.13"
   },
   "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names server,web --prefix-colors blue,magenta \"npm run dev -w @guild/server\" \"npm run dev -w @guild/web\"",
+    "dev:server": "npm run dev -w @guild/server",
+    "dev:web": "npm run dev -w @guild/web",
+    "build": "npm run build -w @guild/web && npm run build -w @guild/server",
+    "start": "node apps/server/dist/server.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "seed": "npm run seed -w @guild/server",
+    "e2e": "playwright test --config e2e",
     "content:validate": "node scripts/validate-curriculum.mjs && node scripts/validate-lessons.mjs --quiet",
     "content:stats": "node scripts/content-stats.mjs"
   },

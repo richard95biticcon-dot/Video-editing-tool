@@ -94,7 +94,6 @@ Most callers answer the call question with some version of delays and mess, whic
 
 - **Opening on a fear you cannot resolve.** If the opener raises security and your product is merely average at it, you have primed your own weakness. Lead with what you are strong on.
 - **Fixing the message and ignoring what precedes it.** A great headline under an ad that promised something else still loses the visitor.
-- **Using a shocking but unrelated hook.** It wins attention and spends it on the wrong idea. The opener must connect to the offer.
 - **Testing the opener and the offer together.** Change one thing, or the result teaches you nothing.
 - **Forgetting the post-purchase handoff.** The moment after paying shapes refunds, reviews and referrals. Point attention at what happens next.
 

@@ -28,7 +28,7 @@ Robert Cialdini's *Influence* is a book about willingness. Reciprocity, social p
 BJ Fogg's Behavior Model covers that missing ground. In his model, a behavior occurs only when three things are present at once:
 
 - **Motivation** — the person wants to do it.
-- **Ability** — it is easy enough for them to do right now. Fogg treats ability broadly: time, money, physical and mental effort, and how far the action departs from routine.
+- **Ability** — it is easy enough for them to do right now.
 - **Prompt** — something tells them to do it now.
 
 Motivation and ability trade off. When an action is very easy, little motivation is needed; when it is hard, only highly motivated people get through. Without a prompt, nothing happens regardless. Fogg also observes that motivation is the least dependable of the three to change, which is why he advises making the behavior easier first.
@@ -86,7 +86,6 @@ She ships both fixes with no new persuasion. Clicks on "Book trial" rise because
 
 - **Reaching for persuasion first.** It is the familiar tool, not the likely fix. Run the order.
 - **Judging ease on a desktop with autofill.** Test on a phone, logged out, as a new visitor.
-- **Asking for everything upfront.** Collect only what the first action needs; ask for the rest after it is done.
 - **Removing friction that qualifies.** If a step exists to prevent bad-fit sales, keep it and make it clear.
 - **Calling a dark pattern "reducing friction".** Easier must not mean less informed. Keep terms and prices visible.
 

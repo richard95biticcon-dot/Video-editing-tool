@@ -26,11 +26,9 @@ Ryan Deiss and DigitalMarketer popularized the tripwire (the company has also ca
 
 The reasoning is that the hardest step in any customer relationship is the first payment. A person who has bought once has given you payment details, experienced your delivery, and started to see themselves as your customer. Selling a second, larger thing to that person is a different and easier task than selling to a stranger. So the tripwire is judged by how many leads it converts into buyers, not by its margin.
 
-That logic holds. What it leaves open is which buyers you are creating.
-
 ## The Upgrade
 
-A low price is a filter, and it does not only let your future customers through. It also lets through people who buy anything cheap, people who wanted exactly that small thing and nothing more, and people with a different problem entirely. If the tripwire is chosen for its sales appeal alone, your customer list fills with buyers your core offer was never built for. Your follow-up then underperforms, and you conclude the core offer is the problem.
+A low price is a filter, and it does not only let your future customers through. It also lets through people who buy anything cheap, people who wanted exactly that small thing and nothing more, and people with a different problem entirely. If the tripwire is chosen for its sales appeal alone, your customer list fills with buyers your core offer was never built for.
 
 Two changes fix this.
 
@@ -60,13 +58,13 @@ Core take rate = tripwire buyers who bought the core offer within N days
 
 Choose N to match your normal buying cycle, and track it by monthly cohort. Compare it with the core take rate of leads who never bought the tripwire. If tripwire buyers do not convert to the core offer at a clearly higher rate than plain leads, the tripwire is creating transactions, not customers.
 
-What the tripwire should cost and what margin it must carry belong to the money-models track. Fit comes first: economics cannot rescue an offer that recruits the wrong people.
+Pricing and margin belong to the money-models track. Fit comes first.
 
 ## How to Apply It
 
 1. **Write the core offer and its buyer in one sentence.** Who it is for, what problem, what price.
 2. **List three to five tripwire ideas.** Include whatever you sell now.
-3. **Score each on the four criteria** using the table. Write one line of justification per score so you cannot be generous by accident.
+3. **Score each on the four criteria** using the table.
 4. **Apply the rule.** Drop anything with a zero or a total under 6. If nothing passes, carve a new idea from stage one of the core offer.
 5. **Set the cohort report.** Tag every tripwire buyer with the purchase month, and schedule a check of the core take rate at N days.
 6. **Review after two cohorts.** If the rate is no better than for non-buyers, rescore the tripwire honestly, starting with the same-buyer criterion.
@@ -89,7 +87,6 @@ The owner expects fewer sales, and gets them: 120 in the first quarter. But 22 j
 - **Discounting an unrelated product you already have.** Convenient to launch, useless as a slice. Carve the tripwire from the core offer instead.
 - **Making it deliberately incomplete.** A crippled product creates resentment. Deliver a whole first stage and let the next stage be the gap.
 - **Measuring too early.** Checking core purchases a week later understates the rate. Wait a full buying cycle.
-- **Averaging all cohorts together.** A change to the tripwire page shifts who buys. Keep cohorts separate so you can see it.
 
 ## Action Step
 

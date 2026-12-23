@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A conversation between your prospect and one of your clients, with you out of the room, is the strongest proof a service firm can offer, because it is the only kind you do not control. It is also the easiest to waste: offered too early, matched badly, or asked of the same friendly client until they stop answering. Treat references as a scarce resource with rules.
+A conversation between your prospect and one of your clients, with you out of the room, is the strongest proof a service firm can offer, because it is the only kind you do not control. It is also easy to waste: offered too early, matched badly, or asked of the same friendly client too often.
 
 ## The Baseline
 
@@ -32,7 +32,7 @@ The principle says why reference calls work. It does not say who to ask, when, h
 
 ### Rule 1: choose by similarity
 
-Match on three things in this order: the **role** of the person (a finance director wants to hear from a finance director), the **problem**, then the **size and type** of organization. Your largest or happiest client is the wrong reference if the prospect cannot see themselves in them.
+Match on three things in this order: the **role** of the person (a finance director wants to hear from a finance director), the **problem**, then the **size and type** of organization.
 
 ### Rule 2: offer only when the prospect is decision-ready
 
@@ -65,7 +65,7 @@ I will let you know how it turns out either way.
 
 ### Rule 4: cap the asks
 
-Set a limit and keep a log. A workable default is no more than one call per client per quarter, and never two requests in a row to the same person. Keep a pool of at least three willing references so the load is spread. Ask each client once whether they are open to being in the pool at all; some cannot be, for policy reasons.
+Set a limit and keep a log. A workable default is no more than one call per client per quarter, and never two requests in a row to the same person. Keep a pool of at least three willing references so the load is spread.
 
 | Client | Role, size, problem | Last asked | Calls this year | Open to more? |
 | --- | --- | --- | --- | --- |
@@ -73,7 +73,7 @@ Set a limit and keep a log. A workable default is no more than one call per clie
 
 ### Rule 5: close the loop
 
-Within two days of the call, thank the client. When the prospect decides, tell the client the outcome, win or lose. A thank-you should be a genuine courtesy, such as a note or a small gesture. Do not pay for references or tie rewards to a won deal; a compensated endorsement that is not disclosed misleads the prospect and may breach advertising rules in some countries.
+Within two days of the call, thank the client. When the prospect decides, tell the client the outcome, win or lose. Thank them with a note, not a payment. Do not pay for references or tie rewards to a won deal; a compensated endorsement that is not disclosed misleads the prospect and may breach advertising rules in some countries.
 
 ### The measures
 
@@ -103,7 +103,6 @@ On the call, the registrar says the first fortnight was hard and that Quillon mo
 ## Common Mistakes
 
 - **Handing out a reference list up front.** It spends client goodwill on prospects who are only browsing. Offer the call at decision stage.
-- **Always using the biggest name.** Match the role and problem first.
 - **Coaching the answers.** Share the concern and leave the rest to them.
 - **Leaning on one enthusiastic client.** Enthusiasm wears out. Spread requests and respect the cap.
 - **Going silent afterwards.** A client who never hears the outcome is less likely to agree next time.

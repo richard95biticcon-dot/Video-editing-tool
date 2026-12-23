@@ -22,7 +22,7 @@ A request for a free pitch is a request for reassurance. The buyer is afraid of 
 
 ## The Baseline
 
-In *The Win Without Pitching Manifesto*, Blair Enns argues that the pitch puts the expert in the wrong role. You stand at the front of a room and perform, the client sits in judgment, and your best thinking is handed over before anyone has paid for it. Worse, that thinking is built without the diagnosis a paying client would allow, so it is a guess dressed up as a recommendation.
+In *The Win Without Pitching Manifesto*, Blair Enns argues that the pitch puts the expert in the wrong role. You stand at the front of a room and perform, the client sits in judgment, and your best thinking is handed over before anyone has paid for it.
 
 His alternative has two parts. First, replace the presentation with a conversation, where you ask questions and both sides decide whether there is a fit. Second, when the buyer needs comfort before committing, offer a different form of reassurance than unpaid speculative work. He is also clear that this works only for a firm specialized enough to be hard to substitute.
 
@@ -101,7 +101,7 @@ Tidewater offers two things. Free: a walk-through of a rebrand for a similar-siz
 
 The producer takes the walk-through, then buys the audit. Two of the three studios present concepts; the audit shows both concepts would vanish next to the category leader. Tidewater wins the $34,000 rebrand.
 
-In the log, the entry reads: competitive pitch, alternative path, 7 hours, won. After a year the log holds 19 entries. The pitch path shows 2 wins from 6 at about 40 hours each; the alternative path shows 5 wins from 13 at about 8 hours each. The win rates are close, the cost is not, and the sample is small enough that the founder keeps logging.
+After a year the log holds 19 entries. The pitch path shows 2 wins from 6 at about 40 hours each; the alternative path shows 5 wins from 13 at about 8 hours each. The win rates are close, the cost is not, and the sample is small enough that the founder keeps logging.
 
 ## Common Mistakes
 
@@ -109,7 +109,6 @@ In the log, the entry reads: competitive pitch, alternative path, 7 hours, won. 
 - **Letting the diagnostic become free.** If you scope the problem in detail on a call, you have pitched. Stay with questions until they pay.
 - **Asking for an exception from someone who cannot grant it.** A procurement contact usually cannot change the process. Ask who can.
 - **Guaranteeing outcomes you do not control.** Guarantee your dates and your process; leave sales results out of it.
-- **Judging the policy on one lost deal.** One loss is an anecdote. Read the quarterly numbers.
 
 ## Action Step
 

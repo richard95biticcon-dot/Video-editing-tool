@@ -74,9 +74,9 @@ suggest someone who may be able to start sooner.
 
 For the spring intake three places open and seven qualified people apply. Nadia takes three, and four go on the list with a $500 deposit each. The newest of them faces a 26-week wait. Her maximum is 13 weeks, because a new leader's hardest stretch is the first few months in the role.
 
-At the summer intake three more places open, the list absorbs them, and five new deposits arrive. The wait is still far beyond 13 weeks for the second intake running. The rule fires: new clients are quoted $2,200 a month. The nine people already holding deposits keep $1,800.
+At the summer intake three more places open and go to people on the list. One person remains, four new deposits arrive, and the newest joiner again faces 26 weeks. That is beyond her maximum for the second intake running, so the rule fires: new clients are quoted $2,200 a month. The five people already holding deposits keep $1,800.
 
-At the autumn intake two new deposits arrive instead of five, and the wait for the newest joiner drops to 12 weeks. Nadia holds the price. She has not hired an associate coach, her monthly revenue per place is rising as old engagements renew at the new fee, and the people who joined the list are those for whom the problem matters most. Two deposits were refunded over the period, both to people she referred to another coach who could start sooner.
+Before autumn, two people on the list ask for refunds, and Nadia refers both to a coach who can start sooner. The autumn intake takes the remaining three. Two new deposits arrive at the higher fee, and both get places in the next intake: a 13-week wait, on her maximum and not over it. Nadia holds the price. She has not hired an associate coach, revenue per place rises as engagements renew at the new fee, and the people joining the list are those for whom the problem matters most.
 
 ## Common Mistakes
 

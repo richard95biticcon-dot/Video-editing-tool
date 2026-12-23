@@ -103,7 +103,6 @@ After four weeks, 46% of video leads press the routine button, and the nurture e
 
 - **One page for every source.** It will fit your warmest traffic and repel the rest. Assign a pattern per source.
 - **Stacking steps "to give options".** Options split attention. Choose one and put the others in follow-up email.
-- **Skipping the confirmation line.** A lead unsure whether the form worked does nothing next. Confirm first.
 - **Asking six questions on a Tell page.** It becomes a second form. Ask one to three, and only ones that change what happens next.
 - **Judging a Consume page by sales.** Its job is consumption. Judge it by next-step rate and by what those leads do later.
 

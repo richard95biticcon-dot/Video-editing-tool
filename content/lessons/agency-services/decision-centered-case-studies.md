@@ -23,7 +23,7 @@ The person reading your case study is in the middle of a decision: hire someone,
 
 ## The Baseline
 
-The standard format has three parts. **Problem**: the situation the client was in. **Solution**: what the firm did. **Result**: what improved. It is taught widely because it works as a story shape, it is quick to write, and it keeps the focus on an outcome.
+The standard format has three parts. **Problem**: the situation the client was in. **Solution**: what the firm did. **Result**: what improved. It is taught widely because it is quick to write and keeps the focus on an outcome.
 
 The format is sound. The trouble is in how firms fill it. The problem becomes one sentence, the solution becomes a list of deliverables, and the result becomes a single large number with no context. Every competitor's version reads the same, and now that anyone can generate a fluent three-paragraph success story in seconds, readers have learned to skim them.
 
@@ -33,11 +33,11 @@ Keep the three parts and add the three things a deciding reader is actually sear
 
 ### 1. The stakes and the alternatives
 
-Say what would have happened if the client had done nothing, and name the other options they weighed: an internal hire, a cheaper provider, a software tool, waiting a year. This is the section the reader recognises themselves in, because they are weighing the same list right now. It also shows why the client chose an outside expert, which is the argument your reader needs to make to their own boss.
+Say what would have happened if the client had done nothing, and name the other options they weighed: an internal hire, a cheaper provider, a software tool, waiting a year. This is the section the reader recognises themselves in, because they are weighing the same list right now.
 
 ### 2. The hard judgment call
 
-Every real engagement has a moment where the obvious path was wrong, or two reasonable options conflicted. Describe one: what the options were, what you recommended, and why. Deliverables are easy to copy and easy to automate. Judgment is what the client paid for, and this is the only place a prospect gets to watch it before buying.
+Every real engagement has a moment where the obvious path was wrong, or two reasonable options conflicted. Describe one: what the options were, what you recommended, and why. Judgment is what the client paid for, and this is the only place a prospect can watch it before buying.
 
 ### 3. A result a sceptic can accept
 

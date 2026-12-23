@@ -96,7 +96,6 @@ For the next cycle she changes the mix to two on-offer gives for every entertain
 - **Treating the title as a ratio.** Three gives then one ask on a calendar ignores whether anyone is ready. Let signals trigger the ask.
 - **Counting applause as readiness.** Likes are cheap. Wait for buying questions, real replies and saves.
 - **Giving off-topic.** Popular content unrelated to your offer builds an audience for something you do not sell. Tag every give on-offer or not.
-- **The apologetic ask.** A vague mention with no price, no action and no fit statement wastes the goodwill you banked. Say plainly what it is and what to do.
 - **Manufactured pressure.** A limit or deadline belongs in the ask only when it is true. An invented one spends trust faster than any number of gives can rebuild it.
 
 ## Action Step

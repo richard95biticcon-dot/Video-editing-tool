@@ -24,8 +24,6 @@ A quiz funnel earns its extra steps only when different answers lead to differen
 
 In *Ask*, Ryan Levesque lays out a method built on a simple observation: people in the same market arrive in different situations, and a message written for all of them fits none of them well. His answer is to ask. A short survey sorts each prospect into a **bucket**, a group defined by a shared situation, and the marketing that follows speaks to that bucket's circumstances in its own language.
 
-The method works for two reasons that have not aged. People like being asked about themselves when the questions are easy, and advice that reflects what you just said feels more relevant than advice aimed at everyone.
-
 ## The Upgrade
 
 Quiz funnels tend to fail in a predictable way. The team has fun writing questions, the quiz grows to fifteen, and at the end every bucket lands on the same sales page with a different headline. The sorting was real; the consequence was not. Two constraints prevent this, and one current reason makes the effort worth it.
@@ -54,7 +52,7 @@ Most quizzes survive this at five to seven questions. Assigning a bucket should 
 
 ### Why quizzes matter more now
 
-Tracking tools see less than they used to, because of browser limits and privacy rules. What a person tells you directly is unaffected. This is sometimes called zero-party data: information someone gives you knowingly and willingly. A quiz answer is exactly that, and it stays attached to the contact for every later message. That is a reason to ask fewer, better questions, since each one you keep becomes a field you can act on.
+Tracking tools see less than they used to, because of browser limits and privacy rules. What a person tells you directly is unaffected. This is sometimes called zero-party data: information someone gives you knowingly and willingly. A quiz answer is exactly that, and it stays attached to the contact for every later message.
 
 ### Where the line is
 
@@ -93,15 +91,14 @@ The founder lists the real next steps and builds three buckets:
 | Pulls and ignores | Adult dog, walks are a struggle, no aggression | Free five-day loose-lead challenge, leading to the full programme |
 | Reactive | Lunges or barks at dogs or people | Booked one-to-one assessment with a trainer |
 
-Two questions sort everyone: the dog's age, and what happens when another dog comes close. Three tailor the result: where walks happen, how many minutes a day the owner has, and what the dog finds most rewarding. Nine questions are cut, including the dog's name origin and the owner's favourite breed.
+Two questions sort everyone: the dog's age, and what happens when another dog comes close. Three tailor the result: where walks happen, how many minutes a day the owner has, and what the dog finds most rewarding. Nine questions are cut.
 
-In the first month 600 people start and 420 finish, a completion rate of 70 percent. Bucket shares are 35 percent puppy, 45 percent pulls, 20 percent reactive. Next-step rates differ sharply: 12 percent of the puppy bucket buy the starter course, 40 percent of the pulls bucket join the challenge, and 25 percent of the reactive bucket book an assessment. The reactive owners would never have bought a general programme from a page, and under the old quiz they were all shown one.
+In the first month 600 people start and 420 finish, a completion rate of 70 percent. Bucket shares are 35 percent puppy, 45 percent pulls, 20 percent reactive. Next-step rates differ sharply: 12 percent of the puppy bucket buy the starter course, 40 percent of the pulls bucket join the challenge, and 25 percent of the reactive bucket book an assessment. Under the old quiz, reactive owners were shown a general programme they were unlikely to buy from a page.
 
 ## Common Mistakes
 
 - **Buckets as personality labels.** A fun label with the same destination is not a bucket. Define each by its next step.
 - **Writing questions first.** Start from the bucket table, then write only what is needed to fill it.
-- **Collecting answers you never use.** If a tailoring answer is not shown or acted on, cut the question.
 - **A surprise email gate.** Tell people up front, or show the result first and offer to send more.
 - **Judging the quiz on opt-ins alone.** Read next-step rate by bucket; a popular quiz that sends nobody forward is entertainment.
 

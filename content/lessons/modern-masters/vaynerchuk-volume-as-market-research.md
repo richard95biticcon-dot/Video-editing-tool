@@ -98,7 +98,6 @@ One draft is blocked by the voice check: an AI-written post on the benefits of s
 - **Benchmarking against big accounts.** Their numbers reflect their audience size and history. Compare each piece with your own median.
 - **Promoting a single spike.** One result is an anecdote. Remake it and promote only if the idea wins again.
 - **Judging by reach.** Reach measures distribution. Saves, completion and replies measure whether the message mattered.
-- **Changing everything at once.** If the hook, topic and format all change, you cannot tell what worked. Vary one element when you remake.
 - **Never retiring anything.** Volume with no pruning repeats your weakest ideas forever. Apply the five-attempt rule.
 
 ## Action Step

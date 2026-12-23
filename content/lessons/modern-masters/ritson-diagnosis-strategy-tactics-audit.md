@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Most marketing calendars are full of work that nobody can connect to a decision. Mark Ritson's discipline is an order of operations: understand the market, make a few choices, and only then pick channels and content. The useful question is not whether you agree with that order. It is what percentage of what you did last quarter actually followed it, and that number can be counted.
+Most marketing calendars are full of work that nobody can connect to a decision. Mark Ritson's discipline is an order of operations: understand the market, make a few choices, and only then pick channels and content. The useful question is what percentage of last quarter's work actually followed that order, and that number can be counted.
 
 ## The Baseline
 
@@ -28,7 +28,7 @@ Ritson, a former marketing professor who writes a long-running column for Market
 - **Strategy.** Make a small number of choices from that diagnosis: which segments you target, the position you want to hold with them, and the objectives you will hit.
 - **Tactics.** Execute across product, price, distribution and communications in service of those choices.
 
-His complaint about the trade is what he calls **tactification**: marketers treat the job as communications alone, jump straight to the channel or format of the moment, and skip the first two stages. He is not against tactics. His point is that a tactic chosen without a strategy has no test for whether it was the right one, so every new platform looks equally urgent.
+His complaint about the trade is what he calls **tactification**: marketers treat the job as communications alone, jump straight to the channel or format of the moment, and skip the first two stages. A tactic chosen without a strategy has no test for whether it was the right one, so every new platform looks equally urgent.
 
 ## The Upgrade
 
@@ -50,16 +50,16 @@ An activity with all three tags is **connected**. One or two tags is **partial**
 Tactification score = effort on partial and untagged activities / total effort
 ```
 
-Weight by effort (hours or spend), not by number of activities. Twelve quick social posts should not outweigh one trade show that swallowed a month.
+Weight by effort (hours or spend), not by number of activities.
 
 Two rules keep the score honest:
 
 1. **No retrofitting.** If the tag has to be invented during the audit, the activity is untagged. A strategy written afterwards to fit the work is a description, not a strategy.
-2. **No strategy document means a score of 100 percent.** That is not an insult; it is the finding. The next job is the strategy, not the audit.
+2. **No strategy document means a score of 100 percent.** The next job is the strategy, not the audit.
 
 ### Stop, keep or justify
 
-Untagged does not mean worthless. Some untagged work is quietly doing a job. Sort each partial or untagged item with this rule:
+Untagged does not mean worthless. Sort each partial or untagged item with this rule:
 
 - **Stop** if nobody can name the segment *or* the result it produced. Stopping is the default.
 - **Keep** if it produced a result you can show (leads, sales, retained customers) and it fits a segment and objective you are willing to write down now. Then write them down, so next quarter it is connected for real.
@@ -111,7 +111,6 @@ Roughly 110 hours are released and reassigned to the direct-mail sequence.
 - **Tagging generously.** "It builds awareness" is not an objective. If there is no number and date, leave the tag blank.
 - **Treating the score as a verdict on the team.** A high score usually reflects a missing strategy, which is a leadership gap. Present it as a planning finding.
 - **Stopping nothing.** An audit that ends with every item in keep or justify has changed no one's week. Name at least one stop.
-- **Auditing once.** Untagged work creeps back with every new request. Repeat it each quarter and track the score's direction.
 
 ## Action Step
 

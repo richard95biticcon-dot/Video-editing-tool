@@ -34,7 +34,7 @@ In *The Automatic Customer*, John Warrillow argues that almost any business can 
 - **Network** — a service that becomes more useful as more people join.
 - **Peace of mind** — payment for protection against something the customer hopes never happens.
 
-His point is that the subscription idea is wider than software and magazines. A florist, a plumber or a consultant can usually find a version that fits.
+His point is that the subscription idea reaches well beyond software and magazines.
 
 ## The Upgrade
 
@@ -96,13 +96,10 @@ Once the need passes, match it to a model, then check the model against the thin
 - **Capacity line:** one trainer can safely run 12 dogs per walk, so two walks cap membership at 24 active dogs per Saturday. A third walk is added only when a waiting list forms.
 - **Warning metric:** members who attend fewer than two walks in a month get a personal message before the next charge.
 
-The original membership would have sold a seventh, eighth and ninth session to people who needed six.
-
 ## Common Mistakes
 
 - **Choosing the model before testing the need.** Run the recurrence test first; the model follows from the type of need.
 - **Counting on forgetfulness.** Revenue from people who pay and do not use is a refund request waiting to happen. Track use every period and act on silence.
-- **Billing monthly for a quarterly need.** Match the interval to the gap you measured, or bill quarterly.
 - **Treating a prepaid package as second best.** For a one-time need it collects cash sooner and leaves a satisfied customer who can buy the next thing.
 - **Ignoring the capacity line.** A front-of-the-line promise you cannot keep on a busy day turns your best customers into your angriest.
 

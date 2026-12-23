@@ -18,15 +18,15 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A point of view is an argument about your clients' world that some sensible people would reject. It is the difference between a firm that describes what it does and a firm that changes what the prospect thinks the problem is. If nobody could disagree with your central claim, you do not have a point of view yet, and prospects have no reason to seek out your opinion before they need a quote.
+A point of view is an argument about your clients' world that some sensible people would reject. It is the difference between a firm that describes what it does and a firm that changes what the prospect thinks the problem is. If nobody could disagree with your central claim, you do not have one yet.
 
 ## The Baseline
 
 In *The Challenger Sale*, Matthew Dixon and Brent Adamson report on research into the behavior of business-to-business sales reps and argue that the strongest performers do more than build relationships or respond to stated needs. They teach. They bring the buyer an insight about the buyer's own business, usually a cost or risk the buyer had underestimated, and that insight reframes the problem before any product is discussed.
 
-The authors are clear that the insight has to do two jobs. It must be new to the buyer, and it must lead toward something the seller does better than alternatives. Teaching that could send the buyer to any supplier is free consulting.
+The insight has two jobs: it must be new to the buyer, and it must lead toward something the seller does better than alternatives.
 
-The limit for an expertise firm is where the teaching happens. The book places it in a sales conversation run by a rep, backed by a marketing team that manufactures the insight. A ten-person agency or solo consultant has no such machine, and by the time a call takes place the prospect has usually formed their view of the problem from what they read beforehand.
+The limit for an expertise firm is where the teaching happens. The book places it in a sales conversation run by a rep, backed by a marketing team that manufactures the insight. A small agency or solo consultant has no such machine, and prospects usually form their view of the problem from what they read before any call.
 
 ## The Upgrade
 
@@ -40,7 +40,7 @@ Across [number and type of our engagements], we have seen [observation].
 So instead of [usual action], [what to do instead].
 ```
 
-Line one must be a belief your prospects really hold, stated fairly enough that they would nod. Line two is the part only you can write. Line three is a decision they can make, and it needs no purchase to act on.
+Line one is a belief your prospects really hold, stated fairly. Line two is the part only you can write. Line three is a decision they can act on without buying anything.
 
 ### The three tests
 
@@ -67,12 +67,11 @@ One honesty rule: the observation must be something you saw, described at the co
 3. **Count your evidence.** Go through your last ten to fifteen engagements and record, for each, whether the pattern appeared. Write the tally.
 4. **Draft the three lines.** Keep each to one sentence.
 5. **Run the three tests.** For the disagreement test, write the opposing position in one sentence and name the kind of person who holds it.
-6. **Pressure-test with two clients.** Read it to two past clients and ask what they would have said to it before they hired you. If they would have agreed immediately, it is too safe.
-7. **Place it.** Put the argument at the top of your services page and make it the opening of your next article or talk.
+6. **Place it.** Put the argument at the top of your services page and make it the opening of your next article or talk.
 
 ## Worked Example
 
-*Hypothetical firm; figures are illustrative.* Kestrel Flow is a four-person consultancy that redesigns warehouse operations for regional food distributors. Its website says it "helps distributors improve efficiency through smarter operations." No one disagrees, and no one remembers it.
+*Hypothetical firm; figures are illustrative.* Kestrel Flow is a four-person consultancy that redesigns warehouse operations for regional food distributors. Its website promises "smarter operations," which no one disputes or remembers.
 
 The founder lists prospect beliefs. The one she corrects most: picking errors and slow orders mean the warehouse has outgrown its software.
 
@@ -91,15 +90,12 @@ errors for 30 days.
 
 Tests. Disagreement: passes, because software vendors and many operations managers would argue the system is the constraint. Evidence: passes, with an honest count. Specialization: passes, because a reader who accepts it wants a slotting study, which is Kestrel Flow's core work, not a software reseller's.
 
-Her first draft of line three had said "invest in your people before your systems." It failed the specialization test, since it pointed toward a training company, so she replaced it.
-
 ## Common Mistakes
 
 - **Mistaking a tagline for a point of view.** "Results, not reports" is a promise. Write a claim about the client's world, not about your firm.
 - **Being contrarian for effect.** Declaring a common practice dead gets attention and fails the evidence test. Argue only what your own cases support.
 - **Hiding the count.** Vague phrases such as "time and again" sound like marketing. State how many engagements, and say when the sample is small.
 - **Writing several points of view at once.** Three arguments dilute each other. Pick one and let the others be supporting articles.
-- **Attacking the people who hold the belief.** The belief is usually reasonable. Explain why it is tempting, then show what you saw.
 
 ## Action Step
 

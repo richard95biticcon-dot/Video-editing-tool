@@ -24,7 +24,7 @@ When you launch a new service or move into a new niche, you have skill but no ev
 
 In *$100M Leads*, Alex Hormozi gives beginners a practical way through the no-proof problem. Reach out to people you already know, offer to help a small number of them for nothing or for very little, and ask for feedback and a testimonial in return. You learn how to deliver, you find out what people value, and you come out with the first proof you need to charge the next group.
 
-The logic is sound. Early on, evidence and practice are worth more to you than the fee. For a simple service with a clear result, it works much as described.
+The logic is sound: early on, evidence and practice are worth more to you than the fee.
 
 ## The Upgrade
 
@@ -53,7 +53,7 @@ In return:        a 20-minute feedback call, and permission to publish a case
 Places:           [3], and this is place [n]
 ```
 
-Each line has a job. The **stated full price** anchors what the work is worth and makes the next client's fee unsurprising. The **client commitments** screen out people who are not serious. The **limited number** must be true: if you say three places, stop at three. Charge something where you can; even a reduced fee changes how seriously the client engages.
+Each line has a job. The **stated full price** anchors what the work is worth and makes the next client's fee unsurprising. The **client commitments** screen out people who are not serious. The **limited number** must be true: if you say three places, stop at three.
 
 ### Source 2: the public teardown
 
@@ -97,8 +97,6 @@ The line you must not cross: do not present a former employer or its customers a
 
 *Hypothetical freelancer; numbers are illustrative.* Ines spent four years running lifecycle email at a meal-kit subscription company and is now going independent as an email retention consultant for subscription pet-food brands. She has no clients.
 
-Her first instinct is to offer free audits to anyone in a founders' group. She uses the three sources instead.
-
 **Employment.** She writes: as lifecycle lead at a meal-kit subscription company, she owned the cancellation and win-back emails; working with one designer and an analyst, the team raised the share of cancelling subscribers who paused instead from 6 percent to 15 percent over nine months; her part was the pause offer logic and the copy. Her contract allows this without naming the company.
 
 **Teardowns.** She publishes two analyses of the public sign-up and welcome emails from well-known pet subscription brands, each ending with three ranked changes.
@@ -113,7 +111,6 @@ Two of the eight brands she approaches accept. A third asks for it free and she 
 - **Hiding that it was a pilot.** Say so. Readers forgive a pilot; they do not forgive discovering one.
 - **Unlimited limited places.** If the number is not real, it is fake scarcity. Set it by your capacity and keep to it.
 - **Claiming a team result as a solo win.** State your part. Vague credit collapses on the first reference check.
-- **Teardowns that mock.** Contempt for a possible client's peers does not signal expertise. Be fair and specific.
 
 ## Action Step
 

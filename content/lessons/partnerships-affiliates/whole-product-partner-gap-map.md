@@ -130,6 +130,5 @@ Take one target customer type. Write the steps between signing and result down t
 - [ ] Remove your partner page so buyers cannot compare
 - [ ] Build all forty integrations in-house over time
 - [x] Check whether your three complete the path for your chosen target customer, and add only what blocks deals
-- [ ] 
 
 **Why:** A whole product is complete for one specific buyer; integrations that buyer never needs do not close any gap.

@@ -24,7 +24,7 @@ A funnel drawing shows the path people take when they say yes at every step. Mos
 
 Dan Kennedy's direct-response teaching, set out in *No B.S. Direct Marketing*, treats follow-up as a rule rather than an option. A single mailing, ad or sales conversation is not a campaign. People are busy, distracted and undecided on the day your message arrives, so the marketer who contacts them again, in sequence, collects sales that the one-shot marketer paid to generate and then abandoned.
 
-The principle holds up well. Its limit is that it tells you *to* follow up, not *whom*, *about what*, or *when to stop*. In practice that produces one generic sequence that everybody on the list receives, whether they never opened the first email or were turned away at the door.
+Its limit is that it tells you *to* follow up, not *whom*, *about what*, or *when to stop*. In practice that produces one generic sequence that everybody on the list receives, whether they never opened the first email or were turned away at the door.
 
 ## The Upgrade
 
@@ -87,7 +87,7 @@ No row has all five cells. Coverage is 0 of 6.
 
 Closest to the money with real volume is the call that ended without a sale, so that row is built first. Channel: email, then one text because the owner already has permission from the booking form. First message, sent the same evening: a written summary of what was observed on the call, the one exercise to try this week, and a link to reserve a start date. A second message on day three asks whether the exercise helped. A third on day eight offers a single paid session as a smaller start. Stop condition: a purchase, any reply, or three messages.
 
-The missed-call row follows a week later: a text within ten minutes of the missed slot with a rebooking link, one email the next morning, then stop. The out-of-area row gets a single message with the lead-pulling guide and a suggestion to look for a certified trainer nearby. Coverage moves to 3 of 6 in a fortnight, with the unused-guide row next.
+The missed-call row follows a week later: a text within ten minutes of the missed slot with a rebooking link, one email the next morning, then stop. The out-of-area row gets a single message with the lead-pulling guide and a suggestion to look for a certified trainer nearby. Coverage moves to 3 of 6 in a fortnight.
 
 ## Common Mistakes
 

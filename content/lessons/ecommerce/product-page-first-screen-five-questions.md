@@ -22,9 +22,7 @@ Most visitors to a product page arrive on a phone, from an ad or a search result
 
 ## The Baseline
 
-In *Don't Make Me Think*, Steve Krug argues that people do not read web pages. They scan, grab the first thing that looks roughly right, and move on. They do not study how a page is organized, and they will not work to find out. His conclusion is that a page should be self-evident: someone glancing at it should understand what it is and what to do without stopping to puzzle anything out.
-
-Krug also champions cheap usability testing. Watching a handful of ordinary people try to use a page teaches you more than any amount of internal debate, because you can never again see your own page as a stranger does.
+In *Don't Make Me Think*, Steve Krug argues that people do not read web pages. They scan, grab the first thing that looks roughly right, and move on. They do not study how a page is organized, and they will not work to find out. His conclusion is that a page should be self-evident: someone glancing at it should understand what it is and what to do without stopping to puzzle anything out. He also champions cheap usability testing: watching a few ordinary people use a page teaches more than internal debate, because you cannot see your own page as a stranger does.
 
 ## The Upgrade
 
@@ -57,8 +55,6 @@ Total out of 10 per tester. Run it with three testers.
 Any question scoring 0 with two of three testers is the first thing you fix.
 ```
 
-Five seconds is deliberately harsh. A real visitor may give you longer, but the test shows what a scanning eye catches first, which is exactly what Krug says you cannot judge for yourself.
-
 ### The proof metric
 
 A test with three people tells you what to fix, not whether the fix worked. For that, track **add-to-cart rate**: sessions with an add to cart on that product, divided by sessions that viewed the product page. It responds to the product page more directly than overall conversion does, because checkout problems do not muddy it.
@@ -88,12 +84,11 @@ The rebuild:
 - **Buy area:** "$129, free delivery. Arrives in 3 to 5 working days. 60-day returns, even if ridden."
 - The promotion bar shrinks to one line.
 
-Three new testers average 9 out of 10. Over the following four weeks, phone add-to-cart rate moves from 4.1 percent to 5.3 percent on a similar traffic mix, completed orders rise with it, and the return rate holds steady. Nothing about the bike, the price or the terms changed. The terms were already generous; they were simply one tap away from where the decision gets made.
+Three new testers average 9 out of 10. Over the following four weeks, phone add-to-cart rate moves from 4.1 percent to 5.3 percent on a similar traffic mix, completed orders rise with it, and the return rate holds steady. The bike, the price and the terms never changed; the terms had simply been one tap away from the decision.
 
 ## Common Mistakes
 
 - **Testing with your team or your regulars.** They already know the answers. Use people who have never seen the store.
-- **Answering the questions on desktop only.** Check the smallest phone you can find, because that screen cuts off earliest.
 - **Putting the answers in tabs or accordions.** A closed accordion counts as unanswered. Put the one-line version in the open and the detail behind it.
 - **Writing a vague fit line.** "For everyone" answers nothing. Name an age, a size, a skill level or a situation, and accept that it will tell some visitors the product is not for them.
 - **Stating delivery promises you cannot keep.** An arrival estimate is a commitment. Show the range you actually hit, and update it in busy periods.

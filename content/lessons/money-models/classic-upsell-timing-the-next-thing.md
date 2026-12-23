@@ -25,7 +25,7 @@ An upsell is accepted when the buyer can already feel the problem it solves. Off
 
 In *$100M Money Models*, Alex Hormozi describes the classic upsell as offering the thing a customer needs in order to get full use of what they have just bought. The first purchase solves one problem and exposes the next one, and the upsell is the answer to that next one. A person who buys a tent now needs something to sleep on.
 
-Retail has worked this way for a long time under the name suggestive selling: the person at the counter names one relevant addition while your wallet is still open. It works because the customer is already in a buying frame of mind, the addition is small next to what they just committed to, and nobody has to find them again later.
+Retail has worked this way for a long time under the name suggestive selling: the person at the counter names one relevant addition while your wallet is still open.
 
 Both versions are sound. Both also assume the next problem is visible at the till.
 
@@ -44,8 +44,6 @@ Often it is not. Some needs are obvious the second you buy. Others only become r
 
 For each candidate, finish this sentence in the customer's words: *"I first notice I need this when ___."* Then place the upsell at the earliest moment where that sentence is already true for most buyers. If you have to explain a problem the buyer has not yet had, you are too early.
 
-The test is the buyer's experience, not your convenience. Checkout is convenient for you. It is the right moment only for moment-1 needs.
-
 ### The metric and the move-before-drop rule
 
 Track **take rate by moment**: the number of customers who accepted the upsell divided by the number who were actually offered it at that moment. Count offers, not customers in total, or a moment that staff skip will look like a moment that fails.
@@ -59,8 +57,6 @@ If an upsell has a low take rate at its current moment:
   3. Drop it only if it has failed at every moment where its problem
      could plausibly be visible.
 ```
-
-A low take rate at checkout tells you the timing was wrong at least as often as it tells you the product was wrong. Moving it costs nothing and separates the two.
 
 ## How to Apply It
 
@@ -91,7 +87,6 @@ Over the next 200 newcomers, 150 are seen finishing a route and offered the cour
 - **Measuring take rate against all customers.** Divide by offers made at that moment so you can tell bad timing from offers that were never made.
 - **Dropping an upsell after one failed placement.** Move it one moment later first.
 - **Using triggers you cannot see.** "When they are happy" is not a trigger. Pick an event your team or system can observe.
-- **Offering at a win you manufactured.** The win has to be the customer's real result, otherwise the offer feels staged and trust drops.
 
 ## Action Step
 

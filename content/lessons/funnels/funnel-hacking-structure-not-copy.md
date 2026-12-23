@@ -24,13 +24,13 @@ A competitor's funnel shows you what they chose to build. It does not show you w
 
 Russell Brunson popularized funnel hacking in *DotCom Secrets*. The practice is to go through a competitor's funnel as a customer would: click the ad, opt in, read the emails, look at each offer in the order it is presented, and note how the pieces fit together. His argument is practical. Someone in your market has already spent money working out a sequence of steps, so study that sequence before you design from a blank page.
 
-The valuable part is the attention to structure: how many steps there are, what each one asks for, what price appears where, and what happens after a yes or a no. Those are decisions you would otherwise have to guess at.
+The valuable part is the attention to structure: how many steps there are, what each asks for, what price appears where, and what follows a yes or a no.
 
 ## The Upgrade
 
 Two blind spots turn careless funnel hacking into expensive imitation.
 
-**Blind spot 1: you cannot see their numbers.** A funnel that has run for a year looks like a winner. It might be. It might also lose money on the front end and be paid for by a back-end product, a sales team, investor funding or a brand built elsewhere. It may simply not have been reviewed. Long life is weak evidence, and what suits their audience and prices may not suit yours.
+**Blind spot 1: you cannot see their numbers.** A funnel that has run for a year looks like a winner. It might be. It might also lose money on the front end and be paid for by a back-end product, a sales team, investor funding or a brand built elsewhere. Long life is weak evidence, and what suits their audience may not suit yours.
 
 **Blind spot 2: the copy is not yours to take.** Lifting a competitor's wording, images or page design is an ethical problem and can be a legal one, with rules that differ by country. It is also poor marketing. Buyers who compare options see two businesses saying the same thing, and copy written for another company's customers and proof will not match yours.
 
@@ -60,8 +60,6 @@ A hypothesis is only worth building if your buyers show the same need. Go back t
 | Several buyers did or asked for something similar | Build a test version, in your own words |
 | No sign either way | Park it; ask about it in your next customer conversations |
 | Buyers did the opposite or never raised it | Drop it, however polished the competitor's version looks |
-
-A second, weaker signal is repetition. A structure used by several unrelated competitors is more likely to reflect something real about the market than one company's quirk. It still needs the timeline check.
 
 ### Staying on the right side of the line
 
@@ -95,7 +93,6 @@ Two hypotheses pass. The owner does not copy the quiz or its wording. She adds a
 - **Reading longevity as profit.** You cannot see the numbers. Treat every step as a hypothesis.
 - **Copying sentences, layouts or images.** Record the job and the belief, then write from your own customers' language.
 - **Cloning the whole funnel.** Test one structural change at a time so you can tell what made the difference.
-- **Skipping the timeline check.** A step built for their buyers may answer a question yours never ask.
 - **Studying only direct competitors.** Everyone in a market copying each other converges. Look at one funnel from another field selling at a similar price.
 
 ## Action Step

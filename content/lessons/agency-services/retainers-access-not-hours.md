@@ -90,7 +90,6 @@ Total recurring revenue rises from $9,000 to $10,800, but the larger change is t
 - **Letting anyone at the client message you.** Unlimited contacts turn access into a help desk. Name the people.
 - **Allowing unused capacity to roll over.** It builds a liability. Capacity expires at the end of each period.
 - **Skipping the review because the client seems happy.** Silence before renewal usually means they have stopped noticing the value.
-- **Using one price for three models.** The same fee will be too high for one client and too low for another.
 
 ## Action Step
 

@@ -89,7 +89,6 @@ She changes the design. Each report now ranks findings by estimated cost per mon
 - **Crediting the fee against the project by default.** It tells the client the diagnostic had no value of its own. If you credit it at all, do so as a deliberate choice and say why.
 - **Delivering forty findings.** A long list feels thorough and leaves the client unable to fund anything. Rank them and name the first.
 - **Celebrating a perfect conversion rate.** Treat it as a prompt to audit your reports for a single repeated prescription.
-- **Selling it to anyone who asks.** A diagnostic for a prospect far below your minimum engagement can only end in an awkward readout.
 
 ## Action Step
 

@@ -22,7 +22,7 @@ Proof is lost at the start of an engagement, not the end. If nobody wrote down w
 
 ## The Baseline
 
-In *Million Dollar Consulting*, Alan Weiss teaches consultants to reach agreement with the buyer on three things before a proposal is written: the **objectives** (the business outcomes the project should achieve), the **measures of success** (how both sides will know the objectives are being met) and the **value** of meeting them. His purpose is commercial. Once outcomes and measures are agreed, the fee can be set against value instead of time, and the project has a clear finish line.
+In *Million Dollar Consulting*, Alan Weiss teaches consultants to reach agreement with the buyer on three things before a proposal is written: the **objectives** (the business outcomes the project should achieve), the **measures of success** (how both sides will know the objectives are being met) and the **value** of meeting them. His purpose is commercial: once outcomes and measures are agreed, the fee can be set against value instead of time.
 
 The measures do a second job that Weiss's framing does not focus on. Each agreed measure is a future line in a case study, provided someone records its starting value and comes back to check it.
 
@@ -101,7 +101,7 @@ If yield is low, check which part failed: no baseline, no check-in, or no permis
 
 ## Worked Example
 
-*Hypothetical practice; numbers are illustrative.* Marlow Advisory coaches newly promoted engineering directors at mid-sized software companies. Eleven engagements were completed last year and two produced anything publishable: a proof yield of 18 percent. Clients were happy; nothing had been recorded, and most employers would not allow names.
+*Hypothetical practice; numbers are illustrative.* Marlow Advisory coaches newly promoted engineering directors at mid-sized software companies. Eleven engagements were completed last year and two produced anything publishable: a proof yield of 18 percent. Nothing had been recorded, and most employers would not allow names.
 
 For a new six-month engagement with a director and her sponsor, the chief technology officer, Marlow runs the pipeline. The agreed objective is that the director's team ships planned work without the sponsor stepping in. Direct measurement of leadership is not possible, so Fallback A applies. The snapshot records two proxies from the last quarter: the sponsor was pulled into nine team-level decisions, and four of twelve planned items shipped on schedule. It also records the sponsor's own description of the situation and one outside factor, a hiring freeze.
 

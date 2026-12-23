@@ -112,7 +112,6 @@ After two quarters with the gate, Longhaul has sent 9 proposals instead of its u
 
 - **Treating a manager's enthusiasm as agreement.** Only the economic buyer can pass items 1 to 5.
 - **Putting the fee in writing first.** A number seen cold is judged without context. Say the range aloud beforehand.
-- **Padding the page with credentials.** If they still need convincing, the gate has not passed. Go back to conversation.
 - **Paraphrasing the buyer into your jargon.** Their wording is the proof you listened. Keep it.
 - **Sending with no next step booked.** A proposal without a follow-up date drifts. Set the call before you send.
 

@@ -92,8 +92,6 @@ The client picks the extended plan, because old project versions matter to archi
 
 After three months the log shows 40 reviews. Backup was prescribed 14 times, laptop encryption 11, staff security training 9, and "nothing right now" 6. No option dominates. Twenty-seven of the 34 clients given a prescription bought. One later cancelled an add-on, and she reads that cancellation note before changing anything.
 
-If the log had shown backup prescribed 38 times out of 40, the fix would not be a better script. It would be either making backup part of the core service or sharpening the questions that separate who needs it.
-
 ## Common Mistakes
 
 - **Unselling things nobody would have bought.** The unsell must give up something plausible, or it earns no trust.

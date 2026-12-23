@@ -1,0 +1,202 @@
+/*
+ * Design tokens.
+ *
+ * Every colour, radius, shadow and duration in the product comes from the variables below.
+ * A theme is selected with `data-theme="light" | "dark"` on <html> (set by /theme-init.js and
+ * src/lib/theme.tsx) or on any subtree (see ThemeScope in src/ui), so both themes can render side by side.
+ *
+ * Palette: warm paper neutrals and deep ink, the brand indigo (BRAND.themeColor, #4f46e5) for action,
+ * and an ember accent for energy: streaks, XP, highlights.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --canvas: #faf8f4;
+  --wash: #f3efe8;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --sunken: #efeae1;
+  --inverse: #17152b;
+
+  /* Text */
+  --fg: #17152b;
+  --muted: #55526b;
+  --faint: #696680;
+  --on-inverse: #f6f4fb;
+
+  /* Lines */
+  --line: #e7e2d8;
+  --line-strong: #cbc5b8;
+
+  /* Brand (indigo) */
+  --brand: #4f46e5;
+  --brand-hover: #4338ca;
+  --brand-active: #3730a3;
+  --on-brand: #ffffff;
+  --brand-soft: #ecebfd;
+  --brand-text: #4338ca;
+
+  /* Accent (ember) */
+  --accent: #d5401a;
+  --accent-hover: #bd3513;
+  --on-accent: #ffffff;
+  --accent-soft: #fdece5;
+  --accent-text: #ad330f;
+
+  /* Status */
+  --success: #137a55;
+  --on-success: #ffffff;
+  --success-soft: #e1f3ea;
+  --success-text: #0e6245;
+
+  --warning: #a56200;
+  --on-warning: #ffffff;
+  --warning-soft: #fcf0d4;
+  --warning-text: #7f4c00;
+
+  --danger: #c9302c;
+  --danger-hover: #ae2622;
+  --on-danger: #ffffff;
+  --danger-soft: #fde9e7;
+  --danger-text: #a82521;
+
+  --info: #2563a8;
+  --info-soft: #e3eefb;
+  --info-text: #1d4f8a;
+
+  --gold: #d99a0b;
+  --gold-soft: #fbf1d3;
+  --gold-text: #7d5700;
+
+  /* Data visualisation: six categorical hues that hold up in both themes */
+  --viz-1: #4f46e5;
+  --viz-2: #d5401a;
+  --viz-3: #137a55;
+  --viz-4: #a56200;
+  --viz-5: #a12c7f;
+  --viz-6: #1d7c98;
+
+  --ring: #4f46e5;
+  --overlay: rgb(23 21 43 / 0.52);
+
+  /* Elevation */
+  --elev-1: 0 1px 2px rgb(23 21 43 / 0.06), 0 1px 1px rgb(23 21 43 / 0.04);
+  --elev-2: 0 2px 4px -1px rgb(23 21 43 / 0.06), 0 8px 18px -6px rgb(23 21 43 / 0.12);
+  --elev-3: 0 4px 8px -2px rgb(23 21 43 / 0.07), 0 16px 32px -10px rgb(23 21 43 / 0.18);
+  --elev-4: 0 10px 20px -8px rgb(23 21 43 / 0.14), 0 32px 64px -16px rgb(23 21 43 / 0.32);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --canvas: #0f0e17;
+  --wash: #14131f;
+  --surface: #1a1929;
+  --raised: #222136;
+  --sunken: #0a0910;
+  --inverse: #f1eff8;
+
+  --fg: #f1eff8;
+  --muted: #aeabc3;
+  --faint: #8d8aa6;
+  --on-inverse: #17152b;
+
+  --line: #2b2a42;
+  --line-strong: #434162;
+
+  --brand: #574eec;
+  --brand-hover: #625af0;
+  --brand-active: #4f46e5;
+  --on-brand: #ffffff;
+  --brand-soft: #25234d;
+  --brand-text: #b3afff;
+
+  --accent: #ff6a3d;
+  --accent-hover: #ff8259;
+  --on-accent: #1d0c05;
+  --accent-soft: #3a1c12;
+  --accent-text: #ff9372;
+
+  --success: #2fb884;
+  --on-success: #04170f;
+  --success-soft: #11301f;
+  --success-text: #62d8a8;
+
+  --warning: #f0a92e;
+  --on-warning: #1c1202;
+  --warning-soft: #33250b;
+  --warning-text: #f5c066;
+
+  --danger: #e5534d;
+  --danger-hover: #ec6c66;
+  --on-danger: #1c0505;
+  --danger-soft: #3a1616;
+  --danger-text: #ff938d;
+
+  --info: #5a9de6;
+  --info-soft: #14263d;
+  --info-text: #8fc0f5;
+
+  --gold: #f2bd3c;
+  --gold-soft: #33280b;
+  --gold-text: #f6cf6e;
+
+  --viz-1: #8e88ff;
+  --viz-2: #ff7a52;
+  --viz-3: #3cc892;
+  --viz-4: #f0a92e;
+  --viz-5: #e072bd;
+  --viz-6: #4fc0dd;
+
+  --ring: #9d98ff;
+  --overlay: rgb(4 3 10 / 0.68);
+
+  --elev-1: 0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.03);
+  --elev-2: 0 2px 4px -1px rgb(0 0 0 / 0.4), 0 8px 18px -6px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --elev-3: 0 4px 8px -2px rgb(0 0 0 / 0.45), 0 16px 32px -10px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --elev-4: 0 10px 20px -8px rgb(0 0 0 / 0.5), 0 32px 64px -16px rgb(0 0 0 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+:root {
+  /* Typography */
+  --font-display-stack: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-sans-stack:
+    'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono-stack: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasis: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  /* Shell geometry, shared by the app shell and by full-bleed feature pages */
+  --shell-sidebar-w: 16.5rem;
+  --shell-topbar-h: 3.5rem;
+  --shell-tabbar-h: 3.75rem;
+  --page-gutter: 1rem;
+  --page-max: 72rem;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --page-gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --shell-topbar-h: 4rem;
+    --page-gutter: 2.5rem;
+  }
+}

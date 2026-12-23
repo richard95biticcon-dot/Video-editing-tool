@@ -24,7 +24,7 @@ A specification tells a shopper what a product is. They are trying to work out w
 
 Joseph Sugarman sold gadgets by mail order through his company JS&A, using long print ads that read like a letter from an enthusiast. In *The Adweek Copywriting Handbook* he teaches that you do not sell the product; you sell the concept behind it. A pair of sunglasses is an object. Seeing more sharply and comfortably in bright light is a concept, and the concept is what the reader buys.
 
-He was also a firm believer in learning the product thoroughly before writing a word. His best angles came from understanding how a thing was made and what it did that others did not. And he insisted that technical details have a job: they are the evidence that makes the concept believable.
+He also believed in learning the product thoroughly before writing a word, and he gave technical details a job: they are the evidence that makes the concept believable.
 
 ## The Upgrade
 
@@ -54,7 +54,7 @@ Fluent, generic product copy is now free. Any AI tool will turn a spec sheet int
 
 So every description must contain **at least one detail that only someone who has handled the product would know**: how it feels, sounds, wears, fits, or behaves in the third week. Then run the **swap test**: paste the description onto a rival product. Any sentence that still reads as true there is not earning its place. Rewrite it or cut it.
 
-Using AI to draft is fine. Feed it your own notes from handling the product and keep the layers. What it cannot supply is the observation.
+Drafting with AI is fine, as long as you feed it your own notes. It cannot supply the observation.
 
 ## How to Apply It
 
@@ -95,7 +95,6 @@ The rounded spine is the handled detail. It appears on no spec sheet, a competit
 - **Cutting the specs to look clean.** The detail-seeker leaves when a dimension is missing. Collapse layer 3; never delete it.
 - **Benefits with no proof attached.** If a bullet has no "because", either find the spec or drop the claim.
 - **Publishing the AI draft unchanged.** Check every claim against the actual product. A fluent sentence about a feature the product does not have is a false claim, and it becomes a return.
-- **Inventing the handled detail.** It must be something you observed. If you have not handled the product, borrow one and do so before writing.
 
 ## Action Step
 

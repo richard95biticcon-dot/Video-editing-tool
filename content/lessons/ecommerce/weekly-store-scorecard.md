@@ -19,8 +19,7 @@ updated: "2026-12"
 ## The Core Idea
 
 Your store platform, ad accounts and email tool each offer dozens of charts, and none of them tells you what to do
-on Monday. A weekly scorecard replaces them with nine numbers on one page and a rule for reading them. The output of
-the review is not a report. It is one decision.
+on Monday. A weekly scorecard replaces them with nine numbers on one page and a rule for reading them. The review ends in one decision, not a report.
 
 ## The Baseline
 
@@ -58,8 +57,7 @@ FLAG a number only when it falls outside its own eight-week range.
 Inside the range = normal noise. Do nothing.
 ```
 
-This stops the most common waste of a weekly review: explaining a change that is ordinary week-to-week wobble. For
-planned events such as a sale, note the event beside the number so the range stays honest.
+This stops the most common waste of a weekly review: explaining a change that is ordinary week-to-week wobble.
 
 ### If this moves, check that
 
@@ -122,14 +120,11 @@ down. Reading from the bottom gives a different answer. In-stock rate is 73%: fo
 unavailable, including size medium in two colors, the best-selling size. Sessions are normal, so ads are still
 delivering visitors. They are landing on a product many of them cannot buy in their size.
 
-That one cause explains the other three flags. Returning orders are steady because repeat buyers mostly purchase
-leads and collars.
+That one cause explains the other three flags.
 
 The decision sentence: "This week we will point harness ads only at in-stock colors, add a notify-me sign-up to
 the sold-out sizes and expedite the open purchase order, because in-stock rate on heroes fell outside its range.
 We will know it worked when conversion rate returns to at least 1.9% by the review in two weeks."
-
-No ad creative was changed and no budget was cut, which is where the review would have gone without the reading order.
 
 ## Common Mistakes
 

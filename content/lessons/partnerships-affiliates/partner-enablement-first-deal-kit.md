@@ -92,7 +92,6 @@ After 90 days, four of the six have closed a deal, and the median time to first 
 - **Counting logins and downloads.** They measure curiosity. Count deals and days.
 - **Handing over the kit and disappearing.** Without the co-sold deal, the kit is another unread document.
 - **Taking over the client relationship during co-selling.** Run the product part, then hand back. The partner must leave the room looking stronger to their client.
-- **Never editing the kit.** If it has not changed after five co-sold calls, nobody is doing the debrief.
 
 ## Action Step
 

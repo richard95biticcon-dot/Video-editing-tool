@@ -24,7 +24,7 @@ A money model is built like a wall: each course has to set before the next one g
 
 In *$100M Money Models*, Alex Hormozi argues that the sequence should be assembled in stages. First you get customers reliably, because nothing downstream can be tested without a steady flow of buyers. Then you add the offers that raise what each buyer is worth, and you stabilise each one before starting on the next.
 
-The reasoning is sound. Every offer you add needs a script or a page, a delivery process and somebody's attention. Four half-built offers produce less cash than one that runs properly, and the team learns nothing from the mess.
+The reasoning is sound. Every offer needs a script or a page, a delivery process and somebody's attention, and four half-built offers produce less cash than one that runs properly.
 
 ## The Upgrade
 
@@ -95,7 +95,6 @@ The log shows a single entry in that period: the offer email moved from week one
 - **Launching the whole sequence at once.** You get four untested offers and no way to assign blame. Build the earliest unproven one.
 - **Declaring victory on the first ten buyers.** Early buyers are your warmest. Wait for the second half of the sample.
 - **Setting the gate after seeing the data.** Any result can be made to pass. Write the card before launch.
-- **Changing price and script mid-gate.** Log it, and restart the sample from the date of the change.
 - **Applying the continuity exception to a one-time need.** A subscription wrapped around something people need once produces quick cancellations.
 
 ## Action Step

@@ -24,11 +24,11 @@ By the time a buyer agrees to a call, they have usually formed a view of you fro
 
 In *Sales Pitch*, April Dunford turns positioning into a conversation with two parts.
 
-**The setup** comes before your product is mentioned in any detail. You share an insight about the problem that your company understands well. You lay out the different approaches a buyer could take and what each is good and bad at. From that, you describe what an ideal solution would need to do. Done properly, the buyer agrees with the criteria before hearing that you meet them.
+**The setup** comes before your product is mentioned in any detail. You share an insight about the problem that your company understands well. You lay out the different approaches a buyer could take and what each is good and bad at. From that, you describe what an ideal solution would need to do.
 
 **The follow-through** then introduces the product and its category, walks through the differentiated value, backs it with proof, deals with the objections that commonly go unspoken, and ends with a clear next step.
 
-Dunford's argument for this shape is that buyers are often more afraid of choosing badly than of missing out. A seller who helps them understand the whole field, including where rivals are a sensible choice, reduces that fear. A feature tour does not.
+Dunford's argument for this shape is that buyers are often more afraid of choosing badly than of missing out. A seller who helps them understand the whole field, including where rivals are a sensible choice, reduces that fear.
 
 ## The Upgrade
 
@@ -69,8 +69,6 @@ For the last row, ask two or three assistants the questions a buyer would ask, s
 3. **Outdated third-party descriptions.** Reply in the thread with a correction, stating plainly that you work for the company. Ask recent customers for honest reviews and tell them what you are trying to clarify, without supplying wording or offering rewards for positive ones.
 4. **Every P**, starting with the surface buyers see earliest.
 
-Rerun the audit a couple of months later. Third-party and AI surfaces lag behind your own.
-
 ## How to Apply It
 
 1. **Write the pitch as eight short lines:** insight, approaches, ideal criteria, introduction, value, proof, objections, ask.
@@ -94,7 +92,7 @@ The audit finds:
 
 The fixes follow the order. The deck's setup becomes a public page comparing three approaches: a general agency (fine for marketing copy, risky for submissions), in-house bilingual staff (knows the product, lacks capacity and review), and a specialist regulatory partner. The page states that a general agency is the right choice for a brochure. The homepage headline names the category. The directory profile is rewritten. A team member replies in the old thread, discloses their role, and explains what the company now does. Four recent clients are asked for candid reviews.
 
-Two months on, the grid shows M across owned surfaces and the directory. One assistant now mentions regulatory work; the other has not changed. The team notes it and keeps publishing consistent material.
+Two months on, the grid shows M across owned surfaces and the directory. One assistant now mentions regulatory work; the other has not changed.
 
 ## Common Mistakes
 

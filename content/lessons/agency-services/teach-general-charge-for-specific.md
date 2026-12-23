@@ -23,11 +23,11 @@ Two respected pieces of advice pull in opposite directions: give your best knowl
 
 ## The Baseline
 
-In *$100M Leads*, Alex Hormozi argues for generosity in content. His reasoning is that free material builds goodwill and demonstrates competence, and that most people who learn how something is done still prefer to pay for someone to do it, or to help them do it. Holding back your good ideas mostly makes your marketing weaker.
+In *$100M Leads*, Alex Hormozi argues for generosity in content. His reasoning is that free material builds goodwill and demonstrates competence, and that most people who learn how something is done still prefer to pay for help doing it.
 
-In *The Win Without Pitching Manifesto*, Blair Enns takes a stance that sounds like the reverse. One of his twelve proclamations is that the firm will not solve problems before it is paid. His target is the speculative pitch and the free strategy session, where an expert hands a prospect the thinking in the hope of winning the doing. He argues this devalues the thinking and trains the client to see the firm as a vendor auditioning for work.
+In *The Win Without Pitching Manifesto*, Blair Enns takes a stance that sounds like the reverse. One of his twelve proclamations is that the firm will not solve problems before it is paid. His target is the speculative pitch and the free strategy session, where an expert hands a prospect the thinking in the hope of winning the doing. He argues this devalues the thinking and casts the firm as a vendor auditioning for work.
 
-Read carelessly, a consultant ends up either hoarding everything or answering every "quick question" with an hour of unpaid strategy. Neither author recommends that. Hormozi is writing about content made for an audience. Enns is writing about a specific prospect's specific problem.
+The two are not in conflict. Hormozi is writing about content made for an audience. Enns is writing about a specific prospect's specific problem.
 
 ## The Upgrade
 
@@ -49,7 +49,7 @@ When someone asks for free input, run these before you answer:
 2. **Do I need their numbers, documents or history to answer well?** If yes, it is Diagnose. Name the paid diagnostic.
 3. **Would my answer tell them what to do first, second and third?** If yes, it is Prescribe. It belongs in an engagement.
 
-The first "yes" from the top decides. Most "pick your brain" requests start as question one and slide into question two within ten minutes. The moment you hear yourself ask "what does your current setup look like?", you have crossed the line.
+The first "yes" from the top decides. Most "pick your brain" requests start as question one and slide into question two within minutes.
 
 ### The redirect script
 
@@ -65,22 +65,20 @@ leave with [named deliverable], which is yours to use with us or anyone else.
 Want me to send the details?
 ```
 
-The script works because it gives something true first, explains the boundary as protection for them and not for you, and offers a clear next step. There is no pretence here: a guess without their data really is a worse answer.
-
 Two limits keep this honest. Teach-class content must be good enough to act on, not a teaser that withholds the point. And a short qualifying call to learn whether you can help is still free. On that call you ask questions and do not hand out answers.
 
 ## How to Apply It
 
 1. **Inventory your knowledge.** List 15 things you routinely explain to clients, one line each.
 2. **Tag each T, D or P** using the three questions.
-3. **Publish from the T column.** Pick the three T items you explain most often and schedule them as content. These are your strongest free material because clients already ask for them.
+3. **Publish from the T column.** Schedule the three T items you explain most often as content.
 4. **Check your D column against your offers.** If you have D items and no paid diagnostic to route them to, that is the gap to fix (see the lesson "The Paid Diagnostic: Get Paid to Find the Problem Before You Propose the Fix").
 5. **Audit for leaks.** Look at your last five sales conversations and proposals. Mark any place you gave a P-class answer before a signed agreement.
 6. **Save the script** where you answer messages, with your diagnostic's name, fee and deliverable filled in.
 
 ## Worked Example
 
-*Hypothetical practice; figures are illustrative.* Dara Whitlow runs Fernhollow Finance, a fractional finance practice serving independent restaurant groups with three to ten locations. She gets two or three "can I buy you a coffee and ask about our numbers" requests a month, each costing about 90 minutes, and few turn into clients.
+*Hypothetical practice; figures are illustrative.* Dara Whitlow runs Fernhollow Finance, a fractional finance practice serving independent restaurant groups with three to ten locations. She gets two or three "coffee to ask about our numbers" requests a month, each costing about 90 minutes.
 
 She inventories 15 things she explains and tags them:
 
@@ -97,7 +95,6 @@ The next coffee request comes from an owner with six sites. She replies with the
 - **Publishing teasers.** A post that says there are five causes and names none teaches nothing. Give the full principle; the specifics are what you sell.
 - **Treating every question as a threat.** Refusing to answer T-class questions makes you look insecure. Answer those generously and quickly.
 - **Diagnosing in the discovery call.** Asking for their numbers and then interpreting them live is unpaid diagnosis. Collect only what you need to qualify.
-- **Putting the prescription in the proposal.** A proposal should confirm outcomes, scope and fee. A step-by-step plan is deliverable work.
 - **Having no paid step to point to.** A boundary without an offer sounds like a brush-off. Build the diagnostic before you need the script.
 
 ## Action Step

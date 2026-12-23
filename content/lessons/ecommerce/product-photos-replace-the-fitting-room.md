@@ -22,9 +22,7 @@ In a shop, people settle their doubts with their hands. Online, the image galler
 
 ## The Baseline
 
-Paco Underhill built a research practice on watching what shoppers actually do in stores, and reported what he found in *Why We Buy*. One of his most consistent observations is that people want to experience a product through their senses before they commit to it. They pick it up, feel the fabric, check the weight, try it on, open it, hold it against something they already own. Stores that make this easy, with open displays, testers, fitting rooms and stock within reach, tend to sell more than stores that keep products sealed or behind a counter.
-
-The lesson for physical retail is to remove whatever stands between the shopper and the product.
+Paco Underhill built a research practice on watching what shoppers actually do in stores, and reported what he found in *Why We Buy*. One of his most consistent observations is that people want to experience a product through their senses before they commit to it. They pick it up, feel the fabric, check the weight, try it on, open it, hold it against something they already own. Stores that make this easy, with open displays, testers and fitting rooms, tend to sell more than stores that keep products sealed or behind a counter.
 
 ## The Upgrade
 
@@ -43,11 +41,7 @@ Underhill was describing aisles and shelves. Online, the barrier cannot be remov
 
 Add a **demonstration video** of roughly 15 to 30 seconds that shows the one thing a still image cannot: movement. How it opens, folds, pours, drapes, fastens or sounds. No introduction, no logo sequence, understandable with the sound off.
 
-Order matters less than coverage, with one exception: the hero goes first because it also appears in collection pages, ads and search results.
-
 ### The measurement: returns are a gallery audit
-
-Underhill could watch shoppers put a product back on the shelf. You get something almost as useful, later and at a cost: the return.
 
 Tag every return and refund with a reason, using the customer's own words where you have them. Then apply one rule: **every "not what I expected" is a missing or misleading image until proved otherwise.**
 
@@ -71,8 +65,7 @@ One line not to cross: images must show the product a customer will receive. Hea
 3. **Read the last 20 to 30 return reasons and pre-sale questions** for that product. Tag each with the shot number it points to.
 4. **Shoot the gaps first.** A phone, window light and a plain backdrop are enough for scale, texture and box-contents shots. Keep colour consistent across images.
 5. **Record the demo video** in one take showing the single most useful movement.
-6. **Add a short caption** to any image where a number helps, such as a height or a dimension.
-7. **Review returns again after 60 to 90 days** and compare the share with expectation reasons.
+6. **Review returns again after 60 to 90 days** and compare the share with expectation reasons.
 
 ## Worked Example
 
@@ -96,14 +89,13 @@ The new gallery keeps one styled room image as the in-use shot and adds:
 - **Comparison:** both colours side by side in the same daylight, next to a sheet of white paper for reference.
 - **Video:** 20 seconds of the rug being unrolled and walked on, showing how flat it lies.
 
-Over the next quarter, returns citing size or colour become a small minority of Harrow returns, and underlay add-on orders rise because buyers now know they need one.
+Over the next quarter, returns citing size or colour become a small minority of Harrow returns.
 
 ## Common Mistakes
 
 - **Six versions of the same angle.** Variety of viewpoint is not coverage. Check each image against a question.
 - **Only lifestyle photography.** Styled scenes sell the mood and hide size, colour and construction. Keep one or two and add the plain shots.
 - **Scale shown against an unfamiliar prop.** Use a hand, a person, a door, a standard mug or a common phone. Add dimensions in a caption as well.
-- **Relying on supplier images.** They are often shared with other sellers and may not match the batch you stock. Shoot your own product.
 - **Logging returns as "other".** A reason you cannot read is a lesson you paid for and threw away. Make the reason field required, with a free-text line.
 
 ## Action Step

@@ -24,7 +24,7 @@ A funnel type is not a style choice. It is the answer to one question: how much 
 
 In *DotCom Secrets*, Russell Brunson arranges a business's offers on a **value ladder**: low-priced or free offers at the front, higher-priced ones further up. His point about funnels follows from that. Each rung needs a different kind of funnel. At the front, lead funnels trade something useful for contact details. In the middle, presentation funnels, such as a long sales page, a video sales letter or a webinar, do the explaining a mid-priced offer needs. At the back, application funnels put a person on a call before a high-priced offer is made.
 
-The durable lesson is that funnel length should rise with the size of the commitment. Nobody needs a 60-minute presentation to buy a $15 item, and almost nobody buys a $15,000 service from a single page.
+Funnel length should rise with the size of the commitment. Nobody needs a 60-minute presentation to buy a $15 item, and almost nobody buys a $15,000 service from a single page.
 
 ## The Upgrade
 
@@ -57,7 +57,7 @@ Then read the table.
 - **2-3 missing:** a page plus a sequence, or a presentation.
 - **4-5 missing, or the fourth belief depends on their specifics:** a trial or a conversation.
 
-If the table and the count disagree, build the shorter option first. Adding a step later is easy. Discovering that half your funnel was unnecessary is not, because you never see the buyers it lost.
+If the table and the count disagree, build the shorter option first. A missing step shows up in questions and refunds; buyers lost to an unneeded step are never seen.
 
 ## How to Apply It
 
@@ -81,7 +81,7 @@ If the table and the count disagree, build the shorter option first. Adding a st
 
 The table says: lead funnel into trial. The belief count agrees. Searchers already believe the problem matters and that software can solve it. They are missing three beliefs: credibility, fit with their records, and price. A trial with a guided import answers the fit question directly, which no webinar could.
 
-So the funnel becomes: ad, a page offering a 14-day trial with records imported for them, a three-email sequence tied to trial milestones, and an upgrade page. The webinar is shelved. The founder records one warning number: if fewer than half of trial sign-ups complete the import, the trial is too hard and needs a setup call added.
+So the funnel becomes: ad, a page offering a 14-day trial with records imported for them, a three-email sequence tied to trial milestones, and an upgrade page. The webinar is shelved. The warning number: if fewer than half of trial sign-ups complete the import, a setup call gets added.
 
 ## Common Mistakes
 
@@ -89,7 +89,6 @@ So the funnel becomes: ad, a page offering a 14-day trial with records imported 
 - **Judging price by your own wallet.** Classify it by how your buyer pays, using what customers told you.
 - **One funnel for every source.** Your list and a cold audience sit in different columns. Give warm traffic the shorter path.
 - **Adding a call because calls close well.** A call is justified when the buyer's situation needs assessing, not as a default. Otherwise it caps sales at your calendar.
-- **Counting beliefs you wish were missing.** Use buyer questions as evidence. If nobody asks whether the category works, that belief is already there.
 
 ## Action Step
 

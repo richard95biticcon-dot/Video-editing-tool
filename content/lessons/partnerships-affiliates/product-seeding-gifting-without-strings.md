@@ -110,7 +110,6 @@ The five licensable creators receive the follow-up. Three accept a paid series, 
 
 - **Shipping without asking.** It wastes product and puts an obligation on someone who did not agree to one. Get the yes first.
 - **Chasing for posts.** "Just checking when you plan to share" converts a gift into an unpaid job. Check delivery only.
-- **Sending a list of talking points with a free parcel.** Requirements belong in a paid brief. With a gift, the note says thank you and nothing more.
 - **Reposting gifted content in ads without permission.** Tagging you is not a licence. Ask and pay.
 - **Dropping creators who posted mild criticism.** A balanced post is more believable than a rave, and the creator has shown they will not mislead their audience for you.
 

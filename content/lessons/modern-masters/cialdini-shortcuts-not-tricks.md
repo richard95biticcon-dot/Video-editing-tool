@@ -93,7 +93,6 @@ After the change, the owner watches two numbers: form starts per 1,000 visitors 
 - **Stacking all seven on one page.** More cues is not more persuasion. Pick the group that matches the state and stop.
 - **Diagnosing the buyer you wish you had.** Assign the state from questions and behaviour at that step, not from how good you think your brand is.
 - **Using scarcity to fix low trust.** Pressure on a stranger increases suspicion. Build the relationship first.
-- **Treating the state as fixed per person.** The same buyer is in a different state at each step; diagnose the step.
 - **Adding a cue that is not true.** A mismatched cue is wasted. A false cue is deception, and it costs you the relationship group for good.
 
 ## Action Step

@@ -26,7 +26,7 @@ April Dunford's method in *Obviously Awesome* has a precondition that is easy to
 
 A brand-new product does not have that group yet. Dunford's advice for this stage is to resist narrowing too soon. Keep the positioning broad enough to let different kinds of buyers try the product, watch which ones take to it most strongly, and tighten once a pattern of best-fit customers shows up.
 
-That is sound, and it is also brief. It leaves a founder with open questions: how loose, tested how, and how do I know the pattern is real?
+That is sound and brief. It leaves open how loose, tested how, and how you know the pattern is real.
 
 ## The Upgrade
 
@@ -70,7 +70,7 @@ Commit to one hypothesis when all three are true:
 
 If no hypothesis meets the rule after two rounds, do not pick the least bad one. Rewrite the weakest hypothesis using what the buyers said and run a third round.
 
-Be honest about what this is. Samples of 30 or 40 prospects give direction, not statistical certainty, and the thresholds are a discipline that keeps you from deciding on mood. That is still far better than a guess defended with confidence.
+Be honest about what this is. Samples of 30 or 40 prospects give direction, not statistical certainty, and the thresholds are a discipline that keeps you from deciding on mood.
 
 ### Step four: repositioning triggers
 

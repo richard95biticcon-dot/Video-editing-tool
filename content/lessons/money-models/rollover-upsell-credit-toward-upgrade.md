@@ -22,9 +22,9 @@ Money a customer has already spent with you can work as a down payment on someth
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi describes the rollover upsell as taking some or all of what a customer paid for an earlier purchase and applying it toward a bigger offer. The buyer hears that their earlier money still counts. The seller gets a larger sale from someone who has already shown they will pay and has already experienced the product.
+In *$100M Money Models*, Alex Hormozi describes the rollover upsell as taking some or all of what a customer paid for an earlier purchase and applying it toward a bigger offer. The buyer hears that their earlier money still counts. The seller gets a larger sale from a proven buyer.
 
-It is a strong tool because it reframes the price of the larger offer as the difference, and because it makes the first purchase feel like a safe way to begin. What it needs added is a set of limits, and a wider view of who should be offered it.
+What it needs added is a set of limits, and a wider view of who should be offered it.
 
 ## The Upgrade
 
@@ -90,12 +90,11 @@ Reminders go out when a student completes the final project and again on day 53.
 
 From 120 course buyers in one quarter, 15 upgrade inside the window: an upgrade rate of 12.5%. Net cash is 15 times $2,100, or $31,500, and gross profit after credit is $18,000.
 
-Two other cases come up. A student asks for a refund on day 10, saying she gets stuck with nobody to ask. Support confirms the refund is hers if she wants it, and offers the alternative of putting the $300 toward the mentored programme, where being stuck is what mentors are for. She takes the credit. A student from the previous year writes asking about the programme; his window closed long ago, so the founder offers a fresh 30-day credit as a returning-customer courtesy, and records it under a separate label so it does not blur the main upgrade rate.
+One other case comes up. A student asks for a refund on day 10, saying she gets stuck with nobody to ask. Support confirms the refund is hers if she wants it, and offers the alternative of putting the $300 toward the mentored programme, where being stuck is what mentors are for. She takes the credit.
 
 ## Common Mistakes
 
 - **Announcing the credit only at upgrade time.** State it at the first purchase so the window is a known term, not a surprise deadline.
-- **Letting the window slide.** A date that moves whenever someone asks is not a date. Make exceptions rare, written and for real reasons.
 - **Crediting more than was paid.** Cap at net cash received for that purchase.
 - **Skipping the profit check.** Run the formula with your real delivery cost before the credit appears anywhere.
 - **Using the credit to dodge a refund.** Offer it beside the refund, clearly, and process the refund without argument if that is their choice.

@@ -106,7 +106,6 @@ The creator needs 129 kits to match her quote, which is 0.59% of her median enga
 - **Checking the quote against follower count.** Followers do not watch; use median engaged views from analytics.
 - **Leaving the commission base undefined.** State whether it is calculated before or after discounts, refunds and shipping.
 - **Paying late.** A creator who waits 90 days for a fee will not make the second video. Pay the fixed part on delivery.
-- **Treating a high quote as an insult.** It may be fair for their time and still wrong for your margin. Reshape the deal or decline politely.
 
 ## Action Step
 

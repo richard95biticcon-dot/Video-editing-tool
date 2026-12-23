@@ -27,7 +27,7 @@ Alex Hormozi's anchor upsell in *$100M Money Models* is a sequencing move. You l
 
 Robert Cialdini's *Influence* explains the two forces underneath. The **contrast principle**: something seems smaller when it follows something larger. **Rejection-then-retreat**: when a person declines a large request and the asker moves to a smaller one, the move feels like a concession, and people tend to answer a concession with one of their own.
 
-Cialdini is clear that these forces work whether or not the first request was sincere. That is exactly why the technique needs a line drawn around it.
+Neither force depends on the first option being sincere, which is why the technique needs a line drawn around it.
 
 ## The Upgrade
 
@@ -89,13 +89,10 @@ Her presentation: "There are two ways we do this. Conservation framing uses glas
 
 Over the next 60 quotes: 11 choose conservation, 31 choose standard, 18 leave. Premium take rate is 11 of 60, about 18%, so the floor test is passed comfortably. Standard close rate is 31 of the 49 who did not choose premium, about 63%. Overall close rate is 42 of 60, or 70%, up from about half.
 
-Something else shows in the tally: 9 of the 11 premium buyers were framing originals. The "right for" sentence is doing the sorting, which is what an honest anchor should do.
-
 ## Common Mistakes
 
 - **Inventing a premium tier nobody can buy.** If you cannot deliver it this week, do not present it. Build it first.
 - **Dropping to the standard price only after a no.** Put both options on the table before asking.
-- **Padding the premium with filler** to justify the number. Add things a specific customer would pay for separately.
 - **Tracking only the standard close rate.** Without premium take rate you cannot tell an anchor from a prop.
 - **Pushing premium on customers it does not suit.** State who it is for and let the wrong fit choose standard without friction.
 

@@ -24,7 +24,7 @@ A signed payment plan is a promise, and your bank account only counts the part t
 
 Businesses that bill repeatedly have settled on a standard toolkit. The customer stores a payment method and agrees to automatic charges. When a charge fails, the system retries on a schedule instead of giving up. Messages go out around each charge and after each failure. The retry-and-remind process is commonly called **dunning**, an old credit term for requesting payment that is due.
 
-There is no single originator; it is accumulated practice in subscription software, memberships and instalment selling, and most billing tools now include these features.
+There is no single originator; it is accumulated practice, and most billing tools now include these features.
 
 ## The Upgrade
 
@@ -52,7 +52,7 @@ access pauses until it is made. Nothing is added to what you owe.
 If something has changed for you, tell us and we will work out new dates.
 ```
 
-Adjust the days and consequences to your business, then keep them fixed. Do not add a late fee you did not disclose, and do not change the rules for a customer after they have signed.
+Adjust the days to your business, then keep them fixed. Never add a late fee you did not disclose or change the rules after signing.
 
 ### The number: percentage of contracted value collected
 
@@ -61,7 +61,7 @@ Collection rate = cash collected from a sign-up month's plans
                   ÷ total those plans were contracted to pay
 ```
 
-Track it **by sign-up month** (a cohort), not as one blended figure. A blended rate mixes old plans that are nearly complete with new ones that have barely started, and hides a recent decline. For cohorts still in progress, compare cash collected so far with cash that was due so far.
+Track it **by sign-up month** (a cohort), not as one blended figure. A blended rate hides a recent decline behind older plans. For cohorts still in progress, compare cash collected so far with cash that was due so far.
 
 ### The tightening rule
 
@@ -77,10 +77,10 @@ A larger down payment works twice: it reduces what is left to collect, and it fi
 1. **Pull every active and finished payment plan** and group them by the month they started.
 2. **Calculate the collection rate for each cohort** using the formula above.
 3. **Write your floor**: the rate your pricing and acquisition budget depend on.
-4. **Audit ten recent plans** against the five checklist items and count how many passed all five.
+4. **Audit ten recent plans** against the five checklist items.
 5. **Add the missing items to your sign-up form or order form** so a plan cannot be created without them.
-6. **Write your missed-payment rules** in plain words and place them where the customer agrees to the plan, not in a separate policy page.
-7. **Review cohorts monthly** and apply the tightening rule without exceptions.
+6. **Place your plain-words missed-payment rules** where the customer agrees to the plan, not on a separate policy page.
+7. **Review cohorts monthly** and apply the tightening rule.
 
 ## Worked Example
 
@@ -88,7 +88,7 @@ A larger down payment works twice: it reduces what is left to collect, and it fi
 
 The owner groups plans by start month. The autumn intake had 40 students, contracted for $108,000. Collected: $91,800, a rate of 85 percent. The winter intake is five months in and has collected 84 percent of what was due so far. Two cohorts below the floor.
 
-The audit of ten plans is revealing. All ten had a card on file. None had a backup method. Every charge ran on the 1st regardless of when the student was paid. No reminders went out. The missed-payment policy was "we'll email them."
+The audit of ten plans explains it. All ten had a card on file. None had a backup method. Every charge ran on the 1st regardless of when the student was paid. No reminders went out. The missed-payment policy was "we'll email them."
 
 Changes for the spring intake:
 
@@ -97,7 +97,7 @@ Changes for the spring intake:
 - The plain-words rules above are printed on the enrolment form beside the signature, with class access pausing after seven days.
 - Under the tightening rule, the down payment rises from $300 to $600, with seven payments of $300 after it. The total stays $2,700.
 
-Three months into the spring cohort, the owner compares cash collected with cash due. If the figure clears 93 percent for two cohorts, the down payment can return to $300. If it does not, the next place to look is who is being enrolled, not the reminders.
+Three months into the spring cohort, the owner compares cash collected with cash due. If two cohorts clear 93 percent, the down payment can return to $300. If not, the next place to look is who is being enrolled.
 
 ## Common Mistakes
 
@@ -105,7 +105,6 @@ Three months into the spring cohort, the owner compares cash collected with cash
 - **Tracking one overall collection figure.** Break it out by sign-up month so a slide in recent cohorts is visible.
 - **Charging everyone on the same day for your convenience.** Let the customer choose from a few dates.
 - **Inventing penalties when a payment fails.** Apply only what was agreed at sign-up, and offer new dates before anything else.
-- **Lowering the down payment to close more plans while collection is falling.** That grows the exact risk the number is warning you about.
 
 ## Action Step
 

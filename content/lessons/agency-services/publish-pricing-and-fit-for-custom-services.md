@@ -18,19 +18,19 @@ updated: "2026-12"
 
 ## The Core Idea
 
-"It depends" is a true answer about custom pricing and a useless one to a buyer. You can be honest that the price varies and still tell people what it usually costs, what moves it, where your floor is and who should not hire you. Firms that publish this spend less time on calls that were never going to work, and the prospects who do call arrive trusting them more.
+"It depends" is a true answer about custom pricing and a useless one to a buyer. You can be honest that the price varies and still tell people what it usually costs, what moves it, where your floor is and who should not hire you. Firms that publish this spend less time on calls that were never going to work.
 
 ## The Baseline
 
 Marcus Sheridan's *They Ask, You Answer* grew out of his experience marketing a swimming pool company. His argument is that buyers research before they contact anyone, and that they research five subjects above all: cost and pricing, problems with the thing they are considering, comparisons between options, reviews, and who or what is best in its class. Most companies avoid exactly those subjects on their own sites, for fear of scaring buyers off or helping competitors.
 
-Sheridan's position is that avoidance costs more than candor. The buyer will find an answer somewhere, and the firm that gives it plainly, including the unflattering parts, becomes the one they trust. He also argues that addressing who you are not a good fit for raises credibility with everyone else.
+Sheridan's position is that avoidance costs more than candor. The buyer will find an answer somewhere, and the firm that gives it plainly, including the unflattering parts, becomes the one they trust.
 
-The principle has spread widely. The objection from agencies and consultants has stayed the same: a pool has a price list, and a rebrand, an audit or a campaign does not. Every project is scoped individually, so there is nothing to publish.
+Agencies and consultants object that a pool has a price list and a rebrand, an audit or a campaign does not. Every project is scoped individually, so there seems to be nothing to publish.
 
 ## The Upgrade
 
-There is plenty to publish. Custom work has a pricing *pattern* even when it has no price list. The format below has four parts, and each one can be written from records you already hold.
+Custom work has a pricing *pattern* even when it has no price list. Each of the four parts below can be written from records you already hold.
 
 ### The four-part format
 
@@ -43,12 +43,12 @@ There is plenty to publish. Custom work has a pricing *pattern* even when it has
 
 Rules for writing each part:
 
-- **Range:** state it as what projects have typically cost, not as a quote. Use the middle of your real distribution. A range so wide it covers every project ever tells the buyer nothing.
+- **Range:** state it as what projects have typically cost, not as a quote. Use the middle of your real distribution.
 - **Drivers:** name the factor and its direction. "More than two decision makers adds review rounds and raises the fee" is useful. "Complexity" is not.
 - **Minimum:** one number, stated without apology, with a sentence on what smaller budgets should do instead.
 - **Not a fit:** describe situations, not character flaws. "You need a site live in under four weeks" is fair. "You do not value design" is an insult.
 
-Everything on the page must be true. Publish a minimum only if you hold to it, and a range only if your invoices support it.
+Publish a minimum only if you hold to it, and a range only if your invoices support it.
 
 ### The measurement
 
@@ -61,7 +61,7 @@ Track **qualified-inquiry share**: inquiries that meet your stated minimum, divi
 | Share unchanged | Prospects are not seeing the page before they inquire | Link it from the contact form and your navigation |
 | Share falls | The range or minimum is unclear | Rewrite in plainer numbers; test it on someone outside the firm |
 
-Total inquiries will often drop. That is the page working, provided the qualified count holds.
+Total inquiries will often drop. That is fine if the qualified count holds.
 
 ## How to Apply It
 
@@ -97,7 +97,7 @@ without revisiting how the practice is positioned; you are choosing mainly on
 price.
 ```
 
-Baseline, 90 days before: 31 inquiries, 9 meeting the minimum, a share of 29 percent. Ninety days after: 19 inquiries, 11 meeting the minimum, 58 percent. Qualified inquiries rose slightly while unqualified calls fell from 22 to 8. Two new prospects mentioned the "not a fit" section as the reason they called.
+Baseline, 90 days before: 31 inquiries, 9 meeting the minimum, a share of 29 percent. Ninety days after: 19 inquiries, 11 meeting the minimum, 58 percent. Qualified inquiries rose slightly while unqualified calls fell from 22 to 8.
 
 ## Common Mistakes
 
@@ -105,7 +105,6 @@ Baseline, 90 days before: 31 inquiries, 9 meeting the minimum, a share of 29 per
 - **A range wide enough to be meaningless.** "$5,000 to $100,000" answers nothing. Split by service type and use the middle band.
 - **Inflating the numbers to look premium.** If the page says more than your invoices do, the first reference call exposes it. Publish what is true.
 - **A not-a-fit list that flatters.** "Not for people who don't want to grow" excludes no one. Name real situations in which you would decline.
-- **Publishing and never measuring.** Without the before-and-after count, you cannot tell filtering from lost demand.
 
 ## Action Step
 

@@ -28,7 +28,7 @@ A **continuity discount offer** gives the customer a lower rate or some free tim
 
 A **waived fee offer** starts with a start-up fee charged to everyone who joins. Customers who commit to a term have the fee removed. Customers who want the freedom to leave at any time pay it. The fee makes commitment look attractive without touching the recurring price.
 
-Both give the customer a real choice between flexibility and savings, and both raise the share of members who are still paying months later.
+Both give the customer a real choice between flexibility and savings.
 
 ## The Upgrade
 
@@ -98,13 +98,12 @@ After [N] months: [what happens, and how we remind you first].
 
 **The offer:** a 12-month plan at $270 a month with the fee waived. The saving is $360 on the rate plus $120 on the fee, $480 in total, or 12.9%. Expected cash is $270 x 11 = $2,970, about $624 more per joiner than the flexible path if the estimate holds.
 
-**The terms on the pricing page:** "Leave the plan early by repaying the savings you have received: $30 for each month used plus the $120 start-up fee."
+**Exit terms on the pricing page:** repay $30 for each month used plus the $120 fee.
 
 After the first year the manager will check whether completion really averages 11 payments. If it comes in at 9.5, expected cash drops to $2,565, still ahead, but the margin for a larger incentive is gone.
 
 ## Common Mistakes
 
-- **Copying "two months free" from someone else.** Their cancellation pattern is not yours. Run the calculator.
 - **Comparing against the list price.** The alternative to a committed member is a flexible member who leaves at your usual rate, so compare against expected flexible cash.
 - **Assuming every committed member finishes.** Estimate completion cautiously and replace the estimate with data.
 - **Hiding the exit cost in a contract.** Put it beside the price. Surprise fees produce disputes and bad reviews.

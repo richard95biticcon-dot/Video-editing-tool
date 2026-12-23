@@ -68,7 +68,7 @@ When the check turns up several orphans, the temptation is to build a new funnel
 4. Connect a second feeder into the anchor.
 5. Only then add a funnel that does not yet exist.
 
-The reasoning: a connection is cheap and sends people you have already earned into something proven. A new funnel is expensive and unproven. What each rung should cost, and whether the sequence is profitable, is a separate question covered in the money-models track.
+The reasoning: a connection is cheap and sends people you have already earned into something proven. A new funnel is expensive and unproven. Pricing the rungs is covered in the money-models track.
 
 ## How to Apply It
 

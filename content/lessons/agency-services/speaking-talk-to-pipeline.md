@@ -18,15 +18,15 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A talk is the only marketing format where a room of prospects gives you 30 uninterrupted minutes of attention. Most experts waste it: they choose the event with the best name, deliver something pleasant, collect compliments and go home with no conversations. Applause measures how the talk felt. Booked conversations measure whether it worked.
+A talk is the only marketing format where a room of prospects gives you 30 uninterrupted minutes of attention. Most experts choose the event with the best name, collect compliments and go home with no conversations. Applause measures how the talk felt. Booked conversations measure whether it worked.
 
 ## The Baseline
 
 In *The Ultimate Sales Machine*, Chet Holmes describes what he calls education-based marketing. His observation is that only a small slice of any market is ready to buy at a given moment, and a pitch for your service interests only that slice. An offer to teach people something valuable about their own market or problem interests far more of them, including those not yet looking.
 
-So he recommends leading with education: assemble information that matters to the buyer, present it in a way that reframes their situation, and let your expertise show through the teaching. The audience arrives for the information and leaves seeing you as the authority on it.
+So he recommends leading with education: present information that matters to the buyer and let your expertise show through the teaching.
 
-That principle explains why to teach from a stage. It leaves three practical questions open for a service firm: which stage, what the talk should be built to do, and what happens in the 48 hours afterward. Those questions decide whether a well-received talk produces any pipeline.
+That explains why to teach from a stage. It leaves open which stage, what the talk should be built to do, and what happens in the 48 hours afterward.
 
 ## The Upgrade
 
@@ -38,9 +38,7 @@ That principle explains why to teach from a stage. It leaves three practical que
 Expected buyers in the room = expected attendance at your session x buyer density
 ```
 
-Ask the organizer two questions before saying yes: who attends, by job role and organization type, and how many usually sit in a session like yours. A 60-seat regional association meeting where two thirds are owners in your niche puts 40 buyers in front of you. A 900-person industry conference where your breakout draws 80 people and one in ten is a buyer puts 8.
-
-**Decision rule:** rank opportunities by expected buyers, then divide by total hours of preparation and travel. Accept the highest buyers-per-hour first. Prestige events earn a place only when they produce a recording or credential you will reuse as proof.
+Ask the organizer two questions before saying yes: who attends, by job role and organization type, and how many usually sit in a session like yours. **Decision rule:** rank opportunities by expected buyers, then divide by total hours of preparation and travel. Accept the highest buyers-per-hour first.
 
 ### 2. Build the talk to produce a score
 
@@ -51,11 +49,11 @@ Ask the organizer two questions before saying yes: who attends, by job role and 
 | Reading the score | About an eighth | What each score band means and one action for each |
 | One next step | The remainder | A single invitation, stated once |
 
-The diagnostic is what converts a lecture into a lead source. Everyone leaves with a number about themselves, and the people with low scores now know they have the problem you solve. Keep the bands honest: a good score should be reachable, and you should tell high scorers they do not need you.
+The diagnostic converts a lecture into a lead source: everyone leaves with a number about themselves. Keep the bands honest. A good score should be reachable, and high scorers should hear that they do not need you.
 
 ### 3. Offer one next step
 
-Pick one, never three: a short review of their score with you, with a booking link shown as a code on screen and printed on the scorecard. Make it specific in length and outcome ("20 minutes, you leave knowing your first fix"). Avoid offering slides, a newsletter and a call together; choices split the response.
+Pick one, never three: a short review of their score with you, with a booking link shown as a code on screen and printed on the scorecard. Make it specific in length and outcome ("20 minutes, you leave knowing your first fix"). Choices split the response.
 
 ### 4. Follow up within two days
 
@@ -93,8 +91,7 @@ Record for every talk: expected buyers, buyers actually present, conversations b
 3. **Write the diagnostic first**, before any slides. Five to seven questions with score bands.
 4. **Build the talk** around the four segments above.
 5. **Print the scorecard** with the booking code on it, and bring a simple way to collect email addresses.
-6. **Block follow-up time** in your calendar for the day after the talk before you travel.
-7. **Log the four numbers** two weeks later.
+6. **Log the four numbers** two weeks later.
 
 ## Worked Example
 
@@ -114,7 +111,6 @@ The single next step is a 20-minute score review. Fifty-one people complete the 
 - **Choosing the famous stage.** A large general audience can contain fewer buyers than a small specialist one. Do the arithmetic first.
 - **Teaching everything.** Covering twelve ideas leaves no single action. Teach one argument and one diagnostic.
 - **Rigging the score.** A diagnostic everyone fails is manipulation, and audiences sense it. Let people pass and tell them so.
-- **Ending with "any questions?"** The last minute should be your one next step, after questions are finished.
 - **Following up a week later.** Interest decays fast. Draft the message before the event and send it within two days.
 
 ## Action Step
