@@ -574,6 +574,40 @@ export function registerNotifications(app: App, ctx: Ctx, notifier: Notifier): v
     afterWithdrawal(removed);
   });
 
+  // A member closed their account. What other members were told about them alone ("started following you",
+  // "commented on your post") now points at a profile that is gone and at writing nobody can see, so it is
+  // withdrawn; a notification that stands for several members keeps the others. The closed account's own
+  // notifications go too: nobody can read them again, and they name other members.
+  bus.on('user.deleted', ({ userId }) => {
+    const removed = db.transaction(() => {
+      db.run('DELETE FROM messaging_notifications WHERE user_id = ?', userId);
+      const gone: Array<{ user_id: string; read_at: string | null }> = [];
+      // Ids are lowercase letters and digits, so the quoted id is safe inside a LIKE pattern.
+      const about = db.all<Pick<NotificationRow, 'id' | 'user_id' | 'actor_id' | 'actor_ids' | 'subjects' | 'read_at'>>(
+        'SELECT id, user_id, actor_id, actor_ids, subjects, read_at FROM messaging_notifications WHERE actor_id = ? OR actor_ids LIKE ?',
+        userId,
+        `%"${userId}"%`,
+      );
+      for (const row of about) {
+        const actorIds = parseIds(row.actor_ids).filter((id) => id !== userId);
+        if (actorIds.length === 0) {
+          db.run('DELETE FROM messaging_notifications WHERE id = ?', row.id);
+          gone.push({ user_id: row.user_id, read_at: row.read_at });
+        } else {
+          db.run(
+            'UPDATE messaging_notifications SET subjects = ?, actor_ids = ?, actor_id = ? WHERE id = ?',
+            JSON.stringify(parseSubjects(row.subjects).filter(([, authorId]) => authorId !== userId)),
+            JSON.stringify(actorIds),
+            row.actor_id !== null && row.actor_id !== userId ? row.actor_id : (actorIds[0] ?? null),
+            row.id,
+          );
+        }
+      }
+      return gone;
+    });
+    afterWithdrawal(removed);
+  });
+
   bus.on('post.created', (event) => {
     for (const userId of new Set(event.mentionedUserIds.slice(0, MAX_MENTIONS))) {
       notifier.notify({

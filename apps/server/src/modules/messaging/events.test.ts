@@ -223,6 +223,25 @@ describe('RSVP', () => {
     expect(shrink.error).toMatchObject({ code: 'conflict', details: { field: 'capacity' } });
   });
 
+  it('gives back the seat of a member who closes their account, and keeps the record of events that are over', async () => {
+    const ada = await t.signUp();
+    const grace = await t.signUp();
+    const upcoming = await createEvent({ capacity: 1 });
+    const over = await createEvent();
+    await ada.post(`/api/messaging/events/${upcoming.id}/rsvp`);
+    await ada.post(`/api/messaging/events/${over.id}/rsvp`);
+    moveEvent(over.id, -2 * DAY);
+    expect((await grace.post(`/api/messaging/events/${upcoming.id}/rsvp`)).status).toBe(409);
+
+    t.ctx.users.close(ada.id);
+    await t.settled();
+
+    expect((await grace.get<CommunityEvent>(`/api/messaging/events/${upcoming.id}`)).data).toMatchObject({ attendeeCount: 0, spotsLeft: 1 });
+    expect((await grace.post(`/api/messaging/events/${upcoming.id}/rsvp`)).status).toBe(201);
+    expect((await grace.get<Page<MessagingMember>>(`/api/messaging/events/${upcoming.id}/attendees`)).data.items.map((member) => member.id)).toEqual([grace.id]);
+    expect((await grace.get<CommunityEvent>(`/api/messaging/events/${over.id}`)).data.attendeeCount).toBe(1);
+  });
+
   it('refuses events that ended or were cancelled', async () => {
     const ada = await t.signUp();
     const over = await createEvent();

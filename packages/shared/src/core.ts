@@ -102,7 +102,6 @@ export type BusinessProfile = z.infer<typeof BusinessProfileSchema>;
 
 export const UserSettingsSchema = z.object({
   theme: z.enum(['system', 'light', 'dark']).default('system'),
-  emailNotifications: z.boolean().default(true),
   /** lessons per week the member commits to */
   weeklyGoal: z.number().int().min(1).max(50).default(5),
   /** track ids the member picked during onboarding */

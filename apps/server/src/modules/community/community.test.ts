@@ -1032,6 +1032,32 @@ describe('upgrading an existing community', () => {
       await before.close();
     }
   });
+
+  it('replaces the seeded promise of "priority feedback" on the Elite space, unless the operator rewrote the description', async () => {
+    const describeElite = (app: TestApp): string => app.ctx.db.get<{ description: string }>("SELECT description FROM community_spaces WHERE slug = 'elite-roundtable'")?.description ?? '';
+    const OLD = 'A small room for Elite members: numbers on the table and priority feedback.';
+
+    // A community seeded with the old wording.
+    const before = createTestApp({ modules: [{ name: 'community', migrations: community.migrations.slice(0, 3), register: () => undefined }] });
+    before.ctx.db.run("UPDATE community_spaces SET description = ? WHERE slug = 'elite-roundtable'", OLD);
+    // And one whose operator wrote their own.
+    const edited = createTestApp({ modules: [{ name: 'community', migrations: community.migrations.slice(0, 3), register: () => undefined }] });
+    edited.ctx.db.run("UPDATE community_spaces SET description = 'Our inner circle.' WHERE slug = 'elite-roundtable'");
+
+    await t.close();
+    t = createTestApp({ modules: [community], dataDir: before.dataDir });
+    const kept = createTestApp({ modules: [community], dataDir: edited.dataDir });
+    try {
+      expect(describeElite(t)).not.toMatch(/priority feedback/);
+      expect(describeElite(t)).toBe(DEFAULT_SPACES.find((space) => space.slug === 'elite-roundtable')?.description);
+      expect(describeElite(kept)).toBe('Our inner circle.');
+    } finally {
+      await t.close();
+      await kept.close();
+      await before.close();
+      await edited.close();
+    }
+  });
 });
 
 describe('member directory and profiles', () => {

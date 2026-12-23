@@ -419,6 +419,37 @@ describe('retention', () => {
   });
 });
 
+describe('a member who closed their account', () => {
+  it('is taken out of what other members were told, and their own notifications go', async () => {
+    const author = await t.signUp({ name: 'Ada Author' });
+    const cory = await t.signUp({ name: 'Cory' });
+    const quinn = await t.signUp({ name: 'Quinn' });
+    const post = { id: 'post1', author };
+
+    t.ctx.bus.emit('user.followed', { followerId: quinn.id, followeeId: author.id });
+    t.ctx.bus.emit('user.followed', { followerId: cory.id, followeeId: quinn.id });
+    comment(quinn, post, { id: 'c1' });
+    comment(cory, post, { id: 'c2' });
+    comment(quinn, { id: 'post2', author }, { id: 'c3' });
+    t.ctx.bus.emit('announcement.created', { title: 'Office hours', body: 'Thursday.', link: null, minTier: 'free' });
+    await t.settled();
+    expect((await list(author)).map((n) => n.title)).toEqual(['Office hours', 'Quinn commented on your post', 'Cory and 1 other commented on your post', 'Quinn started following you']);
+    expect(t.ctx.db.get<{ n: number }>('SELECT COUNT(*) AS n FROM messaging_notifications WHERE user_id = ?', quinn.id)?.n).toBe(2);
+
+    const inbox = await author.listen();
+    t.ctx.users.close(quinn.id);
+    await t.settled();
+
+    // What was about Quinn alone is gone; the comment notification they shared with Cory is now Cory's.
+    const left = await list(author);
+    expect(left.map((n) => n.title)).toEqual(['Office hours', 'Cory commented on your post']);
+    expect(left[1]).toMatchObject({ actorCount: 1, actor: { id: cory.id } });
+    expect(JSON.stringify(left)).not.toContain(quinn.id);
+    expect((await inbox.next<NotificationReadPayload>('notification.read')).data).toEqual({ unreadCount: 2 });
+    expect(t.ctx.db.get<{ n: number }>('SELECT COUNT(*) AS n FROM messaging_notifications WHERE user_id = ?', quinn.id)?.n).toBe(0);
+  });
+});
+
 describe('deleted posts and comments', () => {
   const postLink = '/community/post/post1';
   const deletePost = (author: TestMember, by: TestMember = author): void =>

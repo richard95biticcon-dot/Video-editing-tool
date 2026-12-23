@@ -84,7 +84,7 @@ export const DEFAULT_SPACES: readonly DefaultSpace[] = [
   {
     slug: 'elite-roundtable',
     name: 'Elite Roundtable',
-    description: 'A small room for Elite members: numbers on the table and priority feedback.',
+    description: 'A small room for Elite members: real numbers on the table and candid feedback from each other.',
     icon: 'crown',
     minTier: 'elite',
   },
@@ -233,5 +233,19 @@ export const migrations: Migration[] = [
       -- Counts the comments of a post that are still there, by author, without reading the comments themselves.
       CREATE INDEX community_comments_live_by_post ON community_comments (post_id, user_id) WHERE deleted_at IS NULL;
     `,
+  },
+  {
+    // The Elite space was seeded with a description that promised "priority feedback", a service the plans do
+    // not include. Installations that still carry that wording get the corrected one; a description the
+    // operator has rewritten is left alone.
+    id: 'community-004-roundtable-description',
+    up(db) {
+      db.run(
+        'UPDATE community_spaces SET description = ? WHERE slug = ? AND description = ?',
+        'A small room for Elite members: real numbers on the table and candid feedback from each other.',
+        'elite-roundtable',
+        'A small room for Elite members: numbers on the table and priority feedback.',
+      );
+    },
   },
 ];

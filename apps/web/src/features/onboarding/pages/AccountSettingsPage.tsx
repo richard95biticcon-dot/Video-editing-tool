@@ -94,6 +94,7 @@ const REMOVED: ReadonlyArray<string> = [
   'Your conversations with the AI coach, and the API key you connected if you connected one, are deleted.',
   'You are signed out on every device and this account can never be signed in to again.',
   'A plan you pay for by card is cancelled, so nothing further is charged.',
+  'Your seats at upcoming events are given back, and notifications that told other members about you are withdrawn.',
 ];
 
 /** What is kept, and how it looks afterwards. */

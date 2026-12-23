@@ -318,6 +318,18 @@ export function registerEvents(app: App, ctx: Ctx, notifier: Notifier): void {
     return ok(c, toEvent(event, me));
   });
 
+  // A member who closed their account is not coming: their seat at every event that has not ended is given
+  // back, so a full event has room again and the list of who is going names only people who can come. Events
+  // that are over keep their record of who was there.
+  bus.on('user.deleted', ({ userId }) => {
+    db.run(
+      `DELETE FROM messaging_event_rsvps
+        WHERE user_id = ? AND event_id IN (SELECT id FROM messaging_events WHERE ends_at > ?)`,
+      userId,
+      nowIso(),
+    );
+  });
+
   // --- the editor (moderators and admins) ----------------------------------------------------------------------
 
   app.post('/api/messaging/events', requireRole('moderator'), manageLimit, async (c) => {

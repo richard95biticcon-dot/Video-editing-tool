@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { countWords, parseLesson, validateLesson } from '@guild/content';
+import { countWords, parseLesson, validateFormerSlugs, validateLesson } from '@guild/content';
 import { loadContent } from '@guild/content/node';
 import type { AuthResult, RealtimeMessage } from '@guild/shared';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -234,5 +234,26 @@ describe('reloading the library without stopping the server', () => {
     expect(result.error).toBeTruthy();
     expect(content.revision).toBe(1);
     expect(content.lessons).toHaveLength(FIXTURE.lessons.length);
+  });
+});
+
+describe('the author-time check of renamed lessons', () => {
+  const curriculum = (first: unknown, second?: unknown) => ({
+    modules: [{ lessons: [{ slug: 'write-your-offer-statement', formerSlugs: first }, { slug: 'find-the-weakest-lever', ...(second === undefined ? {} : { formerSlugs: second }) }] }],
+  });
+
+  it('accepts a former slug that no lesson uses, and a curriculum without renames', () => {
+    expect(validateFormerSlugs(curriculum(['offer-statement-basics']))).toEqual([]);
+    expect(validateFormerSlugs({ modules: [{ lessons: [{ slug: 'a-lesson' }] }] })).toEqual([]);
+    expect(validateFormerSlugs(null)).toEqual([]);
+  });
+
+  it('names a former slug that is not a slug, is still in use, or is claimed twice', () => {
+    expect(validateFormerSlugs(curriculum('offer-statement-basics'))).toEqual(['module 1 lesson 1: "formerSlugs" must be a list of the slugs this lesson used to have']);
+    expect(validateFormerSlugs(curriculum(['Not A Slug', 'find-the-weakest-lever', 'shared-old'], ['shared-old']))).toEqual([
+      'module 1 lesson 1: former slug "Not A Slug" must be lowercase kebab-case',
+      'module 1 lesson 1: former slug "find-the-weakest-lever" is the slug of a lesson in this track',
+      'module 1 lesson 2: former slug "shared-old" is already listed by lesson "write-your-offer-statement"',
+    ]);
   });
 });

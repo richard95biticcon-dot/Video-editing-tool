@@ -459,8 +459,6 @@ export function validateCurriculum(cur, trackId) {
   }
   const slugs = new Set();
   const titles = new Set();
-  /** @type {{ where: string, slug: unknown, former: unknown }[]} */
-  const renamed = [];
   cur.modules.forEach((/** @type {any} */ mod, /** @type {number} */ i) => {
     const where = `module ${i + 1}`;
     if (!mod || typeof mod !== 'object') {
@@ -493,11 +491,32 @@ export function validateCurriculum(cur, trackId) {
       if (!isStr(l.objective) || l.objective.length < 30) errors.push(`${lw}: "objective" must be at least 30 chars`);
       if (!isStr(l.baseline) || l.baseline.length < 20) errors.push(`${lw}: "baseline" must be at least 20 chars`);
       if (!isStr(l.upgrade) || l.upgrade.length < 40) errors.push(`${lw}: "upgrade" must be at least 40 chars`);
-      if (l.formerSlugs !== undefined) renamed.push({ where: lw, slug: l.slug, former: l.formerSlugs });
     });
   });
-  // A renamed lesson lists the slugs it used to have, so what members stored under the old id follows it. A
-  // former slug must be a slug, must not be in use by a lesson of the track, and belongs to one lesson only.
+  return errors;
+}
+
+/**
+ * Checks the "formerSlugs" a curriculum declares for renamed lessons: each must be a slug, must not be in use
+ * by a lesson of the track, and may be listed by one lesson only. This is the author's check (the curriculum
+ * validator script runs it). The loader does not: a mistaken former slug is ignored by the server, with a line
+ * in its log, instead of taking the whole curriculum of a track out of the running library.
+ * @param {any} cur
+ * @returns {string[]}
+ */
+export function validateFormerSlugs(cur) {
+  /** @type {string[]} */
+  const errors = [];
+  /** @type {{ where: string, slug: unknown, former: unknown }[]} */
+  const renamed = [];
+  const slugs = new Set();
+  (Array.isArray(cur?.modules) ? cur.modules : []).forEach((/** @type {any} */ mod, /** @type {number} */ i) => {
+    (Array.isArray(mod?.lessons) ? mod.lessons : []).forEach((/** @type {any} */ l, /** @type {number} */ j) => {
+      if (!l || typeof l !== 'object') return;
+      slugs.add(l.slug);
+      if (l.formerSlugs !== undefined) renamed.push({ where: `module ${i + 1} lesson ${j + 1}`, slug: l.slug, former: l.formerSlugs });
+    });
+  });
   const claimed = new Map();
   for (const { where, slug, former } of renamed) {
     if (!Array.isArray(former) || former.length === 0) {

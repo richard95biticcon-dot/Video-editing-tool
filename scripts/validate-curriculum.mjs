@@ -6,6 +6,8 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { validateFormerSlugs } from '../packages/content/index.mjs';
 import { readCurriculum, readTracks } from '../packages/content/node.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,6 +35,8 @@ for (const id of targets) {
     continue;
   }
   const res = readCurriculum(contentDir, id);
+  // Renamed lessons: the server only ignores a mistaken former slug, so this is where the author hears of it.
+  if (res.exists && res.curriculum) res.errors.push(...validateFormerSlugs(JSON.parse(readFileSync(join(contentDir, 'curriculum', `${id}.json`), 'utf8'))));
   if (!res.exists) {
     bad++;
     console.log(`✗ ${id}: content/curriculum/${id}.json does not exist`);

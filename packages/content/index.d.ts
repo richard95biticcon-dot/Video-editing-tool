@@ -80,4 +80,6 @@ export function validateLesson(
   opts?: { relPath?: string; trackIds?: Iterable<string>; curriculum?: Curriculum },
 ): string[];
 export function validateCurriculum(cur: unknown, trackId: string): string[];
+/** The author's check of the "formerSlugs" of renamed lessons; the loader ignores a mistaken one instead of failing. */
+export function validateFormerSlugs(cur: unknown): string[];
 export function plannedLessons(cur: Curriculum): PlannedLesson[];

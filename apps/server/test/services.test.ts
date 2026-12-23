@@ -27,7 +27,7 @@ describe('PATCH /api/me and profiles', () => {
 
     const second = await member.patch<Me>('/api/me', { business: { industry: 'Software' }, settings: { weeklyGoal: 7 } });
     expect(second.data.business).toEqual({ businessName: 'Analytical Engines', industry: 'Software', audience: '', offer: '', stage: 'growing', goals: '' });
-    expect(second.data.settings).toEqual({ theme: 'dark', emailNotifications: true, weeklyGoal: 7, interests: ['offers'], experience: '' });
+    expect(second.data.settings).toEqual({ theme: 'dark', weeklyGoal: 7, interests: ['offers'], experience: '' });
     expect((await member.patch<Me>('/api/me', { avatarUrl: null })).data.avatarUrl).toBeNull();
   });
 

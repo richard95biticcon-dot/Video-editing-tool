@@ -110,7 +110,7 @@ export function makeUser(overrides: Partial<Me> = {}): Me {
     email: 'ada@example.com',
     onboarded: true,
     business: { businessName: '', industry: '', audience: '', offer: '', stage: '', goals: '' },
-    settings: { theme: 'system', emailNotifications: true, weeklyGoal: 5, interests: [], experience: '' },
+    settings: { theme: 'system', weeklyGoal: 5, interests: [], experience: '' },
     aiCredits: 25,
     ...overrides,
   };
