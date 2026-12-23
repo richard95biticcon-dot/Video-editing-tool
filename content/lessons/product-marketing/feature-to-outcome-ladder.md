@@ -77,20 +77,20 @@ The first clause tells the skeptic what the thing is. The rest tells the budget 
 
 ## Worked Example
 
-*Hypothetical business; figures are illustrative.* **Coldline** sells wireless temperature sensors for restaurant walk-in coolers, with a monthly monitoring subscription. Its current headline is: Total peace of mind for your kitchen.
+*Hypothetical business; figures are illustrative.* **Thawguard** sells wireless temperature sensors for the sample freezers in small research labs, with a monthly monitoring subscription. Its current headline is: Total peace of mind for your lab.
 
 The founder runs the ladder on the main feature.
 
-| Rung | Coldline's answer |
+| Rung | Thawguard's answer |
 | --- | --- |
-| Feature | A sensor logs cooler temperature every five minutes and sends a text if it stays out of range for 15 minutes |
-| Capability | Find out a cooler is failing within 15 minutes, including at 3 a.m. when nobody is in the building |
-| Outcome | Stop throwing away a cooler full of stock after an overnight failure, and hand the inspector a complete temperature log without filling in a clipboard |
-| Proof | A 30-day sample log any prospect can download, plus the alert history from a pilot restaurant that agreed to share it |
+| Feature | A sensor logs freezer temperature every five minutes and sends a text if it stays out of range for 15 minutes |
+| Capability | Find out a freezer is failing within 15 minutes, including at 3 a.m. when nobody is in the building |
+| Outcome | Stop losing a freezer full of samples after an overnight failure, and hand the auditor a complete temperature log without filling in a clipboard |
+| Proof | A 30-day sample log any prospect can download, plus the alert history from a pilot lab that agreed to share it |
 
-Peace of mind was one rung too high: a burglar alarm or an insurance policy could claim it, and no owner can put it in a budget request. Spoiled stock and inspection paperwork are things an owner already counts.
+Peace of mind was one rung too high: a burglar alarm or an insurance policy could claim it, and no lab manager can put it in a budget request. Lost samples and audit paperwork are things a lab manager already counts.
 
-The rewritten line: Coldline's sensors check your walk-in every five minutes and text you if it warms up, so you find a failing cooler in 15 minutes instead of at opening time, before the stock is lost. Download a sample 30-day log to see exactly what your inspector would get.
+The rewritten line: Thawguard's sensors check each freezer every five minutes and text you if it warms up, so you find a failing freezer in 15 minutes instead of on Monday morning, before the samples are lost. Download a sample 30-day log to see exactly what your auditor would get.
 
 ## Common Mistakes
 
@@ -125,7 +125,7 @@ Take the single feature you mention first in demos. In 15 minutes, fill in the f
 ### Q3. A technical evaluator says after reading your homepage: I still cannot tell if this is an app or a consultancy. What should you change first?
 - [ ] Add more outcomes so the value is clearer
 - [ ] Move the pricing higher on the page
-- [ ] Replace the headline with a list of every feature
-- [x] Put the plain feature description and the outcome in the same sentence
+- [ ] Replace the headline with a full list of every feature the product has
+- [x] Say what the product is and the outcome in one sentence
 
 **Why:** Benefit-only copy hides what the product is; keeping the what and the why together serves the skeptic and the budget holder at once.

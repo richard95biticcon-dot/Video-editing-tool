@@ -64,26 +64,26 @@ Calculate it **per traffic source**, because sources can differ far more in show
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Prairie & Stone is a two-person garden design studio that sells a $480 online course on replacing a lawn with native planting. It runs a free live class to sell the course.
+*Hypothetical business; numbers are illustrative.* Grain & Wax is a two-person furniture-restoration workshop that sells a $480 online course on refinishing old wooden furniture. It runs a free live class to sell the course.
 
-The old page promised "secrets of a low-maintenance garden", listed the time in Central only, and mentioned neither length nor course. It scored one out of five.
+The old page promised "secrets of a flawless finish", listed the time in Central only, and mentioned neither length nor course. It scored one out of five.
 
-The rewrite adds: "You will leave with a planting plan for one bed, sized to your yard"; "60 minutes: 40 of teaching, then the course and your questions"; times in Eastern, Central and Pacific; a Tuesday evening and a Saturday morning session; and one line saying the course will be offered at the end.
+The rewrite adds: "You will leave with a step-by-step refinishing plan for one piece you own"; "60 minutes: 40 of teaching, then the course and your questions"; times in Eastern, Central and Pacific; a Tuesday evening and a Saturday morning session; and one line saying the course will be offered at the end.
 
 | Source | Visitors | Registrants | Attendees | Reg. rate | Attendees per 100 |
 | --- | --- | --- | --- | --- | --- |
 | Email list | 400 | 160 | 72 | 40% | 18 |
 | Paid social | 1,000 | 300 | 45 | 30% | 4.5 |
-| Garden club partner | 150 | 45 | 27 | 30% | 18 |
+| Woodworking club partner | 150 | 45 | 27 | 30% | 18 |
 
-Paid social produced the most registrants and, per visitor, a quarter of the attendance of the other two. Judged by sign-ups, it was the best source. Judged by people in the room, the garden club matched the house list on a fraction of the traffic. For the next class, the owners line up two more clubs and cap paid spend until they have tested a more specific ad promise.
+Paid social produced the most registrants and, per visitor, a quarter of the attendance of the other two. Judged by sign-ups, it was the best source. Judged by people in the room, the woodworking club matched the house list on a fraction of the traffic. For the next class, the owners line up two more clubs and cap paid spend until they have tested a more specific ad promise.
 
 ## Common Mistakes
 
 - **Celebrating a higher registration rate on its own.** Check show-up rate for the same period before you call a change a win.
 - **Hiding the offer to protect sign-ups.** The people you lose by disclosing were mostly unlikely buyers. Say it in one calm sentence.
 - **Listing a single time zone.** Show the zones your audience lives in and send a calendar file.
-- **Adding form fields to "qualify" people.** Extra fields tend to cost sign-ups from good attendees too. Let the page copy do the filtering.
+- **Piling on form fields to "qualify" people.** Each required field tends to cost sign-ups from good attendees too. Ask one question at most and let the page copy do the rest of the filtering.
 - **Pooling all traffic into one number.** A blended figure hides the source that fills the room and the one that fills the list.
 
 ## Action Step

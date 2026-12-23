@@ -79,17 +79,17 @@ That last sentence is said aloud at the end of each segment. Three of them, take
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Plot and Row is a $14-a-month membership that gives home vegetable gardeners a planting plan adjusted weekly to their local weather. Its webinar is titled around getting a first full season from a small bed.
+*Hypothetical business; numbers are illustrative.* Float Sheet is a $14-a-month membership that gives freelancers a cash-flow forecast, a week-by-week estimate of money coming in and going out, updated as their invoices are sent and paid. Its webinar is titled around getting through a first freelance year without a cash scare.
 
-The original second segment, "Timing Is Everything," explained that planting dates depend on last frost and soil temperature, showed photos of a thriving bed, and said the membership handles timing for you. Useful: no. Attendees left with a concept. Incomplete: the gap was manufactured, because the method for finding a planting date was never shown.
+The original second segment, "Know Your Runway," explained that the weeks when money runs short depend on fixed costs and on when clients pay, showed a chart of a steady bank balance, and said the membership works the dates out for you. Useful: no. Attendees left with a concept. Incomplete: the gap was manufactured, because the method for finding a tight week was never shown.
 
 Rewritten segment card:
 
-- **What is:** you plant when the garden centre puts seedlings out, and half of them stall.
-- **What could be:** each crop goes in during the window it can grow in.
-- **In-session win:** attendees look up their average last frost date, then use a one-page table shown on screen to work out sowing dates for tomatoes, beans and lettuce. Six minutes are allowed and everyone types their tomato date in the chat.
-- **Remaining gap:** breadth and follow-through. They have dates for three crops in an average year. Most beds hold ten or more crops, and a cold spring shifts every date.
-- **Naming sentence:** "You now have real dates for three crops. What this does not give you is the other crops in your bed, or a new date when the weather moves."
+- **What is:** you check your bank balance and hope it covers the month.
+- **What could be:** you know which week will be tight while there is still time to act.
+- **In-session win:** attendees add up next month's fixed costs, then use a one-page table shown on screen to find their lowest-balance week in each of the next three months. Six minutes are allowed and everyone types their tightest week in the chat.
+- **Remaining gap:** breadth and follow-through. They have three months worked out from today's invoices. A year has twelve, and one late-paying client shifts every figure.
+- **Naming sentence:** "You now know your tightest week in each of the next three months. What this does not give you is the rest of the year, or new figures when a client pays late."
 
 ## Common Mistakes
 

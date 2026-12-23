@@ -76,9 +76,9 @@ Use alternating periods. For an automated sequence, switch it on for people who 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Snagsheet is a site-inspection app for small building contractors with a free plan and a $29-a-month paid plan. A five-email upgrade sequence goes to free users who hit their monthly report limit. The email platform is set to credit the sequence with every upgrade made within 30 days of receiving it.
+*Hypothetical business; numbers are illustrative.* Tapeloft is a royalty-free music library for independent video makers, with a free plan and a $29-a-month paid plan. A five-email upgrade sequence goes to free members who hit their monthly download limit. The email platform is set to credit the sequence with every upgrade made within 30 days of receiving it.
 
-The founder holds out a random 10 percent of qualifying users and measures first-month revenue for 30 days after each person hits the limit. She runs it until the holdout has passed 30 upgrades.
+The founder holds out a random 10 percent of qualifying members and measures first-month revenue for 30 days after each person hits the limit. She runs it until the holdout has passed 30 upgrades.
 
 | | Mailed | Holdout |
 | --- | --- | --- |
@@ -87,9 +87,9 @@ The founder holds out a random 10 percent of qualifying users and measures first
 | Revenue | $9,396 | $928 |
 | Revenue per person | $1.305 | $1.16 |
 
-Lift per person is $0.145. Multiplied by 7,200 mailed users, incremental first-month revenue is about $1,044, or roughly 36 extra upgrades. The platform had credited the sequence with $9,396. Around nine in ten of those upgrades came from people who were going to upgrade once they hit the limit.
+Lift per person is $0.145. Multiplied by 7,200 mailed members, incremental first-month revenue is about $1,044, or roughly 36 extra upgrades. The platform had credited the sequence with $9,396. Around nine in ten of those upgrades came from people who were going to upgrade once they hit the limit.
 
-The sequence is cheap, so it stays, but it is cut from five emails to two, and its third email, which added a free second month for anyone upgrading, is removed, since most takers would have upgraded anyway. The founder also sees in the data that users who had never shared a report with a client upgraded at a much lower rate in both groups, so the next test sends a setup-help sequence to that group, with its own holdout.
+The sequence is cheap, so it stays, but it is cut from five emails to two, and its third email, which added a free second month for anyone upgrading, is removed, since most takers would have upgraded anyway. The founder also sees in the data that members who had never saved a track to a playlist upgraded at a much lower rate in both groups, so the next test sends a getting-started sequence to that group, with its own holdout.
 
 ## Common Mistakes
 

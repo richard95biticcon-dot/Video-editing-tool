@@ -33,7 +33,7 @@ His guidance, in short: broad markets, understood categories, bottom-up buyers a
 
 ## The Upgrade
 
-The framework is four good questions with no arithmetic. Teams answer them, find two factors pointing each way, and then choose whatever they wanted in the first place. Four additions turn it into a test with a result.
+The framework is four good questions with no arithmetic. Teams answer them, find two factors pointing each way, and then choose whatever they wanted in the first place. Scoring, a tie-breaker, a cost check and a set of hybrids turn it into a test with a result.
 
 ### 1. Score it
 
@@ -54,7 +54,7 @@ Read the total:
 
 ### 2. Let time to value break ties
 
-If the total sits within two points of a boundary, or the factors split, time to value decides. A free product that takes three weeks to show a result is a queue of people who signed up and learned that your product does nothing. **Time to value of 1 or 2 rules out unassisted free entry, whatever the total.**
+If the total sits within two points of a boundary, or the factors split, time to value decides: a 4 or 5 takes the freer of the two models, a 1 or 2 takes the more assisted one, and a 3 leaves the total as it stands. A free product that takes three weeks to show a result is a queue of people who signed up and learned that your product does nothing. **Time to value of 1 or 2 rules out unassisted free entry, whatever the total.**
 
 ### 3. Run the cost check
 
@@ -95,7 +95,7 @@ Run the test again when you enter a new segment, when serving cost per user chan
 
 The team scores it. Market strategy: 2, a specialised product for one profession. Ocean conditions: 4, since clinics already compare practice tools. Audience: 3, because the practice manager can buy without the owner. Time to value: 2, because a clinic sees nothing useful until its client list and appointment types are imported, which takes about a week.
 
-Total: 11, a free trial. The time-to-value score of 2 also rules out unassisted entry.
+Total: 11, a free trial, but within two points of the demo range, so time to value decides. A score of 2 points to the assisted side and rules out unassisted entry.
 
 They run the cost check anyway. A free clinic costs $9 a month in messaging fees and support and stays active for about ten months: $90. A paying clinic yields $150 a month in gross profit, and Pawbook accepts a 12-month payback: $1,800. Break-even conversion is 90 / 1,800, or 5 percent. In a small pilot of 40 free clinics, one upgraded: 2.5 percent. Freemium would lose money.
 
@@ -115,9 +115,9 @@ Draw the four-row scoring table. Score your product from 1 to 5 on each factor a
 ## Quiz
 
 ### Q1. A product scores 5 on market strategy, 5 on ocean conditions, 4 on audience and 2 on time to value, because users must connect three data sources first. What should the team do?
-- [ ] Launch freemium, since the total of 16 falls in the freemium range
+- [ ] Launch freemium, since the total of 16 falls in the freemium range and three factors are strong
 - [ ] Switch to demo-only, since any low score means sales must lead
-- [x] Avoid unassisted free entry and use a sandbox or assisted trial until time to value improves
+- [x] Avoid unassisted free entry; use a sandbox or assisted trial until time to value improves
 - [ ] Average the four scores and choose the model nearest to the result
 
 **Why:** A time-to-value score of 1 or 2 overrides the total. The other factors favour self-serve, so a sandbox or assisted trial keeps that motion while removing the slow first step.
@@ -126,7 +126,7 @@ Draw the four-row scoring table. Score your product from 1 to 5 on each factor a
 - [ ] Freemium pays for itself, because 2 percent is a normal rate
 - [x] Freemium loses money at present, because break-even needs 4 percent
 - [ ] The check cannot be run without an industry benchmark
-- [ ] Freemium pays for itself, because break-even needs only 1 percent
+- [ ] Freemium pays for itself, because break-even needs only 1 percent of free users
 
 **Why:** $24 divided by $600 is 4 percent. The pilot converts at half that, so each free signup costs more than it returns until conversion rises or serving cost falls.
 

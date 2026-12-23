@@ -95,7 +95,7 @@ Take your last 20 cancellations and write the stated reason next to each. Sort t
 
 ## Quiz
 
-### Q1. A member of a meal-kit subscription says she is cancelling because she will be travelling for work for two months. Which response fits the decision tree?
+### Q1. A member of a monthly book-box subscription says she is cancelling because she will be travelling for work for two months. Which response fits the decision tree?
 - [ ] Offer 30% off her next four boxes
 - [ ] Offer a smaller box at a lower price for those two months
 - [ ] Process the cancellation with no alternative

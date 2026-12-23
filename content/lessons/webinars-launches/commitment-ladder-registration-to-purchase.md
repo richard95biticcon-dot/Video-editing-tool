@@ -40,7 +40,7 @@ The principle is usually applied to one moment, typically the sign-up or the clo
 | Stage | Micro-commitment | Example wording |
 | --- | --- | --- |
 | **Register** | State why they are coming | "What is the one thing you want to sort out in this session?" (optional field) |
-| **Confirm** | Add it to their calendar and reply | "Reply with the word IN and I will send the worksheet." |
+| **Confirm** | Add it to their calendar and reply | "Reply with the word IN and I will send the worksheet today instead of on the day." |
 | **Prepare** | Do a five-minute task beforehand | "Before Thursday, count the items on your current list and bring the number." |
 | **Attend** | Arrive and say where they are starting | "Type your number in the chat so I can pitch this at the right level." |
 | **Participate** | Complete one step live | "Take three minutes now and fill in row one. Tell me when it is done." |
@@ -76,7 +76,7 @@ There is a commercial reason to care, not only an ethical one. Pressure inflates
 Her current ladder has two rungs: a sign-up form and a buy button. She builds the other four.
 
 - **Register:** an optional question, "What is the awkward spot in your garden?" Around half answer.
-- **Confirm:** the confirmation email asks for a reply with the border's rough length. Those who reply receive a printable planning grid.
+- **Confirm:** the confirmation email asks for a reply with the border's rough length. Those who reply receive the printable planning grid straight away; everyone else gets it at the start of the session, so nobody is shut out of the exercise.
 - **Prepare:** two days before, "Stand in the spot at midday and note whether it is in sun or shade."
 - **Attend:** her opening line asks for sun or shade and border length in the chat.
 - **Participate:** at minute 20, everyone sketches three plant positions on the grid while she does the same on screen.

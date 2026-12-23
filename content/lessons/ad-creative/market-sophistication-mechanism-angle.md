@@ -82,7 +82,7 @@ Fail any one and you have a label, not a mechanism.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stride Lab is a $15-a-month running app with training plans. Its ads say "Run your first 10K in eight weeks" and cost per trial has crept up for two quarters.
+*Hypothetical business; numbers are illustrative.* Stride Lab is a $15-a-month running app with training plans. Cost per trial has crept up for two quarters on ads that promise "Run your first 10K in eight weeks".
 
 The marketer tallies 30 ads from eight running and fitness apps:
 

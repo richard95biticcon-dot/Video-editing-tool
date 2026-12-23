@@ -29,7 +29,7 @@ His method relies on discovery. You can only open with the right result if you a
 
 ## The Upgrade
 
-Opening with a result is necessary, but the result can still be one any competitor could show. Three additions fix that and carry the method to demos nobody presents.
+Opening with a result is necessary, but the result can still be one any competitor could show. A filter for what to show, a storyboard for demos nobody presents, a timing target and an honesty rule fix that.
 
 ### 1. Limit the demo to three value moments
 
@@ -90,8 +90,8 @@ The rebuilt demo:
 
 - **Opening, by 1 minute 30 seconds:** the handover report for a sample 120-apartment block, showing 412 items, 398 closed, each with a photo and a sign-off.
 - **Value moment one:** each subcontractor gets only their own items on their phone, with no account to create. Problem: chasing by phone. A spreadsheet cannot do this.
-- **Value moment two:** an item closes only when a dated photo is attached and the site manager approves it. Problem: not knowing what is truly closed.
-- **Value moment three:** a daily view of open items by trade, with the overdue ones on top.
+- **Value moment two:** an item closes only when a dated photo is attached and the site manager approves it. Problem: not knowing what is truly closed. A photo in a messaging group shows nothing was approved.
+- **Value moment three:** a daily view of open items by trade, with the overdue ones on top. Problem: nobody knowing where handover stands. A spreadsheet shows this only if someone updates it by hand every evening.
 
 Permissions, drawing uploads and custom fields move to the "happy to show you" list. The demo now takes 18 minutes and leaves time for questions. Snagwise builds a tour with two entry choices, "I run the site" and "I manage handover for the client", and tracks time to first result and the share of demos that end with a scheduled next step.
 
@@ -111,7 +111,7 @@ Take your current demo outline and write every section on its own line. Next to 
 
 ### Q1. Your product has a striking visual feature no competitor has. The prospect's discovery notes mention nothing it would solve. Where does it go in the demo?
 - [ ] First, to make a strong impression
-- [ ] In the middle, as one of the three value moments
+- [ ] In the middle, as one of the three value moments, since no rival can match it
 - [x] Nowhere in the planned flow; keep it available if the buyer asks
 - [ ] At the end, as a closing surprise
 
@@ -121,7 +121,7 @@ Take your current demo outline and write every section on its own line. Next to 
 - [ ] A walkthrough of account setup so they understand the foundations
 - [ ] A slide on company history and customer logos
 - [ ] The integrations page, since data must be connected first
-- [x] The finished month-end report, followed by the shortest route to producing it
+- [x] The finished month-end report, then the shortest route to it
 
 **Why:** Doing the last thing first means leading with the result the buyer wants, then explaining how it was produced only as far as they need.
 

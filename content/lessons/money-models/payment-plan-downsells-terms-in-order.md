@@ -102,7 +102,7 @@ The redesign: $2,520 ÷ $550 = 4.58, rounded down to 4; delivery periods = 3; th
 | Collected after first payment | 80% of the remaining $2,100 | 92% of the remaining $1,680 |
 | Total collected | $72,000 + $147,000 = $219,000 | $108,000 + $131,208 = $239,208 |
 
-Acquiring 100 clients cost $35,000 either way. The new design brings in about $53,000 more inside 30 days and about $20,000 more overall, mostly because no payment now falls due after the launch is finished. The studio will replace these estimated shares with real ones after two quarters, and will check that total sign-ups have not fallen by more than the gain.
+Acquiring 100 clients cost $35,000 either way. The new design brings in about $53,000 more inside 30 days and about $20,000 more overall, mostly because no payment now falls due after the launch is finished. Signal Path will replace these estimated shares with real ones after two quarters, and will check that total sign-ups have not fallen by more than the gain.
 
 ## Common Mistakes
 

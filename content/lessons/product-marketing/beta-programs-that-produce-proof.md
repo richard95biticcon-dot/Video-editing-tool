@@ -31,7 +31,7 @@ Standard beta practice, which is older than either book, fits with both: give th
 
 ## The Upgrade
 
-Learning tells you the product is right. It does not hand you anything a stranger will believe. The two thinkers were solving the builder's problem; the marketer's problem at launch is belief. Three changes cover it.
+Ries and Blank were solving the builder's problem: is the product right? The marketer's problem at launch is belief, and a beta run only for learning ends with nothing a stranger will trust. Three changes cover it.
 
 ### Start with the launch-day proof list
 
@@ -91,7 +91,7 @@ Metric: minutes from site visit to sent estimate, averaged over each contractor'
 
 At week four, three contractors have not used the feature. Calls reveal they do not own a drone. Two borrow one; the third is replaced.
 
-At exit: 9 of 12 were active in three of the last four weeks. Five re-measured, with times ranging from 40 to 90 minutes; one saw almost no change because their jobs are mostly repairs. Four gave written permission. The launch claim becomes specific and bounded: among five beta contractors who timed it, estimates on full replacements went from about an hour and a half to under an hour. The repair-work limit is stated on the page.
+At exit: 9 of 12 were active in three of the last four weeks. Five re-measured. Four of them, who mostly do full roof replacements, started between 85 and 100 minutes and now take 40 to 55. The fifth, whose jobs are mostly repairs, went from 95 to 90, almost no change. Four gave written permission. The launch claim becomes specific and bounded: four beta contractors who timed full-replacement estimates went from about an hour and a half to under an hour. The fifth result and the repair-work limit are stated on the page.
 
 ## Common Mistakes
 
@@ -116,7 +116,7 @@ For your next release, write the single sentence you most want to say on launch 
 ### Q2. At the end of a beta, usage and stability criteria are met, but nobody measured a before-and-after result. What is the honest option?
 - [ ] Estimate the improvement from how participants say they feel
 - [ ] Use a figure from a similar product's marketing
-- [x] Launch without a result claim, or extend the beta to measure one properly
+- [x] Launch without a result claim, or extend the beta
 - [ ] Ask the happiest participant to guess their time saved and quote that
 
 **Why:** A result claim needs a real measurement taken the same way twice. Without it, the claim is dropped or the beta continues.

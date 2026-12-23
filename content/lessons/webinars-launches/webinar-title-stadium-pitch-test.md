@@ -71,18 +71,18 @@ Registrations alone reward the too-tempting title. Judge on qualified registrant
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Steady Lead is a dog trainer selling a $290 online program for owners of reactive dogs, meaning dogs that bark and lunge at other dogs on walks.
+*Hypothetical business; numbers are illustrative.* Slow Rise is a baker selling a $290 online program for home bakers whose sourdough loaves keep coming out dense.
 
-First draft: "Inside the Steady Lead Method: Program Walkthrough." Rubric score: 2 out of 10. It speaks only to people already considering the program.
+First draft: "Inside the Slow Rise Method: Program Walkthrough." Rubric score: 2 out of 10. It speaks only to people already considering the program.
 
-Stadium-pitch draft: "How to Have a Better-Behaved Dog." Score: 4. Outcome is vague, audience is every dog owner, and there is no reason to believe.
+Stadium-pitch draft: "How to Bake Better Bread." Score: 4. Outcome is vague, audience is everyone who bakes, and there is no reason to believe.
 
 Two finalists:
 
-- **Title A (outcome-led):** "Calm Walks: The 3 Distance Rules That Stop Barking and Lunging Before It Starts." Scores 2, 1, 2, 2, 2 for a total of 9.
-- **Title B (audience-led):** "For Owners of Reactive Dogs: Why Treats and Corrections Both Fail on Walks, and What to Do at 30 Feet." Scores 2, 2, 2, 2, 1 for a total of 9.
+- **Title A (outcome-led):** "Open Crumb: The 3 Timing Checks That Catch a Dense Loaf Before It Goes in the Oven." Scores 2, 1, 2, 2, 2 for a total of 9.
+- **Title B (audience-led):** "For Home Bakers Whose Sourdough Keeps Coming Out Dense: The Timing Mistake Behind Most Heavy Loaves, and What to Check at Hour Four." Scores 2, 2, 2, 2, 1 for a total of 9.
 
-The form asks: "Does your dog bark or lunge at other dogs on most walks?" Each title goes to a random half of a 4,000-person list.
+The form asks: "Have your last few sourdough loaves come out dense?" Each title goes to a random half of a 4,000-person list.
 
 | | Visitors | Registrants | Qualified | Qualified per 100 visitors |
 | --- | --- | --- | --- | --- |
@@ -104,9 +104,9 @@ Write your current or planned webinar title at the top of a page and score it on
 
 ## Quiz
 
-### Q1. Your title scores 2 on outcome, reason to believe and curiosity, 2 on value without buying, and 0 on named audience. What should you do?
+### Q1. Your title scores 2 on outcome, reason to believe, honest curiosity and value without buying, and 0 on named audience. What should you do?
 - [ ] Publish it, because the total is 8
-- [x] Rewrite it to name who it is for, because a zero on named audience is disqualifying
+- [x] Rewrite it to name who it is for; that zero disqualifies it
 - [ ] Add your product name so people know what is being sold
 - [ ] Make the curiosity element stronger to lift the total
 

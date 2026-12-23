@@ -122,7 +122,7 @@ Create a table with your two main segments as columns and your ten most-discusse
 ## Quiz
 
 ### Q1. An advanced analytics module is used monthly by 80 percent of enterprise accounts and by 4 percent of small-business accounts, several of whom complained about paying for it. Where should it go?
-- [ ] In every plan, since it is the most impressive feature
+- [ ] In every plan, since it is the most impressive feature and justifies a higher price
 - [ ] Nowhere; remove it from the product
 - [x] In the enterprise plan as a leader, and out of the small-business plan
 - [ ] In the small-business plan only, to encourage them to use it
@@ -141,6 +141,6 @@ Create a table with your two main segments as columns and your ten most-discusse
 - [ ] Ignore it, because ten conversations is too small a sample to act on
 - [ ] Lower the price of the whole plan
 - [ ] Rename the plan
-- [x] Treat the integration as a killer for that segment and move it to an add-on or another plan
+- [x] Treat it as a killer for that segment and move it to an add-on
 
 **Why:** A repeated, specific objection to paying for a feature is the definition of a killer. Removing it from that bundle fixes the cause; a discount only hides it.

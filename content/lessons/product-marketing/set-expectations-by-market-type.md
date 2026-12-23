@@ -54,7 +54,7 @@ Two or three answers pointing the same way settles it. If the answers split even
 | | Existing | Resegmented | New |
 | --- | --- | --- | --- |
 | **Messaging job** | Compare: better on a measure buyers already use | Reframe: the standard option was not built for you | Educate: this problem is solvable, and here is how |
-| **Budget posture** | Front-load. Demand exists, so reach buyers quickly | Concentrate. Spend narrowly on the segment and ignore the rest | Conserve. Small spend for a long time, aimed at early adopters |
+| **Budget posture** | Front-load. Demand exists, so reach buyers quickly | Concentrate. Spend narrowly on the segment and ignore the rest | Conserve. Small spend for a long time, aimed at the first buyers willing to try something unproven |
 | **Early metric to report** | Share of competitive evaluations won | Share of the named segment that has tried you | Number of buyers who adopt the new behaviour and repeat it |
 | **Mistake it invites** | Vague claims of "better" with no shared measure | Drifting back to the whole market when the niche looks small | Judging results against an existing-market sales curve |
 

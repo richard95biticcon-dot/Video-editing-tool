@@ -22,12 +22,12 @@ Product marketing is four jobs, and most people doing it are only doing one or t
 
 ## The Baseline
 
-In *Loved*, Martina Lauchengco describes product marketing through four fundamentals. Each is a role you play, not a deliverable.
+In *Loved*, Martina Lauchengco describes product marketing through four fundamentals. Each is a role you play, not a deliverable. (**Go-to-market** means the plan for how a product reaches buyers: who it is aimed at, how it is sold and how it is launched.)
 
 | Fundamental | The job | What it produces |
 | --- | --- | --- |
 | **Ambassador** | Bring customer and market insight into the company | Interview findings, segment knowledge, competitive context |
-| **Strategist** | Direct the product's go-to-market | Choices about who to target, through which motion, in what order |
+| **Strategist** | Direct the product's go-to-market | Choices about who to target, through which way of selling, in what order |
 | **Storyteller** | Shape how the product is understood | Positioning and messaging that people can repeat |
 | **Evangelist** | Enable others to tell the story | Equipped sellers, customers, partners and analysts |
 
@@ -35,7 +35,7 @@ She treats customer and market insight as the foundation for the rest. Read in o
 
 ## The Upgrade
 
-The four fundamentals describe the job. They do not tell you how well you are doing it, and self-assessment without evidence always flatters. The upgrade is a rubric that only accepts proof.
+Ask most product marketers whether they cover all four and they will say yes, because self-assessment without evidence always flatters. The upgrade is a rubric that only accepts proof.
 
 ### The 0-3 evidence rubric
 
@@ -80,7 +80,7 @@ If you do all four alone, protect a weekly split. Starting point for a 10-hour m
 
 ## Worked Example
 
-*Hypothetical business; the details are illustrative.* Tidewater makes appointment software for independent dental clinics. Imani is its only product marketer.
+*Hypothetical business; the details are illustrative.* Tidewater makes patient-records software for independent dental clinics. Imani is its only product marketer.
 
 Her 90-day list has 31 items: 9 feature announcement emails, 6 landing pages, 5 deck updates, 4 webinars, 4 release notes, 2 one-page comparisons for sales, and 1 set of notes from a customer advisory call that the head of product ran.
 
@@ -93,7 +93,7 @@ Her 90-day list has 31 items: 9 feature announcement emails, 6 landing pages, 5 
 
 Strategist is lowest, but it rests on insight she does not have. She makes two commitments: eight clinic-manager interviews in the next 30 days, and a one-page recommendation on whether the next release should target single-site or multi-site clinics. She asks for the first decision right, a place in quarterly planning, and pays for the time by dropping two of the four webinars.
 
-At the next planning session her interview summary shows that multi-site managers struggle with moving staff between locations, a problem the roadmap had ranked low. The item moves up. That artifact scores a 3.
+At the next planning session her interview summary shows that multi-site managers cannot see a patient's history when that patient visits a different location, a problem the roadmap had ranked low. The item moves up. That artifact scores a 3.
 
 ## Common Mistakes
 
@@ -117,7 +117,7 @@ Draw a four-row table with the columns fundamental, best artifact, date, who use
 
 **Why:** The rule is to fix the lowest score, and insight comes first in the chain, so strategy and story built without it rest on guesses.
 
-### Q2. A marketer says their battlecard deserves a 3 because it took two weeks and looks excellent. No seller has opened it. What is the right score?
+### Q2. A marketer says the competitor comparison sheet they wrote for sales deserves a 3 because it took two weeks and looks excellent. No seller has opened it. What is the right score?
 - [ ] 3, since quality is what matters
 - [x] 1, because an artifact exists but nobody outside marketing used it
 - [ ] 2, as a fair compromise
@@ -126,8 +126,8 @@ Draw a four-row table with the columns fundamental, best artifact, date, who use
 **Why:** The rubric scores use and effect on decisions, not effort or polish. An unused artifact is a 1.
 
 ### Q3. You are handed finished features with fixed dates and asked for launch emails. Which request addresses the cause?
-- [x] A place in planning before scope is locked, so customer evidence can still change it
-- [ ] A bigger budget for launch campaigns
+- [x] A place in planning before scope is locked
+- [ ] A bigger budget so launch campaigns reach more people
 - [ ] A longer deadline for each email
 - [ ] A new design template for announcements
 

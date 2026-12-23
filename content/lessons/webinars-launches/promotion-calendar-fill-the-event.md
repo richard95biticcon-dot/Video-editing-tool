@@ -37,7 +37,7 @@ An event adds something ongoing lead generation lacks: a fixed date. That lets y
 
 ### 1. A target per source and per day
 
-Start from the registration number your event needs (the lesson *The Five Numbers Behind Every Selling Event* shows how to derive it). Divide it across the four sources according to what each can realistically deliver for you, then spread each source across the 14 days according to when you will act. The output is a cumulative pace line: the registrations you should hold at the end of each day.
+Start from the registration number your event needs (the lesson *The Five Numbers Behind Every Selling Event: Plan Backward From the Sales You Need* shows how to derive it). Divide it across the four sources according to what each can realistically deliver for you, then spread each source across the 14 days according to when you will act. The output is a cumulative pace line: the registrations you should hold at the end of each day.
 
 ```text
 Day | Warm outreach | Content | Cold outreach | Paid ads | Day total | Cumulative target | Actual
@@ -79,15 +79,15 @@ Never add repeated identical emails or a promise the event cannot keep.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Steady Paws is a dog trainer who runs a live online workshop on leash reactivity, leading to a $350 six-week programme. The target is 300 registrations in 14 days.
+*Hypothetical business; numbers are illustrative.* Truewheel is a bike mechanic who runs a live online workshop on fixing slipping gears, leading to a $350 six-week home-maintenance programme. The target is 300 registrations in 14 days.
 
-Allocation: warm outreach 60 (personal messages to 150 past clients), content 120 (three emails to a list of 2,400, plus daily short videos), cold outreach 40 (asking 20 local vets and groomers to share the link), paid ads 80.
+Allocation: warm outreach 60 (personal messages to 150 past clients), content 120 (three emails to a list of 2,400, plus daily short videos), cold outreach 40 (asking 20 local cycling clubs and cafes to share the link), paid ads 80.
 
-The calendar puts emails on days 1, 8 and 13, the client messages on days 2 to 4, the vet and groomer requests on days 1 to 3, and ads from day 5. The cumulative target for the morning of day 7 is 140.
+The calendar puts emails on days 1, 8 and 13, the client messages on days 2 to 4, the club and cafe requests on days 1 to 3, and ads from day 5. The cumulative target for the morning of day 7 is 140.
 
 Actual on day 7: 96, which is 69% of pace. By source, content and warm outreach are on target; cold outreach has produced 4 of an expected 25, and ads 12 of 30.
 
-The rule for below 70% applies. The trainer sends a new-angle email to non-registrants ("what to do in the three seconds before your dog reacts"), messages the 40 past clients not yet contacted, and asks a regional rescue with an active newsletter to include the workshop. Ads continue at the same spend because the cost per registrant is not yet known to be worthwhile. The target is revised to 250, and the event goes ahead.
+The rule for below 70% applies. The mechanic sends a new-angle email to non-registrants ("the one check to make before you touch the cable"), messages 40 more past clients who were not on the first list, and asks a regional cycling charity with an active newsletter to include the workshop. Ads continue at the same spend because the cost per registrant is not yet known to be worthwhile. The target is revised to 250, and the event goes ahead.
 
 Afterwards the late-registrant table shows the 0-2 day group attending at a noticeably higher rate, so the next calendar reserves a third email and a second round of client messages for the last 48 hours.
 

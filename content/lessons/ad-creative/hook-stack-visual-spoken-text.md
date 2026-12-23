@@ -73,21 +73,21 @@ First-frame test:  who is it for? ______   what do they get? ______
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Puddle & Paw sells a $48 towelling coat that dries a dog after a wet walk. Its current video opens like this:
+*Hypothetical business; numbers are illustrative.* Dewfold sells a $48 picnic blanket with a waterproof underside. Its current video opens like this:
 
 - **Visual:** the founder standing in her kitchen, talking to camera.
 - **Spoken:** a line about how this one thing changed her walks.
 - **Text:** "NEW COLOURS JUST LANDED".
 
-Marked up, that is no appeal in the picture, curiosity alone in the voice, and news about colours in the text. Three topics, and no dog. Muted, a stranger would guess it is a clothing brand.
+Marked up, that is no appeal in the picture, curiosity alone in the voice, and news about colours in the text. Three topics, and no picnic. Muted, a stranger would guess it is a homeware brand.
 
-The founder writes the one point: *wet dog is dry before it reaches the sofa.* Then the stack:
+The founder writes the one point: *sit on wet grass and stay dry.* Then the stack:
 
-- **Visual (S):** a soaked spaniel at the back door being zipped into the coat, with a pale sofa visible behind it.
-- **Text (S):** "Wet dog. Dry sofa."
-- **Spoken (N + C):** "This is a towel he can't shake off."
+- **Visual (S):** the blanket spread on a lawn, a child in pale trousers sitting down on it.
+- **Text (S):** "Wet grass. Dry trousers."
+- **Spoken (N + C):** "There is a groundsheet in here you will never see."
 
-She shows the muted three seconds to five people at a dog park. Four say it is for dog owners and it keeps the house dry. On the first-frame test, two think it is a raincoat for walks. The frame is the weak layer, so she changes only that: the shot now starts with the dog already inside, dripping on the mat, coat going on. On a retest, all five get it. Colours move to the end of the ad, where they belong.
+She shows the muted three seconds to five people at a park. Four say it is for picnics and it keeps you dry. On the first-frame test, two think it is an ordinary throw, because nothing in the still looks wet. The frame is the weak layer, so she changes only that: the shot now starts close on a puddle in the grass, with the blanket landing across it. On a retest, all five get it. Colours move to the end of the ad, where they belong.
 
 ## Common Mistakes
 
@@ -103,18 +103,18 @@ Take your best-spending video ad. Pause on the first frame and write down, in th
 ## Quiz
 
 ### Q1. A hook shows a founder at a desk, the voice says "Nobody talks about this," and the text reads "Wait for it." What is the main problem with this stack?
-- [ ] The text is too short to be read
-- [ ] The founder should be replaced with a customer
-- [x] All three layers rely on curiosity or nothing, so no layer tells the viewer what is in it for them
+- [ ] The text is too short to be read at phone size
+- [ ] The founder should be replaced with a customer on camera
+- [x] No layer tells the viewer what is in it for them
 - [ ] The spoken line should match the text word for word
 
 **Why:** Caples ranked curiosity alone as the weakest appeal. A stack needs self-interest in a layer that always arrives, and curiosity in one layer at most.
 
 ### Q2. Your ad passes the sound-off test but fails the first-frame-only test. What should you change?
-- [x] The opening shot, so the problem or result is visible before anything moves
+- [x] The opening shot, so frame one shows the problem or result
 - [ ] The spoken line, to make it more intriguing
 - [ ] The whole concept, because the hook has failed
-- [ ] Nothing, since most people watch for three seconds anyway
+- [ ] Nothing, since most people watch for at least three seconds anyway
 
 **Why:** The tests isolate layers. Passing muted but failing as a still means the text and motion carry the point while frame one does not, so fix frame one only.
 
@@ -122,6 +122,6 @@ Take your best-spending video ad. Pause on the first frame and write down, in th
 - [ ] The spoken line, because voice is the most persuasive
 - [ ] The end card, where the offer appears
 - [ ] The caption below the video
-- [x] The visual or the on-screen text, because those reach viewers whether or not the sound is on
+- [x] The visual or the on-screen text, which arrive muted
 
 **Why:** Self-interest belongs in a layer every viewer receives. The voice only reaches people with sound on, so it is the place for supporting news or curiosity.

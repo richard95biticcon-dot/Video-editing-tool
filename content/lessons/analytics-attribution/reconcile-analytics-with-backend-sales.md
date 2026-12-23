@@ -81,7 +81,7 @@ Only when all five come back clean does the number earn a marketing story.
 
 *Hypothetical business; numbers are illustrative.* Roxbury Picturehouse is an independent cinema that sells tickets through its online box office. Its marketer, Dario, has reconciled for two months. Analytics normally records 86 to 91 percent of box-office orders, so that is the band.
 
-One Monday the analytics dashboard shows last week's revenue up 38 percent. A new video ad launched the same week, and the founder is ready to double its budget. Dario fills in the sheet first.
+One Monday the analytics dashboard shows last week's revenue up 38 percent. A new video ad launched the same week, and the owner is ready to double its budget. Dario fills in the sheet first.
 
 | Source | Orders | Revenue |
 | --- | --- | --- |

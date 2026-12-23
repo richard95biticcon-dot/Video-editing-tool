@@ -80,6 +80,9 @@ export function createApp(options: CreateAppOptions = {}): GuildApp {
     const users = createUsers(db, bus, log.child('users'), {
       // A suspended member loses access immediately, not when their session would have expired.
       onSuspended: (userId) => hub.disconnect(userId),
+      // Whoever changed the member (their other device, billing, gamification, an admin), every open tab of
+      // theirs refetches GET /api/auth/me: tier, credits and XP on screen never go stale.
+      onChanged: (userId) => hub.publish(userId, { type: 'me.updated', data: {} }),
     });
     const content = createContentService(config.contentDir, log.child('content'), { watch: config.contentWatch });
     const rateLimits = createRateLimits(config.rateLimits);

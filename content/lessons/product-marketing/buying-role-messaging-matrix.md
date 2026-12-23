@@ -33,7 +33,7 @@ Their central warning is that a role left uncovered is a risk to the deal, howev
 
 ## The Upgrade
 
-The roles tell sellers whom to find. They do not tell marketing what to build. Three additions do.
+The roles tell sellers whom to find. They do not tell marketing what to build. A matrix, an updated list of gatekeepers and a kit for the champion do.
 
 ### 1. Turn each role into four columns
 
@@ -108,14 +108,14 @@ Pick one deal that is open or recently stalled. Draw the matrix with a row for e
 ### Q1. Users rate your trial highly, but deals pause for weeks once the customer's security team gets involved. What should you build first?
 - [ ] A more exciting demo for the users
 - [ ] A discount offer for the budget holder
-- [ ] A longer case study about user satisfaction
-- [x] A complete, truthful security answer document sent before the review starts
+- [ ] A longer case study about user satisfaction, with quotes from supervisors
+- [x] A complete, truthful security answer document, sent early
 
 **Why:** The uncovered role is the one stalling the deal. Gatekeepers need checkable answers, and sending them early removes the wait.
 
 ### Q2. Your draft matrix tells the finance lead the product cuts costs and tells users it is the most enjoyable tool to use, with no shared statement. What is the problem?
-- [x] There is no single core claim, so the roles will describe different products to each other
-- [ ] Nothing, because each role should hear its own promise
+- [x] There is no single core claim, so roles will describe different products
+- [ ] Nothing, because each role should hear the promise that matters most to them
 - [ ] The finance message should be given to users too
 - [ ] The matrix has too few columns
 

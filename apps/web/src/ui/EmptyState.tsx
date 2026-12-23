@@ -38,15 +38,15 @@ export interface EmptyStateProps {
   secondaryAction?: StateAction;
   /** "sm" fits inside cards and widgets; "md" is for whole pages and sections. */
   size?: 'sm' | 'md';
-  /** Heading level of the title, to keep the document outline honest. */
-  headingLevel?: 2 | 3 | 4;
+  /** Heading level of the title, to keep the document outline honest. Use 1 when the state is the whole page. */
+  headingLevel?: 1 | 2 | 3 | 4;
   className?: string;
   children?: ReactNode;
 }
 
 /** What a view shows when there is nothing to show yet: say what belongs here and offer the next step. */
 export function EmptyState({ icon: Icon, title, description, action, secondaryAction, size = 'md', headingLevel = 2, className, children }: EmptyStateProps) {
-  const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
+  const Heading = `h${headingLevel}` as 'h1' | 'h2' | 'h3' | 'h4';
   const small = size === 'sm';
   return (
     <div className={cn('mx-auto flex max-w-md flex-col items-center text-center', small ? 'gap-2 px-4 py-6' : 'gap-3 px-6 py-12', className)}>

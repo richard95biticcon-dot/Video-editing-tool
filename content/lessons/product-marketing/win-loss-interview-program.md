@@ -77,15 +77,15 @@ The quarterly report is one page and is not finished until it contains one decis
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Greywick Safety sells annual site-safety training subscriptions to construction contractors, priced per worker. The CRM shows price as the loss reason in 14 of the last 20 losses, and the sales lead wants a cheaper tier.
+*Hypothetical business; numbers are illustrative.* Brightsteps sells annual compliance-training subscriptions to commercial cleaning companies, priced per worker. The CRM shows price as the loss reason in 14 of the last 20 losses, and the sales lead wants a cheaper tier.
 
 A product marketer interviews eleven buyers: five losses, three wins, three no-decisions.
 
-- Of the five losses, one is truly price. Three are **proof and trust**: site managers doubted crews would complete the modules on phones, and the rival offered a two-week pilot on one site. One is **buying experience**: the quote took nine days.
+- Of the five losses, one is truly price. Three are **proof and trust**: area supervisors doubted cleaners would complete the modules on phones, and the rival offered a two-week pilot with one team. One is **buying experience**: the quote took nine days.
 - All three wins mention the same thing, unprompted: the completion report that satisfies their insurer. It appears nowhere on the website.
-- Two of three no-decisions stalled when the safety officer who sponsored the purchase left.
+- Two of three no-decisions stalled when the operations manager who sponsored the purchase left.
 
-The three decisions: **product** builds a one-site, 14-day pilot mode by the end of next quarter. **Marketing** moves the insurer-ready report to the homepage and the first sales slide within three weeks. **Sales** commits to quotes within two working days and adds a second contact to every deal before a proposal goes out. The cheaper tier is shelved.
+The three decisions: **product** builds a one-team, 14-day pilot mode by the end of next quarter. **Marketing** moves the insurer-ready report to the homepage and the first sales slide within three weeks. **Sales** commits to quotes within two working days and adds a second contact to every deal before a proposal goes out. The cheaper tier is shelved.
 
 ## Common Mistakes
 
@@ -118,9 +118,9 @@ Choose three deals closed in the last 60 days: one win, one loss and one that we
 **Why:** The program exists to change decisions. A report without one committed action per function, with owner and date, is an archive.
 
 ### Q3. You can only do eight interviews this quarter. Which sample is most useful?
-- [x] A mix of losses, wins and stalled deals, run by someone outside the deal
+- [x] A mix of losses, wins and stalled deals, run by a neutral interviewer
 - [ ] Eight losses, since those are where the problems are
 - [ ] Eight wins, since happy customers are easiest to reach
-- [ ] The eight largest deals, interviewed by their account owners
+- [ ] The eight largest deals of the quarter, each interviewed by its own account owner
 
 **Why:** Wins reveal what to protect and no-decisions reveal lost urgency, neither of which losses show. A neutral interviewer keeps the answers candid.

@@ -89,11 +89,11 @@ Each month, pull every PQL that sales contacted and that did not progress. Tag t
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fieldnote is a site-inspection app for construction firms. Site managers complete safety checklists on a phone; the paid plan adds unlimited sites and company-wide reporting at $40 per user a month.
+*Hypothetical business; numbers are illustrative.* Buffcheck is a quality-check app for commercial cleaning companies. Supervisors complete a checklist on a phone at each client site; the paid plan adds unlimited sites and company-wide reporting at $40 per user a month.
 
-Sales currently calls anyone who logs in five times, and reps complain that most are subcontractors with one job.
+Sales currently calls anyone who logs in five times, and reps complain that most are sole traders with one contract.
 
-Product marketing drafts a definition. Fit: a contractor with 20 or more employees. Usage: at least 10 completed inspections in 14 days. Intent: a third site created (free allows three), or two or more colleagues invited.
+Product marketing drafts a definition. Fit: a cleaning company with 20 or more employees. Usage: at least 10 completed site checks in 14 days. Intent: a third site created (free allows three), or two or more colleagues invited.
 
 The backtest uses 800 accounts from last spring. Sixty-four eventually paid, a base rate of 8 percent. The definition flags 90 accounts, of which 45 paid.
 
@@ -102,7 +102,7 @@ The backtest uses 800 accounts from last spring. Sixty-four eventually paid, a b
 
 The 19 payers it missed mostly upgraded by card without any contact, so the team leaves them to self-serve. Under the old five-login rule, 400 accounts were flagged and 52 paid: 13 percent precision.
 
-The script goes out: "I saw your team completed 14 inspections across three sites this fortnight and has reached the free site limit. You can archive a finished site to free a slot. If you are opening more sites, I can show how company reporting works." The first monthly review finds a third of the non-progressing PQLs were site managers with no buying authority, so the script gains a line asking who handles software for the firm.
+The script goes out: "I saw your team completed 14 site checks across three sites this fortnight and has reached the free site limit. You can archive a site you no longer clean to free a slot. If you are taking on more sites, I can show how company reporting works." The first monthly review finds a third of the non-progressing PQLs were supervisors with no buying authority, so the script gains a line asking who handles software for the firm.
 
 ## Common Mistakes
 
@@ -121,22 +121,22 @@ Fill in the three-part template for your product with your best current guesses.
 - [ ] The definition is working, because precision is above the base rate
 - [ ] Sales should call more of the flagged accounts
 - [ ] The base rate is too low to qualify leads from product data
-- [x] The definition barely separates buyers from everyone else and needs tightening
+- [x] The definition barely separates buyers from other signups
 
 **Why:** Precision close to the base rate means a flagged account is hardly more likely to pay than a random signup, so sales time is not being directed anywhere useful.
 
 ### Q2. An account from a 300-person company in your target industry has two users who logged in once. They viewed the pricing page. Is it a PQL under the three-part definition?
 - [ ] Yes, because fit and intent are both present
-- [x] No, because the usage threshold tied to core value has not been met
+- [x] No, because the usage threshold has not been met
 - [ ] Yes, because pricing-page views are the strongest signal
 - [ ] No, because large companies never convert from free plans
 
 **Why:** All three parts are required. Without real use of the core-value action there is nothing proven to build the conversation on; marketing can nurture the account until usage appears.
 
-### Q3. The monthly review shows most non-progressing PQLs were "already self-serving": they upgraded by card soon after the call. What is the sensible change?
+### Q3. In the monthly review the most common tag is "already self-serving": these accounts did not answer the outreach and upgraded by card on their own. What is the sensible change?
 - [x] Exclude accounts on a clear self-serve path and focus sales on those needing a scaling conversation
 - [ ] Increase the number of calls to every PQL
 - [ ] Remove the intent signal from the definition
 - [ ] Stop tracking false positives, since these accounts paid anyway
 
-**Why:** Those accounts would have paid without a seller, so the calls added cost without changing the result. Sales effort belongs where a conversation makes the difference.
+**Why:** Those accounts would have paid without a seller, so the outreach added cost without changing the result. Sales effort belongs where a conversation makes the difference.

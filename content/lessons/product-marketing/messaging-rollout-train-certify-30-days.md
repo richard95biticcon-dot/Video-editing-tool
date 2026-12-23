@@ -92,7 +92,7 @@ Date | Seller | What the buyer said (their words) | Where in the pitch | Times h
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Payroll sells payroll and compliance services to charities with 20 to 300 staff. It has nine sellers and one sales manager. The new messaging moves the pitch away from "cheaper than your current provider" toward "payroll that handles grant-funded posts and split cost centres without manual journals".
+*Hypothetical business; numbers are illustrative.* Tidewater Ledger sells accounting software to charities with 20 to 300 staff. It has nine sellers and one sales manager. The new messaging moves the pitch away from "cheaper than your current provider" toward "accounts that track each grant separately and split cost centres without manual journals".
 
 The last messaging change was introduced in a single hour at a quarterly meeting. A month later the manager heard it on almost no calls.
 
@@ -100,7 +100,7 @@ This time the walkthrough happens on a Monday. By Friday all nine practice recor
 
 The manager reviews three first calls per seller each week, 27 in total. Adoption is 11 of 27 in week one, 17 in week two and 22 in week four.
 
-The objection log shows four sellers hearing the same thing: "We only have two grant-funded posts, so this isn't really our problem." Product marketing adds a qualifying question to the setup and a second proof point for smaller charities, and presents both at the week 4 refresher. Tidewater does not yet claim any effect on revenue; it now watches whether first calls using the new setup lead to second meetings more often.
+The objection log shows four sellers hearing the same thing: "We only have two grants, so this isn't really our problem." Product marketing adds a qualifying question to the setup and a second proof point for smaller charities, and presents both at the week 4 refresher. Tidewater does not yet claim any effect on revenue; it now watches whether first calls using the new setup lead to second meetings more often.
 
 ## Common Mistakes
 
@@ -116,7 +116,7 @@ Write the five-line rubric for your own current messaging, adjusting the lines t
 ## Quiz
 
 ### Q1. Every seller attended the training and passed certification in week one. In week four, managers hear the old pitch on most calls. What was most likely missing?
-- [ ] A longer initial training session
+- [ ] A longer initial training session covering every slide in detail
 - [ ] A more detailed slide deck
 - [x] Spaced refreshers and ongoing review of live calls
 - [ ] A stricter pass mark on day one
@@ -133,8 +133,8 @@ Write the five-line rubric for your own current messaging, adjusting the lines t
 
 ### Q3. Which number best shows whether the new messaging has been adopted?
 - [ ] The share of sellers who attended the walkthrough
-- [ ] The number of times the new deck was downloaded
+- [ ] The number of times the new deck was downloaded in the first month
 - [ ] The average certification score in week one
-- [x] The share of reviewed first calls in which the seller used the new setup
+- [x] The share of reviewed first calls that used the new setup
 
 **Why:** Adoption happens on calls with buyers. Attendance, downloads and practice scores are inputs; the reviewed-call rate measures actual use.

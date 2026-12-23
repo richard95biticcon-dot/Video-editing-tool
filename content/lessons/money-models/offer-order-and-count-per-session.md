@@ -80,7 +80,7 @@ The right count is the highest one where net value per buyer is still rising.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Selvedge Studio sells downloadable sewing patterns. A typical order is one $14 pattern. After payment, buyers currently see four offers in price order: a $149 video course, a $29 fitting guide, a $19 sew-along video for the pattern just bought, and a $9 printable size chart.
+*Hypothetical business; numbers are illustrative.* Selvedge Lane sells downloadable sewing patterns. A typical order is one $14 pattern. After payment, buyers currently see four offers in price order: a $149 video course, a $29 fitting guide, a $19 sew-along video for the pattern just bought, and a $9 printable size chart.
 
 Labelling them changes the order. The fitting guide completes the purchase, since most returns to the help desk are about fit. The size chart also completes it and is small enough to be a checkout bump. The sew-along accelerates: the same garment with fewer wrong turns. The course extends, and its price reopens the whole buying decision.
 

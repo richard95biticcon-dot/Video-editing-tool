@@ -82,9 +82,9 @@ Also record reply rate, and show-up rate among repliers. Expect repliers to atte
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Norte teaches workplace Spanish to nurses and care staff. It runs a free 40-minute evening class, "Ten Phrases for a Patient Handover", which leads to a $290 eight-week course. Its thank-you page used to say only "Thanks! Check your inbox."
+*Hypothetical business; numbers are illustrative.* Four Strings Studio teaches ukulele to adult beginners online. It runs a free 40-minute evening class, "Three Chords, One Song", which leads to a $290 eight-week course. Its thank-you page used to say only "Thanks! Check your inbox."
 
-The new page asks, "Will you be with us live on Thursday at 7:30 pm? Reply YES and we will send the phrase card we use in class." Under it: *When* - "Which shift are you on Thursday? If you finish at 7, add the class to your phone calendar now." *Where* - "Somewhere you can say phrases out loud." *Device* - "Phone is fine; headphones help."
+The new page asks, "Will you be with us live on Thursday at 7:30 pm? Reply YES and we will send the chord sheet we use in class." Under it: *When* - "What will you be finishing just before 7:30 on Thursday? Add the class to your phone calendar now." *Where* - "Somewhere you can play out loud." *Device* - "Phone is fine; prop it up so both hands are free."
 
 For one class, 240 registrants are split evenly.
 
@@ -93,7 +93,7 @@ For one class, 240 registrants are split evenly.
 | Old page and email | 120 | - | 36 | 30% |
 | New page and email | 120 | 54 | 48 | 40% |
 
-Eleven people in the new group replied that Thursday shifts made it impossible; they were offered the Saturday class. The school treats the ten-point gap as encouraging rather than settled, repeats the split at the next two classes, and adopts the new version when the direction holds.
+Eleven people in the new group replied that Thursday evenings were impossible; they were offered the Saturday class. The school treats the ten-point gap as encouraging rather than settled, repeats the split at the next two classes, and adopts the new version when the direction holds.
 
 ## Common Mistakes
 

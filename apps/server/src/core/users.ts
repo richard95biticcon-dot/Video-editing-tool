@@ -207,6 +207,8 @@ const TOUCH_INTERVAL_MS = 5 * 60_000;
 export interface UsersHooks {
   /** called after a member's status changes to "suspended" (their sessions are already gone) */
   onSuspended?: (userId: string) => void;
+  /** called after anything the member sees about themself changed (profile, settings, tier, credits, XP...) */
+  onChanged?: (userId: string) => void;
 }
 
 export function createUsers(db: Db, bus: EventBus, log: Logger, hooks: UsersHooks = {}): Users {
@@ -220,6 +222,13 @@ export function createUsers(db: Db, bus: EventBus, log: Logger, hooks: UsersHook
     if (!HANDLE_RE.test(handle)) throw AppError.badRequest('Use 3-24 lowercase letters, numbers or underscores for the handle');
     if (RESERVED_HANDLES.has(handle)) throw AppError.fieldConflict('handle', 'That handle is reserved');
     if (!users.isHandleAvailable(handle, exceptUserId)) throw AppError.fieldConflict('handle', 'That handle is already taken');
+  };
+
+  const writeCredits = (id: string, amount: number): number => {
+    if (!Number.isInteger(amount) || amount < 0) throw new Error('A credit balance must be a whole number that is not negative');
+    const row = db.get<{ ai_credits: number }>('UPDATE users SET ai_credits = ?, updated_at = ? WHERE id = ? RETURNING ai_credits', amount, nowIso(), id);
+    if (!row) throw AppError.notFound('Member not found');
+    return row.ai_credits;
   };
 
   const users: Users = {
@@ -320,6 +329,7 @@ export function createUsers(db: Db, bus: EventBus, log: Logger, hooks: UsersHook
     update(id, patch) {
       let becameOnboarded = false;
       let becameSuspended = false;
+      let changed = false;
       const updated = db.transaction(() => {
         const current = db.get<UserRow>(`SELECT ${USER_COLUMNS} FROM users WHERE id = ?`, id);
         if (!current) throw AppError.notFound('Member not found');
@@ -362,6 +372,7 @@ export function createUsers(db: Db, bus: EventBus, log: Logger, hooks: UsersHook
         }
         if (sets.length === 0) return before;
 
+        changed = true;
         set('updated_at', nowIso());
         try {
           db.run(`UPDATE users SET ${sets.join(', ')} WHERE id = ?`, ...values, id);
@@ -375,6 +386,8 @@ export function createUsers(db: Db, bus: EventBus, log: Logger, hooks: UsersHook
       if (becameSuspended) {
         log.info('member suspended', { userId: id });
         hooks.onSuspended?.(id);
+      } else if (changed) {
+        hooks.onChanged?.(id);
       }
       // Emit only after the change is committed, so subscribers always read the new state.
       if (becameOnboarded) bus.emit('user.onboarded', { userId: id });
@@ -389,23 +402,26 @@ export function createUsers(db: Db, bus: EventBus, log: Logger, hooks: UsersHook
         id,
         delta,
       );
-      if (row) return row.ai_credits;
+      if (row) {
+        hooks.onChanged?.(id);
+        return row.ai_credits;
+      }
       const user = requireUser(id);
       throw AppError.insufficientCredits(undefined, { balance: user.aiCredits, required: -delta });
     },
     setCredits(id, amount) {
-      if (!Number.isInteger(amount) || amount < 0) throw new Error('A credit balance must be a whole number that is not negative');
-      const row = db.get<{ ai_credits: number }>('UPDATE users SET ai_credits = ?, updated_at = ? WHERE id = ? RETURNING ai_credits', amount, nowIso(), id);
-      if (!row) throw AppError.notFound('Member not found');
-      return row.ai_credits;
+      const balance = writeCredits(id, amount);
+      hooks.onChanged?.(id);
+      return balance;
     },
     setTier(id, tier, options) {
       const { before, after } = db.transaction(() => {
         const current = requireUser(id);
         db.run('UPDATE users SET tier = ?, updated_at = ? WHERE id = ?', tier, nowIso(), id);
-        if (options.aiCredits !== undefined) users.setCredits(id, options.aiCredits);
+        if (options.aiCredits !== undefined) writeCredits(id, options.aiCredits);
         return { before: current, after: requireUser(id) };
       });
+      hooks.onChanged?.(id);
       if (before.tier !== after.tier) {
         log.info('tier changed', { userId: id, from: before.tier, to: after.tier, source: options.source });
         bus.emit('tier.changed', { userId: id, from: before.tier, to: after.tier, source: options.source });

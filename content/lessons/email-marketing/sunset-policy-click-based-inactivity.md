@@ -90,9 +90,9 @@ Revenue per delivered email = email-attributed revenue / emails delivered. After
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ostinato sells online piano courses, with 42,000 subscribers and three emails a week. The existing rule removes anyone with no opens in 180 days. It removes almost nobody, yet click rate has slid for a year.
+*Hypothetical business; numbers are illustrative.* Ostinato sells guitar strings and accessories online, with 42,000 subscribers and three emails a week. The existing rule removes anyone with no opens in 180 days. It removes almost nobody, yet click rate has slid for a year.
 
-Courses are bought about every 100 days by repeat students, so T = 150 days. Segmenting by last real action gives a different picture from the open data:
+Repeat customers reorder strings about every 100 days, so T = 150 days. Segmenting by last real action gives a different picture from the open data:
 
 | Tier | Subscribers | Share of email revenue, prior 8 weeks |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ Courses are bought about every 100 days by repeat students, so T = 150 days. Seg
 
 Over 17,000 people count as engaged under the old rule only because their mail app loads images.
 
-The marketing lead moves Cooling to two emails a month: the monthly practice plan and new course announcements. Dormant receives a three-email series; about 700 respond and return to Active, and the rest are suppressed. Weekly volume falls from 126,000 emails to about 53,000. Over the next eight weeks, revenue per delivered email more than doubles, as it must when volume falls by well over half, while total email revenue is within two percent of the earlier period. Both checks pass, so the policy stays.
+The marketing lead moves Cooling to two emails a month: the monthly care-and-setup guide and new product announcements. Dormant receives a three-email series; about 700 respond and return to Active, and the rest are suppressed. Weekly volume falls from 126,000 emails to about 53,000. Over the next eight weeks, revenue per delivered email more than doubles, as it must when volume falls by well over half, while total email revenue is within two percent of the earlier period. Both checks pass, so the policy stays.
 
 ## Common Mistakes
 

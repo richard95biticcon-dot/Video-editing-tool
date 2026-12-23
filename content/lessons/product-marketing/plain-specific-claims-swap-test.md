@@ -109,7 +109,7 @@ Take your homepage headline and subheadline. Score both on the five-point rubric
 
 ### Q1. A claim reads: Trusted by modern finance teams to close faster. It scores yes on "aloud" and "no glossary" only. What should happen to it?
 - [ ] Ship it, since it is clear and easy to read
-- [ ] Ship it as a headline but add a statistic underneath
+- [ ] Ship it as a headline but add a supporting statistic underneath
 - [x] Rewrite it, because it totals 2 and fails the swap test
 - [ ] Keep it and translate it into more technical language
 

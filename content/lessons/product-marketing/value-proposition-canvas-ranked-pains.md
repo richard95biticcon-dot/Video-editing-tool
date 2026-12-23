@@ -63,7 +63,7 @@ A pain needs at least **three independent E sources** before it can rank. An ass
 Pain score = frequency x cost   (maximum 25)
 ```
 
-Use the buyer's own description of the cost wherever you have it. Scores are judgments, but they are judgments made in the open, where a colleague can challenge them.
+Use 2 or 4 when a pain falls between two rows. Use the buyer's own description of the cost wherever you have it. Scores are judgments, but they are judgments made in the open, where a colleague can challenge them.
 
 ### Rule 3: Top three in, everything else out
 

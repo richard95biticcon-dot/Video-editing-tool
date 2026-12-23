@@ -117,18 +117,18 @@ Take the next feature on your roadmap, or the last one you announced. Write its 
 ### Q1. A new approval workflow is useful only to team admins who currently approve requests over email. Where and when should the in-product announcement appear?
 - [x] To admins, at the moment they mark a request as approved manually
 - [ ] To all users, as a pop-up at next login
-- [ ] To all admins, in a banner on the billing page
+- [ ] To all admins, in a banner on the billing page, where plan features are listed
 - [ ] To everyone, in the monthly newsletter only
 
 **Why:** The message should reach the role that can act, at the moment they are doing the workaround the feature replaces. Login and billing are unrelated moments.
 
-### Q2. After two weeks, 22% of messaged users tried a feature and 20% of an 18-person holdout did too. What is the sound conclusion?
+### Q2. After two weeks, 22% of messaged users tried a feature and 20% of a 20-person holdout did too. What is the sound conclusion?
 - [ ] The announcement produced a clear two-point lift
 - [ ] The feature is failing and should be removed
-- [ ] The holdout users should be excluded from future launches
-- [x] The gap is within what chance could produce at this size, so the message shows no clear effect yet
+- [ ] The holdout users should be excluded from future launches, since they behave differently
+- [x] The gap could be chance at this size, so no clear effect is shown yet
 
-**Why:** A two-point gap on a holdout of 18 is far too small to separate from noise. The honest reading is no demonstrated effect; look at larger groups or several launches.
+**Why:** A two-point gap on a holdout of 20 is far too small to separate from noise. The honest reading is no demonstrated effect; look at larger groups or several launches.
 
 ### Q3. Two announcements are scheduled for the same users in the same week, and your cap allows one interruptive message. How do you decide?
 - [ ] Send both, since each team planned only one

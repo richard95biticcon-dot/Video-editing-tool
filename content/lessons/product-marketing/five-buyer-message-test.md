@@ -97,7 +97,7 @@ The marketer tests it with five shop owners.
 
 She rewrites the headline: Keep the sale when the size is wrong. Subhead: Shoppers pick a replacement before they print a return label, so a refund becomes an exchange. She adds a short screen recording of the shopper's view to answer the doubt.
 
-Five new shop owners see the second version. Four play back the exchange idea; the fifth describes it as a size guide. **Four of five: pass.** The pricing page gets about 300 visits a month and a handful of trial starts, too few for a split test, so the conversations decide.
+Five new shop owners see the second version. Four play back the exchange idea; the fifth describes it as a size guide. **Four of five: pass.** The homepage gets about 300 visits a month and a handful of trial starts, too few for a split test, so the conversations decide.
 
 ## Common Mistakes
 

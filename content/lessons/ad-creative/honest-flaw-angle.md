@@ -75,26 +75,26 @@ The last block matters. An honest flaw also turns away buyers who would have bee
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallybird is appointment-scheduling software for small dental clinics at $79 a month. Rivals sell complete practice-management suites. Many prospects ask on the call whether it handles billing and leave when they hear the answer.
+*Hypothetical business; numbers are illustrative.* Blackridge Iron sells one cast-iron frying pan for $79. Rivals sell lighter non-stick and thin steel pans. Weight is the complaint that comes up most in its reviews and return notes.
 
 The founder lists the weaknesses customers raise:
 
 | Candidate flaw | True | Minor to main job | Tied to a strength | Verdict |
 | --- | --- | --- | --- | --- |
-| No billing or insurance claims | Yes | Yes, for clinics that keep their billing tool | Yes: doing one thing is why setup takes an afternoon | Use |
-| Reminder texts sometimes arrive late | Yes | No: reminders are the main job | No | Fix it, do not advertise it |
-| Small support team | Yes | Partly | No | Do not use |
+| Heavy: 3.6 kg, a two-handed lift | Yes | Yes, for cooks who leave the pan on the hob | Yes: the thick iron is why it stays hot when cold food goes in | Use |
+| Food sometimes sticks in the first weeks of use | Yes | No: cooking food that lifts cleanly is the main job | No | Fix it, do not advertise it |
+| Comes in one size only | Yes | Partly | No | Do not use |
 
-The second row is true, but it damages the very thing clinics buy the product for, so confessing it would only confirm a reason to avoid Tallybird.
+The second row is true, but it damages the very thing people buy a pan for, so confessing it would only confirm a reason to avoid Blackridge.
 
 The filled template, for a 25-second video:
 
-- **Proof:** screen recording of a clinic's calendar, with the caption "Riverside Dental: 41 no-shows in March, 12 in June", a figure the clinic has agreed to share.
-- **Confession:** "Tallybird does not do billing. No insurance claims, no charting."
-- **Because:** "It does scheduling and reminders and nothing else, which is why your front desk can be running it by this afternoon."
-- **Sort:** "If you want one system for everything, we are not it. If you want fewer empty chairs next month, book a 15-minute demo."
+- **Proof:** one unbroken shot of a cold steak going into the pan and being lifted to show an even brown crust.
+- **Confession:** "This pan weighs 3.6 kilos. You will need two hands."
+- **Because:** "That is the price of iron this thick, which is why it stays hot when cold food goes in."
+- **Sort:** "If you want a pan you can flip with one wrist, we are the wrong choice. If you want this crust at home, order yours."
 
-Demo volume from the new ad is a little lower than from the control. The share of demos that become customers rises, because the billing question has been answered before the call.
+Click-through on the new ad is a little lower than on the control. The share of clickers who buy rises and returns that mention weight fall, because the weight was stated before anyone ordered.
 
 ## Common Mistakes
 
@@ -110,25 +110,25 @@ Open your ten most recent negative reviews or lost-deal notes. Write down each l
 ## Quiz
 
 ### Q1. A meal-kit company is considering four confessions. Which passes the three-part rule?
-- [ ] "Our ingredients occasionally arrive warm."
-- [ ] "We care too much about flavour."
+- [ ] "Our ingredients occasionally arrive warm, though most boxes are fine."
+- [ ] "We care too much about flavour to cut any corners."
 - [ ] "Our customer service line is hard to reach."
-- [x] "We offer only six recipes a week, because each one is tested until a beginner can cook it in 20 minutes."
+- [x] "Only six recipes a week, so each is tested on beginners."
 
 **Why:** The short menu is true, does not stop the buyer getting dinner made, and is the direct cost of a strength. Warm ingredients touch safety, the flavour line is a disguised boast and poor service has no linked benefit.
 
 ### Q2. A new brand with no reviews, no demonstration and no customer results wants to open its first ad with a confession. What does the pratfall finding suggest?
-- [ ] It will work, because honesty always raises trust
-- [x] It is risky, because a blunder helps only when competence is already established, so the ad should show proof first
-- [ ] It will work if the flaw is delivered with humour
+- [ ] It will work, because honesty always raises trust in a brand
+- [x] It is risky; show proof of competence before the confession
+- [ ] It will work, provided the flaw is delivered with some humour
 - [ ] It is irrelevant, because the finding applies only to recordings
 
 **Why:** In Aronson's experiment the slip raised liking for the capable person and lowered it for the mediocre one. Without proof of competence the viewer has only the weakness to go on.
 
-### Q3. After switching to a flaw ad, leads drop slightly while the share of leads who buy rises and refunds fall. How should you read this?
-- [ ] The ad is failing because lead volume fell
-- [ ] The result is noise and the test should be discarded
-- [x] The confession is sorting out poor-fit buyers before they enquire, which is one of its intended effects
-- [ ] The flaw should be removed to recover the lost leads
+### Q3. Two weaknesses pass all three tests. Prospects ask about one on nearly every sales call; nobody has ever raised the other. Which should the ad confess?
+- [ ] The one nobody has raised, because it will surprise viewers
+- [ ] Both in the same ad, to look twice as honest
+- [x] The one prospects already ask about
+- [ ] Neither, because a flaw that passes the tests is too small to mention
 
-**Why:** The sort line is designed to turn away people the product cannot serve. Fewer but better-matched leads, with lower refunds, shows the ad is doing that job; judge it on sales and retention.
+**Why:** Admitting what buyers already suspect earns credit for candour. Raising a problem they had not thought of hands them a new reason to hesitate.

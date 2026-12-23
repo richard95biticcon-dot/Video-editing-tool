@@ -84,7 +84,7 @@ Count **replies per issue**, as a share of delivered emails, in a simple log. A 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tomasz owns Second Gear, a bike repair shop, and sends a Saturday-morning newsletter to 2,900 commuter cyclists. Issues took him four hours, read like a product catalogue, and drew one or two replies.
+*Hypothetical business; numbers are illustrative.* Anders owns Second Gear, a bike repair shop, and sends a Saturday-morning newsletter to 2,900 commuter cyclists. Issues took him four hours, read like a product catalogue, and drew one or two replies.
 
 His skeleton: an opening called nothing at all, just a scene from the workshop; a main piece answering one maintenance question; a recurring section named "The Bench" showing the strangest repair of the week; and one ask.
 

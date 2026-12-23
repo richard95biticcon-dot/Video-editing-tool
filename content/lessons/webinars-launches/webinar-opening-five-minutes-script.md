@@ -82,13 +82,13 @@ Some loss is normal, so compare against your own session rather than an outside 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerwall sells phishing-awareness training to small law firms at $1,900 a year per firm. Its webinar used to open with six minutes on the company's history and a tour of the slide controls. Peak audience in the first three minutes was 120; at minute ten it was 78, a drop-off of 35 percent. Later teaching blocks lost 6 to 9 percent each.
+*Hypothetical business; numbers are illustrative.* Gatepost sells phishing-awareness training to small law firms at $1,900 a year per firm. Its webinar used to open with six minutes on the company's history and a tour of the slide controls. Peak audience in the first three minutes was 120; at minute ten it was 78, a drop-off of 35 percent. Later teaching blocks lost 6 to 9 percent each.
 
 The rewritten opening:
 
 - **Promise:** "In 35 minutes you will be able to run a ten-question check on your firm's three riskiest inboxes, and you will leave with the checklist."
 - **For / not for:** "This is for firms of 2 to 30 people with no full-time IT staff. If you have a security team, most of this will be familiar, and I would skip to the recording's final section on wire-transfer procedures."
-- **Disclosure:** "Three parts, then about ten minutes on Ledgerwall's annual training program for firms that want staff tested every month. The checklist works without it."
+- **Disclosure:** "Three parts, then about ten minutes on Gatepost's annual training program for firms that want staff tested every month. The checklist works without it."
 - **Interaction:** "Type the number of people in your firm who can approve a payment." The host reads eight answers and notes that most are above two, which leads into part one.
 - **Why me:** two sentences on eleven years running security for legal clients.
 

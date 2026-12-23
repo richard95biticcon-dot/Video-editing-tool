@@ -112,17 +112,17 @@ Open your most recent recorded first call, or your current deck if you have no r
 
 ### Q1. A prospect says they already rejected hiring an agency and are choosing between you and building the tool in-house. How should the setup change?
 - [ ] Skip the setup, since they clearly know the market
-- [x] Spend most of the alternatives stage on building in-house, with its real advantages and trade-offs
-- [ ] Cover all alternatives equally so the pitch stays consistent
+- [x] Give most of the alternatives stage to building in-house, fairly
+- [ ] Cover all alternatives equally so the pitch stays consistent from one call to the next
 - [ ] Explain again why an agency is a poor choice
 
 **Why:** The setup exists to frame the choice the buyer is actually making. Branching puts the time where the decision is and stays credible by being fair to the in-house option.
 
 ### Q2. A call scores 8 out of 8, the product appears at minute twelve of thirty, and the buyer barely speaks until then. What is the right reading?
-- [ ] An ideal call, because every stage was present
+- [ ] An ideal call, because every stage was present and the product still got eighteen minutes
 - [ ] The scorecard is broken and should be dropped
 - [ ] The seller should cut the proof stage to save time
-- [x] The setup has turned into a lecture and needs to be shortened and made interactive
+- [x] The setup has become a lecture; shorten it and involve the buyer
 
 **Why:** The scorecard checks presence, not quality. A long, silent setup is a prompt to review the recording and coach the seller to confirm criteria with the buyer.
 

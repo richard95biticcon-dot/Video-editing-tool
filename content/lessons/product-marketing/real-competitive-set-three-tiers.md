@@ -28,7 +28,7 @@ The practical consequence is that category-based competitor lists are too narrow
 
 ## The Upgrade
 
-The job lens tells you to look wider. It does not tell you how much work each alternative deserves, and without a rule the work goes to whichever rival annoys the founder most. Add a count, a tiering rule and four named non-vendor competitors.
+Looking wider creates a new problem: a longer list, with no way to say how much work each alternative deserves. Without a rule the work goes to whichever rival annoys the founder most. Add a count, a tiering rule and four named non-vendor competitors.
 
 ### Count appearances in three kinds of deals
 
@@ -68,22 +68,22 @@ A card for a non-vendor is different. There are no feature gaps to list. It stat
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kelpline sells route-planning software to regional food distributors with 10 to 40 trucks. The founder spends most competitive energy on Vantro, a well-funded rival with a loud conference presence.
+*Hypothetical business; numbers are illustrative.* Loadwell sells route-planning software to regional food distributors with 10 to 40 trucks. The founder spends most competitive energy on Vantro, a well-funded rival with a loud conference presence.
 
 The marketer reviews 40 opportunities from two quarters: 14 won, 15 lost, 11 stalled.
 
-| Alternative | Deals present | Share | Kelpline win rate when present | Tier |
+| Alternative | Deals present | Share | Loadwell win rate when present | Tier |
 | --- | --- | --- | --- | --- |
 | Dispatcher's spreadsheet plus a maps app | 17 | 43% | 41% | 1 |
 | Do nothing this year | 11 | 28% | 0% (all stalled) | 1 |
-| Routewell (mid-priced vendor) | 9 | 23% | 56% | 1 |
+| Dropsheet (mid-priced vendor) | 9 | 23% | 56% | 1 |
 | General AI assistant for daily routes | 5 | 13% | 60% | 2 |
 | Vantro | 3 | 8% | 67% | 2 |
 | Build in-house | 1 | 3% | 100% | 3 |
 
-Vantro, the supposed arch-rival, appears in three deals and loses two of them. It gets a one-page brief. The spreadsheet gets the first full card, which says plainly that it works fine below roughly a dozen trucks with stable routes, and names the trigger: the week a dispatcher is off sick and nobody else can read the file.
+Vantro, the supposed arch-rival, appears in three deals, and Loadwell wins two of them. It gets a one-page brief. The spreadsheet gets the first full card, which says plainly that it works fine below roughly a dozen trucks with stable routes, and names the trigger: the week a dispatcher is off sick and nobody else can read the file.
 
-The "do nothing" card is built around the stalled deals. Its core is a cost-of-waiting worksheet the buyer fills in with their own fuel and overtime figures, so the number is theirs and not Kelpline's claim.
+The "do nothing" card is built around the stalled deals. Its core is a cost-of-waiting worksheet the buyer fills in with their own fuel and overtime figures, so the number is theirs and not Loadwell's claim.
 
 ## Common Mistakes
 
@@ -108,8 +108,8 @@ Open your last ten closed or stalled opportunities. In a two-column sheet, write
 **Why:** The override exists for rare but dangerous alternatives. A low share with a high loss rate for you still costs deals and justifies full preparation.
 
 ### Q2. Your count shows "do nothing" in a third of deals, every one of them stalled. What belongs on its card?
-- [x] The honest reason waiting can be sensible, the cost it carries, and the trigger that ends it
-- [ ] A feature comparison against your nearest vendor rival
+- [x] The honest case for waiting, its cost, and the trigger that ends it
+- [ ] A detailed feature comparison against the vendor rival you meet most often
 - [ ] A time-limited discount to force a decision
 - [ ] A list of reasons the buyer is wrong to hesitate
 

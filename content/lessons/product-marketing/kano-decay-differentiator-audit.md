@@ -113,17 +113,17 @@ Write down the three claims at the top of your homepage. For each, check your fi
 ## Quiz
 
 ### Q1. Your lead claim is matched by four of five competitors, yet losing it entirely would cost you deals. Where does it belong?
-- [ ] At the top of the homepage, stated more forcefully
+- [ ] At the top of the homepage, stated more forcefully and with a bigger number
 - [ ] Nowhere; remove it to make space
 - [ ] In a press release
-- [x] In a requirements or included-features list, as reassurance rather than the main argument
+- [x] In a requirements or included-features list, as reassurance
 
 **Why:** It has become a must-be attribute: expected, not persuasive, but damaging if buyers cannot confirm it.
 
 ### Q2. A newly shipped feature has no competitor parity, but buyers never mention the problem it solves and no customer result exists yet. Should it become the lead claim?
 - [ ] Yes, novelty always beats proven claims
-- [x] No; lead with a quantified performance claim until the new one earns buyer demand and proof
-- [ ] Yes, as long as the wording is bold enough
+- [x] No; lead with a quantified performance claim until it has demand and proof
+- [ ] Yes, as long as the wording is bold enough to make buyers notice the problem
 - [ ] No; remove the feature from the product
 
 **Why:** The promotion rule requires low parity, an unprompted pain and measured proof. One out of three does not qualify.

@@ -97,7 +97,7 @@ When a measure misses, the tree tells you where to look. Owned measure flat: you
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Routewell sells vehicle-tracking hardware and software to regional delivery companies. Its one product marketer, Imani, has been reporting "influenced pipeline" each quarter. The sales director points out that every deal in the CRM touched a marketing asset, so the figure means nothing.
+*Hypothetical business; numbers are illustrative.* Haulmark sells vehicle-tracking hardware and software to regional delivery companies. Its one product marketer, Imani, has been reporting "influenced pipeline" each quarter. The sales director points out that every deal in the CRM touched a marketing asset, so the figure means nothing.
 
 Imani rebuilds the report. Objective: *make fleet managers understand our fuel-savings story on first contact.* Four measures:
 
@@ -106,7 +106,7 @@ Imani rebuilds the report. Objective: *make fleet managers understand our fuel-s
 - **30-day adoption of the new idling report among fleets with 20 or more vehicles (own):** 18%. Target: 35%.
 - **Win rate in deals where the main rival appears (influence, shared with sales):** 9 of 30. Target: 12 of 30.
 
-At quarter end, playback is 4 of 5 and pitch use is 15 of 20, but competitive win rate is still 9 of 30. She reports the miss plainly. Reviewing the lost deals with the sales director shows that eight of them collapsed over the rival's shorter contract term, not the story. The decisions line reads: *Stop* revising the battlecard. *Start* a contract-term proposal with finance. *Change* next quarter's fourth measure to track deals lost on terms. No one questions the two owned numbers, because she did not reach for the one she could not own.
+At quarter end, playback is 4 of 5 and pitch use is 15 of 20. Idling-report adoption is 31%, short of its target, and competitive win rate is still 9 of 30. She reports both misses plainly. Reviewing the lost deals with the sales director shows that eight of them collapsed over the rival's shorter contract term, not the story. The decisions line reads: *Stop* revising the battlecard. *Start* a contract-term proposal with finance. *Change* next quarter's fourth measure to track deals lost on terms. No one questions the owned numbers, because she did not reach for the one she could not own.
 
 ## Common Mistakes
 
@@ -123,17 +123,17 @@ Take your last quarterly update. Put each number in one of three columns: output
 
 ### Q1. A product marketer wants to headline the quarterly report with "marketing-influenced pipeline grew by a third." What is the strongest objection?
 - [ ] Pipeline is a vanity metric that leadership does not care about
-- [x] Other teams also move pipeline, so claiming it undermines trust in every other number on the page
+- [x] Other teams also move pipeline, so claiming it puts every other number in doubt
 - [ ] Pipeline can only be measured annually
-- [ ] Product marketing should never mention shared results at all
+- [ ] Product marketing should never mention shared results at all, even on a separate line
 
 **Why:** Pipeline matters, and it belongs in the report, but as a shared result labelled influence. Claiming it as an achievement invites a dispute that discredits the measures you do own.
 
 ### Q2. Pitch use on reviewed calls rose from 30% to 75%, but overall win rate did not move. What should the report do?
-- [ ] Drop win rate from the page since it did not cooperate
+- [ ] Drop win rate from the page, since it did not respond to product marketing's work
 - [ ] Raise the pitch-use target to 100% and try again
 - [ ] Report only the pitch-use number
-- [x] State both results and investigate whether the assumed link is wrong or something else is blocking the win
+- [x] State both results and investigate why the assumed link did not hold
 
 **Why:** An owned measure moving while its shared result stays flat is the most useful signal in the tree. It points to a faulty assumption or a blocker outside messaging.
 

@@ -80,15 +80,15 @@ If mention rate falls and win rate holds, stand down. If mention rate rises for 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Halyard Fleet sells vehicle-tracking and maintenance software to small trucking firms with 5 to 50 vehicles. Its differentiator is maintenance prediction that keeps trucks out of the repair bay. On Monday a larger rival, Roadnote, cuts its entry price by 30% for fleets under ten vehicles and launches an AI route assistant.
+*Hypothetical business; numbers are illustrative.* Halyard sells equipment-tracking and maintenance software to small equipment rental firms with 5 to 50 machines. Its differentiator is maintenance prediction that keeps machines out on hire instead of in the workshop. On Monday a larger rival, Yardnote, cuts its entry price by 30% for fleets under ten machines and launches an AI quoting assistant.
 
 The marketer treats these as two moves.
 
-**Price cut.** Q1: raised in 5 of 38 open deals, 13%, so yes. Q2: it targets fleets under ten, which Halyard serves but which are its least profitable and highest-churn accounts; not the core. Decision: **reframe**. The talk track concedes the point: Roadnote is cheaper per vehicle at that size. The discovery question is "What did your last unplanned breakdown cost in repairs and missed loads?" The proof is a worksheet in which the buyer enters their own figures. Nobody matches the discount.
+**Price cut.** Q1: raised in 5 of 38 open deals, 13%, so yes. Q2: it targets fleets under ten, which Halyard serves but which are its least profitable and highest-churn accounts; not the core. Decision: **reframe**. The talk track concedes the point: Yardnote is cheaper per machine at that size. The discovery question is "What did your last unplanned breakdown cost in repairs and cancelled hires?" The proof is a worksheet in which the buyer enters their own figures. Nobody matches the discount.
 
-**AI route assistant.** Q1: mentioned in one deal. Decision: **ignore**, recheck in 30 days. The kit's "not saying" line reads: do not claim we have an equivalent, and do not call theirs a gimmick.
+**AI quoting assistant.** Q1: mentioned in one deal. Decision: **ignore**, recheck in 30 days. The kit's "not saying" line reads: do not claim we have an equivalent, and do not call theirs a gimmick.
 
-Six weeks on, price mentions have gone from 13% to 8% of active deals and the win rate against Roadnote is 11 of 24 closed, against 10 of 23 the quarter before: effectively unchanged. Both decisions stand.
+Six weeks on, price mentions have gone from 13% to 8% of active deals and the win rate against Yardnote is 11 of 24 closed, against 10 of 23 the quarter before: effectively unchanged. Both decisions stand.
 
 ## Common Mistakes
 

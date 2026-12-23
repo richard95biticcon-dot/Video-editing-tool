@@ -83,7 +83,7 @@ Moving comes first in most rows because position is cheap to change and often th
 
 **The third add-on.** Checkout already offered a dessert pack and a drinks pairing. When a knife set was added, completion fell from 71 to 64 percent, past the three-point threshold. The knife set moves to an email after the first delivery.
 
-**The recovery discount.** An abandoned-checkout email gave 40 percent off three boxes. The share of new subscribers using it went from 18 to 27 to 39 percent over three months, past the 25 percent ceiling and rising. Visitors had learned to abandon on purpose. The discount is replaced with a change of scope: the email now offers the half box at the normal price per meal. Nobody is paying less than a neighbour for the same thing.
+**The recovery discount.** An abandoned-checkout email gave 40 percent off three boxes. The share of new subscribers using it went from 12 to 18 to 27 to 39 percent over four months: three rises in a row, and past the 25 percent ceiling. Visitors had learned to abandon on purpose. The discount is replaced with a change of scope: the email now offers the half box at the normal price per meal. Nobody is paying less than a neighbour for the same thing.
 
 All three offers survive. Each is in a different place.
 

@@ -45,7 +45,7 @@ Score your offer on each row. Count which column collects the most marks.
 | **Awareness of most of the audience** | Solution or product aware | Solution aware, doubts their own ability | Problem aware; needs to experience a result | Mixed levels; several beliefs to build |
 | **Price relative to what this audience usually spends** | Low to moderate | Low to moderate | Moderate to high | High, or bought once a year |
 | **Audience you can invite** | Any size | Small; enough to fill a room | Medium and up, since many drop out daily | Large enough that the extra weeks pay back |
-| **Delivery capacity** | One prepared session | One session plus live help for attendees | Daily content and daily support for several days | Several content pieces, a cart period and support, over weeks |
+| **Delivery capacity** | One prepared session | One session plus live help for attendees | Daily content and daily support for several days | Several content pieces, a buying period and support, over weeks |
 
 The fourth row is the one beginners skip. A challenge is not a longer webinar; it is a daily commitment for you as well as for participants.
 
@@ -70,11 +70,11 @@ When two formats tie, choose the smaller one first.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Clinica Verbal teaches Spanish to nurses and care staff. Its main product is a 10-week course at $450, with live speaking practice twice a week. The founder, Mateo, has 2,400 email subscribers and one part-time tutor. He has been told he needs a big launch.
+*Hypothetical business; numbers are illustrative.* Selvedge Room teaches adults to sew their own clothes. Its main product is a 10-week online course at $450, with live sew-along sessions twice a week. The founder, Mateo, has 2,400 email subscribers and one part-time tutor. He has been told he needs a big launch.
 
-**Awareness.** He reads recent enquiries. Most say something like: "I have tried apps and can order food, but I freeze with patients. Does this cover clinical conversations?" They know courses exist and are sizing up his. That is solution aware, edging into product aware.
+**Awareness.** He reads recent enquiries. Most say something like: "I have followed video tutorials and can make a tote bag, but I get lost as soon as a pattern has to fit my body. Does this cover fitting?" They know courses exist and are sizing up his. That is solution aware, edging into product aware.
 
-**Missing belief.** "Practising real patient conversations for a few weeks will stop me freezing." It is a belief about their own ability.
+**Missing belief.** "A few weeks of guided practice on real patterns will get me past fitting." It is a belief about their own ability.
 
 **Matrix.**
 
@@ -85,7 +85,7 @@ When two formats tie, choose the smaller one first.
 | Audience | 2,400 subscribers | Webinar or workshop |
 | Capacity | Two people, evenings only | Webinar or workshop |
 
-Nothing points to a launch. The awareness row and the missing belief both point to a workshop, so he plans a 75-minute live session in which every attendee practises one patient-intake conversation in pairs, with Mateo and the tutor moving between breakout rooms. Enrollment for the next 10-week group opens at the end.
+Nothing points to a launch. The awareness row and the missing belief both point to a workshop, so he plans a 75-minute live session in which every attendee takes three body measurements and adjusts one paper pattern piece to match, working in pairs, with Mateo and the tutor moving between breakout rooms. Enrollment for the next 10-week group opens at the end.
 
 He writes down what would justify moving up: if attendees enjoy the workshop but say they are unsure they would keep going for ten weeks, a five-day challenge that builds a daily habit would address that. Until he hears it, the challenge stays unbuilt.
 

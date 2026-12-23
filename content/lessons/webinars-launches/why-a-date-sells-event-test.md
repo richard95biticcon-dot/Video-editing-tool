@@ -44,6 +44,7 @@ Part 3 is the one the classic rule leaves out, and it matters most for trust. Pe
 
 - **Three yeses:** run the event.
 - **Parts 1 and 3 yes, part 2 no:** run the event as teaching and leave the offer open. Do not invent an ending. Or redesign the offer so something real ends, such as a cohort with a start date.
+- **Part 3 no:** do not promote it yet. Add a complete, usable take-away to the session, then test again.
 - **Part 1 no:** you have a discount, not an event. Stay always-on.
 
 Stay always-on, too, when the buyer's need arrives on their schedule rather than yours. A person with a burst pipe, an expiring contract or a deadline next week cannot wait for your October enrollment. Urgent, unpredictable needs suit an open door; considered purchases that people postpone suit a date.

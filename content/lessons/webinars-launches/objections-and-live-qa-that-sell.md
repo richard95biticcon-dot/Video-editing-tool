@@ -86,25 +86,25 @@ The moderator groups duplicates, tells the host how many people asked, and keeps
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernrow Studio sells a $650 six-week program in which homeowners design their own garden with weekly critique from a designer.
+*Hypothetical business; numbers are illustrative.* Hearthline Studio sells a $650 six-week program in which homeowners plan their own kitchen remodel with weekly critique from a kitchen designer.
 
 The owner tallies 84 questions and 9 refund reasons. Top entries:
 
 | Objection | Count | Type |
 | --- | --- | --- |
-| "My garden is tiny, is this worth it?" | 19 | Fear |
-| "I rent my home" | 11 | Fit |
+| "My kitchen is tiny, is this worth it?" | 19 | Fear |
 | "I cannot draw" | 14 | Fear |
+| "I rent my home" | 11 | Fit |
 | "We are moving within a year" | 6, plus 4 refunds | Fit |
-| "My site is a steep slope" | 5, plus 3 refunds | Fit |
+| "I think a wall has to come out" | 5, plus 3 refunds | Fit |
 
-Seven of nine refunds came from two fit objections that had been answered with encouragement. The new scripted answer on slopes:
+Seven of nine refunds came from two fit objections that had been answered with encouragement. The new scripted answer on walls:
 
-- **Acknowledge:** a steep site is a harder brief, and you are right to ask.
-- **Fact:** the program covers planting and layout, not retaining walls or drainage engineering.
-- **Boundary:** if your slope needs structural work, do not buy this yet; get a landscape engineer's survey first, and join a later round with it in hand.
+- **Acknowledge:** taking out a wall is a bigger project, and you are right to ask.
+- **Fact:** the program covers layout, storage and finishes, not structural changes.
+- **Boundary:** if your plan depends on removing a wall, do not buy this yet; get a structural engineer's assessment first, and join a later round with it in hand.
 
-"Tiny garden" and "cannot draw" move into the presentation, each with a student plan shown on screen with permission. In the next Q&A the moderator tags 41 questions: 17 D, 15 L, 7 C, 2 X. The host answers the D group in order of frequency while the moderator clears every L question in chat. Four D questions run out of time and are answered in the next morning's email.
+The three most frequent move into the presentation. "Tiny kitchen" and "cannot draw" each get a student plan shown on screen with permission. "I rent" gets a boundary: without the right to alter the room, wait. In the next Q&A the moderator tags 41 questions: 17 D, 15 L, 7 C, 2 X. The host answers the D group in order of frequency while the moderator clears every L question in chat. Four D questions run out of time and are answered in the next morning's email.
 
 ## Common Mistakes
 

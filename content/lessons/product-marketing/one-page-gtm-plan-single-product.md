@@ -139,8 +139,8 @@ Copy the template and fill in only four lines for your product: FOR, NOT FOR, MO
 
 ### Q2. Three months in, results are weak and the team proposes defining the kill criterion now, based on what seems achievable. What is the problem?
 - [ ] Kill criteria should be set by finance alone
-- [x] A criterion set after seeing the data will be shaped to let the current effort continue
-- [ ] Three months is always too early to judge anything
+- [x] A criterion set after the data arrives gets shaped to fit it
+- [ ] Three months is always too early to judge whether any go-to-market motion works
 - [ ] Kill criteria only apply to paid advertising
 
 **Why:** The criterion works because it is agreed before anyone has results to defend. Set afterwards, it rationalises the effort already spent.

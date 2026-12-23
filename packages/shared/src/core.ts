@@ -140,16 +140,16 @@ export interface Me extends PublicUser {
 export const PasswordSchema = z.string().min(8, 'Use at least 8 characters').max(200);
 
 export const RegisterSchema = z.object({
-  email: z.string().trim().toLowerCase().email().max(254),
+  email: z.string().trim().toLowerCase().email('Enter a valid email address').max(254),
   password: PasswordSchema,
-  name: z.string().trim().min(1).max(80),
+  name: z.string().trim().min(1, 'Enter your name').max(80, 'Use 80 characters or fewer'),
   handle: HandleSchema.optional(),
   inviteCode: z.string().trim().max(64).optional(),
 });
 export type RegisterInput = z.infer<typeof RegisterSchema>;
 
 export const LoginSchema = z.object({
-  email: z.string().trim().toLowerCase().email().max(254),
+  email: z.string().trim().toLowerCase().email('Enter a valid email address').max(254),
   password: z.string().min(1).max(200),
 });
 export type LoginInput = z.infer<typeof LoginSchema>;
@@ -161,7 +161,7 @@ export interface AuthResult {
 }
 
 export const UpdateMeSchema = z.object({
-  name: z.string().trim().min(1).max(80).optional(),
+  name: z.string().trim().min(1, 'Enter your name').max(80, 'Use 80 characters or fewer').optional(),
   handle: HandleSchema.optional(),
   headline: z.string().trim().max(120).optional(),
   bio: z.string().trim().max(1000).optional(),

@@ -92,7 +92,7 @@ Base the scores on evidence where you have it: the reasons customers give in rev
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fretwise sells a $240 starter bundle (an acoustic guitar, a tuner and a twelve-song book) to adults who gave up the instrument as teenagers. Its ads so far lead with "solid spruce top", which is a feature. The founder builds an inventory from customer emails.
+*Hypothetical business; numbers are illustrative.* Fretwise sells a $240 starter bundle (an acoustic guitar, a tuner and a twelve-song book) to adults who gave up the instrument as teenagers. The founder notices that every ad so far leads with "solid spruce top", which is a feature, and builds an inventory from customer emails.
 
 | Desire | Urg | Stay | Scope | Show | Total |
 | --- | --- | --- | --- | --- | --- |

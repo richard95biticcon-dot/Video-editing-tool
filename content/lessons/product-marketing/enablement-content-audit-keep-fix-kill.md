@@ -114,7 +114,7 @@ Take the ten assets your sellers were most recently sent or told about. Create t
 
 ### Q1. Two case studies answer the same buyer question at the evaluation stage. One is beautifully designed and rarely sent; the other is plain and sellers use it every week. What do you do?
 - [ ] Keep both so sellers have a choice
-- [x] Keep the one sellers use, improve its presentation if needed, and retire the other
+- [x] Keep the one sellers use and retire the other
 - [ ] Keep the designed one because it reflects the brand better
 - [ ] Retire both and commission a new one
 
@@ -123,8 +123,8 @@ Take the ten assets your sellers were most recently sent or told about. Create t
 ### Q2. A seller asks for a new one-pager on integrations. What should you ask first?
 - [ ] How soon they need it
 - [ ] Which designer they would like to work with
-- [ ] Whether a competitor has one
-- [x] Which deal stage and which buyer question it serves, and whether an asset already fills that cell
+- [ ] Whether a competitor has one, and how theirs is laid out, so yours can match it
+- [x] Which stage and buyer question it serves, and whether that cell is taken
 
 **Why:** The intake rule stops the library growing by request. If the cell is occupied, improving the existing asset serves the seller better than adding another.
 

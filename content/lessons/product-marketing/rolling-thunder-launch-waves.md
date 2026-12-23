@@ -129,8 +129,8 @@ Draw the five-row wave table for your next major launch. Fill in audience, messa
 
 ### Q3. A minor release that scores low on both tiering axes is coming. How should rolling thunder apply?
 - [ ] Run all five waves at a smaller budget
-- [ ] Run the five waves but only to existing customers
+- [ ] Run all five waves, but only to existing customers
 - [ ] Skip release notes so the big launches stand out
-- [x] Do not use the wave format; ship it with its normal small-release activities
+- [x] Ship it with its normal small-release activities
 
 **Why:** Waves suit launches with enough news to sustain them. Stretching a small release over weeks creates noise and spends attention you need for bigger ones.

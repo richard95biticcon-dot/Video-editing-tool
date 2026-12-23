@@ -82,7 +82,7 @@ The owner, Tomasz, builds three rows.
 
 The first message reads: "You needed three rush deliveries in the last month, $135 in fees. That usually means your weekly stock is one level too low. The next level is $90 a month, $45 less than those fees, and ends the Friday-night scramble. Want me to switch you from the 1st? You can move back any time in the first two months."
 
-In one quarter the rush trigger fires 14 times and 9 restaurants accept: 64%. The second-site trigger fires 3 times with 2 acceptances. The no-shortage trigger fires 11 times with 1 acceptance, below the old 10% calendar rate, so it is flagged for rewriting; a quiet year is a result Tomasz noticed, not one the customer felt.
+In one quarter the rush trigger fires 14 times and 9 restaurants accept: 64%. The second-site trigger fires 3 times with 2 acceptances. The no-shortage trigger fires 11 times with 1 acceptance, below the old 10% calendar rate. Eleven offers is short of the 20 needed to retire a row, but Tomasz can already see why it is weak and flags it for rewriting: a quiet year is a result he noticed, not one the customer felt.
 
 Starting monthly revenue was $50,400. Expansion added $1,900, downgrades removed $600 and cancellations removed $1,260, giving $50,440: net revenue retention of just over 100%.
 
@@ -100,11 +100,11 @@ Pull your last ten upgrades or repeat purchases. For each, write what the custom
 
 ## Quiz
 
-### Q1. A coworking space sees that one member company has booked the paid meeting room eleven times this month at an hourly rate. Which response fits the lesson?
+### Q1. A shared commercial kitchen rents prep stations by the month. One caterer has also booked an extra station eleven times this month at the hourly rate. Which response fits the lesson?
 - [ ] Raise it at the annual renewal conversation, when plans are normally reviewed
-- [ ] Email every member about the premium plan
-- [x] Message that company this week with its total and the plan that costs less
-- [ ] Raise the hourly meeting-room rate
+- [ ] Email every tenant about the premium plan
+- [x] Message that caterer this week with its total and the plan that costs less
+- [ ] Raise the hourly station rate
 
 **Why:** Repeated paid bookings are a limit trigger the customer has felt, pointing to one upgrade that leaves them better off, and it should be acted on while the moment is fresh.
 

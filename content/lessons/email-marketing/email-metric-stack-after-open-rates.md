@@ -73,7 +73,7 @@ One caution on clicks: security scanners sometimes follow links automatically. I
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rindhouse sells cheese boxes by subscription and emails 18,000 people twice a week. The monthly report leads with a 52 percent open rate, up from 44 percent a year earlier. Sales from email have slipped and the owner cannot see why.
+*Hypothetical business; numbers are illustrative.* Grainyard sells camera film and refurbished film cameras online and emails 18,000 people twice a week. The monthly report leads with a 52 percent open rate, up from 44 percent a year earlier. Sales from email have slipped and the owner cannot see why.
 
 She rebuilds the report as a stack using the last 8 sends against the same period two quarters back:
 
@@ -88,7 +88,7 @@ She rebuilds the report as a stack using the last 8 sends against the same perio
 
 Level 1 is steady, so the numbers above it can be read. The first level that breaks is level 2: clicks per delivered are down by nearly a third. Levels 3 and 4 follow it down. The rising open rate was noise; more of her list now reads in apps that preload mail.
 
-Her decision sentence for level 2 says to compare click rates by email type. Pairing guides average 3.4 percent; product roundups, which now make up most sends, average 1.3 percent. She shifts the mix back to one guide and one roundup a week and leaves the offer alone until level 2 recovers.
+Her decision sentence for level 2 says to compare click rates by email type. Shooting guides average 3.4 percent; product roundups, which now make up most sends, average 1.3 percent. She shifts the mix back to one guide and one roundup a week and leaves the offer alone until level 2 recovers.
 
 ## Common Mistakes
 
@@ -122,7 +122,7 @@ List every number on your most recent campaign report. Next to each, write the d
 
 ### Q3. Which use of open data still passes the so-what test?
 - [ ] Choosing a subject-line winner two hours after sending
-- [ ] Defining inactive subscribers for removal
+- [ ] Counting anyone with a recent open as an active subscriber
 - [ ] Reporting list engagement to a sponsor
 - [x] Spotting a sharp fall at one mailbox provider compared with its own history
 

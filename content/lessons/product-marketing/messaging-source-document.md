@@ -34,7 +34,7 @@ Four additions turn the slide into a working tool.
 
 ### 1. Copy-ready blocks at fixed lengths
 
-Write the main claim, and each pillar, at three sizes that map to real uses:
+Write the main claim at three sizes that map to real uses, and each pillar at the two shorter ones:
 
 | Length | Where it gets pasted |
 | --- | --- |
@@ -71,30 +71,31 @@ Once a month, sample recent pages, decks and outbound emails. Count the ones whe
 
 ## Worked Example
 
-*Hypothetical business; figures are illustrative.* **Clinikit** makes appointment software for physiotherapy clinics. Its message house says: Pillar one, patient engagement. Reps and the web agency each interpret that differently.
+*Hypothetical business; figures are illustrative.* **Benchbook** makes job-tracking software for independent auto repair shops. Its message house says: Pillar one, customer communication. Reps and the web agency each interpret that differently.
 
 The marketer rebuilds it as a source document.
 
 ```text
 MAIN CLAIM
-10 words:  Fill cancelled physio slots automatically from your own waiting list.
-25 words:  Clinikit texts your waiting list the moment a patient cancels, so the
-           slot is rebooked without your front desk making a single phone call.
-100 words: (full paragraph covering the waitlist, reminders and reporting)
+10 words:  Text customers repair updates automatically, without picking up the phone.
+25 words:  Benchbook texts the customer each time their car moves to the next
+           stage of the job, so your service advisor stops fielding
+           where-is-my-car calls.
+100 words: (full paragraph covering status texts, approvals and reporting)
 
 DO NOT SAY
-- "AI-powered"         -> not accurate for the waitlist rules; say "automatic"
-- "Eliminates no-shows" -> cannot be proven; say "reduces empty slots"
-- "Patient portal"      -> retired feature name; say "patient booking page"
+- "AI-powered"           -> not accurate for the status rules; say "automatic"
+- "Eliminates phone calls" -> cannot be proven; say "cuts status calls"
+- "Customer portal"       -> retired feature name; say "repair status page"
 
 PROOF INVENTORY
 Item                               Source              Owner   Review by
-"We rebooked 31 cancelled slots    Riverside Physio,   Dana    2027-03
- in our first month"               written consent
-Clinics live on Clinikit: 140      Billing system      Marco   2027-01
+"We got 31 repair approvals by     Riverside Auto,     Dana    2027-03
+ text in our first month"          written consent
+Shops live on Benchbook: 140       Billing system      Marco   2027-01
 ```
 
-In the first monthly check she samples 20 assets: 6 sales emails, 8 web pages, 4 decks and 2 partner listings. Nine use the 10- or 25-word claim unchanged, an adoption rate of 45 percent. Of the 11 that differ, four sales emails all swap front desk for receptionist. That is the three-edits rule firing: the reps are closer to the customer's vocabulary. She changes the block to receptionist and tells the team why. The other seven edits scatter, and five come from the agency, which had never been sent the document. She sends it. Next month's check will show whether both fixes worked.
+In the first monthly check she samples 20 assets: 6 sales emails, 8 web pages, 4 decks and 2 partner listings. Nine use the 10- or 25-word claim unchanged, an adoption rate of 45 percent. Of the 11 that differ, four sales emails, from four different reps, all swap service advisor for front desk. That is the three-edits rule firing: the reps are closer to the customer's vocabulary. She changes the block to front desk and tells the team why. The other seven edits scatter, and five come from the agency, which had never been sent the document. She sends it. Next month's check will show whether both fixes worked.
 
 ## Common Mistakes
 

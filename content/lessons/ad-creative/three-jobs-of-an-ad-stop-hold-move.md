@@ -70,7 +70,7 @@ Read the card from the top and fix the **first** failing job. Later numbers are 
 | Move, click-through low | The promise, the reason to act now, the call to action |
 | Move, clicks fine but conversion low | Nothing yet. Check the page, the price, the offer, and whether the page delivers what the ad promised |
 
-Two honest limits. First, the "move" job is shared with the offer and the landing page, so a failing move score is a question, not a conviction. Second, a static image has no watch time; stop and hold collapse into one, and click-through is the best signal you have for both.
+Two honest limits. First, the "move" job is shared with the offer and the landing page (the page the ad sends people to), so a failing move score is a question, not a conviction. Second, a static image has no watch time; stop and hold collapse into one, and click-through is the best signal you have for both.
 
 ## How to Apply It
 

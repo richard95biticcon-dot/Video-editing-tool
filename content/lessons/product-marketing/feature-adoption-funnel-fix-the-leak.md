@@ -75,9 +75,9 @@ Each owner brings one number, one cause and one next action.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Siteledger makes project software for residential builders. It launched photo daily logs: site supervisors snap photos and the app assembles a dated progress record for the client.
+*Hypothetical business; numbers are illustrative.* Plotwise makes job software for landscaping companies. It launched photo progress logs: crew leaders snap photos and the app assembles a dated progress record for the client.
 
-Measured against all 2,000 active users, 9% have tried it, and leadership calls it a flop. The product marketer redraws the funnel. The relevant audience is users with the site-supervisor role on a project in the build phase: 600 people.
+Measured against all 2,000 active users, 9% have tried it, and leadership calls it a flop. The product marketer redraws the funnel. The relevant audience is users with the crew-leader role on a job that is under way: 600 people.
 
 | Stage | Count | Rate | House baseline (last three launches) |
 | --- | --- | --- | --- |
@@ -86,9 +86,9 @@ Measured against all 2,000 active users, 9% have tried it, and leadership calls 
 | Tried | 180 | 38% of aware | about 55% |
 | Repeated (logged in a second week) | 126 | 70% of tried | about 50% |
 
-Awareness is fine and repeat use is strong: supervisors who log once keep going. The leak is aware to tried. Session recordings and four phone calls reveal the cause — the first log asks the supervisor to assign photos to a room list that most projects have never set up.
+Awareness is fine and repeat use is strong: crew leaders who log once keep going. The leak is aware to tried. Session recordings and four phone calls reveal the cause — the first log asks the crew leader to assign photos to a list of garden zones that most jobs have never set up.
 
-The fix belongs to the tried stage: a first log that needs no room list, with a single prompt to take three photos and send. Another announcement would have been wasted, since four in five supervisors already knew. At the 60-day review the onboarding owner reports the tried rate against the same definition.
+The fix belongs to the tried stage: a first log that needs no zone list, with a single prompt to take three photos and send. Another announcement would have been wasted, since four in five crew leaders already knew. At the 60-day review the onboarding owner reports the tried rate against the same definition.
 
 ## Common Mistakes
 
@@ -107,14 +107,14 @@ For your most recent feature, write three lines: the relevant-audience rule, the
 ### Q1. A feature for finance admins shows 6% adoption across all users. Finance admins are about 8% of the user base. What is the most useful next step?
 - [ ] Declare the feature a failure and plan its removal
 - [ ] Send a second announcement to all users
-- [ ] Compare the 6% with a published industry average
-- [x] Recalculate the funnel using finance admins with the relevant problem as the denominator
+- [ ] Compare the 6% with a published industry average for features of this kind
+- [x] Recalculate using finance admins who have the problem as the denominator
 
 **Why:** The feature was never meant for everyone. Measured against its real audience, adoption may be high, and the staged funnel will show whether any leak exists at all.
 
 ### Q2. Of the relevant audience, 85% are aware, 60% of those have tried the feature, and only 15% of triers used it a second time. Which intervention fits?
-- [x] Education on the recurring situations where the feature helps, plus a check on whether the first result disappointed
-- [ ] A larger in-product banner for all users
+- [x] Use-case education, plus a check on whether the first result disappointed
+- [ ] A larger in-product banner for all users, repeated weekly until they return
 - [ ] A shorter setup flow for first use
 - [ ] Widening the relevant-audience rule
 

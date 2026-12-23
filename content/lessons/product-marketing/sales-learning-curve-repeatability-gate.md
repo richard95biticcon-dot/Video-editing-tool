@@ -28,7 +28,7 @@ They describe three phases. In **initiation**, a small team learns alongside ear
 
 ## The Upgrade
 
-The original tells you to wait until you have learned enough. It leaves "enough" to judgment, and judgment bends badly after one strong quarter or one investor question about growth. Three additions make it a decision.
+The original tells you to wait until you have learned enough. It leaves "enough" to judgment, and judgment bends badly after one strong quarter or one investor question about growth. A written gate, a playbook and a version for motions without salespeople make it a decision.
 
 ### 1. A gate with criteria set before the data arrives
 
@@ -79,13 +79,13 @@ For self-serve, criterion 4 becomes time from signup to payment, and criterion 5
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stridebook sells appointment and billing software to physiotherapy clinics. The founder, a former clinic owner, personally closed the first 14 customers. The board wants four new sellers.
+*Hypothetical business; numbers are illustrative.* Shelfmark sells stock-ordering software to independent pharmacies. The founder, a former pharmacy owner, personally closed the first 14 customers. The board wants four new sellers.
 
-Before agreeing, the team sets a 90-day gate for two existing sellers: at least 8 non-founder deals; 80% in the segment "independent clinics with 3 to 10 practitioners"; standard pitch in 75% of reviewed deals; 75% closed within 45 days; no custom work and discounts within 10%.
+Before agreeing, the team sets a 90-day gate for two existing sellers: at least 8 non-founder deals; 80% in the segment "independent pharmacies with one to three branches"; standard pitch in 75% of reviewed deals; 75% closed within 45 days; no custom work and discounts within 10%.
 
-At day 90 the sellers have closed 9 deals. Seven are in segment (78%, a narrow miss). The pitch appears in 8 of 9. Six closed within 45 days (67%, fail). Two needed a custom export for a hospital-owned clinic group (fail).
+At day 90 the sellers have closed 9 deals. Seven are in segment (78%, a narrow miss). The pitch appears in 8 of 9. Six closed within 45 days (67%, fail). Two needed a custom export for branches owned by a supermarket chain (fail).
 
-Three of five pass, so the rule says stay in learning mode. The misses share a cause: the two custom-work deals were also the two out-of-segment deals and two of the three slow ones. The playbook gains a disqualifier, "owned by a hospital group", and a second window starts. Stridebook hires nobody yet, and avoids paying four salaries to chase a segment it cannot serve.
+Two of five pass (deal count and pitch), so the rule says stay in learning mode. The misses share a cause: the two custom-work deals were also the two out-of-segment deals and two of the three slow ones. The playbook gains a disqualifier, "owned by a chain", and a second window starts. Shelfmark hires nobody yet, and avoids paying four salaries to chase a segment it cannot serve.
 
 ## Common Mistakes
 
@@ -102,15 +102,15 @@ Copy the gate template and fill in every blank for your current motion using num
 
 ### Q1. A startup closed 12 deals last quarter, 10 of them by the founder. Leadership wants to triple the sales team. What does the gate say?
 - [ ] Scale, because 12 deals shows clear demand
-- [ ] Scale, but only if the founder trains every new hire personally
-- [x] Do not scale yet; only two deals test whether the motion works without the founder
+- [ ] Scale, but only if the founder trains every new hire personally for a month
+- [x] Do not scale yet; only two deals were closed without the founder
 - [ ] Stop selling until the product is rebuilt
 
 **Why:** Repeatability means the motion works in other hands. Two non-founder deals is too little evidence to justify adding capacity.
 
 ### Q2. Why must the pass criteria be written before the window opens?
-- [x] Criteria written afterwards tend to be shaped to match whatever results came in
-- [ ] Sellers work harder when they do not know the targets
+- [x] Criteria written afterwards tend to be shaped to fit the results
+- [ ] Sellers work harder when they do not know the targets they are being judged on
 - [ ] Investors require it by law
 - [ ] It is the only way to calculate commission
 

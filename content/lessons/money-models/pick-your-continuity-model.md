@@ -109,13 +109,13 @@ Open your sales records for the past 12 months and list up to 20 customers who b
 
 ## Quiz
 
-### Q1. A wedding photographer wants to launch a monthly subscription for couples she has already photographed. Her records show almost no repeat bookings. What should she do first?
+### Q1. A kitchen fitter wants to launch a monthly subscription for households whose kitchens he has already installed. His records show almost no repeat jobs. What should he do first?
 - [ ] Launch at a low price to see who joins
-- [ ] Add a surprise box of prints each month so the subscription feels worth the fee
+- [ ] Add a surprise box of kitchen gadgets each month so the subscription feels worth the fee
 - [x] Treat it as a one-time need and look for a separate need that returns
 - [ ] Require a 12-month commitment so members cannot leave early
 
-**Why:** The recurrence test fails on the evidence, so monthly billing has nothing to sit on. A prepaid package fits the one-time need, and any continuity must be built on a need that returns by itself, such as yearly family portraits.
+**Why:** The recurrence test fails on the evidence, so monthly billing has nothing to sit on. A prepaid package fits the one-time need, and any continuity must be built on a need that returns by itself, such as a yearly appliance and worktop service.
 
 ### Q2. A water-filter company finds that customers reorder cartridges roughly every three months without being reminded. Which setup fits best?
 - [x] A consumables subscription billed and shipped every three months

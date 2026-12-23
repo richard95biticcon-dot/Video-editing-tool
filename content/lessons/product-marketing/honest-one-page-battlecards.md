@@ -69,35 +69,35 @@ High usage with a flat win rate means the content is wrong. Rewrite parts 1 and 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Pawledger sells practice-management software to independent veterinary clinics. Its most frequent rival is VetStack, an older product with a large installed base.
+*Hypothetical business; details are illustrative.* Quayside sells berth-management software to independent marinas. Its most frequent rival is BerthBase, an older product with a large installed base.
 
 ```text
-PAWLEDGER vs VETSTACK      Owner: R. Osei   Reviewed: 3 Feb   Expires: 4 May
+QUAYSIDE vs BERTHBASE      Owner: R. Osei   Reviewed: 3 Feb   Expires: 4 May
 
 WHERE WE WIN
-- Clinics with 2+ sites that need one shared patient record
-- Teams that want clients to book and pay from a phone without calling
-- Practices switching within 60 days: we migrate records for them
+- Operators with 2+ marinas that need one shared berth-holder record
+- Teams that want boat owners to book and pay from a phone without calling
+- Marinas switching within 60 days: we migrate records for them
 
 WHERE WE LOSE
-- Equine and large-animal practices: their field-visit billing is deeper
-- Clinics tied to a lab system that only VetStack connects to (see list)
+- Marinas with a busy repair yard: their workshop job billing is deeper
+- Sites tied to a metering system that only BerthBase connects to (see list)
 
 DISCOVERY QUESTIONS
-- When a client visits your other site, how does the vet there see the history?
-- What share of appointments are booked by phone, and who answers?
-- Which lab and imaging systems must this connect to on day one?
+- When a berth holder visits your other marina, how do staff there see the history?
+- What share of visitor berths are booked by phone, and who answers?
+- Which metering and gate-access systems must this connect to on day one?
 
-THEY SAY: "Pawledger is new and unproven."
+THEY SAY: "Quayside is new and unproven."
 WE SAY: True, we are younger - five years against their twenty. Ask us
-for three clinics your size that switched over a year ago, and call them.
+for three marinas your size that switched over a year ago, and call them.
 
-PROOF: Reference clinic, three sites, moved in 41 days. Call available.
+PROOF: Reference operator, three marinas, moved in 41 days. Call available.
 
-Sources: VetStack integrations page and field-billing docs, viewed 3 Feb.
+Sources: BerthBase integrations page and workshop-billing docs, viewed 3 Feb.
 ```
 
-In the quarter before the card, Pawledger won 9 of 26 closed deals involving VetStack. In the quarter after, sellers opened the card in 19 of 28 such deals and won 12. The marketer reports this as encouraging but unproven on one quarter, and notes that two large-animal deals were qualified out in the first call, freeing seller time.
+In the quarter before the card, Quayside won 9 of 26 closed deals involving BerthBase. In the quarter after, sellers opened the card in 19 of 28 such deals and won 12. The marketer reports this as encouraging but unproven on one quarter, and notes that two repair-yard deals were qualified out in the first call, freeing seller time.
 
 ## Common Mistakes
 
@@ -115,7 +115,7 @@ For your most frequent competitor, write only part 2 and part 4: two honest "whe
 ### Q1. A buyer asks whether it is true your product lacks a capability the competitor has. It is true. What should the card have prepared the seller to do?
 - [ ] Change the subject to an area where you are stronger
 - [ ] Say the capability is on the roadmap, whether or not a date exists
-- [x] Confirm it, explain the trade-off, and say which kind of buyer should weigh it heavily
+- [x] Confirm it and explain the trade-off
 - [ ] Question whether the competitor's version really works
 
 **Why:** A truthful answer protects credibility for every other claim, and the buyer will verify it anyway. Vague roadmap promises and deflection both damage trust.

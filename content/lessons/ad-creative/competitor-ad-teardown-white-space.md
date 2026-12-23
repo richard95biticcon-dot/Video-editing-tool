@@ -71,7 +71,7 @@ Take the layer, never the execution. Learning that proof-by-demonstration is com
 3. **Fill in the teardown sheet,** one row per ad. Write angles in your own words so that similar ones group together.
 4. **Tally angles and build the grid** of angle by awareness stage.
 5. **Mark crowded cells and empty cells.** Run each empty one through the demand and proof checks.
-6. **Choose one white-space angle and write a one-line brief:** the angle, the stage it addresses, and the proof you will show.
+6. **Choose one white-space angle and write a one-line brief** (a brief is the short written instruction an ad is made from): the angle, the stage it addresses, and the proof you will show.
 
 ## Worked Example
 

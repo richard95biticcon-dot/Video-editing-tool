@@ -86,7 +86,7 @@ Her first habit-rate calculation, by cohort (the 200 people who joined during th
 | Joined 3-5 months ago | 1,000 | 90 | 9% |
 | Joined 1-2 months ago | 600 | 108 | 18% |
 
-Every cohort is still sliding with no floor: sampling, not habit. She redesigns the loop. Trigger: Sunday at 6 pm, when learners plan their week. Reward: a section called "La Frase", one phrase native speakers actually use, with a short audio clip to click; the phrase changes, the slot does not. Investment: a one-click poll asking which of two situations she should cover next, with the winner written up the following Sunday.
+The longer people have been subscribed, the lower the rate, and nothing in the table suggests a floor: it looks like sampling, not habit. She redesigns the loop. Trigger: Sunday at 6 pm, when learners plan their week. Reward: a section called "La Frase", one phrase native speakers actually use, with a short audio clip to click; the phrase changes, the slot does not. Investment: a one-click poll asking which of two situations she should cover next, with the winner written up the following Sunday.
 
 Eight issues later the oldest cohort sits at 11 percent and has held there for two measurements, a floor. The newest cohort starts at 26 percent. She did not add urgency or streak counters; a subscriber who skips a week finds the same section waiting.
 

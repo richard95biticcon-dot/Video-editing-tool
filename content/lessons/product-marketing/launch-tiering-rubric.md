@@ -30,7 +30,7 @@ Where the practice usually falls short is in the sorting. Most teams tier by fee
 
 ## The Upgrade
 
-Four additions make tiering a tool rather than a label.
+The rubric below replaces sorting by feel. It has four parts.
 
 ### 1. Score two axes, each from 1 to 3
 
@@ -90,7 +90,7 @@ The menu is the default. Adding an item means naming what gets dropped.
 
 The calendar took the most engineering time, which is why it was assumed to be the big one. Under the rubric it becomes a customer-heavy Tier 2: in-product walkthrough, email to every clinic, a support briefing, and no outside promotion. The refill feature gets the Tier 1 menu, including a named clinic story.
 
-Two weeks before launch the chief executive asks for a webinar on the new calendar. The marketer opens the kickoff note: B is still 1, no fact has changed, and a webinar means dropping the refill launch event. The webinar is declined, and the calendar gets an extra in-product tip instead.
+Two weeks before launch the chief executive asks for press outreach on the new calendar. The marketer opens the kickoff note: B is still 1, no fact has changed, and outreach is a Tier 1 activity, so adding it means taking time from the refill launch. The request is declined, and the calendar gets an extra in-product tip instead.
 
 ## Common Mistakes
 
@@ -108,7 +108,7 @@ Take your last three releases and score each on A and B with one line of evidenc
 
 ### Q1. A release forces every customer to migrate to a new login method but gives prospects no new reason to buy. How should it be handled?
 - [ ] Tier 1, because every customer is affected
-- [x] Tier 2, with the effort concentrated on communication to existing customers
+- [x] Tier 2, aimed at existing customers
 - [ ] Tier 3, because it will not generate pipeline
 - [ ] No tier at all, since it is a technical change
 

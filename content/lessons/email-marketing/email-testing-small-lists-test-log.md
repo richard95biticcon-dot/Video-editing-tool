@@ -75,7 +75,7 @@ A "no call" is a legitimate entry. Over a year the log is worth more than any si
 
 *Hypothetical business; numbers are illustrative.* Switchback Plans sells downloadable training plans to a list of 3,200 amateur trail runners. Its platform has been picking subject-line winners after two hours. The latest: version A opened at 41 percent and version B at 38 percent, so A went to the rest of the list. When the owner checks later, B's slice had produced more clicks and more orders, on counts too small to mean anything either way.
 
-He switches method. The question he cares about is the angle of his weekly plan email: **"race-ready in twelve weeks"** (A) against **"avoid the three mistakes that end a first trail race early"** (B). Half the list is 1,600 people, and his click rate is around 4 percent, so one send gives about 64 clicks per version. That is under the floor, so he plans four sends.
+He switches method. The question he cares about is the angle of his weekly plan email: **"race-ready in twelve weeks"** (A) against **"avoid the three mistakes that end a first trail race early"** (B). Half the list is 1,600 people, and his click rate is around 4 percent, so one send gives about 64 clicks per version. That is under the floor. Two sends would clear it, but he plans four so he can also see whether the same side leads each time.
 
 | Send | A clicks | B clicks | A orders | B orders |
 | --- | --- | --- | --- | --- |

@@ -145,10 +145,10 @@ Pick a change you expect to make within a year: a retired feature, a plan change
 **Why:** Impact, not headcount, sets the channel. The accounts whose workflow breaks hear from a person before the general notice; occasional users get a clear dedicated message.
 
 ### Q2. A draft notice begins with two paragraphs on the company's vision and mentions the plan price increase in the fifth paragraph. What is the main problem?
-- [x] It buries the change, so customers may miss it and feel misled when they find out
+- [x] It buries the change, so customers may miss it and feel misled
 - [ ] It is too short to be credible
 - [ ] It should not give any reason for the increase
-- [ ] It should have been sent only as an in-product message
+- [ ] It should have been sent only as an in-product message, where customers will see it
 
 **Why:** The trust rule requires the change to lead its own message with a subject line that names it. Hiding it below context reads as evasion, whatever the intent.
 

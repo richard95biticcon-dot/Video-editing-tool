@@ -103,9 +103,9 @@ Pick one product and write its callout at all four rungs. Circle the rung your c
 
 ### Q1. A debt-advice service opens its ad with "Drowning in credit card debt?" What is the best rewrite?
 - [ ] "Hey you, yes you, with the credit cards"
-- [x] "A step-by-step plan for paying off cards, starting with the smallest balance"
+- [x] "A step-by-step plan for paying off credit cards"
 - [ ] "Attention everyone who has money"
-- [ ] "We know you are in debt, and we can help"
+- [ ] "We know you are in debt, and we can help you get out"
 
 **Why:** The original asserts a financial condition about the viewer. Describing what the service offers keeps the relevance while removing the personal claim; the other options either still label the viewer or select nobody.
 
@@ -113,14 +113,14 @@ Pick one product and write its callout at all four rungs. Circle the rung your c
 - [ ] Run it anyway, because the most specific callout always wins
 - [ ] Drop callouts altogether and open with the offer
 - [ ] Go to the identity rung for maximum reach
-- [x] Step up to the symptom rung, and keep the moment as a secondary variant
+- [x] Step up to the symptom rung; keep the moment as a variant
 
 **Why:** The rule is the lowest rung most past buyers recognize. A scene few have lived makes most buyers self-exclude, so move up one rung rather than all the way to a generic label.
 
 ### Q3. A new callout lowers click-through rate but a larger share of clickers go on to book. How should you read that?
-- [x] The callout is filtering out poor-fit viewers, which is its job
-- [ ] The callout has failed and should be replaced
+- [x] The callout is filtering out poor-fit viewers, as intended
+- [ ] The callout has failed and should be replaced with a broader one
 - [ ] The landing page must have changed
-- [ ] The platform is showing the ad to the wrong people
+- [ ] The platform has started showing the ad to the wrong people
 
 **Why:** A callout exists to make the right people self-select. Fewer but better-qualified clicks is the expected result of a more specific opening.

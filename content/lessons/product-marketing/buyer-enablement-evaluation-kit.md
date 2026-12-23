@@ -105,18 +105,18 @@ Write your ten-fact sheet now. Then check just three facts, pricing model, who i
 ## Quiz
 
 ### Q1. Your comparison page shows your product winning on every row against the main rival. What is the likely effect on a careful buyer?
-- [ ] They accept it, because tables are persuasive
+- [ ] They accept it, because tables are persuasive and few readers check each row
 - [ ] They stop evaluating the rival
-- [x] They discount the whole page as advertising and look elsewhere for an honest view
+- [x] They discount the whole page as advertising and look elsewhere
 - [ ] They assume the rival has gone out of business
 
 **Why:** A comparison with no concessions is not credible. Stating where the alternative fits better is what makes the rest believable.
 
 ### Q2. An AI assistant tells a prospect your product has a minimum contract size you dropped two years ago. What is the most useful response?
-- [x] Find the public page or profile still stating it and correct the fact everywhere it appears
+- [x] Find the public page still stating it and correct the fact everywhere
 - [ ] Publish dozens of new pages repeating the correct claim
 - [ ] Ignore it, since assistants cannot be influenced
-- [ ] Ask sales to warn every prospect that assistants are unreliable
+- [ ] Ask sales to warn every prospect that assistants are unreliable about vendors
 
 **Why:** Assistants summarize what is public. The durable fix is removing the conflicting source, not trying to out-shout it.
 

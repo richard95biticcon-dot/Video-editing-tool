@@ -88,9 +88,9 @@ The team's first list has four items, all marked own: sensors, app, alerts, repo
 | Alert reaches someone when the restaurant is closed | Missing | Launch blocker: add an escalation list with a second contact |
 | Sensor calibration check each year | Missing | Partner task: agreement with a refrigeration service firm |
 | Kitchens with no reliable internet | Missing | Narrow the segment: excluded until a cellular model exists |
-| Shift leads trained to respond to alerts | Missing | Own after fix: a one-page card and a ten-minute video |
+| Shift leads trained to respond to alerts | Missing | Launch blocker: write a one-page card and record a ten-minute video |
 
-Seven of twelve items were missing, and three would have stopped the promised result outright. The first interview revealed that one owner had kept the paper log running alongside the sensors because the inspector did not recognise the report. Coldwatch moves its launch by five weeks and changes its target to restaurants in three regions with fixed internet.
+Seven of twelve items were missing. Four of the six shown here are launch blockers: without them the promised result does not happen. The first interview revealed that one owner had kept the paper log running alongside the sensors because the inspector did not recognise the report. Coldwatch moves its launch by five weeks and changes its target to restaurants in three regions with fixed internet.
 
 ## Common Mistakes
 
@@ -114,8 +114,8 @@ Write your compelling reason to buy at the top of a page. Under it, list at leas
 **Why:** An item is own only if you supply it and it works for the target buyer. Leaving cleanup and formatting to them is a gap until evidence says otherwise.
 
 ### Q2. A gap affects only customers with more than one location, and fixing it would take six months. What does the three-way rule suggest?
-- [ ] Launch anyway and handle complaints as they arrive
-- [x] Narrow the target to single-location buyers for now and state that in the plan
+- [ ] Launch to everyone anyway and handle complaints as they arrive
+- [x] Narrow the target to single-location buyers for now
 - [ ] Delay the whole launch for six months
 - [ ] Remove the gap from the list because it is not universal
 

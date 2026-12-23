@@ -22,7 +22,7 @@ export default function NotFoundPage() {
           </p>
           <EmptyState
             icon={Compass}
-            headingLevel={2}
+            headingLevel={1}
             title="This page does not exist"
             description="The link may be old, or the address may have a typo."
             action={user ? { label: 'Go to home', to: '/home' } : { label: 'Go to the start page', to: '/' }}

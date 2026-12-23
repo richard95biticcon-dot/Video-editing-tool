@@ -60,7 +60,7 @@ Monthly margin per customer = monthly revenue x gross margin
 Payback months = cost to win one customer / monthly margin per customer
 ```
 
-Set your ceiling before you calculate. Around twelve months is a common rule of thumb for subscription businesses, and a company short on cash needs less. If payback exceeds your ceiling, change the motion, the price or the segment. Working harder at the same motion is not on the list.
+Gross margin is the share of revenue left after the direct cost of serving the customer. Set your ceiling before you calculate. Around twelve months is a common rule of thumb for subscription businesses, and a company short on cash needs less. If payback exceeds your ceiling, change the motion, the price or the segment. Working harder at the same motion is not on the list.
 
 ### The hybrid rule
 
@@ -78,15 +78,15 @@ Most companies end up with two motions. Two half-funded ones both fail. Name one
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Routewise sells delivery route planning to regional flower wholesalers. A typical customer pays $300 a month, so $3,600 a year. Two people decide, the owner and the dispatcher. Time to first value is about five days, because the customer's delivery addresses have to be imported.
+*Hypothetical business; numbers are illustrative.* Classroll sells attendance and billing software to independent music schools. A typical customer pays $300 a month, so $3,600 a year. Two people decide, the owner and the office administrator. Time to first value is about five days, because student and family records have to be imported.
 
 The founder wants two field salespeople because a larger rival has them. The inputs point to the second row, sales-assisted. The payback check shows why.
 
-**Sales-led option.** One field rep costs $120,000 a year fully loaded and closes about 48 customers, so $2,500 each. Add $500 of lead cost: $3,000 per customer. Monthly margin at 80 percent is $240. Payback is 12.5 months, over the founder's ceiling of nine.
+**Sales-led option.** One field rep costs $120,000 a year including salary, benefits and travel and closes about 48 customers, so $2,500 each. Add $500 of lead cost: $3,000 per customer. Monthly margin at 80 percent is $240. Payback is 12.5 months, over the founder's ceiling of nine.
 
 **Sales-assisted option.** A free trial with a 30-minute onboarding call. One onboarding specialist at $70,000 handles about 300 new customers a year, roughly $233 each. Advertising costs about $600 per customer won. Total $833, and payback is about 3.5 months.
 
-Routewise makes sales-assisted its primary motion. The handoff rule: any wholesaler with more than 15 vans gets a call from the founder, because those accounts involve a finance manager and pay roughly four times as much. The onboarding call is rebuilt around the address import, since that step controls time to first value.
+Classroll makes sales-assisted its primary motion. The handoff rule: any school with more than 15 teachers gets a call from the founder, because those accounts involve a finance manager and pay roughly four times as much. The onboarding call is rebuilt around the records import, since that step controls time to first value.
 
 ## Common Mistakes
 

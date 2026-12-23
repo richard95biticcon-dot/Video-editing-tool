@@ -99,9 +99,9 @@ Pick the next release on your roadmap. Write only the headline in the fixed form
 - [ ] Soften the answer so it is technically accurate
 - [ ] Delete that question and use an easier one
 - [ ] Mark the launch as go, since four of five answers are solid
-- [x] Treat it as a no-go until the plan changes, the segment narrows or the claim is dropped
+- [x] Treat it as a no-go until something changes
 
-**Why:** The FAQ exists to find these gaps early. An answer that depends on unplanned work is a promise the launch cannot keep.
+**Why:** The FAQ exists to find these gaps early. An answer that depends on unplanned work is a promise the launch cannot keep, so the plan changes, the segment narrows or the claim is dropped.
 
 ### Q3. Six weeks before launch, an agency proposes ad copy claiming an outcome your not-claiming line rules out. What should you do?
 - [x] Send it back with the signed PR/FAQ as the reason, and ask for copy derived from the agreed headline

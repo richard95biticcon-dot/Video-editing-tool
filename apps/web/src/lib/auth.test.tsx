@@ -6,6 +6,7 @@ import RegisterPage from '@/app/auth/RegisterPage.tsx';
 import { fail, makeConfig, makeUser, mockApi, ok, renderApp, requestsTo } from '@/test/utils.tsx';
 import { getAuthToken } from './api.ts';
 import { RequireAuth, RequireRole, RequireTier, postAuthPath, safeNextPath, useAuth, useMe } from './auth.tsx';
+import { realtime } from './realtime.ts';
 
 const SIGNED_OUT = fail(401, 'unauthorized', 'Sign in to continue');
 
@@ -47,6 +48,19 @@ describe('AuthProvider', () => {
     renderApp(<Probe />);
     expect(await screen.findByText('status: authenticated')).toBeInTheDocument();
     expect(screen.getByText('user: Grace Hopper')).toBeInTheDocument();
+  });
+
+  it('reads the member again when the server says their account changed (me.updated)', async () => {
+    let xp = 0;
+    const fetchMock = mockApi({ 'GET /api/auth/me': () => ok(makeUser({ name: `Grace with ${xp} XP` })) });
+    renderApp(<Probe />);
+    expect(await screen.findByText('user: Grace with 0 XP')).toBeInTheDocument();
+
+    xp = 40; // another module awarded XP on the server
+    realtime.dispatch({ type: 'me.updated', data: {} });
+
+    expect(await screen.findByText('user: Grace with 40 XP')).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'GET /api/auth/me')).toHaveLength(2);
   });
 
   it('signs out locally even when the server cannot be reached', async () => {

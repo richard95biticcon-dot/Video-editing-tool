@@ -102,25 +102,25 @@ Take the curiosity hook you are running, or draft one. Fill in the five lines of
 ## Quiz
 
 ### Q1. An ad has your account's highest stop rate, a hold rate well below your usual, and a low click-through rate. What is the most likely diagnosis?
-- [ ] The offer is too expensive
-- [x] The hook opened a gap the ad did not pay off quickly or relevantly enough
-- [ ] The landing page loads slowly
+- [ ] The offer is too expensive for this audience
+- [x] The gap was off topic or paid off too late
+- [ ] The landing page loads slowly on mobile phones
 - [ ] The audience is too small
 
 **Why:** Many people stopped and then left before clicking, which is the pattern of a gap that was off topic or answered too late. Price and page problems show up after the click.
 
 ### Q2. Which hook best follows the rule that the gap must be about the buyer's problem?
 - [ ] "I can't believe what happened next"
-- [ ] "This one weird object is going viral"
+- [ ] "This one weird object is going viral, and nobody knows why"
 - [ ] "Guess what's inside this box"
-- [x] "There's a reason your houseplants die every winter, and it isn't the watering"
+- [x] "There's a reason your houseplants die every winter"
 
 **Why:** Only people with struggling houseplants know enough to feel that gap, so the curiosity selects likely buyers. The others intrigue anyone and promise nothing relevant.
 
 ### Q3. A teammate wants the ad to end with "click to find out the answer". What is the best response?
 - [ ] Agree, because it will raise click-through rate
 - [ ] Agree, but only for retargeting audiences
-- [x] Give the answer in the ad and make the click about getting the product that delivers it
+- [x] Answer in the ad; make the click about the product
 - [ ] Remove the curiosity hook entirely and open with the price
 
 **Why:** Holding the answer behind the click sends curious people rather than interested ones, producing clicks that do not convert. Closing the gap in the ad keeps the curiosity and filters the traffic.

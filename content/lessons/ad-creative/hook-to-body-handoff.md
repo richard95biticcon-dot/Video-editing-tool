@@ -72,22 +72,22 @@ Compare variants at two points: the second the hook ends, and about three second
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Parla Table runs small-group Italian conversation sessions online for $39 a month. Its control ad opens with the founder saying she studied Italian for two years and froze while ordering a coffee in Rome, then continues: "The problem wasn't vocabulary. I had never had to speak." The body follows, starting at the join point: "Parla Table puts you in a group of four with a tutor, three evenings a week."
+*Hypothetical business; numbers are illustrative.* Lectern Club runs small-group public-speaking practice online for $39 a month. Its control ad opens with the founder saying she read three books on public speaking and froze while giving a toast at her sister's wedding, then continues: "The problem wasn't knowledge. I had never had to stand up." The body follows, starting at the join point: "Lectern Club puts you in a group of four with a coach, three evenings a week."
 
-The team bolts on a new hook: "Stop doing app streaks if you want to speak Italian." It runs straight into "The problem wasn't vocabulary." The viewer was promised a reason streaks fail and gets a sentence about someone's past. Retention shows 62 percent still watching when the hook ends, and 31 percent three seconds later. A cliff.
+The team bolts on a new hook: "Stop watching speaking tips if you want to speak up in meetings." It runs straight into "The problem wasn't knowledge." The viewer was promised a reason tips fail and gets a sentence about someone's past. Retention shows 62 percent still watching when the hook ends, and 31 percent three seconds later. A cliff.
 
 They rebuild it as a module:
 
-- **Hook:** "Stop doing app streaks if you want to speak Italian."
-- **Bridge:** "Streaks train you to recognize words on a screen. Speaking means producing them with a person waiting, and that needs practice with people."
-- **Join:** "Parla Table puts you in a group of four..."
+- **Hook:** "Stop watching speaking tips if you want to speak up in meetings."
+- **Bridge:** "Tips train you to recognize a good talk. Speaking up means producing one with faces looking at you, and that needs practice with people."
+- **Join:** "Lectern Club puts you in a group of four..."
 
-"Streaks" and "speak" carry over; "practice with people" points at the body. A third module is written the same way:
+"Tips" and "speak up" carry over; "practice with people" points at the body. A third module is written the same way:
 
-- **Hook:** "Three sentences will get you through any restaurant in Italy."
-- **Bridge:** "Here they are. Reading them is easy; saying them to a waiter who answers back is the hard part."
+- **Hook:** "Three sentences will get you through the first minute of any talk."
+- **Bridge:** "Here they are. Reading them is easy; saying them to a room that is looking back at you is the hard part."
 
-The three sentences appear on screen during the bridge, so the promise is kept in full. On relaunch, the streaks module holds 58 percent at hook end and 47 percent three seconds later. The hook was never the problem.
+The three sentences appear on screen during the bridge, so the promise is kept in full. On relaunch, the tips module holds 58 percent at hook end and 47 percent three seconds later. The hook was never the problem.
 
 ## Common Mistakes
 
@@ -103,25 +103,25 @@ Open the retention graph for one live video ad and note the share watching at th
 ## Quiz
 
 ### Q1. You test four new hooks on the same body. One has the highest share of viewers at the end of the hook but the lowest three seconds later. What is the most sensible next move?
-- [ ] Discard that hook as the worst performer
+- [ ] Discard that hook as the worst performer of the four
 - [ ] Shorten the whole ad
-- [x] Keep the hook and write it a bridge that pays off its promise
+- [x] Keep the hook and write it a bridge that pays it off
 - [ ] Change the call to action
 
 **Why:** A strong start followed by a cliff right after the hook is the signature of a broken handoff. The hook is doing its job; the next line is not.
 
 ### Q2. A hook says "Your running shoes are wearing out faster than they should." Which line is the best bridge?
-- [ ] "Hi, I'm Marcus, founder of Stridewell."
+- [ ] "Hi, I'm Marcus, founder of Kilter Footwear."
 - [ ] "We started this company in a garage."
 - [ ] "Running is one of the best things you can do for your health."
-- [x] "The foam breaks down when it doesn't get a day to recover, which is why rotating two pairs matters."
+- [x] "The foam needs a day to recover, so rotate two pairs."
 
 **Why:** It answers the question the hook raised, reusing the idea of shoes wearing out, and sets up what the body will show. The other lines change the subject.
 
 ### Q3. Why should each hook variant be recorded together with its own bridge?
 - [ ] Because platforms reject ads with visible cuts
-- [x] Because a match in voice, setting and wording at the join keeps the viewer from feeling the ad has switched to something else
+- [x] Because a join matched in voice and setting does not feel like a cut
 - [ ] Because it makes the ad longer, which improves delivery
-- [ ] Because the body should also be rewritten for every hook
+- [ ] Because the body should also be rewritten and re-recorded for every hook
 
 **Why:** The handoff fails when the viewer senses a step between hook and body. Recording hook and bridge as one module removes that step while the shared body stays constant for a fair comparison.

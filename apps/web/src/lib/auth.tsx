@@ -99,6 +99,19 @@ export function AuthProvider({ children, connectRealtime = true }: AuthProviderP
     return () => realtime.stop();
   }, [connectRealtime, userId]);
 
+  // The server sends "me.updated" whenever the member's own record changes (tier, AI credits, XP, profile),
+  // whoever changed it; a reconnect may have missed one. Either way, read the member again.
+  useEffect(() => {
+    if (!userId) return;
+    const refetch = () => void queryClient.invalidateQueries({ queryKey: queryKeys.me });
+    const unsubscribe = realtime.subscribe('me.updated', refetch);
+    const forget = realtime.onReconnect(refetch);
+    return () => {
+      unsubscribe();
+      forget();
+    };
+  }, [queryClient, userId]);
+
   const establish = useCallback(
     (result: AuthResult): Me => {
       if (usesBearerAuth()) setAuthToken(result.token);
@@ -255,6 +268,7 @@ export function RequireRole({ role, children, fallback }: RequireRoleProps) {
   return (
     <EmptyState
       icon={ShieldAlert}
+      headingLevel={1}
       title="This area is for the team"
       description="You are signed in, but your account does not have access to this page."
       action={{ label: 'Back to home', to: '/home' }}

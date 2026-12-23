@@ -77,21 +77,21 @@ Ask one question about the lowest score: **could a user who fully understood the
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kennelbook sells practice software to independent veterinary clinics. Six months ago it shipped automated refill reminders: the system texts owners when a pet's long-term medication is about to run out. Of 400 clinics, 36 have switched it on. The team's plan is a second email campaign.
+*Hypothetical business; numbers are illustrative.* Spokeshop sells workshop software to independent bike shops. Six months ago it shipped automated service reminders: the system texts customers when a bike is due its next service. Of 400 shops, 36 have switched it on. The team's plan is a second email campaign.
 
-The product marketer scores it first, for the practice-manager segment.
+The product marketer scores it first, for the shop-manager segment.
 
 | Attribute | Score | Evidence |
 | --- | --- | --- |
-| Relative advantage | 4 | Managers describe phoning owners for refills as a chore they fall behind on |
-| Compatibility | 3 | Works with existing prescription records; some clinics want reception, not vets, to control it |
+| Relative advantage | 4 | Managers describe phoning customers about overdue services as a chore they fall behind on |
+| Compatibility | 3 | Works with existing service records; some shops want the front desk, not mechanics, to control it |
 | Simplicity | 3 | Setup takes about 20 minutes; two tickets about message wording |
-| Trialability | 1 | It turns on for every eligible patient at once; four managers said they feared texting the wrong owners |
-| Observability | 2 | No report shows how many refills came from a reminder |
+| Trialability | 1 | It turns on for every customer on file at once; four managers said they feared texting the wrong people |
+| Observability | 2 | No report shows how many bookings came from a reminder |
 
-Trialability is the wall. Could a manager who fully understood the feature still score it 1? Yes — the only way to try it is to go live with every client. That is a product problem, so another email would change little.
+Trialability is the wall. Could a manager who fully understood the feature still score it 1? Yes — the only way to try it is to go live with every customer. That is a product problem, so another email would change little.
 
-The fix: a pilot mode that runs reminders for ten chosen patients and shows a preview of each text before it is sent. Observability comes second: a monthly line in the clinic's summary showing refills that followed a reminder. Only after the pilot mode ships does the campaign go out, leading with "try it on ten patients first".
+The fix: a pilot mode that runs reminders for ten chosen customers and shows a preview of each text before it is sent. Observability comes second: a monthly line in the shop's summary showing bookings that followed a reminder. Only after the pilot mode ships does the campaign go out, leading with "try it on ten customers first".
 
 ## Common Mistakes
 
@@ -107,7 +107,7 @@ Choose your least-adopted feature from the last year. Draw the five-row sheet, s
 ## Quiz
 
 ### Q1. A reporting feature scores 4 on relative advantage, 4 on compatibility, 2 on simplicity, 4 on trialability and 3 on observability. What should happen first?
-- [ ] Run a launch campaign, since most scores are strong
+- [ ] Run a launch campaign, since four of the five scores are 3 or higher
 - [x] Reduce setup effort with defaults or a template, then rescore
 - [ ] Add a shareable export to raise observability
 - [ ] Average the scores and compare with other features
@@ -115,9 +115,9 @@ Choose your least-adopted feature from the last year. Draw the five-row sheet, s
 **Why:** The lowest score is the bottleneck. Simplicity at 2 means users stall during setup, so making first use easier comes before promotion or any other attribute.
 
 ### Q2. Users who clearly understand a new bulk-edit tool still say it cannot be used because their compliance team must approve each change individually. What kind of problem is this?
-- [ ] An awareness problem that a better announcement will solve
+- [ ] An awareness problem that a clearer, better-timed announcement will solve
 - [ ] An observability problem that needs a usage report
-- [x] A compatibility problem that needs product or workflow change, not more promotion
+- [x] A compatibility problem that needs product or workflow change
 - [ ] A relative advantage problem that needs a comparison page
 
 **Why:** Fully informed users still cannot fit the feature into how they work, so the gap is real rather than perceived. That is a compatibility issue requiring a product or packaging fix.

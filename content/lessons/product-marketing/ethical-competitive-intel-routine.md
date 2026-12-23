@@ -80,23 +80,23 @@ A quick check: would you be comfortable if the competitor, and your own customer
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Plateroll provides payroll and tip-pooling software for independent restaurants. Its marketer tracks two rivals, Tillmark and Brigade Pay, on Thursdays.
+*Hypothetical business; details are illustrative.* Chairpay provides payroll and commission-split software for independent hair salons. Its marketer tracks two rivals, Tillmark and Brigade Pay, on Thursdays.
 
 One week's scan logs seven changes. Three make the digest:
 
 ```text
-1. Signal: Tillmark's pricing page now lists tip pooling in its entry plan;
+1. Signal: Tillmark's pricing page now lists commission splits in its entry plan;
    it was previously in the top plan only.
    Source/date: Tillmark pricing page, viewed 12 March. Confidence: Confirmed.
-   Implication: Our "tip pooling included at every level" line no longer
+   Implication: Our "commission splits at every level" line no longer
    separates us from Tillmark.
-   Action: Replace it in the sales deck with multi-location tip rules,
+   Action: Replace it in the sales deck with multi-location commission rules,
    which their documentation states are not supported.
    Owner/by: Dana, 19 March.
 
-2. Signal: Brigade Pay has four open roles for hotel-sector account managers.
+2. Signal: Brigade Pay has four open roles for spa-chain account managers.
    Source/date: Brigade Pay careers page, viewed 12 March. Confidence: Inferred.
-   Implication: Likely move toward hotels, away from independents.
+   Implication: Likely move toward spa chains, away from independents.
    Action: No action - recheck in six weeks.
    Owner/by: Marketer, 23 April.
 
@@ -135,7 +135,7 @@ Create the source sheet for your top two competitors: six rows each, one per ran
 
 ### Q2. Your weekly scan found nine changes. How should the digest handle them?
 - [ ] List all nine so nothing is missed
-- [x] Log all nine, and promote at most three with an implication, action and owner
+- [x] Log all nine and promote at most three
 - [ ] Send the three most surprising ones as links
 - [ ] Hold them until there are enough for a monthly report
 

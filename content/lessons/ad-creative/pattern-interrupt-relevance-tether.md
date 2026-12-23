@@ -51,7 +51,7 @@ Tally each one on six dimensions:
 | Sound | Voice, music, silence, a natural noise |
 | Opening type | Question, claim, greeting, text card |
 
-The most common value in each row is the pattern. Your interrupt breaks **one or two rows**, no more; break all six and the viewer cannot tell what they are looking at.
+The most common value in each row is the pattern. Aim to break **one or two rows**. Each extra row makes the opening harder to read; break all six and the viewer cannot tell what they are looking at.
 
 ### Part 2: The two-second tether rule
 
@@ -102,24 +102,24 @@ Screen-record yourself scrolling the feed your buyer uses until you have passed 
 
 ### Q1. Your new opening has the best stop rate in the account, but in a recall check most viewers describe the funny moment and cannot say what was advertised. What should you do?
 - [ ] Scale it, because stop rate is the hook's only job
-- [ ] Add your logo in the corner and scale it
+- [ ] Add your logo in the corner for the first two seconds and scale it
 - [ ] Make the funny moment longer
-- [x] Rebuild the opening so the attention-getting element is the product or its problem
+- [x] Rebuild it so the product or its problem does the interrupting
 
 **Why:** Attention that attaches to the stunt and not the product is what Reeves called vampire video. A logo does not fix an opening whose interest has nothing to do with what you sell.
 
 ### Q2. Why does the lesson start with a feed audit rather than a list of proven interrupt techniques?
-- [x] Because what counts as different depends on what the feed and competitors look like at the moment
-- [ ] Because platforms penalize repeated techniques
+- [x] Because "different" depends on what the feed looks like now
+- [ ] Because platforms penalize techniques that are repeated too often
 - [ ] Because competitor ads should be copied closely
 - [ ] Because audits reduce production costs
 
 **Why:** The isolation effect is about difference from the surroundings. A technique is only an interrupt while the surrounding content does not look like it.
 
-### Q3. A meal-kit brand considers four openings. Which one passes the tether question?
-- [ ] A cat knocking a glass off a counter
-- [x] A full dinner's ingredients tumbling out of one small box onto a bare table
-- [ ] A fake low-battery warning that fills the screen
-- [ ] The founder shouting "stop scrolling"
+### Q3. A suitcase brand considers four openings. Which one passes the tether question?
+- [ ] A cat knocking a glass off a kitchen counter in slow motion
+- [x] The suitcase bouncing down concrete steps and landing shut
+- [ ] A fake low-battery warning that fills the whole screen
+- [ ] The founder shouting "stop scrolling" at the camera
 
-**Why:** Only the ingredients-from-the-box shot would stop working if the product were removed. The others would serve any advertiser, and the fake warning is deceptive as well.
+**Why:** Only the suitcase-on-the-steps shot would stop working if the product were removed. The others would serve any advertiser, and the fake warning is deceptive as well.

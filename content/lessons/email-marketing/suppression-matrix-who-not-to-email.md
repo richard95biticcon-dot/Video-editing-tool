@@ -81,7 +81,8 @@ PRE-SEND CHECKLIST
 [ ] Matrix row read; every X segment added as an exclusion
 [ ] Buyer data synced within the last 24 hours
 [ ] Open-case tag current
-[ ] Suppressed count is above zero and looks plausible
+[ ] Suppressed count looks plausible (above zero for any
+    marketing send)
 [ ] Test send received by an address that should get it,
     and not by one that should not
 ```

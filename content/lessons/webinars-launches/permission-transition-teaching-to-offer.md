@@ -22,7 +22,7 @@ The moment you stop teaching and start selling is the most fragile minute of a w
 
 ## The Baseline
 
-In the Perfect Webinar framework from *Expert Secrets*, Russell Brunson teaches three content sections and then a deliberate pivot. Rather than sliding into a pitch and hoping nobody notices, the presenter asks the audience whether it is all right to spend a few minutes on an offer that helps them go further, and only then starts it. Brunson credits the move to Armand Morin, from whom he learned it.
+In the Perfect Webinar framework from *Expert Secrets*, Russell Brunson teaches three content sections and then a deliberate pivot. Rather than sliding into a pitch and hoping nobody notices, the presenter asks the audience whether it is all right to spend a few minutes on an offer that helps them go further, and only then starts it.
 
 The ask marks the boundary, so nobody feels the content quietly turned into an advert, and it gives attendees a small, real choice about staying.
 
@@ -87,14 +87,14 @@ Some people always leave in any five minutes. Excess loss is the part the transi
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Calm Lead is a one-person dog-training business. Its webinar teaches owners of reactive dogs three things: reading early body language, choosing a safe distance, and a "find it" scatter game. The offer is a $290 eight-week online course with weekly video feedback.
+*Hypothetical business; numbers are illustrative.* Plainspoken is a one-person presentation-coaching business. Its webinar teaches nervous presenters three things: a breathing reset before speaking, where to put pauses, and a two-line opening. The offer is a $290 eight-week online course with weekly video feedback.
 
 The old transition was a single line announcing that the course was now open. The counts: A 212, B 205, C 188, D 141. Normal drift is 7 of 212, about 3 percent. Transition loss is 47 of 188, 25 percent. Excess loss is roughly 22 points, and the moderator's note says most of it happened in the first minute. That is the surprise pattern.
 
 Two changes follow. The opening now says an offer will be made at the end. And the transition becomes:
 
-- **Recap:** you can spot the stiffening before a bark, you know your dog's working distance, and you have a game to use at that distance.
-- **Fork:** practising alone works for mild cases; expect several weeks of daily walks, and the hard part is judging your own timing without anyone watching. The course adds weekly feedback on your own walk videos.
+- **Recap:** you can steady your breathing before you start, you know where your pauses go, and you have an opening you can say without notes.
+- **Fork:** practising alone works if you present only now and then; expect several weeks of recording yourself, and the hard part is judging your own delivery with nobody else watching. The course adds weekly feedback on your own recordings.
 - **Ask:** twelve minutes on what is inside and the price, then questions.
 
 Next session: C 196, D 173. Transition loss is about 12 percent against a 3 percent drift. Excess loss fell from 22 points to 9.

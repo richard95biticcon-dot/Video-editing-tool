@@ -91,7 +91,7 @@ Two yeses: keep. One: rewrite. None: cut. The examples below are closes heard wi
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerline runs a six-week live cohort teaching financial modelling to junior analysts, priced at $900.
+*Hypothetical business; numbers are illustrative.* Modelbench runs a six-week live cohort teaching financial modelling to junior analysts, priced at $900.
 
 The old script asked for a "yes" in chat eleven times, showed a "total value" of $6,400, and ended by saying that people who care about their careers would not hesitate.
 

@@ -123,9 +123,9 @@ For your next launch, write the ten questions a customer is most likely to ask s
 **Why:** Readiness is an observed ability, tested on a sample the team did not hand-pick. Attendance, confidence and file uploads are activity.
 
 ### Q3. Why does the sales test require sellers to say who the release is not for?
-- [x] Sellers who cannot exclude poor-fit buyers will sell to them, creating refunds and support load
+- [x] Sellers who cannot exclude poor-fit buyers will sell to them
 - [ ] It makes the pitch sound more modest to buyers
-- [ ] Legal teams generally require a disclaimer in every pitch
+- [ ] Legal teams generally require a disclaimer about suitability in every pitch
 - [ ] It shortens the pitch to fit a two-minute limit
 
 **Why:** A clear not-for segment protects customers from a bad purchase and protects support and success from the fallout of mis-selling.

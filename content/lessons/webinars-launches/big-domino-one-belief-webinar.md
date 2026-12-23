@@ -98,7 +98,7 @@ Four items, four types, one buyer-checkable: ready. The founder also notices the
 
 ## Action Step
 
-Open your last ten lost deals or non-buyer replies. Beside each, write the belief that would make their reason sensible. Circle the most common one, write it as a single checkable sentence, and list every piece of evidence you hold for it under the five types. Mark whether it passes the decision rule.
+Pull ten recent lost-sale notes or "not right now" replies. For each, write the belief that would make the buyer's reason sensible. Circle the most common one, write it as a single checkable sentence, and list every piece of evidence you hold for it under the five types. Mark whether it passes the decision rule.
 
 ## Quiz
 

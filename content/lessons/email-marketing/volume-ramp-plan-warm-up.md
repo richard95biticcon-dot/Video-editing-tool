@@ -95,8 +95,8 @@ The marketing manager, Tobias, counts back from the announcement date. The list 
 | Step | Audience | Volume | Result | Decision |
 | --- | --- | --- | --- | --- |
 | 1 | Members, bought this year | 1,500 | Clean | Advance |
-| 2 | Members | 3,000 | Clean | Advance |
-| 3 | Members plus recent buyers | 6,000 | Clean | Advance |
+| 2 | Members, bought within 2 years | 3,000 | Clean | Advance |
+| 3 | All members | 6,000 | Clean | Advance |
 | 4 | Bought within 18 months | 12,000 | Hard bounces amber | Hold |
 | 5 | Same band, old import removed | 12,000 | Clean | Hold (first clean) |
 | 6 | Same band | 12,000 | Clean | Advance (second clean) |
@@ -104,7 +104,7 @@ The marketing manager, Tobias, counts back from the announcement date. The list 
 
 Each step carries real content: cast news, a backstage piece, a members' booking reminder. The amber at step 4 is traced to addresses from an old box-office import, which are suppressed before step 5. The rule asks for two clean holds, so steps 5 and 6 repeat the volume before step 7 doubles it.
 
-By announcement week the last clean step is 24,000, half the audience. So the announcement goes out over two days: members and recent buyers on day one, as their priority booking already promised, and everyone else on day two with the same public on-sale date.
+By announcement week the last clean step is 24,000, half the audience. So the announcement goes out over two days: members and the most recent buyers on day one, as members' priority booking already promised, and everyone else on day two with the same public on-sale date.
 
 ## Common Mistakes
 

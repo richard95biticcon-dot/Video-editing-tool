@@ -23,7 +23,7 @@ When a buyer's no comes from doubt, the usual answer is a free trial, and the us
 
 ## The Baseline
 
-Alex Hormozi describes this structure in *$100M Money Models* as a downsell for a prospect who will not commit to the full offer. The customer starts without paying, provides a payment method, and agrees to a short list of conditions. Meet them and the trial costs nothing. Miss them and an agreed fee is charged. The point is not the fee; it is that the conditions push the customer to use the product properly while most people drift.
+Alex Hormozi describes this structure in *$100M Money Models* as a downsell for a prospect who will not commit to the full offer. The customer starts without paying, provides a payment method, and agrees to a short list of conditions. Meet them and the trial costs nothing. Miss them and an agreed fee is charged. The point is not the fee; it is that the conditions push the customer to use the product properly, at the point where most free-trial users drift.
 
 Robert Cialdini's commitment and consistency principle, from *Influence*, explains part of why it works. People who have actively and specifically agreed to do something feel a pull to follow through, more so when the commitment is voluntary and explicit.
 

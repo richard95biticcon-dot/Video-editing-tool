@@ -38,7 +38,7 @@ Most members have an afternoon. Three changes make the homework fit into it and 
 | Customers | 25 | Reviews, support tickets, order data, sales call notes | 8 |
 | Competitors | 20 | Their product pages, pricing, live ads and the complaints in their reviews | 5 |
 | Culture | 15 | Forums, comment threads and search suggestions where buyers discuss the problem; seasons and events that trigger buying | 4 |
-| Sort | 5 | Number every line and delete the ones that fail the standard below | 25 total |
+| Sort | 5 | Number every line; rewrite or delete the ones that fail the standard below | 25 total |
 
 Culture is the source Ogilvy's three leave out. It tells you what the buyer is already talking about this month, which is often where the opening of an ad comes from.
 
@@ -81,7 +81,7 @@ After one sprint the file holds 25 lines. A sample:
 - **F-19 (competitors, documented):** the three best-selling rivals all require a hex key, according to their own manuals.
 - **F-24 (culture, documented):** in two cycling forums, the most repeated worry about trunk racks is scratched paint.
 
-The new script opens on a single person fitting the rack against an on-screen timer (F-07, F-11). The line "fits any car" has no fact behind it; F-06 says otherwise. It becomes "fits most hatchbacks and sedans; check yours in ten seconds". F-24 exposes a gap: nobody has tested the pads on paint, so that claim waits for a test.
+The new script opens on a single person fitting the rack against an on-screen timer (F-07, F-11). The line "fits any car" has no fact behind it; F-06 says otherwise. It becomes "fits 212 of the 240 models we checked; look yours up on the fit list" (F-06). F-24 exposes a gap: nobody has tested the pads on paint, so that claim waits for a test.
 
 ## Common Mistakes
 

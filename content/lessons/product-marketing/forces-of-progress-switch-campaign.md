@@ -38,7 +38,7 @@ A point he returns to often is that sellers put most of their effort into pull â
 
 ## The Upgrade
 
-The forces explain why a deal stalls. They do not tell you what to produce on Monday. Three additions close that gap.
+The forces explain why a deal stalls. They do not tell you what to produce on Monday. An inventory of switching costs, one asset per force and two measures close that gap.
 
 ### 1. The switching-cost inventory
 
@@ -84,7 +84,7 @@ Record both by previous solution: leaving a spreadsheet and leaving a rival prod
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Shiftpay offers payroll for independent restaurants with 10 to 60 staff. Trials are plentiful, but only 18 of the last 100 restaurants that requested a quote switched. The website is almost entirely pull: faster payroll, tip handling, a mobile app.
+*Hypothetical business; numbers are illustrative.* Shiftpay offers payroll for independent hair and beauty salons with 10 to 60 staff. Interest is plentiful, but only 18 of the last 100 salons that requested a quote switched. The website is almost entirely pull: faster payroll, tip handling, a mobile app.
 
 Eight interviews produce 41 remarks: 9 push, 8 pull, 15 anxiety, 9 habit. The inventory:
 
@@ -108,7 +108,7 @@ HABIT: One-page map - the 7 things you do each pay period today,
   and where each lives in Shiftpay. Three are unchanged.
 PUSH: Calculator - hours per pay run x runs per month x manager's
   hourly cost, plus corrections last quarter. Buyer's numbers only.
-PULL: Story of a 30-seat bistro, pay-run time before and after.
+PULL: Story of a 12-chair salon, pay-run time before and after.
 
 Measures: quote-to-switch rate; days from signing to first live run.
 ```
@@ -131,14 +131,14 @@ Draw a two-by-two grid labelled push, pull, anxiety and habit. From memory of yo
 ### Q1. Interviews show buyers love your product's results but repeatedly ask what happens to five years of client history in their current tool. Which asset should come first?
 - [ ] A new case study with a larger outcome figure
 - [ ] A calculator showing the cost of staying
-- [x] A migration page stating who moves the history, how long it takes and what happens if something is lost
-- [ ] A comparison table of features against the old tool
+- [x] A migration page saying who moves the history and what happens if any is lost
+- [ ] A comparison table of features against the old tool, with your advantages highlighted
 
 **Why:** Pull is already strong; the heaviest cost is data, which feeds anxiety. The first and best asset goes to the heaviest switching cost.
 
 ### Q2. A colleague proposes a cost-of-staying email saying buyers are losing a fixed large sum each month by not switching. What is the right response?
-- [ ] Approve it, because push needs to be dramatic to work
-- [x] Replace the fixed figure with a calculation the buyer completes using their own numbers
+- [ ] Approve it, because push needs to be dramatic to work on buyers who are comfortable
+- [x] Replace the fixed figure with a calculation using the buyer's own numbers
 - [ ] Drop push entirely, since it is manipulative by nature
 - [ ] Add a countdown timer to strengthen the effect
 

@@ -82,7 +82,7 @@ Say what you do. Never say or imply that competitors do not, unless you hold evi
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Copperline Movers is a local moving company charging around $1,400 for a typical two-bedroom move. Its ads, like every mover's in the city, say "careful, professional, on time".
+*Hypothetical business; numbers are illustrative.* Copperline Movers is a local moving company charging around $1,400 for a typical two-bedroom move. Open any mover's ad in the city, Copperline's included, and you read "careful, professional, on time".
 
 The owner rides along on a job and collects fourteen facts. Two examples and how they scored:
 

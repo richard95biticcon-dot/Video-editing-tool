@@ -92,7 +92,7 @@ Flat seats point to the mechanic. Seats growing without contracts point to the k
 
 Product marketing traces how other accounts grew and finds the mechanic: shared outputs. Analysts send notebook links to underwriters, who can view but not comment without a seat. The team makes viewing free and adds a "request edit access" button that notifies the workspace owner.
 
-Within two months, claims and underwriting each have active users. The threshold agreed with sales is "two departments active or 25 seats"; Harbourline crosses it at 27 seats, and an account executive contacts the analytics lead, who agrees to champion a company agreement.
+Within two months, claims and underwriting each have active users. The threshold agreed with sales is "users outside the first department and at least 25 seats"; Harbourline meets both at 27 seats, and an account executive contacts the analytics lead, who agrees to champion a company agreement.
 
 The kit goes over: a business case showing the pricing team cut its monthly rate-review preparation from six working days to two, at a cost of $54,000 a year for 150 seats; a security summary; a 30-day rollout plan.
 
@@ -112,8 +112,8 @@ Choose your most-expanded account and your most-stalled one. For each, write one
 ## Quiz
 
 ### Q1. A design-review tool is used heavily by single teams, but seat counts per account have been flat for a year. Reviewers outside the team receive exported PDFs by email. What is the most useful first change?
-- [ ] Hire more account executives to call existing accounts
-- [x] Replace the exported PDF with a shared link that outside reviewers can open and respond to
+- [ ] Hire more account executives to call existing accounts and ask for introductions
+- [x] Replace the PDF with a shared link outside reviewers can open and answer
 - [ ] Offer a discount for annual contracts
 - [ ] Add single sign-on to the top plan
 
@@ -122,8 +122,8 @@ Choose your most-expanded account and your most-stalled one. For each, write one
 ### Q2. A champion asks for a company-wide contract and the request stalls for two months with the security team. Which part of the expansion map was most likely missing?
 - [ ] The spread mechanic
 - [ ] The seat-count threshold
-- [ ] The net revenue retention report
-- [x] The security summary in the champion kit and the whole-product gap list
+- [ ] The net revenue retention report, reviewed by landing cohort
+- [x] The security summary and the whole-product gap list
 
 **Why:** Usage had clearly spread and the champion was willing. The stall came from questions a central function asked that nobody had prepared answers for.
 

@@ -78,21 +78,21 @@ For the total, add up only lines with a sourced value, and describe it as what a
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Spanish sells a 12-week conversation program for adults at $480. Its old stack had nine lines and a claimed total of $4,300.
+*Hypothetical business; numbers are illustrative.* Kiln Lane Pottery sells a 12-week wheel-throwing course for adult beginners at $480. Its old stack had nine lines and a claimed total of $4,300.
 
 After the audit:
 
 | Component | Value source | Job | Verdict |
 | --- | --- | --- | --- |
 | 12 weekly small-group classes | Sold separately at $35 a class, $420 | Core | Keep |
-| Two private sessions | Tutor's normal rate, $50 each, $100 | Doubt: "I will fall behind the group" | Keep |
-| Speaking-partner matching | None | Effort: "I have nobody to practise with" | Keep, "included" |
-| Phrase audio library | Sold as a $40 download | Wait: usable from day one | Keep |
-| Placement call before week one | None | Doubt: "What if I am in the wrong level?" | Keep, "included" |
+| Two private sessions | Teacher's normal rate, $50 each, $100 | Doubt: "I will fall behind the group" | Keep |
+| Open-studio practice slots | None | Effort: "I have no wheel at home" | Keep, "included" |
+| Technique video library | Sold as a $40 download | Wait: usable from day one | Keep |
+| Skill check before week one | None | Doubt: "What if I am in the wrong level?" | Keep, "included" |
 | "Lifetime community access" valued at $1,200 | None, and no clear job | — | Cut |
-| Three PDF guides valued at $600 | Never sold | Overlaps audio library | Cut |
+| Three PDF guides valued at $600 | Never sold | Overlaps video library | Cut |
 
-Two further lines were merged into the classes. The recap slide now has five lines, three with numbers, and the sourced total is $560 against a price of $480. The saving is modest and the owner says so. The pitch leans on the placement call and private sessions, which answer the fear the owner hears most.
+Two further lines were merged into the classes. The recap slide now has five lines, three with numbers, and the sourced total is $560 against a price of $480. The saving is modest and the owner says so. The pitch leans on the skill check and private sessions, which answer the fear the owner hears most.
 
 ## Common Mistakes
 
@@ -128,6 +128,6 @@ Draw the five-column audit sheet and fill one row for each component in your cur
 - [ ] "Honestly, this alone is worth thousands."
 - [ ] "Other programs charge far more for something like this."
 - [ ] "My students tell me this is priceless."
-- [x] "We sell this audio library on its own for $40."
+- [x] "We sell this video library on its own for $40."
 
 **Why:** A real, checkable price you charge is a source an attendee can verify; the other lines are assertions with nothing behind them.

@@ -119,7 +119,7 @@ Pick one AI claim from your homepage. Write the four rubric headings on a page a
 
 ### Q2. Trial activations of a new AI feature are strong, but few users are still using it a month later. What does this most likely indicate?
 - [x] The marketing set expectations the feature did not meet in real use
-- [ ] The trial period was too generous
+- [ ] The trial period was too generous, so users had no reason to commit afterwards
 - [ ] The feature needs a bolder headline
 - [ ] Users have forgotten their passwords
 
@@ -129,6 +129,6 @@ Pick one AI claim from your homepage. Write the four rubric headings on a page a
 - [ ] Decline and continue with the prepared example
 - [ ] Agree, but switch to a recorded video if the output looks poor
 - [ ] Say the feature is not ready for custom inputs yet
-- [x] Agree, run it, and talk through what it got right and what would need review
+- [x] Agree, run it, and talk through what it got right and wrong
 
 **Why:** Unscripted input is the most credible evidence available, and showing how imperfect output is handled builds more trust than a flawless rehearsed run.

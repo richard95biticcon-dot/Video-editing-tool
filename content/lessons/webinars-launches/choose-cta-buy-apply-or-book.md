@@ -46,7 +46,7 @@ Then apply the rule in this order:
                                           a checkout link; call only
                                           if the form leaves doubt)
 3. Total 0-2, nothing scored 2         -> BUY NOW
-4. Total 3-4, nothing scored 2         -> BUY NOW, plus an optional
+4. Total 3 (1 on every factor)         -> BUY NOW, plus an optional
                                           "question first?" call
 5. Anything else                       -> BOOK A CALL
 ```
@@ -92,13 +92,13 @@ Set N to cover your normal sales cycle and keep it the same across events. Calls
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chairside Hiring is a two-person consultancy that rebuilds the recruitment process for independent dental practices. The engagement costs $6,000. Its most expensive self-serve product is a $350 template kit.
+*Hypothetical business; numbers are illustrative.* Backcounter Hiring is a two-person consultancy that rebuilds the recruitment process for independent pharmacies. The engagement costs $6,000. Its most expensive self-serve product is a $350 template kit.
 
-**Score:** price 2, complexity 1 (three package sizes), qualification 2 (practices with one dentist and no manager cannot carry out the process). Complexity is below 2 and qualification is 2, so the rule says **apply**.
+**Score:** price 2, complexity 1 (three package sizes), qualification 2 (pharmacies with one pharmacist and no manager cannot carry out the process). Complexity is below 2 and qualification is 2, so the rule says **apply**.
 
 The first event had ignored this and used an open booking link. Of 150 attendees, 46 booked calls, 21 turned up and 3 bought: $18,000, or $120 per attendee, for 23 hours of calls. Most no-shows had booked a week out.
 
-The second event ends with a six-question application. Of 144 attendees, 17 apply. Fourteen are approved; three single-dentist practices are pointed to the template kit. Each approved applicant gets a call within two days, and the consultant opens from the handoff record. One call starts with the attendee's own chat question about hygienist turnover. Twelve show up, six buy: $36,000, or $250 per attendee, for about 10 hours of calls.
+The second event ends with a six-question application. Of 144 attendees, 17 apply. Fourteen are approved; three single-pharmacist shops are pointed to the template kit. Each approved applicant gets a call within two days, and the consultant opens from the handoff record. One call starts with the attendee's own chat question about technician turnover. Twelve show up, six buy: $36,000, or $250 per attendee, for about 10 hours of calls.
 
 Booked calls fell from 46 to 14. Judged by that number, the second event was a failure.
 

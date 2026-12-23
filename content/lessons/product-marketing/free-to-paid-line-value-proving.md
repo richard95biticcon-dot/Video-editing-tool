@@ -111,7 +111,7 @@ List your ten most-used capabilities in a column. Beside each, write P (proves t
 
 ### Q1. A free plan for a contract-signing tool lets users draft documents but requires payment to send one for signature. Free users rarely upgrade. What is the most likely problem?
 - [ ] The free plan is too generous
-- [x] The paywall sits before the core result, so the value is never proven
+- [x] The paywall sits before the core result
 - [ ] The price of the paid plan is too high
 - [ ] The tool needs more features on the paid side
 
@@ -121,7 +121,7 @@ List your ten most-used capabilities in a column. Beside each, write P (proves t
 - [ ] A cap that appears for the first time when the user tries to export their work
 - [ ] A free plan that deletes old projects without notice after a downgrade
 - [ ] A downgrade that requires a phone call while an upgrade takes one click
-- [x] A cap of three projects stated on the pricing page and shown as a running count in the app
+- [x] A three-project cap stated on the pricing page and counted in the app
 
 **Why:** The user could know about that cap before investing effort and can see it approaching. The other three are surprises, data locks or unequal friction.
 

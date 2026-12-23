@@ -41,7 +41,7 @@ Walker's phases are named for full launches with a cart, and people running a si
 
 ### The one-page timeline
 
-For each phase, record five things: start and end dates, the owner (a name, not "the team"), budgeted hours, the deliverable, and the gate that must be passed before the next phase begins.
+For each phase, record five things: start and end dates, the owner (a name, not "the team"), budgeted hours, the deliverable, and the gate, if any, that is checked for that phase.
 
 **The hours budget.** Estimate each phase, total them, and compare the total with the hours you actually have. The pattern to watch for: a first-time team spends nearly everything on Runway and Event and budgets nothing for Follow-Up, which is where buyers are onboarded and late deciders are answered. Protect those hours.
 

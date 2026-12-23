@@ -83,7 +83,7 @@ The other "ones" still apply. Each ad keeps one main emotion and one requested a
 The fifteen-word test fails at once; the only honest summary is a list. So the marketer splits it. Support and the trial are not ideas but reassurance and offer, so they stay as the closing line of every ad. The other four each get a sentence:
 
 - For restaurant owners, Rosterly builds next week's rota in ten minutes, shown in real time.
-- For restaurant owners, Rosterly lets staff swap shifts themselves, so your phone stops buzzing on Sundays.
+- For restaurant owners, Rosterly lets staff swap shifts themselves, so the Sunday texts stop.
 - For restaurant owners, Rosterly shows labour cost before you publish the rota, not after payday.
 - For restaurant owners, Rosterly sends hours straight to payroll, ending the monthly spreadsheet.
 
