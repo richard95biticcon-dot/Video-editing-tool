@@ -136,12 +136,20 @@ test('search finds lessons and community posts, and never leaks a locked lesson 
   await expect(page.getByRole('link', { name: new RegExp(`Guarantee wording ${tag}`) })).toBeVisible();
   await expectHealthy(page, 'search results');
 
-  // A phrase that only occurs in lesson bodies: free lessons match with a snippet, the locked one stays out.
+  // A phrase that only occurs in lesson bodies. An open lesson answers with the passage; the locked one can be
+  // found, but shows its public summary: its body never leaves the server.
   await page.goto('/search?q=' + encodeURIComponent('clarity problems in disguise'));
-  await expect(page.getByRole('link', { name: new RegExp(LIBRARY.free.title) })).toBeVisible();
-  await expect(page.getByRole('link', { name: new RegExp(LIBRARY.pro.title) })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: new RegExp(LIBRARY.free.title) })).toContainText('disguise');
+  const lockedByBody = page.getByRole('link', { name: new RegExp(LIBRARY.pro.title) });
+  await expect(lockedByBody).toContainText('Use the affordable guarantee');
+  await expect(lockedByBody).not.toContainText('disguise');
+  const hits = await member.api.get<{ url: string; snippet: string }[]>('/api/search/lessons?q=' + encodeURIComponent('clarity problems in disguise'));
+  expect(hits.find((hit) => hit.url.endsWith(LIBRARY.pro.path))?.snippet).not.toContain('disguise');
 
-  await page.getByRole('radio', { name: 'Community' }).check();
+  // The scope lives in the address, so it survives a reload and the back button.
+  await page.getByRole('radio', { name: 'Community' }).click();
+  await expect(page).toHaveURL(/scope=community/);
+  await expect(page.getByRole('radio', { name: 'Community' })).toBeChecked();
   await expect(page.getByRole('link', { name: new RegExp(LIBRARY.free.title) })).toHaveCount(0);
 
   await page.goto('/search?q=' + encodeURIComponent('zzzqqqxxnothing'));
