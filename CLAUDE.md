@@ -2,7 +2,7 @@
 
 A membership community and learning platform for people who love marketing: a library of ~1,900 lessons across
 48 tracks, a social community, gamified progress, and an AI coach that runs on connectable Claude API credits.
-One codebase serves the browser, installable mobile (PWA + Capacitor shells) and a standalone desktop app (Electron).
+One codebase serves the browser, installable mobile (PWA + Capacitor shells) and a desktop app (Electron, in a community and a local edition).
 
 The product name is a working title — it is defined once in `packages/shared/src/brand.ts`.
 
@@ -11,7 +11,7 @@ The product name is a working title — it is defined once in `packages/shared/s
 ```
 apps/server     Hono API on Node 22 + built-in SQLite (node:sqlite). Also serves the built web app.
 apps/web        React + Vite + Tailwind single-page app (responsive, installable PWA).
-apps/desktop    Electron shell: runs the server locally (standalone) or connects to a hosted one.
+apps/desktop    Electron shell. Community edition (default): a window onto a hosted server. Local edition: runs the server locally.
 apps/mobile     Capacitor shell for iOS / Android around the web build.
 packages/shared Contracts used by server and clients: types, zod schemas, brand, plans, domain events.
 packages/content Zero-dependency parser / validator / loader for the lesson library (plain .mjs + .d.ts).
@@ -493,8 +493,12 @@ bus.emit('lesson.completed', { userId, lessonId, trackId, firstTime: true });   
 - The core emits `user.registered`, `user.onboarded`, `user.deleted` and `tier.changed`. Every other event in `DomainEvents`
   belongs to the module its name points at. Two are open to any module: `admin.action` (a staff action for the
   audit log, recorded by admin) and `credits.adjusted` (an AI credit balance changed outside the AI module,
-  recorded in the member's credit ledger by ai). Emit `credits.adjusted` whenever you pass `aiCredits` to
-  `users.setTier` or call `users.setCredits` / `adjustCredits` yourself.
+  recorded in the member's credit ledger by ai). Emit `credits.adjusted` whenever you call `users.setCredits` /
+  `adjustCredits` yourself.
+- **A plan change never writes AI credits.** Call `users.setTier(id, tier, { source })` without `aiCredits`: the
+  AI module hears `tier.changed`, adds what the new plan is worth (it remembers what the month already gave the
+  member) and writes the ledger line. Its handler has run when `setTier` returns, so re-read the member before
+  you answer with their balance.
 
 ### Contracts between modules
 

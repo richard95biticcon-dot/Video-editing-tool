@@ -1,8 +1,7 @@
 # Marketers Guild
 
 A membership community and learning platform for people who love marketing. One codebase runs in the browser,
-installs on phones as a PWA (with Capacitor shells for the app stores) and ships as standalone desktop software
-(Electron).
+installs on phones as a PWA (with Capacitor shells for the app stores) and ships as a desktop app (Electron).
 
 - **A lesson library**: 1,920 lessons in 48 tracks (about 2.1 million words, 190 hours of reading). Every lesson
   credits the thinkers it builds on, adds an upgrade of its own, and ends with an action step and a quiz.
@@ -20,8 +19,8 @@ installs on phones as a PWA (with Capacitor shells for the app stores) and ships
 - **Accounts without email**: the product sends no email. A forgotten password is reset with a one-time link an
   admin issues, and a member can close their own account for good from their settings.
 
-"Marketers Guild" is a working title. The name, tagline, support address and legal name live in
-`packages/shared/src/brand.ts` and nowhere else.
+"Marketers Guild" is a working title. The name, tagline and legal name live in `packages/shared/src/brand.ts`
+and nowhere else; the support address there is only the default until the operator sets their own.
 
 `CLAUDE.md` is the architecture guide for anyone changing the code. This file is for running, configuring and
 shipping the product.
@@ -318,32 +317,45 @@ most four realtime streams; a fifth tab takes over from the oldest, which reconn
 ### Browser
 
 `npm run build` writes `apps/web/dist`; the server hosts it. Measured on this build: the first load is about
-212 KB gzipped (188 KB of JavaScript in 8 files, 23 KB of CSS), and every page is its own chunk (134 in all).
+214 KB gzipped (190 KB of JavaScript in 8 files, 23 KB of CSS), and every page is its own chunk (136 script
+files in all).
 Fonts are bundled; nothing loads from a CDN. The screens are built for 360 px first and switch from a bottom tab
 bar to a sidebar at 1024 px.
 
 ### Installable PWA
 
 The same build is installable: a manifest, icons and a service worker (`/sw.js`). Settings > Profile explains
-how to install on each platform. Lessons and library pages a member has opened stay readable offline; sign-in,
-writes, AI, billing and messaging always go to the network, and cached member data is cleared on sign-out. A new
-version waits for the member to accept it.
+how to install on each platform. Lessons and library pages a member has opened stay readable offline, after a
+reload and when the connection drops while the app is open; sign-in, writes, AI, billing and messaging always go
+to the network, and stored lesson data is cleared on sign-out (also from a hard-reloaded page the worker does not
+control). A sign-out made offline is remembered and sent to the server when the connection returns. A new version
+waits for the member to accept it. With the member's permission, the app can raise a system notification for a
+new in-app notification while it is open in the background; nothing arrives while it is closed.
 
 ### Desktop (Electron)
 
 ```bash
 npm ci
-npm run start -w @guild/desktop          # run it (the community edition)
-npm run dist -w @guild/desktop           # installers for the platform you are on, in apps/desktop/release/
-npm run build && xvfb-run -a npm run smoke -w @guild/desktop   # the end-to-end smoke test (Linux without a display)
+npm run start -w @guild/desktop          # run the community edition
+npm run dist -w @guild/desktop           # community-edition installers for the platform you are on, in apps/desktop/release/
+npm run start:local -w @guild/desktop    # run the local edition (needs "npm run build" first)
+npm run dist:local -w @guild/desktop     # local-edition installers, in apps/desktop/release/local/
+npm run build && xvfb-run -a npm run smoke -w @guild/desktop   # the smoke test of both editions (Linux without a display)
 ```
 
-The installers this builds are the **community edition**, the one to hand to members: a hardened window onto the
-community you host, containing no server and no lessons. It asks for the community's address on first run, or is
-built for one community with `GUILD_DESKTOP_SERVER_URL=https://guild.example.com` and opens it directly. The
-**local edition** (`npm run dist:local -w @guild/desktop`) is the owner's own copy: it ships the server bundle and
-the whole library inside the app and runs them on one computer, for one person. It is only built on request and
-must not be distributed. Details, signing and command-line switches: `apps/desktop/README.md`.
+There are two editions, chosen at build time:
+
+- The **community edition** is the default and the one to hand to members: a hardened window onto the community
+  you host. It contains no server and no lessons (its `resources/` folder holds only `app.asar`). On first run it
+  asks for the community's address; built with `GUILD_DESKTOP_SERVER_URL=https://guild.example.com` it opens that
+  community directly and offers no other connection. It ignores `--standalone` and refuses to run a local server.
+- The **local edition** (`--edition=local`, or `GUILD_DESKTOP_EDITION=local`) is the owner's own copy: it ships
+  the server bundle and the whole library inside the app and runs them on one computer, for one person
+  (registration closes after the first account, who is the admin). Its files are named `-local-` and written to
+  `release/local/`. It contains every lesson, so it is built only on request and must not be distributed.
+
+Both editions sandbox the page, give it no Node access, send other sites to the system browser and grant only
+clipboard writing, fullscreen and notifications. Details, signing and command-line switches: `apps/desktop/README.md`.
 
 ### Mobile (Capacitor)
 
@@ -366,8 +378,11 @@ One Node process, one SQLite file, one folder of lessons.
 ```bash
 echo "APP_SECRET=$(openssl rand -base64 48)" >> .env
 echo "PUBLIC_URL=https://guild.example.com" >> .env
+echo "ADMIN_EMAIL=you@example.com" >> .env        # or use the setup link from "docker compose logs"
 docker compose up -d --build
 ```
+
+Compose refuses to start without `APP_SECRET` and `PUBLIC_URL`.
 
 The image runs as a non-root user on a read-only file system with the database on the `guild-data` volume
 (`/data`) and a health check on `/api/health`.
@@ -382,41 +397,46 @@ NODE_ENV=production APP_SECRET=... PUBLIC_URL=https://guild.example.com node app
 Checklist:
 
 - Put it behind a TLS-terminating reverse proxy and set `PUBLIC_URL` to the public address and `TRUST_PROXY` to
-  the number of proxies. Do not buffer `/api/stream` or `/api/ai/chat` (server-sent events), and allow long-lived
-  connections on them.
-- Create the admin account: set `ADMIN_EMAIL` and register with that address, or open the `/register?setup=...` link the
-  server prints to its log when it starts without an admin. Nobody else can claim the role.
+  the number of proxies. Do not buffer `/api/stream`, `/api/ai/chat` or `/api/ai/tools/*/run` (server-sent
+  events; the server sends `X-Accel-Buffering: no` and keep-alive comments), and allow long-lived connections on
+  them.
+- Create the admin account: set `ADMIN_EMAIL` and register with that address, or open the `/register?setup=...`
+  link the server prints to its log when it starts without an admin. Nobody else can claim the role.
+- Under Admin > Settings set the support address and publish your Terms and Privacy policy. The admin overview
+  lists what is still missing ("Before you open the doors").
 - Back up `DATA_DIR`. The database runs in WAL mode: copy it with `sqlite3 guild.sqlite ".backup backup.sqlite"`
   or stop the server first. Keep `APP_SECRET` with the backup, or stored API keys cannot be read.
-- Sizing, measured with the full library on the built server: about 2.3 s from start to the first answered
-  request, about 140–155 MB of memory at rest. The first start also builds the search index (about a second).
-  Reloading the library takes about 1.6 s, during which requests wait, and repeated reloads raised memory to
-  about 520 MB before it levelled off: give a server that reloads often 1 GB.
+- Sizing, measured with the full library on the built server on one machine: about 1.6 s from start to the
+  first answered request on an empty database (it builds the search index) and about 0.9 s after that; about
+  145–165 MB of memory at rest. Reloading the library from the admin console takes about half a second and no
+  longer blocks other requests; three reloads in a row raised memory to about 290 MB, so give a server that
+  reloads often 1 GB.
 - Rate limits and the realtime hub live in the process's memory, and SQLite is a local file: run **one**
   instance. There is no clustering.
-- Before launch, replace the placeholders: prices in `plans.ts`, `supportEmail` and `legalName` in `brand.ts`,
-  the application ids, and the Terms and Privacy pages, which ship as labelled templates with an operator
-  checklist, not as legal text.
+- Before launch, replace the placeholders: the list prices in `plans.ts`, `legalName` in `brand.ts` and the
+  application ids (all need a rebuild), and set the support address and publish the Terms and the Privacy
+  policy in the admin console (no rebuild).
 
 ## Tests
 
 | Command | What runs | Where |
 | --- | --- | --- |
-| `npm test` | 845 unit and API tests: server (380, including `test/integration.test.ts`, which runs the seams between all seven modules), web (429), desktop (33), mobile (3) | `apps/*/src/**/*.test.ts(x)`, `apps/server/test/` |
-| `npm run e2e` | 49 Playwright journeys against the production build with a fixture library, each in a 1440 × 900 desktop window and on a 390 × 844 phone (Chromium): first run and onboarding, lessons and quizzes, locked lessons, search, bookmarks and notes, the community, direct messages and live notifications, events, the leaderboard and achievements, the AI coach without a connection, plans and upgrade codes, the admin console, settings, sign-out and sign-in, installability and offline reading, registration modes, and every route down to 360 px | `e2e/`, `playwright.config.ts` |
-| `npm run smoke -w @guild/desktop` | 23 checks of the Electron app | `apps/desktop/scripts/smoke.mjs` |
-| `node apps/web/src/platform/tooling/verify-pwa.mjs --serve` (or `--url=<server>`) | Manifest, icons, offline reading (after a reload, and when the connection drops while the app is open), cache hygiene (also after a hard reload), update flow | `--serve` starts the built server itself; needs `npm run build` |
-| `npm run content:validate` | Every curriculum and lesson file | `scripts/` |
+| `npm test` | 1,045 unit and API tests: server (483, including `test/integration.test.ts`, which runs the seams and event chains between all seven modules), web (500), desktop (59), mobile (3) | `apps/*/src/**/*.test.ts(x)`, `apps/server/test/` |
+| `npm run e2e` | 54 Playwright journeys against the production build with a fixture library, each in a 1440 × 900 desktop window and on a 390 × 844 phone (Chromium; 3 of the 108 runs are skipped where a journey belongs to one size only): first run and onboarding, lessons and quizzes, locked lessons, search, bookmarks and notes, the community, direct messages and live notifications, events, the leaderboard and achievements, the AI coach without a connection, plans and upgrade codes, the admin console, a password reset link from creation to sign-in, an email correction, closing an account, publishing the Terms, a report that closes when its post is deleted, settings, sign-out and sign-in, installability and offline reading, registration modes, and every route down to 360 px | `e2e/`, `playwright.config.ts` |
+| `npm run smoke -w @guild/desktop` | 36 checks of the Electron app in both editions (needs `npm run build`) | `apps/desktop/scripts/smoke.mjs` |
+| `node apps/web/src/platform/tooling/verify-pwa.mjs --serve --content=e2e/fixtures/content` (or `--url=<server>`) | 9 checks: manifest, icons, offline reading (after a reload, and when the connection drops while the app is open), what is stored, cache hygiene on sign-out (also after a hard reload) | `--serve` starts the built server itself; needs `npm run build` |
+| `npm run content:validate` | Every curriculum (48) and lesson file (1,920), and the former slugs of renamed lessons | `scripts/` |
 
 Tests never use the real library or a real network: server tests and the end-to-end tests run on a temporary
-database and the fixture library in `apps/server/test/fixtures/content`; Claude and Stripe are replaced by fakes.
+database and a fixture library (`apps/server/test/fixtures/content`, `e2e/fixtures/content`); Claude and Stripe
+are replaced by fakes. The desktop smoke test is the exception: its local edition loads the real library.
 
 ## Layout
 
 ```
 apps/server      Hono API on Node 22 + node:sqlite. src/core (shared services), src/modules/<name> (features)
 apps/web         React 19 + Vite + Tailwind 4. src/app (shell), src/ui (design system), src/features/<name>
-apps/desktop     Electron shell
+apps/desktop     Electron shell, in two editions (community and local)
 apps/mobile      Capacitor shell (Android project committed, iOS generated on a Mac)
 packages/shared  Contracts used by server and clients: types, zod schemas, plans, brand, domain events
 packages/content Parser, validator and loader of the lesson library
@@ -429,49 +449,64 @@ Server modules (learning, community, messaging, gamification, ai, billing, admin
 talk through typed domain events (`packages/shared/src/events.ts`) and the HTTP API. `CLAUDE.md` documents the
 conventions with working examples.
 
-## What is not done, and what is not verified
+## What is not included, and what is not verified
 
-Not verified against the real thing:
+Not included:
 
-- **Claude API.** No API key was available. Every model call in tests goes through a fake client or a local stub
-  of the API, so real model behaviour, the quality of the structured tool results, refusal fallbacks and prompt
-  cache hits are untested. The price table for credits must be checked against the current pricing page, and the
-  default model may need 30-day data retention enabled on the API account.
-- **Stripe.** All Stripe traffic in tests is mocked. Checkout, the portal and real webhook deliveries have never
-  run against a Stripe account.
-- **Docker.** The image and the compose file have not been built or started (no Docker daemon here); only the
-  dependency layer and the runtime command were simulated.
-- **GitHub Actions.** Neither workflow has run.
-- **Installers.** Linux packages were built but not installed; macOS and Windows installers, signing and
-  notarization were never built. The desktop app itself passes its smoke test on Linux with the full library.
-- **Native mobile.** The Android project has never been compiled and the iOS project is not generated (no SDKs
-  here). The native glue is unit-tested only.
-- **Real devices and assistive technology.** The app was checked in desktop Chromium at phone and desktop sizes,
-  not on a physical phone, in Safari or Firefox, or with a screen reader. The install prompts for iOS and macOS
-  are written from platform documentation.
-- **Load.** Nothing was load-tested. Response times above are single-request measurements.
-
-Not built:
-
-- **Email.** The server sends none: no verification, no password reset, no notification digests. A member who
-  forgets their password needs an admin; changing the email address goes through support. The
-  `emailNotifications` setting is stored and does nothing yet.
-- **Uploads.** No image or file uploads; avatars are a URL or generated initials.
-- **Account deletion and data export** are not self-service.
-- **Horizontal scaling**, as noted under Deployment.
+- **Email.** The server sends none: no address verification, no password reset by email, no notification
+  digests, no receipts. Password resets and email corrections go through an admin (see "Accounts, recovery and
+  site settings"); the address in `ADMIN_EMAIL` and every member's address are unverified.
+- **Push notifications.** Notifications are in-app and realtime. With permission the open app can raise a system
+  notification in the background; nothing reaches a member while the app is closed. Event reminders are in-app.
+- **Uploads.** No image or file uploads anywhere; a profile picture is a link to an image that is already online,
+  or generated initials. Markdown shows only pictures the app hosts itself; others become links.
+- **Legal text.** The Terms and the Privacy policy are whatever the operator publishes; the software ships with
+  none and does not check them. `legalName` in `brand.ts` is a placeholder.
+- **Data export.** A member can close their account but cannot download their data.
+- **Horizontal scaling.** One process, one SQLite file. Rate limits, the realtime hub and the AI credit holds
+  live in that process's memory.
 - **Offline in the native shells.** Offline reading is a PWA feature; the Electron and Capacitor shells do not
   register the service worker.
-- **Push notifications.** Notifications are in-app and realtime only.
+- **Billing-date credits.** AI credits refill by calendar month (UTC), not on the member's billing date.
+
+Never run against the real thing:
+
+- **The Claude API.** No API key was available. Every model call in the tests goes through a fake client or a
+  local stub of the API, so real model behaviour, the quality of the structured tool results, refusal handling,
+  prompt-cache hits and the usage numbers credits are charged from are untested. The price table must be checked
+  against the current pricing page; the charge for a stopped reply rests on an assumed 100 tokens a second; the
+  default model may need 30-day data retention enabled on the API account.
+- **Stripe.** All Stripe traffic in the tests is a stand-in. Checkout, the customer portal, webhook deliveries,
+  reading prices, and cancelling a subscription for a suspended or closed account have never run against a Stripe
+  account.
+- **Docker.** The image has not been built or started here (no Docker daemon). `docker compose config` was
+  checked; nothing more.
+- **CI.** Neither GitHub Actions workflow (`ci.yml`, `desktop.yml`) has ever run; they were only parsed.
+- **macOS and Windows installers.** Never built, signed or notarized. Linux packages were built unpacked
+  (`electron-builder --dir`) for both editions but not installed. The desktop app passes its smoke test on Linux.
+- **Native mobile builds.** The Android project has never been compiled and the iOS project is not generated (no
+  SDKs here). The native glue is unit-tested only.
+- **Real devices, other browsers, assistive technology.** Everything was checked in Chromium at phone and
+  desktop sizes in both themes: not on a physical phone, not in Safari or Firefox, not with a screen reader. The
+  install instructions for iOS and macOS are written from platform documentation. System notifications were
+  exercised in Chromium only, not in a real Electron window on macOS or Windows.
+- **Load.** Nothing was load-tested end to end. The timings in this file are single-machine measurements; a
+  search for a very common word takes about 100 ms at 100,000 posts in a scratch benchmark.
 
 Known limitations:
 
-- A report can name a post or comment id that does not exist; it shows in the queue as "no longer exists".
-- A post's comment counter still counts comments by members who were later suspended, though the comments are
-  hidden.
-- The leaderboard is cached for up to 10 seconds.
-- Two simultaneous AI requests from one member can together spend slightly more than the balance; the charge
-  stops at zero and the operator absorbs the difference. A stopped reply is charged on an estimate of its length.
-- Members are refilled by calendar month, not by their billing date.
+- The public pricing and landing pages show the list prices from `plans.ts`, not the amounts read from Stripe;
+  the upgrade page shows Stripe's. The admin is warned when they differ.
+- A suspension reaches billing through a one-minute sweep, and reinstating a member does not turn a stopped
+  renewal back on.
+- Leaderboards can be up to 30 seconds behind for members who did not themselves just earn XP.
+- AI credit holds are kept in memory: a second server process on the same database would keep its own.
+- After a lesson is renamed, its discussion posts and coach conversations stay attached to the old id.
+- A comment or reply notification created before the notification-subjects migration is not withdrawn when its
+  comment is deleted (it still links to a live post).
+- A report can name a post or comment id that never existed; it shows in the queue as "no longer exists".
+- The first membership request after a restart waits up to 3 seconds for Stripe's price answers when card
+  payments are configured.
 - The demo seed creates accounts at seed time, so demo members show a tenure of zero days next to weeks of
   activity.
-- Plan prices, the support address, the legal name, the application ids and the legal pages are placeholders.
+- The list prices, the legal name and the application ids are placeholders until the operator replaces them.
