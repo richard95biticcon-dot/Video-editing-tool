@@ -14,7 +14,11 @@ installs on phones as a PWA (with Capacitor shells for the app stores) and ships
   Grader, Hook Lab, Copy Critique, Lesson Action Plan). It runs on Claude through a platform API key that spends
   members' credits, or on a member's own key.
 - **Membership**: free, Pro and Elite plans, Stripe subscriptions, upgrade codes, invites and admin grants.
-- **An admin console**: overview, members, moderation, invites, content health, settings, audit log.
+- **An admin console**: overview, members (plans, roles, suspension, password reset links, email corrections),
+  moderation, invites, content health, settings (who can join, announcements, the support address, the Terms and
+  the Privacy policy) and an audit log.
+- **Accounts without email**: the product sends no email. A forgotten password is reset with a one-time link an
+  admin issues, and a member can close their own account for good from their settings.
 
 "Marketers Guild" is a working title. The name, tagline, support address and legal name live in
 `packages/shared/src/brand.ts` and nowhere else.
@@ -55,6 +59,10 @@ APP_SECRET="$(openssl rand -base64 48)" PUBLIC_URL=http://localhost:8787 npm sta
 The server hosts the web app on the same port. `apps/server/dist/server.mjs` is a single file with every
 dependency bundled in; it needs only Node 22, the web build and the `content/` folder next to it.
 
+A production server does not hand the admin role to whoever registers first. On a fresh database it prints a
+one-time setup link to its log (`/register?setup=XXXX-XXXX-XXXX`); the account created with it becomes the admin.
+Or set `ADMIN_EMAIL` and register with that address. See "The first admin" below.
+
 ## Commands
 
 ```bash
@@ -90,19 +98,21 @@ environment variables (they win over the file). Relative paths are resolved from
 | `APP_SECRET` | generated in development | **Required in production**, 32+ characters. Encrypts stored API keys and signs links. Keep it secret and never change it: stored keys become unreadable. |
 | `PUBLIC_URL` | `http://localhost:<PORT>` | The address members use. In production set your `https://` address: it is the origin allowed to make requests and it decides whether session cookies are `Secure`. |
 | `CORS_ORIGINS` | none | Extra origins allowed to call the API with credentials, comma separated. The native shells are always allowed. |
-| `TRUST_PROXY` | `0` | Number of reverse proxies in front of the server. Needed for correct per-client rate limits. |
+| `TRUST_PROXY` | `0` | Number of reverse proxies in front of the server. Needed for correct per-client rate limits: behind a proxy with `0`, every member shares one address. The server warns at start-up when `PUBLIC_URL` is `https` and this is `0`. |
 | `REGISTRATION` | `open` | `open`, `invite` or `closed`. An admin can override it in the app. The first account can always be created. |
 | `ADMIN_EMAIL` | none | In production: the account registered with this email becomes the first admin. Without it the server prints a one-time setup code to its log, and the first account must be created with that code. In development the first account is the admin. |
+| `SUPPORT_EMAIL` | the placeholder in `brand.ts` | Where members are told to write for help (sign-in page, footer, billing pages). An admin can change it under Admin > Settings; the saved address wins. |
 | `ANTHROPIC_API_KEY` | none | The platform's Claude API key. An admin can also save one in the app; a saved key wins. |
 | `STRIPE_SECRET_KEY` | none | Turns card payments on (together with at least one price). |
 | `STRIPE_WEBHOOK_SECRET` | none | Signing secret of the webhook endpoint. |
 | `STRIPE_PUBLISHABLE_KEY` | none | Read into the configuration; checkout is a redirect to Stripe, so nothing uses it today. |
 | `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`, `STRIPE_PRICE_ELITE_MONTHLY`, `STRIPE_PRICE_ELITE_YEARLY` | none | Stripe price ids. A plan and period without a price cannot be bought. |
+| `KEEP_ALIVE_TIMEOUT_MS` | `75000` | How long an idle keep-alive connection stays open. Keep it above the idle timeout of the proxy in front. |
 | `BODY_LIMIT_BYTES` | `1048576` | Largest request body. |
 | `COOKIE_SECURE` | on in production unless `PUBLIC_URL` is `http://localhost` | Force the cookie's `Secure` flag on or off. |
 | `RATE_LIMITS` | `true` | `false` switches every rate limit off (load tests only). |
 | `SCRYPT_COST` | `32768` | Work factor of the password hash, a power of two. |
-| `GUILD_STANDALONE` | `false` | Single-user mode used by the desktop app: local interface, generated secret kept in `DATA_DIR`, cookies not `Secure`. |
+| `GUILD_STANDALONE` | `false` | Single-user mode used by the desktop app's local edition: local interface, generated secret kept in `DATA_DIR`, cookies not `Secure`, registration closed once the first account exists. |
 
 ### Build time and shells
 
@@ -155,8 +165,15 @@ Adding or changing a lesson:
    for everything).
 4. Make it live: restart the server, press **Reload** under Admin > Content, or run with `CONTENT_WATCH=true`.
 
-A new track is a new entry in `content/tracks.json` plus its curriculum file. Member progress is stored by lesson
-id (`<track>/<slug>`), so renaming a slug orphans the progress recorded on it.
+A new track is a new entry in `content/tracks.json` plus its curriculum file.
+
+Member progress, notes, bookmarks and XP are stored by lesson id (`<track>/<slug>`). To rename a lesson, change
+the slug, the file name and the `id`, and list the old slug under `"formerSlugs"` on its curriculum entry: on the
+next start or reload the server moves what members stored to the new id and old links open the lesson at its new
+address (`content/LESSON_FORMAT.md`, "Renaming a lesson"). `npm run content:validate` checks the former slugs. A
+rename that is not declared loses nothing on disk, but members see the lesson as new until the old slug is added;
+the server log names the lesson that disappeared. Lesson discussions and coach conversations are keyed by the
+lesson id too and do not follow a rename yet.
 
 ## AI connections and credits
 
@@ -177,27 +194,40 @@ Credits:
 - One credit is one US cent of API list price, computed from the token usage each response reports. The price
   table is in `packages/shared/src/ai.ts`.
 - Plans include 25 (free), 600 (Pro) and 3,000 (Elite) credits. The balance is topped up to the plan's allowance
-  at the start of every calendar month (UTC), applied the first time the member uses anything AI that month, and
-  at once when a member moves to a higher plan. Credits above the allowance are kept.
+  at the start of every calendar month (UTC), applied the first time the member uses anything AI that month.
+  Credits above the allowance are kept.
+- A move to a higher plan adds, at once, the part of the new allowance the member has not been given yet that
+  month: a free member with 3 credits left who goes Pro has 578 (3 + 600 - 25), not 600. Moving down adds and
+  removes nothing, so going back and forth between plans never adds credits twice. The AI module alone applies
+  this rule, whoever changed the plan (Stripe, a code, an admin).
 - A request that cannot be afforded is refused before any API call (`insufficient_credits`), and the reply length
-  is capped to what the balance covers.
+  is capped to what the balance covers. While a reply is being written its worst-case cost is set aside, so
+  several requests at once cannot together spend more than the balance; one that would only fit into credits
+  that are set aside is refused with `conflict` until the other finishes. The holds live in the server's memory.
+- A finished reply is charged what the API reported. A reply the member stops is charged the real prompt tokens
+  plus an estimate of the reply (the text received, or the time the model was generating at an assumed 100
+  tokens a second, whichever is larger, capped at the request's limit). An empty reply is still charged, and the
+  error says what it cost.
 - Every change to a balance is a line in the member's ledger: usage, monthly top-ups, plan changes, admin grants
   and admin corrections.
-- Admins choose the platform model, grant credits, and see usage under Settings > AI. The default model is
+- Admins choose the platform model, grant credits, and see usage under Settings > AI; saving or removing the
+  community key, changing the model and granting credits are written to the audit log. The default model is
   `claude-opus-5-6`.
 
-Replies stream over server-sent events; a refusal (`stop_reason: "refusal"`) is shown as such, and stopping a
-reply cancels the request upstream.
+Replies stream over server-sent events with a keep-alive comment every 15 seconds; the tools answer as an event
+stream too, so a long run is not cut by a proxy's idle timeout. A refusal (`stop_reason: "refusal"`) is shown as
+such, and stopping a reply cancels the request upstream.
 
 ## Membership and payments
 
-Plans are defined in `packages/shared/src/plans.ts` (names, **placeholder prices**, credits, feature lists).
+Plans are defined in `packages/shared/src/plans.ts` (names, **placeholder list prices**, credits, feature lists).
+The feature lists name only what the product enforces.
 
 | Plan | Library | Community | AI |
 | --- | --- | --- | --- |
 | Explorer (free) | Module 1 of every track | Open spaces; can reply to messages | 25 credits a month, or an own key |
-| Pro | Everything | Pro spaces, starting direct messages, Pro events | 600 credits a month, AI tools |
-| Elite | Everything | Elite spaces and events | 3,000 credits a month, AI tools |
+| Pro | Everything | The Pro space, starting direct messages, events reserved for Pro | 600 credits a month, AI tools |
+| Elite | Everything | The Elite Roundtable space, events reserved for Elite | 3,000 credits a month, AI tools |
 
 A member's plan is the highest thing they are entitled to right now:
 
@@ -211,16 +241,77 @@ A member's plan is the highest thing they are entitled to right now:
 When an entitlement ends, the member falls back to whatever is left, or to free. Unspent credits are never taken
 away on a downgrade.
 
+A member who cannot sign in is not left paying: a suspended member's subscription is set to end with the period
+they paid for (picked up within about a minute; reinstating them does not switch renewal back on), and a closed
+account's subscription is cancelled at once. Both outcomes, and a failure to reach Stripe (retried every ten
+minutes), are written to the audit log.
+
+An invite or upgrade code never admits more people than it has uses, however many sign up at the same moment.
+
 Setting up Stripe:
 
-1. Create four recurring prices (Pro and Elite, monthly and yearly) and set the `STRIPE_PRICE_*` variables. Make
-   the amounts match `plans.ts`, which is what the app displays.
+1. Create four recurring prices (Pro and Elite, monthly and yearly) and set the `STRIPE_PRICE_*` variables. The
+   upgrade page shows the amount Stripe will charge, read from each price. The public pricing and landing pages
+   show the list prices from `plans.ts`, so keep the two the same: Admin > Settings lists both side by side, and
+   the overview and the server log warn about any difference. A price that is archived, missing or bills on the
+   wrong schedule is kept off sale.
 2. Set `STRIPE_SECRET_KEY`.
 3. Add a webhook endpoint at `<PUBLIC_URL>/api/billing/webhook` for `checkout.session.completed`,
    `customer.subscription.*`, `invoice.paid` and `invoice.payment_failed`, and set `STRIPE_WEBHOOK_SECRET`.
 4. Enable the customer portal in the Stripe dashboard.
 
-The webhook verifies Stripe's signature over the raw body and handles duplicate and out-of-order events.
+The webhook verifies Stripe's signature over the raw body and handles duplicate and out-of-order events; an
+event that cannot be ordered against what is stored is settled by asking Stripe for the subscription.
+
+## Accounts, recovery and site settings
+
+The product sends no email, so everything that usually arrives by email runs through a person.
+
+**The first admin.** In development, in tests and in the desktop app's local edition the first account created
+is the admin. A hosted production server gives the role only while no admin exists, and only to:
+
+- the account registered with `ADMIN_EMAIL`, or
+- without that setting, the account created with the one-time setup code the server prints to its log at start-up
+  (as a ready-made `/register?setup=...` link). Nobody else can register until that account exists.
+
+The address in `ADMIN_EMAIL` is not verified (there is no email), so register with it before you announce the
+site. The setup code is logged at `warn` level: it is not printed with `LOG_LEVEL=error` or `silent`.
+
+**A forgotten password.** `/login` has "Forgot your password?", which says that an admin of the community issues
+reset links and shows the support address. The admin opens the member under Admin > Members and presses "Create
+password reset link": a one-time link, valid for 24 hours, shown once, to pass on privately. Only its hash is
+stored, a new link cancels the earlier one, and creating one is written to the audit log. The link opens
+`/reset/<token>`, where the member chooses a new password; that signs the account out on every device.
+
+**A wrong email address.** Members cannot change their address themselves. An admin corrects it on the same card
+("Change email"); it must not belong to another account, and the change is audited. No message is sent to either
+address.
+
+**Closing an account.** A member closes their own account under Settings > Account, confirmed with their
+password. Staff cannot do it for them, and the last admin cannot close theirs. It cannot be undone:
+
+- Erased: name (shown as "Deleted member"), handle, email, bio, headline, picture, business profile and
+  settings; every session; conversations with the AI coach, tool results and the member's own API key; their
+  seats at upcoming events; notifications that told other members about them.
+- Cancelled: a card subscription, at once.
+- Kept, without a name: the messages they sent (in the conversations of the people they wrote to), their posts
+  and comments (hidden from members, on record for moderators), lesson progress and XP, AI usage and credit
+  ledger rows, and the audit log. Open reports about them are closed.
+- The admin console shows the record as "Closed"; nothing about it can be changed.
+
+**Site settings** (Admin > Settings > Site):
+
+- *Support address*: where members are told to write. Until it is set (here or with `SUPPORT_EMAIL`) the app
+  shows the placeholder from `brand.ts`, which reaches nobody; the admin overview warns about it.
+- *Terms and Privacy policy*: the software ships with **no legal text**. The operator writes or pastes each
+  document in Markdown (up to 60,000 characters), previews it and publishes it. `/terms` and `/privacy` show a
+  published document with its last-updated date, and "Not published yet" until then; the sign-up form names only
+  the documents that are published. Unpublishing is one button. Nothing checks what is published.
+
+**Sessions and limits.** Sessions last 30 days and roll forward. Signing out, changing or resetting the
+password, suspension and closure end the matching sessions and their realtime streams immediately. Sign-in is
+limited per address and email by failed attempts only, so a stranger cannot lock a member out. A member has at
+most four realtime streams; a fifth tab takes over from the oldest, which reconnects when it is looked at again.
 
 ## Platforms
 
