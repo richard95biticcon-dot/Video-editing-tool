@@ -429,8 +429,11 @@ export type CommunitySearchQuery = z.input<typeof CommunitySearchQuerySchema>;
 // Mentions
 // ---------------------------------------------------------------------------
 
-/** `@handle` at the start of the text or after a character that cannot be part of a handle or an email address. */
-const MENTION_RE = /(^|[^a-z0-9_@./\\-])@([a-z0-9_]{3,24})(?![a-z0-9_])/gi;
+/**
+ * `@handle` at the start of the text or after a character that cannot be part of a handle, an email address or a
+ * URL. A handle that already is the text of a Markdown link (`[@ada](...)`) is left alone.
+ */
+const MENTION_RE = /(^|[^a-z0-9_@./\\[-])@([a-z0-9_]{3,24})(?![a-z0-9_])/gi;
 
 /** Splits Markdown into prose and code (fenced blocks and inline spans), so mentions inside code are left alone. */
 function splitCode(markdown: string): { text: string; code: boolean }[] {
